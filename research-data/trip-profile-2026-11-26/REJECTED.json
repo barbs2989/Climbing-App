@@ -1,11 +1,45 @@
 {
  "_why": "Research results reviewed and NOT applied: the source did not establish the figure for this route's own trailhead, one way.",
  "rejected": [
-  { "match": "spider_mountain", "why": "SummitPost snippet 9 mi, not stated as one way" },
-  { "match": "gannett_peak_west_face", "why": "Tourist Creek figure, not confirmed for the West Face approach" },
-  { "match": "fremont_peak", "why": "sources disagree: 15 mi vs about 18 mi" },
-  { "match": "whitewater", "why": "8.5 mi from a page that does not say one way" },
-  { "match": "gilbert", "why": "sources disagree: 10.5 vs 13 mi" },
-  { "match": "fortress", "why": "only a user-added listing" }
+  {
+   "match": "spider_mountain",
+   "why": "SummitPost snippet 9 mi, not stated as one way"
+  },
+  {
+   "match": "gannett_peak_west_face",
+   "why": "Tourist Creek figure, not confirmed for the West Face approach"
+  },
+  {
+   "match": "fremont_peak",
+   "why": "sources disagree: 15 mi vs about 18 mi"
+  },
+  {
+   "match": "whitewater",
+   "why": "8.5 mi from a page that does not say one way"
+  },
+  {
+   "match": "gilbert",
+   "why": "sources disagree: 10.5 vs 13 mi"
+  },
+  {
+   "match": "fortress",
+   "why": "only a user-added listing"
+  },
+  {
+   "match": "wy_southwest_slope",
+   "why": "Fremont Peak from Elkhart Park: one page says 15 mi, others about 18 mi (same disagreement as fremont_peak)"
+  },
+  {
+   "match": "or_south_ridge_2",
+   "why": "Jefferson from Pamelia Lake: halved from a search-snippet round trip; other sources disagree (about 7 mi vs 23-26 mi round trip)"
+  },
+  {
+   "match": "wa_cardinal_peak_nw_couloir",
+   "why": "9.5 mi is the standard west route's figure, not this route's"
+  },
+  {
+   "match": "wa_cashmere_mountain_northeast_ridge",
+   "why": "8.5 mi is the standard Windy Pass route's figure, not this route's"
+  }
  ]
 }

@@ -37,11 +37,9 @@ for (const p of [BEFORE, AFTER]) if (p && !existsSync(p)) {
   process.exit(1);
 }
 const after = JSON.parse(readFileSync(AFTER, "utf8"));
-if (!after.Logbook || !after["Profile:Activity"]) { console.error("the AFTER snapshot lacks Logbook/Profile:Activity — wrong file?"); process.exit(1); }
+if (!after["Crew:Friends"]) { console.error("the AFTER snapshot lacks Crew:Friends — wrong file?"); process.exit(1); }
 
 const clone = o => JSON.parse(JSON.stringify(o));
-const before = BEFORE ? JSON.parse(readFileSync(BEFORE, "utf8"))
-  : (() => { const s = clone(after); s["Profile:Activity"] = s["Profile:Activity"].replace(/My objectives\n(\d+) active/, "My objectives\n3 active"); return s; })();
 const run = s => checkScreenCounts(s);
 const kinds = r => r.map(x => x.kind).join(",");
 
@@ -49,21 +47,16 @@ const CASES = [
   { name: "a clean capture stays silent",
     build: () => after, want: r => r.length === 0 },
 
-  { name: BEFORE ? "the REAL #1203 defect (captured, not injected)" : "the #1203 defect shape (Profile 3 active vs Logbook 4 to go; rebuilt, no recording given)",
-    build: () => before,
-    want: r => r.some(x => x.kind === "disagree" && x.group === "objectives" && /climbs to go=4.*active=3/s.test(x.msg)) },
-
-  { name: "a CUSTOM LIST badge is not mistaken for the objectives one",
-    build: () => { const s = clone(after); s.Logbook = s.Logbook.replace(/1 climb to go/, "9 climbs to go"); return s; },
-    want: r => r.length === 0 },
-
-  { name: "the objectives heading moved -> NOT COMPARED, never silent",
-    build: () => { const s = clone(after); s.Logbook = s.Logbook.replace("MY OBJECTIVES", "MY GOALS"); return s; },
-    want: r => r.some(x => x.kind === "unmeasured" && x.group === "objectives") },
+  // The #1203 cases (its real recording, and a custom list's badge mistaken for the objectives count)
+  // went with the objectives pair on 2026-12-02: the Profile no longer states that count, so nothing is
+  // left to fork. The two "never silent" rules are general, so the friends pair carries them now.
+  { name: "the friends heading moved -> NOT COMPARED, never silent",
+    build: () => { const s = clone(after); s["Crew:Friends"] = s["Crew:Friends"].replace(/See all friends/g, "View your friends"); return s; },
+    want: r => r.some(x => x.kind === "unmeasured" && x.group === "friends") },
 
   { name: "a screen was never captured -> NOT COMPARED, never silent",
-    build: () => { const s = clone(after); delete s["Profile:Activity"]; return s; },
-    want: r => r.some(x => x.kind === "unmeasured" && x.group === "objectives") },
+    build: () => { const s = clone(after); delete s["Crew:Friends"]; return s; },
+    want: r => r.some(x => x.kind === "unmeasured" && x.group === "friends") },
 
   { name: "two counts of the friends list disagreeing on one screen",
     build: () => { const s = clone(after); s["Crew:Friends"] = s["Crew:Friends"].replace("See all friends (2)", "See all friends (5)"); return s; },

@@ -1,7 +1,7 @@
 import { DISCIPLINES, ATYPE } from "../../lib/areaBrowserShared.js";
 import { useState, useRef, useContext, useEffect, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { useArea, useAreaClimbStats, useAreaContributions, useAreaChildren, useAreaChildrenGradeCounts, useAreaChildrenDiscCounts, useAreaRoutes, useAreaClassics, useAreaLoggedMonths, useAreaNamesByIds, useScopedWishlistRoutes, submitAreaPlacementClaim, submitWallOrderSuggestion } from "../../lib/db";
+import { useArea, useAreaClimbStats, useAreaContributions, useAreaChildren, useAreaChildrenGradeCounts, useAreaChildrenDiscCounts, useAreaRoutes, useAreaClassics, useAreaLoggedMonths, useAreaNamesByIds, useScopedWishlistRoutes, submitAreaPlacementClaim, submitWallOrderSuggestion, submitAreaWarning } from "../../lib/db";
 import type { WallGradeRow } from "./WallGradeBars.tsx";
 import AreaActionRow from "./AreaActionRow.tsx";
 import AreaChildrenList from "./AreaChildrenList.tsx";
@@ -15,7 +15,10 @@ import { useWideScreen, useFullWidth } from "../../lib/wideLayout.js";
 import { ClimberCtx } from "../../lib/climberCtx.js";
 import { headerValue } from "../../lib/headerValue.js";
 import ClassicsList from "./ClassicsList.tsx";
+import SavedHereList from "./SavedHereList.tsx";
 import { BTN_LG, CHIP, BTN } from "../../lib/buttonStyles.js";
+import { FONT_MONO } from "../../lib/fonts.js";
+import { TYPE } from "../../lib/scale.js";
 import Chevron from "./Chevron.tsx";
 import AreaGettingThere from "./AreaGettingThere.tsx";
 import PartnersHereCard from "./PartnersHereCard.tsx";
@@ -23,7 +26,6 @@ import DbSearchSplit from "./DbSearchSplit.tsx";
 import SummitBriefing from "./SummitBriefing.tsx";
 import LoadingRows from "./LoadingRows.tsx";
 import EmptyState from "./EmptyState.tsx";
-import CommentMenu from "./CommentMenu.tsx";
 import { discLabel } from "../../lib/areaDiscLabel.js";
 import { gradeNumFor, gradeSystemForDiscipline } from "../../lib/grade.js";
 import RouteRow from "./RouteRow.tsx";
@@ -32,14 +34,21 @@ import type { RouteFinderPanelFilters } from "./RouteFinderPanel.tsx";
 import { finderRowFilter } from "../../lib/offline.js";
 import AddHereFooter from "./AddHereFooter.tsx";
 import AreaWrongSpot from "../../lib/AreaWrongSpot";
+import AreaWarningSheet from "../../lib/AreaWarningSheet.jsx";
+import AreaWarningsBanner from "./AreaWarningsBanner.tsx";
+import { USE_DB } from "../../lib/supabase";
 import { fetchCragForecastMeasured } from "../../lib/forecast";
 import { CRAG_SCORE_DISCIPLINES } from "../../lib/conditionsScore.js";
 import WallOrderSuggest from "./WallOrderSuggest.tsx";
 import DbSuggestedClimbs from "./DbSuggestedClimbs.tsx";
 import AreaLatestReports from "./AreaLatestReports.tsx";
+import { showsLatestReports } from "../../lib/areaScope.js";
 import NearbyPeaks from "./NearbyPeaks.tsx";
 import type { ComponentType, ReactNode } from "react";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
+import { escHtml, printSheet } from "../../ClimbMatchCore.jsx";
+import { fetchCragGuide } from "../../lib/db";
+import { cragGuideHtml } from "../../lib/cragGuide.js";
 import type { RouteRowRoute } from "./RouteRow.tsx";
 import type { ClassicsListRow } from "./ClassicsList.tsx";
 import type { NearbyPeaksRow } from "./NearbyPeaks.tsx";
@@ -70,6 +79,8 @@ export interface AreaPageArea extends Omit<AreaGettingThereArea, "area_type" | "
   elevation_ft?: number | null;
   prominence_ft?: number | null;
   avy_zone?: string | null;
+  /** A filing grouping under a state, not a place (0569): no area-level feed renders on it. */
+  is_grouping?: boolean | null;
   dominant_discipline?: keyof typeof DL | null;
   parent_peak?: string | null;
   blurb?: string | null;
@@ -99,6 +110,13 @@ const CLASSIC_GUIDE_STARS = 3, CLASSIC_CLIMBER_STARS = 3.5;
 function isAreaClassic(r: AreaPageRoute) { return !!r.classic || (r.guide_stars != null && r.guide_stars >= CLASSIC_GUIDE_STARS) || (r.stars != null && r.stars >= CLASSIC_CLIMBER_STARS); }
 // Best first, as area_classics (0393) orders the areas above: the classic score, else guidebook stars, else ours.
 function classicQuality(r: AreaPageRoute) { return Number(r.classic_score ?? r.guide_stars ?? r.stars ?? 0); }
+// The discipline the Getting there map's crag pin draws (owner, 2026-12-16: the crag pin is the climb's discipline icon):
+// ONE discipline when every climb here is it ("rock" split by style, the way catOf does), else none, which draws the
+// carabiner. A crag of sport and trad is not a sport crag.
+function pinDisc(routes: AreaPageRoute[] | null | undefined): string | null {
+  const ds = new Set((routes || []).map(r => { const d = String(r.discipline || "").toLowerCase(); return d === "rock" ? String(r.style || "trad").toLowerCase() : d; }).filter(Boolean));
+  return ds.size === 1 ? [...ds][0] : null;
+}
 function areaClassics(routes: AreaPageRoute[]) {
   return routes.filter(isAreaClassic).sort((a: AreaPageRoute, b: AreaPageRoute) => (b.classic ? 1 : 0) - (a.classic ? 1 : 0) || classicQuality(b) - classicQuality(a) || (b.guide_stars || 0) - (a.guide_stars || 0) || (b.stars || 0) - (a.stars || 0) || a.name.localeCompare(b.name));
 }
@@ -158,7 +176,7 @@ export interface AreaPageProps {
   /** Saves or unsaves ONE climb on My Objectives (App toggleWish): the star at the end of each row of this wall's climb list. Absent hides it. */
   onToggleWish?: ((id: string | number) => void) | null;
   /** The header's ONE Log button: the climb picker opened at this area, for a quick or a full log. Absent hides it. */
-  onLog?: ((area: AreaPageArea, mode: "quick" | "full") => void) | null;
+  onLog?: ((area: AreaPageArea) => void) | null;
   onDrill: (a: AreaPageArea) => void;
   /** Opens the route finder, optionally preset to a discipline. */
   onFinder: (disc?: unknown) => void;
@@ -189,18 +207,21 @@ export interface AreaPageProps {
   onStartCrew?: PartnersHereCardProps["onStartCrew"];
   onCrewsHere?: PartnersHereCardProps["onCrewsHere"];
   onGroupsHere?: PartnersHereCardProps["onGroupsHere"];
+  onGroupEvent?: PartnersHereCardProps["onGroupEvent"];
   openCrewCountAt?: PartnersHereCardProps["openCrewCountAt"];
+  findKit?: PartnersHereCardProps["findKit"];
   /** The area browser's Back and the path above this area, drawn in this page's header card (DbAreaBrowser
    *  areaNav); `names` are the areas on that path, so the facts line does not print one of them again. */
   headerNav?: { back: ReactNode; path: ReactNode; names: string[] } | null;
 }
 // THE HEADER CARD'S BUTTONS: Save area, Area tree and Fire map are ONE size (owner, 2026-11-18: "fire map needs to be
 // the same size as save area") -- 34px, the height Save was given on 2026-11-14 -- and one width; only the colour differs.
-const HEAD_BTN: CSSProperties = { flexShrink: 0, boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5, height: 34, minWidth: 100, padding: "0 12px", borderRadius: 9, fontSize: 12, fontWeight: 800, cursor: "pointer", lineHeight: 1, whiteSpace: "nowrap" };
-export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElevUnit, uDistMi, booked, onToggleSave, onToggleWish, onLog, onDrill, onFinder, onNear, onObjectives, onAllAreas, onOpenRoute, onOpenReport, onJumpToArea, C, onAddClimb, onAddArea, TopContributors, onViewContributor, onFireMap, onSuggestAreaEdit, myId, PartnerRow, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, notify, onStartCrew, onCrewsHere, onGroupsHere, openCrewCountAt, headerNav}: AreaPageProps) {
+const HEAD_BTN: CSSProperties = { flex: "1 1 auto", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5, height: 34, minWidth: 0, padding: "0 9px", borderRadius: 9, fontSize: 12, fontWeight: 800, cursor: "pointer", lineHeight: 1, whiteSpace: "nowrap" };
+export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uElevN, uElevUnit, uDistMi, booked, onToggleSave, onToggleWish, onLog, onDrill, onFinder, onNear, onObjectives, onAllAreas, onOpenRoute, onOpenReport, onJumpToArea, C, onAddClimb, onAddArea, TopContributors, onViewContributor, onFireMap, onSuggestAreaEdit, myId, PartnerRow, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, notify, onStartCrew, onCrewsHere, onGroupsHere, onGroupEvent, openCrewCountAt, headerNav}: AreaPageProps) {
   const [wrongOpen, setWrongOpen] = useState(false);
+  // RAISE A WARNING (0662): the sheet where a signed-in climber files a time-limited access or hazard warning here.
+  const [warnOpen, setWarnOpen] = useState(false);
   // The Log button's choice sheet: Quick log or Full log, then the climb.
-  const [logChoice, setLogChoice] = useState(false);
   // ORDER WRONG? (0485): the sheet where a climber puts this wall's climbs in left-to-right order. A suggestion only.
   const [orderOpen, setOrderOpen] = useState(false);
   const listEndRef = useRef(null);
@@ -217,6 +238,25 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   const { data: liveArea }: AreaPageQuery<AreaPageArea> = useArea(areaRow.id);
   const area = liveArea && liveArea.id === areaRow.id ? liveArea : areaRow;
   const formation = ["crag", "peak", "wall"].includes(area.area_type);
+  // PRINT GUIDE (theCrag audit item 3): a crag or wall, its walls and every climb on one printable page. The window
+  // opens INSIDE the tap, before the reads, or the browser blocks it as an unasked pop-up; it says what it is doing
+  // while the reads run, and closes again if they fail.
+  const [guideBusy, setGuideBusy] = useState(false);
+  const printGuide = async () => {
+    if (guideBusy) return;
+    let w: Window | null = null;
+    try { w = window.open("", "_blank"); } catch { w = null; }
+    if (!w) { if (notify) notify("Your browser blocked the print page — allow pop-ups for this site and try again"); return; }
+    try { w.document.write("<!doctype html><title>Building the guide</title><p style=\"font:15px sans-serif;padding:24px\">Building the guide to " + escHtml(area.name) + "…</p>"); } catch { /* the sheet below rewrites the page either way */ }
+    setGuideBusy(true);
+    try {
+      const g = await fetchCragGuide(area.id, uid || null);
+      printSheet(area.name + " — crag guide", cragGuideHtml({ area, crumbs: headerNav ? headerNav.names : [], ...g }), notify, w);
+    } catch {
+      try { w.close(); } catch { /* already closed by the climber */ }
+      if (notify) notify("Couldn't build the guide — check your connection and try again");
+    } finally { setGuideBusy(false); }
+  };
   // The chart runs on everything below a country: the whole catalog in one call is ~2 s against
   // a 3 s statement timeout, and a country page is a list of states anyway.
   const chartable = !["world", "country"].includes(area.area_type);
@@ -269,9 +309,15 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   const division = ["region", "range"].includes(area.area_type);
   const { data: parentArea }: AreaPageQuery<AreaPageArea> = useArea(division ? area.parent_id || null : null);
   const fixedPlace = ["world", "country", "state"].includes(area.area_type) || (division && (!parentArea || parentArea.id !== area.parent_id || ["state", "country"].includes(parentArea.area_type)));
+  // RAISE A WARNING (0662) is offered on a PLACE, as the Fire map is: not the world, a country or a state, far too broad
+  // for "the gate is locked". Only with a database (the warning is a contributions row), and only signed in: signed out,
+  // the button asks to sign in and nothing is written.
+  const signedIn = !!(myId || uid);
+  const warnable = USE_DB && !["world", "country", "state"].includes(area.area_type) && (signedIn || !!onSignIn);
+  const raiseWarning = () => { if (signedIn) setWarnOpen(true); else if (onSignIn) onSignIn(); };
   const cellBox: CSSProperties = { flex: "1 1 180px", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "space-between" };
   const cellQ: CSSProperties = { fontSize: 13.5, fontWeight: 700, color: C.text, marginBottom: 8, overflowWrap: "anywhere" };
-  const cellBtn: CSSProperties = { ...BTN_LG, background: C.surface, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 };
+  const cellBtn: CSSProperties = { ...BTN_LG, background: C.surface, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 };
   const kidGrades: AreaPageQuery<Record<string, WallGradeRow[]>> = useAreaChildrenGradeCounts(wide && !full && chartable && aboveLeaf ? area.id : null); // not in the left panel (owner, 2026-11-13: "remove the grade spread from the left panel"), so not read there
   // Above a wall the classics come from the whole subtree (0390); a wall ranks its own loaded rows (areaClassics).
   const classicsUp: AreaPageQuery<AreaPageClassic[]> = useAreaClassics(area.id, aboveLeaf && chartable);
@@ -326,13 +372,13 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // A wall: areaClassics over its own rows; with none, TOP RATED HERE -- the rows that carry a climber star rating
   // (routes.stars, kept by 0294), best first. An area with neither shows nothing rather than "no ratings yet".
   const classicsEl = isLeaf === false && chartable
-    ? (classicsUp.error ? <div role="status" style={{ fontSize: 12, color: C.textMuted, padding: "10px 14px", borderTop: "1px solid " + C.border }}>Couldn't load the classic climbs here.</div>
+    ? (classicsUp.error ? <div role="status" style={{ fontSize: 12, color: C.textMuted, padding: "12px 16px", borderTop: "1px solid " + C.border }}>Couldn't load the classic climbs here.</div>
       : classicsUp.data && classicsUp.data.length ? <ClassicsList rows={classicsUp.data} total={classicsUp.data[0].total} withWall dense={wide} onOpen={onOpenRoute} C={C} /> : null)
     : !loading && isLeaf && routes && routes.length > 1 ? (() => { const cl = areaClassics(routes); if (cl.length) return <ClassicsList rows={cl} dense={wide} onOpen={onOpenRoute} C={C} />; const top = routes.filter(r => r.stars > 0).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name)).slice(0, 5); return top.length ? <ClassicsList rows={top} title="Top rated here" dense={wide} onOpen={onOpenRoute} C={C} /> : null; })() : null;
   const metaParts = [area.region && area.region !== area.name && !(headerNav && headerNav.names.includes(area.region)) ? area.region : null, area.elevation_ft ? (uElev ? uElev(area.elevation_ft) : area.elevation_ft.toLocaleString() + " ft") : null, area.prominence_ft ? ((uElev ? uElev(area.prominence_ft) : area.prominence_ft.toLocaleString() + " ft") + " prom") : null, area.rock ? String(area.rock).replace(/^./, (x: string) => x.toUpperCase()) : null, area.approach_min != null && Number(area.approach_min) > 0 ? Number(area.approach_min) + " min walk" : null].filter(Boolean);
 
   // Partners here and the area/route search are placed differently on the website and the phone (see their sites below).
-  const partnersEl = PARTNER_CARD_TYPES.includes(area.area_type) ? <PartnersHereCard area={area} C={C} uid={uid} myListings={myListings} onListMe={onListMe} onFindPartnersInArea={onFindPartnersInArea} onViewProfile={onViewProfile} PartnerRow={PartnerRow} notify={notify} onStartCrew={onStartCrew} onCrewsHere={onCrewsHere} onGroupsHere={onGroupsHere} openCrewCountAt={openCrewCountAt} /> : null;
+  const partnersEl = PARTNER_CARD_TYPES.includes(area.area_type) ? <PartnersHereCard area={area} C={C} uid={uid} myListings={myListings} onListMe={onListMe} onFindPartnersInArea={onFindPartnersInArea} onViewProfile={onViewProfile} PartnerRow={PartnerRow} notify={notify} onStartCrew={onStartCrew} onCrewsHere={onCrewsHere} onGroupsHere={onGroupsHere} onGroupEvent={onGroupEvent} openCrewCountAt={openCrewCountAt} findKit={findKit} /> : null;
   // PHONE: the area/route search sits DIRECTLY UNDER "Climbs here by type" (owner, 2026-11-18), the first
   // thing in the sheet after the grade spread, and pins near the top as you scroll (usePinnedBar, released at
   // listEndRef at the foot of the page). The website keeps it under the Route finder · Objectives · Map row.
@@ -352,6 +398,9 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
      dropdown that draws nothing at all when it has nothing to suggest, and a section would leave an empty card. */
   const suggestedEl = <DbSuggestedClimbs area={area} onOpen={onOpenRoute} C={C} />;
   const section = (el: ReactNode) => <div style={areaSheet(C)}><div style={{ marginTop: -1 }}>{el}</div></div>;
+  // YOUR SAVED CLIMBS HERE: objectives and list climbs under this area, beside the classics (SavedHereList). Not on a
+  // world or country page, which would only repeat My Objectives whole.
+  const savedEl = area.area_type !== "world" && area.area_type !== "country" ? <SavedHereList area={area} onOpen={onOpenRoute} dense={wide} C={C} wrap={section} /> : null;
   // AREA FACTS sits directly under the description (owner, 2026-11-18: "area facts should go under description"),
   // in both page orders. It was below the photos and Getting there.
   const factsEl = formation ? <AreaFactsCard area={area} C={C} uElev={uElev} onEdit={editOn} loggedMonths={wide && logged.data ? logged.data : null} /> : null;
@@ -398,7 +447,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
                     {filtersOn ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45 }}>{shownAll.length + " of " + routes.length + noun(routes.length) + " match" + (wf.minStars ? ". Climbs nobody has rated yet stay in." : ".")}</div> : null}
                     {wd ? <FinderFilterSheet title={"Filter " + (area.name || "climbs")} df={wd} setDf={fn => setWd(d => d && fn(d))} onClose={() => setWd(null)} onApply={() => { setWf(dropUnfit(wd)); setWd(null); }} showLabel={"Show " + draftN + noun(draftN)} discOptions={discsHere} onePlace uElevN={uElevN} uElevUnit={uElevUnit} C={C} /> : null}
                   </div> : null}
-                  {routes.length > 1 ? <div role="group" aria-label="Sort climbs" className="cm-hscroll" style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 3, marginBottom: 8 }}>{opts.map(o => <button key={o[0]} onClick={() => setListSort(o[0])} aria-pressed={key === o[0]} style={{ ...CHIP, flexShrink: 0, border: "1px solid " + (key === o[0] ? C.blue : C.border), background: key === o[0] ? C.blueBg : C.surface, color: key === o[0] ? "#fff" : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{o[1]}</button>)}</div> : null}
+                  {routes.length > 1 ? <div role="group" aria-label="Sort climbs" className="cm-hscroll" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 3, marginBottom: 8 }}>{opts.map(o => <button key={o[0]} onClick={() => setListSort(o[0])} aria-pressed={key === o[0]} style={{ ...CHIP, flexShrink: 0, border: "1px solid " + (key === o[0] ? C.blue : C.border), background: key === o[0] ? C.blueBg : C.surface, color: key === o[0] ? "#fff" : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{o[1]}</button>)}</div> : null}
                   {unplaced ? <div style={{ fontSize: 11.5, color: C.textMuted, marginBottom: 8, lineHeight: 1.45 }}>{unplaced + (unplaced !== 1 ? " climbs have" : " climb has") + " no position on the wall yet, so " + (unplaced !== 1 ? "they are" : "it is") + " listed last, by name."}</div> : null}
                   {/* ORDER WRONG? (owner, 2026-11-19): offered beside the wall orders it corrects, and on a wall with no
                       order stored, where it asks for one. Never on a peak (its routes are not a line along a wall), and
@@ -415,10 +464,12 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
                       // SAVE FROM THE WALL'S LIST (owner note, 2026-11-25: "Add another save to objectives"): one tap puts the
                       // climb on My Objectives, or takes it off, without opening it. The route finder's rows already had a star;
                       // the wall's own list, where a crag is browsed, did not. Same toggle as the route page's header Save.
+                      // SMALLER (owner note, 2026-12-09: "make that star button save to objectives smaller"): a 32px square centred on
+                      // the row, where it was a 44px box as tall as the row. A touch just off it still lands (lib/tapSlop.js).
                       const onList = (wishlist || []).includes(r.id as string | number);
-                      out.push(onToggleWish && r.id != null ? <div key={r.id} style={{ display: "flex", gap: 6, alignItems: "stretch" }}>
+                      out.push(onToggleWish && r.id != null ? <div key={r.id} style={{ display: "flex", gap: 8, alignItems: "stretch" }}>
                         <RouteRow r={r} onOpen={onOpenRoute} C={C} savedMark={false} />
-                        <button onClick={() => onToggleWish(r.id as string | number)} aria-pressed={onList} aria-label={onList ? "Remove " + (r.name || "this climb") + " from My Objectives" : "Save " + (r.name || "this climb") + " to My Objectives"} title={onList ? "On My Objectives, tap to remove" : "Save to My Objectives"} style={{ ...CHIP, flexShrink: 0, width: 44, minHeight: 44, marginBottom: 8, padding: 0, fontSize: 17, cursor: "pointer", border: "1px solid " + (onList ? C.amber : C.border), background: onList ? C.amberBg : C.card, color: onList ? C.amber : C.textSub }}><span aria-hidden="true">{onList ? "★" : "☆"}</span></button>
+                        <button onClick={() => onToggleWish(r.id as string | number)} aria-pressed={onList} aria-label={onList ? "Remove " + (r.name || "this climb") + " from My Objectives" : "Save " + (r.name || "this climb") + " to My Objectives"} title={onList ? "On My Objectives, tap to remove" : "Save to My Objectives"} style={{ ...CHIP, flexShrink: 0, alignSelf: "center", width: 32, height: 32, marginBottom: 8, padding: 0, borderRadius: 10, fontSize: 14, lineHeight: 1, cursor: "pointer", border: "1px solid " + (onList ? C.amber : C.border), background: onList ? C.amberBg : C.card, color: onList ? C.amber : C.textSub }}><span aria-hidden="true">{onList ? "★" : "☆"}</span></button>
                       </div> : <RouteRow key={r.id} r={r} onOpen={onOpenRoute} C={C} />);
                     });
                     return out;
@@ -441,18 +492,19 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           on the left, Save area, Area tree and Fire map on the right. SAVE lives in the foot row, left of Area tree
           (owner, 2026-11-25: "move save area to the left of area tree. That would give us more space for the area
           name"): the title row is the name alone, full width, so a long name wraps less. */}
-      <ScreenHero C={C} title={area.name}>
+      <ScreenHero C={C} title={area.name} bleed={!wide}>
         {headerNav ? <div style={{ marginTop: 6 }}>{headerNav.path}</div> : null}
-        <div style={{ marginTop: 10, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+        <div style={{ marginTop: 10, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           <Pill label={ATYPE[area.area_type] || "Area"} color={C.blue} bg={C.blueBg} sm />
           {inSeason != null ? <Pill label={inSeason ? "In season" : "Off season"} color={inSeason ? C.green : C.textMuted} bg={inSeason ? C.greenBg : "rgba(255,255,255,0.06)"} sm /> : null}
-          {chips.map((t, i) => <span key={i} style={{ fontSize: 11.5, fontWeight: 600, color: C.text, background: "rgba(255,255,255,0.12)", border: "1px solid " + C.border, borderRadius: 7, padding: "3px 9px" }}>{t}</span>)}
+          {chips.map((t, i) => <span key={i} style={{ fontSize: 11.5, fontWeight: 600, color: C.text, background: "rgba(255,255,255,0.12)", border: "1px solid " + C.border, borderRadius: 8, padding: "3px 8px" }}>{t}</span>)}
         </div>
         <div style={{ fontSize: 13, color: C.textSub, marginTop: 9, lineHeight: 1.45 }}>
           {/* A jump from the Route finder's wall heading hands over { id, name } and hydrates the full row first; when
               that read FAILS the narrow row arrives with no route_count, and this line threw ("This section hit a bug",
               2026-11-26). An unknown count is left out, never printed as 0. */}
-          <span style={{ color: C.text, fontWeight: 800 }}>{[children && children.length ? children.length + " " + noun : "", typeof area.route_count === "number" ? area.route_count.toLocaleString() + " climb" + (area.route_count !== 1 ? "s" : "") : ""].filter(Boolean).join(" · ")}</span>
+          {/* The counts read as one figure in the mono face, the total first in the brand colour (2026-12-02 restyle): "49,196 climbs in 23 areas". It was "23 areas · 49,196 climbs" in bold body text. */}
+          <span style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.text }}>{typeof area.route_count === "number" ? <><span style={{ color: C.brand, fontWeight: 600 }}>{area.route_count.toLocaleString()}</span>{" climb" + (area.route_count !== 1 ? "s" : "")}</> : null}{children && children.length ? (typeof area.route_count === "number" ? " in " : "") + children.length + " " + noun : null}</span>
           {metaParts.length ? " · " + metaParts.join(" · ") : null}
         </div>
         {parentPeak ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 3 }}>{"Parent peak — " + parentPeak}</div> : null}
@@ -482,26 +534,37 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
               {booked ? "Saved" : area.area_type === "peak" ? "Save peak" : "Save area"}
             </button>
           ) : null;
-          // ONE LOG BUTTON (owner note, 2026-11-25: "have log button there too. Make it just 1 log button and when they
-          // click that they can choose full log or quick log"): it asks which, then opens the climb picker AT this area.
-          const log = onLog && area.route_count > 0 ? (
-            <button onClick={() => setLogChoice(true)} aria-haspopup="dialog" aria-label={"Log a climb at " + area.name} style={{ ...HEAD_BTN, background: C.greenBg, border: "1px solid " + C.greenDim, color: C.text }}>
+          // ONE LOG BUTTON (owner note, 2026-11-25): it opens the climb picker AT this area. It no longer asks quick or
+          // full first (owner, 2026-12-09): there is one log form, and its first screen is the quick log.
+          const log = onLog && (typeof area.route_count !== "number" || area.route_count > 0) ? (
+            <button onClick={() => onLog(area)} aria-label={"Log a climb at " + area.name} style={{ ...HEAD_BTN, background: C.greenBg, border: "1px solid " + C.greenDim, color: C.text }}>
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={C.green} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
               {"Log"}
             </button>
           ) : null;
-          if (!fire && !tree && !save && !log && !headerNav) return null;
+          // PRINT GUIDE on a crag or a wall only: a region or a state is far more than one guide can carry, and a peak's
+          // climbs are each their own route sheet.
+          const guide = (area.area_type === "crag" || area.area_type === "wall") && (typeof area.route_count !== "number" || area.route_count > 0) ? (
+            <button onClick={printGuide} disabled={guideBusy} aria-label={"Print a guide to " + area.name + " — or save it as a PDF"} style={{ ...HEAD_BTN, background: "rgba(255,255,255,0.08)", border: "1px solid " + C.border, color: C.text, opacity: guideBusy ? 0.6 : 1 }}>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2" /><rect x="6" y="14" width="12" height="7" rx="1" /></svg>
+              {guideBusy ? "Building…" : "Print guide"}
+            </button>
+          ) : null;
+          if (!fire && !tree && !save && !log && !guide && !headerNav) return null;
           // Three 100px buttons (and the website's Back) outgrow a small phone's card, so the row WRAPS, right-aligned,
           // rather than running off the edge.
           return (
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 12, paddingTop: 12, borderTop: "1px solid " + C.border }}>
               {headerNav ? headerNav.back : null}
-              <div style={{ marginLeft: "auto", display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 8, minWidth: 0 }}>{save}{log}{tree}{fire}</div>
-              {logChoice && onLog ? <CommentMenu label={"Log a climb at " + area.name} items={[["Quick log: tick, date and stars", () => onLog(area, "quick")], ["Full log: partners, notes and a report", () => onLog(area, "full")]]} onClose={() => setLogChoice(false)} /> : null}
+              <div style={{ marginLeft: "auto", flex: "1 1 0", display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 6, minWidth: 0 }}>{save}{log}{tree}{guide}{fire}</div>
             </div>
           );
         })()}
       </ScreenHero>
+
+      {/* AREA WARNINGS (0662): what climbers reported here or on any area above, while it runs, directly under the hero
+          so it is read before the climbs. Its entry ("Raise a warning") sits in the foot beside "Wrong place?". */}
+      <AreaWarningsBanner areaId={area.id} pageAreaId={area.id} C={C} mb={12} />
 
       {formation && areaEdits.data && areaEdits.data.length ? <PendingAreaEdits rows={areaEdits.data} C={C} myId={myId} /> : null}
 
@@ -514,28 +577,30 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           type, the classics. The chart is
           left off under 3 climbs and the classics at 5 or fewer: there both only repeat the list right above them. */}
       {listUp ? <>
-        {section(<AreaActionRow C={C} first routeCount={area.route_count} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={onNear} />)}
+        {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={onNear} />)}
         {childRows ? <>
-          {searchEl ? section(<div style={{ padding: "12px 14px 4px" }}>{searchEl}</div>) : null}
-          {!leftEl ? section(<div style={{ padding: "12px 14px 4px" }}>{childList("section")}</div>) : null}
+          {searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
+          {!leftEl ? section(<div style={{ padding: "12px 16px 4px" }}>{childList("section")}</div>) : null}
           {listBlock}
-        </> : section(<div style={{ padding: "4px 14px 12px" }}>{listBlock}</div>)}
+        </> : section(<div style={{ padding: "4px 16px 12px" }}>{listBlock}</div>)}
         {showAbout ? section(<AboutCard area={area} C={C} onEdit={editOn} flat first />) : null}
         {factsEl}
         {chartable && !(isLeaf && routes && routes.length < 3) ? section(<GradeSpreadDisclosure first stats={stats.data} loading={stats.isLoading} error={stats.error} C={C} discOptions={discOptions} onDisc={onFinder} onGrade={onGrade} />) : null}
         {classicsEl && !(isLeaf && routes && routes.length <= 5) ? section(classicsEl) : null}
+        {savedEl}
         {suggestedEl}
       </> : <>
         {chartable ? section(<GradeSpreadDisclosure first stats={stats.data} loading={stats.isLoading} error={stats.error} C={C} discOptions={discOptions} onDisc={onFinder} onGrade={onGrade} />) : null}
-        {phoneSearch ? section(<div style={{ padding: "12px 14px 4px" }}>{searchEl}</div>) : null}
+        {phoneSearch ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
         {showAbout ? section(<AboutCard area={area} C={C} onEdit={editOn} flat first />) : null}
         {factsEl}
-        {section(<AreaActionRow C={C} first routeCount={area.route_count} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={onNear} />)}
+        {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={onNear} />)}
         {/* DESKTOP: the area/route search sits directly under the Route finder · Objectives · Map row (owner,
             2026-11-14), not below the facts and Partners cards. The phone draws it under the grade spread above. */}
-        {wide && searchEl ? section(<div style={{ padding: "12px 14px 4px" }}>{searchEl}</div>) : null}
-        {!leftEl && childRows ? section(<div style={{ padding: "12px 14px 4px" }}>{childList("section")}</div>) : null}
+        {wide && searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
+        {!leftEl && childRows ? section(<div style={{ padding: "12px 16px 4px" }}>{childList("section")}</div>) : null}
         {classicsEl ? section(classicsEl) : null}
+        {savedEl}
         {suggestedEl}
       </>}
       {/* PHOTOS only on a specific place (0541): the strip asks the database and draws its card through `section`
@@ -544,7 +609,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       {/* GETTING THERE -- the one drive control on the area page: the words first, then the map. ONLY where a
           destination is actionable: "Directions to Colorado" routes you to a state centroid. A crag, peak or
           wall has somewhere you can actually park (check:area-surfaces reads this gate). */}
-      {["crag", "peak", "wall"].includes(area.area_type) ? section(<AreaGettingThere area={area} C={C} onEdit={editOn} flat trailRoute={(routes || []).find(r => String(r.area_id) === String(area.id)) || null} />) : null}
+      {["crag", "peak", "wall"].includes(area.area_type) ? section(<AreaGettingThere area={area} C={C} onEdit={editOn} flat disc={pinDisc(routes)} trailRoute={(routes || []).find(r => String(r.area_id) === String(area.id)) || null} />) : null}
 
       {wide ? null : partnersEl}
 
@@ -569,11 +634,15 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           <div style={cellQ}>{"Wrong place?"}</div>
           <button onClick={() => setWrongOpen(true)} aria-label={"Tell us where " + area.name + " belongs"} style={{ ...cellBtn, border: "1px solid " + C.border, color: C.textSub }}>{"Tell us where"}</button>
         </div> : null}
+        {warnable ? <div style={cellBox}>
+          <div style={cellQ}>{"Closure or hazard here?"}</div>
+          <button onClick={raiseWarning} aria-label={signedIn ? "Raise an access or hazard warning on " + area.name : "Sign in to raise a warning on " + area.name} style={{ ...cellBtn, border: "1px solid " + C.amber, color: C.text }}>{signedIn ? "Raise a warning" : "Sign in to raise a warning"}</button>
+        </div> : null}
       </div> : <>
         <AddHereFooter area={area} onAddClimb={onAddClimb} onAddArea={onAddArea} C={C} />
 
         {editOn ? (
-          <button onClick={() => editOn(null)} style={{ ...BTN_LG, width: "100%", border: "1px dashed " + C.border, background: C.surface, color: C.blue, marginBottom: 14, display: "flex", alignItems: "center", justifyContent: "center", gap: 7 }}>
+          <button onClick={() => editOn(null)} style={{ ...BTN_LG, width: "100%", border: "1px dashed " + C.border, background: C.surface, color: C.blue, marginBottom: 14, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
             {"Know " + area.name + "? Suggest an edit"}<span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={14} color={"currentColor"}/></span>
           </button>
         ) : null}
@@ -585,14 +654,23 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
         {!fixedPlace ? <button onClick={() => setWrongOpen(true)} style={{ ...BTN_LG, width: "100%", border: "1px solid " + C.border, background: C.surface, color: C.textSub, marginBottom: 14 }}>
           {"Wrong place? Tell us where " + area.name + " belongs"}
         </button> : null}
+
+        {/* RAISE A WARNING (0662): beside the page's other "tell us" entries, not in the header's locked button row. A
+            signed-out climber gets a sign-in button and no sheet. */}
+        {warnable ? <button onClick={raiseWarning} aria-label={signedIn ? "Raise an access or hazard warning on " + area.name : "Sign in to raise a warning on " + area.name} style={{ ...BTN_LG, width: "100%", border: "1px solid " + C.amber, background: C.surface, color: C.text, marginBottom: 14 }}>
+          {signedIn ? "Closure or hazard here? Raise a warning" : "Closure or hazard here? Sign in to raise a warning"}
+        </button> : null}
       </>}
       {orderOpen && routes ? <WallOrderSuggest area={area} routes={sortAreaRoutes(routes.filter(r => r.discipline !== "bouldering" && r.sort_order != null), "lr")} unplaced={sortAreaRoutes(routes.filter(r => r.discipline !== "bouldering" && r.sort_order == null), "az")} C={C} onClose={() => setOrderOpen(false)} onSubmit={(order, note) => submitWallOrderSuggestion(area.id, order, note)} onSignIn={onSignIn} /> : null}
-      {wrongOpen ? <AreaWrongSpot area={area} C={C} onClose={() => setWrongOpen(false)} onSubmit={(note: string, place: string) => submitAreaPlacementClaim(area.id, note, place)} onSignIn={onSignIn} /> : null}
+      {warnOpen ? <AreaWarningSheet area={{ id: String(area.id), name: area.name }} C={C} onClose={() => setWarnOpen(false)} onSubmit={(w: { kind: string; text: string; starts: string; ends: string }) => submitAreaWarning(area.id, w)} onSignIn={onSignIn} /> : null}
+      {wrongOpen ? <AreaWrongSpot area={area} C={C} onClose={() => setWrongOpen(false)} onSubmit={(note: string, place: string | null) => submitAreaPlacementClaim(area.id, note, place)} onSignIn={onSignIn} /> : null}
 
       {/* Tail order is the owner's (2026-10-15): nearby peaks, then Top contributors LAST (Suggested climbs sat
           here until 2026-11-19; it is under Classic climbs now, suggestedEl) —
-          App mounts the area Discussion directly after this component, so Discussion ends the page. */}
-      <AreaLatestReports area={area} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} C={C} />
+          App mounts the area Discussion directly after this component, so Discussion ends the page.
+          Latest from this area is for a PLACE: not the world, a country, a state or a filing grouping such as
+          Washington's Northwest Region (owner, 2026-12-02; lib/areaScope.js). */}
+      {showsLatestReports(area) ? <AreaLatestReports area={area} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} C={C} /> : null}
 
       <NearbyPeaks area={area} onJumpToArea={onJumpToArea} C={C} uDistMi={uDistMi} />
 
@@ -608,7 +686,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // phone"; in the left panel since 2026-11-11), and the page column all the page's own.
   if (leftEl && childRows) return (
     <>
-      {createPortal(<aside aria-label={childNoun(children) + " in " + area.name} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "10px 12px" }}>{childList("sidebar")}</aside>, leftEl)}
+      {createPortal(<aside aria-label={childNoun(children) + " in " + area.name} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px" }}>{childList("sidebar")}</aside>, leftEl)}
       {main}
     </>
   );

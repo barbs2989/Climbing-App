@@ -1,0 +1,179 @@
+{
+ "planFile": "scripts/data/ice-leaf-placements/5-cedar-city-ice.json",
+ "startedAt": "2026-12-02T21:09:27.962Z",
+ "leaves": [
+  {
+   "id": "ut_cedar_canyon",
+   "name": "Cedar Canyon",
+   "parent_id": "ut_cedar_city_ice",
+   "path": "usa.utah.ut_southwest_utah.ut_cedar_city.ut_cedar_city_ice.ut_cedar_canyon",
+   "area_type": "crag",
+   "region": "Utah",
+   "lat": 37.6784,
+   "lng": -113.085,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 6,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "cedar canyon cyn",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": null,
+   "rock_basis": null,
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ut_cedar_canyon",
+   "name": "Cedar Canyon",
+   "parent_id": "ut_cedar_city_ice",
+   "path": "usa.utah.ut_southwest_utah.ut_cedar_city.ut_cedar_city_ice.ut_cedar_canyon",
+   "area_type": "crag",
+   "region": "Utah",
+   "lat": 37.6784,
+   "lng": -113.085,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 6,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": "ice",
+   "coords_approx": false,
+   "name_search": "cedar canyon cyn",
+   "disciplines": [
+    "ice"
+   ],
+   "approach": null,
+   "approach_min": null,
+   "rock": null,
+   "rock_basis": null,
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  },
+  {
+   "id": "ut_cedar_city_ice",
+   "name": "Cedar City Ice",
+   "parent_id": "ut_cedar_city",
+   "path": "usa.utah.ut_southwest_utah.ut_cedar_city.ut_cedar_city_ice",
+   "area_type": "region",
+   "region": "Utah",
+   "lat": 37.6784,
+   "lng": -113.085,
+   "elevation": null,
+   "avy_zone": null,
+   "blurb": null,
+   "route_count": 6,
+   "elevation_ft": null,
+   "prominence_ft": null,
+   "parent_peak": null,
+   "dominant_discipline": null,
+   "coords_approx": false,
+   "name_search": "cedar city ice",
+   "disciplines": [],
+   "approach": null,
+   "approach_min": null,
+   "rock": null,
+   "rock_basis": null,
+   "aspect": null,
+   "parking_lat": null,
+   "parking_lng": null,
+   "parking_name": null,
+   "parking_note": null,
+   "season_months": null,
+   "walkin_gpx": null,
+   "walkin_kind": null,
+   "walkin_submission_id": null
+  }
+ ],
+ "routes": [
+  {
+   "id": "ut_cedar_canyon_sunday_morning_coming_down",
+   "area_id": "ut_cedar_canyon",
+   "name": "Sunday morning coming down"
+  },
+  {
+   "id": "ut_cedar_canyon_carmel_cubes",
+   "area_id": "ut_cedar_canyon",
+   "name": "Carmel Cubes"
+  },
+  {
+   "id": "ut_cedar_canyon_cedarcicle",
+   "area_id": "ut_cedar_canyon",
+   "name": "Cedarcicle"
+  },
+  {
+   "id": "ut_cedar_canyon_sand_cuts_area",
+   "area_id": "ut_cedar_canyon",
+   "name": "Sand cuts area"
+  },
+  {
+   "id": "ut_cedar_canyon_suicide_flows",
+   "area_id": "ut_cedar_canyon",
+   "name": "Suicide Flows"
+  },
+  {
+   "id": "ut_cedar_canyon_ashdown_gorge_flows",
+   "area_id": "ut_cedar_canyon",
+   "name": "Ashdown Gorge flows"
+  },
+  {
+   "id": "ut_cedar_canyon_sunday_morning_coming_down",
+   "area_id": "ut_cedar_canyon",
+   "name": "Sunday morning coming down"
+  },
+  {
+   "id": "ut_cedar_canyon_carmel_cubes",
+   "area_id": "ut_cedar_canyon",
+   "name": "Carmel Cubes"
+  },
+  {
+   "id": "ut_cedar_canyon_cedarcicle",
+   "area_id": "ut_cedar_canyon",
+   "name": "Cedarcicle"
+  },
+  {
+   "id": "ut_cedar_canyon_sand_cuts_area",
+   "area_id": "ut_cedar_canyon",
+   "name": "Sand cuts area"
+  },
+  {
+   "id": "ut_cedar_canyon_suicide_flows",
+   "area_id": "ut_cedar_canyon",
+   "name": "Suicide Flows"
+  },
+  {
+   "id": "ut_cedar_canyon_ashdown_gorge_flows",
+   "area_id": "ut_cedar_canyon",
+   "name": "Ashdown Gorge flows"
+  }
+ ],
+ "created": [],
+ "deleted": [
+  "ut_cedar_city_ice"
+ ],
+ "refused": []
+}

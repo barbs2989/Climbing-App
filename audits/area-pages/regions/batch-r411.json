@@ -1,0 +1,36 @@
+{
+ "nv_western_fringe": {
+  "_expect": {
+   "name": "Western Fringe",
+   "region": "Nevada"
+  },
+  "blurb": "Western Fringe is a scatter of small crags and boulders on the west-facing slopes below Opal Mountain, south of Keyhole Canyon in Southern Nevada. Bouldering makes up the largest share of the climbs, followed by trad, with just one sport route. Boulder problems run from easy up to V8, and the trad routes from 5.5 to 5.10. The climbing is spread over steep slopes, ridges and washes rather than gathered in one spot, and the boulder rock is more weathered and grainy than in the canyon itself. Hillside Boulders holds the most climbs, followed by Paiute Boulders and White Dream, which is the tallest continuous cliff in the Keyhole area.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113944686",
+    "https://www.mountainproject.com/area/118036231/western-fringe-bouldering",
+    "https://www.mountainproject.com/area/105941578/keyhole-canyon"
+   ]
+  }
+ },
+ "nh_wm_zealand_valley": {
+  "_expect": {
+   "name": "Zealand Valley",
+   "region": "New Hampshire"
+  },
+  "blurb": "Zealand Valley is a trad-focused climbing area in New Hampshire's White Mountains, with a few bolted lines. Most of the climbing is on three cliffs. Sugarloaf holds the most climbs and has high-quality routes, mostly trad with occasional bolts. Mount Oscar is mostly trad too, with bolts where needed on fairly clean rock, and it has an easy approach. Whitewall Mountain is a remote, near-alpine adventure cliff on the east side of Zealand Notch, with no bolts. Grades run from 5.5 to 5.11, with the most at 5.8. The valley is generally a warm-weather destination.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110934332/wm-zealand-valley",
+    "https://www.mountainproject.com/area/106202879/mount-oscar",
+    "https://www.mountainproject.com/area/106637795"
+   ]
+  }
+ },
+ "_skipped": {
+  "nv_washoe_boulders": "Only one usable climbing page (Mountain Project); the other fetched page was a personal trip report and the third fetch failed.",
+  "nb_bear_mountain_aka_bald_hill": "Only one fetchable page (Mountain Project); theCrag returned 403 and the rest were machine-generated route pages.",
+  "nv_arrow_canyon": "rock comes only from a travel blog",
+  "nb_hampton_marsh": "second source is a news article about new routes"
+ }
+}

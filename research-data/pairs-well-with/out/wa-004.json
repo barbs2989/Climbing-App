@@ -1,0 +1,78 @@
+{
+ "batch": 4,
+ "pairs": [
+  {
+   "a": "wa_crater_mountain_standard_route",
+   "b": "wa_jack_mountain_south_face",
+   "note": "Both leave Canyon Creek and use the Crater Lake trail. Parties cross or climb Crater Mountain on the way to the Jerry Lakes basin, the base camp for Jack Mountain's south side.",
+   "sources": ["https://summitpost.org/crater-mountain/climbers-log/150949", "https://onehikeaweek.com/2015/09/06/jack-mountain/", "https://www.summitpost.org/south-face-via-crater-mountain/804167"],
+   "confidence": "high",
+   "evidence": "SummitPost log: climber crossed Crater on the way to Jack; 2015 blog combined Crater Mountain and Jack over one trip; SummitPost route page runs Jack's south face via Crater Mountain."
+  },
+  {
+   "a": "wa_crater_mountain_standard_route",
+   "b": "wa_jack_mountain_southeast_ridge_direct",
+   "note": "Same Canyon Creek approach past Crater Lake to Jerry Lakes. Crater Mountain is on the way to Jack Mountain's southeast side, so the two fit one multi-day trip.",
+   "sources": ["https://summitpost.org/crater-mountain/climbers-log/150949", "https://onehikeaweek.com/2015/09/06/jack-mountain/"],
+   "confidence": "medium",
+   "evidence": "Catalog says this Jack route has the identical approach to the south face; trip pages combine Crater and Jack from the same trailhead."
+  },
+  {
+   "a": "wa_south_face_5",
+   "b": "wa_mcmillan_spire_west_west_ridge",
+   "note": "Both work from the Terror Basin camp above Goodell Creek. Inspiration Peak and McMillan Spire (West) are neighbours in the cirque and were climbed on one Terror Basin outing.",
+   "sources": ["https://stephabegg.com/trip-reports/washington/pickets/southern-pickets-2/", "https://stephabegg.com/trip-reports/washington/pickets/"],
+   "confidence": "medium",
+   "evidence": "Trip report title lists Inspiration South Face and West McMillan West Ridge among climbs from Terror Basin; main page calls both common objectives; catalog lists Terror Basin camp for both."
+  },
+  {
+   "a": "wa_mount_degenhardt_southwest_route",
+   "b": "wa_mount_terror_stoddard_buttress",
+   "note": "Both sit on the Crescent Creek Basin side of the Barrier, reached by the same Goodell Creek approach. Degenhardt and Mount Terror were climbed on one Pickets trip that finished in the basin.",
+   "sources": ["https://stephabegg.com/trip-reports/washington/pickets/southern-pickets-2/"],
+   "confidence": "medium",
+   "evidence": "One trip report lists Degenhardt South Route and Terror Stoddard Buttress among climbs ending at Crescent Creek Basin; catalog shares Crescent Creek and Terror Basin camps."
+  },
+  {
+   "a": "wa_mount_terror_west_ridge",
+   "b": "wa_the_chopping_block_northwest_route",
+   "note": "Both start from a camp on the Chopping Block ridge above Crescent Creek Basin, reached by the same Goodell Creek approach. The Chopping Block and Mount Terror's west side suit one stay at that camp.",
+   "sources": ["https://stephabegg.com/trip-reports/washington/pickets/southern-pickets-1/", "https://www.mountaineers.org/activities/trip-reports/the-pickets-terror-west-ridge"],
+   "confidence": "high",
+   "evidence": "One trip report lists Chopping Block NW Route and Terror West Ridge together from Terror Basin to Crescent Creek Basin; a club report notes Terror's west ridge can be done from the Chopping Block camp."
+  },
+  {
+   "a": "wa_east_ridge_4",
+   "b": "wa_mount_terror_west_ridge",
+   "note": "Both start from Terror Basin camp on the shared Goodell Creek approach. Inspiration Peak and Mount Terror were climbed on one Terror Basin to Crescent Creek Basin trip.",
+   "sources": ["https://stephabegg.com/trip-reports/washington/pickets/southern-pickets-1/", "https://cascadeclimbers.com/forum/topic/97847-tr-southern-pickets-vacation-of-inspiration-and-terror-7182015"],
+   "confidence": "medium",
+   "evidence": "Trip report title lists Inspiration East Ridge and Terror West Ridge together; a second report is titled as a vacation of Inspiration and Terror; catalog shares Terror Basin camp."
+  }
+ ],
+ "searched": [
+  {"peak": "Hadley Peak", "result": "skipped: both routes on one peak"},
+  {"peak": "Elephant Butte", "result": "no page joins it to a neighbour (Davis Peak is a different approach; Stetattle Ridge reports only list Sourdough)"},
+  {"peak": "Davis Peak", "result": "no page joins it to a neighbour"},
+  {"peak": "East Twin Needle", "result": "no page joins it to a neighbour in a camp-based trip"},
+  {"peak": "West Twin Needle", "result": "no page joins it to a neighbour in a camp-based trip"},
+  {"peak": "Ottohorn", "result": "no page joins it to a neighbour in a camp-based trip (only full traverses)"},
+  {"peak": "Himmelhorn", "result": "no page joins it to a neighbour in a camp-based trip (only full traverses)"},
+  {"peak": "Frenzel Spitz", "result": "no page joins it to a neighbour (traverse accounts only)"},
+  {"peak": "The Rake", "result": "no page joins it to a neighbour (traverse accounts only)"},
+  {"peak": "Mount Terror", "result": "pair"},
+  {"peak": "East McMillan Spire", "result": "no page joins it to a neighbour that fits a route in the catalog (traverse and north buttress reports only)"},
+  {"peak": "Little Mac Spire", "result": "no page joins it to a neighbour (traverse reports only)"},
+  {"peak": "McMillan Spire (West)", "result": "pair"},
+  {"peak": "Ed Wood Memorial Buttress", "result": "no page found for the buttress"},
+  {"peak": "Mount Degenhardt", "result": "pair"},
+  {"peak": "The Pyramid", "result": "no pair: the trip report climbed its west ridge, not a catalog route"},
+  {"peak": "Inspiration Peak", "result": "pair"},
+  {"peak": "The Chopping Block", "result": "pair"},
+  {"peak": "Jack Mountain", "result": "pair"},
+  {"peak": "Crater Mountain", "result": "pair"},
+  {"peak": "Mount Ballard", "result": "no page joins it to a neighbour in the catalog (Azurite Peak pairs are not in the catalog)"}
+ ],
+ "none": 13,
+ "remarks": "Pickets pairs rest on search-result text for trip reports (Google Sites and CascadeClimbers pages refused WebFetch). Ed Wood Memorial Buttress search returned only the film. Crater Mountain Appassionata route looks like a crag route misfiled under the peak."
+}

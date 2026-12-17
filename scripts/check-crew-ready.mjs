@@ -95,6 +95,27 @@ if (!crew.members.some(m => m.climberId === 0)) failures.push("current user not 
 if (!crew.members.some(m => m.climberId === PARTNER)) failures.push("partner not carried through hydration");
 console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries all crew_members`);
 
+// 0560: the database stores the day everyone ticked (date_auto = true) and works it out again when anyone's order
+// of the days changes. The card must read that flag the same way: a SETTLED day is not the organizer's pick, so the
+// crew's order decides between several agreed days (agreedDate), and the hydration must carry it. Without the flag
+// a settled day would win as a pick here and the card would freeze the order the database still follows.
+// (The database half, against the card's own agreedDate, is check:crew-trip-day.)
+{
+  const two = { ...base, dates: ["2026-08-01", "2026-08-02"], agreed_date: "2026-08-01", date_auto: true,
+    crew_day_acks: ["2026-08-01", "2026-08-02"].flatMap((d) => [UID, PARTNER].map((u) => ({ user_id: u, date: d, rank: d === "2026-08-02" ? 1 : 2 }))) };
+  let got, gotPick;
+  try {
+    const f = new Function("row", "uid", `${extractBraced("function dayRankPos(c)")}\n${extractBraced("function rankAgreedDays(c,days,need)")}\n${extractBraced("function agreedDate(c)")}
+      const __c = (function(){ ${hydrationBody} })(); return { auto: __c.dateAuto, day: agreedDate(__c) };`);
+    got = f(two, UID); gotPick = f({ ...two, date_auto: false }, UID);
+  } catch (e) { failures.push(`0560 settled day — threw: ${e.message}`); }
+  if (got) {
+    const okS = got.auto === true && got.day === "2026-08-02" && gotPick.day === "2026-08-01";
+    if (!okS) failures.push(`0560 settled day — hydration dateAuto=${got.auto}, settled day reads ${got.day} (want the crew's first choice 2026-08-02), picked day reads ${gotPick.day} (want 2026-08-01)`);
+    console.log(`  ${okS ? "ok  " : "FAIL"}  a day the database SETTLED (date_auto) follows the crew's order; a PICKED day wins (0560)`);
+  }
+}
+
 // A crew has ONE place (0302): a route, or an area + the session's discipline. The hydration must carry
 // both halves, and Ready must not care which — the day/meet/confirm rules read neither.
 {
@@ -127,6 +148,10 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
        ${extractBraced("function dayRankPos(c)")}
        ${extractBraced("function rankAgreedDays(c,days,need)")}
        ${extractBraced("function agreedDate(c)")}
+       /* dayWaitingOnMe looks only at days still AHEAD (Calendar review 2026-12-09); its clock here is the
+          fixture's TODAY, so these fixed dates never age into the past. */
+       const TODAY="2026-07-20";
+       function daysUntil(ds){return ds?Math.round((Date.parse(ds+"T12:00:00Z")-Date.parse(TODAY+"T12:00:00Z"))/864e5):null;}
        ${extractBraced("function dayWaitingOnMe(c)")}
        ${extractBraced("function crewTimeLabel(t)")}
        ${extractBraced("function crewStage(c,ctx)")}
@@ -195,6 +220,10 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
       ["a late joiner: the other two picked D, the newcomer (you) has not -> D waits on you", { ...full, members: three, dayAcks: { [D]: [7, 9] } }, D],
       ["an agreed day does not wait on you", { ...full, dayAcks: { [D]: [0, 7] } }, null],
       ["a day another member has not picked does not wait on you", { ...full, members: three, dayAcks: { [D]: [7] } }, null],
+      ["a PASSED day everyone else picked does not wait on you", { ...full, members: three, dates: ["2026-07-10", D], dayAcks: { "2026-07-10": [7, 9] } }, null],
+      ["a passed day AND a later one both picked by everyone else -> the later one waits on you", { ...full, members: three, dates: ["2026-07-10", D], dayAcks: { "2026-07-10": [7, 9], [D]: [7, 9] } }, D],
+      ["two days ahead both picked by everyone else, listed LATER first -> the EARLIER one waits on you", { ...full, members: three, dates: [D2, D], dayAcks: { [D]: [7, 9], [D2]: [7, 9] } }, D],
+      ["the organiser's proposed day (c.date) wins over an EARLIER day that also waits on you", { ...full, members: three, date: D2, dates: [D, D2], dayAcks: { [D]: [7, 9], [D2]: [7, 9] } }, D2],
       ["a crew of just you has nothing waiting on you", { ...full, members: [{ climberId: 0, status: "confirmed" }], dayAcks: { [D]: [] } }, null],
     ];
     for (const [name, crew, want] of wc) {
@@ -358,6 +387,24 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
   const ok = !!m && !/date:\s*nd\[/.test(m[0]) && !/\bdate:nd/.test(card);
   if (!ok) failures.push("CrewCard's addDay/rmDay write `date` (crews.agreed_date) when a day is only PROPOSED");
   console.log(`  ${ok ? "ok  " : "FAIL"}  proposing a day on the crew card does not set the agreed day`);
+}
+
+// WHO CAN BE REMOVED HOW (0590, owner 2026-12-02): someone INVITED who has not said they are in gets
+// Withdraw invite and never a removal vote; someone who is IN gets the vote and never Withdraw invite. The
+// roster drew Remove for every row once the crew passed two (`inCrew.length>2`), invitees included.
+{
+  const { crew: voted } = mod({ ...base, crew_removal_votes: [{ target_id: PARTNER, voter_id: UID }] }, UID);
+  const okH = JSON.stringify((voted.removeVotes || {})[PARTNER]) === JSON.stringify([0]);
+  if (!okH) failures.push("crew_removal_votes does not hydrate as removeVotes {memberId:[voterIds]} with you as 0");
+  console.log(`  ${okH ? "ok  " : "FAIL"}  removal votes (crew_removal_votes) hydrate, your own vote as 0`);
+  const card = readOpt(new URL("../lib/CrewCard.jsx", import.meta.url));
+  const wi = card.indexOf(">Withdraw invite</button>"), pr = card.indexOf(">Propose removal</button>");
+  const wGate = wi > 0 && /!conf&&p\._status==="invited"&&meOrganizer&&onWithdrawInvite\?<button[^]*$/.test(card.slice(Math.max(0, wi - 900), wi));
+  const voteAt = card.lastIndexOf("conf&&_meIn&&p.id!==stage.organizerId?", pr);
+  const vGate = pr > 0 && voteAt > 0 && pr - voteAt < 3000 && !/>Remove<\/button>/.test(card.slice(voteAt, pr + 30));
+  if (!wGate) failures.push("CrewCard: Withdraw invite is no longer gated on an unanswered invite (status \"invited\") and the organizer");
+  if (!vGate) failures.push("CrewCard: the removal vote is no longer gated on a member who is IN (conf), a voter who is in, and not the organizer");
+  console.log(`  ${wGate && vGate ? "ok  " : "FAIL"}  roster: an invitee gets Withdraw invite only; only a member who is in can be voted out`);
 }
 
 if (failures.length) {

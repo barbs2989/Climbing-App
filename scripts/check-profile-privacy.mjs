@@ -365,5 +365,169 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
   if (failures === before) ok(`${fns.length} invoker function(s) a guest can call that read climb_logs run signed out`);
 }
 
+// ── 9. objectives: readable by their owner alone; everybody else gets a COUNT (0615) ──────────────
+// 0031 let every reader, signed out included, list who wants which climb, past the Discoverable
+// switch and a block. 0615 dropped that policy and put the "N want this" figure behind
+// objective_counts(). A stored function that reads objectives as the CALLER would now see only the
+// caller's rows and report everyone else as wanting nothing, so none may be SECURITY INVOKER.
+{
+  await db.exec(`insert into objectives (user_id, route_id) values ('${A}', 'priv_r1'), ('${B}', 'priv_r1'), ('${B}', 'priv_r2')`);
+  const anon = await as("anon", null, `select user_id from objectives`);
+  if (anon.error || anon.rows.length) fail(`signed out can list objectives: ${anon.error || anon.rows.length + " row(s)"} — 0615 is undone`);
+  else ok("signed out: no objective row is readable");
+  const other = await as("authenticated", A, `select user_id, route_id from objectives order by route_id`);
+  if (other.error || other.rows.length !== 1 || other.rows[0].user_id !== A) fail(`signed in, a climber reads objectives that are not their own: ${JSON.stringify(other.error || other.rows)}`);
+  else ok("signed in: a climber reads their own objectives and nobody else's");
+  const blocked = await as("authenticated", C, `select 1 from objectives where user_id = '${A}'`);
+  if (blocked.error || blocked.rows.length) fail("a climber A blocked can still read A's objectives from the table");
+  else ok("a blocked climber cannot read the blocker's objectives from the table");
+  const beforeCounts = failures;
+  for (const [role, uid] of [["anon", null], ["authenticated", C]]) {
+    const n = await as(role, uid, `select route_id, n from objective_counts(array['priv_r1', 'priv_r2', 'priv_none']) order by route_id`);
+    if (n.error || JSON.stringify(n.rows) !== JSON.stringify([{ route_id: "priv_r1", n: 2 }, { route_id: "priv_r2", n: 1 }])) fail(`objective_counts as ${role} did not count every climber: ${JSON.stringify(n.error || n.rows)}`);
+  }
+  if (failures === beforeCounts) ok("objective_counts returns the whole count, signed in and signed out, and names nobody");
+  const write = await as("authenticated", C, `insert into objectives (user_id, route_id) values ('${A}', 'priv_r3')`);
+  if (!write.error) fail("a climber can save an objective onto ANOTHER climber's account");
+  else ok("a climber cannot save an objective for somebody else");
+  const inv = (await db.query(`select p.oid::regprocedure::text as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and not p.prosecdef and p.prokind = 'f' and p.prosrc ~* '\\mobjectives\\M'`)).rows;
+  if (inv.length) fail(`SECURITY INVOKER function(s) read objectives and so see only the caller's rows: ${inv.map((r) => r.sig).join(", ")}`);
+  else ok("no stored function reads objectives as the caller");
+  // A PROFILE's Objectives tab (second audit, 2026-12-09). FullProfile read the table directly for the
+  // climber being viewed, and 0615 as first written would have emptied that tab for everybody as a 200
+  // with no rows. objectives_of_user() is its door. Here A (discoverable, has blocked C) and B hold
+  // objectives: priv_r1 for A, priv_r1 + priv_r2 for B.
+  {
+    const beforeProfile = failures;
+    const of = async (role, uid, who) => { const r = await as(role, uid, `select route_id from objectives_of_user($1) order by 1`, [who]); return r.error ? "ERROR " + r.error.split("\n")[0] : r.rows.map((x) => x.route_id).join(","); };
+    await db.exec(`update profiles set discoverable = true where id = '${A}'; update profiles set discoverable = false where id = '${B}'`);
+    if ((await of("authenticated", B, A)) !== "priv_r1") fail(`a discoverable climber's profile does not list their objectives to another climber: "${await of("authenticated", B, A)}"`);
+    if ((await of("anon", null, A)) !== "priv_r1") fail(`signed out, a discoverable climber's objectives do not load: "${await of("anon", null, A)}"`);
+    if ((await of("authenticated", C, A)) !== "") fail(`a climber A blocked reads A's objectives through objectives_of_user: "${await of("authenticated", C, A)}"`);
+    if ((await of("authenticated", A, B)) !== "") fail(`a NON-discoverable stranger's objectives are listed: "${await of("authenticated", A, B)}"`);
+    if ((await of("anon", null, B)) !== "") fail(`signed out, a non-discoverable climber's objectives are listed: "${await of("anon", null, B)}"`);
+    if ((await of("authenticated", B, B)) !== "priv_r1,priv_r2") fail(`a climber does not get their own objectives from objectives_of_user: "${await of("authenticated", B, B)}"`);
+    await db.exec(`insert into connections (requester, addressee, status) values ('${A}', '${B}', 'accepted')`);
+    if ((await of("authenticated", A, B)) !== "priv_r1,priv_r2") fail(`a FRIEND who is not discoverable does not list their objectives to their friend: "${await of("authenticated", A, B)}"`);
+    await db.exec(`delete from connections where requester = '${A}' and addressee = '${B}'`);
+    // ...and no screen reads the table for somebody else again: useMyObjectives is the OWNER's read.
+    const others = [];
+    const walk = (dir) => { for (const f of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, f.name); if (f.isDirectory()) { if (!/node_modules|dist|\.git/.test(f.name)) walk(p); } else if (/\.(jsx?|tsx?)$/.test(f.name)) { const s = fs.readFileSync(p, "utf8"); for (const m of s.matchAll(/useMy(?:Objectives|ObjectiveSavedAt)\(([^)]*)\)/g)) if (!/^\s*(uid|userId)\s*$/.test(m[1])) others.push(`${path.relative(ROOT, p)}: ${m[0]}`); } } };
+    for (const d of ["src", "lib"]) walk(path.join(ROOT, d));
+    for (const f of ["ClimbMatch.jsx", "ClimbMatchCore.jsx", "RouteDetail.jsx", "EnrichmentPanels.jsx"]) { const s = fs.readFileSync(path.join(ROOT, f), "utf8"); for (const m of s.matchAll(/useMy(?:Objectives|ObjectiveSavedAt)\(([^)]*)\)/g)) if (!/^\s*(uid|userId)\s*$/.test(m[1])) others.push(`${f}: ${m[0]}`); }
+    if (others.length) fail(`the OWNER's objectives read is called for somebody else, which RLS answers with nothing: ${others.join("; ")} — use useObjectivesOfUser`);
+    if (failures === beforeProfile) ok("a profile lists another climber's objectives only when they are discoverable or a friend and have not blocked the reader; no screen reads the table for somebody else");
+  }
+  await db.exec(`delete from objectives where route_id like 'priv_%'`);
+}
+
+// ── 10. a LOGGED objective is done: nobody is told its owner still wants it (0644) ────────────────
+// An objective acts for its owner (partner search, counts, alerts) until they log a COMPLETED climb
+// of it; a bail keeps it live, Still want it revives it, and a log older than the save never ends
+// it. private.objective_live() is the one test, and every stored function that reads objectives for
+// somebody other than their owner must call it, or that surface goes on saying a climber wants a
+// route they finished.
+{
+  const before = failures;
+  const cols = (await db.query(`select column_name, is_nullable, column_default from information_schema.columns
+     where table_schema = 'public' and table_name = 'climb_logs'`)).rows;
+  const needs = cols.filter((c) => c.is_nullable === "NO" && c.column_default == null && !["user_id", "id", "route_id", "date_climbed"].includes(c.column_name));
+  const log = async (who, route, tick, at) => db.exec(`insert into climb_logs (user_id, route_id, date_climbed, tick_type, created_at${needs.map((c) => ", " + c.column_name).join("")})
+     values ('${who}', '${route}', current_date, ${tick ? `'${tick}'` : "null"}, ${at}${needs.map(() => ", 'x'").join("")})`);
+  const count = async (route) => { const r = await as("anon", null, `select n from objective_counts(array['${route}'])`); return r.error ? r.error : (r.rows[0]?.n ?? 0); };
+  const done = async (who) => { const r = await as("authenticated", who, `select d from my_done_objectives() d order by 1`); return r.error ? r.error : r.rows.map((x) => x.d).join(","); };
+  await db.exec(`insert into objectives (user_id, route_id, created_at) values
+    ('${A}', 'done_r1', now() - interval '10 days'), ('${B}', 'done_r1', now() - interval '10 days'),
+    ('${A}', 'done_r2', now() - interval '10 days'), ('${A}', 'done_r3', now() - interval '10 days')`);
+  if ((await count("done_r1")) !== 2) fail(`before any log, done_r1 should count 2 climbers: ${await count("done_r1")}`);
+  await log(A, "done_r1", "Summit", "now() - interval '2 days'");
+  await log(A, "done_r2", "Turned around", "now() - interval '2 days'");
+  await log(A, "done_r3", "Summit", "now() - interval '30 days'");
+  if ((await count("done_r1")) !== 1) fail(`A summited done_r1 and still counts as wanting it: ${await count("done_r1")}`);
+  if ((await count("done_r2")) !== 1) fail(`A turned around on done_r2 and no longer counts as wanting it: ${await count("done_r2")}`);
+  if ((await count("done_r3")) !== 1) fail(`a log OLDER than the save ended done_r3: ${await count("done_r3")}`);
+  if ((await done(A)) !== "done_r1") fail(`my_done_objectives for A should be done_r1 alone: ${await done(A)}`);
+  if ((await done(B)) !== "") fail(`B logged nothing and has done objectives: ${await done(B)}`);
+  const anonDone = await as("anon", null, `select * from my_done_objectives()`);
+  if (!anonDone.error) fail("signed out can call my_done_objectives()");
+  // THE READERS THEMSELVES, RUN (second audit, 2026-12-09). The census further down proves each one
+  // CONTAINS the test; that is presence, not behaviour. Here done_r1 is a real alpine route, A and B
+  // are discoverable, and B (who still wants it) asks each surface about A, done and then revived.
+  // A check that could pass with A absent for some other reason is useless, so every one is asked
+  // twice: A must be MISSING while done and PRESENT once Still want it is tapped.
+  const stageArea = (await db.query(`select id from areas limit 1`)).rows[0];
+  let staged = false;
+  try {
+    await db.query(`insert into routes (id, name, discipline${stageArea ? ", area_id" : ""}) values ('done_r1', 'Done Route', 'alpine'${stageArea ? ", $1" : ""})`, stageArea ? [stageArea.id] : []);
+    await db.exec(`update profiles set discoverable = true where id in ('${A}', '${B}')`);
+    await db.exec(`insert into climb_logs (user_id, route_id, date_climbed, tick_type, trip_report_visibility, created_at${needs.map((c) => ", " + c.column_name).join("")})
+      values ('${B}', 'done_r1', current_date, 'Attempt', 'private', now() - interval '1 day'${needs.map(() => ", 'x'").join("")})`);
+    staged = !!stageArea;
+  } catch (e) { fail(`the reader checks could not be staged (a real route for done_r1): ${e.message.split("\n")[0]}`); }
+  const readersSay = async (when, wantA) => {
+    if (!staged) return;
+    const has = (r, col = "user_id") => !r.error && r.rows.some((x) => x[col] === A);
+    const mo = await as("authenticated", B, `select user_id, route_id from match_objectives_of_users(array['${A}']::uuid[]) where route_id = 'done_r1'`);
+    if (mo.error) fail(`match_objectives_of_users (${when}): ${mo.error}`);
+    else if (has(mo) !== wantA) fail(`match_objectives_of_users ${when}: A's done_r1 is ${has(mo) ? "returned" : "missing"}, expected ${wantA ? "returned" : "missing"} — the match % reads this`);
+    const pb = await as("authenticated", B, `select id from partners_by_objective(p_route_ids => array['done_r1'])`);
+    if (pb.error) fail(`partners_by_objective (${when}): ${pb.error.split("\n")[0]}`);
+    else if (has(pb, "id") !== wantA) fail(`partners_by_objective ${when}: A is ${has(pb, "id") ? "offered" : "not offered"} as wanting done_r1, expected ${wantA ? "offered" : "not offered"}`);
+    const prof = await as("authenticated", B, `select route_id from objectives_of_user('${A}') where route_id = 'done_r1'`);
+    if (prof.error) fail(`objectives_of_user (${when}): ${prof.error.split("\n")[0]}`);
+    else if ((prof.rows.length > 0) !== wantA) fail(`objectives_of_user ${when}: A's profile ${prof.rows.length ? "lists" : "does not list"} done_r1 to another climber, expected ${wantA ? "listed" : "not listed"}`);
+    const own = await as("authenticated", A, `select route_id from objectives_of_user('${A}') where route_id = 'done_r1'`);
+    if (own.error || own.rows.length !== 1) fail(`objectives_of_user ${when}: A's OWN list lost done_r1 (${own.error || own.rows.length + " rows"}) — a done objective stays in its owner's list`);
+    const rs = await db.query(`select (route_stats('done_r1') ->> 'objectives')::int as n`);
+    if (rs.rows[0].n !== (wantA ? 2 : 1)) fail(`route_stats ${when}: 'objectives' is ${rs.rows[0].n}, expected ${wantA ? 2 : 1}`);
+    const pl = await as("authenticated", A, `select route_id from objective_private_logs(30) where route_id = 'done_r1'`);
+    if (pl.error) fail(`objective_private_logs (${when}): ${pl.error.split("\n")[0]}`);
+    else if ((pl.rows.length > 0) !== wantA) fail(`objective_private_logs ${when}: A ${pl.rows.length ? "is" : "is not"} told somebody climbed done_r1, expected ${wantA ? "told" : "not told"}`);
+  };
+  await readersSay("while A's objective is done", false);
+  // Still want it: only your own objective, and it comes back to life.
+  try {
+    await db.exec("begin");
+    await db.query("select set_config('request.jwt.claim.sub', $1, true), set_config('request.jwt.claim.role', 'authenticated', true)", [B]);
+    await db.exec("set local role authenticated");
+    const r = await db.query(`select revive_objective('done_r2') as ok`);
+    if (r.rows[0].ok !== false) fail("revive_objective answered true for a climb that is not the caller's objective");
+    await db.exec("reset role"); await db.exec("commit");
+    await db.exec("begin");
+    await db.query("select set_config('request.jwt.claim.sub', $1, true), set_config('request.jwt.claim.role', 'authenticated', true)", [A]);
+    await db.exec("set local role authenticated");
+    const r2 = await db.query(`select revive_objective('done_r1') as ok`);
+    if (r2.rows[0].ok !== true) fail("revive_objective did not revive the caller's own objective");
+    await db.exec("reset role"); await db.exec("commit");
+  } catch (e) { await db.exec("rollback").catch(() => {}); fail(`revive_objective could not be driven: ${e.message}`); }
+  if ((await count("done_r1")) !== 2) fail(`after Still want it, A should count for done_r1 again: ${await count("done_r1")}`);
+  if ((await done(A)) !== "") fail(`after Still want it, A has a done objective: ${await done(A)}`);
+  await readersSay("after Still want it", true);
+  await log(A, "done_r1", "Summit", "now() + interval '1 minute'");
+  if ((await done(A)) !== "done_r1") fail(`a completed log made AFTER Still want it did not end the objective again: ${await done(A)}`);
+  // A SCOUT report is not a climb (code review, 2026-12-09): no tick and no stars is an older
+  // conditions-only report (lib/tripReportRow.js isScoutRow). It must not end an objective; the same
+  // row WITH stars is a starred climb whose tick was never picked, and does.
+  {
+    const scout = async (route, stars) => db.exec(`insert into climb_logs (user_id, route_id, date_climbed, tick_type, stars, created_at${needs.map((c) => ", " + c.column_name).join("")})
+       values ('${A}', '${route}', current_date, null, ${stars}, now() - interval '1 day'${needs.map(() => ", 'x'").join("")})`);
+    await db.exec(`insert into objectives (user_id, route_id, created_at) values ('${A}', 'done_r4', now() - interval '10 days'), ('${A}', 'done_r5', now() - interval '10 days')`);
+    await scout("done_r4", "null");
+    await scout("done_r5", "4");
+    if ((await count("done_r4")) !== 1) fail(`a scout report (no tick, no stars) ended the objective done_r4: counted ${await count("done_r4")}`);
+    if ((await count("done_r5")) !== 0) fail(`a starred log with no tick did not end the objective done_r5: counted ${await count("done_r5")}`);
+  }
+  // Structural: every function that reads objectives for others asks the one test.
+  const OWN_LIST = ["objective_live", "my_done_objectives", "revive_objective", "push_fire_alert"]; // the test itself, its two callers on the owner's own rows, and a function that only names the 'objectives' switch
+  const readers = (await db.query(`select p.proname, p.prosrc from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname in ('public', 'private') and p.prokind = 'f' and p.prosrc ~* '(from|join)\\s+(public\\.)?objectives\\M'`)).rows;
+  const blind = readers.filter((f) => !OWN_LIST.includes(f.proname) && !/private\.objective_live\(/.test(f.prosrc));
+  if (blind.length) fail(`function(s) read objectives without private.objective_live(), so a climbed objective still counts there: ${blind.map((f) => f.proname).join(", ")}`);
+  if (readers.length < 7) fail(`only ${readers.length} function(s) read objectives; 0644 rewrote 7 — re-read this section's census`);
+  if (failures === before) ok(`a logged objective is done, a bail or an older log is not, Still want it revives it; all ${readers.length} readers ask objective_live()`);
+  await db.exec(`delete from climb_logs where route_id like 'done_%'; delete from objectives where route_id like 'done_%'; delete from routes where id = 'done_r1'`);
+}
+
 if (failures) { console.error(`\ncheck:profile-privacy FAILED — ${failures} problem(s).`); process.exit(1); }
 console.log("\ncheck:profile-privacy: every check passed.");

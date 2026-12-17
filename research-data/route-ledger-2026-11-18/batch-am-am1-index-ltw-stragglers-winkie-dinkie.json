@@ -1,0 +1,585 @@
+{
+ "wa_5_12_index_ave": {
+  "area": "wa_roger_s_corner_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/114490917/512-index-ave",
+    "https://www.mountainproject.com/comments/forObject/Climb-Lib-Models-Route/114490917?sortOrder=newest&showAll=true",
+    "https://www.mountainproject.com/area/201649124/rogers-corner-area",
+    "https://rakkup.com/guidebook/index-rock-climbing/roger's-corner---sonic-slab/s10835",
+    "https://rakkup.com/guidebook/index-rock-climbing/lower-town-wall/s10403",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775827",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57201,47.81835&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57201,47.81835&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.12c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/114490917/512-index-ave",
+      "fact": "5.12c YDS, Sport",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   },
+   {
+    "field": "fa",
+    "value": "C. Henson",
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/114490917/512-index-ave",
+      "fact": "FA: C. Henson",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_5_12_index_ave",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Replaces the legacy National Forest template (wrong land manager, Northwest Forest Pass) with the owner-approved Forks of the Sky object, copied field for field from the live wa_godzilla row. Re-read 2026-12-02 at the area's own coordinate (47.81835,-121.57201): the State Parks boundary layer returns 'Forks of the Sky, State Park Property' and Snohomish County parcel 10030000000400 is owned by Washington State Parks & Recreation. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57201,47.81835&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57201,47.81835&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_5_12_index_ave",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "Stored 0 (invalid). MP: one 90 ft line up the arete to a narrow ledge with an anchor (the one shared with Dwarf Tossing and Princely Ambitions P1): one length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/114490917/512-index-ave"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_5_12_index_ave",
+    "column": "length_m",
+    "from": null,
+    "to": 27,
+    "why": "Stored null. MP states 90 ft (27 m). One source (the guide teaser and theCrag's Lower Town Walls list do not show this route).",
+    "evidence": [
+     "https://www.mountainproject.com/route/114490917/512-index-ave"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_5_12_index_ave",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "quickdraws"
+    ],
+    "why": "Stored null. MP protection: QDs (sport). A commenter adds 3-4 shoulder-length draws for drag; not added.",
+    "evidence": [
+     "https://www.mountainproject.com/route/114490917/512-index-ave",
+     "https://www.mountainproject.com/comments/forObject/Climb-Lib-Models-Route/114490917?sortOrder=newest&showAll=true"
+    ]
+   }
+  ],
+  "held": [
+   "bolts (stored null): MP gives no count (a 2019 comment mentions glue-ins at the crux and anchor). Not proposed.",
+   "anchor (stored null): MP says the route ends at the narrow ledge holding the Dwarf Tossing / Princely Ambitions P1 anchor; type not stated. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "Own sport line at the far left end of the Lower Town Wall (Roger's Corner area), listed only by MP (not in the Index guide's teaser lists, not seen on theCrag's Lower Town Walls list). The grade lock is MP-only (locked-1src); fa 'C. Henson' matches MP and is left (unconfirmed, one source). NAME: '5.12 Index Ave.' is deliberate (MP: named for the first ascensionist's former street address, 512 Index Ave); not a name defect, no change. 2023 ROCKFALL: the MP forum thread 'Index rockfall' (Nov 2023 - Feb 2024, reused from batches AI/AJ) put debris off the top of Great Northern Slab, with the start of the slide at Winkie Dinkie Cliff, and taped off the trail to Roger's Corner. This line is at the far LEFT end of the wall, left of Roger's Corner; MP comments (2018, 2019) predate the slide and none since; no source says it changed. SAFETY: no stored prose beyond the generic Index hazard line; MP notes friable rock in the middle section."
+ },
+ "wa_all_purpose_duck": {
+  "area": "wa_roger_s_corner_area",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/117105249/all-purpose-duck",
+    "https://www.mountainproject.com/comments/forObject/Climb-Lib-Models-Route/117105249?sortOrder=newest&showAll=true",
+    "https://www.mountainproject.com/area/201649124/rogers-corner-area",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775827",
+    "https://rakkup.com/guidebook/index-rock-climbing/roger's-corner---sonic-slab/s10835",
+    "https://rakkup.com/guidebook/index-rock-climbing/lower-town-wall/s10403",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57201,47.81835&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57201,47.81835&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/117105249/all-purpose-duck",
+      "fact": "5.11c YDS, Trad",
+      "retrieved_at": "2026-12-02"
+     },
+     {
+      "url": "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775827",
+      "fact": "All Purpose duck 5.11c Trad",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_all_purpose_duck",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Replaces the legacy National Forest template (wrong land manager, Northwest Forest Pass) with the owner-approved Forks of the Sky object, copied field for field from the live wa_godzilla row. Re-read 2026-12-02 at the area's own coordinate (47.81835,-121.57201): the State Parks boundary layer returns 'Forks of the Sky, State Park Property' and Snohomish County parcel 10030000000400 is owned by Washington State Parks & Recreation. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57201,47.81835&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57201,47.81835&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_all_purpose_duck",
+    "column": "pitches",
+    "from": 0,
+    "to": null,
+    "why": "Stored 0 (invalid). MP gives no count: the line starts near the Snow White start and joins Princely Ambitions P2 to its belay, so it may be one long pitch or two. 0 -> null.",
+    "evidence": [
+     "https://www.mountainproject.com/route/117105249/all-purpose-duck"
+    ]
+   }
+  ],
+  "held": [
+   "fa (stored null): MP lists FA unknown. Nothing proposed.",
+   "prot_rating (stored PG13): MP gives no protection rating (protection 'Standard Rack'; one arete bolt it calls possibly worthless unless replaced). Not confirmed; left, owner may want it reviewed.",
+   "discipline (stored trad): MP and theCrag both say Trad, but discipline never locks from MP and theCrag's entry may follow MP; not ledgered."
+  ],
+  "disputed": [],
+  "notes": "Own line in the Roger's Corner area: starts slightly uphill of the regular Snow White start, traverses right past an arete bolt along a break to join Snow White, then a right-trending crack/arching corner into Princely Ambitions P2 (MP). Not in the Index guide teaser lists. theCrag's Lower Town Walls sector lists 'All Purpose duck' 5.11c Trad, agreeing with MP, but since the guide does not list it theCrag's entry probably copies MP; so the grade is ledgered at locked-1src only, not agree-2. Shares terrain with Snow White / Dwarf Tossing (wa_dwarf_tossing_to_narrow_arrow_dwarf_tossing_to_narrow_arrow) and Princely Ambitions P2; not a duplicate of either. 2023 ROCKFALL: the MP forum thread 'Index rockfall' (Nov 2023 - Feb 2024, reused from batches AI/AJ) put debris off the top of Great Northern Slab, with the start of the slide at Winkie Dinkie Cliff, and taped off the trail to Roger's Corner. No source reports a change to this line; MP comments all date from 2019. SAFETY: MP calls the one arete bolt possibly worthless unless replaced; no stored prose mentions it (only the generic hazard line)."
+ },
+ "wa_walkin_the_dog": {
+  "area": "wa_b_sonic_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/117262699/walkin-the-dog",
+    "https://www.mountainproject.com/comments/forObject/Climb-Lib-Models-Route/117262699?sortOrder=newest&showAll=true",
+    "https://www.mountainproject.com/area/120731224/sonic-slab",
+    "https://rakkup.com/guidebook/index-rock-climbing/roger's-corner---sonic-slab/s10835",
+    "https://rakkup.com/guidebook/index-rock-climbing/lower-town-wall/s10403",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57175,47.81838&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57175,47.81838&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.12b",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/117262699/walkin-the-dog",
+      "fact": "5.12b YDS, Trad, 60 ft",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_walkin_the_dog",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Replaces the legacy National Forest template (wrong land manager, Northwest Forest Pass) with the owner-approved Forks of the Sky object, copied field for field from the live wa_godzilla row. Re-read 2026-12-02 at the area's own coordinate (47.81838,-121.57175): the State Parks boundary layer returns 'Forks of the Sky, State Park Property' and Snohomish County parcel 10030000000400 is owned by Washington State Parks & Recreation. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57175,47.81838&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57175,47.81838&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walkin_the_dog",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "Stored 0 (invalid). MP: one 60 ft line (two boulder cruxes then a finger crack), 10 ft left of Sonic Reducer: one length.",
+    "evidence": [
+     "https://www.mountainproject.com/route/117262699/walkin-the-dog"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walkin_the_dog",
+    "column": "length_m",
+    "from": null,
+    "to": 18,
+    "why": "Stored null. MP states 60 ft (18 m). One source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/117262699/walkin-the-dog"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_walkin_the_dog",
+    "column": "bolts",
+    "from": null,
+    "to": 5,
+    "why": "Stored null. MP protection states '5 bolts' plus a couple of green or yellow Aliens. One source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/117262699/walkin-the-dog"
+    ]
+   }
+  ],
+  "held": [
+   "anchor (stored null): MP does not state one. Not proposed.",
+   "gear (stored null): MP adds 'couple Green or yellow aliens'; not proposed as gear items without a second source for sizes."
+  ],
+  "disputed": [
+   "grade: a commenter felt the start 12b/c and the upper crux 12a; MP consensus 5.12b. Kept."
+  ],
+  "notes": "Own line on Sonic Slab, 10 ft left of Sonic Reducer (wa_sonic_reducer); a free ascent (Lucas DeBari) of an old aid line, renamed by the free ascensionist per MP comments. Only MP lists it (not in the guide's Roger's Corner/Sonic Slab teaser). NAME: the row's name has a trailing period ('Walkin The Dog.'); MP spells it 'Walkin The Dog' - name defect, report only. CATALOG DEFECT (report, not rewritten): fa stores 'FA: Don Brooks 80' FFA Lucas DeBari', which mixes the original (aid) ascent, a year shorthand and the free ascent in one string, with an 'FA:' prefix; MP's own FA field reads the same way. The FA/FFA split (fa Don Brooks, year 1980 implied by \"80'\", ffa Lucas DeBari) needs the owner; the year is not stated plainly by any source. 2023 ROCKFALL: the MP forum thread 'Index rockfall' (Nov 2023 - Feb 2024, reused from batches AI/AJ) put debris off the top of Great Northern Slab, with the start of the slide at Winkie Dinkie Cliff, and taped off the trail to Roger's Corner. Sonic Slab is right of GNS; MP comments run to Jan 2024 (about the route name) with no report of change. SAFETY: no stored prose beyond the generic hazard line; a commenter notes the start leaves from a built-up (reinforced) hillside."
+ },
+ "wa_newest_industry": {
+  "area": "wa_cb_the_shield",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/106328517/newest-industry",
+    "https://www.mountainproject.com/comments/forObject/Climb-Lib-Models-Route/106328517?sortOrder=newest&showAll=true",
+    "https://www.mountainproject.com/area/107721455/the-shield",
+    "https://rakkup.com/guidebook/index-rock-climbing/newest-industry/c18491",
+    "https://rakkup.com/guidebook/index-rock-climbing/lower-town-wall/s10403",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775827",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57147,47.81854&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57147,47.81854&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11a",
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106328517/newest-industry",
+      "fact": "5.11a/b YDS, Trad, 100 ft",
+      "retrieved_at": "2026-12-02"
+     },
+     {
+      "url": "https://rakkup.com/guidebook/index-rock-climbing/newest-industry/c18491",
+      "fact": "Newest industry 5.11a, Trad, 3 stars",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   },
+   {
+    "field": "discipline",
+    "value": "trad",
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106328517/newest-industry",
+      "fact": "Type: Trad",
+      "retrieved_at": "2026-12-02"
+     },
+     {
+      "url": "https://rakkup.com/guidebook/index-rock-climbing/newest-industry/c18491",
+      "fact": "Trad",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_newest_industry",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Replaces the legacy National Forest template (wrong land manager, Northwest Forest Pass) with the owner-approved Forks of the Sky object, copied field for field from the live wa_godzilla row. Re-read 2026-12-02 at the area's own coordinate (47.81854,-121.57147): the State Parks boundary layer returns 'Forks of the Sky, State Park Property' and Snohomish County parcel 10030000000400 is owned by Washington State Parks & Recreation. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57147,47.81854&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57147,47.81854&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_newest_industry",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "Stored 0 (invalid). MP: one 100 ft bolted slab pitch from the anchor below the slab to an anchor (an optional further pitch continues to the TPMV/Japanese Gardens top anchor). It is reached via Princely Ambitions and Dr. Sniff.",
+    "evidence": [
+     "https://www.mountainproject.com/route/106328517/newest-industry"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_newest_industry",
+    "column": "length_m",
+    "from": null,
+    "to": 30,
+    "why": "Stored null. MP states 100 ft (30 m). One source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/106328517/newest-industry"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_newest_industry",
+    "column": "anchor",
+    "from": null,
+    "to": "Bolted anchor",
+    "why": "Stored null. MP: 'Anchors are bolted' (house spelling).",
+    "evidence": [
+     "https://www.mountainproject.com/route/106328517/newest-industry"
+    ]
+   }
+  ],
+  "held": [
+   "fa (stored 'Darryl Cramer, Greg Olsen, Terry Lien 1986'): MP gives 'Greg Olsen, Max Dufford, Darryl Cramer', no year. The guide teaser and theCrag show no FA. Two different parties; one source each. Held, nothing changed.",
+   "gear (stored null): MP 'Bolts and gear to 1 inch'; not proposed (no bolt count, sizes only to 1 in).",
+   "guide_stars 3 matches the guide teaser (3 stars); no change."
+  ],
+  "disputed": [
+   "fa: stored 'Darryl Cramer, Greg Olsen, Terry Lien 1986' vs MP 'Greg Olsen, Max Dufford, Darryl Cramer'.",
+   "grade: a 2025 MP commenter rates it 5.11c; MP consensus 5.11a/b, guide 5.11a, theCrag 5.11a."
+  ],
+  "notes": "Own line on The Shield, a bolted slab pitch reached by Princely Ambitions then Dr. Sniff and the Tuna Boaters and a grassy ledge (MP warns of loose debris on that ledge). Listed by MP, the Index guide and theCrag. Grade: MP 5.11a/b agrees with the guide's 5.11a (slash grade matches either half); theCrag's 5.11a may follow the guide, but MP and the guide are independent. Beak Beak Beak (wa_beak_beak_beak) can finish on its upper part. 2023 ROCKFALL: the MP forum thread 'Index rockfall' (Nov 2023 - Feb 2024, reused from batches AI/AJ) put debris off the top of Great Northern Slab, with the start of the slide at Winkie Dinkie Cliff, and taped off the trail to Roger's Corner. The Shield is above Princely Ambitions, right of the GNS/Roger's Corner zone; MP comments from Nov 2023 and Jun 2025 report it climbed after the slide; no change reported. SAFETY: no stored prose beyond the generic hazard line."
+ },
+ "wa_a_great_northern_slab_ten_percent_variation": {
+  "area": "wa_great_northern_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105790646/great-northern-slab",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-great-northern-slab/s10833",
+    "https://rakkup.com/guidebook/index-rock-climbing/lower-town-wall/s10403",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775707",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775827",
+    "https://www.mountainproject.com/route/106328521/tpmv-10-meteorological-vinculation",
+    "https://www.mountainproject.com/route/116994868/ten-percent-direct-en-passant",
+    "https://rakkup.com/guidebook/index-rock-climbing/10%25-meteorological-vinculation/c18494",
+    "https://thetopo.com/crags/index-washington-united-states/routes/ten-percent-pitch-2",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57219,47.81841&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57219,47.81841&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_a_great_northern_slab_ten_percent_variation",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Fills a null access with the owner-approved Forks of the Sky object, copied field for field from the live wa_godzilla row. Re-read 2026-12-02 at the area's own coordinate (47.81841,-121.57219): the State Parks boundary layer returns 'Forks of the Sky, State Park Property' and Snohomish County parcel 10030000000400 is owned by Washington State Parks & Recreation. permit stays null. (GNS's own coordinate; where this line really is is unknown, but every Lower Town Wall point checked lies in the same park parcel.)",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57219,47.81841&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57219,47.81841&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "grade 5.11c, pitches 2, gear and guide_stars 3: no source found for a route of this name; nothing verified or changed."
+  ],
+  "disputed": [],
+  "notes": "CLEAN-UP CANDIDATE (no source anywhere). No publisher lists a 'Ten Percent Variation': not MP's Great Northern Slab list (13 routes) nor an MP site search, not OpenBeta's '(A) Great Northern Slab' (12 climbs), not the guide's GNS (4) or Lower Town Wall (50) teaser lists, not theCrag's GNS sector (9 routes); thetopo has only an aid-era 'Ten Percent Pitch 2' (5.8 A2) under Lower Town Wall. The 'Ten Percent' lines are TPMV / 10% Meteorological Vinculation (wa_tpmv_10_meteorological_vinculation, 4-5 pitches, guide 5.11d) and its free original start Ten Percent Direct (En Passant) (wa_ten_percent_direct_en_passant, 5.14-), both on the Dwarf Tossing to Narrow Arrow section of the Main Wall, not on Great Northern Slab. This row's 5.11c / 2 pitches / 3 stars best fits the usual TPMV start via Japanese Gardens (guide: Japanese Gardens 5.11c, 3-4 stars) - so it is probably a misfiled variation or duplicate of TPMV's Japanese Gardens start, filed under GNS by the same import that misfiled Snow White and Gorilla My Dreams there. That is an inference, not a source; owner decides. It is NOT a variation of Great Northern Slab (5.7) itself. Only access (null -> the Forks of the Sky object) is proposed. 2023 rockfall: nothing to check without a located line. SAFETY: no stored prose."
+ },
+ "wa_great_northern_slab_pisces_respawned": {
+  "area": "wa_great_northern_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/124941605/pisces-respawned",
+    "https://www.mountainproject.com/route/106620653/pisces",
+    "https://www.mountainproject.com/area/105790646/great-northern-slab",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-great-northern-slab/s10833",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775707",
+    "https://www.mountainproject.com/forum/message/125423151",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57219,47.81841&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57219,47.81841&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10b",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/124941605/pisces-respawned",
+      "fact": "5.10b YDS, Trad",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_great_northern_slab_pisces_respawned",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Fills a null access with the owner-approved Forks of the Sky object, copied field for field from the live wa_godzilla row. Re-read 2026-12-02 at the area's own coordinate (47.81841,-121.57219): the State Parks boundary layer returns 'Forks of the Sky, State Park Property' and Snohomish County parcel 10030000000400 is owned by Washington State Parks & Recreation. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57219,47.81841&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57219,47.81841&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "pitches (stored 1): MP states no count (a short start joining Pisces); left, not ledgered.",
+   "anchor (stored null): MP says to use the same new anchors as Libra Crack; type not stated. Not proposed.",
+   "gear (stored null): MP 'small nuts or a small cam for the crux, hand-size above'; not proposed on a variation.",
+   "fa (stored null): MP 'unknown'. Correct as null."
+  ],
+  "disputed": [],
+  "notes": "START VARIATION of Pisces (wa_pisces), not a rebuild and not a duplicate. MP (shared Sep 2023): Blockbuster, the block that used to give access to the trough right of Libra Crack, has fallen off (MP's Blockbuster entry is now 'xxRIP - Blockbuster'; batch AH dated it to summer 2022 and the block was pushed off with a jack); Pisces Respawned is a NEW start directly right of Libra Crack - a dynamic move from a stance and a short steep hand crack - that reaches the original Pisces crack, then finishes up Pisces or heads right toward Taurus. So the Pisces line above still exists; only the old way in is gone. It predates and is unrelated to the Nov 2023 slide (posted two months before it). Only MP lists it (the guide's GNS teaser lists 4 routes; theCrag's GNS sector does not list it). Proposed: access only (scope rule for variations), plus a locked-1src grade ledger as it stands. 2023 ROCKFALL: GNS was reported not destroyed (some trees gone, no bolts known damaged, Jan 2024); the line starts at the BASE of GNS, below the debris path; no source says it changed. SAFETY: no stored prose; wa_pisces' own context row (batch AH) still describes the old start - not mine."
+ },
+ "wa_winkie_dinkie_cliff_timberjack": {
+  "area": "wa_winkie_dinkie_cliff",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105805984/timberjack",
+    "https://www.mountainproject.com/comments/forObject/Climb-Lib-Models-Route/105805984?sortOrder=newest&showAll=true",
+    "https://www.mountainproject.com/area/105805977/winkie-dinkie-cliff",
+    "https://rakkup.com/guidebook/index-rock-climbing/timberjack/c25310",
+    "https://rakkup.com/guidebook/index-rock-climbing/winkie-dinkie-cliff/s10841",
+    "https://www.mountainproject.com/forum/message/125423151",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5723,47.81891&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5723,47.81891&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "discipline",
+    "value": "trad",
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/105805984/timberjack",
+      "fact": "Type: Trad; protection mixed, two bolts",
+      "retrieved_at": "2026-12-02"
+     },
+     {
+      "url": "https://rakkup.com/guidebook/index-rock-climbing/timberjack/c25310",
+      "fact": "Timberjack 5.8, Trad, 3 stars",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_winkie_dinkie_cliff_timberjack",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Fills a null access with the owner-approved Forks of the Sky object, copied field for field from the live wa_godzilla row. Re-read 2026-12-02 at the area's own coordinate (47.81891,-121.5723): the State Parks boundary layer returns 'Forks of the Sky, State Park Property' and Snohomish County parcel 10030000000400 is owned by Washington State Parks & Recreation. permit stays null. Winkie Dinkie Cliff is NEW to this check: both layers were queried at its own areas-table coordinate and both say State Parks, so the object is copied.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5723,47.81891&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5723,47.81891&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_winkie_dinkie_cliff_timberjack",
+    "column": "guide_stars",
+    "from": null,
+    "to": 3,
+    "why": "Stored null. The Index guide's own entry rates Timberjack 3 stars (Winkie Dinkie Cliff sector also shows 3).",
+    "evidence": [
+     "https://rakkup.com/guidebook/index-rock-climbing/timberjack/c25310",
+     "https://rakkup.com/guidebook/index-rock-climbing/winkie-dinkie-cliff/s10841"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_winkie_dinkie_cliff_timberjack",
+    "column": "bolts",
+    "from": null,
+    "to": 2,
+    "why": "Stored null. MP protection: 'Mixed. Two bolts.' A 2025 MP comment also refers to the first and second bolt. One publisher.",
+    "evidence": [
+     "https://www.mountainproject.com/route/105805984/timberjack",
+     "https://www.mountainproject.com/comments/forObject/Climb-Lib-Models-Route/105805984?sortOrder=newest&showAll=true"
+    ]
+   }
+  ],
+  "held": [
+   "fa (stored null): MP gives Darryl Cramer, Erik Thixton, Ken Abyta, about 1990; the guide teaser shows none. Blank FA filled only from two sources: held.",
+   "pitches (stored 1): no source states a count (MP calls it a pitch); left, not ledgered."
+  ],
+  "disputed": [
+   "grade (stored 5.8+): MP 5.8+, the Index guide 5.8. Not the same grade under the tolerance table; not locked, not changed. A third source is needed (theCrag's Winkie Dinkie page went Forbidden)."
+  ],
+  "notes": "Own line on Winkie Dinkie Cliff, just left of Gorilla My Dreams (MP); both MP and the guide file it under Winkie Dinkie Cliff, where the row already sits. Gorilla My Dreams (wa_a_great_northern_slab_gorilla_my_dreams) belongs in this same area (batch AJ, confirmed: the guide's Winkie Dinkie sector lists exactly Gorilla My Dreams 5.10a and Timberjack 5.8) - that row's move stays an owner call. STILL EXISTS AFTER THE 2023 SLIDE: the Feb 2024 rockfall post put the start of the slide at Winkie Dinkie, but MP comments dated Jul 16 2024 and May 11 2025 describe climbing Timberjack (bolts and gear discussed), so the line was not lost. LAND CHECK (Winkie Dinkie, 47.81891,-121.5723): State Parks layer 'Forks of the Sky, State Park Property'; Snohomish County parcel 10030000000400, owner WASHINGTON STATE PARKS & RECREATION. SAFETY: MP comments (2019, 2024, 2025) warn of very hollow flakes on the first half; the first bolt is there because those flakes would not hold a fall. The MP area page asks climbers not to knock anything off, since GNS is directly below. No stored prose to correct."
+ }
+}

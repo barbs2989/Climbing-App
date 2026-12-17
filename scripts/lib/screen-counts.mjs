@@ -40,36 +40,16 @@ const sectionOf = (text, [from, to]) => {
 };
 
 export const COUNT_GROUPS = [
-  {
-    name: "objectives",
-    // The label a climber reads, so a rename of the copy fails here rather than drifting.
-    reads: [
-      // No Home read: the Jump back in tiles stopped showing counts (owner 2026-11-14), so Home
-      // no longer states this number and the Home >= Profile pair went with it.
-      // SCOPED TO THE MY OBJECTIVES SECTION, not the screen. The Logbook also renders a badge per
-      // CUSTOM LIST ("Summer Wasatch Tick · 1 climb to go"), so an unanchored read takes whichever
-      // comes first and would compare a different list. Found by mutating a snapshot: renaming the
-      // objectives copy still produced a number, from the custom list.
-      //
-      // The scope is the SECTION, never a character window. A `{0,400}` window was tried and it
-      // silently stopped finding the badge on the older snapshot — where the leaked comment #1181
-      // fixed sits between the heading and the number and pushes it out of range. A fixed window
-      // encodes a guess about the size of the thing you are looking at, and it was wrong on the
-      // one snapshot that carries the defect this guard exists for.
-      { screen: "Logbook", label: "N climbs to go", section: [/MY OBJECTIVES/i, /CUSTOM LISTS/i],
-        re: /(\d+)\s+climbs?\s+to\s+go\b/i },
-      // "My objectives · N active" sits in Your Logbook, on the Profile screen's ACTIVITY tab since the
-      // screen split into Profile · Activity · Review; check:ui captures that tab as "Profile:Activity".
-      { screen: "Profile:Activity", label: "N active",       re: /My objectives\s*\n\s*(\d+)\s+active\b/i },
-    ],
-    // Only the pair that answers the SAME question is required equal.
-    equal: ["Logbook", "Profile:Activity"],
-  },
+  // THE OBJECTIVES PAIR IS RETIRED (profile redesign, 2026-12-02). It compared the Logbook's "N climbs to go"
+  // with the Profile's "My objectives · N active" -- the #1203 fork, where the Profile counted a route you
+  // turned around on as done. That count lived in the Profile's Activity tab, which is gone: the Profile no
+  // longer states the number, so there is no second statement to disagree. If a screen states it again,
+  // bring the pair back here with that screen's read.
   {
     name: "friends",
     reads: [
       // The link reads "See all friends (N) →" since it moved into the Crew tab's headline box (#1881).
-      { screen: "Crew:Friends", label: "See all (N)",   re: /See all (?:friends )?\((\d+)\)/i },
+      { screen: "Crew:Friends", label: "See all (N)",   re: /See all (?:friends )?\((\d+)\)/i, zero: /^No friends yet — /m },
       // THE ROWS UNDER IT, counted -- one "Message" button per friend row, between that link and
       // "Find more friends →". This used to be a "Friends badge" read, /Friends\s*\n?\s*(\d+)/,
       // written (#1227) when the box carried a count beside its title. #1881 removed that badge and
@@ -79,7 +59,7 @@ export const COUNT_GROUPS = [
       // the read finally found nothing. The list is the second statement of the count, so it is the
       // honest comparison -- the online chip is a different question.
       { screen: "Crew:Friends", label: "friend rows listed", section: [/See all (?:friends )?\(\d+\)/i, /Find more friends/i],
-        re: /^Message$/gm, count: true },
+        re: /^Message$/gm, count: true, zero: /^No friends yet — /m },
     ],
     sameScreenPair: true,
     // The list draws the first FIVE friends (`.slice(0,5)` in ClimbMatch.jsx) and "See all" opens
@@ -88,6 +68,16 @@ export const COUNT_GROUPS = [
   },
 ];
 
+// ZERO IS STATED IN WORDS. A screen with nothing to count prints no number: the Logbook says
+// "Nothing here yet…" where the badge would be, and Friends says "No friends yet…" with no "See all
+// (N)" and no rows. Since #4089 removed the seeded examples that is what check:ui's guest sees on
+// every run, and both groups reported NOT COMPARED for six days: correct screens, read as unreadable.
+// A read may therefore name the line (`zero`) with which its screen says "none"; when the number is
+// absent and that line is on the screen, the read is 0.
+//   This cannot hide a disagreement. The line makes ONE read zero; if the other screen states a
+// number, the pair is compared as usual and 0 vs 3 fails. And absent is still not zero: with neither
+// the number nor the line on screen, the read stays unmeasured.
+//
 // A screen the walk never captured makes every comparison in its group vacuous, so say so.
 export function checkScreenCounts(screens) {
   const out = [];
@@ -96,8 +86,11 @@ export function checkScreenCounts(screens) {
       const text = r.section ? sectionOf(screens[r.screen], r.section) : screens[r.screen];
       // A `count` read is HOW MANY times `re` matches. A section that is not there is absent, not
       // zero rows -- otherwise a moved heading would read as an empty list and "disagree".
-      if (r.count) return { ...r, value: text ? (String(text).match(r.re) || []).length : null };
-      return { ...r, value: num(text, r.re) };
+      let value = r.count ? (text ? (String(text).match(r.re) || []).length : null) : num(text, r.re);
+      // The empty-state line is looked for on the whole SCREEN: the section a count read is scoped to
+      // is bounded by a heading that an empty list does not draw.
+      if (value == null && r.zero && r.zero.test(String(screens[r.screen] || ""))) value = 0;
+      return { ...r, value };
     });
     const readable = got.filter(x => x.value != null);
     if (readable.length < 2) {

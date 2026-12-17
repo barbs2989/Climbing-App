@@ -7,7 +7,17 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
 
 ## 1. What it does today
 
-- **Every field edit is held for review — on routes and, since 0319, on areas.** An area edit (About, Walk in, Walk-in time, Drive & park, Rock, Faces, Season; `lib/areaFields.js`) is a `contributions` row with `area_id` and no `route_id`; the same queue, approve/reject functions, notices and strikes apply. One difference: an approved AREA value is written to its `areas` column by `apply_approved_area_field` (there is no client overlay for area pages), and area rows get no confidence lock.
+- **Every field edit is held for review — on routes and, since 0319, on areas.** An area edit (About, Walk in, Walk-in time, Drive & park, Rock, Faces, Season; `lib/areaFields.js`) is a `contributions` row with `area_id` and no `route_id`; the same queue, approve/reject functions, notices and strikes apply. An approved AREA value is written to its `areas` column by `apply_approved_area_field` (there is no client overlay for area pages), and area rows get no confidence lock; since 0642 an approved ROUTE value is written to its `routes` column too (below), and the route page's overlay stays on top.
+- **The desk prints an area value as the app does (2026-12-16).** `areaValueLabel(field, value)` in `lib/areaFields.js` runs the field's own `fmt`: a held Season reads *Apr–May* (it read *4, 5*), elevation *6,500 ft*, walk-in time *45 min*, a parking pin its coordinates and name. `review/ReviewDesk.jsx` (`rowVal`) and `review/DeskSections.jsx` (`showFor`) use it for display only; the Edit value box and what an approval writes keep the stored shape.
+- **One sheet for every pencil on a route page (owner, 2026-12-16).** A climb's page shows facts that belong to its crag, wall or peak (season, facing, rock, the walk in, parking, elevation, the About text). Their pencils used to open the area page's editor: another title (*Suggest an edit*), a flat list of nine boxes, and none of the climb's fields. Now:
+  - `SuggestFix` takes `area` (from `areaOfRoute(route)` in `lib/areaFields.js`, only when `cragAreaEditable(route)`) and `onSubmitArea`, and draws **`AreaFactsGroup`** (`lib/AreaSuggestFix.jsx`) after the climb's groups: heading *The crag: <name>* (or wall / peak), one line saying an edit shows on every climb there, then `AreaFieldRows` — the same folding rows as the climb's (label, value on file or *Not set yet*, chevron; opened: your waiting edit with **Take back**, the hint, *On the app now*, the input). A jump chip (*The crag*) sits with the group chips.
+  - `RouteDetail.jsx`'s `areaFactEdit(k)` is `openFix("area_"+k)`; the rows carry `id="sf-section-area_<column>"`, so the sheet opens and scrolls there like any field. `seasonEdit`, the ASPECT & SUN pencil, the crag-wide `+ Season / Aspect / Rock` chips, the parking card and the crag map's pencil all go through it.
+  - What is typed is validated by `areaEditsFrom()` (`lib/areaFields.js`, the one copy both sheets use) and sent as AREA edits (`area_id`, no `route_id`) through App's `submitAreaEdits`, in the same Submit as the climb's edits; the count on the button and the thanks screen include them, and a refused area send keeps the form open and names the crag.
+  - The area page's own sheet (`AreaSuggestFix`) draws the same `AreaFactsGroup` in the same frame, title, footer and thanks screen, so the two cannot drift apart again.
+  - **A refused crag value cannot hide, and a partly refused send is not re-sent (review, 2026-12-16).** A row whose value `areaEditsFrom` refuses stays open and reads *Needs fixing* (a problem holds the whole sheet's Submit, and a folded row showed nothing). App's `submitAreaEdits` answers `true` when every row was written, else `{ok:false, sent:[fields]}`: the written fields leave the form in both sheets, so a retry sends only what was refused. `scripts/oneoff/verify-area-edits-from.mjs` (43 checks, no database) holds the validation.
+  - **Take back for area edits**: `withdrawAreaEdit` in `ClimbMatch.jsx` → `withdrawMyFieldEdit` (0611's function takes any of the caller's own waiting field rows).
+  - **The row a pencil opens at is always listed.** `GROUPED` keeps a field that `fieldScope` drops when it is the sheet's `scrollTo`: the page draws some sections on data alone (a camp panel on any peak, a stored ways-in list or seasonal-hazard rows on a crag, the rack prompt on a Class 4 scramble, a ropework box), and those pencils opened the sheet at the top with no row for what was tapped. The rappel TABLE's pencil opens `rappelDetail`, not the one-line `rap` beside it.
+  - **Does it reach the Review desk?** Yes, both kinds: each is a `contributions` row of kind `field`, status `pending`; `useFieldContributions` (`lib/db-moderation.js`) reads route and area rows in one query and `review/ReviewDesk.jsx` labels an area row *· area*. Approving writes the `routes` or `areas` column.
 - **Every route edit is held for the owner (0382).** A climber's edit on the route page's "Add or fix
   info" sheet is written to `contributions` (kind `field`) with status `pending` and shows nowhere
   until the owner approves it — an empty field and a second climber sending the same value make no
@@ -16,6 +26,92 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   shown on the page (there is no Agree button); they are the owner's to weigh. 0325 (2026-10-15 →
   2026-10-28) approved an empty-field edit or a two-climber match at insert; rows it approved then
   (review note *Added to an empty field* / *Agreed by 2 climbers*) stay live.
+- **A climber can take back or replace their own waiting edit (0611, owner 2026-12-09).** In the edit sheet the
+  *You suggested …* box carries **Take back** (`onWithdraw` → `withdrawEdit` in `ClimbMatch.jsx` →
+  `withdrawMyFieldEdit` → the `withdraw_my_field_edit(id)` function): it deletes that one row, only while it is the
+  caller's own, kind `field` and still `pending`. It is not a strike and sends no notice; a decided edit (approved or
+  turned down) cannot be taken back, and the function says so. **Sending a new value for the same field replaces the
+  waiting one**: trigger `trg_contribution_replaces_own_waiting` (AFTER INSERT) removes the same climber's other
+  pending rows for that field of that route or area, so the desk holds one waiting row per climber per field. The
+  sheet had said "Sending another value replaces it" since 0351 while both rows stayed in the queue. Other climbers'
+  rows are never touched, so the desk's clustering of independent agreement is unchanged, and a climber still cannot
+  DELETE a field row from the table directly. `scripts/oneoff/verify-0611-own-waiting-edit-pglite.mjs` (19 checks).
+- **The sender sees that an edit is waiting, on the page (0611).** The page's VALUE does not change before review.
+  A heading that names the field wears **Your edit is waiting** (`WaitingMark` in `lib/confidence.jsx`, rendered by
+  `SL` and `CardHead` from `ConfidenceCtx.waiting`, which `_confCtxW` in `ClimbMatch.jsx` fills from the route's
+  `_pendingEdits`); tapping it opens the edit sheet at that field. Most facts have no heading and an empty section
+  is not drawn, so `RouteDetail.jsx` also prints one line above the facts card (*Your edit to this climb is waiting
+  for review* / *N of your edits…*, `data-edits-waiting`) with a button that opens the sheet at the first of them.
+  Nobody else sees either.
+- **A locked field takes a held correction, with a reason (0641, owner 2026-12-09).** High used to mean "refuses
+  every edit; flag it instead", and a flag carries a note but no value. The research ledger locks more fields with
+  every batch, so a growing share of the catalog could only be flagged. Now:
+  - `guard_field_contribution` accepts an edit to a high field when `contributions.reason` holds 10+ characters, and
+    marks the row `challenges_lock` (the database's to set; a value sent by the client is overwritten). It is pending
+    and private like every edit. Without a reason: *This detail is locked. Say why it is wrong (at least 10
+    characters) to send a correction.*
+  - **Name, discipline and rock style stay flag-only** (`ID_LOCKED` in `SuggestFix.tsx`, the same three in the
+    guard): a rename or a re-filing changes the row itself, and discipline was locked on purpose (0406).
+  - **Only the owner approves one.** `guard_contribution_status` refuses the approval (42501) from a reviewer and
+    from the autopilot's account, as it does a removal. Either may turn one down.
+  - **"The owner" means an admin who is not the autopilot's account**, and the rule is held where the change
+    happens, not door by door (three independent reviews on 2026-12-09 each found another door; the autopilot's
+    account is an ADMIN, and it renamed a locked route twice before this held):
+    - *Approving.* `approve_field_contribution` (re-created in 0641) asks the lock once per call: a field that is
+      locked now, or any marked row in the call, is the owner's. So an edit sent while the field was open and
+      locked since is the owner's too. The row passed as `p_id` is stamped last, so the value the reviewer picked
+      is the one every reader takes.
+    - *Filing.* The autopilot's account is held to the climber's rule when it files an edit (it files one to fix
+      a flag): refused on name, discipline and rock style, marked on any other locked field. **A flag on a locked
+      detail is therefore left for the owner**, where the AI used to fix it when two sources agreed.
+    - *Moving a lock.* `set_route_field_confidence` refuses the autopilot's account.
+    - *Taking back.* A take-back puts the old value back, so it answers to the lock: what the owner approved,
+      and any edit to a field locked now by something other than that approval's own lock (a hand lock, the
+      research ledger, the computed rule), only the owner takes back.
+    - *Deleting.* The DELETE policy on `contributions` reads `is_owner()` where it read `is_admin()`.
+    - *Pins and track.* A trigger refuses the autopilot's account a change to `routes.waypoints` or `routes.gpx`
+      (two admin functions write them directly), and DROPS any signed-in non-owner's write to the waypoints of a
+      route whose waypoints are locked. That closes the base check-in (0547): three climbers checking in at one
+      spot moved a locked Base pin through `apply_route_base_consensus`, and by repeating it walked the pin
+      900 m. The check-in itself still lands; its log line may still say "moved" for a pin that stayed.
+    - *Identity, and the owner's standing approval.* A non-owner never takes back an approved name, discipline or
+      rock style, nor any approval on a field where an approval of the owner's still stands.
+    - *When it was sent.* `created_at` is the database's for a climber's row; the replace rule and the daily cap
+      read it.
+    - *Who the autopilot is (0652).* `_is_review_bot` recognises the account by its ID (`review_bot_accounts`,
+      seeded from the email and added to by `scripts/review-bot-setup.mjs`) as well as by its email, so it is still
+      "not the owner" if its sign-in email is ever changed.
+  - **The daily cap counts sends (0652).** Taking an edit back and replacing a waiting one both delete the row, so
+    counting rows let one field be re-sent without limit. `contribution_sends` keeps one line per accepted field edit
+    for two days (written by `guard_field_contribution`, no API access) and the cap reads the larger of the two
+    counts. `scripts/oneoff/verify-0652-bot-by-id-and-send-cap-pglite.mjs` (12 checks).
+  - **An approved edit outlives its author's account (owner, 2026-12-10).** `supabase/functions/delete-account/index.ts`
+    used to delete every `contributions` row of the account, approved ones included, so for a field the page only
+    overlays (waypoints, the rappel table, pitches, the rack, road, access) the approved value vanished from the
+    page while the lock and the ledger still pointed at it. It now keeps approved `field` rows with `contributor`
+    and `reason` set to null and deletes the rest (waiting and turned-down edits, photos, pairings, sun votes,
+    proposals). The *Delete your account* page had said so since 2026-11-26 ("stays in the catalog without your
+    name"); the Privacy Policy, the two confirmation texts and the data sheet now say it too, and `POLICY_VERSION`
+    is `2026-12-10`. `verify-0643` section 15 runs the function's two statements. **The function is an edge
+    function: it changes in production only when it is deployed** (`supabase functions deploy delete-account`).
+  - **Turning one down is not a strike unless the reviewer says so.** `reject_field_contribution`'s `p_strike` now
+    defaults to unset: an ordinary edit still strikes, a marked one does not. On the desk the tick is inverted for
+    these rows (*Reckless — count it as a strike*), the row says *This corrects a locked detail*, and it is left out
+    of *Approve all the AI confirmed*. The climber's notice says *This is not a strike* whenever none was counted.
+  - **The edit sheet opens locked rows** (`_isLocked`, `_locked`): a note says the detail is locked, the field's
+    normal input takes the value, the *Why* box at the bottom becomes required, and **Flag it** opens the flag sheet
+    for a climber with no value to give. The pencil on a locked field opens the sheet at that row (`openFix`); only
+    the three identity fields still go straight to the flag sheet.
+  - **The autopilot** (`decide()`): for a marked edit it acts in one case, two sources supporting the page exactly
+    as it is (turned down, no strike). Everything else is *Needs you*. `review-queue-export.mjs` carries
+    `challenges_lock`, and reads without it while the column does not exist yet.
+  - **An approval overturns the research record (0642 + 0643).** 0642 writes the approved value into its `routes`
+    column; 0643 then rewrites the ledger's row for that column (value, method `owner`, still locked, the old value
+    and its sources kept as history), or marks a locked row `disputed` when the field is overlay-only. Taking the
+    approval back restores the row and the column. The mechanics are in
+    [research-ledger.md](../codebase/research-ledger.md); `scripts/oneoff/verify-0643-ledger-overturn-pglite.mjs`
+    (46 checks). 0641, 0642 and 0643 go live together.
+  - `scripts/oneoff/verify-0641-locked-field-challenge-pglite.mjs` (57 checks); the autopilot's `--selftest` (35).
 - **A removal always waits for the owner (0351, owner note 2026-10-22: "people shouldn't be able to
   delete waypoints when editing").** An edit *removes something* when the page holds a value and the
   edit is empty, or both are lists and the edit has fewer rows, or fewer rows with a map pin
@@ -30,13 +126,58 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   restricted, 5 → banned). Modelled on theCrag (no delete of a referenced route; merge instead),
   Mountain Project (deletions go to the regional admin) and OpenStreetMap's OSMCha (mass deletions
   flagged for review).
+- **...and a removal is re-checked when it is APPROVED, against the page as it is then (0553,
+  2026-11-26).** 0351 asks once, at send time, so an edit sent as an addition (3 waypoints onto a page of 2)
+  becomes a silent removal if the page gains rows before it is approved (approving it then replaces 4 with 3).
+  The desk's red banner (`review/ReviewDesk.jsx`) and the autopilot's export (`scripts/review-queue-export.mjs`,
+  so `decide()` leaves it to the owner) re-ask `editRemoves` (`lib/editRemoves.js`, the JS copy of
+  `_edit_removes`) against the page now, and `guard_contribution_status` refuses the approval (42501) unless
+  the approver is an admin who is not `review-bot@climbmatch.app` (`_is_review_bot`) — so neither a
+  0530 reviewer nor the autopilot can approve a removal; the owner still can. `check:edit-removes` holds
+  the cases and the wiring.
 - **Approved edits reach the page**, as the owner applied them (`applied_value` when the owner
   adjusted the value, else `value`), through the same client-side overlay the page always used.
   An approved field becomes **high confidence**. A `grade` approval also writes `routes.grade`
-  (rewritten `apply_agreed_grade`).
+  (rewritten `apply_agreed_grade`; since 0642 on alpine — YDS, Class, WI, M, aid — and mountaineering —
+  Class, or a snow step such as *Mod. Snow*, whose text alone is written — as well as the crag disciplines).
+- **An approved route edit is WRITTEN into its routes column (0642)**, as an approved area edit always was
+  (`apply_approved_area_field`). Until 0642 only the grade was: every other approval lived in the page's
+  overlay alone, so the area lists and their thin row, the Route finder, search, the summit briefing and a
+  state downloaded for offline use kept the old value. `apply_approved_route_field`, fired by
+  `trg_contribution_applies_approved_route_field`, writes the latest approved value through
+  `_route_field_to_column` (the overlay's own conversions: length feet → `length_m`, gain and loss metres →
+  `gain_ft` / `loss_ft`, distance km, comma lists → `hazards` / `obj_haz` / `alt_names`, one-per-line lists →
+  `what_to_bring` / `watch_out` / `pro_tips`, "Label: value" lines → `extra_facts`) and `_write_route_column`
+  (one typed write; a value the column refuses — a CHECK, the duplicate-name trigger — is skipped with a
+  warning, the approval stands and the overlay still shows it). `_route_field_column` is the list of fields
+  written: the text facts and prose (name, FA/FFA/FWA, rock, aspect, season, protection, aid / rock / ice /
+  alpine grade, commitment, crux, face, rope type and note, ascender, landing, start, location, anchor, fixed
+  gear, rock quality, wet, rappels and their note, trip shape, permits, comms, approach, descent, description,
+  beta, when to go, sun, glacier travel, snow in season, off the snow from), the numbers (pitches, angle, pads,
+  bolts, alpine draws, high point, length, gain, loss, distance) and the lists above.
+  **Left overlay-only, on purpose:** `grade` (its own applier), `discipline` / `rockStyle` (locked, 0406, and
+  they drive the disciplines list and the grade scale), the counted rack (`rack`, `gear`, `rackItems`,
+  `draws`, `screws` — the sheet sends rows inside `rack` and counts the overlay merges into `rack_items`),
+  `ropeLen` (a pick-two of labels, not one integer), `variations` (the column holds objects with detail; the
+  sheet edits names), `style` (no form offers it), `road` / `access` (partial objects the overlay merges),
+  the structured objects (`timing`, `approachLogistics`, `climate`, `seasonalHazards`, `crowds`,
+  `partnerRequirements`, `seasonalGuidance`, `emergency`), the structured lists (`waypoints`, `pitchDetail`,
+  `rappelDetail`, `bivy`, `approachVariants`, `climbingRoute` — the client normalises them and the research
+  ledger pins them), `itinerary` (day by day or nothing, checked in JS), `gpxPts` (a recorded track with its
+  `elev_pts`), and `condWindow` / `permitUrl` / `topo` (no column). The overlay still applies on top; it
+  replaces rather than adds, so a written value is not applied twice. Approving or taking back refreshes the
+  stored-row readers (`routeColumnReaders`) and announces the area lists to the owner's other tabs.
+  **Approvals made before 0642 were not backfilled** (a bulk production write waits for the owner): they stay
+  overlay-only until `apply_approved_route_field(route, field)` is run for each. `enrich-approach-rappel-bivy.mjs`
+  refuses to change a column holding an approved climber fix.
+  Verified in PGlite by `scripts/oneoff/verify-0642-approved-route-edits-pglite.mjs`.
 - **Every field has a confidence level** — high / medium / low — computed from the route row
   (`route_field_level`) unless the owner set it by hand (`route_field_confidence`). **High = locked**:
-  the database refuses an edit to it ("This detail is locked at high confidence; flag it instead").
+  until 0641 the database refused every edit to it; since 0641 it takes a held correction with a reason (above),
+  except name, discipline and rock style, which are flag-only.
+  **A research lock needs something to lock (0665, owner 2026-12-17):** a mirrored ledger row (0437) on an
+  EMPTY field reads Low and stays editable, and a lock from ONE source (`research: single-source`) reads
+  Medium rather than High · locked. Only the owner's hand-set levels beat emptiness.
   Identity fields, crag-discipline grades and guidebook-verified fields start high; empty fields,
   inferred gear and auto-written prose start low; everything else medium. **Discipline is high once
   it is on file** (0406, owner 2026-11-05: "locked and not allowed to be edited; they can only flag it
@@ -53,6 +194,9 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
 - **Flags.** A climber can file "this looks wrong" on a section without the right value
   (`route_flags`, one open flag per reporter per target, ≤5 a day). An open flag drops a
   medium field to low until the owner marks it fixed or dismissed; it never lowers a high field.
+  **Flag is available on EVERY level and on every mapped section** (owner note 2026-12-17: "only a locked
+  one can be flagged — is that true?" It was not; the help text implied it). A section with no level yet
+  still gets a bare Flag, and the chip tooltips and legend say so.
 - **Rate limit.** 20 field edits a day per account, 5 for accounts under 7 days old.
 - **A waiting or turned-down edit is private (0530, owner 2026-11-24 after the quality-control audit).** `contributions`
   is readable only where it is live (status approved, or a photo, pairing or sun vote, which are live when sent), by
@@ -75,6 +219,11 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   area value are written to their table, so each approval now records the page's earlier value in
   `contributions.prior_value` (trigger `trg_contribution_prior_value`); undoing one restores it. An approval made
   before 0530 has no recorded value, and undoing a grade or area one says to use Edit value instead.
+  A field written to its routes column (0642) also records the COLUMN's own earlier value in
+  `contributions.prior_column` (carried forward from the previous approval when the column held that
+  approval's write). Taking an approval back re-writes the latest edit still approved, or, with none left,
+  puts `prior_column` back — only while the column still holds what this approval wrote, so a later write by
+  anyone else is not undone. An approval from before 0642 never wrote the column, so nothing is put back.
 - **Reviewers (0530).** `profiles.is_reviewer`, granted only by an admin (`set_reviewer`; `prevent_self_admin` now
   guards both flags), and `can_review(uid)`. A reviewer opens the Review desk (Edits and History only), approves,
   turns down and takes back FIELD edits and resolves flags. Standing, bans, locks, appeals, wall orders, proposals
@@ -109,6 +258,13 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   *Wrong place claims* (`AreaPlacementQueue`, 0372; `review.html#placements`) and *Feedback & ratings* (`AppFeedbackQueue`, 0365;
   `review.html#feedback`, counted by open notes) followed on 2026-11-25, the last of the Menu's admin Review tiles: the app's Menu
   has no Review section, no review sheet and no count on its button any more (owner: "remove since we created the admin page").
+- **Area warnings on the desk (0662, `review.html#warnings`, admin only)**: a climber's time-limited access or hazard warning
+  on an area is LIVE from the moment it is sent (owner, 2026-12-09), so the *Area warnings* section (`AreaWarningQueue` in
+  `lib/RouteProposals.jsx`) is a review, not a gate: each card shows the area, the kind, the text, the dates and who raised it
+  (the desk is the one place that does), with *Keep* (`approved`) and *Take down* (`rejected`, gone from every page at once)
+  through `resolve_area_warning`; the climber is told either way. Counted in `useAdminQueueCounts().warnings`. Warnings are
+  NOT in the nightly AI export (`scripts/review-queue-export.mjs` reads `field`, `new_route` and `new_area` only) or the
+  autopilot: whether the AI should judge them is left to the owner.
 - **Safety reports on the desk (2026-11-26, `review.html#safety`, `review/SafetySection.jsx`, admin only)**: the owner
   asked for reports to be "pushed to my admin dashboard". The in-app queues #2727 removed come back here, not in the app:
   *Waiting* (`useSafetyReports`: `user_reports` open/reviewing, severe reasons first then oldest, red from 20 h, the
@@ -240,7 +396,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
     owner approves it in the proposal queue; `approve_new_route` then writes every field the form asks into
     a new `routes` row (`check:add-route-fields`, `check:approve-route-columns`), keeping the proposal
     verbatim in `provenance`. *Add an area* is the same with kind `new_area` (0360).
-  - *Log a climb* (`LogAscent`, `QuickLog`) records one VISIT as a `climb_logs` row, live at once. It never
+  - *Log a climb* (`LogAscent`) records one VISIT as a `climb_logs` row, live at once. It never
     changes the climb's facts: it feeds the Reports tab, the conditions consensus, crowds, camps, the rating
     fallback and *Recently climbed* (the full map is in [logbook-crews-home.md](logbook-crews-home.md)). Its
     bridges to the facts are the *still missing …* alert (`missingFacts`) that opens the contribute form, the
@@ -407,7 +563,7 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 | `supabase/migrations/0530_route_edits_private_checked_undoable.sql`, `scripts/oneoff/verify-0530-route-edits-pglite.mjs` | the read policy, `_field_value_problem`, `withdraw_approval`, `prior_value`, `can_review` / `set_reviewer`, `review_worklist`; and its offline proof |
 | `scripts/review-worklist-load.mjs` | fills `review_worklist` from the data audits |
 | `scripts/oneoff/probe-route-edit-gates.mjs` | every gate a climber meets, against the live database, with no admin needed |
-| `lib/RouteProposals.jsx` | `RouteProposalQueue`, `AreaProposalQueue`, `PossibleDuplicates`, `RejectBox`, `AiNote` (proposal review, 0505) |
+| `lib/RouteProposals.jsx` | `RouteProposalQueue`, `AreaProposalQueue`, `PossibleDuplicates`, `RejectBox`, `AiNote` (proposal review, 0505), `AreaWarningQueue` (0662) |
 | `supabase/migrations/0505_proposals_share_the_edit_rules.sql` | `guard_field_contribution` with the proposal branch, the standing policy over both proposal kinds, `reject_new_route` with `p_strike` |
 | `lib/confidence.jsx` | `ConfidenceCtx`, `HEAD_KEYS`, `headKey`, `ConfChip` |
 | `lib/FlagRouteInfo.jsx` | `FlagRouteSheet` |
@@ -423,6 +579,12 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 | `lib/db.js` | `submitContribution`, `useRouteContributions`, `useRouteFieldConfidence`, `setRouteFieldConfidence`, `useFieldContributions`, `approveFieldContribution`, `rejectFieldContribution`, `useMyContributionStanding`, `useContributionStandings`, `setContributionStanding`, `fileRouteFlag`, `useOpenRouteFlags`, `resolveRouteFlag`, `useMyNotices`, `markNoticeRead`, `useAdminQueueCounts`, `useContributionFields`, `useRouteRowsByIds` |
 | `scripts/check-contrib-field-columns.mjs` | the guard that keeps `contribution_fields` equal to the form |
 | `supabase/migrations/0307_route_quality_control_tables.sql` | `contribution_fields`, `route_field_confidence`, `contribution_standing`, `route_flags`, `user_notices`, `applied_value` |
+| `supabase/migrations/0643_an_approved_edit_overturns_the_research_ledger.sql`, `scripts/oneoff/verify-0643-ledger-overturn-pglite.mjs` | `_ledger_follow_approval`, `_ledger_follow_withdrawal`, `_ledger_remirror_after_unlock` and their triggers; and the offline proof |
+| `supabase/migrations/0642_approved_route_edits_reach_the_column.sql`, `scripts/oneoff/verify-0642-approved-route-edits-pglite.mjs` | `apply_approved_route_field`, `_route_field_column`, `_route_field_to_column`, `_write_route_column`, `prior_column`, `withdraw_approval` restoring the column, `apply_agreed_grade` for alpine / mountaineering; and its offline proof |
+| `supabase/migrations/0641_a_locked_field_takes_a_held_challenge.sql`, `scripts/oneoff/verify-0641-locked-field-challenge-pglite.mjs` | `contributions.challenges_lock`, the guard's locked-field branch, owner-only approval, the strike default; and the offline proof |
+| `supabase/migrations/0611_a_climber_takes_back_their_own_waiting_edit.sql`, `scripts/oneoff/verify-0611-own-waiting-edit-pglite.mjs` | `withdraw_my_field_edit`, `contribution_replaces_own_waiting` and its trigger; and the offline proof |
+| `supabase/migrations/0553_a_removal_is_rechecked_at_approval.sql` | `_is_review_bot`, `guard_contribution_status` refusing a removal (against the page now) from a reviewer or the autopilot |
+| `lib/editRemoves.js` | `editRemoves`, the JS copy of `_edit_removes` the desk and the autopilot's export use |
 | `supabase/migrations/0351_a_removal_waits_for_the_owner.sql` | `contributions.reason`, `route_field_page_value`, `_edit_removes`, `contribution_consensus` with the removal exit |
 | `supabase/migrations/0308_field_confidence_and_edit_guards.sql` | `route_field_level`, `route_field_confidence_map`, `can_contribute_fields`, `can_flag`, `guard_field_contribution` |
 | `supabase/migrations/0406_discipline_is_locked.sql` | `_route_field_level_for` with `discipline` / `rockStyle` high once on file |
@@ -465,6 +627,13 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 `check:correction-readers`, `check:rls`, `check:function-columns`, `check:migration-replay`.
 
 ## 7. Last significant change
+
+2026-12-09 (0611, owner after a design review of route-field editing): a climber takes back or replaces their own
+waiting edit, with no strike; the sender sees *Your edit is waiting* on the page. 0641, the same review: a locked
+field (all but name, discipline and rock style) accepts a held edit with a required reason, no strike by default,
+approved by the owner alone. 0642 (the revived #4185) and 0643: an approval writes the column and overturns the
+research ledger's record, and taking it back restores both. Other climbers' waiting edits stay private and the hold
+itself is unchanged.
 
 2026-11-24 (0530, owner after the quality-control audit, "do all"): waiting and turned-down edits are private; values
 are checked and screened when sent; flag notes need 5 characters; approvals can be taken back; a reviewer role; the

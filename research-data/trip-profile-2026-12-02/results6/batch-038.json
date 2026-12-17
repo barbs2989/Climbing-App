@@ -1,0 +1,230 @@
+[
+ {
+  "id": "co_raise_the_roof",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": 9240,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/distances-and-elevations.htm"
+    ],
+    "note": "NPS trailhead height as used in round 2; MP says park here"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": 10221,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_theloch.htm",
+     "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm"
+    ],
+    "note": "fixed shared figure; MP says the wall is reached by crossing the creek beside the Loch"
+   }
+  ],
+  "unresolved": "No page states a distance from the Loch to the base of the North Face of Thatchtop."
+ },
+ {
+  "id": "co_instant_clarification_aka_rap_route",
+  "trailhead": "Bear Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bear Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ],
+    "note": "MP: park at Bear Lake (repeated from round 2 Notchtop routes)"
+   },
+   {
+    "type": "Junction",
+    "name": "Lake Helene spur junction",
+    "distMi": 3,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ],
+    "note": "round 2 figure: MP about 3 mi on the Odessa Lake trail, then the spur"
+   }
+  ],
+  "unresolved": "No distance for Lake Helene itself or the base of Notchtop; other pages put Helene at 3.0 to 3.5."
+ },
+ {
+  "id": "co_optimismus",
+  "trailhead": "Bear Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bear Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ],
+    "note": "MP: park at Bear Lake (repeated from round 2 Notchtop routes)"
+   },
+   {
+    "type": "Junction",
+    "name": "Lake Helene spur junction",
+    "distMi": 3,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ],
+    "note": "round 2 figure: MP about 3 mi on the Odessa Lake trail, then the spur"
+   }
+  ],
+  "unresolved": "No distance for the base of Notchtop or its top."
+ },
+ {
+  "id": "co_relief_train",
+  "trailhead": "Bear Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bear Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ],
+    "note": "MP: park at Bear Lake (repeated from round 2 Notchtop routes)"
+   },
+   {
+    "type": "Junction",
+    "name": "Lake Helene spur junction",
+    "distMi": 3,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ],
+    "note": "round 2 figure: MP about 3 mi on the Odessa Lake trail, then the spur"
+   }
+  ],
+  "unresolved": "No distance for the east meadow base or the top."
+ },
+ {
+  "id": "co_west_gully",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives only a drive and a steep bushwhack of under 1.5 mi to the ridge; no exact trailhead-to-base or summit distance published."
+ },
+ {
+  "id": "id_fjl_aka_standard_route",
+  "trailhead": "Two Mouth Lakes Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Two Mouth Lakes Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ],
+    "note": "MP area text names it (Trail 268, end of Myrtle Creek Road)"
+   },
+   {
+    "type": "Junction",
+    "name": "Turn-off from trail 268 at the dead snags",
+    "distMi": 2.3,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ],
+    "note": "MP: 2.3 mi of old road/trail to the point level with the dome, where the climbers' path leaves the trail"
+   }
+  ],
+  "unresolved": "Single MP source for the whole approach (short approach). Reviewer dropped Turtle Arches dome base: a sum of 2.3 mi and \"about 1/3 mi\"."
+ },
+ {
+  "id": "id_have_a_line",
+  "trailhead": "Two Mouth Lakes Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Two Mouth Lakes Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ],
+    "note": "MP area text names it (Trail 268, end of Myrtle Creek Road)"
+   },
+   {
+    "type": "Junction",
+    "name": "Turn-off from trail 268 at the dead snags",
+    "distMi": 2.3,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ],
+    "note": "MP: 2.3 mi of old road/trail to the point level with the dome"
+   }
+  ],
+  "unresolved": "Single MP source for the whole approach (short approach). Reviewer dropped Turtle Arches dome base: a sum of 2.3 mi and \"about 1/3 mi\"."
+ },
+ {
+  "id": "id_sweeney_s_edge",
+  "trailhead": "Two Mouth Lakes Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Two Mouth Lakes Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ],
+    "note": "MP area text names it (Trail 268, end of Myrtle Creek Road)"
+   },
+   {
+    "type": "Junction",
+    "name": "Turn-off from trail 268 at the dead snags",
+    "distMi": 2.3,
+    "sources": [
+     "https://www.mountainproject.com/area/110781075"
+    ],
+    "note": "MP: 2.3 mi of old road/trail to the point level with the dome"
+   }
+  ],
+  "unresolved": "Single MP source for the whole approach (short approach). Reviewer dropped Turtle Arches dome base: a sum of 2.3 mi and \"about 1/3 mi\"."
+ },
+ {
+  "id": "mt_ass",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Wolverine Bowl approach is given only as about an hour on foot from the parking lot; no mileage published."
+ },
+ {
+  "id": "mt_love_your_shotgun",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Wolverine Bowl approach is given only as about an hour on foot; no mileage published."
+ },
+ {
+  "id": "mt_you_re_my_cup_of_tea",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Wolverine Bowl approach is given only as about an hour on foot; no mileage published."
+ },
+ {
+  "id": "mt_huckleberry_creek_avalanche_lake_approach",
+  "trailhead": "West Rosebud Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "West Rosebud Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106923986"
+    ],
+    "note": "MP names West Rosebud as the most popular trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "Mystic Lake (east end, dam)",
+    "distMi": 3.0,
+    "sources": [
+     "https://www.fs.usda.gov/media/274153",
+     "https://summitpost.org/huckleberry-creek-approach/160222"
+    ],
+    "note": "USFS trail PDF puts the dam at 3.0 mi; SummitPost route page says about 3 mi (search snippets)"
+   }
+  ],
+  "unresolved": "Huckleberry Creek bridge (USFS 5.7 vs SummitPost about 5) disagree; Avalanche Lake and the East Ridge base have no distance."
+ }
+]

@@ -152,6 +152,17 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       which needs the database: it renders the real `RouteDetail` over the real rows through the
       real `dbRouteToCamel`, and is proven non-vacuous — reverting the rule fails **14** of its
       assertions.
+- **THE AID GRADE RIDES BESIDE THE FREE GRADE, AND THE PANEL LEADS WITH THE HEADER'S GRADE
+  (2026-12-16).** `check:grade-parser` gained nine `displayGrade` cases (appended once, before the
+  rating; never on ice, mixed, bouldering, an aid-only route, or from an `aid_grade` that carries
+  a qualifier) and eleven `headlineChip` cases, plus a source assertion that the route page's
+  grade panel still unshifts `headlineChip(route,P)`. Measured on the nightly snapshot of
+  2026-12-15 (316,830 routes): 1,023 headlines gained an aid grade, 1,946 panels gained the
+  header's grade. Second pass, same day: a stored Rock or Ice chip that
+  shows another grade than the header, or prose, takes the header's grade and its stored text
+  becomes the note (102 mountain routes; `headlineChip`'s third element). A range chip that
+  already shows the headline it contains is not replaced. Joke grades imported with a boulder problem
+  ("V4 A5+", "5.15d V17 A5+") are data, not display, and are not touched.
 - **A BARE OR ± YDS GRADE FROM 5.10 UP SITS ON A / B / C (0466, 2026-11-18).** 5.10-, 5.10 and 5.10+ were all
   stored at 10, below 5.10a, so "5.10c and up" dropped every 5.10+. No official mapping exists; the common reading
   is - ≈ a/b, bare ≈ b/c, + ≈ c/d (Mountain Project forum threads), and a split grade is stored at its FIRST letter

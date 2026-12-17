@@ -1,0 +1,36 @@
+{
+ "ca_outer_mongolia": {
+  "_expect": {
+   "name": "Outer Mongolia",
+   "region": "California"
+  },
+  "blurb": "Outer Mongolia is a group of large rock formations in the Wonderland North part of the Wonderland of Rocks in Joshua Tree National Park, just north of the Middle Kingdom. Trad climbing leads, with a smaller number of bolted routes, and grades run from about 5.6 to 5.11, with most between 5.7 and 5.10. Siberia holds the most climbs, offering multipitch face and slab routes at easy to moderate grades, protected by bolts. West Mongolia lies a short walk to its west and is mostly trad, with varied climbing that tends to catch the sun. Khan Corridor is a gully with an overhanging north face and only a couple of routes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105720980/outer-mongolia",
+    "https://www.mountainproject.com/area/106052076/west-mongolia",
+    "https://www.mountainproject.com/area/classics/105800933/siberia"
+   ]
+  }
+ },
+ "co_twilight_area": {
+  "_expect": {
+   "name": "Twilight Area",
+   "region": "Colorado"
+  },
+  "blurb": "Twilight Area sits in the Narrows of Poudre Canyon near Fort Collins and is mainly a sport-climbing venue. Most routes fall in the 5.11 and 5.12 range, with a smaller group between 5.8 and 5.10 and a few at 5.13, and there are also a handful of trad lines and boulder problems. Twilight Wall holds the most climbs, with medium-length routes on well-featured rock, and the cliff takes direct sun from about eight until noon in high season. Sunnyvale comes next and faces south, staying warm even in midwinter. Upper Midlife Wall, Wild Wall and The Gargoyle add a few more lines. Fall, winter and spring are the usual climbing seasons here.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109830765/twilight-area",
+    "https://www.mountainproject.com/area/109830784/twilight-wall",
+    "https://mountainproject.com/area/109831064/sunnyvale"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_trapper_dome": "Only one substantive page (Trapper Dome); the other pages found are a single small sub-area (Lower Tier, 8 climbs), a wrongly matched Sex Wall page from Utah, and parent-area or trip-report material.",
+  "ca_voodoo_garden": "Only the area page itself is substantive; the other fetched pages are two single-formation pages (one with a single route) and the parent Pinnacles page, which never mentions Voodoo Garden.",
+  "co_tin_cup_hogback_park": "Only one page found about the park (Mountain Project); the Jeffco climbing page never mentions it and no second page could be fetched.",
+  "ca_sunset_boulders": "Second source is a personal climbing blog; only one real page about the area."
+ }
+}

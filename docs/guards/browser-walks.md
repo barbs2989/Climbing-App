@@ -167,6 +167,42 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - `cancel-in-progress: true` is right **here and nowhere near a push-to-main guard**: a
       superseded production walk asks about a site that has since been redeployed, so it has
       no value. `check:ci-cancel` governs the push-triggered workflows; this is not one.
+    - **A `--url` walk is a REAL guest, and a real guest's Menu is short** (Menu redesign,
+      2026-12-02): the *Browsing as guest · Sign in* card and nothing account-only. So it has no
+      Groups tile and no Friends / Requests, which the local walk (auto-signed-in) does reach.
+      The Live site check failed every run from 2026-12-02 to 12-09 on a healthy site reading that
+      as "not reachable". Since then the walk records when it entered through *View as guest* and,
+      for that visitor only, skips Groups, the crew sub-views, the Groups tabs and the friends
+      count pair, and runs `guest-menu-is-short` instead: the guest card and Sign in are on the
+      Menu, and Friends, Requests and Groups are not. A broken guest Menu still fails.
+  - **Its climber is a guest with NOTHING since #4089 removed the seeded examples (2026-12-03).** The
+    floors and landmarks were seed-era, so correct empty states failed for six days: Groups 219 chars
+    against a floor of 245, Friends 236 with neither of its two sections, the Profile Activity tab
+    with no Year in Climbing banner. Floors now sit under each measured empty state and the landmark
+    is a line the empty screen itself draws. **What no walk renders any more:** "PEOPLE YOU’VE
+    CLIMBED WITH", "FRIENDS’ RECENT ACTIVITY" and the Year in Climbing banner, all of which need
+    a friend or a logged climb. `check:signed-in` has an account with both and is where they belong.
+    (Since #4209 it asserts the banner; the two Friends sections still need fixture data, see its entry.)
+  - **A floor sits about a quarter under the measurement, never a few characters under it**
+    (2026-12-09, review of the bullet above). Those floors were set 4 to 27 characters under what
+    each screen measured, and the measurement moves with the chrome: the bottom bar lost "Partners"
+    on 2026-12-02 and every screen measured 9 fewer, leaving Groups at 210 against 200 and Events at
+    249 against 245. One trimmed word would have failed a working screen, which is the fault the
+    bullet above repaired. A floor only says something drew; the landmark says what. So the floors
+    moved down (Groups 150, Your groups 170, Discover 200, Events 185, Friends 170, Activity 260) and
+    Groups (For you) gained a BODY landmark, "You haven’t joined a group yet. Discover groups ›":
+    its only landmark was the header line every Groups tab draws, so its body was proved by length
+    alone. That line is the guest's; a walk whose climber joins a group must change it.
+  - **A count group reads a screen’s own empty-state line as ZERO** (`zero` on a read in
+    `scripts/lib/screen-counts.mjs`, 2026-12-03). A list with nothing in it prints no number, so both
+    groups reported NOT COMPARED on every guest run. The line makes one read 0; the pair is still
+    compared, so a Profile that says 3 over a Logbook that says "Nothing here yet" fails, and a
+    screen with neither the number nor the line stays unmeasured. Tested on the captured guest
+    snapshot and four mutations of it. **Its limit:** the friends group compares two reads of ONE
+    screen, and at zero both reads come from the same "No friends yet" line, so that pair cannot
+    disagree at zero; it says only that the screen stated none. The objectives pair is two screens
+    and still compares. A failed friends read prints "Couldn’t load your friends", not the empty
+    line, so an outage stays unmeasured rather than reading as zero.
   - **It also asserts that two screens counting the SAME list agree** (`scripts/lib/screen-counts.mjs`),
     on the text it has already captured, so it costs no extra walk. #1203 is why: the Profile said
     *"My objectives · 3 active"* while the Logbook said *"4 climbs to go"* about one list, because the
@@ -198,6 +234,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - Case-tested 7/7 against REAL captures, no browser needed
       (`scripts/oneoff/inject-screen-count-cases.mjs`). Case 2 is not synthetic — it is the actual
       pre-#1203 recording, the standard `check:rls` case 1 is held to.
+    - **The objectives pair is RETIRED (2026-12-02, profile redesign).** The Profile's *My objectives ·
+      N active* lived on its Activity tab, which is gone; the Profile no longer states that count, so
+      there is no second statement to fork, and only the friends pair remains. The suite's two #1203
+      cases went with it; its two *never silent* cases (heading moved, screen never captured) now run
+      on the friends pair (4 cases). Bring a pair back the day a second screen states that count.
   - **The sample route detail is pinned by name** (`North Ridge (Complete)` in Washington
     under `USE_DB`, `West Slabs` in Utah on seed), so a rename or delete in the live DB
     turns this red on a PR whose author changed nothing. The failure separates the two
@@ -259,15 +300,23 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     a `role="dialog"` with a ✕ *Close*), so a walk that needs one opens it by its row
     (`button[data-crew-step="crew"|"day"|"meet"|"ready"|"gear"|"itin"]`) and closes it before
     reading the card again. There is no *View plan* any more.
+  - **CREWS AND FIND ARE TWO VIEWS OF ONE BAR TAB (2026-12-02): Partners left the bar; `discover` is the
+    Crews tab's Find view (`bar:false, view:"crew"`, label "Find").** The bar's Crews button opens Mine for an
+    account with a crew and Find for one without, so a walk that tapped it would capture whatever the ACCOUNT
+    decides, and a zero-state walk would capture Find twice in a row (the identical-screen rule). So both labels
+    go through `MENU_SCREENS` (`{ crewsView: "Mine" | "Find" }`): `openCrewsView` taps the bar's Crews, then the
+    *Mine · Find* switch (`[role="group"][aria-label="Crews view"]`). The route page's own sub-tab is ALSO labelled
+    "Find"; no walk reaches it through this map (check:axe looks only inside `[data-cm-route-tabs]`, the others
+    use their own sub-tab tap), and one must not start to.
   - **GROUPS IS A SCREEN OF ITS OWN (2026-10-14, Step 2 of the Facebook-style groups plan): NAV id
     `groups`, `bar:false` like Profile, opened by the Menu's "Groups" tile.** So it is in every
     guard's tab list (`check:screen-lists` demanded all twelve), and `MENU_SCREENS` maps it —
     `openFromMenu` now matches a tile by its first line of text when the control has no
-    `aria-label`, which the tiles do not. Its five tabs (For you · Your groups · Your activity ·
-    Discover · Events) are captured by the `groups-tabs-switch` flow, each with a 300 floor and a
-    heading landmark only its own body renders (`ALL YOUR GROUPS`, `EVENTS YOU’RE GOING TO`,
-    `GROUPS TO JOIN`, `UPCOMING IN YOUR GROUPS`); For you is the main walk's `Groups` capture and
-    the round-trip target. The 300 floor is **weak on its own** — the header and tab strip are ~250
+    `aria-label`, which the tiles do not. Its views (Your groups · Events · Discover since the 2026-12-02
+    redesign; For you and Your activity were folded in) are captured by the `groups-tabs-switch` flow,
+    each with a floor and a heading landmark only its own body renders (`GROUPS TO JOIN`,
+    `UPCOMING IN YOUR GROUPS`); Your groups is the main walk's `Groups` capture and the round-trip
+    target. The 300 floor is **weak on its own** — the header and tab strip are ~250
     — which is why the landmarks carry the proof. **Those headings carry their count on the same
     line** ("ALL YOUR GROUPS · 0"), and the landmark test was an exact whole-line match, so all
     five failed in CI on the first push, which I had not walked locally. `capture()` now also
@@ -339,6 +388,46 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   management compared `ownerId` against the seed id `0`, so a DB group's own owner got no
   controls), and **#688** (four more, below). Same shape every time: *seed-id logic meeting a
   uuid.*
+  - **It walks Friends and the Profile's Activity tab** (2026-12-03). `check:ui` asserted three
+    sections on the seeded demo; #4089 removed the seed, its climber became a guest with nothing,
+    and no walk rendered them. On the durable CI account this walk asserts what that account
+    really shows (read from run 47027361254 before any assertion was written): it is not told
+    "No friends yet", "See all friends (N)" agrees with the rows listed under it, and the Year in
+    Climbing banner is on the Activity tab. Two sections were on no account's screen then:
+    "PEOPLE YOU'VE CLIMBED WITH" lists past partners who are *not yet friends*, and the
+    account's only partner was its friend; "FRIENDS' RECENT ACTIVITY" needs a friend's logged
+    climb, and the mate had none.
+  - **Both fixtures now supply those two sections, and the walk asserts them** (2026-12-09, owner:
+    "do the test data"): each heading, and the count on the line after it ("1 to add",
+    "1 update").
+    - *The friend's climb.* The mate logs one climb on the fixture route. In CI the durable fixture
+      ensures it on the mate's own sign-in, only when missing.
+    - *The past partner.* The owner's log names a third climber as its partner. That climber is a
+      profile and nothing else, `@climbmatch-ci-partner`: made once, locally, by
+      `scripts/oneoff/create-ci-test-accounts.mjs --partner-only`. It never signs in, so CI holds
+      no secret for it; the durable fixture finds it by username and adds it to the owner's log on
+      the owner's sign-in. If the profile is missing the fixture SAYS so and carries on, and the
+      walk's own assertion fails naming it.
+    - **The mate's log is dated July and shared with "friends", and both halves matter.** 0368
+      tells a climber, anonymously, when anybody logs a route on their objectives within the last
+      30 to 90 days; this is a real route, so a test log dated today would ring real climbers'
+      bells on every fresh database. And "public" would put it on the route page. Do not "tidy"
+      either.
+    - `--partner-only` exists because the script's profile write sets location "CI" on every
+      account it touches, and the two original accounts have since been given an onboarded
+      climber's profile by the durable fixture. Re-running the whole script would undo that.
+    - Every walk that signs in as these accounts (`check:outage`, `check:axe`, message delivery)
+      now sees a Home and a Friends screen with a friend's climb on them.
+  - **Groups has a floor of 300 and must say `YOUR GROUPS · N`** (2026-12-03). The default 400
+    was met by content the account does not own: the "RECOMMENDED FOR YOU" example groups, and
+    the group of the outage job running beside it on the same durable account. When the example
+    groups stopped coming back, the complete screen for an account in one group measured 346
+    characters and failed as "blank or broken" (run 47034511289). A floor set by somebody
+    else's rows passes or fails with them; the heading is what proves this account's list drew.
+    The Groups redesign (#4206) renamed it "All your groups · N" and nobody updated this test, so
+    every signed-in walk on main failed with the screen drawn correctly (found 2026-12-10). The
+    test now accepts `ALL YOUR GROUPS · N` as well as the old spelling. A PR that renames a heading
+    a walk tests should grep `scripts/` for the old wording.
   - **A fixture crew proposes days counted from TODAY** (`fixtureCrewDays()` in
     `scripts/lib/ui-fixture.mjs`, 2026-11-24). Every fixture crew carried a fixed day from
     September or October 2026. Since #3816 a crew whose last proposed day is more than 14 days
@@ -629,6 +718,43 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     label everyone sees, so reverting the `isCreator` fix left it **green**. Only injection
     found that. `+ Mod` is gated on `isCreator`, the visibility toggle on `isMod`; they are
     different questions and must be asserted separately.
+- **Three reds on main after the Profile and Messages redesigns (run 48367509405, 2026-12-09), none
+  of them seen before merge because browser walks do not run on a PR.** (1) `check:ui`: a LANDMARK
+  is a string compared with a whole rendered line (`lines.has(want)`), so the RegExp written for
+  `Profile:Skills` could never match; and its floor (240) came from the zero walk's signed-in
+  account, while this walk's guest measures 218. It is now the string `CERTIFICATIONS` and 160.
+  (2) `check:message-delivery`: the redesigned inbox draws *Coming up* (crews) before the direct
+  chats arrive and shows no loading line once it has any row, so `settledText` returned on a page
+  that had not finished. The probe now waits, bounded at 30 s, for the sender to be drawn before
+  it reads the list; the assertions are unchanged. (3) `check:outage` was RIGHT: the new Profile
+  said *No disciplines picked yet.*, *No grades yet.* and *No logged climbs yet* with every read
+  failing. That was fixed in the app (`MeTab`, `FullProfile`), not in the guard.
+  (4) A fourth, which main PASSED by accident: `vouchesGivenOpen` is drawn only by the Profile
+  screen's Vouches tab since the redesign, and `MeTab` closes it on any other, so `?z=` flipped a
+  flag nothing read. `check:signed-in` counts "a line that was not in the tab's baseline" as the
+  overlay opening, and a Logbook line that arrived late satisfied it on main; the next run it did
+  not. `FLAG_PREP` in `scripts/lib/overlay-scaffold.mjs` first put the app on that tab, but that made the
+  Vouches tab's own lines (absent from the Overview baseline) count as the overlay opening, so a
+  broken modal still passed (review of #4284). The fix moved to the app: `MeTab` draws the modal over
+  any profile tab, and the entry is gone. **Fix a sub-view-only flag in the app where you can**; a
+  `FLAG_PREP` entry needs a baseline taken on that same sub-view. "Added a line" is evidence a
+  screen changed, not that the named overlay is what changed it.
+  **A race, fixed 2026-12-09:** `check:signed-in` now opens *Crew chat* from the fixture's OWN crew
+  card (`#crewcard-db_<fixture.crew.id>`; `durableFixture` hands the durable card crew's id back, as
+  `createFixture` always did), falling back to the first button only when that card carries none.
+  **The `db_` matters:** the app names a database crew `"db_" + row.id`, so the first version of
+  this, which asked for `#crewcard-<uuid>`, found no card and fell back on every run without
+  failing (run 48441409415). A fallback that logs and carries on hides its own miss: the proof the
+  own-card path works is the line `opened the chat from the fixture's own crew card` in the job
+  log, not a green job.
+  What it replaced: `check:signed-in` opened the FIRST *Crew chat* on the Crews tab, and
+  the durable accounts are shared, so another job's World Wall crew (`check:message-delivery`
+  makes one per run and tears it down, and a second run in flight doubles that) can be first, and
+  mid-teardown it holds only the owner: the header reads *Just you so far* and the walk fails
+  *the "You + N climbers" header is not on screen* (run 48378558768; it passed re-run alone). The
+  assertion must not be relaxed, since *Just you so far* is also what a dropped uuid member (#569)
+  would print, and it was not relaxed: it is now asked of the crew the fixture seated two climbers
+  in. Two walk runs at once still share the accounts, so one at a time remains the safer habit.
 - **`check:message-delivery`** is the **first guard here that involves two people**. Every other
   browser guard signs in as at most one account and reads its own screens — `check:ui` walks the
   demo logged out, `check:zero` a new account with nothing, `check:signed-in` and `check:outage` a
@@ -934,6 +1060,19 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     else's route is a defect that *"a row exists"* cannot see. `check:message-delivery` proves a DM
     renders in the recipient's inbox and never touches the share control, so this asserts the
     **write** and leaves the render to that guard rather than covering it twice.
+  - **`?zr=1` opens a SEED route the app itself no longer lists (2026-12-03).** #4089 removed the
+    seeded examples, so in a database build `ROUTES` is `[]` and `openRoute(ROUTES[0])` opened
+    nothing: every walk that needs a route page went red together from 2026-11-29 (`check:axe` on all
+    14 route screens, `check:selected-state`, `check:a11y-badges`, `check:pinned-dismiss`,
+    `check:outage`), with the app correct. The seed list is still in the source for the build with
+    no database, so `routeDetailTransform()` now also rewrites `ClimbMatchCore.jsx`
+    (`exposeWalkSeedRoutes`) to hand that list to the walks as `window.__WALK_SEED_ROUTES`, and the
+    opener reads it through `__walkRoutes()` when the app's own list is empty. The app's `ROUTES`
+    is left as it ships, so no list, count or search gains a seed climb. Payloads that were
+    deliberately made to SKIP after #4089 (`invitePrompt`, `listShareFor`; `quickLogFor` too, until the quick log was removed on 2026-12-09) still
+    skip: only the route opener and the two log-report openers use the fallback. The three
+    hand-run configs that rewrite the core file themselves (`camping-expand`, `derived-trailhead`,
+    `journey`) are unchanged; the first two still look for `const ROUTES=[`, an anchor #4089 removed.
   - **THE ROUTE PAGE IS REACHED WITH THE SHARED `?zr=1` OPENER, never by driving the browse
     navigation.** `scripts/journey.config.mjs` gained `buildOpener` for this, and
     `routeDetailTransform` with it because `check:overlay-discovery` requires every config calling
@@ -1392,7 +1531,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **BEHAVIOURAL, NOT VISUAL, and the first draft was wrong in the direction that matters.**
     "A sibling row where exactly one control has a different background" also describes a
     **primary action button**: that draft reported `[Accept | Decline]`,
-    `[Edit profile | Settings]` and `[Share profile | View public profile]` as tab bars with an
+    `[Edit profile | Settings]` and `[Edit profile | Preview | Settings]` (once `[Share profile | View public profile]`) as tab bars with an
     unannounced selection. None has a selected state to announce, and a guard that flags correct
     work is one people learn to ignore. The shape is identified by **doing** it — click a
     control, then look at its **siblings**: siblings also changed → a tab bar, wants
@@ -1703,6 +1842,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   that flag was false**, so `_anniv` produced `[]` and no anniversary could **ever** fire. Being spread into
   `mergedNotifs` beside four live sources hid that completely: the notification list worked,
   so nothing looked wrong. It now derives from the user's real `logs`.
+  - **One surface's read answering and the other's not is the DATABASE's, not a severed feed**
+    (2026-12-09). Each surface is a fresh page load and waits on its own `climb_logs` read. Run
+    48411802364 printed "notifications panel: ok" and then failed the Home dropdown with the read
+    still "pending" after 80s, on two attempts running; the same commit was green locally and on a
+    third attempt. The inconclusive exit ("the signed-in query never resolved", which
+    `ci-db-inconclusive.mjs` checks against a live one-row probe) used to need NOTHING to have
+    rendered. Now a surface whose read is still pending is loaded once more, and the run takes
+    that exit when EVERY failure is a still-pending read. A read that ANSWERS with the line missing
+    is never pending, so a severed path stays red, and a healthy database keeps a hang red too.
   - **Its anchors name App's own lines, so a rename there turns it red with the feature intact**
     (2026-11-24). #3787 gave your own logs their own reader, `useMyLogs(uid)`, and the scaffold
     still looked for `const myLogsQ=useUserLogs(uid);`. Two scheduled walks failed on ANCHOR LOST
@@ -1762,3 +1910,5 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     reverting `_anniv` to `MY_CLIMBS.map` fails; breaking the opener anchor fails on the
     58-character boot shell rather than passing over a blank app.
   - Runs on main every 4 hours via `render-guards.yml` (not on PRs since 2026-11-14); not a build gate (browser automation).
+
+- **`check:signed-in`: the per-run fixture's crew seats are BACKDATED** (2026-12-09). The trip recap lists a crewmate only if they were CONFIRMED before the trip day ended (`crew_trip_was_on`, 0527), and the confirm trigger stamps `confirmed_at = now()`. `ui-fixture.mjs` locks its main crew to yesterday, so seats made during the run were never on the trip, and `modal:recapId` failed on every LOCAL run while CI (the durable crew, seated weeks ago) passed. A PATCH of `confirmed_at`/`joined_at` to two days before the trip fixes it; the trigger fires only on `update of status`. Teardown still deletes the crew: `crew_keep_while_reportable` lets a call with no signed-in user through (verified by reading the crew back after a run).

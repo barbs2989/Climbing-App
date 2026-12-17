@@ -1,0 +1,1199 @@
+{
+ "wa_c_earwax_wall_empire_of_the_sun": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/114370878/empire-of-the-sun",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.13-",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/114370878/empire-of-the-sun",
+      "fact": "5.13- YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_c_earwax_wall_empire_of_the_sun",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Ben Gilkison, June 16, 2018. One source; a blank FA needs two.",
+   "bolts (null): MP gives 9 bolts and a 2-bolt anchor, but the row is a variation (shares The Antidote's start and Soul on Ice's crux and top): not proposed."
+  ],
+  "disputed": [],
+  "notes": "VARIATION / LINK-UP: MP says it shares the first 35 ft of The Antidote (wa_c_earwax_wall_the_antidote), breaks left on the slab, and joins Soul on Ice (wa_soul_on_ice) at its crux. Catalog defect (variation), reported; only access proposed. pitches 1 and length_m 27 (MP 90 ft) already stored. Only MP lists it; not in the Index guide."
+ },
+ "wa_killslug": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/106328749/killslug",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://www.mountainproject.com/route/108725416/slugshow?print=1",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.12b",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106328749/killslug",
+      "fact": "5.12b YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 30,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106328749/killslug",
+      "fact": "Sport, 100 ft (30 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_killslug",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: a 100 ft bolted line over a roof to an anchor, descended with one 60 m rappel. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/106328749/killslug"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_killslug",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "2 cams or nuts"
+    ],
+    "why": "gear is empty. MP protection: bolts, plus a couple of cams or nuts for the easier runout above bolt 4. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/106328749/killslug"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_killslug",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index; old value shown in from. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "bolts (null): MP gives no bolt count.",
+   "anchor (null): MP says fixed anchors only; type not stated.",
+   "fa: stored \"Greg Collum, Greg Child FFA: Andy deKlerk\" mixes the FA and the FFA in one string (MP gives the same names: FA Collum/Child, FFA deKlerk). Catalog defect, reported, not split (brief N)."
+  ],
+  "disputed": [],
+  "notes": "SAFETY (no stored prose to correct): the runout above bolt 4 needs a couple of cams or nuts; MP says the pitch may continue past more bolts and gear to a higher anchor, but that upper part looks overgrown; descent is one 60 m rappel from the anchor above the roof. An older MP Slugshow page said the Killslug roof still needed cleaning and new hardware. Shares its start with Sideshow (immediately left); Slugshow uses Killslug's first 5 bolts. Only MP describes this line: the Index guide (rakkup) Earwax Wall sector lists 7 climbs and Killslug is not one; theCrag mirrors MP (not independent). guide_stars stored 2 has no guide entry to check against."
+ },
+ "wa_earwax_wall_non_local_bark_house": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/125495635/non-local-bark-house",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_earwax_wall_non_local_bark_house",
+    "column": "length_m",
+    "from": null,
+    "to": 30,
+    "why": "length_m is null. MP: Trad, 100 ft (30 m). Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/125495635/non-local-bark-house"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_earwax_wall_non_local_bark_house",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null. This row is MISFILED (MP places it in the Upper Town Wall Central Wall Area, Ground-level Short Routes, not Earwax Wall); the land read is at the Earwax Wall coordinate, and batch L4 found the whole Upper Town Wall cliff inside the park layer.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "grade: stored 5.11c; MP gives 5.11d. One-source change: held.",
+   "fa (null): MP gives Terry Lien, Jon Nelson, Greg Olsen. One source; a blank FA needs two.",
+   "gear: MP says a standard Index rack plus extra thin gear; too vague for a list, not proposed.",
+   "pitches (null): MP implies one main pitch above an optional short approach pitch; no count stated."
+  ],
+  "disputed": [
+   "grade: stored 5.11c vs MP 5.11d."
+  ],
+  "notes": "MISFILED: MP files it under Upper Town Wall > (f) Central Wall Area > Ground-level Short Routes, as an alternative to the first pitch of Swim, from the trapezoidal ledge at the base of the Upper Town Wall. Clean-up candidate: belongs with the Central Wall area, not Earwax Wall. Never moved here. guide_stars 0 stored; no guide entry found."
+ },
+ "wa_perfect_perm": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/117035740/perfect-perm",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.12a/b",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/117035740/perfect-perm",
+      "fact": "5.12a/b YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 18,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/117035740/perfect-perm",
+      "fact": "Sport, 60 ft (18 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_perfect_perm",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: a 60 ft line of 8 bolts to an anchor. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/117035740/perfect-perm"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_perfect_perm",
+    "column": "bolts",
+    "from": null,
+    "to": 8,
+    "why": "bolts is null. MP protection: 8 bolts and an anchor. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/117035740/perfect-perm"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_perfect_perm",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index; old value shown in from. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "anchor: MP does not name the anchor type."
+  ],
+  "disputed": [],
+  "notes": "Just right of The Biology of Small Appliances. fa stored \"Liz Carpenter, Matt Carroll\" equals MP. Only MP describes it."
+ },
+ "wa_raggedy_andy": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/106328815/raggedy-andy",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_raggedy_andy",
+    "column": "pitches",
+    "from": 0,
+    "to": null,
+    "why": "pitches 0 is invalid. MP calls Raggedy Andy technically a variation of Soul on Ice: it starts on Soul on Ice, breaks left around bolt 7 and finishes at the Young Cynics anchor, so it has no anchor of its own (brief AK: a variation with no own anchor -> null).",
+    "evidence": [
+     "https://www.mountainproject.com/route/106328815/raggedy-andy"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_raggedy_andy",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index; old value shown in from. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "grade: stored 5.12b; MP now gives 5.12a. One-source change to an existing grade: held.",
+   "bolts: MP gives \"8 or 9\" bolts (two counts): held.",
+   "anchor: MP says bolted anchors with chains, but they are the shared Young Cynics anchor; variation row, not proposed.",
+   "fa: stored \"FA: Jeff Baird, Max Dufford\" carries a junk \"FA: \" prefix; names agree with MP. Reformat adds no fact: reported only."
+  ],
+  "disputed": [
+   "grade: stored 5.12b vs MP 5.12a.",
+   "variations: stored text says Raggedy Ann goes at 5.12a and traverses left from the FOURTH bolt to the same anchors; MP's Soul on Ice page has Anne leave at bolt 10 and Andy at bolt 7, and the Anne page says Andy leaves at bolt 5 and Anne at bolt 7. MP grades Anne 5.11+, not 5.12a. The stored variation text is wrong on the grade and uncertain on the bolt."
+  ],
+  "notes": "NOT A DUPLICATE of Raggedy Anne: two different exits off Soul on Ice (different branch points and grades, 5.12a vs 5.11+), both ending at the Young Cynics anchor. Both rows are variations of wa_soul_on_ice (catalog defect: variation rows; MP lists each as its own route, no independent publisher lists either; the Index guide does not list them). Fixes limited to access and pitches. SAFETY: MP says a 60 m rope is required; closely spaced bolts at the split cause rope drag (skip or back-clean one). length_m 24 matches MP 80 ft; not ledgered (variation row)."
+ },
+ "wa_raggedy_anne": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108725410/raggedy-anne",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_raggedy_anne",
+    "column": "pitches",
+    "from": 0,
+    "to": null,
+    "why": "pitches 0 is invalid. MP: Raggedy Anne shares the lower part of Soul on Ice and breaks left near its top to the Young Cynics anchor, so it has no anchor of its own (variation -> null).",
+    "evidence": [
+     "https://www.mountainproject.com/route/108725410/raggedy-anne"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_raggedy_anne",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index; old value shown in from. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "grade: stored 5.11c/d; MP gives 5.11+ (route list) and 5.11d (Soul on Ice page text). One source, and the two MP figures differ: held.",
+   "bolts: not stated."
+  ],
+  "disputed": [
+   "grade: stored 5.11c/d vs MP 5.11+ / 5.11d.",
+   "branch point: MP Anne page says bolt 7, MP Soul on Ice page says bolt 10."
+  ],
+  "notes": "Separate line from Raggedy Andy (see that row); both are variations of wa_soul_on_ice ending at the Young Cynics anchor (catalog defect: variation row). Name spelt \"Anne\" on its own MP page and \"Ann\" on Soul on Ice's page and in wa_raggedy_andy.variations. MP notes it was very clean as of Nov 2025. length_m 21 matches MP 70 ft; not ledgered (variation row)."
+ },
+ "wa_sideshow": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/106235537/sideshow",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://rakkup.com/guidebook/index-rock-climbing/sideshow/c25327",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10d",
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106235537/sideshow",
+      "fact": "5.10d YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     },
+     {
+      "url": "https://rakkup.com/guidebook/index-rock-climbing/sideshow/c25327",
+      "fact": "Sideshow 5.10d, Sport, 3 stars",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 24,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106235537/sideshow",
+      "fact": "Sport, 80 ft (24 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_sideshow",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: a fully bolted 80 ft face line, crux just below the chains, lowering from Mussy Hooks. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/106235537/sideshow"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_sideshow",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index; old value shown in from. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: not stated (MP says bring 8 or so draws).",
+   "anchor: MP says Mussy Hooks; no house spelling for that, not proposed.",
+   "guide_stars: stored 3 equals the guide's 3 stars; not ledgered."
+  ],
+  "disputed": [
+   "fa: stored \"Greg Collum, Matt Kerns, Larissa Collum 1989\"; MP gives the same three names with \"~1990\". Year differs; not changed (one source, approximate)."
+  ],
+  "notes": "Starts from a belay bolt on top of the big block just left of the Earwax crack. The Black Flag of the Schwarzer Kamin uses its first two bolts; Slugshow finishes on its last two bolts. MP gives the direct start as 5.11+ (joins near bolt 4); the stored variations entry says 5.11d. Grade locked agree-2: MP and the Index guide (rakkup) both give 5.10d. MP: large roofs above can keep it dry in light rain."
+ },
+ "wa_slugshow": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108725416/slugshow",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://www.mountainproject.com/route/108725416/slugshow?print=1",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_slugshow",
+    "column": "pitches",
+    "from": 0,
+    "to": null,
+    "why": "pitches 0 is invalid. MP: Slugshow combines the first 5 bolts of Killslug with the last 2 bolts of Sideshow and finishes at Sideshow's anchor: a link-up with no anchor of its own (-> null).",
+    "evidence": [
+     "https://www.mountainproject.com/route/108725416/slugshow"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_slugshow",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index; old value shown in from. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "grade: stored 5.11c/d; MP now 5.11d (an older MP print page showed 5.11c/d). One-source change: held.",
+   "bolts: 7, but all shared with Killslug and Sideshow (link-up row): not proposed."
+  ],
+  "disputed": [
+   "grade: stored 5.11c/d vs current MP 5.11d."
+  ],
+  "notes": "NOT A DUPLICATE of Sideshow, but a LINK-UP of two rows: wa_killslug (bolts 1-5) into wa_sideshow (last 2 bolts and anchor). Catalog defect (link-up), reported; fixes limited to access and pitches. An MP comment calls it dirty, needing a scrub. length_m 20 matches MP 65 ft; not ledgered (link-up row). Only MP lists it; not in the Index guide."
+ },
+ "wa_soul_on_ice": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/106328724/soul-on-ice",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://www.mountainproject.com/route/114370878/empire-of-the-sun",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.12d",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106328724/soul-on-ice",
+      "fact": "5.12d YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 30,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106328724/soul-on-ice",
+      "fact": "Sport, 100 ft (30 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_soul_on_ice",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: a 100 ft bolted line (about 12 bolts) to an anchor; a 60 m rope reaches the ground. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/106328724/soul-on-ice"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_soul_on_ice",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index; old value shown in from. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: MP says \"~12\": approximate, held.",
+   "anchor: MP says an anchor with lowering carabiners; no house spelling stated, not proposed.",
+   "fa: stored \"Andy Deklerk\" equals MP; MP gives no year."
+  ],
+  "disputed": [],
+  "notes": "Parent line of the Raggedy Andy and Raggedy Anne variations (both leave it and finish at the Young Cynics anchor) and of Empire of the Sun's finish. MP (Empire of the Sun page) says all of Soul on Ice's crux bolts were replaced. Only MP describes it; not in the Index guide; guide_stars stored 1 cannot be checked. SAFETY: 60 m rope needed to lower to the ground."
+ },
+ "wa_sweatshop": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/117715737/sweatshop",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.12b",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/117715737/sweatshop",
+      "fact": "5.12b YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 21,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/117715737/sweatshop",
+      "fact": "Sport, 70 ft (21 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_sweatshop",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: a 70 ft line of 9 bolts to chains. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/117715737/sweatshop"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_sweatshop",
+    "column": "bolts",
+    "from": null,
+    "to": 9,
+    "why": "bolts is null. MP protection: 9 bolts (rebolted). Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/117715737/sweatshop"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_sweatshop",
+    "column": "anchor",
+    "from": null,
+    "to": "Chain anchor",
+    "why": "anchor is null. MP protection: chains. House spelling \"Chain anchor\". Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/117715737/sweatshop"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_sweatshop",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index; old value shown in from. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [],
+  "disputed": [],
+  "notes": "SAFETY: MP says it was recently rebolted after hardware problems (old hardware should not be trusted if met). Two starts. Just left of Domestic Bliss. fa stored \"Collum, de Klerk and Kerns\" equals MP (no first names, no year). Not in the Index guide; guide_stars stored 1 cannot be checked."
+ },
+ "wa_c_earwax_wall_the_antidote": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108725423/the-antidote",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.13a",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/108725423/the-antidote",
+      "fact": "5.13a YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 27,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/108725423/the-antidote",
+      "fact": "Sport, 90 ft (27 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_c_earwax_wall_the_antidote",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Jeff Baird & Max Dufford. One source; a blank FA needs two.",
+   "bolts (null): not stated."
+  ],
+  "disputed": [],
+  "notes": "Center of the slab between The Biology of Small Appliances and Soul on Ice. Empire of the Sun uses its first 35 ft. pitches 1 already stored, not ledgered (no source states a count). Only MP describes it."
+ },
+ "wa_the_biology_of_small_appliances": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/107407272/the-biology-of-small-appliances",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://rakkup.com/guidebook/index-rock-climbing/biology-of-small-appliances/c39527",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "length_m",
+    "value": 26,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/107407272/the-biology-of-small-appliances",
+      "fact": "Sport, 85 ft (26 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_the_biology_of_small_appliances",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: an 85 ft arete with 8 bolts to a 2-bolt chain anchor. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/107407272/the-biology-of-small-appliances"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_the_biology_of_small_appliances",
+    "column": "bolts",
+    "from": null,
+    "to": 8,
+    "why": "bolts is null. MP protection: 8 bolts and a 2-bolt anchor. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/107407272/the-biology-of-small-appliances"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_the_biology_of_small_appliances",
+    "column": "anchor",
+    "from": null,
+    "to": "Chain anchor",
+    "why": "anchor is null. MP: 8 bolts to a 2-bolt anchor, and the description climbs to the chains. House spelling \"Chain anchor\". Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/107407272/the-biology-of-small-appliances"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_the_biology_of_small_appliances",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index; old value shown in from. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "guide_stars: stored 2; the Index guide (rakkup) gives 4 stars. Changing an existing nonzero rating needs two sources: reported."
+  ],
+  "disputed": [
+   "grade: stored and MP header 5.12; the Index guide gives 5.12a; MP's own description calls the climbing 5.11+. A plain 5.12 does not agree with 5.12a: not locked, not changed."
+  ],
+  "notes": "Rightmost bolted route on Earwax Wall (the first one reached). fa stored \"Max Dufford and Greg Olson, 1989\" equals MP."
+ },
+ "wa_the_black_flag_of_the_schwarzer_kamin": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108928507/the-black-flag-of-the-schwarzer-kamin",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-black-flag-of-the-schwarzer-kamin/c39523",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10d",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/108928507/the-black-flag-of-the-schwarzer-kamin",
+      "fact": "5.10d YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 18,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/108928507/the-black-flag-of-the-schwarzer-kamin",
+      "fact": "Sport, 60 ft (18 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_the_black_flag_of_the_schwarzer_kamin",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: a 60 ft line of 8 bolts to a two-bolt anchor with fixed biners. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108928507/the-black-flag-of-the-schwarzer-kamin"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_the_black_flag_of_the_schwarzer_kamin",
+    "column": "bolts",
+    "from": null,
+    "to": 8,
+    "why": "bolts is null. MP protection: 8 bolts. Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108928507/the-black-flag-of-the-schwarzer-kamin"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_the_black_flag_of_the_schwarzer_kamin",
+    "column": "anchor",
+    "from": null,
+    "to": "Bolted anchor",
+    "why": "anchor is null. MP: top anchor is two bolts with fixed biners. House spelling \"Bolted anchor\". Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108928507/the-black-flag-of-the-schwarzer-kamin"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_the_black_flag_of_the_schwarzer_kamin",
+    "column": "guide_stars",
+    "from": null,
+    "to": 3,
+    "why": "guide_stars is null. The Index guide's own climb page gives 3 stars. Filling from null on the guide alone is allowed (brief AI).",
+    "evidence": [
+     "https://rakkup.com/guidebook/index-rock-climbing/the-black-flag-of-the-schwarzer-kamin/c39523"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_the_black_flag_of_the_schwarzer_kamin",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index; old value shown in from. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [],
+  "disputed": [],
+  "notes": "Own line, listed separately by MP and the Index guide (the guide gives no grade on its teaser page). Starts like Sideshow on the leaning flake and uses Sideshow's first two bolts, then goes left into a groove; finishes about 10 ft right of where Domestic Violence crosses the roof. SAFETY: the bottom can seep; MP suggests moving left onto Tree-studded House of Helene at the roof when it does. fa stored \"Eric Hirst, Jon Nelson (5/2014)\" equals MP."
+ },
+ "wa_tree_studded_house_of_helene": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108149291/tree-studded-house-of-helene",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/108149291/tree-studded-house-of-helene",
+      "fact": "5.11c YDS, Trad",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_tree_studded_house_of_helene",
+    "column": "pitches",
+    "from": 0,
+    "to": null,
+    "why": "pitches 0 is invalid. MP states no count, length or anchor; 0 -> null.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108149291/tree-studded-house-of-helene"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_tree_studded_house_of_helene",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "cams to 2 in"
+    ],
+    "why": "gear is empty. MP protection: gear to 2 in; small cams work where the old pins above the roof are gone. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/108149291/tree-studded-house-of-helene"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_tree_studded_house_of_helene",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index; old value shown in from. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP lists it as unknown."
+  ],
+  "disputed": [],
+  "notes": "SAFETY (no stored prose to correct): MP says the route once had three fixed pieces and the pins above the roof may be gone; do not count on fixed gear. If the start below the roof is wet, MP suggests climbing in from The Black Flag and joining at the roof. MP says it was once known under another name (not given). Not in the Index guide's 7-route Earwax list (the guide lists Domestic Violence 5.11d trad, which MP places as a different line crossing the roof left of Black Flag)."
+ },
+ "wa_young_cynics": {
+  "area": "wa_earwax_wall",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108149281/young-cynics",
+    "https://www.mountainproject.com/area/106328720/earwax-wall",
+    "https://rakkup.com/guidebook/index-rock-climbing/earwax-wall/s13064",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-upper-town-wall-left/s10842",
+    "https://rakkup.com/guidebook/index-rock-climbing/young-cynics/c25329",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.12d",
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/108149281/young-cynics",
+      "fact": "5.12d YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     },
+     {
+      "url": "https://rakkup.com/guidebook/index-rock-climbing/young-cynics/c25329",
+      "fact": "Young Cynics 5.12d, Sport, 3 stars",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 23,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/108149281/young-cynics",
+      "fact": "Sport, 75 ft (23 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_young_cynics",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: a 75 ft bolted line over a roof to the Earwax belay. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108149281/young-cynics"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_young_cynics",
+    "column": "bolts",
+    "from": null,
+    "to": 9,
+    "why": "bolts is null. MP protection: 9 bolts (one is a large glue-in ring bolt at the crux). Single source.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108149281/young-cynics"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_young_cynics",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "Stale National Forest template (Skykomish RD, Northwest Forest Pass, Mount Persis notes), wrong for Index; old value shown in from. Brief AR section 2: at Earwax Wall (47.8233,-121.56782) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101800300100 owned by WA STATE OF PARKS & REC (layers read for this batch on 2026-12-09). Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56782,47.8233&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "guide_stars: stored 2; the Index guide (rakkup) gives 3 stars. Changing an existing nonzero rating needs two sources: reported.",
+   "fa: stored \"Greg Collum 1988\"; MP lists the FA as unknown. Not changed."
+  ],
+  "disputed": [],
+  "notes": "Grade locked agree-2: MP and the Index guide both 5.12d. The guide calls it the first route on the upper wall bolted with a power drill. Its anchor is shared with Earwax, and the Raggedy Andy/Anne variations finish there. The stored variations entry (grab the ring bolt = 5.12b A0) is not on MP; left alone."
+ }
+}

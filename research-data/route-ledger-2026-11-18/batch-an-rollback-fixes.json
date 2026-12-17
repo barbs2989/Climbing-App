@@ -1,0 +1,103 @@
+{
+ "note": "Values replaced by the owner-approved batch-an scalar fixes, 2026-12-09",
+ "rollback": [
+  {
+   "table": "routes",
+   "id": "wa_in_tune_and_on_time",
+   "before": {
+    "pitches": 0
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_in_tune_and_on_time",
+   "before": {
+    "length_m": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_lower_rhythm_perfect_pitch",
+   "before": {
+    "anchor": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_lower_rhythm_5_10_in_b_minor",
+   "before": {
+    "anchor": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_5_10_in_b_major_top_roping",
+   "before": {
+    "pitches": 0
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_lower_rhythm_summer",
+   "before": {
+    "bolts": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_the_metronome",
+   "before": {
+    "pitches": 0
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_with_apologies_to_kenny_g",
+   "before": {
+    "pitches": 0
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_with_apologies_to_kenny_g",
+   "before": {
+    "length_m": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_with_apologies_to_kenny_g",
+   "before": {
+    "bolts": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_with_apologies_to_kenny_g",
+   "before": {
+    "anchor": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_four_cords_and_an_attitude",
+   "before": {
+    "pitches": 0
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_four_cords_and_an_attitude",
+   "before": {
+    "length_m": null
+   }
+  },
+  {
+   "table": "routes",
+   "id": "wa_beetle_bailey_slab_beetle_bailey_p1",
+   "before": {
+    "bolts": null
+   }
+  }
+ ]
+}

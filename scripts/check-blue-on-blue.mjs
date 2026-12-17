@@ -159,7 +159,7 @@ if (want("routes")) for (const st of SUBTABS) {
     await page.waitForFunction(() => window.__routeOpen === true, null, { timeout: 30000 }).catch(() => {});
     if (st !== "Overview") {
       const got = await page.evaluate((t) => { const b = [...document.querySelectorAll('[role="tab"], button')].find((x) => x.textContent.trim() === t); if (b) { b.click(); return true; } return false; }, st);
-      if (!got) continue; // a crag climb has no Plan tab, by design; check:axe owns reachability
+      if (!got) continue; // every route has all six tabs since 2026-12-02; a missing one FAILS check:axe, which owns reachability
     }
     await settledText(page, { timeout: 20000 }).catch(() => {});
     await scan(page, `route·${st}`);

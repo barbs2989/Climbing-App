@@ -1,0 +1,50 @@
+[
+ {"id":"co_east_ridge_the_citadel_clear_creek_co","waypoints":[
+  {"type":"Water","name":"Herman Lake","elev":11964,"distMi":3.17,"add":true,"sources":["https://www.cmc.org/education-adventure/trips/routes-places/herman-lake"],"note":"CMC: Herman Gulch trailhead (about 10,300 ft) to Herman Lake 3.17 mi, lake 11,964 ft"}
+ ],"unresolved":"No published distance to the Citadel saddle or summit."},
+ {"id":"co_mount_hope_east_ridge","waypoints":[
+  {"i":0,"name":"Mount Hope summit","distMi":3.6,"sources":["https://www.climb13ers.com/colorado-13ers/mount-hope"],"note":"Climb13ers standard East Ridge 7.2 mi round trip, halved; trailhead name not confirmed (Sheep Gulch side per SummitPost)"}
+ ],"unresolved":"Trailhead name and elevation not confirmed."},
+ {"id":"co_mount_oxford_via_mount_belford","waypoints":[
+  {"i":0,"name":"Mount Oxford summit","distMi":5.5,"sources":["https://www.14ers.com/route.php?route=oxfo2","https://summitpost.org/mountain/150480"],"note":"11 mi round trip from Missouri Gulch via Belford (out and back over Belford), halved; both sources agree on 11"}
+ ],"unresolved":"Belford summit distance not read."},
+ {"id":"co_mount_shavano_east_slopes","waypoints":[
+  {"type":"Trailhead","name":"Shavano/Tabeguache trailhead","elev":9750,"distMi":0,"add":true,"sources":["https://www.14ers.com/route.php?route=shav1"],"note":"14ers.com trailhead elevation"},
+  {"type":"Junction","name":"Halfway corner","elev":11200,"distMi":2.5,"add":true,"sources":["https://www.14ers.com/route.php?route=shav1"],"note":"14ers.com route description: corner at 2.5 mi, about 11,200 ft"},
+  {"i":0,"name":"Mount Shavano summit","distMi":5,"sources":["https://www.14ers.com/route.php?route=shav1"],"note":"10 mi round trip halved"}
+ ],"unresolved":""},
+ {"id":"co_mount_sherman_southwest_ridge","waypoints":[
+  {"type":"Trailhead","name":"Fourmile Creek gate","elev":12000,"distMi":0,"add":true,"sources":["https://www.14ers.com/route.php?route=sher1"],"note":"14ers.com: standard start at the 12,000 ft gate (winter closure start at 11,100 ft would be longer)"},
+  {"i":0,"name":"Mount Sherman summit","distMi":2.6,"sources":["https://www.14ers.com/route.php?route=sher1"],"note":"5.25 mi round trip from the 12,000 ft gate, halved"}
+ ],"unresolved":""},
+ {"id":"nh_whitney_gilman_ridge","waypoints":[],"unresolved":"Only a 7-8 minute walk from the lot stated in MP; no mileage found."},
+ {"id":"nv_mount_rose_mount_rose_trail","waypoints":[
+  {"type":"Trailhead","name":"Mount Rose Summit trailhead","elev":8911,"distMi":0,"add":true,"sources":["https://www.summitpost.org/mountain/150662"],"note":"SummitPost trailhead elevation 8,911 ft"},
+  {"i":0,"name":"Mount Rose summit","distMi":5.2,"sources":["https://www.summitpost.org/mountain/150662"],"note":"SummitPost: 5.2 mi on the new trail (6 on the old); Komoot about 5.0, Tahoe Trail Guide about 5.5 (11 round trip)"}
+ ],"unresolved":""},
+ {"id":"ny_allen_mountain_allen_brook_herd_path","waypoints":[
+  {"i":0,"name":"Allen Mountain summit","distMi":8.5,"sources":["https://www.lakeplacid.com/do/hiking/allen-mountain","https://cnyhiking.com/AllenMountain.htm"],"note":"guides give 17 to 18 mi round trip from Upper Works area, halved (17 used); herd path leaves the trail near 5.2 mi"}
+ ],"unresolved":"Exact trailhead (Upper Works vs Adams lot) not stated in the snippets."},
+ {"id":"ny_big_slide_mtn_the_brothers_trail","waypoints":[
+  {"type":"Trailhead","name":"The Garden trailhead","distMi":0,"add":true,"sources":["https://www.lakeplacid.com/hiking/big-slide"],"note":"Brothers trail starts at the Garden lot, Keene Valley"},
+  {"i":0,"name":"Big Slide Mtn. summit","distMi":3.4,"sources":["https://www.lakeplacid.com/hiking/big-slide","https://whitefaceregion.com/hiking/big-slide"],"note":"Lake Placid guide 6.8 mi round trip halved and Whiteface guide 3.4 one way; Wikipedia says 4.0 and Pure Adirondacks 3.9"}
+ ],"unresolved":"The slide base the route uses is off the summit trail; MP only says a bushwhack west from the trail junction at about 4 mi."},
+ {"id":"ny_cascade_mountain_slide","waypoints":[],"unresolved":"Only the summit-trail distance (2.4 mi) found; the slide start is not given."},
+ {"id":"ny_mount_marcy_van_hoevenberg_trail","waypoints":[
+  {"i":0,"name":"Adirondack Loj","distMi":0,"sources":["https://www.lakeplacid.com/hiking/mount-marcy"],"note":"trail start"},
+  {"type":"Junction","name":"Marcy Dam","distMi":2.3,"add":true,"sources":["https://www.onxmaps.com/hiking/9e7qel41n61y/mount-marcy-via-van-hoevenberg-trail"],"note":"onX route log, 2.3 mi from the Loj"},
+  {"i":1,"name":"Mount Marcy summit","distMi":7.4,"sources":["https://www.lakeplacid.com/hiking/mount-marcy","https://atlasobscura.com/places/mount-marcy"],"note":"7.4 mi one way, two sources agree"}
+ ],"unresolved":"Indian Falls mileage varies 4.3 to 5 mi, left out."},
+ {"id":"or_aneroid_lake_peaks_petes_point_north_ridge","waypoints":[
+  {"type":"Trailhead","name":"Wallowa Lake Trailhead","distMi":0,"add":true,"sources":["https://summitpost.org/mountain/153193"],"note":"start of the Aneroid Lake approach"},
+  {"type":"Water","name":"Aneroid Lake","distMi":6,"add":true,"sources":["https://summitpost.org/mountain/153193","https://www.axios.com/local/portland/2026/09/04/backpacking-wallowas-oregon-4-day-loop"],"note":"about 6 mi from the trailhead, two sources agree"}
+ ],"unresolved":"Tenderfoot Pass and Pete's Point distances conflict between sources (6+1 vs 8.4); left out."},
+ {"id":"or_northwest_ridge","waypoints":[
+  {"type":"Water","name":"Green Lakes","distMi":4.4,"add":true,"sources":["https://www.theoutbound.com/oregon/backpacking/basecamp-at-green-lakes","https://www.mountainproject.com/route/108309829"],"note":"Outbound 4.4 mi to the lakes; MP route text says 4.2"}
+ ],"unresolved":"No distance for the saddle or summit."},
+ {"id":"or_diamond_peak_southwest_ridge","waypoints":[
+  {"type":"Trailhead","name":"Pioneer Gulch Trailhead","distMi":0,"add":true,"sources":["https://www.mountainproject.com/route/200328362/southwest-ridge"],"note":"MP names Pioneer Gulch trailhead as the start"},
+  {"i":0,"name":"Diamond Peak summit","distMi":4,"sources":["https://summitpost.org/pioneer-gulch-southwest-ridge/168184"],"note":"SummitPost 8 mi round trip, halved"}
+ ],"unresolved":""},
+ {"id":"or_krag_peak_southeast_ridge_from_crater_lake","waypoints":[],"unresolved":"Only that Little Kettle Creek trail meets East Eagle about 0.1 mi from the East Eagle trailhead; no mileage to Crater Lake or Krag found."}
+]

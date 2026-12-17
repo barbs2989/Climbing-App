@@ -1,0 +1,117 @@
+[
+ {
+  "id": "wy_north_face_left",
+  "trailhead": "Big Sandy Opening Trailhead",
+  "waypoints": [],
+  "unresolved": "Mitchell Peak north face is reached from camps above Lonesome Lake, a disputed place left out; no other published distance."
+ },
+ {
+  "id": "wy_west_buttress",
+  "trailhead": "Big Sandy Opening Trailhead",
+  "waypoints": [],
+  "unresolved": "MP names three possible trailheads (Big Sandy, Scab Creek, Dickinson Park) and says only that it is far; no distance found."
+ },
+ {
+  "id": "wy_regular_route",
+  "trailhead": "Lupine Meadows Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "elev": 6732,
+    "distMi": 0,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ],
+    "note": "repeated from round 2: Wikipedia trailhead height"
+   },
+   {
+    "type": "Junction",
+    "name": "The Meadows (Garnet Canyon)",
+    "elev": null,
+    "distMi": 4.7,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://hikingwalking.com/destinations/wy/wy_gt/grand_teton_np/garnet_canyon/garnet_canyon_detail"
+    ],
+    "note": "repeated from round 2: one guide page, 4.7 mi; single source | reviewer: confirmed; hikingwalking.com 9.4 mi round trip (4.7), another guide about 4.8"
+   }
+  ],
+  "unresolved": "Red Sentinel sits in the col below Disappointment Peak's west face, above the Caves; no published distance to it. Lower Saddle left out because the route does not go there."
+ },
+ {
+  "id": "bc_mount_rexford_west_ridge",
+  "trailhead": "Nesakwatch Creek FSR road end",
+  "waypoints": [],
+  "unresolved": "Sources give only round-trip totals that include road walking and the trailhead moves as the road washes out; no clean one-way figure."
+ },
+ {
+  "id": "ca_white_peregrines",
+  "trailhead": "Pine Creek Trailhead",
+  "waypoints": [],
+  "unresolved": "Only MP's 'about 8 miles' to Granite Park (an about-N reading, one source, no named page for stages); left out."
+ },
+ {
+  "id": "ca_all_i_need_is_a_hula_hoop_so_people_don_t_wonder",
+  "trailhead": "Lake George",
+  "waypoints": [],
+  "unresolved": "TJ Lake trail distance from Lake George ranges 0.5 to 1.5 mi across sources, which disagree; left out."
+ },
+ {
+  "id": "ca_bromancing_the_stone",
+  "trailhead": "Lake George",
+  "waypoints": [],
+  "unresolved": "TJ Lake trail distance from Lake George ranges 0.5 to 1.5 mi across sources, which disagree; left out."
+ },
+ {
+  "id": "ca_timex_route",
+  "trailhead": "Lodgepole Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lodgepole Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/117701037"
+    ],
+    "note": "repeated from round 2"
+   },
+   {
+    "type": "Junction",
+    "name": "River crossing on the Tokopah Falls trail",
+    "elev": null,
+    "distMi": 1.5,
+    "sources": [
+     "https://www.mountainproject.com/route/117701037"
+    ],
+    "note": "repeated from round 2"
+   }
+  ],
+  "unresolved": "No published distance to the Watchtower base or top; MP only says within two easy miles of the car, which is an about reading."
+ },
+ {
+  "id": "ca_watchtower_ne_face",
+  "trailhead": "Leavitt Meadows Trailhead",
+  "waypoints": [],
+  "unresolved": "Only MP '15 miles +/-' to the tower (about reading, one source, long backcountry); no other page found."
+ },
+ {
+  "id": "ca_watchtower_north_face",
+  "trailhead": "Leavitt Meadows Trailhead",
+  "waypoints": [],
+  "unresolved": "Only MP '15 miles +/-' to the tower (about reading, one source, long backcountry); no other page found."
+ },
+ {
+  "id": "co_north_ridge_4",
+  "trailhead": "Herman Gulch Trailhead",
+  "waypoints": [],
+  "unresolved": "Citadel is reached off-trail past Herman Gulch or via Pettingell; only round-trip figures for Pettingell found, none for the Citadel."
+ },
+ {
+  "id": "co_superstar_couloir",
+  "trailhead": "St. Mary's Glacier Trailhead",
+  "waypoints": [],
+  "unresolved": "MP lists four approaches with no stated mileage for this couloir; the round 2 figures for other Indian Peaks routes use different trailheads."
+ }
+]

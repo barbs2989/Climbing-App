@@ -111,6 +111,9 @@ for (const rel of FILES) {
       // map — is a protocol key, never screen text.
       const cal = p.parent, cv = cal.type === "CallExpression" && cal.callee.type === "MemberExpression" ? cal.callee : null;
       if (cv && cv.property.name === "get" && cv.object.type === "MemberExpression" && cv.object.property.name === "headers") return;
+      // A CSS SELECTOR handed to querySelector(All) — `.leaflet-control-attribution`, the tile credit the map
+      // kit's Me button stands above (2026-12-02) — finds an element; it is never screen text.
+      if (cv && (cv.property.name === "querySelector" || cv.property.name === "querySelectorAll") && cal.arguments[0] === p.node) return;
       literals++; wording(p.node.value, p.node);
     },
     TemplateElement(p) { literals++; wording(p.node.value.cooked, p.node); },
@@ -150,7 +153,7 @@ if (words.length) {
 if (findings.length) {
   console.error(`\ncheck:no-rendered-sources FAILED — ${findings.length} screen(s) print a source field.`);
   console.error("The app carries no sources. Keep the honest signal if there is one — a status, a");
-  console.error("caveat — and drop the attribution; see VerifNote for how that was done.");
+  console.error("caveat — and drop the attribution.");
   process.exit(1);
 }
 console.log("\nok — no screen prints a field named source, sources or sourceNote, and no literal talks about sources");

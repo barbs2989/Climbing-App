@@ -69,12 +69,17 @@ function scoreSentence(s) {
 // column list without it rather than dying — this audit is most useful BEFORE the migration
 // runs, which is exactly when that column is missing.
 const COLS = "id,name,area_id,discipline,pitches,approach";
-let rows = await selectAll("routes", COLS + ",climbing_route", "", { pageSize: 1000 }).catch(() => null);
+let rows = await selectAll("routes", COLS + ",climbing_route,pitch_detail", "", { pageSize: 1000 }).catch(() => null);
 if (!rows) {
   console.log("note: routes.climbing_route not present yet (migration 0120 unapplied) — reporting without it.\n");
   rows = await selectAll("routes", COLS, "", { pageSize: 1000 })
     .catch(e => { console.error("read failed:", e.message); process.exit(1); });
 }
+// 2026-12-16: every climbing_route was folded into pitch_detail (CLIMBING ROUTE and ROUTE BREAKDOWN are one
+// section now) and the column emptied. What this audit calls a route's "climbing_route" is therefore its
+// breakdown: the same ground, the same question (does the approach prose repeat inside it?).
+rows = rows.map(r => (Array.isArray(r.climbing_route) && r.climbing_route.length) || !Array.isArray(r.pitch_detail) || !r.pitch_detail.length ? r
+  : { ...r, climbing_route: r.pitch_detail.map((p, i) => ({ n: i + 1, label: String(p.pitch != null ? p.pitch : (p.n != null ? p.n : "")), notes: p.notes != null ? p.notes : (p.note || "") })) });
 
 if (!rows.length) {
   console.error("FAIL — read 0 routes. Refusing to report a clean sweep on an empty read.");

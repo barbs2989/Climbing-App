@@ -15,7 +15,7 @@ import { SEASONS, TRACK_OUTCOMES, TRACK_SORTS, filterTrackRows, sortTracks, trac
 import { TRACK_LINK, TrackFootnote, TrackRow, TracksEmpty, TracksFailedNotes, trackChip, useTrackRows } from "./RouteTracksPanel.jsx";
 
 const SEL = { width: "100%", boxSizing: "border-box", minWidth: 0, minHeight: 44, padding: "8px 11px", borderRadius: 9, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 12.5, cursor: "pointer" };
-const GROUP = { display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 };
+const GROUP = { display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 };
 
 /**
  * @param {{ reports: Array<any>, seedTracks?: Array<any> | null, tracks: Array<any>, profiles: Record<string, any>,
@@ -23,12 +23,12 @@ const GROUP = { display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 };
  *   shown: string[], colorOf: (id: string) => string|null, onToggle: (id: string) => void,
  *   onOpenReport?: ((report: any) => void) | null, onLog?: (() => void) | null,
  *   onViewMap: () => void, onClear: () => void, onLoadMore: () => void, canLoadMore: boolean, loadingMore: boolean,
- *   routeName: string, crag?: boolean, loggedOnly?: boolean }} props
+ *   routeName: string, crag?: boolean, loggedOnly?: boolean, gpsFirst?: boolean }} props
  */
-export default function RouteTracksPage({ reports, seedTracks, tracks, profiles, tracksLoading, tracksFailed, reportsFailed, shown, colorOf, onToggle, onOpenReport, onLog, onViewMap, onClear, onLoadMore, canLoadMore, loadingMore, routeName, crag, loggedOnly }) {
+export default function RouteTracksPage({ gpsFirst, reports, seedTracks, tracks, profiles, tracksLoading, tracksFailed, reportsFailed, shown, colorOf, onToggle, onOpenReport, onLog, onViewMap, onClear, onLoadMore, canLoadMore, loadingMore, routeName, crag, loggedOnly }) {
   const [sort, setSort] = useState("latest");
   const [season, setSeason] = useState("all");
-  const [gpsOnly, setGpsOnly] = useState(false);
+  const [gpsOnly, setGpsOnly] = useState(!!gpsFirst); // opened from the route page's RECORDED TRACKS (2026-12-02), it starts on the GPS tracks it counted
   const [outcome, setOutcome] = useState("all");
   const [year, setYear] = useState("all");
   const [openKey, setOpenKey] = useState(null);
@@ -47,7 +47,7 @@ export default function RouteTracksPage({ reports, seedTracks, tracks, profiles,
   const n = shown.length;
 
   return <>
-    <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "12px 14px 20px" }}>
+    <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "12px 16px 20px" }}>
       {!rows.length ? <TracksEmpty reportsFailed={reportsFailed} tracksLoading={tracksLoading} tracksFailed={tracksFailed} loggedOnly={loggedOnly} onLog={onLog}/> : <>
         <TracksFailedNotes reportsFailed={reportsFailed} tracksFailed={tracksFailed}/>
         {sorts.length > 1 ? <div role="group" aria-label="Sort" style={GROUP}>
@@ -71,7 +71,7 @@ export default function RouteTracksPage({ reports, seedTracks, tracks, profiles,
         {anyTrack ? <TrackFootnote crag={crag}/> : null}
       </>}
     </div>
-    {n ? <div style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 10, padding: "10px 14px calc(10px + env(safe-area-inset-bottom))", borderTop: "1px solid " + C.border, background: C.surface }}>
+    {n ? <div style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 12, padding: "12px 16px calc(10px + env(safe-area-inset-bottom))", borderTop: "1px solid " + C.border, background: C.surface }}>
       <button onClick={onViewMap} style={{ ...BTN_PRIMARY(C), flex: 1, minHeight: 44 }}>{"View " + n + (n === 1 ? " track" : " tracks") + " on the map"}</button>
       <button onClick={onClear} aria-label="Take every track off the map" style={{ ...BTN_SECONDARY(C), minHeight: 44 }}>Clear</button>
     </div> : null}

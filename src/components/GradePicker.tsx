@@ -31,18 +31,18 @@ export default function GradePicker({scale,value,onChange,label}: GradePickerPro
     if(g.variants.length===1)onChange(value===g.variants[0][1]?"":g.variants[0][1]);
   };
   return <div>
-    <div style={{display:"flex",gap:5,flexWrap:"wrap",padding:"2px 0"}}>{groups.map(function(g){
+    <div style={{display:"flex",gap:4,flexWrap:"wrap",padding:"2px 0"}}>{groups.map(function(g){
       const isSel=g.variants.some(function(x: Variant){return x[1]===value;});
       return <button key={g.stem} aria-label={label+" "+g.stem} aria-pressed={isSel} onClick={function(){pickStem(g);}} style={chip(isSel||g.stem===openStem)}>{g.stem}</button>;
     })}</div>
-    {(shown&&shown.variants.length>1)?<div style={{display:"flex",gap:5,flexWrap:"wrap",alignItems:"center",marginTop:7,padding:"7px 9px",background:C.surface,borderRadius:9,border:"1px solid "+C.border}}>
+    {(shown&&shown.variants.length>1)?<div style={{display:"flex",gap:4,flexWrap:"wrap",alignItems:"center",marginTop:7,padding:"8px 8px",background:C.surface,borderRadius:8,border:"1px solid "+C.border}}>
             {/* From 5.10 up, YDS grades carry a letter (5.10a-d) or a +/-; a bare "5.10" is rarely
         written, so it is not offered once letter options exist. It still shows if the route is
         ALREADY stored as exactly that grade, so the value can be seen and cleared. The bare
         grade stays in ADDR_YDS itself, which also orders grades for sorting. */}
       {shown.variants.filter(function(x: Variant){return x[0]!==""||value===x[1]||!shown.variants.some(function(y: Variant){return /^[a-d]$/.test(y[0]);});}).map(function(x: Variant){
         const on=value===x[1];
-        return <button key={x[1]} aria-label={label+" "+x[1]} aria-pressed={on} onClick={function(){onChange(on?"":x[1]);}} style={Object.assign({},chip(on),{minWidth:38,textAlign:"center",padding:"7px 10px"})}>{gradeChipLabel(x[1])}</button>;
+        return <button key={x[1]} aria-label={label+" "+x[1]} aria-pressed={on} onClick={function(){onChange(on?"":x[1]);}} style={Object.assign({},chip(on),{minWidth:38,textAlign:"center",padding:"7px 12px"})}>{gradeChipLabel(x[1])}</button>;
       })}
       <span style={{fontSize:11.5,color:C.textMuted,marginLeft:"auto"}}>{value?value:"none set"}</span>
     </div>:null}

@@ -1,0 +1,21 @@
+[
+{"id":"ak_going_commando","trailhead":"","waypoints":[],"unresolved":"Area text gives no distance for the walk to Waterfall Tower from Thumb Cove."},
+{"id":"bc_mount_harvey_pup_buttress","trailhead":"Lions Bay parking area (Sunset Drive)","waypoints":[],"unresolved":"MP gives only the road climb in metres of elevation, no mileage to the Pup Buttress base; summit-hike distances on other pages are for the Mount Harvey summit trail, not this route."},
+{"id":"bc_nesakwatch_spires_south_spire_fairytales_fantasies_5_11_5_11","trailhead":"","waypoints":[],"unresolved":"Only hours and road kilometres published; no walking distance to the South Spire basin or base from a named trailhead."},
+{"id":"bc_pigeon_spire_cooper_kor","trailhead":"Bugaboo Provincial Park parking lot","waypoints":[
+{"type":"Trailhead","name":"Bugaboo Provincial Park parking lot","elev":null,"distMi":0,"sources":["https://bcparks.ca/bugaboo-park/"],"note":"start of the hut trail, same as the known Bugaboo approach"},
+{"type":"Junction","name":"Conrad Kain Hut","elev":7257,"distMi":2.8,"sources":["https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf","https://bcparks.ca/bugaboo-park/","https://www.komoot.com/highlight/925787"],"note":"fixed shared figure 2.8 mi; hut height from Komoot as in round 2"}],
+"unresolved":"No published distance from the hut to the base of the East Face via the Bugaboo Glacier (MP gives hours only)."},
+{"id":"ca_arctic_lake_wall_too_much_fun","trailhead":"Whitney Portal Trailhead","waypoints":[
+{"type":"Trailhead","name":"Whitney Portal Trailhead","elev":8360,"distMi":0,"sources":["https://www.mountainproject.com/route/112830511","https://www.alpineinstitute.com/route-profile-east-buttress-of-mt-whitney-iii-5-7/"],"note":"same trailhead height as the round-2 Whitney routes"}],
+"unresolved":"Iceberg Lake (disputed, left out); no published distance to Arctic Lake or the wall base over the Whitney-Russell col."},
+{"id":"ca_aquaman","trailhead":"Big Meadow Trailhead","waypoints":[],"unresolved":"MP says about 3 mi to Manter Meadow and 'about a 7 mile approach' without saying where that figure starts; not usable, no second source found."},
+{"id":"ca_mike_mason_memorial","trailhead":"Big Meadow Trailhead","waypoints":[],"unresolved":"Same as Aquaman: the only whole-approach figure has no stated start point."},
+{"id":"ca_darwin_crack","trailhead":"","waypoints":[],"unresolved":"Area text says only that the wall is on the left on entering the Hallway of the Gods; no distance."},
+{"id":"ca_chicken_of_the_sea_aka_north_ridge","trailhead":"","waypoints":[],"unresolved":"Only a time (2.5-3 h) is published; no mileage found."},
+{"id":"ca_arch_rival","trailhead":"","waypoints":[],"unresolved":"No page found stating an approach distance to the Juggernaut."},
+{"id":"ca_nnw_ridge","trailhead":"Mosquito Flats trailhead","waypoints":[
+{"type":"Trailhead","name":"Mosquito Flats trailhead","elev":10240,"distMi":0,"sources":["https://www.mountainproject.com/route/112490488"],"note":"MP route text gives the parking height about 10,240 ft"}],
+"unresolved":"Where to leave the Morgan Pass trail is given only as a coordinate; trail-mileage figures found disagree (3.7 mi vs 6.0 mi with no stated end) so none used."},
+{"id":"ca_love_supreme","trailhead":"","waypoints":[],"unresolved":"A boulder problem; area text gives a bushwhack description only, no distance."}
+]

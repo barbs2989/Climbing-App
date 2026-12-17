@@ -1,0 +1,15 @@
+{"batch":9,"pairs":[
+{"a":"wa_gardner_mountain_west_ridge","b":"wa_abernathy_peak_north_ridge","note":"Both leave the Wolf Creek trailhead; Gardner Meadows is the camp for Gardner Mountain and lies on the way to the Abernathy Peak north ridge, so the two fit one outing.","sources":["https://www.countryhighpoints.com/abernathy-and-the-gardners/","https://fastestknowntime.com/route/gardner-north-gardner-wa","https://summitpost.org/gathering-on-gardners/940914"],"confidence":"high","evidence":"One trip report climbs Abernathy, Gardner and North Gardner from Wolf Creek via Gardner Meadows; a speed-record page describes an Abernathy-then-meadows variant; a guide (search text) says Abernathy combines with the Gardners from a Gardner Meadows camp."},
+{"a":"wa_half_moon_southwest_slopes","b":"wa_wallaby_peak_standard","note":"Half Moon and Wallaby Peak both start from the hairpin pullout on Highway 20 and are joined by Kangaroo Ridge, so they can be linked in one outing.","sources":["https://turns-all-year.com/trip-reports/wa-pass-opening-weekend-not-the-birthday-tour","https://cascadeclimbers.com/forum/topic/101846-tr-half-moon-north-ridge-06232018"],"confidence":"medium","evidence":"A two-day ski report visits the Half Moon gully, Kangaroo Temple and Wallaby from Kangaroo Pass; a forum post (search text only) describes a ridge link Temple-Half Moon-Wallaby."},
+{"a":"wa_kangaroo_temple_north_face","b":"wa_half_moon_southwest_slopes","note":"Kangaroo Temple and Half Moon both start from the hairpin pullout and sit along Kangaroo Ridge, which links their summits for a combined outing.","sources":["https://turns-all-year.com/trip-reports/wa-pass-opening-weekend-not-the-birthday-tour","https://cascadeclimbers.com/forum/topic/101846-tr-half-moon-north-ridge-06232018"],"confidence":"medium","evidence":"Same two pages: the ridge link runs Temple to Half Moon to Wallaby."}
+],
+"searched":[
+{"peak":"Half Moon","result":"pair"},
+{"peak":"Wallaby Peak","result":"pair"},
+{"peak":"Kangaroo Temple","result":"pair"},
+{"peak":"Gardner Mountain","result":"pair"},
+{"peak":"Abernathy Peak","result":"pair (north ridge from Wolf Creek only; South Ridge starts at Scatter Lake, no page joins it)"},
+{"peak":"Poster Peak","result":"no page joins it to a neighbour (Blue's and House Buttress are two routes on one peak)"}
+],
+"none":9,
+"remarks":"Half Moon pairs rest on one ski report plus a forum snippet seen only in search text (page refused fetch), hence medium. Half Moon North Ridge id is wa_half_moon_southwest_slopes."}

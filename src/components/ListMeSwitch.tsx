@@ -32,7 +32,7 @@ export default function ListMeSwitch({ areaId, name, C, uid, listed, notify }: L
     try {
       if (on) await removePartnerArea(uid, areaId);
       else await addPartnerArea(uid, areaId, []);
-      if (notify) notify(on ? "No longer listed at " + name : "Listed at " + name + " — climbers searching it in Partners can find you");
+      if (notify) notify(on ? "No longer listed at " + name : "Listed at " + name + " — climbers searching it in Crews › Find can find you");
     } catch (e: unknown) {
       setOpt(null);
       if (notify) notify((on ? "Couldn’t remove your listing — " : "Couldn’t list you at " + name + " — ") + ((e && (e as Error).message) || "try again"));

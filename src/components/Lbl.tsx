@@ -23,7 +23,7 @@ export default function Lbl({ s, size }: LblProps) {
   const nm = EMOJI_ICON[key];
   if (!nm) return m[2];
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, verticalAlign: "middle" }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 8, verticalAlign: "middle" }}>
       <ActionIcon name={nm} size={size || 14} color="currentColor" />
       {m[2]}
     </span>

@@ -3,6 +3,10 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { C, SL, routePlace } from "../../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "../../lib/popupChrome.js";
+import { FONT_DISPLAY } from "../../lib/fonts.js";
+import { BTN_PRIMARY } from "../../lib/buttonStyles.js";
+import ClimbNameSearch from "./ClimbNameSearch.tsx";
+import AreaPlacePicker, { crewAreaRefusal, type CrewArea } from "./AreaPlacePicker.tsx";
 
 /** A saved list and the climbs on it a crew can be formed for — App's crewPickGroups(). */
 export interface CreateCrewSheetPick {
@@ -13,7 +17,7 @@ export interface CreateCrewSheetPick {
 /** Past this many saved climbs the list offers a filter box. */
 const FILTER_AT = 10;
 
-const ROW = { display: "flex", alignItems: "center", gap: 10, width: "100%", minHeight: 44, boxSizing: "border-box" as const, textAlign: "left" as const, padding: "8px 12px", borderRadius: 10, border: "1px solid " + C.border, background: C.card, color: C.text, fontFamily: "inherit", cursor: "pointer" };
+const ROW = { display: "flex", alignItems: "center", gap: 12, width: "100%", minHeight: 44, boxSizing: "border-box" as const, textAlign: "left" as const, padding: "8px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, color: C.text, fontFamily: "inherit", cursor: "pointer" };
 const SUB = { display: "block", fontSize: 11.5, color: C.textMuted, marginTop: 1, overflowWrap: "anywhere" as const };
 
 export interface SavedClimbListProps {
@@ -43,10 +47,10 @@ export function SavedClimbList({ picks, formedIds = [], onRoute, disabled = fals
     <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, margin: "-4px 0 8px" }}>
       {intro ? intro : total ? "Every climb on your lists — My Objectives first, then each list you made. A climb on two lists shows once." : (emptyText || "Climbs you save to My Objectives or any of your lists show up here.")}
     </div>
-    {total > FILTER_AT ? <input value={q} onChange={e => setQ(e.target.value)} placeholder="Filter your saved climbs" aria-label="Filter your saved climbs" style={{ width: "100%", boxSizing: "border-box", padding: "9px 12px", borderRadius: 10, border: "1px solid " + C.field, background: C.bg, color: C.text, marginBottom: 8, fontFamily: "inherit" }} /> : null}
+    {total > FILTER_AT ? <input value={q} onChange={e => setQ(e.target.value)} placeholder="Filter your saved climbs" aria-label="Filter your saved climbs" style={{ width: "100%", boxSizing: "border-box", padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.bg, color: C.text, marginBottom: 8, fontFamily: "inherit" }} /> : null}
     {shown.map(g => <div key={g.list.id} style={{ marginBottom: 10 }}>
       {g.list.name ? <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.4, textTransform: "uppercase", color: C.label, margin: "0 2px 5px", overflowWrap: "anywhere" }}>{g.list.name}</div> : null}
-      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {g.rs.map(r => { const has = formedIds.includes(r.id); const off = has || disabled; const where = [r.grade, routePlace(r)].filter(Boolean).join(" · ");
           return <button key={r.id} type="button" disabled={off} onClick={() => onRoute(r.id)} style={{ ...ROW, cursor: off ? "default" : "pointer", color: off ? C.textMuted : C.text }}>
             <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 13.5, fontWeight: 700, overflowWrap: "anywhere" }}>{r.name}</span>{where ? <span style={SUB}>{where}</span> : null}</span>
@@ -71,28 +75,35 @@ export interface CreateCrewSheetProps {
   /** Passed to SavedClimbList: a heading and line for the list instead of "From your saved climbs". */
   listHeading?: string;
   listIntro?: string;
-  /** A crag session through StartCrewSheet; the section is left out without it. */
-  onArea?: () => void;
-  /** Off to Climbs to save one; the section is left out without it. */
-  onFindClimb?: () => void;
+  /** A crag session through StartCrewSheet, at the area picked under By Area; the By Area choice is left out without it. */
+  onArea?: (area: CrewArea) => void;
+  /** Under By Route, search the whole catalog or browse to a climb (Partners › By Route's box), not only the saved ones. */
+  findClimbs?: boolean;
   title?: string;
   subtitle?: string;
 }
 
 /* + CREATE A CREW, SECTIONED (owner 2026-11-14: "it needs to be sectioned out better"). It was a native select element whose optgroup
-   labels are faint, so a crag session, every saved list and "find it in Climbs" read as one run of options. Three headed sections
-   now: a crag session, your saved climbs (SavedClimbList), and a climb you have not saved yet. Climb again with a past crew opens
-   it too, titled for those climbers. */
-export default function CreateCrewSheet({ picks, formedIds, onClose, onRoute, onArea, onFindClimb, askWhoCanJoin = false, defaultListed = false, listHeading, listIntro, title = "Create a crew", subtitle = "Pick where. You invite people once the crew exists." }: CreateCrewSheetProps) {
+   labels are faint, so a crag session, every saved list and "find it in Climbs" read as one run of options. Climb again with a past
+   crew opens it too, titled for those climbers.
+   SEARCH BY, AS PARTNERS ASKS IT (owner 2026-12-16: "Searching for a crew by route and by area don't have the hierarchy selection
+   like find partners does ... make the ui all consistent for finding a partner or crew by area and route"). The same heading and
+   two-across buttons as Crews › Find's Search by. By Route: your saved climbs, then Partners › By Route's box -- any climb by name,
+   the places that name matches, and Browse by area (country → state → crag → climb); it used to send the climber off to Climbs to
+   save one first. By Area: Partners › By Area's picker (AreaPlacePicker), then on to the session sheet at that place. */
+export default function CreateCrewSheet({ picks, formedIds, onClose, onRoute, onArea, findClimbs = false, askWhoCanJoin = false, defaultListed = false, listHeading, listIntro, title = "Create a crew", subtitle = "Pick where. You invite people once the crew exists." }: CreateCrewSheetProps) {
   const total = picks.reduce((n, g) => n + g.rs.length, 0);
   /* WHO CAN JOIN, ASKED ONCE HERE (owner 2026-11-14). A new crew used to be listed for anyone to ask to join
      ("Open crew — 1 spot left") without the organiser ever being asked. Default: just the people you invite.
      It stays changeable under the crew's ⋯ More. */
   const [invitesOnly, setInvitesOnly] = useState(!defaultListed);
   const pickRoute = (id: string) => onRoute(id, askWhoCanJoin ? { private: invitesOnly } : undefined);
+  const [by, setBy] = useState<"route" | "area">("route"), [area, setArea] = useState<CrewArea | null>(null);
+  const areaNo = area ? crewAreaRefusal(area.areaType) : null;
+  const modes: ReadonlyArray<readonly ["route" | "area", string]> = onArea ? [["route", "By Route"], ["area", "By Area"]] : [];
   return createPortal(<div onClick={onClose} tabIndex={-1} onKeyDown={e => { if (e.key === "Escape") onClose(); }} role="dialog" aria-modal="true" aria-label={title} style={{ position: "fixed", inset: 0, zIndex: 1150, background: C.scrimStrong, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
     <div onClick={e => e.stopPropagation()} style={{ background: C.surface, borderRadius: "18px 18px 0 0", border: "1px solid " + C.border, width: "100%", maxWidth: 520, padding: 16, boxSizing: "border-box", maxHeight: "90%", overflowY: "auto", overscrollBehavior: "contain" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 16, fontWeight: 700, color: C.text, ...knotHead(C.brand), overflowWrap: "anywhere" }}>{title}</div>
           <div style={{ fontSize: 12, color: C.textMuted, marginTop: 2, paddingLeft: 12 }}>{subtitle}</div>
@@ -103,24 +114,29 @@ export default function CreateCrewSheet({ picks, formedIds, onClose, onRoute, on
       {askWhoCanJoin ? <div role="radiogroup" aria-label="Who can join this crew?" style={{ marginBottom: 16 }}>
         <SL>Who can join?</SL>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-          {([[true, "Just people I invite", "Not listed. Only climbers you invite see it."], [false, "Let others ask to join", "Listed under Join a crew. You approve each request."]] as const).map(([v, label, sub]) => {
+          {([[true, "Just people I invite", "Not listed. Only climbers you invite see it."], [false, "Let others ask to join", "Listed in Crews › Find. You approve each request."]] as const).map(([v, label, sub]) => {
             const on = invitesOnly === v;
             return <button key={label} type="button" role="radio" aria-checked={on} onClick={() => setInvitesOnly(v)} style={{ ...ROW, display: "block", textAlign: "left", minHeight: 64, background: on ? C.blueBg : C.card, border: "1px solid " + (on ? C.blue : C.border), cursor: "pointer", color: C.text }}><span style={{ display: "block", fontSize: 13.5, fontWeight: 800 }}>{(on ? "● " : "○ ") + label}</span><span style={SUB}>{sub}</span></button>;
           })}
         </div>
       </div> : null}
 
-      {onArea ? <div style={{ marginBottom: 16 }}>
-        <SL>At a crag</SL>
-        <button type="button" onClick={onArea} style={ROW}><span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 13.5, fontWeight: 700 }}>Crag session at an area…</span><span style={SUB}>Several climbs at one area — you pick the area, discipline and group size.</span></span></button>
+      {modes.length ? <div>
+        <div style={{ fontFamily: FONT_DISPLAY, fontSize: 18, lineHeight: 1.15, fontWeight: 600, color: C.text, letterSpacing: 0.7, textTransform: "uppercase", marginBottom: 10 }}>Search by</div>
+        <div role="group" aria-label="Create a crew by" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 18 }}>{modes.map(x => <button key={x[0]} type="button" onClick={() => setBy(x[0])} aria-current={by === x[0] ? "true" : undefined} style={{ padding: "8px 8px", borderRadius: 8, border: "1px solid " + (by === x[0] ? C.blue : C.border), background: by === x[0] ? C.blueBg : C.surface, color: by === x[0] ? "#fff" : C.textSub, cursor: "pointer", fontSize: 12.5, fontWeight: 600 }}>{x[1]}</button>)}</div>
       </div> : null}
 
-      <div style={{ marginBottom: onFindClimb ? 16 : 0 }}><SavedClimbList picks={picks} formedIds={formedIds} onRoute={pickRoute} heading={listHeading} intro={listIntro} /></div>
-
-      {onFindClimb ? <div>
-        <SL>Somewhere else</SL>
-        <button type="button" onClick={onFindClimb} style={ROW}><span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 13.5, fontWeight: 700 }}>{total ? "Another climb — find it in Climbs…" : "A climb — find it in Climbs…"}</span><span style={SUB}>Save it to a list from its page and it appears above.</span></span></button>
-      </div> : null}
+      {by === "area" && onArea ? <div>
+        <SL>Where you’re meeting</SL>
+        <AreaPlacePicker value={area} onChange={setArea} />
+        <button type="button" disabled={!area || !!areaNo} onClick={() => { if (area && !areaNo) onArea(area); }} style={{ ...BTN_PRIMARY(C), width: "100%", minHeight: 44, marginTop: 12, opacity: area && !areaNo ? 1 : 0.5, cursor: area && !areaNo ? "pointer" : "default" }}>{area && !areaNo ? "Next: a session at " + area.name : "Pick a crag, canyon or range"}</button>
+      </div> : <>
+        <div style={{ marginBottom: findClimbs ? 16 : 0 }}><SavedClimbList picks={picks} formedIds={formedIds} onRoute={pickRoute} heading={listHeading} intro={listIntro} /></div>
+        {findClimbs ? <div>
+          <SL>{total ? "Any other climb" : "Any climb"}</SL>
+          <ClimbNameSearch formedIds={formedIds} onPick={r => pickRoute(String(r.id))} />
+        </div> : null}
+      </>}
     </div>
   </div>, document.body);
 }

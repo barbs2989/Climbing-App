@@ -1,0 +1,34 @@
+{
+ "batch": 7,
+ "pairs": [
+  {"a":"wa_west_ridge_2","b":"wa_burgundy_spire_north_face","note":"Paisano Pinnacle's West Ridge and Burgundy Spire's North Face share the Burgundy Col approach, and the top of the Pinnacle leads on to the base of the Spire, so the two link in one outing.","sources":["https://climberkyle.com/2019/08/01/paisano-pinnacle-burgundy-spire-linkup-5-8/","https://stephabegg.com/?p=8707","https://stevensong.com/usa/washington/burgundy-spire/"],"confidence":"high","evidence":"Three trip pages describe the West Ridge of Paisano linked to the Burgundy North Face in one day, a few scrambling steps between the two."},
+  {"a":"wa_rampage","b":"wa_action_potential","note":"Rampage on Paisano Pinnacle and Action Potential on Burgundy Spire both start from the Burgundy Col approach, with a short rappel and traverse back past the col between their bases.","sources":["https://stephabegg.com/?p=8706"],"confidence":"medium","evidence":"One trip report combines Rampage and Action Potential in a single day via the col; catalog shares trailhead and col approach."},
+  {"a":"wa_chianti_spire_east_face","b":"wa_silver_star_glacier","note":"Chianti Spire's east face route and the Silver Star Glacier both start from Burgundy Col, so a camp at the col serves a Silver Star ascent on arrival and the spire the next morning.","sources":["https://stephabegg.com/?p=8704","https://sites.google.com/stephabegg.com/washington/tripreports/chianti"],"confidence":"medium","evidence":"Trip report did Silver Star glacier then Rebel Yell on Chianti from one Burgundy Col camp; catalog shares trailhead and col camps."},
+  {"a":"wa_east_face_2","b":"wa_south_face_2","note":"Chablis Spire's east face and Pernod Spire's south face sit next to each other and can be strung together, with a short scramble back to the Chablis rappels.","sources":["https://cascadeclimbers.com/forum/topic/36512-tr-wine-spires-chablis-pernod-burgandy-952005","https://stg.openbeta.io/climb/5a2070cd-44db-5a09-9784-e4e885a6a2c3/south-face"],"confidence":"high","evidence":"A trip report climbed Chablis standard route then traversed to Pernod south face; route page says Pernod South Face is easily added to Chablis East Face."},
+  {"a":"wa_mushroom_tower_standard","b":"wa_big_kangaroo_west_face","note":"Mushroom Tower and Big Kangaroo are linked along Kangaroo Ridge from the Hairpin pullout, with a traverse and rappel from the tower's notch toward the gully below the main peak.","sources":["https://cascadeclimbers.com/forum/topic/74254-tr-north-cascades-washington-pass-area-mushroom-tower-amp-big-kangaroo-6132010","https://www.mountainproject.com/area/120293785/mushroom-tower"],"confidence":"medium","evidence":"A 2010 trip report climbed Mushroom Tower and Big Kangaroo in one outing; Mushroom is described as a sub-summit of Big Kangaroo. Exact Big Kangaroo route inferred as the west route."},
+  {"a":"wa_chianti_spire_east_face","b":"wa_burgundy_spire_north_face","note":"Chianti Spire and Burgundy Spire both work from a bivy at Burgundy Col, with one spire on each day before walking out.","sources":["https://cascadeclimbers.com/forum/topic/3480-chianti-or-burgandy-spire"],"confidence":"medium","evidence":"Forum thread plans a Burgundy Col bivy, Chianti one day, Burgundy the next; catalog shares col camp. Burgundy route inferred as the col-side North Face."}
+ ],
+ "searched": [
+  {"peak":"Juno Tower","result":"no page joins it to a neighbour (Silver Star Creek approach differs from the Burgundy Col side)"},
+  {"peak":"Vasiliki Ridge (Ares Tower high point)","result":"no page joins it to a neighbour (Vasiliki North Ridge is paired with Silver Star in a report but is not the catalog route)"},
+  {"peak":"Vasiliki Tower","result":"no page joins it to a neighbour (reports use the North Ridge, not the catalog South or NW Face)"},
+  {"peak":"Paisano Pinnacle","result":"pair"},
+  {"peak":"Burgundy Spire","result":"pair"},
+  {"peak":"Chianti Spire","result":"pair"},
+  {"peak":"Pernod Spire","result":"pair"},
+  {"peak":"Chablis Spire","result":"pair"},
+  {"peak":"Silver Horn, The","result":"no page joins it to a neighbour"},
+  {"peak":"Whine Spire","result":"no page joins it to a neighbour"},
+  {"peak":"Cutthroat Creek Wall or Little Liberty Bell","result":"no page joins it to a neighbour"},
+  {"peak":"Silver Star Mountain","result":"pair"},
+  {"peak":"M&M wall (AKA \"Supercave Wall\")","result":"no page joins it to a neighbour"},
+  {"peak":"Cutthroat Wall","result":"no page joins it to a neighbour"},
+  {"peak":"Le Petit Cheval","result":"no page joins it to a neighbour"},
+  {"peak":"Big Snagtooth","result":"no page joins it to a neighbour"},
+  {"peak":"Summertime Crag","result":"no page joins it to a neighbour"},
+  {"peak":"Mushroom Tower","result":"pair"},
+  {"peak":"Big Kangaroo","result":"pair"}
+ ],
+ "none": 20,
+ "remarks": "Chianti and Silver Star pair uses the catalog's Chianti East Face as the Rebel Yell area route; Silver Star ice routes and Silver Star NE Ridge/East Ridge not paired; Juno Tower, M&M Wall, Cutthroat Wall and Cutthroat Creek Wall are in the same giant cluster but no page links them to others."
+}

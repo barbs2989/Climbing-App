@@ -74,9 +74,9 @@ export const EXTRA_STATE_OPENERS = {
 // `open` runs inside App after the same 1200ms the other openers wait.
 export const TOP_PROBES = {
   logReportNew: { expect: "top", what: "Add trip report on a climb with no write-up",
-    open: 'setLogEditData({_idx:0,routeId:ROUTES[0].id,date:"2026-01-01"});setLogModalFocus("report");setLogModal(ROUTES[0]);' },
+    open: 'var _wr=__walkRoutes()[0];setLogEditData({_idx:0,routeId:_wr.id,date:"2026-01-01"});setLogModalFocus("report");setLogModal(_wr);' },
   logReportEdit: { expect: "target", what: "Edit report on a climb that has a write-up (lands on the write-up box)",
-    open: 'setLogEditData({_idx:0,routeId:ROUTES[0].id,date:"2026-01-01",text:"Overlay probe write-up."});setLogModalFocus("report");setLogModal(ROUTES[0]);' },
+    open: 'var _wr=__walkRoutes()[0];setLogEditData({_idx:0,routeId:_wr.id,date:"2026-01-01",text:"Overlay probe write-up."});setLogModalFocus("report");setLogModal(_wr);' },
 };
 
 // ---------------------------------------------------------------------------------------
@@ -198,14 +198,15 @@ export const OVERLAY_PAYLOADS = {
   logModal: { expr: "ROUTES[0]" },
   sunCorrectFor: { expr: "ROUTES[0]" },
 
-  // Composites, copied from the setter call sites verbatim.
-  invitePrompt: { expr: "{climber:CLIMBERS[0],route:ROUTES[0]}" },
+  // Composites, copied from the setter call sites verbatim. Each is NULL when a part it needs is missing, as a bare
+  // ROUTES[0] already is: a composite built around undefined opened the popup half-filled, and the walk then reported
+  // the guard's own payload as an app crash (check:zero red on main 2026-11-29 to 2026-12-02, after #4089 emptied ROUTES/CLIMBERS).
+  invitePrompt: { expr: "(CLIMBERS[0]&&ROUTES[0]?{climber:CLIMBERS[0],route:ROUTES[0]}:null)", needsData: "a seed climber AND a seed route; both lists are empty since the examples were removed (#4089)" },
   // Share a list: ListsManager's onShareList passes the list, its [{id,r}] items and whether it is public.
-  listShareFor: { expr: '{ul:{id:"l1",name:"Sample list",routeIds:[ROUTES[0].id]},items:[{id:ROUTES[0].id,r:ROUTES[0]}],pub:false}' },
+  listShareFor: { expr: '(ROUTES[0]?{ul:{id:"l1",name:"Sample list",routeIds:[ROUTES[0].id]},items:[{id:ROUTES[0].id,r:ROUTES[0]}],pub:false}:null)', needsData: "a seed route; ROUTES is empty since the examples were removed (#4089)" },
   // Start a crew at an AREA (0302): the sheet renders for any payload; the lifted shape is what the area
   // page's "Start a crew here" builds, on a seed area so it resolves without the database.
   startCrew: { expr: '{mode:"area",area:{id:"lcc_hellgate",name:"Hellgate",areaType:"crag",disciplines:["sport"]},partners:[]}' },
-  quickLogFor: { expr: "{route:ROUTES[0],crewId:undefined,partners:[]}" },
 
   // Blank drafts — exactly what the "create" buttons open.
   eventForm: { expr: '{groupId:(createdGroups.concat(GROUPS)[0]||{}).id,title:"",date:"",time:"",location:"",desc:"",capacity:""}' },
@@ -220,12 +221,14 @@ export const OVERLAY_PAYLOADS = {
 
   // ---- resolve an id in live state, so an empty fixture cannot open them at all ----
   crewInvite: {
-    expr: "(crews.length?{crewId:crews[0].id,climber:CLIMBERS[0]}:null)",
-    needsData: "`crews.find(id)` must hit AND that crew's route must resolve",
+    // A crew AND a climber to invite. With no seed climber (#4089) the object was built around undefined and the
+    // modal printed the word, which check:signed-in reported as an app bug (2026-12-03); the app always passes a real one.
+    expr: "(crews.length&&CLIMBERS[0]?{crewId:crews[0].id,climber:CLIMBERS[0]}:null)",
+    needsData: "`crews.find(id)` must hit AND that crew's route must resolve, AND a seed climber to invite; CLIMBERS is empty since the examples were removed (#4089)",
   },
   // The crew with a LOCKED day first: the recap lists crewmates only for one (0519), and the signed-in fixture's
   // main crew is the one that has it. Any crew otherwise, as before.
-  recapId: { expr: "(crews.find(function(c){return c&&c.date;})||crews[0]||{}).id", needsData: "`crews.find(x=>x.id===recapId)` — needs a crew" },
+  recapId: { expr: "(crews.find(function(c){return c&&c.date&&String(c.date).slice(0,10)<localYmd();})||crews.find(function(c){return c&&c.date;})||crews[0]||{}).id"/* a crew whose day has PASSED (the recap is about a trip that happened): with a second dated crew ahead of it, the first-dated pick opened a recap with nothing to report (2026-12-09) */, needsData: "`crews.find(x=>x.id===recapId)` — needs a crew" },
   // 0519: "Your side" of a trip report about you. The report comes from my_trip_reports_about_me, which only a real
   // crew trip that a crewmate reported on can fill, so a walk opens the first one when the account has one.
   tripReplyId: { expr: "(((tripAboutQ.data)||[])[0]||{}).id", needsData: "`tripAboutQ.data.find(id)` — needs a revealed trip report about the signed-in climber (0519)" },
@@ -585,8 +588,35 @@ export function buildRouteDetailOpener(rdCode, label) {
 // prevent, reintroduced as per-config boilerplate. Anything a config has to remember is
 // something a config will forget.
 export function routeDetailTransform(code, id, label) {
+  if (id.endsWith("/ClimbMatchCore.jsx")) return exposeWalkSeedRoutes(code, label);
   if (!id.endsWith("/RouteDetail.jsx")) return null;
   return buildRouteDetailOpener(code, label).code;
+}
+
+// THE WALKS' ROUTE, SINCE THE APP HAS NONE OF ITS OWN.
+//
+// #4089 removed the seeded examples: in a database build `ROUTES` is `[]`, so `openRoute(ROUTES[0])`
+// opened nothing and every walk that needs a ROUTE PAGE went red together on 2026-11-29 (check:axe
+// "the route page never rendered its tab bar" on all 14 route screens, check:selected-state "no
+// <button> with text Plan", check:a11y-badges "no seed route carries a crux pitch any more",
+// check:pinned-dismiss "its opener threw: Cannot read properties of undefined (reading 'id')",
+// check:outage "a tab or sub-tab click did not land"). The app was right each time.
+//
+// The seed routes are still in the source, for the build with no database. This hands that SAME
+// list to the walks as `window.__WALK_SEED_ROUTES`, and leaves the app's own `ROUTES` exactly as
+// it ships: empty with a database, so no list, count or search on any screen gains a seed climb.
+// Only the scaffold's opener reads it (`__walkRoutes()` in buildOpener's inject).
+const SEED_OPEN = "const ROUTES=(DEMO_FILLERS||!USE_DB)?[";
+const SEED_CLOSE = "\n]:[];";
+export function exposeWalkSeedRoutes(code, label) {
+  const n = code.split(SEED_OPEN).length - 1;
+  if (n !== 1) throw new Error(`${label}: ANCHOR LOST in ClimbMatchCore.jsx: expected exactly 1 occurrence of\n  ${SEED_OPEN}\nbut found ${n}. Without it the walks have no route to open, and every route-page screen goes unwalked. Update SEED_OPEN in scripts/lib/overlay-scaffold.mjs.`);
+  const at = code.indexOf(SEED_OPEN);
+  const end = code.indexOf(SEED_CLOSE, at);
+  if (end < 0) throw new Error(`${label}: ANCHOR LOST in ClimbMatchCore.jsx: the seed route list no longer ends with ${JSON.stringify(SEED_CLOSE)}. Update SEED_CLOSE in scripts/lib/overlay-scaffold.mjs.`);
+  return code.slice(0, at) + "const __WALK_SEED_ROUTES=[" + code.slice(at + SEED_OPEN.length, end) +
+    "\n ];if(typeof window!==\"undefined\")window.__WALK_SEED_ROUTES=__WALK_SEED_ROUTES;const ROUTES=(DEMO_FILLERS||!USE_DB)?__WALK_SEED_ROUTES:[];" +
+    code.slice(end + SEED_CLOSE.length);
 }
 
 // Same reasoning, the other half: the names DEFAULT to the ones on disk, so a config that does
@@ -645,6 +675,11 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
   //     open it about" rather than a failure — measured per fixture, not declared;
   //   * an overlay with no payload at all (exempt in NEEDS_EXTRA_STATE) still appears in
   //     window.__overlays, so the guards enumerate and skip it rather than losing the row.
+  // A FLAG THAT ONLY ONE SUB-VIEW DRAWS needs that sub-view first: `name: 'setTab(..);'` here. Prefer
+  // fixing the app instead. `vouchesGivenOpen` had an entry (me + the Vouches tab) until the modal
+  // was drawn over ANY profile tab: the entry made the Vouches tab's own lines, absent from the
+  // Overview baseline, count as the overlay opening, so a broken modal still passed.
+  const FLAG_PREP = {};
   const map = usable.map((s) => {
     const q = JSON.stringify(s.name);
     // Any NON-FLAG kind without a payload is a no-op opener, not just a dialog. Shape 3
@@ -654,7 +689,7 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
     if (s.kind !== "flag" && !OVERLAY_PAYLOADS[s.name]) return q + ":function(){}";
     const arg = s.kind === "flag" ? "true" : payloadExpr(s.name, code);
     const why = JSON.stringify(s.kind === "flag" ? "" : (OVERLAY_PAYLOADS[s.name].needsData || "its payload resolved empty in this fixture"));
-    const prep = (s.kind === "flag" ? "" : (OVERLAY_PAYLOADS[s.name].prep || ""));
+    const prep = (s.kind === "flag" ? (FLAG_PREP[s.name] || "") : (OVERLAY_PAYLOADS[s.name].prep || ""));
     // `prep` builds the screen a nested modal lives inside, before its payload is evaluated.
     return q + ":function(){try{" + prep + "var v=(" + arg + ");" +
       "if(v==null||v===\"\"){(window.__overlayNoPayload=window.__overlayNoPayload||{})[" + q + "]=" + why + ";return;}" +
@@ -684,15 +719,18 @@ export function buildOpener(code, anchor, label, coreCode, routeDetailNames_) {
       // not the question any guard is asking.
       "var __rdOv=" + rdSet + ";" +
       "var _zrpParam=new URLSearchParams(location.search).get('zrp');" +
-      "function __zrPick(){if(!_zrpParam)return ROUTES[0];" +
-      "for(var i=0;i<ROUTES.length;i++){var _pd=ROUTES[i].pitchDetail;if(Array.isArray(_pd)&&_pd.length&&_pd.some(function(x){return x&&x.crux;}))return ROUTES[i];}" +
-      "window.__zrNoPitched=true;return ROUTES[0];}" +
+      // The app's own ROUTES when it has any (the build with no database), else the seed list the core
+      // transform hands over (exposeWalkSeedRoutes): a database build ships none since #4089.
+      "function __walkRoutes(){return ROUTES.length?ROUTES:((typeof window!==\"undefined\"&&window.__WALK_SEED_ROUTES)||[]);}" +
+      "function __zrPick(){var _R=__walkRoutes();if(!_zrpParam)return _R[0];" +
+      "for(var i=0;i<_R.length;i++){var _pd=_R[i].pitchDetail;if(Array.isArray(_pd)&&_pd.length&&_pd.some(function(x){return x&&x.crux;}))return _R[i];}" +
+      "window.__zrNoPitched=true;return _R[0];}" +
       "__ovOpen.current=function(z){if(__rdOv.indexOf(z)>=0){openRoute(__zrPick());return;}var M={" + map + "};if(M[z])M[z]();};" +
       "useEffect(function(){window.__overlays=[" + names + "];" +
       "var p=new URLSearchParams(location.search);var t=p.get('zt');var z=p.get('z');" +
       "if(t)setTab(t);" +
-      // `?mt=<profile|activity>` picks the Profile screen's tab, so a walk can reach the sections
-      // that left its default view (the logbook and the Year in Climbing banner live on Activity).
+      // `?mt=<overview|skills|vouches|objectives>` picks the Profile screen's tab, so a walk can reach the sections
+      // off its default view (the Skills, Vouches and Objectives tabs of the public profile it draws).
       "var mt=p.get('mt');if(mt)setMeTab(mt);" +
       // `?zr=1` opens the route detail screen and nothing else. check:overflow reached it by
       // driving the UI — select a state, tap Routes, tap the first row — and that drill-in did

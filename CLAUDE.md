@@ -153,6 +153,7 @@ npm run check:real-profile-rows # no row prints a level/trust a real profile lac
 # ── Social, crews and groups — notes: docs/guards/social-and-crews.md ──
 npm run check:mutual-friends # a mutual friend is real, named as they asked, and counted as the list that renders (in build)
 npm run check:crew  # guards the crew "Ready" calculation (in build)
+npm run check:target-ask # "Did you climb it?" asks only about a target day the ACCOUNT holds, that has passed, with nothing logged since (lib/targetAsk.js); App goes through it, behind its three reads (in build)
 npm run check:partner-areas # crag partners are found by AREA both ways up the tree, and a crag-route objective is a tick list, not a match signal (in build)
 npm run check:crew-place # a crew has ONE place, a route or an area, and every surface that names it resolves it through crewPlace() (in build)
 npm run check:rank-breakdown # the climbs behind a Ranks number ADD UP to it: leaderboard() and rank_breakdown() count the same way, and the sheet's sentences state the SQL's constants (in build)
@@ -168,6 +169,7 @@ npm run check:area-name-embed # an areas() embed missing `name` prints "undefine
 npm run check:area-surfaces # a climber can DISCUSS an area and NAVIGATE to a crag (in build)
 npm run check:area-edit-fields # the seven editable AREA fields are ONE list — constraint, applier, editor and page agree (in build)
 npm run check:area-page-honest # the area page prints only STORED facts, its chart headline is the sum of its bars, and it drives there ONCE (in build)
+npm run check:crag-guide # PRINT GUIDE on a crag or wall: stored facts only, walls A to Z and climbs left to right, in your units, escaped; a failed tick read or a cut guide is SAID; the window opens before the reads (in build)
 npm run check:photo-contract # route photos keep their ordering, refusal and gating promises (in build)
 npm run check:fire # the wildfire surfaces cannot claim what they don't know (in build)
 npm run check:field-renders # every enriched route column actually reaches a screen
@@ -176,6 +178,7 @@ npm run check:declination # the base-of-the-climb arrow turns a MAGNETIC phone c
 npm run check:summit-briefing # a peak page states only what its routes AGREE on — and does not withhold what they do
 npm run check:token-boxes  # no element shaped like a chip holds a paragraph
 npm run check:pitch-split # every pitch_detail entry is a row of ROUTE BREAKDOWN, in order (in build)
+npm run check:climber-hazards # every hazard climbers reported RECENTLY is announced on Overview and Safety by ONE rule; neither votes nor the route's own text hide one (in build)
 npm run check:approach-overlay # the PICKED way in drives the page, nothing from another leaks, edits hit the stored row (in build)
 npm run audit:approach-hazards # does every way in you can pick show its OWN hazard list? (MISSING / IDENTICAL, read-only)
 npm run audit:next-door    # are the climbs NEXT DOOR right? every wall's left/right vs Mountain Project's own order: ties, order, a position from another wall, a climb stored twice, a climb MP places that we leave unplaced (--refresh re-reads the DB)
@@ -204,6 +207,7 @@ npm run check:rappel-lengths # can the rope a route describes actually reach the
 npm run audit:rappel-claims  # does `rappels` claim raps the route's own descent_text denies?
 npm run audit:rappels      # do a route's rappel fields agree with each other?
 npm run audit:rappel-one-rope # does the RAPPELS section describe ONE rope only — no station past one rope's reach, no two-rope wording? (--selftest needs no DB)
+npm run audit:rappel-section-gap # does a route's OWN text describe rappelling while RAPPELS holds nothing? (reads the nightly snapshot: network only, no DB; report-only; --selftest needs neither)
 
 # ── Waypoints and tracks — notes: docs/guards/waypoints-and-tracks.md ──
 npm run check:wp-styles    # the app can DRAW every waypoint type it recognises (in build)
@@ -257,11 +261,11 @@ npm run audit:optimal-season # does the HEADER season, the OPTIMAL WINDOW and it
 npm run audit:prose-length   # does a route's DESCRIPTION state a length or pitch count its own STATS contradict? (--selftest needs no DB)
 npm run audit:partner-grade  # does PARTNER REQUIREMENTS ask for a lead grade the route's own GRADE contradicts? (--selftest needs no DB)
 npm run audit:multi-approach # a climb reached MORE THAN ONE WAY that the page cannot switch between yet
-npm run enrich:next-batch  # next unpitched routes still needing a climbing_route
+npm run enrich:next-batch  # next unpitched routes still needing a route breakdown (sections)
 npm run check:enrichment-traceable # does a climbing_route batch invent anything?
 npm run audit:terrain      # does a route's safety advice match the terrain it crosses?
 npm run audit:hazard-redundancy # how much repetition the KNOWN HAZARDS merge removes (NOT a backlog)
-npm run enrich:apply       # write approach_variants / climbing_route / bivy (--dry first)
+npm run enrich:apply       # write approach_variants / breakdown sections / bivy (--dry first)
 npm run check:research-locks # can a research batch overwrite a field the evidence ledger has locked? (in build)
 npm run audit:coverage     # how much of each STATE × DISCIPLINE is filled / sourced / LOCKED (approach, descent, protection, pitches, coordinates…), and which destinations to research next, most-used first (writes audits/coverage/<date>.json; --compare an older one; --selftest needs no DB)
 
@@ -272,11 +276,15 @@ npm run check:contrib-summary # ...and its CURRENT-VALUE line never prints [obje
 npm run check:correction-readers # no enrichment column out-votes an agreed correction (in build)
 npm run check:suggestion-discs # suggestions cover EVERY discipline you climb (in build)
 npm run check:log  # BOTH climb_logs hydrations keep every column worth showing (in build)
+npm run check:log-import # IMPORT CLIMBS reads a Mountain Project / theCrag / 8a CSV as meant: quoted cells, the date order, tick words our log form uses, and two climbs of one name are a CHOICE, never a guess (in build)
+npm run check:area-warnings # a climber's AREA WARNING (0662) is live at once, never names who raised it, ends within 180 days, 5 a day; a failed read says it could not check; the area page and a climb's Overview both draw it (in build)
+npm run check:grade-votes # CLIMBERS' GRADE (0661): one vote a climber, in the LADDER's order, the middle vote only from 5, a vote off the ladder never counted; the log form, App, the own-logs read and the newest route_stats keep grade_vote (in build)
 npm run check:challenge-rows # tick-list rows say something true, the tick matches the row, and no row's text overlaps at 390 or 320px
 npm run check:route-tags # real list prose still reaches a list key, and each key renders (in build)
 npm run check:list-summit-audit # a peak list ticks only from a route that reaches the SUMMIT; every list peak was audited (in build)
 npm run check:contrib-shapes # what the contribute form SUBMITS is the shape its readers READ (in build)
 npm run check:consensus-clustering # three climbers who agree must be COUNTED as agreeing (in build)
+npm run check:edit-removes # an edit that takes something OFF the page (waypoints, pins, rows, a field) is re-checked at APPROVAL against the page now; only the owner approves one (in build)
 npm run check:add-route-fields # add-a-climb asks what the discipline needs, and nothing unstorable (in build)
 npm run check:edit-scope # the route EDIT SHEET offers, per discipline, only fields that discipline's page draws — one rule, lib/fieldScope.js (in build)
 npm run check:route-prose-format # a route field the edit sheet FORMATS (description, approach, descent, location) is READ as formatting: RichEditor in, renderProse out (in build)
@@ -284,6 +292,7 @@ npm run check:contrib-field-columns # every editable field has a DB row naming t
 npm run check:editable-coverage # every routes column a climber can SEE has an editor, or a written reason it has none (in build)
 npm run audit:fifty-classics # which Fifty Classics does the catalog hold, and are they tagged?
 npm run audit:list-coverage # how full is each named tick-list against the total it advertises?
+npm run audit:list-pages # ...and does every climb on those lists have a FULL route page? (description, approach, descent, season, hazards, gain, distance)
 npm run audit:list-summit-routes -- --check # DB slot: any route on a list peak with no summit verdict yet?
 
 # ── Grades — notes: docs/guards/grades.md ──
@@ -311,8 +320,12 @@ npm run check:migrations # two migrations must never share a number (in build)
 npm run check:migration-replay # does supabase/migrations rebuild an EMPTY database, as a Supabase preview does? (--compare-live: into the LIVE schema)
 npm run check:profile-privacy # PGlite replay, then profiles read as anon/authenticated: hidden name/photos and private columns refused, every app select list still allowed; and signed out, climb_logs.partners is refused while every other climb_logs column is granted, and every invoker function a guest can call that reads climb_logs still runs (CI on a PR touching a migration or lib/db.js; 0434/0501/0540)
 npm run check:trip-reports # PGlite replay, then RELIABILITY (0519) driven as each climber: one report counts, hidden until the climber files or 7 days pass, "I was there" takes it out, called off marks nobody, leaving stays reportable (hand-run)
+npm run check:vouch-rules # PGlite replay, then VOUCHES (0640) driven as each climber: a vouch rests on a shared climb (your log naming them, or a crew trip you were both on), says at least one thing, can be hidden by its receiver, is silenced by a block or a ban, is read signed-in only, and the counts count only what shows (hand-run)
+npm run check:crew-trip-day # PGlite replay, then crews driven through ticks, orders, picks and locks: the STORED day (what trip reports read) is the day the card says is Locked in, after every write (hand-run, 0560)
 npm run check:rls   # policies bind the right column; definer fns pin pg_temp; every table has RLS; every write policy asks WHO is calling; every view is read-only to the app's keys (in build)
 npm run check:hook-signature # does the screen-content hook signature (0429) agree between pgcrypto in the trigger and the edge function, and refuse stale/forged calls? (in build)
+npm run check:push-rules # PGlite replay, then PHONE NOTIFICATIONS (0562) driven as each climber: every event pushes whom it should, a block either way, a muted switch and the allow-list each silence it, a crew chat buzzes once until opened, no climber can read the queue or push anyone (CI on a PR touching a migration)
+npm run check:push-crypto # the push sender encrypts to RFC 8291's own example byte for byte, round-trips, signs a valid VAPID JWT, and refuses any address that is not a push service (in build)
 ```
 
 There is no unit test suite; `check:types` type-checks `src/` (strict TypeScript), `lint` runs
@@ -358,19 +371,19 @@ Everything else — crews, messages, connections, vouches, logs, trip reports, a
 
 `export default function App()` (~line 214 of `ClimbMatch.jsx`) holds **~250 `useState` hooks** and every screen — where each kind of state lives, and why there is no global store, is in [ARCHITECTURE.md](ARCHITECTURE.md). Navigation is driven by a single `tab` state string. Main tabs:
 
-- `today` — home dashboard (greeting, a setup checklist, *Notifications* (one dropdown, the bell's list: what waits on you, then the rest; called *Alerts* until 2026-11-11), *Jump back in* tiles, recent condition reports, recent friend activity). **Not suggestions** — the only suggestion surface is `DbSuggestedClimbs` (*More climbs in this area*), which takes an `area` and renders inside the Climbs area browser.
+- `today` — home dashboard (greeting, *Your next climb* (`NextClimbCard`: your soonest crew, or Get out climbing), a setup checklist, *Notifications* (one dropdown, the bell's list: what waits on you, then the rest; called *Alerts* until 2026-11-11), *Jump back in* tiles, recent condition reports, recent friend activity). **Not suggestions** — the only suggestion surface is `DbSuggestedClimbs` (*More climbs in this area*), which takes an `area` and renders inside the Climbs area browser.
 - `routes` — explore climbs by area, and (when `selRoute` is set) the route detail screen. Route detail has its own sub-`tab` state: `overview`, `planner`, `forecast`, `conditions`, `safety`, `partners`, `photos`.
-  - **`forecast` is labelled "Conditions"**: the crag conditions score on sport/trad/top-rope/bouldering, and FLAGS plus a start time (no stars) on alpine/mountaineering/scrambling/ice/mixed; `conditions` is
-    labelled "Reports" / "Send Reports" and holds what climbers reported. Two tabs on purpose: they show different things.
-  - **`partners` is labelled "Find"** (owner, 2026-11-23): Current crews with Start a crew, then the climbers listed for the route. The NAV tab `discover` is still labelled "Partners", so a browser walk taps this sub-tab as "Find".
+  - **`forecast` is labelled "Conditions"** and is on EVERY route, aid included: the crag conditions score on sport/trad/top-rope/bouldering, and FLAGS plus a start time (no stars) on alpine/mountaineering/scrambling/ice/mixed, then the forecast, aspect & sun, season and (on a crag) rock.
+  - **`conditions` is labelled "Reports"**: what climbers reported (the consensus, hazards voted on, road reports, Been here lately?) and the trip / send report list. It was merged into Conditions on 2026-12-02 and is its own tab again since 2026-12-16 (owner: the reports sat too far down Conditions).
+  - **`partners` is labelled "Find"** (owner, 2026-11-23): signed in, Crews › Find's own search set to this climb (`PlaceFind`, 2026-12-02): open crews, climbers, Start a crew here, See more in Crews. A guest sees Current crews and the climbers listed. The Crews tab's Find view (`discover`) carries the same word, so a walk reaches the Crews one through `scripts/lib/menu-screens.mjs` and the route one inside the route's own tab bar (`[data-cm-route-tabs]`).
   - **Seven, and Ranks is NOT one of them** — that is a top-level NAV tab. This bullet used to say so, omitting Partners,
     which is the same wrong list `check:screen-lists` records as costing `check:token-boxes` a whole walk. The guard was
     fixed then and this sentence was not, so a reader starting here would reintroduce it; section 4 of that guard now
     reads this bullet and fails on a foreign or missing id. Keep the list on ONE line — the check reads that line, and
     prose naming the absent id would fail on its own explanation.
-- `discover` — find partners or crews (`partnersMode` is `"partners"` / `"crews"`, whose controls read *Find partners* / *Join a crew*). Only `"partners"` is tested with `partnersMode===`; crews is the else branch. The guide directory (*Hire a guide*, guide applications and the guide dashboard) was removed on 2026-11-14 (owner: "I don't want that anymore").
-- `crew` — your crews and direct/crew messaging (`crewView`). Friends and Requests are `crewView`s opened from the Menu's tiles; the tab's own view is crews only.
-- `groups` — the Groups screen, Facebook-style: For you · Your groups · Your activity · Discover · Events (`groupsTab`). **Not on the bottom bar**: NAV marks it `bar:false`, and it opens from the Menu's Groups tile. A group opens as the `openGroupId` overlay over it.
+- `discover` — **the Crews tab's FIND view** since 2026-12-02 (owner: the crew, a plan, is the unit; a partner is how you fill one). Partners left the bar: NAV marks `discover` `bar:false, view:"crew"` (label "Find"), the bar's Crews button stays lit on it (`_navOn`), and a `CrewsViewSwitch` (*Mine · Find*) heads both screens. Tapping Crews opens Mine once you have a crew and Find while you have none, and a failed crews read opens Mine, never Find (`_crewsTarget`). Inside is ONE search (2026-12-02, PR 2): the place picked under *Search by* lists **open crews** first (`lib/CrewFinder.jsx` in its embedded mode, `embed`), then **climbers** (`lib/PartnerSearch.jsx`, which hosts it), then *Start a crew here*. `partnersMode` survives only as a hand-off: `"crews"` scrolls the open crews into view once and is reset to `"partners"`. The guide directory (*Hire a guide*, guide applications and the guide dashboard) was removed on 2026-11-14 (owner: "I don't want that anymore").
+- `crew` — the Crews tab's MINE view: your crews and direct/crew messaging (`crewView`); a line under the switch says how many requests wait on you and opens Requests. Friends and Requests are `crewView`s opened from the Menu's tiles; the tab's own view is crews only.
+- `groups` — the Groups screen: Your groups · Events · Discover (`groupsTab`; three since the 2026-12-02 redesign, Your posts and Saved posts open from Your groups). **Not on the bottom bar**: NAV marks it `bar:false`, and it opens from the Menu's Groups tile. A group opens as the `openGroupId` overlay over it.
 - `logbook` — your objectives, completed climbs, trip reports.
 - `me` — profile, verification, trust score. The bottom bar's **right-most tab** (back since 2026-10-24; it left the bar in #2074), and the **Menu** (the three-line button at the top right, `menuOpen`) still leads here too, from its "You" card. The Menu also holds what used to be the footer strip (How ClimbMatch works, Feedback, Rate app, Settings, Privacy, About us), shortcut tiles and sign in/out. Browser walks reach Profile and Menu rows through `scripts/lib/menu-screens.mjs`.
 
@@ -381,7 +394,7 @@ Everything else — crews, messages, connections, vouches, logs, trip reports, a
 Read it in three bands:
 
 1. **`ClimbMatchCore.jsx`, top: constants + pure helpers.** The `C` object is the shared dark-theme color palette used everywhere via inline styles (there are no CSS files or Tailwind). Domain helpers live here: `catOf`/`tripOf` (discipline categorization), `compat` (partner compatibility scoring), `scarfHrs`/`techHrs` (time estimates), `sunReadout`/`aspectDirs` (sun/shade by wall aspect and time of day), `buildConsensus` (aggregates trip reports into conditions consensus weighted by `trustScore`), `gpxDownload`, `passesFilters`, `distMiles`, `fuzzyMatch`.
-2. **`ClimbMatchCore.jsx`, bottom: presentational components** — `OverviewMap` and the other larger panels. The small ones (`RiskBadge`, `DiscBadge`, `DiscBadges`, `TrustBadge`, `Lbl`, `CountUp`, `Pill`, `ActionIcon`, `ElevChart`, `DiscIcon`, `Av`, `SwipeRow`, `ChatComposer`, the two loading skeletons, the chat bubble and typing indicator, `Hr`, `Stars`, `Bar`, `CardHead`, the photo alt-text field and describe box, `ShareExportRow`, `ReactionPicker`, `PullToRefresh`, `TopContribBadge`, `PlaceMatches`, `MiniCalendar`, `SunCorrect`, `StartLocationForm`, `AreaRegionSelect`, `TopContributors`, `PhotoStrip`, `ReportStats`, `ItineraryEditor`, `RealClimberRow`, `CommentMenu`, `DbAreaLevel`, `DbCountryAreaHits`, `BadgeGrid`, `VouchCard`, `SpeedCompat`, `TrackedLists`, `SpeedProfile`, `QuickLog`, `TickList`, `CrewInviteModal`, `SearchSplit`, `WaypointMapPicker`, `SharedListView`, `ConnectModal`, `AspectSunPanel`, `Questionnaire`, `RichEditor`, `AreaTree`, `LogRoutePicker`, `ReportModal`, `FriendsFeed`, `Contributions`, `DbAreaPicker`, `AscentPyramid`, `DbClimbPicker`, `LoginScreen`, `FloatPlan`, `Comments`, `Challenges`, `Resume`, `FullProfile`, `PolicyUpdateNotice`) and the route map (`GPXMap`) have moved to band 4; `VerifyBadge`, `ProvenancePanel` and `RouteGearCheck`, once listed here, no longer live in core (`RouteGearCheck` is in `src/components/RouteGearCheck.tsx`).
+2. **`ClimbMatchCore.jsx`, bottom: presentational components** — `OverviewMap` and the other larger panels. The small ones (`RiskBadge`, `DiscBadge`, `DiscBadges`, `TrustBadge`, `Lbl`, `CountUp`, `Pill`, `ActionIcon`, `ElevChart`, `DiscIcon`, `Av`, `SwipeRow`, `ChatComposer`, the two loading skeletons, the chat bubble and typing indicator, `Hr`, `Stars`, `Bar`, `CardHead`, the photo alt-text field and describe box, `ShareExportRow`, `ReactionPicker`, `PullToRefresh`, `TopContribBadge`, `PlaceMatches`, `MiniCalendar`, `SunCorrect`, `StartLocationForm`, `AreaRegionSelect`, `TopContributors`, `PhotoStrip`, `ReportStats`, `ItineraryEditor`, `RealClimberRow`, `CommentMenu`, `DbAreaLevel`, `DbCountryAreaHits`, `BadgeGrid`, `VouchCard`, `SpeedCompat`, `TrackedLists`, `SpeedProfile`, `TickList`, `CrewInviteModal`, `SearchSplit`, `WaypointMapPicker`, `SharedListView`, `ConnectModal`, `AspectSunPanel`, `Questionnaire`, `RichEditor`, `AreaTree`, `LogRoutePicker`, `ReportModal`, `FriendsFeed`, `Contributions`, `DbAreaPicker`, `AscentPyramid`, `DbClimbPicker`, `LoginScreen`, `FloatPlan`, `Comments`, `Challenges`, `Resume`, `FullProfile`, `PolicyUpdateNotice`) and the route map (`GPXMap`) have moved to band 4; `VerifyBadge`, `ProvenancePanel` and `RouteGearCheck`, once listed here, no longer live in core (`RouteGearCheck` is in `src/components/RouteGearCheck.tsx`).
 3. **`ClimbMatch.jsx`: `App`** — all stateful screen logic (state, data reads, handlers) and the render switch, gated by `tab===...` and `selRoute`. Since PR61–63 each screen and overlay body is its own component in `src/components/` (`TodayTab`, `CrewListView`, `SettingsPrivacySheet`…), handed App's values as props of the same name.
 4. **`src/components/<Name>.tsx`: single-job components being extracted from the three files above** (since 2026-10; first: `RiskBadge`). Strict TypeScript, one `export default function` each, props declared as an `interface`. The guards still see each one as its parent file's code — every move is registered in `MOVED` in `scripts/lib/guard-sources.mjs`, or the text-reading guards go blind to it. Conventions and the per-PR procedure: [docs/refactor-progress.md](docs/refactor-progress.md). A JS function's destructured params are inferred as REQUIRED props; type the seam with a JSDoc `@param` on the JS side (as `Pill` has), not with casts in the component.
 

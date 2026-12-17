@@ -152,6 +152,21 @@ const CASES = [
     expect: [["stage", "1"], ["stage", "2"]],
     expectText: ["Gray Wolf Ridge"],
   },
+  {
+    /* CLIMBING ROUTE's sections are rows of this list (owner, 2026-12-16: the two sections are one). A
+       section says what it is, and that wins over its grade: "low 5th" or "5.6" on a stretch of ground
+       is not ONE roped pitch, so it must not be drawn as P1 or counted in "N roped pitches". The real
+       pitch beside it is still a pitch, and nothing may print the old second heading. */
+    name: "a folded CLIMBING ROUTE section graded low 5th is a section, beside a real pitch",
+    route: route("probe_sections", "alpine", 1, [
+      { pitch: "Lower south ridge", grade: "class 4 to low 5th", notes: "Blocky scrambling up the crest to the notch.", kind: "section" },
+      { pitch: "1", grade: "5.6", notes: "The crux chimney from the notch.", anchor: "slung horn" },
+      { pitch: "Summit block", grade: "5.4", notes: "A short step and a mantle onto the top.", kind: "section", crux: true },
+    ]),
+    expect: [["stage", "Lower south ridge"], ["pitch", "P1"], ["stage", "Summit block"]],
+    expectText: ["1 roped pitch, 2 travel legs, in order.", "Blocky scrambling up the crest"],
+    expectNoText: ["CLIMBING ROUTE", "2 roped pitches", "3 roped pitches"],
+  },
 ];
 
 const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, " ")

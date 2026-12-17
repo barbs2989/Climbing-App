@@ -7,7 +7,7 @@ room for side-panel ads later. The phone app keeps its own look.
 
 ## 1. What it does today
 - **Phone (under 1024px wide):** one 520px column, centred, with the bottom tab bar (Home · Climbs ·
-  Partners · Crews · Logbook · Ranks · Profile). The bar **floats** (owner's note, 2026-11-26): a rounded
+  Crews · Logbook · Ranks · Profile; Partners became the Crews tab's *Find* view on 2026-12-02, and Crews stays lit on either view). The bar **floats** (owner's note, 2026-11-26): a rounded
   island (24px radius) inset `clamp(4px,2vw,8px)` from the screen's sides and 8px above the home indicator,
   with an **opaque** `C.surface` fill (no see-through blur) and a soft drop shadow. The selected tab is marked only by
   its pill. It **hides while you scroll down** and comes back on any scroll up, at the top and at the end of
@@ -47,6 +47,17 @@ room for side-panel ads later. The phone app keeps its own look.
     `<body>` (it rendered inside `#appscroll`, under the app header, which hid its ✕). Hidden file
     inputs (`.cm-file-input`) are `position:fixed`, so they no longer stretch a popup's backdrop into a
     second scroller that carried Log a climb off the screen. `check:pinned-dismiss` walks every popup.
+  - **On a route page the phone's top bar names the climb** (owner 2026-12-16: "add the name of the climb and
+    specific last area tree name ... at the top of every tab on the route as you scroll down ... squeeze the top
+    right buttons further right"). `_rtHead` in `ClimbMatch.jsx` (phone, `tab==="routes"`, a `selRoute`): beside
+    Back and 10px clear of it, the climb's name (16px; a long one shrinks in half-pixel steps to 14px, then WRAPS to a second line at 14px, or 13px if two lines need it, and only past two lines ends in "…"; owner 2026-12-16: "sometimes it's too small ... more spacing between the back button". Refit on any width change of the name block (ResizeObserver, width only). The area line under it 11px; tapping it calls `scrollAppTop`), and under it the LAST area in the
+    tree, resolved as RouteDetail does (`MOUNTAINS` by `mountainId`, else the row's `_dbArea`); no grade (owner).
+    Tapping the area calls `openAreaById`. The bar is sticky, so it shows on every tab. On that screen only, the five
+    icons (Saved, Notifications, Calendar, Messages, Menu) lose their boxes and close up to 32px with no gap; the
+    owner chose to keep all five rather than move Calendar and Messages into the Menu. **An area page gets the same bar** (owner, same day): the area's own name, and under it the area
+    above it, from `dbAreaCtx` (DbAreaBrowser's `onAreaContext` now also reports `parentId`, `parentName` and `page`,
+    true only while its area list is the screen showing). The area line ends in "…" if it
+    runs out.
   - **The phone's top bar: an icon-only ☰ and ONE Back beside it** (owner 2026-11-18: "remove the text, menu from
     the menu box ... persist the back button on the top left so it's always visible even as you scroll ... If there's
     already a back button on the screen, just have 1 ... app view only"). The Menu is a 44px ☰ square like the bar's
@@ -104,7 +115,7 @@ room for side-panel ads later. The phone app keeps its own look.
     is drawn as a 24px heading (`h1[data-cm-quiet-title]` in `wideCss`).
   - The **nav strip** (48px), the header's second row (owner 2026-11-11: "move home, climbs, partners,
     crews, groups, logbook and ranks above the screen and sticky below what is already at the top like a
-    real website would"; `wideNavStrip`): Home · Climbs · Partners · Crews · Groups · Logbook · Ranks in a
+    real website would"; `wideNavStrip`): Home · Climbs · Crews · Groups · Logbook · Ranks in a
     row, each an icon and its label, starting at the page column's left edge. The active tab is underlined
     in blue. It carries **no count badges** (owner 2026-11-11: they overlapped the labels): crew chat unread
     shows on the Messages icon, unfinished climbs inside Logbook. It keeps the name *Primary*. It replaced the
@@ -116,7 +127,8 @@ room for side-panel ads later. The phone app keeps its own look.
     (*Alerts · N new*; an amber dot when something waits on you, blue when only notifications are unread), with
     *See all alerts · N more ›*; the header still folds it. It is the **same list as
     Home's Alerts button** (`_alerts` in `ClimbMatch.jsx`, built once for both): what waits on you first (requests,
-    invites, unread chats, a day or a climb to confirm, amber), then unread notifications not already one
+    invites, unread chats, a day or a climb to confirm, amber; *Confirm a day* asks only while one of the
+    crew's proposed days is still ahead, `crewsNeedingMyDay`), then unread notifications not already one
     of those, and the SAME count. No row has a dot beside it (owner 2026-11-25); only the header keeps its dot. Every row is the SAME 55px card in the same `SwipeRow` (owner 2026-11-18):
     a row that waits on you archives (swipe right, or the website's hover Archive) or clears (swipe left / Clear)
     like a notification; its id (`dmu_`, `cun_`, `cday_`… on each `_alerts.waiting` item) carries what would
@@ -176,10 +188,36 @@ room for side-panel ads later. The phone app keeps its own look.
     pick opens to its right, the inbox staying open; *Choose a conversation* fills the right until then.
   - **The Climbs tab shows its regions as a grid** of cards with their climb counts (the countries
     as buttons when there are two or more) instead of two dropdowns; **Groups** lists its group
-    cards three across, each under a cover band (App's `groupBand`: a colour chosen from the group's name, and its initial — groups have no cover photo), and *Your groups* on For you as the same banded tiles three across (owner 2026-11-04, after Meetup); the *Your groups* tab's rows stay two per row. Partner and crew cards are long, so they stay one per row.
-  - **The Calendar has a month view** above its lists (`MonthGrid`): your crews' agreed climbing days and
-    group events on a month grid with ‹ › and *Today*; each entry opens what the list would. Crew days and
-    events only (owner).
+    cards three across, each under a cover band (App's `groupBand`: a colour chosen from the group's name, and its initial — groups have no cover photo), and the *Your groups* view's rows two per row (its banded tiles went with For you in the 2026-12-02 Groups redesign). Partner and crew cards are long, so they stay one per row.
+  - **The Calendar is an agenda** (owner grilling, 2026-12-02): a read-only answer to "what am I doing, and
+    when", from today on. `calendarAgenda()` in `lib/calendarAgenda.js` builds ONE list, read by the
+    timeline, the month grid and the header badge: **settled crew days** (`agreedDate`, or a day the
+    organiser locked; green card, *Day agreed* / *Locked in*, *Add to calendar*), **forming crews** you are
+    on (proposed days still ahead; dashed card under the EARLIEST day, "or Tue, Dec 8…", *n/m confirmed*,
+    *Pick a day* when it waits on you; opens the crew card), **objective target days** (plain row, opens
+    the climb), **events you are going to** (*Add to calendar*) and, apart at the bottom, *Other events*.
+    The list is one timeline under day headers, not sections. *+ Create an event* is gone (events are
+    made on a group's Events tab); the note reads only "ClimbMatch doesn't send reminders." Before this
+    the page took `upcomingClimbs`, which also carries a crew waiting on you to pick a day, and drew every
+    row as *Ready*.
+  - **The month view** (`MonthGrid`), above the timeline on the website AND the phone, draws the same list:
+    filled = firm (settled crew day, event you are going to), dashed = not settled (every proposed day of a
+    forming crew, an event you are not going to), a dot = a target day. The website shows two titled entries
+    a day; a phone cell shows up to three marks, and a day with marks is a button (`aria-pressed`) that
+    filters the timeline to it, with *Show all*. This replaced the earlier "crew days and events only" rule.
+  - **The header's calendar badge** counts FIRM plans in the next 3 days (`calendarBadgeCount`): a settled
+    crew day or an event you are going to. A forming crew asks in Notifications instead.
+  - **One agenda, four readers** (review fixes, 2026-12-09): the website rail's *Coming up* reads
+    `railUpcoming(calAgenda)` too (settled crew days, and a forming crew only when it waits on you, *Can you
+    make it?*), so it can no longer leave out a crew the organiser locked or date a waiting crew differently.
+    A crew waiting on you is filed under the day that waits on you (`dayWaitingOnMe`), not its earliest
+    proposal. A target day counts only while its climb is still in My Objectives (`objectiveIds`; skipped
+    while objectives load or fail, so nothing vanishes). When the crews read fails (`crewsUnavailable`), the
+    Calendar says *Couldn't load your crew days just now* instead of drawing an empty calendar. While crews, objectives or target days are still being READ (`loading`: `crewsLoading`, `objectivesLoading`, `myTargetDaysQ.isPending`), it says *Loading your calendar…* rather than *Nothing on the calendar yet* (and it waits for the crews to be COPIED in, `homeCrewState` as Home does, not only for the read; the loading and empty lines are one `role="status"` region, so a screen reader hears loading end); a failed target-days read gets its own banner (`targetsUnavailable`: *Couldn't load your target days just now*) (owner, 2026-12-09, after a slow database showed an empty calendar to a climber with a crew day and a target day).
+    Second and third reviews (2026-12-09): only a day still AHEAD waits on you (`dayWaitingOnMe` itself skips
+    passed days, so the Calendar, the rail, the CrewCard and `upcomingClimbs` agree): a crew whose
+    agreed-by-everyone-else day has passed is not *Can you make it?*, and one with a later such day still is (the organiser's proposed day, `c.date`, when it is one of them; otherwise the EARLIEST such day ahead, whatever order the crew listed its days in); and with the crews read failed, a picked day no longer says
+    *Nothing of yours on this day*.
   - **No "Plan the day" on an upcoming climb** (owner note, 2026-11-25: "Remove the plan the day from
     your events feature on app for upcoming climbs"): each climb card in the Calendar is the crew, its
     day, meet time and place and who is going, and opens the crew; the drive-time, daylight and
@@ -193,14 +231,17 @@ room for side-panel ads later. The phone app keeps its own look.
     (the app's navy — the one main action), `BTN_SECONDARY` (bordered, plain text), `BTN_LINK` (no box), and
     `BTN_GO` (green, only Accept and Log). Applied to crew join requests, the partner card's Form crew / +
     Invite to crew, the Logbook list's actions and the profile's actions; the profile's four actions sit in
-    ONE row on the website (Edit primary). The ✕ and ← Back stay popupChrome's, and are COMPACT (owner 2026-11-04, "way too large on phone and desktop"): `POP_CLOSE` a 36px circle, `POP_BACK` a 36px pill with 14px type, down from 48px; `lib/tapSlop.js` still lands a near touch on them. Groups' header is `quiet` like the other tabs.
+    ONE row on the website (Edit primary). The ✕ and ← Back stay popupChrome's, and are COMPACT (owner 2026-11-04, "way too large on phone and desktop"): `POP_CLOSE` a 36px circle, `POP_BACK` a 36px pill with 14px type, down from 48px — and since 2026-12-16 a 36px circle holding the arrow alone, its words in an `aria-label` (owner: "all of them to just be the arrow and no back text"; `check:popup-chrome` rule 7); `lib/tapSlop.js` still lands a near touch on them. Groups' header is `quiet` like the other tabs.
   - **Nothing stretches across the page** (owner 2026-10-22): the page column is 700px (720 → 640 on
     2026-10-22, → 700 with the zoom on 2026-11-04), and an
     action button sizes to its label instead of filling the column — `wideCss`' rule for a `width:100%`
     button (and a lone `flex:1` one) in the page column or a page-view. List rows (space-between,
     left-aligned, flex-start) still run edge to edge; dialogs keep full-width footer buttons; on the route
     page the action buttons sit in one row across the header.
-  - The **bell** opens the full Notifications page in the column (`openAllNotifs`), not a drop-down: its
+  - The **bell** opens the full Notifications page (`openAllNotifs`), not a drop-down. The page is WIDE
+    (owner 2026-12-16: "needs to fill the screen wider"): `data-cm-wide-page` on `NotifPanel`'s page
+    lays it across the left panel, column and rail (`--cm-wide-left` / `--cm-wide-w`, `wideGeom` in
+    `lib/wideLayout.js`), or across the window between its edges below 1280px. The old drop-down: its
     drop-down sat over the right rail directly above the rail's own Notifications card (owner 2026-11-24:
     "right panel has 2 dropdowns, remove the upper one"). On a phone it still opens the sheet. Home's Alerts button shows
     at every width (#2734), so a desktop Home has it beside the rail's card; both read `_alerts` and agree.
@@ -243,8 +284,9 @@ room for side-panel ads later. The phone app keeps its own look.
 
 - **Loading screen and the sign-in screen.** While the bundle downloads, `index.html` paints a branded splash (`#cm-splash`: the app mark, wordmark and a moving bar; still under reduced motion) over the boot shell; while App restores the session it draws the same splash (`BootSplash`, `lib/BootSplash.jsx`) instead of a blank page. As the app's first screen (the real gate, or `LOGIN_FIRST`), the sign-in screen (`lib/AuthModal.jsx`) fills the screen under a branded header (the mark, the wordmark and what the app is for) instead of drawing a modal over a black page; opened from inside the app it is still the modal.
 - **Two named typefaces (2026-11-23).** `lib/fonts.js` exports `FONT_DISPLAY` (Barlow Condensed: a screen's title in `ScreenHero` and in the website layout's title rule in `lib/wideLayout.js`, and the route name in `RouteDetail.jsx`) and `FONT_MONO` (IBM Plex Mono: `Stamp` and the route stat strip's figures). Body text is the system font. The files are self-hosted in `public/fonts/` (six woff2 files, about 104 KB in all, of which a page that shows no extended-Latin name loads about 60 KB), declared as `@font-face` in `index.html` with `%BASE_URL%` paths, and precached by `public/sw.js` (`FONT_FILES`). A character a face lacks (an arrow, a tick, the degree sign) falls back to the system font per character. The display face is condensed, so it is used at 20px and above only.
-- **The contour texture (2026-11-23).** `TOPO` (`lib/ScreenHero.jsx`) is a CSS background layer drawing `public/topo.svg` 830px wide (1.6x its natural 520px; owner, 2026-11-23, asked for it larger on the website and then in the app) from a box's top-right corner; `HERO_BG` and `HOME_GLOW` carry it, so every header that wears them has it, and the splash (`index.html`) and the sign-in screen (`lib/AuthModal.jsx`) draw the same file at the same size. It is decoration only (owner: "its just for visual") and states nothing about a place. Regenerate with `scripts/oneoff/gen-topo.mjs`; `public/sw.js` precaches it.
+- **The contour texture (2026-11-23).** `TOPO` (`lib/ScreenHero.jsx`) is a CSS background layer drawing `public/topo.svg` 830px wide (1.6x its natural 520px; owner, 2026-11-23, asked for it larger on the website and then in the app) from a box's top-right corner; `HERO_BG` and `HOME_GLOW` carry it, so every header that wears them has it, and the splash (`index.html`) and the sign-in screen (`lib/AuthModal.jsx`) draw the same file at the same size. It is decoration only (owner: "its just for visual") and states nothing about a place. Its orange index line is drawn at 16% (owner approved, 2026-12-16; it was 27%): text does sit over it in a header's right half, and at 27% a contour crossing small text on the glow's warmest spot left `C.textMuted`, `C.blue`, `C.brand` and `C.green` under 4.5:1; at 16% all pass AA. Regenerate with `scripts/oneoff/gen-topo.mjs`; `public/sw.js` precaches it.
 - **Home's greeting on the website (2026-11-23).** In the wide layout the greeting block in `src/components/TodayTab.tsx` draws `HOME_GLOW` (`lib/ScreenHero.jsx`: the contour texture over the sign-in glow), because the wide top bar is a plain surface. On a phone the top banner carries it instead.
+- **Radius and spacing scales (2026-12-02, visual guide).** Corner radii are 4 (stamps), 8 (controls: a button, a field, a link drawn as a button) and 12 (surfaces: cards, panels, sheets); a pill or a circle keeps its own radius. Spacing is 4, 8, 12, 16 and 24. A one-off pass snapped about 800 inline radii and about 1,200 paddings and gaps that were ONE pixel off the scale (5, 7, 9, 11, 13, 15); values two pixels off both ways (6, 10, 14) were left at first, then ROUNDED UP in a second pass (owner, 2026-12-09: "round up"): about 1,780 paddings, gaps and radii, 6 to 8, 10 to 12, 14 to 16, so no tap area shrank; a 14px radius stays (the radius scale stops at 12 and a radius is never reduced blind), and 7 radii were left because the box writes its own height and the new radius would have turned it into a pill. Styles written in plain .js modules were not touched, apart from the shared button and field styles. Three rules the pass followed, to follow by hand in new code: never change the radius of a box that is a pill or a circle (radius at least 45% of its height); never reduce a radius when the box's height is not written in the same style; never shrink a control's padding unless it declares a 44px minimum height of its own. New code picks from the scales. A negative margin that cancels a parent's padding (a full-bleed band: the Climbs and area search bars, the forecast day strip, a group card banner; a link button pulled flush) must move WITH that padding: the round-up left five 2px short until #4310, so grep for the old value when a padding changes. The 20px tick boxes use the 4px stamp radius, so they still read as boxes, not radios.
 - **The solid action button has one fill and a ledge (2026-11-24, visual guide's Button item).** About 130 buttons each wrote the solid orange inline, so the guide's primary look had nowhere to live. `SOLID_FILL` in `lib/buttonStyles.js` is the fill plus a 2px ledge of a darker orange (`C.actionEdge`), so the main action reads as a key and not a flat tile; a button that is solid only while it can act takes `SOLID_LEDGE` on that same condition, so a greyed-out one has no ledge. It is a style, not a `<Button>` component, for the reason `lib/buttonStyles.js` already records: several guards read each site's own `<button>`, label and `aria-label` from source. A toggle that fills with this colour when on (a picked day, a map mode, a checkbox) gets no ledge: a ledge says press me, and a selected state is not an action. Each site keeps its own size and shape; unifying those is separate.
 - **One surface (2026-11-23, in progress screen by screen).** A bordered card does not hold another bordered box. Inside a card, rows are separated by a hairline (`C.borderLight`) or by space; only real buttons keep an outline. Done so far: Home (`src/components/TodayTab.tsx`: the setup tiles and the friend-activity climb line). Crews (`lib/CrewCard.jsx`: the next-step panel, the join requests and their notes, the step rows). The route page (`lib/dayStyles.js`, `lib/HourTiles.jsx`, `src/components/HourChartCard.tsx`, `src/components/DayByDay.tsx`, `src/components/ForecastBox.tsx`, `src/components/TechStats.tsx`, `src/components/RouteBreakdown.tsx`: day and hour readings, chart sections, facts tiles, breakdown rows). Partners (`lib/PartnerSearch.jsx`: shared objectives), Profile (`src/components/SpeedProfile.tsx`), Logbook (`lib/ListsManager.jsx`: My Objectives has no wrapper card). Checked and already one level deep: the crew step sheets, the route page's Reports, Safety and Find tabs, the Menu, Ranks, Logbook Completed. Also done: the edit sheet's "On the app now" (`src/components/SuggestFix.tsx`), an opened route-breakdown row (tiles, pitch gear, the empty photo note), the weather panel's day cells, and a custom list's rows. A cell rule is `C.border`, not `C.borderLight`, which disappears on a selected fill; a value that is blue for data (rain) turns to the text colour on a selected blue fill. The crew card's step rows and its next-step panel are divided by `C.border`, not the hairline (owner 2026-11-23: "make each step have a more pronounced border"), so its steps read as separate. Border colours were raised the same day (`C.borderLight` `#433e37`, `C.border` `#514a41`, `C.borderHi` `#635b50`) because the old ones measured 1.10:1 and 1.29:1 against a card. A disabled button filled with `C.border` labels itself in `C.textSub` (4.9:1), not `C.textMuted` (3.3:1 on that fill). A TEXT FIELD (an input, textarea or select; not a checkbox, radio, range or file picker) is outlined in `C.field` (`#776e62`), never `C.border`: its outline is the only thing that shows where it is, so it must clear WCAG 1.4.11's 3:1 against the page, surface, card and blue panel (3.77 / 3.51 / 3.27 / 3.09). Dividers and buttons with a text label keep `C.border`. The shared `INPUT` style (`lib/buttonStyles.js`) already uses it; a new field writes `C.field`, and `check:field-outline` (in build) fails a field whose style, or the style variable it names, uses `C.border`.
 - **The rope (2026-11-23, first surface).** A sequence a party moves through is drawn as one rope: a 2px `C.brand` line with a knot (a pill in `FONT_MONO`, 2px outline) at each stop, no box and no rail per row. Done: the route page's ROUTE BREAKDOWN (`src/components/RouteBreakdown.tsx`). Also done: the trip plan's days (`src/components/ItineraryView.tsx`: the DAY tag is the knot, and the line leaves from under it across the gap to the next day's knot; until 2026-11-25 the card's left edge was the line, which the no-stripe rule below removed) and the crew card's step strip (`lib/CrewCard.jsx`: orange where the crew has been, the current step an open knot, a done step keeps its green tick). Also done: the waypoint list (`src/components/WaypointList.tsx`: the gap between two cards is the line, under the waypoint icons, carrying the distance and gain from the last one) and the planner's leg rows (`src/components/Calculator.tsx`: numbered knots). The rope is decoration and is never drawn on a map; a route line is still a recorded track or nothing.
@@ -257,6 +299,16 @@ room for side-panel ads later. The phone app keeps its own look.
 - **Loading rows, empty states, one card corner, palette tokens (polish round 4, 2026-10-25).** A section whose read is in flight shows `LoadingRows` (`src/components/LoadingRows.tsx`): its "Loading …" line (kept as real text — `render-settle.mjs` and `check:zero` read it) over pulsing grey placeholder rows, still under reduced motion. A list with nothing in it shows `EmptyState` (`src/components/EmptyState.tsx`): a muted `ActionIcon` in a circle over the unchanged sentence, with an optional next step. The full-screen list pages draw it too, through `ListPageEmpty` (`src/components/ListPage.tsx`, search icon by default), since 2026-11-23. Cards (`background:C.card` + a border) round at 12; smaller inner boxes keep 8–10. White text on a solid fill is `C.onSolid`, and a pop-up's backdrop is `C.scrim` (0.6) or `C.scrimStrong` (0.88, photo viewers) — `lib/GpsSubmissionModal.jsx` keeps its own local palette.
 - **A touch just off a small control still reaches it (2026-10-28).** Most controls are drawn under 44px (a route-page section toggle is 29px), so `installTapSlop` (`lib/tapSlop.js`, called once in `main.jsx`) sends a touch whose click landed on nothing tappable to the nearest control whose 44px box, centred on it, holds the touch. Every control competes on distance whatever its size, so a nearer big button keeps its tap; a tie, a mouse, a keyboard click, a hit on a control, and a tap inside a map, chart or field are left alone. The browser snaps a tap to a control under the finger first (Chrome and Safari both do), so this only reaches the taps that snap misses.
 - **Every box-shaped button is at least 40px tall (2026-10-29).** Owner note: "the overall near me friends and by area boxes should be bigger. Find other places where the box is too small." One rule in `index.html`, beside the 44px `select` rule, gives any `<button>` that draws a border-radius and a 3-8px padding a 40px `min-height` (Material 3's button height): skill and belay chips, discipline and country pickers, Accept / Decline / Vouch / Remove, the route page's Fill in the missing chips, Report the road. Left alone: switches, buttons with their own height, map overlays (`position: absolute`), text links styled as buttons (no radius), and flex buttons that do not centre their content. An inline `minHeight` still wins. Measured by `scripts/oneoff/measure-target-size.mjs` (every tab, the route page, 70 popups).
+
+
+**Nothing moves on its own** (owner, 2026-12-02 restyle: "make it not look like AI slop"). The
+`cm-pulse` animation is gone from `index.html` and from every screen that used it: the online dot on
+an avatar (`src/components/Av.tsx`), *viewing now* (`lib/RouteStats.jsx`), the live dot on the
+conditions summary (`src/components/ConsensusPanel.tsx`), *In sun now* (`src/components/AspectSunPanel.tsx`),
+a crew's *Ready* badge on the Calendar and a fresh report on Objectives. Each is a still dot or badge
+now. Decorative diagonal gradients went with it (the profile avatar ring, the group cover, the résumé
+header are flat fills); the gradients left are fades and scrims that do a job. Empty-state lines are
+two plain sentences rather than one joined by a long dash.
 
 ## 2. How it works
 `useWideScreen()` / `useFullWidth()` (in `lib/wideLayout.js`) are `matchMedia` hooks on `WIDE_MIN` (1024)

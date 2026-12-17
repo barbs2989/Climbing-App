@@ -1,0 +1,175 @@
+[
+ {
+  "id": "wy_clowns_and_jokers",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives no mileage for the Rock Springs Buttress approach."
+ },
+ {
+  "id": "wy_direct_start_to_exum_arete",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives no mileage for the Rock Springs Buttress approach."
+ },
+ {
+  "id": "wy_do_it_for_doug",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives no mileage for the Rock Springs Buttress approach."
+ },
+ {
+  "id": "wy_exum_arete",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives no mileage for the Rock Springs Buttress approach."
+ },
+ {
+  "id": "wy_east_ridge_3",
+  "trailhead": "Lupine Meadows Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "elev": 6732,
+    "distMi": 0,
+    "sources": [
+     "https://www.tetonhikingtrails.com/garnet-canyon.htm",
+     "https://www.mountainproject.com/route/106410744"
+    ],
+    "note": "MP: take the Amphitheater Lake trail from Lupine Meadows"
+   }
+  ],
+  "unresolved": "No stated distance for the glacier, Koven Couloir or summit. Reviewer dropped Amphitheater Lake: stated as 4.9 and 5.25 mi on two pages."
+ },
+ {
+  "id": "wy_koven_route",
+  "trailhead": "Lupine Meadows Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "elev": 6732,
+    "distMi": 0,
+    "sources": [
+     "https://www.tetonhikingtrails.com/garnet-canyon.htm",
+     "https://www.mountainproject.com/route/105933122"
+    ],
+    "note": "MP: standard approach is from Amphitheater Lake"
+   }
+  ],
+  "unresolved": "No stated distance past the lake or to the summit. Reviewer dropped Amphitheater Lake: stated as 4.9 and 5.25 mi on two pages."
+ },
+ {
+  "id": "ca_north_rib",
+  "trailhead": "Shepherd Pass Trailhead",
+  "waypoints": [],
+  "unresolved": "Distance to Shepherd Pass disagreed widely (7 vs 11 miles); nothing stated for the summit."
+ },
+ {
+  "id": "ca_grand_central",
+  "trailhead": "Cathedral Lakes Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Cathedral Lakes Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/110900870"
+    ],
+    "note": "MP: follow the Cathedral Lakes trail (JMT)"
+   },
+   {
+    "type": "Base",
+    "name": "Toe of the North Buttress",
+    "distMi": 1.3,
+    "sources": [
+     "https://www.mountainproject.com/area/110900870"
+    ],
+    "note": "MP: 1.3 miles on the trail, toe about 150 ft off it"
+   }
+  ],
+  "unresolved": "Distance to the top of the buttress not stated."
+ },
+ {
+  "id": "co_crescent_ridge",
+  "trailhead": "Sandbeach Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Sandbeach Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/106473883"
+    ],
+    "note": "Start of the approach per MP"
+   },
+   {
+    "type": "Water",
+    "name": "Sandbeach Lake",
+    "distMi": 4.5,
+    "sources": [
+     "https://www.mountainproject.com/route/106473883"
+    ],
+    "note": "MP says 4.5 miles; then a further stated 2 mile bushwhack northwest, not used as it is not to a named point"
+   }
+  ],
+  "unresolved": "No distance to the base or summit of Pagoda Mountain."
+ },
+ {
+  "id": "co_north_buttress",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105838845"
+    ],
+    "note": "MP: approach is via Glacier Gorge"
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_millslake.htm"
+    ],
+    "note": "NPS lists 5 miles round trip, halved"
+   }
+  ],
+  "unresolved": "Only an hour from the Spearhead bivys to the base; no mileage."
+ },
+ {
+  "id": "wy_northeast_arete",
+  "trailhead": "Big Sandy Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.hikingwalking.com/destinations/wy/wy_ww/big_sandy/tp_ct_loop/ct_bigsandy"
+    ],
+    "note": "Trailhead"
+   }
+  ],
+  "unresolved": "Route base is a short walk off the trail near North Lake (MP); no mileage. Reviewer dropped Big Sandy Lake: stated as 4.9, 5 and 5.5 mi. Reviewer dropped North Lake: measured past Big Sandy Lake, whose figure is disputed."
+ },
+ {
+  "id": "wy_right_crack",
+  "trailhead": "Big Sandy Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.hikingwalking.com/destinations/wy/wy_ww/big_sandy/tp_ct_loop/ct_bigsandy"
+    ],
+    "note": "Trailhead"
+   }
+  ],
+  "unresolved": "Base leaves the trail before North Lake; no mileage stated. Reviewer dropped Big Sandy Lake: stated as 4.9, 5 and 5.5 mi. Reviewer dropped North Lake: measured past Big Sandy Lake, whose figure is disputed."
+ }
+]

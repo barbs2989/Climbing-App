@@ -1,0 +1,441 @@
+[
+ {
+  "id": "wa_mount_degenhardt_southwest_route",
+  "name": "South Route",
+  "discipline": "alpine",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 8107,
+  "approach": "Start at the Goodell Creek Trailhead (Goodell Creek Group Camp, ~500-600 ft) off SR-20 just west of Newhalem. The first stretch follows an old logging-road grade/climbers' path along Goodell Creek for a little over a mile before it narrows to a boot-beaten track. Roughly 4 miles in, near Terror Creek, watch for the unmarked junction where the Terror Creek climbers' path splits off — in the past marked only by a large cairn, a rock arrow and a post, so route-finding here is a genuine crux; the path is well-defined at first but dies out into creek-bottom brush and devils club lower down. Ford/cross Terror Creek at about 2000 ft: the customary crossing is a large log roughly 500 ft upstream of  […]",
+  "descent_text": "Descend the south ridge. Rappel stations are in place where the ridge steepens near the summit, and a single 55 m rope is enough for them; the slings on the stations are old, so inspect them and back up or replace them if you carry spare cord. Because the rock is loose, most parties that roped on the way up keep the rope out for the upper ridge on the way down. Back at the upper notch of the Barri […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Loose ground from the Barrier notch to the ridge crest",
+    "notes": "Starting at the Barrier's upper notch, immediately south of the summit, climb unstable boulders and broken rock bedded in steep dirt to the crest of the south ridge. This is the poorest rock on the route; stay tight as a party and out of each other's fall line."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "South ridge and the west-side ledges",
+    "notes": "Follow the ridge north. A short steep step on the crest is turned by a ledge system traversing left onto the west side, leading to easier scrambling. The line is ambiguous: traversing too low on the west side lands a party on roped 5.7 ground rather than the 4th class terrain above it."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "4",
+    "label": "Summit steps",
+    "notes": "Close to the summit the ridge steepens into a few short, exposed steps past small gendarmes — 4th class with a few low-5th moves on loose rock. Rappel stations along this section serve the descent. Degenhardt is widely regarded as the chossiest peak in the Southern Pickets, so helmets and careful rope management matter more than the grade suggests."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "notes": "The climb begins at the Barrier's upper notch, immediately south of the summit. From Terror Basin, go to the top of the Terror Glacier, walking around any open slots, then up broken rock and heather benches to the notch; from Crescent Creek Basin, a snow ramp leads up to the same notch.",
+    "pitch": "Approach"
+   },
+   {
+    "pd": 2,
+    "notes": "From the notch, climb to the crest of the south ridge over unstable boulders and broken rock bedded in steep dirt. This is the chossiest ground on the route: keep the party close together and out of each other's fall line, and expect to want a rope even though the moves are not hard.",
+    "pitch": "Lower wall"
+   },
+   {
+    "pd": 3,
+    "notes": "A short steep section on the crest is passed by a ledge system traversing left onto the west side of the ridge, which leads to easier scrambling above. This is where parties go wrong: the line is hard to read from below, and traversing too low on the west side leads onto roped climbing of about 5.7 instead of the 4th class ground higher up.",
+    "pitch": "West-side ledge traverse"
+   },
+   {
+    "pd": 4,
+    "notes": "Near the top the ridge steepens into a few short, exposed steps and crosses small gendarmes before the summit. The climbing is mostly 4th class with a few moves of low 5th; the rock stays loose, so most parties belay these steps. Rappel stations for the descent are found along this upper section.",
+    "pitch": "Summit ridge"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_fernow_southeast_face",
+  "name": "Southeast Face / Leroy Basin",
+  "discipline": "mountaineering",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 9249,
+  "approach": "From the Phelps Creek Trailhead (3,500 ft, at the end of the Phelps Creek spur off Chiwawa River Road/FR-62), follow Phelps Creek Trail #1511 north up the valley. The tread is in generally good maintained shape, with only occasional overgrown brush in late summer. At about 3.5 miles (roughly 1.5-2 hours in), the trail runs alongside Leroy Creek — a large waterfall visible up-valley from the switchbacks is a good landmark — where an unsigned but well-beaten climbers' path breaks off on the north (true right) side of the creek. This use trail is unmaintained but easy to follow from steady foot traffic; it climbs very steeply, gaining roughly 2,000 ft in about 1.5-1.9 miles while staying above  […]",
+  "descent_text": "Descend the same line used on ascent — Fernow's summit sits atop a maze of loose gullies and there is no reliable shortcut. From the top, downclimb the class 4 (occasionally low 5th, but the harder moves can be sidestepped) summit block; some parties, especially in wet rock or with a less experienced group, sling a horn or block on the north side of the block for a quick single rappel instead of d […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "Class 2-3",
+    "label": "South/southeast talus and scree slopes",
+    "notes": "Broad talus and scree on Fernow's south/southeast side, roughly a mile of mostly class 2-3 talus toward the summit block. It holds one notably exposed 'unexpected crux' — a sloped, gravel-covered slab with about a 30 m drop below and a 10 m traverse across it; rated only class 2 but consequential."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "Class 3-4",
+    "label": "Upper choss to the summit block",
+    "notes": "Above about 8,800 ft the terrain steepens into class 3-4 choss for the final several hundred feet up to the base of the summit block."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Trail",
+    "notes": "About 3.5 miles of maintained, mostly flat Phelps Creek Trail through forest.",
+    "pitch": "Trailhead to Leroy Creek cutoff"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 1-2 climbers' trail",
+    "notes": "Steep, dusty/loose climbers' path gaining about 2,000 ft in 1.5-1.9 miles to camp/water at ~6,100 ft.",
+    "pitch": "Cutoff to Leroy Basin"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 2-3",
+    "notes": "Cross-country over heather/scree/talus to a saddle, then a 700-1,000 ft descent and traverse of a small remnant glacier/snowfield below the ridge.",
+    "pitch": "Basin to ridge saddle and glacier crossing"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3-4 (brief class 5 moves reported)",
+    "notes": "Loose gullies and ridge terrain lead to multiple route options above ~8,800 ft; parties note short, exposed class 4-5 moves near the top.",
+    "pitch": "Glacier basin to summit block"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_fury_east_southeast_glaciers",
+  "name": "Southeast Glaciers (Standard)",
+  "discipline": "mountaineering",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 8356,
+  "approach": "From the Ross Dam Trailhead at Happy Flats on SR 20 (~milepost 134, 2,150 ft), it's about 1 mile down to the Ross Lake water taxi dock; cross the lake by taxi (or paddle) to Big Beaver Landing. From the landing, follow the Big Beaver Creek Trail 11.5 miles up-valley — a dry, well-maintained, largely flat trail taking roughly 5 hours, passing Luna Camp around the 4.7-hour mark. About 29 minutes beyond Luna Camp, a large (~15-inch-diameter) log crossing of Big Beaver Creek marks the turnoff: leave the trail here and head up the Access Creek drainage. This next mile is a real bushwhack, gaining roughly 1,900 ft (2,400 ft to 4,300 ft): start in valley-bottom devil's club, cross to the creek's no […]",
+  "descent_text": "This is fundamentally a walk-off/downclimb along the ascent line, not a rappel-heavy route, though one short technical step is often rappelled. From the summit, reverse the steep snowfield on a running belay with flukes (take particular care on the upper, firmer section — crampon-balling on wet snow has been reported), then retrace the Southeast Glacier descent, working back around the bergschrund […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Northeast Ridge crest from Luna Pass",
+    "notes": "Skirt the rock knob that towers ~100 ft over Luna Pass via a broad ledge on its northwest face to reach the surprisingly gentle Northeast Ridge crest, then follow the ridge's many short ups and downs toward Fury — including a ~25-ft rock step with a climbable vertical crack (Class 3)."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Heather chute and traverse to the rocky rib",
+    "notes": "Where the ridge crest drops away, descend a steep, narrow heather chute (~500 ft) into a talus basin around 6,500 ft, then contour southwest across talus, heather, and polished slabs to a rocky rib that blocks easy passage. The lower of two ledge options — exposed scrambling on wet, mossy rock and steep heather — is generally preferred to the looser, more exposed upper ledge."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "label": "Southeast Glacier",
+    "notes": "Beyond the rib, rope up for the crevassed Southeast Glacier (starting ~6,500-7,000 ft): ascend its true right/climber's-right side on moderate 20-40° snow, working around a bergschrund near 7,900 ft, usually passable on its left side."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "label": "Summit snowfield and arête",
+    "notes": "The final summit snowfield steepens from ~30-40° to nearly 50° near the top — firm enough for front-pointing but not always secure for flat-footing — with snow flukes commonly used for running belays before a short snow arête leads to the summit rocks."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 1–2",
+    "notes": "Well-maintained 11.5-mile trail, pleasant hiking with stream crossings. Elevation gain 950 ft. Typically 4–5 hours.",
+    "pitch": "Approach: Big Beaver Creek Trail (maintained)"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2",
+    "notes": "Dense brush, devil's club, and talus. Off-trail navigation. Steep scree above 3,800 ft. Approximately 4–5 hours, 1,500 ft gain.",
+    "pitch": "Access Creek Bushwhack"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 3",
+    "notes": "Steep heather and talus slopes. Possible crampon use for icy patches. Approximately 4.6 hours, 1,800 ft gain.",
+    "pitch": "Access Col to Luna Pass ridge traverse"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3–4",
+    "notes": "Rocky knob, winding ridge with alternating ups/downs. Narrow ramp descent on left (steep, exposed). Vertical drop-offs present. Approximately 2.5 hours.",
+    "pitch": "Luna Pass to summit ridge approach"
+   },
+   {
+    "pd": 5,
+    "grade": "5.0",
+    "notes": "25-foot vertical crack. Unroped passage feasible for experienced scramblers. Can be rope-protected or downclimbed. Rock quality poor (granodiorite with choss). 30–60 minutes.",
+    "pitch": "Class 5.0 rock step"
+   },
+   {
+    "pd": 6,
+    "grade": "Class 3–4",
+    "notes": "Steep chute, loose rock, exposure. Approximately 500 ft descent to 6,500 ft. Route-finding required. 1–1.5 hours.",
+    "pitch": "Heather chute descent to talus"
+   },
+   {
+    "pd": 7,
+    "grade": "Class 3",
+    "notes": "Exposed ledge traverse (described as 'diciest' section by route documentation). Rotten rock. Approximately 1 hour to glacier base.",
+    "pitch": "Talus and polished slabs to glacier"
+   },
+   {
+    "pd": 8,
+    "grade": "II",
+    "notes": "Approximately 300 ft vertical of 30–40 degree slopes, steepening to 50 degrees near summit. Large bergschrund requires direct ascent. S-shaped snowfield with crevasses. Running belay or solo travel depending on party experience. Approximately 1.5–2 hours to summit snowpatch.",
+    "pitch": "Southeast Glacier ascent"
+   },
+   {
+    "pd": 9,
+    "grade": "50 degrees",
+    "notes": "40–50 degree slope, approximately 100 ft, poor runout. Narrow snow arête at top with two rocky points. Southwest point is higher, more accessible summit. Rock quality poor. Crampons essential. 30–45 minutes.",
+    "pitch": "Final summit snowpatch"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_fury_west_west_ridge",
+  "name": "West Ridge / Northwest Route",
+  "discipline": "alpine",
+  "grade": null,
+  "pitches": null,
+  "high_point_ft": 8322,
+  "approach": "From the Ross Dam Trailhead (SR 20, milepost 134, ~28 miles east of Marblemount), reaching the Northern Pickets and the base of West Fury's ridge is itself a multi-day approach, not a day hike. The standard option follows the Big Beaver Trail: hike (or take the seasonal Ross Lake Resort water taxi, ~$35 one-way, to Big Beaver Landing) roughly 6 miles up the west shore of Ross Lake to the Big Beaver Creek trailhead, then continue on the maintained Big Beaver Trail up-valley through old-growth cedar past the Big Beaver and Luna backcountry camps to a point about 1.5 miles north of Luna Camp (roughly 10-11 trail miles in). Here you leave the trail, ford Big Beaver Creek, and climb steep, pathle […]",
+  "descent_text": "",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Small glacier northwest of the peak",
+    "notes": "The northwest side is reached by a small glacier tucked beneath the peak, gained from the ridge system running toward Luna. Snow travel here is reported as straightforward and kickable in good conditions, but it is glacier terrain and the surrounding ground is broken. Note that this line is documented mainly as a descent by parties traversing the Northern Pickets rather than as a commonly repeated ascent, so expect to be route-finding from first principles."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Ledges to the ridge crest",
+    "notes": "Leave the glacier and work up dirty, ledge-broken terrain on the northwest flank to gain the west ridge crest. The rock is poor and vegetated, with few obvious anchors; parties descending this ground have found it slow and awkward rather than technically hard. Route-finding through the ledge bands is the real difficulty and a wrong tier can cliff you out."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "label": "Ascending traverse and summit chute",
+    "notes": "From the crest, an ascending traverse east across loose rock leads into a chute that tops out slightly east of the summit. Everything on this upper section is described as choss, including shockingly mobile large talus on the summit ridges of the massif generally. Retreat is the concern that dominates: this is one of the most remote summits in the range, the rock takes gear poorly, and there is no quick way off."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": null,
+    "notes": "Hannegan Pass Trail to Whatcom Pass (~18 mi one-way per the original account), then across the crevassed Whatcom Icefall to the cliffs above the Challenger Glacier, descending to a Perfect Pass base camp.",
+    "pitch": "Approach"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 4-5",
+    "notes": "Two steep, loose, 'unpromising' shallow chimneys directly beneath and about 1,000 ft below the west summit; the first-ascent party split to scout alternate lines.",
+    "pitch": "Chimneys"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 3-4",
+    "notes": "Short, easy scramble from the top of the chimneys to the true summit.",
+    "pitch": "Summit scramble"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_hinman_hinman_glacier",
+  "name": "Hinman Glacier / Standard",
+  "discipline": "mountaineering",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 7492,
+  "approach": "Park at the Necklace Valley Trailhead (~1,650 ft) at the end of FR 68 and start up Necklace Valley Trail #1062. The first ~5 miles are deceptively easy, gaining only about 600 ft as the trail follows the East Fork Foss River through regenerated second-growth forest (logged in the 1930s), entering the Alpine Lakes Wilderness at about 1.5 miles. Around the 5-mile mark the trail crosses the East Fork Foss River on a footlog with a handwire (the river runs high and cold under it in early-season snowmelt, so plan the crossing for morning low flow) and then turns uphill in earnest, climbing roughly 2,400 ft over the next 3 miles on steep, root-laced switchbacks into Necklace Valley proper. This se […]",
+  "descent_text": "This is a walk-off / downclimb descent with no rappelling — reverse the ascent line the entire way. From the summit, downclimb the class 2-3 ridge scramble back to the top of the glacier remnant, descend the snow/glacier basin back to La Bohn Gap (watch for softened, sun-cupped snow and any residual crevasse slots in early season), then follow the cairned climbers' path back down through the talus […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Hinman/Foss Glacier basin from La Bohn Gap",
+    "notes": "From La Bohn Gap the route continues north onto what remains of the Hinman/Foss Glacier basin - now much diminished and largely bare rock/permanent snowfield rather than a true crevassed glacier in most recent seasons, but still worth crampons/axe and glacier-travel judgment in early season or after a big snow year. Potential crevasse/bergschrund hazard on the lingering glacier remnant, mostly early-season."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "easy class 2",
+    "label": "Summit ridge to the true summit",
+    "notes": "Ridge/scree scrambling to the summit ridge and along it about half a mile to the true summit (7,492 ft). Loose rock on the final scramble."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 1 trail",
+    "notes": "4-5 hours, 2,700 ft gain on maintained trail through dense forest and up into Necklace Valley",
+    "pitch": "Approach (Necklace Valley trailhead to Emerald Lake)"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2-3 scramble",
+    "notes": "1-2 hours, steep waterfall bypass slope is Class 3; loose, broken rock and minimal switchbacks; steep and rooty",
+    "pitch": "Off-trail scramble (head of Necklace Basin to La Bohn Lakes)"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 2 with brief Class 3 sections",
+    "notes": "3-4 hours, 1,500 ft gain through talus, mixed Class 2-3 terrain, heavily fractured summit ridge with questionable footing and 100-500 ft exposure; loose rock throughout",
+    "pitch": "Ridge traverse (La Bohn Lakes to summit)"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_la_crosse_scramble",
+  "name": "Mount La Crosse Scramble",
+  "discipline": "mountaineering",
+  "grade": "Class 2",
+  "pitches": null,
+  "high_point_ft": 6417,
+  "approach": "From US 101 near Brinnon, take Duckabush River Road (FR 2510) west — paved for the first 3.6 miles, then gravel for a total of about 6 miles — to the Duckabush trailhead (FR 2510-060). Follow the Duckabush River Trail up the valley about 16.7 miles to the La Crosse Pass Trail junction (~2,650 ft), then climb the La Crosse Pass Trail north, about 3 miles and 2,900 ft of steep switchbacks, to La Crosse Pass (5,566 ft). Leave the trail at the pass for the off-trail Class 2-3 scramble west along the ridge to the summit.",
+  "descent_text": "This is a walk-off/downclimb — no rappelling. Reverse the ridge and talus scramble back down to LaCrosse Pass, picking your way carefully back through the loose Class 2–3 terrain (descending loose talus is where most of the slip-and-slide hazard on this route actually lives, more than on the ascent). From the pass, descend the LaCrosse Pass Trail to whichever trailhead your itinerary uses. If you' […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "Class 2-3",
+    "label": "Off-trail scramble to the summit",
+    "notes": "Leave the trail for the off-trail scramble to the summit."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Trail",
+    "notes": "Duckabush Trailhead to the LaCrosse Pass Trail junction via Duckabush River Trail #803, roughly 15-16 miles with about 3,600 ft of gain over the Little/Big Hump benches.",
+    "pitch": "Approach"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 1",
+    "notes": "LaCrosse Pass Trail over the Duckabush/West Fork Dosewallips divide, about 6.4 miles; from the Duckabush side it climbs roughly 3,000 ft to the pass.",
+    "pitch": "Pass crossing"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 2",
+    "notes": "Off-trail talus and heather ridge running roughly a mile from near LaCrosse Pass to the summit; no roped climbing, straightforward route-finding in good visibility.",
+    "pitch": "Summit scramble"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_larrabee_south_ridge",
+  "name": "South Ridge",
+  "discipline": "scrambling",
+  "grade": "Class 3",
+  "pitches": 0,
+  "high_point_ft": 7865,
+  "approach": "Park at the Twin Lakes Trailhead at the end of FS-3065 (the last 2 miles are rough, high-clearance terrain — many parties park lower and walk the road). From the trailhead, follow the Winchester Mountain Trail (#685) briefly; at about 0.5 mile a signed junction splits left to Winchester Lookout and right onto the High Pass Trail (#676) — take the right fork. High Pass Trail #676 climbs through meadows and crosses an avalanche chute beneath Winchester Mountain (steep, exposed snowfields can linger here into August — an ice axe and snow-travel experience are recommended until the chute melts out), then continues up over Low Pass and on to High Pass, passing the old tailings and remains of the  […]",
+  "descent_text": "Descend by reversing the ascent line — there is no technical descent gear needed and this is a walk-off/downclimb, not a rappel route. From the summit, follow the ridge crest (favoring the west side) back down to where you gained it, then descend the gully system, taking the same right-hand channel used on the way up; this loose, narrow gully is the most hazard-prone part of the descent (parties f […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Right-hand gully from the southwest spur",
+    "notes": "From the southwest spur at approximately 6,900 ft, the route-finding crux: locate a gully system cut into the rock face and, of two narrow parallel channels about 30 feet apart, take the right-hand one. Ascend the narrowing gully, which opens into broken rock, to gain the crest of the south ridge. The rock here is notoriously loose and crumbly by Cascades standards; helmets are strongly recommended and parties should keep group size small (6 or fewer) and spread out to manage rockfall risk to those below."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "South ridge crest to the summit",
+    "notes": "Follow the ridge crest, favoring the west side, to the summit. A faint boot path and scattered cairns mark much of this stretch but both disappear for long sections, so be prepared to route-find. The upper ridge rock is loose and crumbly."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Trail, Class 1-2",
+    "notes": "Maintained High Pass Trail via Low Pass then High Pass, roughly 2.3 miles one-way; can hold snow/avalanche debris into summer.",
+    "pitch": "Trailhead to High Pass"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2",
+    "notes": "Leave the trail a short way past High Pass, traverse/descend about 100-200 ft into the basin, then ascend boulder fields, scree, and dirt to the southwest spur near 6,900 ft.",
+    "pitch": "High Pass basin to SW spur"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 3-4",
+    "notes": "Two narrow gully channels about 30 ft apart split the rocky face; take the right-hand one, ascending narrow then open gully through loose, broken rock to the ridge crest.",
+    "pitch": "Summit gully"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3",
+    "notes": "Follow the ridge crest, favoring the west side, to the summit.",
+    "pitch": "Ridge to summit"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_lyall_south_route",
+  "name": "Southwest Ridge Route",
+  "discipline": "scrambling",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 7911,
+  "approach": "Via passenger ferry or floatplane from Chelan to Stehekin, then the PCT/Stehekin Valley Road to High Bridge; follow the Agnes Creek Trail and Swamp Creek drainage to Lyall's west basin. Swamp Creek Camp is about 8 miles from High Bridge, and most parties camp there. From the west basin, climb talus and heather to gain the southwest ridge, passing below a distinctive band of white rock; the route narrows into an exposed Class 3 gully near the summit, finishing over stacked Class 3-4 boulders to the summit block.",
+  "descent_text": "Downclimb the Class 3-4 boulders and exposed gully back into the west basin, then reverse the southwest ridge and basin descent to Swamp Creek and the Agnes Creek Trail.",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Talus and heather to the southwest ridge",
+    "notes": "From the west basin, climb talus and heather to gain the southwest ridge, passing below a distinctive band of white rock."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "Class 3",
+    "label": "Summit gully",
+    "notes": "The route narrows into an exposed gully near the summit."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "Class 3-4",
+    "label": "Stacked boulders to the summit block",
+    "notes": "Finish over stacked boulders to the summit block."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Brush, windfall",
+    "notes": "From Swamp Creek Camp, take the unmaintained Swamp Creek Trail and cross Swamp Creek at about 3,600 ft on a big log. Beyond it the valley is choked with down trees. At about 4,000 ft turn uphill beside a side stream into the brushy, rocky west basin. That stream near 5,200 ft is the first water above the creek. Then work east, gaining about 600 ft, into the broad basin below the peak.",
+    "pitch": "Approach"
+   },
+   {
+    "pd": 2,
+    "grade": "Talus, scree, snow",
+    "notes": "From the basin, turn south along the edge of a steep, larch-dotted scree slope. Then head straight for the notch at about 7,300 ft on the southwest ridge, over talus and any lingering snow. Sable Ridge comes into view at the notch.",
+    "pitch": "Lower SW Ridge"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 3, exposed",
+    "notes": "The southwest ridge above the notch soon runs into cliffs. Drop about 100 ft on grass around the buttress, then traverse upward below a striking band of white vertical rock. Hug the base of the wall beneath an overhang, where the sloping slabs are sprinkled with small loose stones that roll underfoot.",
+    "pitch": "Traverse"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3, exposed",
+    "notes": "Enter the exposed Class 3 gully, which narrows as it nears the summit. The final 200 ft or so is choss, climbed through stacked boulders to the top. Test every hold and keep the party out of each other's fall line. Descend the same way.",
+    "pitch": "Summit Gully"
+   }
+  ]
+ }
+]

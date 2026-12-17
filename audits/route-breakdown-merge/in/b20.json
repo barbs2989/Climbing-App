@@ -1,0 +1,410 @@
+[
+ {
+  "id": "wa_switchback_mountain_scramble",
+  "name": "Standard Scramble",
+  "discipline": "mountaineering",
+  "grade": "Class 2",
+  "pitches": null,
+  "high_point_ft": 8321,
+  "approach": "Two trailheads reach Cooney Lake and the SE Ridge. (1) Foggy Dew Trailhead (end of FR 4340-200, 3,400 ft) — from Twisp, take SR 20 east ~2 mi, then SR 153 south ~12 mi, then Gold Creek Loop Rd/County Rd 1034 and FR 4340 to the FR 4340-200 spur. Hike Foggy Dew Creek Trail #417 about 4.9 miles to its end, then Martin Creek Trail #429 north 2.7 miles and Cooney Lake Trail #434 0.2 mile to Cooney Lake (~7,200 ft); climb to Cooney Pass and the SE Ridge from there. Round trip is roughly 19 miles with about 5,560 ft of gain (a logged trip report took ~5.5 hr up, ~3 hr down). (2) Eagle Lakes/Crater Creek Trailhead (also off FR 4340, 4,700 ft) — follow the Crater Creek/Eagle Lake Trail #431 about 2.5 […]",
+  "descent_text": "Reverse the Southeast Ridge down to Cooney Pass and Cooney Lake — the standard line is a walk-down with no rappels. From the lake, retrace to whichever trailhead you started from; parties based at Foggy Dew can vary the return slightly through Merchants Basin.",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "1",
+    "label": "Cooney Lake to the southeast ridge",
+    "notes": "From Cooney Lake at about 7,200 ft the trail continues up for roughly another mile to where it meets the easy southeast ridge of the peak. This is walking on trail and open larch-and-scree slopes; the only real considerations are the altitude, the exposure to weather on a ridge with no shelter, and loose footing on the scree."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "2",
+    "label": "Southeast ridge to the summit",
+    "notes": "The southeast ridge is the standard finish and most descriptions rate it class 1 to 2 — an easy walk-up with straightforward route-finding on the broad crest. Accounts differ on the top end: at least one party travelling the ridge reports a few more exposed class 3 steps, so treat class 2 as the typical case rather than a guarantee, and be ready to pick around a step. In shoulder season the same rock ices over and the scrambling becomes considerably more serious for the grade; snow flurries and rapid cooling are commonly reported here in autumn."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 2-3",
+    "notes": "Boulder-hop finish over large, mostly stable blocks above where the boot path fades near the ridge crest, with a few exposed class 3 moves in the last stretch to the summit.",
+    "pitch": "Final summit scramble (Southeast Ridge)",
+    "lengthM": null
+   }
+  ]
+ },
+ {
+  "id": "wa_table_mountain_standard_scramble",
+  "name": "Table Mountain Trail (Standard)",
+  "discipline": "mountaineering",
+  "grade": "Class 2",
+  "pitches": null,
+  "high_point_ft": 5742,
+  "approach": "From the Artist Point trailhead (elev. ~5,100 ft, at the end of Mt. Baker Highway/SR 542, GPS approx. 48.847, -121.693) walk to the northwest corner of the large paved parking lot — the signed Table Mountain Trail #681 starts opposite the vault toilets, on the side of the lot away from the highway. The tread starts out as a gravel path edged with rock, climbing gently to its first switchback within a few hundred feet. From there the route ascends a tight set of rocky switchbacks blasted directly into the cliff band on Table Mountain's southeast face — this is the crux of the approach: a narrow, exposed catwalk with steep drop-offs toward the Chain Lakes basin and Swift Creek drainage 400-800 […]",
+  "descent_text": "Descend by reversing the ascent route — this is a walk-off, out-and-back trail with no rappelling required. From the tarns/plateau area, follow the south-rim tread back east across the tabletop to the head of the switchbacks, then downclimb the same cliff-band switchback trail carved into the southeast face back to the Artist Point parking lot. The switchback section demands the same care going do […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Rocky switchbacks through the southeast-face cliff band",
+    "notes": "A tight set of rocky switchbacks blasted directly into the cliff band on Table Mountain's southeast face: a narrow, exposed catwalk with steep drop-offs toward the Chain Lakes basin and Swift Creek drainage 400-800 ft below. Footing is loose rock and gravel over hard-packed tread, and snow or verglas frequently lingers in this cliff section into July, making it the most hazardous stretch of the whole route; many parties turn back here in early season without traction devices. After roughly 400 ft of gain the switchbacks top out on the summit plateau."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Summit plateau west/northwest along the south rim",
+    "notes": "Follow the well-trodden tread west/northwest along the south rim; numerous braided use-trails cross the plateau but the main route hugs the south side. At about 1.2 mi the east side of the tabletop gives views of Mount Baker and Ptarmigan Ridge, and by 1.3 mi two small tarns are the usual turnaround and the last easily identified landmark before the trail degrades into a sketchy, unmaintained scramble path descending toward the Table Mountain Glacier. No reliable water: the summit tarns are shallow, silty, and not worth treating."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 1",
+    "notes": "Gentle, gradual climb on a wide, well-built trail across the lower slope.",
+    "pitch": "Artist Point to base of switchbacks"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 1-2, exposed",
+    "notes": "Cliff-cut switchbacks gain most of the route's elevation in under a mile; unfenced drop-offs, can hold snow/ice into July.",
+    "pitch": "Switchbacks up the SE face"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 1",
+    "notes": "Broad, mostly flat plateau walking to the high point and viewpoints; can hold patchy snow into summer but is not exposed.",
+    "pitch": "Plateau to summit"
+   }
+  ]
+ },
+ {
+  "id": "wa_tenpeak_mountain_southeast",
+  "name": "Southeast Route / Standard",
+  "discipline": "alpine",
+  "grade": "5.0",
+  "pitches": 2,
+  "high_point_ft": 8312,
+  "approach": "Primary approach (White River side): From Hwy 2 at Coles Corner, follow Hwy 207 toward Lake Wenatchee, then White River Road (Forest Road 6400) to its end at the White River/Indian Creek Trailhead (~2,300 ft). Hike the White River Trail #1507 about 6 miles to the Thunder Creek crossing. A half mile past Thunder Creek, leave the maintained trail and pick up an old, unmaintained sheep trail that climbs the west side of the Thunder Creek drainage through avalanche debris and brush to a lower basin (~4,175 ft), then steeply up to the upper Thunder Basin (~5,180 ft, about 9 miles and 2,900 ft above the trailhead) — the standard high camp with a direct view of Tenpeak. Alternate approach (North Fo […]",
+  "descent_text": "Rappel or downclimb the chimney and the gully to the col, then reverse the snow and talus to Thunder Basin.",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Talus and snow up to the col that sits east of the summit block",
+    "notes": "From the Thunder Basin camp the route continues across talus and snow to a col east of the summit block; ice axe and crampons are typically needed for the sometimes-firm snow."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Loose gully on the left, about 85 ft to a ledge system",
+    "notes": "Climbs a loose gully on the left for about 85 ft to a ledge system. Rock in the gully is loose — helmet up and manage rope/party spacing to avoid dropping rock on others below."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "Class 4 to easy Class 5 depending on conditions",
+    "label": "Broken chimney/face pitch to the summit",
+    "notes": "A broken chimney/face pitch leads from the ledge system to the summit. Rock in the chimney is loose, so helmet up and manage rope/party spacing to avoid dropping rock on others below."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 4",
+    "notes": "85-foot ascent from col ledge up gully left of summit block; loose rock throughout; good holds available but require testing; crux of technical difficulty",
+    "pitch": "1"
+   },
+   {
+    "pd": 2,
+    "grade": "5.0",
+    "notes": "Long pitch up face toward broken chimney; chimney contains good jam crack and natural protection; straightforward climbing with good handholds for grade; approximately 50-100 feet to summit",
+    "pitch": "2"
+   }
+  ]
+ },
+ {
+  "id": "wa_the_brothers_south_couloir",
+  "name": "South Couloir (Standard Route)",
+  "discipline": "mountaineering",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 6866,
+  "approach": "From the Lena Lake Trailhead (Trail #810) off FS-25 at roughly 700 ft, hike the maintained Lena Lake Trail about 3 miles and ~1,100 ft of gain through second-growth and old-growth forest, crossing several creek drainages on the way, to Lena Lake (~1,800 ft) — a popular backpacking destination with a ranger station and established campsites, and the last easy, reliable water/camping before the climbers' route. Skirt the west side of the lake and pick up the unmaintained but well-trodden 'Brothers Trail' boot path, which continues up the East Fork Lena Creek drainage through the old-growth 'Valley of the Silent Men' for roughly another 2.5-3 miles to a climbers' camp (sometimes called Camp Bro […]",
+  "descent_text": "The standard descent reverses the ascent line exactly, and for most parties it is a downclimb with no rappelling: down-climb the exposed Class 4 summit block back through the cairned notch (some parties belay or place a single short rappel of roughly 30-50 ft here off a sling around a rock horn or chockstone if the party is inexperienced, the rock is wet, or exposure has anyone spooked — there is  […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "South Couloir from 4,000-4,300 ft",
+    "notes": "Ascend the couloir a few hundred feet — firm snow in early season, loose scree by mid/late summer — then exit onto its west side and continue up scree to about 5,000 ft."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Ascending rightward traverse to the spur crest",
+    "notes": "From about 5,000 ft, make an ascending rightward traverse below cliff bands to reach the crest of a semi-open spur, then work up and right to the base of 'the Hourglass'."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "Class 3",
+    "label": "The Hourglass",
+    "notes": "A narrow rock/snow constriction and the technical crux of the approach to the summit block: Class 3 scrambling, or a steep 35-45° snow climb in early season requiring an axe and solid self-arrest skills. Watch for a moat opening at its base as the snow recedes."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "class": "Class 4 for the last roughly 200 vertical feet",
+    "label": "'Dwarf door' notch and the final gully to the south summit",
+    "notes": "Above the Hourglass continue on scree or snow toward the summit ridge and watch closely for a cairned, easy-to-miss notch on the right — climbers describe it as a 'dwarf door', nearly invisible until you're directly in front of it. That notch is the route-finding key to the final gully leading to the true south summit, the last roughly 200 vertical feet of which is Class 4 with real exposure. No reliable water above camp on the scree/couloir — plan on snowmelt or carrying water."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 1-2 trail/off-trail",
+    "notes": "Lena Lake Trailhead to informal base camp near the Lena Creek forks, roughly 6 miles through old growth and the Valley of the Silent Men.",
+    "pitch": "Approach"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2, snow to ~30-40°",
+    "notes": "Long open slope leading up to an avalanche meadow/runout below the first cliff band around 5,000 ft; primary avalanche exposure on the route.",
+    "pitch": "Lower avalanche slope"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 3, snow to ~40-45°",
+    "notes": "Narrow constriction near ~5,800 ft; loose rock, rockfall/icefall exposure, and the technical crux of the route.",
+    "pitch": "The Hourglass"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3, occasional Class 4",
+    "notes": "Broadens above the Hourglass; stay climber's right on firmer rock, then work back up/left through loose scree to the true (south) summit.",
+    "pitch": "Upper couloir / summit block"
+   }
+  ]
+ },
+ {
+  "id": "wa_the_temple_south_ridge",
+  "name": "West Side",
+  "discipline": "alpine",
+  "grade": "5.6",
+  "pitches": 2,
+  "high_point_ft": 8295,
+  "approach": "From the Snow Lakes Trailhead on Icicle Creek Road (about 4.2 mi from US-2, ~1,300 ft elevation), cross Icicle Creek on the trail bridge and begin the long, switchbacking climb up open, sun-baked slabs on Snow Lakes Trail No. 1553 — this lower stretch is notoriously hot with almost no shade, so carry more water than feels necessary for the first few miles. The grade eases as the trail enters the hanging valley and reaches Nada Lake at roughly 5.5-5.6 miles (~5,000 ft), banking most of the day's approach mileage but only a bit over half the total gain. Follow the trail/use path along the lake's west shore past scattered campsites to Nada Creek near the lake's upper end — a boulder-hop in norm […]",
+  "descent_text": "Because the South Ridge is cliffed-out on multiple sides, parties descend by downclimbing and rappelling the same south-side line used on the ascent rather than walking off. From the summit block, the first rappel drops off a fixed station just below the top — parties describe a single old, not-fully-confidence-inspiring bolt/pin anchor here, so back it up with a cam or nut if you have any doubt — […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Sandy ramp under the overhang",
+    "notes": "The technical climbing starts where the approach ends, at a sandy ramp running up beneath an overhang toward the right side of the buttress. This is scrambling rather than climbing, but it is sandy over rock and is the start of the fall line for anything dislodged above — the ground below this point is described as a rockfall zone and parties downclimb or rappel out of it rather than lingering."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "4",
+    "label": "Exposed ridge below the summit block",
+    "notes": "Above the ramp the line follows the ridge with several exposed fourth-class moves leading to the base of the summit block. The recurring hazard reported here is loose rock: large, poised blocks are scattered along the ridgeline, so test holds and keep the party out of each other's fall line. Zig-zagging is characteristic of the route, and long slings are recommended to control rope drag when it is climbed on a rope."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "5.3-5.6",
+    "label": "Summit-block crux",
+    "notes": "The crux is a short low-fifth-class sequence on the summit block, graded anywhere from 5.3 to 5.6. The published sequence reaches well out left to a flake and uses the narrow ledge above it as a handhold. Accounts of the summit block also record a small, old and visibly rusty bolt low on a friction slab with essentially no other gear available on that section, so the protection is thin and the bolt should not be trusted as a running belay. Sticky rubber is repeatedly recommended for this bit. Small cams to about 2 inches plus stoppers is the reported rack."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "class": "4",
+    "label": "Thin ramp to the summit",
+    "notes": "Above the crux a thin ramp trends east and reaches the roomy summit with one last fourth-class move. Descent is by rappelling the route rather than by any walk-off: three rappels with a single 60 m rope is the reported configuration — one from the end of the technical climbing to a bolted belay ledge, one from chains down the face trending skier's left which just barely reaches third-class ground, and one from a large boulder wrapped in webbing down to the talus. Carry spare webbing; the anchors are old and the slings periodically need replacing."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "5.3-5.6",
+    "notes": "~70 ft up a friction face directly toward the summit, protected by one bolt; crux of the route.",
+    "pitch": "P1"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2-3 / low 5th",
+    "notes": "A ledge system leads up and left to a broad, flat block just below and north of the true summit, where you belay, then a short crack leads to the top.",
+    "pitch": "P2"
+   }
+  ]
+ },
+ {
+  "id": "wa_three_fingers_r1",
+  "name": "North Peak",
+  "discipline": "alpine",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 6870,
+  "approach": "FR 41 is closed to vehicles at the Canyon Creek bridge, so first walk or bike roughly 8-9 miles of road to the trailhead. The climb starts at the Tupso Pass trailhead on the Three Fingers-Goat Flats-Saddle Lake Trail #641. The trail climbs through forest, crossing a couple of small seasonal streams, to Saddle Lake at about 2.5 miles (last reliable, easy water before the alpine section; no camping within 200 ft of the lake and no fires from here on). From Saddle Lake continue roughly 2–2.5 more miles, gaining out of the timber into the open meadows of Goat Flats (~4.5 mi from the TH) — good camps and the last easy tentsites with views to Puget Sound. From Goat Flats the trail contours and cli […]",
+  "descent_text": "Reverse the ascent line off the North Peak summit. Parties describe two to three rappels getting back down through the 4th/low-5th-class chimney-and-ramp section to easier 3rd-class ground above the glacier — plan on a single 60m rope. The first rappel station is commonly an old fixed sling/tat anchor left by previous parties, but it should not be trusted blindly — inspect it or back it up, and be […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Descent from Tin Can Gap onto the Queest-Alb Glacier",
+    "notes": "From the gap the route drops about 400 ft off-trail down snow/talus onto the glacier. Early season this is a straightforward snow descent; by late summer expect bare ice and a moat between rock and ice that requires care (crampons/axe recommended into at least July). Crevasses open by mid-summer, so rope up as a team when the glacier is snow-covered."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Glacier crossing and climb to the Middle-North col",
+    "notes": "Cross the glacier and climb back up roughly 1,000 ft on the far side to the col between Middle and North Peak, on a mix of snow/scree and low-angle rock. This climb is the route-finding crux."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "4th class with a few 5.0-5.4 moves",
+    "label": "Ramp and shallow chimney to the North Peak summit",
+    "notes": "From the col, follow a ramp leading left then angling right into a shallow chimney. Sustained 4th-class with a few low-5th-class exposed moves through loose-to-fair rock to the summit block. A harder 5.4 line exists on the upper west face but most parties avoid it for rock quality. Carry a rope, a small rack, and glacier gear (axe/crampons, rope and harness for crevasse hazard) even in a scramble-grade season."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Steep snow, glacier",
+    "notes": "From Tin Can Gap, drop about 400 ft down steep snow onto the Queest-Alb Glacier. Early season it is a plain snow descent. By late summer expect hard, slippery snow or bare ice and a moat where the snow meets the rock, so axe and crampons are needed. Crevasses open by midsummer; rope up when they are snow-covered.",
+    "pitch": "Glacier traverse to base"
+   },
+   {
+    "pd": 2,
+    "grade": "~40° snow or loose rock",
+    "notes": "Cross the glacier and climb back up roughly 1,000 ft to the col between the Middle and North Peaks. In a high-snow year this goes by a snow tongue and a short couloir of about 40° with moats on both sides. In a low-snow year it becomes loose rock and scree. This climb is the route-finding crux of the day.",
+    "pitch": "West Couloir"
+   },
+   {
+    "pd": 3,
+    "crux": true,
+    "grade": "low 5th",
+    "notes": "Above the col, the climbing is sustained 4th class to a chimney that holds the one real 5th-class move. The rock is loose to fair, so place gear and test holds. Grades given range from Class 4 with a single 5th-class move up to a 40 m lead with harder moves for parties that strayed off the easiest line. An old piton marks one variation.",
+    "pitch": "South Face crux"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 2–3, exposed",
+    "notes": "Above the chimney the ground eases along an exposed, knife-edged crest with big drops east and west. Finish up an easy grassy ramp and over a few blocks to the summit. A short extra low-5th step may be needed depending on the line taken. Rope up for the ridge if the party is unsure: the exposure is serious.",
+    "pitch": "Summit ridge"
+   }
+  ]
+ },
+ {
+  "id": "wa_three_fingers_r2",
+  "name": "Middle Peak (South Face)",
+  "discipline": "mountaineering",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 6800,
+  "approach": "FR 41 is closed to vehicles at the Canyon Creek bridge, so first walk or bike roughly 8-9 miles of road to the trailhead. Then follow the same approach as the other two summits: Trail #641 from Tupso Pass over Saddle Lake (2.5 mi) and Goat Flats (~4.5 mi) to Tin Can Gap (~6.2-7 mi), then drop ~400 ft off-trail onto the Queest-Alb Glacier and cross it (moat and possible crevasse hazard — crampons/axe recommended, rope up if crevasses are open). Most parties bivy on or near the glacier below the peaks rather than pushing all three summits car-to-car. From a glacier-side camp, Middle Peak's south face is reached by a short climb/traverse toward the base of the peak; one detailed trip report log […]",
+  "descent_text": "Middle Peak is primarily downclimbed by reversing the ascent line — most parties report no fixed rappel is needed, picking a careful line down through the looser upper 3rd class rock and the sounder 3rd/4th class below. Some parties do choose a short single-rope rappel (natural anchor — a horn, block, or sling around a chockstone/tree; no bolted anchors reported) to bypass the loosest or most expo […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "3rd- and 4th-class",
+    "label": "Lower south face",
+    "notes": "Solid 3rd- and 4th-class scrambling on the lower face, reached by a short climb/traverse from a glacier-side camp toward the base of the peak. No technical rock gear is required for the standard line."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "class": "3rd-class",
+    "label": "Upper broken face",
+    "notes": "Transitions to looser, more broken 3rd-class rock higher up — take care with rockfall onto anyone below. Expect the climbing to run longer than the peak's modest height suggests since the face is broader than it looks from the glacier; a rope is worth carrying in case conditions call for a belay on the looser upper section."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Glacier travel",
+    "notes": "Cross the Three Fingers (Queest-Alb) Glacier from below Tin Can Gap to the base of Middle Peak's south side, navigating around bergschrunds/moats.",
+    "pitch": "Glacier approach"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 3-4",
+    "notes": "Solid 3rd and 4th class scrambling up the initial rock from the glacier.",
+    "pitch": "Lower scramble"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 3",
+    "notes": "Looser 3rd class rock higher on the peak leading to the summit; reported ~37 minutes of climbing time from glacier camp to summit by one party.",
+    "pitch": "Upper scramble"
+   }
+  ]
+ },
+ {
+  "id": "wa_three_fingers_south_peak_lookout",
+  "name": "South Peak via Lookout",
+  "discipline": "mountaineering",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 6854,
+  "approach": "FR 41 is closed to vehicles at the Canyon Creek bridge, so first walk or bike roughly 8-9 miles of road to the trailhead. From the Tupso Pass trailhead, follow Three Fingers Trail #641 through forest to Saddle Lake (~2.5 mi, last easy water — no fires or camping within 200 ft of the lake past this point), then continue up through meadows to Goat Flats (~4.5 mi total), a broad subalpine bench with the best camping on the route and views out to Puget Sound. From Goat Flats the trail climbs roughly 2 more miles to Tin Can Gap (~6.2-7 mi total, most of the day's 4,200 ft gain banked); this is where the maintained trail effectively ends and most casual hikers turn around. Beyond the gap, drop off […]",
+  "descent_text": "This is a walk-off/downclimb route with no roped rappelling on the standard line. Downclimb the three fixed ladders in reverse (facing in, one at a time, mind the awkward 2nd-to-3rd ladder transition), then reverse the rock/snow scramble back down to and across the Queest-Alb Glacier, watching the moat and any open crevasses. Climb back up to Tin Can Gap and reverse Trail #641 through Goat Flats a […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Short exposed rock step past Tin Can Gap",
+    "notes": "Some parties fix or find a hand-line/rope on a short exposed rock step just past Tin Can Gap, before the glacier — treat it as unverified fixed gear."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Queest-Alb (Three Fingers) Glacier crossing",
+    "notes": "Beyond Tin Can Gap, drop off-trail onto the glacier — a short but real crossing with a moat between ice and rock that widens through the season. Crampons and axe strongly recommended, especially before August; a rope is worth carrying if crevasses are open."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "label": "Rock and snow scramble to the ladders",
+    "notes": "On the far side of the glacier, scramble up rock and snow past the base of the summit block to the historic lookout's ladder system."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "class": "class-5-equivalent rock band",
+    "label": "Three fixed wooden ladders to the lookout deck",
+    "notes": "Three fixed wooden ladders bolted/pinned into the rock, stacked in sequence, gain the final rock band to the lookout deck. The transition between the second and third ladder is the trickiest move and is awkward with a full pack; exposure is significant and a slip here would be serious, which is why this last pitch makes the route a scramble rather than a hike despite no rope typically being used."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 1 trail",
+    "notes": "Long forest/subalpine trail; the modern approach adds a closed-road walk/bike before the historic trailhead.",
+    "pitch": "Trailhead to Saddle Lake/Goat Flats"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2",
+    "notes": "Mostly above treeline: follow the ridge above the flats until it steepens, then traverse right across a south-facing slope to the gap. Easy trail in summer; wet slides and cornices are a concern in winter and spring. The maintained trail effectively ends at the gap.",
+    "pitch": "Goat Flats to Tin Can Gap"
+   },
+   {
+    "pd": 3,
+    "grade": "Snow/glacier travel",
+    "notes": "Ice axe and crampons required. Cross or skirt a small, steep snowfield on the north side of the ridge, cross onto the south face, and come back north at the top of the glacier; late in summer a moat between ice and rock can be followed. A slip here slides about 200 ft into rock, and some parties rope up. Ends at a snowfield below the summit rock.",
+    "pitch": "Tin Can Gap across the Queest-Alb Glacier edge"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3-4, exposed",
+    "notes": "Three fixed ladders (rebar/timber anchored) gain the blasted summit block and L-4 lookout cabin at ~6,850 ft.",
+    "pitch": "Summit ladders to lookout"
+   }
+  ]
+ }
+]

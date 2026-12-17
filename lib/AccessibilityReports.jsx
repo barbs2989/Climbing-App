@@ -29,9 +29,9 @@ const WAITED = (iso) => {
 export function AccessibilityReportQueue({ notify }) {
   const { data, isLoading, error } = useAccessibilityReportQueue(true, "open");
   const [busy, setBusy] = useState(null);
-  if (isLoading) return <LoadingRows C={C} label="Loading accessibility reports…" style={{padding: "10px 2px"}}/>;
-  if (error) return <div style={{ fontSize: 12.5, color: C.red, padding: "10px 2px" }}>{"Couldn't load accessibility reports — " + ((error && error.message) || "try again") + ". Do not read this as 'no reports'."}</div>;
-  if (!data || !data.length) return <div style={{ fontSize: 12.5, color: C.textMuted, padding: "10px 2px" }}>No open accessibility reports.</div>;
+  if (isLoading) return <LoadingRows C={C} label="Loading accessibility reports…" style={{padding: "12px 2px"}}/>;
+  if (error) return <div style={{ fontSize: 12.5, color: C.red, padding: "12px 2px" }}>{"Couldn't load accessibility reports — " + ((error && error.message) || "try again") + ". Do not read this as 'no reports'."}</div>;
+  if (!data || !data.length) return <div style={{ fontSize: 12.5, color: C.textMuted, padding: "12px 2px" }}>No open accessibility reports.</div>;
   const close = (r) => {
     setBusy(r.id);
     setAccessibilityReportStatus(r.id, "done")
@@ -39,12 +39,12 @@ export function AccessibilityReportQueue({ notify }) {
       .catch((e) => notify && notify("That didn't work — " + ((e && e.message) || "try again")))
       .finally(() => setBusy(null));
   };
-  return <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+  return <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
     {data.map((r) => {
       const w = WAITED(r.created_at);
       const subject = "Your ClimbMatch accessibility report";
       const mail = r.reply_to ? "mailto:" + encodeURIComponent(r.reply_to) + "?subject=" + encodeURIComponent(subject) : null;
-      return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "11px 12px" }}>
+      return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px" }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
           <span style={{ fontSize: 13, fontWeight: 700, color: C.text }}>{r.from_guest ? "From a visitor (not signed in)" : "From " + (r.reporter_name || "a climber")}</span>
           <span style={{ fontSize: 11.5, color: w.late ? C.red : C.textMuted, fontWeight: w.late ? 700 : 400, marginLeft: "auto" }}>{w.text}</span>
@@ -52,9 +52,9 @@ export function AccessibilityReportQueue({ notify }) {
         <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 6, lineHeight: 1.45, whiteSpace: "pre-wrap" }}>{r.problem}</div>
         {r.screen || r.assistive ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 6, lineHeight: 1.45 }}>{[r.screen ? "Screen: " + r.screen : null, r.assistive ? "Uses: " + r.assistive : null].filter(Boolean).join(" · ")}</div> : null}
         <div style={{ fontSize: 12, color: C.textMuted, marginTop: 6 }}>{r.reply_to ? "Reply to " + r.reply_to : "No address on file — the account has no email."}</div>
-        <div style={{ display: "flex", gap: 7, marginTop: 9, flexWrap: "wrap" }}>
-          {mail ? <a href={safeHref(mail)} style={{ padding: "7px 11px", borderRadius: 9, border: "1px solid " + C.blueDim, background: C.blueBg, color:C.onSolid, fontSize: 12.5, fontWeight: 700, textDecoration: "none" }}>Reply by email</a> : null}
-          <button disabled={busy === r.id} onClick={() => close(r)} style={{ padding: "7px 11px", borderRadius: 9, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 12.5, fontWeight: 600, cursor: busy === r.id ? "default" : "pointer" }}>{busy === r.id ? "Working…" : "Mark as answered"}</button>
+        <div style={{ display: "flex", gap: 8, marginTop: 9, flexWrap: "wrap" }}>
+          {mail ? <a href={safeHref(mail)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.blueDim, background: C.blueBg, color:C.onSolid, fontSize: 12.5, fontWeight: 700, textDecoration: "none" }}>Reply by email</a> : null}
+          <button disabled={busy === r.id} onClick={() => close(r)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 12.5, fontWeight: 600, cursor: busy === r.id ? "default" : "pointer" }}>{busy === r.id ? "Working…" : "Mark as answered"}</button>
         </div>
       </div>;
     })}

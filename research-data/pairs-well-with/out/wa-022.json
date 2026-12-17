@@ -1,0 +1,141 @@
+{
+ "batch": 22,
+ "pairs": [
+  {
+   "a": "wa_colchuck_peak_colchuck_glacier",
+   "b": "wa_witches_tower_south_face",
+   "note": "Colchuck Peak and Witches Tower both start from the Stuart Lake trailhead and share the Colchuck Lake camp. Witches Tower fits the same outing as the Colchuck Glacier climb.",
+   "sources": [
+    "https://www.yellowleaf.org/scramble/g/r/2012-07-01-colchuck-etc.html",
+    "https://summitpost.org/colchuck-peak/climbers-log/151308"
+   ],
+   "confidence": "high",
+   "evidence": "One trip report does Colchuck by its glacier, then Dragontail, then Witches Tower from the same trailhead; a climber log describes the same loop."
+  },
+  {
+   "a": "wa_argonaut_peak_northeast_couloir",
+   "b": "wa_colchuck_peak_colchuck_glacier",
+   "note": "Argonaut Peak and Colchuck Peak share the col between them, so the Argonaut couloir climb continues over Colchuck Peak and down past Colchuck Lake to the Stuart Lake trailhead.",
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/94889-tr-argonaut-ne-couloir-colchuck-5312014",
+    "https://cascadeclimbers.com/forum/topic/80703-argonaut-peak-ne-couloir-colchuck-6182011"
+   ],
+   "confidence": "high",
+   "evidence": "Several reports link the Argonaut couloir with a Colchuck summit from the col and descent by the Colchuck Glacier (search result text; pages refused fetch)."
+  },
+  {
+   "a": "wa_argonaut_peak_northeast_couloir",
+   "b": "wa_colchuck_peak_south_route",
+   "note": "Argonaut Peak and Colchuck Peak share the col between them; the south side of Colchuck Peak is reached from that col right after the Argonaut couloir.",
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/94889-tr-argonaut-ne-couloir-colchuck-5312014",
+    "https://cascadeclimbers.com/forum/topic/80703-argonaut-peak-ne-couloir-colchuck-6182011"
+   ],
+   "confidence": "medium",
+   "evidence": "Reports describe going up Colchuck's south side from the Argonaut-Colchuck col after the couloir."
+  },
+  {
+   "a": "wa_northwest_arete",
+   "b": "wa_colchuck_peak_south_route",
+   "note": "Argonaut Peak's northwest arete ends near the Argonaut-Colchuck col, from which Colchuck Peak is a short walk. Both are reached from the Stuart Lake trailhead.",
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/102048-tr-sherpa-argonaut-colchuck-dragontail-sherpa-n-ridge-argonaut-nw-arete-colchuck-dragontail-walkups-08092018",
+    "https://www.mountaineers.org/activities/routes-places/argonaut-peak-northwest-arete"
+   ],
+   "confidence": "medium",
+   "evidence": "A 2018 report carries camp over the arete to Colchuck Col and lists Colchuck as a walk-up; the club route page confirms descent to that col."
+  },
+  {
+   "a": "wa_sherpa_peak_west_ridge",
+   "b": "wa_south_face_12",
+   "note": "Sherpa Peak and Argonaut Peak both have south-side approaches from camps along Ingalls Creek, so the two climbs fit one two-day stay in that valley.",
+   "sources": [
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2018-06-25.6941365081",
+    "https://www.mountaineers.org/activities/routes-places/ingalls-stuart-area/sherpa-peak-w-ridge"
+   ],
+   "confidence": "high",
+   "evidence": "A trip report climbs Sherpa by the west ridge and Argonaut by the south route in two days from Ingalls Creek; the club route page covers the Sherpa-Argonaut saddle."
+  },
+  {
+   "a": "wa_sherpa_peak_north_ridge",
+   "b": "wa_northwest_arete",
+   "note": "Sherpa Peak's north ridge and Argonaut Peak's northwest arete both start from the Stuart Lake trailhead and can be strung together, with the camp carried between them.",
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/102048-tr-sherpa-argonaut-colchuck-dragontail-sherpa-n-ridge-argonaut-nw-arete-colchuck-dragontail-walkups-08092018"
+   ],
+   "confidence": "medium",
+   "evidence": "2018 report climbs Sherpa north ridge then Argonaut northwest arete on one trip (search result text; page refused fetch)."
+  },
+  {
+   "a": "wa_mount_stuart_west_ridge",
+   "b": "wa_sherpa_peak_west_ridge",
+   "note": "Mount Stuart and Sherpa Peak are linked along the range crest, and both west ridges start from the Esmeralda trailhead. Sherpa Peak is reached by traverse from the Stuart summit area.",
+   "sources": [
+    "https://climberkyle.com/2017/07/31/west-ridge-of-stuart-and-sherpa/",
+    "https://stephabegg.com/?p=8737"
+   ],
+   "confidence": "high",
+   "evidence": "A report links the west ridges of Stuart and Sherpa over two days; another describes Sherpa reached by traversing from Stuart's summit."
+  },
+  {
+   "a": "wa_mount_stuart_north_ridge",
+   "b": "wa_sherpa_peak_west_ridge",
+   "note": "The north ridge of Mount Stuart tops out on the range crest, from which Sherpa Peak lies along the ridge to the east; the two are done as one link-up.",
+   "sources": [
+    "https://stephabegg.com/?p=8737"
+   ],
+   "confidence": "medium",
+   "evidence": "Trip report page describes Sherpa West Ridge as a link-up with the Stuart North Ridge."
+  },
+  {
+   "a": "wa_upper_north_ridge_w_great_gendarme",
+   "b": "wa_sherpa_peak_west_ridge",
+   "note": "The upper north ridge of Mount Stuart and the west ridge of Sherpa Peak are joined by the range crest, so Sherpa Peak is added after the Stuart summit.",
+   "sources": [
+    "https://stephabegg.com/?p=8737"
+   ],
+   "confidence": "medium",
+   "evidence": "Same report: North Ridge Direct with the Gendarme and Sherpa West Ridge as one link-up."
+  }
+ ],
+ "searched": [
+  {
+   "peak": "Colchuck Peak",
+   "result": "pair (Witches Tower, Argonaut Peak)"
+  },
+  {
+   "peak": "Witches Tower",
+   "result": "pair (Colchuck Peak)"
+  },
+  {
+   "peak": "Mount Stuart",
+   "result": "pair (Sherpa Peak)"
+  },
+  {
+   "peak": "Ingalls Peak - East Peak",
+   "result": "no page joins it to a neighbour in this batch"
+  },
+  {
+   "peak": "Ingalls Peak",
+   "result": "no page joins it to a neighbour in this batch"
+  },
+  {
+   "peak": "Sherpa Peak",
+   "result": "pair (Argonaut Peak, Mount Stuart)"
+  },
+  {
+   "peak": "Sherpa Balanced Rock",
+   "result": "no page joins it to a neighbour"
+  },
+  {
+   "peak": "McClellan Peak Routes",
+   "result": "no page joins it to a neighbour in this batch (Cannon Mountain is outside)"
+  },
+  {
+   "peak": "Argonaut Peak",
+   "result": "pair (Colchuck Peak, Sherpa Peak)"
+  }
+ ],
+ "none": 18,
+ "remarks": "cross-batch: wa_colchuck_peak_colchuck_glacier with Dragontail Peak; cross-batch: wa_witches_tower_south_face with Dragontail Peak; cross-batch: Witches Tower with Little Annapurna; cross-batch: wa_mcclellan_peak_southwest_scramble with Cannon Mountain. Several cascadeclimbers/WTA pages refused fetch, so those rely on search-result text."
+}

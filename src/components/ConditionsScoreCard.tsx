@@ -2,15 +2,17 @@ import { noteBox } from "../../lib/accents.js";
 import { tx } from "../../lib/tapWords.js";
 import { C, catOf, ROUTE_GAP, DLOCALE, uTemp, uPrecip, uWind, RSL as SL, uTempN, uWindN, uImp } from "../../ClimbMatchCore.jsx";
 import { CRAG_SCORE_DISCIPLINES, scoreForecast, starsLabel, FACTOR_LABEL, aqiCategory, WEIGHTS, clockAt } from "../../lib/conditionsScore";
-import { useState, useEffect, useMemo } from "react";
+import { aidCard } from "../../lib/alpineConditions.js";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useCondPrefs, scorePrefs, CondPrefsControls } from "../../lib/CondPrefs.jsx";
 import { fetchCragForecastMeasured, fetchCragAir, fetchCragClimate, fetchAlpineSpread } from "../../lib/forecast";
 import { routeRock } from "../../lib/rockType";
 import CardHead from "./CardHead.tsx";
+import DayHead from "./DayHead.tsx";
 import ActionIcon from "./ActionIcon.tsx";
 import LoadingRows from "./LoadingRows.tsx";
 import { clockHr } from "../../lib/HourTiles.jsx";
-import { modelSpread, modelDays } from "../../lib/alpineConditions.js";
+import { modelSpread, modelDays, modelHours, ensembleDay } from "../../lib/alpineConditions.js";
 import ForecastModels from "./ForecastModels.tsx";
 import type { ForecastModelRow } from "./ForecastModels.tsx";
 import { condRow, condNote } from "../../lib/condRows.jsx";
@@ -52,6 +54,15 @@ export interface ConditionsScoreCardProps {
   mtn?: { lat?: number | string | null; lng?: number | string | null } | null;
   /** Opens the editor on the wall direction; none hides the "Add the wall direction" link. */
   onAddAspect?: (() => void) | null;
+  /** ASPECT & SUN, drawn right after the shade map: the facing and the shade it casts are one question (owner, 2026-12-16). */
+  aspectEl?: ReactNode;
+  /** The route's one SEASON section, drawn right after Climate by month: the stated window beside the weather history (owner, 2026-12-16). */
+  seasonEl?: ReactNode;
+  /** The crag's ROCK facts (how it takes rain, rock quality), drawn inside ROCK & DRYING under the rock type, so the tab
+      has ONE rock section, not a second one at its foot (owner, 2026-12-16). TechStats part "cond-rows". */
+  rockFacts?: ReactNode;
+  /** Their edit pencil, on the ROCK & DRYING heading. TechStats part "cond-pencil". */
+  rockEdit?: ReactNode;
 }
 
 /** One hour of a scored day, as the strip and the "Why" list read it. `precip` is null when unmeasured; every comparison here treats that as none. */
@@ -73,6 +84,8 @@ interface ScoreFactor {
   raining: boolean;
   precip: number;
   atLeast: boolean;
+  snowed?: boolean;
+  snowLies?: boolean;
   need: number;
   frac: number;
   pop: number;
@@ -85,11 +98,11 @@ interface ScoreFactor {
 const _cragWx: Record<string,unknown>={},_cragWxAt: Record<string,number>={},_cragAir: Record<string,unknown>={},_cragClim: Record<string,ScoreClimate>={},_cragSp: Record<string,unknown>={};
 const DIR8=["N","NE","E","SE","S","SW","W","NW"];
 const agoH=function(h: number){return h<48?h+" h ago":Math.round(h/24)+" days ago";};
-const condBox={background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"10px 14px"};
+const condBox={background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 16px"};
 const aqiTone=function(a: number | null | undefined){return a==null?C.textMuted:a<=50?C.green:a<=100?C.amber:a<=150?C.orange:C.red;};
 /* Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
-export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsScoreCardProps){
-  const disc=catOf(route);const on=CRAG_SCORE_DISCIPLINES.includes(disc);
+export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seasonEl,rockFacts,rockEdit}: ConditionsScoreCardProps){
+  const cat=catOf(route);const disc=cat==="aid"?"trad":cat;const on=CRAG_SCORE_DISCIPLINES.includes(cat)||aidCard(route,cat)==="crag";/* crag aid gets the star score too (owner, 2026-12-02; aidCard), read on the TRAD temperature scope: aid is climbed on trad gear, and with no "aid" scope the settings under the card opened on All climbing with the mountain scopes shown (review of #4379) */
   const lat=mtn&&typeof mtn.lat==="number"?mtn.lat:(mtn&&mtn.lat!=null?+mtn.lat:null),lng=mtn&&typeof mtn.lng==="number"?mtn.lng:(mtn&&mtn.lng!=null?+mtn.lng:null);
   const hasPt=lat!=null&&lng!=null&&isFinite(lat)&&isFinite(lng);
   const ck=hasPt?lat.toFixed(3)+","+lng.toFixed(3):"";
@@ -129,10 +142,14 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
     if(!hasPt||!on)return;
     if(_cragSp[ck]){setSp(_cragSp[ck]);setSpErr(false);return;}
     let live=true;setSp(null);setSpErr(false);
-    fetchAlpineSpread(lat,lng,null).then(function(j){_cragSp[ck]=j;if(live)setSp(j);},function(){if(live){setSp(null);setSpErr(true);}});
+    fetchAlpineSpread(lat,lng,null).then(function(j){if((j as {ens?:unknown}).ens)_cragSp[ck]=j;if(live)setSp(j);},function(){if(live){setSp(null);setSpErr(true);}});
     return function(){live=false;};
   },[ck,hasPt,on,lat,lng,spTries]);
   useEffect(function(){setDayI(0);setHrI(null);},[route.id]);
+  // DAY BY DAY is one sideways row (owner, 2026-12-16: "on desktop, all days should be on one line that you can scroll ... same for phone").
+  // Keep the picked day's card in view when it is stepped from Hour by hour; scrollLeft only, so the page never jumps.
+  const dayRowRef=useRef<HTMLDivElement|null>(null);
+  useEffect(function(){const row=dayRowRef.current;const card=row&&(row.children[dayI] as HTMLElement|undefined);if(!row||!card)return;const l=card.offsetLeft-row.offsetLeft,r=l+card.offsetWidth;if(l<row.scrollLeft)row.scrollLeft=Math.max(0,l-14);else if(r>row.scrollLeft+row.clientWidth)row.scrollLeft=r-row.clientWidth+14;},[dayI]);
   const rk=routeRock(route);
   const aspectText=route.aspect||route.face||(route._dbArea&&route._dbArea.aspect)||null;
   const score=useMemo(function(){
@@ -140,13 +157,18 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
     return scoreForecast(wx.data,{lat:lat,lng:lng,aspect:aspectText,family:rk?rk.family:null,rock:rk?rk.rock:null,discipline:disc},scorePrefs(cp),undefined,aq&&aq.data?aq.data:null);
   },[wx,aq,cp,route.id,rk&&rk.family,aspectText]); // eslint-disable-line react-hooks/exhaustive-deps -- keyed on rock family and route id; lat/lng/disc/rk follow the route and rk is rebuilt each render
   if(!on)return null;
-  const box={background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 14px",marginBottom:ROUTE_GAP};
-  const head=<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}><CardHead style={{marginBottom:0}}>CONDITIONS SCORE</CardHead>{hasPt?<button onClick={function(){setShowPrefs(!showPrefs);}} aria-expanded={showPrefs} aria-label="Your ideal conditions" style={{minHeight:44,background:"none",border:"1px solid "+(showPrefs?C.blue:C.border),color:showPrefs?C.blue:C.textSub,borderRadius:8,padding:"5px 9px",fontSize:11.5,fontWeight:700,cursor:"pointer",display:"inline-flex",alignItems:"center",gap:5}}><ActionIcon name="settings" size={12} color="currentColor"/>Your conditions</button>:null}</div>;
-  if(!hasPt)return <div style={box}>{head}<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>No score for this climb: the crag it is on has no location on file yet, so there is no forecast to score.</div></div>;
-  if(wx&&wx.error)return <div style={box}>{head}<div style={{fontSize:12.5,color:C.amber,lineHeight:1.55,marginBottom:8}}>Couldn’t load the forecast, so there is no score. This is not a rating of the conditions.</div><button onClick={function(){setTries(tries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"7px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>;
-  if(!score)return <div style={box} aria-busy="true">{head}<LoadingRows C={C} label="Loading the forecast…"/></div>;
-  const days=score.days;const day=days[Math.min(dayI,days.length-1)];
-  if(!day)return <div style={box}>{head}<div style={{fontSize:12.5,color:C.textSub}}>The forecast came back with no days ahead to score.</div></div>;
+  /* With no score drawn (no location, a failed or loading forecast, no days), ASPECT & SUN and SEASON still close the card, so they are never lost. */
+  /* ...and the rock facts too, as the ROCK section they would otherwise open (with the rock type), ahead of ASPECT & SUN
+     as in the full card: folding them into ROCK & DRYING must not make them vanish whenever the forecast does. */
+  const rockAlone=rockFacts?<div><SL action={rockEdit}>Rock</SL><div style={condBox}>{condRow("Rock",rk?rk.label:"Rock unknown",rk?C.text:C.textMuted)}{rockFacts}</div></div>:null;
+  const tail=<>{rockAlone}{aspectEl}{seasonEl?<div style={{marginTop:ROUTE_GAP}}>{seasonEl}</div>:null}</>;
+  const box={background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 16px",marginBottom:ROUTE_GAP};
+  const head=<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}><CardHead style={{marginBottom:0}}>CONDITIONS SCORE</CardHead>{hasPt?<button onClick={function(){setShowPrefs(!showPrefs);}} aria-expanded={showPrefs} aria-label="Your ideal conditions" style={{minHeight:44,background:"none",border:"1px solid "+(showPrefs?C.blue:C.border),color:showPrefs?C.blue:C.textSub,borderRadius:8,padding:"4px 8px",fontSize:11.5,fontWeight:700,cursor:"pointer",display:"inline-flex",alignItems:"center",gap:4}}><ActionIcon name="settings" size={12} color="currentColor"/>Your conditions</button>:null}</div>;
+  if(!hasPt)return <><div style={box}>{head}<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>No score for this climb: the crag it is on has no location on file yet, so there is no forecast to score.</div></div>{tail}</>;
+  if(wx&&wx.error)return <><div style={box}>{head}<div style={{fontSize:12.5,color:C.amber,lineHeight:1.55,marginBottom:8}}>Couldn’t load the forecast, so there is no score. This is not a rating of the conditions.</div><button onClick={function(){setTries(tries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>{tail}</>;
+  if(!score)return <><div style={box} aria-busy="true">{head}<LoadingRows C={C} label="Loading the forecast…"/></div>{tail}</>;
+  const days=score.days;const di=Math.min(dayI,days.length-1);const day=days[di];
+  if(!day)return <><div style={box}>{head}<div style={{fontSize:12.5,color:C.textSub}}>The forecast came back with no days ahead to score.</div></div>{tail}</>;
   const col=function(s: number | null | undefined){return s==null?C.border:s>=4?C.green:s>=2.5?C.amber:C.red;};
   const fmt=function(s: number | null | undefined){return s==null?"–":s.toFixed(1);};
   const starRow=function(s: number | null | undefined){const out=[];for(let i=1;i<=5;i++)out.push(<span key={i} style={{color:s!=null&&s>=i-0.25?col(s):C.borderHi}}>★</span>);return out;};
@@ -170,7 +192,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
   const facNote=function(k: string,f: ScoreFactor){
     if(k==="temp")return uTemp(f.val)+" · "+f.note;
     if(k==="humidity")return Math.round(f.val)+"% humidity"+(f.dew!=null?" · dew point "+uTemp(f.dew):"")+(f.friction?" · "+f.friction.label:"");
-    if(k==="dry")return (f.raining?"Rain in the past hour ("+uPrecip(f.precip)+")":(f.atLeast?"No rain in the past 14 days":"Last rain "+agoH(f.val)))+" · "+rockLbl+" dries in about "+f.need+" h"+(!f.raining&&f.frac<1?" · about "+Math.round(f.frac*100)+"% dry":"")+(f.pop?" · "+f.pop+"% chance of rain":"")+(f.damp?" · air at its dew point":"");
+    if(k==="dry")return (f.raining?(f.snowed?"Snow in the past hour (":"Rain in the past hour (")+uPrecip(f.precip)+(f.snowed?" of water":"")+")":f.snowLies?"Snow on the rock":(f.atLeast?"No rain in the past 14 days":"Last rain "+agoH(f.val)))+" · "+rockLbl+" dries in about "+f.need+" h"+(!f.raining&&f.frac<1?" · about "+Math.round(f.frac*100)+"% dry":"")+(f.pop?" · "+f.pop+"% chance of rain":"")+(f.damp?" · air at its dew point":"");
     if(k==="wind")return uWind(f.val)+(f.gust!=null&&f.gust>f.val+3?", gusts "+uWind(f.gust):"");
     if(k==="sun")return (f.lit?"Wall in sun":"Wall in shade")+(f.want==="either"?"":" · you want "+f.want);
     return "";
@@ -200,16 +222,16 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
   const dryChip=(function(){if(!cur||cur.dryFrac==null||cur.dryFrac>=1||wetSand)return null;const y=dryAfter(cur),hrs=y?Math.max(1,Math.round((y.utc-Date.now())/3600e3)):null;
     const txt=cur.factors.dry&&cur.factors.dry.raining?"Raining — rock is wet":"Rock drying · about "+Math.round(cur.dryFrac*100)+"% dry";
     const when=y?((hrs as number)<=36?"Dry in about "+hrs+" h ("+whenOf(y)+")":"Dry by "+whenOf(y)):"Not dry within the 7-day forecast";
-    return <div data-dry-countdown="1" style={{background:C.amberBg,border:"1px solid "+C.amber,borderRadius:10,padding:"8px 12px",marginBottom:8}}><div style={{fontSize:13,fontWeight:800,color:C.amber}}>{txt}</div><div style={{fontSize:12.5,color:C.text,marginTop:2}}>{when}</div></div>;})();
-  const sec=function(title: string,body: ReactNode,first?: boolean){return <div key={title}><SL first={first}>{title}</SL>{body}</div>;};
+    return <div data-dry-countdown="1" style={{background:C.amberBg,border:"1px solid "+C.amber,borderRadius:12,padding:"8px 12px",marginBottom:8}}><div style={{fontSize:13,fontWeight:800,color:C.amber}}>{txt}</div><div style={{fontSize:12.5,color:C.text,marginTop:2}}>{when}</div></div>;})();
+  const sec=function(title: string,body: ReactNode,first?: boolean,action?: ReactNode){return <div key={title}><SL first={first} action={action}>{title}</SL>{body}</div>;};
   const aqNow=aq&&aq.data&&cur&&cur.aqi!=null?cur.aqi:null;const aqCat=aqiCategory(aqNow);
   const dayAqCat=aqiCategory(day.aqiMax);
   const curF=cur&&cur.factors.dry;
-  const sandWarn=<div role="alert" style={{background:C.redBg,border:"1px solid "+C.red,borderRadius:10,padding:"9px 12px",marginBottom:8}}><div style={{fontSize:13,fontWeight:800,color:C.red}}>Wet sandstone is weak — holds can break. Stay off it until it’s dry</div><div style={{fontSize:12.5,color:C.text,marginTop:3,lineHeight:1.45}}>{dryLine?"Likely dry from "+dryLine+".":"Can’t tell yet when it will be dry."}</div></div>;
+  const sandWarn=<div role="alert" style={{background:C.redBg,border:"1px solid "+C.red,borderRadius:12,padding:"8px 12px",marginBottom:8}}><div style={{fontSize:13,fontWeight:800,color:C.red}}>Wet sandstone is weak — holds can break. Stay off it until it’s dry</div><div style={{fontSize:12.5,color:C.text,marginTop:3,lineHeight:1.45}}>{dryLine?"Likely dry from "+dryLine+".":"Can’t tell yet when it will be dry."}</div></div>;
   return <div data-conditions-score="1">
     {cur?sec("Right now",<div style={condBox}>
       {wetSand?sandWarn:dryChip}
-      <div style={{display:"flex",alignItems:"center",gap:10,paddingBottom:6}}><div style={{fontSize:26,fontWeight:800,lineHeight:1,color:C.text}}>{fmt(cur.stars)}</div><div><div aria-hidden="true" style={{fontSize:15,letterSpacing:1.2}}>{starRow(cur.stars)}</div><div style={{fontSize:12,color:col(cur.stars),fontWeight:800}}>{starsLabel(cur.stars)+" · "+clockHr(cur.hr)}</div></div></div>{/* IN WORDS (competitor review batch A, item 4, owner 2026-11-04): one or two sentences a climber can read without the chart — the score's own label, what holds it down (its caps), the best day of the week by the same stars — and when the forecast behind it was fetched (the forecast call's own clock, through the climber's date preference). Nothing here that the tiles below do not also say. */}{(function(){const parts: string[]=[];parts.push(starsLabel(cur.stars)+" right now"+(cur.caps.length?", held down by "+cur.caps.map(function(c: {why: string}){return c.why.charAt(0).toLowerCase()+c.why.slice(1);}).join(" and "):"")+".");let bi=-1;days.forEach(function(d,i){if(d.stars!=null&&(bi<0||(d.stars as number)>(days[bi].stars as number)))bi=i;});if(bi>=0&&days[bi].stars!=null)parts.push("Best of the week: "+dayName(days[bi],bi)+" ("+fmt(days[bi].stars)+").");const at=_cragWxAt[ck];const upd=at?new Date(at).toLocaleTimeString(DLOCALE,{hour:"numeric",minute:"2-digit"}):"";return <p style={{margin:"0 0 10px",fontSize:12.5,lineHeight:1.5,color:C.textSub}}>{parts.join(" ")}{upd?<span style={{color:C.textMuted}}>{" Updated "+upd+"."}</span>:null}</p>;})()}
+      <div style={{display:"flex",alignItems:"center",gap:12,paddingBottom:8}}><div style={{fontSize:26,fontWeight:800,lineHeight:1,color:C.text}}>{fmt(cur.stars)}</div><div><div aria-hidden="true" style={{fontSize:15,letterSpacing:1.2}}>{starRow(cur.stars)}</div><div style={{fontSize:12,color:col(cur.stars),fontWeight:800}}>{starsLabel(cur.stars)+" · "+clockHr(cur.hr)}</div></div></div>{/* IN WORDS (competitor review batch A, item 4, owner 2026-11-04): one or two sentences a climber can read without the chart — the score's own label, what holds it down (its caps), the best day of the week by the same stars — and when the forecast behind it was fetched (the forecast call's own clock, through the climber's date preference). Nothing here that the tiles below do not also say. */}{(function(){const parts: string[]=[];parts.push(starsLabel(cur.stars)+" right now"+(cur.caps.length?", held down by "+cur.caps.map(function(c: {why: string}){return c.why.charAt(0).toLowerCase()+c.why.slice(1);}).join(" and "):"")+".");let bi=-1;days.forEach(function(d,i){if(d.stars!=null&&(bi<0||(d.stars as number)>(days[bi].stars as number)))bi=i;});if(bi>=0&&days[bi].stars!=null)parts.push("Best of the week: "+dayName(days[bi],bi)+" ("+fmt(days[bi].stars)+").");const at=_cragWxAt[ck];const upd=at?new Date(at).toLocaleTimeString(DLOCALE,{hour:"numeric",minute:"2-digit"}):"";return <p style={{margin:"0 0 10px",fontSize:12.5,lineHeight:1.5,color:C.textSub}}>{parts.join(" ")}{upd?<span style={{color:C.textMuted}}>{" Updated "+upd+"."}</span>:null}</p>;})()}
       {cur.caps.length?condRow("Held down by",cur.caps.map(function(c: {why: string}){return c.why;}).join(" · "),C.amber):null}
       {condRow("Temperature",cur.temp!=null?uTemp(cur.temp)+(cur.feels!=null&&uTempN(cur.feels)!==uTempN(cur.temp)?" · feels like "+uTemp(cur.feels):""):"Not measured")}
       {condRow("Friction",cur.friction?cur.friction.label:"Not measured",cur.friction?(cur.friction.key==="crisp"?C.green:cur.friction.key==="ok"?C.text:C.amber):C.textMuted)}
@@ -220,11 +242,11 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
       {condRow("Air quality",aqNow!=null?"AQI "+Math.round(aqNow)+" · "+(aqCat as {label: string}).label:aq&&aq.error?"Not measured (didn’t load)":!aq?"Loading…":"Not measured",aqNow!=null?aqiTone(aqNow):C.textMuted)}
     </div>,true):null}
     {sec("Best time to climb",<div style={box}>{head}
-    {showPrefs?<div style={{background:C.surface,border:"1px solid "+C.border,borderRadius:10,padding:"10px 12px",marginBottom:10}}>
+    {showPrefs?<div style={{background:C.surface,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:10}}>
       <CondPrefsControls disc={disc}/>
     </div>:null}
-    <div role="group" aria-label="Day" style={{display:"flex",gap:5,overflowX:"auto",paddingBottom:4,marginBottom:10}}>{days.map(function(d,i){const on=i===Math.min(dayI,days.length-1);return <button key={d.date} onClick={function(){setDayI(i);setHrI(null);}} aria-pressed={on} aria-label={dayName(d,i)+", "+(d.stars==null?"no score":fmt(d.stars)+" stars")} style={{flex:"0 0 58px",width:58,boxSizing:"border-box",minHeight:58,padding:"6px 2px",borderRadius:9,border:"1px solid "+(on?C.green:C.border),background:on?C.greenBg:"transparent",color:C.text,cursor:"pointer",textAlign:"center"}}><div style={{fontSize:11.5,fontWeight:700}}>{dayName(d,i)}</div><div style={{fontSize:12,fontWeight:800,color:col(d.stars)}}>{fmt(d.stars)+" ★"}</div><div style={{fontSize:10.5,color:C.textMuted}}>{d.hi!=null?uTemp(d.hi)+"/"+uTemp(d.lo):""}</div></button>;})}</div>
-    <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:6}}><div style={{fontSize:34,fontWeight:800,lineHeight:1,color:C.text}}>{fmt(top)}</div><div><div aria-hidden="true" style={{fontSize:19,letterSpacing:1.5,lineHeight:1.1}}>{starRow(top)}</div><span style={{display:"inline-block",marginTop:3,padding:"2px 9px",borderRadius:20,fontSize:11.5,fontWeight:800,color:lblCol,background:top>=4?C.greenBg:top>=2.5?C.amberBg:C.redBg}}>{lbl}</span>{h?<div style={{fontSize:11,color:C.textMuted,marginTop:3}}>{"Overall score at "+clockHr(h.hr)+" · pick another hour below"}</div>:null}</div></div>
+    <div role="group" aria-label="Day" style={{display:"flex",gap:4,overflowX:"auto",paddingBottom:4,marginBottom:10}}>{days.map(function(d,i){const on=i===Math.min(dayI,days.length-1);return <button key={d.date} onClick={function(){setDayI(i);setHrI(null);}} aria-pressed={on} aria-label={dayName(d,i)+", "+(d.stars==null?"no score":fmt(d.stars)+" stars")} style={{flex:"0 0 58px",width:58,boxSizing:"border-box",minHeight:58,padding:"8px 2px",borderRadius:8,border:"1px solid "+(on?C.green:C.border),background:on?C.greenBg:"transparent",color:C.text,cursor:"pointer",textAlign:"center"}}><div style={{fontSize:11.5,fontWeight:700}}>{dayName(d,i)}</div><div style={{fontSize:12,fontWeight:800,color:col(d.stars)}}>{fmt(d.stars)+" ★"}</div><div style={{fontSize:10.5,color:C.textMuted}}>{d.hi!=null?uTemp(d.hi)+"/"+uTemp(d.lo):""}</div></button>;})}</div>
+    <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:6}}><div style={{fontSize:34,fontWeight:800,lineHeight:1,color:C.text}}>{fmt(top)}</div><div><div aria-hidden="true" style={{fontSize:19,letterSpacing:1.5,lineHeight:1.1}}>{starRow(top)}</div><span style={{display:"inline-block",marginTop:3,padding:"2px 8px",borderRadius:20,fontSize:11.5,fontWeight:800,color:lblCol,background:top>=4?C.greenBg:top>=2.5?C.amberBg:C.redBg}}>{lbl}</span>{h?<div style={{fontSize:11,color:C.textMuted,marginTop:3}}>{"Overall score at "+clockHr(h.hr)+" · pick another hour below"}</div>:null}</div></div>
     <div style={{fontSize:13,color:C.text,marginBottom:day.capWhy.length?4:10}}>{day.best?<span>{"Best 3 hours "}<b>{clockHr(day.best.start)+" – "+clockHr(day.best.end)}</b>{" · "}<b style={{color:col(day.stars)}}>{fmt(day.stars)+" ★"}</b><span style={{color:C.textMuted}}>{" (the day’s score)"}</span></span>:(dayI===0?"Fewer than three daylight hours left to score":"Fewer than three daylight hours to score")}</div>
     {day.capWhy.length?<div style={{fontSize:12,color:C.amber,lineHeight:1.45,marginBottom:10}}>{"Held down by: "+day.capWhy.join(" · ")}</div>:null}
     {dayRainSplit?<div data-rain-split="1" style={{fontSize:12,color:C.amber,lineHeight:1.45,marginBottom:10}}>{"Forecast models disagree on rain this day ("+uPrecip(dayRainSplit[0])+"–"+uPrecip(dayRainSplit[1])+"): treat the rain, and the drying after it, as uncertain."}</div>:null}
@@ -243,15 +265,15 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
       {sunTrack?<div aria-hidden="true" data-sun-track="1" style={Object.assign({},hrGrid,{marginTop:4})}>{hrs.map(function(x: ScoreHour){return <div key={x.time} style={{gridColumn:hrCol(x),height:4,borderRadius:2,background:x.lit?C.yellow:"transparent"}}/>;})}</div>:null}
       {rainTrack?<div aria-hidden="true" data-rain-track="1" style={Object.assign({},hrGrid,{marginTop:3})}>{hrs.map(function(x: ScoreHour){return <div key={x.time} style={{gridColumn:hrCol(x),height:8,display:"flex",justifyContent:"center",alignItems:"center"}}>{x.precip>0?<span style={{width:6,height:6,borderRadius:3,background:C.blue}}/>:null}</div>;})}</div>:null}
       {day.best||sunTrack||rainTrack?<div data-hour-key="1" style={{display:"flex",flexWrap:"wrap",columnGap:12,rowGap:2,marginTop:6,fontSize:11,color:C.textMuted}}>
-        {day.best?<span style={{display:"inline-flex",alignItems:"center",gap:5}}><span aria-hidden="true" style={{width:14,height:3,borderRadius:2,background:C.green}}/>Best 3 hours</span>:null}
-        {sunTrack?<span style={{display:"inline-flex",alignItems:"center",gap:5}}><span aria-hidden="true" style={{width:14,height:4,borderRadius:2,background:sunHrs?C.yellow:C.borderHi}}/>{sunHrs?"Sun on the wall":"No sun on the wall"}</span>:null}
-        {rainTrack?<span style={{display:"inline-flex",alignItems:"center",gap:5}}><span aria-hidden="true" style={{width:6,height:6,borderRadius:3,background:C.blue}}/>Rain</span>:null}
+        {day.best?<span style={{display:"inline-flex",alignItems:"center",gap:4}}><span aria-hidden="true" style={{width:14,height:3,borderRadius:2,background:C.green}}/>Best 3 hours</span>:null}
+        {sunTrack?<span style={{display:"inline-flex",alignItems:"center",gap:4}}><span aria-hidden="true" style={{width:14,height:4,borderRadius:2,background:sunHrs?C.yellow:C.borderHi}}/>{sunHrs?"Sun on the wall":"No sun on the wall"}</span>:null}
+        {rainTrack?<span style={{display:"inline-flex",alignItems:"center",gap:4}}><span aria-hidden="true" style={{width:6,height:6,borderRadius:3,background:C.blue}}/>Rain</span>:null}
       </div>:null}
     </div>:null}
     {h?<div>
       <div style={{fontSize:10.5,fontWeight:800,color:C.label,letterSpacing:0.5,textTransform:"uppercase",marginBottom:6}}>{"Why "+clockHr(h.hr)+" scores "+fmt(h.stars)+" · "+h.pts+" of "+h.max+" points"}</div>
       {h.dryFrac!=null&&h.dryFrac<1?(function(){const y=dryAfter(h);return <div data-hour-dry="1" style={{fontSize:12.5,color:C.amber,fontWeight:700,marginBottom:8}}>{(h.factors.dry&&h.factors.dry.raining?"Raining at "+clockHr(h.hr):"Rock about "+Math.round(h.dryFrac*100)+"% dry at "+clockHr(h.hr))+" · "+(y?"likely dry from "+whenOf(y):"not dry within the 7-day forecast")}</div>;})():null}
-      <div style={{display:"flex",flexDirection:"column",gap:7}}>{facKeys.filter(function(k){return (h.factors as Record<string,ScoreFactor>)[k];}).map(function(k){const f=(h.factors as Record<string,ScoreFactor>)[k],pc=f.pts/(WEIGHTS as Record<string,number>)[k];const fc=pc>=0.75?C.green:pc>=0.45?C.amber:C.red;return <div key={k} data-factor={k}>
+      <div style={{display:"flex",flexDirection:"column",gap:8}}>{facKeys.filter(function(k){return (h.factors as Record<string,ScoreFactor>)[k];}).map(function(k){const f=(h.factors as Record<string,ScoreFactor>)[k],pc=f.pts/(WEIGHTS as Record<string,number>)[k];const fc=pc>=0.75?C.green:pc>=0.45?C.amber:C.red;return <div key={k} data-factor={k}>
         <div style={{display:"grid",gridTemplateColumns:"92px minmax(0,1fr) 44px",gap:8,alignItems:"center",fontSize:12.5}}><span style={{color:C.text}}>{(FACTOR_LABEL as Record<string,string>)[k]}</span><div style={{height:7,background:C.borderLight,borderRadius:4,overflow:"hidden"}}><div style={{width:Math.round(pc*100)+"%",height:"100%",background:fc}}/></div><span style={{textAlign:"right",color:C.textSub,fontVariantNumeric:"tabular-nums"}}>{f.pts+"/"+(WEIGHTS as Record<string,number>)[k]}</span></div>
         <div style={{fontSize:11.5,color:C.textMuted,marginLeft:100,lineHeight:1.45}}>{facNote(k,f)}</div>
       </div>;})}</div>
@@ -259,7 +281,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
       {h.missing.length?<div style={{fontSize:11.5,color:C.textMuted,marginTop:9,...noteBox(null,C.surface),lineHeight:1.5}}>{"Not measured, so left out of the score: "+h.missing.map(notMeasured).join("; ")+"."}{h.missing.indexOf("sun")>=0&&onAddAspect?<button onClick={onAddAspect} style={{display:"block",marginTop:4,padding:"3px 0",border:"none",background:"none",color:C.blue,fontSize:12,fontWeight:700,cursor:"pointer",textAlign:"left"}}>{"Know which way it faces? Add the wall direction →"}</button>:null}</div>:null}
     </div>:null}
     </div>)}
-    {sec("Day by day",<div data-day-table="1" style={Object.assign({},condBox,{padding:0,overflow:"hidden"})}>
+    {sec("Day by day",<div ref={dayRowRef} data-day-table="1" data-cm-scroll-x="" style={{display:"flex",gap:8,overflowX:"auto",paddingBottom:8,scrollSnapType:"x proximity"}}>
       {days.map(function(d,i){const on=i===Math.min(dayI,days.length-1);const trace=d.rain!=null&&d.rain>0&&uImp()&&d.rain<0.005;
         const tLine=d.hi!=null?uTemp(d.hi)+" / "+uTemp(d.lo)+(d.feelsHi!=null?", feels "+uTemp(d.feelsHi)+" / "+uTemp(d.feelsLo):""):"Temperature not measured";
         const rWhen=d.rain>0&&d.rainFrom!=null?clockHr(d.rainFrom)+"–"+clockHr(d.rainTo):"";
@@ -268,10 +290,10 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
         /* The day name and its stars sit on their OWN line above the boxes: beside them, at 390 px, three boxes
            shared what was left of a 50 px column and broke "52° / 38°" mid-number. A missing value is "—" here
            (the row's spoken label still says "not measured"); "Not measured" did not fit a third of a phone. */
-        return <button key={d.date} onClick={function(){setDayI(i);setHrI(null);}} aria-pressed={on} aria-label={dayName(d,i)+", "+(d.stars==null?"no score":fmt(d.stars)+" stars")+". "+tLine+". "+rLine+". "+wLine+"."} style={{display:"block",width:"100%",textAlign:"left",padding:"11px 14px",margin:0,border:"none",borderTop:i?"1px solid "+C.border:"none",borderRadius:0,background:on?C.greenBg:"transparent",boxShadow:on?"inset 0 0 0 1px "+C.green:"none",color:C.text,cursor:"pointer",font:"inherit"}}>
+        return <button key={d.date} onClick={function(){setDayI(i);setHrI(null);}} aria-pressed={on} aria-label={dayName(d,i)+", "+(d.stars==null?"no score":fmt(d.stars)+" stars")+". "+tLine+". "+rLine+". "+wLine+"."} style={{display:"block",flexShrink:0,width:256,boxSizing:"border-box",textAlign:"left",padding:"12px 12px",margin:0,border:"1px solid "+(on?C.green:C.border),borderRadius:12,background:on?C.greenBg:C.card,boxShadow:on?"inset 0 0 0 1px "+C.green:"none",color:C.text,cursor:"pointer",font:"inherit",scrollSnapAlign:"start"}}>
           <span style={{display:"flex",alignItems:"baseline",gap:8,marginBottom:6}}><span style={{fontSize:12.5,fontWeight:800}}>{dayName(d,i)}</span><span style={{fontSize:11.5,color:C.textMuted}}>{dayDate(d)}</span><span style={{fontSize:12,fontWeight:800,color:col(d.stars)}}>{fmt(d.stars)+" ★"}</span></span>
           <span style={{minWidth:0,display:"block"}}>
-            <span style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:5}}>
+            <span style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:4}}>
               <span style={dayBox as CSSProperties}><span style={dayLbl}>Temp</span><span style={Object.assign({},dayVal,{color:d.hi!=null?wxTempColor(d.hi):C.textMuted}) as CSSProperties}>{d.hi!=null?uTemp(d.hi)+" / "+uTemp(d.lo):"—"}</span><span style={daySub}>{d.hi!=null?"high / low"+(d.feelsHi!=null?", feels "+uTemp(d.feelsHi)+" / "+uTemp(d.feelsLo):""):""}</span></span>
               <span style={dayBox as CSSProperties}><span style={dayLbl}>Rain</span><span style={Object.assign({},dayVal,{color:d.rain==null?C.textMuted:d.rain>0?C.blue:C.text}) as CSSProperties}>{d.rain==null?"—":d.rain===0?"None":trace?"Trace":uPrecip(d.rain)}</span><span style={daySub}>{(d.rain>0?d.rainHrs+" h"+(rWhen?", "+rWhen:""):"")+(d.rain>0&&d.popMax?" · ":"")+(d.popMax?"hourly chance up to "+d.popMax+"%":"")+(rainSplit(d)?" · models split "+uPrecip((rainSplit(d) as number[])[0])+"–"+uPrecip((rainSplit(d) as number[])[1]):"")}</span></span>
               <span style={dayBox as CSSProperties}><span style={dayLbl}>Wind</span><span style={Object.assign({},dayVal,{color:d.windMax!=null?wxWindColor(d.windMax):C.textMuted}) as CSSProperties}>{d.windMax!=null?"to "+uWind(d.windMax):"—"}</span><span style={daySub}>{d.gustMax!=null&&d.windMax!=null&&(uWindN(d.gustMax) as number)>(uWindN(d.windMax) as number)?"gusts to "+uWind(d.gustMax):""}</span></span>
@@ -280,38 +302,41 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect}: ConditionsS
           </span>
         </button>;})}
     </div>)}
-    {sec("Forecast models",<ForecastModels head={null} rows={sp?modelDays(sp,day.date) as ForecastModelRow[]:[]} state={sp?"ok":spErr?"error":"loading"} showFl={false} shown={{hi:day.hi,lo:day.lo,gust:day.gustMax,rain:day.rain,fl:null}} where="at the crag’s map point" onRetry={function(){setSpTries(spTries+1);}}/>)}
+    {/* WHICH DAY, and a way to change it HERE (owner 2026-12-16: "make sure it’s clear what day they are on and allow them to switch days there as well"): the models table follows the card's one selected day, picked in the strip far above; this row names it with its date and steps it, so every section moves together. */}{sec("Forecast models",<ForecastModels head={<DayHead dayLabel={dayName(day,di)} date={dayDate(day)} nav={{prev:di>0?{go:function(){setDayI(di-1);setHrI(null);},name:dayName(days[di-1],di-1)}:null,next:di<days.length-1?{go:function(){setDayI(di+1);setHrI(null);},name:dayName(days[di+1],di+1)}:null}}/>} rows={sp?modelDays(sp,day.date) as ForecastModelRow[]:[]} state={sp?"ok":spErr?"error":"loading"} showFl={false} shown={{hi:day.hi,lo:day.lo,gust:day.gustAll,rain:day.rain,fl:null}} hours={sp?modelHours(sp,day.date,3):null} ens={sp?ensembleDay((sp as {ens?:unknown}).ens,day.date):null} split={(function(){const m=sp?modelSpread(sp,day.date,null,{rain:day.rain,high:day.hi,gust:day.gustAll}):null;return m?m.over:[];})()} where="the crag’s map point" onRetry={function(){setSpTries(spTries+1);}}/>)}
     {sec("Hour by hour",<div style={condBox}>
-      <div role="group" aria-label="Day for the hourly charts" style={{display:"flex",gap:5,overflowX:"auto",paddingBottom:4,marginBottom:4}}>{days.slice(0,7).map(function(d,i){const on=i===Math.min(dayI,days.length-1);return <button key={d.date} onClick={function(){setDayI(i);setHrI(null);}} aria-pressed={on} aria-label={dayName(d,i)+", "+dayDate(d)} style={{flex:"0 0 58px",width:58,minHeight:44,boxSizing:"border-box",padding:"6px 2px",borderRadius:9,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:"transparent",color:on?C.onSolid:C.textSub,cursor:"pointer",textAlign:"center"}}><div style={{fontSize:12,fontWeight:on?800:700}}>{dayName(d,i)}</div><div style={{fontSize:10.5,color:on?C.blue:C.textMuted}}>{dayDate(d)}</div></button>;})}</div>
+      <div role="group" aria-label="Day for the hourly charts" style={{display:"flex",gap:4,overflowX:"auto",paddingBottom:4,marginBottom:4}}>{days.slice(0,7).map(function(d,i){const on=i===Math.min(dayI,days.length-1);return <button key={d.date} onClick={function(){setDayI(i);setHrI(null);}} aria-pressed={on} aria-label={dayName(d,i)+", "+dayDate(d)} style={{flex:"0 0 58px",width:58,minHeight:44,boxSizing:"border-box",padding:"8px 2px",borderRadius:8,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:"transparent",color:on?C.onSolid:C.textSub,cursor:"pointer",textAlign:"center"}}><div style={{fontSize:12,fontWeight:on?800:700}}>{dayName(d,i)}</div><div style={{fontSize:10.5,color:on?C.blue:C.textMuted}}>{dayDate(d)}</div></button>;})}</div>
       <HourlyChart all={day.all} selUtc={h?h.utc:null}/>
     </div>)}
     {sec("Rock & drying",<div style={condBox}>
       {condRow("Rock",rockLbl,rk?C.text:C.textMuted)}
+      {rockFacts}
       {condRow("Drying time","About "+score.dryNeed+" h after a typical rain"+(cp.rain==="cautious"?" (you give it longer)":"")+"; less after a drizzle, longer after a soaking")}
       {condRow("Past rain",score.rainMeasured?(function(){const t=score.rainMeasured.through,l=score.local(t);return "Measured up to "+clockAt(score,t)+(l.date===days[0].date?" today":" "+new Date(l.date+"T12:00:00Z").toLocaleDateString(DLOCALE,{weekday:"long",timeZone:"UTC"}))+"; forecast after that";})():"Modelled — no rain measurements reach this crag",score.rainMeasured?C.text:C.textMuted)}
-      {curF?condRow("Last rain",curF.raining?"In the past hour":curF.atLeast?"None in the past 14 days":agoH(curF.val)+" · "+uPrecip(curF.rain24)+" in the day before it stopped"):null}
+      {curF?condRow("Last rain",curF.snowLies&&!curF.raining?"Snow on the rock":curF.raining?(curF.snowed?"Snow in the past hour":"In the past hour"):curF.atLeast?"None in the past 14 days":agoH(curF.val)+" · "+uPrecip(curF.rain24)+" in the day before it stopped"):null}
       {cur&&cur.dryFrac!=null?condRow("Rock now",cur.dryFrac>=1?(cur.factors.dry&&cur.factors.dry.damp?"Dried out from rain, but the air is at its dew point — shaded rock may be damp":"Likely dry"):"Likely wet — about "+Math.round(cur.dryFrac*100)+"% dried",cur.dryFrac>=1?C.green:C.amber):null}
       {dryLine?condRow("Likely dry from",dryLine):null}
       {score.seep?condRow("Seepage risk",<span><b style={{color:score.seep.risk==="high"?C.red:score.seep.risk==="moderate"?C.amber:C.green}}>{score.seep.risk==="high"?"High":score.seep.risk==="moderate"?"Moderate":"Low"}</b>{" · "+uPrecip(score.seep.rain7)+" of rain in 7 days, "+uPrecip(score.seep.rain14)+" in "+(score.seep.short?"the days on record":"14 days")}</span>):null}
-    </div>)}
+    </div>,false,rockEdit)}
     {sec("Sun on the wall",<div style={condBox}>
       {day.sun?condRow("Sunrise",clockAt(score,day.sun.rise)):null}
       {day.sun&&day.sun.set!=null?condRow("Sunset",clockAt(score,day.sun.set)):null}
-      {/* No "Wall faces" row: ASPECT & SUN, right under this card, states the facing once (owner note 2026-11-25, "same with sun aspect? can we combine"). */}
+      {/* No "Wall faces" row: ASPECT & SUN, right under the shade map, states the facing once (owner note 2026-11-25, "same with sun aspect? can we combine"). */}
       {score.bearing!=null&&day.wallSun?condRow("Sun on the wall",day.wallSun.on!=null?"Hits the wall at "+clockAt(score,day.wallSun.on)+" · leaves at "+clockAt(score,day.wallSun.off):"No direct sun on this wall today",day.wallSun.on!=null?C.yellow:C.textSub):null}
       {score.bearing==null?condRow("Sun on the wall",(score.aspectVaries?"The wall faces several ways, so when the sun reaches it isn’t worked out, and sun isn’t scored":"No wall direction on file for this climb, so when the sun reaches it isn’t worked out")+". The shade map below shows where the terrain casts shadow.",C.textMuted):null}
     </div>)}
     {sec("Shade map",<div style={condBox}>{shadeAt!=null?<ShadeMap lat={lat} lng={lng} rise={day.sun.rise} set={day.sun.set} at0={shadeAt} dayKey={day.date} clock={function(u){return clockAt(score,u);}} C={C}/>:<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5}}>The forecast has no sunrise and sunset for this day, so the shade can’t be drawn.</div>}</div>)}
+    {/* ASPECT & SUN right under the shade map (owner, 2026-12-16: "Aspect and sun needs to be near shade map"): which way the wall faces, beside the shade the terrain casts on it. */}{aspectEl?<div style={{marginTop:ROUTE_GAP}}>{aspectEl}</div>:null}
     {sec("Air quality",<div style={condBox}>
-      {!aq?<LoadingRows C={C} label="Loading air quality…"/>:aq.error?<div><div style={{fontSize:12.5,color:C.amber,lineHeight:1.5,marginBottom:8}}>Couldn’t load air quality, so smoke is not measured. This is not a clean-air reading.</div><button onClick={function(){setAqTries(aqTries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"7px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>:<div>
+      {!aq?<LoadingRows C={C} label="Loading air quality…"/>:aq.error?<div><div style={{fontSize:12.5,color:C.amber,lineHeight:1.5,marginBottom:8}}>Couldn’t load air quality, so smoke is not measured. This is not a clean-air reading.</div><button onClick={function(){setAqTries(aqTries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>:<div>
         {condRow("Now",aqNow!=null?"AQI "+Math.round(aqNow)+" · "+(aqCat as {label: string}).label:"Not measured",aqNow!=null?aqiTone(aqNow):C.textMuted)}
         {condRow(dayI===0?"Worst today":"Worst "+dayName(day,dayI),day.aqiMax!=null?"AQI "+Math.round(day.aqiMax)+" · "+(dayAqCat as {label: string}).label:"No air-quality forecast this far ahead",day.aqiMax!=null?aqiTone(day.aqiMax):C.textMuted)}
         {cur&&cur.pm25!=null?condRow("Fine smoke",Math.round(cur.pm25)+" µg/m³ of PM2.5 now"):null}
         <div style={condNote}>{"Above AQI "+score.aqLimits[0]+" the score is held to 2 ★, above "+score.aqLimits[1]+" to 1 ★ — smoke makes hard breathing the day’s real hazard."+(cp.aq?" (Your air-quality setting.)":"")}</div>
       </div>}
     </div>)}
-    {/* "Climate by month", not "Season": this is the climber's OWN best months from five years of weather, and the route's stated season has its one SEASON section below (owner note 2026-11-25). */}{sec("Climate by month",<div style={condBox}>
-      {!clim?<LoadingRows C={C} label="Loading the climate history…"/>:clim.error?<div><div style={{fontSize:12.5,color:C.amber,lineHeight:1.5,marginBottom:8}}>Couldn’t load the climate history for this crag. This says nothing about its season.</div><button onClick={function(){setClimTries(climTries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"7px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>:<SeasonChart clim={clim.data as ScoreClimate} band={score.band}/>}
+    {/* "Climate by month", not "Season": this is the climber's OWN best months from five years of weather, and the route's stated season has its one SEASON section right under it (owner note 2026-11-25; beside it since owner, 2026-12-16: "Climate by month needs to be near season"). */}{sec("Climate by month",<div style={condBox}>
+      {!clim?<LoadingRows C={C} label="Loading the climate history…"/>:clim.error?<div><div style={{fontSize:12.5,color:C.amber,lineHeight:1.5,marginBottom:8}}>Couldn’t load the climate history for this crag. This says nothing about its season.</div><button onClick={function(){setClimTries(climTries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>:<SeasonChart clim={clim.data as ScoreClimate} band={score.band}/>}
     </div>)}
+    {seasonEl?<div style={{marginTop:ROUTE_GAP}}>{seasonEl}</div>:null}
   </div>;
 }

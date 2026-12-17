@@ -1,0 +1,34 @@
+[
+ {"id":"nh_labyrinth_wall_direct","trailhead":"Cannon Cliff parking lot","waypoints":[],"unresolved":"No published mileage (Moby Grape trail, no distance stated)."},
+ {"id":"nh_vmc_direct_direct","trailhead":"Cannon Cliff parking lot","waypoints":[],"unresolved":"No published mileage."},
+ {"id":"wy_cube_point","trailhead":"Jenny Lake Trailhead","waypoints":[
+  {"type":"Trailhead","name":"South Jenny Lake parking","distMi":0,"sources":["https://summitpost.org/the-jaw/635109"],"note":"start of the walk to the boat dock"},
+  {"type":"Junction","name":"Jenny Lake west shore boat dock","distMi":2,"sources":["https://summitpost.org/the-jaw/635109"],"note":"SummitPost: dock is 2 mi from South Jenny parking (1.7 from String Lake); Hanging Canyon trail starts there. Walking around the lake; boat shuttle is an alternative"}],
+  "unresolved":"No distance for Ribbon Cascade, the talus cone or the route start in Hanging Canyon, and none for the top."},
+ {"id":"wy_durrance_ridge","trailhead":"Jenny Lake Trailhead","waypoints":[
+  {"type":"Trailhead","name":"South Jenny Lake parking","distMi":0,"sources":["https://summitpost.org/the-jaw/635109"],"note":"start of the walk to the boat dock"},
+  {"type":"Junction","name":"Jenny Lake west shore boat dock","distMi":2,"sources":["https://summitpost.org/the-jaw/635109"],"note":"SummitPost: dock is 2 mi from South Jenny parking; the Cascade Canyon trail also starts there. Walking around the lake; boat is an alternative"}],
+  "unresolved":"No distance from the dock to the base or top. Approach side (Hanging Canyon vs Cascade Canyon) not confirmed for this route."},
+ {"id":"wy_southwest_ridge","trailhead":"Jenny Lake Trailhead","waypoints":[
+  {"type":"Trailhead","name":"South Jenny Lake parking","distMi":0,"sources":["https://summitpost.org/the-jaw/635109"],"note":"start of the walk to the boat dock"},
+  {"type":"Junction","name":"Jenny Lake west shore boat dock","distMi":2,"sources":["https://summitpost.org/the-jaw/635109"],"note":"SummitPost: dock is 2 mi from South Jenny parking; the Cascade Canyon horse trail starts there. Walking around the lake; boat is an alternative"}],
+  "unresolved":"No distance from the dock to the Symmetry Couloir turnoff, base or top."},
+ {"id":"bc_slesse_mountain_northeast_buttress","trailhead":"Slesse Memorial Trailhead","waypoints":[],"unresolved":"Propeller cairn one-way figures conflict (about 6 km from a 12 km round trip, up to 8 km from a 16 km round trip, 4.75 mi from 9.5 mi round trip); none from an agency. Left out. No distance to the buttress."},
+ {"id":"id_open_book","trailhead":"Upper Hell Roaring Trailhead","waypoints":[
+  {"type":"Trailhead","name":"Upper Hell Roaring Trailhead","distMi":0,"sources":["https://mountainproject.com/route/106531483/open-book?print=1"],"note":"MP area text: high-clearance parking"},
+  {"type":"Water","name":"Hell Roaring Lake","elev":7407,"distMi":2.7,"sources":["https://www.outdoorproject.com/node/2544","https://www.onxmaps.com/hiking/4j064xdn1q15/hell-roaring-lake"],"note":"two snippets say 2.7 mi from the upper trailhead; MP route text says about 2.25 mi (a comment says that is short); SummitPost says 1.7 mi. Elevation from SummitPost https://www.summitpost.org/finger-of-fate/155213"}],
+  "unresolved":"Finger of Fate itself (9,760 ft per SummitPost) has no firm distance; MP says 4-5 mi from the trail intersection with a question mark."},
+ {"id":"ca_southeast_face_4","trailhead":"Reds Meadow / Devils Postpile","waypoints":[
+  {"type":"Trailhead","name":"Reds Meadow Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/105809043"],"note":"MP area text names Reds Meadow as the trailhead"},
+  {"type":"Water","name":"Cecile Lake","elev":10246,"distMi":7.75,"sources":["https://www.mountainproject.com/area/105809043","https://www.mountainproject.com/route/105809048/southeast-face?print=1"],"note":"MP area text 7.75 mi, 2,700 ft gain, elevation 10,246 ft; another snippet says 7.5 mi from the Postpile"}],
+  "unresolved":"A comment says 8 mi to the base from Agnew Meadows (different trailhead); not used. No summit distance."},
+ {"id":"ca_southeast_face_direct_start","trailhead":"Reds Meadow / Devils Postpile","waypoints":[
+  {"type":"Trailhead","name":"Reds Meadow Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/105809043"],"note":"MP area text names Reds Meadow as the trailhead"},
+  {"type":"Water","name":"Cecile Lake","elev":10246,"distMi":7.75,"sources":["https://www.mountainproject.com/area/105809043","https://www.mountainproject.com/route/105809048/southeast-face?print=1"],"note":"MP area text 7.75 mi, 2,700 ft gain, elevation 10,246 ft; another snippet says 7.5 mi from the Postpile"}],
+  "unresolved":"No summit distance."},
+ {"id":"nm_miss_piggy","trailhead":"Sandia Crest (Crest Spur Trail)","waypoints":[
+  {"type":"Trailhead","name":"Sandia Crest (Crest Spur Trail)","distMi":0,"sources":["https://www.mountainproject.com/area/105994493"],"note":"MP: approach hikes down the Crest Spur Trail"},
+  {"type":"Junction","name":"La Luz Trail junction","distMi":0.6,"sources":["https://www.mountainproject.com/area/105994493","https://wikipedia.com/wiki/La_Luz_Trail"],"note":"MP 0.6 mi down the spur; Wikipedia also gives the spur as about 0.6 mi"}],
+  "unresolved":"Distance from the junction (five switchbacks down, then along the cliff base) to the wall not published."},
+ {"id":"az_southeast_arete_2","trailhead":"Riggs Ranch (east side)","waypoints":[],"unresolved":"Only times found (2-2.5 h with load to the ledge system); no mileage for the Riggs Ranch approach."}
+]

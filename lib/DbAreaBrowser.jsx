@@ -47,7 +47,7 @@ function AreaDocTitle({ name }) {
   return null;
 }
 
-export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignIn, onLogHere, onOpenRoute, onOpenReport, C, bookmarks, onToggleBookmark, wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery, statedGrades, jumpToStateReq, jumpToAreaReq, jumpToNearReq, uElev, uElevN, uElevUnit, uDistMi, onAreaContext, onFireMap, onAddClimb, onAddArea, TopContributors, rootHeader, onSuggestAreaEdit, myId, PartnerRow, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, notify, onStartCrew, onCrewsHere, onGroupsHere, openCrewCountAt, onToggleWish, userLists, onToggleListRoute, onCreateListWith }) {
+export default function DbAreaBrowser({ findKit, areaDiscussion, jumpToFinderReq, onSignIn, onLogHere, onOpenRoute, onOpenReport, C, bookmarks, onToggleBookmark, wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery, statedGrades, jumpToStateReq, jumpToAreaReq, jumpToNearReq, uElev, uElevN, uElevUnit, uDistMi, onAreaContext, onFireMap, onAddClimb, onAddArea, TopContributors, rootHeader, onSuggestAreaEdit, myId, PartnerRow, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, notify, onStartCrew, onCrewsHere, onGroupsHere, onGroupEvent, openCrewCountAt, onToggleWish, userLists, onToggleListRoute, onCreateListWith }) {
   // Start where the Climbs tab stood when you last left it (lib/climbsReturn.js): picking another tab
   // unmounts this component, and the owner wants Climbs to reopen on the page you were looking at.
   const saved = useRef(getClimbsAreaPos()).current;
@@ -60,7 +60,7 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
   const wide = useWideScreen();
   // A view handed in with a Near me request (Home's map: { lat, lng, zoom }), and whether to centre on the climber.
   const [nearLocate, setNearLocate] = useState(0);
-  const climber = useMemo(() => ({ wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery: slotQuery || null, stated: statedGrades || null }), [wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery, statedGrades]);
+  const climber = useMemo(() => ({ wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery: slotQuery || null, stated: statedGrades || null, lists: userLists || [] }), [wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery, statedGrades, userLists]);
   // The jump requests below are App props that STAY set once handled, so a remount would re-run the
   // last one (a search from an hour ago) over the position restored above. The ids already handled
   // live in lib/climbsReturn.js with the position, mutated in place as each request is handled.
@@ -83,9 +83,12 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
     // "Artificial Boulders" (fl_artificial_boulders: 30 climbs, lat/lng null). A consumer that
     // needs a position checks lat/lng itself.
     onAreaContext(current
-      ? { id: current.id, name: current.name, lat: current.lat != null ? current.lat : null, lng: current.lng != null ? current.lng : null, areaType: current.area_type }
+      ? { id: current.id, name: current.name, lat: current.lat != null ? current.lat : null, lng: current.lng != null ? current.lng : null, areaType: current.area_type,
+          // The phone's top bar names the area page you are on, and the area above it (owner, 2026-12-16): the parent
+          // is the crumb before this one, and `page` says the area list itself is showing, not Near me or a finder.
+          parentId: crumbs.length > 1 ? crumbs[crumbs.length - 2].id : null, parentName: crumbs.length > 1 ? crumbs[crumbs.length - 2].name : null, page: screen === "areas" }
       : null);
-  }, [onAreaContext, current && current.id, current && current.lat, current && current.lng]); // eslint-disable-line react-hooks/exhaustive-deps -- report the area context only when the area identity or position changes; current is a fresh object each render and onAreaContext is listed
+  }, [onAreaContext, current && current.id, current && current.lat, current && current.lng, screen, crumbs.length]); // eslint-disable-line react-hooks/exhaustive-deps -- report the area context only when the area identity or position changes; current is a fresh object each render and onAreaContext is listed
 
   const jump = i => {
     cancelJump();
@@ -219,7 +222,7 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
     setClimbsAreaPos({ stateNode, stack, screen, finderDisc, finderInit });
   }, [stateNode, stack, screen, finderDisc, finderInit]);
 
-  const treeBtn = stateNode ? <button onClick={() => setTreeOpen(true)} aria-haspopup="dialog" aria-label={"Area tree of " + stateNode.name} style={{ ...POP_BACK, flexShrink: 0, padding: "0 13px", marginLeft: "auto" }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="6" height="5" rx="1" /><rect x="15" y="10" width="6" height="5" rx="1" /><rect x="15" y="17" width="6" height="5" rx="1" /><path d="M6 8v11h9M6 12.5h9" /></svg><span>Area tree</span></button> : null;
+  const treeBtn = stateNode ? <button onClick={() => setTreeOpen(true)} aria-haspopup="dialog" aria-label={"Area tree of " + stateNode.name} style={{ ...POP_BACK, width: "auto", gap: 5, fontSize: 14, flexShrink: 0, padding: "0 13px", marginLeft: "auto" }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="6" height="5" rx="1" /><rect x="15" y="10" width="6" height="5" rx="1" /><rect x="15" y="17" width="6" height="5" rx="1" /><path d="M6 8v11h9M6 12.5h9" /></svg><span>Area tree</span></button> : null;
   // THE AREA PAGE'S HEADER CARD draws these two (AreaPage headerNav): a Back that names where it goes, and the path
   // ABOVE the area (the card's title names the area itself). The Back is marked data-cm-step-back because it sits at
   // the foot of the card, past the 140px a page Back is looked for in: the phone's top bar takes it over wherever it
@@ -227,11 +230,11 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
   const onAreaPage = screen === "areas" && !!stateNode && !!current && crumbs.length > 0;
   const areaNav = onAreaPage ? {
     names: crumbs.map(c => c.name),
-    back: <button data-cm-step-back="true" onClick={back} style={{ ...POP_BACK, flexShrink: 1, minWidth: 0, maxWidth: "100%" }}><span aria-hidden="true">{"←"}</span><span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }}>{"Back to " + (crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")}</span></button>,
+    back: <button data-cm-step-back="true" onClick={back} aria-label={"Back to " + (crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} title={"Back to " + (crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} style={POP_BACK}>{"←"}</button>,
     path: (
       <nav aria-label="Area path" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", rowGap: 2, columnGap: 5, minWidth: 0 }}>
         {[null, ...crumbs.slice(0, -1)].map((c, i) => (
-          <span key={c ? c.id : "root"} style={{ display: "inline-flex", alignItems: "center", gap: 5, minWidth: 0, maxWidth: "100%" }}>
+          <span key={c ? c.id : "root"} style={{ display: "inline-flex", alignItems: "center", gap: 4, minWidth: 0, maxWidth: "100%" }}>
             {i > 0 ? <span aria-hidden="true" style={{ color: C.textMuted, fontSize: 14, fontWeight: 700 }}>{"›"}</span> : null}
             <button onClick={() => jump(c ? i - 1 : -1)} style={{ background: "transparent", border: "none", color: C.blue, fontSize: 13.5, cursor: "pointer", fontWeight: 700, padding: "3px 0", textAlign: "left", lineHeight: 1.3, overflowWrap: "anywhere" }}>{c ? c.name : "All areas"}</button>
           </span>
@@ -262,16 +265,13 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
           the top section"): the page's own header card carries the name, the path under it and the Back (areaNav,
           below), so the place is named once. Route finder, Map and Objectives keep the bar. */}
       {crumbs.length && !onAreaPage ? (
-        <div style={{ position: "sticky", top: 0, zIndex: 30, background: C.bg, paddingBottom: 10, marginBottom: 2 }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: wide ? 10 : 0, background: C.surface, border: "1px solid " + C.borderHi, borderRadius: 12, padding: "11px 12px" }}>
+        <div style={{ position: "sticky", top: 0, zIndex: 30, background: C.bg, paddingBottom: 12, marginBottom: 2 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: wide ? 12 : 0, background: C.surface, border: "1px solid " + C.borderHi, borderRadius: 12, padding: "12px 12px" }}>
             {/* THE AREA TREE has its own labelled button here, beside Back (owner, 2026-11-14: the tree was "difficult to
                 find on the top left with a small button, make that more clear that is a button"). It used to be a 12px
                 "All areas" text link in the website's sub-area column only; this bar is on every Climbs screen, phone too. */}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
-            <button onClick={() => { if (screen !== "areas") setScreen("areas"); else back(); }} style={{ ...POP_BACK, maxWidth: "100%" }}>
-              <span aria-hidden="true">{"←"}</span>
-              <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{"Back to " + (screen !== "areas" ? current.name : crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")}</span>
-            </button>
+            <button onClick={() => { if (screen !== "areas") setScreen("areas"); else back(); }} aria-label={"Back to " + (screen !== "areas" ? current.name : crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} title={"Back to " + (screen !== "areas" ? current.name : crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} style={POP_BACK}>{"←"}</button>
             {wide ? treeBtn : null}
             </div>
             {/* The path ends on the area you are IN (owner, 2026-11-11: "The area name needs to be on the top header
@@ -281,14 +281,14 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
               const path = screen === "areas" ? [null, ...crumbs.slice(0, -1)] : [null, ...crumbs];
               const here = screen === "areas" && current ? current : null;
               const nav = path.length < 2 && !here ? null : (
-                <nav aria-label="Area path" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", rowGap: 6, columnGap: 6, minWidth: 0 }}>
+                <nav aria-label="Area path" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", rowGap: 8, columnGap: 8, minWidth: 0 }}>
                   {path.map((c, i) => (
-                    <span key={c ? c.id : "root"} style={{ display: "inline-flex", alignItems: "center", gap: 6, minWidth: 0, maxWidth: "100%" }}>
+                    <span key={c ? c.id : "root"} style={{ display: "inline-flex", alignItems: "center", gap: 8, minWidth: 0, maxWidth: "100%" }}>
                       {i > 0 ? <span aria-hidden="true" style={{ color: C.textMuted, fontSize: 16, fontWeight: 700 }}>{"›"}</span> : null}
                       <button onClick={() => { setScreen("areas"); jump(c ? i - 1 : -1); }} style={{ background: "transparent", border: "none", color: C.blue, fontSize: 14.5, cursor: "pointer", fontWeight: 700, padding: "2px 0", textAlign: "left", lineHeight: 1.3, overflowWrap: "anywhere" }}>{c ? c.name : "All areas"}</button>
                     </span>
                   ))}
-                  {here ? <span style={{ display: "inline-flex", alignItems: "center", gap: 6, minWidth: 0, maxWidth: "100%" }}>
+                  {here ? <span style={{ display: "inline-flex", alignItems: "center", gap: 8, minWidth: 0, maxWidth: "100%" }}>
                     <span aria-hidden="true" style={{ color: C.textMuted, fontSize: 16, fontWeight: 700 }}>{"›"}</span>
                     <span aria-current="page" style={{ color: C.text, fontSize: 14.5, fontWeight: 800, lineHeight: 1.3, overflowWrap: "anywhere" }}>{here.name}</span>
                   </span> : null}
@@ -313,7 +313,7 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
         // `areaDiscussion` (App's area comment thread) is drawn HERE, in the area-page branch only:
         // never under the Map, the Route finder or Objectives (owner 2026-11-11, "Remove discussion
         // from area maps"). Placed by this component, so it switches in the same render as the screen.
-        <><AreaPage key={current.id} headerNav={areaNav} onSignIn={onSignIn} onLog={onLogHere} TopContributors={TopContributors} onFireMap={onFireMap} onAddClimb={onAddClimb} onAddArea={onAddArea} PartnerRow={PartnerRow} uid={uid} myListings={myListings} onListMe={onListMe} onFindPartnersInArea={onFindPartnersInArea} onViewProfile={onViewProfile} onViewContributor={onViewProfile} notify={notify} onStartCrew={onStartCrew} onCrewsHere={onCrewsHere} onGroupsHere={onGroupsHere} openCrewCountAt={openCrewCountAt} uElev={uElev} uElevN={uElevN} uElevUnit={uElevUnit} uDistMi={uDistMi} area={current} booked={bookmarks.includes(current.id)} onToggleSave={() => onToggleBookmark(current.id)} onToggleWish={onToggleWish} onDrill={drill} onFinder={d => { /* A chart bar hands a discipline; the inline form on the website hands a whole filter set, opened the way a saved search is (item 15). */ if (d && typeof d === "object") { setFinderInit({ id: "inline-" + Date.now(), q: "", filters: d }); setFinderDisc(""); } else { setFinderInit(null); setFinderDisc(typeof d === "string" ? d : ""); } setScreen("finder"); }} onSuggestAreaEdit={onSuggestAreaEdit} myId={myId} onNear={() => setScreen("near")} onObjectives={() => setScreen("objectives")} onAllAreas={() => setTreeOpen(true)} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} onJumpToArea={jumpToArea} C={C} />{areaDiscussion}</>
+        <><AreaPage key={current.id} findKit={findKit} headerNav={areaNav} onSignIn={onSignIn} onLog={onLogHere} TopContributors={TopContributors} onFireMap={onFireMap} onAddClimb={onAddClimb} onAddArea={onAddArea} PartnerRow={PartnerRow} uid={uid} myListings={myListings} onListMe={onListMe} onFindPartnersInArea={onFindPartnersInArea} onViewProfile={onViewProfile} onViewContributor={onViewProfile} notify={notify} onStartCrew={onStartCrew} onCrewsHere={onCrewsHere} onGroupsHere={onGroupsHere} onGroupEvent={onGroupEvent} openCrewCountAt={openCrewCountAt} uElev={uElev} uElevN={uElevN} uElevUnit={uElevUnit} uDistMi={uDistMi} area={current} booked={bookmarks.includes(current.id)} onToggleSave={() => onToggleBookmark(current.id)} onToggleWish={onToggleWish} onDrill={drill} onFinder={d => { /* A chart bar hands a discipline; the inline form on the website hands a whole filter set, opened the way a saved search is (item 15). */ if (d && typeof d === "object") { setFinderInit({ id: "inline-" + Date.now(), q: "", filters: d }); setFinderDisc(""); } else { setFinderInit(null); setFinderDisc(typeof d === "string" ? d : ""); } setScreen("finder"); }} onSuggestAreaEdit={onSuggestAreaEdit} myId={myId} onNear={() => setScreen("near")} onObjectives={() => setScreen("objectives")} onAllAreas={() => setTreeOpen(true)} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} onJumpToArea={jumpToArea} C={C} />{areaDiscussion}</>
       )}
       {treeOpen && stateNode ? (
         <DbAreaTree stateRoot={stateNode} current={current} ancestorIds={stack.map(a => a.id)} onNavigate={jumpToArea} onClose={() => setTreeOpen(false)} C={C} />

@@ -1,0 +1,868 @@
+{
+ "state": "wa",
+ "batch": 21,
+ "clusters": [
+  [
+   {
+    "id": "wa_bears_breast_mountain_infinite_beauty",
+    "name": "Infinite Beauty",
+    "peak": "Bears Breast Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Salmon La Sac Trailhead",
+    "camps": [],
+    "approach": "From Cle Elum, drive WA-903 north about 19 miles to the Salmon La Sac Campground entrance and bear right on the gravel road, not into the campground, about 1/4 mile to the Salmon La Sac Trailhead (~2,500 ft). From the Salmon La Sac Trailhead, follow the Waptus…",
+    "at": [
+     47.5401,
+     -121.2253
+    ]
+   },
+   {
+    "id": "wa_bears_breast_mountain_southwest_face",
+    "name": "Southwest Face",
+    "peak": "Bears Breast Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Dingford Creek Trailhead (Dutch Miller Gap Trail)",
+    "camps": [],
+    "approach": "From North Bend, take I-90 to exit 34, follow 468th Ave SE north 0.6 mi, then turn right onto Middle Fork Road (FS Road 56). Continue 12 miles (paved becoming rough) to where the road veers right, then drive ~5 more rough, high-clearance-recommended miles to t…",
+    "at": [
+     47.5401,
+     -121.2253
+    ]
+   },
+   {
+    "id": "wa_bears_breast_mountain_timeless_treasure",
+    "name": "Timeless Treasure",
+    "peak": "Bears Breast Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Salmon La Sac Trailhead",
+    "camps": [],
+    "approach": "From the Salmon La Sac Trailhead, follow the Waptus River Trail and PCT about 9 miles to Waptus Lake and on to a camp near the Waptus River PCT bridge, roughly 11-12 flat miles one-way. From camp, an old, faint, unmaintained track parallels Shovel Creek throug…",
+    "at": [
+     47.5401,
+     -121.2253
+    ]
+   },
+   {
+    "id": "wa_big_snow_mountain_east_buttress",
+    "name": "East Buttress",
+    "peak": "Big Snow Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Dingford Creek Trailhead",
+    "camps": [],
+    "approach": "Approach as for the East Ridge/Hardscrabble Route: walk/bike the gated Middle Fork Snoqualmie River Road to the Hardscrabble Lakes boot path, then continue to lower Hardscrabble Lake. Traverse the lake's left (north) side and scramble two rock bands to reach t…",
+    "at": [
+     47.5348,
+     -121.3659
+    ]
+   },
+   {
+    "id": "wa_big_snow_mountain_east_ridge_hardscrabble_route",
+    "name": "East Ridge (Hardscrabble) Route",
+    "peak": "Big Snow Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Dingford Creek Trailhead",
+    "camps": [
+     "Upper Hardscrabble Lake",
+     "Hardscrabble Horse Camp, Middle Fork Snoqualmie"
+    ],
+    "approach": "Start at the Dingford Creek Trailhead gate and walk (or mountain-bike) the closed Middle Fork Snoqualmie River Road about 7 miles to the boot path for Hardscrabble Lakes, which starts roughly half a mile short of the old Hardscrabble Horse Camp, across the roa…",
+    "at": [
+     47.5348,
+     -121.3659
+    ]
+   },
+   {
+    "id": "wa_big_snow_mountain_north_slope_dingford_route",
+    "name": "North Slope (Dingford) Route",
+    "peak": "Big Snow Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Dingford Creek Trailhead",
+    "camps": [
+     "Myrtle Lake"
+    ],
+    "approach": "Drive to the Dingford Creek Trailhead gate via Middle Fork Snoqualmie River Rd / FSR 56 (about 18 mi from North Bend; the last several miles are rough gravel, high-clearance recommended). Hike the Dingford Creek Trail roughly 3.2 mi to the Hester Lake Trail ju…",
+    "at": [
+     47.5348,
+     -121.3659
+    ]
+   },
+   {
+    "id": "wa_big_snow_mountain_sasquatch_s_breath",
+    "name": "Sasquatch's Breath",
+    "peak": "Big Snow Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.9 PG13",
+    "trailhead": "Dingford Creek Trailhead (Middle Fork Snoqualmie Road)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.5348,
+     -121.3659
+    ]
+   },
+   {
+    "id": "wa_big_snow_mountain_southwest_ridge",
+    "name": "Southwest Ridge",
+    "peak": "Big Snow Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Dingford Creek Trailhead",
+    "camps": [],
+    "approach": "Start at the Dingford Creek Trailhead and hike the Dingford Creek Trail about 3.2 miles to the junction with the Hester Lake Trail. Leave the Myrtle Lake branch there and take the Hester Lake side, then leave the path and work cross-country toward the mountain…",
+    "at": [
+     47.5348,
+     -121.3659
+    ]
+   },
+   {
+    "id": "wa_little_big_chief_mountain_falcon_route",
+    "name": "Falcon Route",
+    "peak": "Little Big Chief Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "Dingford Creek Trailhead",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.5297,
+     -121.2567
+    ]
+   },
+   {
+    "id": "wa_little_big_chief_mountain_northeast_face",
+    "name": "Northeast Face",
+    "peak": "Little Big Chief Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Dingford Creek (Dutch Miller Gap) Trailhead",
+    "camps": [
+     "Williams Lake and the upper Middle Fork meadows below Dutch Miller Gap",
+     "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+     "Waptus Lake, with Spade Lake above it"
+    ],
+    "approach": "From the Dutch Miller Gap Trailhead (the Dingford Creek Trailhead, where the road is gated), follow Dutch Miller Gap Trail 1030 up the Middle Fork Snoqualmie valley about 14-15 miles to Dutch Miller Gap, passing Hardscrabble Horse Camp and the Williams Lake tr…",
+    "at": [
+     47.5297,
+     -121.2567
+    ]
+   },
+   {
+    "id": "wa_little_big_chief_mountain_southwest_face",
+    "name": "Southwest Face",
+    "peak": "Little Big Chief Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Dingford Creek Trailhead",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.5297,
+     -121.2567
+    ]
+   },
+   {
+    "id": "wa_northwest_face_4",
+    "name": "Northwest Face",
+    "peak": "Little Big Chief Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "Dingford Creek / Middle Fork Snoqualmie Trailhead",
+    "camps": [
+     "Summit Chief Valley gravel flats",
+     "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+     "Summit Chief Valley camp"
+    ],
+    "approach": "From the Dingford Creek Trailhead, where FR 56 is gated, follow Dutch Miller Gap Trail 1030 — the first 7.7 miles on the closed road to Hardscrabble Horse Camp — up the Middle Fork Snoqualmie valley toward Dutch Miller Gap, but do not go to the gap: leave the …",
+    "at": [
+     47.5297,
+     -121.2567
+    ]
+   },
+   {
+    "id": "wa_summit_chief_mountain_north_face",
+    "name": "North Face",
+    "peak": "Summit Chief Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "ice",
+    "grade": "WI3",
+    "trailhead": "Middle Fork Snoqualmie Road end (NF-56)",
+    "camps": [],
+    "approach": "Approach from the Middle Fork Snoqualmie valley (North Bend side): drive the Middle Fork Snoqualmie Road (NF-56) to its plowed/drivable end, then bike or hike the remaining distance (about 1 mile in the FA party's case) into the valley. Continue on foot throug…",
+    "at": [
+     47.5235,
+     -121.2685
+    ]
+   },
+   {
+    "id": "wa_summit_chief_mountain_south_route",
+    "name": "South Route",
+    "peak": "Summit Chief Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Pete Lake Trailhead",
+    "camps": [
+     "Vista Lakes (upper lake)",
+     "Pete Lake and the Lemah Meadows camps"
+    ],
+    "approach": "Start at the Pete Lake Trailhead (~2,840 ft) at the end of Cooper Lake Road (Forest Road 46) off the Salmon La Sac Road. Follow the Pete Lake Trail (#1323) roughly 4.5 miles of gentle, mostly flat forest walking along the Cooper River to Pete Lake. From Pete L…",
+    "at": [
+     47.5235,
+     -121.2685
+    ]
+   },
+   {
+    "id": "wa_overcoat_peak_north_face",
+    "name": "North Face",
+    "peak": "Overcoat Peak",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.514,
+     -121.2923
+    ]
+   },
+   {
+    "id": "wa_overcoat_peak_southeast_route",
+    "name": "East Face",
+    "peak": "Overcoat Peak",
+    "region": "Western Alpine Lakes",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Dingford Creek Trailhead",
+    "camps": [
+     "Overcoat Lake",
+     "Rock benches above Overcoat Glacier",
+     "Hardscrabble Horse Camp, Middle Fork Snoqualmie"
+    ],
+    "approach": "From the Dingford Creek Trailhead (end of FR 56, Middle Fork Snoqualmie River Road), the fastest approach uses the gated continuation of the road as a mountain-bike/hike-in: roughly 7-8 miles of old roadbed (NF-5620) to Hardscrabble Horse Camp near the old Dut…",
+    "at": [
+     47.514,
+     -121.2923
+    ]
+   },
+   {
+    "id": "wa_chimney_rock_east_face_direct",
+    "name": "East Face Direct",
+    "peak": "Chimney Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Pete Lake Trailhead (Trail #1323, FR-4616)",
+    "camps": [
+     "Chimney Glacier hanging basin — the big boulder bivy",
+     "Pete Lake and the Lemah Meadows camps"
+    ],
+    "approach": "Same as the standard East Face: Pete Lake Trailhead (2,800 ft) via Pete Lake Trail/PCT and the Chimney Creek climber's path to high camp at Sunrise Knob (~4,600-4,800 ft).",
+    "at": [
+     47.5092,
+     -121.2856
+    ]
+   },
+   {
+    "id": "wa_chimney_rock_north_ridge",
+    "name": "North Ridge",
+    "peak": "Chimney Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Pete Lake Trailhead (Trail #1323, FR-4616)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.5092,
+     -121.2856
+    ]
+   },
+   {
+    "id": "wa_chimney_rock_northeast_ridge",
+    "name": "Northeast Ridge",
+    "peak": "Chimney Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "Class 2",
+    "trailhead": "Pete Lake Trailhead (Trail #1323, FR-4616)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.5092,
+     -121.2856
+    ]
+   },
+   {
+    "id": "wa_chimney_rock_northwest_ridge",
+    "name": "Northwest Ridge",
+    "peak": "Chimney Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Pete Lake Trailhead (Trail #1323, FR-4616)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.5092,
+     -121.2856
+    ]
+   },
+   {
+    "id": "wa_chimney_rock_southeast_ridge",
+    "name": "Southeast Ridge",
+    "peak": "Chimney Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "Class 2",
+    "trailhead": "Pete Lake Trailhead (Trail #1323, FR-4616)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.5092,
+     -121.2856
+    ]
+   },
+   {
+    "id": "wa_chimney_rock_southeast_shoulder",
+    "name": "Southeast Shoulder",
+    "peak": "Chimney Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "Class 3",
+    "trailhead": "Pete Lake Trailhead (Trail #1323, FR-4616)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.5092,
+     -121.2856
+    ]
+   },
+   {
+    "id": "wa_chimney_rock_west_face",
+    "name": "South Peak via East Gully",
+    "peak": "Chimney Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": "Pete Lake Trailhead",
+    "camps": [
+     "Chimney Glacier hanging basin — the big boulder bivy",
+     "Sunrise Knob",
+     "Pete Lake and the Lemah Meadows camps"
+    ],
+    "approach": "This route shares the same trailhead-to-basin approach as the East Face: from the Pete Lake Trailhead off FR 4616, hike the Pete Lake Trail #1323 (~4 easy miles to Pete Lake, then ~2 more miles) to the Pacific Crest Trail junction, head north on the PCT about …",
+    "at": [
+     47.5092,
+     -121.2856
+    ]
+   },
+   {
+    "id": "wa_east_face_6",
+    "name": "East Face",
+    "peak": "Chimney Rock",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "trailhead": "Pete Lake Trailhead",
+    "camps": [
+     "Chimney Glacier hanging basin — the big boulder bivy",
+     "Sunrise Knob",
+     "Pete Lake and the Lemah Meadows camps"
+    ],
+    "approach": "From the Pete Lake Trailhead off FR 4616 (elev. ~2,850 ft), follow the Pete Lake Trail #1323 west and north through open, nearly-flat forest along Cooper River/Lemah Meadow terrain — easy tread and wildflower meadows for about 4 miles to the south shore of Pet…",
+    "at": [
+     47.5092,
+     -121.2856
+    ]
+   },
+   {
+    "id": "wa_mount_price_hester_lake_route",
+    "name": "Hester Lake Route",
+    "peak": "Mount Price",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Dingford Creek Trailhead",
+    "camps": [
+     "Hester Lake and Myrtle Lake basins",
+     "Middle Fork Campground",
+     "Middle Fork road pull-outs, Taylor River and Dingford Creek"
+    ],
+    "approach": "Drive the Middle Fork Snoqualmie Road (FR 56) to the Dingford Creek Trailhead (~1,400 ft). Hike the Dingford Creek Trail, crossing several creeks, toward the Hester Lake basin (roughly 5-6 miles) before leaving the trail to begin the off-trail scramble.",
+    "at": [
+     47.5037,
+     -121.4084
+    ]
+   },
+   {
+    "id": "wa_mount_price_northwest_route",
+    "name": "Northwest Route",
+    "peak": "Mount Price",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Dingford Creek Trailhead",
+    "camps": [],
+    "approach": "Take the Dingford Creek trail about 2.2 miles to its crossing of Goat Creek (about 2,600 ft). Leave the trail, cross the valley southward, and enter the basin that holds Price Lake.",
+    "at": [
+     47.5037,
+     -121.4084
+    ]
+   },
+   {
+    "id": "wa_mount_price_south_ridge",
+    "name": "Southeast Route",
+    "peak": "Mount Price",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Dingford Creek Trailhead",
+    "camps": [],
+    "approach": "Walk or bike the closed continuation of the Middle Fork road east from the Dingford Creek trailhead for about 4 miles, to the short side road to the hot-springs parking area at roughly 1,800 ft. Leave the road there and head north, bending north-northwest onto…",
+    "at": [
+     47.5037,
+     -121.4084
+    ]
+   },
+   {
+    "id": "wa_burnt_boot_peak_north_ridge",
+    "name": "North Ridge",
+    "peak": "Burnt Boot Peak",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Dutch Miller Gap Trailhead (Dingford Creek gate)",
+    "camps": [
+     "Hardscrabble Horse Camp, Middle Fork Snoqualmie"
+    ],
+    "approach": "From the Dingford Creek gate, walk or bike the closed Middle Fork road (FR 56) about 7.7 miles to its end at Hardscrabble Horse Camp; bikes go no farther. Burnt Boot stands across the Middle Fork to the south, and its north ridge drops straight from the summit…",
+    "at": [
+     47.5009,
+     -121.3276
+    ]
+   },
+   {
+    "id": "wa_burnt_boot_peak_north_route",
+    "name": "North Route",
+    "peak": "Burnt Boot Peak",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Dutch Miller Gap Trailhead",
+    "camps": [
+     "Hardscrabble Horse Camp, Middle Fork Snoqualmie"
+    ],
+    "approach": "Park at the Dingford Creek Trailhead, where Middle Fork Snoqualmie Road (FS Road 56) is gated to vehicles — the last few miles of FS 56 are pitted with potholes and washboard, so high-clearance is strongly recommended — then walk or bike about 7.5 mi of closed…",
+    "at": [
+     47.5009,
+     -121.3276
+    ]
+   },
+   {
+    "id": "wa_preacher_mountain_east_gully",
+    "name": "East Gully",
+    "peak": "Preacher Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Middle Fork Snoqualmie Trailhead",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4986,
+     -121.5192
+    ]
+   },
+   {
+    "id": "wa_preacher_mountain_north_route",
+    "name": "North Route",
+    "peak": "Preacher Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Middle Fork Snoqualmie Trailhead",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4986,
+     -121.5192
+    ]
+   },
+   {
+    "id": "wa_preacher_mountain_scramble",
+    "name": "Standard Scramble",
+    "peak": "Preacher Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Middle Fork Snoqualmie Trailhead",
+    "camps": [
+     "Rainy Lake",
+     "Middle Fork Campground"
+    ],
+    "approach": "Start at the Middle Fork Snoqualmie Trailhead (large lot at the end of FR 56). From the parking area, follow the Middle Fork Trail a short distance and cross the Middle Fork Snoqualmie River on the footbridge, then pick up the Pratt River/Pratt Connector Trail…",
+    "at": [
+     47.4986,
+     -121.5192
+    ]
+   },
+   {
+    "id": "wa_preacher_mountain_south_gully_south_spur",
+    "name": "South Gully-South Spur",
+    "peak": "Preacher Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Middle Fork Snoqualmie Trailhead",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4986,
+     -121.5192
+    ]
+   },
+   {
+    "id": "wa_preacher_mountain_south_rib",
+    "name": "South Rib",
+    "peak": "Preacher Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Middle Fork Snoqualmie Trailhead",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4986,
+     -121.5192
+    ]
+   },
+   {
+    "id": "wa_preacher_mountain_west_face",
+    "name": "West Face",
+    "peak": "Preacher Mountain",
+    "region": "Exit 34: Middle Fork & Taylor River",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Middle Fork Snoqualmie Trailhead",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4986,
+     -121.5192
+    ]
+   },
+   {
+    "id": "wa_lemah_two_goatshead_spire",
+    "name": "Goatshead Spire",
+    "peak": "Lemah Two",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Pete Lake Trailhead (Trail #1323, FR-4616)",
+    "camps": [
+     "Pete Lake and the Lemah Meadows camps"
+    ],
+    "approach": "Identical to the Lemah Glacier approach, which is the only documented way into this cirque. From I-90 exit 80 (Roslyn / Salmon la Sac) go north on Bullfrog Road 2.8 miles through two roundabouts, continue on WA-903 past Cle Elum Lake (about 16.8 miles total fr…",
+    "at": [
+     47.494,
+     -121.3009
+    ]
+   },
+   {
+    "id": "wa_lemah_mountain_east_route",
+    "name": "East Route (Main Peak)",
+    "peak": "Lemah Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": "Pete Lake Trailhead",
+    "camps": [
+     "Pete Lake and the Lemah Meadows camps",
+     "Pete Lake"
+    ],
+    "approach": "Start at the Pete Lake Trailhead (aka Cooper Lake / Cooper River trailhead, ~2,800') on FR 4616 off Cooper Lake Road (FS-46); a Northwest Forest Pass is required to park. Follow the Cooper River Trail (Trail #1323) roughly 4 flat, forested miles to Pete Lake (…",
+    "at": [
+     47.491,
+     -121.3013
+    ]
+   },
+   {
+    "id": "wa_chikamin_peak_glacier_lake",
+    "name": "Glacier Lake",
+    "peak": "Chikamin Peak",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Mineral Creek Trailhead",
+    "camps": [],
+    "approach": "Park at the Mineral Creek trailhead at the end of the Cooper Lake road. Follow the Mineral Creek trail through old-growth, an old mining road and brushy avalanche clearings, steeply up to Upper Park Lake at about 4 miles, and on to the Pacific Crest Trail at a…",
+    "at": [
+     47.4754,
+     -121.3109
+    ]
+   },
+   {
+    "id": "wa_chikamin_peak_southeast_slopes",
+    "name": "Southeast Slopes",
+    "peak": "Chikamin Peak",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "PCT North Trailhead",
+    "camps": [
+     "Park Lakes basin",
+     "Ridge Lake and Gravel Lake, PCT beyond Kendall Katwalk",
+     "Ridge Lake / Gravel Lake saddle camps"
+    ],
+    "approach": "Two established approaches reach the southeast-side gullies, and both are worth knowing since parties come at this route from either direction. (1) PCT from Snoqualmie Pass: From the PCT North Trailhead (Trail #2000) off Exit 52, the trail switchbacks up throu…",
+    "at": [
+     47.4754,
+     -121.3109
+    ]
+   },
+   {
+    "id": "wa_huckleberry_mountain_east_ridge",
+    "name": "East Ridge",
+    "peak": "Huckleberry Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "trailhead": "PCT North Trailhead (Snoqualmie Pass)",
+    "camps": [],
+    "approach": "From the PCT North Trailhead at Snoqualmie Pass (~3,000 ft), hike the PCT northbound via Kendall Pass and the Kendall Katwalk to Ridge Lake, then continue past Alaska Pass and around Joe Lake to the rolling meadows of Huckleberry Flats, roughly 10-11 miles one…",
+    "at": [
+     47.4743,
+     -121.3342
+    ]
+   },
+   {
+    "id": "wa_huckleberry_mountain_north_route",
+    "name": "North Route",
+    "peak": "Huckleberry Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4743,
+     -121.3342
+    ]
+   },
+   {
+    "id": "wa_huckleberry_mountain_north_spur",
+    "name": "North Spur",
+    "peak": "Huckleberry Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4743,
+     -121.3342
+    ]
+   },
+   {
+    "id": "wa_huckleberry_mountain_south_face",
+    "name": "South Face",
+    "peak": "Huckleberry Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "PCT North Trailhead (Snoqualmie Pass)",
+    "camps": [],
+    "approach": "Via the Pacific Crest Trail above Joe Lake, then through heather and scree slopes to the base of the south face — the same general approach corridor used for the West Face and East Ridge routes.",
+    "at": [
+     47.4743,
+     -121.3342
+    ]
+   },
+   {
+    "id": "wa_huckleberry_mountain_southwest_slope",
+    "name": "Southwest Slope",
+    "peak": "Huckleberry Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "Class 2",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4743,
+     -121.3342
+    ]
+   },
+   {
+    "id": "wa_huckleberry_mountain_west_route",
+    "name": "West Face",
+    "peak": "Huckleberry Mountain",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "PCT Trailhead, Snoqualmie Pass (Exit 52, Alpental Rd)",
+    "camps": [
+     "Ridge Lake and Gravel Lake, PCT beyond Kendall Katwalk",
+     "Commonwealth Basin and Red Pond",
+     "Alaska Lake and Joe Lake, Gold Creek"
+    ],
+    "approach": "Park at the PCT North Trailhead at Snoqualmie Pass (I-90 Exit 52, large lot off SR 906/Alpental Rd; Northwest Forest Pass or America the Beautiful pass required). Head north on the Pacific Crest Trail; most parties cut the corner via the Commonwealth Basin/Red…",
+    "at": [
+     47.4743,
+     -121.3342
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_cougar_mountain_2_bolted_left",
+    "name": "Bolted Left",
+    "peak": "Cougar Mountain",
+    "region": "Issaquah",
+    "discipline": "mixed",
+    "grade": "M4+",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the 17th Avenue pullout, take the climbers' path that forks left just after the gate. The wall is about a two-minute walk.",
+    "at": [
+     47.5133,
+     -122.0782
+    ]
+   },
+   {
+    "id": "wa_cougar_mountain_2_bolted_right",
+    "name": "Bolted Right",
+    "peak": "Cougar Mountain",
+    "region": "Issaquah",
+    "discipline": "mixed",
+    "grade": "M4+",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the 17th Avenue pullout, take the climbers' path that forks left just after the gate. The wall is about a two-minute walk.",
+    "at": [
+     47.5133,
+     -122.0782
+    ]
+   },
+   {
+    "id": "wa_cougar_mountain_2_trad_left",
+    "name": "Trad Left",
+    "peak": "Cougar Mountain",
+    "region": "Issaquah",
+    "discipline": "mixed",
+    "grade": "M4+",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the 17th Avenue pullout, take the climbers' path that forks left just after the gate. The wall is about a two-minute walk.",
+    "at": [
+     47.5133,
+     -122.0782
+    ]
+   },
+   {
+    "id": "wa_cougar_mountain_2_trad_right_variant",
+    "name": "Trad Right (variant)",
+    "peak": "Cougar Mountain",
+    "region": "Issaquah",
+    "discipline": "mixed",
+    "grade": "M4+",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the 17th Avenue pullout, take the climbers' path that forks left just after the gate. The wall is about a two-minute walk.",
+    "at": [
+     47.5133,
+     -122.0782
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_mount_teneriffe_kamikaze_trail",
+    "name": "Kamikaze Trail (SW Ridge Scramble)",
+    "peak": "Mount Teneriffe",
+    "region": "North Bend & Vicinity",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Mount Teneriffe Trailhead",
+    "camps": [
+     "Mount Teneriffe and the Mount Si conservation area, no overnight"
+    ],
+    "approach": "Follow the Mount Teneriffe Trail from the paved trailhead on SE Mount Si Road to the signed Teneriffe Falls junction at about 0.9 mile, turn right, and follow the Teneriffe Falls Trail to the falls viewpoint at about 2.8 miles. From just below the viewpoint, t…",
+    "at": [
+     47.5087,
+     -121.6959
+    ]
+   },
+   {
+    "id": "wa_mount_teneriffe_standard_route",
+    "name": "Mount Teneriffe Trail (Standard Route)",
+    "peak": "Mount Teneriffe",
+    "region": "North Bend & Vicinity",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Mount Teneriffe Trailhead",
+    "camps": [
+     "Mount Teneriffe and the Mount Si conservation area, no overnight"
+    ],
+    "approach": "From I-90 take Exit 31 into North Bend and continue on North Bend Way; turn left (north) on SE Mount Si Road. Continue about 2.9 miles, past the Little Si and Mount Si trailheads, to the paved, ~70-car Mount Teneriffe Trailhead lot (Discover Pass required). Fr…",
+    "at": [
+     47.5087,
+     -121.6959
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_mount_si_haystack_scramble",
+    "name": "Haystack Scramble",
+    "peak": "Mount Si",
+    "region": "North Bend & Vicinity",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Mount Si Trailhead",
+    "camps": [],
+    "approach": "Hike the Mount Si Trail from the SE Mt. Si Road trailhead (Discover Pass) about 4 mi and about 3,150 ft past Snag Flats to Haystack Basin (about 3,900 ft). From the basin meadow, follow the path northeast to the wooden bench at the base of the scramble.",
+    "at": [
+     47.5068,
+     -121.7391
+    ]
+   },
+   {
+    "id": "wa_mount_si_trail",
+    "name": "Mount Si Trail",
+    "peak": "Mount Si",
+    "region": "North Bend & Vicinity",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "trailhead": "Mount Si Trailhead",
+    "camps": [],
+    "approach": "From Seattle, take I-90 east to Exit 32 (436th Ave SE). Turn left and go north on 436th Ave SE to its end at SE North Bend Way. Turn left, and after 0.3 mi turn right onto SE Mt. Si Road. Follow it 2.4 mi to the large trailhead lot on the left. The trail start…",
+    "at": [
+     47.5068,
+     -121.7391
+    ]
+   }
+  ]
+ ]
+}

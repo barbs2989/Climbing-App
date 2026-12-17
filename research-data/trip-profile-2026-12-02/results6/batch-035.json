@@ -1,0 +1,151 @@
+[
+ {
+  "id": "ny_bottleneck",
+  "trailhead": "Roaring Brook Trailhead",
+  "waypoints": [],
+  "unresolved": "Finish of the Diagonal and Bottle slides, not the Eagle Slide; the Eagle Slide cairn figure does not apply and no distance for these slides was found"
+ },
+ {
+  "id": "wy_medicine_bow_peak_area_marie_couloir",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Described only as a very short walk from Lake Marie, no distance"
+ },
+ {
+  "id": "wy_sidewinder",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Described only as a short cross-country walk from Lake Marie, no distance"
+ },
+ {
+  "id": "wy_cardiac_ar_tes",
+  "trailhead": "Death Canyon Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Death Canyon Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105809476"
+    ],
+    "note": "MP Omega Buttress area names the trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Phelps Lake Overlook",
+    "distMi": 1.0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/phelpsoverlook.htm"
+    ],
+    "note": "NPS gives the overlook hike as 2 mi round trip, halved"
+   }
+  ],
+  "unresolved": "No separate distance to the base above the talus; Death Canyon switchback left out as disputed Reviewer dropped Death Canyon talus turnoff to Omega Buttress: a sum of \"a little over 2\" and \"about 0.5\" mi."
+ },
+ {
+  "id": "wy_omega_crack",
+  "trailhead": "Death Canyon Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Death Canyon Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105809476"
+    ],
+    "note": "MP Omega Buttress area names the trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Phelps Lake Overlook",
+    "distMi": 1.0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/phelpsoverlook.htm"
+    ],
+    "note": "NPS gives the overlook hike as 2 mi round trip, halved"
+   }
+  ],
+  "unresolved": "No separate distance to the base above the talus; Death Canyon switchback left out as disputed Reviewer dropped Death Canyon talus turnoff to Omega Buttress: a sum of \"a little over 2\" and \"about 0.5\" mi."
+ },
+ {
+  "id": "wy_omega_triangle",
+  "trailhead": "Death Canyon Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Death Canyon Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105809476"
+    ],
+    "note": "MP Omega Buttress area names the trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Phelps Lake Overlook",
+    "distMi": 1.0,
+    "sources": [
+     "https://www.nps.gov/thingstodo/phelpsoverlook.htm"
+    ],
+    "note": "NPS gives the overlook hike as 2 mi round trip, halved"
+   }
+  ],
+  "unresolved": "No separate distance to the base above the talus; Death Canyon switchback left out as disputed Reviewer dropped Death Canyon talus turnoff to Omega Buttress: a sum of \"a little over 2\" and \"about 0.5\" mi."
+ },
+ {
+  "id": "wy_taminah_arete",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance to Taminah Lake from a named trailhead found (only a blog's whole-trip round trip)"
+ },
+ {
+  "id": "ab_mount_temple_greenwood_jones",
+  "trailhead": "Paradise Valley Trailhead",
+  "waypoints": [],
+  "unresolved": "Lake Annette sources run from 5.7 to 7 km (trailhead sign 6.3 km), more than 5% apart and none is an agency page"
+ },
+ {
+  "id": "ab_mount_temple_greenwood_locke",
+  "trailhead": "Paradise Valley Trailhead",
+  "waypoints": [],
+  "unresolved": "Lake Annette sources run from 5.7 to 7 km (trailhead sign 6.3 km), more than 5% apart and none is an agency page"
+ },
+ {
+  "id": "ca_east_face_central_gully",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Approach goes by Crystal Lake, a disputed place, so no figure given"
+ },
+ {
+  "id": "ca_west_face_5",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Approach goes by Crystal Lake, a disputed place, so no figure given"
+ },
+ {
+  "id": "ca_south_arete_direct",
+  "trailhead": "Crescent Meadow Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Crescent Meadow Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm"
+    ],
+    "note": "High Sierra Trail starts at Crescent Meadow"
+   },
+   {
+    "type": "Water",
+    "name": "Hamilton Lake",
+    "distMi": 16.6,
+    "sources": [
+     "https://home.nps.gov/seki/planyourvisit/high-sierra-trail.htm",
+     "https://www.mountainproject.com/area/109957121"
+    ],
+    "note": "NPS 16.6 mi to Big Hamilton Lake (search snippet); MP says about 16 mi to Angel Wings; same approach as Valkyrie"
+   }
+  ],
+  "unresolved": "No separate distance from the lake to the base of the right-hand wing"
+ }
+]

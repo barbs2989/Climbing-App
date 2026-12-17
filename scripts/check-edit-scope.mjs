@@ -66,10 +66,11 @@ const READERS = [
   [/const sec=disc==="bouldering"\?"pads":disc==="sport"\?"draws":"rack";/, "the crag RACK pencil opening draws on sport (CragRack)"],
   [/<CragLocationCard route=\{route\} mtn=\{mtn\} onEditParking=\{onEditArea\?\(\)=>\{onEditArea\("parking_pin"\);\}:\(\)=>\{openFix\("waypoints"\);\}\} onEditRoutePin=\{\(\)=>\{openFix\("waypoints"\);\}\}\/>/, "the crag parking card editing the CRAG's pin, the route pin only as fallback (RoutePlanTab)"],
   [/park&&onEditParking\?<EditIconButton onClick=\{!parkIsCrag&&onEditRoutePin\?onEditRoutePin:onEditParking\}/, "the parking pencil editing the pin it SHOWS — the route's own when trailheadPoint() picked it (CragLocationCard)"],
-  [/const areaFactEdit=onSuggestAreaEdit&&cragAreaEditable\(route\)\?/, "the crag-area editor offered exactly where fieldScope's cragPin says (RouteDetail areaFactEdit)"],
+  [/const _rdArea=useMemo\(function\(\)\{return cragAreaEditable\(route\)\?areaOfRoute\(route\):null;\},\[route\]\);[\s\S]{0,1500}?const areaFactEdit=onSubmitAreaEdits&&_rdArea\?function\(k\)\{openFix\("area_"\+k\);\}:null;/, "the crag's facts offered exactly where fieldScope's cragPin says, in the ROUTE's own sheet (RouteDetail areaFactEdit)"],
+  [/<SuggestFix route=\{routeRow\} area=\{areaFactEdit\?_rdArea:null\} /, "the route sheet handed the crag whenever a pencil can open at one of its rows (RouteDetail)"],
   [/<RoutePlanTab onEditArea=\{areaFactEdit\} /, "the Plan tab handed the crag-area editor (RouteDetail)"],
-  [/<RouteOverviewTab onEditArea=\{areaFactEdit\} /, "the Overview tab handed the crag-area editor (RouteDetail)"],
-  [/<RoutePlanTab onEditArea=\{onEditArea\} atTabTop=\{undefined\} /, "Overview passing it to the crag's Plan body (RouteOverviewTab)"],
+  /* The Overview tab no longer takes the crag-area editor: a crag's Plan body (where every area fact renders) left
+     Overview for the crag's own Plan tab on 2026-12-02 (owner), so the one hand-off above is the whole path. */
 ];
 const lost = READERS.filter(([re]) => !re.test(rd)).map(([, n]) => n);
 if (lost.length) fail(`no longer reads lib/fieldScope.js: ${lost.join("; ")} — a page section and the edit sheet can drift apart again`);
@@ -102,10 +103,31 @@ else ok(`all ${PAGE_SIDE.length} page-side surfaces name, open or hide what the 
 }
 // The header cells and the trip-shape row lean on these rules.
 for (const cat of CRAG) for (const k of ["dist", "gain", "outingShape"]) if (fieldScope(k, scopeCtx({ pitches: 3 }, cat))) fail(`${k} is offered on ${cat}: its header cell / trip-shape row is hidden there as uneditable`);
-for (const cat of MOUNTAIN) if (!fieldScope("outingShape", scopeCtx({ pitches: 3 }, cat))) fail(`outingShape is not offered on ${cat}, but its Plan tab draws a TRIP SHAPE row with an Add button`);
+/* Ice and mixed are asked on a PEAK: a bare ice row with no grade is a waterfall (lib/iceKind.js) and takes the crag page. */
+const ON_PEAK = { _dbArea: { areaType: "peak" } };
+for (const cat of MOUNTAIN) if (!fieldScope("outingShape", scopeCtx({ pitches: 3, ...ON_PEAK }, cat))) fail(`outingShape is not offered on ${cat}, but its Plan tab draws a TRIP SHAPE row with an Add button`);
+/* WATERFALL ICE AND CRAG MIXED take the crag page (owner, 2026-12-02; ClimbMatchCore cragShaped): no Plan tab, so no trip
+   shape, published times, trip plan or GEAR & ESSENTIALS, and TECHNICAL STATS draws no gain or slope tile. What that page
+   still draws stays offered: the approach and its ways in, DESCENT, CAMPING & BIVY, the Distance tile and
+   the base elevation. And the two kinds must be told apart the way the Conditions tab tells them (lib/iceKind.js). */
+{
+  const WATERFALL = [["ice", { pitches: 2, grade: "WI4" }], ["mixed", { pitches: 1, grade: "M6" }]];
+  const ALPINE_ICE = [["ice", { pitches: 6, grade: "AI3" }], ["mixed", { pitches: 2, grade: "M5", ...ON_PEAK }]];
+  const NO_PLAN = ["outingShape", "timing", "itinerary", "whatToBring", "gain", "loss", "angle"];
+  const STILL_DRAWN = ["approach", "approachVariants", "descentText", "bivy", "dist", "highPointFt", "screws"];
+  for (const [cat, r] of WATERFALL) {
+    if (!scopeCtx(r, cat).iceCrag) fail(`${cat} ${r.grade} is not read as a crag day (scopeCtx iceCrag) — lib/iceKind.js drifted from the page`);
+    for (const k of NO_PLAN) if (fieldScope(k, scopeCtx(r, cat))) fail(`${k} is offered on ${cat} ${r.grade} — a crag-shaped ice page has no Plan tab or tile for it`);
+    for (const k of STILL_DRAWN) if (!fieldScope(k, scopeCtx(r, cat))) fail(`${k} is not offered on ${cat} ${r.grade} — its crag page still draws that section`);
+  }
+  for (const [cat, r] of ALPINE_ICE) {
+    if (scopeCtx(r, cat).iceCrag) fail(`${cat} ${r.grade} is read as a crag day — alpine ice and alpine mixed keep the alpine page`);
+    for (const k of NO_PLAN) if (!fieldScope(k, scopeCtx(r, cat))) fail(`${k} is not offered on alpine ${cat} — its Plan tab draws it`);
+  }
+}
 
 // ── 4. page facts ──
-const PLANNER_ONLY = ["outingShape", "timing", "itinerary", "bivy", "whatToBring", "approachVariants", "dist", "gain", "loss", "seasonalHazards", "climbingRoute"];
+const PLANNER_ONLY = ["outingShape", "timing", "itinerary", "bivy", "whatToBring", "approachVariants", "dist", "gain", "loss", "seasonalHazards"];
 const CRAG_FACTS = ["location", "rockQuality", "wet", "sun", "anchor"];
 const BOULDER_ONLY = ["landing", "pads", "startType"];
 const EVERYWHERE = ["name", "grade", "overview", "haz", "road", "access", "approach", "emergency", "comms", "aspect", "season"];

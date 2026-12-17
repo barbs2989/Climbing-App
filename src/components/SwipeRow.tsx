@@ -18,6 +18,11 @@ export interface SwipeRowProps {
    *  Clear buttons and a notification its ⋯ menu, and beside those the column said the same thing twice
    *  and, in the narrow Notifications drop-down, squeezed the text to a sliver (owner 2026-11-04). */
   hover?: boolean;
+  /** With `hover`: draw the website's buttons OVER the row's right end, shown on hover or focus, instead
+   *  of in a column beside it that keeps its width while hidden. Only for a row with no controls of its
+   *  own to cover (Home's Notifications, owner 2026-12-16: the reserved column left every card 156px
+   *  short of the page column). A row with its own buttons keeps the column (the Past crews lesson). */
+  overlay?: boolean;
   /** A row inside a divided list (a Saved list, a list's climbs): no gap under it and square corners, so the list's own dividers stay where they were. */
   flush?: boolean;
   /** Space under the row, when the list's own rhythm is not the default 8px (Objectives' cards sit 13px apart). */
@@ -35,7 +40,7 @@ export interface SwipeRowProps {
  * back WITHOUT acting; touchAction pan-y leaves vertical scrolling to the browser and horizontal drags
  * to this. Reads core (`C`) at render time only.
  */
-export default function SwipeRow({ onDelete, radius, action, onArchive, hover, flush, gap, bg, children }: SwipeRowProps) {
+export default function SwipeRow({ onDelete, radius, action, onArchive, hover, overlay, flush, gap, bg, children }: SwipeRowProps) {
   const [dx, setDx] = useState(0);
   const sx = useRef(0), sy = useRef(0), act = useRef(false), cur = useRef(0);
   const put = function (v: number) { cur.current = v; setDx(v); };
@@ -61,20 +66,23 @@ export default function SwipeRow({ onDelete, radius, action, onArchive, hover, f
      button needs fixing — it overlaps stuff ie on past crews"). */
   const wide = useWideScreen();
   const acts = wide && !!hover && !!(onDelete || onArchive);
+  const beside = acts && !overlay;
   const Verb = verb.charAt(0).toUpperCase() + verb.slice(1);
   const actBtn = { ...BTN_SM, border: "1px solid " + C.border, background: C.card, color: C.text, whiteSpace: "nowrap" as const };
   return (
-    <div className={wide ? "cm-swipe" : undefined} style={{ position: "relative", overflow: "hidden", borderRadius: flush ? 0 : radius || 13, marginBottom: gap != null ? gap : flush ? 0 : 8, display: acts ? "flex" : undefined, alignItems: acts ? "center" : undefined }}>
+    <div className={wide ? "cm-swipe" : undefined} style={{ position: "relative", overflow: "hidden", borderRadius: flush ? 0 : radius || 13, marginBottom: gap != null ? gap : flush ? 0 : 8, display: beside ? "flex" : undefined, alignItems: beside ? "center" : undefined }}>
       <div aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, background: hot ? C.redSolid : C.redBg, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 18, color: hot ? C.onSolid : C.red, fontWeight: 800, fontSize: 13, opacity: dx < -6 ? 1 : 0, transition: "background .12s" }}>
         {hot ? "Release to " + verb : tx("← Swipe further to ") + verb}
       </div>
       {onArchive ? <div aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, background: hotR ? C.actionSolid : C.blueBg, display: "flex", alignItems: "center", justifyContent: "flex-start", paddingLeft: 18, color: hotR ? C.onSolid : "#fff", fontWeight: 800, fontSize: 13, opacity: dx > 6 ? 1 : 0, transition: "background .12s" }}>
         {hotR ? "Release to archive" : tx("Swipe further to archive →")}
       </div> : null}
-      <div onTouchStart={start} onTouchMove={move} onTouchEnd={end} onTouchCancel={cancel} style={{ transform: "translateX(" + dx + "px)", transition: dx ? "none" : "transform .2s ease", position: "relative", touchAction: "pan-y", background: bg, flex: acts ? "1 1 0" : undefined, minWidth: 0 }}>
+      <div onTouchStart={start} onTouchMove={move} onTouchEnd={end} onTouchCancel={cancel} style={{ transform: "translateX(" + dx + "px)", transition: dx ? "none" : "transform .2s ease", position: "relative", touchAction: "pan-y", background: bg, flex: beside ? "1 1 0" : undefined, minWidth: 0 }}>
         {children}
       </div>
-      {acts ? <div className="cm-swipe-acts" style={{ display: "flex", alignItems: "center", gap: 6, paddingLeft: 8, flexShrink: 0 }}>
+      {acts ? <div className="cm-swipe-acts" style={overlay
+        ? { position: "absolute", top: 1, bottom: 1, right: 1, display: "flex", alignItems: "center", gap: 8, paddingLeft: 28, paddingRight: 10, background: "linear-gradient(to right, transparent, " + C.card + " 24px)", borderRadius: "0 " + ((radius || 13) - 1) + "px " + ((radius || 13) - 1) + "px 0" }
+        : { display: "flex", alignItems: "center", gap: 8, paddingLeft: 8, flexShrink: 0 }}>
         {onArchive ? <button onClick={function () { onArchive(); }} style={actBtn}>Archive</button> : null}
         {onDelete ? <button onClick={function () { onDelete(); }} style={{ ...actBtn, color: C.red }}>{Verb}</button> : null}
       </div> : null}

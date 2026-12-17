@@ -1,0 +1,12 @@
+{
+ "md_raven_rock": { "_expect": { "name": "Raven Rock", "region": "Maryland" },
+  "blurb": "Raven Rock sits near Smithsburg in Maryland, close to the Appalachian Trail. It is mainly a bouldering and top-rope area, with a few traditional routes mixed in. Bouldering makes up most of the climbing, with problems from V1 to V6, and a couple of the roped climbs are around 5.9. The RoadSide Boulders hold the most climbs, including house-sized blocks on a steep hillside, and the rock there is gentle on skin. North Bound has trad and top-rope lines, and Overlook is a top-rope area. The area is shaded.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106890121/raven-rock", "https://www.mountainproject.com/area/123832792/roadside-boulders"] } },
+ "_skipped": {
+  "md_little_gunpowder_boulders": "only one fetched page about the area; no second fetchable page describing it",
+  "md_locust_grove": "the only page found tells climbers not to climb there (no-trespassing notice), so climbing may not be allowed",
+  "ma_boulder_brook_reservation": "no fetched climbing page; the town trail guide is not a climbing page and no second climbing page was reachable",
+  "ma_dory_road_boulders": "the only fetched page describing it is the parent Dogtown page; no page about the Dory Road boulders themselves",
+  "ma_megatron_area": "only one page about the area itself; the second page found is about its parent South Woods and gives no rock"
+ }
+}

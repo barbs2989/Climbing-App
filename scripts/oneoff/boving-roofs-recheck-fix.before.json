@@ -1,0 +1,153 @@
+{
+ "wa_boving_roofs": {
+  "id": "wa_boving_roofs",
+  "area_id": "wa_south_early_winters_spire",
+  "beta": "Climb the first three pitches of the Southwest Rib, then go left at a ledge. A short, loose 5.2 pitch leads to a belay below the roofs; the money pitch pulls under and over double roofs at 5.10b with good gear, followed by an easy chimney into 5.9 thin hands to a ledge with great position, joining the upper Southwest Rib/South Arete descent.",
+  "rope_note": "3-pitch trad line on South Early Winters Spire's granite. Standard alpine rack to 3in, doubles of 0.5-3in cams for the roofs. This route's standard descent is via the South Arete (3 single-rope rappels on a 60m rope past the Rabbit Ears).",
+  "descent": "Finish up the Southwest Rib's last two pitches to the summit, then descend the South Arete.",
+  "descent_text": "Do not reverse the roofs: rappelling back through an overhanging roof is awkward and not the documented practice. Climb the Southwest Rib's last two pitches (its 6th and 7th) to the true summit, then take the standard South Arete descent: downclimb the arete to the Rabbit Ears, then 3 single-rope rappels (60 m rope) from the bolted chain stations climber's right of the gully. They land at the foot of the South Arete, not at the Y-shaped larch where you started — walk back north across the foot of the Southwest Couloir for anything left there, then down the climbers' trail to the Blue Lake Trail. So the 3 rappels are the descent from the summit, not a way down from the roofs. If bailing below the roofs, natural gear anchors would be needed since no fixed rappel line down the roof pitch itself was documented.",
+  "rappel_count_note": "Most parties continue to the true summit and descend via the South Arete's shared rappel line rather than reversing the Roofs pitch; some reports collapse the South Arete descent to 2 rappels with downclimbing between stations.",
+  "itinerary": {
+   "cal": "Prime dry-rock season is June-September.",
+   "days": [
+    {
+     "n": 1,
+     "note": "Hike the Blue Lake trail to the Y-shaped larch at the base of the Southwest Rib. Climb the rib's first three pitches, go left at the ledge where the two roofs come into view, and climb the three Boving Roofs pitches (5.2, the 5.10b roofs, 5.9) to the top of the rib's Bear Hug pitch. Finish up the rib's last two pitches to the summit — 8 pitches in all — then downclimb part of the South Arete and make 3 rappels to its foot.",
+     "hours": 9.5,
+     "miles": 6,
+     "title": "Car-to-car climb",
+     "gainFt": 2621,
+     "lossFt": 2621,
+     "packLb": 0,
+     "schedule": [
+      {
+       "time": "6:00 AM",
+       "label": "Leave Blue Lake trailhead",
+       "detail": "Popular wall — an early start beats other Southwest Rib parties to the base."
+      },
+      {
+       "time": null,
+       "label": "Reach the Y-shaped larch",
+       "detail": "About 1–1.5 hr of steady uphill approach."
+      },
+      {
+       "time": null,
+       "label": "Southwest Rib pitches 1–3",
+       "detail": "5.8+, 5.8, 5.6 to the ledge below the roofs."
+      },
+      {
+       "time": null,
+       "label": "Boving Roofs pitches",
+       "detail": "Left at the ledge: 5.2, the 5.10b roofs, then 5.9 to the top of the Bear Hug."
+      },
+      {
+       "time": null,
+       "label": "Southwest Rib pitches 6–7 to the summit",
+       "detail": ""
+      },
+      {
+       "time": null,
+       "label": "Descend the South Arete",
+       "detail": "Downclimbing, then 3 rappels to the foot of the South Arete; walk back to the larch for anything left there."
+      },
+      {
+       "time": null,
+       "label": "Back at trailhead",
+       "detail": ""
+      }
+     ],
+     "objective": "Climb Boving Roofs to the summit and return to the Blue Lake trailhead"
+    }
+   ],
+   "totalNote": "Plan on at least the full Southwest Rib's day, about 9.5 hr car-to-car: this line climbs 8 pitches to the rib's 7, three of them harder. No published time exists for the variation itself."
+  },
+  "timing": {
+   "totalHrs": 9.5,
+   "summitTimeHrs": 5.5,
+   "descentTimeHrs": 2.5,
+   "approachTimeHrs": 1.5,
+   "recommendedStart": "6:00 AM from the trailhead",
+   "sectionBreakdown": [
+    {
+     "hrs": 9.5,
+     "note": "Climbs the first three pitches of the Southwest Rib, then breaks left through the classic double roofs (~100 ft of powerful 5.10b jamming). Most parties finish to the summit and descend the South Arete.",
+     "fromTo": "Car-to-car climb",
+     "section": "Climb"
+    }
+   ]
+  }
+ },
+ "wa_sews_sw_rib": {
+  "id": "wa_sews_sw_rib",
+  "area_id": "wa_south_early_winters_spire",
+  "beta": "Ascend the obvious southwest buttress north of the SW Couloir. Route features diverse climbing from cracks to slabs with good pro on harder sections and some exposed runouts on easier terrain.",
+  "rope_note": null,
+  "descent": "Reverse to the South Arete and downclimb/rappel back to the base.",
+  "descent_text": "Descend via the South Arete (the standard descent for the peak): downclimbing 3rd/4th class terrain to the Rabbit Ears, then three single-rope rappels on a 60 m rope from bolted chain anchors back toward the Blue Lake basin. Expect delays at rappel stations on busy weekends since South Arete parties are often descending the same line.",
+  "rappel_count_note": "Published descriptions of the South Arete descent say only 'several rappels' and give no tally: it is a mix of 3rd/4th-class downclimbing and rappels, and how many you rig depends on how much you are willing to downclimb. The three stations listed here are the standard sequence back into the Blue Lake basin. This is the whole peak's descent line, so expect queues at the stations on a busy weekend.",
+  "itinerary": {
+   "cal": "Prime dry-rock season is June-September.",
+   "days": [
+    {
+     "n": 1,
+     "note": "Hike the Blue Lake trail then cut up to the base of SEWS's southwest face, climb 7 pitches of low-5th to 5.8 rock to the summit, then downclimb part of the South Arete and make 3 rappels from bolted stations back to the base.",
+     "hours": 9.5,
+     "miles": 6,
+     "title": "Car-to-car climb",
+     "gainFt": 2621,
+     "lossFt": 2621,
+     "packLb": 0,
+     "schedule": [
+      {
+       "time": "6:00 AM",
+       "label": "Leave Blue Lake trailhead",
+       "detail": "Popular route — early start beats other parties to the base."
+      },
+      {
+       "time": "7:00 AM",
+       "label": "Reach base of Southwest Rib",
+       "detail": "About 1 hr of steady uphill approach."
+      },
+      {
+       "time": "7:15 AM",
+       "label": "Start climbing P1",
+       "detail": ""
+      },
+      {
+       "time": "11:30 AM",
+       "label": "Top out, summit",
+       "detail": "7 pitches of 5.6-5.8."
+      },
+      {
+       "time": "12:15 PM",
+       "label": "Begin descent",
+       "detail": "Downclimb part of the South Arete, then 3 rappels from bolted stations to the base."
+      },
+      {
+       "time": "4:00 PM",
+       "label": "Back at trailhead",
+       "detail": ""
+      }
+     ],
+     "objective": "Climb the Southwest Rib and return to the Blue Lake trailhead"
+    }
+   ],
+   "totalNote": "A long single day: about 9.5 hrs car-to-car with roughly 2,600 ft gain over 7 pitches."
+  },
+  "timing": {
+   "totalHrs": 9.5,
+   "summitTimeHrs": 9.5,
+   "descentTimeHrs": null,
+   "approachTimeHrs": null,
+   "recommendedStart": "6:00 AM from the trailhead",
+   "sectionBreakdown": [
+    {
+     "hrs": 9.5,
+     "note": "Hike the Blue Lake trail then cut up to the base of SEWS's southwest face, climb 7 pitches of low-5th to 5.8 rock to the summit, then downclimb part of the South Arete and rappel back to the base.",
+     "fromTo": "Car-to-car climb",
+     "section": "Climb"
+    }
+   ]
+  }
+ }
+}

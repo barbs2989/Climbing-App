@@ -109,3 +109,17 @@ SummitPost traps paid for on WA (2026-11-04):
 - `javascript_tool` blocks output containing query strings: return counts/text, never hrefs.
 - The area name can be a catalog label ("Comb, The Routes", "Main Peak"): `names()` tries variants and
   every match must be within 2 km of our coordinate.
+
+## Next states (checked 2026-12-02)
+
+Only Washington and Oregon have had this pass. The states with the most alpine, mountaineering and
+scrambling routes still without a complete track (`research-data/routes-without-complete-gpx-2026-12-02.csv`)
+are CA 1,251, CO 863, WY 533, AK 359, UT 183, NH 168, BC 162, MT 139, ID 115, NM 92.
+- **Peakbagger needs the owner's Chrome.** A plain request gets 403 "Just a moment..." even on peak pages, so
+  the harvest can run only when the Claude-in-Chrome extension is connected (`list_connected_browsers` was
+  empty on 2026-12-02). Never route around the check with a headless browser.
+- **SummitPost:** plain pages and `download.php` answer a plain request, but the search URLs
+  (`object_list.php`) are checked. `sp-harvest-node.mjs` is the harvester ported to Node, and it STOPS
+  at the first check rather than working around it. The Washington yield was 363 peaks, 33 GPX files,
+  12 recordings, 4 dated and 0 writes, so it was not run for another state: Peakbagger is the source
+  that yields.

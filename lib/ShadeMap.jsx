@@ -177,7 +177,7 @@ export default function ShadeMap({ lat, lng, rise, set, at0, dayKey, clock, C, p
     if (spans) spanEl = <div style={{ marginTop: 6 }}>{pts.map(function (p, k) {
       const sp = spans[k];
       const txt = sp === undefined ? "Too far from the climb for the terrain here" : sp === null ? "No height on file at this pin" : sp.length ? "Sun " + spanText(sp) : "In the terrain’s shade from sunrise to sunset";
-      return <div key={p.key} style={{ display: "grid", gridTemplateColumns: "104px minmax(0,1fr)", gap: 10, padding: "6px 0", borderTop: "1px solid " + C.borderLight, fontSize: 12.5, lineHeight: 1.45 }}><span style={{ color: C.textMuted, fontSize: 12 }}>{p.label}</span><span style={{ color: sp && sp.length ? C.yellow : C.textSub }}>{txt}</span></div>;
+      return <div key={p.key} style={{ display: "grid", gridTemplateColumns: "104px minmax(0,1fr)", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight, fontSize: 12.5, lineHeight: 1.45 }}><span style={{ color: C.textMuted, fontSize: 12 }}>{p.label}</span><span style={{ color: sp && sp.length ? C.yellow : C.textSub }}>{txt}</span></div>;
     })}</div>;
   }
   /* The badges beside the clock. The slider's aria-valuetext says the time AND these, so a screen reader hears one
@@ -186,10 +186,10 @@ export default function ShadeMap({ lat, lng, rise, set, at0, dayKey, clock, C, p
   const btn = { background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, padding: "7px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer" };
   const sw = function (col) { return <span aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: 2, background: col, marginRight: 5, verticalAlign: "-1px" }} />; };
   return <div ref={boxRef} data-shade-map="1">
-    <div style={{ position: "relative", height: 260, borderRadius: 10, overflow: "hidden", border: "1px solid " + C.border, background: "#0e0d0b", isolation: "isolate" }}>
+    <div style={{ position: "relative", height: 260, borderRadius: 12, overflow: "hidden", border: "1px solid " + C.border, background: "#0e0d0b", isolation: "isolate" }}>
       {mapFail ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: 16, fontSize: 12.5, color: C.amber, textAlign: "center", lineHeight: 1.5 }}>The map couldn’t load. The sun times below still come from the terrain.</div> : <div ref={mapDiv} style={{ position: "absolute", inset: 0 }} />}
       {ready ? <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} /> : null}
-      {seen && !terr ? <div aria-live="polite" style={{ position: "absolute", left: 10, bottom: 10, zIndex: 1000, background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "5px 9px", fontSize: 11.5, color: C.textSub }}>Loading the terrain…</div> : null}
+      {seen && !terr ? <div aria-live="polite" style={{ position: "absolute", left: 10, bottom: 10, zIndex: 1000, background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "4px 8px", fontSize: 11.5, color: C.textSub }}>Loading the terrain…</div> : null}
     </div>
     {terr && terr.error ? <div style={{ marginTop: 10 }}><div style={{ fontSize: 12.5, color: C.amber, lineHeight: 1.5, marginBottom: 8 }}>{"Couldn’t load the terrain around this " + (place || "crag") + ", so no shade is drawn. This says nothing about sun or shade."}</div><button onClick={function () { setTries(tries + 1); }} style={btn}>Try again</button></div> : null}
     {steep ? <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 12px", marginTop: 8, fontSize: 11.5, color: C.textSub }}>
@@ -198,7 +198,7 @@ export default function ShadeMap({ lat, lng, rise, set, at0, dayKey, clock, C, p
     </div> : null}
     <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px" }}>
       <span style={{ fontSize: 26, fontWeight: 800, color: C.text, letterSpacing: -0.3, lineHeight: 1.1 }}>{clock(t)}</span>
-      {readouts.map(function (r) { return <span key={r.key} style={{ fontSize: 14, fontWeight: 800, color: r.col, background: r.bg, border: "1px solid " + r.col + "55", borderRadius: 8, padding: "3px 10px" }}>{r.text}</span>; })}
+      {readouts.map(function (r) { return <span key={r.key} style={{ fontSize: 14, fontWeight: 800, color: r.col, background: r.bg, border: "1px solid " + r.col + "55", borderRadius: 8, padding: "3px 12px" }}>{r.text}</span>; })}
     </div>
     {sun.alt > 0 || pinLine ? <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginTop: 3 }}>{(sun.alt > 0 ? sunLine : "") + (sun.alt > 0 ? pinLine : pinLine.replace(/^ · /, ""))}</div> : null}
     <div style={{ marginTop: 8 }}>

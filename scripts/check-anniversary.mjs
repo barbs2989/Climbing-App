@@ -187,7 +187,9 @@ if (warm.replace(/\s+/g, " ").trim().length <= CHROME_ONLY) {
 const dump = {};
 const logsState = {}; // per surface: had the account's climb_logs read answered? "data" | "error" | "pending"
 let found = 0;
-for (const s of SURFACES) {
+const pendingOnly = []; // surfaces that failed with their climb_logs read still unanswered
+// One pass over a surface's tabs. Returns the text it ended on.
+async function readSurface(s) {
   let text = "";
   // Some overlays are scoped to one screen, so opening them from the wrong tab renders
   // nothing and the check would read a bare tab. Take the first tab where the text appears.
@@ -209,8 +211,22 @@ for (const s of SURFACES) {
     }
     if (text.includes(HEAD)) break;
   }
-  dump[s.label] = text;
+  return text;
+}
+for (const s of SURFACES) {
+  let text = await readSurface(s);
   logsState[s.label] = await page.evaluate(() => window.__annivLogsQ || "unset").catch(() => "unknown");
+  // ONE FRESH TRY WHEN THE READ NEVER ANSWERED. Each surface is a new page load, so each waits on
+  // its own read of the production database; on 2026-12-09 the panel's answered and the dropdown's
+  // did not inside 80s, twice running, with the feed intact (green locally on the same commit, and
+  // on the third attempt). A severed path is not helped by this: its read ANSWERS and the line is
+  // still missing, so it is never "pending" and never retried.
+  if (!text.includes(HEAD) && logsState[s.label] === "pending") {
+    log(`  ${s.label}: the climb_logs read had not answered — loading it once more`);
+    text = await readSurface(s);
+    logsState[s.label] = await page.evaluate(() => window.__annivLogsQ || "unset").catch(() => "unknown");
+  }
+  dump[s.label] = text;
   const hasHead = text.includes(HEAD);
   const hasTail = text.includes(TAIL);
   if (hasHead && hasTail) { found++; log(`  ${s.label}: ok — the anniversary notification rendered`); continue; }
@@ -218,6 +234,7 @@ for (const s of SURFACES) {
     fail(s.label, `the anniversary line begins but is missing its tail ${JSON.stringify(TAIL)} — the composed string was cut short`);
     continue;
   }
+  if (logsState[s.label] === "pending") pendingOnly.push(s.label);
   fail(s.label, `no anniversary notification, with a log dated exactly one year ago today. Expected a line containing ${JSON.stringify(HEAD)}. (The account's climb_logs read was "${logsState[s.label]}" when this was read.)`);
 }
 
@@ -228,13 +245,14 @@ if (DUMP) { fs.writeFileSync(DUMP, JSON.stringify(dump, null, 1)); log(`\nwrote 
 await browser.close();
 stopServer();
 
-// NOTHING rendered and the read the probe rides on never answered: that is one failure, and it is
-// the database's. Said in the words ci-db-inconclusive.mjs knows, so CI asks the database before it
+// EVERY failure is a surface whose read never answered (after a second try): that is one failure,
+// and it is the database's. It used to need NOTHING to have rendered, so one surface answering and
+// the other not was reported as a severed feed (2026-12-09, twice). Said in the words ci-db-inconclusive.mjs knows, so CI asks the database before it
 // calls this a finding: a slow project makes the run inconclusive, a healthy one keeps it red (a
 // read that hangs against a healthy database is the app's).
-if (found === 0 && fails.length && Object.values(logsState).every((v) => v === "pending")) {
-  console.error("\ncheck:anniversary FAILED (1): the signed-in query never resolved — the probe account's climb_logs read did not answer within 60s, so the probe row never reached the hydration.");
-  console.error("Nothing above is evidence about the anniversary feed. Re-run once the database answers.\n");
+if (fails.length && pendingOnly.length === fails.length) {
+  console.error(`\ncheck:anniversary FAILED (1): the signed-in query never resolved — the probe account's climb_logs read did not answer within 60s, twice, on ${pendingOnly.join(" and ")}, so the probe row never reached the hydration there.`);
+  console.error("Nothing above is evidence about the anniversary feed on that surface. Re-run once the database answers.\n");
   process.exit(1);
 }
 

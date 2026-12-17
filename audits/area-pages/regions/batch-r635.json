@@ -1,0 +1,46 @@
+{
+ "nu_baffin_mountains": {
+  "_expect": {
+   "name": "Baffin Mountains",
+   "region": "Nunavut"
+  },
+  "blurb": "The Baffin Mountains are a mountain range on Baffin Island in Nunavut. The climbing is mostly trad, with a few aid lines and two ice routes, and rock grades run from 5.7 to 5.11, with the most at 5.10. Mount Asgard holds the most climbs and Mount Northumbria comes next. At Asgard the granite forms two flat-topped, cylindrical towers separated by a saddle, and its routes are mostly technical free and aid climbs of 800 to 1,200 metres. Mt. Loki and Frigga 1 hold two climbs each, and many other peaks in the range hold a single one.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/107109026/mount-asgard",
+    "https://en.wikipedia.org/wiki/Mount_Asgard"
+   ]
+  }
+ },
+ "ok_10_cedar_valley": {
+  "_expect": {
+   "name": "Cedar Valley",
+   "region": "Oklahoma"
+  },
+  "blurb": "Cedar Valley is a shady corner of Baldy Point at Quartz Mountain in Oklahoma. Baldy Point is a granite face rising from the prairie at the western end of the Wichita Mountains. Bouldering makes up most of the climbing here, with some trad and a couple of sport routes. Boulder problems run from V0 to V3, and the roped routes are mostly 5.6 to 5.10. Much of the stone is gently angled slab, cut by a few small cracks, and it is loose in places. Stray Cats Wall holds the most climbs, with Kitten Slabs, Dust Boulder and Tree Heart Boulder next.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116100770/cedar-valley",
+    "https://www.wichitamountains.org/quartz"
+   ]
+  }
+ },
+ "on_claghorn": {
+  "_expect": {
+   "name": "Claghorn",
+   "region": "Ontario"
+  },
+  "blurb": "Claghorn is a west-facing basalt cliff band about an hour north of Thunder Bay, Ontario, near the Black Sturgeon River. The cliff stretches for more than two kilometres, with walls roughly 20 to 60 metres tall, and it has cracks and face climbing. Both sport and trad are climbed here, with grades from 5.8 to 5.12 and the biggest groups at 5.10 to 5.12. Long Wall Right holds the most climbs, followed by Outward Bound Wall and The Aviary.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/110839997/claghorn",
+    "https://gripped.com/?p=4856"
+   ]
+  }
+ },
+ "_skipped": {
+  "oh_veterans_park": "A fetched page and search results conflict on whether climbing is allowed in the park (one page says rock climbing is not allowed there), so it is skipped rather than guessed.",
+  "or_a_birthday_boulders": "Only fetched pages are about the parent Main Forest (no rock, season or sun stated for Birthday Boulders), plus an access-gated private-land listing; no second page about Birthday Boulders itself.",
+  "or_northwest_coast": "Only one fetched page (a coastal-region listing with no rock type); every other result is travel or tourism content, with a sea-stack no-climbing warning, so no two climbing pages about the region."
+ }
+}

@@ -52,8 +52,8 @@ const ENTRY = `
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import RouteDetail, { campDetail, campFromTrailhead, campingGate, climbsAPeak, campRouteOrder, campRoleLabel, campFromPrev, campOrderNote, overnightPermitOf, samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campReportsOf, campSleptLine } from ${JSON.stringify(path.join(ROOT, "RouteDetail.jsx"))};
-export { campDetail, campFromTrailhead, campingGate, climbsAPeak, campRouteOrder, campRoleLabel, campFromPrev, campOrderNote, overnightPermitOf, samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campReportsOf, campSleptLine };
+import RouteDetail, { campDetail, campFromTrailhead, campingGate, climbsAPeak, campRouteOrder, campRoleLabel, campFromPrev, campOrderNote, overnightPermitOf, samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campReportsOf, campSleptLine, campSites, campPrimaryIndex, campsMainFirst, campNightPlan, campNightRowLabel, campStoredNights } from ${JSON.stringify(path.join(ROOT, "RouteDetail.jsx"))};
+export { campDetail, campFromTrailhead, campingGate, climbsAPeak, campRouteOrder, campRoleLabel, campFromPrev, campOrderNote, overnightPermitOf, samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campReportsOf, campSleptLine, campSites, campPrimaryIndex, campsMainFirst, campNightPlan, campNightRowLabel, campStoredNights };
 const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 const noop = () => {};
 export function render(route, tab) {
@@ -75,7 +75,7 @@ await build({
   loader: { ".jsx": "jsx" }, define: { "import.meta.env": "{}" },
   outfile: out, logLevel: "error",
 });
-const { render, campDetail, campFromTrailhead, campingGate, climbsAPeak, campRouteOrder, campRoleLabel, campFromPrev, campOrderNote, overnightPermitOf, samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campReportsOf, campSleptLine } = require_(out);
+const { render, campDetail, campFromTrailhead, campingGate, climbsAPeak, campRouteOrder, campRoleLabel, campFromPrev, campOrderNote, overnightPermitOf, samePlaceCamp, campNightsOf, campNightsLabel, campWalkHrs, campReportsOf, campSleptLine, campSites, campPrimaryIndex, campsMainFirst, campNightPlan, campNightRowLabel, campStoredNights } = require_(out);
 
 // renderToStaticMarkup ESCAPES: "CAMPING & BIVY" is emitted as "CAMPING &amp; BIVY".
 // Un-escape before matching, or the heading reads as absent and a false NO looks like a
@@ -110,7 +110,7 @@ const has = (d, tab, extra, areaType) => text(render(route(d, extra, areaType), 
 
 // ── 0. The probe must be able to FAIL. If a fixture carrying camping data cannot produce the
 //    heading on any tab, every assertion below is vacuous and the run proves nothing.
-const anyTab = ["overview", "planner", "safety", "conditions"].some(t => has("alpine", t, { bivy: [SITE] }));
+const anyTab = ["overview", "planner", "safety", "forecast", "conditions"].some(t => has("alpine", t, { bivy: [SITE] }));
 if (!anyTab) {
   console.log("  FAIL  ANCHOR LOST: a route WITH bivy data renders no '" + HEAD + "' on any tab.");
   console.log("        Either the heading was renamed or the panel is unmounted. Nothing below was checked.");
@@ -156,7 +156,7 @@ else fail("a Campsite waypoint does not reach CAMPING & BIVY — the two stores 
   // (the map) ABOVE the climb, and CAMPING & BIVY is followed by CROWDS & SOLITUDE (when mounted) and then
   // the recent tracks list, so bound on whichever of those comes first after the panel's heading. ROUTE TRACK
   // and WAYPOINTS are NOT ends any more: a site note naming them would cut the slice short.
-  const NEXT = ["CROWDS", "Recent tracks", "Recent logged climbs"];
+  const NEXT = ["CROWDS", "Recorded tracks", "Recent tracks", "Recent logged climbs"]; // "Recorded tracks" since 2026-12-02 (Plan keeps only GPS tracks; the reports are on Conditions)
   const afters = NEXT.map((h) => t.indexOf(h, start + HEAD.length)).filter((i) => i > start);
   const after = afters.length ? Math.min(...afters) : -1;
   if (start < 0) fail("dedupe case: the panel did not render at all");
@@ -264,14 +264,14 @@ else fail("a Campsite waypoint does not reach CAMPING & BIVY — the two stores 
     water: "WATER_PROSE about a melt stream that runs until late August and then stops entirely.",
     permit: "PERMIT_PROSE about a quota area that must be booked well in advance of the trip.",
     notes: "NOTES_PROSE about the walk in." };
-  // The FIRST rendered site opens expanded on purpose (the permit panel above it must not be the
-  // only written thing a climber sees), so the collapse is asserted on the SECOND site onward.
+  // EVERY site starts collapsed (owner 2026-12-16: "keep all dropped down at start"); the first
+  // site used to open on its own, so the collapse is asserted on the first site too.
   const FIRST = { name: "Opened camp", type: "camp", elev: 4800, water: "OPENING_STREAM_TEXT about the creek below camp." };
   const t = text(render(route("alpine", { bivy: [FIRST, LONG] }), "planner"));
   const start = t.indexOf(HEAD), after = t.indexOf("ROUTE TRACK", start + 1);
   const panel = t.slice(start, after > start ? after : start + 3000);
-  if (panel.includes("OPENING_STREAM_TEXT")) ok("the first site is shown in full before any tap");
-  else fail("the first site's detail is collapsed — the section shows only the permit and closed rows");
+  if (!panel.includes("OPENING_STREAM_TEXT")) ok("the first site is collapsed too — no camp opens before a tap");
+  else fail("the first site's detail renders before any tap — every camp must start collapsed");
 
   const leaked = ["CAPACITY_PROSE", "WATER_PROSE", "PERMIT_PROSE", "NOTES_PROSE"].filter(k => panel.includes(k));
   if (!leaked.length) ok("prose fields are collapsed out of the default view");
@@ -292,8 +292,10 @@ else fail("a Campsite waypoint does not reach CAMPING & BIVY — the two stores 
   // There must be a way IN. A collapsed row with no labelled control is data behind no door,
   // and this app announces controls by their accessible name, so the label must name the site.
   const raw = render(route("alpine", { bivy: [LONG] }), "planner");
-  if (/aria-label="[^"]*camping detail for Prose camp[^"]*"/.test(raw)) ok("the collapsed row carries a labelled expand control naming the site");
-  else fail("no aria-labelled expand control names the site — the prose is unreachable and unannounced");
+  // Since 2026-12-02 the row has no aria-label: its accessible name is its own visible text (WCAG 2.5.3,
+  // axe label-content-name-mismatch), so the door is an aria-expanded control whose CONTENT names the site.
+  if (/aria-expanded="(?:true|false)"[^>]*>(?:(?!aria-expanded)[\s\S]){0,8000}?Prose camp/.test(raw)) ok("the site row is an expand control (aria-expanded) whose own text names the site");
+  else fail("no expand control (aria-expanded) whose own text names the site — the prose is unreachable and unannounced");
 }
 
 // ── 10. EVERY SITE SAYS WHERE IT IS: its elevation, its gain from the trailhead, and its
@@ -598,6 +600,46 @@ else fail("a Campsite waypoint does not reach CAMPING & BIVY — the two stores 
   else fail("a trip report's camp did not reach the CAMPING & BIVY card");
   if (t.includes("NAMED IN TRIP REPORTS") && t.includes("Hidden Lake")) ok("an unlisted reported camp is offered on the Planner");
   else fail("an unlisted camp from a trip report was not offered to add");
+}
+
+// ── 14. NIGHT BY NIGHT, and the main camp is the one most parties sleep at (owner note
+//    2026-11-26: "it's not always the main campsite where people mostly camp"). The first camp in
+//    walking order is often a valley campground; the main camp (kept above Show more) must be the one most parties use, and NIGHT BY
+//    NIGHT must be built from RESEARCHED nights only (bivy[].nights), never the trip plan's wording.
+{
+  const itin = { days: [{ n: 1, title: "Hike in" }, { n: 2, title: "Summit" }, { n: 3, title: "Out" }] };
+  const valley = { name: "Valley Campground", elev: 2000, type: "camp", role: "route", nights: [0], why: "Car camp by the trailhead for an early start on day one." };
+  const high = { name: "High Basin", elev: 6500, type: "camp", role: "main", nights: [1, 2], why: "Running water and flat tent sites one long day from the summit.", notes: "Rock walls on the knoll." };
+  const mid = { name: "Mid Lake", elev: 4500, type: "camp", role: "route", nights: [1], why: "Halfway in; a late start or a slow party stops here." };
+  const r = { itinerary: itin, bivy: [valley, mid, high] };
+  const sites = campSites(r);
+  const pi = campPrimaryIndex(sites, new Map());
+  if (sites[pi] && sites[pi].name === "High Basin") ok("the main camp is the one most parties sleep at, not the first in walking order");
+  else fail(`campPrimaryIndex chose ${sites[pi] && sites[pi].name} (want High Basin)`);
+  const ord = campsMainFirst(sites, new Map()).map(i => sites[i].name).join(",");
+  if (ord === "High Basin,Valley Campground,Mid Lake") ok("the camp most parties sleep at is listed FIRST, the rest in walking order (owner 2026-12-16)");
+  else fail("camps listed as " + ord + " (want High Basin first, then walking order)");
+  const many = campPrimaryIndex([{ name: "A", role: "main" }, { name: "B", role: "main" }], new Map([[1, { n: 3 }]]));
+  if (many === 1) ok("between two main camps, the one trip reports name most is the main one");
+  else fail(`two main camps: chose ${many} (want 1, the reported one)`);
+  const plan = campNightPlan(sites, 3);
+  const sig = plan.map(p => campNightRowLabel(p.nights) + ":" + (p.main ? p.main.name : "-") + "/" + p.alts.map(a => a.name).join(",")).join(" | ");
+  if (sig === "Night before:-/Valley Campground | Night 1:High Basin/Mid Lake | Night 2:High Basin/") ok("night plan: the night before, each night's usual camp and its options");
+  else fail("night plan read " + sig);
+  if (!campNightPlan(campSites({ itinerary: itin, bivy: [{ name: "Hike in", role: "main" }] }), 3).length) ok("no night plan from the trip plan's wording alone");
+  else fail("a night plan was built with no researched nights");
+  if (JSON.stringify(campStoredNights({ nights: [5, 1, 1, "2"] }, 3)) === "[1,2]") ok("stored nights are integers inside the plan, deduped and sorted");
+  else fail("campStoredNights: " + JSON.stringify(campStoredNights({ nights: [5, 1, 1, "2"] }, 3)));
+  const t = text(render(route("alpine", { itinerary: itin, bivy: [valley, mid, high] }), "planner"));
+  const slice = t.slice(t.indexOf(HEAD));
+  if (slice.includes("NIGHT BY NIGHT") && slice.includes("Running water and flat tent sites") && slice.includes("OTHER OPTIONS")) ok("NIGHT BY NIGHT reaches the Planner with each camp's reason");
+  else fail("NIGHT BY NIGHT did not render on the Planner");
+  if (slice.split("Running water and flat tent sites").length === 2) ok("a planned camp's reason is printed once, not again on its open card");
+  else { fail("the main camp's reason printed twice"); if (process.env.DBG) console.log(slice.slice(0, 3000)); }
+  const html = render(route("alpine", { itinerary: itin, bivy: [valley, mid, high] }), "planner");
+  const campCards = html.slice(html.indexOf("CAMPING &amp; BIVY"));
+  if (!/aria-expanded="true"/.test(campCards.slice(0, campCards.indexOf("ROUTE TRACK") > 0 ? campCards.indexOf("ROUTE TRACK") : 20000))) ok("no camp card is rendered open (owner 2026-12-16: all start collapsed)");
+  else fail("a camp card renders open before any tap");
 }
 
 console.log(failures

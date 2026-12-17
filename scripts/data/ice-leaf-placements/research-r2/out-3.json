@@ -1,0 +1,248 @@
+[
+ {
+  "leaf_id": "ut_huntington_canyon_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "Searched MP area, route pages (Coats Corner, Inspired by Gravity), a 2025 trip report and web searches for Left Field/Center Field/Left of Coats. Only loose place names: Coats Corner is described on MP as in 'Another Wonder Zone', a sibling of the Wonder Wall about 0.2 mi from the Bear Creek Canyon road turn (single MP source); Inspired by Gravity sits between Tie Fork and Bear Creek canyons across Huntington Creek. No source names a place for Center Field, Left Field or Left of Coats, so nothing is moved or renamed.",
+  "urls": [
+   "https://www.mountainproject.com/area/106678151/huntington-canyon-ice",
+   "https://www.mountainproject.com/route/116579912/coats-corner",
+   "https://www.mountainproject.com/route/106678154/inspired-by-gravity",
+   "https://tenthousandtoofar.com/2025/02/05/sandstone-ice-2025-huntington-canyon-coats-corner-wi4-and-inspired-by-gravity-wi4-5-utah-jan-11-12-2025/"
+  ]
+ },
+ {
+  "leaf_id": "ut_ice",
+  "outcome": "split",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "ut_ice_deadbolt",
+    "to": "NEW:Cox Swale",
+    "evidence": "Climb-Utah's Joe's Valley guide lists Deadbolt (aka Highway to Heaven) as the gully across the creek from the MM 7.4 pullout, noted as Cox Swale on the USGS Mahogany Point map."
+   },
+   {
+    "route_id": "ut_ice_masterlock",
+    "to": "NEW:Cox Swale",
+    "evidence": "Mountain Project's Masterlock page says it is in the same drainage as Deadbolt (bear left up a gully below the crux curtain)."
+   }
+  ],
+  "new": [
+   {
+    "name": "Cox Swale",
+    "lat": 39.275,
+    "lng": -111.2222,
+    "evidence": "USGS-named gully (Mahogany Point 7.5' map) holding Deadbolt; trailhead MM 7.4 N39 16'30\" W111 13'20\" per Climb-Utah; Masterlock is in the same drainage per MP."
+   }
+  ],
+  "sources_count": 2,
+  "evidence": "Only Deadbolt and Masterlock could be tied to a named place (Cox Swale). CCC Falls has its own trailhead (CCC Trail, MM 3.6) and Donorcicle is in an unnamed canyon near Sportsman's lodge (MM 2.7); Slip Slidin' Away and Spear of Fear are in an unnamed drainage; Melty Way, Thornsicle, Tyrannosaurus, Bushdiver, Philadelphia Handshake have no location text found. Those stay in the leaf.",
+  "urls": [
+   "https://climb-utah.com/SRS/joesvalley.htm",
+   "https://www.mountainproject.com/route/107391951/masterlock",
+   "https://www.mountainproject.com/route/105896023/ccc-falls",
+   "https://www.mountainproject.com/route/118262225/slip-slidin-away",
+   "https://www.mountainproject.com/area/105896016/ice",
+   "https://tenthousandtoofar.com/2025/02/10/sandstone-ice-2025-part-two-joes-valley-the-donorcicle-wi5-and-deadbolt-wi4-utah-jan-11-12-2025/"
+  ]
+ },
+ {
+  "leaf_id": "ut_limber_pine_ice",
+  "outcome": "rename",
+  "new_name": "Jedediah",
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "MP's Limber Pine page says the area has two rock zones (Love Canal, Clitoweris) and an ice zone it calls 'Little Pine (Jedediah)', just up canyon from the White Pine trailhead; UDOT's Little Cottonwood slide-path map lists Jedediah as a named avalanche path alongside Limber Pine and Little Pine. The single climb is the Jedediah flow, so the leaf is that named path. Moderate confidence; MP's own zone label is 'Little Pine'.",
+  "urls": [
+   "https://www.mountainproject.com/area/125107213/limber-pine",
+   "https://cottonwoodcanyons.udot.utah.gov/wp-content/uploads/2025/10/11107_2_LCC_Avalanche_Slide_Path_Zones_FIN.pdf"
+  ]
+ },
+ {
+  "leaf_id": "ut_mineral_fork_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 1,
+  "evidence": "MP puts Mineral Fork Ice about 2 miles up the Mineral Fork drainage on the east side near the West Couloir of Kessler descent. That is the Mineral Fork canyon itself (the parent); no distinct named flow, wall or crag. Surprise Buttress is a rock crag elsewhere.",
+  "urls": [
+   "https://www.mountainproject.com/route/107008103/mineral-fork-ice",
+   "https://www.mountainproject.com/area/107008080/mineral-fork"
+  ]
+ },
+ {
+  "leaf_id": "ut_parowan_canyon_ice",
+  "outcome": "rename",
+  "new_name": "Hidden Haven",
+  "moves": [],
+  "new": [],
+  "sources_count": 3,
+  "evidence": "The single climb Hidden Haven is a 400 ft four-pitch flow at the head of the canyon (Benson Creek), known locally as Hidden Haven Falls; a sibling crag is named 'The Perch at Hidden Haven', so Hidden Haven is an established place name. Not equal to that sibling's name.",
+  "urls": [
+   "https://www.mountainproject.com/route/106093282/hidden-haven",
+   "https://tenthousandtoofar.com/2025/03/18/sandstone-ice-2025-part-three-hidden-haven-wi4-ii-parowan-canyon-utah-01-28-2025/",
+   "https://suunews.net/2023/11/27/trail-review-hiking-hidden-haven-to-benson-creeks-frozen-falls/"
+  ]
+ },
+ {
+  "leaf_id": "ut_providence_canyon_ice",
+  "outcome": "split",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "ut_providence_canyon_ice_angel_s_tiers",
+    "to": "NEW:Angel's Tiers",
+    "evidence": "MP: north side of Providence Canyon, quarry area, a 50 ft series of steps to a vertical section."
+   },
+   {
+    "route_id": "ut_providence_canyon_ice_providence_falls_a_k_a_let_providence_guide_us_second_w",
+    "to": "NEW:Providence Falls",
+    "evidence": "MP: spring-fed falls ('Second Waterfall') on the south side of Providence Canyon in the quarry area."
+   }
+  ],
+  "new": [
+   {
+    "name": "Angel's Tiers",
+    "lat": null,
+    "lng": null,
+    "evidence": "Single named flow on the north side of the canyon."
+   },
+   {
+    "name": "Providence Falls",
+    "lat": 41.68975,
+    "lng": -111.7396,
+    "evidence": "Single named spring-fed falls, south side; MP route coordinate."
+   }
+  ],
+  "sources_count": 1,
+  "evidence": "Both climbs are single, separately named flows on opposite sides of the canyon near the old quarry; no other named place exists. Weak option: if single-flow areas are unwanted, treat this as keep.",
+  "urls": [
+   "https://www.mountainproject.com/route/109990829/angels-tiers",
+   "https://www.mountainproject.com/route/109990967/providence-falls-aka-let-providence-guide-us-second-waterfall",
+   "https://www.mountainproject.com/area/109990818/providence-canyon-ice"
+  ]
+ },
+ {
+  "leaf_id": "ut_santaquin_canyon_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 4,
+  "evidence": "Read MP area page and route pages for Backoff, Bozo Gully, Holy Ghost, Ricochet, Mighty Quinn, a trip report (Squash Head/Backoff) and the AAC 1986 note. Every route is located only relative to the canyon road, the Trumbolt gate (Backoff 0.53 mi from it), the south or north side, or other routes. Nobody names a wall, gully or drainage for the ice (Bozo Gully is itself a route). None are tied to the rock walls under siblings (Avalanche, Game Time, Santaqueen, Strawberry Fields, Red Wonder, River Queen).",
+  "urls": [
+   "https://www.mountainproject.com/area/106458405/santaquin-canyon-ice",
+   "https://www.mountainproject.com/route/105879679/backoff",
+   "https://www.mountainproject.com/route/106340186/bozo-gully",
+   "https://www.mountainproject.com/route/123935896/ricochet",
+   "https://www.mountainproject.com/route/118264617/holy-ghost",
+   "https://www.mountainproject.com/route/120230779/mighty-quinn",
+   "https://tenthousandtoofar.com/2022/12/20/a-classic-wasatch-ice-linkup-squash-head-wi4-ii-and-backoff-wi4-ii-santaquin-canyon-ut-12-17-22/"
+  ]
+ },
+ {
+  "leaf_id": "ut_the_box_canyon_ice_climbs",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 3,
+  "evidence": "MP files these as 'Box Canyon Ice Climbs' under Maple Canyon Ice; Maple Syrup, Jesus Wept and Maple Corner Left location texts place them inside Box Canyon itself (through the cave, east/west walls, cobble wall). The place IS Box Canyon (the parent); no separate named flow or wall found, and sibling walls (Jehovah, Cobble Roof etc.) are rock sectors with no source tying ice to them.",
+  "urls": [
+   "https://www.mountainproject.com/route/106080674/maple-syrup",
+   "https://www.mountainproject.com/route/106081642/jesus-wept",
+   "https://www.mountainproject.com/route/106093460/maple-corner-left",
+   "https://www.visitutah.com/Articles/The-Lowdown-on-Ice-Climbing-in-Maple-Canyon"
+  ]
+ },
+ {
+  "leaf_id": "ut_the_middle_fork_ice_climbs",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 1,
+  "evidence": "MP's Middle Fork ice page gives no per-route location (only: hike the middle canyon from the three-forks; coordinates a guess). Arch Falls, Cobble Wallow, Happy Meal, Storming the Castle found nowhere else in several searches. The place is the Middle Fork canyon, i.e. the parent.",
+  "urls": [
+   "https://www.mountainproject.com/area/106081582/the-middle-fork-ice-climbs"
+  ]
+ },
+ {
+  "leaf_id": "wa_banks_lake_ice_climbing",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 3,
+  "evidence": "MP area page says most climbs are between SR 155 mile posts 8 and 17, roadside, and gives no per-route place; AlpineDave puts Brush Bash at MP 10 and Salt and Pepper near MP 9 by the boat ramp; Devils Punch Bowl routes are filed elsewhere. The sibling 'Absent Minded Professor' (0 routes, distant coordinate) could not be tied to the ice route. No source names crags for these roadside flows.",
+  "urls": [
+   "https://www.mountainproject.com/area/116630932/banks-lake-ice-climbing",
+   "https://alpinedave.com/banks_lake/banks_lake1.html",
+   "https://www.mountainproject.com/area/classics/106269053/banks-lake"
+  ]
+ },
+ {
+  "leaf_id": "wa_winter_ice_climbs_in_tumwater",
+  "outcome": "split",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "wa_winter_ice_climbs_in_tumwater_the_drip",
+    "to": "wa_drip_wall",
+    "evidence": "MP's The Drip page: forms on the Drip wall, about 200 ft south of the dam; sibling Drip Wall (47.614,-120.718) is that wall."
+   },
+   {
+    "route_id": "wa_winter_ice_climbs_in_tumwater_drury_falls",
+    "to": "NEW:Drury Falls",
+    "evidence": "Drury Falls is a named multi-pitch falls (cascadeclimbers and AlpineDave write-ups); the flow is the feature."
+   }
+  ],
+  "new": [
+   {
+    "name": "Drury Falls",
+    "lat": null,
+    "lng": null,
+    "evidence": "Named falls in Tumwater Canyon; trip reports mention crossing the river to reach it."
+   }
+  ],
+  "sources_count": 2,
+  "evidence": "Comic Book Hero and Plastic Fantastic are only placed 'across the river from Castle Rock' (Plastic Fantastic uphill right of Comic Book Hero) - no named place, left in the leaf. The Pencil is 'near Drury Falls' per one blog only, left in the leaf.",
+  "urls": [
+   "https://mountainproject.com/route/200442156/the-drip",
+   "https://mountainproject.com/route/200442422/comic-book-hero",
+   "https://cascadeclimbers.com/forum/topic/70875-tr-tumwater-canyon-drury-falls-12112009",
+   "https://www.mountainproject.com/area/105794001/tumwater-canyon"
+  ]
+ },
+ {
+  "leaf_id": "wi_cox_hollow",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "MP's Cox Hollow (G Dodge Ice) page: a handful of lines in and around one waterfall, a couple hundred yards up the main drainage from the Enee Point lot. All three climbs are at that one waterfall inside Cox Hollow, which is the parent's own name; no more specific named place found, and the siblings are Box Canyon/Boat Landing rock and boulders.",
+  "urls": [
+   "https://www.mountainproject.com/area/106673043/cox-hollow",
+   "https://1000daysbetween.com/?p=6301"
+  ]
+ },
+ {
+  "leaf_id": "wy_death_canyon_ice_climbs",
+  "outcome": "rename",
+  "new_name": "North Side of Death Canyon",
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "After Prospector Falls moved to South side of Death Canyon, the only climb left is Sentinel Ice Gully (aka Sentinel Ice Couloir), which a trip report places on the southern aspect of Albright Peak on the NORTH side of Death Canyon, just west of the Sentinel Turret. Mirrors the existing MP-style 'South Side of Death Canyon' area. Moderate confidence on the name.",
+  "urls": [
+   "https://tenthousandtoofar.com/2022/03/15/building-confidence-climbing-the-sentinel-ice-couloir-wi3-4-grand-teton-national-park-wy/",
+   "https://mountainproject.com/area/123462580/death-canyon-ice-climbs"
+  ]
+ }
+]

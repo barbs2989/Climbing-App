@@ -1,0 +1,25 @@
+[
+{"id":"ca_anduril","trailhead":"Cathedral Lakes Trailhead","waypoints":[
+{"type":"Trailhead","name":"Cathedral Lakes Trailhead","elev":8580,"distMi":0,"sources":["https://www.mountainproject.com/route/108343012/north-ridge-of-matthes-crest"],"note":"repeated from round-2 North Ridge of Matthes Crest"},
+{"type":"Water","name":"Budd Lake (north end)","elev":10007,"distMi":2.05,"sources":["https://www.mountainproject.com/route/108343012/north-ridge-of-matthes-crest"],"note":"repeated from round-2 figure for the same approach"},
+{"type":"Junction","name":"Wilts Col","elev":10761,"distMi":2.65,"sources":["https://www.mountainproject.com/route/108343012/north-ridge-of-matthes-crest"],"note":"repeated from round-2 figure; Anduril starts on the crest below the standard notch"}],
+"unresolved":"No published distance from the col to the Anduril start."},
+{"id":"ca_east_buttress_2","trailhead":"Meysan Lakes trailhead","waypoints":[],"unresolved":"Different trailhead from the Whitney routes. Forest Service trail sheet says 5.6 mi to Meysan Lake but other pages say 4.5 to 4.6 mi, so no figure used; Iceberg Lake disputed and not on this approach."},
+{"id":"ca_mt_irvine_east_couloir","trailhead":"Meysan Lakes trailhead","waypoints":[],"unresolved":"Same as the East Buttress: Meysan Lakes sources disagree by more than 5%."},
+{"id":"ca_ssw_ridge_low","trailhead":"Mosquito Flat trailhead","waypoints":[],"unresolved":"Ridge meets the Mono Pass trail only at a stated coordinate; mileage sources to Ruby Lake and Mono Pass disagree (1.9-2.2, 3-3.9 mi)."},
+{"id":"ca_west_face_12","trailhead":"South Lake Trailhead","waypoints":[],"unresolved":"Sources disagree on Bishop Pass (5.7 to 8 mi) and none gives Palisade Basin or the base cleanly; Sam Mack Meadow and moraine camp are disputed and left out."},
+{"id":"ca_sky_blue_diamond_altared_state","trailhead":"","waypoints":[],"unresolved":"MP gives only the passes to cross; no distance."},
+{"id":"ca_sky_blue_diamond_stupa_troopers","trailhead":"","waypoints":[],"unresolved":"MP gives only the passes to cross; no distance."},
+{"id":"ca_sky_blue_spire_sapphire_crack","trailhead":"","waypoints":[],"unresolved":"MP gives only the passes to cross; no distance."},
+{"id":"ca_st_jeans_couloir","trailhead":"Red Lake trailhead","waypoints":[],"unresolved":"Agency guide gives 5 mi to Red Lake, but no page confirms the couloir approach goes by Red Lake and none states a distance to the couloir."},
+{"id":"ca_via_tyee_lakes","trailhead":"Tyee Lakes Trailhead","waypoints":[
+{"type":"Trailhead","name":"Tyee Lakes Trailhead","elev":null,"distMi":0,"sources":["https://www.mountainproject.com/area/112281882"],"note":"on South Lake Road"},
+{"type":"Summit","name":"Table Mountain","elev":null,"distMi":3.5,"sources":["https://www.mountainproject.com/area/112281882"],"note":"MP area page says 3.5 mi one way to the top by this trail; summit height not given because pages disagree (11,651 vs 11,711 ft)"}],
+"unresolved":"Summit and trailhead heights not settled; single source for the 3.5 mi."},
+{"id":"co_skinny_bou","trailhead":"Fourth of July Trailhead","waypoints":[],"unresolved":"Area text names the trailhead only; no page ties this route to a stated distance. Arapaho Pass figures (3.3 mi vs CMC 3.25) are for the pass, not known to be on this approach."},
+{"id":"co_7_arrows","trailhead":"Glacier Gorge Trailhead","waypoints":[
+{"type":"Trailhead","name":"Glacier Gorge Trailhead","elev":null,"distMi":0,"sources":["https://stephabegg.com/trip-reports/colorado/chiefs-head-birds-of-fire/"],"note":"repeated from round-2 Birds of Fire on the same face"},
+{"type":"Water","name":"Mills Lake","elev":null,"distMi":2.5,"sources":["https://www.nps.gov/thingstodo/romo_millslake.htm"],"note":"repeated from round-2 figure"},
+{"type":"Water","name":"The Loch","elev":null,"distMi":3.0,"sources":["https://www.nps.gov/thingstodo/romo_theloch.htm"],"note":"fixed shared figure; the Frozen Lake cirque route passes through upper Glacier Gorge"}],
+"unresolved":"Frozen Lake / base distance: only a derived figure (Black Lake plus a winter report's leg) found; Black Lake is disputed."}
+]

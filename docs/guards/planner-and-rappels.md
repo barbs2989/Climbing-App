@@ -441,6 +441,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       Mount Rahm's camp-to-summit whole day, Nooksack Tower's three confused rows, Mount Washington
       (Olympics, two search-snippet club reports at 7-7.5 hr against 5), Stuart West Ridge (two
       trailheads mixed; 14% short of the Longs Pass parties alone), and more.
+      **ALL SETTLED BY 2026-12-16** (`audits/2026-12-16-route-timing-held-rows.json`): Golden Horn East
+      Face, Rahm, Prusik Burgner-Stanley, Spider North Ridge and the Nooksack Beckey row by the
+      2026-11-18 trip-time passes; Nooksack South Face (camp round trip 12 against its own 17 hr
+      first-ascent figure, now 8 / 9 / 13 / 30) and Blum North Ridge (legs 6 / 9 / 5 under its stored
+      20) written; Mount Washington re-read (5 reports, median 5.9 hr, 15% short) and Liberty Crack
+      (free 10 hr vs aid 18.5 hr, no third party) kept under the unchanged bar.
     - **THE 211 EMPTY ROWS WERE SAMPLED, NOT FINISHED, AND THAT WAS DELIBERATE.** After the pass,
       211 WA alpine-family rows were left that store no time and no distance or gain. The first 32
       (two batches of 16) were researched the same way. NONE has a timed report of its own. The
@@ -797,6 +803,36 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     *"0.0 mi"* would call it clean: it derives the expected number of printed legs from the same
     geometry and asserts it exactly. Non-vacuous both ways — 3 of 4 routes fail on the old code,
     and the clean control `wa_mount_baker_coleman_deming` stays green either way.
+- **`audit:rappel-section-gap`** — a route whose OWN text describes rappelling, with nothing in RAPPELS
+  (owner note, 2026-10-25, Whitehorse Northwest Shoulder: *"there's no main rappel section. Audit all
+  routes for this gap"*). RAPPELS draws from `rappels` and `rappel_detail`; a route storing neither got
+  the empty box (*"Nothing says whether you rappel off this"*) directly under a DESCENT paragraph that
+  said how.
+  - **It reads the nightly static snapshot, not the database** (`<site>/states/index.json` and parts):
+    network only, no key, no DB slot. A whole-catalog text scan is the read the gate exists to prevent.
+  - **Scope is the page's own rule**: no boulder problems, and no single-pitch crag lines (they lower
+    off; the owner took DESCENT off those pages on 2026-11-11, and 1,130 of them mention a rap anchor).
+  - **Measured 2026-12-08: 2,570 routes**, 1,412 with the rappel in the descent notes and 1,158 only in
+    the overview, a pitch note, the approach or the gear line. The 2026-12 pass READS each one and
+    gives it a `rappels` line from its own text, or leaves it blank on purpose.
+  - **Report-only, and a non-zero count is not a defect.** The word also turns up in a place name
+    (*Rappel Notch*), a neighbour's anchor, *"rappel in to clean it"* and retreat notes; those were
+    skipped by reading, and they stay in the count. What is left after the pass, with the reason for
+    each, is in `audits/rappel-section-gap/`.
+  - **The lines were written under three mechanical checks** (`audits/rappel-section-gap/README.md`):
+    every number in a line appears in that route's own text, no two-rope wording (the
+    `audit:rappel-one-rope` pattern) and no stated drop past one rope's reach, and a line opening *None* must read as none to `rappelsAreNone`
+    while any other line must not.
+  - **Trap the checks could not see (2026-12-16 review):** the fixed two-rope sentence (*"A single rope
+    does not reach the stations…"*) passed the checks on routes whose text gives a one-rope option for
+    PART of the descent (*"the first works on a single rope"*, *"or one 80 m"*, the Diamond's *"one
+    double-rope or two single-rope rappels"*). 24 of about 2,000 lines, found by two readers plus a
+    sweep, were taken out before writing; one already written was corrected. A future fill must not
+    use that sentence where the route's own text says *single rope*, *one rope* or *80 m* anywhere.
+    Also check `rappels` is still empty on the LIVE row before writing (`enrich:apply` overwrites):
+    `scripts/oneoff/rappel-gap-live-filter.mjs`.
+  - The render half is `descentMentionsRappel()` in `lib/rappelText.js`: the empty box now says the
+    descent notes mention rappelling and that the breakdown is what is missing.
 - **`audit:rappel-one-rope`** — the RAPPELS section describes ONE rope only (owner note, 2026-11-26).
   Reads every route carrying `rappels`, `rappel_count_note` or `rappel_detail` (728 on 2026-11-26) and
   fails on (1) a station longer than one rope reaches (> 37 m, a single 70 m's reach) or a row that
@@ -1339,3 +1375,10 @@ editor and saving shrank every distance by 1.6x and raised every height by 3.3x.
 untouched box submits the stored number itself (`_o` in `SuggestFix.tsx`).
 
 **Follow-up (same day): the summit sits at the route's own one-way distance.** Of the 463 mountain routes with waypoints but no profile, most lacked only the summit's `distMi`; research agents filled about 1 route in 10 (SummitPost, The Mountaineers and Mountain Project refuse automated reads). The route's stored trailhead-to-summit distance is the end of that leg by definition, so `measureByPins` uses it, refusing when a stated waypoint lies between it and 1.5x it. 343 -> 530 routes (snapshot census, `measure-trip-profile-coverage.mjs --snapshot`, no DB slot).
+
+**Follow-up (2026-12-16): loops and traverses (section 10).** `tripProfile()` returned "not an out and back" for every
+route whose way down is another walk: 138 mountain routes, 25 of them with stated distances. A one-way route now draws
+its legs up only, to the LAST stated summit (a traverse's earlier summits are leg ends), MEASURED, not split (the
+route's distance is the whole outing). It draws no partial legs, because a loop's farthest stated waypoint can lie on
+the way down: measured on the real 138, 18 draw; the rest have no waypoints (91) or no summit distance or trailhead.
+Trap: the first version ended at the FIRST summit, so the Three Sisters traverse stopped at South Sister.

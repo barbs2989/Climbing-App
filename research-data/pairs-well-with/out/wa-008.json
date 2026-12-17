@@ -1,0 +1,41 @@
+{
+ "batch": 8,
+ "pairs": [
+  {"a": "wa_liberty_bell_beckey_route", "b": "wa_concord_tower_north_face",
+   "note": "Both start from the Blue Lake trail and the climbers' path to the notch between Liberty Bell and Concord Tower, so a party can link the two in one outing.",
+   "sources": ["https://www.mountaineers.org/activities/activities/intermediate-alpine-climb-liberty-bell-southwest-face-concord-tower-north-face", "https://www.mountainproject.com/area/106509914/concord-tower", "https://mountaineers.org/activities/trip-reports/intermediate-alpine-climb-liberty-bell-concord-tower"],
+   "confidence": "high",
+   "evidence": "Club trip listing and trip report combine Liberty Bell SW Face with Concord North Face; MP Concord page says its North Face pairs with a Liberty Bell climb and shares the gully with the Beckey route."},
+  {"a": "wa_liberty_bell_beckey_route", "b": "wa_the_cave_route",
+   "note": "Liberty Bell's southwest face and Concord Tower's Cave Route share the same approach gully and notch, so Concord fits as a second climb on the day.",
+   "sources": ["https://www.mountainproject.com/area/106509914/concord-tower"],
+   "confidence": "medium",
+   "evidence": "MP Concord Tower description says the North Face or Cave Route can be paired with a Liberty Bell climb in the same gully as the Beckey route."},
+  {"a": "wa_north_face_3", "b": "wa_south_face_3",
+   "note": "Lexington Tower's north face and Concord Tower's south face use the same approach gully from the Blue Lake trail, with ridge scrambling between the two summits.",
+   "sources": ["https://mountaineers.org/activities/trip-reports/intermediate-alpine-climb-lexington-tower-north-face-concord-tower-south-face", "https://www.mountaineers.org/activities/routes-places/lexington-tower-north-face"],
+   "confidence": "high",
+   "evidence": "Multiple club trip reports (2019, 2024) climb Lexington North Face and Concord South Face together; the route guide says they combine via the same gully."},
+  {"a": "wa_north_face_3", "b": "wa_concord_tower_north_face",
+   "note": "Lexington Tower's north face and Concord Tower's north face can be linked through the col between the two towers, reached by rappelling from Concord's south side.",
+   "sources": ["https://mountaineers.org/activities/trip-reports/intermediate-alpine-climb-lexington-tower-north-face-and-concord-tower-north-and-south-faces", "https://www.mountaineers.org/activities/routes-places/lexington-tower-north-face"],
+   "confidence": "medium",
+   "evidence": "Lexington route guide says it combines with Concord North Face via a rappel into the Concord/Lexington col; a 2024 report climbed Lexington N, Concord S and N."},
+  {"a": "wa_east_face_3", "b": "wa_lexington_tower_east_face",
+   "note": "Minuteman Spire's east face and Lexington Tower's east face start from the same hairpin pullout on the highway side, separated only by a narrow gully, so the two fit one outing.",
+   "sources": ["https://cascadeclimbers.com/forum/topic/35730-tr-minute-man-amp-lexington-tower-minuteman-amp-east-face-of-lexington-872005", "https://chossclimbers.com/testing/us/washington/washington-pass-area/east-face-of-minuteman-tower"],
+   "confidence": "medium",
+   "evidence": "A CascadeClimbers report is titled as one outing on both east faces; a route description says the Lexington start is just left of the gully dividing it from Minuteman. Page body not fetched (403), title and search text only."}
+ ],
+ "searched": [
+  {"peak": "Liberty Bell Mountain", "result": "pair (Beckey Route with Concord North Face and Cave Route); no page joins its East Face routes to a neighbour"},
+  {"peak": "Concord Tower", "result": "pair (with Liberty Bell Beckey route; with Lexington North Face)"},
+  {"peak": "Lexington Tower", "result": "pair (North Face with Concord; East Face with Minuteman)"},
+  {"peak": "Minuteman Spire", "result": "pair (East Face with Lexington East Face, medium)"},
+  {"peak": "North Early Winters Spire", "result": "no page joins it to a neighbour from a shared trailhead (Early Winter Couloir link to South Spire starts from the hairpin, but is ice/mixed and not a standard pairing)"},
+  {"peak": "South Early Winters Spire", "result": "no page joins it to a neighbour; a search for it with Liberty Bell found no combined trip"},
+  {"peak": "North Gardner Mountain", "result": "no page joins it to a neighbour in this batch; its Gardner Mountain traverse partner is not in the catalog input, and both routes are on one peak"}
+ ],
+ "none": 40,
+ "remarks": "Cluster lumps North Gardner Mountain (Cedar/Wolf Creek) with the Liberty Bell group by coordinate only; it is not a real neighbour. Mountaineers and CascadeClimbers pages returned 403 on fetch, so evidence comes from search-result text. Minuteman Spire is a subsidiary tower on Concord's east face, trailhead field null."
+}

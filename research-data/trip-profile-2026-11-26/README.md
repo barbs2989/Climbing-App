@@ -13,14 +13,17 @@ Code (all merged): #4052, #4056, #4057, #4061 and #4064 take the routes that dra
 
 Research: `results/*.json` holds what Sonnet agents found (brief: `AGENT-BRIEF.md`) for:
 - worklist 1 (463 routes, batches 001-004 and 015-018 run, the rest superseded by the code changes);
-- `worklist2/` (152 routes; batches 003-004 run);
+- `worklist2/` (152 routes; all 19 batches run, 001-002 and 005-019 on 2026-12-02);
 - `worklist3/` (59 routes needing only the summit's distance; all 6 batches run).
-About 45 values were found, mostly summit distances. Yield was about 1 route in 5, because SummitPost,
-The Mountaineers and Mountain Project refuse automated reads. `REJECTED.json` lists the results that
-were reviewed and not applied (6 routes).
+Yield was about 1 route in 5, because SummitPost, The Mountaineers and Mountain Project refuse automated
+reads. `REJECTED.json` lists the results that were reviewed and not applied (10 routes), and one
+waypoint (Storm King's Thunder Basin) was taken out of its results file on review.
 
-**NOT YET WRITTEN TO THE DATABASE**: the database was slow when the research finished (dbslot check
-failed twice, 1.7 s and 2.7 s probes).
+**WRITTEN TO THE DATABASE (2026-12-02)**: a dry run over every results file now reports 0 to write,
+48 routes already holding the researched values, 13 refused by review. Rollback JSONs are
+`scripts/rollback-trip-profile-distances-1796224977247.json`, `-1796225006891.json` and
+`-1796228435958.json` (kept untracked in the main checkout, like the other rollbacks).
+The research pass is finished: every worklist has been run.
 
 ## To apply (from a worktree with .env/.env.local symlinked)
 

@@ -1,0 +1,203 @@
+[
+ {
+  "id": "nh_across_the_universe",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Only a time (about 10 minutes to Hattie's Garden), no mileage."
+ },
+ {
+  "id": "nh_hugo_s_horror_revisited",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Only a time (about 10 minutes to Hattie's Garden), no mileage."
+ },
+ {
+  "id": "co_big_buttress_zeb_s_arete",
+  "trailhead": "Pikes Peak Highway pullout near sign 18",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Pikes Peak Highway pullout near sign 18",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/124794323"
+    ],
+    "note": "MP: park in the pulloff just after sign 18"
+   }
+  ],
+  "unresolved": "Only a quarter mile within the gully after the boulderfield; no distance from the pullout."
+ },
+ {
+  "id": "ca_big_time",
+  "trailhead": "Lodgepole Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lodgepole Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/117701037"
+    ],
+    "note": "MP approach option 2"
+   },
+   {
+    "type": "Junction",
+    "name": "River crossing on the Tokopah Falls trail",
+    "distMi": 1.5,
+    "sources": [
+     "https://www.mountainproject.com/route/117701037"
+    ],
+    "note": "MP: about 1.5 miles or so, then cross the river and head up to the base"
+   }
+  ],
+  "unresolved": "Distance from the crossing to the base not stated."
+ },
+ {
+  "id": "co_inwood_arete",
+  "trailhead": "McCullough Gulch Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "McCullough Gulch Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/105751939"
+    ],
+    "note": "Named by MP"
+   },
+   {
+    "type": "Base",
+    "name": "Base of Inwood Arete above the small lake",
+    "distMi": 1,
+    "sources": [
+     "https://www.mountainproject.com/route/105751939"
+    ],
+    "note": "MP: a mile to a small lake, route directly above its south end"
+   }
+  ],
+  "unresolved": "No summit distance."
+ },
+ {
+  "id": "mt_cold_forged_steel",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives only a time of 1 to 1.5 hours; no mileage."
+ },
+ {
+  "id": "wy_southwest_arete",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Approach to Deep Lake area gives no stated mileage in MP."
+ },
+ {
+  "id": "ca_aretes_of_crystal_crag_direct",
+  "trailhead": "Lake George Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lake George Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/108308670"
+    ],
+    "note": "MP: hike to Crystal Lake from the Lake George trailhead"
+   }
+  ],
+  "unresolved": "Sources disagree on the distance to Crystal Lake (under 1 mile to the fork, 1.5 mile elsewhere), so left out."
+ },
+ {
+  "id": "ca_south_ridge",
+  "trailhead": "Lake George Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lake George Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/108308441"
+    ],
+    "note": "MP: hike to Crystal Lake from the Lake George trailhead"
+   }
+  ],
+  "unresolved": "Sources disagree on the distance to Crystal Lake, so left out."
+ },
+ {
+  "id": "wy_nw_buttress",
+  "trailhead": "Big Sandy Opening Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Opening Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105879410"
+    ],
+    "note": "MP: start at Big Sandy Opening"
+   },
+   {
+    "type": "Junction",
+    "name": "Texas Pass Junction",
+    "distMi": 8.5,
+    "sources": [
+     "https://www.mountainproject.com/area/105879410"
+    ],
+    "note": "MP: 8.5 miles on the Fremont trail"
+   }
+  ],
+  "unresolved": "Distance from Shadow Lake to the col and base not stated. Reviewer dropped Shadow Lake: 11 mi by adding legs vs about 12 elsewhere."
+ },
+ {
+  "id": "wy_east_face_3",
+  "trailhead": "Death Canyon Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Death Canyon Trailhead",
+    "elev": 7000,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106415512",
+     "https://www.theoutbound.com/wyoming/hiking/hike-to-the-patrol-cabin-at-death-canyon"
+    ],
+    "note": "Height about 7,000 ft per a hiking page"
+   },
+   {
+    "type": "Junction",
+    "name": "Stewart Draw turnoff",
+    "distMi": 0.75,
+    "sources": [
+     "https://www.mountainproject.com/area/106415512"
+    ],
+    "note": "MP: about three-quarters of a mile up the Death Canyon Trail, before the third footbridge"
+   }
+  ],
+  "unresolved": "No distance for Timberline Lake or the summit."
+ },
+ {
+  "id": "wy_east_ridge_7",
+  "trailhead": "Death Canyon Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Death Canyon Trailhead",
+    "elev": 7000,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106415512",
+     "https://www.theoutbound.com/wyoming/hiking/hike-to-the-patrol-cabin-at-death-canyon"
+    ],
+    "note": "Height about 7,000 ft per a hiking page"
+   },
+   {
+    "type": "Junction",
+    "name": "Stewart Draw turnoff",
+    "distMi": 0.75,
+    "sources": [
+     "https://www.mountainproject.com/area/106415512"
+    ],
+    "note": "MP: about three-quarters of a mile up the Death Canyon Trail, before the third footbridge"
+   }
+  ],
+  "unresolved": "No distance for Timberline Lake or the summit."
+ }
+]

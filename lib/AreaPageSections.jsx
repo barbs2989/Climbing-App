@@ -16,17 +16,16 @@ import { AREA_EDIT_FIELDS, MONTH_ABBR, monthsLabel, myPendingAreaEdits } from ".
 import { DISC_COLORS } from "./disciplines";
 import { DISC_LABELS as DL, DISC_SHORT as DS } from "./discLabels";
 import { EditIconButton } from "./areaChrome";
-import { CHIP } from "./buttonStyles.js";
 import ActionIcon from "../src/components/ActionIcon.tsx";
 import EmptyState from "../src/components/EmptyState.tsx";
 import Chevron from "../src/components/Chevron.tsx";
 
-const card = C => ({ background: C.card, borderRadius: 12, padding: "12px 14px", border: "1px solid " + C.border, marginBottom: 12 });
+const card = C => ({ background: C.card, borderRadius: 12, padding: "12px 16px", border: "1px solid " + C.border, marginBottom: 12 });
 // THE AREA SHEET (owner, 2026-11-11: "create borders between each section so it reads nicely"): the area page's
 // top sections sit in ONE bordered sheet, split by 1px rules, instead of a stack of floating cards with 12px gaps
 // between them -- the gaps and card padding were most of the height you scrolled past to reach the areas below.
 export const areaSheet = C => ({ background: C.card, borderRadius: 12, border: "1px solid " + C.border, marginBottom: 14, overflow: "hidden" });
-export const areaSection = (C, first) => ({ padding: "12px 14px", borderTop: first ? "none" : "1px solid " + C.border });
+export const areaSection = (C, first) => ({ padding: "12px 16px", borderTop: first ? "none" : "1px solid " + C.border });
 const headRow = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 };
 const Head = ({ children, C }) => <div role="heading" aria-level={3} style={{ fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{children}</div>;
 
@@ -49,7 +48,7 @@ export function AboutCard({ area, C, onEdit, flat, first }) {
         <div style={long && !open ? { maxHeight: clampPx, overflow: "hidden", WebkitMaskImage: "linear-gradient(to bottom, #000 70%, transparent)", maskImage: "linear-gradient(to bottom, #000 70%, transparent)" } : null}>
           {blurb.split(/\n{2,}/).map((p, i) => <div key={i} style={{ fontSize: 13, color: C.textSub, lineHeight: 1.6, marginTop: i ? 8 : 0, overflowWrap: "anywhere" }}>{p}</div>)}
         </div>
-        {long ? <button onClick={(e) => foldKeepingPlace(e, () => setOpen(!open), open)} aria-expanded={open} style={{minHeight:44, background: "none", border: "none", padding: "6px 0 0", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>{open ? "Show less" : flat ? "Show more" : "Read more"}</button> : null}
+        {long ? <button onClick={(e) => foldKeepingPlace(e, () => setOpen(!open), open)} aria-expanded={open} style={{minHeight:44, background: "none", border: "none", padding: "8px 0 0", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>{open ? "Show less" : flat ? "Show more" : "Read more"}</button> : null}
       </>
       : <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>{"No description yet. Climbed here? "}{onEdit ? <button onClick={() => onEdit("blurb")} style={{ background: "none", border: "none", padding: 0, color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Tell people what it is like</button> : "Tell people what it is like"}{"."}</div>}
   </div>;
@@ -94,14 +93,14 @@ function FactTile({ label, value, C }) {
   const [icon, tone] = FACT_LOOK[label] || ["info", "teal"];
   // A long value (a parking lot described in a sentence) takes the whole row rather than wrapping into a tall, thin tile.
   const wide = String(value).length > 22;
-  return <div style={{ gridColumn: wide ? "1 / -1" : undefined, display: "flex", alignItems: "center", gap: 10, minWidth: 0, padding: "9px 10px", borderRadius: 10, background: C.surface, border: "1px solid " + C.borderLight }}>
-    <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", background: C[tone + "Bg"] }}><ActionIcon name={icon} size={17} color={C[tone]} /></span>
+  return <div style={{ gridColumn: wide ? "1 / -1" : undefined, display: "flex", alignItems: "center", gap: 12, minWidth: 0, padding: "8px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
+    <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: C[tone + "Bg"] }}><ActionIcon name={icon} size={17} color={C[tone]} /></span>
     <div style={{ minWidth: 0 }}><div style={factLbl(C)}>{label}</div><div style={{ fontSize: 14, fontWeight: 700, color: C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{value}</div></div>
   </div>;
 }
 // A month strip with its heading on the left and what it says on the right, on the inset surface the tiles use.
 function MonthBlock({ title, summary, tone, first, children, C }) {
-  return <div style={{ marginTop: first ? 0 : 10, padding: "10px 12px", borderRadius: 10, background: C.surface, border: "1px solid " + C.borderLight }}>
+  return <div style={{ marginTop: first ? 0 : 10, padding: "12px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginBottom: 7 }}><span style={factLbl(C)}>{title}</span><span style={{ fontSize: 12.5, fontWeight: 700, color: C[tone] }}>{summary}</span></div>
     {children}
   </div>;
@@ -113,11 +112,11 @@ function MonthBlock({ title, summary, tone, first, children, C }) {
 function MissingFactTile({ label, field, onEdit, C }) {
   const [icon] = FACT_LOOK[label] || ["info"];
   const inner = <>
-    <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", background: C.card, border: "1px dashed " + C.border }}><ActionIcon name={icon} size={17} color={C.textMuted} /></span>
+    <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: C.card, border: "1px dashed " + C.border }}><ActionIcon name={icon} size={17} color={C.textMuted} /></span>
     <div style={{ minWidth: 0, flex: 1, textAlign: "left" }}><div style={factLbl(C)}>{label}</div><div style={{ fontSize: 13, fontStyle: "italic", color: C.textMuted, lineHeight: 1.3 }}>Not on file yet</div></div>
     {onEdit ? <span aria-hidden="true" style={{ flexShrink: 0, fontSize: 12.5, fontWeight: 700, color: C.blue }}>+ Add</span> : null}
   </>;
-  const st = { display: "flex", alignItems: "center", gap: 10, minWidth: 0, minHeight: 52, padding: "9px 10px", borderRadius: 10, background: C.surface, border: "1px dashed " + C.border, width: "100%", font: "inherit" };
+  const st = { display: "flex", alignItems: "center", gap: 12, minWidth: 0, minHeight: 52, padding: "9px 12px", borderRadius: 12, background: C.surface, border: "1px dashed " + C.border, width: "100%", font: "inherit" };
   return onEdit
     ? <button type="button" onClick={() => onEdit(field)} aria-label={"Add " + label.toLowerCase() + " — not on file yet"} style={{ ...st, cursor: "pointer" }}>{inner}</button>
     : <div style={st}>{inner}</div>;
@@ -169,7 +168,7 @@ export function ClimbsChart({ stats, loading, error, C, discOptions, onDisc, chi
     <div style={headRow}><Head C={C}>{bare ? "By type" : "Climbs here"}</Head>{rows.length ? <span style={{ fontSize: 12.5, color: C.textSub, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{sum.toLocaleString() + " climb" + (sum !== 1 ? "s" : "")}</span> : null}</div>
     {loading && !stats ? <div style={{ fontSize: 12, color: C.textMuted }}>Counting…</div> : null}
     {error && !stats ? <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>Couldn't count the climbs here just now — check your connection and try again.</div> : null}
-    {stats && !rows.length ? <EmptyState C={C} icon="chart" style={{ padding: "12px 14px 6px" }}>No climbs filed here yet.</EmptyState> : null}
+    {stats && !rows.length ? <EmptyState C={C} icon="chart" style={{ padding: "12px 16px 8px" }}>No climbs filed here yet.</EmptyState> : null}
     {rows.map(d => {
       const label = DS[d.disc] || DL[d.disc] || d.disc, n = Number(d.n), pct = max ? Math.max(2, Math.round(n / max * 100)) : 0, col = DISC_COLORS[d.disc] || C.blue;
       const inner = <>
@@ -278,9 +277,11 @@ export function GradeSpread({ stats, C, standalone, bare, onGrade }) {
   const last = full.length - 1, showLabel = i => i === last || (i % every === 0 && !(every > 1 && last % every !== 0 && i === last - 1));
   const desc = full.filter(c => c.n).map(c => label(c) + ": " + c.n).join(", ");
   const named = discs.some(k => k);
-  const chip = on => ({ ...CHIP, flexShrink: 0, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub });
-  const chipRow = { display: "flex", gap: 6, overflowX: "auto", paddingBottom: 3, marginBottom: 8 };
-  return <div style={bare ? null : standalone ? card(C) : { marginTop: 12, paddingTop: 10, borderTop: "1px solid " + C.border }}>
+  // UNDERLINED TEXT, NOT OUTLINED PILLS (owner, 2026-12-02 restyle): the picked one is the text colour over an orange rule, the
+  // look of the Climbs list's sort control. Still buttons that say aria-pressed, still one scrolling row.
+  const chip = on => ({ boxSizing: "border-box", flexShrink: 0, minHeight: 40, padding: "8px 2px", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, background: "none", color: on ? C.text : C.textMuted, fontSize: 13, fontWeight: 700, lineHeight: 1.25, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" });
+  const chipRow = { display: "flex", gap: 16, overflowX: "auto", marginBottom: 8, borderBottom: "1px solid " + C.borderLight };
+  return <div style={bare ? null : standalone ? card(C) : { marginTop: 12, paddingTop: 12, borderTop: "1px solid " + C.border }}>
     <div style={{ ...headRow, marginBottom: 6 }}><Head C={C}>Grade spread</Head>{scales.length > 1 ? null : <span style={{ fontSize: 11.5, color: C.textMuted }}>{SYS_NAME[sys] || sys}</span>}</div>
     {named ? <div role="group" aria-label="Grade spread discipline" className="cm-hscroll" style={chipRow}>
       {discs.map(k => <button key={k || "none"} onClick={() => { setPicked(k); setPickedSys(null); }} aria-pressed={k === disc} style={chip(k === disc)}>{discName(k)}</button>)}
@@ -322,9 +323,13 @@ export function gradeFinderRange(sys, b) {
 }
 // `disc`: the discipline chip the column was drawn under. The caller passes it only when the finder can filter
 // that discipline on that scale; without it the finder opens on every discipline graded on the scale.
+// A Class 5 bar is roped rock, which mountaineering and scrambling never are (the finder offers them Class 1-4 only,
+// scaleOptions), so it opens on alpine, where Class 5 lives, instead of a range the finder would drop.
+const UNROPED_DISCS = { mountaineering: 1, scrambling: 1 };
 export function gradeFinderFilters(sys, b, stats, disc) {
   const r = gradeFinderRange(sys, b);
   if (!r) return null;
+  if (sys === "class" && b >= 5 && (disc ? UNROPED_DISCS[disc] : true)) return { discs: ["alpine"], gSys: sys, gLo: r[0], gHi: r[1], sortBy: "lr" };
   if (disc) return { discs: [disc], gSys: sys, gLo: r[0], gHi: r[1], sortBy: "lr" };
   const here = stats && Array.isArray(stats.by_disc) ? stats.by_disc.filter(d => d && d.n > 0).map(d => d.disc) : [];
   const discs = SYS_DISCS[sys].filter(d => here.includes(d));
@@ -338,6 +343,9 @@ export function gradeFinderFilters(sys, b, stats, disc) {
 // "always needs to be collapsed unless you click on that exact button for that area"). The choice is NOT
 // remembered: it used to be saved on the device, so opening it once opened it on every area after.
 // AreaPage is keyed by the area id, so moving to another area mounts this closed again.
+// NO COUNT TILES ABOVE THE CHART (owner, 2026-11-26: "we dont need the number of climbs above the grade spread chart
+// ... since we already have that breakdown in the dropdown button below"). The per-discipline tiles (DiscCounts,
+// added from an earlier owner note) repeated Climbs here by type, so they are gone.
 const SKELETON_BARS = [28, 52, 70, 86, 64, 52, 42, 34, 26, 18, 12, 8];
 export function GradeSpreadDisclosure({ stats, loading, error, C, discOptions, onDisc, onGrade, first }) {
   const [open, setOpen] = useState(false);
@@ -361,7 +369,7 @@ export function GradeSpreadDisclosure({ stats, loading, error, C, discOptions, o
           dropdown button on the right larger ... the collapsed view to point right at all times"). It was a 12px
           "▾" that pointed DOWN while closed: under the Grade spread chart it read as already open. */}
       <span aria-hidden="true" style={{ flexShrink: 0, width: 32, height: 32, borderRadius: "50%", background: C.blueBg, border: "1px solid " + C.blueDim, display: "flex", alignItems: "center", justifyContent: "center" }}><Chevron open={open} size={20} color={C.blue} /></span>
-    </button> : stats && !spread ? <EmptyState C={C} icon="chart" style={{ padding: "12px 14px 6px" }}>No climbs filed here yet.</EmptyState> : null}
+    </button> : stats && !spread ? <EmptyState C={C} icon="chart" style={{ padding: "12px 16px 8px" }}>No climbs filed here yet.</EmptyState> : null}
     {open && rows.length ? <ClimbsChart stats={stats} loading={loading} error={error} C={C} discOptions={discOptions} onDisc={onDisc} bare>{null}</ClimbsChart> : null}
   </div>;
 }
@@ -376,7 +384,7 @@ export function PendingAreaEdits({ rows, C, myId }) {
   const latest = new Map();
   for (const r of mine) { const f = AREA_EDIT_FIELDS.find(x => x.k === r.field); if (!f) continue; if (!latest.has(r.field) || r.created_at > latest.get(r.field).created_at) latest.set(r.field, r); }
   if (!latest.size) return null;
-  return <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 11, padding: "9px 11px", marginBottom: 12 }}>
+  return <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 12, padding: "8px 12px", marginBottom: 12 }}>
     {[...latest.values()].map(r => {
       const f = AREA_EDIT_FIELDS.find(x => x.k === r.field);
       const shown = f.type === "months" ? monthsLabel(r.value) : f.type === "int" ? String(r.value) + " min" : String(r.value);

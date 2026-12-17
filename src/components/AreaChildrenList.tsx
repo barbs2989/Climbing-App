@@ -3,6 +3,7 @@ import { clickable } from "../../lib/clickable";
 import WallGradeBars from "./WallGradeBars.tsx";
 import type { WallGradeRow } from "./WallGradeBars.tsx";
 import AreaRowArrow from "./AreaRowArrow.tsx";
+import { FONT_MONO } from "../../lib/fonts.js";
 import WalkInMap from "../../lib/WalkInMap.jsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import { childSortOptions, sortChildren, childSortFigure, getChildSort, setChildSort, CHILD_SORT_DEFAULT } from "../../lib/areaChildSort.js";
@@ -73,15 +74,15 @@ export default function AreaChildrenList<T extends AreaChildRow>({ rows: given, 
 
   // Phone: the sort sits on the heading's line, compact, so the first area is not pushed down a row. The website's
   // sidebar is too narrow for that and gives it its own line under the heading.
-  const select = given.length > 1 ? <label style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0, flex: side ? 1 : "0 1 auto" }}>
+  const select = given.length > 1 ? <label style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: side ? 1 : "0 1 auto" }}>
     <span style={{ flexShrink: 0, fontSize: 12, fontWeight: 700, color: C.textMuted }}>Sort</span>
-    <select value={key} onChange={e => pick(e.target.value)} aria-label={"Sort " + noun.toLowerCase()} style={{ flex: 1, minWidth: 0, maxWidth: side ? "none" : 210, minHeight: 40, background: C.card, color: C.text, border: "1px solid " + C.field, borderRadius: 9, padding: "0 8px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
+    <select value={key} onChange={e => pick(e.target.value)} aria-label={"Sort " + noun.toLowerCase()} style={{ flex: 1, minWidth: 0, maxWidth: side ? "none" : 210, minHeight: 40, background: C.card, color: C.text, border: "1px solid " + C.field, borderRadius: 8, padding: "0 8px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
       {groups.map(g => <optgroup key={g} label={g}>{options.filter(o => o.group === g).map(o => <option key={o.key} value={o.key}>{o.label}</option>)}</optgroup>)}
     </select>
   </label> : null;
-  const head = <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: side ? 6 : 4, minHeight: 40 }}>
+  const head = <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: side ? 6 : 4, minHeight: 40 }}>
     <h2 style={{ margin: 0, flexShrink: 0, fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{noun + " (" + given.length.toLocaleString() + ")"}</h2>
-    {side ? (onAllAreas ? <button onClick={onAllAreas} aria-haspopup="dialog" style={{ background: C.surface, border: "1px solid " + C.blue, borderRadius: 8, padding: "5px 10px", color: C.blue, fontSize: 12.5, fontWeight: 800, cursor: "pointer" }}>Area tree</button> : null) : select}
+    {side ? (onAllAreas ? <button onClick={onAllAreas} aria-haspopup="dialog" style={{ background: C.surface, border: "1px solid " + C.blue, borderRadius: 8, padding: "5px 12px", color: C.blue, fontSize: 12.5, fontWeight: 800, cursor: "pointer" }}>Area tree</button> : null) : select}
   </div>;
   const sortSel = <>
     {side && select ? <div style={{ display: "flex", marginBottom: 6 }}>{select}</div> : null}
@@ -96,12 +97,16 @@ export default function AreaChildrenList<T extends AreaChildRow>({ rows: given, 
     const n = a.route_count;
     return n.toLocaleString() + (side ? "" : " climb" + (n !== 1 ? "s" : ""));
   };
+  // THE BAR (owner, 2026-12-02 restyle; the look of the Climbs list's states): the figure each row prints -- its
+  // climbs, or its climbs of the sorted discipline -- against the largest on this list. Nothing new is read.
+  const figure = (a: T) => { const f = childSortFigure(a, key, { discCounts }); return f ? f.n : a.route_count; };
+  const maxFigure = rows.reduce((m, a) => Math.max(m, figure(a) || 0), 0);
   return <div>
     {side && map ? <div style={{ position: "relative", marginBottom: 10 }}>
       <WalkInMap pts={[]} park={null} crag={map.pin ? { lat: map.lat, lng: map.lng } : null} center={{ lat: map.lat, lng: map.lng }} height={120} zoom={map.zoom} label={"Map of " + map.name} />
       {onNear ? <button onClick={onNear} aria-label={"Open the map of " + map.name} style={{ position: "absolute", inset: 0, background: "transparent", border: "none", cursor: "pointer", borderRadius: 9, padding: 0, zIndex: 500 /* over Leaflet's own panes (400) */ }}>
         {/* A visible EXPAND chip (owner, 2026-11-14): the whole thumbnail opens the map, but nothing said so. */}
-        <span aria-hidden="true" style={{ position: "absolute", top: 6, right: 6, display: "inline-flex", alignItems: "center", gap: 5, background: C.card, color: C.text, border: "1px solid " + C.border, borderRadius: 8, padding: "4px 8px", fontSize: 12, fontWeight: 700, boxShadow: "0 1px 4px rgba(0,0,0,0.25)" }}>
+        <span aria-hidden="true" style={{ position: "absolute", top: 6, right: 6, display: "inline-flex", alignItems: "center", gap: 4, background: C.card, color: C.text, border: "1px solid " + C.border, borderRadius: 8, padding: "4px 8px", fontSize: 12, fontWeight: 700, boxShadow: "0 1px 4px rgba(0,0,0,0.25)" }}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
           {"Expand"}
         </span>
@@ -117,7 +122,8 @@ export default function AreaChildrenList<T extends AreaChildRow>({ rows: given, 
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ flex: 1, minWidth: 0, fontSize: side ? 13 : 15, fontWeight: 700, color: side ? C.blue : C.text, overflowWrap: "anywhere", lineHeight: 1.3 }}>{a.name}</span>
             {badge(a.id)}
-            <span style={{ flexShrink: 0, fontSize: 12, color: disc ? C.text : C.textMuted, fontWeight: disc ? 700 : 600, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{count(a)}</span>
+            {side || !maxFigure ? null : <span aria-hidden="true" style={{ flexShrink: 0, width: 48, height: 4, borderRadius: 2, background: C.borderLight, overflow: "hidden" }}>{figure(a) ? <span style={{ display: "block", height: "100%", width: Math.max(4, Math.round(figure(a) / maxFigure * 100)) + "%", background: C.brand, borderRadius: 2 }}/> : null}</span>}
+            <span style={{ flexShrink: 0, minWidth: side ? undefined : 92, textAlign: "right", fontFamily: FONT_MONO, fontSize: 12, color: disc ? C.text : C.textSub, fontWeight: disc ? 600 : 500, whiteSpace: "nowrap" }}>{count(a)}</span>
             {side ? null : <AreaRowArrow C={C} />}
           </div>
           {g && g.length ? <WallGradeBars rows={g} name={a.name} total={a.route_count} C={C} /> : null}

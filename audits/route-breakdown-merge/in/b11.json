@@ -1,0 +1,444 @@
+[
+ {
+  "id": "wa_mount_bigelow_scramble",
+  "name": "Standard Scramble",
+  "discipline": "scrambling",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 8449,
+  "approach": "Drive to the Crater Creek Trailhead (4,750 ft): from Twisp, take WA-20 east 2 miles to WA-153, then south 12 miles to County Rd 1029/1034 (signed for Foggy Dew Campground) and follow it about 6 miles as it becomes FR 4340 - pavement ends around mile 4 (bear right) - then continue on FR 4340-300 roughly 4.6 more miles to the trailhead parking area (vault toilet, stock ramp, no potable water). From the trailhead, hike the Eagle Lakes Trail #431 about 5-6 miles, gaining roughly 2,400 ft, to the basin holding Lower Eagle Lake (6,490 ft) and Upper Eagle Lake (7,110 ft) - the trail passes an overlook of Lower Eagle Lake around mile 5.5 with a junction just beyond it (left to Lower Eagle Lake/Horse […]",
+  "descent_text": "Reverse the route. The south and southeast gullies and slopes below the summit are loose gravel and slab: in mid June a slab layer slid free near 7,400 ft, and in August the gully south of the top was slow going. Descend one at a time and do not stand below a partner.",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Slabby rock above the lower cliff band",
+    "notes": "Leaving the trail near Upper Eagle Lake, head northwest through larch stands toward a notch, staying right of the prominent rock wall above the lake, and scramble slabby rock to get above a lower cliff band."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Traverse left below the upper cliff band",
+    "notes": "Traverse left below the next cliff band, then climb steep, loose scree/rock to just below the summit block."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "Class 3",
+    "label": "Summit block finish",
+    "notes": "The final summit block above the loose scree/rock."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "label": "Variation: west slopes from Horsehead Pass",
+    "notes": "For the easier line, continue past Lower Eagle Lake up to Horsehead Pass and climb the peak's west slopes."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Trail",
+    "notes": "Crater Creek Trailhead (4,750 ft) via Eagle Lakes Trail #431; crosses Crater Creek and passes the Crater Creek Trail #416 junction at 0.7 mi",
+    "pitch": "1"
+   },
+   {
+    "pd": 2,
+    "grade": "Trail/Class 1",
+    "notes": "Continue on Eagle Lakes Trail #431 to an overlook of Lower Eagle Lake (~5.5 mi), then the Upper Eagle Lake Trail #431A junction at 5.7 mi, reaching Upper Eagle Lake (~6.2 mi, 7,110 ft)",
+    "pitch": "2"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 2",
+    "notes": "Leave the trail at Upper Eagle Lake; boulder-hop/ascend talus and scree northwest toward the base of the summit cliffs",
+    "pitch": "3"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3",
+    "notes": "Work through the cliff bands: right through the larches to a notch and slabby rock above the lower band, then left beneath the upper band, and up steep, loose scree and rock to just below the summit block",
+    "pitch": "4"
+   },
+   {
+    "pd": 5,
+    "grade": "Class 3",
+    "notes": "Short, exposed final scramble to the summit block, on climber's left near the top",
+    "pitch": "5"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_carru_scramble",
+  "name": "South Slopes Scramble",
+  "discipline": "scrambling",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 8595,
+  "approach": "Two standard approaches leave from the Harts Pass Road (FR 5400) area near Slate Peak (~6,900-7,400 ft, one of the highest drivable roads in Washington): (1) the shortest line drops from Slate Pass/Buckskin Ridge down the Middle Fork Pasayten River to Fred's Lake/Fred's Pass, then crosses upper Eureka Creek toward Shellrock Basin below the Carru-Lago-Osceola cirque — about 15 miles one-way; (2) the Monument Creek Trail, also off Harts Pass Road, is roughly 19 miles one-way with more up-and-down elevation change. Pasayten trails are lightly maintained — expect blowdown on the Middle Fork Pasayten Trail and stretches where the tread is fainter than GPS basemaps suggest, so off-trail navigation […]",
+  "descent_text": "Reverse the route. In late June the lower descent toward the river from the col was brushy, worst at the very bottom, and the upper scree allowed quick boot-skiing that avoids the Class 3 bits.",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "South/southeast talus slopes",
+    "notes": "From a Shellrock Basin or Eureka Creek camp, climb the talus gully that drops south from the Carru-Lago col, then scramble the southeast ridge and upper south slopes to the summit."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 2",
+    "notes": "Scree and talus slopes leading toward the base of the summit gully below the Carru-Lago col; loose underfoot with several parallel ribs that require route-finding.",
+    "pitch": "Lower slopes",
+    "lengthM": null
+   },
+   {
+    "pd": 2,
+    "grade": "Class 3",
+    "notes": "Ascend the scree/talus gully dropping from the Carru-Lago col, working through short rock steps/cliff bands until the terrain opens and flattens near the col.",
+    "pitch": "Gully through cliff band",
+    "lengthM": null
+   },
+   {
+    "pd": 3,
+    "grade": "Class 2-3",
+    "notes": "From the flat area near the col, follow the broad southeast ridge/upper south slopes to the summit, staying well back from the cliffed north face.",
+    "pitch": "Southeast ridge to summit",
+    "lengthM": null
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_challenger_challenger_glacier",
+  "name": "Challenger Glacier",
+  "discipline": "alpine",
+  "grade": "5.5",
+  "pitches": 1,
+  "high_point_ft": 8207,
+  "approach": "Two approaches are in common use, both starting from the Hannegan Pass Trailhead (end of FS Road 32/Ruth Creek Rd off WA-542). Hannegan Pass Trail #674 climbs a well-graded ~2,000 ft over 4 miles to Hannegan Pass (5,100 ft), the last reliable easy water and the split point for both options. Route A - Whatcom Pass: from the pass, descend a steep, deceptively long ~2,500 ft into the Chilliwack River valley (Boundary Camp), ford the Chilliwack River (log crossings here are unreliable and have caught out parties who lost the crossing and had to bushwhack), then follow the Chilliwack River Trail up through Copper Creek Camp (reliable water, pit toilet, ~7.5 mi from the trailhead) and on to Whatco […]",
+  "descent_text": "Reverse the ascent line in essentially all cases - this is not a route with an independent descent gully. From the true summit, downclimb or rappel the short 5.5-5.7 summit pitch: a single rappel off the summit block gets a party back to the top of the 3rd-class scramble. A 30m rope is sufficient for this rappel with a few feet to spare (some parties carry a 40m rope for margin, which is more than […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "Class 4",
+    "label": "Gaining the Challenger Glacier from Perfect Pass",
+    "notes": "Drop onto the glacier at about 7,000-7,200 ft from Perfect Pass or the Wiley Lake basin; the exact entry point shifts year to year with crevasse conditions. Depending on melt-out, getting off Perfect Pass camp can involve roughly 200 ft of wet class 4 downclimbing and sometimes a short rappel across a moat."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Bergschrund and glacier snow to the summit rocks",
+    "notes": "Cross a bergschrund, then climb steepening snow — a snow arete in late season — toward the base of the summit rocks. Late-season hazard just below the summit rocks: a moat reported up to about 5 ft wide and occasionally impassable, forcing a detour to find a snow bridge."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "Class 3",
+    "label": "Scramble to the base of the summit pitch",
+    "notes": "A clean 3rd-class scramble takes the final approach to the true summit rock."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "class": "5.5-5.7",
+    "label": "Summit rock pitch",
+    "notes": "A short pitch, roughly 50 ft, well protected on solid unbroken rock. Many parties fix a handline from the summit rappel anchor down to the top of the scramble to manage the exposure."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "5.5-5.7",
+    "notes": "Roughly 40 feet of climbing leads to the top of the summit rocks. Fixed pitons and an old fixed cam are present but should not be relied upon as the sole anchor. The crux is a brief section, rated 5.7+, on reasonably solid rock. Belayed ascent is standard; an inverted V rappel anchor is established at the top by modern parties. Excellent protection available from both natural features and fixed gear. The moves are sustained and exposed.",
+    "pitch": "1 (Summit Pitch)"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_chaval_scramble",
+  "name": "West Route",
+  "discipline": "scrambling",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 7127,
+  "approach": "The hike-in starts where FR-16 (Illabot Creek Road) reaches the Arrow Creek switchback (~2,220 ft) — this is the trailhead, not a formal one. A boot/fisherman's path leaves the road roughly 20 yards west of the Arrow Creek crossing and follows the south (right) bank of Illabot Creek upstream through old growth; it's reasonably distinct and has occasional flagging at the ambiguous spots, but it is unmaintained and unsigned, so expect some searching. Follow it about a mile, then turn right, uphill, at the first significant side creek. The crossing near the confluence can be an easy boulder-hop by late summer or a genuine wet ford in early season, so check flow before committing (it's the appro […]",
+  "descent_text": "Descent is a reversal of the ascent line, not a walk-off in a different direction: downclimb the same diagonal west-face ramp back down to roughly 4,000-4,300 ft, re-enter the gully/cliff-band system, and pick back down through the brush and slide-alder benches to regain Illabot Creek, re-crossing the side creek near the same spot used on the way up before following the fisherman's path back to th […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Left-to-right diagonal ramp, west face",
+    "notes": "At the base of Chaval's broad west face the ascent line's obvious left-to-right diagonal ramp begins. The gullies just below the west face are avalanche terrain and should not be crossed in unstable early-season snow; steep sidehilling with real exposure starts once above treeline. The source text describes nothing above the start of the ramp."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 1-2",
+    "notes": "Arrow Creek switchback on Illabot Creek Road, fisherman's path up Illabot Creek, a creek crossing, slide alder, and the cliff-and-gully band at 4,000-4,300 ft to the open west slopes",
+    "pitch": "Approach"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2-3",
+    "notes": "Traverse and climb east across the open west-facing slopes, over the ridge pass near 5,920 ft to its north side, to the base of the west face and its diagonal ramp",
+    "pitch": "West slopes to the ramp"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 3-4 / steep snow",
+    "notes": "Snow ramp, or heather-and-rock band to the left of the ramp, to the summit; crampons/axe typically needed",
+    "pitch": "Summit Pyramid"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_claywood_standard",
+  "name": "Standard Route",
+  "discipline": "mountaineering",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 6836,
+  "approach": "From the Obstruction Point Trailhead (6,150 ft), reached by the narrow, unpaved Obstruction Point Road that leaves Hurricane Ridge Road just below Hurricane Ridge, follow the Grand Pass Trail along open Lillian Ridge, then down into Grand Valley past Grand and Moose Lakes and up past Gladys Lake to Grand Pass (6,488 ft) at about 6 miles. Net gain to the pass is only a few hundred feet, but the trail first loses well over 1,000 ft into the valley, so total climbing to the pass is close to 2,000 ft. Beyond Grand Pass the trail drops steeply into Cameron Basin, then climbs steeply to Cameron Pass (6,448 ft), the highest trail-served pass in the park; the last part of that climb is loose and roc […]",
+  "descent_text": "This is a walk-off and downclimb; no rappels are needed. Reverse the class 2-3 scramble carefully on the loose shale, then return east-northeast over the talus and heather benches to Lost Pass and back to camp. To exit, climb out of Lost Basin to Cameron Pass, descend steeply into Cameron Basin, climb back over Grand Pass and follow the Grand Pass Trail through Grand Valley and along Lillian Ridge […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "class": "class 2-3",
+    "label": "Lost Pass to the summit",
+    "notes": "Leave the trail at Lost Pass and climb west-southwest off-trail over heather benches and talus. The final several hundred feet to the 6,836 ft summit are scrambling on broken shale and loose scree, with a short class 3 step on the west side of the summit block."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 1 trail",
+    "notes": "About 6 miles on the Grand Pass Trail from Obstruction Point along Lillian Ridge, down through Grand Valley and up to Grand Pass (6,488 ft), with close to 2,000 ft of total climbing.",
+    "pitch": "Grand Pass Trail to Grand Pass"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 1 trail",
+    "notes": "A steep descent into Cameron Basin, then a steep climb, loose and rocky in spots, to Cameron Pass (6,448 ft). Snow lingers on the pass into midsummer.",
+    "pitch": "Cameron Basin and Cameron Pass"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 1 primitive trail",
+    "notes": "Down from Cameron Pass into Lost Basin at the head of the Lost River and on to Lost Pass (5,570 ft), the notch between Lost Peak and Claywood.",
+    "pitch": "Lost Basin to Lost Pass"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 2-3",
+    "notes": "Off-trail west-southwest from Lost Pass over heather benches and talus, finishing on broken shale and loose scree with a short class 3 step on the west side of the summit block.",
+    "pitch": "Lost Pass to the summit"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_constance_north_chimney",
+  "name": "North Chimney (Standard Route)",
+  "discipline": "scrambling",
+  "grade": "Class 4",
+  "pitches": null,
+  "high_point_ft": 7756,
+  "approach": "Park at the Dosewallips Road washout (~600 ft), reached via about 8.5 miles of FR 2610 from US 101 at Brinnon (closed to vehicles since a 2002 washout). From the gate, walk or mountain-bike the old roadbed roughly 5 more miles up the Dosewallips valley to the signed, unmaintained Lake Constance climbers' path (no official Forest Service trail number — this is a boot path, not a maintained trail). The path launches almost immediately into sustained, root-and-log 'veggie belay' climbing through old burn debris for the first ~0.4 mile before old-growth forest closes in. At about 0.8 mile you pass Half Acre Rock, a large monolith with established campsites and a common water/rest stop on Constan […]",
+  "descent_text": "There is no walk-off — cliffs guard every side of Mount Constance, so essentially all parties reverse the ascent line. From the summit, downclimb the North Chimney back down the north side of the summit block to the notch; most parties downclimb this short (~60-80 ft) 3rd/4th-class chimney free rather than rope up, and many parties describe doing the entire route, up and down, with zero rappels. T […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "South Chute",
+    "notes": "A long, narrowing scree gully out of Avalanche Canyon. Start angling up it as soon as the twin rock towers called the 'Cat Ears' come into view above — entering here rather than lower gets you onto firmer, less-eroded ground. About 1,900 ft of scree above the lake to a saddle/notch near 6,560-6,600 ft below the Cat Ears; snow-covered and easier in June, bare and miserable by late summer."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Second gully to the 7,300 ft notch",
+    "notes": "From the saddle, descend a short ~150 ft, then climb a second scree gully to a ridge notch near 7,300 ft. Loose talus and scree throughout."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "class": "Class 3, occasionally Class 4",
+    "label": "The upper 'maze' — Terrible or Finger Traverse",
+    "notes": "Two options from the notch: the Terrible Traverse, an airy snow-and-rock traverse above a huge cliff at roughly 7,435 ft where a fall would be fatal (several snow pickets advisable for protection in early season); or the Finger Traverse, a downsloping, fingers-jammed-in-a-crack ledge above another cliff, marked by old rusty pitons that some parties use as a solo-belay anchor. Both feed into class 3, occasionally class 4 terrain leading to the base of the ~60 ft summit block."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "class": "3rd class",
+    "label": "North Chimney on the summit block",
+    "notes": "The ~60 ft summit block is climbed by its north side; graded 3rd class but reported by many as feeling like easy 4th class. Tops out at the 7,756 ft summit."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Trail, Class 2",
+    "notes": "Closed Dosewallips Road to the Lake Constance Trailhead, then the steep trail (~3,200-3,300 ft in ~2 miles) to Lake Constance.",
+    "pitch": "Approach"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 2",
+    "notes": "Traverse from the lake into Avalanche Canyon; 'the Thumb' rock marks the entrance to the South Chute.",
+    "pitch": "Avalanche Canyon"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 2-3 scree",
+    "notes": "Loose scree/talus up the chute (about 1,200 ft; roughly 1,900 ft above the lake) to roughly 6,600 ft.",
+    "pitch": "South Chute"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3",
+    "notes": "Cross a saddle, descend ~150 ft, then climb a scree gully to a notch on the summit ridge.",
+    "pitch": "Saddle and upper gully"
+   },
+   {
+    "pd": 5,
+    "grade": "Class 3-4, exposed",
+    "notes": "Down-sloping ledge above a sheer drop, worked with finger holds; class-4 bypass available to the west.",
+    "pitch": "Finger Traverse"
+   },
+   {
+    "pd": 6,
+    "grade": "Class 3-4, exposed",
+    "notes": "The alternative to the Finger Traverse: an exposed crossing of steep snow or scree above a large cliff; passability varies with snow/ice cover by season.",
+    "pitch": "Terrible Traverse"
+   },
+   {
+    "pd": 7,
+    "grade": "Class 3-4",
+    "notes": "Chimney on the north side of the summit block leads to the final short scramble to the true summit.",
+    "pitch": "North Chimney"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_custer_standard",
+  "name": "Standard Route / South Side",
+  "discipline": "mountaineering",
+  "grade": "Class 3",
+  "pitches": 0,
+  "high_point_ft": 8630,
+  "approach": "From the Depot Creek trailhead (reached via the unsigned dirt spur off Chilliwack Lake Road in BC), follow the old Depot Creek logging-road grade south about 3.2 miles (drivable in part, to a washout) to its end, then about 150 yards of trail through old growth to the border obelisk (Monument 65, about 2,750 ft) and trail register, then continue on the fading Depot Creek path up the valley. The first stretch follows an old roadbed for under a mile before it vanishes into forest; for roughly 3 miles the route weaves through timber and brush with no consistent tread. At the valley's headwall (about 3,800 ft at its base to 4,800 ft at its top) the trail parallels a waterfall on Depot Creek — ex […]",
+  "descent_text": "Descend by the same line: the loose South Ridge back down to the 8,260-ft notch, then downclimb the short crux gully (three accounts describe this as a Class 3-4 downclimb; short-rope or a single short rappel off a natural rock/boulder anchor is reasonable if the gully is wet, icy, or a party is uncomfortable downclimbing — trip reports from parties on Custer's south side describe a rap anchor slu […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Broken buttress southwest of Lake Ouzel",
+    "notes": "From camp, scramble up the large broken buttress southwest of the lake (cairned to aid the return); partway up the buttress traverse far climber's-right, then continue up to gain the Redoubt Glacier easily."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Redoubt Glacier to the 8,260-ft notch",
+    "notes": "Cross/skirt the glacier — crevasse hazard, rope up if conditions warrant — to reach the obvious SW basin near 7,700 ft below Custer's summit, then go on to the notch at 8,260 ft just south of the true summit."
+   },
+   {
+    "cr": 3,
+    "n": 3,
+    "label": "Summit gully (crux)",
+    "notes": "A short, vertical, 6-8-ft-wide rock gully with occasional ice breaks through the notch; this is the technical crux of the ascent."
+   },
+   {
+    "cr": 4,
+    "n": 4,
+    "label": "South Ridge to the summit",
+    "notes": "Above the gully, follow the loose, chossy South Ridge — widely regarded as some of the worst rock quality in the Cascades, so test every hold — the remaining short distance to the summit."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "notes": "8-9 miles, about 3,600 ft elevation gain, 5-6 hours. Trail follows old valley, passes steep waterfall section with wet rock requiring careful scrambling or rope assist.",
+    "pitch": "Approach: Depot Creek valley trail to Ouzel Lake"
+   },
+   {
+    "pd": 2,
+    "notes": "Semi-open slopes transitioning to alpine around 6,200 ft. Class 2-3 scrambling with minor cliffbands to negotiate. Approximately 2,000 ft elevation gain, 1-2 hours. Rock is very loose throughout.",
+    "pitch": "Ouzel Lake to SW basin (7,700 ft)"
+   },
+   {
+    "pd": 3,
+    "notes": "Continued Class 3 scrambling on unstable volcanic breccia. Route-finding is straightforward but loose rock is a constant hazard. Approximately 560 ft gain, 1 hour.",
+    "pitch": "SW basin to 8,260-ft notch"
+   },
+   {
+    "pd": 4,
+    "notes": "Final Class 3-4 scramble on notably chossy South Ridge. About 390 ft gain, 30-45 minutes. This section demands helmets and careful foot placement. Descent of this section is the crux and may require rope.",
+    "pitch": "8,260-ft notch to summit via South Ridge"
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_daniel_daniel_glacier",
+  "name": "Daniel Glacier / Southeast Slopes",
+  "discipline": "mountaineering",
+  "grade": "Class 3",
+  "pitches": null,
+  "high_point_ft": 7960,
+  "approach": "From the Cathedral Rock/Deception Pass trailhead at the end of FR-4330 (elev. ~3400 ft), start on Cathedral Rock Trail #1345 (not the Deception Pass Trail #1376, which leaves the north end of the same lot), which climbs steadily through forest. At about 2 miles, pass the signed junction with Trail Creek Trail #1332 and continue straight; the main trail passes Squaw Lake shortly after. The trail continues climbing for roughly two more miles, breaking out of trees into subalpine meadows and switchbacks, and tops out at Cathedral Pass (~5,600 ft, roughly 4.2-4.5 miles in) at a junction with the Pacific Crest Trail. From the pass, drop briefly toward Deep Lake on the PCT; at a switchback partway […]",
+  "descent_text": "Descend by reversing the ascent line: from the summit area, downclimb the loose scree/talus band beside the Daniel Glacier remnant back to the 7600 ft saddle below the East Summit, then retrace the climbers' trail traversing scree beneath the East Summit back onto the crest of the Southeast Ridge. From there, drop the braided boot paths back down through talus and heather to Peggy's Pond -- in ear […]",
+  "climbing_route": [
+   {
+    "cr": 1,
+    "n": 1,
+    "label": "Southeast Ridge crest to the 7600-ft saddle",
+    "notes": "From the ridge crest around 6800-7000 ft, the route traverses climbers' trail and open scree below the East Summit (7899 ft) — faint where it first leaves the ridge, then well-defined — to a saddle around 7600 ft between the East and Middle Summits. Loose talus and route-finding uncertainty below the East Summit."
+   },
+   {
+    "cr": 2,
+    "n": 2,
+    "label": "Final slopes to the West Summit",
+    "notes": "From the saddle, the final few hundred feet to the true (West) summit (7,960 ft) cross a mix of loose talus, lingering snowfields, and the rocky margin of the Daniel Glacier remnant on the mountain's north side. Carry an ice axe and light crampons even in summer — snow patches can be firm in the morning and steep enough to want them — and the Daniel/Lynch Glacier ice on the north side opens real crevasses by late summer, so stay on the rock/scree spine rather than wandering onto glacier ice."
+   }
+  ],
+  "pitch_detail": [
+   {
+    "pd": 1,
+    "grade": "Class 1 trail",
+    "notes": "Well-maintained switchback trail through forest and alpine meadows. Gain 2,150 ft. 1.5-2 hours.",
+    "pitch": "Cathedral Rock Trailhead to Cathedral Pass (4.5 miles)"
+   },
+   {
+    "pd": 2,
+    "grade": "Class 1-2",
+    "notes": "Alpine meadow traverse with some snow patches possible. Elevation 5,600 ft. 30-45 minutes.",
+    "pitch": "Cathedral Pass to Peggy's Pond (1 mile)"
+   },
+   {
+    "pd": 3,
+    "grade": "Class 2-3",
+    "notes": "Braided cat-trails through alpine meadows, then scrambling over talus and scree. Faint climber's trail over rocky terrain. 1-1.5 hours.",
+    "pitch": "Peggy's Pond to Southeast Ridge saddle"
+   },
+   {
+    "pd": 4,
+    "grade": "Class 3",
+    "notes": "Exposed scrambling with significant drop-offs. Loose, steep scree. Class 3 gendarmes and moves. 45 min-1 hour.",
+    "pitch": "Southeast Ridge saddle to East Summit"
+   },
+   {
+    "pd": 5,
+    "grade": "Class 2",
+    "notes": "From below the East Summit, traverse west to the Middle Summit on scree and lingering snow, staying low at about the same elevation rather than climbing toward the crest. Keep off the crevassed glacier ice to the north. 45 min-1.5 hours depending on conditions.",
+    "pitch": "East Summit to Middle Summit"
+   },
+   {
+    "pd": 6,
+    "grade": "Class 2-3",
+    "notes": "Final scramble along ridge to highest summit (true Mount Daniel). Exposed but brief. 30-45 minutes.",
+    "pitch": "Middle Summit to West Summit"
+   }
+  ]
+ }
+]

@@ -1,0 +1,31 @@
+[
+ {"id":"wa_lemah_two_goatshead_spire","waypoints":[],"unresolved":"No source found for Goatshead Spire itself; WTA Pete Lake and Lemah Meadow figures disagree with each other (4.5 vs about 5.8 mi to Pete Lake), so nothing recorded."},
+ {"id":"wa_dark_side_of_liberty","trailhead":"Washington Pass east-side hairpin pullout","waypoints":[
+  {"add":true,"type":"Trailhead","name":"Washington Pass east-side hairpin pullout","distMi":0,"sources":["https://www.mountainproject.com/area/105797864"],"note":"MP area text: east-face routes park at the overlook just above the east hairpin"},
+  {"add":true,"type":"Base","name":"Liberty Bell east face base","distMi":1.0,"sources":["https://summitpost.org/liberty-bell-mountain/150250"],"note":"SummitPost: about a mile of hiking from the hairpin parking to the east face"}],
+  "unresolved":"No published distance to the Liberty Bell summit or elevation of the base."},
+ {"id":"wa_liberty_bell_freedom_or_death","trailhead":"Washington Pass east-side hairpin pullout","waypoints":[
+  {"add":true,"type":"Trailhead","name":"Washington Pass east-side hairpin pullout","distMi":0,"sources":["https://www.mountainproject.com/area/105797864"],"note":"MP area text: east-face routes park at the overlook just above the east hairpin"},
+  {"add":true,"type":"Base","name":"Liberty Bell east face base","distMi":1.0,"sources":["https://summitpost.org/liberty-bell-mountain/150250"],"note":"SummitPost: about a mile of hiking from the hairpin parking to the east face"}],
+  "unresolved":"No published distance to the summit."},
+ {"id":"wa_liberty_bell_freedom_rider","trailhead":"Washington Pass east-side hairpin pullout","waypoints":[
+  {"add":true,"type":"Trailhead","name":"Washington Pass east-side hairpin pullout","distMi":0,"sources":["https://www.mountainproject.com/area/105797864"],"note":"MP area text: east-face routes park at the overlook just above the east hairpin"},
+  {"add":true,"type":"Base","name":"Liberty Bell east face base","distMi":1.0,"sources":["https://summitpost.org/liberty-bell-mountain/150250"],"note":"SummitPost: about a mile of hiking from the hairpin parking to the east face"}],
+  "unresolved":"No published distance to the summit."},
+ {"id":"wa_live_free_or_die","trailhead":"Washington Pass east-side hairpin pullout","waypoints":[
+  {"add":true,"type":"Trailhead","name":"Washington Pass east-side hairpin pullout","distMi":0,"sources":["https://www.mountainproject.com/area/105797864"],"note":"MP area text: east-face routes park at the overlook just above the east hairpin"},
+  {"add":true,"type":"Base","name":"Liberty Bell east face base","distMi":1.0,"sources":["https://summitpost.org/liberty-bell-mountain/150250"],"note":"SummitPost: about a mile of hiking from the hairpin parking to the east face"}],
+  "unresolved":"No published distance to the summit."},
+ {"id":"wa_lichtenberg_mountain_west_face","waypoints":[],"unresolved":"Lake Valhalla 3.5 mi already stored and agrees with WTA (7.0 mi round trip). No published distance to the summit found."},
+ {"id":"wa_lichtenberg_mountain_west_face_west_rib","waypoints":[
+  {"i":3,"name":"Lake Valhalla","distMi":3.5,"sources":["https://www.wta.org/go-hiking/hikes/lake-valhalla"],"note":"WTA Smithbrook route 7.0 mi round trip, halved"}],
+  "unresolved":"No published distance for the boulders, Smith Brook, Lichtenwasser Lake or summit. SummitPost puts the lake about 3 mi (1 + 2) from the trailhead, a little under WTA."},
+ {"id":"wa_lincoln_peak_standard","waypoints":[],"unresolved":"Nothing found."},
+ {"id":"wa_northwest_face_4","waypoints":[],"unresolved":"No published mileages found for the Dingford Creek approach to Little Big Chief."},
+ {"id":"wa_little_sister_southeast_ridge","waypoints":[],"unresolved":"Nothing found; no trailhead stored."},
+ {"id":"wa_ellen_pea","waypoints":[],"unresolved":"MP gives times only (1 h to lower ledge, 1 h 10 to upper ledge), no mileage. The stored 1.2 mi has no source I could find."},
+ {"id":"wa_the_exorcism_of_mark_hanna","waypoints":[],"unresolved":"MP gives times only, no mileage."},
+ {"id":"wa_the_l_h_route_free_variation","waypoints":[],"unresolved":"MP gives times only, no mileage."},
+ {"id":"wa_the_tiger","waypoints":[],"unresolved":"MP gives times only, no mileage."},
+ {"id":"wa_baring_mountain_east_face","waypoints":[],"unresolved":"WTA gives Barclay Lake 2.2 mi, but the Baring route leaves the trail after under a third of a mile; no published figure to the summit (only user GPS tracks)."}
+]

@@ -1,0 +1,314 @@
+[
+ {
+  "id": "nm_rawhide",
+  "trailhead": "Sandia Crest parking area",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Sandia Crest parking area",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105862607"
+    ],
+    "note": "MP Echo Canyon page: approach starts at the Sandia Crest lot"
+   },
+   {
+    "type": "Junction",
+    "name": "Crest Spur and La Luz Trail junction",
+    "distMi": 0.5,
+    "sources": [
+     "https://www.mountainproject.com/area/105862607"
+    ],
+    "note": "MP: Crest Spur trail is about 0.5 mi to the La Luz junction"
+   }
+  ],
+  "unresolved": "MP says the tower is about 0.3 mi past the Echo Canyon junction, but it is not clear this is the same junction, so no Base or top."
+ },
+ {
+  "id": "nm_yucca_flower_tower",
+  "trailhead": "Sandia Crest parking area",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Sandia Crest parking area",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105862607"
+    ],
+    "note": "MP Echo Canyon page: approach starts at the Sandia Crest lot"
+   },
+   {
+    "type": "Junction",
+    "name": "Crest Spur and La Luz Trail junction",
+    "distMi": 0.5,
+    "sources": [
+     "https://www.mountainproject.com/area/105862607"
+    ],
+    "note": "MP: Crest Spur trail is about 0.5 mi to the La Luz junction"
+   }
+  ],
+  "unresolved": "No firm distance to the tower's top or base (tower is entered by rappel from the rim)."
+ },
+ {
+  "id": "ca_eagle_route",
+  "trailhead": "Eagle Falls Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Eagle Falls Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ],
+    "note": "Trail leaves Emerald Bay toward Eagle Lake"
+   },
+   {
+    "type": "Water",
+    "name": "Eagle Lake",
+    "distMi": 1.0,
+    "sources": [
+     "https://www.gotahoenorth.com/?p=3935",
+     "https://en.wikipedia.org/wiki/Eagle_Falls_trailhead"
+    ],
+    "note": "Guides give about 1 mi one way"
+   },
+   {
+    "type": "Base",
+    "name": "Base of Eagle Lake Buttress",
+    "distMi": 2.0,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ],
+    "note": "MP: roughly 2 mi, 1600 ft of gain, about 1.5 hours"
+   }
+  ],
+  "unresolved": "No separate top distance."
+ },
+ {
+  "id": "ca_east_ridge_route",
+  "trailhead": "Eagle Falls Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Eagle Falls Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ],
+    "note": "Trail leaves Emerald Bay toward Eagle Lake"
+   },
+   {
+    "type": "Water",
+    "name": "Eagle Lake",
+    "distMi": 1.0,
+    "sources": [
+     "https://www.gotahoenorth.com/?p=3935",
+     "https://en.wikipedia.org/wiki/Eagle_Falls_trailhead"
+    ],
+    "note": "Guides give about 1 mi one way"
+   },
+   {
+    "type": "Base",
+    "name": "Base of Eagle Lake Buttress",
+    "distMi": 2.0,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ],
+    "note": "MP: roughly 2 mi, 1600 ft of gain, about 1.5 hours"
+   }
+  ],
+  "unresolved": "No separate top distance."
+ },
+ {
+  "id": "ca_orange_sunshine",
+  "trailhead": "Eagle Falls Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Eagle Falls Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ],
+    "note": "Trail leaves Emerald Bay toward Eagle Lake"
+   },
+   {
+    "type": "Water",
+    "name": "Eagle Lake",
+    "distMi": 1.0,
+    "sources": [
+     "https://www.gotahoenorth.com/?p=3935",
+     "https://en.wikipedia.org/wiki/Eagle_Falls_trailhead"
+    ],
+    "note": "Guides give about 1 mi one way"
+   },
+   {
+    "type": "Base",
+    "name": "Base of Eagle Lake Buttress",
+    "distMi": 2.0,
+    "sources": [
+     "https://www.mountainproject.com/area/105861665"
+    ],
+    "note": "MP: roughly 2 mi, 1600 ft of gain, about 1.5 hours"
+   }
+  ],
+  "unresolved": "No separate top distance."
+ },
+ {
+  "id": "co_southwest_chimney_2",
+  "trailhead": "Cross Mountain Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Cross Mountain Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746421"
+    ],
+    "note": "Named in MP approach"
+   },
+   {
+    "type": "Junction",
+    "name": "Pass between Cross Mountain and Lizard Head",
+    "distMi": 3.0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746421"
+    ],
+    "note": "MP: about 3 mi up the trail; another guide lists 3.25 mi to the Lizard Head trail junction at the base"
+   }
+  ],
+  "unresolved": "No published distance from the pass to the base or top."
+ },
+ {
+  "id": "co_north_ridge_6",
+  "trailhead": "Fourth of July Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Fourth of July Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746397"
+    ],
+    "note": "Named in MP approach"
+   },
+   {
+    "type": "Junction",
+    "name": "Arapaho Pass",
+    "distMi": 3.25,
+    "sources": [
+     "https://www.cmc.org/education-adventure/trips/routes-places/ipw-mount-neva"
+    ],
+    "note": "CMC one-way figure; Forest Service snippet also 3.3"
+   },
+   {
+    "type": "Junction",
+    "name": "Start of north ridge",
+    "distMi": 3.5,
+    "sources": [
+     "https://www.cmc.org/education-adventure/trips/routes-places/ipw-mount-neva"
+    ],
+    "note": "CMC: ridge reached about 3.5 mi"
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Neva",
+    "elev": 12814,
+    "distMi": 4.5,
+    "sources": [
+     "https://www.cmc.org/education-adventure/trips/routes-places/ipw-mount-neva"
+    ],
+    "note": "CMC: 9 mi round trip, 4.5 to the summit"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_northwest_face",
+  "trailhead": "Lake Como Road 2WD trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lake Como Road 2WD trailhead",
+    "distMi": 0
+   }
+  ],
+  "unresolved": "Northwest Face (Black Hand) base and top distances not published. Reviewer dropped Lake Como: 5.25 was derived by subtracting two round trips, not stated."
+ },
+ {
+  "id": "co_west_ridge_and_hourglass_couloir",
+  "trailhead": "Lake Como Road 2WD trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lake Como Road 2WD trailhead",
+    "distMi": 0
+   },
+   {
+    "type": "Summit",
+    "name": "Little Bear Peak",
+    "elev": 14041,
+    "distMi": 7.0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=litt6"
+    ],
+    "note": "14ers.com: 14 mi round trip from the 2WD lot, halved"
+   }
+  ],
+  "unresolved": "Reviewer dropped Lake Como: 5.25 was derived by subtracting two round trips, not stated."
+ },
+ {
+  "id": "co_west_ridge_direct",
+  "trailhead": "Lake Como Road 2WD trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lake Como Road 2WD trailhead",
+    "distMi": 0
+   },
+   {
+    "type": "Summit",
+    "name": "Little Bear Peak",
+    "elev": 14041,
+    "distMi": 7.0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=litt6"
+    ],
+    "note": "14ers.com figure is for the Hourglass route on the same west ridge, 14 mi round trip halved; this direct variant is not separately published"
+   }
+  ],
+  "unresolved": "Summit distance borrowed from the standard route to the same summit. Reviewer dropped Lake Como: 5.25 was derived by subtracting two round trips, not stated."
+ },
+ {
+  "id": "ca_east_arete_6",
+  "trailhead": "Buttermilk Road trailhead",
+  "waypoints": [],
+  "unresolved": "Only a 13.6 mi round-trip total from a trip report (a recording-style figure) and 3 hours to the notch; no stated distance to the base or summit."
+ },
+ {
+  "id": "or_west_ridge",
+  "trailhead": "Pacific Crest Trail trailhead on Highway 20",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Pacific Crest Trail trailhead on Highway 20",
+    "elev": 4700,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountaineers.org/activities/routes-places/mount-washington-north-ridge-oregon"
+    ],
+    "note": "Search snippet: PCT trailhead at 4,700 ft, about 0.5 mi off the road; MP names the PCT trailhead as its recommended start"
+   },
+   {
+    "type": "Junction",
+    "name": "Climbers' trail turnoff from the PCT",
+    "distMi": 3.5,
+    "sources": [
+     "https://www.mountaineers.org/activities/routes-places/mount-washington-north-ridge-oregon"
+    ],
+    "note": "Mountaineers: about 3.5 mi south on the PCT to a cairn; one hiker log says about 3 mi"
+   }
+  ],
+  "unresolved": "No stated distance from the turnoff to the base of the West Ridge or the summit."
+ }
+]

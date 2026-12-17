@@ -1,0 +1,93 @@
+[
+ {
+  "id": "wa_mount_hopper_standard",
+  "name": "Standard Scramble",
+  "area_id": "wa_mount_hopper",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "hazards": [
+   "Loose talus and meadow slopes on the upper mountain",
+   "Steep snow on the approach into early summer",
+   "Very long, remote wilderness approach far from help",
+   "Rockfall, treefall, and landslide hazard in the 2025 Bear Gulch Fire burn scar along the closed Staircase approach corridor",
+   "Largely off-trail, unbridged travel on the longer Duckabush/Marmot Lake alternate approach"
+  ],
+  "obj_haz": [
+   "talus and scree",
+   "brushy off-trail terrain",
+   "lingering early-season snowfields",
+   "route-finding difficulty (no maintained trail beyond First Divide)"
+  ],
+  "approach": "The North Fork Skokomish Trail from Staircase to First Divide and the Home Sweet Home Trail from First Divide down to the Duckabush have been closed since the 2025 Bear Gulch Fire, with no reopening date; check the park's trail conditions before planning. When open, the standard way in starts at the Staircase trailhead (~785 ft) and follows the North Fork Skokomish River Trail up the valley through old-growth forest, past Camp Pleasant to Nine Stream Camp, where the trail fords the river (deep and swift in high snowmelt or heavy rain). Above Nine Stream it climbs steeply past Two Bear Camp, brushy between Two Bear and the divide, to First Divide (4,688 ft), about 12.5 miles from the trailhead. The much longer alternative comes up the Duckabush River Trail and climbs over First Divide from the north past Home Sweet Home. Just below First Divide on the Skokomish side, the long-abandoned Mount Hopper Way leaves the main trail; its tread has gone under brush, so expect to bushwhack south and east through forest, then climb open talus and subalpine meadow toward Mount Hopper's basin below the summit rockwall (high point ~6,120 ft). This upper stretch has real route-finding difficulty: numerous gullies and ribs look equally plausible from below, snow can choke the gully well into summer (ice axe advisable), and the final scramble features loose rock underfoot — expect to backtrack if you pick the wrong line. Most parties make it a multi-day trip, camping at Two Bear Camp, First Divide or Home Sweet Home rather than pushing car-to-car. A shorter but steeper off-trail alternative starts at Lake of the Angels, reached by the Putvin Trail: cross the ridge, drop into the valley below Mount Stone, then climb the ridge west of Stone toward Hopper.",
+  "overview": "Mount Hopper (6,120 ft) is a deep-interior Olympic summit in the Daniel J. Evans Wilderness of Olympic National Park, on the Skokomish–Duckabush divide near First Divide. Its line parent is Mount Steel (6,612 ft), about 1.96 miles west-northwest; Mount Duckabush, Mount LaCrosse, and White Mountain are also nearby. The peak is named for brothers Stanley and Roland Hopper, sons of a Singer Sewing Machine Company executive — Stanley took part in W. G. Steel's 1906 ascent of neighboring Mount Steel. The standard Class 2 line is straightforward climbing, but the historically standard Staircase/North Fork Skokomish approach has been closed since the 2025 Bear Gulch Fire, and so has the Home Sweet Home Trail over First Divide that the longer Duckabush River Trail alternative needs, with no reopening date on the park's trail-conditions page updated September 14, 2026.",
+  "descent_text": "Descend by reversing the ascent line: downclimb the same gully/rib system off the summit rockwall back down through the steepest rock step, then the easier talus and heather below it, back to the basin and First Divide (4,688 ft). This is a scramble route with no fixed anchors or bolted stations reported anywhere on it — the standard descent is careful downclimbing, facing in through the steeper rocky steps near the top where the wall lays back into a short climbable face. Some parties uncomfortable reversing that headwall step opt for a single, short rappel off a natural anchor (slung horn or block — bring webbing/cord, since none is fixed in place) to protect the crux; this is optional, not required, so plan on 0 fixed rappels for a typical descent. Watch for loose rock and rockfall onto any party below in the gully system, and re-identify your ascent gully carefully from above — the same routefinding hazard (many similar-looking gullies and ribs) applies in reverse and is arguably worse on the way down. From First Divide, reverse the North Fork Skokomish Trail about 12.5 miles to Staircase (or, if you came in from the Duckabush, drop past Home Sweet Home to the Duckabush River Trail and walk it out). Both trails off First Divide, the Home Sweet Home Trail toward the Duckabush and the North Fork Skokomish Trail to Staircase, are currently closed after the 2025 Bear Gulch Fire; check the park's trail status before planning.",
+  "approach_variants": [
+   {
+    "name": "First Divide from the Duckabush and Marmot Lake",
+    "trip": {
+     "bivy": [
+      {
+       "elev": 2694,
+       "name": "Upper Duckabush junction camp — the link between First Divide and the Duckabush head",
+       "role": "route",
+       "type": "camp",
+       "notes": "This is a connector rather than a destination, and it matters because of where it sits: the point where the trail down from First Divide and Home Sweet Home meets the Duckabush River trail coming up from the east and the O'Neil Pass trail heading west. If you are going for Mount Duckabush from Staircase, you come over First Divide, drop to this junction, and climb again toward Marmot Lake or O'Neil Pass — so the day involves losing about 1,600 ft off the divide and regaining it, which is the reason the peak feels harder than its distance suggests. Camping here is what makes that carry manageable. It is deep valley forest with no views, and it is a long way from anywhere in every direction; treat it as a place to sleep between two big days rather than a base for anything.",
+       "water": "Reliable — the Duckabush River at the junction",
+       "permit": "A wilderness permit is required, reserved through the federal recreation booking site; not a quota camp and usually available. Bear canisters are required. Below the fire line, so fires are allowed in the established rings outside seasonal bans.",
+       "capacity": "A modest forested camp at the trail junction, a few sites; lightly used because almost everyone is passing through"
+      }
+     ],
+     "approachLogistics": {
+      "trailhead": "Duckabush Trailhead (end of FS Road 2510-060)",
+      "trailheadLat": 47.68516,
+      "trailheadLng": -123.03968
+     }
+    },
+    "notes": "The historic Skokomish approach is closed by fire damage, and so is this one where it leaves the Duckabush: the park lists the Home Sweet Home Trail, from the Duckabush River Trail junction over First Divide, closed for the 2025 Bear Gulch Fire with no reopening date (trail-conditions page updated September 14, 2026), so no open trail reaches First Divide while the closure stands. When it reopens, the way in is the long Duckabush valley over Big Hump to Marmot Lake, then back to the Home Sweet Home junction and over First Divide. Roughly double the old distance and firmly a multi-day trip with a camp at the lake or at Home Sweet Home.",
+    "objHaz": [
+     "talus and scree",
+     "brushy off-trail terrain",
+     "lingering early-season snowfields",
+     "route-finding"
+    ],
+    "season": "Mid-July to September",
+    "hazards": [
+     "Home Sweet Home Trail over First Divide closed since the 2025 Bear Gulch Fire, no reopening date",
+     "Long Duckabush valley approach, largely off-trail and unbridged on the Marmot Lake alternate",
+     "Burn-scar hazard trees and rockfall along the closed corridor",
+     "Many similar gullies and ribs below the summit rockwall; wrong lines wall up",
+     "Snow choking the summit gully well into summer; ice axe advisable",
+     "Loose talus and steep meadow slopes on the upper mountain",
+     "Rockfall onto anyone below in the gully system",
+     "Very long, remote walk-out far from help"
+    ],
+    "whyThisWay": "When coming from the Duckabush side as a longer multi-day trip with a night at Marmot Lake, once the closed trail to First Divide reopens.",
+    "baseFinding": "First Divide is a distinct saddle with Duckabush and Steel to the west and Hopper to the east, and the old climbers' way to the peak splits off here. Do not expect to find it — that tread has been under brush for more than a decade, so treat the saddle itself as the base of the off-trail travel and navigate rather than follow. From the divide, angle east through forest and brush and pop out into open summit meadow, then climb talus toward the rockwall below the top. The identification that actually matters is up there, not at the saddle: several gullies and ribs seam that wall and every one of them looks plausible from the bottom. The one that goes is the line that keeps laying back into short climbable steps; anything that walls up into a blank corner above you is the wrong one, and the honest expectation is that you may back off one and try another. Note a feature at the foot of whichever gully you commit to, because picking it out again from above is harder than finding it from below. The final crest narrows and is impassable in places, so choose your line early."
+   },
+   {
+    "name": "Staircase and the North Fork Skokomish to First Divide",
+    "camps": [
+     "Home Sweet Home — the meadow camp under First Divide for Steel and Hopper"
+    ],
+    "notes": "The historic and shortest way in. From Staircase, follow the North Fork Skokomish trail up the valley to Home Sweet Home and on to First Divide, where the scramble leaves the trail. Fire damage has affected this corridor, so check the park's trail status before planning.",
+    "objHaz": [
+     "talus and scree",
+     "brushy off-trail terrain",
+     "lingering early-season snowfields",
+     "route-finding"
+    ],
+    "hazards": [
+     "North Fork Skokomish Trail closed since the 2025 Bear Gulch Fire, no reopening date",
+     "Rockfall, treefall and landslide hazard in the burn scar along the Staircase corridor",
+     "Deep, swift ford of the river at Nine Stream Camp in high snowmelt or heavy rain",
+     "Brushy, steep trail between Two Bear Camp and First Divide; abandoned Hopper Way tread lost under brush",
+     "Many similar gullies and ribs below the summit rockwall; wrong lines wall up",
+     "Snow on the approach and in the summit gully into early summer",
+     "Loose talus and steep meadow slopes on the upper mountain",
+     "Very long, remote wilderness approach far from help"
+    ],
+    "primary": true
+   }
+  ]
+ }
+]

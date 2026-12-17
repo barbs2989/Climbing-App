@@ -1,0 +1,126 @@
+[
+ {
+  "id": "wa_mount_stuart_gorillas_in_the_mist",
+  "trailhead": "Ingalls Way (Esmeralda Basin / Ingalls Lake) Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Ingalls Way Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/lake-ingalls"
+    ],
+    "note": "WTA trailhead for Lake Ingalls"
+   },
+   {
+    "type": "Junction",
+    "name": "Ingalls Pass",
+    "elev": 6500,
+    "distMi": 3,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/lake-ingalls"
+    ],
+    "note": "WTA says about three miles in; highest point 6,500 ft"
+   }
+  ],
+  "unresolved": "wall sits between Stuart Pass and Goat Pass; no published distance to the base or the summit by this approach"
+ },
+ {
+  "id": "wy_blimpie",
+  "trailhead": "Jackson Hole Mountain Resort upper lot",
+  "waypoints": [],
+  "unresolved": "MP gives only 1.5-3 hours, tram option about 50 min; no mileage in any source read"
+ },
+ {
+  "id": "wy_box_car_arete",
+  "trailhead": "Jackson Hole Mountain Resort upper lot",
+  "waypoints": [],
+  "unresolved": "MP gives only 1.5-3 hours, tram option about 50 min; no mileage in any source read"
+ },
+ {
+  "id": "wy_coombs_crossover",
+  "trailhead": "Jackson Hole Mountain Resort upper lot",
+  "waypoints": [],
+  "unresolved": "MP gives only 1.5-3 hours, tram option about 50 min; no mileage in any source read"
+ },
+ {
+  "id": "wy_exit_tolle",
+  "trailhead": "Jackson Hole Mountain Resort upper lot",
+  "waypoints": [],
+  "unresolved": "MP gives only 1.5-3 hours, tram option about 50 min; no mileage in any source read"
+ },
+ {
+  "id": "wy_naranja_aplastada",
+  "trailhead": "Jackson Hole Mountain Resort upper lot",
+  "waypoints": [],
+  "unresolved": "MP gives only 1.5-3 hours, tram option about 50 min; no mileage in any source read"
+ },
+ {
+  "id": "wy_giant_s_bite_the_big_red_buttress",
+  "trailhead": "Worthen Meadows",
+  "waypoints": [],
+  "unresolved": "no page states Worthen Meadows to Leg Lake one way; Gaia 4.8 mi has no stated start"
+ },
+ {
+  "id": "wy_discovery",
+  "trailhead": "Dickinson Park",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Dickinson Park",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/111042620"
+    ],
+    "note": "MP area text names it as the start"
+   },
+   {
+    "type": "Base",
+    "name": "Monolith Cirque",
+    "distMi": 12,
+    "sources": [
+     "https://www.mountainproject.com/area/111042620"
+    ],
+    "note": "MP area text: twelve miles up the North Fork Trail from Dickinson Park; single source"
+   }
+  ],
+  "unresolved": "the Big Sandy / Jackass Pass alternative is disputed and left out"
+ },
+ {
+  "id": "wy_infinite_jest",
+  "trailhead": "Dickinson Park",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Dickinson Park",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/111042620"
+    ],
+    "note": "MP area text names it as the start"
+   },
+   {
+    "type": "Base",
+    "name": "Monolith Cirque",
+    "distMi": 12,
+    "sources": [
+     "https://www.mountainproject.com/area/111042620"
+    ],
+    "note": "MP area text: twelve miles up the North Fork Trail from Dickinson Park; single source"
+   }
+  ],
+  "unresolved": "the Big Sandy / Jackass Pass alternative is disputed and left out"
+ },
+ {
+  "id": "wy_jenni_s_way",
+  "trailhead": "Lupine Meadows Trailhead",
+  "waypoints": [],
+  "unresolved": "approach is via Cascade Canyon and Valhalla, not the Meadows/Lower Saddle route round 2 gave; no published distance"
+ },
+ {
+  "id": "wy_serendipity_arete",
+  "trailhead": "Lupine Meadows Trailhead",
+  "waypoints": [],
+  "unresolved": "approach is via Cascade Canyon and Valhalla, not the Meadows/Lower Saddle route round 2 gave; no published distance"
+ }
+]

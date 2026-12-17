@@ -4,7 +4,6 @@ import { FONT_MONO } from "../../lib/fonts.js";
 import type { CSSProperties, ReactNode } from "react";
 import { getAvailableItineraries, itinDaysToDraft, blankItinDay, itinDraftToStructured, C, RSL as SL, catOf, ROUTE_GAP, uElev, uDistMi, uMass, SUB_LABEL, shareOrCopy, itinShareText, printSheet, itinSheetHtml, shortDate, hoursNum } from "../../ClimbMatchCore.jsx";
 import { clickable } from "../../lib/clickable";
-import { seasonShort, seasonTidy } from "../../lib/seasonText.js";
 import { BTN, SOLID_LEDGE } from "../../lib/buttonStyles.js";
 import ItineraryEditor from "./ItineraryEditor.tsx";
 import type { Itinerary } from "./ItineraryEditor.tsx";
@@ -125,10 +124,10 @@ function ScheduleFold({schedule}: {schedule: NonNullable<StoredDay["schedule"]>}
       <span style={{flex:1,minWidth:0}}><span style={{fontSize:12.5,fontWeight:700,color:C.blue}}>Hour by hour</span><span style={{fontSize:11.5,color:C.textMuted}}>{" · "+schedule.length+(schedule.length===1?" stop":" stops")+(span?" · "+span:"")}</span></span>
       <Chevron open={open} size={16} color={C.blue}/>
     </button>
-    <div hidden={!open} style={{paddingTop:4,paddingBottom:2}}>{schedule.map((st,si: number)=><div key={si} style={{display:"flex",gap:10,alignItems:"stretch"}}>
+    <div hidden={!open} style={{paddingTop:4,paddingBottom:2}}>{schedule.map((st,si: number)=><div key={si} style={{display:"flex",gap:12,alignItems:"stretch"}}>
       <span style={{flexShrink:0,width:66,fontSize:11.5,fontWeight:700,color:st.time?C.text:C.textMuted,lineHeight:1.35,paddingTop:1,textAlign:"right",wordBreak:"break-word"}}>{st.time||""}</span>
       <div style={{display:"flex",flexDirection:"column",alignItems:"center",flexShrink:0,width:10}}><span style={{width:8,height:8,borderRadius:4,marginTop:4,background:si===schedule.length-1?C.green:C.blue}}/>{si<schedule.length-1?<span style={{flex:1,width:2,background:C.border,marginTop:2}}/>:null}</div>
-      <div style={{flex:1,minWidth:0,paddingBottom:si<schedule.length-1?10:0}}><div style={{fontSize:12.5,color:C.text,lineHeight:1.4,fontWeight:600}}>{st.label}</div>{st.detail?<div style={{fontSize:11.5,color:C.textSub,lineHeight:1.45,marginTop:2}}>{st.detail}</div>:null}</div>
+      <div style={{flex:1,minWidth:0,paddingBottom:si<schedule.length-1?12:0}}><div style={{fontSize:12.5,color:C.text,lineHeight:1.4,fontWeight:600}}>{st.label}</div>{st.detail?<div style={{fontSize:11.5,color:C.textSub,lineHeight:1.45,marginTop:2}}>{st.detail}</div>:null}</div>
     </div>)}</div>
   </div>;
 }
@@ -141,17 +140,17 @@ function DayCard({n,title,objective,figures,note,steps,schedule,onContribute,las
   // Rest day: at least one travel figure is STORED as 0 and none is above 0. A day with only a pack weight is missing data, not rest (review, 2026-11-11).
   const travel=f?[f.gainFt,f.lossFt,f.hours,f.miles].filter(has):[];
   const restDay=travel.length>0&&travel.every(v=>Number(v)===0);
-  return <div style={{...CARD,position:"relative",padding:"11px 13px 12px",marginBottom:ROUTE_GAP}}>{/* THE ROPE: it leaves under the DAY knot and crosses the gap to the next day's knot; the card itself has no left stripe (owner 2026-11-25). */last?null:<span aria-hidden="true" data-rope="" style={{position:"absolute",left:37,bottom:-(ROUTE_GAP+1),width:2,height:ROUTE_GAP+1,background:C.brand}}/>}
-    <div style={{display:"flex",alignItems:"flex-start",gap:9,marginBottom:objective?4:9}}><DayTag n={n}/>{title?<div style={{fontSize:14,fontWeight:700,lineHeight:1.3,minWidth:0}}>{title}</div>:null}</div>
+  return <div style={{...CARD,position:"relative",padding:"12px 12px 12px",marginBottom:ROUTE_GAP}}>{/* THE ROPE: it leaves under the DAY knot and crosses the gap to the next day's knot; the card itself has no left stripe (owner 2026-11-25). */last?null:<span aria-hidden="true" data-rope="" style={{position:"absolute",left:37,bottom:-(ROUTE_GAP+1),width:2,height:ROUTE_GAP+1,background:C.brand}}/>}
+    <div style={{display:"flex",alignItems:"flex-start",gap:8,marginBottom:objective?4:9}}><DayTag n={n}/>{title?<div style={{fontSize:14,fontWeight:700,lineHeight:1.3,minWidth:0}}>{title}</div>:null}</div>
     {objective?<div style={{fontSize:12,color:C.textSub,lineHeight:1.45,marginBottom:9}}><span style={{color:C.label,fontWeight:700}}>Goal: </span>{objective}</div>:null}
-    {restDay?<div style={{fontSize:11.5,color:C.textMuted,background:C.surface,borderRadius:9,padding:"7px 10px",marginBottom:(note||steps)?9:0}}>No travel planned this day.</div>:f&&anyFig?<div style={{display:"flex",gap:4,marginBottom:(note||steps)?9:0}}>
+    {restDay?<div style={{fontSize:11.5,color:C.textMuted,background:C.surface,borderRadius:8,padding:"8px 12px",marginBottom:(note||steps)?9:0}}>No travel planned this day.</div>:f&&anyFig?<div style={{display:"flex",gap:4,marginBottom:(note||steps)?9:0}}>
       <Tile label="Gain" value={has(f.gainFt)?uElev(f.gainFt as number):null} color={C.green}/>
       <Tile label="Loss" value={has(f.lossFt)?uElev(f.lossFt as number):null} color={C.amber}/>
       <Tile label="Time" value={fmtHrs(f.hours)}/>
       <Tile label="Dist" value={has(f.miles)?uDistMi(f.miles as number):null}/>
       <Tile label="Pack" value={has(f.packLb)&&f.packLb?uMass(f.packLb as number):null} color={C.teal}/>
-    </div>:f?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,fontSize:11.5,color:C.textMuted,background:C.surface,borderRadius:9,padding:"7px 10px",marginBottom:(note||steps)?9:0}}><span>No gain, time or distance on file for this day.</span>{onContribute?<button onClick={onContribute} style={{flexShrink:0,minHeight:32,background:"transparent",border:"none",color:C.blue,fontSize:12,fontWeight:700,cursor:"pointer",padding:"0 2px"}}>+ Add</button>:null}</div>:null}
-    {steps&&steps.length>1?<ul style={{margin:0,paddingLeft:18,display:"flex",flexDirection:"column",gap:6}}>{steps.map((s: string,si: number)=><li key={si} style={{fontSize:12.5,color:C.textSub,lineHeight:1.5}}>{cap(s)}</li>)}</ul>:note?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>{cap(note)}</div>:null}
+    </div>:f?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,fontSize:11.5,color:C.textMuted,background:C.surface,borderRadius:8,padding:"8px 12px",marginBottom:(note||steps)?9:0}}><span>No gain, time or distance on file for this day.</span>{onContribute?<button onClick={onContribute} style={{flexShrink:0,minHeight:32,background:"transparent",border:"none",color:C.blue,fontSize:12,fontWeight:700,cursor:"pointer",padding:"0 2px"}}>+ Add</button>:null}</div>:null}
+    {steps&&steps.length>1?<ul style={{margin:0,paddingLeft:18,display:"flex",flexDirection:"column",gap:8}}>{steps.map((s: string,si: number)=><li key={si} style={{fontSize:12.5,color:C.textSub,lineHeight:1.5}}>{cap(s)}</li>)}</ul>:note?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>{cap(note)}</div>:null}
     {schedule&&schedule.length?<ScheduleFold schedule={schedule}/>:null}
   </div>;
 }
@@ -174,7 +173,7 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
   const flagged=k.hazards.filter(h=>!h.official&&h.count>=2).length;
   const peakish=!["trad","sport"].includes(catOf(route));
   // `ink` draws the words in another colour than the tint: blue words on a blue box read badly (owner: "change text to white", check:blue-on-blue).
-  const chip=(t: string,col: string,ic?: ReactNode,ink?: string)=><span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:12,fontWeight:700,color:ink||col,background:col+"22",borderRadius:7,padding:"4px 8px"}}>{ic}{t}</span>;
+  const chip=(t: string,col: string,ic?: ReactNode,ink?: string)=><span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:12,fontWeight:700,color:ink||col,background:col+"22",borderRadius:8,padding:"4px 8px"}}>{ic}{t}</span>;
   const hasPlan=!!(days.length||proseIt);
   // A plan object with a summary but no days still has something to say (review, 2026-11-11).
   const showSummary=hasPlan||!!(it&&it.totalNote);
@@ -183,24 +182,21 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
   // redesign, plan or not: they are the Plan tab's way to Reports and the season guide. They sit in the
   // at-a-glance card when there is one, and on their own above "No trip plan yet" when there is not.
   // No confidence chip here: the TRIP PLAN heading already shows the level, and the page said it twice (owner, 2026-11-19).
-  const chipRow=<div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+  const chipRow=<div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
         {repN?<span {...clickable(()=>onSeeReports&&onSeeReports())} style={{cursor:"pointer"}} title="Jump to trip reports">{chip(repN+(repN===1?" trip report":" trip reports")+" →",C.blue,undefined,C.onSolid)}</span>:chip("0 trip reports",C.textMuted)}
-        {route.season&&peakish?chip("Season: "+seasonShort(route.season),C.teal,<ActionIcon name="calendar" size={12} color={C.teal}/>):null}
-        {/* The month-by-month guide, as a chip that GOES there (owner note 2026-10-28). */}
-        {route.seasonalGuidance&&onSeeSeason&&peakish?<span {...clickable(onSeeSeason)} style={{cursor:"pointer"}} title="Open the month-by-month season guide">{chip(seasonOnConditions?"Month by month · Conditions tab →":"Month by month →",C.blue)}</span>:null}
+        {/* NO season here (owner, 2026-12-02: each field once): the SEASON section on the Conditions tab states the window, the month calendar and When to go. This chip GOES there. */}
+        {(route.season||route.seasonalGuidance||route.bestSeason)&&onSeeSeason&&peakish?<span {...clickable(onSeeSeason)} style={{cursor:"pointer"}} title="Open the season on the Conditions tab">{chip(seasonOnConditions?"Season · Conditions tab →":"Season →",C.blue,<ActionIcon name="calendar" size={12} color={C.blue}/>)}</span>:null}
       </div>;
-  const seasonLong=route.season&&peakish&&seasonShort(route.season)!==seasonTidy(route.season)?route.season:null;
-  const whenToGo=route.bestSeason&&!route.seasonalGuidance&&peakish?route.bestSeason:null;
   const caveat=flagged?<div style={{fontSize:11.5,color:C.amber,lineHeight:1.5,marginTop:2}}>{"Climbers have flagged "+flagged+" hazard"+(flagged!==1?"s":"")+" not in the official info. Check Safety."}</div>:null;
   return <div>
     <SL>Trip plan</SL>
-    {showSummary?<div style={{...CARD,padding:"12px 13px",marginBottom:ROUTE_GAP}}>
+    {showSummary?<div style={{...CARD,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
       <div style={{display:"flex",alignItems:"baseline",gap:8,marginBottom:4}}>
         <span style={{fontSize:20,fontWeight:800,color:C.text,lineHeight:1.1}}>{dayN?dayN+(dayN===1?" day":" days"):"Suggested plan"}</span>
         <span style={{fontSize:11.5,color:C.textMuted}}>{dayN===1?"car to car":dayN>1?"suggested itinerary":"how parties usually do it"}</span>
       </div>
       {it&&it.totalNote?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5,marginBottom:10}}>{it.totalNote}</div>:null}
-      {days.length&&(totG||totL||totMi||totH)?<div style={{display:"flex",gap:5,marginBottom:10}}>
+      {days.length&&(totG||totL||totMi||totH)?<div style={{display:"flex",gap:4,marginBottom:10}}>
         <Tile big label="Gain" value={totG?uElev(totG):null} color={C.green}/>
         <Tile big label="Loss" value={totL?uElev(totL):null} color={C.amber}/>
         <Tile big label="Distance" value={totMi?uDistMi(Math.round(totMi*10)/10):null}/>
@@ -208,21 +204,19 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
       </div>:null}
       {chipRow}
     </div>:<div style={{marginBottom:ROUTE_GAP}}>{chipRow}</div>}
-    {/* "Before you go": the season sentence, When to go, and `cal` — what is left of the plan's note once its road and closure sentences moved to GETTING THERE (owner note 2026-10-28, scripts/oneoff/move-cal-road-notes.mjs). */}
-    {(seasonLong||whenToGo||(it&&it.cal))?<div style={{display:"flex",gap:10,background:C.tealBg,border:"1px solid "+C.tealDim,borderRadius:12,padding:"10px 12px",marginBottom:ROUTE_GAP}}>
+    {/* "Before you go": `cal` only since 2026-12-02 (the season sentence and When to go are SEASON's, on the Conditions tab) — what is left of the plan's note once its road and closure sentences moved to GETTING THERE (owner note 2026-10-28, scripts/oneoff/move-cal-road-notes.mjs). */}
+    {(it&&it.cal)?<div style={{display:"flex",gap:12,background:C.tealBg,border:"1px solid "+C.tealDim,borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
       <span style={{flexShrink:0,paddingTop:1}}><ActionIcon name="info" size={16} color={C.teal}/></span>
-      <div style={{minWidth:0,display:"flex",flexDirection:"column",gap:5}}>
+      <div style={{minWidth:0,display:"flex",flexDirection:"column",gap:4}}>
         <div style={{...SUB_LABEL,color:C.teal}}>Before you go</div>
-        {seasonLong?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5}}>{seasonLong}</div>:null}
-        {whenToGo?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5}}><b style={{color:C.text}}>When to go: </b>{whenToGo}</div>:null}
         {it&&it.cal?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5}}>{it.cal}</div>:null}
       </div>
     </div>:null}
     {days.map((d: StoredDay,i: number)=><DayCard key={i} n={d.n||i+1} title={d.title} objective={d.objective} figures={d} note={d.note} schedule={d.schedule} onContribute={onContribute} last={i===days.length-1&&!parsed.multi}/>)}
     {parsed.multi?parsed.days.map((d,i)=><DayCard key={i} n={d.n} figures={null} note={d.text} steps={splitItinerarySteps(d.text)} last={i===parsed.days.length-1}/>):null}
-    {(!days.length&&!parsed.multi&&proseIt)?(()=>{const steps=splitItinerarySteps(parsed.days[0].text);return <div style={{...CARD,padding:"12px 14px",marginBottom:ROUTE_GAP}}>{steps.length>1?<ul style={{margin:0,paddingLeft:18,display:"flex",flexDirection:"column",gap:7}}>{steps.map((s: string,si: number)=><li key={si} style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>{s}</li>)}</ul>:<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.6}}>{parsed.days[0].text}</div>}</div>;})():null}
+    {(!days.length&&!parsed.multi&&proseIt)?(()=>{const steps=splitItinerarySteps(parsed.days[0].text);return <div style={{...CARD,padding:"12px 16px",marginBottom:ROUTE_GAP}}>{steps.length>1?<ul style={{margin:0,paddingLeft:18,display:"flex",flexDirection:"column",gap:8}}>{steps.map((s: string,si: number)=><li key={si} style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>{s}</li>)}</ul>:<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.6}}>{parsed.days[0].text}</div>}</div>;})():null}
     {(days.length||parsed.multi)?caveat:null}
-    {!hasPlan?<div style={{...CARD,border:"1px dashed "+C.border,padding:"18px 14px",textAlign:"center"}}>
+    {!hasPlan?<div style={{...CARD,border:"1px dashed "+C.border,padding:"18px 16px",textAlign:"center"}}>
       <div style={{display:"flex",justifyContent:"center",marginBottom:6}}><ActionIcon name="calendar" size={22} color={C.textMuted}/></div>
       <div style={{fontSize:13.5,fontWeight:700,color:C.text,marginBottom:4}}>No trip plan yet</div>
       <div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,marginBottom:11}}>Climbed this? Add the day-by-day timing (approach, camps, car to car).</div>
@@ -231,24 +225,24 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
     {onSaveMyItin?<div>
       <SL>My itinerary</SL>
       {!showBuilder?<div>
-        {hasMine?<div style={{...CARD,padding:"4px 13px",marginBottom:ROUTE_GAP}}>
-          {(myItin&&myItin.days||[]).map(function(d: StoredDay,i: number){const last=i===(myItin.days as StoredDay[]).length-1;const bits=[has(d.gainFt)&&d.gainFt?"+"+uElev(d.gainFt as number):null,fmtHrs(d.hours),has(d.miles)&&d.miles?uDistMi(d.miles as number):null].filter(Boolean).join(" · ");return <div key={i} style={{display:"flex",alignItems:"center",gap:9,padding:"9px 0",borderBottom:last?"none":"1px solid "+C.border}}><DayTag n={d.n||i+1}/><div style={{minWidth:0,flex:1}}><div style={{fontSize:13,fontWeight:700,lineHeight:1.3}}>{d.title||"Untitled day"}</div>{bits?<div style={{fontSize:11.5,color:C.textMuted,marginTop:1}}>{bits}</div>:null}</div></div>;})}
+        {hasMine?<div style={{...CARD,padding:"4px 12px",marginBottom:ROUTE_GAP}}>
+          {(myItin&&myItin.days||[]).map(function(d: StoredDay,i: number){const last=i===(myItin.days as StoredDay[]).length-1;const bits=[has(d.gainFt)&&d.gainFt?"+"+uElev(d.gainFt as number):null,fmtHrs(d.hours),has(d.miles)&&d.miles?uDistMi(d.miles as number):null].filter(Boolean).join(" · ");return <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"8px 0",borderBottom:last?"none":"1px solid "+C.border}}><DayTag n={d.n||i+1}/><div style={{minWidth:0,flex:1}}><div style={{fontSize:13,fontWeight:700,lineHeight:1.3}}>{d.title||"Untitled day"}</div>{bits?<div style={{fontSize:11.5,color:C.textMuted,marginTop:1}}>{bits}</div>:null}</div></div>;})}
         </div>:null}
-        <div style={{display:"flex",gap:7,flexWrap:"wrap"}}>
+        <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
           <button onClick={function(){startBuilder(hasMine?myItin:null);}} style={{...BTN,background:hasMine?C.card:C.blueBg,color:hasMine?C.blue:C.onSolid,border:"1px solid "+(hasMine?C.border:C.blueDim)}}>{hasMine?"Edit my plan":"+ Plan your own itinerary"}</button>
           {hasMine?<button onClick={function(){shareOrCopy(route.name+" — plan",itinShareText(myItin,route),notify);}} aria-label="Share my plan" style={{...BTN,background:C.card,color:C.blue,border:"1px solid "+C.border}}>{"Share…"}</button>:null}
           {hasMine?<button onClick={function(){printSheet(route.name+" — plan",itinSheetHtml(myItin,route),notify);}} aria-label="Save my plan as a PDF" style={{...BTN,background:C.card,color:C.blue,border:"1px solid "+C.border}}>{"Save as PDF"}</button>:null}
-          {(hasMine&&crewsForRoute&&crewsForRoute.length)?(pickCrew?<div style={{display:"flex",gap:5,flexWrap:"wrap",alignItems:"center"}}>{crewsForRoute.map(function(c,ci: number){return <button key={c.id} onClick={function(){(onShareItinToCrew as NonNullable<ItineraryViewProps["onShareItinToCrew"]>)(c.id,myItin);setPickCrew(false);}} style={{...BTN,background:C.blueBg,color:C.onSolid,border:"1px solid "+C.blueDim}}>{/* Crews have no name column, so every button used to read "→ Crew". The agreed day tells two crews on one route apart. */"→ "+(c.date?"Crew · "+shortDate(c.date):crewsForRoute.length>1?"Crew "+(ci+1):"Your crew")}</button>;})}</div>:<button onClick={function(){setPickCrew(true);}} style={{...BTN,background:C.card,color:C.green,border:"1px solid "+C.green+"55"}}>Share with crew</button>):null}
+          {(hasMine&&crewsForRoute&&crewsForRoute.length)?(pickCrew?<div style={{display:"flex",gap:4,flexWrap:"wrap",alignItems:"center"}}>{crewsForRoute.map(function(c,ci: number){return <button key={c.id} onClick={function(){(onShareItinToCrew as NonNullable<ItineraryViewProps["onShareItinToCrew"]>)(c.id,myItin);setPickCrew(false);}} style={{...BTN,background:C.blueBg,color:C.onSolid,border:"1px solid "+C.blueDim}}>{/* Crews have no name column, so every button used to read "→ Crew". The agreed day tells two crews on one route apart. */"→ "+(c.date?"Crew · "+shortDate(c.date):crewsForRoute.length>1?"Crew "+(ci+1):"Your crew")}</button>;})}</div>:<button onClick={function(){setPickCrew(true);}} style={{...BTN,background:C.card,color:C.green,border:"1px solid "+C.green+"55"}}>Share with crew</button>):null}
         </div>
       </div>:<div>
         {avail.length?<div style={{marginBottom:11}}>
           <div style={{...SUB_LABEL,marginBottom:6}}>START FROM A SUGGESTED PLAN</div>
-          <div style={{display:"flex",flexDirection:"column",gap:6}}>{avail.map(function(a){const on=pickedKey===a.key;return <button key={a.key} onClick={function(){setDraft({days:itinDaysToDraft(a.itin.days)});setPickedKey(a.key);}} aria-current={on?"true":undefined} style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"10px 12px",borderRadius:9,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:C.card,cursor:"pointer",textAlign:"left",width:"100%",boxSizing:"border-box"}}><div style={{minWidth:0}}><div style={{fontSize:13,fontWeight:700,color:on?C.blue:C.text}}>{a.label}</div>{a.sub?<div style={{fontSize:11.5,color:C.textMuted,marginTop:2}}>{a.sub}</div>:null}</div>{on?<span style={{color:C.blue,fontSize:15,fontWeight:700,flexShrink:0}}>{"✓"}</span>:null}</button>;})}</div>
+          <div style={{display:"flex",flexDirection:"column",gap:8}}>{avail.map(function(a){const on=pickedKey===a.key;return <button key={a.key} onClick={function(){setDraft({days:itinDaysToDraft(a.itin.days)});setPickedKey(a.key);}} aria-current={on?"true":undefined} style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,padding:"12px 12px",borderRadius:8,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:C.card,cursor:"pointer",textAlign:"left",width:"100%",boxSizing:"border-box"}}><div style={{minWidth:0}}><div style={{fontSize:13,fontWeight:700,color:on?C.blue:C.text}}>{a.label}</div>{a.sub?<div style={{fontSize:11.5,color:C.textMuted,marginTop:2}}>{a.sub}</div>:null}</div>{on?<span style={{color:C.blue,fontSize:15,fontWeight:700,flexShrink:0}}>{"✓"}</span>:null}</button>;})}</div>
         </div>:null}
         <ItineraryEditor itin={draft||{days:[blankItinDay()]}} onChange={setDraft}/>
         <div style={{display:"flex",gap:12,marginTop:8}}>
-          <button onClick={function(){setShowBuilder(false);setDraft(null);setPickedKey(null);}} style={{flex:1,padding:9,background:C.card,color:C.textSub,border:"1px solid "+C.border,borderRadius:9,fontSize:13,cursor:"pointer"}}>Cancel</button>
-          <button onClick={saveDraft} disabled={!draftContentDays()} title={draftContentDays()?"":"Add a day title, a note or some numbers first"} style={{flex:2,padding:9,background:draftContentDays()?C.actionSolid:C.surface,boxShadow:(draftContentDays())?SOLID_LEDGE(C):"none",color:draftContentDays()?C.onSolid:C.textMuted,border:"none",borderRadius:9,fontSize:13,fontWeight:700,cursor:draftContentDays()?"pointer":"default"}}>Save my plan</button>
+          <button onClick={function(){setShowBuilder(false);setDraft(null);setPickedKey(null);}} style={{flex:1,padding:9,background:C.card,color:C.textSub,border:"1px solid "+C.border,borderRadius:8,fontSize:13,cursor:"pointer"}}>Cancel</button>
+          <button onClick={saveDraft} disabled={!draftContentDays()} title={draftContentDays()?"":"Add a day title, a note or some numbers first"} style={{flex:2,padding:9,background:draftContentDays()?C.actionSolid:C.surface,boxShadow:(draftContentDays())?SOLID_LEDGE(C):"none",color:draftContentDays()?C.onSolid:C.textMuted,border:"none",borderRadius:8,fontSize:13,fontWeight:700,cursor:draftContentDays()?"pointer":"default"}}>Save my plan</button>
         </div>
       </div>}
     </div>:null}

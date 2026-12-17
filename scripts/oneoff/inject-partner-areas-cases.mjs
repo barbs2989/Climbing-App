@@ -8,9 +8,10 @@ import { execSync } from "child_process";
 const MIG = "supabase/migrations/0311_partner_area_reach_stops_at_the_state.sql"; // the readers' FINAL bodies live here since 0311
 const MIG0 = "supabase/migrations/0300_partner_areas.sql";
 const MIG2 = "supabase/migrations/0303_partners_by_objective_alpine_only.sql";
+const MIG3 = "supabase/migrations/0644_a_logged_objective_is_done.sql"; // match_objectives_of_users and partners_by_objective: their FINAL bodies live here since 0644
 const DB = "lib/db.js";
 const APP = "ClimbMatch.jsx";
-const files = { [MIG]: fs.readFileSync(MIG, "utf8"), [MIG0]: fs.readFileSync(MIG0, "utf8"), [MIG2]: fs.readFileSync(MIG2, "utf8"), [DB]: fs.readFileSync(DB, "utf8"), "lib/db-partners.js": fs.readFileSync("lib/db-partners.js", "utf8"), "lib/db-crews.js": fs.readFileSync("lib/db-crews.js", "utf8"), [APP]: fs.readFileSync(APP, "utf8") };
+const files = { [MIG]: fs.readFileSync(MIG, "utf8"), [MIG0]: fs.readFileSync(MIG0, "utf8"), [MIG2]: fs.readFileSync(MIG2, "utf8"), [MIG3]: fs.readFileSync(MIG3, "utf8"), [DB]: fs.readFileSync(DB, "utf8"), "lib/db-partners.js": fs.readFileSync("lib/db-partners.js", "utf8"), "lib/db-crews.js": fs.readFileSync("lib/db-crews.js", "utf8"), [APP]: fs.readFileSync(APP, "utf8") };
 
 const CASES = [
   {
@@ -20,8 +21,8 @@ const CASES = [
   },
   {
     name: "2. match_objectives_of_users forgets the PEAK clause (trad on a peak stops counting)",
-    file: MIG0, expect: "match_objectives_of_users (0300_partner_areas.sql)",
-    edit: (s) => s.replace("and (rt.discipline not in ('trad','sport','toprope','aid','bouldering') or a.area_type = 'peak')", "and (rt.discipline not in ('trad','sport','toprope','aid','bouldering'))"),
+    file: MIG3, expect: "match_objectives_of_users (0644_a_logged_objective_is_done.sql)",
+    edit: (s) => s.replace("\n      and (rt.discipline not in ('trad','sport','toprope','aid','bouldering') or a.area_type = 'peak')", "\n      and (rt.discipline not in ('trad','sport','toprope','aid','bouldering'))"),
   },
   {
     name: "3. the crag list forks — `aid` added to the table CHECK only",
@@ -45,13 +46,18 @@ const CASES = [
   },
   {
     name: "8. the SEARCH (0303) forgets the match rule — crag objectives match again",
-    file: MIG2, expect: "partners_by_objective (0303_partners_by_objective_alpine_only.sql)",
+    file: MIG3, expect: "partners_by_objective (0644_a_logged_objective_is_done.sql)",
     edit: (s) => s.replace("        and (rt.discipline not in ('trad','sport','toprope','aid','bouldering') or a.area_type = 'peak')\n", ""),
   },
   {
     name: "9. App scores the viewer from the raw wishlist again",
     file: APP, expect: "ME.matchObjectiveIds",
-    edit: (s) => s.replace("ME.matchObjectiveIds=wishlist.filter(function(id){var r=routeById(id);return !!r&&!CRAG_CATS.includes(catOf(r));});", "ME.matchObjectiveIds=wishlist;"),
+    edit: (s) => s.replace("ME.matchObjectiveIds=liveWishlist.filter(function(id){var r=routeById(id);return !!r&&!CRAG_CATS.includes(catOf(r));});", "ME.matchObjectiveIds=wishlist;"),
+  },
+  {
+    name: "9b. App matches the viewer on objectives they have already climbed (0644)",
+    file: APP, expect: "ME.matchObjectiveIds",
+    edit: (s) => s.replace("const liveWishlist=wishlist.filter(function(id){return !doneObjIds.includes(id)&&", "const liveWishlist=wishlist.filter(function(id){return true||"),
   },
   {
     name: "10. the raw per-user objectives read comes back",

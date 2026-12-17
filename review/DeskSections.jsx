@@ -18,17 +18,20 @@ import {
 import { ContributorStandingQueue } from "../lib/RouteQualityQueues";
 import { C, DLOCALE } from "../ClimbMatchCore";
 import { safeHref } from "../lib/safeUrl.js";
+import { areaValueLabel } from "../lib/areaFields";
 
 const BASE = import.meta.env.BASE_URL;
 const isPrim = (v) => v == null || typeof v !== "object";
 const show = (v) => (v == null || v === "" ? "" : isPrim(v) ? String(v) : JSON.stringify(v));
+// An AREA edit's value reads as the app prints it (Season "Apr–May", not the stored month numbers).
+const showFor = (c, v) => (c && c.area_id && !c.route_id && areaValueLabel(c.field, v)) || show(v);
 const clip = (s, n = 90) => { const t = String(s || "").replace(/\s+/g, " "); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
 const day = (iso) => { try { return new Date(iso).toLocaleDateString(DLOCALE, { month: "short", day: "numeric", year: "numeric" }); } catch (_e) { return String(iso || "").slice(0, 10); } };
 const ago = (iso) => { const h = (Date.now() - Date.parse(iso)) / 36e5; return h < 1 ? "under an hour" : h < 48 ? Math.round(h) + " h" : Math.round(h / 24) + " days"; };
 const who = (p, id) => (p ? (p.show_name === false && p.username ? "@" + p.username : p.name || (p.username ? "@" + p.username : null)) : null) || (id ? String(id).slice(0, 8) : "unknown");
 const box = { whiteSpace: "pre-wrap", wordBreak: "break-word", fontSize: 12.5, lineHeight: 1.5, border: "1px solid " + C.border, borderRadius: 8, padding: "7px 9px", maxHeight: 240, overflowY: "auto", background: C.surface, color: C.textSub };
 const Err = ({ e, what }) => e ? <div role="alert" style={{ color: C.red, fontSize: 13, margin: "8px 0" }}>Could not load {what} — {e.message}. This is not a report that there are none.</div> : null;
-const Msg = ({ m }) => m ? <div role={m.ok ? "status" : "alert"} style={{ background: m.ok ? C.greenBg : C.redBg, color: m.ok ? C.green : C.red, border: "1px solid " + (m.ok ? C.greenDim : C.red), borderRadius: 9, padding: "9px 11px", fontSize: 12.5, margin: "8px 0" }}>{m.text}</div> : null;
+const Msg = ({ m }) => m ? <div role={m.ok ? "status" : "alert"} style={{ background: m.ok ? C.greenBg : C.redBg, color: m.ok ? C.green : C.red, border: "1px solid " + (m.ok ? C.greenDim : C.red), borderRadius: 8, padding: "8px 12px", fontSize: 12.5, margin: "8px 0" }}>{m.text}</div> : null;
 const routeLink = (id) => <a href={safeHref(BASE + "?route=" + encodeURIComponent(id))} target="_blank" rel="noopener noreferrer" style={{ color: C.blue, fontWeight: 700, textDecoration: "none" }}>open ↗</a>;
 function useAct() {
   const [busy, setBusy] = useState(null), [msg, setMsg] = useState(null);
@@ -59,7 +62,7 @@ export function WordDiff({ from, to }) {
 export function HealthStrip() {
   const q = useDeskHealth(true);
   const h = q.data;
-  const cell = (label, value, warn) => <div style={{ border: "1px solid " + (warn ? C.amber : C.border), borderRadius: 9, padding: "6px 10px", minWidth: 130 }}>
+  const cell = (label, value, warn) => <div style={{ border: "1px solid " + (warn ? C.amber : C.border), borderRadius: 8, padding: "8px 12px", minWidth: 130 }}>
     <div style={{ fontSize: 10.5, fontWeight: 700, color: C.textMuted, letterSpacing: 0.3 }}>{label}</div><div style={{ fontSize: 13, fontWeight: 700, color: warn ? C.amber : C.text }}>{value}</div></div>;
   if (q.isLoading) return <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 10 }}>Checking the desk’s health…</div>;
   if (!h) return null;
@@ -91,7 +94,7 @@ export function FieldHistory({ routeId, areaId, field, label }) {
           const s = ST[r.status] || [r.status, C.textSub];
           const taken = /^Approval taken back:/.test(r.review_note || "");
           return <tr key={r.id}><td style={{ whiteSpace: "nowrap" }}>{day(r.created_at)}</td><td>{who(r.by, r.contributor)}</td>
-            <td>{clip(show(r.applied_value != null ? r.applied_value : r.value), 140)}{r.applied_value != null ? <span style={{ color: C.textMuted }}> (adjusted)</span> : null}</td>
+            <td>{clip(showFor({ area_id: areaId, route_id: routeId, field }, r.applied_value != null ? r.applied_value : r.value), 140)}{r.applied_value != null ? <span style={{ color: C.textMuted }}> (adjusted)</span> : null}</td>
             <td><b style={{ color: s[1] }}>{taken ? "Taken back" : s[0]}</b>{r.reviewed_at ? " · " + day(r.reviewed_at) : ""}{r.decider ? " · " + who(r.decider, r.reviewed_by) : ""}{r.review_note && r.status === "rejected" ? <div style={{ color: C.textMuted, fontSize: 11.5 }}>{clip(r.review_note, 160)}</div> : null}</td></tr>;
         })}</tbody></table>}
     </div> : null}
@@ -133,8 +136,8 @@ export function HistorySection({ admin }) {
           <td>{r.target_owner ? who(r.ownerProfile, r.target_owner) : "—"}</td>
           <td>{r.actor ? who(r.actorProfile, r.actor) : "system"}</td>
           <td>{canUndo ? <button className="rd-btn" disabled={!!busy} onClick={() => { setUndo(undo === r.id ? null : r.id); setReason(""); }}>Take back…</button> : null}</td>
-        </tr>, undo === r.id ? <tr key={r.id + ":u"} className="rd-detail"><td colSpan={6}><div style={{ display: "grid", gap: 6, padding: "6px 4px 12px" }}>
-          <div style={{ fontSize: 12.5 }}>Now on the page: <b>{clip(show(c.applied_value != null ? c.applied_value : c.value), 200)}</b>. {c.prior_value ? <>Before it: <b>{clip(show(c.prior_value.v), 200) || "(empty)"}</b>.</> : "The value before it was not recorded (approved before 0530); a grade or area value will ask you to use Edit value instead."}</div>
+        </tr>, undo === r.id ? <tr key={r.id + ":u"} className="rd-detail"><td colSpan={6}><div style={{ display: "grid", gap: 8, padding: "8px 4px 12px" }}>
+          <div style={{ fontSize: 12.5 }}>Now on the page: <b>{clip(showFor(c, c.applied_value != null ? c.applied_value : c.value), 200)}</b>. {c.prior_value ? <>Before it: <b>{clip(showFor(c, c.prior_value.v), 200) || "(empty)"}</b>.</> : "The value before it was not recorded (approved before 0530); a grade or area value will ask you to use Edit value instead."}</div>
           <textarea className="rd-in" rows={2} aria-label="Why it is taken back (the climber reads this)" placeholder="Why? The climber is shown this (at least 10 characters). Not a strike." value={reason} onChange={(e) => setReason(e.target.value)} />
           <div style={{ display: "flex", gap: 8 }}><button className="rd-btn rd-bad" disabled={!!busy || reason.trim().length < 10} onClick={async () => { if (await act(r.id, () => withdrawApproval(c.id, reason.trim()), (place || "Edit") + " — approval taken back; the earlier value is on the page.")) { setUndo(null); q.refetch(); } }}>{busy === r.id ? "Working…" : "Confirm — take back"}</button>
             <button className="rd-btn" onClick={() => setUndo(null)}>Cancel</button></div>
@@ -159,12 +162,12 @@ function ClimberDrawer({ c, admin, onClose }) {
       <Msg m={msg} /><Err e={q.error} what="this climber's record" />
       {q.isLoading ? <p style={{ color: C.textMuted }}>Loading…</p> : d ? <>
         <h3 style={{ fontSize: 14, margin: "14px 0 6px" }}>Contributions ({d.contributions.length})</h3>
-        {d.contributions.map((x) => { const s = ST[x.status] || [x.status, C.textSub]; return <div key={x.id} style={{ borderTop: "1px solid " + C.borderLight, padding: "6px 0", fontSize: 12.5 }}>
+        {d.contributions.map((x) => { const s = ST[x.status] || [x.status, C.textSub]; return <div key={x.id} style={{ borderTop: "1px solid " + C.borderLight, padding: "8px 0", fontSize: 12.5 }}>
           <b style={{ color: s[1] }}>{/^Approval taken back:/.test(x.review_note || "") ? "Taken back" : s[0]}</b> · {x.kind === "field" ? x.field : x.kind} · {(x.routes && x.routes.name) || (x.areas && x.areas.name) || x.route_id || x.area_id || ""} · {day(x.created_at)}
-          <div style={{ color: C.textSub }}>{clip(show(x.applied_value != null ? x.applied_value : x.value), 200)}</div>
+          <div style={{ color: C.textSub }}>{clip(showFor(x, x.applied_value != null ? x.applied_value : x.value), 200)}</div>
           {x.reason ? <div style={{ color: C.textMuted }}>Why: {clip(x.reason, 200)}</div> : null}{x.review_note && x.status === "rejected" ? <div style={{ color: C.textMuted }}>Reason given: {clip(x.review_note, 200)}</div> : null}</div>; })}
         <h3 style={{ fontSize: 14, margin: "14px 0 6px" }}>Flags ({d.flags.length})</h3>
-        {d.flags.map((x) => <div key={x.id} style={{ borderTop: "1px solid " + C.borderLight, padding: "6px 0", fontSize: 12.5 }}><b>{x.status}</b> · {(x.routes && x.routes.name) || x.route_id} · {x.field || "whole route"} · {day(x.created_at)}<div style={{ color: C.textSub }}>“{clip(x.note, 200)}”</div></div>)}
+        {d.flags.map((x) => <div key={x.id} style={{ borderTop: "1px solid " + C.borderLight, padding: "8px 0", fontSize: 12.5 }}><b>{x.status}</b> · {(x.routes && x.routes.name) || x.route_id} · {x.field || "whole route"} · {day(x.created_at)}<div style={{ color: C.textSub }}>“{clip(x.note, 200)}”</div></div>)}
       </> : null}
     </div>
   </div>;
@@ -201,7 +204,7 @@ export function AppealsSection() {
     <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Climbers whose contributing was paused or closed by strikes, asking for another look. Reverse resets their standing to ok with no strikes; keep leaves it as it is. Your note is kept with the decision.</p>
     <Msg m={msg} /><Err e={q.error} what="appeals" />
     {q.isLoading ? <p style={{ color: C.textMuted }}>Loading…</p> : !rows.length ? <p style={{ color: C.textMuted }}>No appeals.</p> : rows.map((a) =>
-      <div key={a.id} style={{ border: "1px solid " + C.border, borderRadius: 10, padding: 12, marginBottom: 10 }}>
+      <div key={a.id} style={{ border: "1px solid " + C.border, borderRadius: 12, padding: 12, marginBottom: 10 }}>
         <div style={{ fontSize: 13 }}><b>{who(a.profile, a.appellant)}</b> · {day(a.created_at)} · <b style={{ color: a.status === "open" ? C.amber : C.textSub }}>{a.status}</b></div>
         <div style={{ fontSize: 12.5, color: C.textSub, margin: "4px 0" }}>Standing now: {a.standing ? a.standing.status + " · " + a.standing.strikes + " strikes" + (a.standing.until ? " until " + day(a.standing.until) : "") : "ok"}{a.standing && a.standing.reason ? " — " + a.standing.reason : ""}</div>
         <div style={box}>{a.message}</div>
@@ -221,7 +224,7 @@ export function LocksSection() {
   const { busy, msg, act } = useAct();
   const d = q.data;
   return <div>
-    <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Field levels set by hand or by an approval. High is locked: climbers can only flag it. Unlock sends a field back to the level the app computes from the route.</p>
+    <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Field levels set by hand or by an approval. High is locked: a climber can flag it, or send a correction with a reason that only the owner can approve. Unlock sends a field back to the level the app computes from the route.</p>
     <form onSubmit={(e) => { e.preventDefault(); setTerm(s); }} style={{ display: "flex", gap: 8, marginBottom: 10, flexWrap: "wrap" }}>
       <input aria-label="Route name or id" className="rd-in" placeholder="Route name or id" value={s} onChange={(e) => setS(e.target.value)} style={{ flex: "1 1 220px" }} />
       <button className="rd-btn" type="submit">Search</button>{term ? <button className="rd-btn" type="button" onClick={() => { setS(""); setTerm(""); }}>Clear</button> : null}
@@ -260,7 +263,7 @@ export function WorklistSection() {
           <td><b>{r.title}</b> {r.route_id ? routeLink(r.route_id) : null}{r.detail ? <div style={{ color: C.textSub, fontSize: 12, whiteSpace: "pre-wrap" }}>{clip(r.detail, 400)}</div> : null}{r.note ? <div style={{ color: C.textMuted, fontSize: 11.5 }}>Note: {r.note}</div> : null}</td>
           <td style={{ minWidth: 180 }}>{r.status === "open" ? <div style={{ display: "grid", gap: 4 }}>
             <input className="rd-in" aria-label="Note (optional)" placeholder="Note (optional)" value={notes[r.id] || ""} onChange={(e) => setNotes({ ...notes, [r.id]: e.target.value })} />
-            <div style={{ display: "flex", gap: 6 }}><button className="rd-btn rd-ok" disabled={!!busy} onClick={async () => { if (await act(r.id, () => resolveWorklistItem(r.id, "done", notes[r.id]), "Marked done.")) q.refetch(); }}>Done</button>
+            <div style={{ display: "flex", gap: 8 }}><button className="rd-btn rd-ok" disabled={!!busy} onClick={async () => { if (await act(r.id, () => resolveWorklistItem(r.id, "done", notes[r.id]), "Marked done.")) q.refetch(); }}>Done</button>
               <button className="rd-btn" disabled={!!busy} onClick={async () => { if (await act(r.id, () => resolveWorklistItem(r.id, "ignored", notes[r.id]), "Ignored; the loader will not reopen it.")) q.refetch(); }}>Ignore</button></div></div>
             : <button className="rd-btn" disabled={!!busy} onClick={async () => { if (await act(r.id, () => resolveWorklistItem(r.id, "open", null), "Reopened.")) q.refetch(); }}>Reopen</button>}</td></tr>)}</tbody></table>}
   </div>;

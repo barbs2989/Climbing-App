@@ -34,11 +34,12 @@ import {
   useAdminQueueCounts,
 } from "../lib/db";
 import { GpsSubmissionQueue } from "../lib/GpsSubmissionQueue";
+import { editRemoves } from "../lib/editRemoves.js";
 import { AccessibilityReportQueue } from "../lib/AccessibilityReports";
-import { RouteProposalQueue, AreaProposalQueue, AreaPlacementQueue } from "../lib/RouteProposals";
+import { RouteProposalQueue, AreaProposalQueue, AreaPlacementQueue, AreaWarningQueue } from "../lib/RouteProposals";
 import { AppFeedbackQueue } from "../lib/AppFeedback";
 import { C, DLOCALE, sameEditValue } from "../ClimbMatchCore";
-import { AREA_EDIT_FIELDS } from "../lib/areaFields";
+import { AREA_EDIT_FIELDS, areaValueLabel } from "../lib/areaFields";
 import { safeHref } from "../lib/safeUrl.js";
 
 const BASE = import.meta.env.BASE_URL;
@@ -62,6 +63,8 @@ function fmtVal(v) {
   }
   return Object.keys(v).map((k) => k + ": " + (isPrim(v[k]) ? String(v[k]) : JSON.stringify(v[k]))).join("\n");
 }
+// An AREA edit's value reads as the app prints it (Season "Apr–May", not the stored month numbers).
+const rowVal = (r, v) => (r && r.area_id && !r.route_id && areaValueLabel(r.field, v)) || v;
 const short = (v, n = 90) => { const t = fmtVal(v).replace(/\s+/g, " "); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
 const when = (iso) => { try { return new Date(iso).toLocaleDateString(DLOCALE, { month: "short", day: "numeric" }); } catch (_e) { return String(iso || "").slice(0, 10); } };
 const ageDays = (iso) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86400000));
@@ -135,7 +138,7 @@ export default function ReviewDesk() {
   const page = (body) => <div style={{ maxWidth: 1400, margin: "0 auto", padding: "16px 16px 60px" }}><style>{CSS}</style>
     <header style={{ display: "flex", alignItems: "baseline", gap: 12, flexWrap: "wrap", marginBottom: 12 }}>
       <h1 style={{ fontSize: 20, margin: 0 }}>Review desk</h1>
-      <span style={{ fontSize: 12.5, color: C.textMuted }}>Climber flags, suggested edits and wall orders, proposed climbs and areas, wrong place claims, submitted trails and GPS tracks, accessibility reports, and feedback. Edits, flags and proposals are researched by AI every hour: what two independent sources settle it decides for you (each decision is on History, where you can take it back); the rest is marked Needs you. Everything else waits for you.</span>
+      <span style={{ fontSize: 12.5, color: C.textMuted }}>Climber flags, suggested edits and wall orders, proposed climbs and areas, wrong place claims, area warnings, submitted trails and GPS tracks, accessibility reports, and feedback. Edits, flags and proposals are researched by AI every hour: what two independent sources settle it decides for you (each decision is on History, where you can take it back); the rest is marked Needs you. Everything else waits for you.</span>
       <a href={safeHref(BASE)} style={{ marginLeft: "auto", color: C.blue, fontSize: 12.5, fontWeight: 700, textDecoration: "none" }}>Open ClimbMatch →</a>
     </header>{body}</div>;
   if (!supabase) return page(<p>This build has no database connection.</p>);
@@ -162,8 +165,9 @@ export default function ReviewDesk() {
 // review section on menu only for me as the owner of the app? If so, remove since we created the admin page").
 // review.html#placements and review.html#feedback open them; Feedback counts open notes, as the Menu tile did.
 // HELD BASE PINS (0547, review.html#basepins): base-of-the-climb check-in spots too far from the route's pin to move it alone.
+// AREA WARNINGS (0662, review.html#warnings): climbers' access and hazard warnings, LIVE at once; Keep or Take down. Admin only (resolve_area_warning).
 // SAFETY (2026-11-26, review.html#safety): reports about climbers and content, reported photos and appeals; admin only.
-const SECTIONS = [["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["trails", "Trails & GPS tracks"], ["basepins", "Held base pins"], ["access", "Accessibility reports"],
+const SECTIONS = [["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Held base pins"], ["access", "Accessibility reports"],
   ["feedback", "Feedback & ratings"], ["history", "History", true], ["climbers", "Climbers"], ["appeals", "Appeals"], ["locks", "Locks"], ["worklist", "Worklist"]];
 const fromHash = (admin) => { const h = (typeof window !== "undefined" && window.location.hash || "").slice(1); return SECTIONS.some(([k, , rev]) => k === h && (admin || rev)) ? h : "edits"; };
 function Desk({ admin }) {
@@ -176,13 +180,13 @@ function Desk({ admin }) {
   const openRoute = (id) => { window.open(BASE + "?route=" + encodeURIComponent(id), "_blank", "noopener"); };
   return <div>
     {admin ? <HealthStrip /> : null}
-    <div role="tablist" aria-label="Review sections" style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 14, borderBottom: "1px solid " + C.border, paddingBottom: 10 }}>
+    <div role="tablist" aria-label="Review sections" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14, borderBottom: "1px solid " + C.border, paddingBottom: 12 }}>
       {SECTIONS.filter(([, , rev]) => admin || rev).map(([k, label]) => {
         const c = n ? n[k] : null;
         return <button key={k} role="tab" aria-selected={sec === k} className={"rd-btn" + (sec === k ? " rd-ok" : "")} onClick={() => pick(k)}>{label}{c ? " · " + c : ""}</button>;
       })}
     </div>
-    {sec !== "edits" && note ? <div role="status" style={{ background: C.surface, color: C.text, border: "1px solid " + C.border, borderRadius: 9, padding: "9px 11px", fontSize: 12.5, marginBottom: 10 }}>{note}</div> : null}
+    {sec !== "edits" && note ? <div role="status" style={{ background: C.surface, color: C.text, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", fontSize: 12.5, marginBottom: 10 }}>{note}</div> : null}
     {sec === "trails" ? <div style={{ maxWidth: 640 }}>
       <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Trails to crags that climbers traced on the map or recorded, and GPS tracks of routes (0397). Check the line follows a real path from the parking pin (P) to the crag (C). Approving a crag trail saves it as the crag’s walk in, drawn on every climb there; it replaces any line already shown, and the old one is kept with the submission.</p>
       <GpsSubmissionQueue notify={notify} onOpenRoute={openRoute} />
@@ -192,6 +196,9 @@ function Desk({ admin }) {
     </div> : sec === "placements" ? <div style={{ maxWidth: 640 }}>
       <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Climbers who say an area is filed in the wrong place. Nothing on the page changes until you move it: then mark the claim moved, or not wrong.</p>
       <AreaPlacementQueue />
+    </div> : sec === "warnings" ? <div style={{ maxWidth: 640 }}>
+      <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Time-limited access and hazard warnings climbers raised on an area (0662). Each one is already showing on the area, every area under it and every climb there, marked as reported by a climber, until its end date. Keep it, or take it down: either way the climber is told.</p>
+      <AreaWarningQueue />
     </div> : sec === "feedback" ? <div style={{ maxWidth: 640 }}>
       <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>What climbers and visitors sent from Feedback, and ratings that came with a comment. Reply by email if they left an address, then mark it read. Ratings without a comment only count toward the app rating above.</p>
       <AppFeedbackQueue notify={notify} />
@@ -258,14 +265,18 @@ function EditsTable({ admin }) {
         const route = routes[r0.route_id];
         const areaRow = isArea ? areas[r0.area_id] : null;
         const verdict = g.map((x) => ai["contribution:" + x.id]).find(Boolean) || null;
+        const cur = isArea ? (areaRow && af && af.cur ? af.cur(areaRow) : undefined) : (cf && route ? route[cf.column_name] : undefined);
         out.push({
           key: "e:" + r0.id, kind: "edit", ids: g.map((x) => x.id), route_id: r0.route_id, area_id: isArea ? r0.area_id : null, field: r0.field,
           label: isArea ? ((af && af.label) || r0.field) : ((cf && cf.label) || r0.field),
           name: isArea ? ((r0.areas && r0.areas.name) || r0.area_id) : ((r0.routes && r0.routes.name) || (route && route.name) || r0.route_id),
           state: String(r0.route_id || r0.area_id || "").split("_")[0].toUpperCase(),
-          cur: isArea ? (areaRow && af && af.cur ? af.cur(areaRow) : undefined) : (cf && route ? route[cf.column_name] : undefined),
+          cur,
           said: r0.value, note: g.map((x) => x.reason).filter(Boolean).join(" | "),
-          removes: g.some((x) => x.review_note === REMOVAL_NOTE), climbers: new Set(g.map((x) => x.contributor)).size,
+          // Removal is re-asked against the page AS IT IS NOW, not only read off the note 0351 stamped when the edit was sent:
+          // the page may have gained rows since, and approving a stale edit then wipes them (0553 refuses that from a reviewer).
+          removes: g.some((x) => x.review_note === REMOVAL_NOTE) || (cur !== undefined && editRemoves(cur, r0.value)), climbers: new Set(g.map((x) => x.contributor)).size,
+          challenge: g.some((x) => x.challenges_lock === true),   // 0641: sent against a locked detail
           created_at: r0.created_at, ai: verdict,
         });
       });
@@ -314,7 +325,7 @@ function EditsTable({ admin }) {
     return rows.filter((r) => (f.type === "all" || r.kind === f.type)
       && (f.verdict === "all" || (f.verdict === "none" ? !r.ai && r.kind !== "order" : f.verdict === "needs" ? needsOwner(r.ai) : r.ai && r.ai.verdict === f.verdict))
       && (f.state === "all" || r.state === f.state) && (f.field === "all" || r.label === f.field)
-      && (!q || (r.name + " " + r.note + " " + fmtVal(r.said)).toLowerCase().includes(q)))
+      && (!q || (r.name + " " + r.note + " " + fmtVal(rowVal(r, r.said))).toLowerCase().includes(q)))
       .sort((a, b) => {
         const k = sort.k;
         const va = k === "age" ? a.created_at : k === "route" ? String(a.name).toLowerCase() : k === "field" ? a.label : k === "verdict" ? (a.ai ? vRank[a.ai.verdict] : 9) : a.kind;
@@ -330,7 +341,7 @@ function EditsTable({ admin }) {
     finally { setBusy(null); }
   };
   // Bulk: edits the AI agrees with at 2-source confidence, approved as the climber sent them.
-  const bulk = shown.filter((r) => r.kind === "edit" && r.ai && r.ai.verdict === "agree" && r.ai.confidence === "2-source" && !r.removes);
+  const bulk = shown.filter((r) => r.kind === "edit" && r.ai && r.ai.verdict === "agree" && r.ai.confidence === "2-source" && !r.removes && !r.challenge);
   const runBulk = async () => {
     if (!window.confirm("Approve " + bulk.length + " edit(s) the AI confirmed with two independent sources?")) return;
     setBusy("bulk"); setMsg(null);
@@ -380,7 +391,7 @@ function EditsTable({ admin }) {
       <input aria-label="Search" className="rd-in" placeholder="Search route, note, value" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} style={{ flex: "1 1 180px" }} />
       {bulk.length ? <button className="rd-btn rd-ok" disabled={!!busy} onClick={runBulk}>{busy === "bulk" ? "Approving…" : (bulk.length === 1 ? "Approve the 1 edit" : "Approve all " + bulk.length + " edits") + " the AI confirmed (2 sources)"}</button> : null}
     </div>
-    {msg ? <div role={msg.ok ? "status" : "alert"} style={{ background: msg.ok ? C.greenBg : C.redBg, color: msg.ok ? C.green : C.red, border: "1px solid " + (msg.ok ? C.greenDim : C.red), borderRadius: 9, padding: "9px 11px", fontSize: 12.5, marginBottom: 10 }}>{msg.text}</div> : null}
+    {msg ? <div role={msg.ok ? "status" : "alert"} style={{ background: msg.ok ? C.greenBg : C.redBg, color: msg.ok ? C.green : C.red, border: "1px solid " + (msg.ok ? C.greenDim : C.red), borderRadius: 8, padding: "8px 12px", fontSize: 12.5, marginBottom: 10 }}>{msg.text}</div> : null}
     {loadErr ? <div role="alert" style={{ color: C.red, fontSize: 13, marginBottom: 10 }}>Could not load the queue — {loadErr.message}. This is not a report that it is empty.</div> : null}
     {editsQ.isLoading || flagsQ.isLoading || ordersQ.isLoading ? <p style={{ color: C.textMuted }}>Loading the queue…</p>
       : !shown.length ? <p style={{ color: C.textMuted }}>{rows.length ? "Nothing matches these filters." : "Nothing to review — no held edits, no open flags and no suggested wall orders."}</p>
@@ -390,13 +401,13 @@ function EditsTable({ admin }) {
           const isOpen = open === r.key;
           return [
             <tr key={r.key} className={"rd-row" + (isOpen ? " rd-open" : "")} onClick={() => setOpen(isOpen ? null : r.key)} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(isOpen ? null : r.key); } }} aria-expanded={isOpen}>
-              <td><span className="rd-lab">Type</span><span style={{ fontWeight: 700, color: r.kind === "flag" ? C.orange : r.kind === "order" ? C.amber : C.blue }}>{r.kind === "flag" ? "⚑ Flag" : r.kind === "order" ? "⇄ Order" : "✎ Edit"}</span>{r.climbers > 1 ? <span style={{ color: C.textMuted }}> ×{r.climbers}</span> : null}{r.removes ? <div style={{ color: C.red, fontSize: 11, fontWeight: 700 }}>removes</div> : null}</td>
+              <td><span className="rd-lab">Type</span><span style={{ fontWeight: 700, color: r.kind === "flag" ? C.orange : r.kind === "order" ? C.amber : C.blue }}>{r.kind === "flag" ? "⚑ Flag" : r.kind === "order" ? "⇄ Order" : "✎ Edit"}</span>{r.climbers > 1 ? <span style={{ color: C.textMuted }}> ×{r.climbers}</span> : null}{r.removes ? <div style={{ color: C.red, fontSize: 11, fontWeight: 700 }}>removes</div> : null}{r.challenge ? <div style={{ color: C.amber, fontSize: 11, fontWeight: 700 }}>locked detail</div> : null}</td>
               <td><span className="rd-lab">Route</span><span style={{ fontWeight: 700 }}>{r.name}</span> <span style={{ color: C.textMuted, fontSize: 11.5 }}>{r.state}{r.kind === "order" ? " · wall" : r.area_id ? " · area" : ""}</span></td>
               <td><span className="rd-lab">Field</span>{r.label}</td>
               <td style={{ color: C.textSub }}><span className="rd-lab">Now</span>{r.kind === "order" && !r.order.loaded ? <i style={{ color: r.order.failed ? C.red : C.textMuted }}>{r.order.failed ? "could not load the wall" : "loading…"}</i> : isEmpty(r.cur) ? <i style={{ color: C.textMuted }}>{r.kind === "order" ? "no order stored" : "empty"}</i> : short(r.cur)}</td>
-              <td><span className="rd-lab">Climber</span>{r.kind === "flag" ? <i>“{short(r.note, 120)}”</i> : short(r.said)}</td>
+              <td><span className="rd-lab">Climber</span>{r.kind === "flag" ? <i>“{short(r.note, 120)}”</i> : short(rowVal(r, r.said))}</td>
               <td><span className="rd-lab">AI</span>{r.kind === "order" ? <span style={{ color: C.textMuted }}>—</span> : <VerdictChip v={r.ai} />}</td>
-              <td><span className="rd-lab">AI value</span>{r.ai && !isEmpty(r.ai.ai_value) ? short(r.ai.ai_value) : <span style={{ color: C.textMuted }}>—</span>}</td>
+              <td><span className="rd-lab">AI value</span>{r.ai && !isEmpty(r.ai.ai_value) ? short(rowVal(r, r.ai.ai_value)) : <span style={{ color: C.textMuted }}>—</span>}</td>
               <td style={{ whiteSpace: "nowrap", color: C.textMuted }}><span className="rd-lab">Age</span>{when(r.created_at)} · {ageDays(r.created_at)}d</td>
             </tr>,
             isOpen ? <tr key={r.key + ":d"} className="rd-detail"><td colSpan={8}>{r.kind === "order" ? <OrderDetail row={r} busy={busy === r.key} act={act} refresh={wallsQ.refetch} fetching={wallsQ.isFetching} readError={wallsQ.error} /> : <Detail row={r} busy={busy === r.key} act={act} admin={admin} keyCmd={keyCmd && keyCmd.row === r.key ? keyCmd : null} />}</td></tr> : null,
@@ -425,8 +436,8 @@ function OrderDetail({ row: r, busy, act, refresh, fetching, readError }) {
   const can = o.loaded && !o.failed && !fetching && !readError && o.known >= 2;
   const num = { display: "inline-block", minWidth: 24, color: C.textMuted };
   const list = { ...box, margin: 0, paddingLeft: 34, whiteSpace: "normal" };
-  return <div style={{ padding: "10px 4px 16px", display: "grid", gap: 12 }}>
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 10 }}>
+  return <div style={{ padding: "12px 4px 16px", display: "grid", gap: 12 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 12 }}>
       <div><div style={{ fontSize: 11, fontWeight: 700, color: C.textMuted }}>ON THE WALL NOW, LEFT TO RIGHT</div>
         {o.failed ? <div role="alert" style={{ ...box, color: C.red }}>Could not load this wall’s climbs, so the order cannot be shown or used. Reload the page to try again.</div> : !o.loaded ? <div style={box}>Loading the wall’s climbs…</div> : o.now.length ? <ol style={list}>{o.now.map((id) => <li key={id}>{o.names[id] || id}</li>)}</ol> : <div style={box}>(no order stored)</div>}</div>
       <div><div style={{ fontSize: 11, fontWeight: 700, color: C.blue }}>CLIMBER SUGGESTS, LEFT TO RIGHT</div>
@@ -465,7 +476,8 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
   }, [keyCmd]); // eslint-disable-line react-hooks/exhaustive-deps -- runs once per key press; busy, mode, act and r are read at that moment on purpose
   const textDiff = r.kind === "edit" && typeof r.said === "string" && typeof r.cur === "string" && r.cur.trim() && r.said.trim();
   const [reason, setReason] = useState(ai && ai.verdict === "disagree" ? ai.reasoning.slice(0, 500) : "");
-  const [noStrike, setNoStrike] = useState(false);
+  // A correction to a locked detail (0641) is not a strike unless the reviewer says it was reckless: the tick is inverted for those rows.
+  const [noStrike, setNoStrike] = useState(!!r.challenge);
   const [draft, setDraft] = useState(() => { const v = ai && !isEmpty(ai.ai_value) ? ai.ai_value : r.said; return isPrim(v) ? String(v == null ? "" : v) : JSON.stringify(v, null, 1); });
   const [note, setNote] = useState("");
   const parse = (text) => {
@@ -479,21 +491,28 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
   // that edit, then close the flag — so the page, the confidence lock and the reporter all update.
   const fixFlagWith = async (value) => {
     if (!r.field) throw new Error("This flag is about the whole route — open the route and fix it there.");
-    const c = await submitContribution({ route_id: r.route_id, kind: "field", field: r.field, value });
+    // The reason is what lets a REVIEWER's value for a locked detail be saved at all (0641 refuses one without);
+    // the owner passes the lock. A reviewer cannot approve it, so it then waits on the desk as a correction.
+    const c = await submitContribution({ route_id: r.route_id, kind: "field", field: r.field, value, reason: "Corrected from a climber’s flag on the Review desk." });
     if (!c || !c.id) throw new Error("The edit was not saved.");
-    await approveFieldContribution(c.id, null, []);
+    try { await approveFieldContribution(c.id, null, []); }
+    catch (e) {
+      if (e && e.code === "42501" && /locked/.test(String(e.message || ""))) throw new Error("This detail is locked, so only the owner can approve the change. Your value is saved as a correction waiting for them; the flag stays open.");
+      throw e;
+    }
     await resolveRouteFlag(r.ids[0], "fixed", note || "Thanks — corrected.");
   };
   const aiVal = ai && !isEmpty(ai.ai_value) ? ai.ai_value : null;
 
-  return <div style={{ padding: "10px 4px 16px", display: "grid", gap: 12 }}>
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 10 }}>
+  return <div style={{ padding: "12px 4px 16px", display: "grid", gap: 12 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 12 }}>
       <div><div style={{ fontSize: 11, fontWeight: 700, color: C.textMuted }}>ON THE PAGE NOW</div><div style={box}>{fmtVal(r.cur) || "(empty)"}</div></div>
       <div><div style={{ fontSize: 11, fontWeight: 700, color: C.blue }}>{r.kind === "flag" ? "CLIMBER’S FLAG" : "CLIMBER SUGGESTS" + (r.climbers > 1 ? " (" + r.climbers + " climbers)" : "")}</div>
-        <div style={box}>{r.kind === "flag" ? "“" + r.note + "”" : fmtVal(r.said) || "(empty)"}</div>
+        <div style={box}>{r.kind === "flag" ? "“" + r.note + "”" : fmtVal(rowVal(r, r.said)) || "(empty)"}</div>
         {r.kind === "edit" && r.note ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 4 }}><b>Why:</b> {r.note}</div> : null}
-        {r.removes ? <div style={{ fontSize: 12, color: C.red, fontWeight: 700, marginTop: 4 }}>This edit removes something from the page.</div> : null}</div>
-      <div><div style={{ fontSize: 11, fontWeight: 700, color: C.green }}>AI THINKS IT SHOULD BE</div><div style={{ ...box, borderColor: aiVal ? C.greenDim : C.border }}>{aiVal ? fmtVal(aiVal) : ai ? "(no value proposed)" : "(not checked yet)"}</div></div>
+        {r.removes ? <div style={{ fontSize: 12, color: C.red, fontWeight: 700, marginTop: 4 }}>This edit removes something from the page.</div> : null}
+        {r.challenge ? <div style={{ fontSize: 12, color: C.amber, fontWeight: 700, marginTop: 4 }}>This corrects a locked detail. Only the owner can approve it; a reviewer can turn it down.</div> : null}</div>
+      <div><div style={{ fontSize: 11, fontWeight: 700, color: C.green }}>AI THINKS IT SHOULD BE</div><div style={{ ...box, borderColor: aiVal ? C.greenDim : C.border }}>{aiVal ? fmtVal(rowVal(r, aiVal)) : ai ? "(no value proposed)" : "(not checked yet)"}</div></div>
     </div>
     {textDiff ? <div><div style={{ fontSize: 11, fontWeight: 700, color: C.textMuted }}>WHAT CHANGES, WORD BY WORD</div><WordDiff from={r.cur} to={r.said} /></div> : null}
     {r.field && (r.route_id || r.area_id) ? <FieldHistory routeId={r.route_id} areaId={r.route_id ? null : r.area_id} field={r.field} label={r.label} /> : null}
@@ -507,14 +526,14 @@ function Detail({ row: r, busy, act, admin, keyCmd }) {
       </li>)}</ol> : <div style={{ color: C.textMuted }}>No sources found.</div>}
     </div> : <div style={{ fontSize: 12.5, color: C.textMuted }}>The AI has not checked this one yet; it runs nightly.</div>}
 
-    {mode === "reject" ? <div style={{ display: "grid", gap: 6 }}>
+    {mode === "reject" ? <div style={{ display: "grid", gap: 8 }}>
       <textarea className="rd-in" rows={3} aria-label="Why this edit is turned down (the climber reads this)" placeholder="Why? The climber is shown this (at least 10 characters)." value={reason} onChange={(e) => setReason(e.target.value)} />
-      <label style={{ fontSize: 12, color: C.textSub, display: "flex", gap: 6, alignItems: "center" }}><input type="checkbox" checked={noStrike} onChange={(e) => setNoStrike(e.target.checked)} /> Honest mistake — don’t count it as a strike</label>
+      <label style={{ fontSize: 12, color: C.textSub, display: "flex", gap: 8, alignItems: "center" }}>{r.challenge ? <><input type="checkbox" checked={!noStrike} onChange={(e) => setNoStrike(!e.target.checked)} /> Reckless — count it as a strike (a correction to a locked detail is not one unless you tick this)</> : <><input type="checkbox" checked={noStrike} onChange={(e) => setNoStrike(e.target.checked)} /> Honest mistake — don’t count it as a strike</>}</label>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <button className="rd-btn rd-bad" disabled={busy} onClick={() => act(r, () => rejectFieldContribution(r.ids[0], reason, r.ids.slice(1), !noStrike), !noStrike ? "turned down with a strike; the climber was told." : "turned down; the climber was told.")}>{busy ? "Working…" : "Confirm — turn down"}</button>
         <button className="rd-btn" onClick={() => setMode(null)}>Cancel</button>
       </div>
-    </div> : mode === "edit" ? <div style={{ display: "grid", gap: 6 }}>
+    </div> : mode === "edit" ? <div style={{ display: "grid", gap: 8 }}>
       <textarea className="rd-in" rows={4} aria-label={"Value for " + r.label} value={draft} onChange={(e) => setDraft(e.target.value)} />
       {r.kind === "flag" ? <input className="rd-in" aria-label="Note to the reporter (optional)" placeholder="Note to the reporter (optional)" value={note} onChange={(e) => setNote(e.target.value)} /> : null}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

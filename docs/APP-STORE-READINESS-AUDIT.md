@@ -56,15 +56,15 @@ Child Safety Standards (…/answer/9878809), account deletion (…/answer/133271
 | 1 | Terms with zero tolerance for objectionable content and abusive users, accepted before posting | Both | **MET** | Community Guidelines + required "I agree" at sign-up (email and Google), version stamped. |
 | 2 | A method for filtering objectionable material | Apple 1.2 | **MET (floor)** | Term list inside every write. AI layer needs an API key (owner, §5). |
 | 3 | Report offensive content, with timely responses | Both | **MET as of this PR** | Was a gap: since #2727 nobody was told and there was no screen. Now the bell notice + desk. |
-| 4 | Block abusive users | Both | **MET** | Server-enforced. Gap: a blocked person's *existing* crew-chat messages and posts are not hidden from the blocker. |
+| 4 | Block abusive users | Both | **MET** | Server-enforced. Since 2026-12-02 a blocked person's existing crew-chat messages and DM thread are hidden from the blocker too. |
 | 5 | Act on reports: remove content, eject the user | Both | **MET** | Remove / hide / suspend / ban / appeal, all audited. |
-| 6 | Published contact information | Apple 1.2, 1.5 | **GAP — owner** | Nothing public lists an address. App Store Connect also requires a Support URL. |
+| 6 | Published contact information | Apple 1.2, 1.5 | **Support URL MET (2026-12-02); address — owner** | `?legal=support`: help topics and the Feedback form, which a visitor can send with a reply email. Set `VITE_SUPPORT_EMAIL` to list an address there. |
 | 7 | In-app account deletion | Apple 5.1.1(v) | **MET** | Settings → Your data → Delete my account; immediate (0266). |
 | 8 | Web page to request deletion | Google | **MET as of this PR** | `?legal=delete` on the app's URL explains the steps; deletion works on the web app itself. |
 | 9 | Privacy Policy URL | Both | **MET as of this PR** | `?legal=privacy` (and `?legal=terms`). Before this PR the policies had no URL of their own. |
 | 10 | CSAE standards page (public), in-app feedback, act on CSAM, NCMEC reporting, named child-safety contact | Google (social apps) | **MOSTLY MET** | Guidelines "Children" section is public at `?legal=child-safety`; reporting is in-app; NCMEC procedure is now written (desk + §2). Named contact: owner, in Play Console. |
 | 11 | Sign in with Apple when a third-party login (Google) is offered | Apple 4.8 | **GAP — owner** | The button exists and turns on by itself once the Apple provider is enabled in Supabase; it needs an Apple Developer account, a Services ID and a key. |
-| 12 | More than a repackaged website | Apple 4.2 | **RISK — build** | The app is a web app. A store build needs a native wrapper (e.g. Capacitor) using native features (push notifications, camera, location, share sheet, offline) and review notes naming them. |
+| 12 | More than a repackaged website | Apple 4.2 | **RISK — wrapper built 2026-12-02** | Capacitor iOS project in `ios/` (docs/native-ios.md). Still a risk: push notifications, the strongest native feature, need an APNs key (owner). Review notes should name offline pins, base check-in by location, camera uploads. |
 | 13 | Age rating questionnaire, including the new Shared Location and Dating and Relationships declarations (due 12 Jan 2027) | Apple | **OWNER** | Recommended answers in §4. |
 | 14 | 18+ | Both | **MET** | 18+ checkbox at sign-up; Terms say 18+. Rate the app 18+ (strangers meet in person). |
 | 15 | Privacy nutrition label / Data safety form | Both | **OWNER** | Draft in §4. |
@@ -101,14 +101,14 @@ Child Safety Standards (…/answer/9878809), account deletion (…/answer/133271
 6. **Google Play Console:** developer account (organization with D-U-N-S avoids the 12-tester rule), named
    child-safety contact, Data safety form, `?legal=delete` as the deletion URL, `?legal=child-safety` as the
    CSAE standards URL.
-7. **App Store Connect:** Support URL, Privacy Policy URL (`?legal=privacy`), age rating questionnaire (by 12 Jan 2027),
+7. **App Store Connect:** Support URL (`?legal=support`), Privacy Policy URL (`?legal=privacy`), age rating questionnaire (by 12 Jan 2027),
    privacy label, demo accounts.
-8. **A native wrapper build** (Capacitor) for guideline 4.2. A separate project; not started.
+8. **Compile and upload the native build** (Capacitor, `ios/`, built 2026-12-02): install Xcode, register the bundle id, `npm run build:native && npm run ios:open`, archive. Then an APNs key so push notifications can be added (guideline 4.2).
 9. **Legal sign-off** on the Terms, Privacy Policy and Guidelines (legal packet already exists).
 
 ## 6. Gaps left in the app (not done in this PR)
 
-- A blocked person's existing crew-chat messages and group posts still show to the blocker.
+- ~~A blocked person's existing crew-chat messages and group posts still show to the blocker.~~ Fixed 2026-12-02: their crew-chat messages, your DM thread with them and its unread count are hidden; group posts were already hidden (`groupPostByBlocked`).
 - No push notifications (needs the native wrapper); the admin alert is in-app and, once configured, email.
 - The reported-user report (no content attached) carries no copy of what happened; the reviewer relies on the
   reporter's note. Content reports do carry a copy.

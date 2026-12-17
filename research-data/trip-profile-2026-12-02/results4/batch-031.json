@@ -1,0 +1,104 @@
+[
+ {
+  "id": "mt_sacred_silence",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No mileage stated."
+ },
+ {
+  "id": "mt_trial_by_fire",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No mileage stated."
+ },
+ {
+  "id": "ca_south_ridge_via_south_chute",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No mileage stated."
+ },
+ {
+  "id": "mt_east_buttress_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No mileage stated."
+ },
+ {
+  "id": "ca_crimson_gem",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No mileage stated."
+ },
+ {
+  "id": "ca_box_lunch",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No mileage stated."
+ },
+ {
+  "id": "ca_southwest_chute_1",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives 6 mi to Sam Mack Meadow from the Big Pine (east) trailhead, but this route is described from Bishop Pass; mismatch, left out."
+ },
+ {
+  "id": "ca_unicorn_peak_normal_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Only a total route length of about 2.9 mi (one-way or round trip unclear); left out."
+ },
+ {
+  "id": "id_beehive_dome_beehive_five",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No mileage stated."
+ },
+ {
+  "id": "ny_bottle_slide",
+  "trailhead": "",
+  "waypoints": [
+   {
+    "type": "Junction",
+    "name": "Cairn where the trail drops to the stream",
+    "distMi": 2,
+    "sources": [
+     "https://www.mountainproject.com/route/110845841",
+     "https://www.mountainproject.com/route/106719983"
+    ],
+    "note": "Bottle Slide uses the same approach as Eagle Slide up to the drop-in cairn; Eagle page says about 2 mi on Roaring Brook Trail"
+   }
+  ],
+  "unresolved": "Distance from the drop-in to the slide start not stated for this slide."
+ },
+ {
+  "id": "ny_eagle_slide",
+  "trailhead": "Roaring Brook Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Roaring Brook Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/106719983"
+    ],
+    "note": "start of Roaring Brook Trail from the road"
+   },
+   {
+    "type": "Junction",
+    "name": "Cairn where the trail drops to the stream",
+    "distMi": 2,
+    "sources": [
+     "https://www.mountainproject.com/route/106719983"
+    ],
+    "note": "MP: about 2 mi on the trail"
+   }
+  ],
+  "unresolved": "Top of slide distance not stated. Reviewer dropped Start of Eagle Slide: adds an \"about 1 mi\" bushwhack."
+ },
+ {
+  "id": "wy_jaded_lady",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No mileage stated."
+ }
+]

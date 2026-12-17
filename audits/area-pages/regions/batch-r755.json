@@ -1,0 +1,59 @@
+{
+ "ca_biddles": {
+  "_expect": {
+   "name": "Biddles",
+   "region": "California"
+  },
+  "blurb": "Biddles is a bouldering area in the Castle Rock and Sanborn area of the South Bay, in the San Francisco Bay Area of California. Every climb is a boulder problem, with grades from V0 up to V7 and many hard problems at V5 and V6. The sandstone around Castle Rock is delicate when wet. Upper Biddles Rock holds the most climbs, with Biddles Tower close behind.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116644927/biddles",
+    "https://www.mountainproject.com/area/116644989/upper-biddles-rock"
+   ]
+  }
+ },
+ "ca_boulder_gulch": {
+  "_expect": {
+   "name": "Boulder Gulch",
+   "region": "California"
+  },
+  "blurb": "Boulder Gulch is a bouldering-only area in the Kern Valley of the southern Sierra, near Wofford Heights and Lake Isabella in California. The boulders are scattered through the gulch with almost no walk in, and more problems are found on the low hills that run down to the lake. Central Boulder holds eight problems and Backside Boulder seven. Many problems are easy ones near V1, and several reach V3 and V4. Fall, winter and spring are the seasons it is climbed.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117761091/boulder-gulch",
+    "https://www.kernriversierra.com/climb/Bouldering/Boulder_Gulch.html"
+   ]
+  }
+ },
+ "ca_cave_area": {
+  "_expect": {
+   "name": "Cave Area",
+   "region": "California"
+  },
+  "blurb": "Cave Area is a bouldering-only cluster in Buttermilks Main, part of Buttermilk Country near Bishop in California's Eastern Sierra. Its large boulders sit near the centre of the field, on the lower slope. Cave Boulder is the main boulder and holds the most climbs, with Robinson's Rubber Tester Boulder and Soul Slinger Boulder adding a few more each. Grades climb from V0 up into double digits, with many hard problems from V5 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105908342/cave-area",
+    "https://mountainproject.com/area/112191853/cave-boulder"
+   ]
+  }
+ },
+ "ca_cosumnes_river_bouldering": {
+  "_expect": {
+   "name": "Cosumnes River Bouldering",
+   "region": "California"
+  },
+  "blurb": "Cosumnes River Bouldering is a granite bouldering area just downstream of Cosumnes River Gorge, near Placerville in the Highway 50 corridor of the western Sierra. The granite has been smoothed by the river over many years. Most problems are around V4. The Mermaids hold the most climbs, and winter, fall and spring are their main seasons. Salmon Boulders is another riverside cluster a little further downstream, and Yayali Boulder and Granite Beach hold a few more.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/120318312/the-mermaids",
+    "https://www.mountainproject.com/area/120326454/salmon-boulders",
+    "https://www.mountainproject.com/area/105733956/cosumnes-river-gorge"
+   ]
+  }
+ },
+ "_skipped": {
+  "bc_raven_s_castle": "Only one fetched page is about the place itself (Raven's Castle South); the other pages I could fetch (Southern Crags, Skaha Bluffs) are about its parents, and rockclimbing.com timed out.",
+  "bc_pictograph_area": "Under the word minimum after cutting an unsupported quality line."
+ }
+}

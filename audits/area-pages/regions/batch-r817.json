@@ -1,0 +1,22 @@
+{
+ "ca_cragmont_park": {
+  "_expect": {
+   "name": "Cragmont Park",
+   "region": "California"
+  },
+  "blurb": "Cragmont Park is a small rock park in the Northbrae neighborhood of Berkeley, where outcrops rise out of the Berkeley Hills. Switchback trails lead down through trees to the base of the rock. The climbing is mostly shorter slab routes, and every route can be walked off. The Northeast Face carries trad and top-rope lines, the Southeast Face holds the sport routes, and Gomer's Pile adds boulder problems. Trad, top-rope, sport and bouldering all appear here.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105733893/cragmont-park",
+    "https://berkeleyca.gov/community-recreation/parks-recreation/parks/cragmont-rock-park"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_cajon_wash": "only one fetched page about it (MP); the other candidate is the parent Cajon Junction area",
+  "ca_call_of_the_west_area": "only fetched page is the parent Snow Valley bouldering page (MP)",
+  "ca_dark_crown": "only one fetched page covering it (MP Rodeo Flat); other results were parent road and forest pages",
+  "ca_ghetto_the": "only one real climbing page (MP); the second fetched page lists two problems and gives no description",
+  "ca_east_cottage_dome_aka_erratic_dome": "Under the word minimum."
+ }
+}

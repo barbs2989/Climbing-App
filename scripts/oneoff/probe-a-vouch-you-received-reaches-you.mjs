@@ -251,8 +251,8 @@ try {
   // out, so your own public profile listed `ME.vouches`, which is []. A tile reading 1 above a tab
   // reading "No vouches yet" is one screen with two answers, the shape CLAUDE.md records as
   // changing-which-record-wins-leaves-the-neighbouring-field-behind.
-  const toProfile = await tapByText(page, "View public profile");
-  must(toProfile, '"View public profile" could be opened');
+  const toProfile = await tapByText(page, "Preview");
+  must(toProfile, '"Preview" (your public profile) could be opened');
   if (toProfile) {
     await settledText(page);
     const toVouches = await page.evaluate(() => {

@@ -1,0 +1,979 @@
+{
+ "state": "wa",
+ "batch": 27,
+ "clusters": [
+  [
+   {
+    "id": "wa_observation_rock_2_north_face",
+    "name": "North Face",
+    "peak": "Observation Rock",
+    "region": "Columbia Gorge",
+    "discipline": "ice",
+    "grade": "AI2",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     46.9018,
+     -121.8066
+    ]
+   },
+   {
+    "id": "wa_observation_rock_standard_scramble_route",
+    "name": "Standard scramble route",
+    "peak": "Observation Rock",
+    "region": "Columbia Gorge",
+    "discipline": "scrambling",
+    "grade": null,
+    "trailhead": "Mowich Lake trailhead",
+    "camps": [],
+    "approach": "Mowich Lake is no longer a drive-up trailhead (see the road note): reaching it is a long walk in of its own. From the Mowich Lake trailhead, take the Spray Park Trail (the Wonderland Trail at first) about 3.5 miles to Spray Park at roughly 5,800 ft. Near 6,200…",
+    "at": [
+     46.9018,
+     -121.8066
+    ]
+   },
+   {
+    "id": "rainier_central_mowich_face",
+    "name": "Central Mowich Face",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Mowich Lake Trailhead",
+    "camps": [
+     "Lower Ptarmigan Ridge camp"
+    ],
+    "approach": "Mowich Lake has had no road access since the SR 165 Fairfax Bridge closed in April 2025, with no detour; reaching the lake now means a long walk in on the Wonderland Trail from another part of the park. From Mowich Lake, take the Wonderland Trail 4 miles to Sp…",
+    "at": [
+     46.8529,
+     -121.7605
+    ]
+   },
+   {
+    "id": "rainier_north_mowich_headwall",
+    "name": "North Mowich Headwall",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": null,
+    "trailhead": "Mowich Lake",
+    "camps": [
+     "Lower Ptarmigan Ridge camp",
+     "High bivy between the North Mowich and Edmunds glaciers"
+    ],
+    "approach": "Northwest corner of Mount Rainier National Park, from Mowich Lake; the SR 165 road to the lake has had no public access since the Fairfax Bridge closed permanently in April 2025",
+    "at": [
+     46.8529,
+     -121.7605
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_willis_wall",
+    "name": "Willis Wall",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "trailhead": "White River Campground",
+    "camps": [
+     "Curtis Ridge camp",
+     "Glacier Basin camp",
+     "St Elmo Pass bivy"
+    ],
+    "approach": "Traditionally approached via the Carbon River Road to Ipsut Creek and the Carbon Glacier — but SR-165's Fairfax Bridge (the only public access to Carbon River) was permanently closed by WSDOT in April 2025 with no detour, making this a ~19-mile one-way wildern…",
+    "at": [
+     46.8529,
+     -121.7605
+    ]
+   },
+   {
+    "id": "wa_glacier_peak_south_tahoma_headwall",
+    "name": "South Tahoma Headwall",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "trailhead": "Westside Road — Dry Creek Trailhead",
+    "camps": [],
+    "approach": "Reached from the closed Westside Road beyond the Dry Creek gate on a long walk in of about 12 miles, then across the Tahoma Glacier or round Success Cleaver to the foot of the headwall.",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_glacier_peak_tahoma_cleaver",
+    "name": "Tahoma Cleaver",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": null,
+    "trailhead": "Westside Road — Dry Creek Trailhead",
+    "camps": [],
+    "approach": "From Westside Road — Dry Creek Trailhead, walk the closed road past the barricade to the Tahoma Creek Trail and climb it about 2 miles to the Wonderland Trail junction near 4300 ft. Go south over the Tahoma Creek suspension bridge, follow the Wonderland Trail …",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_curtis_ridge",
+    "name": "Curtis Ridge",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "AI2",
+    "trailhead": "White River Campground",
+    "camps": [
+     "Curtis Ridge camp",
+     "White River Campground",
+     "Camp Schurman",
+     "Glacier Basin Camp"
+    ],
+    "approach": "From White River Campground (reached via WA-410 and White River Road — check the park's current road status for early/late-season openings), hike the Glacier Basin Trail roughly 3.5 miles and about 1,700 ft of gain to Glacier Basin (~5,900 ft), a broad basin w…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_disappointment_cleaver",
+    "name": "Disappointment Cleaver",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Paradise Parking Area",
+    "camps": [
+     "Camp Muir",
+     "Ingraham Flats",
+     "Ingraham Flats High Camp"
+    ],
+    "approach": "From Paradise (5,420 ft), follow the Skyline Trail through Panorama Point (~6,800 ft) and past Pebble Creek (~7,200 ft, ~2.3 mi in — the last reliable water on the way up) to McClure Rock (~7,385 ft), where the maintained trail ends and the route continues ont…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_east_success_couloir",
+    "name": "East Success Couloir",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "trailhead": "Paradise (Skyline Trail)",
+    "camps": [],
+    "approach": "Approach via the Westside Road, Paradise, or Van Trump Meadows, then ascend the Success Couloir that lies farthest east, on snow of 45+ degrees. From Paradise or Van Trump the easiest line may be to cross the lower part of the Kautz Glacier and head up the Kau…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_edmunds_headwall",
+    "name": "Edmunds Headwall",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Mowich Lake Trailhead",
+    "camps": [
+     "Lower Ptarmigan Ridge camp"
+    ],
+    "approach": "From Mowich Lake, hike through Spray Park and up the lower Ptarmigan Ridge to camps near 9,600 ft between the North Mowich and Edmunds glaciers, then drop to the Edmunds Glacier and the base of the headwall. The Mowich Lake road, the usual way in, has had no p…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_emmons_glacier",
+    "name": "Emmons–Winthrop Glacier",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "White River Campground (Glacier Basin Trailhead)",
+    "camps": [
+     "Camp Schurman",
+     "Emmons Flats",
+     "Glacier Basin"
+    ],
+    "approach": "From White River Campground (4,400 ft) on SR 410, the Glacier Basin Trail climbs 3.5 miles through forest along the Inter Fork of the White River — several creek crossings and old avalanche/slide paths cross the trail — to Glacier Basin Campground (5,935 ft), …",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_fuhrer_finger",
+    "name": "Fuhrer Finger",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Paradise",
+    "camps": [
+     "Castle camps on Wapowety Cleaver"
+    ],
+    "approach": "From Paradise (5,400 ft), follow the Skyline Trail about a mile to Glacier Vista (about 6,300 ft), the usual rope-up point, and descend onto the Nisqually Glacier. Cross it and climb the gully on its far (west) side onto Wapowety Cleaver, then follow the cleav…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_fuhrer_thumb",
+    "name": "Fuhrer Thumb",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Paradise",
+    "camps": [
+     "Castle camps on Wapowety Cleaver"
+    ],
+    "approach": "From Paradise take the Skyline Trail to Glacier Vista, descend the Nisqually Moraine west to the Nisqually Glacier, cross glacier westward, ascend Wilson Gully/Wilson Bench/Wilson Chute on west side of glacier to Lower Castle camp, then continue northwest to F…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_gibraltar_ledges",
+    "name": "Gibraltar Ledges",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "AI2",
+    "trailhead": "Paradise",
+    "camps": [
+     "Camp Muir",
+     "Ingraham Flats"
+    ],
+    "approach": "From Paradise (5,400 ft), follow the Skyline Trail up past Panorama Point and Pebble Creek onto the Muir Snowfield, climbing roughly 4.5 miles and about 4,700 ft to Camp Muir (10,080 ft) — the standard high camp for this route as well as the Disappointment Cle…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_ingraham_direct",
+    "name": "Ingraham Direct",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Paradise",
+    "camps": [
+     "Camp Muir",
+     "Ingraham Flats"
+    ],
+    "approach": "The Ingraham Direct on Mount Rainier begins at Paradise (5,400 ft). Follow the paved Skyline Trail through subalpine meadows and past Panorama Point (~5-7 hours) to Camp Muir (10,080 ft), gaining about 4,700 ft. Above Camp Muir, traverse the heavily crevassed …",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_kautz_glacier",
+    "name": "Kautz Glacier",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "AI3",
+    "trailhead": "Paradise Parking Area",
+    "camps": [
+     "Wilson Moraine",
+     "Lower Castle",
+     "Upper Castle",
+     "Camp Hazard",
+     "Rock Step bivy sites"
+    ],
+    "approach": "Two approaches are used, both arduous. The Paradise approach (5,420 ft) follows the Skyline Trail to the Nisqually Moraine Trail, then a climbers' path along the moraine to about 6,300 ft, where several boot paths drop onto the Nisqually Glacier itself; most p…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_kautz_headwall",
+    "name": "Kautz Headwall",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "trailhead": "Paradise (Skyline Trail)",
+    "camps": [
+     "Castle camps on Wapowety Cleaver",
+     "Camp Hazard"
+    ],
+    "approach": "From Paradise (5,400 ft), the most common approach follows the Skyline Trail to Glacier Vista and the Nisqually Moraine, then drops west onto the Nisqually Glacier; alternatively climbers use the Comet Falls/Van Trump Park approach from the Comet Falls Trailhe…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_liberty_ridge",
+    "name": "Liberty Ridge",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "trailhead": "White River Campground / Glacier Basin Trailhead",
+    "camps": [
+     "Thumb Rock",
+     "Curtis Ridge",
+     "Mowich Lake Camp",
+     "Puyallup Winthrop Junction Camp",
+     "Glacier Basin"
+    ],
+    "approach": "Start at White River Campground (4,400 ft) off WA-410 (the driving approach is covered separately). Follow the Glacier Basin Trail up the White River valley about 3.5 miles, gaining roughly 1,500 ft, crossing the West Fork White River on a footbridge, to Glaci…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_mowich_face",
+    "name": "Mowich Face",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "trailhead": "Mowich Lake Trailhead (no road access)",
+    "camps": [
+     "Ptarmigan Ridge bivy above Observation Rock",
+     "Edmunds/North Mowich glacier divide camp",
+     "High camp below the North Mowich headwall",
+     "Liberty Cap saddle"
+    ],
+    "approach": "From the Mowich Lake trailhead (no public road access since the SR 165 Fairfax Bridge closed permanently in April 2025, so the lake is now a long walk in from another park entrance), follow the Wonderland Trail about 0.3 mile to the Spray Park Trail, then take…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_nisqually_icefall",
+    "name": "Nisqually Icefall",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "AI3",
+    "trailhead": "Paradise",
+    "camps": [
+     "Nisqually Glacier camp below the icefall",
+     "Camp Muir",
+     "Ingraham Flats"
+    ],
+    "approach": "From Paradise (5,400 ft), follow the Skyline Trail up past Glacier Vista/Pan Point and drop onto the Nisqually Glacier — the standard access point used for both the Nisqually Icefall and the neighboring Wapowety Cleaver routes. Rope up for glacier travel here;…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_north_mowich_icefall",
+    "name": "North Mowich Icefall",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": null,
+    "trailhead": "Mowich Lake Trailhead",
+    "camps": [],
+    "approach": "",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_ptarmigan_ridge",
+    "name": "Ptarmigan Ridge",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "White River Campground",
+    "camps": [
+     "Ptarmigan Ridge high camp",
+     "Glacier Basin camp",
+     "Curtis Ridge camp",
+     "Camp Schurman"
+    ],
+    "approach": "The road to Mowich Lake is closed indefinitely: WSDOT permanently closed the Fairfax Bridge on SR 165 on April 22, 2025, and there is no public access to Mowich Lake from SR 165, so the White River side is the only start a car can reach. Historically approache…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_sunset_ridge",
+    "name": "Sunset Ridge",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "trailhead": "West Side Road gate / Dry Creek Trailhead",
+    "camps": [
+     "Puyallup Cleaver high camp",
+     "Colonnade Ridge",
+     "Open bivouac near 9,600 ft",
+     "Bergschrund camp in the Sunset Amphitheater"
+    ],
+    "approach": "From the Westside Road gate at Dry Creek (~2,900 ft, about 3 miles up Westside Road, which leaves the main road a mile past the Nisqually entrance), walk or bike the closed road about 3.8 miles to Round Pass, then follow the South Puyallup River Trail to the W…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_tahoma_glacier",
+    "name": "Tahoma Glacier",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "West Side Road gate / Dry Creek Trailhead",
+    "camps": [
+     "Puyallup Cleaver camp below St. Andrews Rock"
+    ],
+    "approach": "From the Westside Road gate at Dry Creek Trailhead: Tahoma Creek Trail to the Wonderland Trail (~5,600 ft), then onto the southern side of the Tahoma Glacier. The Tahoma Creek Trail is closed — washed out, unmaintained and exposed to debris flows from the glac…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_wilson_headwall",
+    "name": "Wilson Headwall",
+    "peak": "Mount Rainier",
+    "region": "Southwest Cascades",
+    "discipline": "ice",
+    "grade": "WI2",
+    "trailhead": "Paradise (Skyline Trail)",
+    "camps": [],
+    "approach": "From the Paradise (Skyline Trail) trailhead, walk about 1 mile to Glacier Vista at 6,336 ft, rope up and head northwest across the Nisqually Glacier. Reach the Wilson Glacier by the Fan chute, by the Nisqually cutoff ramp, or early in the season straight up th…",
+    "at": [
+     46.8528,
+     -121.7604
+    ]
+   },
+   {
+    "id": "wa_point_success_south_side",
+    "name": "Point Success via Success Cleaver",
+    "peak": "Point Success",
+    "region": "Southwest Cascades",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": "Longmire Wilderness Information Center (Wonderland Trail)",
+    "camps": [
+     "Point 6631 (base camp north of Pyramid Peak)",
+     "Cleaver crest col",
+     "Devil's Dream camp",
+     "Dug platform on the lower-mid cleaver",
+     "6,400 ft saddle below Success Cleaver"
+    ],
+    "approach": "From the Longmire Wilderness Information Center (2,762 ft), pick up the Wonderland Trail toward Indian Henry's Hunting Ground. About 3 miles in, after climbing out of Longmire, the trail drops steeply (~400+ ft) to a log-bridge crossing of Kautz Creek — a brai…",
+    "at": [
+     46.8458,
+     -121.7674
+    ]
+   },
+   {
+    "id": "wa_classic_route_3",
+    "name": "Classic Route",
+    "peak": "Lane Peak",
+    "region": "Tatoosh Range",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Narada Falls Parking Lot",
+    "camps": [
+     "Cougar Rock Campground",
+     "Reflection Lakes area winter snow camp"
+    ],
+    "approach": "Start from the Reflection Lake pullout on Stevens Canyon Road (open roughly Memorial Day through mid-October) or, when the road is gated by snow, from the Narada Falls pullout — from Narada Falls a short, steep ~200 ft climb through open timber gets you up to …",
+    "at": [
+     46.758,
+     -121.753
+    ]
+   },
+   {
+    "id": "wa_lane_peak_r1",
+    "name": "The Zipper (couloir)",
+    "peak": "Lane Peak",
+    "region": "Tatoosh Range",
+    "discipline": "alpine",
+    "grade": "WI2",
+    "trailhead": "Pinnacle Saddle Trailhead (Reflection Lakes, Stevens Canyon Road)",
+    "camps": [
+     "Cougar Rock Campground",
+     "Reflection Lakes area winter snow camp"
+    ],
+    "approach": "Same trailhead as the Classic Route: park at the Reflection Lake pullout on Stevens Canyon Road when it's open, or at the Narada Falls pullout in winter/spring when the road is snow-gated (a short, steep ~200 ft climb from Narada Falls regains the road). Walk …",
+    "at": [
+     46.758,
+     -121.753
+    ]
+   },
+   {
+    "id": "wa_lane_peak_r2",
+    "name": "The Fly (couloir)",
+    "peak": "Lane Peak",
+    "region": "Tatoosh Range",
+    "discipline": "alpine",
+    "grade": "AI1",
+    "trailhead": "Pinnacle Saddle Trailhead (Reflection Lakes, Stevens Canyon Road)",
+    "camps": [
+     "Cougar Rock Campground",
+     "Reflection Lakes area winter snow camp"
+    ],
+    "approach": "Same as The Zipper: From Reflection Lakes pullout on Stevens Canyon Road (1.5 miles before Snow Lakes Trailhead), hike about 2 miles. Walk briefly along Stevens Canyon Road, then drop into basin toward Tatoosh Creek. Climb up debris triangle and continue to ba…",
+    "at": [
+     46.758,
+     -121.753
+    ]
+   },
+   {
+    "id": "wa_lane_peak_r3",
+    "name": "Lover's Lane (couloir)",
+    "peak": "Lane Peak",
+    "region": "Tatoosh Range",
+    "discipline": "alpine",
+    "grade": "AI1",
+    "trailhead": "Narada Falls trailhead/parking",
+    "camps": [
+     "Cougar Rock Campground",
+     "Reflection Lakes area winter snow camp"
+    ],
+    "approach": "Begin at the Narada Falls parking area; travel via snowshoe/ski along the (closed, in winter) Reflection Lakes road, then traverse steep hillsides under Denman Peak toward Lane Peak's base, turning sharply uphill at the first steep avalanche funnel to reach th…",
+    "at": [
+     46.758,
+     -121.753
+    ]
+   },
+   {
+    "id": "wa_east_ridge_8",
+    "name": "East Ridge",
+    "peak": "Pinnacle Peak",
+    "region": "Tatoosh Range",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "trailhead": "Reflection Lakes Trailhead (Pinnacle Saddle Trail)",
+    "camps": [
+     "Cougar Rock Campground",
+     "Reflection Lakes area winter snow camp"
+    ],
+    "approach": "From the Reflection Lakes trailhead, follow the maintained Pinnacle Saddle Trail 1.3 mi (~1,000-1,050 ft gain) to the Pinnacle-Plummer saddle. From the saddle, continue on the unmaintained boot path east/behind Pinnacle toward Castle Peak to reach the Castle-P…",
+    "at": [
+     46.7579,
+     -121.7326
+    ]
+   },
+   {
+    "id": "wa_pinnacle_peak_tatoosh_r1",
+    "name": "Pinnacle Saddle / South Gully",
+    "peak": "Pinnacle Peak",
+    "region": "Tatoosh Range",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Reflection Lakes Trailhead",
+    "camps": [
+     "Cougar Rock Campground",
+     "Reflection Lakes area winter snow camp"
+    ],
+    "approach": "From the Pinnacle Peak Trailhead — a signed, unnumbered NPS trail directly across Stevens Canyon Road from the Reflection Lakes parking pullouts (trailhead elevation ~4,860 ft) — the maintained Pinnacle Saddle Trail climbs at a steady, fairly steep grade throu…",
+    "at": [
+     46.7579,
+     -121.7326
+    ]
+   },
+   {
+    "id": "wa_castle_peak_tatoosh_la_villa",
+    "name": "La Villa",
+    "peak": "The Castle",
+    "region": "Tatoosh Range",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Reflection Lakes trailhead area",
+    "camps": [],
+    "approach": "Same as the Southeast Face: from Reflection Lakes (4,859 ft), take the Pinnacle Peak Trail 1.3 miles to the Pinnacle–Plummer saddle, then contour across Pinnacle's south-face scree/talus to the base of Castle's southeast side and scramble up broken ground to r…",
+    "at": [
+     46.7577,
+     -121.7285
+    ]
+   },
+   {
+    "id": "wa_castle_peak_tatoosh_southeast_face",
+    "name": "Southeast Face (Standard Route)",
+    "peak": "The Castle",
+    "region": "Tatoosh Range",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Pinnacle Peak Trailhead (Reflection Lakes, Stevens Canyon Road)",
+    "camps": [
+     "Cougar Rock Campground",
+     "Tatoosh cross-country zone bivy, basins below Unicorn and The Castle",
+     "Snow Lake Camp"
+    ],
+    "approach": "Park at the Reflection Lakes pullouts on Stevens Canyon Road (or, when the road is snowed in, at the year-round Narada Falls lot). Take the signed Pinnacle Peak Trail from the south side of the road; it climbs steadily through forest and subalpine meadow for a…",
+    "at": [
+     46.7577,
+     -121.7285
+    ]
+   },
+   {
+    "id": "wa_scramble_route",
+    "name": "Scramble Route",
+    "peak": "Eagle Peak",
+    "region": "Tatoosh Range",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Eagle Peak Trailhead (Longmire, Nisqually Suspension Bridge)",
+    "camps": [
+     "Cougar Rock Campground"
+    ],
+    "approach": "The Eagle Peak Trailhead is about 300 feet past the suspension bridge on the east side of the Nisqually River. From there, a maintained trail (about 7.2 miles round trip, ~2,955 ft gain) climbs steeply through forest for roughly two miles to a stream crossing,…",
+    "at": [
+     46.7559,
+     -121.7792
+    ]
+   },
+   {
+    "id": "wa_plummer_peak_r1",
+    "name": "Pinnacle Saddle / North Slopes",
+    "peak": "Plummer Peak",
+    "region": "Tatoosh Range",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "trailhead": "Reflection Lakes / Pinnacle Peak Trailhead",
+    "camps": [
+     "Cougar Rock Campground",
+     "Reflection Lakes area winter snow camp"
+    ],
+    "approach": "Park at the Reflection Lakes pullouts on Stevens Canyon Road (1.4 miles east of the Paradise-Longmire Road junction, roughly 1.9 miles from the Paradise turnoff). The signed Pinnacle Peak Trail (no official trail number; it's a Mount Rainier NP maintained trai…",
+    "at": [
+     46.7535,
+     -121.7395
+    ]
+   },
+   {
+    "id": "wa_classic_route_2",
+    "name": "Classic Route",
+    "peak": "Unicorn Peak",
+    "region": "Tatoosh Range",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": "Snow Lake Trailhead",
+    "camps": [
+     "Snow Lake Camp",
+     "Tatoosh cross-country zone bivy, basins below Unicorn and The Castle"
+    ],
+    "approach": "Start at the Snow Lake Trailhead on Stevens Canyon Road (~1.5 miles east of Reflection Lakes, elev. ~4,500 ft). Follow the maintained Snow Lake Trail about 1.25 miles, with roughly 350 ft of up-and-down, to Snow Lake at ~4,600 ft — the last reliable water sour…",
+    "at": [
+     46.7463,
+     -121.7012
+    ]
+   },
+   {
+    "id": "wa_fantasy_falls",
+    "name": "Fantasy Falls",
+    "peak": "Unicorn Peak",
+    "region": "Tatoosh Range",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": "Snow Lake Trailhead (Stevens Canyon Road, Mount Rainier NP)",
+    "camps": [],
+    "approach": "Drive Stevens Canyon Road to the Bench Lake/Snow Lake trailhead, on the south side of the road about 1.5 miles east of the Reflection Lakes parking area and roughly 3 miles beyond Narada Falls. From the trailhead at about 4,550 ft, follow the Bench Lake/Snow L…",
+    "at": [
+     46.7463,
+     -121.7012
+    ]
+   },
+   {
+    "id": "wa_open_book_2",
+    "name": "Open Book",
+    "peak": "Unicorn Peak",
+    "region": "Tatoosh Range",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Snow Lake Trailhead",
+    "camps": [
+     "Snow Lake Camp",
+     "Tatoosh cross-country zone bivy, basins below Unicorn and The Castle"
+    ],
+    "approach": "Identical trailhead-to-basin approach as the Classic Route and The Roof: from the Snow Lake Trailhead on Stevens Canyon Road, hike the maintained Snow Lake Trail ~1 mile (about 350 ft of up-and-down) to Snow Lake, the last water source. Continue past the lake …",
+    "at": [
+     46.7463,
+     -121.7012
+    ]
+   },
+   {
+    "id": "wa_the_roof",
+    "name": "The Roof",
+    "peak": "Unicorn Peak",
+    "region": "Tatoosh Range",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Snow Lake Trailhead",
+    "camps": [
+     "Snow Lake Camp",
+     "Tatoosh cross-country zone bivy, basins below Unicorn and The Castle"
+    ],
+    "approach": "Same trailhead-to-basin approach as the other summit-block lines: from the Snow Lake Trailhead on Stevens Canyon Road, take the maintained Snow Lake Trail ~1 mile (~350 ft of up-and-down) to Snow Lake for the last reliable water. Past the lake the tread fades …",
+    "at": [
+     46.7463,
+     -121.7012
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_umtanum_creek_falls_ice_austin_eats_it",
+    "name": "Austin Eats It",
+    "peak": "Umtanum Creek Falls",
+    "region": "Southeast Cascades & Yakima",
+    "discipline": "ice",
+    "grade": "WI3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Umtanum Creek Falls trailhead, walk alongside the creek to the falls, a drop in a forested gorge ringed by basalt columns.",
+    "at": [
+     46.8928,
+     -120.6285
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_little_tahoma_east_shoulder",
+    "name": "East Shoulder",
+    "peak": "Little Tahoma Peak",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Fryingpan Creek / Summerland Trailhead",
+    "camps": [
+     "Meany Crest",
+     "Summerland Camp",
+     "Toe of the Fryingpan Glacier",
+     "Whitman Glacier notch camp",
+     "Summerland"
+    ],
+    "approach": "From the Fryingpan Creek Trailhead (3,800 ft) on the Sunrise/White River Road (WA-410), follow the Wonderland Trail south along Fryingpan Creek about 4.5 mi to Summerland (~5,900-5,950 ft), a subalpine meadow with a stock/hiker shelter and toilet. The Fryingpa…",
+    "at": [
+     46.8496,
+     -121.7123
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_chilltopia_chilly_willy",
+    "name": "Chilly Willy",
+    "peak": "Chilltopia",
+    "region": "Southeast Corner",
+    "discipline": "ice",
+    "grade": "WI3-",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From Terre View Drive parking, walk back toward the stoplight and go left there. The wall is the rock cut blasted for the highway, where the ice forms, and the whole walk is about five minutes. It is right beside traffic.",
+    "at": [
+     46.7218,
+     -117.1429
+    ]
+   },
+   {
+    "id": "wa_chilltopia_frostbite",
+    "name": "Frostbite",
+    "peak": "Chilltopia",
+    "region": "Southeast Corner",
+    "discipline": "ice",
+    "grade": "WI3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From Terre View Drive parking, walk back toward the stoplight and go left there. The wall is the rock cut blasted for the highway, where the ice forms, and the whole walk is about five minutes. It is right beside traffic.",
+    "at": [
+     46.7218,
+     -117.1429
+    ]
+   },
+   {
+    "id": "wa_chilltopia_ice_ice_baby",
+    "name": "Ice Ice Baby",
+    "peak": "Chilltopia",
+    "region": "Southeast Corner",
+    "discipline": "ice",
+    "grade": "WI3-",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From Terre View Drive parking, walk back toward the stoplight and go left there. The wall is the rock cut blasted for the highway, where the ice forms, and the whole walk is about five minutes. It is right beside traffic.",
+    "at": [
+     46.7218,
+     -117.1429
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_white_pass_ice_clear_creek_falls",
+    "name": "Clear Creek Falls",
+    "peak": "White Pass",
+    "region": "Southeast Cascades & Yakima",
+    "discipline": "ice",
+    "grade": "WI4+",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Dog Lake roadside parking (US 12) walk about 10 minutes, with some bushwhacking, to the overlook above the falls, and drop to the creek above the lip. The falls are top-roped or rappelled from there, so the base is reached from above; snowshoes help i…",
+    "at": [
+     46.656,
+     -121.3514
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_the_motherlode_sudden_change_of_plan",
+    "name": "Sudden Change of Plan",
+    "peak": "The Motherlode",
+    "region": "Strobach Mountain",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     46.6149,
+     -121.1012
+    ]
+   },
+   {
+    "id": "wa_the_motherlode_tower_of_power",
+    "name": "Tower of Power",
+    "peak": "The Motherlode",
+    "region": "Strobach Mountain",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     46.6149,
+     -121.1012
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_old_snowy_mountain_r1",
+    "name": "Northwest Ridge / PCT approach",
+    "peak": "Old Snowy Mountain",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Snowgrass Flats Trailhead (#96)",
+    "camps": [
+     "Snowgrass Flat area backcountry camps",
+     "Goat Lake basin",
+     "Chambers Lake Campground",
+     "Dana Yelverton Shelter site"
+    ],
+    "approach": "From the Snowgrass Flats Trailhead (end of FR-2150, elev. ~4,600 ft), start on Trail 96 (Snowgrass Flat Trail). When the Snowgrass Flats lot is full, park at Berry Patch Trailhead, about half a mile west along FR 2150 near Chambers Lake, where Trail 96 begins;…",
+    "at": [
+     46.5119,
+     -121.4539
+    ]
+   },
+   {
+    "id": "wa_ives_peak_r1",
+    "name": "Northwest Ridge / South Face",
+    "peak": "Ives Peak",
+    "region": "Southwest Cascades",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Snowgrass Flat Trailhead (Trail #96)",
+    "camps": [
+     "Snowgrass Flat area backcountry camps",
+     "Chambers Lake Campground",
+     "Lower Snowgrass Flat / Lily Basin Trail (#86) junction"
+    ],
+    "approach": "Start at the Snowgrass Trailhead (elev. ~4,650 ft), reached via FR-21 (Johnson Creek Road) off US-12 about 3 miles west of Packwood. From the trailhead, follow the Snowgrass Trail #96 south then east through dense forest; the trail drops slightly (~75 ft) to c…",
+    "at": [
+     46.5031,
+     -121.4469
+    ]
+   },
+   {
+    "id": "wa_gilbert_peak_conrad_glacier",
+    "name": "Conrad Glacier",
+    "peak": "Gilbert Peak",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Conrad Meadows Trailhead (South Fork Tieton Trail #1120)",
+    "camps": [
+     "Conrad Meadows and Surprise Lake, South Fork Tieton"
+    ],
+    "approach": "From the South Tieton Creek/Conrad Meadows Trailhead, approach the north side of the peak and ascend the east side of Conrad Glacier to a saddle around 7,200 ft.",
+    "at": [
+     46.4886,
+     -121.4084
+    ]
+   },
+   {
+    "id": "wa_gilbert_peak_klickton_divide",
+    "name": "Klickton Divide (via Warm Lake)",
+    "peak": "Gilbert Peak",
+    "region": "Southwest Cascades",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Conrad Meadows Trailhead",
+    "camps": [],
+    "approach": "Start at the Conrad Meadows trailhead at the end of the South Fork Tieton road (about 4,100 ft). Take the South Fork Tieton trail past Surprise Lake and on up the valley to the upper meadows near 5,900-6,000 ft where trails cross. Take the west branch and then…",
+    "at": [
+     46.4886,
+     -121.4084
+    ]
+   },
+   {
+    "id": "wa_gilbert_peak_meade_glacier",
+    "name": "Meade Glacier",
+    "peak": "Gilbert Peak",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Conrad Meadows / South Fork Tieton Trailhead (#1120)",
+    "camps": [
+     "Conrad Meadows and Surprise Lake, South Fork Tieton"
+    ],
+    "approach": "Drive to the Conrad Meadows / South Fork Tieton Trailhead (Trail #1120, elev. ~4,044 ft): from Naches, WA take US-12 W about 22 miles, turn onto Forest Road 1200 (Tieton Reservoir Road) for 4.5 miles, then onto Forest Road 1000 (South Fork Tieton Road) for 12.…",
+    "at": [
+     46.4886,
+     -121.4084
+    ]
+   },
+   {
+    "id": "wa_gilbert_peak_west_route",
+    "name": "West Route",
+    "peak": "Gilbert Peak",
+    "region": "Southwest Cascades",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Snowgrass Flat Trailhead (Snowgrass Trail #96)",
+    "camps": [
+     "Snowgrass Flat area backcountry camps",
+     "Chambers Lake Campground"
+    ],
+    "approach": "Drive to the Berry Patch or Snowgrass Flat Trailhead (Chambers Lake area) off Forest Road 21/2150 on the west side of the Goat Rocks: turn east onto FR 21, continue about 13 miles, turn at the Snowgrass Trail/Chambers Lake sign onto FR 2150, then follow signs …",
+    "at": [
+     46.4886,
+     -121.4084
+    ]
+   }
+  ]
+ ]
+}

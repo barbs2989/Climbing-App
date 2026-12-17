@@ -55,8 +55,36 @@ async function main() {
   const sel = "grade,season,watch_out";
   const before = ((await truth(`/rest/v1/routes?id=eq.${encodeURIComponent(R.id)}&select=${sel}`)).body || [])[0];
 
+  // 0641: a LOCKED field takes a held correction with a reason; name, discipline and rock style stay flag-only.
+  const WHY = "QC probe: the 2024 guidebook gives a different grade.";
   const g = await edit(V, R.id, "grade", "5.14d");
-  if (g.status >= 400 && /locked at high confidence/.test(msg(g))) ok("an edit to a HIGH field (the grade) is refused"); else bad("grade lock", g.status + " " + msg(g));
+  if (g.status >= 400 && /Say why it is wrong/.test(msg(g))) ok("a correction to a LOCKED field (the grade) with no reason is refused"); else bad("grade lock, no reason", g.status + " " + msg(g));
+  const g2 = await edit(V, R.id, "grade", "5.10a", { reason: WHY, challenges_lock: false, created_at: "2099-01-01T00:00:00Z", prior_column: { v: "x" } });
+  const gid = g2.body && g2.body[0] && g2.body[0].id;
+  const gt = gid && ((await truth("/rest/v1/contributions?id=eq." + gid + "&select=status,challenges_lock,created_at,prior_column,reason")).body || [])[0];
+  if (gt && gt.status === "pending" && gt.challenges_lock === true) ok("with a reason it is HELD and marked as correcting a locked detail (0641)"); else bad("locked correction", g2.status + " " + JSON.stringify(gt || g2.body));
+  if (gt && new Date(gt.created_at).getFullYear() < 2090 && gt.prior_column === null) ok("the send date and the column record are the database's: what the climber sent for them is dropped"); else bad("client-set created_at / prior_column kept", JSON.stringify(gt));
+  const liveGrade = ((await truth(`/rest/v1/routes?id=eq.${encodeURIComponent(R.id)}&select=grade`)).body || [])[0];
+  if (liveGrade && liveGrade.grade !== "5.10a") ok("the route's grade has not changed"); else bad("grade changed by a waiting correction", JSON.stringify(liveGrade));
+  for (const [f, v] of [["name", "QC Probe Renamed"], ["discipline", "trad"]]) {
+    const r = await edit(V, R.id, f, v, { reason: WHY });
+    if (r.status >= 400 && /flag it instead/.test(msg(r))) ok(f + " stays flag-only, reason or not"); else bad(f + " accepted", r.status + " " + msg(r));
+  }
+  // 0611: a new value replaces the sender's waiting one; the sender (and nobody else) can take theirs back.
+  const g3 = await edit(V, R.id, "grade", "5.10b", { reason: WHY });
+  const gid3 = g3.body && g3.body[0] && g3.body[0].id;
+  const waitingGrade = (await truth(`/rest/v1/contributions?route_id=eq.${encodeURIComponent(R.id)}&field=eq.grade&status=eq.pending&contributor=eq.${V.id}&select=id`)).body || [];
+  if (gid3 && waitingGrade.length === 1 && waitingGrade[0].id === gid3) ok("sending another value REPLACES the waiting one (0611)"); else bad("replace", JSON.stringify(waitingGrade));
+  if (gid3) {
+    const yt = await as(Y).rpc("withdraw_my_field_edit", { p_id: gid3 });
+    if (yt.status >= 400 && (await statusOf(gid3))) ok("another climber cannot take it back"); else bad("someone else withdrew it", yt.status);
+    const dt = await api("/rest/v1/contributions?id=eq." + gid3, { method: "DELETE", headers: { Prefer: "return=representation" } }, anonKey(), V.jwt);
+    if ((await statusOf(gid3)) && (!Array.isArray(dt.body) || dt.body.length === 0)) ok("a direct DELETE by its sender removes nothing"); else bad("direct delete worked", JSON.stringify(dt.body));
+    const vt = await as(V).rpc("withdraw_my_field_edit", { p_id: gid3 });
+    if (vt.status < 300 && !(await statusOf(gid3))) ok("its sender takes it back (0611)"); else bad("take back", vt.status + " " + msg(vt));
+  }
+  const led = await as(V).get("/rest/v1/route_field_evidence?select=route_id&limit=1");
+  if (led.status >= 400 || (Array.isArray(led.body) && led.body.length === 0)) ok("the research ledger is unreadable to a climber"); else bad("ledger readable", JSON.stringify(led.body));
 
   const e1 = await edit(V, R.id, "watchOut", "QC probe: a loose block at the second bolt.", { status: "approved", reviewed_by: V.id, review_note: "self" });
   const id1 = e1.body && e1.body[0] && e1.body[0].id;
@@ -109,9 +137,18 @@ async function main() {
   const good = await edit(V, R.id, "highPointFt", 9000);
   if (good.status < 300) ok("a plausible value still goes in"); else bad("plausible value refused", msg(good));
 
+  // The cap, over DIFFERENT fields (each row stays, so this holds with or without 0652)...
   let n = 0, refused = null;
-  for (let i = 0; i < 7; i++) { const r = await edit(Y, R.id, "proTips", "QC probe tip " + i); if (r.status < 300) n++; else { refused = r; break; } }
+  const CAPF = [["proTips", "QC probe tip"], ["crux", "QC probe: the bulge at mid-height"], ["rockQuality", "QC probe: solid"], ["wet", "QC probe: seeps after rain"], ["landing", "QC probe: flat dirt"], ["anchor", "QC probe: two bolts"], ["fixedGear", "QC probe: none"]];
+  for (const [f, v] of CAPF) { const r = await edit(Y, R.id, f, v); if (r.status < 300) n++; else { refused = r; break; } }
   if (n === 5 && refused && /a lot of edits/.test(msg(refused))) ok("a new account gets 5 edits a day; the 6th is refused"); else bad("young cap", n + " " + (refused && msg(refused)));
+  // ...and over ONE field re-sent (0652: the cap counts sends). Before 0652 each send replaces the last and is not counted.
+  const has0652 = (await truth("/rest/v1/contribution_sends?select=id&limit=1")).status < 300;
+  const Z = await mk("z");
+  let zn = 0, zref = null;
+  for (let i = 0; i < 8; i++) { const r = await edit(Z, R.id, "proTips", "QC probe re-send " + i); if (r.status < 300) zn++; else { zref = r; break; } }
+  if (has0652) { if (zn === 5 && zref && /a lot of edits/.test(msg(zref))) ok("re-sending ONE field also stops at the cap (0652)"); else bad("send cap", zn + " " + (zref && msg(zref))); }
+  else console.log("  note 0652 is not applied yet: one field was re-sent " + zn + " times with no cap (this is the gap 0652 closes)");
   if ((await edit(V, R.id, "proTips", "x".repeat(20050))).status >= 400) ok("a value over 20,000 characters is refused"); else bad("size cap");
 }
 async function destroy() {
@@ -123,6 +160,6 @@ async function destroy() {
   }
   const left = await api("/auth/v1/admin/users?per_page=1000", { method: "GET" }, svc);
   const n = ((left.body && left.body.users) || []).filter((u) => made.includes(u.id)).length;
-  console.log(n ? `  WARN ${n} test account(s) were not deleted` : "  cleaned up: both test accounts and everything they wrote are gone");
+  console.log(n ? `  WARN ${n} test account(s) were not deleted` : "  cleaned up: the test accounts and everything they wrote are gone");
 }
 try { await main(); } catch (e) { fail++; console.log("  ABORT " + e.message); } finally { await destroy(); console.log(`\n${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0; }

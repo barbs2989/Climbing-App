@@ -55,16 +55,20 @@ select json_build_object(
             from pg_policies p where p.schemaname = 'public')
 ) as schema;`;
 
-/* SUPABASE_WORKDIR (2026-11-18): a fresh worktree has no supabase/.temp link; the CLI's --workdir points at a checkout that has one. */
+/* SUPABASE_WORKDIR (2026-11-18): a fresh worktree has no supabase/.temp link; the CLI's --workdir points at a checkout that has one.
+   supabase@3 (2026-12-02): `--read-only` exists only in CLI 3. A bare `npx supabase` runs whatever is installed GLOBALLY first,
+   and this Mac has a 2.110 global from July, which rejects the flag ("Unrecognized flag: --read-only") — so gen:schema failed
+   locally with a message blaming the worktree link. Naming the major version makes npx fetch/reuse CLI 3 whatever is global. */
 const tmp = path.join(process.env.CLAUDE_JOB_DIR || os.tmpdir(), "gen-supabase-schema.sql");
 fs.writeFileSync(tmp, SQL);
 let raw;
 try {
-  raw = execFileSync(NPX, [...NPX_PRE, "supabase", "db", "query", "--linked", "--read-only", "-o", "json", "-f", tmp, ...(process.env.SUPABASE_WORKDIR ? ["--workdir", process.env.SUPABASE_WORKDIR] : [])],
+  raw = execFileSync(NPX, [...NPX_PRE, "--yes", "supabase@3", "db", "query", "--linked", "--read-only", "-o", "json", "-f", tmp, ...(process.env.SUPABASE_WORKDIR ? ["--workdir", process.env.SUPABASE_WORKDIR] : [])],
     { encoding: "utf8", timeout: 180000, maxBuffer: 64 * 1024 * 1024, cwd: ROOT });
 } catch (e) {
   console.error("FAIL: could not read the live catalog —", String(e.message).split("\n")[0].slice(0, 200));
-  console.error("      A fresh worktree is not LINKED. Point it at a linked checkout: SUPABASE_WORKDIR=<main checkout> npm run gen:schema");
+  console.error("      ETIMEDOUT = the database is slow: back off (dbslot check), do not retry fast.");
+  console.error("      \"not linked\" / no project ref = a fresh worktree: SUPABASE_WORKDIR=<main checkout> npm run gen:schema");
   process.exit(1);
 }
 const start = raw.indexOf("{"), end = raw.lastIndexOf("}");

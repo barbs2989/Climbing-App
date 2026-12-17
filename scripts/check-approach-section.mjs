@@ -98,8 +98,8 @@ try {
   proseOnly = render(ROUTE({ approachVariants: [] }), "planner");
   varsOnly = render(ROUTE({ approach: undefined }), "planner");
   none = render(ROUTE({ approach: undefined, approachVariants: [] }), "planner");
-  cragVars = render(ROUTE({ discipline: "sport", areaType: "crag", pitches: 1, approach: undefined, approachVariants: [V0] }), "overview");
-  cragNone = render(ROUTE({ discipline: "sport", areaType: "crag", pitches: 1, approach: undefined, approachVariants: [] }), "overview");
+  cragVars = render(ROUTE({ discipline: "sport", areaType: "crag", pitches: 1, approach: undefined, approachVariants: [V0] }), "planner");
+  cragNone = render(ROUTE({ discipline: "sport", areaType: "crag", pitches: 1, approach: undefined, approachVariants: [] }), "planner");
   summit = render(ROUTE({ approachVariants: [V0], gainFt: 5500, gainM: 1676 }), "planner");
 } catch (e) {
   dead("RouteDetail threw while rendering: " + (e && e.message));
@@ -158,9 +158,9 @@ check(text(proseOnly).includes(PROSE) && (proseOnly.match(/>APPROACH</g) || []).
 check(text(varsOnly).includes(V0.name) && text(varsOnly).includes(V1.name) && !text(varsOnly).includes("Full description"), "ways in only: every way in, no empty Full description");
 check(text(none).includes("No approach description"), "neither: the GapNote says the walk is not written down");
 
-console.log("6. a crag's ways in render on Overview (a crag has no Plan tab since 2026-10-07)");
-check(!/>Plan</.test(cragVars) && text(cragVars).includes(V0.name), "a crag whose only approach data is ways in shows them on Overview, with no Plan tab");
-check(!/>Plan</.test(cragNone) && text(cragNone).includes("No approach description"), "...and a bare crag shows the approach placeholder there (control)");
+console.log("6. a crag's ways in render on its Plan tab (every crag has one since 2026-12-02; on Overview 2026-10-07 to 2026-12-02)");
+check(/>Plan</.test(cragVars) && text(cragVars).includes(V0.name), "a crag whose only approach data is ways in shows them on its Plan tab");
+check(/>Plan</.test(cragNone) && text(cragNone).includes("No approach description"), "...and a bare crag shows the approach placeholder there (control)");
 
 console.log("7. borrowed numbers keep Overview's label");
 const sc = cards(summit);

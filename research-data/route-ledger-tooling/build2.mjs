@@ -8,9 +8,10 @@ const stored = Object.fromEntries(rd("routes.json").routes.map((r) => [r.id, r])
 const F = rd("facts-verified.json"), P = rd("prose.json"), held = rd("held-facts.json");
 const IC1P = rd("../ic/prose.json"), ACC = rd("../ic/access.json").facts.filter((f) => f.official && !/2016/.test(f.page_date || "") && !/press/i.test(f.url));
 const HOLD_LEN = new Set(fs.existsSync(here("hold-length.json")) ? rd("hold-length.json") : []);
-const DAY = "2026-11-24", EXPIRES = "2027-11-23T00:00:00Z";
+// DAY = the date the route pages were read (IC5 recorded a stale hard-coded 2026-11-24; IC6 fixes it)
+const DAY = process.env.RETRIEVED_AT || new Date().toISOString().slice(0, 10), EXPIRES = "2027-11-23T00:00:00Z";
 const q = (s) => "$q$" + s + "$q$";
-const sql = ["-- Indian Creek batch IC4 (2026-11-24): writes enrich:apply cannot make. Old value in every WHERE.", "begin;", ""];
+const sql = ["-- Indian Creek batch (" + DAY + "): writes enrich:apply cannot make. Old value in every WHERE.", "begin;", ""];
 const rollback = [], batch = {};
 const fix = (id, col, from, to, why, isJson) => {
   const where = from === null ? `${col} is null` : `${col} = ${typeof from === "number" ? from : q(from)}`;
@@ -48,7 +49,8 @@ for (const [id, s] of Object.entries(stored)) {
     else if (Math.abs(s.length_m - pm) <= Math.max(0.1 * pm, 15)) led.push({ field: "length_m", value: s.length_m, method: "single-source", level: "locked-1src", evidence: ev(f.type_line) });
     else held.push({ route: id, field: "length_m", claim: `stored ${s.length_m} m`, verdict: "one source differs", page_says: f.type_line });
   }
-  if (pr.detailed_rack && s.detailed_rack == null) {
+  // a boulder has no RACK card: "crash pad and spotter" is not climbing gear (IC6)
+  if (pr.detailed_rack && s.detailed_rack == null && s.discipline !== "bouldering") {
     fix(id, "detailed_rack", null, pr.detailed_rack, "Rack empty. Written from the verified rack facts. Paragraph, not lockable.");
     led.push({ field: "detailed_rack", value: pr.detailed_rack, method: "single-source", level: "unconfirmed", evidence: ev("protection section") });
   }

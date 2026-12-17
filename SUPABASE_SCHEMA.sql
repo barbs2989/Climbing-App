@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 92 tables, 935 columns, 519 keyed/checked constraints (164 foreign keys), 265 RLS policies.
+-- Counts: 103 tables, 1007 columns, 566 keyed/checked constraints (183 foreign keys), 276 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -31,6 +31,8 @@
 -- climb_logs (climb_logs_crew_id_fkey): FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE SET NULL
 -- climb_logs (climb_logs_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- climber_resumes (climber_resumes_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- comment_likes (comment_likes_comment_id_fkey): FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE
+-- comment_likes (comment_likes_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- comment_reactions (comment_reactions_comment_id_fkey): FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE
 -- comment_reactions (comment_reactions_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- comments (comments_parent_id_fkey): FOREIGN KEY (parent_id) REFERENCES comments(id) ON DELETE CASCADE
@@ -43,6 +45,7 @@
 -- content_reports (content_reports_reporter_fkey): FOREIGN KEY (reporter) REFERENCES profiles(id) ON DELETE SET NULL
 -- content_reports (content_reports_reviewed_by_fkey): FOREIGN KEY (reviewed_by) REFERENCES profiles(id) ON DELETE SET NULL
 -- content_reports (content_reports_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE SET NULL
+-- contribution_sends (contribution_sends_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- contribution_standing (contribution_standing_set_by_fkey): FOREIGN KEY (set_by) REFERENCES auth.users(id) ON DELETE SET NULL
 -- contribution_standing (contribution_standing_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- contributions (contributions_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
@@ -65,6 +68,9 @@
 -- crew_past_state (crew_past_state_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- crew_reads (crew_reads_crew_id_fkey): FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE CASCADE
 -- crew_reads (crew_reads_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- crew_removal_votes (crew_removal_votes_crew_id_fkey): FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE CASCADE
+-- crew_removal_votes (crew_removal_votes_target_id_fkey): FOREIGN KEY (target_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- crew_removal_votes (crew_removal_votes_voter_id_fkey): FOREIGN KEY (voter_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- crew_rides (crew_rides_crew_id_fkey): FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE CASCADE
 -- crew_rides (crew_rides_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- crew_safety_answers (crew_safety_answers_crew_id_fkey): FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE CASCADE
@@ -92,6 +98,7 @@
 -- group_event_invites (group_event_invites_invitee_fkey): FOREIGN KEY (invitee) REFERENCES auth.users(id) ON DELETE CASCADE
 -- group_event_rsvps (group_event_rsvps_event_id_fkey): FOREIGN KEY (event_id) REFERENCES group_events(id) ON DELETE CASCADE
 -- group_event_rsvps (group_event_rsvps_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+-- group_events (group_events_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE SET NULL
 -- group_events (group_events_group_id_fkey): FOREIGN KEY (group_id) REFERENCES groups(id) ON DELETE CASCADE
 -- group_events (group_events_host_fkey): FOREIGN KEY (host) REFERENCES auth.users(id) ON DELETE CASCADE
 -- group_join_answers (group_join_answers_group_id_user_id_fkey): FOREIGN KEY (group_id, user_id) REFERENCES group_members(group_id, user_id) ON DELETE CASCADE
@@ -125,6 +132,7 @@
 -- moderation_appeals (moderation_appeals_appellant_fkey): FOREIGN KEY (appellant) REFERENCES auth.users(id) ON DELETE CASCADE
 -- moderation_appeals (moderation_appeals_decided_by_fkey): FOREIGN KEY (decided_by) REFERENCES auth.users(id) ON DELETE SET NULL
 -- notification_state (notification_state_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- objective_target_days (objective_target_days_user_id_route_id_fkey): FOREIGN KEY (user_id, route_id) REFERENCES objectives(user_id, route_id) ON DELETE CASCADE
 -- objectives (objectives_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- partner_areas (partner_areas_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 -- partner_areas (partner_areas_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
@@ -136,10 +144,16 @@
 -- profiles (profiles_home_place_id_fkey): FOREIGN KEY (home_place_id) REFERENCES places(id) ON DELETE SET NULL
 -- profiles (profiles_id_fkey): FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- profiles (profiles_primary_account_id_fkey): FOREIGN KEY (primary_account_id) REFERENCES auth.users(id) ON DELETE CASCADE
+-- push_comment_pending (push_comment_pending_comment_id_fkey): FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE
+-- push_comment_pending (push_comment_pending_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- push_fire_sent (push_fire_sent_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- push_outbox (push_outbox_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- push_subscriptions (push_subscriptions_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- restricted_users (restricted_users_restricted_fkey): FOREIGN KEY (restricted) REFERENCES auth.users(id) ON DELETE CASCADE
 -- restricted_users (restricted_users_restrictor_fkey): FOREIGN KEY (restrictor) REFERENCES auth.users(id) ON DELETE CASCADE
 -- review_ai_verdicts (review_ai_verdicts_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 -- review_ai_verdicts (review_ai_verdicts_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
+-- review_bot_accounts (review_bot_accounts_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- review_worklist (review_worklist_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 -- review_worklist (review_worklist_resolved_by_fkey): FOREIGN KEY (resolved_by) REFERENCES profiles(id) ON DELETE SET NULL
 -- review_worklist (review_worklist_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
@@ -155,6 +169,8 @@
 -- route_flags (route_flags_reporter_fkey): FOREIGN KEY (reporter) REFERENCES auth.users(id) ON DELETE CASCADE
 -- route_flags (route_flags_resolved_by_fkey): FOREIGN KEY (resolved_by) REFERENCES auth.users(id) ON DELETE SET NULL
 -- route_flags (route_flags_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
+-- route_pairs (route_pairs_route_a_fkey): FOREIGN KEY (route_a) REFERENCES routes(id) ON DELETE CASCADE
+-- route_pairs (route_pairs_route_b_fkey): FOREIGN KEY (route_b) REFERENCES routes(id) ON DELETE CASCADE
 -- route_partner_listings (route_partner_listings_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
 -- route_partner_listings (route_partner_listings_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- route_ratings (route_ratings_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
@@ -175,7 +191,10 @@
 -- user_reports (user_reports_reporter_fkey): FOREIGN KEY (reporter) REFERENCES auth.users(id) ON DELETE SET NULL
 -- user_reports (user_reports_reviewed_by_fkey): FOREIGN KEY (reviewed_by) REFERENCES profiles(id) ON DELETE SET NULL
 -- verification_records (verification_records_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+-- vouch_marks (vouch_marks_from_id_fkey): FOREIGN KEY (from_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- vouch_marks (vouch_marks_to_id_fkey): FOREIGN KEY (to_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- vouches (vouches_from_id_fkey): FOREIGN KEY (from_id) REFERENCES auth.users(id) ON DELETE CASCADE
+-- vouches (vouches_log_id_fkey): FOREIGN KEY (log_id) REFERENCES climb_logs(id) ON DELETE SET NULL
 -- vouches (vouches_to_id_fkey): FOREIGN KEY (to_id) REFERENCES profiles(id) ON DELETE CASCADE
 
 -- ── Tables, RLS and policies ───────────────────────────────────────────────────
@@ -345,6 +364,7 @@ CREATE TABLE public.areas (
   walkin_gpx jsonb,
   walkin_kind text,
   walkin_submission_id uuid,
+  is_grouping boolean NOT NULL DEFAULT false,
   CONSTRAINT areas_pkey PRIMARY KEY (id),
   CONSTRAINT areas_approach_len CHECK (((approach IS NULL) OR ((char_length(approach) >= 1) AND (char_length(approach) <= 600)))),
   CONSTRAINT areas_approach_min_range CHECK (((approach_min IS NULL) OR ((approach_min >= 0) AND (approach_min <= 600)))),
@@ -473,9 +493,11 @@ CREATE TABLE public.climb_logs (
   summited boolean,
   pitches_climbed integer,
   grade_feel text,
+  grade_vote text,
   CONSTRAINT climb_logs_pkey PRIMARY KEY (id),
   CONSTRAINT climb_logs_camp_names_sane CHECK (((camp_names IS NULL) OR (((cardinality(camp_names) >= 1) AND (cardinality(camp_names) <= 10)) AND (char_length(array_to_string(camp_names, ''::text)) <= 1200)))),
   CONSTRAINT climb_logs_grade_feel_chk CHECK ((grade_feel = ANY (ARRAY['soft'::text, 'right'::text, 'stiff'::text]))),
+  CONSTRAINT climb_logs_grade_vote_chk CHECK (((grade_vote IS NULL) OR (((length(grade_vote) >= 1) AND (length(grade_vote) <= 16)) AND (grade_vote !~ '[\r\n]'::text)))),
   CONSTRAINT climb_logs_moderation_chk CHECK ((moderation = ANY (ARRAY['visible'::text, 'held'::text, 'removed'::text]))),
   CONSTRAINT climb_logs_nights_out_sane CHECK (((nights_out IS NULL) OR ((nights_out >= 0) AND (nights_out <= 60)))),
   CONSTRAINT climb_logs_pitches_climbed_range CHECK (((pitches_climbed >= 1) AND (pitches_climbed <= 99))),
@@ -518,6 +540,24 @@ CREATE POLICY "resume owner or public read" ON public.climber_resumes AS PERMISS
    FROM profiles p
   WHERE ((p.id = climber_resumes.user_id) AND p.resume_public)))));
 CREATE POLICY "resume owner update" ON public.climber_resumes AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
+
+CREATE TABLE public.comment_likes (
+  comment_id uuid NOT NULL,
+  user_id uuid NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT comment_likes_pkey PRIMARY KEY (comment_id, user_id),
+  CONSTRAINT comment_likes_comment_id_fkey FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE,
+  CONSTRAINT comment_likes_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+ALTER TABLE public.comment_likes ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "comment likes delete own" ON public.comment_likes AS PERMISSIVE FOR DELETE TO public USING ((auth.uid() = user_id));
+CREATE POLICY "comment likes insert own" ON public.comment_likes AS PERMISSIVE FOR INSERT TO public WITH CHECK (((auth.uid() = user_id) AND (EXISTS ( SELECT 1
+   FROM comments c
+  WHERE ((c.id = comment_likes.comment_id) AND (NOT profile_owner_blocked_me(c.user_id)))))));
+CREATE POLICY "comment likes read where the comment is" ON public.comment_likes AS PERMISSIVE FOR SELECT TO public USING ((EXISTS ( SELECT 1
+   FROM comments c
+  WHERE (c.id = comment_likes.comment_id))));
+CREATE POLICY "restricted accounts cannot post" ON public.comment_likes AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.comment_reactions (
   comment_id uuid NOT NULL,
@@ -635,6 +675,15 @@ CREATE TABLE public.contribution_fields (
 ALTER TABLE public.contribution_fields ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "contribution fields public read" ON public.contribution_fields AS PERMISSIVE FOR SELECT TO public USING (true);
 
+CREATE TABLE public.contribution_sends (
+  id bigint NOT NULL GENERATED ALWAYS AS IDENTITY,
+  user_id uuid NOT NULL,
+  sent_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT contribution_sends_pkey PRIMARY KEY (id),
+  CONSTRAINT contribution_sends_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+ALTER TABLE public.contribution_sends ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE public.contribution_standing (
   user_id uuid NOT NULL,
   status text NOT NULL DEFAULT 'ok'::text,
@@ -671,9 +720,12 @@ CREATE TABLE public.contributions (
   reason text,
   result_id text,
   prior_value jsonb,
+  challenges_lock boolean NOT NULL DEFAULT false,
+  prior_column jsonb,
   CONSTRAINT contributions_pkey PRIMARY KEY (id),
   CONSTRAINT contributions_applied_value_len_ck CHECK (((applied_value IS NULL) OR (length((applied_value)::text) <= 20000))),
   CONSTRAINT contributions_area_field_ck CHECK (((NOT ((area_id IS NOT NULL) AND (route_id IS NULL) AND (kind = 'field'::text))) OR (field = ANY (ARRAY['blurb'::text, 'approach'::text, 'approach_min'::text, 'parking_note'::text, 'parking_pin'::text, 'rock'::text, 'aspect'::text, 'season_months'::text, 'elevation_ft'::text])))),
+  CONSTRAINT contributions_area_warning_shape_ck CHECK (((kind IS DISTINCT FROM 'area_warning'::text) OR COALESCE(((area_id IS NOT NULL) AND (route_id IS NULL) AND (jsonb_typeof(value) = 'object'::text) AND ((value ->> 'kind'::text) = ANY (ARRAY['closure'::text, 'nesting'::text, 'loose_rock'::text, 'fixed_gear'::text, 'road'::text, 'other'::text])) AND (jsonb_typeof((value -> 'text'::text)) = 'string'::text) AND ((char_length(btrim((value ->> 'text'::text))) >= 10) AND (char_length(btrim((value ->> 'text'::text))) <= 400)) AND ((value ->> 'text'::text) !~ '[\r\n]'::text) AND (_ymd_or_null((value ->> 'starts'::text)) IS NOT NULL) AND (_ymd_or_null((value ->> 'ends'::text)) IS NOT NULL) AND (_ymd_or_null((value ->> 'ends'::text)) >= _ymd_or_null((value ->> 'starts'::text))) AND (_ymd_or_null((value ->> 'ends'::text)) <= (_ymd_or_null((value ->> 'starts'::text)) + 180))), false))),
   CONSTRAINT contributions_pair_shape_ck CHECK (((kind IS DISTINCT FROM 'pair'::text) OR ((route_id IS NOT NULL) AND (jsonb_typeof(value) = 'object'::text) AND (COALESCE((value ->> 'with'::text), ''::text) <> ''::text) AND ((value ->> 'with'::text) <> route_id) AND (length(COALESCE((value ->> 'note'::text), ''::text)) <= 280)))),
   CONSTRAINT contributions_photo_url_is_https CHECK (((kind IS DISTINCT FROM 'photo'::text) OR
 CASE jsonb_typeof(value)
@@ -690,10 +742,11 @@ END)),
   CONSTRAINT contributions_route_id_fkey FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
 );
 ALTER TABLE public.contributions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "area warnings are read through area_warnings_at" ON public.contributions AS RESTRICTIVE FOR SELECT TO public USING (((kind IS DISTINCT FROM 'area_warning'::text) OR (contributor = (( SELECT auth.uid() AS uid))::text) OR can_review(( SELECT auth.uid() AS uid))));
 CREATE POLICY "authed can contribute" ON public.contributions AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) IS NOT NULL) AND (contributor = (( SELECT auth.uid() AS uid))::text)));
 CREATE POLICY "contribution standing allows field edits" ON public.contributions AS RESTRICTIVE FOR INSERT TO public WITH CHECK (((kind <> ALL (ARRAY['field'::text, 'new_route'::text, 'new_area'::text])) OR can_contribute_fields(auth.uid())));
 CREATE POLICY "contributions read: live, own, or a reviewer" ON public.contributions AS PERMISSIVE FOR SELECT TO public USING (((status = 'approved'::text) OR (kind = ANY (ARRAY['photo'::text, 'pair'::text, 'sun'::text])) OR (contributor = (( SELECT auth.uid() AS uid))::text) OR can_review(( SELECT auth.uid() AS uid))));
-CREATE POLICY "own photo, pairing or sun vote, or an admin" ON public.contributions AS PERMISSIVE FOR DELETE TO public USING ((((kind = ANY (ARRAY['photo'::text, 'pair'::text, 'sun'::text])) AND (contributor IS NOT NULL) AND (contributor = (( SELECT auth.uid() AS uid))::text)) OR is_admin(( SELECT auth.uid() AS uid))));
+CREATE POLICY "own photo, pairing or sun vote, or an admin" ON public.contributions AS PERMISSIVE FOR DELETE TO public USING ((((kind = ANY (ARRAY['photo'::text, 'pair'::text, 'sun'::text])) AND (contributor IS NOT NULL) AND (contributor = (( SELECT auth.uid() AS uid))::text)) OR ( SELECT is_owner() AS is_owner)));
 CREATE POLICY "restricted accounts cannot post" ON public.contributions AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.conversation_state (
@@ -829,9 +882,9 @@ CREATE POLICY "organizer updates membership" ON public.crew_members AS PERMISSIV
    FROM crews
   WHERE (crews.id = crew_members.crew_id))));
 CREATE POLICY "restricted accounts cannot post" ON public.crew_members AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
-CREATE POLICY "self or organizer can remove membership" ON public.crew_members AS PERMISSIVE FOR DELETE TO public USING (((( SELECT auth.uid() AS uid) = user_id) OR (( SELECT auth.uid() AS uid) = ( SELECT crews.created_by
-   FROM crews
-  WHERE (crews.id = crew_members.crew_id)))));
+CREATE POLICY "self, or organizer for an unanswered invite or request" ON public.crew_members AS PERMISSIVE FOR DELETE TO public USING (((( SELECT auth.uid() AS uid) = user_id) OR ((status = ANY (ARRAY['invited'::text, 'pending'::text])) AND (( SELECT auth.uid() AS uid) = ( SELECT c.created_by
+   FROM crews c
+  WHERE (c.id = crew_members.crew_id))))));
 
 CREATE TABLE public.crew_past_state (
   user_id uuid NOT NULL DEFAULT auth.uid(),
@@ -859,6 +912,22 @@ CREATE TABLE public.crew_reads (
 );
 ALTER TABLE public.crew_reads ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "users manage own crew read marks" ON public.crew_reads AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
+
+CREATE TABLE public.crew_removal_votes (
+  crew_id uuid NOT NULL,
+  target_id uuid NOT NULL,
+  voter_id uuid NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT crew_removal_votes_pkey PRIMARY KEY (crew_id, target_id, voter_id),
+  CONSTRAINT crew_removal_votes_check CHECK ((target_id <> voter_id)),
+  CONSTRAINT crew_removal_votes_crew_id_fkey FOREIGN KEY (crew_id) REFERENCES crews(id) ON DELETE CASCADE,
+  CONSTRAINT crew_removal_votes_target_id_fkey FOREIGN KEY (target_id) REFERENCES profiles(id) ON DELETE CASCADE,
+  CONSTRAINT crew_removal_votes_voter_id_fkey FOREIGN KEY (voter_id) REFERENCES profiles(id) ON DELETE CASCADE
+);
+ALTER TABLE public.crew_removal_votes ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "confirmed members read their crew's removal votes" ON public.crew_removal_votes AS PERMISSIVE FOR SELECT TO authenticated USING (((target_id <> ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1
+   FROM crew_members m
+  WHERE ((m.crew_id = crew_removal_votes.crew_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'confirmed'::text))))));
 
 CREATE TABLE public.crew_rides (
   crew_id uuid NOT NULL,
@@ -973,6 +1042,7 @@ CREATE TABLE public.crews (
   meet_lat double precision,
   meet_lng double precision,
   open_note text,
+  date_auto boolean NOT NULL DEFAULT false,
   CONSTRAINT crews_pkey PRIMARY KEY (id),
   CONSTRAINT crews_area_needs_discipline CHECK (((area_id IS NULL) OR (discipline IS NOT NULL))),
   CONSTRAINT crews_discipline_values CHECK (((discipline IS NULL) OR (discipline = ANY (ARRAY['sport'::text, 'trad'::text, 'toprope'::text, 'aid'::text, 'bouldering'::text, 'scrambling'::text, 'hiking'::text, 'alpine'::text, 'mountaineering'::text, 'ice'::text, 'mixed'::text])))),
@@ -1140,7 +1210,10 @@ CREATE TABLE public.group_event_rsvps (
   event_id uuid NOT NULL,
   user_id uuid NOT NULL DEFAULT auth.uid(),
   created_at timestamp with time zone NOT NULL DEFAULT now(),
+  status text NOT NULL DEFAULT 'going'::text,
+  promoted_at timestamp with time zone,
   CONSTRAINT group_event_rsvps_pkey PRIMARY KEY (event_id, user_id),
+  CONSTRAINT group_event_rsvps_status_chk CHECK ((status = ANY (ARRAY['going'::text, 'waitlist'::text]))),
   CONSTRAINT group_event_rsvps_event_id_fkey FOREIGN KEY (event_id) REFERENCES group_events(id) ON DELETE CASCADE,
   CONSTRAINT group_event_rsvps_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 );
@@ -1163,6 +1236,7 @@ CREATE TABLE public.group_events (
   series_id uuid,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   moderation text NOT NULL DEFAULT 'visible'::text,
+  area_id text,
   CONSTRAINT group_events_pkey PRIMARY KEY (id),
   CONSTRAINT group_events_capacity_check CHECK (((capacity >= 0) AND (capacity <= 500))),
   CONSTRAINT group_events_descr_check CHECK (((descr IS NULL) OR (length(descr) <= 2000))),
@@ -1171,6 +1245,7 @@ CREATE TABLE public.group_events (
   CONSTRAINT group_events_moderation_chk CHECK ((moderation = ANY (ARRAY['visible'::text, 'held'::text, 'removed'::text]))),
   CONSTRAINT group_events_repeat_check CHECK (((repeat IS NULL) OR (repeat = ANY (ARRAY['weekly'::text, 'biweekly'::text, 'monthly'::text])))),
   CONSTRAINT group_events_title_check CHECK (((length(btrim(title)) >= 1) AND (length(btrim(title)) <= 120))),
+  CONSTRAINT group_events_area_id_fkey FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE SET NULL,
   CONSTRAINT group_events_group_id_fkey FOREIGN KEY (group_id) REFERENCES groups(id) ON DELETE CASCADE,
   CONSTRAINT group_events_host_fkey FOREIGN KEY (host) REFERENCES auth.users(id) ON DELETE CASCADE
 );
@@ -1533,15 +1608,29 @@ CREATE POLICY "insert own notification state" ON public.notification_state AS PE
 CREATE POLICY "read own notification state" ON public.notification_state AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "update own notification state" ON public.notification_state AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
 
+CREATE TABLE public.objective_target_days (
+  user_id uuid NOT NULL DEFAULT auth.uid(),
+  route_id text NOT NULL,
+  target_day date NOT NULL,
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT objective_target_days_pkey PRIMARY KEY (user_id, route_id),
+  CONSTRAINT objective_target_days_user_id_route_id_fkey FOREIGN KEY (user_id, route_id) REFERENCES objectives(user_id, route_id) ON DELETE CASCADE
+);
+ALTER TABLE public.objective_target_days ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "own target days delete" ON public.objective_target_days AS PERMISSIVE FOR DELETE TO public USING ((auth.uid() = user_id));
+CREATE POLICY "own target days insert" ON public.objective_target_days AS PERMISSIVE FOR INSERT TO public WITH CHECK ((auth.uid() = user_id));
+CREATE POLICY "own target days read" ON public.objective_target_days AS PERMISSIVE FOR SELECT TO public USING ((auth.uid() = user_id));
+CREATE POLICY "own target days update" ON public.objective_target_days AS PERMISSIVE FOR UPDATE TO public USING ((auth.uid() = user_id)) WITH CHECK ((auth.uid() = user_id));
+
 CREATE TABLE public.objectives (
   user_id uuid NOT NULL,
   route_id text NOT NULL,
   created_at timestamp with time zone DEFAULT now(),
+  revived_at timestamp with time zone,
   CONSTRAINT objectives_pkey PRIMARY KEY (user_id, route_id),
   CONSTRAINT objectives_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 );
 ALTER TABLE public.objectives ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "objectives public read" ON public.objectives AS PERMISSIVE FOR SELECT TO public USING (true);
 CREATE POLICY "users manage own objectives" ON public.objectives AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 
 CREATE TABLE public.partner_areas (
@@ -1731,6 +1820,69 @@ CREATE POLICY "edit own profile" ON public.profiles AS PERMISSIVE FOR ALL TO pub
 CREATE POLICY "profiles public read" ON public.profiles AS PERMISSIVE FOR SELECT TO public USING (((( SELECT auth.uid() AS uid) IS NULL) OR (( SELECT auth.uid() AS uid) = id) OR (NOT profile_owner_blocked_me(id))));
 CREATE POLICY "restricted accounts cannot edit their profile" ON public.profiles AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK ((is_active_user(( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
 
+CREATE TABLE public.push_comment_pending (
+  comment_id uuid NOT NULL,
+  user_id uuid NOT NULL,
+  kind text NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  text_snapshot text,
+  first_at timestamp with time zone NOT NULL DEFAULT now(),
+  requeues integer NOT NULL DEFAULT 0,
+  CONSTRAINT push_comment_pending_pkey PRIMARY KEY (comment_id, user_id),
+  CONSTRAINT push_comment_pending_kind_check CHECK ((kind = ANY (ARRAY['reply'::text, 'mention'::text, 'own'::text]))),
+  CONSTRAINT push_comment_pending_comment_id_fkey FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE,
+  CONSTRAINT push_comment_pending_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+);
+ALTER TABLE public.push_comment_pending ENABLE ROW LEVEL SECURITY;
+
+CREATE TABLE public.push_fire_sent (
+  user_id uuid NOT NULL,
+  alert_id text NOT NULL,
+  sent_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT push_fire_sent_pkey PRIMARY KEY (user_id, alert_id),
+  CONSTRAINT push_fire_sent_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+);
+ALTER TABLE public.push_fire_sent ENABLE ROW LEVEL SECURITY;
+
+CREATE TABLE public.push_outbox (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL,
+  title text NOT NULL,
+  body text NOT NULL,
+  url text NOT NULL,
+  tag text NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  sent_at timestamp with time zone,
+  ack uuid NOT NULL DEFAULT gen_random_uuid(),
+  shown_at timestamp with time zone,
+  CONSTRAINT push_outbox_pkey PRIMARY KEY (id),
+  CONSTRAINT push_outbox_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+);
+ALTER TABLE public.push_outbox ENABLE ROW LEVEL SECURITY;
+
+CREATE TABLE public.push_subscriptions (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL,
+  channel text NOT NULL DEFAULT 'web'::text,
+  endpoint text NOT NULL,
+  p256dh text,
+  auth text,
+  user_agent text,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  last_ok_at timestamp with time zone,
+  CONSTRAINT push_subscriptions_pkey PRIMARY KEY (id),
+  CONSTRAINT push_subscriptions_endpoint_key UNIQUE (endpoint),
+  CONSTRAINT push_subscriptions_auth_check CHECK (((auth IS NULL) OR (char_length(auth) <= 100))),
+  CONSTRAINT push_subscriptions_channel_check CHECK ((channel = ANY (ARRAY['web'::text, 'apns'::text]))),
+  CONSTRAINT push_subscriptions_endpoint_check CHECK ((char_length(endpoint) <= 1000)),
+  CONSTRAINT push_subscriptions_p256dh_check CHECK (((p256dh IS NULL) OR (char_length(p256dh) <= 200))),
+  CONSTRAINT push_subscriptions_user_agent_check CHECK (((user_agent IS NULL) OR (char_length(user_agent) <= 300))),
+  CONSTRAINT push_subscriptions_web_has_keys CHECK (((channel <> 'web'::text) OR ((p256dh IS NOT NULL) AND (auth IS NOT NULL)))),
+  CONSTRAINT push_subscriptions_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+);
+ALTER TABLE public.push_subscriptions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "read own push subscriptions" ON public.push_subscriptions AS PERMISSIVE FOR SELECT TO authenticated USING ((user_id = auth.uid()));
+
 CREATE TABLE public.restricted_users (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
   restrictor uuid NOT NULL,
@@ -1782,6 +1934,14 @@ CREATE TABLE public.review_ai_verdicts (
 ALTER TABLE public.review_ai_verdicts ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "ai verdicts read by admin" ON public.review_ai_verdicts AS PERMISSIVE FOR SELECT TO public USING (is_admin(auth.uid()));
 CREATE POLICY "reviewers read ai verdicts" ON public.review_ai_verdicts AS PERMISSIVE FOR SELECT TO public USING (can_review(( SELECT auth.uid() AS uid)));
+
+CREATE TABLE public.review_bot_accounts (
+  user_id uuid NOT NULL,
+  added_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT review_bot_accounts_pkey PRIMARY KEY (user_id),
+  CONSTRAINT review_bot_accounts_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+ALTER TABLE public.review_bot_accounts ENABLE ROW LEVEL SECURITY;
 
 CREATE TABLE public.review_worklist (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -1958,6 +2118,21 @@ CREATE TABLE public.route_link_ups (
 );
 ALTER TABLE public.route_link_ups ENABLE ROW LEVEL SECURITY;
 CREATE POLICY route_link_ups_read ON public.route_link_ups AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
+
+CREATE TABLE public.route_pairs (
+  route_a text NOT NULL,
+  route_b text NOT NULL,
+  note text NOT NULL,
+  checked_at date NOT NULL DEFAULT CURRENT_DATE,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT route_pairs_pkey PRIMARY KEY (route_a, route_b),
+  CONSTRAINT route_pairs_note_check CHECK (((char_length(note) >= 20) AND (char_length(note) <= 280))),
+  CONSTRAINT route_pairs_ordered CHECK ((route_a < route_b)),
+  CONSTRAINT route_pairs_route_a_fkey FOREIGN KEY (route_a) REFERENCES routes(id) ON DELETE CASCADE,
+  CONSTRAINT route_pairs_route_b_fkey FOREIGN KEY (route_b) REFERENCES routes(id) ON DELETE CASCADE
+);
+ALTER TABLE public.route_pairs ENABLE ROW LEVEL SECURITY;
+CREATE POLICY route_pairs_read ON public.route_pairs AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
 
 CREATE TABLE public.route_partner_listings (
   user_id uuid NOT NULL,
@@ -2306,7 +2481,7 @@ CREATE TABLE public.user_reports (
   snapshot_at timestamp with time zone,
   CONSTRAINT user_reports_pkey PRIMARY KEY (id),
   CONSTRAINT user_reports_status_check CHECK ((status = ANY (ARRAY['open'::text, 'reviewing'::text, 'actioned'::text, 'dismissed'::text]))),
-  CONSTRAINT user_reports_target_kind_chk CHECK (((target_kind IS NULL) OR (target_kind = ANY (ARRAY['message'::text, 'crew_message'::text, 'group_post'::text, 'group_event'::text, 'comment'::text, 'trip_report'::text, 'group'::text, 'topo'::text, 'topo_line'::text, 'list'::text, 'profile'::text])))),
+  CONSTRAINT user_reports_target_kind_chk CHECK (((target_kind IS NULL) OR (target_kind = ANY (ARRAY['message'::text, 'crew_message'::text, 'group_post'::text, 'group_event'::text, 'comment'::text, 'trip_report'::text, 'group'::text, 'topo'::text, 'topo_line'::text, 'list'::text, 'profile'::text, 'vouch'::text])))),
   CONSTRAINT user_reports_reporter_fkey FOREIGN KEY (reporter) REFERENCES auth.users(id) ON DELETE SET NULL,
   CONSTRAINT user_reports_reviewed_by_fkey FOREIGN KEY (reviewed_by) REFERENCES profiles(id) ON DELETE SET NULL
 );
@@ -2334,23 +2509,47 @@ CREATE POLICY "add own verification pending" ON public.verification_records AS P
 CREATE POLICY "update own verification unverified" ON public.verification_records AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND (status <> 'verified'::text) AND (verified_at IS NULL)));
 CREATE POLICY "view own verification" ON public.verification_records AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 
+CREATE TABLE public.vouch_marks (
+  from_id uuid NOT NULL,
+  to_id uuid NOT NULL,
+  vouch_id uuid NOT NULL,
+  hidden_at timestamp with time zone,
+  moderation text NOT NULL DEFAULT 'visible'::text,
+  CONSTRAINT vouch_marks_pkey PRIMARY KEY (from_id, to_id),
+  CONSTRAINT vouch_marks_from_id_fkey FOREIGN KEY (from_id) REFERENCES profiles(id) ON DELETE CASCADE,
+  CONSTRAINT vouch_marks_to_id_fkey FOREIGN KEY (to_id) REFERENCES profiles(id) ON DELETE CASCADE
+);
+ALTER TABLE public.vouch_marks ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE public.vouches (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
   from_id uuid NOT NULL,
   to_id uuid NOT NULL,
   reason text,
   created_at timestamp with time zone DEFAULT now(),
+  log_id uuid,
+  trip_crew uuid,
+  trip_date date,
+  trip_route_id text,
+  trip_area_id text,
+  hidden_at timestamp with time zone,
+  updated_at timestamp with time zone,
+  moderation text NOT NULL DEFAULT 'visible'::text,
   CONSTRAINT vouches_pkey PRIMARY KEY (id),
   CONSTRAINT vouches_from_id_to_id_key UNIQUE (from_id, to_id),
+  CONSTRAINT vouches_moderation_chk CHECK ((moderation = ANY (ARRAY['visible'::text, 'held'::text, 'removed'::text]))),
   CONSTRAINT vouches_not_self CHECK ((from_id <> to_id)),
+  CONSTRAINT vouches_one_climb CHECK (((log_id IS NULL) OR (trip_crew IS NULL))),
+  CONSTRAINT vouches_trip_shape CHECK (((trip_crew IS NULL) = (trip_date IS NULL))),
   CONSTRAINT vouches_from_id_fkey FOREIGN KEY (from_id) REFERENCES auth.users(id) ON DELETE CASCADE,
+  CONSTRAINT vouches_log_id_fkey FOREIGN KEY (log_id) REFERENCES climb_logs(id) ON DELETE SET NULL,
   CONSTRAINT vouches_to_id_fkey FOREIGN KEY (to_id) REFERENCES profiles(id) ON DELETE CASCADE
 );
 ALTER TABLE public.vouches ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "delete own vouches" ON public.vouches AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = from_id));
 CREATE POLICY "edit own vouches" ON public.vouches AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = from_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = from_id));
 CREATE POLICY "give vouches" ON public.vouches AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = from_id));
-CREATE POLICY "view vouches" ON public.vouches AS PERMISSIVE FOR SELECT TO public USING (true);
+CREATE POLICY "read own vouches" ON public.vouches AS PERMISSIVE FOR SELECT TO authenticated USING (((from_id = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
 
 CREATE TABLE public.zip_centroids (
   zip text NOT NULL,

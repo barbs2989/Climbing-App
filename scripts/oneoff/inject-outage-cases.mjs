@@ -105,10 +105,11 @@ const CASES = {
   },
   groups: {
     file: "src/components/GroupsTab.tsx",
-    // For you is the tab the walk lands on. Neutralise the CONDITION, as friends does, so the JSX
-    // stays balanced; the same flag guards the other four tabs, which the walk never opens.
-    from: '{groupsTab==="foryou"?<div>{groupsUnavailable?note(notLoaded):mine.length?',
-    to: '{groupsTab==="foryou"?<div>{false?note(notLoaded):mine.length?',
+    // Your groups is the view the walk lands on (For you until the 2026-12-02 redesign). Neutralise
+    // the CONDITION on its list of your groups, as friends does, so the JSX stays balanced; the same
+    // flag guards the other views, which the walk never opens.
+    from: '{groupsUnavailable?note(notLoaded):(function(){const list=groupsByLastPost(',
+    to: '{false?note(notLoaded):(function(){const list=groupsByLastPost(',
     expect: "fail",
     // The FINDING line, not the word: every run prints a table naming every screen, so a bare
     // /Groups/ would match a failure about any screen at all.

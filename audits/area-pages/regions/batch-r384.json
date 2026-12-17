@@ -1,0 +1,30 @@
+{
+ "az_watson_lake": {
+  "_expect": { "name": "Watson Lake", "region": "Arizona" },
+  "blurb": "Watson Lake is a reservoir in the Granite Dells at Prescott, Arizona, ringed by granite cliffs and a tangle of rounded domes. Climbers work the rock above and beside the water. Trad makes up the largest share, followed by boulder problems, a smaller group of sport routes and a few top-ropes. Rock grades run from about 5.3 to 5.11, with much of it in the 5.6 to 5.10 range, and the boulders stay mostly between V0 and V6. Rock quality swings widely, from crumbly stone to sound, high-quality granite. The West Shore holds the most climbs, and Thor's Chasm is the main boulder spot.",
+  "review": { "sources": ["https://mountainproject.com/area/105956927/watson-lake", "https://en.wikipedia.org/wiki/Watson_Lake_(Arizona)"] }
+ },
+ "az_west_elden": {
+  "_expect": { "name": "West Elden", "region": "Arizona" },
+  "blurb": "West Elden is a dacite crag on Mount Elden's flank just north of Flagstaff, Arizona. Its cliff is about 80 feet tall and offers a mix of cracks, slabs and faces, and the mountain's dacite is sharp and rough, which gives plenty of friction. Trad leads here, with a large group of boulder problems alongside. A fence divides the cliff into Uptown on the north and Downtown on the south, and West Elden Bouldering is the third area. The cliff catches morning shade and afternoon sun. The high elevation makes it a popular summer escape, and spring and fall climbing is possible too, though the weather there is hard to predict.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105817614/west-elden", "https://www.mountainproject.com/area/105817313/mt-elden-crags"] }
+ },
+ "az_wilderness_of_rocks": {
+  "_expect": { "name": "Wilderness of Rocks", "region": "Arizona" },
+  "blurb": "Wilderness of Rocks is a bouldering area on the south flank of Mount Lemmon in the Santa Catalina Mountains, a maze of multicolored granite domes and boulders among tall pines and scrubby oaks. It is remote and rugged, and the farther sections lie off the trail, with approaches that run long. Rock quality varies from hard, clean granite to loose rubble. Problems run from V0 to V10, with a cluster around V5 and plenty of easier ones, plus a few sport routes at Primus Wall. Entrance Boulders holds the most climbs, with Magic Forest and Wonderland farther in. At Entrance Boulders, day and half-day trips work almost all year.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106021041/wilderness-of-rocks", "https://www.mountainproject.com/area/117753278/entrance-boulders"] }
+ },
+ "ar_capitol_crag": {
+  "_expect": { "name": "Capitol Crag", "region": "Arkansas" },
+  "blurb": "Capitol Crag is a tall orange wall of ledgy rock within Crystal Bluff, an urban climbing area in North Little Rock above the Arkansas River. Sport routes make up nearly all of it, with only a few trad lines. The climbing mixes steep sections with slabs, and some routes top 100 feet. The wall sits in sun for most of the day and is shaded early in the morning, with patches of tree shade in places. The Rotunda holds the most climbs, with Emerald Wall, O.O.S. Wall, Prow'd Wall and Crowbar Wall as the other main walls.",
+  "review": { "sources": ["https://www.mountainproject.com/area/201991897/capitol-crag", "https://northlittlerock.org/places/crystal-bluff/"] }
+ },
+ "ca_blair_valley": {
+  "_expect": { "name": "Blair Valley", "region": "California" },
+  "blurb": "Blair Valley is a bouldering area in the northwest part of Anza-Borrego Desert State Park in San Diego County. The problems range from V0 and below up to hard projects, with most falling between V0 and V4. At The Octagon Area, which holds the most climbs, the problems cover a full range of grades on two large leaning boulders, and the rock is somewhat sharp. The Super Bowlder is another stop with a few problems of its own. Blair Valley also has a handful of smaller clusters of boulders.",
+  "review": { "sources": ["https://www.mountainproject.com/area/120179558/blair-valley", "https://www.mountainproject.com/area/120669988/the-octagon-area"] }
+ },
+ "_skipped": {
+  "az_grand_canyon_national_park": "Only one fetched page (Mountain Project) describes climbing in the park; the other candidates timed out, 404ed or were not about climbing"
+ }
+}

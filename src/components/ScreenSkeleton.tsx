@@ -22,7 +22,7 @@ export default function ScreenSkeleton({ C, label }: ScreenSkeletonProps) {
       <div style={{ color: C.textMuted, fontSize: 13, marginBottom: 12 }}>{label}</div>
       {bar("60%", 18, 14)}
       {[0, 1, 2, 3].map((k) => (
-        <div key={k} style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 12 }}>
+        <div key={k} style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 12 }}>
           <div style={{ width: 40, height: 40, borderRadius: 20, background: C.surface, flexShrink: 0, animation: "cmPulse 1.2s ease-in-out infinite" }} />
           <div style={{ flex: 1 }}>
             {bar("70%", 12, 6)}

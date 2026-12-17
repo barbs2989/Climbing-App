@@ -1,0 +1,52 @@
+ALREADY wa_warrior_peak_standard bivy
+ALREADY wa_washington_ellinor_traverse_ridge pro_tips
+ALREADY wa_waterfall_buttress beta
+ALREADY wa_waterfall_buttress detailed_rack
+ALREADY wa_waterfall_buttress watch_out
+ALREADY wa_waterfall_buttress pitch_detail
+REFUSED wa_waterfall_buttress rappel_detail[2].hazards[0]: no string at this path any more
+ALREADY wa_west_craggy_peak_standard_route waypoints
+ALREADY wa_west_craggy_peak_standard_route approach
+ALREADY wa_west_craggy_peak_standard_route approach_logistics
+GONE wa_west_ridge_2 pitch_detail[3].notes: no copied clause left in the live string
+GONE wa_west_ridge_2 pitch_detail[4].notes: no copied clause left in the live string
+ALREADY wa_west_ridge_2 pitch_detail
+REFUSED wa_west_ridge_2 itinerary: no string at this path any more
+ALREADY wa_west_twin_needle_south_route waypoints
+ALREADY wa_west_twin_needle_south_route approach_variants
+ALREADY wa_western_dihedral pitch_detail
+ALREADY wa_whistler_mountain_scramble waypoints
+GONE wa_whistler_mountain_scramble approach: no copied clause left in the live string
+ALREADY wa_whistler_mountain_scramble approach
+ALREADY wa_whistler_mountain_scramble pitch_detail
+ALREADY wa_whistler_mountain_scramble itinerary
+ALREADY wa_whistler_mountain_scramble approach_variants
+ALREADY wa_whistler_mountain_scramble bivy
+ALREADY wa_white_mountain_olympics_scramble waypoints
+ALREADY wa_wild_wild_west beta
+ALREADY wa_wild_wild_west approach
+ALREADY wa_wild_wild_west pitch_detail
+ALREADY wa_winchester_mountain_south_trail timing
+ALREADY wa_winchester_mountain_south_trail itinerary
+ALREADY wa_windy_peak_trail overview
+ALREADY wa_wing_peak_northwest_ridge descent_text
+ALREADY wa_wing_peak_northwest_ridge rappel_detail
+ALREADY wa_wings beta
+ALREADY wa_wings pitch_detail
+ALREADY wa_wings rope_note
+ALREADY wa_witches_tower_south_face overview
+ALREADY wa_witches_tower_southwest_corner beta
+ALREADY wa_witches_tower_southwest_corner waypoints
+ALREADY wa_witches_tower_southwest_corner approach
+ALREADY wa_witches_tower_southwest_corner approach_variants
+REFUSED wa_wright_pond waypoints[2].directions: no string at this path any more
+GONE wa_wright_pond approach: no copied clause left in the live string
+ALREADY wa_wright_pond approach
+
+wy_wittich_crack detailed_rack
+  - The pins are modern, not placed by Hans.
+  + The pins are of recent vintage; Hans did not place them.
+
+rollback: audits/copied-prose-live/rollback/rollback-1796248926642.json
+
+WRITTEN and re-read: 38 columns ok, 3 refused, 0 drifted strings spliced, 4 already gone, 49 splices

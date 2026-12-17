@@ -61,7 +61,7 @@ function campingExpandScaffold() {
     name: "camping-expand-scaffold",
     enforce: "pre", // before @vitejs/plugin-react compiles the JSX away
     transform(code, id) {
-      const _rd = routeDetailTransform(code, id, "camping-expand probe");
+      const _rd = id.endsWith("/ClimbMatchCore.jsx") ? null : routeDetailTransform(code, id, "camping-expand probe"); // this config rewrites the core file itself, below
       if (_rd !== null) return _rd;
 
       // The seed route must actually be one the camping gate admits. catOf() folds `rock` into

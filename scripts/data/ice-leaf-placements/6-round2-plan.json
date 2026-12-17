@@ -1,0 +1,616 @@
+[
+ {
+  "leaf_id": "ab_unsorted_ice_routes",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "ab_unsorted_ice_routes_amadeus",
+    "to": "ab_upper_barrier"
+   }
+  ],
+  "new": [],
+  "evidence": "Amadeus (WI4 M5) was filed under Unsorted Ice routes in Kananaskis. MP's Upper Barrier page and a separate guide page both place it on the Upper Barrier headwall above the Amadeus Falls drainage. The Gripped article only says Kananaskis Country."
+ },
+ {
+  "leaf_id": "ak_mendenhall_towers_ice_mixed",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "ak_mendenhall_towers_ice_mixed_the_fall_line",
+    "to": "ak_1st_tower_west_tower"
+   },
+   {
+    "route_id": "ak_mendenhall_towers_ice_mixed_west_ridge",
+    "to": "ak_1st_tower_west_tower"
+   }
+  ],
+  "new": [],
+  "evidence": "Both remaining climbs are on the West Tower, the same sibling that already received Great White Conqueror. The leaf empties."
+ },
+ {
+  "leaf_id": "ar_lake_lincoln_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "Searched MP's Lake Lincoln Ice area and the Arkansas R-ice route page: it is a top-rope WI3 pillar 'somewhere right of Arachnophobia' with no wall named (the Arachnophobia on MP is at Sam's Throne, not Lake Lincoln). MP's area text only says the north wall has the bigger ice. MP's other ice areas there (Frozen Assets, The Vanishing Wall) hold other routes and no source ties this pillar to them. No named crag, wall or flow found."
+ },
+ {
+  "leaf_id": "ca_deep_creek_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP area and route pages put Bedtime for Cleo at the head of the Deep Creek drainage (ENE facing, base of Peak 8761, 4-5 mile ski approach) and call it the only obvious flow there. The only place names are Deep Creek (the parent Deep Creek Crags' own drainage), Billy's Peak and an unnamed Peak 8761; no named falls or wall."
+ },
+ {
+  "leaf_id": "co_colorado_national_monument_ice",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "co_colorado_national_monument_ice_columbus_canyon",
+    "to": "NEW:Columbus Canyon"
+   },
+   {
+    "route_id": "co_colorado_national_monument_ice_upper_devils_canyon",
+    "to": "NEW:Devils Canyon"
+   }
+  ],
+  "new": [
+   {
+    "name": "Columbus Canyon",
+    "lat": null,
+    "lng": null
+   },
+   {
+    "name": "Devils Canyon",
+    "lat": null,
+    "lng": null
+   }
+  ],
+  "evidence": "Earlier round already moved the two No Thoroughfare falls. The remaining three each sit in a different named canyon of the Monument. Devils Canyon rests on the route's MP page alone; if the owner prefers, leave Upper Devils Canyon in place."
+ },
+ {
+  "leaf_id": "co_cunningham_gulch_2",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "co_cunningham_gulch_2_green_mountain_falls",
+    "to": "NEW:Green Mountain Falls"
+   },
+   {
+    "route_id": "co_cunningham_gulch_2_master_s_wall_falls",
+    "to": "co_master_s_wall"
+   },
+   {
+    "route_id": "co_cunningham_gulch_2_royal_tiger_creek",
+    "to": "NEW:Royal Tiger Creek"
+   }
+  ],
+  "new": [
+   {
+    "name": "Green Mountain Falls",
+    "lat": null,
+    "lng": null
+   },
+   {
+    "name": "Royal Tiger Creek",
+    "lat": null,
+    "lng": null
+   }
+  ],
+  "evidence": "Three climbs in three different features of Cunningham Gulch; one belongs on the existing Master's Wall."
+ },
+ {
+  "leaf_id": "co_georgetown_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "Read MP's Georgetown Ice area and route pages for I-70 Sickle, Mutton Chops, Sheepcicle, Super Freak (the others are listed on the area page). None names a crag, wall or drainage: only 'the upper ice wall' (Super Freak, Sheepcicle, Mutton Chops sit on one wall), and I-70 Sickle is a roadside flow one mile before the Silver Plume exit. No guidebook or other page found giving the wall a name."
+ },
+ {
+  "leaf_id": "co_lookout_mountain_dry_tooling_area",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP's area page and the Fear Then Gear and Frank and Stein route pages say only 'chossy, vegetated north-facing crags' at a pullout 1.8 miles up Lookout Mountain Road, with no crag, wall or gully named. The existing siblings (Lookout Mountain Crag, Crimson Tide Wall, Psalm Wall, Tiers of Zion) are other cliffs; nothing ties these five to them."
+ },
+ {
+  "leaf_id": "co_stanley_canyon_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP's Stanley Canyon Ice area and the Slip and Slide route page: a 15-20 ft WI2 flow at an unnamed small waterfall about a mile up the Stanley Canyon trail. Only named feature is Stanley Canyon itself (the parent). MP's Stanley Canyon page lists no ice. The sibling walls are rock crags."
+ },
+ {
+  "leaf_id": "id_laclede_ice_west",
+  "outcome": "rename",
+  "new_name": "Laclede West Road Cut",
+  "moves": [],
+  "new": [],
+  "evidence": "MP: Chiller Pillars is a man-made south-facing road cut on the highway; Bad Juju is at the pullout opposite the 'Panhandle Historic Rivers Passage' sign about 5 miles east of Priest River. The sibling Laclede East Road Cut (MP Laclede Ice East, a highway road cut) uses the same naming. Both climbs stay in the renamed leaf. No older proper place name exists for the cut."
+ },
+ {
+  "leaf_id": "me_ten_degree_wall_ice",
+  "outcome": "rename",
+  "new_name": "Angel Falls",
+  "moves": [],
+  "new": [],
+  "evidence": "The single climb is Angel Falls, the named Maine falls on Mountain Brook (Mountain Stream on MP) off the Bemis/Houghton Road near Berdeen Stream. MP puts the route at 44.78295,-70.70967; World Waterfall Database gives the falls at 44.7823,-70.71267 on Mountain Brook, same spot. The leaf holds that single flow."
+ },
+ {
+  "leaf_id": "me_tumble_down_dick_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP area and route pages say only 'many flows drip from the cliff, visible from the road' with a top-rope WI2-3 flow; no wall or flow name. MP's Tumble Down Dick Mt page does not mention where ice forms; the existing sibling walls are rock crags and none is tied to the flows."
+ },
+ {
+  "leaf_id": "ma_7_crow_hill_ice_mix",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP: Icess is a top-rope WI5 M5-6 'in the cave', starting 3 feet left of Monkey Business with the same topout. Monkey Business is not on any of the six sibling areas' MP pages (End Crags, Green Corner, Fisherman's Wall, The Buttress, Main Face, Practice Face), so the cave cannot be tied to one. End Crags and Green Corner mention a cave only as an approach landmark. Left in place."
+ },
+ {
+  "leaf_id": "mi_blueberry_boulders_2",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "Mountain Project's Marquette Ice page lists Blueberry Boulders as its own ice sub-area; TANG (WI2-3) has no page or text naming any more specific feature. It sits at the parent place (Blueberry Boulders) itself, so no other name exists; best handled by merging it into the parent area. Searched MP Marquette Ice, travelmarquette, Michigan ice guides; none mention Tang."
+ },
+ {
+  "leaf_id": "mi_hogback",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "mi_hogback_the_grotto",
+    "to": "NEW:The Grotto"
+   },
+   {
+    "route_id": "mi_hogback_the_grotto_far_left",
+    "to": "NEW:The Grotto"
+   }
+  ],
+  "new": [
+   {
+    "name": "The Grotto",
+    "lat": 46.604694,
+    "lng": -87.482559
+   }
+  ],
+  "evidence": "Only The Grotto and the far-left Grotto line are placed at a distinct feature. Mini Mixed is described as just before cutting down to the Grotto (not in it). Center route, Far Right, Beggars Can't Be Chossers, Dog Psychology, Unnamed carry no location text on MP and stay in the leaf (they are at Hogback itself, same as the parent name, so no rename). Wolfs Den is a separate MP ice area not matched to any of these."
+ },
+ {
+  "leaf_id": "mn_ice_other_than_casket_2",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP 'Ice other than Casket' (Duluth Area) lists 8th St. Bridge (WI3-) and Nopoming (WI5) with no description or location text; searches of MP, MPR, DNR, CBS and Duluth ice articles found nothing placing either. Twin Ponds already moved to Enger Park earlier."
+ },
+ {
+  "leaf_id": "mn_stillwater_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "The two ice routes (Left Icefall, Center Ice Pillar) are on a private cliff above the St. Croix River on the Wisconsin side (reached via WI-64, Anderson Scout Camp Rd, Twin Springs Rd); MP does not name the bluff, and sibling Arcola Bluffs/Fairy Falls are different places. The ice reportedly no longer forms. 'contivance' (V3) is a boulder problem filed here by mistake; MP's Stillwater page does not list it and the only Contrivance found is a Colorado boulder at Morrison; left in place, flag for review."
+ },
+ {
+  "leaf_id": "mt_east_rosebud_ice_climbing",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "mt_east_rosebud_ice_climbing_hell_roaring_falls",
+    "to": "NEW:Hell Roaring Falls"
+   },
+   {
+    "route_id": "mt_east_rosebud_ice_climbing_upper_east_rosebud_falls",
+    "to": "NEW:Upper East Rosebud Falls"
+   }
+  ],
+  "new": [
+   {
+    "name": "Hell Roaring Falls",
+    "lat": null,
+    "lng": null
+   },
+   {
+    "name": "Upper East Rosebud Falls",
+    "lat": null,
+    "lng": null
+   }
+  ],
+  "evidence": "Each falls is its own separately located flow along East Rosebud Road; none sits on a rock crag among the siblings (Doublets, Towers, Giant's Belly). California Ice (3-4 pitch alpine flow, WI4) stays in the leaf: MP and Lemke place it only in the drainage, no sub-place named. Ice Dragons was already moved to Giant's Belly."
+ },
+ {
+  "leaf_id": "mt_pine_creek_climbs",
+  "outcome": "rename",
+  "new_name": "Lower Main Fork",
+  "moves": [],
+  "new": [],
+  "evidence": "SummitPost's Pine Creek ice page groups Pine Creek Falls, Blue Gully, Green Gully and Brain Camp (MP's 'Brain Cramp') together as the lower Main Fork, trailhead to Pine Creek Falls, distinct from the Upper Main Fork (Black Mountain north face) and the South Fork. MP Pine Creek lists exactly these four as the area's ice and has no sub-areas. All four stay together under the new name."
+ },
+ {
+  "leaf_id": "nh_1_south_buttress_ice_climbs",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP's South Buttress area is described as best known for The Myth of Sisyphus; the climb is on South Buttress itself (the parent), no more specific feature. Siblings Cathonian Slab, Inferno-Atlantis, Wonder Wall are rock areas with no source tying the route to them."
+ },
+ {
+  "leaf_id": "nh_a_link_to_ice_report_photos_2025",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "Not climbs: MP area titled 'A Link to Ice Report & Photos 2025' holds placeholder entries (photo links to NEClimbs, WI1) with no location. They are not at any place; recommend deleting the area/entries rather than placing them."
+ },
+ {
+  "leaf_id": "nh_cathedral_ledge_ice_climbs",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "nh_cathedral_ledge_ice_climbs_thresher",
+    "to": "nh_north_end_the"
+   }
+  ],
+  "new": [],
+  "evidence": "Thresher is the only climb with a source for a sibling. Repentance (rock chimney right of the Cathedral Cave) and Remission (50 yards right of the cave on an open wall) are near but not on The Cathedral Cave area as sources describe it; Goofers Delight, Super Goofers, Unicorn, Schnoz, Submission, Housewarming, Lefthresher, 30 Years and 3 Dogs have no wall named, so they stay at Cathedral Ledge."
+ },
+ {
+  "leaf_id": "nh_echo_crag_ice_climbs",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP Echo Crag Ice page gives no wall for any route. Carpet Path (not in this leaf) is on the Grunge Wall about 75 ft left of the Amphitheater ice; Ferret Legger is 10 ft right of Scottish Gully. No source ties Alpine Grunge, Amphitheater, Echo Road Cut, Eye Opener, Patella Swella, Rock A Bye Billy Boy, Scottish Gully or Ferret Legger to a sibling wall, so none moved."
+ },
+ {
+  "leaf_id": "nh_humphrey_s_ledge",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "nh_humphrey_s_ledge_black_pudding_gully",
+    "to": "NEW:Black Pudding Gully"
+   }
+  ],
+  "new": [
+   {
+    "name": "Black Pudding Gully",
+    "lat": null,
+    "lng": null
+   }
+  ],
+  "evidence": "Black Pudding Gully is a named gully north of the main face. The other 17 climbs have no per-route location text in MP or anywhere found; Humphreys Hollow (the route) was not confirmed to lie in the sibling Humphrey's Hollow area, so left in place."
+ },
+ {
+  "leaf_id": "nh_infinity_wall_2",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP puts Blue Buttress (WI4+ M4) at Infinity Wall in Rumney Ice Climbs (43.80188,-71.8343), as an ice flow forming on top of the rock route Black Buttress. It sits on Infinity Wall itself (parent); siblings Lower Left and Upper Right are not named by any source. Beyond Infinity Wall is a separate crag and does not list it."
+ },
+ {
+  "leaf_id": "nh_iron_mtn",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "No page found for Late for Jersey: MP Iron Mountain lists only 8 rock routes on the South Cliffs and no ice; searches of MP, hiking sites and forums found no mention of the route. Not moved into South Cliffs because no source puts it there."
+ },
+ {
+  "leaf_id": "nh_newbury_cut_ice_mixed",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP area page for Newbury Cut Ice & Mixed (43.31463,-72.03176) lists the 3 climbs with no per-route location; it only says park at the bend and walk ~50 ft down into the cut. Searched MP and the general web for 'No Screws Blues' and 'Tarzan': nothing names a wall or flow. Sibling Railroad Cut / Far Wall are rock crags with no ice attribution. All three climbs are in the Newbury Cut itself, which is the parent."
+ },
+ {
+  "leaf_id": "nh_triple_corners_2",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "nh_triple_corners_2_k9",
+    "to": "nh_triple_corners_right"
+   },
+   {
+    "route_id": "nh_triple_corners_2_dr_whom",
+    "to": "nh_triple_corners_right"
+   },
+   {
+    "route_id": "nh_triple_corners_2_the_molar",
+    "to": "nh_triple_corners_center"
+   },
+   {
+    "route_id": "nh_triple_corners_2_skunks_on_the_ice",
+    "to": "nh_triple_corners_center"
+   },
+   {
+    "route_id": "nh_triple_corners_2_more_cheerful_less_reason",
+    "to": "nh_triple_corners_center"
+   }
+  ],
+  "new": [],
+  "evidence": "Six ice routes filed under Triple Corners on MP. Route pages place five of them relative to rock routes that MP files under Right/Center. Fangmanship (tall column directly in front when approaching from Blackjack Boulders) gives no left/center/right, so it stays in the leaf (a rename to the parent's name is not allowed)."
+ },
+ {
+  "leaf_id": "nj_x_mount_tammany_ice",
+  "outcome": "rename",
+  "new_name": "Tammany Icefall",
+  "moves": [],
+  "new": [],
+  "evidence": "The leaf holds one climb, Tammany Icefall, described by MP as the largest and most consistent ice on the NJ side of the Delaware Water Gap: a south-facing drainage reached by walking east along I-80 from the Red Dot trailhead lot to the first significant drainage. It is a single named flow; the rock-crag siblings carry no ice attribution."
+ },
+ {
+  "leaf_id": "nm_los_alamos_canyon_ice_climbing",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP area page (35.8786,-106.3269) lists 8 climbs without per-route location; area text says the ice is on the south side of the canyon between the bridge and the ice rink. Loki page: ~75 yd east of The Toxic Orb, east side of Omega Bridge; The Ramp: ~20 yd east of the Larry R. Walkup slab. These are positions relative to each other along one stretch, not named walls; no source places any climb on Hospital Crag, Pipeline Cliff or other siblings."
+ },
+ {
+  "leaf_id": "nm_school_canyon_ice_and_mixed",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "Parent is School Canyon itself. MP School Canyon page and Bear Claw page (breadcrumb School Canyon > School Canyon Ice & Mixed; Bear Claw just right of Face The Flag, 35.89336,-106.31754); Face The Flag and Wolverine are at the cliff edge reached through a gully behind the Pueblo complex. Only sibling Homestead Bridge is a boulder area. No named wall for any of the 5 climbs (Boghee's Blastoff 5.10c not located beyond School Canyon)."
+ },
+ {
+  "leaf_id": "ny_starbuck_right_2",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP Starbuck Right ice area (43.77345,-74.08892): a 40-80 ft cliff striped with ice on the east end of Starbuck Mountain's south flank; the page names no individual flows or walls. That cliff is the parent Starbuck Right. Siblings Left Slab/Ledge Area/Ice Fall Zone are separate areas to the left (Ice Fall Zone is 150 ft left of where the trail meets Starbuck Right, 1 route); no source maps these six climbs to a sibling."
+ },
+ {
+  "leaf_id": "nc_whiteside_ice",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "nc_whiteside_ice_starshine",
+    "to": "nc_starshine_area"
+   },
+   {
+    "route_id": "nc_whiteside_ice_mother_russia",
+    "to": "nc_starshine_area"
+   },
+   {
+    "route_id": "nc_whiteside_ice_east_face_cinderella",
+    "to": "NEW:East Face"
+   },
+   {
+    "route_id": "nc_whiteside_ice_east_face_pinocchio",
+    "to": "NEW:East Face"
+   },
+   {
+    "route_id": "nc_whiteside_ice_east_face_chrystal_garden",
+    "to": "NEW:East Face"
+   },
+   {
+    "route_id": "nc_whiteside_ice_east_face_the_smear",
+    "to": "NEW:East Face"
+   }
+  ],
+  "new": [
+   {
+    "name": "East Face",
+    "lat": null,
+    "lng": null
+   }
+  ],
+  "evidence": "MP Whiteside (ice) lists 20 routes, most on the North Face. Four carry an East Face prefix; Starshine and Mother Russia map to the Starshine Area sibling. The other 14 (gullies, slabs, West Face Wall, ice right of Catwalk etc.) have no source naming a crag, so they stay in the leaf."
+ },
+ {
+  "leaf_id": "oh_ice_climbing",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "Single climb, East Rim Route WI2-3, under parent Piatt Park (Clarington). Searched MP, rockclimbing.com and the general web for 'East Rim Route' and Piatt Park ice: no page names a flow or wall. Siblings are boulders. Stays in place."
+ },
+ {
+  "leaf_id": "or_fall_creek_drytool_crag",
+  "outcome": "rename",
+  "new_name": "Fall Creek Crag",
+  "moves": [],
+  "new": [],
+  "evidence": "MP says it is an overhanging basalt blasted quarry along Big Fall Creek Road, around Fall Creek Reservoir just past Cascara Campground (43.96904,-122.66072, 913 ft), 2 sport-bolted routes. The place is Fall Creek; drop the discipline word. No sibling is named Fall Creek."
+ },
+ {
+  "leaf_id": "qc_mont_king_2",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP Mont King ice page (46.0455,-74.27821): Mini King WI4 and Petit King WI3 on the Mont-King cliff (the parent). The rock-sector page lists 8 sectors with zero ice and no mention of ice; no source places either flow in a named sector."
+ },
+ {
+  "leaf_id": "qc_weir_ice",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "qc_weir_ice_gros_bras",
+    "to": "qc_c_ligne_jaune_10_000_zoulous"
+   }
+  ],
+  "new": [],
+  "evidence": "MP Weir Ice page lists 5 climbs with no sectors; photo captions mention a Gros Bras area with Petit bras further right, but no source maps those, Le Fou du Roi, Marionnetiste or the M8 to a sibling. Only Gros bras moves; the rest stay."
+ },
+ {
+  "leaf_id": "sd_roadside_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "Roadside Curtain WI2-3 is the only climb; MP Custer SP Ice Climbing lists Roadside Ice as a sub-area without describing it, the climb is not on the parent page, and thetopo.com Needles Ice has no Roadside entry. No place named; searched MP, thetopo, web."
+ },
+ {
+  "leaf_id": "sd_the_shaft_trail_4_ice_flows",
+  "outcome": "rename",
+  "new_name": "The Shaft",
+  "moves": [],
+  "new": [],
+  "evidence": "MP: a seasonal ice flow covering a small cave about 5 min up the Little Devils Tower trail (Trail 4) from Sylvan Lake (43.8697,-103.5413); The Icicle is the little flow to the left of The Shaft. Both climbs are on this one feature, so it is named for it without the Trail 4 ice-flows label. No sibling is named The Shaft."
+ },
+ {
+  "leaf_id": "ut_huntington_canyon_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "Searched MP area, route pages (Coats Corner, Inspired by Gravity), a 2025 trip report and web searches for Left Field/Center Field/Left of Coats. Only loose place names: Coats Corner is described on MP as in 'Another Wonder Zone', a sibling of the Wonder Wall about 0.2 mi from the Bear Creek Canyon road turn (single MP source); Inspired by Gravity sits between Tie Fork and Bear Creek canyons across Huntington Creek. No source names a place for Center Field, Left Field or Left of Coats, so nothing is moved or renamed."
+ },
+ {
+  "leaf_id": "ut_ice",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "ut_ice_deadbolt",
+    "to": "NEW:Cox Swale"
+   },
+   {
+    "route_id": "ut_ice_masterlock",
+    "to": "NEW:Cox Swale"
+   }
+  ],
+  "new": [
+   {
+    "name": "Cox Swale",
+    "lat": 39.275,
+    "lng": -111.2222
+   }
+  ],
+  "evidence": "Only Deadbolt and Masterlock could be tied to a named place (Cox Swale). CCC Falls has its own trailhead (CCC Trail, MM 3.6) and Donorcicle is in an unnamed canyon near Sportsman's lodge (MM 2.7); Slip Slidin' Away and Spear of Fear are in an unnamed drainage; Melty Way, Thornsicle, Tyrannosaurus, Bushdiver, Philadelphia Handshake have no location text found. Those stay in the leaf."
+ },
+ {
+  "leaf_id": "ut_limber_pine_ice",
+  "outcome": "keep",
+  "new_name": "Jedediah",
+  "moves": [],
+  "new": [],
+  "evidence": "MP's Limber Pine page says the area has two rock zones (Love Canal, Clitoweris) and an ice zone it calls 'Little Pine (Jedediah)', just up canyon from the White Pine trailhead; UDOT's Little Cottonwood slide-path map lists Jedediah as a named avalanche path alongside Limber Pine and Little Pine. The single climb is the Jedediah flow, so the leaf is that named path. Moderate confidence; MP's own zone label is 'Little Pine'.",
+  "review": "Jedediah is an avalanche-path name; MP's own zone label is Little Pine — not settled"
+ },
+ {
+  "leaf_id": "ut_mineral_fork_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP puts Mineral Fork Ice about 2 miles up the Mineral Fork drainage on the east side near the West Couloir of Kessler descent. That is the Mineral Fork canyon itself (the parent); no distinct named flow, wall or crag. Surprise Buttress is a rock crag elsewhere."
+ },
+ {
+  "leaf_id": "ut_parowan_canyon_ice",
+  "outcome": "rename",
+  "new_name": "Hidden Haven",
+  "moves": [],
+  "new": [],
+  "evidence": "The single climb Hidden Haven is a 400 ft four-pitch flow at the head of the canyon (Benson Creek), known locally as Hidden Haven Falls; a sibling crag is named 'The Perch at Hidden Haven', so Hidden Haven is an established place name. Not equal to that sibling's name."
+ },
+ {
+  "leaf_id": "ut_providence_canyon_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "Both climbs are single, separately named flows on opposite sides of the canyon near the old quarry; no other named place exists. Weak option: if single-flow areas are unwanted, treat this as keep.",
+  "review": "two single-flow areas named after their climbs from the route pages alone"
+ },
+ {
+  "leaf_id": "ut_santaquin_canyon_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "Read MP area page and route pages for Backoff, Bozo Gully, Holy Ghost, Ricochet, Mighty Quinn, a trip report (Squash Head/Backoff) and the AAC 1986 note. Every route is located only relative to the canyon road, the Trumbolt gate (Backoff 0.53 mi from it), the south or north side, or other routes. Nobody names a wall, gully or drainage for the ice (Bozo Gully is itself a route). None are tied to the rock walls under siblings (Avalanche, Game Time, Santaqueen, Strawberry Fields, Red Wonder, River Queen)."
+ },
+ {
+  "leaf_id": "ut_the_box_canyon_ice_climbs",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP files these as 'Box Canyon Ice Climbs' under Maple Canyon Ice; Maple Syrup, Jesus Wept and Maple Corner Left location texts place them inside Box Canyon itself (through the cave, east/west walls, cobble wall). The place IS Box Canyon (the parent); no separate named flow or wall found, and sibling walls (Jehovah, Cobble Roof etc.) are rock sectors with no source tying ice to them."
+ },
+ {
+  "leaf_id": "ut_the_middle_fork_ice_climbs",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP's Middle Fork ice page gives no per-route location (only: hike the middle canyon from the three-forks; coordinates a guess). Arch Falls, Cobble Wallow, Happy Meal, Storming the Castle found nowhere else in several searches. The place is the Middle Fork canyon, i.e. the parent."
+ },
+ {
+  "leaf_id": "wa_banks_lake_ice_climbing",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP area page says most climbs are between SR 155 mile posts 8 and 17, roadside, and gives no per-route place; AlpineDave puts Brush Bash at MP 10 and Salt and Pepper near MP 9 by the boat ramp; Devils Punch Bowl routes are filed elsewhere. The sibling 'Absent Minded Professor' (0 routes, distant coordinate) could not be tied to the ice route. No source names crags for these roadside flows."
+ },
+ {
+  "leaf_id": "wa_winter_ice_climbs_in_tumwater",
+  "outcome": "dissolve_partial",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "wa_winter_ice_climbs_in_tumwater_the_drip",
+    "to": "wa_drip_wall"
+   },
+   {
+    "route_id": "wa_winter_ice_climbs_in_tumwater_drury_falls",
+    "to": "NEW:Drury Falls"
+   }
+  ],
+  "new": [
+   {
+    "name": "Drury Falls",
+    "lat": null,
+    "lng": null
+   }
+  ],
+  "evidence": "Comic Book Hero and Plastic Fantastic are only placed 'across the river from Castle Rock' (Plastic Fantastic uphill right of Comic Book Hero) - no named place, left in the leaf. The Pencil is 'near Drury Falls' per one blog only, left in the leaf."
+ },
+ {
+  "leaf_id": "wi_cox_hollow",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "evidence": "MP's Cox Hollow (G Dodge Ice) page: a handful of lines in and around one waterfall, a couple hundred yards up the main drainage from the Enee Point lot. All three climbs are at that one waterfall inside Cox Hollow, which is the parent's own name; no more specific named place found, and the siblings are Box Canyon/Boat Landing rock and boulders."
+ },
+ {
+  "leaf_id": "wy_death_canyon_ice_climbs",
+  "outcome": "rename",
+  "new_name": "North Side of Death Canyon",
+  "moves": [],
+  "new": [],
+  "evidence": "After Prospector Falls moved to South side of Death Canyon, the only climb left is Sentinel Ice Gully (aka Sentinel Ice Couloir), which a trip report places on the southern aspect of Albright Peak on the NORTH side of Death Canyon, just west of the Sentinel Turret. Mirrors the existing MP-style 'South Side of Death Canyon' area. Moderate confidence on the name."
+ }
+]

@@ -1,0 +1,448 @@
+{
+ "wa_upper_rhythm_open_dyno_project": {
+  "area": "wa_upper_rhythm",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/122847736/open-dyno-project",
+    "https://www.mountainproject.com/area/120718904/upper-rhythm",
+    "https://rakkup.com/guidebook/index-rock-climbing/rhythm-cliff/s11511",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775995",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_upper_rhythm_open_dyno_project",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AM: Rhythm Cliff is new, so both layers were queried at the area's own coordinate (wa_upper_rhythm 47.82061,-121.56993) on 2026-12-02: the WA State Parks boundary layer returns Forks of the Sky, State Park Property; the Snohomish County parcel layer returns owner WA STATE OF PARKS & REC, parcel 27101900102500. Both say State Parks, so the owner-approved object is copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "Everything except access: the row is a placeholder for an unclimbed line, so no grade, discipline, pitch, bolt or anchor fix is proposed."
+  ],
+  "disputed": [],
+  "notes": "CLEAN-UP CANDIDATE (placeholder for an unclimbed project). MP lists it as Sport/Boulder 5.11 V8 with FA 'You?', shared Aug 2022, and its own text says it 'definitely goes' but invites someone to do it: no ascent is recorded. Line: starts as Unnatural Act (wa_unnatural_act / wa_upper_rhythm_act_natural, am2's rows) to the ledge under the first roof, follows bolts out the roof to a stance, then a dyno left to an arete; it finishes at Unnatural Act's anchor and the dyno can be top-roped from there. It is not a boulder problem but a roped line whose crux is a dyno (the V8 is MP's rating of that move). Neither the Index guide on rakkup nor theCrag lists it. Recommend the owner remove it or mark it a project; access proposed only because the land check allows it. 2023 rockfall: Rhythm Cliff is on the Middle Town Walls, not on or below Great Northern Slab; no change reported on any source read."
+ },
+ "wa_upper_rhythm_several_species_of_small_furry_animals_gathered_togethe": {
+  "area": "wa_upper_rhythm",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/120720067/several-species-of-small-furry-animals-gathered-together-in-a-cave-and-grooving-",
+    "https://www.mountainproject.com/area/120718904/upper-rhythm",
+    "https://rakkup.com/guidebook/index-rock-climbing/rhythm-cliff/s11511",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775995",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_upper_rhythm_several_species_of_small_furry_animals_gathered_togethe",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AM: Rhythm Cliff is new, so both layers were queried at the area's own coordinate (wa_upper_rhythm 47.82061,-121.56993) on 2026-12-02: the WA State Parks boundary layer returns Forks of the Sky, State Park Property; the Snohomish County parcel layer returns owner WA STATE OF PARKS & REC, parcel 27101900102500. Both say State Parks, so the owner-approved object is copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_upper_rhythm_several_species_of_small_furry_animals_gathered_togethe",
+    "column": "bolts",
+    "from": null,
+    "to": 6,
+    "why": "bolts is empty. MP states 6 bolts (plus a few pieces of gear). Single source (bolts).",
+    "evidence": [
+     "https://www.mountainproject.com/route/120720067/several-species-of-small-furry-animals-gathered-together-in-a-cave-and-grooving-"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_upper_rhythm_several_species_of_small_furry_animals_gathered_togethe",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "quickdraws, some long",
+     "a few finger-size cams",
+     "#3 cam"
+    ],
+    "why": "gear is empty. MP protection: 6 bolts, a few finger-size pieces, long draws and a #3. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/120720067/several-species-of-small-furry-animals-gathered-together-in-a-cave-and-grooving-"
+    ]
+   }
+  ],
+  "held": [
+   "grade 5.11b: matches MP; no second source lists the route (rakkup and theCrag do not), so not ledgered.",
+   "anchor: MP says rings at the top, in the roof; the anchor's make-up (two bolts?) is not stated, so no house spelling fits. Not proposed.",
+   "fa: MP gives Nate Redon, James Maltman, no year. Blank FA needs two sources: held.",
+   "length: not stated anywhere read.",
+   "discipline trad: matches MP's sidebar; it is a mixed line (6 bolts plus gear). Not changed."
+  ],
+  "disputed": [],
+  "notes": "Own line per MP: starts on a plank left of a large tree at the base of Upper Rhythm. pitches 1 left as is (not a stated count). Name stored in full (MP truncates the slug). 2023 rockfall: Rhythm Cliff is on the Middle Town Walls, not on or below Great Northern Slab; no change reported on any source read."
+ },
+ "wa_upper_rhythm_rhythm_roof": {
+  "area": "wa_upper_rhythm",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/120715155/rhythm-roof",
+    "https://www.mountainproject.com/area/120718904/upper-rhythm",
+    "https://www.mountainproject.com/photo/122847740/lines-at-upper-rhythm-yellow-stud-farm-11c-pink-rhythm-roof-12-green-horseplay-v",
+    "https://rakkup.com/guidebook/index-rock-climbing/rhythm-cliff/s11511",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775995",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_upper_rhythm_rhythm_roof",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AM: Rhythm Cliff is new, so both layers were queried at the area's own coordinate (wa_upper_rhythm 47.82061,-121.56993) on 2026-12-02: the WA State Parks boundary layer returns Forks of the Sky, State Park Property; the Snohomish County parcel layer returns owner WA STATE OF PARKS & REC, parcel 27101900102500. Both say State Parks, so the owner-approved object is copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56993,47.82061&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_upper_rhythm_rhythm_roof",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "finger-size cams",
+     "#2 cam"
+    ],
+    "why": "gear is empty. MP protection: finger-size gear and a 2, plus one bolt. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/120715155/rhythm-roof"
+    ]
+   }
+  ],
+  "held": [
+   "grade 5.12-: matches MP (route page and Redon's photo caption, one publisher). Not ledgered.",
+   "bolts: MP writes '1x bolt, rings'; unclear whether the bolt is protection or part of the anchor. Not proposed.",
+   "anchor: rings, make-up not stated. Not proposed.",
+   "fa: MP gives 'Michal R, Nate R, Adam W' (first names and initials, no year). Held."
+  ],
+  "disputed": [],
+  "notes": "SCOPE: a roof-crack pitch at the top of Rhythm Cliff, reached by climbing Stud Farm or Act Natural first. MP suggests linking it from Stud Farm, or pitching it from the stance atop Act Natural (wa_upper_rhythm_act_natural). MP lists it as its own route; no other publisher lists it. Treat it as its own top pitch, not a variation; pitches 1 left as is. CLEAN-UP (not this row): Stud Farm is filed under wa_little_elvis (wa_little_elvis_stud_farm), but MP, the Index guide on rakkup and theCrag all put it on Rhythm Cliff, Upper Rhythm. 2023 rockfall: Rhythm Cliff is on the Middle Town Walls, not on or below Great Northern Slab; no change reported on any source read."
+ },
+ "wa_lower_rhythm_jam_session": {
+  "area": "wa_lower_rhythm",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/120713808/jam-session",
+    "https://www.mountainproject.com/area/120718900/lower-rhythm",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775995",
+    "https://rakkup.com/guidebook/index-rock-climbing/rhythm-cliff/s11511",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_lower_rhythm_jam_session",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AM: Rhythm Cliff is new, so both layers were queried at the area's own coordinate (wa_lower_rhythm 47.82058,-121.56988) on 2026-12-02: the WA State Parks boundary layer returns Forks of the Sky, State Park Property; the Snohomish County parcel layer returns owner WA STATE OF PARKS & REC, parcel 27101900102500. Both say State Parks, so the owner-approved object is copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_lower_rhythm_jam_session",
+    "column": "anchor",
+    "from": null,
+    "to": "Two-bolt anchor",
+    "why": "anchor is empty. MP: a two-bolt anchor with quicklinks. House spelling 'Two-bolt anchor' (16 routes). Single source (anchor).",
+    "evidence": [
+     "https://www.mountainproject.com/route/120713808/jam-session"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_lower_rhythm_jam_session",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "single set of cams",
+     "second #3 cam",
+     "black Totem or 0.2 cam for the top crack"
+    ],
+    "why": "gear is empty. MP protection: a single set of cams with two #3s for the hand crack, and a black Totem or 0.2 for the thin top crack. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/120713808/jam-session"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: MP names one bolt protecting the move into the crack but gives no total. Not proposed.",
+   "fa: MP gives Gabe Webster, Adam Wood, Doug Taylor, no year. Blank FA needs two sources: held."
+  ],
+  "disputed": [
+   "grade: stored 5.7 = MP 5.7; theCrag's Rhythm Cliff page lists Jam Session at 5.6 (mixed trad, 1 bolt). Not changed, not locked.",
+   "length_m: stored 21 = MP 70 ft (21 m); theCrag gives 46 ft (14 m). Not locked."
+  ],
+  "notes": "Own line on Lower Rhythm; Jazz Hands is the crack to its right, and Toccata and Fugue starts up its crack. A different 'Jam Session' on MP (route 105825194, Anvil Wall, 40 ft) is NOT this route. pitches 1 left as is. 2023 rockfall: Rhythm Cliff is on the Middle Town Walls, not on or below Great Northern Slab; no change reported on any source read."
+ },
+ "wa_lower_rhythm_coal_train": {
+  "area": "wa_lower_rhythm",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/120713643/coal-train",
+    "https://www.mountainproject.com/area/120718900/lower-rhythm",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775995",
+    "https://rakkup.com/guidebook/index-rock-climbing/rhythm-cliff/s11511",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "length_m",
+    "value": 12,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/120713643/coal-train",
+      "fact": "Trad, 40 ft (12 m)",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_lower_rhythm_coal_train",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AM: Rhythm Cliff is new, so both layers were queried at the area's own coordinate (wa_lower_rhythm 47.82058,-121.56988) on 2026-12-02: the WA State Parks boundary layer returns Forks of the Sky, State Park Property; the Snohomish County parcel layer returns owner WA STATE OF PARKS & REC, parcel 27101900102500. Both say State Parks, so the owner-approved object is copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_lower_rhythm_coal_train",
+    "column": "anchor",
+    "from": null,
+    "to": "Two-bolt anchor",
+    "why": "anchor is empty. MP: finishes on a two-bolt anchor with Mussy hooks. House spelling 'Two-bolt anchor'. Single source (anchor).",
+    "evidence": [
+     "https://www.mountainproject.com/route/120713643/coal-train"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_lower_rhythm_coal_train",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "single rack",
+     "#4 cam",
+     "1 quickdraw and 1 runner"
+    ],
+    "why": "gear is empty. MP protection: a single rack, a quickdraw and a runner to clip a bolt of 5.10 in B-minor near the top; a #4 gets used. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/120713643/coal-train"
+    ]
+   }
+  ],
+  "held": [
+   "grade 5.8: matches MP; no second source lists it. Not ledgered.",
+   "bolts: the route has no bolt of its own stated; it borrows one from 5.10 in B-minor. Not proposed.",
+   "fa: MP gives Gabe Webster, Adam Wood, Doug Taylor, no year. Held."
+  ],
+  "disputed": [],
+  "notes": "Own line, left of 5.10 in B-minor (wa_lower_rhythm_5_10_in_b_minor). Coltrane Roof (wa_lower_rhythm_coltrane_roof) climbs above it. pitches 1 left as is. 2023 rockfall: Rhythm Cliff is on the Middle Town Walls, not on or below Great Northern Slab; no change reported on any source read."
+ },
+ "wa_lower_rhythm_coltrane_roof": {
+  "area": "wa_lower_rhythm",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/122864623/coltrane-roof",
+    "https://www.mountainproject.com/area/120718900/lower-rhythm",
+    "https://www.mountainproject.com/area/106007902/the-rhythm-cliff",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775995",
+    "https://rakkup.com/guidebook/index-rock-climbing/rhythm-cliff/s11511",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "length_m",
+    "value": 18,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/122864623/coltrane-roof",
+      "fact": "Trad, 60 ft (18 m)",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_lower_rhythm_coltrane_roof",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AM: Rhythm Cliff is new, so both layers were queried at the area's own coordinate (wa_lower_rhythm 47.82058,-121.56988) on 2026-12-02: the WA State Parks boundary layer returns Forks of the Sky, State Park Property; the Snohomish County parcel layer returns owner WA STATE OF PARKS & REC, parcel 27101900102500. Both say State Parks, so the owner-approved object is copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_lower_rhythm_coltrane_roof",
+    "column": "anchor",
+    "from": null,
+    "to": "Two-bolt anchor",
+    "why": "anchor is empty. MP: a two-bolt anchor with rappel rings. House spelling 'Two-bolt anchor'. Single source (anchor).",
+    "evidence": [
+     "https://www.mountainproject.com/route/122864623/coltrane-roof"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_lower_rhythm_coltrane_roof",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "cams #0.3, #0.5 and #1",
+     "1 quickdraw",
+     "runners for the lower pieces"
+    ],
+    "why": "gear is empty. MP protection: a quickdraw and #1, #0.5 and #0.3 cams, with runners on the lower gear against rope drag. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/122864623/coltrane-roof"
+    ]
+   }
+  ],
+  "held": [
+   "grade: stored 5.10b/c = MP route page and Lower Rhythm list; MP's Rhythm Cliff parent list shows 5.10c (same publisher, no conflict under the slash tolerance). No second source. Not ledgered.",
+   "fa: MP gives Doug Taylor, Gabe Webster and a helper, no year. Held."
+  ],
+  "disputed": [],
+  "notes": "SCOPE: a roofed corner directly above Coal Train. MP says it can extend Coal Train but recommends starting up 5.10 in B-minor, passing Coal Train's anchor into the corner under the roof; it has its own anchor. Own line (MP only). The stored length 18 m is the route's own 60 ft. pitches 1 left as is. 2023 rockfall: Rhythm Cliff is on the Middle Town Walls, not on or below Great Northern Slab; no change reported on any source read."
+ },
+ "wa_lower_rhythm_toccata_and_fugue": {
+  "area": "wa_lower_rhythm",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/124674077/toccata-and-fugue",
+    "https://www.mountainproject.com/area/120718900/lower-rhythm",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/16775995",
+    "https://rakkup.com/guidebook/index-rock-climbing/rhythm-cliff/s11511",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "length_m",
+    "value": 15,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/124674077/toccata-and-fugue",
+      "fact": "Trad, 50 ft (15 m)",
+      "retrieved_at": "2026-12-02"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_lower_rhythm_toccata_and_fugue",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AM: Rhythm Cliff is new, so both layers were queried at the area's own coordinate (wa_lower_rhythm 47.82058,-121.56988) on 2026-12-02: the WA State Parks boundary layer returns Forks of the Sky, State Park Property; the Snohomish County parcel layer returns owner WA STATE OF PARKS & REC, parcel 27101900102500. Both say State Parks, so the owner-approved object is copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.56988,47.82058&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_lower_rhythm_toccata_and_fugue",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "5 quickdraws",
+     "single rack to 0.75 in",
+     "#3 cam"
+    ],
+    "why": "gear is empty. MP protection: 5 quickdraws, a single rack to 0.75 and a #3. Single source (rack).",
+    "evidence": [
+     "https://www.mountainproject.com/route/124674077/toccata-and-fugue"
+    ]
+   }
+  ],
+  "held": [
+   "bolts: MP describes several bolts (one on the face) but gives quickdraws (5), not a bolt count. Clips are not bolts: held.",
+   "anchor: type not stated. Not proposed.",
+   "grade 5.10c: matches MP; no second source. Not ledgered.",
+   "fa: MP gives Doug Taylor, Gabe Webster, Danielle Miss-Anthrope, Sherri Lewis, no year. Held."
+  ],
+  "disputed": [],
+  "notes": "SCOPE: starts up the Jam Session crack (wa_lower_rhythm_jam_session) and can be top-roped from Jam Session's anchor. MP says 'Fugue' is a separate finish just right of Toccata; there is no Fugue row, and this row's name joins both. Report only. pitches 1 left as is. 2023 rockfall: Rhythm Cliff is on the Middle Town Walls, not on or below Great Northern Slab; no change reported on any source read."
+ }
+}

@@ -1,0 +1,28 @@
+[
+{"id":"co_1st_apron_left_side","trailhead":"","waypoints":[],"unresolved":"Only a 25-35 minute walk from Summit Lake is published, no distance"},
+{"id":"co_2nd_apron_left_side","trailhead":"","waypoints":[],"unresolved":"Only a 25-35 minute walk from Summit Lake is published, no distance"},
+{"id":"co_north_buttress_el_diente_peak","trailhead":"Navajo Basin Trailhead","waypoints":[
+ {"type":"Trailhead","name":"Navajo Basin Trailhead","distMi":0,"sources":["https://www.14ers.com/route.php?route=eldi8"],"note":"14ers.com route page names the start of its 14 mi round trip"},
+ {"type":"Summit","name":"El Diente Peak","elev":14159,"distMi":7.0,"sources":["https://www.14ers.com/route.php?route=eldi8","https://summitpost.org/north-buttress/536678"],"note":"14ers.com snippet: 14 mi round trip from the Navajo Basin trailhead, halved; SummitPost snippet says about 15 mi from the trailhead, within 7%; peak height is the standard published one"}],
+ "unresolved":"Navajo Lake and Navajo Basin one-way distances not stated by themselves; MP says 4.5 mi to Navajo Basin without naming the start, so left out; the Lizard Head knownApproach is a different trailhead"},
+{"id":"co_southwest_ridge","trailhead":"","waypoints":[],"unresolved":"MP gives about 5 mi past Black Lake (a disputed place) toward Green Lake; no clean figure to the base; the Chasm Lake knownApproach is a different approach"},
+{"id":"co_mount_toll_south_face","trailhead":"Mitchell Lake Trailhead","waypoints":[
+ {"type":"Trailhead","name":"Mitchell Lake Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/105746167"],"note":"MP area page names this trailhead"},
+ {"type":"Water","name":"Blue Lake","distMi":3,"sources":["https://www.mountainproject.com/area/105746167"],"note":"MP: about 3 mi to Blue Lake; same approach as the North Ridge, the route continues up the bowl from the lake"}],
+ "unresolved":"No distance to the summit"},
+{"id":"co_south_ridge","trailhead":"Music Pass Trailhead","waypoints":[
+ {"type":"Trailhead","name":"Music Pass Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/114503972"],"note":"Named in MP getting-there text"},
+ {"type":"Junction","name":"Music Pass","distMi":1.2,"sources":["https://www.mountainproject.com/area/114503972"],"note":"MP area text: 1.2 mi on the Music Pass trail"}],
+ "unresolved":"Sand Creek Lakes, the saddle and the summit have no stated distance; the Little Bear knownApproach is a different trailhead"},
+{"id":"co_northwest_ridge","trailhead":"","waypoints":[],"unresolved":"Only one trip report mentions about 3 mi to the basin turnoff; no agency or guidebook distance found for Piney Lake to the basin"},
+{"id":"co_ripsaw_ridge","trailhead":"","waypoints":[],"unresolved":"Long traverse; no published distance found"},
+{"id":"co_south_face_variation_la_porte_de_l_enfer","trailhead":"Glacier Gorge Trailhead","waypoints":[
+ {"type":"Trailhead","name":"Glacier Gorge Trailhead","distMi":0,"elev":9240,"sources":["https://www.nps.gov/romo/planyourvisit/distances-and-elevations.htm"],"note":"NPS trailhead height"},
+ {"type":"Water","name":"The Loch","distMi":3.0,"elev":10221,"sources":["https://www.nps.gov/thingstodo/romo_theloch.htm"],"note":"fixed shared figure"},
+ {"type":"Junction","name":"Timberline Falls","distMi":3.8,"elev":10764,"sources":["https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm"],"note":"NPS table 3.8 mi; same approach as the South Face"},
+ {"type":"Water","name":"Sky Pond","distMi":4.6,"elev":10901,"sources":["https://www.trailrunproject.com/trail/7002175/sky-pond"],"note":"fixed shared figure; the route follows the South Face to pitch 7 so the approach is the same"}],
+ "unresolved":"No distance for the base above Sky Pond or the top"},
+{"id":"co_southeast_ridge_2","trailhead":"Yankee Boy Basin Trailhead","waypoints":[],"unresolved":"Trip-report round-trip figures only (3.5, 6.7 mi, disagreeing); no published one-way distance"},
+{"id":"nh_first_shot","trailhead":"","waypoints":[],"unresolved":"Only times (10-15 min then about 10 min) are published, no distance"},
+{"id":"nh_part_the_sea","trailhead":"","waypoints":[],"unresolved":"Only times are published, no distance"}
+]

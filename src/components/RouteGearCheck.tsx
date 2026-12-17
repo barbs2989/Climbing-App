@@ -33,13 +33,15 @@ export interface RouteGearCheckProps {
   essentials?: string[] | null;
   /** The rack shown is the discipline's standard one, not this route's own. */
   rackGeneric?: boolean;
+  /** A sport or trad route: the RACK card alone, with no stock packing list and no empty ropework prompt. */
+  rackOnly?: boolean;
   onEditRopeNote?: (() => void) | null;
 }
 
 /* Moved verbatim from RouteDetail.jsx; only the types were added.
    WALK-IN: the crag's own approach (`areas.approach`, 0247) — the walk from the trail to the base,
    written once per crag and shown on every route there. Never roads, parking, permits or closures. */
-export default function RouteGearCheck({route,activity,onSeeReports,rack,onEditRack,onEditEssentials,essentials,rackGeneric,onEditRopeNote}: RouteGearCheckProps){
+export default function RouteGearCheck({route,activity,onSeeReports,rack,onEditRack,onEditEssentials,essentials,rackGeneric,rackOnly,onEditRopeNote}: RouteGearCheckProps){
   /* Mounted only OFF CRAG_CATS (alpine, mountaineering, ice, mixed, scrambling). It used to open with a
      `bouldering` return and a `sport` branch (a computed quickdraw note plus "Rack beta"), and neither
      could run: a crag route draws CragRack instead. The sport branch was also the second of two copies
@@ -67,10 +69,10 @@ function RopeworkBox({route,onEdit}: {route: RopeworkRoute; onEdit?: (() => void
   const headCx=_cx&&_cx.levels&&_lv?{..._cx,levels:{..._cx.levels,ropeNote:_lv}}:_cx;
   const any=!!(f.length||f.link||f.simul);
   /* Empty: a placeholder, where a rope is part of the route at all (not a scramble or a hike). */
-  if(!any)return (onEdit&&!["scrambling","hiking","scramble","hike","bouldering"].includes(route&&route.discipline as string))?<div style={{background:C.card,borderRadius:12,padding:"12px 14px",border:`1px solid ${C.border}`,marginTop:12}}><CardHead style={{marginBottom:6}}>ROPEWORK</CardHead><GapNote what="No ropework notes yet" why="Nothing says what rope this needs, whether the pitches link, or whether parties simul-climb." cta="Add ropework notes" onFix={onEdit}/></div>:null;
-  const row=function(label: string,value?: string | null){return <div style={{display:"flex",gap:10,fontSize:12.5,lineHeight:1.55,marginTop:6}}><div style={{width:112,flexShrink:0,color:C.textMuted}}>{label}</div><div style={{color:C.textSub,wordBreak:"break-word",overflowWrap:"break-word",minWidth:0}}>{value||"Not stated"}</div></div>;};
-  return <div style={{background:C.card,borderRadius:12,padding:"12px 14px",border:`1px solid ${C.border}`,marginTop:12}}>
-    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:3,gap:10}}>
+  if(!any)return (onEdit&&!["scrambling","hiking","scramble","hike","bouldering"].includes(route&&route.discipline as string))?<div style={{background:C.card,borderRadius:12,padding:"12px 16px",border:`1px solid ${C.border}`,marginTop:12}}><CardHead style={{marginBottom:6}}>ROPEWORK</CardHead><GapNote what="No ropework notes yet" why="Nothing says what rope this needs, whether the pitches link, or whether parties simul-climb." cta="Add ropework notes" onFix={onEdit}/></div>:null;
+  const row=function(label: string,value?: string | null){return <div style={{display:"flex",gap:12,fontSize:12.5,lineHeight:1.55,marginTop:6}}><div style={{width:112,flexShrink:0,color:C.textMuted}}>{label}</div><div style={{color:C.textSub,wordBreak:"break-word",overflowWrap:"break-word",minWidth:0}}>{value||"Not stated"}</div></div>;};
+  return <div style={{background:C.card,borderRadius:12,padding:"12px 16px",border:`1px solid ${C.border}`,marginTop:12}}>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:3,gap:12}}>
       <ConfidenceCtx.Provider value={headCx}><CardHead>ROPEWORK</CardHead></ConfidenceCtx.Provider>
       {onEdit?<EditIconButton onClick={onEdit} title="Edit the ropework note"/>:null}
     </div>
@@ -92,5 +94,10 @@ function RopeworkBox({route,onEdit}: {route: RopeworkRoute; onEdit?: (() => void
   /* No ROPEWORK card on a Class 1-3 route that crosses no glacier (lib/rack.js isNoRopeClass): no rope
      placeholder, no rope length. A glacier walk keeps it, because it is crossed as a rope team. */
   const noRope=isNoRopeClass(route);
+  /* RACK ONLY on a sport or trad route (owner, 2026-12-02): no GEAR & ESSENTIALS card and no stock kit. What the
+     route's OWN record names beyond the rack (its essentials, and the non-rack gear filed in a rack column) prints
+     at the foot of the RACK card, so nothing the route states is dropped. ROPEWORK stays only when it has a fact
+     to show: three rows quoted from the route, never an empty prompt. */
+  if(rackOnly){const own=(essentials||[]).concat(rackLeftovers(route)).concat(ownRack);const rf=ropeworkFacts(route);return <>{noRack&&!own.length?null:<RouteRackBox route={route} activity={activity} onEditRack={onEditRack} rack={rack} onSeeReports={onSeeReports} rackGeneric={false} alsoBring={own} ownOnly={true}/>}{noRope||!(rf.length||rf.link||rf.simul)?null:<RopeworkBox route={route} onEdit={onEditRopeNote}/>}</>;}
   return <><SL>GEAR</SL>{noRack?null:<RouteRackBox route={route} activity={activity} onEditRack={onEditRack} rack={rack} onSeeReports={onSeeReports} rackGeneric={rackGeneric}/>}{noRope?null:<RopeworkBox route={route} onEdit={onEditRopeNote}/>}<RouteGearEssentialsBox route={route} essentials={(essentials||[]).concat(rackLeftovers(route)).concat(ownRack)} onEdit={onEditEssentials}/></>;
 }

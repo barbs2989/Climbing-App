@@ -1,0 +1,55 @@
+{
+ "batch": 19,
+ "pairs": [
+  {
+   "a": "wa_mount_stone_lake_of_angels",
+   "b": "wa_mount_skokomish_standard",
+   "note": "Mount Stone and Mount Skokomish both climb from the Lake of the Angels camp off the Putvin Trail, so a two-night stay at the lake covers both summits on separate days.",
+   "sources": ["https://www.mountaineers.org/activities/activities/alpine-scramble-mount-stone-south-couloir-12", "https://mountaineers.org/activities/trip-reports/alpine-scramble-lena-to-putvin-traverse-and-mount-skokomish"],
+   "confidence": "high",
+   "evidence": "A club trip listing is a two-peak Stone and Skokomish outing with two nights at Lake of the Angels; a second club report covers a Lena-Putvin traverse passing Stone and ending on Skokomish."
+  },
+  {
+   "a": "wa_lena_lake_to_mt_stone_traverse",
+   "b": "wa_mount_skokomish_standard",
+   "note": "The Lena Lake to Mount Stone traverse arrives at the Lake of the Angels basin, the same camp used for Mount Skokomish, so the two fit one multi-day trip.",
+   "sources": ["https://mountaineers.org/activities/trip-reports/alpine-scramble-lena-to-putvin-traverse-and-mount-skokomish"],
+   "confidence": "medium",
+   "evidence": "Club report: three-day loop from the Lena Lake trailhead over the Lena to Putvin traverse, passing Stone, then Skokomish; catalog camps agree."
+  },
+  {
+   "a": "wa_slippery_slab_tower_ne_face",
+   "b": "wa_thunder_mountain_north_face",
+   "note": "Slippery Slab Tower and Thunder Mountain share the Trap Pass approach and the Trap Lake area camps, so both fit a single overnight stay there.",
+   "sources": ["https://yellowleaf.org/scramble/g/r/2006-09-30-02-thunder.html", "https://mountainproject.com/area/115128222/thunder-mountain-and-slippery-slab-tower"],
+   "confidence": "medium",
+   "evidence": "A multi-day trip report covers Slippery Slab Tower and Thunder Mountain from Trap Pass; the area page calls the zone a good overnight with many campsites."
+  }
+ ],
+ "searched": [
+  {"peak": "Mount Persis", "result": "no page joins it to a neighbour (searched with Philadelphia Mountain; separate trailheads, no same-day itinerary found)"},
+  {"peak": "North Peak", "result": "no page joins it to a neighbour (only the Index traverse, which spans the same massif)"},
+  {"peak": "Philadelphia Mountain", "result": "no page joins it to a neighbour"},
+  {"peak": "Jotunheim", "result": "no page joins it to a neighbour"},
+  {"peak": "North Norwegian Buttress", "result": "no page joins it to a neighbour"},
+  {"peak": "Main Peak (Mount Index)", "result": "no page joins it to a neighbour (traverse reports cover North/Middle/Main of one massif)"},
+  {"peak": "Whitepine", "result": "skipped: one ice venue"},
+  {"peak": "Eagle Rock", "result": "skipped: one-peak cluster (searched; no page joins it to a neighbour)"},
+  {"peak": "Arrowhead Mountain", "result": "skipped: one-peak cluster (searched; no page joins it to a neighbour in catalog)"},
+  {"peak": "Big Chiwaukum", "result": "skipped: one-peak cluster (searched; only a multi-day crest traverse)"},
+  {"peak": "Chimney Peak", "result": "skipped: both climbs on one peak (searched; no page joins it to a neighbour)"},
+  {"peak": "Lichen Rock", "result": "skipped: one peak (searched; no page joins it to a neighbour)"},
+  {"peak": "Thunder Mountain and Slippery Slab Tower", "result": "pair"},
+  {"peak": "The Brothers", "result": "no page joins it to a neighbour (club reports for the Lena Lake area do not combine it with Stone)"},
+  {"peak": "Mount Stone", "result": "pair"},
+  {"peak": "Mount Skokomish", "result": "pair"},
+  {"peak": "Indian Canyon Falls (Mystic Falls)", "result": "skipped: one-peak cluster"},
+  {"peak": "Lincoln Park", "result": "skipped: one ice/mixed venue"},
+  {"peak": "Moses Coulee", "result": "skipped: one ice venue"},
+  {"peak": "Bald Eagle Peak", "result": "skipped: one-peak cluster (searched; no page joins it to a neighbour)"},
+  {"peak": "Winter ice climbs in Tumwater", "result": "skipped: one ice venue"},
+  {"peak": "Mount Olson", "result": "skipped: one-peak cluster (searched; nothing found)"}
+ ],
+ "none": 14,
+ "remarks": "Index traverse report starts with the North Peak north face but that overlaps the traverse itself, so no pair. The Thunder/Slippery Slab pair rests on one trip report plus an area page (medium). Persis and Philadelphia: no same-trip page found."
+}

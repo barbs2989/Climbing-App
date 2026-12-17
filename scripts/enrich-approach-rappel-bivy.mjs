@@ -26,6 +26,7 @@
 
 import fs from "fs";
 import { patchRow, SUPABASE_URL, anonKey, requireServiceKey } from "./lib/supabase-env.mjs";
+import { sectionsAsEntries } from "../lib/breakdownRows.js";
 import { shoutedStrings } from "./lib/shouted-prose.mjs";
 import { checkEntry, proseStrings } from "./lib/source-overlap.mjs";
 import { validateEntry, lockViolations, ledgerValueMatches, nextLedgerRow } from "./lib/research-ledger.mjs";
@@ -237,18 +238,18 @@ for (const f of FROM) {
 const key = anonKey();
 // Named so the settable-column assertion below can check itself against them rather than against a
 // string somebody has to remember to keep in step.
-const readSelect = "id,name,area_id,discipline,pitches,pitch_detail,rappel_detail,rappel_count_note,rappels,descent_text,approach,waypoints,overview,beta,hazards,pro_tips,watch_out,pro_needs,bail,road,face,approach_variants,climbing_route,bivy,approach_logistics,fa,gain_ft,approach_loss_ft,return_gain_ft";
+const readSelect = "id,name,area_id,discipline,pitches,pitch_detail,rappel_detail,rappel_count_note,rappels,descent_text,approach,waypoints,overview,beta,hazards,pro_tips,watch_out,pro_needs,bail,road,face,approach_variants,climbing_route,bivy,approach_logistics,fa,gain_ft,approach_loss_ft,return_gain_ft,dist_km,season";
 // `face` is prose describing the wall, the same class as `overview` — NOT a classification column.
 // It is settable because it is where a wrong route NAME leaves its residue: a row renamed in the
 // catalog keeps a `face` written to justify the old name, and four rows in the 2026-08-14
 // name-vs-aspect research carry exactly that (Cameron's "North ridge" on a ridge gained due west,
 // Tye's backwards "(west side)"). `aspect` stays OUT — it drives the sun/shade readout and is a
 // classification, so it goes through SQL a human runs.
-const VERIFY_SCALAR = ["rappel_count_note", "rappels", "descent_text", "approach", "overview", "beta", "pro_needs", "bail", "face", "fa", "gain_ft", "approach_loss_ft", "return_gain_ft"];
+const VERIFY_SCALAR = ["rappel_count_note", "rappels", "descent_text", "approach", "overview", "beta", "pro_needs", "bail", "face", "fa", "gain_ft", "approach_loss_ft", "return_gain_ft", "season"];
 const VERIFY_JSON = ["hazards", "pro_tips", "watch_out", "road", "approach_logistics"];
 // `waypoints` and `rappel_detail` are compared entry by entry further down rather than whole, so
 // they are verified — just not by either list.
-const VERIFY_CUSTOM = ["waypoints", "rappel_detail"];
+const VERIFY_CUSTOM = ["waypoints", "rappel_detail", "dist_km"];
 // The allow-list for `set`. See the long note at its use site for where the line is drawn and why.
 const SETTABLE = new Set([
   "rappel_count_note", "rappels", "descent_text", "approach", "waypoints", "road",
@@ -267,6 +268,12 @@ const SETTABLE = new Set([
   // information should be online"): gain_ft, and the approach's downhill / the way back's uphill (0449)
   // that the leg cards print. Integers only (checked below), each carried with `ledger` evidence.
   "gain_ft", "approach_loss_ft", "return_gain_ft",
+  // The named tick-lists' thin pages (audit:list-pages, 2026-11-26): a peak's standard route with no
+  // distance and no season. `dist_km` is ONE-WAY km (the app prints round trip as distKm * 2; see
+  // docs/codebase/route-identity.md — never normalise the column, only fill a null) and carries ledger
+  // evidence like the feet columns. `season` is a WINDOW for the header strap ("Jul–Sep"), never an
+  // explanation (docs/codebase/enrichment-prose.md), so it is length-capped below.
+  "dist_km", "season",
 ]);
 const SET_INT_FT = new Set(["gain_ft", "approach_loss_ft", "return_gain_ft"]);
 // A settable column is coupled to TWO other places, and getting either wrong is SILENT: it must be
@@ -294,6 +301,21 @@ const readLedger = async id => {
   if (res.status === 404 || /PGRST205|42P01/.test(text)) { ledgerMissing = true; return []; }
   if (!res.ok) throw new Error(`ledger read for ${id} -> ${res.status} ${text.slice(0, 160)}`);
   return JSON.parse(text);
+};
+// The routes columns holding an approved climber fix (route_field_confidence reason 'Approved by ClimbMatch',
+// mapped to its column through contribution_fields). null = no service key, so nothing could be checked.
+let fieldColumns = null;
+const readApprovedColumns = async id => {
+  let k; try { k = requireServiceKey(); } catch { return null; }
+  const h = { apikey: k, Authorization: "Bearer " + k };
+  if (!fieldColumns) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/contribution_fields?select=form_key,column_name`, { headers: h });
+    if (!res.ok) throw new Error(`contribution_fields read -> ${res.status}`);
+    fieldColumns = Object.fromEntries((await res.json()).map(r => [r.form_key, r.column_name]));
+  }
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/route_field_confidence?select=field&reason=eq.${encodeURIComponent("Approved by ClimbMatch")}&route_id=eq.${encodeURIComponent(id)}`, { headers: h });
+  if (!res.ok) throw new Error(`approved-fix read for ${id} -> ${res.status}`);
+  return new Set((await res.json()).map(r => fieldColumns[r.field]).filter(Boolean));
 };
 const readColumns = async (id, cols) => {
   if (!cols.length) return {};
@@ -391,6 +413,7 @@ for (const id of ids) {
   }
 
   const body = {};
+  let sectionRows = null;
   if (spec.approach_variants) body.approach_variants = spec.approach_variants;
   // A batch that REPLACES existing sections must say so per route, the same opt-in pitch_detail and
   // rappel_detail demand: sections on file may carry a climber's correction.
@@ -407,7 +430,25 @@ for (const id of ids) {
     });
     if (errs.length) { errs.forEach(e => console.error(`REFUSING ${id} — ${e}`)); process.exitCode = 1; continue; }
   }
-  if (spec.climbing_route) body.climbing_route = spec.climbing_route;
+  /* ONE LIST (owner, 2026-12-16: CLIMBING ROUTE and ROUTE BREAKDOWN are the same section). A batch still
+     writes its sections as `climbing_route` (label, class, notes), and they are stored as rows of
+     pitch_detail marked kind:"section" — the column the page reads. On a route that already has a
+     breakdown the sections cannot simply be appended: where each sits among the pitches is the batch
+     author's call, so such a batch must carry the whole ordered `pitch_detail` itself
+     (replace_pitch_detail), sections included. The four hand-written entries in DATA were folded long
+     ago and are passed over without a failure. */
+  if (spec.climbing_route) {
+    const hadPd = Array.isArray(before.pitch_detail) ? before.pitch_detail : [];
+    if (Array.isArray(spec.pitch_detail) && spec.pitch_detail.length) {
+      console.error(`REFUSING ${id} — the batch carries both climbing_route and pitch_detail. They are one list now: put the sections in pitch_detail, in climbing order, as {pitch,grade,notes,kind:"section"}.`);
+      process.exitCode = 1; continue;
+    }
+    if (hadPd.length && !fromIds.has(id)) { console.log(`skip ${id} — its sections are already part of its route breakdown`); delete spec.climbing_route; }
+    else if (hadPd.length) {
+      console.error(`REFUSING ${id} — it already has a route breakdown of ${hadPd.length} entries, and sections are rows of that list now. Send the whole ordered pitch_detail (with "replace_pitch_detail": true), the sections marked kind:"section".`);
+      process.exitCode = 1; continue;
+    } else sectionRows = sectionsAsEntries(spec.climbing_route);
+  }
   if (spec.bivy) body.bivy = spec.bivy;
   // A WHOLE table, for a route that has none — and, with an explicit opt-in, for one whose stored
   // table is itself the thing being corrected. Replacing is refused by default: a table already on
@@ -491,6 +532,7 @@ for (const id of ids) {
     if (errs.length) { errs.forEach(e => console.error(`REFUSING ${id} — ${e}`)); process.exitCode = 1; continue; }
     body.pitch_detail = spec.pitch_detail;
   }
+  if (sectionRows && sectionRows.length) body.pitch_detail = sectionRows;
   // A CORRECTION path for the scalar prose columns beside the table. It exists because the
   // rappel-length defect is not repairable without it: a table can be fixed while
   // `rappel_count_note` still states the methodology that produced the wrong number, and the
@@ -528,6 +570,10 @@ for (const id of ids) {
       if (!SETTABLE.has(k)) { console.error(`REFUSING ${id} — set.${k} is not an allowed column`); process.exitCode = 1; body._refuse = true; continue; }
       if (SET_INT_FT.has(k) && !(v === null || (Number.isInteger(v) && v >= 0 && v <= 20000))) { console.error(`REFUSING ${id} — set.${k} must be whole feet 0-20000 or null (got ${JSON.stringify(v)})`); process.exitCode = 1; body._refuse = true; continue; }
       if (SET_INT_FT.has(k) && !(Array.isArray(spec.ledger) && spec.ledger.some(e => e && e.field === k))) { console.error(`REFUSING ${id} — set.${k} is a published figure and needs a ledger entry with its sources`); process.exitCode = 1; body._refuse = true; continue; }
+      if (k === "dist_km" && !(v === null || (typeof v === "number" && v > 0 && v <= 120))) { console.error(`REFUSING ${id} — set.dist_km must be one-way km 0-120 or null (got ${JSON.stringify(v)})`); process.exitCode = 1; body._refuse = true; continue; }
+      if (k === "dist_km" && v !== null && before.dist_km != null) { console.error(`REFUSING ${id} — set.dist_km only fills an empty distance; the stored ${before.dist_km} may be the other convention`); process.exitCode = 1; body._refuse = true; continue; }
+      if (k === "dist_km" && !(Array.isArray(spec.ledger) && spec.ledger.some(e => e && e.field === k))) { console.error(`REFUSING ${id} — set.dist_km is a published figure and needs a ledger entry with its sources`); process.exitCode = 1; body._refuse = true; continue; }
+      if (k === "season" && !(typeof v === "string" && v.length <= 24 && !/[(.;]/.test(v))) { console.error(`REFUSING ${id} — set.season is a header WINDOW ("Jul–Sep"), at most 24 characters, no sentence (got ${JSON.stringify(v)})`); process.exitCode = 1; body._refuse = true; continue; }
       body[k] = v;
     }
     if (body._refuse) { delete body._refuse; continue; }
@@ -541,6 +587,12 @@ for (const id of ids) {
   if (ledgerMissing) console.warn(`warn ${id} — route_field_evidence does not exist yet (0437 not applied); no locks were checked`);
   const locked = lockViolations(body, ledgerRows || [], spec.overturn || {});
   if (locked.length) { locked.forEach(e => console.error(`REFUSING ${id} — ${e}`)); process.exitCode = 1; continue; }
+  // A climber's fix the owner APPROVED is written into its column at approval (0642) and locked High
+  // ("Approved by ClimbMatch"). A batch must not overwrite it silently: change it through the Review desk.
+  const approvedCols = await readApprovedColumns(id);
+  if (approvedCols === null && !DRY) throw new Error("service key required to read approved climber fixes");
+  const clobbers = Object.keys(body).filter(k => (approvedCols || new Set()).has(k) && JSON.stringify(body[k]) !== JSON.stringify(before[k]));
+  if (clobbers.length) { clobbers.forEach(k => console.error(`REFUSING ${id} — ${k} holds a climber's fix the owner approved; change it on the Review desk, not in a batch`)); process.exitCode = 1; continue; }
   const ledger = Array.isArray(spec.ledger) ? spec.ledger : [];
   if (ledger.length) {
     if (ledgerMissing) { console.error(`REFUSING ${id} — the batch carries evidence but route_field_evidence does not exist yet (apply 0437)`); process.exitCode = 1; continue; }
@@ -586,11 +638,10 @@ for (const id of ids) {
     continue;
   }
 
-  if (body.pitch_detail || (body.climbing_route && (before.climbing_route || []).length) || spec.set || ("rappel_detail" in body && (before.rappel_detail || []).length)) {
+  if (body.pitch_detail || spec.set || ("rappel_detail" in body && (before.rappel_detail || []).length)) {
     rollback[id] = { area: before.area_id };
     if (body.pitch_detail) rollback[id].pitch_detail = before.pitch_detail;
     if ("rappel_detail" in body) rollback[id].rappel_detail = before.rappel_detail;
-    if (body.climbing_route) rollback[id].climbing_route = before.climbing_route;
     // A `set` correction replaces a whole prose value, so the value it replaced is kept too.
     if (spec.set) for (const k of Object.keys(spec.set)) rollback[id][k] = before[k];
     fs.writeFileSync(ROLLBACK, JSON.stringify(rollback, null, 1) + "\n");
@@ -607,7 +658,6 @@ for (const id of ids) {
   // looked at an empty set. Build the checks from what was actually written.
   const checks = [];
   if (body.approach_variants) checks.push((after.approach_variants || []).length === body.approach_variants.length);
-  if (body.climbing_route) checks.push((after.climbing_route || []).length === body.climbing_route.length);
   if (body.bivy) checks.push((after.bivy || []).length === body.bivy.length);
   // Compare what came back against what was SENT, key by key, rather than testing for the
   // presence of `station`. That earlier test only described an enrichment batch: a CORRECTION
@@ -634,6 +684,8 @@ for (const id of ids) {
   // identities and is false for a write that landed perfectly. A settable column added to the
   // allow-list and not to one of these two lines is verified by nothing at all.
   for (const k of VERIFY_JSON) if (k in body) checks.push(JSON.stringify(after[k]) === JSON.stringify(body[k]));
+  // numeric(…) comes back from PostgREST as a number or a numeric string, so compare as numbers.
+  if ("dist_km" in body) checks.push(body.dist_km === null ? after.dist_km == null : Math.abs(Number(after.dist_km) - body.dist_km) < 0.005);
   // waypoints is an array of objects, so compare length plus each entry's name and coordinate —
   // a string compare would fail on jsonb key order, which is not stable.
   if (body.waypoints) {

@@ -44,7 +44,7 @@ const SEED_BELOW_STATE = ["range", "region", "canyon", "peak", "wall", "crag"];
 const byName = (a: Place, b: Place) => String(a.name).localeCompare(String(b.name));
 const live = (q: AreaQuery): Place[] => ((q && q.data) || []).filter(a => a.route_count > 0).map(a => ({ id: a.id, name: a.name, areaType: a.area_type || null }));
 const hd: CSSProperties = {fontFamily:FONT_DISPLAY,fontSize:18,lineHeight:1.15,fontWeight:600,color:C.text,textTransform:"uppercase",letterSpacing:0.7,marginBottom:8,overflowWrap:"anywhere"};
-const box: CSSProperties = {width:"100%",height:44,boxSizing:"border-box",padding:"0 11px",borderRadius:10,border:"1px solid "+C.field,background:C.surface,color:C.text,fontWeight:600};
+const box: CSSProperties = {width:"100%",height:44,boxSizing:"border-box",padding:"0 11px",borderRadius:12,border:"1px solid "+C.field,background:C.surface,color:C.text,fontWeight:600};
 
 /* ONE LEVEL FURTHER DOWN (owner 2026-11-24: "go down the hierarchy tree as far as they want, to the crag or wall"). Each
    picked place below the state gets a select of what is inside it, until a place has nothing smaller holding a route. One

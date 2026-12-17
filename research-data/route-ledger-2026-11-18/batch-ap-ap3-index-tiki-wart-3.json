@@ -1,0 +1,498 @@
+{
+ "wa_banana_hammock": {
+  "area": "wa_wart_the",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/110818298",
+    "https://www.mountainproject.com/area/108335703/the-wart",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475652287",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.9",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/110818298",
+      "fact": "5.9, Trad, TR",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_banana_hammock",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: the line climbs a wide rightward crack, then joins Mean Mug's blocks and slab to the top; a single rappel reaches the ground. One length to one anchor (the top chains it shares with Mean Mug).",
+    "evidence": [
+     "https://www.mountainproject.com/route/110818298"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_banana_hammock",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "standard rack to 3 in",
+     "4-5 in cams optional"
+    ],
+    "why": "gear is null. MP lists a standard rack to 3 in with 4-5 in cams optional; short items only.",
+    "evidence": [
+     "https://www.mountainproject.com/route/110818298"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_banana_hammock",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": null,
+    "why": "Stale National Forest access template; The Wart is not National Forest land. Neither the State Parks boundary layer nor the Snohomish County parcel layer covers the crag (unparcelled strip between the State Parks parcel and the BNSF strip), so no land manager is claimed; the wrong text is removed, as batch P did for Grandeur Buttress.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "access: NOT proposed (brief AP rule: both layers must say State Parks). The Wart land read (2026-12-09), at the area's own coordinate 47.81678,-121.5767: the WA State Parks boundary layer returns NO feature, and the Snohomish County parcel layer returns NO parcel. Buffered reads: Forks of the Sky State Park Property is about 18 m away (NW); the nearest parcels are 27101900203000 'WA STATE OF PARKS & REC' (~19 m NW), 27101900200100 'WASHINGTON STATE' (~36 m) and 27101900101700 'BURLINGTON NORTHERN RR' (~42 m SE). A grid of the parcel layer shows the point in an unparcelled strip, 40-50 m wide, running NE-SW between the State Parks parcel and the BNSF strip; every vertex of OpenStreetMap's 'The Wart' outline (way 1062819198) also falls in that strip, and MP's own Smiley Kylee point (47.81693,-121.57612) reads empty on both layers too. MP describes The Wart as 40 ft from the tracks, and the BNSF Scenic Subdivision main line is ~65 m away. So neither layer says State Parks; who owns the strip (railroad right of way, an unmapped public strip, or a parcel-layer gap) is not shown. The stored LEGACY object stays wrong for Index: {\"fees\":\"None — no climbing fee (National Forest, not Mount Rainier NP)\",\"notes\":\"Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.\",\"permit\":\"None required.\",\"land_manager\":\"Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)\",\"parking_pass\":\"Northwest Forest Pass or America the Beautiful pass required at developed trailheads.\"}. Options for the owner: replace it with the wa_godzilla object if he accepts that the rock sits in Forks of the Sky, or set access null to remove the known-wrong National Forest text (batch P's Grandeur Buttress precedent).",
+   "length_m: no source states a length (MP gives none). Left null.",
+   "fa: MP says 'unknown'. Left null.",
+   "bolts: MP says one bolt protects the upper slab, which is Mean Mug's slab bolt (shared). Not proposed.",
+   "anchor: not stated on its page; an MP comment (May 2021) reports new chains further right for topping out Mean Mug / Banana Hammock. Not proposed.",
+   "discipline trad: matches MP (Trad, TR); does not lock on MP alone."
+  ],
+  "disputed": [],
+  "notes": "Not in theCrag's Wart sector (11 routes) or the rakkup Index guide sectors. SCOPE: its own start (a wide rightward crack between Mean Mug and Smiley Kylee) joins Mean Mug (wa_mean_mug) for the upper blocks and slab; MP lists it as its own route (119 votes), so it stays a route; not a duplicate of any wa_wart_the_* row. SAFETY (no stored prose to fix): MP says a single 60 m rappel from Smiley Kylee's anchor only just reaches the ground, and a 2021 comment says the newer chains need a 70 m rope to reach the ground. Worth a rope-length note if a descent is ever written."
+ },
+ "wa_freight_night": {
+  "area": "wa_wart_the",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/112176805",
+    "https://www.mountainproject.com/area/108335703/the-wart",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475652287",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.9",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/112176805",
+      "fact": "5.9, Trad",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_freight_night",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: start on Mean Mug (or Banana Hammock), traverse right onto a slabby ramp, crux at a small roof, then easier ground to a bolted anchor. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/112176805"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_freight_night",
+    "column": "anchor",
+    "from": null,
+    "to": "Bolted anchor",
+    "why": "anchor is null. MP's description ends at a 'bolted anchor'. 'Bolted anchor' is a house spelling (stored on 26 routes).",
+    "evidence": [
+     "https://www.mountainproject.com/route/112176805"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_freight_night",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "small nuts",
+     "cams to 0.75 in",
+     "bigger gear if starting on Banana Hammock"
+    ],
+    "why": "gear is null. MP: standard rack from small nuts to .75 in, a good selection of small nuts and cams to push the grade, bigger gear for the Banana Hammock start. Short items only.",
+    "evidence": [
+     "https://www.mountainproject.com/route/112176805"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_freight_night",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": null,
+    "why": "Stale National Forest access template; The Wart is not National Forest land. Neither the State Parks boundary layer nor the Snohomish County parcel layer covers the crag (unparcelled strip between the State Parks parcel and the BNSF strip), so no land manager is claimed; the wrong text is removed, as batch P did for Grandeur Buttress.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "access: NOT proposed (brief AP rule: both layers must say State Parks). The Wart land read (2026-12-09), at the area's own coordinate 47.81678,-121.5767: the WA State Parks boundary layer returns NO feature, and the Snohomish County parcel layer returns NO parcel. Buffered reads: Forks of the Sky State Park Property is about 18 m away (NW); the nearest parcels are 27101900203000 'WA STATE OF PARKS & REC' (~19 m NW), 27101900200100 'WASHINGTON STATE' (~36 m) and 27101900101700 'BURLINGTON NORTHERN RR' (~42 m SE). A grid of the parcel layer shows the point in an unparcelled strip, 40-50 m wide, running NE-SW between the State Parks parcel and the BNSF strip; every vertex of OpenStreetMap's 'The Wart' outline (way 1062819198) also falls in that strip, and MP's own Smiley Kylee point (47.81693,-121.57612) reads empty on both layers too. MP describes The Wart as 40 ft from the tracks, and the BNSF Scenic Subdivision main line is ~65 m away. So neither layer says State Parks; who owns the strip (railroad right of way, an unmapped public strip, or a parcel-layer gap) is not shown. The stored LEGACY object stays wrong for Index: {\"fees\":\"None — no climbing fee (National Forest, not Mount Rainier NP)\",\"notes\":\"Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.\",\"permit\":\"None required.\",\"land_manager\":\"Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)\",\"parking_pass\":\"Northwest Forest Pass or America the Beautiful pass required at developed trailheads.\"}. Options for the owner: replace it with the wa_godzilla object if he accepts that the rock sits in Forks of the Sky, or set access null to remove the known-wrong National Forest text (batch P's Grandeur Buttress precedent).",
+   "length_m: no source states a length. Left null.",
+   "fa (stored Nathan Redon, Josh Lowy): matches MP; one source, an FA does not lock on one source.",
+   "discipline trad: matches MP; does not lock on MP alone."
+  ],
+  "disputed": [],
+  "notes": "Not in theCrag's Wart sector or the rakkup guide. SCOPE: it shares its start with Mean Mug (wa_mean_mug), or Banana Hammock (wa_banana_hammock) for the full version, then takes its own ramp and roof to its own bolted anchor, so it is its own line, not a duplicate of any wa_wart_the_* row. MP also notes a direct start up the arete done on top rope; no row for it, none needed. MP's crux photo caption says 5.8+ while the route grade is 5.9; grade ledgered as the route's stated grade."
+ },
+ "wa_mean_mug": {
+  "area": "wa_wart_the",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/109390095",
+    "https://www.mountainproject.com/area/108335703/the-wart",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475652287",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.8",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/109390095",
+      "fact": "5.8, Trad, TR, 110 ft",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_mean_mug",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 is invalid. MP: 110 ft from a right-facing chimney up blocks, small cracks and a bolted slab to a two-bolt anchor below the tree. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/109390095"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_mean_mug",
+    "column": "length_m",
+    "from": null,
+    "to": 34,
+    "why": "length_m is null. MP states 110 ft (33.5 m), rounded as batch AN did for 110 ft.",
+    "evidence": [
+     "https://www.mountainproject.com/route/109390095"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_mean_mug",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "single rack to 1 in"
+    ],
+    "why": "gear is null. MP: single rack to 1 in (one bolt protects the slab crux).",
+    "evidence": [
+     "https://www.mountainproject.com/route/109390095"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_mean_mug",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": null,
+    "why": "Stale National Forest access template; The Wart is not National Forest land. Neither the State Parks boundary layer nor the Snohomish County parcel layer covers the crag (unparcelled strip between the State Parks parcel and the BNSF strip), so no land manager is claimed; the wrong text is removed, as batch P did for Grandeur Buttress.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "access: NOT proposed (brief AP rule: both layers must say State Parks). The Wart land read (2026-12-09), at the area's own coordinate 47.81678,-121.5767: the WA State Parks boundary layer returns NO feature, and the Snohomish County parcel layer returns NO parcel. Buffered reads: Forks of the Sky State Park Property is about 18 m away (NW); the nearest parcels are 27101900203000 'WA STATE OF PARKS & REC' (~19 m NW), 27101900200100 'WASHINGTON STATE' (~36 m) and 27101900101700 'BURLINGTON NORTHERN RR' (~42 m SE). A grid of the parcel layer shows the point in an unparcelled strip, 40-50 m wide, running NE-SW between the State Parks parcel and the BNSF strip; every vertex of OpenStreetMap's 'The Wart' outline (way 1062819198) also falls in that strip, and MP's own Smiley Kylee point (47.81693,-121.57612) reads empty on both layers too. MP describes The Wart as 40 ft from the tracks, and the BNSF Scenic Subdivision main line is ~65 m away. So neither layer says State Parks; who owns the strip (railroad right of way, an unmapped public strip, or a parcel-layer gap) is not shown. The stored LEGACY object stays wrong for Index: {\"fees\":\"None — no climbing fee (National Forest, not Mount Rainier NP)\",\"notes\":\"Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.\",\"permit\":\"None required.\",\"land_manager\":\"Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)\",\"parking_pass\":\"Northwest Forest Pass or America the Beautiful pass required at developed trailheads.\"}. Options for the owner: replace it with the wa_godzilla object if he accepts that the rock sits in Forks of the Sky, or set access null to remove the known-wrong National Forest text (batch P's Grandeur Buttress precedent).",
+   "anchor: MP's description gives a two-bolt anchor just below the tree, but a May 2021 MP comment reports new chains further climber's right for topping out Mean Mug / Banana Hammock. The source disagrees with itself about the current anchor; not proposed.",
+   "bolts: MP names one bolt at the upper-slab crux but no total; not proposed.",
+   "fa (stored 'Dawn and Jesse Cirillo. Initial development by Dave Repnik.'): matches MP word for word; one source, not locked.",
+   "discipline trad: matches MP and theCrag; not locked on MP alone."
+  ],
+  "disputed": [],
+  "notes": "Grade lock: MP 5.8 and theCrag's Wart sector 5.8. theCrag's Wart data carries no FA or length and may have been imported from MP, so the two may not be independent; the coordinator may prefer locked-1src. Main line for the shared upper section used by Banana Hammock and the start used by Freight Night. Not a duplicate of any wa_wart_the_* row. No rockfall or closure noted on any source."
+ },
+ "wa_compound_w": {
+  "area": "wa_wart_the",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108335713",
+    "https://www.mountainproject.com/area/108335703/the-wart",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475652287",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_compound_w",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 counts as unfilled. MP: a 60 ft left-facing corner with an anchor at the top (the variation page sends climbers up Compound W's upper section 'to the anchor'). One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108335713",
+     "https://www.mountainproject.com/route/110923820"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_compound_w",
+    "column": "length_m",
+    "from": null,
+    "to": 18,
+    "why": "length_m is null. MP states 60 ft (18 m).",
+    "evidence": [
+     "https://www.mountainproject.com/route/108335713"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_compound_w",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "single rack to 3 in"
+    ],
+    "why": "gear is null. MP: single rack to 3 in.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108335713"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_compound_w",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": null,
+    "why": "Stale National Forest access template; The Wart is not National Forest land. Neither the State Parks boundary layer nor the Snohomish County parcel layer covers the crag (unparcelled strip between the State Parks parcel and the BNSF strip), so no land manager is claimed; the wrong text is removed, as batch P did for Grandeur Buttress.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "access: NOT proposed (brief AP rule: both layers must say State Parks). The Wart land read (2026-12-09), at the area's own coordinate 47.81678,-121.5767: the WA State Parks boundary layer returns NO feature, and the Snohomish County parcel layer returns NO parcel. Buffered reads: Forks of the Sky State Park Property is about 18 m away (NW); the nearest parcels are 27101900203000 'WA STATE OF PARKS & REC' (~19 m NW), 27101900200100 'WASHINGTON STATE' (~36 m) and 27101900101700 'BURLINGTON NORTHERN RR' (~42 m SE). A grid of the parcel layer shows the point in an unparcelled strip, 40-50 m wide, running NE-SW between the State Parks parcel and the BNSF strip; every vertex of OpenStreetMap's 'The Wart' outline (way 1062819198) also falls in that strip, and MP's own Smiley Kylee point (47.81693,-121.57612) reads empty on both layers too. MP describes The Wart as 40 ft from the tracks, and the BNSF Scenic Subdivision main line is ~65 m away. So neither layer says State Parks; who owns the strip (railroad right of way, an unmapped public strip, or a parcel-layer gap) is not shown. The stored LEGACY object stays wrong for Index: {\"fees\":\"None — no climbing fee (National Forest, not Mount Rainier NP)\",\"notes\":\"Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.\",\"permit\":\"None required.\",\"land_manager\":\"Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)\",\"parking_pass\":\"Northwest Forest Pass or America the Beautiful pass required at developed trailheads.\"}. Options for the owner: replace it with the wa_godzilla object if he accepts that the rock sits in Forks of the Sky, or set access null to remove the known-wrong National Forest text (batch P's Grandeur Buttress precedent).",
+   "grade: stored 5.9+, but MP says 5.10a and theCrag's Wart sector says 5.10a. Two sites agree on the change, but theCrag's Wart data may be an MP import (no FA, no length), so they may not be independent; and brief AP allows only null-only fills on this earlier-researched row. HELD for the owner, with grade_num 10 if changed (5.10a).",
+   "fa (stored Cameron Elias, Eric Lund): matches MP; one source, not locked.",
+   "No ledger entries on this row (brief AP: access and null-only fills only)."
+  ],
+  "disputed": [],
+  "notes": "Main line of the Compound W pair; wa_compound_w_variation is its variation start. SW corner of the Wart. Not a duplicate of any wa_wart_the_* row."
+ },
+ "wa_compound_w_variation": {
+  "area": "wa_wart_the",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/110923820",
+    "https://www.mountainproject.com/area/108335703/the-wart",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475652287",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_compound_w_variation",
+    "column": "pitches",
+    "from": 0,
+    "to": null,
+    "why": "pitches 0 is invalid. This is a variation start with no anchor of its own: MP says it starts 5 ft right of Compound W, traverses under a roof and up a thin crack, then follows Compound W's upper section to that route's anchor. Brief AK rule: a variation with no anchor of its own gets null.",
+    "evidence": [
+     "https://www.mountainproject.com/route/110923820"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_compound_w_variation",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "thin gear"
+    ],
+    "why": "gear is null. MP: thin gear.",
+    "evidence": [
+     "https://www.mountainproject.com/route/110923820"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_compound_w_variation",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": null,
+    "why": "Stale National Forest access template; The Wart is not National Forest land. Neither the State Parks boundary layer nor the Snohomish County parcel layer covers the crag (unparcelled strip between the State Parks parcel and the BNSF strip), so no land manager is claimed; the wrong text is removed, as batch P did for Grandeur Buttress.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "access: NOT proposed (brief AP rule: both layers must say State Parks). The Wart land read (2026-12-09), at the area's own coordinate 47.81678,-121.5767: the WA State Parks boundary layer returns NO feature, and the Snohomish County parcel layer returns NO parcel. Buffered reads: Forks of the Sky State Park Property is about 18 m away (NW); the nearest parcels are 27101900203000 'WA STATE OF PARKS & REC' (~19 m NW), 27101900200100 'WASHINGTON STATE' (~36 m) and 27101900101700 'BURLINGTON NORTHERN RR' (~42 m SE). A grid of the parcel layer shows the point in an unparcelled strip, 40-50 m wide, running NE-SW between the State Parks parcel and the BNSF strip; every vertex of OpenStreetMap's 'The Wart' outline (way 1062819198) also falls in that strip, and MP's own Smiley Kylee point (47.81693,-121.57612) reads empty on both layers too. MP describes The Wart as 40 ft from the tracks, and the BNSF Scenic Subdivision main line is ~65 m away. So neither layer says State Parks; who owns the strip (railroad right of way, an unmapped public strip, or a parcel-layer gap) is not shown. The stored LEGACY object stays wrong for Index: {\"fees\":\"None — no climbing fee (National Forest, not Mount Rainier NP)\",\"notes\":\"Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.\",\"permit\":\"None required.\",\"land_manager\":\"Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)\",\"parking_pass\":\"Northwest Forest Pass or America the Beautiful pass required at developed trailheads.\"}. Options for the owner: replace it with the wa_godzilla object if he accepts that the rock sits in Forks of the Sky, or set access null to remove the known-wrong National Forest text (batch P's Grandeur Buttress precedent).",
+   "grade 5.9: matches MP; not ledgered (brief AP: access and null-only fills only on this earlier-researched row).",
+   "fa (stored Uros Lukic): matches MP; one source.",
+   "length_m: no source states one. Left null."
+  ],
+  "disputed": [],
+  "notes": "VARIATION (scope rule): it bypasses Compound W's lower hand crack and finishes on Compound W (wa_compound_w), the main line. Only null-only fills proposed. Not in theCrag's Wart sector or the rakkup guide."
+ },
+ "wa_smiley_kylee": {
+  "area": "wa_wart_the",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108623329",
+    "https://www.mountainproject.com/area/108335703/the-wart",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475652287",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_smiley_kylee",
+    "column": "pitches",
+    "from": 0,
+    "to": 1,
+    "why": "pitches 0 counts as unfilled. MP: 100 ft from the ground via a large ledge up the crack to the top, where rap hangers let you rappel the route. One length to one anchor.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108623329"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_smiley_kylee",
+    "column": "length_m",
+    "from": null,
+    "to": 30,
+    "why": "length_m is null. MP states 100 ft (30 m).",
+    "evidence": [
+     "https://www.mountainproject.com/route/108623329"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_smiley_kylee",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "standard rack to 3 in",
+     "extra small cams and nuts"
+    ],
+    "why": "gear is null. MP: standard rack to 3 in plus additional small cams and nuts.",
+    "evidence": [
+     "https://www.mountainproject.com/route/108623329"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_smiley_kylee",
+    "column": "access",
+    "from": {
+     "fees": "None — no climbing fee (National Forest, not Mount Rainier NP)",
+     "notes": "Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.",
+     "permit": "None required.",
+     "land_manager": "Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)",
+     "parking_pass": "Northwest Forest Pass or America the Beautiful pass required at developed trailheads."
+    },
+    "to": null,
+    "why": "Stale National Forest access template; The Wart is not National Forest land. Neither the State Parks boundary layer nor the Snohomish County parcel layer covers the crag (unparcelled strip between the State Parks parcel and the BNSF strip), so no land manager is claimed; the wrong text is removed, as batch P did for Grandeur Buttress.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.5767,47.81678&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "access: NOT proposed (brief AP rule: both layers must say State Parks). The Wart land read (2026-12-09), at the area's own coordinate 47.81678,-121.5767: the WA State Parks boundary layer returns NO feature, and the Snohomish County parcel layer returns NO parcel. Buffered reads: Forks of the Sky State Park Property is about 18 m away (NW); the nearest parcels are 27101900203000 'WA STATE OF PARKS & REC' (~19 m NW), 27101900200100 'WASHINGTON STATE' (~36 m) and 27101900101700 'BURLINGTON NORTHERN RR' (~42 m SE). A grid of the parcel layer shows the point in an unparcelled strip, 40-50 m wide, running NE-SW between the State Parks parcel and the BNSF strip; every vertex of OpenStreetMap's 'The Wart' outline (way 1062819198) also falls in that strip, and MP's own Smiley Kylee point (47.81693,-121.57612) reads empty on both layers too. MP describes The Wart as 40 ft from the tracks, and the BNSF Scenic Subdivision main line is ~65 m away. So neither layer says State Parks; who owns the strip (railroad right of way, an unmapped public strip, or a parcel-layer gap) is not shown. The stored LEGACY object stays wrong for Index: {\"fees\":\"None — no climbing fee (National Forest, not Mount Rainier NP)\",\"notes\":\"Many of these peaks (Mount Persis, Gunn Peak, Baring Mountain area) sit outside designated wilderness — administratively unrestricted despite serious technical terrain.\",\"permit\":\"None required.\",\"land_manager\":\"Mt. Baker-Snoqualmie National Forest (Skykomish Ranger District)\",\"parking_pass\":\"Northwest Forest Pass or America the Beautiful pass required at developed trailheads.\"}. Options for the owner: replace it with the wa_godzilla object if he accepts that the rock sits in Forks of the Sky, or set access null to remove the known-wrong National Forest text (batch P's Grandeur Buttress precedent).",
+   "grade 5.7: MP 5.7 and theCrag 5.7 agree with the stored value; not ledgered (brief AP: access and null-only fills only on this earlier-researched row).",
+   "anchor: MP names Metolius Enviro rap hangers at the top; 'rap hangers' is not a house spelling. Not proposed.",
+   "fa (stored Jesse Cirillo, Dave Repnik): matches MP; one source."
+  ],
+  "disputed": [],
+  "notes": "East face of the Wart; descent by the west gully walk-off or a rappel of the route. Not a duplicate of any wa_wart_the_* row. SAFETY (no stored prose): see Banana Hammock: MP says a 60 m rope only just reaches the ground from this anchor."
+ }
+}

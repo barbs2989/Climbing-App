@@ -1,0 +1,41 @@
+{
+ "batch": 21,
+ "pairs": [
+  {
+   "a": "wa_huckleberry_mountain_west_route",
+   "b": "wa_chikamin_peak_southeast_slopes",
+   "note": "Both leave from the Snoqualmie Pass PCT trailhead and share the Ridge Lake and Gravel Lake camps, so Huckleberry Mountain and Chikamin Peak fit separate days of one stay there.",
+   "sources": ["https://hippohamster.vercel.app/posts/snoqualmie-pass-north-traverse", "https://www.summitpost.org/chikamin-peak/151849"],
+   "confidence": "medium",
+   "evidence": "A multi-day PCT trip report climbs Huckleberry from the Ridge Lake camp and Chikamin on a later day; SummitPost describes the PCT approach to the Huckleberry-Chikamin saddle with camping at Ridge Lake. The report's Chikamin day started from Glacier Lake, so the route match is partial."
+  },
+  {
+   "a": "wa_burnt_boot_peak_north_route",
+   "b": "wa_overcoat_peak_southeast_route",
+   "note": "Both start from the Dingford Creek gate and the closed road to Hardscrabble Horse Camp, so Burnt Boot Peak and Overcoat Peak can be combined on one trip from that camp.",
+   "sources": ["https://yellowleaf.org/scramble/g/l/Burnt-Boot-Peak.html", "https://www.yellowleaf.org/scramble/g/l/Overcoat-Peak.html"],
+   "confidence": "medium",
+   "evidence": "A 2017-09-23 Yellowleaf entry appears under both peaks as one outing (photo index only, no text read); catalog shows both routes using Hardscrabble Horse Camp."
+  }
+ ],
+ "searched": [
+  {"peak": "Bears Breast Mountain", "result": "no page joins its routes to a neighbour from a shared camp (a CascadeClimbers report links it to Summit Chief only by a Shovel Creek bivy and Chief Creek hike; catalog routes do not share a camp)"},
+  {"peak": "Big Snow Mountain", "result": "no page joins it to a neighbour (searched with Mount Price, Hardscrabble, Overcoat)"},
+  {"peak": "Little Big Chief Mountain", "result": "no page joins it to a neighbour from a shared camp (Summit Chief combination only mentioned, from different camps)"},
+  {"peak": "Summit Chief Mountain", "result": "no page joins it to a neighbour from a shared camp"},
+  {"peak": "Overcoat Peak", "result": "pair (with Burnt Boot Peak); Chimney Rock link not usable, different approach"},
+  {"peak": "Chimney Rock", "result": "no page joins it to a neighbour (searched with Lemah, Overcoat, Summit Chief)"},
+  {"peak": "Mount Price", "result": "no page joins it to a neighbour (searched with Big Snow)"},
+  {"peak": "Burnt Boot Peak", "result": "pair (with Overcoat Peak)"},
+  {"peak": "Preacher Mountain", "result": "no page joins it to a neighbour"},
+  {"peak": "Lemah Two", "result": "no page joins it to a neighbour; same massif as Lemah Mountain"},
+  {"peak": "Lemah Mountain", "result": "no pair from a matching route: Mountaineers trips combine it with Chikamin from Glacier Lake, but the catalog East Route uses the Pete Lake approach"},
+  {"peak": "Chikamin Peak", "result": "pair (with Huckleberry Mountain)"},
+  {"peak": "Huckleberry Mountain", "result": "pair (with Chikamin Peak)"},
+  {"peak": "Cougar Mountain", "result": "skipped: one-venue mixed cluster"},
+  {"peak": "Mount Teneriffe", "result": "skipped: one-peak cluster"},
+  {"peak": "Mount Si", "result": "skipped: one-peak cluster"}
+ ],
+ "none": 40,
+ "remarks": "No cross-batch pairs. Chikamin Glacier Lake route with Lemah Mountain East Route is attested (Mountaineers trips, Glacier Lake camp) but the catalog approaches differ, so it is left out. Burnt Boot / Overcoat evidence is a photo-index entry only."
+}

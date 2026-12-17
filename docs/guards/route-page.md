@@ -69,6 +69,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   facts-row and "Wall faces" absences plus `check:ui`'s route:Conditions marker. The crag-editor pencils for season
   and aspect cannot be clicked under static render; the check reads their wiring (`seasonEdit`, the `#aspect` autoFix
   branch) from RouteDetail.jsx.
+  **The ROCK facts' heading (2026-12-16).** The Conditions tab's Wet and Rock quality left their own ROCK section
+  for the score card's ROCK & DRYING (owner: "it seems redundant"). A server render has no forecast, so the guard
+  finds them under the card's fallback heading, written "Rock" (CSS uppercases it), not the literal "ROCK" it used
+  to anchor on; it accepts "Rock" or "Rock & drying", and FAILS if the standalone ROCK section is drawn beside it
+  (injected by un-gating `cragFactsEl("cond")` in RouteDetail: trad and sport both failed).
+  - **Reports owns the reports (2026-12-16).** For every crag and alpine discipline, a route with two reports must list both and *Been here lately?* on Reports (sub-tab `conditions`), show none of them on Conditions (`forecast`), and carry the tab bar's report count beside Reports. Added after the split from Conditions (#4472) shipped with the count still on Conditions: no guard looked, and a code review caught it. Injected back, the bug fails 9 assertions.
 - **`check:approach-section`** renders the real `RouteDetail` and pins that the Plan tab has
   **one** APPROACH section. There used to be two: "APPROACHES · N ways in" (`approach_variants`)
   and, under it, a separate APPROACH box holding the `approach` paragraph, which read as a third
@@ -529,6 +535,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     "yes"`, and one known only from its text), Class 4, Class 3-4 and a 5.6 alpine route keep
     ROPEWORK, the Harness and the ropework editor; a Class 2 route that STORES a rope note shows no ROPEWORK and is offered no rope
     editor (106 live routes store one, nearly all "no rope needed"). A reviewed `glacierTravel: "no"` beats a glacier word in the text ("views of the glacier").
+  - **`check:bare`: a sport or trad route on a PEAK (2026-12-02).** `catOf` reads a trad line that climbs a peak as alpine,
+    so its Plan tab mounted the alpine GEAR group: the stock alpine rack, GEAR & ESSENTIALS, and a
+    *No gear or rack listed* note in a section of its own. The crag rack assertions in `check:bare` could not see it,
+    because their probe area is a crag. The block renders a trad route under an `areaType: "peak"` area and
+    asserts RACK alone with the prompt inside the card, that the route's own rack and essentials still print,
+    and (as the anchor) that a true alpine route still renders the GEAR group, ending its stock rack with
+    *No rack recorded for this route*. Trap met building it: `RouteRackBox` falls back to `gearReadout`'s
+    per-discipline labels when handed an EMPTY rack, so "no stock rack" needs `ownOnly`, not just `rack={[]}`.
 - **`check:access-checked-line`** asserts the road/access **CHECKED DATE** reaches a screen, and that
   a route without one says **nothing**. Static (one esbuild bundle, two SSR renders), so it sits in
   `npm run build`.
@@ -572,6 +586,50 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     (`scripts/oneoff/inject-access-checked-cases.mjs`), each case proving its edit landed **by
     checksum** and restoring the file byte-identically. **Case 4 must PASS** — a comment naming the
     render site is documentation, and a guard flagging it would forbid explaining itself.
+- **`check:climber-hazards`** asserts that a hazard climbers reported, and the route's own hazard lists
+  do not state, is announced by **one rule** on the Overview banner, the Safety tab's one line and the
+  Conditions tab's HAZARDS list, and that **climber votes never hide one** (owner, 2026-12-09). Static:
+  bundles `lib/climberHazards.js` and `buildConsensus` with esbuild and runs them; then reads the readers'
+  source for the wiring. In the build. 62 cases.
+  - **WHY IT EXISTS: four code reviews and an audit in one week each found a bug in this rule that
+    nothing ran.** Road tags stripped on one screen and not another (#4170); undated reports read as old
+    (#4170); objective hazards called "not in the route info" (audit); the Overview card listing a hazard
+    as current AND cleared (#4275, #4295). And above all, *Gone now* votes hiding a fresh report: old
+    votes (#4204), old votes plus one new tap, a UTC time against a local date, an optimistic update
+    without times (#4275), a newest date paired with an older report's filed time, a phone's clock, a
+    same-day vote, a stale vote that could not be withdrawn (#4295). Every rule for which votes answered
+    which report hid a report somewhere, so the owner chose **votes never hide**: they are the tally on
+    each Conditions HAZARDS row, and nothing else reads them.
+  - **WHAT IT HOLDS:** `climberFlaggedHazards(route, activity)` and `isClimberFlagged(h)` take no votes,
+    and a "gone" tally passed anyway changes nothing; `buildConsensus` has no "cleared" list; nothing calls
+    a `hazardCleared`; the row's *reported recently* mark is the report's date alone; the tally is still
+    drawn on each row. **What is announced = every hazard reported RECENTLY** (owner, 2026-12-09, second
+    decision of the day): listed in the route info or not. The route's own text decides nothing announced —
+    "not in the route info" was decided from free text five ways that day and each hid a report or claimed
+    something false (a softening word anywhere; only after the word; a comma; an em dash; "melted out"). Every flagged hazard is a HAZARDS row
+    (`isReportsHazardRow`, which `isClimberFlagged` starts from), and both jumps go to a tab whose block
+    draws a component that mounts `ConsensusPanel`. A report's filed time is the database's
+    (`createClimbLog` sends no `created_at`).
+  - **ALSO HELD (audit of #4344):** a recent hazard TAG no category covers ("Snow/ice on route") is announced, built
+    by the same `uncategorisedRecentHazards` the HAZARDS list uses; the banner counts RECENT reports and says
+    "A climber" for one reporter (`recentReportCount`, `recentReporterCount`); the Overview card's recent line is the
+    banner's list; `isRecent` counts whole LOCAL days (a report exactly RECENT_DAYS old is recent). Sabotage: each of
+    the three put back fails 1.
+- **INJECTION-TESTED (2026-12-09), final rule:** letting route text decide again (excluding `official`)
+    fails 4 cases; announcing two OLD reports fails 1; a vote read in Safety's count fails 1; `activity`
+    instead of `condActivity` fails 1. Earlier rules this replaced, for the record: letting votes hide a hazard again failed 2 cases; counting watch-out
+    prose as "in the route info" failed 1; the first "plays it down" rule (a whole-entry veto on
+    any softening word) was put back and failed 6 cases; a vote-like read in Safety's count failed 1; feeding
+    the list `activity` instead of `condActivity` failed 1. Section 3 (every flagged hazard is a row) holds by
+    construction; the check that all three readers take `condActivity` is the one that can fail. Looking only AFTER the
+    word (the #4344 draft) fails 7 cases: the play-downs before it ("Low avalanche danger"). Earlier, for the vote-timing rule this replaced: write a
+    sabotage that replaces the WHOLE branch — a first attempt left the tie branch behind it in place,
+    which restored the right answer and read as a miss.
+  - **DATES IN THE CASES ARE LOCAL DAYS** (a climb date is the climber's local calendar day); built from
+    the UTC date, a same-day case once failed east of UTC. To test another zone on Windows, set
+    `process.env.TZ` INSIDE node before importing the guard — a `TZ=` prefix is ignored there.
+  - **WHAT IT CANNOT SEE:** a vote cast on the live database (guests cannot vote), and the ring and scroll
+    of the landing (a browser walk).
 - **`check:pitch-split`** asserts that every `pitch_detail` entry is a row of **ROUTE BREAKDOWN**,
   in the record's own order, drawn as the kind of ground it actually is. Static SSR, in the build.
   - **IT USED TO READ THE VERDICT OFF THE HEADING**, because there were two: roped pitches under
@@ -731,6 +789,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     APPROACH heading, a `TrailheadCard` that did not render, or a control detector that matches
     nothing anywhere — every "exactly one" assertion here is satisfied by a page that rendered
     nothing at all.
+  - **SECTION 10 — THE TRAILHEAD CARD CARRIES THE TRAILHEAD'S OWN FACTS (owner note 2026-11-26,
+    "Add more detail to the trailhead").** A fixture with `trailheadPass`, `trailheadParking` and a
+    blank `trailheadFacilities` must show the first two under their labels inside the card, above the
+    coordinates, and draw no *Toilet and water* label over the blank. These are labelled rows, not
+    the stat tiles section 7 forbids: none restates a TECH STATS figure. Injection: dropping the
+    `facts` list from the render fails both "renders" lines.
   - **SECTION 7 — THE TRAILHEAD CARD CARRIES NO STAT TILES (2026-09-25, user request).** The card
     used to print Elevation, `"Approach (one way)"` and a straight-line `"To the peak"` bearing
     above its directions. The user asked for them gone: elevation and approach are already in
@@ -1060,6 +1124,43 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and spotting (3-10 mi); no competitor publishes a route-alert radius (Watch Duty alerts by
     county, NSW Fires Near Me lets the user pick 5-50 km). Changing a threshold means changing the
     expected cases here on purpose.
+  - **Randomized invariants (2026-12-09, owner: "you keep finding bugs").** Fixtures check cases the author thought of; this
+    checks the RULES on 500 seeded random scenarios, bell and phone side by side. Its first version PASSED with two real
+    bugs present (the bell/phone 15-place split, a repeated row changing the words) because no scenario went past 15 places
+    and it compared ids, not messages — so a randomized test must itself be injection-tested. Now: big scenarios past the
+    cap, shuffled bell input, repeated rows, message parity; caught 203x and 106x. Also pinned through the REAL `fireZone`
+    mapping (stand-in fetch): a warning's key survives an update, differs next year, and 0000 is no number.
+  - **One alert per EVENT (2026-12-09).** A fresh-eyes review found a warning over N places made N alerts and a
+    warning update after midnight a new id (`onset` is the update time on the live layer). Four fixtures now pin: one
+    alert per warning across places, one per fire named for the nearest objective, the id kept through an update, an
+    ended warning silent. Injection-tested 3/3 (onset-date id, per-place fire id, no end check).
+  - **Alerts need a LISTED, CURRENT fire (2026-12-09).** A dry run of the push against the live feeds found two
+    false alarms the fixtures had not: every "uncontained" federal fire that day reported NO containment and most were
+    weeks or months old (never closed out), and the alert rule skipped the panel's own list test (`fireMatters`), so
+    it alerted on fires of unknown size 5.7-9.5 mi off that the route page does not show. `fireAlertsFor` now needs
+    `fireMatters && fireIsClose && fireIsCurrent`; 4 new fixtures, each injection-tested.
+  - **Objective fire PUSH (0592, 2026-12-09).** The data layer is now TWO files, `lib/fire.js` (hooks) and
+    `supabase/functions/_shared/fireData.js` (readers + rules, no React, so the `send-push` edge function runs them);
+    the guard reads them as ONE text and fails if `lib/fire.js` stops re-exporting the core. It runs `runFireScan`
+    with fakes and checks 0592 is plpgsql-only, scan-gated on the push tables, and cannot be aborted by `pg_cron`.
+    Injection-tested 4/4. A fixture found a real bug on the way: a target with no coordinate became 0,0 (`Number(null)`).
+    The per-do-block scope of the pg_cron check is deliberate: a whole-file search let the NEXT block's handler vouch
+    for a block that had none (an injection proved it).
+  - **Objective fire alerts (2026-12-09).** Home's Notifications now carry fire trouble at a saved
+    objective (`fireAlertsFor` / `firePlaces` / `useObjectiveFireAlerts`, wired as `_fireNotifs` in
+    `ClimbMatch.jsx`). The guard runs 8 fixtures through `fireAlertsFor` (only the panel's RED cases
+    alert: a listed-but-amber fire, a contained one, a watch, a warning issued for later and a read
+    with no answer make none), checks `firePlaces` groups one spot and caps at `FIRE_ALERT_PLACES`,
+    and that App gates the reads on the Objectives switch, files the rows under it, and adds them to
+    the list. Injection-tested, 4/4: gate removed, rule loosened to `fireMatters`, rows not listed,
+    an upcoming warning alerting.
+  - **Fire weather over the climb (2026-12-02).** The panel has a SECOND read, `useFireWeatherAt`
+    (Red Flag Warnings / Fire Weather Watches whose zone holds the climb's point), so the silent
+    branch is now `if (!fires.length && !wx) return null;` and the guard accepts that form. Two new
+    rules, each injection-tested: `wq.error` must be read BEFORE the silent branch (dropping it
+    renders a failed warning lookup as "no warning"), and `useFireWeatherAt` joins `useFiresNear`
+    in carrying no `placeholderData` (it would show the previous route's warning). The error copy
+    must also keep "not a report that no warning is in effect".
 
 - **`check:approach-overlay`** (in build) — when a climb has more than one way in, the PICKED one
   drives the whole page and nothing from another leaks under its name.
@@ -1070,6 +1171,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     has its own list (MISSING) and no two ways in on one route share identical text (IDENTICAL). It reads
     with keyset paging — an offset-paged filter over the 315k-row table returns 500. It cannot say whether
     a list is RIGHT for its way in; the apply run's `unsure` flags are the reading job.
+    **That reading job is done (2026-12-02):** all 67 flagged lists (58 routes) plus four borderline
+    routes were researched against outside pages, one way in at a time, and rewritten or confirmed;
+    decisions, before/after text and what stays open are in `audits/approach-hazards-unsure/`. Lessons:
+    a list written from stored text alone inherits the stored text's mistakes (a wrong basin name, a
+    glacier the way in never touches, a ford the "ford-free" way in still makes), and a dated closure
+    is not a hazard — it belongs to the road and closure notes, where `audit:expiring-closures` reads it.
   - **A VARIATION (2026-10-24, Boving Roofs on the Southwest Rib)** is a via route the climb leaves
     and REJOINS (`viaPitches`). The guard asserts it keeps its OWN `itinerary` — the parent's narrated
     "7 pitches of 5.6–5.8" on Boving Roofs' page — while still taking the parent's walk, that a plain
@@ -1165,6 +1272,29 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     are many (pipeline, one-off research appliers), so the drift is caught where it lands, not at
     each writer. Not a build gate: no code change causes or fixes it. A red run is fixed by adding
     the sentence to `scripts/oneoff/rack-rewrites.json` and running `fix-rack-non-rack-items.mjs`.
+  - **The *neither* list is a backlog now, not noise (2026-11-26).** The owner's rule reads "Rack only
+    needs to be the protection", so a sentence that is neither rack nor gear ("The rock is chossy.",
+    "Rap the route.", "The landing is flat.") does not belong on the card either. **877 sentences on
+    827 routes** were each read and sorted: **464 are rack** that the regex misses (cam sizes, "Fingers
+    through hands", "Chains finish it", runout and ground-fall notes, spotting) and are listed by id +
+    exact sentence in `scripts/data/rack-entries-reviewed.json`, which the audit skips; the other 413
+    are rewrites in `scripts/oneoff/rack-rewrites-neither.json`: `toBeta` (rock, landings, pitch
+    lengths, conditions), **`toDescent`** (rappels, lowering, walk-offs, appended to `descent_text`,
+    which DESCENT on the Plan tab reads), packing-list gear, or a dropped empty fragment ("For gear,
+    note the following."). The classifier stays two regexes on purpose: the reader leaves a neither
+    sentence on the card either way, so widening the regex would only hide the backlog. The fixer
+    paces itself at one write a second past 50 rows and stops when `dbslot.mjs check` fails.
+    - **Third pass, 2026-12-09**: the fill runs had added 385 more neither sentences on 371 routes.
+      290 were read as rack and joined the reviewed list; 96 were rewritten (69 to DESCENT, 18 to
+      beta, 9 empty fragments such as "Gear." dropped, one of them a split). A rope length ("Lowering
+      needs a 70m.", "Use two 60's to rap the route.") was read as RACK, not descent, so the
+      one-rope rule for the RAPPELS section is not fed a two-rope sentence. The list grows with
+      every fill run; expect to repeat this pass.
+    - **Fourth sweep, 2026-12-09 (later the same day)**: 3 more, all Utah trad, all rack (fixed rings
+      on the top ledges, a cam list, "Fingers to fists."); added to the reviewed list. The audit
+      read 0 neither and 0 non-rack across 20,376 routes afterwards.
+  - **Trap: `rackFromText` splits on "Mt." and "Mr."** — "Nothing demands a rappel, though Mt." is
+    one "sentence". A rewrite keyed on the head of such a split must also handle its tail.
 
 - **`check:declination`** asserts that **the base-of-the-climb arrow turns a magnetic phone compass
   into TRUE north**. *Point the way with your compass* (`BaseCheckinPanel`, 2026-10-28) rotates an
@@ -1194,7 +1324,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   its own "Not on file yet" row, and there are at most five "Not on file yet" lines (the card,
   WHERE IT STARTS, RACK, GEAR & SAFETY, CONDITIONS). New cases: a crag with `seasonMonths` shows
   Season "(the crag's season)" and offers no `+ Season`; a wall with only an ancestor season shows
-  "(the area's season)"; with `onSuggestAreaEdit` wired, Season and Aspect read `+ … · crag` while
+  "(the area's season)"; with `onSubmitAreaEdits` wired (it was `onSuggestAreaEdit` until 2026-12-16, when the crag's rows moved into the route's own sheet), Season and Aspect read `+ … · crag` while
   Location stays the route's; on an `areaType: "area"` (not editable on the area page) nothing goes
   to the area editor. `render()` now takes a third `extra` props argument for such cases.
   - Trap met: react-dom/server escapes the apostrophe, so a regex on "crag's" must also accept
@@ -1273,3 +1403,18 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     a name match there pairs the wrong rows. It matches by name only when MP lists that name ONCE on the wall.
   - **Trap met (the merge tool):** `supabase db query` prints the SQL error on STDOUT and only "Initialising
     login role..." on stderr; reading stderr turned a refused pair into an unexplained stop.
+
+- **`check:crag-guide`** (2026-12-09, theCrag audit item 3) guards the area page's **Print guide** on a crag or
+  wall: `fetchCragGuide` (lib/db-catalog-more.js) reads the areas under it a level at a time and their climbs, and
+  `cragGuideHtml` (lib/cragGuide.js) turns them into one printSheet page. The guard bundles cragGuide.js with esbuild
+  and drives synthetic crags: grade bands ("5.10a" with "5.10d"), wall order (sort_order, an unplaced climb last by
+  name), sections (the crag first, walls depth-first A to Z, an empty wall left out), BEST AT EACH GRADE (worthy
+  climbs only, easiest band first), and the page itself: escaped, no undefined/null/NaN, a column nobody fills
+  dropped, lengths in the climber's units, no tick column when ticks were not read and a NOTE when the read failed,
+  PARTIAL when the read was cut. TOPOS (2026-12-16): a photo prints under the wall holding most of its drawn climbs, numbered to
+  that wall's rows; a one-point line, a non-https photo and a photo of no listed climb are left out; URL, alt and caption
+  escaped; a failed topo read SAID. Wiring: the window opens BEFORE `await fetchCragGuide(` (a window opened after an
+  await is a blocked pop-up), printSheet takes it as `opened`, and a failed read closes it and toasts.
+  - **What it cannot see.** Whether the printed page LOOKS right on paper (print one by hand), whether the live
+    read stays inside the caps on a real crag, and whether a photo has LOADED before the climber prints (the page draws
+    it straight from storage; a slow image prints blank until it arrives).

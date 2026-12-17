@@ -1,0 +1,38 @@
+[
+{"id":"wa_big_kangaroo_skinny_start","waypoints":[
+ {"add":true,"type":"Trailhead","name":"Kangaroo Temple trailhead (hairpin turn east of Washington Pass)","distMi":0,"sources":["https://www.mountaineers.org/activities/routes-places/kangaroo-temple-north-face"],"note":"Mountaineers route listing places the trailhead at the hairpin on SR 20 just past Washington Pass"},
+ {"add":true,"type":"Junction","name":"Kangaroo Pass","distMi":2,"sources":["https://www.mountaineers.org/activities/routes-places/kangaroo-temple-north-face"],"note":"Mountaineers listing: trailhead to pass 2 mi, about 1,500 ft gain"}],
+ "unresolved":"No published distance to Big Kangaroo's summit or base."},
+{"id":"wa_big_kangaroo_walkabout","waypoints":[
+ {"add":true,"type":"Trailhead","name":"Kangaroo Temple trailhead (hairpin turn east of Washington Pass)","distMi":0,"sources":["https://www.mountaineers.org/activities/routes-places/kangaroo-temple-north-face"],"note":"same approach as Skinny Start"},
+ {"add":true,"type":"Junction","name":"Kangaroo Pass","distMi":2,"sources":["https://www.mountaineers.org/activities/routes-places/kangaroo-temple-north-face"],"note":"Mountaineers listing: trailhead to pass 2 mi"}],
+ "unresolved":"No published distance to Big Kangaroo's summit or base."},
+{"id":"wa_big_snow_mountain_east_buttress","waypoints":[
+ {"i":1,"name":"Hardscrabble Lakes","distMi":8.5,"sources":["https://summitpost.org/east-ridge/216545","https://www.mountaineers.org/activities/routes-places/big-snow-mountain"],"note":"Hardscrabble trailhead is about 7 mi beyond the Dingford gate; SummitPost says lakes about 1.5 mi from it. Assumes stored trailhead is the gate"}],
+ "unresolved":"Summit distance: sources disagree (4 to 4.9 mi one way from the Hardscrabble trailhead); left blank."},
+{"id":"wa_big_snow_mountain_southwest_ridge","waypoints":[],"unresolved":"No published SW ridge distances found; Dingford to Myrtle Lake about 5.4 mi only."},
+{"id":"wa_black_peak_east_buttress","waypoints":[
+ {"i":2,"name":"Heather Pass","distMi":2,"sources":["https://www.summitpost.org/route/156336/south-ridge.html"],"note":"SummitPost: about 2 mi from Rainy Pass trailhead"},
+ {"i":3,"name":"Lewis Lake","distMi":3,"sources":["https://www.summitpost.org/route/156336/south-ridge.html"],"note":"about 1 mi past Heather Pass"},
+ {"i":4,"name":"Wing Lake","distMi":4.5,"sources":["https://www.summitpost.org/route/156336/south-ridge.html"],"note":"about 2.5 mi past Heather Pass"},
+ {"i":5,"name":"Black Peak summit","distMi":5.6,"sources":["https://www.summitpost.org/route/156336/south-ridge.html"],"note":"halved 11.2 mi round trip; Wing Lake plus 1.1 mi agrees"}],
+ "unresolved":"Index 1 (camping closure note) is not a place."},
+{"id":"wa_needle_peak_north_ridge","waypoints":[],"unresolved":"No High Bridge distances found; NPS gives only 5.5 mi from Agnes Creek to Five-mile camp, a different start."},
+{"id":"wa_booker_mountain_northeast_face","waypoints":[
+ {"i":1,"name":"Skagit Queen Camp","distMi":13.8,"sources":["https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm","https://www.wta.org/go-hiking/hikes/park-creek-pass-via-thunder-creek"],"note":"from Colonial Creek (Thunder Creek) trailhead; NPS segments sum to about 13.8, WTA says about 14"},
+ {"i":2,"name":"Junction Camp","distMi":10.2,"sources":["https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm","https://www.wta.org/go-hiking/hikes/park-creek-pass-via-thunder-creek"],"note":"from Colonial Creek trailhead; NPS segments about 10.2, WTA about 10"}],
+ "unresolved":"Assumes Thunder Creek start; Thunder Basin, Five Mile Camp and summit distances not clear. No trailhead waypoint stored."},
+{"id":"wa_booker_mountain_northwest_route","waypoints":[
+ {"i":1,"name":"Skagit Queen Camp","distMi":13.8,"sources":["https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm","https://www.wta.org/go-hiking/hikes/park-creek-pass-via-thunder-creek"],"note":"from Colonial Creek (Thunder Creek) trailhead; NPS about 13.8, WTA about 14"},
+ {"i":2,"name":"Junction Camp","distMi":10.2,"sources":["https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm","https://www.wta.org/go-hiking/hikes/park-creek-pass-via-thunder-creek"],"note":"from Colonial Creek trailhead; NPS about 10.2, WTA about 10"}],
+ "unresolved":"Same as northeast face."},
+{"id":"wa_burnt_boot_peak_north_ridge","waypoints":[],"unresolved":"Nothing found."},
+{"id":"wa_cannon_mountain_northwest_ridge","waypoints":[],"unresolved":"No one-way distance stated; Mountaineers pages blocked (403)."},
+{"id":"wa_cardinal_peak_nw_couloir_north_ridge","waypoints":[],"unresolved":"Only SummitPost 9.5 mi car-to-summit (unclear route/round trip); not used."},
+{"id":"wa_cashmere_mountain_northeast_ridge","waypoints":[
+ {"i":2,"name":"Cashmere Mountain Summit","distMi":8.5,"sources":["https://www.theoutbound.com/washington/hiking/climb-cashmere-mountain"],"note":"halved 17 mi round trip; other guides say about 8.5 to 9 mi one way"}],
+ "unresolved":"Index 1 low point on ridge: no distance."},
+{"id":"wa_castle_peak_pasayten_south_route","waypoints":[],"unresolved":"Only PCT mileage to Castle Pass (about 27 mi from Harts Pass); no summit distance."},
+{"id":"wa_castle_peak_pasayten_the_drawbridge","waypoints":[],"unresolved":"Nothing found."},
+{"id":"wa_north_face_left_buttress","waypoints":[],"unresolved":"Nothing found."}
+]

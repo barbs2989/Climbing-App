@@ -6,10 +6,11 @@ import TrailDrawMap from './TrailDrawMap'
 import { MIN_RECORDED_PTS } from './track'
 import { supabase } from './supabase'
 import { tx } from './tapWords.js'
+import { submitContribution } from './db'
 import ActionIcon from '../src/components/ActionIcon.tsx'
 import { C } from '../ClimbMatchCore.jsx'
 
-export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, cragAt, onClose, onSuccess, initialPts, initialShape }) {
+export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, parkAt, cragAt, onClose, onSuccess, initialPts, initialShape }) {
   // A crag's trail can be TRACED on the map ('draw') as well as recorded. It opens first on a crag
   // whenever the map has somewhere to open: the parking pin or the crag's own coordinate.
   // ...or when a line drawn in the desktop tool is handed over: it drew without a pin, so this can show it.
@@ -18,6 +19,13 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
   // A line already drawn in the desktop drawing tool (lib/DrawRoute.jsx) arrives here to be submitted.
   const [drawPts, setDrawPts] = useState(() => (canDraw && initialPts && initialPts.length ? initialPts : []))
   const drawing = tab === 'draw'
+  // A crag with no parking pin on file lets the climber drop one while tracing the trail: the pin
+  // becomes the trail's start AND goes to review as the crag's parking pin (an area edit, 0378).
+  const canMarkParking = !!(crag && !parkAt && areaId && drawing)
+  const [parkPt, setParkPt] = useState(null)
+  const [markingPark, setMarkingPark] = useState(false)
+  const [sendPark, setSendPark] = useState(true)
+  const [parkFailed, setParkFailed] = useState(false)
   // A leg still being routed: what is on screen is about to change, so it is not yet a line to submit.
   const [drawPending, setDrawPending] = useState(false) // a handed-over line never carries a pending leg: the desktop tool waits for routing before it hands over
   const [coordinates, setCoordinates] = useState('')
@@ -137,12 +145,17 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
       return
     }
 
-    if (!climbDate) {
+    // A line TRACED on the map asks nobody to have walked it (owner, 2026-12-02: "for drawing the
+    // approach, i don't think we need to have them be required to have walked it"). Someone who knows
+    // the way from a map, a guidebook or a friend can draw it; review still checks the line, and it is
+    // filed as "Traced on the map", never as a recording. A RECORDED track still asks for the day and
+    // the "walked it myself" box, because a recording is a claim to have been there.
+    if (!drawing && !climbDate) {
       setError(crag ? 'Please select when you last walked it' : 'Please select the climb date')
       return
     }
 
-    if (!confirmations.climbed) {
+    if (!drawing && !confirmations.climbed) {
       setError(crag ? 'Please confirm you have walked this trail yourself' : 'Please confirm you personally climbed this route')
       return
     }
@@ -202,7 +215,7 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
           climberName: climbName || undefined,
           // A traced line is said to be one, so a reviewer never reads it as a recording.
           deviceType: drawing ? 'Traced on the map' : deviceType,
-          climbDate,
+          climbDate: drawing ? undefined : climbDate,
           notes: notes || undefined
         })
       })
@@ -233,6 +246,13 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
       }).then(r => r.json())
         .then(d => { if (d && d.emailed) setEmailed(true) })
         .catch(err => console.error('Climber notification failed:', err))
+
+      // The parking spot they dropped goes to review as the crag's parking pin. A failure here must
+      // not undo the trail that was accepted, but it is said, not swallowed.
+      if (canMarkParking && parkPt && sendPark) {
+        try { await submitContribution({ area_id: areaId, route_id: null, kind: 'field', field: 'parking_pin', value: { lat: parkPt.lat, lng: parkPt.lng } }) }
+        catch (err) { console.error('Parking pin submission failed:', err); setParkFailed(true) }
+      }
 
       // Notify admin
       fetch(`${SUPABASE_URL}/functions/v1/notify-gps-admin`, {
@@ -295,6 +315,7 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
         <p style={{ margin: '0 0 16px', fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>
           {crag ? "Once it's approved the trail shows on the crag map of every climb at this crag." : "Once it's approved your track shows up on this route's page."} Thank you for helping the climbing community!
           {emailed ? " We've emailed you a receipt." : ''}
+          {canMarkParking && parkPt && sendPark ? (parkFailed ? " Your parking spot could not be sent for review; use Suggest an edit on the crag page to send it." : ' Your parking spot was sent for review too.') : ''}
         </p>
         <button style={S.primary} onClick={onClose}>Done</button>
       </div>
@@ -323,7 +344,7 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
         {crag && <p style={{ margin: '0 0 14px', fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>From where you park to the base of the crag, or on to this climb if it sits away from the main wall. Stop at the base: the climb itself is not part of it. Trace it on the map, or add a recording from your phone or watch.</p>}
 
         <div style={S.section}>{crag ? 'THE TRAIL' : 'THE TRACK'}</div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
           {tabs.map((t) => (
             <button key={t} onClick={() => setTab(t)} aria-current={tab === t ? 'true' : undefined} style={{ ...S.pill, border: '1px solid ' + (tab === t ? C.blue : C.border), background: tab === t ? C.blueBg : C.card, color: tab === t ? C.blue : C.textSub }}>
               {tabLabel[t]}
@@ -332,7 +353,11 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
         </div>
 
         {/* Kept MOUNTED behind the other tabs: unmounting it would turn a routed line back into one anchor per point and lose Undo. */}
-        {canDraw && <div style={{ display: tab === 'draw' ? 'block' : 'none' }}><TrailDrawMap start={parkAt} end={cragAt} pts={drawPts} setPts={setDrawPts} C={mapC} active={tab === 'draw'} onShape={(s) => setDrawPending(s.some((x) => x.pending))} initialShape={initialShape && initialShape.length ? initialShape : null} /></div>}
+        {canMarkParking && <div style={{ marginBottom: 8 }}>
+          <button type="button" aria-pressed={markingPark} onClick={() => setMarkingPark(m => !m)} style={{ padding: '10px 12px', minHeight: 44, borderRadius: 8, border: '1px solid ' + (markingPark ? mapC.accent : mapC.border), background: markingPark ? mapC.accent : mapC.bg70, color: mapC.text, fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>{markingPark ? 'Tap the map where you park (tap here to go back to the trail)' : parkPt ? 'Move the parking spot' : 'Add the parking spot'}</button>
+          {parkPt && <label style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 8, fontSize: 12, color: mapC.text70, minHeight: 44 }}><input type="checkbox" checked={sendPark} onChange={e => setSendPark(e.target.checked)} />{"Also suggest this as the crag's parking pin (checked before it shows)"}</label>}
+        </div>}
+        {canDraw && <div style={{ display: tab === 'draw' ? 'block' : 'none' }}><TrailDrawMap start={parkAt || parkPt} end={cragAt} pts={drawPts} setPts={setDrawPts} C={mapC} active={tab === 'draw'} parkMode={markingPark && canMarkParking} onPark={(p) => { setParkPt(p); setMarkingPark(false) }} onShape={(s) => setDrawPending(s.some((x) => x.pending))} initialShape={initialShape && initialShape.length ? initialShape : null} /></div>}
 
         {tab === 'paste' && (
           <div>
@@ -399,15 +424,17 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
           </div>
         )}
 
-        <div style={{ ...S.section, marginTop: 18 }}>{crag ? 'WHEN YOU WALKED IT' : 'WHEN YOU CLIMBED IT'}</div>
-        <input aria-label={crag ? 'Date you last walked it' : 'Climb date'}
-          type="date"
-          value={climbDate}
-          onChange={(e) => setClimbDate(e.target.value)}
-          style={{ ...S.field, colorScheme: 'dark', marginBottom: 10 }}
-        />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-          {check(confirmations.climbed, crag ? "I've walked this trail myself" : 'I personally climbed this exact route', (v) => setConfirmations({ ...confirmations, climbed: v }))}
+        {!drawing && <>
+          <div style={{ ...S.section, marginTop: 18 }}>{crag ? 'WHEN YOU WALKED IT' : 'WHEN YOU CLIMBED IT'}</div>
+          <input aria-label={crag ? 'Date you last walked it' : 'Climb date'}
+            type="date"
+            value={climbDate}
+            onChange={(e) => setClimbDate(e.target.value)}
+            style={{ ...S.field, colorScheme: 'dark', marginBottom: 10 }}
+          />
+        </>}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: drawing ? 18 : 0 }}>
+          {!drawing && check(confirmations.climbed, crag ? "I've walked this trail myself" : 'I personally climbed this exact route', (v) => setConfirmations({ ...confirmations, climbed: v }))}
           {check(confirmations.isRoute, crag ? 'This is the walk in from parking, not the climb' : 'This is the climbing route, not the approach', (v) => setConfirmations({ ...confirmations, isRoute: v }))}
         </div>
 
@@ -451,7 +478,7 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
         {error && <div role="alert" style={S.error}>{error}</div>}
         {/* WHY Submit is off, in words on the sheet: a tooltip on a disabled button is shown by no phone and read by no screen reader. */}
         {drawing && !submitting && (drawPts.length < MIN_RECORDED_PTS || drawPending) ? <div style={{ fontSize: 12.5, color: C.textMuted, marginBottom: 8, textAlign: 'right' }}>{drawPts.length < MIN_RECORDED_PTS ? tx('Tap at least ' + MIN_RECORDED_PTS + ' points along the trail to submit it (you have ' + drawPts.length + ').') : 'Still following the trail for a leg.'}</div> : null}
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div style={{ display: 'flex', gap: 12 }}>
           <button onClick={onClose} disabled={submitting} style={S.secondary}>Cancel</button>
           <button onClick={handleSubmit} disabled={submitting || (drawing && (drawPts.length < MIN_RECORDED_PTS || drawPending))} title={drawing && drawPts.length < MIN_RECORDED_PTS ? tx('Tap at least ' + MIN_RECORDED_PTS + ' points along the trail') : drawing && drawPending ? 'Still following the trail for a leg' : undefined} style={{ ...S.primary, flex: 2, ...(submitting || (drawing && (drawPts.length < MIN_RECORDED_PTS || drawPending)) ? { background: C.border, color: C.textSub, cursor: 'default' } : {}) }}>
             {submitting ? 'Submitting…' : crag ? 'Submit trail' : 'Submit track'}
@@ -464,22 +491,22 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
 
 // Built at render, not at module scope: C comes from core (check:no-module-scope-core-reads).
 function sheetStyles() {
-  const field = { width: '100%', boxSizing: 'border-box', padding: '10px 11px', borderRadius: 9, border: '1px solid ' + C.field, background: C.card, color: C.text, fontSize: 14, fontFamily: 'inherit', outline: 'none' }
+  const field = { width: '100%', boxSizing: 'border-box', padding: '12px 11px', borderRadius: 9, border: '1px solid ' + C.field, background: C.card, color: C.text, fontSize: 14, fontFamily: 'inherit', outline: 'none' }
   const btn = { boxSizing: 'border-box', padding: 12, borderRadius: 11, fontSize: 15, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }
   return {
     card: { background: C.surface, borderRadius: 18, width: '100%', maxWidth: 500, border: '1px solid ' + C.border, overflow: 'hidden', color: C.text },
-    header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '14px 16px', borderBottom: '1px solid ' + C.border },
+    header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '16px 16px', borderBottom: '1px solid ' + C.border },
     title: { fontSize: 16, fontWeight: 700, color: C.text },
     subtitle: { fontSize: 12, color: C.textMuted, marginTop: 2, overflowWrap: 'anywhere' },
     section: { fontSize: 12, color: C.textMuted, fontWeight: 700, letterSpacing: 0.3, marginBottom: 8 },
     help: { margin: '0 0 8px', fontSize: 12.5, color: C.textMuted, lineHeight: 1.45 },
     pill: { padding: '7px 12px', borderRadius: 20, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' },
     field,
-    box: { background: C.card, border: '1px solid ' + C.border, borderRadius: 10, padding: '10px 12px', textAlign: 'left' },
+    box: { background: C.card, border: '1px solid ' + C.border, borderRadius: 12, padding: '12px 12px', textAlign: 'left' },
     drop: { padding: 24, border: '2px dashed ' + C.borderHi, borderRadius: 12, textAlign: 'center', background: C.card },
-    checkRow: { width: '100%', display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left', padding: '11px 12px', borderRadius: 11, cursor: 'pointer', boxSizing: 'border-box', fontFamily: 'inherit' },
+    checkRow: { width: '100%', display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left', padding: '11px 12px', borderRadius: 11, cursor: 'pointer', boxSizing: 'border-box', fontFamily: 'inherit' },
     checkBox: { flexShrink: 0, width: 18, height: 18, borderRadius: 5, color: C.onSolid, fontSize: 12, lineHeight: '16px', textAlign: 'center', fontWeight: 700 },
-    error: { background: C.redBg, border: '1px solid ' + C.red, borderRadius: 10, padding: '9px 12px', marginBottom: 10, fontSize: 13, color: C.text, lineHeight: 1.45 },
+    error: { background: C.redBg, border: '1px solid ' + C.red, borderRadius: 12, padding: '9px 12px', marginBottom: 10, fontSize: 13, color: C.text, lineHeight: 1.45 },
     successMark: { width: 44, height: 44, margin: '0 auto 12px', borderRadius: 22, background: C.greenBg, border: '1px solid ' + C.green, color: C.green, fontSize: 22, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' },
     primary: { ...btn, width: '100%', flex: 1, ...SOLID_FILL(C), color: C.onSolid, border: '1px solid rgba(0,0,0,0.22)' },
     secondary: { ...btn, flex: 1, background: C.card, color: C.text, border: '1px solid ' + C.border },

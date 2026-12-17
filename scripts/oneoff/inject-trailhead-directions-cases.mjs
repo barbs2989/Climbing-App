@@ -92,8 +92,9 @@ const CASES = [
     // REPOINTED 2026-11-18: RoutePlanTab now composes a crag's order and the alpine order as two
     // branches, and only the alpine one draws TrailheadCard; the way back is the card in the CRAG branch.
     // REPOINTED again 2026-11-18: the orders are data now (PLAN_ORDER); the way back is "trailhead" in a crag's list.
-    find: 'cragGetThere: ["itin", "shape", "camp", "map", "road",',
-    repl: 'cragGetThere: ["itin", "shape", "camp", "map", "road", "trailhead",',
+    // REPOINTED 2026-12-09: every crag has a Plan tab (PLAN_ORDER.crag, walking order); the way back is still "trailhead" in the crag list.
+    find: 'crag: ["road", "parking",',
+    repl: 'crag: ["road", "trailhead", "parking",',
     expect: "fail",
     expectText: "expected exactly the Google Maps + Apple Maps pair",
   },

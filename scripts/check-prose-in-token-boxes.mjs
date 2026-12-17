@@ -32,7 +32,7 @@ const require_ = createRequire(import.meta.url);
 const LONG = Number((process.argv.find((a) => a.startsWith("--long=")) || "--long=60").split("=")[1]);
 
 // Enriched routes only, as ONE bounded page. Enrichment is what writes prose, so unenriched rows
-// only dilute the sample; and `climbing_route=not.is.null` is sparse, so selectAll's `order=id.asc`
+// only dilute the sample; and `approach_variants=not.is.null` (it was `climbing_route` until that column was folded into pitch_detail, 2026-12-16) is sparse, so selectAll's `order=id.asc`
 // walks the id index and times out (57014) — the plan CLAUDE.md records for check:field-renders.
 const SAMPLE = Number((process.argv.find((a) => a.startsWith("--sample=")) || "--sample=40").split("=")[1]);
 /* A STATEMENT TIMEOUT IS THE DATABASE BEING BUSY, NOT A FINDING. About fifteen render-guard jobs start
@@ -41,7 +41,7 @@ const SAMPLE = Number((process.argv.find((a) => a.startsWith("--sample=")) || "-
    its re-run). The guard then reported FAIL, so a red check said nothing about prose in a chip. It
    retries a 5xx a few times with a growing pause, and still FAILS CLOSED if the read never succeeds:
    a 4xx, or a 5xx that persists, stays a failure, so an unreadable catalog is never a pass. */
-const READ = `${SUPABASE_URL}/rest/v1/routes?select=*&climbing_route=not.is.null&limit=${SAMPLE}`;
+const READ = `${SUPABASE_URL}/rest/v1/routes?select=*&approach_variants=not.is.null&limit=${SAMPLE}`;
 let res;
 for (let attempt = 1; attempt <= 4; attempt++) {
   res = await fetch(READ, { headers: headers(anonKey()) });

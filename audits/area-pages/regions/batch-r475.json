@@ -1,0 +1,34 @@
+{
+ "va_richmond_vicinity": {
+  "_expect": {
+   "name": "Richmond Vicinity",
+   "region": "Virginia"
+  },
+  "blurb": "Richmond Vicinity gathers boulder sites in and around the city of Richmond and the James River. Almost all of it is bouldering, with only a couple of top-rope lines, and problems run from V1 to V7, with a few at V10. Herb Boulders and Funny Farm Boulder hold the most climbs. Belle Isle has an old quarry that offers bouldering as well as taller climbs. Waterfront and St. Michael's are smaller boulder sites.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/123552655/richmond-vicinity",
+    "https://jamesriverpark.org/climbing"
+   ]
+  }
+ },
+ "wv_cheat_canyon_wildlife_management_area": {
+  "_expect": {
+   "name": "Cheat Canyon Wildlife Management Area",
+   "region": "West Virginia"
+  },
+  "blurb": "Cheat Canyon Wildlife Management Area is a riverside bouldering area on the Cheat River in northern West Virginia, split into Sector 1 and \"The Prize\" Sector. All of the climbing is bouldering on sandstone, and the problems are mostly slopers. Grades run wide, from V2 up to V12, with the bulk between V3 and V7 and ten problems at V10 and above. \"The Prize\" Sector holds the most climbs and has river-washed boulders standing on their own. The boulders get a lot of sun and dry quickly, and each sector is a short walk in.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117114587/cheat-canyon-wildlife-management-area",
+    "https://www.mountainproject.com/area/117114615/the-prize-sector"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_a_far_end": "a fetched page says most areas there are effectively closed (access issue), so climbing may not be allowed",
+  "wa_university_of_washington_campus_and_surrounding_areas": "buildering on campus buildings, not a climbing area",
+  "wv_campground_boulders": "no page about this region could be confirmed; the Campground Boulders pages found are other places or only the parent forest",
+  "wi_2_fat_raccoon": "only one page about the region itself; the other page found is about its parent West Bluff North"
+ }
+}

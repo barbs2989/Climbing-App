@@ -1,0 +1,83 @@
+[
+ {
+  "id": "bc_1_north_faces_from_fairy_meadow_northeast_ridge_mt_austerity_nester_ridge",
+  "glacier": "yes",
+  "snowInSeason": "yes",
+  "snowFreeFrom": null,
+  "lateLine": null,
+  "verified": false,
+  "why": "Climbs the Granite Glacier and crosses a bergshrund and crevasses on the descent, so it never melts out."
+ },
+ {
+  "id": "bc_cheam_peak_northwest_face",
+  "glacier": "no",
+  "snowInSeason": "yes",
+  "snowFreeFrom": null,
+  "lateLine": null,
+  "verified": false,
+  "why": "A WI2 and steep snow face with a snow bowl approach; the text gives no melt-out timing, so warnings stay all season."
+ },
+ {
+  "id": "bc_dione_sw_buttress_of_dione",
+  "glacier": "yes",
+  "snowInSeason": "yes",
+  "snowFreeFrom": null,
+  "lateLine": null,
+  "verified": false,
+  "why": "Approach crosses the Dione Glacier to a moat, so glacier travel stays all season."
+ },
+ {
+  "id": "bc_mount_athelstan_kiss_of_death_sinnes_couloir",
+  "glacier": "unsure",
+  "snowInSeason": "yes",
+  "snowFreeFrom": null,
+  "lateLine": null,
+  "verified": false,
+  "why": "Text calls it an early-season couloir that may be dirt by late summer, but gives no date and the glacier question is open, so no date set."
+ },
+ {
+  "id": "bc_mount_sir_donald_uto_peak_southwest_ridge",
+  "glacier": "no",
+  "snowInSeason": "yes",
+  "snowFreeFrom": "08-01",
+  "lateLine": null,
+  "verified": true,
+  "why": "Only the snow slope to the Uto-Sir Donald col and early-season descent snow matter. Mountainconditions.ca reports show a snow strip at the col into late July, then a few patches, so I took 08-01."
+ },
+ {
+  "id": "bc_nesakwatch_spires_north_nesakwatch_spire_nw_face_to_w_ridge",
+  "glacier": "no",
+  "snowInSeason": "yes",
+  "snowFreeFrom": null,
+  "lateLine": null,
+  "verified": false,
+  "why": "Snow ramp and descent ridge are hazardous early in the season; the text gives no date and searches did not pin one, so no date."
+ },
+ {
+  "id": "bc_nesakwatch_spires_north_spire_sw_ridge",
+  "glacier": "unsure",
+  "snowInSeason": "yes",
+  "snowFreeFrom": null,
+  "lateLine": null,
+  "verified": false,
+  "why": "Descent text says snow makes the south ridge hazardous early in the season, so snow flips to yes. No date is given and a search found nothing on a glacier, so glacier stays unsure."
+ },
+ {
+  "id": "bc_yak_peak_cardiyak_rhythm",
+  "glacier": "no",
+  "snowInSeason": "yes",
+  "snowFreeFrom": "07-15",
+  "lateLine": null,
+  "verified": true,
+  "why": "Snow patch at the start lingers into June and a patch on the walk-off saddle into summer. Sources on Yak Peak (Wikipedia, Mountain Project snippets) point to mid-late summer after melt-out, so 07-15."
+ },
+ {
+  "id": "bc_yak_peak_wind_walker",
+  "glacier": "no",
+  "snowInSeason": "yes",
+  "snowFreeFrom": "07-15",
+  "lateLine": null,
+  "verified": true,
+  "why": "Shares CardiYak start where snow lingers into June; flipped snow to yes. Yak Peak is a granite peak beside the highway with no glacier, and sources put melt-out by mid-late summer."
+ }
+]

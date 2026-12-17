@@ -1,0 +1,708 @@
+{
+ "wa_field_of_dreams_trick_or_treat": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/123378374/trick-or-treat",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/12656270274",
+    "https://rakkup.com/guidebooks/index-rock-climbing",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10c/d",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123378374/trick-or-treat",
+      "fact": "5.10c/d YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 2,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123378374/trick-or-treat",
+      "fact": "Sport, 200 ft (61 m), 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 61,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123378374/trick-or-treat",
+      "fact": "200 ft (61 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_trick_or_treat",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Field of Dreams' own coordinate (47.81783,-121.57528) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900200100, owner WASHINGTON STATE (mailing address PO Box 42650 Olympia, the State Parks headquarters box; use code 913 Recreational Lot), both read 2026-12-09. Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_trick_or_treat",
+    "column": "bolts",
+    "from": null,
+    "to": 16,
+    "why": "bolts is null. MP protection states 16 bolts. Single source (locked-1src tier after apply).",
+    "evidence": [
+     "https://www.mountainproject.com/route/123378374/trick-or-treat"
+    ]
+   }
+  ],
+  "held": [
+   "fa (stored 'Marty Gunderson, Doug Teague 2022'): MP gives the same party and year; one source, an FA never locks on one. Not reformatted (year stays as stored).",
+   "anchor: MP says only that the P1 anchor is in white rock; no anchor type stated. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "Shares its start with Finding your Roots, then takes the bolts to the right. MP: P1 35 m (a good 5.9 on its own), P2 30 m with the crux at a perma-draw (the setter says that bolt sits too high). MP is the only independent source: the rakkup Index guide was last modified Sep 2019 and has no Lower Lump / Field of Dreams sector (the crag dates from 2021-2022); theCrag's Field of Dreams crag (read in the owner's Chrome) lists only 4 routes (Stumps Out, Stolen, Finding your Roots, Sauna Time) with MP's own figures, so it mirrors MP and does not count as a second source."
+ },
+ "wa_field_of_dreams_sauna_time": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/123475050/sauna-time",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/12656270274",
+    "https://rakkup.com/guidebooks/index-rock-climbing",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10c/d",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123475050/sauna-time",
+      "fact": "5.10c/d YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 34,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123475050/sauna-time",
+      "fact": "Sport, 110 ft (33 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_sauna_time",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Field of Dreams' own coordinate (47.81783,-121.57528) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900200100, owner WASHINGTON STATE (mailing address PO Box 42650 Olympia, the State Parks headquarters box; use code 913 Recreational Lot), both read 2026-12-09. Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_sauna_time",
+    "column": "bolts",
+    "from": null,
+    "to": 10,
+    "why": "bolts is null. MP protection states 10 bolts. Single source (locked-1src tier after apply).",
+    "evidence": [
+     "https://www.mountainproject.com/route/123475050/sauna-time"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Tim Goeckner, 2022. One source; a blank FA needs two.",
+   "pitches (stored 1): MP's type line states no pitch count (one length, 110 ft, to anchors); left as stored, not ledgered.",
+   "anchor: MP does not state the anchor type. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "Rope: MP's description says a 70 m rope is required (no descent prose is stored; worth a rope note if one is written). SAFETY (no stored prose to correct): a theCrag route comment says some bolts are far apart and the crux on the arete, between the 4th and 6th quickdraws, carries a risk of a deck fall onto the ledge. Starts behind a fir tree, right of a perma-draw. MP is the only independent source: the rakkup Index guide was last modified Sep 2019 and has no Lower Lump / Field of Dreams sector (the crag dates from 2021-2022); theCrag's Field of Dreams crag (read in the owner's Chrome) lists only 4 routes (Stumps Out, Stolen, Finding your Roots, Sauna Time) with MP's own figures, so it mirrors MP and does not count as a second source."
+ },
+ "wa_field_of_dreams_finding_your_roots": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/123378283/finding-your-roots",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/12656270274",
+    "https://rakkup.com/guidebooks/index-rock-climbing",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10d",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123378283/finding-your-roots",
+      "fact": "5.10d YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 2,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123378283/finding-your-roots",
+      "fact": "Sport, 200 ft (61 m), 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 61,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123378283/finding-your-roots",
+      "fact": "200 ft (61 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_finding_your_roots",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Field of Dreams' own coordinate (47.81783,-121.57528) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900200100, owner WASHINGTON STATE (mailing address PO Box 42650 Olympia, the State Parks headquarters box; use code 913 Recreational Lot), both read 2026-12-09. Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_finding_your_roots",
+    "column": "bolts",
+    "from": null,
+    "to": 15,
+    "why": "bolts is null. MP protection states 15 bolts. Single source (locked-1src tier after apply).",
+    "evidence": [
+     "https://www.mountainproject.com/route/123378283/finding-your-roots"
+    ]
+   }
+  ],
+  "held": [
+   "fa (stored 'Doug Teague 2021'): MP agrees; one source, an FA never locks on one.",
+   "anchor: not stated as a type on MP. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "Bolt line up from the trail at the rock steps; thin crack to an anchor about 25 m up, then the left bolt line, passing two anchors to a third at about 35 m (MP's own figures; this 35 m description and MP's 2-pitch/61 m type line do not obviously add up, but 2 pitches and 61 m are what MP states). Toes and Fingernails and Trick or Treat share this start. MP is the only independent source: the rakkup Index guide was last modified Sep 2019 and has no Lower Lump / Field of Dreams sector (the crag dates from 2021-2022); theCrag's Field of Dreams crag (read in the owner's Chrome) lists only 4 routes (Stumps Out, Stolen, Finding your Roots, Sauna Time) with MP's own figures, so it mirrors MP and does not count as a second source."
+ },
+ "wa_field_of_dreams_toes_and_fingernails": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/123378328/toes-and-fingernails",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/12656270274",
+    "https://rakkup.com/guidebooks/index-rock-climbing",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10d",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123378328/toes-and-fingernails",
+      "fact": "5.10d YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 2,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123378328/toes-and-fingernails",
+      "fact": "Sport, 200 ft (61 m), 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 61,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/123378328/toes-and-fingernails",
+      "fact": "200 ft (61 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_toes_and_fingernails",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Field of Dreams' own coordinate (47.81783,-121.57528) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900200100, owner WASHINGTON STATE (mailing address PO Box 42650 Olympia, the State Parks headquarters box; use code 913 Recreational Lot), both read 2026-12-09. Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_toes_and_fingernails",
+    "column": "bolts",
+    "from": null,
+    "to": 16,
+    "why": "bolts is null. MP protection states 16 bolts. Single source (locked-1src tier after apply).",
+    "evidence": [
+     "https://www.mountainproject.com/route/123378328/toes-and-fingernails"
+    ]
+   }
+  ],
+  "held": [
+   "fa (stored 'Doug Teague 2021'): MP agrees; one source.",
+   "anchor: not stated on MP. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "Shares its start with Finding your Roots and goes straight up from the first anchor. The stored overview matches MP's facts (crux at the perma-draw; Summer Begins P1 reaches a ledge above both cruxes). MP is the only independent source: the rakkup Index guide was last modified Sep 2019 and has no Lower Lump / Field of Dreams sector (the crag dates from 2021-2022); theCrag's Field of Dreams crag (read in the owner's Chrome) lists only 4 routes (Stumps Out, Stolen, Finding your Roots, Sauna Time) with MP's own figures, so it mirrors MP and does not count as a second source."
+ },
+ "wa_field_of_dreams_infinity": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/200559831/infinity",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/12656270274",
+    "https://rakkup.com/guidebooks/index-rock-climbing",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/200559831/infinity",
+      "fact": "5.11 YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_infinity",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Field of Dreams' own coordinate (47.81783,-121.57528) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900200100, owner WASHINGTON STATE (mailing address PO Box 42650 Olympia, the State Parks headquarters box; use code 913 Recreational Lot), both read 2026-12-09. Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "fa (stored 'Doug Teague'): MP agrees; one source."
+  ],
+  "disputed": [
+   "pitches: stored 2. MP's type line says 2 pitches, but its own description calls the route a single pitch and says the second pitch ('and Beyond') is an unsent open project. A self-contradicting single source; a nonzero count changes only on 2 independent sources, so nothing is proposed. Likely value for the climbed route: 1 (the stored overview already says only one pitch has been climbed)."
+  ],
+  "notes": "SCOPE/clean-up: the row counts an unclimbed project pitch. Starts from the Under Moss anchor (so it is effectively a second-tier pitch above Under Moss), takes the easiest line between the Battle of the Dougs roof and To Be or Not to Be, and shares a couple of bolts with A-Frame in the Woods. MP is the only independent source: the rakkup Index guide was last modified Sep 2019 and has no Lower Lump / Field of Dreams sector (the crag dates from 2021-2022); theCrag's Field of Dreams crag (read in the owner's Chrome) lists only 4 routes (Stumps Out, Stolen, Finding your Roots, Sauna Time) with MP's own figures, so it mirrors MP and does not count as a second source."
+ },
+ "wa_field_of_dreams_parole": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/200672134/parole",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/12656270274",
+    "https://rakkup.com/guidebooks/index-rock-climbing",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_parole",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Field of Dreams' own coordinate (47.81783,-121.57528) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900200100, owner WASHINGTON STATE (mailing address PO Box 42650 Olympia, the State Parks headquarters box; use code 913 Recreational Lot), both read 2026-12-09. Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Jim Yoder and Steve Gerberding. One source; a blank FA needs two. Also not filled because of the scope question.",
+   "grade 5.11a / trad / pitches 2: match MP (Trad, 2 pitches, mixed gear and bolts). Not ledgered: scope rule (variation)."
+  ],
+  "disputed": [],
+  "notes": "SCOPE: MP calls Parole a direct variation of Summer Begins (wa_field_of_dreams_summer_begins, which predates it): it shares Summer Begins' start and goes straight where Summer Begins trends right, up corners right of a large roof, then out left on a bolted face above the roof. Only MP lists it, so per the scope rule only access is proposed. SAFETY (no stored prose to correct): MP warns of loose hollow flakes near the top. MP is the only independent source: the rakkup Index guide was last modified Sep 2019 and has no Lower Lump / Field of Dreams sector (the crag dates from 2021-2022); theCrag's Field of Dreams crag (read in the owner's Chrome) lists only 4 routes (Stumps Out, Stolen, Finding your Roots, Sauna Time) with MP's own figures, so it mirrors MP and does not count as a second source."
+ },
+ "wa_field_of_dreams_wicked": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121374233/wicked",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/12656270274",
+    "https://rakkup.com/guidebooks/index-rock-climbing",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11a",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374233/wicked",
+      "fact": "5.11a YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 21,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374233/wicked",
+      "fact": "Sport, 70 ft (21 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_wicked",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Field of Dreams' own coordinate (47.81783,-121.57528) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900200100, owner WASHINGTON STATE (mailing address PO Box 42650 Olympia, the State Parks headquarters box; use code 913 Recreational Lot), both read 2026-12-09. Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_wicked",
+    "column": "bolts",
+    "from": null,
+    "to": 10,
+    "why": "bolts is null. MP protection states '10 bolts and chains'. Single source (locked-1src tier after apply).",
+    "evidence": [
+     "https://www.mountainproject.com/route/121374233/wicked"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_wicked",
+    "column": "anchor",
+    "from": null,
+    "to": "Chain anchor",
+    "why": "anchor is null. MP protection states '10 bolts and chains'. 'Chain anchor' is the house spelling.",
+    "evidence": [
+     "https://www.mountainproject.com/route/121374233/wicked"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives Doug Teague, 2021. One source; a blank FA needs two.",
+   "pitches (stored 1): MP states no count; one 70 ft length to chains; left as stored, not ledgered."
+  ],
+  "disputed": [],
+  "notes": "Starts from the top of Stolen or Stumps Out (the left bolt line), so it is a second-tier pitch above those two; MP lists it as its own route with its own chains, so it stays a route. MP is the only independent source: the rakkup Index guide was last modified Sep 2019 and has no Lower Lump / Field of Dreams sector (the crag dates from 2021-2022); theCrag's Field of Dreams crag (read in the owner's Chrome) lists only 4 routes (Stumps Out, Stolen, Finding your Roots, Sauna Time) with MP's own figures, so it mirrors MP and does not count as a second source."
+ },
+ "wa_field_of_dreams_to_be_or_not_to_be": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/200536582/to-be-or-not-to-be",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/12656270274",
+    "https://rakkup.com/guidebooks/index-rock-climbing",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11c",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/200536582/to-be-or-not-to-be",
+      "fact": "5.11c YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_to_be_or_not_to_be",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Field of Dreams' own coordinate (47.81783,-121.57528) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900200100, owner WASHINGTON STATE (mailing address PO Box 42650 Olympia, the State Parks headquarters box; use code 913 Recreational Lot), both read 2026-12-09. Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives only 'Doug T'. One source and an incomplete name; not filled.",
+   "pitches (stored 1) and length: MP states neither. Not ledgered.",
+   "bolts/anchor: MP says only 'bolts'. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "Above Under Moss: climb up and right following the bolts (a second-tier line from the Under Moss ledge). MP is the only independent source: the rakkup Index guide was last modified Sep 2019 and has no Lower Lump / Field of Dreams sector (the crag dates from 2021-2022); theCrag's Field of Dreams crag (read in the owner's Chrome) lists only 4 routes (Stumps Out, Stolen, Finding your Roots, Sauna Time) with MP's own figures, so it mirrors MP and does not count as a second source."
+ },
+ "wa_field_of_dreams_nothing_lasts_but_nothing_is_lost": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121374431/nothing-lasts-but-nothing-is-lost",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/12656270274",
+    "https://rakkup.com/guidebooks/index-rock-climbing",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.12a",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374431/nothing-lasts-but-nothing-is-lost",
+      "fact": "5.12a YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 23,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121374431/nothing-lasts-but-nothing-is-lost",
+      "fact": "Sport, 75 ft (23 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_nothing_lasts_but_nothing_is_lost",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Field of Dreams' own coordinate (47.81783,-121.57528) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900200100, owner WASHINGTON STATE (mailing address PO Box 42650 Olympia, the State Parks headquarters box; use code 913 Recreational Lot), both read 2026-12-09. Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives 'M. Rynkiewicz' (initial only). One source; not filled.",
+   "pitches (stored 1): MP states no count. Not ledgered.",
+   "bolts/anchor: MP says only 'bolts'. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "The bolt line above Big Scary Block; hard moves at the start and the finish. MP is the only independent source: the rakkup Index guide was last modified Sep 2019 and has no Lower Lump / Field of Dreams sector (the crag dates from 2021-2022); theCrag's Field of Dreams crag (read in the owner's Chrome) lists only 4 routes (Stumps Out, Stolen, Finding your Roots, Sauna Time) with MP's own figures, so it mirrors MP and does not count as a second source."
+ },
+ "wa_field_of_dreams_battle_of_the_dougs": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/200536551/battle-of-the-dougs",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/12656270274",
+    "https://rakkup.com/guidebooks/index-rock-climbing",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.12",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/200536551/battle-of-the-dougs",
+      "fact": "5.12 YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_battle_of_the_dougs",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Field of Dreams' own coordinate (47.81783,-121.57528) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900200100, owner WASHINGTON STATE (mailing address PO Box 42650 Olympia, the State Parks headquarters box; use code 913 Recreational Lot), both read 2026-12-09. Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP gives 'M. Rynkiewicz' (initial only). One source; not filled.",
+   "pitches (stored 1) and length: MP states neither. Not ledgered."
+  ],
+  "disputed": [],
+  "notes": "Starts at the Under Moss anchor and shares A-Frame in the Woods' start, breaking right of the roof where A-Frame goes left (between A-Frame's upper part and Infinity). A second-tier line from the Under Moss ledge. MP is the only independent source: the rakkup Index guide was last modified Sep 2019 and has no Lower Lump / Field of Dreams sector (the crag dates from 2021-2022); theCrag's Field of Dreams crag (read in the owner's Chrome) lists only 4 routes (Stumps Out, Stolen, Finding your Roots, Sauna Time) with MP's own figures, so it mirrors MP and does not count as a second source."
+ },
+ "wa_field_of_dreams_open_roof_project": {
+  "area": "wa_field_of_dreams",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/200559730/open-roof-project",
+    "https://www.mountainproject.com/area/121240248/field-of-dreams",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/12656270274",
+    "https://rakkup.com/guidebooks/index-rock-climbing",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_field_of_dreams_open_roof_project",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AQ section 2: at Field of Dreams' own coordinate (47.81783,-121.57528) the WA State Parks boundary layer returns Forks of the Sky, State Park Property, and the Snohomish County parcel layer returns parcel 27101900200100, owner WASHINGTON STATE (mailing address PO Box 42650 Olympia, the State Parks headquarters box; use code 913 Recreational Lot), both read 2026-12-09. Copied field for field from the live wa_godzilla row. permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57528,47.81783&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+    ]
+   }
+  ],
+  "held": [
+   "Everything except access: MP lists the FA as 'You?' and says the line is 'waiting for an FA' (no ascents or ticks); prepped by M. Rynkiewicz (gear to the roof, bolts after, perma-draws on the roof). Brief AQ: an unclimbed project gets access only."
+  ],
+  "disputed": [],
+  "notes": "CLEAN-UP: an unclimbed open project, not a route. Stored as trad 5.12, 1 pitch; the 5.12 is a projected grade. Recommend removing or hiding the row until it has an FA. MP is the only independent source: the rakkup Index guide was last modified Sep 2019 and has no Lower Lump / Field of Dreams sector (the crag dates from 2021-2022); theCrag's Field of Dreams crag (read in the owner's Chrome) lists only 4 routes (Stumps Out, Stolen, Finding your Roots, Sauna Time) with MP's own figures, so it mirrors MP and does not count as a second source."
+ }
+}

@@ -20,7 +20,7 @@ export default function DescentLegStrip({route,calc}: DescentLegStripProps){
   if(pt.publishedIsWholeDay||!g.legKm)return null;
   const rowsAll: ([string, string] | null)[]=[["Distance","~"+fmtLegKm(g.legKm)],g.dropFt?["Drop","↓ "+uElev(g.dropFt)]:null,(function(){const pc=publishedLegClimb(route);return pc.downGain?["Regain","↑ "+uElev(pc.downGain)] as [string,string]:null;})(),pt.descentTimed?["Time",fmtLegHrs(pt.downH,!pt.walkOutKnown)]:null];
   const rows=rowsAll.filter(function(s): s is [string, string] {return s!==null;});
-  return <div style={{background:C.surface,borderRadius:10,padding:"8px 12px",marginBottom:8,border:"1px solid "+C.border}}>
+  return <div style={{background:C.surface,borderRadius:12,padding:"8px 12px",marginBottom:8,border:"1px solid "+C.border}}>
     <div style={{...SUB_LABEL,marginBottom:5}}>{"SUMMIT TO TRAILHEAD"}</div>
     <div style={{display:"flex",flexWrap:"wrap",gap:"4px 18px"}}>{rows.map(function(s){return <div key={s[0]} style={{minWidth:0}}><div style={{fontSize:14,fontWeight:700,color:C.text,fontVariantNumeric:"tabular-nums",whiteSpace:"nowrap"}}>{s[1]}</div><div style={{fontSize:11,color:C.textMuted}}>{s[0]}</div></div>;})}</div>
   </div>;

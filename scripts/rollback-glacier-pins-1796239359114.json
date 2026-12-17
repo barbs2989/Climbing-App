@@ -1,0 +1,853 @@
+{
+ "wa_ragged_ridge": {
+  "waypoints": [
+   {
+    "lat": 48.58817,
+    "lng": -120.80298,
+    "elev": 3678,
+    "name": "Easy Pass Trailhead",
+    "type": "Trailhead",
+    "distMi": null,
+    "elevFt": 3678,
+    "directions": "From Marblemount, drive SR-20 east about 45 miles and turn right between mileposts 151 and 152 onto the short spur road signed for Easy Pass, which ends at the trailhead. A Northwest Forest Pass or interagency pass is required to park, and camping on the national park side of the pass needs a backcountry permit."
+   },
+   {
+    "lat": 48.568004,
+    "lng": -120.855546,
+    "elev": 5136,
+    "name": "Fisher Camp, Fisher Creek basin",
+    "type": "Campsite",
+    "distMi": 14.7
+   },
+   {
+    "lat": 48.575936,
+    "lng": -120.870902,
+    "elev": 6600,
+    "name": "Mesahchie basin, below the col",
+    "type": "Campsite",
+    "distMi": 4.4
+   },
+   {
+    "lat": 48.5786,
+    "lng": -120.8803,
+    "elev": 8795,
+    "name": "Mesahchie Peak",
+    "type": "Summit",
+    "distMi": null,
+    "elevFt": 8795,
+    "directions": "Hike the Easy Pass Trail 3.4 miles and about 2,900 ft to Easy Pass, then descend the far side into the Fisher Creek basin at about 5,100 ft. Leave the trail and climb off-trail to a high camp at about 6,700 ft on Mesahchie's south shoulder, then ascend northwest to the Mesahchie-Katsuk saddle and scramble to the summit."
+   },
+   {
+    "lat": 48.578449,
+    "lng": -120.888902,
+    "elev": 8683,
+    "name": "Katsuk Peak",
+    "note": "Second summit of the traverse, just west of the Mesahchie-Katsuk saddle.",
+    "type": "Summit",
+    "distMi": null,
+    "directions": "Return to the Mesahchie-Katsuk saddle and scramble west to Katsuk's summit."
+   },
+   {
+    "lat": 48.585121,
+    "lng": -120.910853,
+    "elev": 8649,
+    "name": "Kimtah Peak",
+    "note": "Third summit; the exposed red ledge that links the central peaks is the traverse's crux route-finding.",
+    "type": "Summit",
+    "distMi": null,
+    "directions": "Continue west from Katsuk across the upper Katsuk and Kimtah glaciers (crampons and a rope are worth carrying) and along the exposed red ledge that cuts across ribs and gullies, then scramble to Kimtah's summit."
+   },
+   {
+    "lat": 48.588914,
+    "lng": -120.927825,
+    "elev": 8332,
+    "name": "Cosho Peak",
+    "note": "Westernmost summit of the traverse; descend from here to the Fisher Creek trail rather than sidehilling back east high.",
+    "type": "Summit",
+    "distMi": null,
+    "directions": "Follow the ridge west from Kimtah over talus and blocky class 3 ground to Cosho Peak."
+   }
+  ],
+  "bivy": [
+   {
+    "elev": 6600,
+    "name": "Mesahchie basin, below the col",
+    "role": "main",
+    "type": "bivy",
+    "notes": "This is the base for Mesahchie and the usual first night of any Ragged Ridge traverse. From Easy Pass the line goes cross-country west-northwest, sidehilling on heather and tiresome scree at around six thousand eight hundred feet for roughly three hours to reach the basin below Mesahchie Col. It is not a trail and it is not fast — talus, sidehill and sustained scrambling are the whole character of this ridge and parties consistently underestimate the traverse. From camp Mesahchie goes by its south side, Katsuk lies about half a mile further west along the crest by its south spur and east ridge, and Kimtah is beyond that again and is rarely worth a trip on its own. Note that camping is prohibited at Easy Pass itself and in the meadows around it, so this basin or the crest bivy is where the first legal ground is. All of it is inside the park, so leave the dog at home.",
+    "water": "Running water in the basin, fed by snow above, and this is what recommends it over the ridge bivy higher up. It is the dependable choice late in a hot summer when the crest has dried out.",
+    "permit": "North Cascades National Park backcountry permit required, without exception. Permits are reserved in advance through the national online reservation system and issued by park staff shortly before the trip, by email or in person at the wilderness desk in Marblemount, with a per-person recreation fee and a small booking fee on top. Camping is in a cross-country zone rather than at a named site, and an approved bear-resistant canister is required wherever there is nothing to hang food from, which up here is everywhere. No campfires; carry a stove.",
+    "capacity": "Unimproved ground for a couple of small tents on benches in the basin under Mesahchie and Katsuk. Nothing is built here — no pads, no privy, no fire ring, and there should not be."
+   },
+   {
+    "elev": 7000,
+    "name": "Ragged Ridge crest bivy, south of Mesahchie Col",
+    "role": "main",
+    "type": "bivy",
+    "notes": "This is the higher and more committing of the two Ragged Ridge camps, about a mile west-northwest of Easy Pass. Two ways reach it: sidehill west at roughly six thousand eight hundred feet on heather and scree, or climb the grassy slope just past the pass to gain the crest near seven thousand two hundred feet and follow the ridge until the ground steepens toward the 7,690-foot point, where it turns technical. The reward is a start already on the ridge for a long traverse day toward Katsuk and Kimtah; the cost is wind, cold and the water problem. Mount Arriva goes the other way from the pass, southwest, so a party after Arriva alone gains nothing by coming up here. Pitch on gravel rather than on the heather, which is thin and slow to recover, and expect a party of more than two to be split across separate patches of ground.",
+    "water": "Seasonal and often gone. Snow patches supply it early and it is commonly dry by late summer, which is the one reason to prefer the basin below. Coming up here late in the year means carrying water or dropping into the basin to fetch it.",
+    "permit": "North Cascades National Park backcountry permit required, reserved in advance and issued by park staff before the trip. Cross-country zone camping with an approved bear canister, and no campfires. There is no self-issue option anywhere on this side of the pass — the free trailhead-kiosk permits people are used to on the forest do not exist here.",
+    "capacity": "A small high bivy on the south side of the crest, east of the 7,985-foot subpeak. Room for one or two parties on gravel and heather. Exposed, with no shelter of any kind."
+   },
+   {
+    "elev": 5136,
+    "name": "Fisher Camp, Fisher Creek basin",
+    "role": "route",
+    "type": "camp",
+    "notes": "Fisher Camp sits in the forested basin west of and well below Easy Pass, reached by carrying on over the pass and descending into Fisher Creek. It is the comfortable option and it is also the alternative approach to Kimtah that some parties prefer: rather than the long sidehill traverse along the south flank of Ragged Ridge, they drop into the basin, losing something like eighteen hundred feet, and then climb a more direct line straight back up to the crest. Whether that trade is worth it depends on snow on the traverse and on how much the party dislikes scree. Further down the valley the trail passes additional designated camps toward the Thunder Creek junction, which is how a Ragged Ridge trip can be finished as a through-hike rather than an out-and-back. The descent to this camp is real elevation that has to be regained on the way out, and it is the reason a summit-focused party stays high instead.",
+    "water": "Fisher Creek, right at the camp, and it runs all season. This is the most reliable water anywhere on the Ragged Ridge side.",
+    "permit": "North Cascades National Park backcountry permit required and reserved for this specific named site, not for a zone. Book in advance through the national online system and collect the permit from park staff shortly before the trip. Food must be stored properly; a canister is the simplest answer. No campfires, and no dogs anywhere beyond Easy Pass.",
+    "capacity": "Three designated sites — two taking a single tent each and one that will hold about four. A privy is provided. Being a named camp rather than a zone, it is reserved specifically and can simply be full."
+   }
+  ]
+ },
+ "wa_burnt_boot_peak_north_route": {
+  "waypoints": [
+   {
+    "lat": 47.510099,
+    "lng": -121.34632,
+    "elev": 2828,
+    "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+    "type": "Campsite"
+   },
+   {
+    "lat": 47.5104,
+    "lng": -121.3495,
+    "elev": 2862,
+    "name": "Dutch Miller Gap Trailhead",
+    "note": "Old end of FS Road 56, reached on foot or by bike about 7.5 mi past the vehicle gate at Dingford Creek Trailhead; self-issue Alpine Lakes Wilderness permit required, high-clearance vehicle recommended for the last miles.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Drive FS Road 56 up the Middle Fork Snoqualmie from I-90 Exit 34 to the vehicle gate at Dingford Creek Trailhead; the last miles are potholed and washboarded, so high clearance is worth having. Walk or bike the closed road about 7.5 miles beyond the gate to this old road end, where the maintained Dutch Miller Gap trail begins; this route does not use that trail."
+   },
+   {
+    "lat": 47.510123,
+    "lng": -121.345299,
+    "elev": 2812,
+    "name": "Hardscrabble Creek crossing",
+    "type": "Water",
+    "distMi": 2.8
+   },
+   {
+    "lat": 47.509820999999995,
+    "lng": -121.34559405,
+    "elev": 2900,
+    "name": "Middle Fork Snoqualmie River ford",
+    "note": "Leave the trail here and ford the river to a boulder field on the far shore; can run thigh-deep and swift in early season.",
+    "type": "Hazard",
+    "distMi": 0.1,
+    "directions": "Walk roughly 300 ft upstream from the lot and cross to the true-right (north) bank. Do not follow the Dutch Miller Gap trail — the route leaves the valley right here. In June and other high-water periods, scout upstream for a braided section or a log rather than forcing the main channel."
+   },
+   {
+    "lat": 47.508883,
+    "lng": -121.34370215,
+    "elev": 3260,
+    "name": "Cliff band / gully entrance",
+    "note": "Boulder field ends at a ~400-ft cliff band; go left into a steep gully choked with salmonberry and black currant bushes.",
+    "type": "Junction",
+    "distMi": 0.3,
+    "directions": "Straight up from the far bank: climb the boulder and talus field directly above the river for about 400 vertical feet until the rock band stops you."
+   },
+   {
+    "lat": 47.506538,
+    "lng": -121.3389724,
+    "elev": 3900,
+    "name": "Treeline at ~3,900 ft",
+    "note": "Gully tops out in scattered timber; leave the brush here and angle SSE cross-country toward the talus slopes.",
+    "type": "Junction",
+    "distMi": 0.8,
+    "directions": "Angle left (west) off the boulder field into the gully and force your way up it. This is real bushwhacking through salmonberry and black currant, not a trail, and it is the slowest ground of the day. The gully tops out where the brush gives way to timber."
+   },
+   {
+    "lat": 47.503724,
+    "lng": -121.33329669999999,
+    "elev": 5800,
+    "name": "Steep snow ramp below north wall",
+    "note": "A persistent snow ramp crosses the talus below Burnt Boot's north face; can hold snow into September and is the crux of the descent in reverse.",
+    "type": "Hazard",
+    "distMi": 1.4,
+    "directions": "Traverse upward through the trees until they run out onto open talus, then work up and climber's-left toward the low notch beside Point 5,841 — that notch is the key route-finding target. Above roughly 5,400 ft, pick a line through talus and boulders that keeps you off the steepest snow; the heather and cedar benches on this stretch give the easiest going."
+   },
+   {
+    "lat": 47.502317,
+    "lng": -121.33045885,
+    "elev": 5750,
+    "name": "Pass at Point 5,841",
+    "note": "Low saddle between the Burnt Boot summit block and neighboring Point 5,841; gain the ridge here for the final scramble.",
+    "type": "Junction",
+    "distMi": 1.7,
+    "directions": "The last couple of hundred vertical feet to the notch are the ramp itself: firm, sustained snow. An ice axe is required and crampons or microspikes are worth having early season — this is genuine self-arrest terrain, not a patch to walk across. Near the top, watch for a moat between snow and rock; a short traverse beneath the snow edge is sometimes needed to reach solid ground."
+   },
+   {
+    "lat": 47.5009,
+    "lng": -121.3276,
+    "elev": 6540,
+    "name": "Burnt Boot Peak",
+    "note": "Class 3 summit block with a short ridge scramble east from the 5,841 pass; views to Lemah Mountain and Overcoat Peak.",
+    "type": "Summit",
+    "distMi": 2,
+    "directions": "A short class 3-4 ridge step east off the notch, then boulder-hopping up the last of the talus to the summit block. Stay on this line: the neighbouring northwest gully is reported to hold class 4 ground and is not the way up."
+   }
+  ],
+  "bivy": [
+   {
+    "why": "An established site near the river ford; the summit day starts right across the water, so you leave the packs in camp and the walk-out stays easy.",
+    "elev": 2828,
+    "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+    "role": "main",
+    "type": "camp",
+    "notes": "The staging camp for the whole Middle Fork half of this zone, and the answer to the question of what to do with a seven-mile road walk. Forest Road 56 is rough — potholes, ruts and washed river-rock sections that want high clearance — and it is gated at Dingford Creek, so the last roughly seven miles to the horse camp are closed road with about 1,300 ft of gain. That stretch is legal and pleasant to bike and most parties do, then walk from here; a mountain bike is the right tool, a gravel bike is survivable. The camp itself is low, forested and buggy, but it is quiet and it sits at the foot of everything. Burnt Boot Peak is climbed from here by fording the Middle Fork — cold and thigh-deep at ordinary summer flows, and not to be attempted in high water — and then working up the northwest side to the gully system and the northeast gully at around 5,800 ft. The boot path to Hardscrabble Lakes leaves the old road about half a mile below the camp, marked by a large broken log lying across the road; it is easy to walk past. Continuing up-valley on foot the trail runs about six more miles to the old Camp Pedro area and on toward Dutch Miller Gap. Season is May into October at this elevation, but the peaks above hold snow until July.",
+    "water": "The Middle Fork Snoqualmie River and Hardscrabble Creek, both right at camp and both reliable",
+    "nights": [
+     1,
+     2
+    ],
+    "permit": "Free self-issue Alpine Lakes Wilderness permit at the Dingford Creek gate. Northwest Forest Pass to park at the gate. Group limit twelve including stock. Fires are legal at this elevation and the camp has established rings, but wood is picked over and summer burn bans are common on this district.",
+    "capacity": "Large — an old horse camp with a broad clearing and riverside sites near Hardscrabble Creek; several parties, stock included"
+   }
+  ]
+ },
+ "wa_guye_peak_improbable_traverse": {
+  "waypoints": [
+   {
+    "lat": 47.44542,
+    "lng": -121.42353,
+    "elev": 3120,
+    "name": "Alpental Ski Area / Snow Lake Trailhead parking lot",
+    "note": "Alpental Ski Area parking lot, the shared start for all Guye Peak routes. Stay off the private Strasse roads on the way to the talus below the west face.",
+    "type": "Trailhead",
+    "elevFt": 3120,
+    "directions": "From I-90 Exit 52 (West Summit) at Snoqualmie Pass, turn north onto Alpental Road, pass under the freeway, keep right at the fork just beyond the Pacific Crest Trail access, and drive about 1.4 miles to the Alpental Ski Area lot, with the Snow Lake trailhead across the road. A Northwest Forest Pass is required. Do not drive or park on the private Strasse roads off the access road."
+   },
+   {
+    "lat": 47.44,
+    "lng": -121.411,
+    "elev": 3600,
+    "name": "Talus cone base / climbing start",
+    "type": "landmark",
+    "distMi": 0.3,
+    "elevFt": 3600
+   },
+   {
+    "lat": 47.441,
+    "lng": -121.4095,
+    "elev": 3900,
+    "name": "Lunch Ledge belay (~300 ft on route)",
+    "type": "landmark",
+    "distMi": 0.4,
+    "elevFt": 3900
+   },
+   {
+    "lat": 47.44203,
+    "lng": -121.40875,
+    "elev": 5168,
+    "name": "Guye Peak summit (south summit, has the summit register; traverse endpoint)",
+    "type": "Summit",
+    "elevFt": 5168
+   }
+  ],
+  "bivy": [
+   {
+    "elev": 2283,
+    "name": "Denny Creek Campground, I-90 exit 47",
+    "role": "main",
+    "type": "camp",
+    "notes": "The nearest developed campground to the Alpental trailhead, roughly a twenty-minute drive back down I-90 and then three miles up the Denny Creek road. The sensible answer for a party arriving late the night before a Tooth or Chair Peak day, since it needs no wilderness permit and no early-morning decisions. Sites go quickly on summer weekends; book ahead rather than driving up hoping. In winter this option disappears entirely and you are back to sleeping in the valley towns or driving up in the dark.",
+    "water": "Potable water provided during the operating season.",
+    "permit": "Standard campground fee, reserved through recreation.gov up to six months ahead; a small number of first-come sites. No wilderness permit needed, and no trailhead pass required to sleep here. Seasonal — closed outside the summer months, so it is not an option for a winter climb.",
+    "capacity": "About 33 sites, most reservable, including electric and double sites plus one group site"
+   },
+   {
+    "elev": 1535,
+    "name": "Tinkham Campground, I-90 exit 42",
+    "role": "main",
+    "type": "camp",
+    "notes": "Further down the valley than Denny Creek, about 1.5 miles in on Forest Road 55 from exit 42, and the usual fallback when Denny Creek is booked out. The extra driving costs perhaps fifteen minutes on the approach next morning, which matters little against a ten-hour climbing day. Like every developed site on this stretch of I-90 it is a summer-only option. It sits well below the pass, low in the South Fork valley.",
+    "water": "Water availability here varies by year and is not guaranteed — confirm before relying on it and carry enough for the night otherwise.",
+    "permit": "Campground fee via recreation.gov; seasonal operation only, closed outside the summer months. No wilderness permit or trailhead pass involved.",
+    "capacity": "Small forested Forest Service campground, reservable sites"
+   }
+  ]
+ },
+ "wa_mount_redoubt_south_face": {
+  "waypoints": [
+   {
+    "lat": 49.033,
+    "lng": -121.4025,
+    "elev": 2600,
+    "name": "Depot Creek Road washout",
+    "note": "The road washout, where the Depot Creek approaches to Mount Rahm and Southeast Mox Peak also start.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Access is from the Canadian side, off the Chilliwack River Road. Turn onto Depot Creek Road, a rough dirt spur that has been washed out in places, and drive it to where the washout ends vehicle travel at roughly 2,600 feet; high clearance helps, and it is best driven from mid-summer through early fall. Everything above the parking is on foot, including the international border crossing at Monument 65 up the Depot Creek valley. If you plan to camp at Ouzel Lake, arrange a North Cascades backcountry camping permit through recreation.gov or the Wilderness Information Center before the trip."
+   },
+   {
+    "lat": 49.0009153,
+    "lng": -121.3348472,
+    "elev": 2700,
+    "name": "Monument 65 (US-Canada border)",
+    "note": "",
+    "type": "Junction",
+    "distMi": 1.3
+   },
+   {
+    "lat": 48.977306,
+    "lng": -121.284785,
+    "elev": 3800,
+    "name": "Depot Creek Falls",
+    "note": "~950 ft sliding horsetail falls; fixed handlines assist crossing the slippery slabs at its base, a common wet/exposed pinch point on the approach.",
+    "type": "Water",
+    "distMi": 3
+   },
+   {
+    "lat": 48.9623,
+    "lng": -121.2633,
+    "elev": 5700,
+    "name": "Ouzel Lake",
+    "note": "Flat sandbar at the meadow's edge is the standard base camp for Redoubt and Spickard; reliable running water, well-cairned slabs lead up from here toward the glacier.",
+    "type": "Campsite",
+    "distMi": 6.2
+   },
+   {
+    "lat": 48.96092813333333,
+    "lng": -121.27613333333333,
+    "elev": 6700,
+    "name": "Redoubt Glacier snout",
+    "note": "Rope up and put on crampons here where the slabs above Ouzel Lake give way to the glacier; open crevasses are more exposed early season.",
+    "type": "Junction",
+    "distMi": 7
+   },
+   {
+    "lat": 48.95972775,
+    "lng": -121.2873625,
+    "elev": 7200,
+    "name": "High camp, head of Redoubt Glacier",
+    "note": "Rocky knoll with southern views used as an optional high camp roughly 2 hrs above Ouzel Lake, shortening summit day.",
+    "type": "Campsite",
+    "distMi": 7.7
+   },
+   {
+    "lat": 48.9592133,
+    "lng": -121.292175,
+    "elev": 7800,
+    "name": "Col below the flying buttress / cannonhole notch",
+    "note": "Low point on the south ridge requiring a short low-5th-class move past a chockstone-choked 'cannon slot'; terrain drops off abruptly to the glacier on the north side.",
+    "type": "Hazard",
+    "distMi": 8
+   },
+   {
+    "lat": 48.95782,
+    "lng": -121.300744,
+    "elev": 8969,
+    "name": "Mount Redoubt summit",
+    "note": "Final ~50 ft of exposed Class 4 rock to the true summit — the summit block itself is notoriously loose, rotten Skagit gneiss, so test every hold; complex ridge crest is easy to lose in poor visibility, plan the 3-rappel descent before committing.",
+    "type": "Summit",
+    "distMi": 8.6
+   }
+  ],
+  "bivy": [
+   {
+    "name": "Ouzel Lake",
+    "role": "main",
+    "type": "camp"
+   },
+   {
+    "name": "High camp, head of Redoubt Glacier",
+    "role": "main",
+    "type": "camp"
+   }
+  ]
+ },
+ "wa_southeast_mox_peak_se_rib": {
+  "waypoints": [
+   {
+    "lat": 49.033,
+    "lng": -121.4025,
+    "elev": 2350,
+    "name": "Depot Creek Road parking / trailhead",
+    "note": "Standard Depot Creek/Chilliwack Lake Road (Canada) trailhead for Mox Peaks/Redoubt approaches, via Depot Creek Falls and Ouzel Lake.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "This trailhead is on the Canadian side of the border: follow Chilliwack Lake Road in BC to the abandoned logging spur at Depot Creek, where the parking sits at roughly 2,350 ft. From there the approach walks the old roadway grade, taking the left-hand fork, about a mile to the Monument 65 border marker, where you cross into North Cascades National Park and should sign in at the wilderness-permit kiosk."
+   },
+   {
+    "lat": 49.0009153,
+    "lng": -121.3348472,
+    "elev": 2850,
+    "name": "Monument 65 (US-Canada border)",
+    "note": "Border obelisk and North Cascades NP trail register/kiosk in old growth ~200 yd past the parking intersection; register for backcountry entry here.",
+    "type": "Junction",
+    "distMi": 1.2
+   },
+   {
+    "lat": 48.977306,
+    "lng": -121.284785,
+    "elev": 4760,
+    "name": "Depot Creek Falls handline/cable step",
+    "note": "Class 3 scramble past a ~967-ft waterfall on wet, slippery rock; an old cable/handline aids a steep, misty 8-ft rock step.",
+    "type": "Hazard",
+    "distMi": 4.5
+   },
+   {
+    "lat": 48.96444,
+    "lng": -121.26472,
+    "elev": 5700,
+    "name": "Ouzel Lake camp",
+    "note": "Flat sandy/gravelly moraine benches above the lake outlet; established high-camp for Chilliwack-range climbs, ~9+ hrs / 3,550 ft above the cars.",
+    "type": "Campsite",
+    "distMi": 6.2
+   },
+   {
+    "lat": 48.95682248780488,
+    "lng": -121.26132985365854,
+    "elev": 7150,
+    "name": "Redoubt Glacier saddle / high camp",
+    "note": "Broken buttress SW of Ouzel Lake tops out on rock outcrops at this glacier-edge saddle; rope up here for crevassed glacier travel, visibility often poor.",
+    "type": "Junction",
+    "distMi": 8
+   },
+   {
+    "lat": 48.95047456097561,
+    "lng": -121.25850473170732,
+    "elev": 8200,
+    "name": "Col of the Wild",
+    "note": "Contour ~2 mi of moderately steep snow on the Redoubt Glacier to this col between the Mox Peaks; final ~100 ft is loose talus over sand.",
+    "type": "Hazard",
+    "distMi": 9.5
+   },
+   {
+    "lat": 48.94835858536585,
+    "lng": -121.25756302439024,
+    "elev": 8300,
+    "name": "Gendarme notch below SE Mox",
+    "note": "Class 2-3 ledges and a Class 4 headwall gain the high notch on the west side of the summit tower; rock is notably loose with high exposure.",
+    "type": "Hazard",
+    "distMi": 10
+   },
+   {
+    "lat": 48.947089,
+    "lng": -121.256998,
+    "elev": 8504,
+    "name": "Southeast Mox Peak (Hard Mox) summit",
+    "note": "Three pitches up to 5.5 (mostly Class 3-4 on the final pitch) above the notch to the true summit; descend by downclimbing/short-rappelling back to the notch.",
+    "type": "Summit",
+    "distMi": 10.3
+   }
+  ],
+  "bivy": [
+   {
+    "name": "Ouzel Lake camp",
+    "role": "main",
+    "type": "camp"
+   }
+  ]
+ },
+ "wa_mount_carrie_se_route": {
+  "waypoints": [
+   {
+    "lat": 47.96963,
+    "lng": -123.86379,
+    "elev": 1684,
+    "name": "Sol Duc Hot Springs Resort campground",
+    "type": "Campsite"
+   },
+   {
+    "lat": 47.955249,
+    "lng": -123.835839,
+    "elev": 1970,
+    "name": "Sol Duc Trailhead",
+    "note": "",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Do not drive to Hurricane Ridge — there is no established approach to Carrie from there, and essentially every party starts at Sol Duc instead. From US-101 near Lake Crescent, turn up Sol Duc Hot Springs Road and follow it to the end at the Sol Duc River trailhead, around 2,000 ft. The maintained trail toward Sol Duc Falls and the Deer Lake junction leaves from here."
+   },
+   {
+    "lat": 47.927737,
+    "lng": -123.823777,
+    "elev": 3526,
+    "name": "Deer Lake",
+    "type": "Water",
+    "distMi": 2.7
+   },
+   {
+    "lat": 47.909836,
+    "lng": -123.733915,
+    "elev": 4744,
+    "name": "Heart Lake",
+    "type": "Campsite",
+    "distMi": 18.5
+   },
+   {
+    "lat": 47.9092533,
+    "lng": -123.708383,
+    "elev": 5000,
+    "name": "Cat Basin / High Divide",
+    "type": "Campsite",
+    "distMi": null,
+    "elevFt": 5000,
+    "directions": "Hike past Sol Duc Falls and stay on the Sol Duc River Trail past the Deer Lake junction, climbing about 7 more miles up the valley to Heart Lake, the last reliable water. Climb about half a mile to the High Divide crest and turn east on the primitive trail toward Cat Basin."
+   },
+   {
+    "lat": 47.890988,
+    "lng": -123.664591,
+    "elev": 5543,
+    "name": "Boston Charlie's Camp",
+    "type": "Campsite",
+    "distMi": 12.8
+   },
+   {
+    "lat": 47.894273,
+    "lng": -123.649285,
+    "elev": 6995,
+    "name": "Mount Carrie",
+    "type": "Summit",
+    "distMi": null,
+    "elevFt": 6995,
+    "directions": "Follow the High Divide trail to its end, then the thin path along the exposed south side of Cat Peak to the Catwalk, a narrow class 2-3 rock and heather ridge where a fall could be fatal. Push through brush to Boston Charlie's Camp, switchback up Carrie's southwest ridge, contour around the top of the loose south-facing scree basin near 6,500 ft, and finish at the true summit on the basin's far right (east) end."
+   }
+  ],
+  "bivy": [
+   {
+    "elev": 4744,
+    "name": "Heart Lake",
+    "role": "main",
+    "type": "camp",
+    "notes": "The most useful camp in the whole zone for a climber. It sits just under eight miles in, a short climb below the High Divide, and it is the last camp on maintained trail with easy water before the route to Mount Carrie, Ruth Peak and Mount Fairchild leaves the trail for good. From here you gain the divide, follow it past Cat Peak, cross the exposed class 3 ridge known as the Catwalk, and the climbing starts. Parties who miss the permit sometimes take a Seven Lakes Basin camp such as Lunch Lake instead, but that puts you off the direct line and adds side-hilling in the morning. Fill every bottle here — the stretch from the divide out to the first Bailey Range camps carries no running water.",
+    "water": "Reliable — the lake and the creek feeding it, all season; this is the last dependable running water for a long way",
+    "permit": "Olympic wilderness permit required, quota camp booked for a specific night on the federal booking site. Reservations for the summer season open in the spring and the High Divide camps are among the fastest to go in the park, often within minutes. Bear canisters mandatory, no campfires.",
+    "capacity": "A small number of designated sites under a nightly cap, with a vault toilet; group parties must use the designated group site"
+   },
+   {
+    "name": "Cat Basin",
+    "role": "main",
+    "type": "camp",
+    "notes": "Cat Basin lies just below the junction at roughly 5,042 ft where the High Divide trail meets the way into the Bailey Range, so it is the last sheltered ground on the approach before the route turns cross-country beneath Cat Peak. Parties heading for Mount Carrie use it to shorten the following morning and to get below the wind, since the divide itself is fully exposed. It is genuinely primitive — expect to be finding your own flat spot on durable ground, and expect the sites to be scattered rather than obvious. In heavy snow years the basin fills late and the traverse out to the Catwalk holds steep snow well into July.",
+    "water": "Streams in the basin early in the season, unreliable by late summer; carry from Heart Lake if the year has been dry",
+    "permit": "Olympic wilderness permit required. This one is worth phoning the park's wilderness information office about rather than assuming — the primitive and cross-country parts of this area are not all bookable through the standard online map, and staff issue those permits directly. Bear canisters mandatory, campfires banned outright at this height.",
+    "capacity": "A primitive designated area rather than a developed camp; a handful of tent spots, no toilet you should count on"
+   },
+   {
+    "elev": 1684,
+    "name": "Sol Duc Hot Springs Resort campground",
+    "role": "route",
+    "type": "camp",
+    "notes": "The drive-in staging base for every objective in this zone except Mount Angeles, a couple of miles short of the end of the Sol Duc Hot Springs Road where the trailhead for the High Divide and Appleton Pass sits. Climbers use it the night before, because the walk to Heart Lake or Appleton Pass is long enough that leaving Port Angeles in the morning wastes the day. It opens with the season, roughly late March into late October, and it fills solidly on summer weekends. It is a staging base and nothing more — from here you still have the entire approach ahead of you, and every camp above it is permit-controlled.",
+    "water": "Potable water and flush toilets in the comfort stations through the operating season",
+    "permit": "No wilderness permit — this is a frontcountry campground with a nightly fee, taken on the federal recreation booking site or through the resort. Park entrance fee applies. Fires are allowed in the provided rings here, unlike anywhere you are going above it.",
+    "capacity": "Around 82 tent sites plus a smaller RV loop; most tent sites are reservable and a handful are held back first-come"
+   },
+   {
+    "elev": 5543,
+    "name": "Boston Charlie's Camp",
+    "role": "route",
+    "type": "bivy",
+    "notes": "This is the first camp on the far side of the Catwalk and the recognised start of the Bailey Range proper. It matters because it puts you directly at the foot of Mount Carrie's southwest ridge, where the route gains around 2,000 ft in under a mile on a semi-cairned bootpack, so a party camped here can be on the summit early and off the loose ground before the afternoon. Getting to it means crossing the exposed class 3 ridge between Cat Peak and Carrie with a full pack, which is the crux of the approach for most people and not somewhere to be in wet weather. The water is the honest drawback and the reason some parties push straight through to the basins beyond.",
+    "water": "Poor and the standing complaint about the place — a shallow sinkhole pond that is often silty and stagnant, and nothing else nearby. Filter and treat, and consider carrying from Heart Lake or Cat Basin",
+    "permit": "Covered by an Olympic wilderness cross-country permit, which for the Bailey Range is arranged directly with the park's wilderness information office rather than booked as a named campsite online. Bear canisters mandatory. No fires. Camp on durable surfaces — snow, rock or gravel — and pack out everything.",
+    "capacity": "Informal cross-country bivy sites for a couple of small parties; no facilities of any kind"
+   },
+   {
+    "name": "Cat Basin / High Divide",
+    "role": "hidden"
+   }
+  ]
+ },
+ "wa_ultramega_ok": {
+  "waypoints": [
+   {
+    "lat": 48.55,
+    "lng": -120.6306,
+    "elev": 4310,
+    "name": "SR-20 Burgundy Col Pullout",
+    "note": "Long unmarked pullout on the east shoulder of SR-20 near milepost 165-166, about 4 miles east of Washington Pass; the climber's trail drops down the embankment on the east side.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "This route starts from a long, unmarked pullout on the east shoulder of State Route 20 near milepost 166, about 3.75 miles east of Washington Pass and directly across the valley from Silver Star Mountain, at roughly 4,310 feet. A climber's path drops down the embankment on the east side of the pullout into loose talus and forest, and you'll pass a registration box a few minutes down the trail."
+   },
+   {
+    "lat": 48.56803,
+    "lng": -120.629805,
+    "elev": 4080,
+    "name": "Early Winters Creek Crossing",
+    "note": "Trail descends ~200 ft from the pullout to ford/log-cross Early Winters Creek; last reliable, easy water before the steep climb begins.",
+    "type": "Water",
+    "distMi": 0.2
+   },
+   {
+    "lat": 48.552689650944515,
+    "lng": -120.60337830920488,
+    "elev": 6460,
+    "name": "The Bench",
+    "note": "Flat forested camping bench with multiple established tent sites and views toward the Liberty Bell group; common first-night camp for a two-day trip.",
+    "type": "Campsite",
+    "distMi": 1.8
+   },
+   {
+    "lat": 48.554424,
+    "lng": -120.592209,
+    "elev": 7770,
+    "name": "Burgundy Col",
+    "note": "7,770-ft notch gained via 1,000+ ft of loose ball-bearing scree; routes on the north face are reached by scrambling/downclimbing loose rock or snow left from here.",
+    "type": "Junction",
+    "distMi": 2.6
+   },
+   {
+    "lat": 48.55419895307295,
+    "lng": -120.59179453796625,
+    "elev": 7700,
+    "name": "Twin-crack start",
+    "note": "~5-10 min scramble down and around the north face from the col to a twin-crack system with obvious loose blocks about 60 ft up; roped climbing begins here.",
+    "type": "Junction",
+    "distMi": 2.7
+   },
+   {
+    "lat": 48.553455,
+    "lng": -120.590745,
+    "elev": 8483,
+    "name": "Burgundy Spire Summit",
+    "note": "P8 climbs left past an old bolt toward the top; parties who lose the line after P7 traverse ledges onto the North Face route's 5.10a squeeze chimney to finish, then downclimb/scramble or use the North Face rappel line to retreat.",
+    "type": "Summit",
+    "distMi": 3.3
+   }
+  ],
+  "bivy": [
+   {
+    "elev": 7800,
+    "name": "Burgundy Col high camp — west side, the Wine Spires",
+    "role": "main",
+    "type": "bivy",
+    "notes": "The narrow saddle between Burgundy Spire and the ridge, and the standard high camp for the Wine Spires and for the Silver Star Glacier approached from the highway side. Published elevations disagree by a couple of hundred feet, with figures from roughly 7,720 to 7,950 in circulation, so treat any single number as approximate. It is exposed to wind from both sides and several parties have dropped back down the west slope to sleep after a rough night. Camping here removes about 1,500 ft of the scree from summit day, which is most of the argument for carrying overnight gear up it.",
+    "water": "No spring or stream. Parties melt snow from the lingering patches on the glacier side of the col, which normally hold into late summer but can be rock-hard in the morning or gone entirely in a dry, late season. Many simply haul all their water up the scree, which is the single heaviest decision on this approach.",
+    "permit": "None. Okanogan-Wenatchee National Forest, outside any designated wilderness — no quota, no reservation and no self-issue permit, unlike the North Cascades park zones a few miles west.",
+    "capacity": "Two to four rock-ringed bivy platforms; roughly one is level enough for a two-person tent, so a large party should expect to sleep scattered or send some members back down"
+   },
+   {
+    "elev": 6400,
+    "name": "Burgundy Creek bench camp — west side",
+    "role": "main",
+    "type": "camp",
+    "notes": "The flat, sheltered alternative to sleeping at the col, in trees before the timbered rib gives way to open scree. Reports consistently call it the more pleasant camp of the two, at the cost of extra vertical on summit morning. Elevation is quoted anywhere from about 6,400 to 6,500 ft depending on which flat spot a party used. Its value is almost entirely the spring: if that has failed, the bench loses most of its advantage over the col.",
+    "water": "The most dependable water on this approach, but NOT from the obvious place. The creek shown on maps immediately east of the bench is frequently dry, while a spring roughly ten minutes north of camp keeps running well into September in most years. Confirm it before committing, and expect insects around it.",
+    "permit": "None required. Okanogan-Wenatchee National Forest, non-wilderness, so no permit or reservation applies.",
+    "capacity": "Several established tent spots on a wooded bench, with a large boulder and an old fire ring as the usual landmark; comfortably three or four tents"
+   },
+   {
+    "elev": 3600,
+    "name": "Lone Fir Campground, SR 20",
+    "role": "main",
+    "type": "camp",
+    "notes": "A roadside vehicle campground rather than a site on any approach — it is for sleeping the night before, not for the climb. It opens around May and closes with the first serious snow, tracking the same window as everything else here. The whole area is gated by the SR 20 winter closure, which shuts in late November or early December and reopens in spring, with the date driven by avalanche work and storm damage rather than the calendar. In closed months the pullout is inside the gated section and the approach becomes a long ski or snowmobile trip.",
+    "water": "No drinking water at the campground. Early Winters Creek runs alongside and needs filtering; Klipchuck and Early Winters campgrounds, farther east, have drinking water in season.",
+    "permit": "Per-night campground fee; no wilderness permit involved. The unmarked Silver Star Creek pullout that starts the west approach is not itself a signed fee site — check current signage rather than assuming either way.",
+    "capacity": "27 developed first-come, first-served sites for tents and small vehicles"
+   },
+   {
+    "elev": 7200,
+    "name": "Upper scree benches below Burgundy Col — west side",
+    "role": "route",
+    "type": "bivy",
+    "notes": "Not an established campsite so much as a fallback for a party that has run out of daylight or water partway up the talus. The main reason to know about them is that the water situation on this hillside is patchy rather than uniform, so a dry creek at the wooded bench does not necessarily mean a dry mountainside above it. Anyone counting on this should carry a stove and be prepared to find nothing.",
+    "water": "Genuinely unreliable and conditions-dependent. At least one party found a trickle running here in a season when the bench camp creek below was dry, which makes it worth checking on the way up, but nothing about it is dependable enough to plan a camp around.",
+    "permit": "None. Non-wilderness National Forest land; no permit, quota or registration.",
+    "capacity": "Improvised, one or two small parties at most; flat ground has to be found or built rather than chosen"
+   },
+   {
+    "name": "The Bench",
+    "role": "hidden"
+   }
+  ]
+ },
+ "wa_vasiliki_ridge_standard": {
+  "waypoints": [
+   {
+    "lat": 48.549,
+    "lng": -120.630965,
+    "elev": 4300,
+    "name": "Wine Spires / Burgundy Col pullout, SR-20",
+    "note": "Broad highway shoulder near milepost 166, ~3.7-4 mi east of Washington Pass; boot path drops from the pavement into trees toward Early Winters Creek.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "Park at the unsigned Wine Spires pullout on SR-20, a broad highway shoulder about 3.7 miles east of Washington Pass and roughly 0.7 mile past the Cutthroat Lake Road turnoff, near milepost 166, at about 4,300 feet. North Cascades Highway 20 over Washington Pass is open only seasonally, typically from mid-April until a winter closure that comes between mid-November and early December, depending on weather and snowpack, so the pullout is inaccessible outside that window."
+   },
+   {
+    "lat": 48.56803,
+    "lng": -120.629805,
+    "elev": 4080,
+    "name": "Early Winters Creek log crossing",
+    "note": "Climbers' path crosses on logs almost immediately below the highway; last reliable, easy water until the Bench.",
+    "type": "Water",
+    "distMi": 0.3
+   },
+   {
+    "lat": 48.55368,
+    "lng": -120.60556,
+    "elev": 6000,
+    "name": "The Ledge bivy",
+    "note": "Small established bivy shelf passed on the climbers' trail about two miles in, below the main Bench basin.",
+    "type": "Campsite",
+    "distMi": 2
+   },
+   {
+    "lat": 48.554232,
+    "lng": -120.601804,
+    "elev": 6460,
+    "name": "The Bench",
+    "note": "Flat camping basin (~2 hrs up from the highway) used as a base camp for Wine Spires/Vasiliki Ridge objectives; last dependable water before the col in early season snowmelt.",
+    "type": "Campsite",
+    "distMi": 2.3
+   },
+   {
+    "lat": 48.55552,
+    "lng": -120.59304,
+    "elev": 7800,
+    "name": "Burgundy Col",
+    "note": "Ridge-gain saddle ~3 mi/3-4 hrs from the highway; Vasiliki Tower sits immediately on the left entering the col — turn north here onto Vasiliki Ridge toward Ares Tower.",
+    "type": "Junction",
+    "distMi": 3
+   },
+   {
+    "lat": 48.5582188,
+    "lng": -120.59447399999999,
+    "name": "Vasiliki Ridge Class 4 traverse",
+    "note": "Exposed, loose 4th-class ridge scrambling north from the col/Bench toward Ares Tower; rope up for parties uncomfortable with unroped exposure.",
+    "type": "Hazard",
+    "distMi": 3.3
+   },
+   {
+    "lat": 48.560018,
+    "lng": -120.59543,
+    "elev": 8203,
+    "name": "Ares Tower summit",
+    "note": "Fixed rappel anchor at the true summit block (surveyed 8,202.8 ft); descend by rappelling into the notch to reverse the route.",
+    "type": "Summit",
+    "distMi": 3.5
+   }
+  ],
+  "bivy": [
+   {
+    "elev": 6450,
+    "name": "Bench Camp — larch bench above the Wine Spires pullout",
+    "role": "main",
+    "type": "camp",
+    "notes": "The one genuinely used high camp on the Kangaroo Ridge side, reached by a steep switchbacking climbers' trail that gains roughly 2,000 ft from the highway. It is the sensible base for Vasiliki Ridge and Vasiliki Tower, for the west side of Juno Tower, and for linking two or three routes over a weekend rather than re-walking the approach each morning. Juno's east-side routes are a different problem — a 2.5 to 3.5 hour approach with a valley camp in Silver Star Creek — and this camp does not serve them. Bugs can be bad in July; water availability is what actually varies.",
+    "water": "Present early in the season from snowmelt and the creek drainage, but limited to non-existent by late summer and early autumn. Higher up, a tarn around 7,100 ft and year-round snow at Burgundy Col are the late-season backups.",
+    "permit": "None — no reservation, no quota, no backcountry permit. Northwest Forest Pass for the vehicle at the pullout below.",
+    "capacity": "Several established tent spots among the larches; the standard base for the north end of the ridge"
+   },
+   {
+    "name": "The Bench",
+    "role": "hidden"
+   }
+  ]
+ },
+ "wa_hagan_mountain_south": {
+  "waypoints": [
+   {
+    "lat": 48.7507,
+    "lng": -121.556,
+    "elev": 800,
+    "name": "Baker River Trailhead",
+    "note": "End of FR 1107022; Northwest Forest Pass required for day parking and a self-issue Noisy-Diobsud Wilderness permit is at the kiosk (confirm current FR 1107 access - a 2025 washout has intermittently closed the road at mile 4).",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "From Sedro-Woolley, follow SR 20 east 16 miles to milepost 82, turn north on Baker Lake Road (FR 11) for 14 miles to Baker Dam Road, cross the Upper Baker Dam, continue 8 miles on FR 1107, then turn onto spur FR 1107022 and follow it to the road-end trailhead. Pavement ends at Baker Dam Road; everything beyond it is gravel Forest Service road."
+   },
+   {
+    "lat": 48.666193,
+    "lng": -121.590559,
+    "elev": 4415,
+    "name": "Upper Watson Lake",
+    "note": "This pin is the lake itself, not the Hagan Mountain summit. Designated backcountry campsites on rock outcroppings along the upper lake with a privy; no campfires allowed - last reliable, easy water before the route goes cross-country.",
+    "type": "Campsite",
+    "distMi": 3,
+    "directions": "Start on the maintained Anderson-Watson Lakes Trail 611 from the road end. Where the tread splits at about 4,700 ft, take the left (Watson) branch - the right fork drops half a mile to lower Anderson Lake - then climb roughly another half mile to the saddle near 4,800 ft where the trail crosses into the Noisy-Diobsud Wilderness, and descend from it to the lakes at about 4,400 ft. This is the last graded trail on the route; everything above the upper lake is cross-country."
+   },
+   {
+    "elev": 5300,
+    "name": "~5,300-ft saddle below Mt. Watson",
+    "note": "Cross-country gain point beyond the maintained trail: traverse rock slabs, scree and lingering snowfields beneath Mt. Watson to top this saddle, then drop through heather toward the Diobsud basin.",
+    "type": "Junction",
+    "directions": "Leave the maintained trail at the upper lake and go cross-country, climbing toward the terminal moraine below Mt. Watson. Traverse rock slabs, scree and lingering snowfields beneath the peak to top the roughly 5,300 ft saddle. There is no tread, no signage and no marked line from here on, so navigate deliberately with map and compass or GPS rather than expecting to follow anything."
+   },
+   {
+    "name": "Uppermost Diobsud Lake",
+    "note": "Established rough camp in the upper Diobsud Lakes basin used as a staging point before continuing north toward the Bacon-Hagan saddle; roughly 6 hours of travel from the trailhead.",
+    "type": "Campsite",
+    "directions": "Drop off the saddle through open heather and easy slopes into the Diobsud basin, aiming for the uppermost pair of the four Diobsud Lakes. Heather and open ground with route-finding required, but no technical terrain. On-file timing puts this camp at roughly 6 to 6.5 hours and about 7.4 miles from the trailhead, with around 3,600 ft of gain and 500 ft of loss, and it is the standard base for the south-slopes climb."
+   },
+   {
+    "elev": 4553,
+    "name": "Hidden Lake (Bacon-Hagan saddle)",
+    "note": "Small unofficial-name tarn in the low saddle between Bacon Peak and Hagan Mountain, draining to Hidden Creek; reliable water and a flat-enough bivy if needed.",
+    "type": "Water"
+   },
+   {
+    "lat": 48.74893,
+    "lng": -121.496492,
+    "elev": 5024,
+    "name": "Blum Lakes",
+    "type": "Water"
+   },
+   {
+    "name": "Cliff-band forest slopes, south flank of Hagan",
+    "note": "Steep bushwhack north through timber past two cliff bands to break out onto open heather and grass on Hagan's south side - the most sustained brush/route-finding crux of the approach.",
+    "type": "Hazard",
+    "directions": "From the tarn, bushwhack north up steep forest, working through two distinct rock cliff bands - this is the sustained route-finding crux of the whole approach. Pick brushy ramps and weaknesses through each band to keep the ground climbable; above them the timber breaks out onto open heather and grass benches on Hagan's south flank around 6,000-6,400 ft, with seasonal snowmelt water and rough camps. Mark your line through the bands with photos, cairns or a GPS track before going higher: the descent reverses this exact ground, the weaknesses you threaded coming up are hard to spot from above, and the descent is consistently reported as slower and more error-prone than the climb."
+   },
+   {
+    "name": "Scree/talus couloir col, SW end of Hagan",
+    "note": "Ascend a broad, loose scree-and-talus couloir to a col near the southwest end of the summit crags; this is the same col the descent down-climbs back to the heather benches - watch for rockfall onto parties below.",
+    "type": "Hazard",
+    "directions": "From the heather benches, ascend a broad talus-and-scree couloir to a col near the southwest end of the Hagan summit crags, around 7,000 ft. The couloir is loose the whole way - helmets on, and keep the party either tight together or well spread out rather than stacked, since anything kicked here runs straight onto whoever is below. This is the same col the descent downclimbs back to the benches."
+   },
+   {
+    "lat": 48.724455,
+    "lng": -121.492005,
+    "elev": 7067,
+    "name": "Hagan Mountain summit",
+    "note": "Class 2-3 scrambling up slabs from the col to the summit ridge; several rocky bumps along the crest, so identify the true high point before topping out.",
+    "type": "Summit",
+    "directions": "From the col at the southwest end of the crags, make a rising, crevasse- and moat-aware traverse around the ice apron of the Hagan Glacier to reach the second col, the one between Hagan's twin summits. This short glacier section is the technical crux of the route despite the Class 2-3 billing: carry rope, harness and a crevasse-rescue kit, and put crampons on - both are recommended even in midsummer. The moat is the same hazard in both directions on the way back. From the twin-summit col a short Class 2-3 scramble on slabs gains the summit ridge. Hagan carries several rocky bumps of similar height along that crest, so identify the true high point (7,067-7,080 ft) before committing to the last moves."
+   }
+  ],
+  "bivy": [
+   {
+    "elev": 5800,
+    "name": "South Hagan bench",
+    "role": "main",
+    "type": "bivy",
+    "notes": "Open benches on the south side of Hagan Mountain, reached from the Blum Lakes by climbing to the ridge crest near 5,600 ft and traversing south. This is where parties stage for Hagan's south slopes: from the bench, talus and a scree couloir lead to the southwest end of the Hagan crags, and slabs on the south side give the final scramble to the summit. It is also the natural stop for anyone continuing east toward Hidden Lake and Bacon. The bench is comfortable and the position is superb, but it is fully exposed and the water is seasonal, which is the reason most parties still base at the lakes and do Hagan in a long day.",
+    "water": "Snowmelt runnels and small pools that shrink through the season; late summer parties should plan to carry water up from the Blum Lakes or from Hidden Lake below",
+    "permit": "North Cascades National Park backcountry permit. This ground sits on the boundary between the Blum and Bacon Peak cross-country zones, so confirm which zone your permit is written for when you pick it up. Six-person party limit either way, no fires, no camping in meadow",
+    "capacity": "Two tents on heather and gravel benches; informal, with no fixed site"
+   },
+   {
+    "elev": 4550,
+    "name": "Hidden Lake, below the Blum-Hagan divide",
+    "role": "main",
+    "type": "camp",
+    "notes": "A small lake in the saddle country between Hagan and Bacon, reached from the Blum Lakes by crossing the ridge southeast of them and dropping to it. It matters here as the reliable water on Hagan's far side and as the standard second night for parties traversing east. It is a considerable drop below the Hagan bench, so it is a poor choice if Hagan is your only objective — you give back four hundred feet you will re-climb in the morning. Reaching it involves snow into midsummer and steep heather afterwards. Do not treat this as an approach camp for Bacon Peak from the Baker River side; the practical way to Bacon is from a different road entirely.",
+    "water": "The lake. Treat it. Reliable all season, which is not true of the benches above",
+    "permit": "North Cascades National Park backcountry permit. This lake sits toward the Bacon Peak side of the divide, so check which cross-country zone the ranger writes your permit for. No fires, six-person limit, camp a hundred feet back from the water",
+    "capacity": "Two or three tents on the flats near the shore"
+   },
+   {
+    "name": "Sulphide Camp, end of the Baker River trail",
+    "role": "route",
+    "type": "camp",
+    "notes": "This is the only designated, built camp anywhere near this trailhead: flat sites and a toilet at the end of trail 606, a couple of easy valley miles past the suspension bridge. It is not on the way to Blum or Hagan. The climbers' path for both peaks leaves the trail near Blum Creek, well before this, and heading up-valley to Sulphide takes you in the wrong direction. It is listed because it is the legal, comfortable option for a party that arrives late, wants a short first evening, or is waiting out weather at the bottom, and because low-elevation valley ground here is otherwise wet, brushy and off-limits. Elevation is valley-bottom, only a little above the trailhead.",
+    "water": "Sulphide Creek and the Baker River, both close by. Treat the water; the river runs silty in high melt",
+    "permit": "North Cascades National Park backcountry permit for a designated camp, which is a different reservation than a cross-country zone — book it or ask for it at the permit office rather than assuming a zone permit covers it. No fires",
+    "capacity": "Two established sites and a backcountry toilet; a small party each"
+   },
+   {
+    "name": "Upper Watson Lake",
+    "role": "hidden"
+   },
+   {
+    "name": "Uppermost Diobsud Lake",
+    "role": "hidden"
+   }
+  ]
+ }
+}

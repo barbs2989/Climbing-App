@@ -1,0 +1,70 @@
+{
+ "batch": 18,
+ "pairs": [
+  {
+   "a": "wa_mount_mccausland_n_route",
+   "b": "wa_lichtenberg_mountain_se_route",
+   "note": "Mount McCausland and Lichtenberg Mountain both start from the Smithbrook trailhead and meet at the saddle above Lake Valhalla, so the two summits fit one outing from the same lake.",
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/pacific-crest-trail-routes/lake-valhalla",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2023-09-30.6054072959",
+    "https://www.mountaineers.org/activities/trip-reports/alpine-scramble-lichtenberg-mountain-5"
+  ],
+  "confidence": "medium",
+  "evidence": "Search text: a hiker combined McCausland with Lichtenberg via the PCT saddle and Lake Valhalla; a Mountaineers Lichtenberg report goes via Lake Valhalla from Smithbrook; catalog shares trailhead and Lake Valhalla camp."
+  },
+  {
+   "a": "wa_tye_peak_e_route",
+   "b": "wa_sky_mountain_s_route",
+   "note": "Tye Peak and Sky Mountain share the Skyline Lake approach from the Stevens Pass north lot, so both summits fit a single outing from the lake.",
+   "sources": [
+    "https://www.mountaineers.org/activities/trip-reports/winter-scramble-sky-mountain-tye-peak",
+    "https://www.mountaineers.org/activities/activities/alpine-scramble-sky-mountain-tye-peak-2",
+    "https://www.mountaineers.org/activities/trip-reports/alpine-scramble-snow-2013-sky-mountain"
+  ],
+  "confidence": "high",
+  "evidence": "Mountaineers runs Sky Mountain and Tye Peak as one scramble from Stevens Pass lot G; a blog says they share an approach so combine them; catalog shows same trailhead and Skyline Lake camp."
+  },
+  {
+   "a": "wa_mount_tom_scramble",
+   "b": "wa_mount_olympus_blue_glacier",
+   "note": "Mount Tom and Mount Olympus are both reached from the Glacier Meadows base camp on the Hoh River trail, and a party can add Tom to an Olympus trip by crossing to the White Glacier.",
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/mount-olympus-blue-glacier",
+    "https://mountaineers.org/explore/routes-places/mt-olympus-blue-glacier",
+    "https://thewildoutsiders.squarespace.com/adventure-journal/mount-olympus"
+  ],
+  "confidence": "high",
+  "evidence": "Mountaineers route list names Olympus and Tom as a combined route; a personal account covers both summits from one trip; catalog shares Hoh trailhead and Glacier Meadows camp."
+  },
+  {
+   "a": "wa_mount_mathias_scramble",
+   "b": "wa_mount_olympus_blue_glacier",
+   "note": "Mount Mathias and Mount Olympus can both be done from the Glacier Meadows base camp on the Hoh River trail, with Mathias as an add-on to an Olympus trip.",
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/mount-olympus-blue-glacier"
+  ],
+  "confidence": "medium",
+  "evidence": "Mountaineers page lists Mount Mathias as an add-on to an Olympus expedition; catalog shares the Hoh trailhead and Glacier Meadows camp."
+  }
+ ],
+ "searched": [
+  {"peak": "Banks Lake Ice Climbing", "result": "skipped: one ice venue"},
+  {"peak": "Alpine Lookout (Round Mountain)", "result": "skipped: one-peak cluster"},
+  {"peak": "Union Peak", "result": "no page joins it to a neighbour"},
+  {"peak": "Mount McCausland", "result": "pair"},
+  {"peak": "Lichtenberg Mountain", "result": "pair (SE Slopes route only; other Lichtenberg routes not attested)"},
+  {"peak": "Spinnaker Peak", "result": "no page joins it to a neighbour"},
+  {"peak": "Tye Peak", "result": "pair"},
+  {"peak": "Sky Mountain", "result": "pair"},
+  {"peak": "Bulls Tooth", "result": "no page joins it to a neighbour"},
+  {"peak": "Chelan Butte", "result": "skipped: one-peak cluster"},
+  {"peak": "Mount Mathias", "result": "pair"},
+  {"peak": "Mount Olympus (West Peak)", "result": "pair"},
+  {"peak": "Mount Tom", "result": "pair"},
+  {"peak": "Mount Dana", "result": "no page joins it to a neighbour"},
+  {"peak": "Mount Wilder", "result": "no page joins it to a neighbour"}
+ ],
+ "none": 5,
+ "remarks": "Search quota ran out mid-batch and was retried after reset; Mathias-Olympus rests on one page (medium). Union Peak, Spinnaker, Bulls Tooth, Dana and Wilder had no page joining them to a neighbour."
+}

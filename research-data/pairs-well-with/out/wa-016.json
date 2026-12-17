@@ -1,0 +1,28 @@
+{"batch":16,
+"pairs":[
+{"a":"wa_gunn_peak_southeast_route","b":"wa_gunnshy_peak_standard_route","note":"Gunn Peak and Gunnshy Peak both start from the Barclay Lake trailhead and sit on one ridge, so a party can link them in a single outing.","sources":["https://www.wta.org/go-hiking/trip-reports/trip_report-2024-06-24.224350744871","https://summitpost.org/gunn-peak/climbers-log/151026"],"confidence":"medium","evidence":"Search text of a WTA trip report covers both peaks in one outing, the trail from Gunn to Gunnshy described; catalog shares the Barclay Lake trailhead."},
+{"a":"wa_gunn_peak_southeast_route","b":"wa_tailgunner_peak_w_route","note":"Gunn Peak and Tailgunner both leave from the Barclay Lake trailhead and the Gunn Basin camp, and Tailgunner can be added to a Gunn day.","sources":["https://www.wta.org/go-hiking/trip-reports/trip_report-2025-08-24.163329988465","https://besthikesbc.ca/hiking-gunn-peak-in-the-wild-sky-wilderness/"],"confidence":"high","evidence":"A WTA report camps and climbs Gunn and Tailgunner; a second guide says adding Tailgunner to Gunn takes little extra time."},
+{"a":"wa_gunn_peak_southeast_route","b":"wa_wing_peak_northwest_ridge","note":"Gunn Peak and Wing Peak share the Barclay Lake trailhead and the logging-road approach, and Wing is a longer add-on to a Gunn trip.","sources":["https://besthikesbc.ca/hiking-gunn-peak-in-the-wild-sky-wilderness/","https://www.wta.org/go-hiking/trip-reports/trip_report-2025-11-10.102301319582"],"confidence":"high","evidence":"Guide says adding Wing to Gunn needs a little longer; a WTA report is titled for Gunn, Wing and Tailgunner together."},
+{"a":"wa_tailgunner_peak_w_route","b":"wa_wing_peak_northwest_ridge","note":"Tailgunner and Wing Peak are linked by an overgrown saddle and share the Barclay Creek approach, so they pair as two summits of one outing.","sources":["https://www.wta.org/go-hiking/trip-reports/trip_report-2025-11-10.102301319582","https://besthikesbc.ca/hiking-gunn-peak-in-the-wild-sky-wilderness/"],"confidence":"high","evidence":"WTA report crosses the Tailgunner-Wing saddle; guide describes both as add-ons to the same trip."},
+{"a":"wa_mount_mastiff_south_route","b":"wa_mount_howard_south_slope","note":"Mount Mastiff and Mount Howard are joined along Nason Ridge from Merritt Lake and fit one loop from the Merritt Lake trailhead.","sources":["https://www.mountaineers.org/activities/trip-reports/alpine-scramble-mount-howard-mount-mastiff-2","https://summitpost.org/mt-howard-mt-mastiff/801897","https://stevensong.com/usa/washington/mount-mastiff-mount-howard-and-rock-mountain/"],"confidence":"high","evidence":"Club trip listings and trip reports describe a Mastiff plus Howard loop from Merritt Lake."},
+{"a":"wa_mount_howard_south_slope","b":"wa_rock_mountain_northeast_ridge","note":"Mount Howard and Rock Mountain are connected along Nason Ridge, so Rock can be added when traversing on from Howard.","sources":["https://stevensong.com/usa/washington/mount-mastiff-mount-howard-and-rock-mountain/","https://www.wta.org/go-hiking/hikes/nason-ridge"],"confidence":"high","evidence":"Trip report covers Mastiff, Howard and Rock in one traverse; search text says all three can be tagged in one point-to-point day."},
+{"a":"wa_mount_mastiff_south_route","b":"wa_rock_mountain_northeast_ridge","note":"Mount Mastiff, Mount Howard and Rock Mountain form one Nason Ridge traverse starting from the Merritt Lake side, so Rock follows the other two.","sources":["https://stevensong.com/usa/washington/mount-mastiff-mount-howard-and-rock-mountain/","https://www.wta.org/go-hiking/hikes/nason-ridge"],"confidence":"high","evidence":"Search text describes a point-to-point traverse of all three; the Merritt Lake side suits adding Mastiff."}
+],
+"searched":[
+{"peak":"Mount Cameron","result":"no page joins it to a neighbour (searched twice; no climbing page links it to Claywood)"},
+{"peak":"Mount Claywood","result":"no page joins it to a neighbour"},
+{"peak":"The Towers","result":"skipped: one-peak cluster (ice/mixed)"},
+{"peak":"Gunnshy Peak","result":"pair"},
+{"peak":"Gunn Peak Routes","result":"pair"},
+{"peak":"Tailgunner","result":"pair"},
+{"peak":"Wing Peak","result":"pair"},
+{"peak":"Merchant Peak","result":"no page joins it to a neighbour (only an attempted Merchant-Wing-Gunn traverse in one climber's log; not used)"},
+{"peak":"Main Peak (Baring Mountain)","result":"no page joins it to a neighbour"},
+{"peak":"Dolomite Tower","result":"no page joins it to a neighbour (shared trailhead only)"},
+{"peak":"Grotto Mountain","result":"no page joins it to a neighbour"},
+{"peak":"Mount Mastiff","result":"pair"},
+{"peak":"Mount Howard","result":"pair"},
+{"peak":"Rock Mountain","result":"pair"}
+],
+"none":4,
+"remarks":"Rock Mountain West Route (separate trailhead) left unpaired. Gunn Peak Routes is filed under that odd peak name. Possible Merchant-Wing-Gunn traverse not used (single log)."}

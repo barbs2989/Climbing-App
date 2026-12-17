@@ -44,6 +44,16 @@ const fmtDate = (d?: string | null) => {
   try { return dt.toLocaleDateString(DLOCALE, yr ? { month: "short", day: "numeric", year: "numeric" } : { month: "short", day: "numeric" }); } catch { return ""; }
 };
 
+// A report's words, three lines first and the whole note on request: the preview used to stop mid-sentence with no way on.
+function ReportNote({ text, C }: { text: string; C: typeof Palette }) {
+  const [full, setFull] = useState(false);
+  const long = text.length > 170;
+  return <div style={{ marginTop: 2 }}>
+    <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.45, overflowWrap: "anywhere", ...(full || !long ? {} : { display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical" as const, overflow: "hidden" }) }}>{text}</div>
+    {long ? <button onClick={e => { e.stopPropagation(); setFull(f => !f); }} aria-expanded={full} style={{ ...BTN_SM, minHeight: 44, display: "inline-flex", alignItems: "center", padding: "0 4px", border: "none", background: "transparent", color: C.blue }}>{full ? "Show less" : "Read the whole note"}</button> : null}
+  </div>;
+}
+
 /* LATEST FROM THIS AREA (seed-vs-real audit, 2026-11-11): the seed area page's four newest reports and
    red "N hazard reports · last N days" badge, on real data. The reports are the newest PUBLIC ones
    under the area's whole subtree (area_latest_reports, 0414), read through the route page's own
@@ -95,19 +105,22 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, C }
   const clear = () => { setDisc(""); setWhen(""); setSince(""); setKind(""); reset(); };
 
   if ((q.isLoading && !q.data) || (ids.length > 0 && rowsQ.isLoading && !rowsQ.data)) return <div style={{ marginTop: 14 }}><LoadingRows C={C} label="Loading the latest reports…" rows={2} /></div>;
-  if (q.isError || rowsQ.isError) return <div role="alert" style={{ marginTop: 14, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "10px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, color: C.text }}>
+  if (q.isError || rowsQ.isError) return <div role="alert" style={{ marginTop: 14, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, color: C.text }}>
     <span style={{ flex: "1 1 200px", minWidth: 0 }}>Couldn’t load the latest reports for this area.</span>
     <button onClick={() => { if (q.isError) q.refetch(); else rowsQ.refetch(); }} style={{ ...BTN, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>Retry</button>
   </div>;
   if (!rows.length && !hazardCount && !filtered) return null;
 
-  const sel = { width: "100%", minWidth: 0, minHeight: 40, boxSizing: "border-box" as const, background: C.surface, color: C.text, border: "1px solid " + C.field, borderRadius: 9, padding: "0 8px", fontSize: 13, fontWeight: 600, cursor: "pointer" };
+  const sel = { width: "100%", minWidth: 0, minHeight: 44, boxSizing: "border-box" as const, textOverflow: "ellipsis" as const, background: C.surface, color: C.text, border: "1px solid " + C.field, borderRadius: 9, padding: "0 8px", fontSize: 13, fontWeight: 600, cursor: "pointer" };
   const selOn = { ...sel, border: "1px solid " + C.blue };
   const more = Math.max(0, total - FIRST);
   const row = (r: LatestRow) => {
     const a = tripRowToActivity(r, (r.user_id && profById[r.user_id]) || null) as LatestActivity;
     const rt = routeById[r.route_id];
-    const haz = (a.condTags || []).some(t => isHazardTag(String(t)));
+    const tagList = (a.condTags || []).map(String);
+    const hazList = tagList.filter(t => isHazardTag(t));
+    const okList = tagList.filter(t => !isHazardTag(t)).slice(0, 4);
+    const haz = hazList.length > 0;
     const outcome = a.summited ? "Summit" : a.tickType || null;
     // The same line the database draws for "Trip reports only": a write-up makes it a trip report.
     const isReport = !!String(a.text || "").trim();
@@ -118,16 +131,18 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, C }
     const openReport = onOpenReport ? () => onOpenReport(a as unknown as Record<string, unknown>, routeArg) : openRoute;
     const dl = rt && rt.discipline ? discLabel(rt.discipline) : "";
     return <div key={r.id} style={{ padding: "8px 2px", borderTop: "1px solid " + C.borderLight }}>
-      <div {...clickable(openReport)} aria-label={(onOpenReport ? "View " + what + ": " : "Open ") + climb + ", by " + a.user} style={{ display: "flex", alignItems: "flex-start", gap: 10, cursor: "pointer" }}>
+      <div {...clickable(openReport)} aria-label={(onOpenReport ? "View " + what + ": " : "Open ") + climb + ", by " + a.user} style={{ display: "flex", alignItems: "flex-start", gap: 12, cursor: "pointer" }}>
         <Av src={a.avatar} size={30} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <span style={{ fontSize: 13, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{climb}</span>
-            {outcome ? <span style={{ fontSize: 10.5, fontWeight: 800, color: a.summited ? C.green : C.textSub, background: a.summited ? C.greenBg : C.surface, borderRadius: 999, padding: "1px 7px" }}>{outcome}</span> : null}
+            {outcome ? <span style={{ fontSize: 10.5, fontWeight: 800, color: a.summited ? C.green : C.textSub, background: a.summited ? C.greenBg : C.surface, borderRadius: 999, padding: "1px 8px" }}>{outcome}</span> : null}
             {haz ? <span style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 10.5, color: C.red, fontWeight: 800 }}><span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="alert" size={11} color="currentColor" /></span>Hazard</span> : null}
           </div>
           <div style={{ fontSize: 11.5, color: C.textMuted }}>{[isReport ? "Trip report" : "Logged climb", a.user, fmtDate(a.date), dl].filter(Boolean).join(" · ")}</div>
-          {isReport ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 2, lineHeight: 1.45, overflowWrap: "anywhere", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{plain(a.text)}</div> : null}
+          {hazList.length ? <div style={{ fontSize: 11.5, color: C.red, fontWeight: 700, marginTop: 3, lineHeight: 1.4, overflowWrap: "anywhere" }}>{"Reported: " + hazList.join(" · ")}</div> : null}
+          {okList.length ? <div style={{ fontSize: 11.5, color: C.textSub, marginTop: 2, lineHeight: 1.4, overflowWrap: "anywhere" }}>{"Conditions: " + okList.join(" · ")}</div> : null}
+          {isReport ? <ReportNote text={plain(a.text)} C={C} /> : null}
         </div>
       </div>
       {onOpenReport ? <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 7, paddingLeft: 40 }}>
@@ -138,17 +153,17 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, C }
   };
 
   return (
-    <section aria-label={"Latest from " + (area.name || "this area")} style={{ marginTop: 14, background: C.card, borderRadius: 12, border: "1px solid " + (hazardCount ? C.red + "55" : C.border), padding: "12px 13px" }}>
+    <section aria-label={"Latest from " + (area.name || "this area")} style={{ marginTop: 14, background: C.card, borderRadius: 12, border: "1px solid " + (hazardCount ? C.red + "55" : C.border), padding: "12px 12px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: rows.length || totalAll > FIRST || hazardTags.length ? 8 : 0 }}>
         <CardHead C={C} style={{}}>Latest from this area</CardHead>
-        {hazardCount ? <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11.5, fontWeight: 700, color: C.red, background: C.redBg, borderRadius: 999, padding: "2px 9px" }}><span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="alert" size={12} color="currentColor" /></span>{hazardCount + " hazard report" + (hazardCount !== 1 ? "s" : "") + " · last " + RECENT_DAYS + " days"}</span> : null}
+        {hazardCount ? <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11.5, fontWeight: 700, color: C.red, background: C.redBg, borderRadius: 999, padding: "2px 8px" }}><span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="alert" size={12} color="currentColor" /></span>{hazardCount + " hazard report" + (hazardCount !== 1 ? "s" : "") + " · last " + RECENT_DAYS + " days"}</span> : null}
       </div>
-      {hazardTags.length ? <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.45, marginBottom: 8, overflowWrap: "anywhere" }}>
-        <span style={{ color: C.text, fontWeight: 700 }}>{"Hazards reported: "}</span>
+      {hazardTags.length ? <div style={{ fontSize: 12.5, color: C.text, lineHeight: 1.5, marginBottom: 8, padding: "8px 10px", borderRadius: 10, background: C.redBg, border: "1px solid " + C.red + "55", overflowWrap: "anywhere" }}>
+        <span style={{ color: C.red, fontWeight: 800 }}>{"Hazards reported in the last " + RECENT_DAYS + " days: "}</span>
         {hazardTags.map(([t, n]) => t + (n > 1 ? " (" + n + ")" : "")).join(" · ")}
       </div> : null}
       {/* Sorting or filtering four rows or fewer would be controls for nothing. */}
-      {totalAll > FIRST ? <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 8, marginBottom: 8 }}>
+      {totalAll > FIRST ? <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 8, marginBottom: 8 }}>
         <select value={sort} onChange={e => { setSort(e.target.value); reset(); }} aria-label="Sort the latest reports" style={sel}>
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>

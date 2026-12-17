@@ -1,0 +1,279 @@
+[
+ {
+  "id": "ca_east_face_ramp_route",
+  "waypoints": [],
+  "unresolved": "Only per-leg or whole-trip figures (Kearsarge Pass 4.5-4.7 mi, about 20 mi out and back) with no published distance to Sixty Lake Basin or the base; sources disagree (11.5 vs 14 mi). Nothing stated for the route's own base."
+ },
+ {
+  "id": "ca_east_ridge_indirect_2",
+  "waypoints": [],
+  "unresolved": "Only per-leg or whole-trip figures (Kearsarge Pass 4.5-4.7 mi, about 20 mi out and back) with no published distance to Sixty Lake Basin or the base; sources disagree (11.5 vs 14 mi). Nothing stated for the route's own base."
+ },
+ {
+  "id": "ca_mt_clarence_king_south_face",
+  "waypoints": [],
+  "unresolved": "Only per-leg or whole-trip figures (Kearsarge Pass 4.5-4.7 mi, about 20 mi out and back) with no published distance to Sixty Lake Basin or the base; sources disagree (11.5 vs 14 mi). Nothing stated for the route's own base."
+ },
+ {
+  "id": "ca_mt_clarence_king_standard_route",
+  "waypoints": [],
+  "unresolved": "Only per-leg or whole-trip figures (Kearsarge Pass 4.5-4.7 mi, about 20 mi out and back) with no published distance to Sixty Lake Basin or the base; sources disagree (11.5 vs 14 mi). Nothing stated for the route's own base."
+ },
+ {
+  "id": "ca_north_east_ridge_full",
+  "waypoints": [],
+  "unresolved": "Only per-leg or whole-trip figures (Kearsarge Pass 4.5-4.7 mi, about 20 mi out and back) with no published distance to Sixty Lake Basin or the base; sources disagree (11.5 vs 14 mi). Nothing stated for the route's own base."
+ },
+ {
+  "id": "ca_daphne",
+  "waypoints": [],
+  "unresolved": "No published distance from the trailhead to the wall's base past the lake; the Gendarmes traverse has no stated start distance. | review: Ruby Lake: note reads as an estimate or a GPS track"
+ },
+ {
+  "id": "ca_don_t_take_your_love_to_town_center_route",
+  "waypoints": [],
+  "unresolved": "No published distance from the trailhead to the wall's base past the lake; the Gendarmes traverse has no stated start distance. | review: Ruby Lake: note reads as an estimate or a GPS track"
+ },
+ {
+  "id": "ca_east_arete_4",
+  "waypoints": [],
+  "unresolved": "No published distance from the trailhead to the wall's base past the lake; the Gendarmes traverse has no stated start distance. | review: Ruby Lake: note reads as an estimate or a GPS track"
+ },
+ {
+  "id": "ca_the_gendarmes",
+  "waypoints": [],
+  "unresolved": "No published distance from the trailhead to the wall's base past the lake; the Gendarmes traverse has no stated start distance. | review: Ruby Lake: note reads as an estimate or a GPS track"
+ },
+ {
+  "id": "ca_wide_sargasso_sea",
+  "waypoints": [],
+  "unresolved": "No published distance from the trailhead to the wall's base past the lake; the Gendarmes traverse has no stated start distance. | review: Ruby Lake: note reads as an estimate or a GPS track"
+ },
+ {
+  "id": "ca_starlight_peak_piper_at_the_gates_of_dawn",
+  "waypoints": [],
+  "unresolved": "No Mountain Project text; no published distance found for the Palisades approach (searched only briefly)."
+ },
+ {
+  "id": "ca_starlight_peak_the_x",
+  "waypoints": [],
+  "unresolved": "No Mountain Project text; no published distance found for the Palisades approach (searched only briefly)."
+ },
+ {
+  "id": "ca_starlight_peak_west_pillar",
+  "waypoints": [],
+  "unresolved": "No Mountain Project text; no published distance found for the Palisades approach (searched only briefly)."
+ },
+ {
+  "id": "ca_starlight_peak_west_rib",
+  "waypoints": [],
+  "unresolved": "No Mountain Project text; no published distance found for the Palisades approach (searched only briefly)."
+ },
+ {
+  "id": "ca_northwest_chute_2",
+  "waypoints": [],
+  "unresolved": "No Mountain Project text; no published distance found for the Palisades approach (searched only briefly)."
+ },
+ {
+  "id": "ca_coyote_crossing",
+  "trailhead": "Whitney Portal Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trail sheet lists the trailhead height",
+    "elev": 8400
+   },
+   {
+    "type": "Water",
+    "name": "Upper Boy Scout Lake",
+    "distMi": 2.6,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trail sheet, 2.6 mi from the trailhead (other guides say about 2.8-3)"
+   }
+  ],
+  "unresolved": "Base of the face past Iceberg Lake has no published distance."
+ },
+ {
+  "id": "ca_mt_russell_goldbug",
+  "trailhead": "Whitney Portal Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trail sheet lists the trailhead height",
+    "elev": 8400
+   },
+   {
+    "type": "Water",
+    "name": "Upper Boy Scout Lake",
+    "distMi": 2.6,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trail sheet, 2.6 mi from the trailhead (other guides say about 2.8-3)"
+   }
+  ],
+  "unresolved": "Base of the face past Iceberg Lake has no published distance."
+ },
+ {
+  "id": "ca_mt_russell_pilgrimage",
+  "trailhead": "Whitney Portal Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trail sheet lists the trailhead height",
+    "elev": 8400
+   },
+   {
+    "type": "Water",
+    "name": "Upper Boy Scout Lake",
+    "distMi": 2.6,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trail sheet, 2.6 mi from the trailhead (other guides say about 2.8-3)"
+   }
+  ],
+  "unresolved": "Base distance not published; Iceberg Lake not used because this route's own text does not say it starts there."
+ },
+ {
+  "id": "ca_mt_russell_southwest_buttress",
+  "trailhead": "Whitney Portal Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trail sheet lists the trailhead height",
+    "elev": 8400
+   },
+   {
+    "type": "Water",
+    "name": "Upper Boy Scout Lake",
+    "distMi": 2.6,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trail sheet, 2.6 mi from the trailhead (other guides say about 2.8-3)"
+   }
+  ],
+  "unresolved": "Base of the face past Iceberg Lake has no published distance."
+ },
+ {
+  "id": "ca_north_face_15",
+  "trailhead": "Whitney Portal Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Whitney Portal Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trail sheet lists the trailhead height",
+    "elev": 8400
+   },
+   {
+    "type": "Water",
+    "name": "Upper Boy Scout Lake",
+    "distMi": 2.6,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trail sheet, 2.6 mi from the trailhead (other guides say about 2.8-3)"
+   }
+  ],
+  "unresolved": "Base distance not published; Iceberg Lake not used because this route's own text does not say it starts there."
+ },
+ {
+  "id": "ca_casaval_ridge",
+  "waypoints": [],
+  "unresolved": "Brewer Creek trailhead (7,200 ft) states no distances to the moraine camp or summit; Casaval/Green Butte/Sargents text names no distances (Horse Camp not applied, as their own text does not name it)."
+ },
+ {
+  "id": "ca_mt_shasta_green_butte_ridge",
+  "waypoints": [],
+  "unresolved": "Brewer Creek trailhead (7,200 ft) states no distances to the moraine camp or summit; Casaval/Green Butte/Sargents text names no distances (Horse Camp not applied, as their own text does not name it)."
+ },
+ {
+  "id": "ca_mt_shasta_hotlum_wintun_ridge",
+  "waypoints": [],
+  "unresolved": "Brewer Creek trailhead (7,200 ft) states no distances to the moraine camp or summit; Casaval/Green Butte/Sargents text names no distances (Horse Camp not applied, as their own text does not name it)."
+ },
+ {
+  "id": "ca_mt_shasta_west_face_gully",
+  "trailhead": "Bunny Flat Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bunny Flat Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/111814629"
+    ],
+    "note": "MP route text gives the lot at 6,800 ft",
+    "elev": 6800
+   },
+   {
+    "type": "Campsite",
+    "name": "Horse Camp",
+    "distMi": 2,
+    "sources": [
+     "https://www.mountainproject.com/route/111814629"
+    ],
+    "note": "MP route text: 2 mi on from the lot, 7,800 ft",
+    "elev": 7800
+   }
+  ],
+  "unresolved": "No stated distance to the start of the gully in Hidden Valley or to the top."
+ },
+ {
+  "id": "ca_sargents_ridge",
+  "waypoints": [],
+  "unresolved": "Brewer Creek trailhead (7,200 ft) states no distances to the moraine camp or summit; Casaval/Green Butte/Sargents text names no distances (Horse Camp not applied, as their own text does not name it)."
+ },
+ {
+  "id": "ca_armageddon_better",
+  "waypoints": [],
+  "unresolved": "MP says 5 miles from 'the car' without naming the trailhead; other pages put the Rim 10 mi from Lovers Camp; sources disagree, so left out."
+ },
+ {
+  "id": "ca_pile_in_the_sky",
+  "waypoints": [],
+  "unresolved": "MP says 5 miles from 'the car' without naming the trailhead; other pages put the Rim 10 mi from Lovers Camp; sources disagree, so left out."
+ },
+ {
+  "id": "ca_raiders_of_the_lost_art",
+  "waypoints": [],
+  "unresolved": "MP says 5 miles from 'the car' without naming the trailhead; other pages put the Rim 10 mi from Lovers Camp; sources disagree, so left out."
+ },
+ {
+  "id": "ca_rimjob_ranch",
+  "waypoints": [],
+  "unresolved": "MP says 5 miles from 'the car' without naming the trailhead; other pages put the Rim 10 mi from Lovers Camp; sources disagree, so left out."
+ },
+ {
+  "id": "ca_the_marble_miracle",
+  "waypoints": [],
+  "unresolved": "MP says 5 miles from 'the car' without naming the trailhead; other pages put the Rim 10 mi from Lovers Camp; sources disagree, so left out."
+ }
+]

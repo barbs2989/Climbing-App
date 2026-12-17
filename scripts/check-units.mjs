@@ -193,7 +193,7 @@ import ReactDOM from "react-dom";
 import RouteDetail from ${JSON.stringify(RD_PATH)};
 import ItineraryEditor from ${JSON.stringify(IE_PATH)};
 import FullProfile from ${JSON.stringify(path.join(ROOT, "src/components/FullProfile.tsx"))};
-export { distMiles, ME } from ${JSON.stringify(CORE_PATH)};
+export { distMiles, ME, SEED_ME } from ${JSON.stringify(CORE_PATH)};
 export {
   uTemp, uTempN, uTempDelta, uWind, uWindN, uPrecip, uSnowfall,
   uTempU, uTempIn, buildConsensus,
@@ -630,7 +630,7 @@ async function runReports() {
   if (typeof cv === "number") ok(`buildConsensus stores the tempF consensus as a number (${cv})`);
   else fail(`buildConsensus stores tempF as ${typeof cv} (${JSON.stringify(cv)}) — a baked unit cannot follow the toggle, because that value is useMemo'd on the reports alone`);
 
-  // ON SCREEN. The chip is on the Conditions sub-tab, over a route carrying reports.
+  // ON SCREEN. The chip is on the Reports sub-tab (id `conditions`), over a route carrying reports.
   const route = {
     id: "probe_temp", name: "Probe", grade: "5.9", gradeSystem: "yds", discipline: "trad",
     pitches: 4, mountainId: "probe_area",
@@ -644,7 +644,7 @@ async function runReports() {
 
   // Fails CLOSED: with no chip on screen every assertion below passes vacuously. The chip read
   // "🌡 Temp" until polish round 3 removed the app's emoji (check:no-emoji); it is "Temp" now.
-  if (!impT.includes("CONDITIONS NOW") || !/Temp -?\d+\u00b0[FC]/.test(impT)) fail("ANCHOR LOST: no CONDITIONS NOW thermometer chip on the Conditions tab — this run proved nothing");
+  if (!impT.includes("CONDITIONS NOW") || !/Temp -?\d+\u00b0[FC]/.test(impT)) fail("ANCHOR LOST: no CONDITIONS NOW thermometer chip on the Reports tab — this run proved nothing");
   else if (impT.length < 400 || metT.length < 400) fail(`thin render (${impT.length}/${metT.length} chars) — NOT MEASURED`);
   else {
     const grab = (t) => (t.match(/Temp (-?\d+)\u00b0([FC])/) || []).slice(1);
@@ -893,7 +893,9 @@ async function runFilters() {
   // read "Needs your location" for every signed-in climber), and its aria-label went with it.
   // 3, not 4: Crews' By Area "Near me" slider went the same way, for the same reason — crew distance
   // is the filters' MAX DISTANCE alone now, measured from the climber's zip.
-  if ((mask.match(/uDistMiUnitLong\(\)/g) || []).length >= 3) ok("every distance aria-label takes the unit word from the setting");
+  // 2, not 3: Crews' own MAX DISTANCE slider went with the stand-alone crew finder (2026-12-09, after #4235);
+  // Crews › Find is one search, and crew distance is the same Distance pill the climbers use.
+  if ((mask.match(/uDistMiUnitLong\(\)/g) || []).length >= 2) ok("every distance aria-label takes the unit word from the setting");
   else fail("every distance aria-label takes the unit word from the setting");
 
   // 5. THE *LIVE* LENGTH FILTER, WHICH EVERY ASSERTION ABOVE IS BLIND TO. Sections 1-4 are about
@@ -1049,7 +1051,9 @@ async function runVariants() {
   const storeKey = 'if(f.type==="variants")return (vals.approachVariants||[])';
   const storeAt = src.indexOf(storeKey);
   if (storeAt < 0) dead("the variants submit branch is not where this section reads it");
-  const storeEnd = src.indexOf('if(f.type==="sections")', storeAt);
+  // The branch that FOLLOWS the variants one bounds it. That was `sections` until CLIMBING ROUTE's editor was
+  // folded into the pitch editor (2026-12-16); `rappels` follows it now.
+  const storeEnd = src.indexOf('if(f.type==="rappels")return (vals.rappelDetail', storeAt);
   if (storeEnd < 0) dead("could not bound the variants submit branch");
   const storeExpr = src.slice(storeAt + 'if(f.type==="variants")return '.length, storeEnd).replace(/;\s*$/, "");
   if (!/\.map\(/.test(storeExpr) || !/\.filter\(/.test(storeExpr)) dead("the variants branch is not the map/filter shape this section reads");
@@ -1202,9 +1206,12 @@ async function runPitches() {
   const seedKey = seedKeys.find((k) => src.includes(k));
   if (!seedKey) dead("the routePitches seed is not where this section reads it — re-read RouteDetail.jsx");
   const seedAt = src.indexOf(seedKey);
-  const seedEnd = src.indexOf(":[blankPitch(1)]", seedAt);
+  // The empty-route fallback opens on a pitch or, on unpitched ground, a section (2026-12-16: CLIMBING ROUTE's
+  // sections are rows of this list); neither arm is evaluated here, the fixture has a pitch on file.
+  const SEED_TAIL = ":[isPitched(route)?blankPitch(1):blankSection()]";
+  const seedEnd = src.indexOf(SEED_TAIL, seedAt);
   if (seedEnd < 0) dead("could not bound the routePitches seed");
-  const seedExpr = src.slice(seedAt + seedKey.length - seedBody.length, seedEnd + ":[blankPitch(1)]".length);
+  const seedExpr = src.slice(seedAt + seedKey.length - seedBody.length, seedEnd + SEED_TAIL.length);
   if (!/\.map\(/.test(seedExpr) || !/lengthM:/.test(seedExpr)) dead("the seed is not the map-over-pitchDetail shape this section reads");
   const seed = new Function("route", "uLenN", "blankPitch", "return " + await stripTypes(seedExpr, { expression: true }) + ";");
 
@@ -1219,8 +1226,10 @@ async function runPitches() {
   const numAt = src.indexOf("function isNumLbl(");
   if (numAt < 0) dead("isNumLbl is not where the pitches branch reads it");
   const numSrc = src.slice(numAt, src.indexOf("\n", numAt));
-  const store = new Function("vals", "uLenIn", await stripTypes(numSrc) + "\nreturn " + await stripTypes(storeExpr, { expression: true }) + ";");
+  // `isSecRow` (is this row a section, not a roped pitch?) only adds the `kind` mark; it is stubbed to "a pitch".
+  const store0 = new Function("vals", "uLenIn", "isSecRow", await stripTypes(numSrc) + "\nreturn " + await stripTypes(storeExpr, { expression: true }) + ";");
 
+  const store = (vals, uLenIn) => store0(vals, uLenIn, () => false);
   const blankPitch = (n) => ({ pitch: n, grade: "", lengthM: "", gear: "", notes: "", anchor: "", bolts: "", crux: false });
   const STORED = { pitch: 1, n: 1, grade: "5.10a", lengthM: 45, gear: "Yellow C4", note: "Sustained hands", anchor: "2 bolts", bolts: 4, crux: true };
   const draft = () => seed({ pitchDetail: [STORED] }, M.uLenN, blankPitch);
@@ -1386,6 +1395,9 @@ async function runProfile() {
     lat: 48.7519, lng: -122.4787, level: "Intermediate", avatar: null,
     disciplines: ["sport"], vouches: [], photos: [], objectiveIds: [],
   };
+  // The app's ME has no location since the examples were removed (2026-11-26); the profile measures
+  // from ME, so place it where the demo climber was (SEED_ME, a fixture copy) for this render.
+  Object.assign(M.ME, { lat: M.SEED_ME.lat, lng: M.SEED_ME.lng });
   const D = M.distMiles(M.ME, CLIMBER);
   if (!isFinite(D) || D <= 0) dead(`the profile fixture produced no distance (${D}) -- the render assertions would be vacuous`);
   ok(`the profile fixture is ${D.toFixed(1)} mi from ME, so the distance line is reachable at all`);

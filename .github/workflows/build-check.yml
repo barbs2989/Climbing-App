@@ -83,6 +83,20 @@ jobs:
             echo "no migration or select-list change in this PR; skipped"
           fi
 
+      # Phone notifications (0562): a block, the climber's own switches and the rollout allow-list each silence a
+      # push, and a crew chat buzzes once until opened. A migration that rewrites a trigger on messages, crews,
+      # crew_members, connections, group_members or climb_logs can undo any of it without failing anything else.
+      # Same PGlite replay as the step above, so it runs only on a PR that changes a migration.
+      - name: Phone notifications reach only who they should
+        if: success() || failure()
+        run: |
+          base="origin/${{ github.base_ref }}"
+          if git diff --name-only "$base"...HEAD | grep -qE '^supabase/migrations/'; then
+            node scripts/check-push-rules.mjs
+          else
+            echo "no migration change in this PR; skipped"
+          fi
+
   build:
     runs-on: ubuntu-latest
     steps:

@@ -1,0 +1,33 @@
+[
+{"id":"ca_black_dihedral","trailhead":"Lake George parking area","waypoints":[],"unresolved":"MP gives only directions (around the lake, then a climbers trail); no distance or time. Mammoth Trails lists a 1.5 mi outing but it is not clearly one way"},
+{"id":"ca_black_lassie","trailhead":"Lake George parking area","waypoints":[],"unresolved":"same as ca_black_dihedral"},
+{"id":"ca_cromagnon","trailhead":"Lake George parking area","waypoints":[],"unresolved":"same as ca_black_dihedral"},
+{"id":"co_kelso_ridge","trailhead":"Grays Peak (Stevens Gulch) Trailhead","waypoints":[
+{"type":"Trailhead","name":"Grays Peak (Stevens Gulch) Trailhead","elev":11280,"distMi":0,"sources":["https://www.14ers.com/route.php?route=torr4"],"note":"14ers.com trailhead elevation"},
+{"type":"Junction","name":"Kelso Ridge trail junction","elev":12300,"distMi":1.75,"sources":["https://www.14ers.com/route.php?route=torr4"],"note":"14ers.com: 1.75 mi up the Grays Peak trail, near 12,300 ft; another trip report says saddle appears at about 1.5 mi"}],
+"unresolved":"no stated distance to the Kelso/Torreys saddle (12,400 ft) or to the summit (14,272 ft); 14ers gives 6.75 mi round trip but that is a loop, so not halved"},
+{"id":"co_torrey_s_peak_dead_dog_couloir","trailhead":"Grays Peak (Stevens Gulch) Trailhead","waypoints":[
+{"type":"Trailhead","name":"Grays Peak (Stevens Gulch) Trailhead","elev":11280,"distMi":0,"sources":["https://www.14ers.com/route.php?route=torr4"],"note":"14ers.com trailhead elevation"}],
+"unresolved":"no published distance to the couloir base or the summit; nothing found on the couloir itself"},
+{"id":"co_torrey_s_peak_north_face_aka_tuning_fork","trailhead":"Grays Peak (Stevens Gulch) Trailhead","waypoints":[
+{"type":"Trailhead","name":"Grays Peak (Stevens Gulch) Trailhead","elev":11280,"distMi":0,"sources":["https://www.14ers.com/route.php?route=torr4"],"note":"14ers.com trailhead elevation"}],
+"unresolved":"no published distance to the face base or the summit"},
+{"id":"co_cable_route","trailhead":"Longs Peak Trailhead","waypoints":[
+{"type":"Trailhead","name":"Longs Peak Trailhead","distMi":0,"sources":["https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"],"note":"walk starts here"},
+{"type":"Junction","name":"Boulder Field","distMi":5,"sources":["https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"],"note":"NPS about 5 mi to the Boulder Field; the MP Cable Route page says 6 mi, so the NPS figure is used and the MP one noted"}],
+"unresolved":"MP says the start of the Cable Route is about 0.25 mi past the Boulder Field, but its Boulder Field figure disagrees with NPS so no Base is given; summit 7.5 mi is NPS for the Keyhole route, not this line"},
+{"id":"co_keyhole_ridge","trailhead":"Longs Peak Trailhead","waypoints":[
+{"type":"Trailhead","name":"Longs Peak Trailhead","distMi":0,"sources":["https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"],"note":"walk starts here"},
+{"type":"Junction","name":"Boulder Field","distMi":5,"sources":["https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"],"note":"NPS: trail ends about 5 mi in at the Boulder Field"},
+{"type":"Junction","name":"The Keyhole","distMi":6,"sources":["https://www.nps.gov/romo/planyourvisit/upload/Longs-Peak_FAQs_PDF-Remediated-July-2025-2.pdf"],"note":"NPS 2025 FAQ, Keyhole 6 mi (seen in a search snippet)"},
+{"type":"Summit","name":"Longs Peak","elev":14259,"distMi":7.5,"sources":["https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"],"note":"NPS: trailhead to summit 7.5 mi on the Keyhole route, which this ridge follows; summit elevation NPS"}],
+"unresolved":"trailhead elevation not stated"},
+{"id":"co_direct_south_ridge","trailhead":"Bear Lake Trailhead","waypoints":[
+{"type":"Trailhead","name":"Bear Lake Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/105744835"],"note":"MP: park at Bear Lake"},
+{"type":"Junction","name":"Lake Helene spur junction","distMi":3,"sources":["https://www.mountainproject.com/area/105744835"],"note":"MP: about 3 mi on the Odessa Lake trail, then an unmarked spur left to Lake Helene; other pages put the lake at 3.0 to 3.5"}],
+"unresolved":"no stated distance to the base of the cliff past Lake Helene"},
+{"id":"co_mornin","trailhead":"Bear Lake Trailhead","waypoints":[
+{"type":"Trailhead","name":"Bear Lake Trailhead","distMi":0,"sources":["https://www.mountainproject.com/area/105744835"],"note":"MP: park at Bear Lake"},
+{"type":"Junction","name":"Lake Helene spur junction","distMi":3,"sources":["https://www.mountainproject.com/area/105744835"],"note":"MP: about 3 mi on the Odessa Lake trail, then an unmarked spur left to Lake Helene; other pages put the lake at 3.0 to 3.5"}],
+"unresolved":"no stated distance to the base of the cliff past Lake Helene"}
+]

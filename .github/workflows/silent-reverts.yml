@@ -58,7 +58,13 @@ jobs:
   silent-reverts:
     name: A merge did not silently revert a merged PR
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # 30, not 15 (2026-12-09). The walk takes 11 to 13 minutes when it finishes, and 76 of the last
+    # 100 runs on main did not: they hit the 15-minute limit and were CANCELLED. A cancelled run
+    # reports no failure (see the concurrency note above), so main read as checked by a workflow
+    # that had mostly stopped answering. The cause was one presence pattern crawling 315 MB of JSON
+    # (fixed the same day in the script; the walk is back to seconds). The limit stays at 30 so the
+    # next slowdown shows up as a slow run to read, not as a cancelled one nobody sees.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -308,18 +308,28 @@ for (const t of TABS) {
   if (lines.some((l) => /^Loading[\s.…]/i.test(l))) fail("tab:" + t, `still showing a loading state after 45s: ${JSON.stringify(lines.find((l) => /^Loading[\s.…]/i.test(l)))}`);
   assertScreen("tab:" + t, lines);
 }
-// The Profile screen is TABS (Profile · Activity · Review). Its default view no longer holds the catch
-// record, the logbook or the filed reports, and the catch-record FORBIDDEN rules above (#654, #674)
-// would go blind without this: walk Activity too, under the same rules.
-{
-  const lines = await load(`?zt=me&mt=activity`, 2600, true);
-  dump["tab:me:activity"] = lines;
+// The Profile screen is the public profile's TABS (Overview · Skills · Vouches · Objectives; the Activity
+// tab went in the profile redesign, 2026-12-02). The default view is Overview, so the catch-record FORBIDDEN
+// rules above (#654, #674) would go blind on the other three without this: walk each, under the same rules.
+// Each must show the brand-new account's own empty line for that tab -- or, for Vouches, the honest
+// "Couldn’t load your vouches" when that read fails, as it does in CI -- or the switch did not land.
+// Skills reads the PROFILE row, and this walk forces a uid no session backs, so that read always fails
+// here: the honest line is "Couldn’t load this just now" (2026-12-09), never "None listed yet" (the walk waits
+// out "Loading…" first). So this walk CANNOT catch a change to the brand-new account's
+// own Skills copy; check:signed-in's real account, whose read succeeds, is where that belongs.
+for (const [mt, mark] of [["skills", /None listed yet|Couldn’t load this just now/], ["vouches", /No vouches yet|Couldn’t load your vouches/], ["objectives", /No objectives listed yet/]]) {
+  const key = "tab:me:" + mt;
+  let lines = await load(`?zt=me&mt=${mt}`, 2600, true);
+  // The profile read takes a few seconds to answer (or give up): wait it out rather than accept "Loading…",
+  // which would pass a profile stuck loading for the session -- the bug #4350/#4360 fixed.
+  for (let w = 0; w < 30 && lines.some((l) => /^Loading…$/.test(String(l).trim())); w++) { await new Promise((r) => setTimeout(r, 1000)); lines = await visibleText(); }
+  dump[key] = lines;
   const n = lines.join("\n").length;
-  log(`  tab:me:activity`.padEnd(24) + String(n).padStart(6) + " chars");
-  if (n <= CHROME_ONLY) fail("tab:me:activity", `rendered only the nav bar (${n} chars) — the content area was empty`);
-  if (lines.some((l) => /^Loading[\s.…]/i.test(l))) fail("tab:me:activity", `still showing a loading state after 45s: ${JSON.stringify(lines.find((l) => /^Loading[\s.…]/i.test(l)))}`);
-  if (!lines.some((l) => /YOUR LOGBOOK|Your Logbook/.test(l))) fail("tab:me:activity", "the Activity tab did not render Your Logbook — the tab switch did not land, so the Activity rules were never applied");
-  assertScreen("tab:me:activity", lines);
+  log(`  ${key}`.padEnd(24) + String(n).padStart(6) + " chars");
+  if (n <= CHROME_ONLY) fail(key, `rendered only the nav bar (${n} chars) — the content area was empty`);
+  if (lines.some((l) => /^Loading[\s.…]/i.test(l))) fail(key, `still showing a loading state after 45s: ${JSON.stringify(lines.find((l) => /^Loading[\s.…]/i.test(l)))}`);
+  if (!lines.some((l) => mark.test(l))) fail(key, `the ${mt} tab did not render its empty line (${mark}) — the tab switch did not land, so its rules were never applied`);
+  assertScreen(key, lines);
 }
 
 // 2. Every overlay the app declares. The list comes from the source via the scaffold,

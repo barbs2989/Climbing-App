@@ -6,7 +6,7 @@
 // lib/db.js were found answering a database error with `[]`. Every caller drew a conclusion
 // from that emptiness: the two pagers set `crewMsgMore`/`dmMore` false — permanently hiding
 // the "load older" control for that chat — and toasted "No earlier messages", while
-// `fetchMyDirectMessages` is what renders the Inbox's "No friend chats yet" and invites the
+// `fetchMyDirectMessages` is what renders the Inbox's "No chats yet" and invites the
 // user to go start a conversation. Each pager already had a `.catch` carrying the right
 // wording; the swallow made those branches UNREACHABLE.
 //

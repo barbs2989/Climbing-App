@@ -1,0 +1,121 @@
+[
+ {
+  "id": "wa_mount_seattle_south",
+  "name": "South Slopes (Standard)",
+  "area_id": "wa_mount_seattle",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "hazards": [
+   "Steep, brushy bushwhacking where the Seattle Creek drainage becomes too steep to climb directly",
+   "Loose scree and talus on both the west and east flanks, with rockfall risk onto parties below",
+   "Unbridged river/creek fords on the Elwha and North Fork Quinault approaches that can become dangerous after rain or during snowmelt",
+   "Extreme remoteness — multi-day approach from the nearest trailhead in either direction, with the NPS explicitly noting that emergency help is far away and frequently impossible to contact"
+  ],
+  "obj_haz": [
+   "loose/friable rock in places",
+   "off-trail routefinding",
+   "lingering snow into early summer",
+   "remote terrain with slow rescue response"
+  ],
+  "approach": "Two realistic approach corridors exist, both multi-day: (1) North Fork Quinault side — from the North Fork Quinault Trailhead at the end of the North Shore Road (not the South Shore Road, which leads to Graves Creek and the East Fork instead), follow the North Fork Quinault River Trail or the higher, rougher Skyline Ridge Primitive Trail (via Three Lakes and Kimta Peak) to Low Divide, 16 miles one-way by the river trail and much farther by the ridge, then cross-country/climbers'-path to Seattle Meadows below the peak's south side. (2) Elwha side — from the Whiskey Bend trailhead (the road to it is closed to vehicles at Madison Falls by a washout, adding about seven miles each way on foot or bike), follow the Elwha River Trail up the Elwha valley toward Elwha Basin/Low Divide (on the order of 20+ miles one-way), then leave trail to climb into Noyes Basin on the peak's northeast side. Either way, plan on a multi-day backpack just to reach a base camp, with several thousand feet of trail gain before any scrambling begins. The Seattle Creek Basin approach, up from the North Fork Quinault side, follows the creek's waterfalls until the drainage steepens, forcing a steep, brushy bushwhack up onto the Mt. Noyes-Mt. Seattle ridge — expect slow going in heavy brush low down.",
+  "overview": "Mount Seattle (6,246 ft) rises deep in the Olympic interior, about 7.5 miles southeast of Mount Olympus, within the Daniel J. Evans Wilderness of Olympic National Park. Its northeast aspect drops over 3,800 ft to the Elwha valley in only about 1.5 miles, but the standard scramble routes stay on the gentler south/west scree and talus slopes. The peak was named April 29, 1890 by James Halbold Christie and topographer Charles Adams Barnes of the Seattle Press Expedition, in honor of the city that sponsored their winter crossing of the range; it was first climbed in 1907 by Asahel Curtis, Grant Humes, and Lorenz Nelson while reconnoitering for a climbing club's first attempt on Mount Olympus. Reaching the base of the peak requires a long, committing wilderness approach from either the Elwha or North Fork Quinault drainages — there is no easy day-trip line to this summit.",
+  "descent_text": "Descend the ascent line in reverse: downclimb the east ridge scramble back to the scree/talus on the east side, cross back over the connecting ridge, and descend the west-side scree to Seattle Meadows camp. The scree and talus are loose and unconsolidated in places, so downclimb carefully rather than trying to glissade or boot-ski except where lingering early-season snow makes it safe; rockfall onto parties below is a real concern on the looser sections.",
+  "approach_variants": [
+   {
+    "name": "Low Divide and Seattle Meadows",
+    "camps": [
+     "Low Divide — the pass camp for Mount Seattle and Mount Christie",
+     "Seattle Meadows"
+    ],
+    "notes": "Reached up the North Fork Quinault or by the higher, rougher Skyline Ridge primitive route past Three Lakes and Kimta Peak, or from the Elwha side. Two other lines come in through Noyes Basin and directly up Seattle Creek Basin. Whichever you pick, plan on a multi-day backpack just to reach a base camp.",
+    "objHaz": [
+     "loose rock",
+     "route-finding",
+     "stream crossing",
+     "remote"
+    ],
+    "season": "Late July to mid-September",
+    "hazards": [
+     "Unbridged river and creek fords on the North Fork Quinault approach that become dangerous after rain or in snowmelt",
+     "Multi-day backpack just to reach a base camp; emergency help far away and frequently impossible to contact",
+     "Steep, brushy bushwhacking where the Seattle Creek drainage steepens",
+     "Loose scree and talus on both flanks with rockfall onto parties below",
+     "Northeast aspect drops thousands of feet — stay off that side",
+     "Lingering snow into early summer"
+    ],
+    "primary": true,
+    "baseFinding": "The staging point is Seattle Meadows, the high camp in upper Seattle Basin about a thousand feet above Seattle Creek. There is no gully mouth to find here: from camp the climb starts on scree on the mountain's western side, and the base is simply where meadow gives way to loose scree and the slope steepens. What identifies the route is the sequence, so hold it in mind — climb the west-side scree, cross over a connecting ridge, then continue up scree and talus on the eastern side, and finish with Class 2 to 3 scrambling on the east ridge to a craggy top. If you are still high on the west side and the ground is cliffing out above you, you have failed to make the crossing and need to traverse. The summit is confirmed by an unusually large plastic tube jammed into a crack holding the register. Coming instead up Seattle Creek Basin, follow the creek's waterfalls until the drainage steepens, then take the steep brushy bushwhack onto the Noyes–Seattle ridge; that brush low down is the crux of that variant, not the scrambling above."
+   },
+   {
+    "name": "Up the Elwha to Low Divide",
+    "trip": {
+     "bivy": [
+      {
+       "elev": 3600,
+       "name": "Low Divide — the pass camp for Mount Seattle and Mount Christie",
+       "role": "main",
+       "type": "camp",
+       "notes": "Low Divide is the saddle between Mount Seattle and Mount Christie and the obvious base for both, and by all accounts it is the most comfortable camp in the interior — flat, watered, with a toilet and a bear hang. Mount Seattle has three established scramble lines from here, by Noyes Basin, by Seattle Creek Basin and by the south slopes, and the upper meadows above camp are open walking. Mount Christie is usually taken by dropping to Martins Park, a boulder garden about three miles below the Christie Glacier, and climbing the north couloir from there. The honest planning point is which side you walk in from: this is 28.4 miles from Whiskey Bend up the Elwha, and 16 miles from the North Fork Quinault trailhead, so unless you are traversing the range you should be coming from the Quinault. Wasps have been a real problem on the lower forest sections in late summer, and stings there have put people out of action for days.",
+       "water": "Reliable — a stream runs through the camp all season",
+       "permit": "Olympic wilderness permit required, booked in advance. Not itself a quota area, but it is a long way from any road and may not appear in an online search, so telephone the wilderness information centre if the site will not show. Bear canister mandatory. No fires at this elevation.",
+       "capacity": "Around five sites, with a bear hang, a toilet and flat ground; small enough that a large party will fill it"
+      },
+      {
+       "name": "Seattle Meadows",
+       "role": "main",
+       "type": "camp"
+      },
+      {
+       "name": "Lillian River and Mary's Falls — the first night out of Whiskey Bend",
+       "role": "route",
+       "type": "camp",
+       "notes": "The whole Elwha approach now begins with a road walk, and it is the single biggest change to planning in this valley. Vehicles stop at the Madison Falls parking area; the Olympic Hot Springs Road and then the Whiskey Bend Road are closed by a washout that has stood for years with no repair date, which puts the old Whiskey Bend trailhead about six to seven miles away on foot. The park's own figure is seven. Bicycles are allowed on the closed road and cut that leg to well under an hour each way, and most parties heading deep now ride it and stash a bike. Lillian River is around four and a half miles past Whiskey Bend and Mary's Falls a little further, so either one turns a brutal first day into a civilised one when you are carrying enough food for a week in the interior. Going higher on day one is possible but you gain nothing except a shorter second day; the elevation profile of the Elwha barely rises for the first fifteen miles.",
+       "water": "Reliable at both — the Lillian River at one, the Elwha at the other; treat everything",
+       "permit": "Olympic wilderness permit required, booked in advance on the federal recreation site. These lower Elwha camps are not inside a quota area, so they are usually obtainable late, but no sites anywhere in this park are held back as same-day walk-ups. Bear canister mandatory. Fires are allowed at this elevation but the Elwha and every tributary are closed to fishing.",
+       "capacity": "Lillian River has roughly six roomy riverside sites; Mary's Falls is smaller and set in maple and grass with the river some way off"
+      },
+      {
+       "name": "Hayes River and Elkhorn — the mid-valley camps, and the base for Mount Norton",
+       "role": "route",
+       "type": "camp",
+       "notes": "Elkhorn sits about eleven miles up the Elwha from Whiskey Bend and Hayes River about sixteen, both on level ground and both far more pleasant than Canyon Camp between them, which has been badly hit by treefall and is worth walking past. Hayes River is the camp for Mount Norton: the peak's east side rises roughly 3,200 ft straight out of the Hayes River drainage in under a mile, and the ascent is a steep off-trail slog rather than a climb. It is also the last comfortable place to sleep before the valley narrows, so parties bound for Chicago Camp and the Elwha Basin peaks routinely take it as night two. Going further the same day is a real option in long daylight but the trail past Camp Wilder deteriorates and the camps beyond are rougher. Bugs are heavy in the meadows from late June into July.",
+       "water": "Reliable — the Elwha at Elkhorn, the Hayes River at Hayes; both run all season",
+       "permit": "Olympic wilderness permit required, booked in advance. Not a quota area, so these are among the easier permits in the park to obtain at short notice. Bear canister mandatory.",
+       "capacity": "Both are spacious grassy flats with several sites each, alongside old guard stations that are usually empty; they are the least contested camps in the valley"
+      },
+      {
+       "name": "Chicago Camp — the last established camp in the upper Elwha",
+       "role": "route",
+       "type": "camp",
+       "notes": "Chicago Camp is where the trail effectively ends and the cross-country begins, roughly twenty-five miles from Whiskey Bend at the confluence of the Elwha and Delabarre Creek. It is the standard last-trail-camp for Mount Barnes, Mount Meany, Mount Noyes, Mount Queets and Mount Wilder, all of which are reached by pushing on into the Elwha Basin above. The ford at the camp can be genuinely hazardous in high water and is the crux of the walk in for many parties. A short way beyond, the upper Elwha has a cave-like recess under an overhanging wall that has served as emergency shelter for generations, but it is a bolthole and not a camp. Camping here rather than in the basin costs you three miles and a couple of thousand feet on summit day; the trade is a sheltered site with running water and a defined trail underfoot, which matters more than it sounds after four days of walking.",
+       "water": "Reliable — the Elwha and Delabarre Creek meet here",
+       "permit": "Olympic wilderness permit required, booked in advance. It is more than fifteen miles from any road, and the booking system does not always surface camps that far in, so ring the wilderness information centre rather than assuming it is unavailable. Bear canister mandatory. No fires above 3,500 ft, which applies once you climb out of here.",
+       "capacity": "Small, and it has been battered by fallen timber — expect only a couple of usable sites near the river"
+      }
+     ],
+     "approachLogistics": {
+      "trailhead": "Whiskey Bend Trailhead (Elwha)",
+      "trailheadLat": 47.968,
+      "trailheadLng": -123.583
+     }
+    },
+    "notes": "The long northern way: follow the Elwha River trail up the whole valley past Hayes River and Chicago Camp, then climb to Low Divide. It takes several days, and a road walk or bike ride may be needed to reach the trailhead.",
+    "objHaz": [
+     "loose rock",
+     "route-finding",
+     "stream crossing",
+     "remote"
+    ],
+    "hazards": [
+     "Elwha River trail is several days long; a road walk or bike ride is needed to reach the trailhead",
+     "Unbridged river and creek fords on the Elwha approach, dangerous after rain or in snowmelt",
+     "Wasps in the lower forest sections in late summer",
+     "Steep, brushy bushwhacking where the Seattle Creek drainage steepens",
+     "Loose scree and talus on both flanks with rockfall onto parties below; northeast aspect drops thousands of feet",
+     "Extreme remoteness; emergency help frequently impossible to contact"
+    ],
+    "whyThisWay": "When coming from the north side or crossing the range on foot; it takes several days, so most parties prefer the shorter Quinault walk to Low Divide."
+   }
+  ]
+ }
+]

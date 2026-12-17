@@ -1,0 +1,755 @@
+{
+ "state": "wa",
+ "batch": 23,
+ "clusters": [
+  [
+   {
+    "id": "wa_east_ridge_6",
+    "name": "East Ridge",
+    "peak": "Mount Thomson",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "PCT Trailhead (Alpental Rd / Exit 52)",
+    "camps": [
+     "Ridge Lake and Gravel Lake, PCT beyond Kendall Katwalk"
+    ],
+    "approach": "From the PCT North Trailhead at I-90 Exit 52 (~3,000 ft), follow the Pacific Crest Trail north through Commonwealth Basin and up onto the Kendall Ridge switchbacks. At roughly 5.5-5.7 miles you reach the Kendall Katwalk, the exposed rock traverse blasted into …",
+    "at": [
+     47.4723,
+     -121.3606
+    ]
+   },
+   {
+    "id": "wa_mount_thomson_west_ridge",
+    "name": "West Ridge",
+    "peak": "Mount Thomson",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "PCT North Trailhead, Snoqualmie Pass (I-90 Exit 52)",
+    "camps": [
+     "Bumblebee Basin",
+     "Ridge Lake and Gravel Lake, PCT beyond Kendall Katwalk",
+     "Ridge Lake"
+    ],
+    "approach": "Park at the PCT North (Commonwealth Basin) Trailhead lot just off the frontage road at Exit 52, Snoqualmie Pass (~3,000 ft) — cross under I-90, take the first right, and the lot is on the right. From the trailhead, follow the Pacific Crest Trail northbound; it…",
+    "at": [
+     47.4723,
+     -121.3606
+    ]
+   },
+   {
+    "id": "wa_mount_roosevelt_standard",
+    "name": "Standard Scramble",
+    "peak": "Mount Roosevelt",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Alpental Ski Area Trailhead (Snow Lake Trail #1013)",
+    "camps": [
+     "Gem Lake"
+    ],
+    "approach": "Trailhead: Alpental Ski Area day-use lot at the end of Alpental Road, reached via I-90 Exit 52 (Snoqualmie Pass) — go north on Alpental Rd about 1.3 miles to the upper lot (~3,100 ft), the same trailhead used for Snow Lake, Denny Creek and Source Lake. Follow …",
+    "at": [
+     47.4697,
+     -121.4774
+    ]
+   },
+   {
+    "id": "wa_four_brothers_southwest_route",
+    "name": "Southwest Route",
+    "peak": "Four Brothers",
+    "region": "Western Alpine Lakes",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Mineral Creek Trailhead (Trail #1331)",
+    "camps": [
+     "Park Lakes basin",
+     "Park Lakes Basin (Upper Park Lake)"
+    ],
+    "approach": "Four Brothers sits on Chikamin Ridge in the Alpine Lakes Wilderness, and the standard approach starts at the Mineral Creek Trailhead (Trail #1331, ~2,375 ft), reached via SR 903 north from Cle Elum ~17 mi, then Cooper Lake Rd/FR-46 roughly 9-10 mi to the signe…",
+    "at": [
+     47.4657,
+     -121.3048
+    ]
+   },
+   {
+    "id": "wa_lundin_peak_east_ridge",
+    "name": "East Ridge",
+    "peak": "Lundin Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "PCT North (Snoqualmie Pass) Trailhead",
+    "camps": [],
+    "approach": "From the PCT parking lot at I-90 Exit 52, hike the Pacific Crest Trail 2 miles to the Commonwealth Creek trail junction, then continue about 2.5 more miles, passing Red Mountain and Red Pond, to Red Pass. From Red Pass follow the climbers' path west to the sad…",
+    "at": [
+     47.4629,
+     -121.4004
+    ]
+   },
+   {
+    "id": "wa_lundin_peak_northwest_face",
+    "name": "Northwest Face",
+    "peak": "Lundin Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4629,
+     -121.4004
+    ]
+   },
+   {
+    "id": "wa_lundin_peak_south_face_left",
+    "name": "South Face Left",
+    "peak": "Lundin Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "trailhead": "Commonwealth Basin / PCT North Trailhead",
+    "camps": [
+     "Commonwealth Basin and Red Pond"
+    ],
+    "approach": "Follow the Commonwealth Creek trail (PCT to Commonwealth Creek trail) until soon after crossing a stream and moving onto the flank of Red Mountain; leave the trail and follow the side valley below Lundin up to the base of its south face.",
+    "at": [
+     47.4629,
+     -121.4004
+    ]
+   },
+   {
+    "id": "wa_lundin_peak_southeast_ridge",
+    "name": "Southeast Ridge",
+    "peak": "Lundin Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Snoqualmie Pass / PCT North Trailhead",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4629,
+     -121.4004
+    ]
+   },
+   {
+    "id": "wa_lundin_peak_west_ridge",
+    "name": "West Ridge",
+    "peak": "Lundin Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "PCT North (Snoqualmie Pass) Trailhead",
+    "camps": [
+     "Commonwealth Basin and Red Pond"
+    ],
+    "approach": "Two standard ways to reach the base of the West Ridge, both converging on the ridge's low-point notch around 5,800 ft where the technical climbing starts. (1) Commonwealth/Lundin Basin approach: from the PCT-North/Commonwealth Basin trailhead off Alpental Rd (…",
+    "at": [
+     47.4629,
+     -121.4004
+    ]
+   },
+   {
+    "id": "wa_south_face_8",
+    "name": "South Face",
+    "peak": "Lundin Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "trailhead": "Commonwealth Basin / PCT North Trailhead",
+    "camps": [],
+    "approach": "Start at the Snoqualmie Pass PCT-North (PCT-Northbound) trailhead off I-90 Exit 52, elevation about 3,000-3,040 ft. Follow the Pacific Crest Trail north for roughly 2.5 miles through second-growth forest, climbing gently, to the signed junction with the Common…",
+    "at": [
+     47.4629,
+     -121.4004
+    ]
+   },
+   {
+    "id": "wa_kaleetan_peak_south_ridge",
+    "name": "South Ridge",
+    "peak": "Kaleetan Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Denny Creek Trailhead",
+    "camps": [
+     "Melakwa Lake and Upper Melakwa Lake designated sites",
+     "Melakwa Lake"
+    ],
+    "approach": "Start at the Denny Creek Trailhead (~2,280 ft), reached via Forest Road 58 (Denny Creek Road) off I-90 Exit 47. From the trailhead, follow Denny Creek Trail #1014 north/east up the valley. At roughly 1.2-1.3 miles the trail crosses Denny Creek at the 'Slippery…",
+    "at": [
+     47.4625,
+     -121.4782
+    ]
+   },
+   {
+    "id": "wa_chair_bryant_traverse",
+    "name": "Chair-Bryant Traverse",
+    "peak": "Chair Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Alpental Ski Area parking lot / Snow Lake Trailhead",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42",
+     "Source Lake basin, Alpental valley",
+     "Chair Peak basin snow camp"
+    ],
+    "approach": "Begins on Chair Peak's north ridge, reached via the East Face/Northeast Buttress approach (Alpental parking, Snow Lake Trail, Source Lake fork, then a gully to roughly 4,800 ft and the basin below), then continues along the crest over/past Bryant Peak.",
+    "at": [
+     47.4596,
+     -121.4669
+    ]
+   },
+   {
+    "id": "wa_chair_peak_east_face",
+    "name": "East Face",
+    "peak": "Chair Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.2",
+    "trailhead": "Alpental parking lot / Snow Lake TH #1013",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42",
+     "Source Lake basin, Alpental valley",
+     "Chair Peak basin snow camp"
+    ],
+    "approach": "From the Alpental parking lot, take the Snow Lake Trail; at about 1.5 miles turn off toward Source Lake. Ascend a 3rd-class rocky gully starting around 4,200 ft, reach a small cliff around 4,800 ft, traverse through a notch, then cross a snowy basin to the bas…",
+    "at": [
+     47.4596,
+     -121.4669
+    ]
+   },
+   {
+    "id": "wa_chair_peak_north_face",
+    "name": "North Face",
+    "peak": "Chair Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "AI2 Steep Snow",
+    "trailhead": "Alpental / Snow Lake Trailhead",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42",
+     "Source Lake basin, Alpental valley",
+     "Chair Peak basin snow camp"
+    ],
+    "approach": "Park at the upper Alpental parking lot (end of Alpental Road, shared with the Snow Lake / Source Lake trailhead). Pick up the maintained Alpental Valley trail, which runs along and above the South Fork Snoqualmie River on the old ski-area service road/cat trac…",
+    "at": [
+     47.4596,
+     -121.4669
+    ]
+   },
+   {
+    "id": "wa_chair_peak_northeast_buttress",
+    "name": "Northeast Buttress",
+    "peak": "Chair Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "mixed",
+    "grade": "5.4 AI2-3 M1-2 Mod. Snow",
+    "trailhead": "Alpental / Snow Lake Trailhead",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42",
+     "Source Lake basin, Alpental valley",
+     "Chair Peak basin snow camp"
+    ],
+    "approach": "From the upper Alpental parking lot (I-90 Exit 52, end of Alpental Road), follow the Alpental Valley/Source Lake trail: the first 0.5 mile follows the old ski-area cat track, then it becomes a standard trail climbing gently through forest for about 0.75 mile t…",
+    "at": [
+     47.4596,
+     -121.4669
+    ]
+   },
+   {
+    "id": "wa_chair_peak_northwest_ridge",
+    "name": "Northwest Ridge",
+    "peak": "Chair Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Snow Lake Trailhead (Alpental)",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42",
+     "Source Lake basin, Alpental valley",
+     "Chair Peak basin snow camp"
+    ],
+    "approach": "Follow the East Face approach to the 'Thumbtack Rock' landmark, then head right up a grassy gully over the ridge toward the start of the Northwest Ridge.",
+    "at": [
+     47.4596,
+     -121.4669
+    ]
+   },
+   {
+    "id": "wa_chair_peak_south_ridge",
+    "name": "South Ridge",
+    "peak": "Chair Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "Class 2",
+    "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4596,
+     -121.4669
+    ]
+   },
+   {
+    "id": "wa_chair_peak_southeast_face",
+    "name": "Southeast Face",
+    "peak": "Chair Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "Steep Snow",
+    "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4596,
+     -121.4669
+    ]
+   },
+   {
+    "id": "wa_chair_peak_west_ridge",
+    "name": "West Ridge",
+    "peak": "Chair Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Alpental parking lot / Snow Lake TH #1013",
+    "camps": [],
+    "approach": "From the Alpental lot, follow the standard Northeast Buttress approach to the base of that buttress, then keep traversing west beneath the north face on slabby terrain that can be snowy and glide-cracked in early season to reach the base of the route, roughly …",
+    "at": [
+     47.4596,
+     -121.4669
+    ]
+   },
+   {
+    "id": "wa_winter_spring_ice_snow_mixed_2_the_upper_west_side",
+    "name": "The Upper West Side",
+    "peak": "Chair Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI5- M5 PG13",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4596,
+     -121.4669
+    ]
+   },
+   {
+    "id": "wa_snoqualmie_mountain_south_face",
+    "name": "South Face",
+    "peak": "Snoqualmie Mountain Routes",
+    "region": "Snoqualmie Mountain",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+    "camps": [],
+    "approach": "From the Alpental / Snow Lake Trailhead (I-90 Exit 52), take the Snow Lake trail, then branch north onto the climbers trail; the south side of the mountain is roughly 2 miles in.",
+    "at": [
+     47.4589,
+     -121.4165
+    ]
+   },
+   {
+    "id": "wa_snoqualmie_mountain_standard_route",
+    "name": "Standard Route (Southwest Slopes)",
+    "peak": "Snoqualmie Mountain Routes",
+    "region": "Snoqualmie Mountain",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Alpental / Snow Lake Trailhead",
+    "camps": [
+     "Denny Creek Campground, I-90 exit 47",
+     "Tinkham Campground, I-90 exit 42"
+    ],
+    "approach": "Park in the Alpental lot at the end of Alpental Rd (NW Forest Pass required at the trailhead kiosk). Walk toward the signed Snow Lake trailhead, but instead of taking that trail, look for an unsigned boot path/old roadbed about 50 ft downhill (south) of the Sn…",
+    "at": [
+     47.4589,
+     -121.4165
+    ]
+   },
+   {
+    "id": "wa_snoqualmie_mountain_west_ridge",
+    "name": "West Ridge",
+    "peak": "Snoqualmie Mountain Routes",
+    "region": "Snoqualmie Mountain",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)",
+    "camps": [],
+    "approach": "From the Alpental / Snow Lake Trailhead (I-90 Exit 52), take the Snow Lake trail, then branch north onto the climbers trail; the south side of the mountain is roughly 2 miles in.",
+    "at": [
+     47.4589,
+     -121.4165
+    ]
+   },
+   {
+    "id": "wa_red_mountain_snoqualmie_east_face",
+    "name": "East Face",
+    "peak": "Red Mountain",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Pacific Crest Trail Trailhead (Snoqualmie Pass, Red Mountain #1033)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4561,
+     -121.3891
+    ]
+   },
+   {
+    "id": "wa_red_mountain_snoqualmie_east_ridge",
+    "name": "East Ridge",
+    "peak": "Red Mountain",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Pacific Crest Trail Trailhead (Snoqualmie Pass, Red Mountain #1033)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4561,
+     -121.3891
+    ]
+   },
+   {
+    "id": "wa_red_mountain_snoqualmie_southeast_face",
+    "name": "Southeast Face",
+    "peak": "Red Mountain",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": "Pacific Crest Trail Trailhead (Snoqualmie Pass, Red Mountain #1033)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4561,
+     -121.3891
+    ]
+   },
+   {
+    "id": "wa_red_mountain_snoqualmie_standard",
+    "name": "Standard Scramble",
+    "peak": "Red Mountain",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "PCT North Trailhead, Snoqualmie Pass",
+    "camps": [
+     "Commonwealth Basin and Red Pond"
+    ],
+    "approach": "Start at the Pacific Crest Trailhead (PCT trailhead) at Snoqualmie Pass West, reached via I-90 Exit 52 — this is the road-access endpoint; from the trailhead the hike itself begins on the newer rerouted Pacific Crest Trail heading north. Follow the PCT for rou…",
+    "at": [
+     47.4561,
+     -121.3891
+    ]
+   },
+   {
+    "id": "wa_red_mountain_snoqualmie_west_ridge",
+    "name": "West Ridge",
+    "peak": "Red Mountain",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": "Pacific Crest Trail Trailhead (Snoqualmie Pass, Red Mountain #1033)",
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4561,
+     -121.3891
+    ]
+   },
+   {
+    "id": "wa_south_face_7",
+    "name": "South Face",
+    "peak": "Red Mountain",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "PCT North Trailhead, Snoqualmie Pass (I-90 Exit 52)",
+    "camps": [
+     "Commonwealth Basin and Red Pond"
+    ],
+    "approach": "From the PCT trailhead at Exit 52, hike the Pacific Crest Trail north to the Commonwealth Creek Trail junction, then follow it roughly 2 miles until Red Mountain comes into view. Traverse on heather across the base of the mountain until you reach the bright re…",
+    "at": [
+     47.4561,
+     -121.3891
+    ]
+   },
+   {
+    "id": "wa_source_lake_ice_source_lake_line",
+    "name": "Source Lake Line",
+    "peak": "Source lake",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI5",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Alpental upper parking lot, follow the well-worn trail to the small lake in the basin just east of Bryant Peak. The ice forms on the cliffs around the northwest side of the lake.",
+    "at": [
+     47.4556,
+     -121.4521
+    ]
+   },
+   {
+    "id": "wa_melakwa_flows_the_line_of_fire",
+    "name": "The Line of Fire",
+    "peak": "Melakwa Flows",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI4-",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Denny Creek parking lots, hike the Melakwa Lake trail along and then above Denny Creek to Melakwa Lake, then go up the valley with the flows on your left. From a camp at Upper Melakwa Lake the base is under 30 minutes up steep firm snow in winter.",
+    "at": [
+     47.4552,
+     -121.4742
+    ]
+   },
+   {
+    "id": "wa_rap_wall_bring_da_ruckus",
+    "name": "Bring Da Ruckus!",
+    "peak": "Rap Wall",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI6+",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Upper Alpental lot, follow the Snow Lake trail when there is little snow, skirting the bowl around Source Lake. When snow is deep, use the ski and boot tracks along the south side of the stream to Source Lake, then head up. Go past Bryant Buttress on …",
+    "at": [
+     47.4538,
+     -121.4556
+    ]
+   },
+   {
+    "id": "wa_rap_wall_bryant_buttress_right_gully",
+    "name": "Bryant Buttress Right - Gully",
+    "peak": "Rap Wall",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Upper Alpental lot, follow the Snow Lake trail when there is little snow, skirting the bowl around Source Lake. When snow is deep, use the ski and boot tracks along the south side of the stream to Source Lake, then head up. Go past Bryant Buttress on …",
+    "at": [
+     47.4538,
+     -121.4556
+    ]
+   },
+   {
+    "id": "wa_rap_wall_bryant_buttress_right_slab",
+    "name": "Bryant Buttress Right - Slab",
+    "peak": "Rap Wall",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Upper Alpental lot, follow the Snow Lake trail when there is little snow, skirting the bowl around Source Lake. When snow is deep, use the ski and boot tracks along the south side of the stream to Source Lake, then head up. Go past Bryant Buttress on …",
+    "at": [
+     47.4538,
+     -121.4556
+    ]
+   },
+   {
+    "id": "wa_rap_wall_ghost_dog",
+    "name": "Ghost Dog",
+    "peak": "Rap Wall",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "mixed",
+    "grade": "M11",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Upper Alpental lot, follow the Snow Lake trail when there is little snow, skirting the bowl around Source Lake. When snow is deep, use the ski and boot tracks along the south side of the stream to Source Lake, then head up. Go past Bryant Buttress on …",
+    "at": [
+     47.4538,
+     -121.4556
+    ]
+   },
+   {
+    "id": "wa_rap_wall_hotline",
+    "name": "Hotline",
+    "peak": "Rap Wall",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI6",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Upper Alpental lot, follow the Snow Lake trail when there is little snow, skirting the bowl around Source Lake. When snow is deep, use the ski and boot tracks along the south side of the stream to Source Lake, then head up. Go past Bryant Buttress on …",
+    "at": [
+     47.4538,
+     -121.4556
+    ]
+   },
+   {
+    "id": "wa_rap_wall_hotline_ramp",
+    "name": "Hotline Ramp",
+    "peak": "Rap Wall",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Upper Alpental lot, follow the Snow Lake trail when there is little snow, skirting the bowl around Source Lake. When snow is deep, use the ski and boot tracks along the south side of the stream to Source Lake, then head up. Go past Bryant Buttress on …",
+    "at": [
+     47.4538,
+     -121.4556
+    ]
+   },
+   {
+    "id": "wa_rap_wall_not_quite_a_plum",
+    "name": "Not Quite a Plum",
+    "peak": "Rap Wall",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI3",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Upper Alpental lot, follow the Snow Lake trail when there is little snow, skirting the bowl around Source Lake. When snow is deep, use the ski and boot tracks along the south side of the stream to Source Lake, then head up. Go past Bryant Buttress on …",
+    "at": [
+     47.4538,
+     -121.4556
+    ]
+   },
+   {
+    "id": "wa_rap_wall_the_36th_chamber",
+    "name": "The 36th Chamber",
+    "peak": "Rap Wall",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI5+",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Upper Alpental lot, follow the Snow Lake trail when there is little snow, skirting the bowl around Source Lake. When snow is deep, use the ski and boot tracks along the south side of the stream to Source Lake, then head up. Go past Bryant Buttress on …",
+    "at": [
+     47.4538,
+     -121.4556
+    ]
+   },
+   {
+    "id": "wa_bryant_peak_hot_tubbs",
+    "name": "Hot Tubbs",
+    "peak": "Bryant Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI4-",
+    "trailhead": "Denny Creek Trailhead (I-90 Exit 47)",
+    "camps": [],
+    "approach": "From the Denny Creek Trailhead (I-90 Exit 47), follow the Denny Creek trail past the water slide and Keekwulee Falls up to Hemlock Pass, 3.8 miles in, then drop to Melakwa Lake at 4.2 miles. The west face of Bryant Peak is in view from the lake; walk directly …",
+    "at": [
+     47.4511,
+     -121.4608
+    ]
+   },
+   {
+    "id": "wa_bryant_peak_my_condolences",
+    "name": "My Condolences",
+    "peak": "Bryant Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI2+",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     47.4511,
+     -121.4608
+    ]
+   },
+   {
+    "id": "wa_bryant_peak_southeast_slopes",
+    "name": "Southwest Ridge (Hemlock Pass)",
+    "peak": "Bryant Peak",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Denny Creek Trailhead (I-90 Exit 47)",
+    "camps": [],
+    "approach": "From I-90 Exit 47, take Denny Creek Road (FR 58) about 3 miles, past Denny Creek Campground, then turn left onto FR 5830 to the Denny Creek trailhead (~2,300 ft). Follow the Denny Creek Trail (#1014, the Melakwa Lake trail) up the valley past waterfalls, then …",
+    "at": [
+     47.4511,
+     -121.4608
+    ]
+   },
+   {
+    "id": "wa_alpental_practice_ice_practice_wall",
+    "name": "Practice Wall",
+    "peak": "Alpental Pract",
+    "region": "Snoqualmie Pass Area",
+    "discipline": "ice",
+    "grade": "WI2",
+    "trailhead": null,
+    "camps": [],
+    "approach": "From the Alpental main parking lot, the base of the Practice Wall is about 1,000 ft east-northeast. Another way is to go up the drainage that runs north-northeast between the two lodging buildings. Allow about 15 minutes, or 45 to 60 minutes through deep snow.",
+    "at": [
+     47.4467,
+     -121.4201
+    ]
+   },
+   {
+    "id": "wa_three_queens_middle_peak",
+    "name": "Middle Peak via South Face - South Chimney",
+    "peak": "Three Queens",
+    "region": "Western Alpine Lakes",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Mineral Creek Trailhead",
+    "camps": [
+     "Park Lakes Basin"
+    ],
+    "approach": "Same trailhead and initial trail as the East/Main Peak standard route: Mineral Creek Trailhead (2,400 ft), across the Kachess River ford, 1.7 miles of trail to the Mineral Creek crossing, then about 1 mile through vine maple brush to the base of the south-side…",
+    "at": [
+     47.4464,
+     -121.2703
+    ]
+   },
+   {
+    "id": "wa_three_queens_standard",
+    "name": "Standard Scramble",
+    "peak": "Three Queens",
+    "region": "Western Alpine Lakes",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Mineral Creek Trailhead (Trail #1331)",
+    "camps": [
+     "Park Lakes Basin"
+    ],
+    "approach": "Trailhead: Mineral Creek Trailhead (Trail #1331), roughly 2,360-2,400 ft, reached via FR-4600 over Cooper Pass. From the parking area the trail promptly crosses the Kachess River — look for logs spanning it; when they're not in place it's a short, easy wade. T…",
+    "at": [
+     47.4464,
+     -121.2703
+    ]
+   },
+   {
+    "id": "wa_three_queens_west_peak",
+    "name": "West Peak via West Ridge - West Face",
+    "peak": "Three Queens",
+    "region": "Western Alpine Lakes",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Mineral Creek Trailhead",
+    "camps": [
+     "Spectacle Point high camp",
+     "Park Lakes Basin"
+    ],
+    "approach": "From the Mineral Creek Trailhead (2,400 ft), follow the Kachess River/Mineral Creek approach through Park Lakes to Spectacle Point (5,800 ft) — a longer multi-day approach (16 miles round trip in the accounts report) than the Middle Peak day-route.",
+    "at": [
+     47.4464,
+     -121.2703
+    ]
+   }
+  ]
+ ]
+}

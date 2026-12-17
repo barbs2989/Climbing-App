@@ -1,0 +1,25 @@
+{"batch":23,
+"pairs":[
+{"a":"wa_snoqualmie_mountain_standard_route","b":"wa_lundin_peak_west_ridge","note":"Snoqualmie Mountain and Lundin Peak are joined by a ridge that parties cross, and both can be reached from the Alpental lot, so the two summits fit one linked day.","sources":["https://summitpost.org/snoqualmie-lundin-traverse/464217","https://www.yellowleaf.org/scramble/g/r/2012-05-26-lundin.html","https://www.wta.org/go-hiking/trip-reports/trip_report.2017-06-27.3804641986"],"confidence":"high","evidence":"SummitPost traverse page and a Yellowleaf report climb Snoqualmie then cross to Lundin's west ridge; a WTA report suggests the same linkage."},
+{"a":"wa_mount_roosevelt_standard","b":"wa_kaleetan_peak_south_ridge","note":"Mount Roosevelt and Kaleetan Peak sit on one crest with Melakwa Pass between them, so parties string both summits together, finishing down the Melakwa Lake trail to Denny Creek.","sources":["https://www.mountaineers.org/activities/routes-places/mount-roosevelt-kaleetan-peak","https://www.meetup.com/seattleoutdooradventurers/events/314235702/","https://www.mountaineers.org/activities/trip-reports/alpine-scramble-wright-mountain-mount-roosevelt-kaleetan-peak"],"confidence":"medium","evidence":"Club route page and trip reports link Roosevelt to Kaleetan over Melakwa Pass; the reports use the White Ledges side of Kaleetan rather than the South Ridge."},
+{"a":"wa_lundin_peak_west_ridge","b":"wa_red_mountain_snoqualmie_standard","note":"Lundin Peak and Red Mountain both rise from Red Pass above Commonwealth Basin and share the PCT North trailhead, so a party can visit both on one outing.","sources":["https://www.wta.org/go-hiking/trip-reports/trip_report.2017-06-27.3804641986","https://www.wta.org/go-hiking/trip-reports/trip_report-2025-07-20.154301548203"],"confidence":"medium","evidence":"WTA reports describe looping over Lundin and returning by the Red Mountain and Commonwealth trails; Red Pass lies between the two peaks."}
+],
+"searched":[
+{"peak":"Mount Thomson","result":"no page joins it to a neighbour in this batch (Kendall Peak, not in input, is paired in reports)"},
+{"peak":"Mount Roosevelt","result":"pair"},
+{"peak":"Four Brothers","result":"no page joins it to a neighbour in this batch"},
+{"peak":"Lundin Peak","result":"pair"},
+{"peak":"Kaleetan Peak","result":"pair"},
+{"peak":"Chair Peak","result":"no page joins it to a neighbour in a way matching a catalog route"},
+{"peak":"Snoqualmie Mountain Routes","result":"pair"},
+{"peak":"Red Mountain","result":"pair"},
+{"peak":"Bryant Peak","result":"no page joins it to a neighbour in this batch"},
+{"peak":"Three Queens","result":"no page joins it to a neighbour in this batch"},
+{"peak":"Source lake","result":"skipped: ice venue"},
+{"peak":"Melakwa Flows","result":"skipped: ice venue"},
+{"peak":"Rap Wall","result":"skipped: ice venue"},
+{"peak":"Alpental Pract","result":"skipped: ice venue"}
+],
+"none":0,
+"remarks":"Cross-batch: wa_mount_thomson_west_ridge with Kendall Peak. Chair Peak with Kaleetan Peak (single-day reports exist) left out as the route used was unclear. Several pages (Mountaineers, WTA, Stevensong) refused WebFetch; search-result text used. Roosevelt-Kaleetan pair uses South Ridge though reports use the White Ledges side."
+}

@@ -47,14 +47,26 @@ function query(sql, label) {
   fs.writeFileSync(f, sql);
   const t0 = Date.now();
   let raw;
-  try {
-    raw = execFileSync(NPX, [...NPX_PRE, "supabase", "db", "query", "--linked", "--read-only", "-f", f],
-      { encoding: "utf8", timeout: 300000, maxBuffer: 512 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
-  } catch (e) {
-    console.error(`FAIL: ${label}: could not read the live catalog — ${String(e.message).split("\n")[0].slice(0, 300)}`);
-    console.error("      A fresh worktree is not linked: copy supabase/.temp from the main checkout (docs/codebase/supabase-scripts.md).");
-    console.error("      Nothing was measured. Not a pass.");
-    process.exit(1);
+  // The ~1 min global query fails intermittently (exit 1, nothing useful on stderr; 2026-12-09, twice in a row,
+  // then fine by hand). One failed read used to abort the whole run, so retry twice before giving up.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      raw = execFileSync(NPX, [...NPX_PRE, "supabase", "db", "query", "--linked", "--read-only", "-f", f],
+        { encoding: "utf8", timeout: 300000, maxBuffer: 512 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
+      break;
+    } catch (e) {
+      const tail = (s) => String(s || "").replace(/^(Warning|Target):.*$/gm, "").trim().slice(-300);
+      if (attempt < 3) {
+        console.error(`warn: ${label}: read failed (attempt ${attempt} of 3), retrying in 30 s — ${tail(e.stdout) || tail(e.stderr) || `exit ${e.status}`}`);
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 30000);
+        continue;
+      }
+      console.error(`FAIL: ${label}: could not read the live catalog — ${String(e.message).split("\n")[0].slice(0, 300)}`);
+      console.error(`      last output: ${tail(e.stdout) || tail(e.stderr) || `exit ${e.status}`}`);
+      console.error("      If this is a fresh worktree it may not be linked: copy supabase/.temp from the main checkout (docs/codebase/supabase-scripts.md).");
+      console.error("      Nothing was measured. Not a pass.");
+      process.exit(1);
+    }
   }
   const ms = Date.now() - t0;
   const at = raw.indexOf("{");

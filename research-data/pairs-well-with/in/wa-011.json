@@ -1,0 +1,1005 @@
+{
+ "state": "wa",
+ "batch": 11,
+ "clusters": [
+  [
+   {
+    "id": "wa_rimrock_ridge_scramble",
+    "name": "Standard Scramble",
+    "peak": "Rimrock Ridge",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Kool-Aid Lake",
+     "Yang Yang Lakes"
+    ],
+    "approach": "No trail reaches Rimrock Ridge. The way in is the north end of the Ptarmigan Traverse. Start at the Cascade Pass trailhead at the end of the Cascade River Road and climb the Cascade Pass trail, then follow the traverse's climbers' path over Cache Col and down …",
+    "at": [
+     48.3756,
+     -120.9783
+    ]
+   },
+   {
+    "id": "wa_sentinel_peak_standard",
+    "name": "Standard Route",
+    "peak": "Sentinel Peak",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Sentinel Pass and Lizard Col",
+     "White Rock Lakes",
+     "Cache Col and the Cache Glacier shoulder",
+     "Spider-Formidable Col",
+     "Le Conte Pass"
+    ],
+    "approach": "Start at the Cascade Pass Trailhead at the end of Cascade River Road (paved/gravel Forest Road 15, inside North Cascades NP boundary — verify current road/washout status at nps.gov/noca before driving). Take the maintained Cascade Pass Trail 3.7 miles and abou…",
+    "at": [
+     48.3562,
+     -121.0408
+    ]
+   },
+   {
+    "id": "wa_old_guard_peak_east_side_route",
+    "name": "East Side Route",
+    "peak": "Old Guard Peak",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "trailhead": null,
+    "camps": [
+     "Yang Yang Lakes",
+     "White Rock Lakes",
+     "Kool-Aid Lake"
+    ],
+    "approach": "A short, roped alternative to the standard scramble: 2 to 3 pitches of easy/moderate 5th-class climbing rising directly from the LeConte Glacier up Old Guard's east side.",
+    "at": [
+     48.3559,
+     -121.0358
+    ]
+   },
+   {
+    "id": "wa_old_guard_peak_southwest_route",
+    "name": "West Side (LeConte Glacier)",
+    "peak": "Old Guard Peak",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "Yang Yang Lakes",
+     "Kool-Aid Lake",
+     "White Rock Lakes"
+    ],
+    "approach": "Drive Cascade River Road east from Marblemount roughly 23 miles (paved for about the first 10, then good gravel) to its end at the Cascade Pass Trailhead (3,660 ft; parking area and vault toilet, North Cascades NP wilderness permit required for overnight camps…",
+    "at": [
+     48.3559,
+     -121.0358
+    ]
+   },
+   {
+    "id": "wa_lizard_mountain_south_route",
+    "name": "South Route",
+    "peak": "Lizard Mountain",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Cascade Pass Trailhead",
+    "camps": [
+     "White Rock Lakes",
+     "Sentinel Pass and Lizard Col",
+     "Crest bivouacs above the South Cascade and Chickamin glaciers",
+     "Kool-Aid Lake",
+     "Yang Yang Lakes"
+    ],
+    "approach": "Lizard Mountain has no trailhead of its own. It is climbed from a camp at White Rock Lakes, which parties reach from the north over the first half of the Ptarmigan Traverse and leave the same way. Start at the Cascade Pass Trailhead (~3,600 ft) at the end of t…",
+    "at": [
+     48.3455,
+     -121.0432
+    ]
+   },
+   {
+    "id": "wa_elephant_head_lower_west_face",
+    "name": "Lower West Face",
+    "peak": "Elephant Head",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.3177,
+     -121.0367
+    ]
+   },
+   {
+    "id": "wa_elephant_head_variation_p1_west_face",
+    "name": "Variation P1 West Face",
+    "peak": "Elephant Head",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.3177,
+     -121.0367
+    ]
+   },
+   {
+    "id": "wa_agnes_mountain_south_ridge",
+    "name": "South Ridge (via Asa Peak NE Ridge)",
+    "peak": "Agnes Mountain",
+    "region": "Stehekin",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "High Bridge (PCT/Stehekin Valley Road)",
+    "camps": [],
+    "approach": "From High Bridge in Stehekin, follow the PCT/Agnes Creek Trail south roughly 8-10 miles (about 5.2 hours to a Swamp Creek-area camp) to the Agnes Creek/Spruce Creek confluence. Cross Agnes Creek on a log, then Spruce Creek on another log shortly after, and cli…",
+    "at": [
+     48.3176,
+     -120.9685
+    ]
+   },
+   {
+    "id": "wa_spire_point_southwest_face",
+    "name": "Southeast Face",
+    "peak": "Spire Point",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": "Downey Creek Trailhead",
+    "camps": [
+     "Itswoot Ridge",
+     "Spire Col bivouac",
+     "Bachelor Creek forest and meadow camps",
+     "Cub Lake",
+     "Itswoot Ridge camp"
+    ],
+    "approach": "Start at the Downey Creek Trailhead (end of FR 26/Suiattle River Road, elev. ~1,450'). Follow the Downey Creek Trail (#792) roughly 6.5 miles of gentle, well-graded old-growth forest walking — recent Forest Service work has added boardwalks and new log bridges…",
+    "at": [
+     48.3176,
+     -121.0717
+    ]
+   },
+   {
+    "id": "wa_north_peak_north_ridge",
+    "name": "North Ridge",
+    "peak": "North Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.3068,
+     -120.994
+    ]
+   },
+   {
+    "id": "wa_north_peak_southeast_buttress",
+    "name": "Southeast Buttress",
+    "peak": "North Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.3068,
+     -120.994
+    ]
+   },
+   {
+    "id": "wa_west_face_2",
+    "name": "West Face",
+    "peak": "North Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": "5.11+",
+    "trailhead": "Downey Creek Trailhead",
+    "camps": [
+     "Dome Glacier and Dome-Chickamin col high bivouacs",
+     "Bachelor Creek forest and meadow camps",
+     "Cub Lake",
+     "Itswoot Ridge",
+     "Bachelor Flats (Camp 1)"
+    ],
+    "approach": "The standard approach is from the Downey Creek Trailhead (off Suiattle River Road) via the southern end of the Ptarmigan Traverse — a rugged, largely off-trail alpine route over Itswoot Ridge/Cub Lake and Bachelor Creek involving glacier travel and significant…",
+    "at": [
+     48.3068,
+     -120.994
+    ]
+   },
+   {
+    "id": "wa_east_face",
+    "name": "East Face",
+    "peak": "Middle Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "trailhead": "Downey Creek Trailhead",
+    "camps": [
+     "Dome Glacier and Dome-Chickamin col high bivouacs",
+     "Bachelor Creek forest and meadow camps",
+     "Cub Lake",
+     "Itswoot Ridge"
+    ],
+    "approach": "Middle Peak shares the same approach as South Peak: from Downey Creek Trailhead, follow the southern Ptarmigan Traverse cross-country route (Itswoot Ridge/Cub Lake, Bachelor Creek) to reach the range's ridge. Middle Gunsight's east face is a known technical ob…",
+    "at": [
+     48.3064,
+     -120.994
+    ]
+   },
+   {
+    "id": "wa_gunrunner",
+    "name": "Gunrunner",
+    "peak": "Middle Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "trailhead": "Downey Creek Trailhead",
+    "camps": [
+     "Dome Glacier and Dome-Chickamin col high bivouacs",
+     "Bachelor Creek forest and meadow camps",
+     "Cub Lake",
+     "Itswoot Ridge"
+    ],
+    "approach": "Middle Peak shares the same approach as South Peak: from Downey Creek Trailhead, follow the southern Ptarmigan Traverse cross-country route (Itswoot Ridge/Cub Lake, Bachelor Creek) to reach the range's ridge. Expect a multi-day glaciated approach with route-fi…",
+    "at": [
+     48.3064,
+     -120.994
+    ]
+   },
+   {
+    "id": "wa_gunsight_peak_standard",
+    "name": "Standard Route",
+    "peak": "Middle Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "Downey Creek Trailhead",
+    "camps": [
+     "Chikamin-Dome col",
+     "Itswoot Ridge camp",
+     "Bachelor Flats / Bachelor Meadows",
+     "Cub Lake meadows",
+     "Chikamin Glacier bench below the west face"
+    ],
+    "approach": "From the Downey Creek Trailhead (1,400', on the Suiattle River Road/FR-26 — the road is closed to vehicles at milepost 12, about 8 miles short of the trailhead; while it stays closed, add that road walk or ride to the hike and check its status first), follow D…",
+    "at": [
+     48.3064,
+     -120.994
+    ]
+   },
+   {
+    "id": "wa_middle_peak_north_face",
+    "name": "North Face",
+    "peak": "Middle Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.3064,
+     -120.994
+    ]
+   },
+   {
+    "id": "wa_middle_peak_traverse_route",
+    "name": "Traverse Route",
+    "peak": "Middle Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.3064,
+     -120.994
+    ]
+   },
+   {
+    "id": "wa_sw_ridge",
+    "name": "Southwest Ridge",
+    "peak": "Middle Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "High Bridge (Stehekin Valley Road)",
+    "camps": [
+     "High camp above the Blue Glacier"
+    ],
+    "approach": "The east-side multi-day approach: Lady of the Lake ferry from Chelan to Stehekin, NPS shuttle to High Bridge, ~9-10 miles on the PCT/Agnes Creek Trail, then an off-trail bushwhack and glacier approach (~5,000 ft gain) to a high camp below the peaks.",
+    "at": [
+     48.3064,
+     -120.994
+    ]
+   },
+   {
+    "id": "wa_accidental_discharge_east_face",
+    "name": "Accidental Discharge (East Face)",
+    "peak": "South Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "trailhead": "Downey Creek Trailhead",
+    "camps": [
+     "Dome Glacier and Dome-Chickamin col high bivouacs",
+     "Bachelor Creek forest and meadow camps",
+     "Cub Lake",
+     "Itswoot Ridge"
+    ],
+    "approach": "One approach is from the Downey Creek Trailhead (off Suiattle River Road) via the southern end of the Ptarmigan Traverse — a rugged, largely off-trail alpine route over Itswoot Ridge/Cub Lake and Bachelor Creek involving glacier travel and significant bushwhac…",
+    "at": [
+     48.3057,
+     -120.9944
+    ]
+   },
+   {
+    "id": "wa_south_peak_dike_chimney_and_east_ridge",
+    "name": "Dike Chimney and East Ridge",
+    "peak": "South Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.3057,
+     -120.9944
+    ]
+   },
+   {
+    "id": "wa_south_peak_northeast_face",
+    "name": "Northeast Face",
+    "peak": "South Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.3057,
+     -120.9944
+    ]
+   },
+   {
+    "id": "wa_south_peak_south_arete",
+    "name": "South Arete",
+    "peak": "South Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.3057,
+     -120.9944
+    ]
+   },
+   {
+    "id": "wa_south_peak_southeast_face",
+    "name": "Southeast Face",
+    "peak": "South Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": null,
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.3057,
+     -120.9944
+    ]
+   },
+   {
+    "id": "wa_south_peak_southwest_face",
+    "name": "Southwest Face",
+    "peak": "South Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "",
+    "at": [
+     48.3057,
+     -120.9944
+    ]
+   },
+   {
+    "id": "wa_south_ridge",
+    "name": "South Ridge",
+    "peak": "South Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "Downey Creek Trailhead",
+    "camps": [
+     "Dome Glacier and Dome-Chickamin col high bivouacs",
+     "Bachelor Creek forest and meadow camps",
+     "Cub Lake",
+     "Itswoot Ridge"
+    ],
+    "approach": "The genuine standard approach is from the Downey Creek Trailhead (off Suiattle River Road) via the southern end of the Ptarmigan Traverse — a rugged, largely off-trail alpine route up Bachelor Creek past Cub Lake and over Itswoot Ridge, involving glacier trave…",
+    "at": [
+     48.3057,
+     -120.9944
+    ]
+   },
+   {
+    "id": "wa_west_face",
+    "name": "West Face",
+    "peak": "South Peak",
+    "region": "Gunsight Range, The",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "trailhead": "Downey Creek Trailhead",
+    "camps": [
+     "Dome Glacier and Dome-Chickamin col high bivouacs",
+     "Bachelor Creek forest and meadow camps",
+     "Cub Lake",
+     "Itswoot Ridge",
+     "Bachelor Flats"
+    ],
+    "approach": "The genuine standard approach is from the Downey Creek Trailhead (off Suiattle River Road) via the southern end of the Ptarmigan Traverse — a rugged, largely off-trail alpine route over Itswoot Ridge/Cub Lake and Bachelor Creek involving glacier travel and sig…",
+    "at": [
+     48.3057,
+     -120.9944
+    ]
+   },
+   {
+    "id": "wa_dome_peak_dome_glacier",
+    "name": "Dome Glacier",
+    "peak": "Dome Peak",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Downey Creek Trailhead",
+    "camps": [
+     "Itswoot Ridge",
+     "Dome-Dana col",
+     "Bachelor Creek forest camp",
+     "Cub Lake",
+     "Itswoot Ridge camp"
+    ],
+    "approach": "From the Downey Creek Campground trailhead (~1,450 ft) on Suiattle River Road (FR 26), take the Downey Creek Trail #768, staying on the east bank of Downey Creek through old-growth forest. The trail is rough and lightly maintained — expect brush, downed timber…",
+    "at": [
+     48.3034,
+     -121.0295
+    ]
+   },
+   {
+    "id": "wa_dome_peak_indian_summer",
+    "name": "Indian Summer",
+    "peak": "Dome Peak",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "trailhead": "Downey Creek Trailhead (Trail #768, Suiattle River Road)",
+    "camps": [
+     "Dome Glacier and Dome-Chickamin col high bivouacs",
+     "Bachelor Creek forest and meadow camps",
+     "Cub Lake"
+    ],
+    "approach": "Western approach (the recommended option): roughly 10 miles with about 7,800 ft of gain via the Ptarmigan Traverse trail toward Spire Point — described as a 'brutal approach' with significant bushwhacking. A longer eastern approach via Chelan also exists but a…",
+    "at": [
+     48.3034,
+     -121.0295
+    ]
+   },
+   {
+    "id": "wa_sinister_peak_north_face",
+    "name": "North Face",
+    "peak": "Sinister Peak",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Downey Creek Trailhead",
+    "camps": [
+     "Dome Glacier and Dome-Chickamin col high bivouacs",
+     "Itswoot Ridge",
+     "Bachelor Creek forest and meadow camps",
+     "Cub Lake"
+    ],
+    "approach": "Follow the same multi-day approach as the Southwest Route to a high camp on Itswoot Ridge or near the Dome Glacier, then continue over the Dome-Chickamin Glacier col (~8,500 ft) and descend onto the Chickamin Glacier, traversing beneath Sinister's north side t…",
+    "at": [
+     48.3,
+     -121.0097
+    ]
+   },
+   {
+    "id": "wa_sinister_peak_southwest_route",
+    "name": "Southwest Route",
+    "peak": "Sinister Peak",
+    "region": "Darrington and Mountain Loop Hwy",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "Downey Creek Trailhead",
+    "camps": [
+     "Itswoot Ridge",
+     "Dome Glacier and Dome-Chickamin col high bivouacs",
+     "Bachelor Creek forest and meadow camps",
+     "Cub Lake",
+     "Sixmile Camp"
+    ],
+    "approach": "From the Downey Creek Trailhead (elev. ~1,450') on the Suiattle River Road (FR 26), follow Downey Creek Trail #768 for 6.5 miles (easy, well-graded, mostly flat, forested trail with a suspension-bridge crossing of Downey Creek) to Sixmile Camp (2,440'), a good…",
+    "at": [
+     48.3,
+     -121.0097
+    ]
+   },
+   {
+    "id": "wa_mount_lyall_south_route",
+    "name": "Southwest Ridge Route",
+    "peak": "Mount Lyall",
+    "region": "Entiat Mountain Range",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "High Bridge (Stehekin Valley Road)",
+    "camps": [
+     "Swamp Creek Camp — the base for Needle Peak, Mount Lyall and Lyall Ridge",
+     "Purple Point and Harlequin — the landing camps, and the boat that decides the trip",
+     "High Bridge Camp — the shuttle terminus and the base for McGregor Mountain",
+     "Fivemile Camp, Agnes Creek",
+     "Holden Lake"
+    ],
+    "approach": "Via passenger ferry or floatplane from Chelan to Stehekin, then the PCT/Stehekin Valley Road to High Bridge; follow the Agnes Creek Trail and Swamp Creek drainage to Lyall's west basin. Swamp Creek Camp is about 8 miles from High Bridge, and most parties camp …",
+    "at": [
+     48.2817,
+     -120.8571
+    ]
+   },
+   {
+    "id": "wa_needle_peak_south_route",
+    "name": "North Ridge",
+    "peak": "Needle Peak",
+    "region": "Stehekin",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "High Bridge PCT/Agnes Creek Trailhead",
+    "camps": [
+     "Swamp Creek Camp — the base for Needle Peak, Mount Lyall and Lyall Ridge",
+     "Purple Point and Harlequin — the landing camps, and the boat that decides the trip",
+     "High Bridge Camp — the shuttle terminus and the base for McGregor Mountain",
+     "Fivemile Camp, Agnes Creek",
+     "Swamp Creek Camp"
+    ],
+    "approach": "Needle Peak is only reachable by boat or floatplane: ride the Lady of the Lake ferry (or a Chelan Airways floatplane) up 50-mile-long Lake Chelan from the town of Chelan to Stehekin Landing — there is no road access from the outside world. From Stehekin Landin…",
+    "at": [
+     48.2796,
+     -120.9023
+    ]
+   },
+   {
+    "id": "wa_dark_peak_dark_glacier_route",
+    "name": "Dark Glacier Route",
+    "peak": "Dark Peak",
+    "region": "Entiat Mountain Range",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "trailhead": "High Bridge / Agnes Creek Trailhead (Stehekin Valley Road)",
+    "camps": [
+     "Swamp Creek Camp — the base for Needle Peak, Mount Lyall and Lyall Ridge",
+     "Upper Swamp Creek basin",
+     "Purple Point and Harlequin — the landing camps, and the boat that decides the trip",
+     "High Bridge Camp — the shuttle terminus and the base for McGregor Mountain",
+     "Fivemile Camp, Agnes Creek"
+    ],
+    "approach": "Access begins in Chelan via the Lady of the Lake passenger ferry (Lady Express ~2.5 hrs or Lady II ~4 hrs) or floatplane to the roadless village of Stehekin, then a scheduled valley shuttle bus/van up the Stehekin Valley Road to High Bridge (~1,700 ft), the tr…",
+    "at": [
+     48.2548,
+     -120.8818
+    ]
+   },
+   {
+    "id": "wa_martin_peak_west_ridge",
+    "name": "West Ridge",
+    "peak": "Martin Peak",
+    "region": "Entiat Mountain Range",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Holden Village (Railroad Creek Trail)",
+    "camps": [
+     "Holden Pass and the slab bivies above",
+     "Holden Lake",
+     "Holden Village",
+     "Holden Ballpark Campground",
+     "Holden Pass"
+    ],
+    "approach": "All approaches to Martin Peak begin at Holden Village: take the Lake Chelan ferry (Chelan Boat Company's Lady of the Lake II or Lady Express) from Chelan or Fields Point Landing to Lucerne Landing, then the Holden Village shuttle bus up an 11-mile gravel road …",
+    "at": [
+     48.2417,
+     -120.816
+    ]
+   },
+   {
+    "id": "wa_bonanza_peak_cascadian_route",
+    "name": "Cascadian Route",
+    "peak": "Bonanza Peak",
+    "region": "Entiat Mountain Range",
+    "discipline": "alpine",
+    "grade": "5.10+",
+    "trailhead": "Holden Village / Railroad Creek Trailhead",
+    "camps": [],
+    "approach": "Multi-stage approach (~11+ miles): drive to Chelan, ferry to Lucerne, bus to Holden Village, then hike to a camp at about 7,000 ft near the North Star-Bonanza col - a full day of travel and approach.",
+    "at": [
+     48.2382,
+     -120.8664
+    ]
+   },
+   {
+    "id": "wa_bonanza_peak_mary_green_glacier",
+    "name": "Mary Green Glacier (Standard Route)",
+    "peak": "Bonanza Peak",
+    "region": "Entiat Mountain Range",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Holden Village / Railroad Creek Trailhead",
+    "camps": [
+     "Holden Pass",
+     "Holden Lake",
+     "Holden Village ballfield campground",
+     "Bivy below the waterfall slabs",
+     "Holden Pass high camp"
+    ],
+    "approach": "From Holden Village (~3,300') walk the gravel road/Railroad Creek Trail (FST 1256) west about 0.9 mile to the signed junction with the Holden Lake Trail and bear right (north). The Holden Lake Trail climbs steadily for about 4 miles through forest, brush, and …",
+    "at": [
+     48.2382,
+     -120.8664
+    ]
+   },
+   {
+    "id": "wa_bonanza_peak_northeast_buttress",
+    "name": "Northeast Buttress",
+    "peak": "Bonanza Peak",
+    "region": "Entiat Mountain Range",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "Holden Village / Railroad Creek Trailhead",
+    "camps": [
+     "Holden Pass and the slab bivies above",
+     "Holden Lake",
+     "Holden Village",
+     "Holden Ballpark Campground",
+     "Holden Pass high camp"
+    ],
+    "approach": "The approach follows the same trailhead-in as the standard route — Railroad Creek Trail (FST 1256) from Holden Village to the Holden Lake Trail junction, then up to Holden Lake (5,278') and Holden Pass (6,360') for high camp — but instead of angling onto the M…",
+    "at": [
+     48.2382,
+     -120.8664
+    ]
+   },
+   {
+    "id": "wa_bonanza_peak_oregonian_route",
+    "name": "Oregonian Route",
+    "peak": "Bonanza Peak",
+    "region": "Entiat Mountain Range",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "trailhead": "Holden Village / Railroad Creek Trailhead",
+    "camps": [],
+    "approach": "Standard approach follows the same Lucerne ferry -> Holden Village -> hike to the North Star-Bonanza col camp used for the Soviet Route; the first-ascent party's much longer bike-and-hike approach was due to temporary ferry/road closures in 2013 and is not typ…",
+    "at": [
+     48.2382,
+     -120.8664
+    ]
+   },
+   {
+    "id": "wa_needle_peak_north_ridge",
+    "name": "Northwest Ridge (from Needle Peak)",
+    "peak": "Bonanza Peak",
+    "region": "Entiat Mountain Range",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "High Bridge (Stehekin Valley Road)",
+    "camps": [
+     "Swamp Creek Camp — the base for Needle Peak, Mount Lyall and Lyall Ridge",
+     "Purple Point and Harlequin — the landing camps, and the boat that decides the trip",
+     "High Bridge Camp — the shuttle terminus and the base for McGregor Mountain",
+     "Fivemile Camp, Agnes Creek"
+    ],
+    "approach": "From Stehekin (reached only by passenger boat or floatplane up Lake Chelan — no road access), follow the Agnes Creek Trail upstream and leave the maintained trail at Swamp Creek to travel cross-country onto Needle Peak's north side and gain the North Ridge.",
+    "at": [
+     48.2382,
+     -120.8664
+    ]
+   },
+   {
+    "id": "wa_soviet_route",
+    "name": "Soviet Route",
+    "peak": "Bonanza Peak",
+    "region": "Entiat Mountain Range",
+    "discipline": "alpine",
+    "grade": "5.10a",
+    "trailhead": "Holden Village / Railroad Creek Trailhead",
+    "camps": [
+     "High camp near North Star-Bonanza pass (~7,100 ft)",
+     "Holden Village",
+     "Holden Ballpark Campground"
+    ],
+    "approach": "From Holden Village, follow the Railroad Creek Trail (FST 1256) west about 3.5 miles to Hart Lake (3,956'), passing (but not taking) the Holden Lake Trail junction along the way — stay on the main valley trail. At Hart Lake, leave the maintained trail and clim…",
+    "at": [
+     48.2382,
+     -120.8664
+    ]
+   },
+   {
+    "id": "wa_north_star_mountain_cloudy_peak_traverse",
+    "name": "Cloudy Peak Traverse (South Ridge)",
+    "peak": "North Star Mountain",
+    "region": "Entiat Mountain Range",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Phelps Creek Trailhead",
+    "camps": [
+     "Lyman Lakes and Cloudy Pass",
+     "Phelps Creek Campground and the Chiwawa River road campgrounds",
+     "Spider Meadow and Phelps Basin",
+     "Holden Village",
+     "Holden Ballpark Campground"
+    ],
+    "approach": "Approach as for the East Route to Lyman Lake: either from Lake Chelan via Lucerne, Holden Village and the Railroad Creek trail, or from the Chiwawa River side via Phelps Creek, over Spider Gap and down past the Upper Lyman Lakes. Both ways have been closed in …",
+    "at": [
+     48.223,
+     -120.9005
+    ]
+   },
+   {
+    "id": "wa_north_star_mountain_east_route",
+    "name": "East Route",
+    "peak": "North Star Mountain",
+    "region": "Entiat Mountain Range",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Holden Village / Railroad Creek Trailhead",
+    "camps": [
+     "Lower Lyman Lake",
+     "Lyman Lakes and Cloudy Pass",
+     "Holden Village",
+     "Holden Ballpark Campground",
+     "Phelps Creek Campground and the Chiwawa River road campgrounds"
+    ],
+    "approach": "Standard approach is via Holden Village: Lady of the Lake ferry from Chelan or Fields Point Landing to Lucerne, shuttle to Holden, then roughly 8 miles up the Railroad Creek Trail to Lyman Lake. Forest Road 8301 and the Lucerne commercial dock are closed under…",
+    "at": [
+     48.2229,
+     -120.9008
+    ]
+   },
+   {
+    "id": "wa_cloudy_peak_southwest_slopes",
+    "name": "Southwest Slopes",
+    "peak": "Cloudy Peak",
+    "region": "Entiat Mountain Range",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Phelps Creek Trailhead",
+    "camps": [
+     "Lyman Lakes and Cloudy Pass",
+     "Phelps Creek Campground and the Chiwawa River road campgrounds",
+     "Spider Meadow and Phelps Basin",
+     "Spider Meadow"
+    ],
+    "approach": "The standard approach starts at the Phelps Creek Trailhead (elev. ~3,500 ft), at the end of Forest Road 6211 off the Chiwawa River Road (FR 62) north of Leavenworth. From the trailhead, follow Phelps Creek Trail #1511 up the valley along Phelps Creek, gaining …",
+    "at": [
+     48.2121,
+     -120.9115
+    ]
+   },
+   {
+    "id": "wa_greenwood_mountain_west_ridge",
+    "name": "West Ridge",
+    "peak": "Greenwood Mountain",
+    "region": "Entiat Mountain Range",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Phelps Creek Trailhead",
+    "camps": [],
+    "approach": "From the Phelps Creek Trailhead (3,500 ft, Wenatchee River Ranger District), follow Phelps Creek Trail #1511 north, entering the Glacier Peak Wilderness at 2.6 miles, to Spider Meadow (about 4.5-5 miles from the trailhead). Continue past Spider Meadow on the c…",
+    "at": [
+     48.1854,
+     -120.8507
+    ]
+   },
+   {
+    "id": "wa_dumbell_mountain_west",
+    "name": "West Route / Standard Scramble",
+    "peak": "Dumbell Mountain",
+    "region": "Entiat Mountain Range",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "Phelps Creek Trailhead",
+    "camps": [
+     "Lower Phelps Basin Bivy",
+     "Spider Meadow and Phelps Basin",
+     "Phelps Creek Campground and the Chiwawa River road campgrounds",
+     "Spider Meadow (lower end)"
+    ],
+    "approach": "From the Phelps Creek Trailhead (elev. ~3,500 ft, at the end of Phelps Creek Road/FR-6211), follow the Phelps Creek Trail (FST 1511) north up the east side of Phelps Creek through old-growth and second-growth forest. The trail crosses several small side stream…",
+    "at": [
+     48.1801,
+     -120.8587
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_reynolds_peak_scramble",
+    "name": "Standard Scramble",
+    "peak": "Reynolds Peak",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Reynolds Creek Trailhead",
+    "camps": [
+     "Reynolds Creek upper basin",
+     "Upper Reynolds Creek basin"
+    ],
+    "approach": "From the Reynolds Creek Trailhead (~3,100–3,170 ft, reached via Forest Road 4435, which crosses the Twisp River near Mystery Campground before the Spur 4435-015 turnoff to the trailhead), the route follows Reynolds Creek Trail #402, an unmaintained, primitive …",
+    "at": [
+     48.3738,
+     -120.567
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_mount_buckindy_scramble",
+    "name": "Buckindy Glacier/Scramble Route",
+    "peak": "Mount Buckindy",
+    "region": "North Cascades Core",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "Kindy Creek Road (FR-1570) Pullout",
+    "camps": [
+     "Head of Kindy Creek and the Kindy-Buck Creek pass",
+     "Horse Lake saddle camp",
+     "Kindy Creek Cirque"
+    ],
+    "approach": "From Darrington, drive north on SR 530 roughly 7-8 miles and turn right onto the Suiattle River Road (FR 26) just after crossing the Sauk River bridge. Follow FR 26 (pavement then gravel) about 20 miles, turn left onto FR 2680, and continue 6 miles to the Gree…",
+    "at": [
+     48.3511,
+     -121.2066
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_tupshin_peak_east_face",
+    "name": "East Face",
+    "peak": "Tupshin Peak",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Ferry/floatplane to Stehekin (no road access), then the Company Creek Trail roughly 3 miles to a point below Tupshin's west side. Leave the trail and scramble up White Goat Mountain's west slopes through dense brush, traversing rightward through the 4,200-4,60…",
+    "at": [
+     48.297,
+     -120.7507
+    ]
+   },
+   {
+    "id": "wa_devore_peak_west_ridge",
+    "name": "Southeast Ridge",
+    "peak": "Devore Peak",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "trailhead": "Harlequin Bridge / Campground shuttle stop",
+    "camps": [
+     "Bird Creek Camp, Devore Creek trail",
+     "Bird Creek Camp"
+    ],
+    "approach": "Devore Peak is only reachable by a multi-day approach out of Stehekin, at the head of Lake Chelan — there is no road access. Drive to Fields Point Landing (or Chelan) and take the Lady of the Lake II or Lady Express passenger ferry up-lake to Stehekin (roughly…",
+    "at": [
+     48.2768,
+     -120.7653
+    ]
+   },
+   {
+    "id": "wa_flora_mountain_southwest_slope",
+    "name": "Southwest Slope (Standard Route)",
+    "peak": "Flora Mountain",
+    "region": "Stehekin",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Stehekin — Harlequin Bridge (Stehekin Valley Road)",
+    "camps": [
+     "Bird Creek Camp",
+     "Purple Point and Harlequin — the landing camps, and the boat that decides the trip"
+    ],
+    "approach": "From Chelan, take the Lady of the Lake ferry (or a floatplane) to Stehekin Landing. Ride the NPS shuttle bus 4.4 miles up Stehekin Valley Road to Harlequin Bridge ($5 fare), cross the bridge, and follow the road past Harlequin Camp and the Stehekin Airport to …",
+    "at": [
+     48.2437,
+     -120.6959
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_oval_peak_scramble",
+    "name": "Standard Scramble",
+    "peak": "Oval Peak",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "trailhead": "Eagle Creek/Oval Trailhead",
+    "camps": [
+     "Oval Lakes basin - West and Middle Oval",
+     "Middle Oval Lake outflow"
+    ],
+    "approach": "Park at the Eagle Creek/Oval trailhead (~3,000 ft) at the end of FR 4420-080, reached via Twisp River Road/FR 44 (~12.5 mi west of Twisp) and the West Buttermilk/FR 4420 spur. From the trailhead, follow Eagle Creek Trail #410 for about 1.9 miles up the Eagle C…",
+    "at": [
+     48.2872,
+     -120.4251
+    ]
+   }
+  ],
+  [
+   {
+    "id": "wa_courtney_peak_scramble",
+    "name": "Standard Scramble",
+    "peak": "Courtney Peak",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "trailhead": "West Fork Buttermilk Trailhead",
+    "camps": [
+     "Star Lake"
+    ],
+    "approach": "From the West Fork Buttermilk Trailhead (elev. ~3,960 ft, at the end of FR-4300-500 off East Buttermilk Creek Road/FR-43, reached via Twisp River Road west of Twisp), follow the West Fork Buttermilk Trail #411 into the Lake Chelan–Sawtooth Wilderness. The trai…",
+    "at": [
+     48.2607,
+     -120.4437
+    ]
+   },
+   {
+    "id": "wa_star_peak_sawtooth_nw_ridge",
+    "name": "Northwest Ridge",
+    "peak": "Star Peak",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "West Fork Buttermilk Trailhead",
+    "camps": [],
+    "approach": "Same trailhead and trail as the standard scramble: from Twisp, drive Twisp River Road (Co. Rd 9114) west ~10-11 miles, then Buttermilk Creek Rd, East Buttermilk Creek Rd (FR-43), and spur FR-4300-500 to the West Fork Buttermilk Trailhead (~3,960 ft). Hike the …",
+    "at": [
+     48.2507,
+     -120.4285
+    ]
+   },
+   {
+    "id": "wa_star_peak_sawtooth_scramble",
+    "name": "Standard Scramble",
+    "peak": "Star Peak",
+    "region": "Sawtooth / Lake Chelan",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "trailhead": "West Fork Buttermilk Creek Trailhead (Trail #411)",
+    "camps": [
+     "Star Lake"
+    ],
+    "approach": "Trailhead is the West Fork Buttermilk Creek Trailhead (Trail #411), reached via Twisp River Road ~10.7-10.8 miles from Twisp, then left on Buttermilk Creek Road, staying left onto East Buttermilk Road (Forest Road 43) for roughly 4 miles, then right onto the R…",
+    "at": [
+     48.2507,
+     -120.4285
+    ]
+   }
+  ]
+ ]
+}

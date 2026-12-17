@@ -432,7 +432,7 @@ if (!inverted) ok(`alpine ${alpine} >= rock ${counts.rock}, bouldering ${counts.
   const ALWAYS = new Set(["name", "beta"]);
   const BUILDER = "a multi-part builder with its own editor on the route page; added once the route exists, as Mountain Project and theCrag add everything past description / protection / location";
   const NOT_AT_CREATION = {
-    approachVariants: BUILDER, climbingRoute: BUILDER, waypoints: BUILDER, bivy: BUILDER, rappelDetail: BUILDER,
+    approachVariants: BUILDER, waypoints: BUILDER, bivy: BUILDER, rappelDetail: BUILDER,
     approachLogistics: BUILDER, climate: BUILDER, seasonalHazards: BUILDER, crowds: BUILDER,
     partnerRequirements: BUILDER, seasonalGuidance: BUILDER, emergency: BUILDER,
     condWindow: "no routes column (contribution_fields.column_name is null) — held only as an edit overlay, so approval has nowhere to write it",

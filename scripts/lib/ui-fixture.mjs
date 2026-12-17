@@ -231,7 +231,16 @@ export async function createFixture(log = () => {}) {
     users.push(owner);
     const mate = await createUser("mate", "Robin Belay");
     users.push(mate);
-    log(`  fixture accounts: ${owner.name} (owner) + ${mate.name} (member)`);
+    // A THIRD climber, who is nobody's friend: the owner's logged climb names them as its partner,
+    // which is the only thing that draws "PEOPLE YOU'VE CLIMBED WITH" on Friends (that section lists
+    // past partners you have NOT added). They never sign in.
+    const past = await createUser("partner", "Sam Partner");
+    users.push(past);
+    {
+      const { status } = await rest(`profiles?id=eq.${past.id}`, { method: "PATCH", body: JSON.stringify({ username: past.username, discoverable: false, show_on_ranks: false }) });
+      if (status >= 300) throw new Error(`past-partner profile patch failed (${status})`);
+    }
+    log(`  fixture accounts: ${owner.name} (owner) + ${mate.name} (member) + ${past.name} (past partner, not a friend)`);
 
     // Give both profiles enough shape that the UI is rendering real values rather than
     // falling through to a default. Bare {id, name} is the state check:zero already walks.
@@ -265,6 +274,23 @@ export async function createFixture(log = () => {}) {
     await seatCreator(crew.id, owner.id);
     await insert("crew_members", { crew_id: crew.id, user_id: mate.id, status: "confirmed", invited_by: owner.id });
     log(`  crew ${crew.id.slice(0, 8)} with 2 confirmed members`);
+
+    // THE SEATS PREDATE THE TRIP. "On the trip" (crew_trip_was_on, 0527) needs a member CONFIRMED
+    // before the trip day ended, and the confirm trigger stamps confirmed_at = now(), so seats made
+    // today for a day locked to yesterday were never on it: crew_recap returned nothing and the
+    // recap said "There's nothing for you to report here" on every LOCAL run (CI's durable crew was
+    // seated weeks ago, which is why only CI passed). Backdate both seats to two days before the
+    // trip. The trigger fires on `update of status` only, so this PATCH keeps the value; teardown
+    // still deletes the crew, as crew_keep_while_reportable lets a call with no signed-in user through.
+    {
+      const before = new Date(Date.parse(fixtureTripDay() + "T12:00:00Z") - 2 * 86400000).toISOString();
+      const back = await rest(`crew_members?crew_id=eq.${crew.id}&status=eq.confirmed`, {
+        method: "PATCH",
+        headers: { Prefer: "return=representation" },
+        body: JSON.stringify({ confirmed_at: before, joined_at: before }),
+      });
+      if (back.status >= 300 || !Array.isArray(back.body) || back.body.length !== 2) throw new Error(`backdating the main crew's seats failed (${back.status}): ${JSON.stringify(back.body).slice(0, 200)}`);
+    }
 
     // A SECOND crew, owned by the MATE, with the owner left INVITED rather than confirmed.
     //
@@ -382,6 +408,14 @@ export async function createFixture(log = () => {}) {
     await insert("climb_logs", {
       user_id: owner.id, route_id: ROUTE_ID, date_climbed: "2026-07-04",
       discipline: "alpine", tick_type: "Lead", stars: 4, party_size: 2, notes: "Fixture log.",
+      partners: [past.id],
+    });
+    // The FRIEND's own climb, shared with friends: what "FRIENDS' RECENT ACTIVITY" is made of. Dated
+    // well over 90 days back and never public, the same as the durable one (see durable-fixture.mjs):
+    // a recent or public log on a real route would reach real climbers who have it as an objective.
+    await insert("climb_logs", {
+      user_id: mate.id, route_id: ROUTE_ID, date_climbed: "2026-07-05",
+      discipline: "alpine", tick_type: "Lead", stars: 4, party_size: 2, trip_report_visibility: "friends",
     });
     await insert("user_lists", { user_id: owner.id, name: "Fixture ticklist", icon: "star", route_ids: [ROUTE_ID], shared: false });
     await insert("connections", { requester: owner.id, addressee: mate.id, status: "accepted" });

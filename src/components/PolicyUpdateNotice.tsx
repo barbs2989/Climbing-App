@@ -49,7 +49,7 @@ export default function PolicyUpdateNotice({previous,busy,onRead,onAccept,z,onHe
     const ro=new ResizeObserver(send); ro.observe(el);
     return function(){ro.disconnect();onHeight(0);};
   },[onHeight,previous,busy]);
-  return <div ref={_ref} style={{position:"fixed",left:0,right:0,bottom:0,zIndex:z,background:C.surface,borderTop:"1px solid "+C.border,boxShadow:"0 -10px 40px rgba(0,0,0,0.45)",padding:"14px 16px calc(14px + env(safe-area-inset-bottom))",maxWidth:520,margin:"0 auto",boxSizing:"border-box"}}>
+  return <div ref={_ref} style={{position:"fixed",left:0,right:0,bottom:0,zIndex:z,background:C.surface,borderTop:"1px solid "+C.border,boxShadow:"0 -10px 40px rgba(0,0,0,0.45)",padding:"16px 16px calc(14px + env(safe-area-inset-bottom))",maxWidth:520,margin:"0 auto",boxSizing:"border-box"}}>
     <div style={{fontSize:14.5,fontWeight:700,color:C.text,marginBottom:5}}>{previous?"Our Terms and Privacy Policy have changed":"Please review our Terms and Privacy Policy"}</div>
     <div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5,marginBottom:11}}>
       {previous?"You accepted the "+policyVersionLabel(previous)+" version. ":"Your account predates the version we now publish. "}
@@ -60,10 +60,10 @@ export default function PolicyUpdateNotice({previous,busy,onRead,onAccept,z,onHe
           nothing. An account with no acceptance on file lands here, and accepting now attests the age too. */}
       {previous?null:" ClimbMatch is for climbers 18 and older."}
     </div>
-    <div style={{display:"flex",gap:7,flexWrap:"wrap"}}>
-      <button onClick={()=>onRead("terms")} style={{flex:"1 1 auto",padding:"9px 12px",borderRadius:10,border:"1px solid "+C.border,background:C.card,color:C.text,fontSize:12.5,fontWeight:600,cursor:"pointer"}}>Read Terms</button>
-      <button onClick={()=>onRead("privacy")} style={{flex:"1 1 auto",padding:"9px 12px",borderRadius:10,border:"1px solid "+C.border,background:C.card,color:C.text,fontSize:12.5,fontWeight:600,cursor:"pointer"}}>Read Privacy</button>
-      <button disabled={busy} onClick={onAccept} style={{flex:"1 1 100%",padding:"11px 12px",borderRadius:11,border:"1px solid rgba(0,0,0,0.22)",...SOLID_FILL(C),color:C.onSolid,fontSize:14,fontWeight:700,cursor:busy?"default":"pointer",opacity:busy?0.6:1}}>{busy?"Recording…":previous?"I accept":"I’m 18 or older — I accept"}</button>
+    <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+      <button onClick={()=>onRead("terms")} style={{flex:"1 1 auto",padding:"9px 12px",borderRadius:8,border:"1px solid "+C.border,background:C.card,color:C.text,fontSize:12.5,fontWeight:600,cursor:"pointer"}}>Read Terms</button>
+      <button onClick={()=>onRead("privacy")} style={{flex:"1 1 auto",padding:"9px 12px",borderRadius:8,border:"1px solid "+C.border,background:C.card,color:C.text,fontSize:12.5,fontWeight:600,cursor:"pointer"}}>Read Privacy</button>
+      <button disabled={busy} onClick={onAccept} style={{flex:"1 1 100%",padding:"12px 12px",borderRadius:11,border:"1px solid rgba(0,0,0,0.22)",...SOLID_FILL(C),color:C.onSolid,fontSize:14,fontWeight:700,cursor:busy?"default":"pointer",opacity:busy?0.6:1}}>{busy?"Recording…":previous?"I accept":"I’m 18 or older — I accept"}</button>
     </div>
   </div>;
 }

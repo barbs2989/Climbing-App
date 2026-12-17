@@ -1,0 +1,245 @@
+[
+ {
+  "leaf_id": "mi_blueberry_boulders_2",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 1,
+  "evidence": "Mountain Project's Marquette Ice page lists Blueberry Boulders as its own ice sub-area; TANG (WI2-3) has no page or text naming any more specific feature. It sits at the parent place (Blueberry Boulders) itself, so no other name exists; best handled by merging it into the parent area. Searched MP Marquette Ice, travelmarquette, Michigan ice guides; none mention Tang.",
+  "urls": [
+   "https://www.mountainproject.com/area/107020303/marquette-ice"
+  ]
+ },
+ {
+  "leaf_id": "mi_hogback",
+  "outcome": "split",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "mi_hogback_the_grotto",
+    "to": "NEW:The Grotto",
+    "evidence": "MP lists The Grotto at the Grotto trail spur."
+   },
+   {
+    "route_id": "mi_hogback_the_grotto_far_left",
+    "to": "NEW:The Grotto",
+    "evidence": "MP text: reached via the Grotto approach."
+   }
+  ],
+  "new": [
+   {
+    "name": "The Grotto",
+    "lat": 46.604694,
+    "lng": -87.482559,
+    "evidence": "MP Hogback page gives a trail spur at 46.604694,-87.482559 for The Grotto, reached by following a creek; two routes (The Grotto WI4+ and the far-left Grotto line WI4 M4) are there."
+   }
+  ],
+  "sources_count": 1,
+  "evidence": "Only The Grotto and the far-left Grotto line are placed at a distinct feature. Mini Mixed is described as just before cutting down to the Grotto (not in it). Center route, Far Right, Beggars Can't Be Chossers, Dog Psychology, Unnamed carry no location text on MP and stay in the leaf (they are at Hogback itself, same as the parent name, so no rename). Wolfs Den is a separate MP ice area not matched to any of these.",
+  "urls": [
+   "https://www.mountainproject.com/area/107020309/hogback",
+   "https://www.mountainproject.com/area/107020303/marquette-ice"
+  ]
+ },
+ {
+  "leaf_id": "mn_ice_other_than_casket_2",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 1,
+  "evidence": "MP 'Ice other than Casket' (Duluth Area) lists 8th St. Bridge (WI3-) and Nopoming (WI5) with no description or location text; searches of MP, MPR, DNR, CBS and Duluth ice articles found nothing placing either. Twin Ponds already moved to Enger Park earlier.",
+  "urls": [
+   "https://www.mountainproject.com/area/105913785/ice-other-than-casket"
+  ]
+ },
+ {
+  "leaf_id": "mn_stillwater_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "The two ice routes (Left Icefall, Center Ice Pillar) are on a private cliff above the St. Croix River on the Wisconsin side (reached via WI-64, Anderson Scout Camp Rd, Twin Springs Rd); MP does not name the bluff, and sibling Arcola Bluffs/Fairy Falls are different places. The ice reportedly no longer forms. 'contivance' (V3) is a boulder problem filed here by mistake; MP's Stillwater page does not list it and the only Contrivance found is a Colorado boulder at Morrison; left in place, flag for review.",
+  "urls": [
+   "https://www.mountainproject.com/area/105956275/stillwater-ice",
+   "https://www.mountainproject.com/route/105956295/center-ice-pillar",
+   "https://www.mountainproject.com/area/200597589/stillwater"
+  ]
+ },
+ {
+  "leaf_id": "mt_east_rosebud_ice_climbing",
+  "outcome": "split",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "mt_east_rosebud_ice_climbing_hell_roaring_falls",
+    "to": "NEW:Hell Roaring Falls",
+    "evidence": "Falls named for the creek it sits by."
+   },
+   {
+    "route_id": "mt_east_rosebud_ice_climbing_sand_dune_falls",
+    "to": "NEW:Sand Dune Falls",
+    "evidence": "Named falls."
+   },
+   {
+    "route_id": "mt_east_rosebud_ice_climbing_upper_east_rosebud_falls",
+    "to": "NEW:Upper East Rosebud Falls",
+    "evidence": "Named falls."
+   }
+  ],
+  "new": [
+   {
+    "name": "Hell Roaring Falls",
+    "lat": null,
+    "lng": null,
+    "evidence": "MP: less than a mile north of Hell Roaring Creek, park at the beaver pond where pavement ends, narrow north-facing canyon, 15-20 min approach."
+   },
+   {
+    "name": "Sand Dune Falls",
+    "lat": null,
+    "lng": null,
+    "evidence": "SummitPost Red Lodge area ice (per search result) puts it on the north side of the river near where the road enters the national forest; MP lists it in East Rosebud ice."
+   },
+   {
+    "name": "Upper East Rosebud Falls",
+    "lat": null,
+    "lng": null,
+    "evidence": "MP lists it; a trip blog describes 'Upper Rosebud Falls' reached up the trail and traversing back. Named flow in the drainage."
+   }
+  ],
+  "sources_count": 2,
+  "evidence": "Each falls is its own separately located flow along East Rosebud Road; none sits on a rock crag among the siblings (Doublets, Towers, Giant's Belly). California Ice (3-4 pitch alpine flow, WI4) stays in the leaf: MP and Lemke place it only in the drainage, no sub-place named. Ice Dragons was already moved to Giant's Belly.",
+  "urls": [
+   "https://www.mountainproject.com/area/106213724/east-rosebud-ice-climbing",
+   "https://www.mountainproject.com/route/118137302/hell-roaring-falls",
+   "https://mcalpinism.blogspot.com/2016/01/ice-climbing-road-trip-1of8-east.html",
+   "https://summitpost.org/red-lodge-area-ice/882113"
+  ]
+ },
+ {
+  "leaf_id": "mt_pine_creek_climbs",
+  "outcome": "rename",
+  "new_name": "Lower Main Fork",
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "SummitPost's Pine Creek ice page groups Pine Creek Falls, Blue Gully, Green Gully and Brain Camp (MP's 'Brain Cramp') together as the lower Main Fork, trailhead to Pine Creek Falls, distinct from the Upper Main Fork (Black Mountain north face) and the South Fork. MP Pine Creek lists exactly these four as the area's ice and has no sub-areas. All four stay together under the new name.",
+  "urls": [
+   "https://Summitpost.org/pine-creek-ice/563268",
+   "https://www.mountainproject.com/area/107957060/pine-creek"
+  ]
+ },
+ {
+  "leaf_id": "nh_1_south_buttress_ice_climbs",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 1,
+  "evidence": "MP's South Buttress area is described as best known for The Myth of Sisyphus; the climb is on South Buttress itself (the parent), no more specific feature. Siblings Cathonian Slab, Inferno-Atlantis, Wonder Wall are rock areas with no source tying the route to them.",
+  "urls": [
+   "https://www.mountainproject.com/area/112413248/south-buttress-ice-climbs"
+  ]
+ },
+ {
+  "leaf_id": "nh_a_link_to_ice_report_photos_2025",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 1,
+  "evidence": "Not climbs: MP area titled 'A Link to Ice Report & Photos 2025' holds placeholder entries (photo links to NEClimbs, WI1) with no location. They are not at any place; recommend deleting the area/entries rather than placing them.",
+  "urls": [
+   "https://www.mountainproject.com/area/123631924/a-link-to-ice-report-photos"
+  ]
+ },
+ {
+  "leaf_id": "nh_cathedral_ledge_ice_climbs",
+  "outcome": "moves",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "nh_cathedral_ledge_ice_climbs_thresher",
+    "to": "nh_north_end_the",
+    "evidence": "MP Thresher: between the North End Rock area and the North End Slab ice climbs; MITOC and MP place the North End ice at the north end of Cathedral Ledge."
+   }
+  ],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "Thresher is the only climb with a source for a sibling. Repentance (rock chimney right of the Cathedral Cave) and Remission (50 yards right of the cave on an open wall) are near but not on The Cathedral Cave area as sources describe it; Goofers Delight, Super Goofers, Unicorn, Schnoz, Submission, Housewarming, Lefthresher, 30 Years and 3 Dogs have no wall named, so they stay at Cathedral Ledge.",
+  "urls": [
+   "https://www.mountainproject.com/route/106106658/thresher",
+   "https://www.mountainproject.com/route/106337551/remission",
+   "https://www.mountainproject.com/route/105872936/repentance",
+   "https://www.mountainproject.com/area/106099668/cathedral-ledge-ice-climbs"
+  ]
+ },
+ {
+  "leaf_id": "nh_echo_crag_ice_climbs",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "MP Echo Crag Ice page gives no wall for any route. Carpet Path (not in this leaf) is on the Grunge Wall about 75 ft left of the Amphitheater ice; Ferret Legger is 10 ft right of Scottish Gully. No source ties Alpine Grunge, Amphitheater, Echo Road Cut, Eye Opener, Patella Swella, Rock A Bye Billy Boy, Scottish Gully or Ferret Legger to a sibling wall, so none moved.",
+  "urls": [
+   "https://www.mountainproject.com/area/109877618/echo-crag-ice-climbs",
+   "https://www.mountainproject.com/route/120142930/carpet-path",
+   "https://mountainproject.com/route/120142879/ferret-legger",
+   "https://www.mountainproject.com/area/105947922/echo-crag"
+  ]
+ },
+ {
+  "leaf_id": "nh_humphrey_s_ledge",
+  "outcome": "split",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "nh_humphrey_s_ledge_black_pudding_gully",
+    "to": "NEW:Black Pudding Gully",
+    "evidence": "The gully is the named feature, separate from the main face."
+   }
+  ],
+  "new": [
+   {
+    "name": "Black Pudding Gully",
+    "lat": null,
+    "lng": null,
+    "evidence": "A MP Humphrey's Hollow page says to drive north past the main face of Humphrey's Ledge and park at the gully by a blue house with a large boulder; it is the area's featured classic."
+   }
+  ],
+  "sources_count": 2,
+  "evidence": "Black Pudding Gully is a named gully north of the main face. The other 17 climbs have no per-route location text in MP or anywhere found; Humphreys Hollow (the route) was not confirmed to lie in the sibling Humphrey's Hollow area, so left in place.",
+  "urls": [
+   "https://www.mountainproject.com/area/114070830/humphreys-ledge",
+   "https://www.mountainproject.com/v/112043942"
+  ]
+ },
+ {
+  "leaf_id": "nh_infinity_wall_2",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 1,
+  "evidence": "MP puts Blue Buttress (WI4+ M4) at Infinity Wall in Rumney Ice Climbs (43.80188,-71.8343), as an ice flow forming on top of the rock route Black Buttress. It sits on Infinity Wall itself (parent); siblings Lower Left and Upper Right are not named by any source. Beyond Infinity Wall is a separate crag and does not list it.",
+  "urls": [
+   "https://www.mountainproject.com/v/108017732",
+   "https://www.mountainproject.com/area/108017688/beyond-infinity-wall"
+  ]
+ },
+ {
+  "leaf_id": "nh_iron_mtn",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 1,
+  "evidence": "No page found for Late for Jersey: MP Iron Mountain lists only 8 rock routes on the South Cliffs and no ice; searches of MP, hiking sites and forums found no mention of the route. Not moved into South Cliffs because no source puts it there.",
+  "urls": [
+   "https://www.mountainproject.com/area/111647783/iron-mountain"
+  ]
+ }
+]

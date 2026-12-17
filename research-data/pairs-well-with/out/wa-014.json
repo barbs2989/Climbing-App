@@ -1,0 +1,220 @@
+{
+ "batch": 14,
+ "pairs": [
+  {
+   "a": "wa_sperry_peak_standard",
+   "b": "wa_vesper_peak_standard_route",
+   "note": "Both leave the Sunrise Mine trail and cross Headlee Pass into the upper Vesper Creek basin; the saddle between Sperry and Vesper links them, so one outing takes both.",
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/vesper-sperry-wolf-peaks",
+    "https://www.wta.org/go-hiking/trip-reports/tripreport-2002072704",
+    "https://summitpost.org/vesper-and-sperry-solo/913091"
+   ],
+   "confidence": "high",
+   "evidence": "Club route page and trip reports describe Vesper and Sperry done together from the basin over Headlee Pass, in either order."
+  },
+  {
+   "a": "wa_del_campo_peak_standard",
+   "b": "wa_gothic_peak_standard",
+   "note": "Del Campo and Gothic both start from Foggy Lake in Gothic Basin, separated by Foggy Pass; the lake camp serves both summits over a weekend.",
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/monte-cristo-barlow-pass-area/del-campo-gothic-peaks",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report-2025-07-13.232357356539",
+    "https://mazamas.org/activity/instance/13704/detail/"
+   ],
+   "confidence": "high",
+   "evidence": "Club route page lists them as one combined outing; WTA reports camp at Foggy Lake and climb both."
+  },
+  {
+   "a": "wa_mount_noyes_standard",
+   "b": "wa_mount_meany_standard",
+   "note": "Noyes and Meany are neighbours joined by a col, and both are reached from a camp at Low Divide off the North Fork Quinault trail; a party can tag both in one long day.",
+   "sources": [
+    "https://summitpost.org/christie-noyes-meany-seattle-martins-lakes/652442",
+    "https://en.wikipedia.org/wiki/Mount_Noyes_(Washington)"
+   ],
+   "confidence": "medium",
+   "evidence": "Trip report from a Low Divide base camp climbs Noyes then Meany in one day; Noyes page cites the Noyes-Meany col."
+  },
+  {
+   "a": "wa_sloan_peak_corkscrew",
+   "b": "wa_cadet_peak_ne_ridge",
+   "note": "Both start from the Bedal Creek trailhead; a high ridge above timberline links Sloan Peak to Cadet Peak, with a lake camp off the ridge, so the two fit one traverse.",
+   "sources": [
+    "https://summitpost.org/cadet-peak-ne-ridge/748685",
+    "https://mountaineers.org/explore/routes-places/sloan-peak-corkscrew-route"
+   ],
+   "confidence": "medium",
+   "evidence": "Route page describes the Sloan-Cadet ridge traverse from Bedal Basin with a Sloan route as an optional add-on."
+  },
+  {
+   "a": "wa_east_wilmans_spire",
+   "b": "wa_wilmans_peak_scramble",
+   "note": "Both are reached from Glacier Basin beyond the Monte Cristo townsite, and Wilmans Peak is scrambled via the East Wilmans gully, so the two combine from one camp.",
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/3416-east-wilmans-spire",
+    "https://summitpost.org/mountain/153254"
+   ],
+   "confidence": "medium",
+   "evidence": "Forum thread says Wilmans Peak is reached via the East Wilmans gully from Glacier Basin, then third-class scrambling."
+  },
+  {
+   "a": "wa_baldy_standard",
+   "b": "wa_gray_wolf_ridge_se_slopes",
+   "note": "Both are reached from the Maynard Burn trail system in the upper Dungeness, and Gray Wolf Ridge is Baldy's nearest neighbour, so they are linked in one outing.",
+   "sources": [
+    "https://www.summitpost.org/trip-report/170486/gray-wolf-tyler-via-baldy.html",
+    "https://summitpost.org/baldy/536450"
+   ],
+   "confidence": "medium",
+   "evidence": "Trip report links Gray Wolf and Tyler via Baldy; search text says most who climb Baldy also do Gray Wolf."
+  },
+  {
+   "a": "wa_mount_carrie_se_route",
+   "b": "wa_ruth_peak_olympics_scramble",
+   "note": "Both are reached from the High Divide above Heart Lake and share the Cat Basin side camps; Ruth Peak sits just east-southeast of Mount Carrie, so the two fit one trip.",
+   "sources": [
+    "https://www.turns-all-year.com/trip-reports/august-4-8-2011-onp-mt-carrie-mt-ruth",
+    "https://publications.americanalpineclub.org/articles/12196221000/North-America-United-States-Washington-Olympic-Mountains-New-Climbs-in-the-Bailey-Range"
+   ],
+   "confidence": "medium",
+   "evidence": "A multi-day trip climbs Carrie on one day and Ruth the next; an older club report has Ruth climbed from Carrie."
+  }
+ ],
+ "searched": [
+  {
+   "peak": "Sloan Peak",
+   "result": "pair (Corkscrew with Cadet NE ridge); other Sloan routes are same-peak or ice"
+  },
+  {
+   "peak": "Sperry Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Vesper Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Morning Star Peak",
+   "result": "no page joins it to a neighbour (searched with Vesper and Sperry)"
+  },
+  {
+   "peak": "Foggy Peak",
+   "result": "no page joins it to a neighbour (Glacier Basin camp only)"
+  },
+  {
+   "peak": "Del Campo Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Cadet Peak",
+   "result": "pair (NE ridge with Sloan); Standard Scramble from Glacier Basin has no page joining it to Monte Cristo Peak or the Wilmans routes as one trip"
+  },
+  {
+   "peak": "Gothic Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Wilmans Spires",
+   "result": "pair"
+  },
+  {
+   "peak": "Wilmans Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Monte Cristo Peak",
+   "result": "no page joins it to a neighbour from a shared camp"
+  },
+  {
+   "peak": "Kyes Peak",
+   "result": "no page joins it to a neighbour from a shared start; multi-peak traverses start from Blanca Lake"
+  },
+  {
+   "peak": "Sheep Gap Mountain",
+   "result": "no page joins it to a neighbour (a Gothic Basin return loop only)"
+  },
+  {
+   "peak": "Columbia Peak",
+   "result": "no page joins it to a neighbour from a shared camp"
+  },
+  {
+   "peak": "Mount Angeles",
+   "result": "skipped: one-peak cluster"
+  },
+  {
+   "peak": "Mount Appleton",
+   "result": "no page joins it to a neighbour"
+  },
+  {
+   "peak": "Mount Fairchild",
+   "result": "no page joins it to a neighbour"
+  },
+  {
+   "peak": "Mount Carrie",
+   "result": "pair"
+  },
+  {
+   "peak": "Ruth Peak",
+   "result": "pair"
+  },
+  {
+   "peak": "Mount Ferry",
+   "result": "no page joins it to Pulitzer as a climbed pair"
+  },
+  {
+   "peak": "Mount Pulitzer",
+   "result": "no page joins it to a neighbour"
+  },
+  {
+   "peak": "Mount Barnes",
+   "result": "no page joins it to a neighbour"
+  },
+  {
+   "peak": "Mount Norton",
+   "result": "no page joins it to a neighbour"
+  },
+  {
+   "peak": "Mount Queets",
+   "result": "no page joins it to a neighbour"
+  },
+  {
+   "peak": "Mount Meany",
+   "result": "pair"
+  },
+  {
+   "peak": "Mount Noyes",
+   "result": "pair"
+  },
+  {
+   "peak": "Mount Seattle",
+   "result": "no page joins it to a neighbour (separate day from Noyes and Meany)"
+  },
+  {
+   "peak": "Mount Christie",
+   "result": "no page joins it to a neighbour (own afternoon)"
+  },
+  {
+   "peak": "Mount Lawson",
+   "result": "no page joins it to a neighbour"
+  },
+  {
+   "peak": "Mount Stickney",
+   "result": "skipped: one-peak cluster"
+  },
+  {
+   "peak": "Highway 97/Chelan",
+   "result": "skipped: one-peak cluster, ice venue"
+  },
+  {
+   "peak": "Baldy",
+   "result": "pair"
+  },
+  {
+   "peak": "Gray Wolf Ridge",
+   "result": "pair"
+  }
+ ],
+ "none": 35,
+ "remarks": "Cadet NE Ridge is the Sloan-Cadet traverse itself. Monte Cristo/Columbia/Kyes multi-peak reports (CascadeClimbers) could not be fetched and start from different camps, so no pair. Cross-batch: none."
+}

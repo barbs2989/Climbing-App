@@ -126,9 +126,7 @@ const STRUCTURED = new Set(["waypoints", "pitches", "itinerary", "road", "access
   // Keyed jsonb objects rendered by their own panel. Each reuses the generic OBJ_KEYS editor,
   // so they serialise to an object exactly as road/access do.
   "crowds", "partnerRequirements", "seasonalGuidance", "emergency", "approachLogistics",
-  // `sections` builds the {n,label,class,notes} array ClimbingRouteTable reads, exactly as
-  // `pitches` builds pitchDetail's — structuredVal emits the shape, so no CONV applies.
-  "sections", "variants", "difficulty", "climate", "seasonalHazards",
+  "variants", "difficulty", "climate", "seasonalHazards",
   // `rappels` builds rappel_detail's [{n,lengthM,anchor,station?,hazards?,notes}] the way `pitches` builds pitch_detail.
   "rappels"]);
 
@@ -194,7 +192,11 @@ if (!rows.length) die("found 0 array-only readers among the submittable fields. 
 // both readers are long-lived app code, and a pinned name that stops applying FAILS as stale
 // bookkeeping rather than silently shrinking the sweep — the rule check:field-renders' KNOWN
 // map and check:zero's NEEDS_EXTRA_STATE both follow.
-const MUST_COVER = ["beta", "haz"];
+/* `haz` LEFT (2026-12-09, check:climber-hazards PR): its one array-only reader was routeKw's
+   `(route.hazards||[]).map(...)`, which now reads hazards and objective hazards through `_asList`, so a
+   STRING hazards value becomes a one-item list instead of throwing. No reader of `haz` crashes on a string any more,
+   so there is nothing left to pin; CONV.haz still turns a submitted string into an array. */
+const MUST_COVER = ["beta"];
 for (const name of MUST_COVER) {
   if (rows.some((r) => r.f === name)) continue;
   die(

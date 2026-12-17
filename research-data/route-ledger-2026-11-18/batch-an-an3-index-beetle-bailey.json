@@ -1,0 +1,398 @@
+{
+ "wa_beetle_bailey_slab_billy_s_corner": {
+  "area": "wa_beetle_bailey_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108405624/beetle-bailey-slab",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475651618",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://api.openbeta.io/",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [],
+  "held": [
+   "access (null): not proposed, under the AE rule for rows with no source anywhere. The area itself is State Parks on both layers, so the Godzilla object can be added if the owner keeps the row.",
+   "grade 5.10c/d, discipline trad, guide_stars 0: no source found to check them."
+  ],
+  "disputed": [],
+  "notes": "CLEAN-UP CANDIDATE (no source found). It is not on Mountain Project's Beetle Bailey Slab list (35 routes), OpenBeta's copy of it, theCrag's Beetle Bailey Slab sector (19 routes) or the rakkup Index guide's Lower Town Walls sectors. Two web searches found no 'Billy's Corner' at Index. The row was inserted by scripts/oneoff/add-guidebook-routes.mjs (its id is in scripts/rollback-add-guidebook-routes-1790927493042.json, from the 2026-10-02 guidebook audit). A print guide may name it, but no reachable page confirms the name, the wall or the grade. It may be an old name for a corner MP lists here under another name (Cupcake 5.10c trad, Everything Hertz 5.10b/c trad), but nothing ties it to one. No fixes. 2023 ROCKFALL: Beetle Bailey Slab is in the Lower Lump Area, left of the Lower Town Wall, not on or below Great Northern Slab; no source read reports any change here."
+ },
+ "wa_beetle_bailey_slab_crispy_bacon": {
+  "area": "wa_beetle_bailey_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108405624/beetle-bailey-slab",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475651618",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-country/s10837",
+    "https://api.openbeta.io/",
+    "https://www.mountainproject.com/route/124315558/bacon-bits",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json"
+   ]
+  },
+  "ledger": [],
+  "sql_fixes": [],
+  "held": [
+   "access (null): not proposed, under the AE rule for rows with no source anywhere. The area is State Parks on both layers.",
+   "grade 5.10, prot_rating PG-13, discipline trad, guide_stars 0: no source found to check them."
+  ],
+  "disputed": [],
+  "notes": "CLEAN-UP CANDIDATE (no source found). It is not on MP's, OpenBeta's or theCrag's Beetle Bailey Slab lists or in the rakkup Index guide's Lower Town Walls sectors, and two web searches found no 'Crispy Bacon' at Index. Index has a Bacon Gully with bacon-named routes (Bacon Bits 5.10+, Sidepork, Shakin' the Bacon, Better with Bacon), so this may be a Bacon Gully line misfiled under Beetle Bailey Slab, or a guide-only name. Nothing confirms either. Inserted by the 2026-10-02 guidebook-audit import (scripts/rollback-add-guidebook-routes-1790927493042.json). No fixes. 2023 ROCKFALL: Beetle Bailey Slab is in the Lower Lump Area, left of the Lower Town Wall, not on or below Great Northern Slab; no source read reports any change here."
+ },
+ "wa_beetle_bailey_slab_kiss_the_sky": {
+  "area": "wa_beetle_bailey_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/121238923",
+    "https://www.mountainproject.com/route/117722802",
+    "https://www.mountainproject.com/area/108405624/beetle-bailey-slab",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475651618",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11+",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121238923",
+      "fact": "5.11+ YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 34,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/121238923",
+      "fact": "110 ft (33 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_kiss_the_sky",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AN: Beetle Bailey Slab is new to this series, so both layers were read at the area's own coordinate (47.81692,-121.57748) on 2026-12-09: the WA State Parks boundary layer returns 'Forks of the Sky, State Park Property'; the Snohomish County parcel layer returns owner 'WA STATE OF PARKS & REC', parcel 27101900203000. Both say State Parks, so the owner-approved object is copied field for field from the live wa_godzilla row (the same object is already on the researched sibling wa_index_archeology). permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "pitches (stored 2): MP's header says 2 pitches, but its beta numbers four, with the first two borrowed from other routes (Behind the Tombstone or Beetle Bailey P1, then Tiny Dancer or Rope Eating Mice). The source disagrees with itself, so pitches is not ledgered. The stored 2 counts Kiss the Sky's own pitches and matches the stored overview.",
+   "fa (stored Ryan Hoover, Adam Wood, Michal Rynkiewicz): matches MP. That is one source, and an FA does not lock on one source. MP's text dates the work to 2020.",
+   "bolts / anchor: MP says bolts but gives no count and no anchor type. It mentions a new anchor on top of the pillar (the Beetle Bailey P1 belay). Not proposed.",
+   "gear: MP's 'optional finger to tight hands' applies only to the borrowed P2, which is another route. Not proposed.",
+   "discipline sport: matches MP. Discipline does not lock on MP alone."
+  ],
+  "disputed": [],
+  "notes": "Its own route on MP; theCrag's sector and the rakkup guide do not list it. OVERLAP: its own two pitches are a third and fourth pitch, reached by other routes. Its first pitch starts as Ride the Lightning P3 and takes the left of two bolt lines. Its second rejoins Ride the Lightning (wa_ride_the_lightning) for that route's last two bolts. Descent is as for Ride the Lightning. Report only: access is proposed, plus two locked-1src ledgers as the values stand. Stored length 34 m vs MP 110 ft (33.5 m) is within tolerance. The stored overview agrees with MP's facts (overhung crimps on bolts, then a slab traverse to RTL's last bolts), so there is no SAFETY issue in it. 2023 ROCKFALL: Beetle Bailey Slab is in the Lower Lump Area, left of the Lower Town Wall, not on or below Great Northern Slab; no source read reports any change here."
+ },
+ "wa_beetle_bailey_slab_your_brain_on_dougs": {
+  "area": "wa_beetle_bailey_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/120947078",
+    "https://www.mountainproject.com/route/120947093",
+    "https://www.mountainproject.com/area/108405624/beetle-bailey-slab",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475651618",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.11b",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/120947078",
+      "fact": "5.11b YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 2,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/120947078",
+      "fact": "Sport, 100 ft (30 m), 2 pitches",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "length_m",
+    "value": 30,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/120947078",
+      "fact": "100 ft (30 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_your_brain_on_dougs",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AN: Beetle Bailey Slab is new to this series, so both layers were read at the area's own coordinate (47.81692,-121.57748) on 2026-12-09: the WA State Parks boundary layer returns 'Forks of the Sky, State Park Property'; the Snohomish County parcel layer returns owner 'WA STATE OF PARKS & REC', parcel 27101900203000. Both say State Parks, so the owner-approved object is copied field for field from the live wa_godzilla row (the same object is already on the researched sibling wa_index_archeology). permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "fa (stored Michal Rynkiewicz, Doug Thompson, Adam Wood): matches MP. One source, so it is not ledgered. No year is given.",
+   "bolts / anchor: MP says 'bolts' with no count and no anchor type. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "Its own line on MP. It starts right of the flake that separates it from Everything Hertz, and the stored location agrees. P1 is 11b and P2 10d; MP recommends linking them. War on Dougs (wa_beetle_bailey_slab_war_on_dougs) shares its start and finishes on it (see that row). Only MP lists it; theCrag's sector and the rakkup guide do not. The stored overview agrees with MP's facts, so there is no SAFETY issue. 2023 ROCKFALL: Beetle Bailey Slab is in the Lower Lump Area, left of the Lower Town Wall, not on or below Great Northern Slab; no source read reports any change here."
+ },
+ "wa_beetle_bailey_slab_war_on_dougs": {
+  "area": "wa_beetle_bailey_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/120947093",
+    "https://www.mountainproject.com/route/120947078",
+    "https://www.mountainproject.com/area/108405624/beetle-bailey-slab",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475651618",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.12a",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/120947093",
+      "fact": "5.12a YDS, Sport",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_war_on_dougs",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AN: Beetle Bailey Slab is new to this series, so both layers were read at the area's own coordinate (47.81692,-121.57748) on 2026-12-09: the WA State Parks boundary layer returns 'Forks of the Sky, State Park Property'; the Snohomish County parcel layer returns owner 'WA STATE OF PARKS & REC', parcel 27101900203000. Both say State Parks, so the owner-approved object is copied field for field from the live wa_godzilla row (the same object is already on the researched sibling wa_index_archeology). permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "pitches (stored 1) and length_m (stored 30): MP gives 100 ft but no pitch count, for a line that leaves and rejoins Your Brain on Dougs. Both left as they are and not ledgered (scope rule).",
+   "fa (null): MP gives Chandler Davis, Michal Rynkiewicz, Stamati Anagnostou, Doug Thompson, with no year. A blank FA needs two sources, so it is held.",
+   "bolts / anchor: MP says 'bolts' only. Not proposed."
+  ],
+  "disputed": [],
+  "notes": "VARIATION of Your Brain on Dougs (wa_beetle_bailey_slab_your_brain_on_dougs), not a separate line. MP says to start as for Brain on Dougs, go straight up through the steep roof, and finish on that route, so the two share the start, the finish and the anchor. Under the scope rule only access and a locked-1src grade ledger (as the value stands) are proposed. Only MP lists it. 2023 ROCKFALL: Beetle Bailey Slab is in the Lower Lump Area, left of the Lower Town Wall, not on or below Great Northern Slab; no source read reports any change here."
+ },
+ "wa_beetle_bailey_slab_beetle_bailey_p1": {
+  "area": "wa_beetle_bailey_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/119108504/beetle-bailey-p1",
+    "https://www.mountainproject.com/route/107891389/beetle-bailey-p2",
+    "https://www.mountainproject.com/route/201415949",
+    "https://api.openbeta.io/",
+    "https://www.mountainproject.com/area/108405624/beetle-bailey-slab",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475651618",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "grade",
+    "value": "5.10d",
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/119108504/beetle-bailey-p1",
+      "fact": "5.10d YDS, Trad",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   },
+   {
+    "field": "pitches",
+    "value": 1,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/119108504/beetle-bailey-p1",
+      "fact": "often done as a one-pitch climb; split from the original 3-pitch listing",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_beetle_bailey_p1",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AN: Beetle Bailey Slab is new to this series, so both layers were read at the area's own coordinate (47.81692,-121.57748) on 2026-12-09: the WA State Parks boundary layer returns 'Forks of the Sky, State Park Property'; the Snohomish County parcel layer returns owner 'WA STATE OF PARKS & REC', parcel 27101900203000. Both say State Parks, so the owner-approved object is copied field for field from the live wa_godzilla row (the same object is already on the researched sibling wa_index_archeology). permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_beetle_bailey_p1",
+    "column": "bolts",
+    "from": null,
+    "to": 3,
+    "why": "bolts is empty. MP's protection field: three bolts for the hard climbing. One source (bolts).",
+    "evidence": [
+     "https://www.mountainproject.com/route/119108504/beetle-bailey-p1"
+    ]
+   },
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_beetle_bailey_p1",
+    "column": "gear",
+    "from": null,
+    "to": [
+     "quickdraws",
+     "a few small pieces (optional)"
+    ],
+    "why": "gear is empty. MP: three bolts, and small pieces may go in below the first bolt and after the third. One source (rack). It states no sizes, so none are given.",
+    "evidence": [
+     "https://www.mountainproject.com/route/119108504/beetle-bailey-p1"
+    ]
+   }
+  ],
+  "held": [
+   "fa (null): MP (and OpenBeta, its copy) give FA Bruce Garrett, Don Heller and FFA D. Cramer, B. Scott, with no years. theCrag repeats MP's text, so it is not independent. A blank FA needs two sources, so it is held.",
+   "anchor (null): a shared anchor (MP comments: Racer X P1, Index Archeology, Smilodon Fatalis and Behind the Tombstone reach it). Its type is not stated. Not proposed.",
+   "length_m (null): not stated on any page read."
+  ],
+  "disputed": [],
+  "notes": "PARTIAL ROUTE: pitch 1 of Beetle Bailey. MP lists it as its own route because most parties climb or top-rope it alone to a shared anchor. The P2 row is wa_beetle_bailey_p2 (5.11a, batch P). MP: face climbing to a ledge about 15 ft up, clip a bolt, a crux layback up an offset edge, then easy face to the anchor. It starts below that edge, lower left of Racer X's P1 groove. theCrag's sector lists P1 5.10d and P2 5.11a in MP's own wording, so it is a copy, not a second source. An MP comment says staying far left skips the upper crux (about 10b) at more risk of a swing. RELATION TO 'Beetle Bailey P-1 VAR.' (wa_beetle_bailey_slab_beetle_bailey_p_1_var): that row is a short variation of this pitch. After this pitch's second bolt it steps about 3 ft right to the next rail and goes to the top (MP, shared Jul 2025). Kiss the Sky can start up this pitch; MP mentions a new anchor on top of the pillar. Scope: bolts and gear describe this pitch itself, so they are filled. 2023 ROCKFALL: Beetle Bailey Slab is in the Lower Lump Area, left of the Lower Town Wall, not on or below Great Northern Slab; no source read reports any change here."
+ },
+ "wa_beetle_bailey_slab_beetle_bailey_p_1_var": {
+  "area": "wa_beetle_bailey_slab",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/201415949",
+    "https://www.mountainproject.com/route/119108504/beetle-bailey-p1",
+    "https://www.mountainproject.com/area/108405624/beetle-bailey-slab",
+    "https://www.thecrag.com/en/climbing/united-states/central-cascade-mountains/area/2475651618",
+    "https://rakkup.com/guidebook/index-rock-climbing/the-lower-town-walls/s10834",
+    "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+    "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+    "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "length_m",
+    "value": 12,
+    "method": "single-source",
+    "level": "locked-1src",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/201415949",
+      "fact": "Sport, 40 ft (12 m)",
+      "retrieved_at": "2026-12-09"
+     }
+    ]
+   }
+  ],
+  "sql_fixes": [
+   {
+    "table": "routes",
+    "id": "wa_beetle_bailey_slab_beetle_bailey_p_1_var",
+    "column": "access",
+    "from": null,
+    "to": {
+     "land_manager": "Washington State Parks (Forks of the Sky State Park)"
+    },
+    "why": "access is null. Brief AN: Beetle Bailey Slab is new to this series, so both layers were read at the area's own coordinate (47.81692,-121.57748) on 2026-12-09: the WA State Parks boundary layer returns 'Forks of the Sky, State Park Property'; the Snohomish County parcel layer returns owner 'WA STATE OF PARKS & REC', parcel 27101900203000. Both say State Parks, so the owner-approved object is copied field for field from the live wa_godzilla row (the same object is already on the researched sibling wa_index_archeology). permit stays null.",
+    "evidence": [
+     "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/ParkBoundaries/FeatureServer/2/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ParkName,Category&returnGeometry=false&f=json",
+     "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0/query?geometry=-121.57748,47.81692&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ownername,parcel_id&returnGeometry=false&f=json",
+     "https://parks.wa.gov/news/2026/climbers-donate-index-town-wall-washington-state-parks"
+    ]
+   }
+  ],
+  "held": [
+   "grade (stored '5.10c/d PG13'): matches MP, but the grade text carries the protection rating. Not ledgered until PG13 moves to prot_rating (owner call).",
+   "discipline (stored sport): MP labels it Sport, but its protection is '2 draws some nuts', on a pitch MP calls Trad (Beetle Bailey P1). Discipline never changes on one source: report only.",
+   "pitches (stored 1): MP states no count. It shares P1's start and, it seems, its top. Not changed (an existing nonzero value).",
+   "fa (null): MP says 'Unknown'. Null is correct."
+  ],
+  "disputed": [],
+  "notes": "VARIATION of Beetle Bailey P1 (wa_beetle_bailey_slab_beetle_bailey_p1), neither a separate line nor a duplicate. MP's entry (one vote, shared Jul 2025) climbs P1 to its second bolt, moves about 3 ft right to the next rail, and finishes to the top on small feet. Under the scope rule only access and a locked-1src length ledger (as the value stands) are proposed. 'P-1 VAR.' is MP's own spelling; it is a name defect if the owner wants 'Beetle Bailey P1, right variation'. MP gives no reason for the PG13. 2023 ROCKFALL: Beetle Bailey Slab is in the Lower Lump Area, left of the Lower Town Wall, not on or below Great Northern Slab; no source read reports any change here."
+ }
+}

@@ -874,7 +874,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     now fails on `auto-generated`, `source(s/d)`, `attribution` or `provenance` — after removing
     "water source(s)". Fails closed under 2,000 literals (it sees ~44,800). Injection-tested by
     restoring the old road line: FAIL, exit 1. **Kept on purpose:** the NWS/MET badges on the
-    forecast's comparison rows (they label which forecast a row is) and `VerifNote`'s status. **The one credit the app DOES carry is the map-tile credit** (`TILE_CREDIT` in `lib/mapKit.jsx`), because the OSM, OpenTopoMap and Esri licences make it a condition of use; owner rule 2026-10-04 is "credit only if we are legally supposed to". Do not remove it as a source mention, and do not add credits anywhere else.
+    forecast's comparison rows (they label which forecast a row is). **The one credit the app DOES carry is the map-tile credit** (`TILE_CREDIT` in `lib/mapKit.jsx`), because the OSM, OpenTopoMap and Esri licences make it a condition of use; owner rule 2026-10-04 is "credit only if we are legally supposed to". Do not remove it as a source mention, and do not add credits anywhere else.
   - Fails **closed**: fewer than 5 files parsed, or fewer than 500 rendered expressions seen, is a
     broken traversal rather than a clean app (it sees 4,461 today).
   - Injection-tested, 4 cases at the bottom of the script; cases 1 and 2 are the REAL defects from
@@ -884,6 +884,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     licence credit only where one is required (Canada's CDEM, not US 3DEP). RULE 2 failed on that
     protocol key, so a string literal that is the argument of `<x>.headers.get(...)` is skipped. The
     literal count fell by exactly one (46,329 → 46,328), so nothing else left the scan.
+  - **A CSS selector is not screen text (2026-12-02).** The map kit's `LocateButton` finds the map's
+    tile credit with `box.querySelector(".leaflet-control-attribution")` so it can stand above it,
+    and RULE 2 failed on the word "attribution". A string literal that is the FIRST argument of
+    `<x>.querySelector(...)` / `<x>.querySelectorAll(...)` is skipped: it finds an element and is
+    never drawn. Only that position is skipped, so a selector built by concatenating screen words
+    would still be read.
 - **`check:preview-claims`** asserts that **no toast describes the app as a preview, a demo or a
   simulation**. Static (one read of every app source, string-aware paren balancing — no Babel), so it
   sits in `npm run build`.
@@ -974,7 +980,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - A wet day is ≥ 1 mm, the ETCCDI convention.
     - Wet sandstone "can lose up to 75% of its strength" (Access Fund). Conglomerate keeps
       sandstone's drying but NOT that cap: quartz-cemented conglomerate (the Gunks, 1,548 areas)
-      is hard rock, and the guard pins this.
+      is hard rock, and the guard pins this. So does quartz-cemented sandstone (family `hardsandstone`,
+      DRY_HOURS 24, owner 2026-12-02), which the cap held at 1 star for days after a trace of rain at Red
+      River Gorge and the New. It is a RESEARCHED area rock, never a region: the east-of-100 W rule that
+      came first (#4156) also freed Wisconsin's soft Cambrian sandstone. The guard pins that plain
+      sandstone at Red River Gorge's coordinate keeps the cap, and that a route saying "sandstone" on a
+      hard crag reads hard.
     - Still conventions, NOT measured: the friction thresholds (no peer-reviewed study fixes one),
       the drying-rate multipliers, and the 12/16 wet-day month cut-offs. Stars are `min(5 × points / measured, lowest cap)`; every cap carries
     its reason, the card prints it under the factor rows with "The factors alone would give x", and
@@ -1741,3 +1752,29 @@ rows. Its build script is gone; new reviews write the column.
   step, which is why the guard reads the LATEST body rather than 0357/0379 (a reader of the feature doc would have
   checked those). `--selftest` mutates each side in memory (10 cases) and requires every one to fail; it refuses to
   run on a tree that already fails.
+
+**The month boards (0663, 2026-12-16).** A 16th rule, "what counts as this month"
+(`date_climbed >= date_trunc('month', current_date)::date as this_mo`), must match in both bodies, and the sheet's HOW must say
+"since the 1st of this month" while the SQL cuts at `date_trunc('month', …)`. Two selftest mutations cover them (a week window
+in `rank_breakdown()` only; the sheet dropping "since the 1st"), 14 in all. 0664 moved the cut to the Pacific clock
+(`date_trunc('month', now() at time zone 'America/Los_Angeles')`): the claim now requires that zone (the guard lowercases
+SQL, so it matches `america/los_angeles`), and a 15th mutation puts UTC back in `leaderboard()` only. Still unseen: that `daysMo`/`vertMo`/`sendsMo` in
+`scored` read the same stats as `moOf()` (ids only, as before).
+
+**A definition made with plain `create function` (2026-12-09).** 0597 changes `rank_breakdown()`'s result type, so it drops the
+function and makes it again with `CREATE FUNCTION`. The guard matched only `create or replace function`, so it silently kept
+reading 0596's body and passed. `latestBody()` now matches `create [or replace] function [public.]name(`, and reads each
+definition's OWN dollar-quote from its `AS` clause (`$$` in old migrations, `$function$` in later ones), because looking for
+the next `$function$` let an old `$$` definition borrow the following function's body. Check the header line it prints
+("rank_breakdown() from 0597_...") after any migration that drops and recreates one of the two functions.
+
+**0599 (2026-12-09): the sheet's private line is not a server value.** `rank_breakdown()` returns only visible logs since
+0599, and RankBreakdown derives "what private climbs add" as the row's number minus the visible lines. This guard still
+holds the visible lines' scoring equal to `leaderboard()`'s; it cannot hold the private line, which is arithmetic on the
+client -- `probe-ranks-0568.mjs` section 9 checks that arithmetic against what the private logs really add. `latestBody()`
+also now skips a `create function` inside a `--` comment and refuses a body whose AS comes after the next `create`.
+
+**0601 (2026-12-09): the private line is a server value again.** `rank_breakdown()` returns, with the visible lines, one
+summary row whose totals repeat `leaderboard()`'s counting per board and key. This guard still checks the per-LOG scoring
+rules in both functions; the summary's per-board aggregation (route best, distinct days, summits, the Onsight-on-All split)
+is held by `probe-ranks-0568.mjs` section 9 against `leaderboard()` itself, and live by `probe-ranks-live-0568.mjs`.

@@ -143,7 +143,7 @@ export function ringHtml(color: string, total: number, look: RingLook): { html: 
     ? "<circle cx='" + c + "' cy='" + c + "' r='" + (R + 1.5) + "' fill='none' stroke='#fff' stroke-width='4'/><circle cx='" + c + "' cy='" + c + "' r='" + (R + 1.5) + "' fill='none' stroke='#c00' stroke-width='2.5'/>"
     : "<circle cx='" + c + "' cy='" + c + "' r='" + (R - 0.25) + "' fill='none' stroke='#f2f2f2' stroke-width='0.5'/>";
   const sx = c + R * 0.72, sy = c - R * 0.72, s = 6.5;
-  const star = look.listed ? "<polygon points='" + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => { const r = k % 2 ? s * 0.45 : s, t = -Math.PI / 2 + k * Math.PI / 5; return (sx + r * Math.cos(t)).toFixed(1) + "," + (sy + r * Math.sin(t)).toFixed(1); }).join(" ") + "' fill='#e3b341' stroke='#1a1916' stroke-width='1.2' stroke-linejoin='round'/>" : "";
+  const star = look.listed ? "<polygon points='" + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => { const r = k % 2 ? s * 0.45 : s, t = -Math.PI / 2 + k * Math.PI / 5; return (sx + r * Math.cos(t)).toFixed(1) + "," + (sy + r * Math.sin(t)).toFixed(1); }).join(" ") + "' fill='#d9b44a' stroke='#1a1916' stroke-width='1.2' stroke-linejoin='round'/>" : "";
   const svg = "<svg width='" + box + "' height='" + box + "' viewBox='0 0 " + box + " " + box + "' style='display:block;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.55))' aria-hidden='true'>" + band + hole + num + edge + star + "</svg>";
   const op = look.dim ? "opacity:0.5;" : "";
   if (!look.label) return { box, html: "<div style='" + op + "'>" + svg + "</div>" };

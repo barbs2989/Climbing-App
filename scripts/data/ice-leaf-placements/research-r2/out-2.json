@@ -1,0 +1,250 @@
+[
+ {
+  "leaf_id": "nh_newbury_cut_ice_mixed",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 1,
+  "evidence": "MP area page for Newbury Cut Ice & Mixed (43.31463,-72.03176) lists the 3 climbs with no per-route location; it only says park at the bend and walk ~50 ft down into the cut. Searched MP and the general web for 'No Screws Blues' and 'Tarzan': nothing names a wall or flow. Sibling Railroad Cut / Far Wall are rock crags with no ice attribution. All three climbs are in the Newbury Cut itself, which is the parent.",
+  "urls": [
+   "https://www.mountainproject.com/area/114065137/newbury-cut-ice-mixed"
+  ]
+ },
+ {
+  "leaf_id": "nh_triple_corners_2",
+  "outcome": "moves",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "nh_triple_corners_2_k9",
+    "to": "nh_triple_corners_right",
+    "evidence": "MP K9 page: on the right side of Triple Corners, nearly to Waimea, in the gully between the rock route Left El Diego and the Murk Trench buttress. MP files Left El Diego under Triple Corners Right."
+   },
+   {
+    "route_id": "nh_triple_corners_2_dr_whom",
+    "to": "nh_triple_corners_right",
+    "evidence": "MP Dr. Whom page: located on the upper right hand side of Triple Corners, essentially a second pitch above K9 (which is on the right)."
+   },
+   {
+    "route_id": "nh_triple_corners_2_the_molar",
+    "to": "nh_triple_corners_center",
+    "evidence": "MP The Molar page: up the central ramp, first ice on the right, same start as the rock route Skunks in the Gym, which MP files under Triple Corners Center."
+   },
+   {
+    "route_id": "nh_triple_corners_2_skunks_on_the_ice",
+    "to": "nh_triple_corners_center",
+    "evidence": "MP page: just left of The Molar, up the ramp; named for the rock route Skunks in the Gym (Triple Corners Center)."
+   },
+   {
+    "route_id": "nh_triple_corners_2_more_cheerful_less_reason",
+    "to": "nh_triple_corners_center",
+    "evidence": "MP page: an iced-up slab of Skunks in the Gym (Triple Corners Center), reached from the ledge atop Molar/Headwall."
+   }
+  ],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "Six ice routes filed under Triple Corners on MP. Route pages place five of them relative to rock routes that MP files under Right/Center. Fangmanship (tall column directly in front when approaching from Blackjack Boulders) gives no left/center/right, so it stays in the leaf (a rename to the parent's name is not allowed).",
+  "urls": [
+   "https://www.mountainproject.com/area/106119483/triple-corners",
+   "https://www.mountainproject.com/route/106525455/k9",
+   "https://www.mountainproject.com/route/120247501/dr-whom",
+   "https://www.mountainproject.com/route/106355823/the-molar",
+   "https://www.mountainproject.com/route/120235332/skunks-on-the-ice",
+   "https://www.mountainproject.com/route/108749505/more-cheerful-less-reason",
+   "https://www.mountainproject.com/route/106334940/fangmanship",
+   "https://www.mountainproject.com/area/106724662/triple-corners"
+  ]
+ },
+ {
+  "leaf_id": "nj_x_mount_tammany_ice",
+  "outcome": "rename",
+  "new_name": "Tammany Icefall",
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "The leaf holds one climb, Tammany Icefall, described by MP as the largest and most consistent ice on the NJ side of the Delaware Water Gap: a south-facing drainage reached by walking east along I-80 from the Red Dot trailhead lot to the first significant drainage. It is a single named flow; the rock-crag siblings carry no ice attribution.",
+  "urls": [
+   "https://www.mountainproject.com/route/110105591/tammany-icefall",
+   "https://www.mountainproject.com/area/110105585/mount-tammany-ice"
+  ]
+ },
+ {
+  "leaf_id": "nm_los_alamos_canyon_ice_climbing",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "MP area page (35.8786,-106.3269) lists 8 climbs without per-route location; area text says the ice is on the south side of the canyon between the bridge and the ice rink. Loki page: ~75 yd east of The Toxic Orb, east side of Omega Bridge; The Ramp: ~20 yd east of the Larry R. Walkup slab. These are positions relative to each other along one stretch, not named walls; no source places any climb on Hospital Crag, Pipeline Cliff or other siblings.",
+  "urls": [
+   "https://www.mountainproject.com/area/106098476/los-alamos-canyon-ice-climbing",
+   "https://www.mountainproject.com/v/loki/106098567",
+   "https://www.mountainproject.com/v/the-ramp/106098552",
+   "https://www.mountainproject.com/area/106097928/los-alamos-canyon"
+  ]
+ },
+ {
+  "leaf_id": "nm_school_canyon_ice_and_mixed",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "Parent is School Canyon itself. MP School Canyon page and Bear Claw page (breadcrumb School Canyon > School Canyon Ice & Mixed; Bear Claw just right of Face The Flag, 35.89336,-106.31754); Face The Flag and Wolverine are at the cliff edge reached through a gully behind the Pueblo complex. Only sibling Homestead Bridge is a boulder area. No named wall for any of the 5 climbs (Boghee's Blastoff 5.10c not located beyond School Canyon).",
+  "urls": [
+   "https://www.mountainproject.com/area/106097217/school-canyon",
+   "https://www.mountainproject.com/v/bear-claw/106097252"
+  ]
+ },
+ {
+  "leaf_id": "ny_starbuck_right_2",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "MP Starbuck Right ice area (43.77345,-74.08892): a 40-80 ft cliff striped with ice on the east end of Starbuck Mountain's south flank; the page names no individual flows or walls. That cliff is the parent Starbuck Right. Siblings Left Slab/Ledge Area/Ice Fall Zone are separate areas to the left (Ice Fall Zone is 150 ft left of where the trail meets Starbuck Right, 1 route); no source maps these six climbs to a sibling.",
+  "urls": [
+   "https://www.mountainproject.com/area/108015726/starbuck-right",
+   "https://www.mountainproject.com/route/108030716/corner-cafe",
+   "https://www.mountainproject.com/area/109430919/ice-fall-zone"
+  ]
+ },
+ {
+  "leaf_id": "nc_whiteside_ice",
+  "outcome": "split",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "nc_whiteside_ice_starshine",
+    "to": "nc_starshine_area",
+    "evidence": "Carolina Climbers Coalition Whiteside page names Starshine as the north-side two-pitch ice climb; the sibling area is named for it."
+   },
+   {
+    "route_id": "nc_whiteside_ice_mother_russia",
+    "to": "nc_starshine_area",
+    "evidence": "Carolina Climbers Coalition: Mother Russia sits next to Starshine."
+   },
+   {
+    "route_id": "nc_whiteside_ice_east_face_cinderella",
+    "to": "NEW:East Face",
+    "evidence": "MP route title 'East Face: Cinderella'; description puts it at the centre of the East Face."
+   },
+   {
+    "route_id": "nc_whiteside_ice_east_face_pinocchio",
+    "to": "NEW:East Face",
+    "evidence": "MP page: forms 30 ft right of Cinderella; title 'East Face: Pinocchio'."
+   },
+   {
+    "route_id": "nc_whiteside_ice_east_face_chrystal_garden",
+    "to": "NEW:East Face",
+    "evidence": "MP title 'East Face: Chrystal Garden' (no page text found beyond the title)."
+   },
+   {
+    "route_id": "nc_whiteside_ice_east_face_the_smear",
+    "to": "NEW:East Face",
+    "evidence": "MP title 'East Face: The Smear' (no page text found beyond the title)."
+   }
+  ],
+  "new": [
+   {
+    "name": "East Face",
+    "lat": null,
+    "lng": null,
+    "evidence": "MP files Chrystal Garden, Cinderella, Pinocchio and The Smear as 'East Face: ...'; Cinderella is described as at the centre of the East Face and Pinocchio forms 30 ft right of it. Whiteside's East Face also carries MP rock routes (East Face Slab, East Face Left Side aka Pink Dreams). No East Face area exists among the listed siblings; check for an existing one elsewhere in the tree before creating."
+   }
+  ],
+  "sources_count": 2,
+  "evidence": "MP Whiteside (ice) lists 20 routes, most on the North Face. Four carry an East Face prefix; Starshine and Mother Russia map to the Starshine Area sibling. The other 14 (gullies, slabs, West Face Wall, ice right of Catwalk etc.) have no source naming a crag, so they stay in the leaf.",
+  "urls": [
+   "https://www.mountainproject.com/area/108655233/whiteside-ice",
+   "https://www.mountainproject.com/route/109385849/east-face-pinocchio",
+   "https://www.mountainproject.com/route/109385858/east-face-cinderella",
+   "https://carolinaclimbers.org/climbing-areas/whiteside.html"
+  ]
+ },
+ {
+  "leaf_id": "oh_ice_climbing",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 1,
+  "evidence": "Single climb, East Rim Route WI2-3, under parent Piatt Park (Clarington). Searched MP, rockclimbing.com and the general web for 'East Rim Route' and Piatt Park ice: no page names a flow or wall. Siblings are boulders. Stays in place.",
+  "urls": [
+   "https://rockclimbing.com/routes/North_America/United_States/Ohio/Southeast_Ohio/Piatt_Park"
+  ]
+ },
+ {
+  "leaf_id": "or_fall_creek_drytool_crag",
+  "outcome": "rename",
+  "new_name": "Fall Creek Crag",
+  "moves": [],
+  "new": [],
+  "sources_count": 1,
+  "evidence": "MP says it is an overhanging basalt blasted quarry along Big Fall Creek Road, around Fall Creek Reservoir just past Cascara Campground (43.96904,-122.66072, 913 ft), 2 sport-bolted routes. The place is Fall Creek; drop the discipline word. No sibling is named Fall Creek.",
+  "urls": [
+   "https://www.mountainproject.com/area/200413615/fall-creek-drytool-crag",
+   "https://www.mountainproject.com/area/109532027/willamette-valley"
+  ]
+ },
+ {
+  "leaf_id": "qc_mont_king_2",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "MP Mont King ice page (46.0455,-74.27821): Mini King WI4 and Petit King WI3 on the Mont-King cliff (the parent). The rock-sector page lists 8 sectors with zero ice and no mention of ice; no source places either flow in a named sector.",
+  "urls": [
+   "https://www.mountainproject.com/area/202282070/mont-king",
+   "https://www.mountainproject.com/area/108199756/mont-king"
+  ]
+ },
+ {
+  "leaf_id": "qc_weir_ice",
+  "outcome": "moves",
+  "new_name": null,
+  "moves": [
+   {
+    "route_id": "qc_weir_ice_gros_bras",
+    "to": "qc_c_ligne_jaune_10_000_zoulous",
+    "evidence": "MP Gros bras page: the flow follows the summer rock route Dalle noire (5.6) in the 10,000 Zoulous area."
+   }
+  ],
+  "new": [],
+  "sources_count": 1,
+  "evidence": "MP Weir Ice page lists 5 climbs with no sectors; photo captions mention a Gros Bras area with Petit bras further right, but no source maps those, Le Fou du Roi, Marionnetiste or the M8 to a sibling. Only Gros bras moves; the rest stay.",
+  "urls": [
+   "https://www.mountainproject.com/route/108670519/gros-bras",
+   "https://www.mountainproject.com/area/108670484/weir-ice-climbs"
+  ]
+ },
+ {
+  "leaf_id": "sd_roadside_ice",
+  "outcome": "keep",
+  "new_name": null,
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "Roadside Curtain WI2-3 is the only climb; MP Custer SP Ice Climbing lists Roadside Ice as a sub-area without describing it, the climb is not on the parent page, and thetopo.com Needles Ice has no Roadside entry. No place named; searched MP, thetopo, web.",
+  "urls": [
+   "https://www.mountainproject.com/area/105714306/custer-state-park-ice-climbing",
+   "https://thetopo.com/crags/custer-state-park/routelist/needles-ice-climbing"
+  ]
+ },
+ {
+  "leaf_id": "sd_the_shaft_trail_4_ice_flows",
+  "outcome": "rename",
+  "new_name": "The Shaft",
+  "moves": [],
+  "new": [],
+  "sources_count": 2,
+  "evidence": "MP: a seasonal ice flow covering a small cave about 5 min up the Little Devils Tower trail (Trail 4) from Sylvan Lake (43.8697,-103.5413); The Icicle is the little flow to the left of The Shaft. Both climbs are on this one feature, so it is named for it without the Trail 4 ice-flows label. No sibling is named The Shaft.",
+  "urls": [
+   "https://www.mountainproject.com/area/108297878/the-shaft-trail-4-ice-flows",
+   "https://www.mountainproject.com/route/111400658/the-icicle"
+  ]
+ }
+]

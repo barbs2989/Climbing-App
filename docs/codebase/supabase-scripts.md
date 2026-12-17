@@ -133,6 +133,11 @@ the SQL Editor, a policy edit) and commit the result in the same PR. It needs th
 symlinked. It is deliberately not part of `npm run build`: the build must never reach the live
 database. Views, functions, triggers and standalone indexes are not in it; the migrations are.
 
+It runs `npx --yes supabase@3`, not a bare `npx supabase` (2026-12-02): `--read-only` exists only in
+CLI 3, and a bare `npx` runs a GLOBAL install first — this Mac's is 2.110, which answers
+"Unrecognized flag: --read-only". The other read-only guards still spell it bare, so they need CLI 3
+on PATH. `spawnSync npx ETIMEDOUT` means the database is slow, not that the link is missing.
+
 ## When EVERY read times out: three causes, told apart in minutes
 
 Learned in the 2026-11-11 outage (three hours of timeouts on every app and CI read). Run these

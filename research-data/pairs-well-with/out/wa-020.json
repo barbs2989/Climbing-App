@@ -1,0 +1,30 @@
+{
+ "batch": 20,
+ "pairs": [
+  {"a":"wa_mount_hinman_hinman_glacier","b":"wa_la_bohn_peak_southwest_slopes","note":"Both start up the Necklace Valley trail and use the La Bohn Lakes camp. La Bohn Peak is a short scramble from the lakes, so it fits the afternoon before or after Mount Hinman.","sources":["https://www.mountaineers.org/activities/trip-reports/basic-glacier-climb-mount-hinman-hinman-glacier","https://www.wta.org/go-hiking/trip-reports/trip_report.2015-08-18.3997363685"],"confidence":"high","evidence":"Mountaineers party camped at La Bohn Lakes and scrambled La Bohn Peak before dinner, then did Hinman; a WTA report did both in one long day from Necklace Valley."},
+  {"a":"wa_mount_hinman_west_route","b":"wa_la_bohn_peak_southwest_slopes","note":"Both leave the Necklace Valley trailhead and climb from the La Bohn Lakes bench, where parties camp. La Bohn Peak and Mount Hinman can share one stay at the lakes.","sources":["https://www.mountaineers.org/activities/trip-reports/basic-glacier-climb-mount-hinman-hinman-glacier","https://www.wta.org/go-hiking/trip-reports/trip_report.2015-08-18.3997363685"],"confidence":"high","evidence":"Same trip reports as the Hinman Glacier pairing; the west route starts from La Bohn Lakes per catalog."},
+  {"a":"wa_mount_daniel_daniel_glacier","b":"wa_cathedral_rock_standard","note":"Both use the Cathedral Pass trail and the Peggy's Pond camp. Cathedral Rock and Mount Daniel can both be climbed from a base at the pond.","sources":["https://www.mountaineers.org/activities/trip-reports/basic-rock-climb-cathedral-rock-southwest-face-mount-daniel","https://www.wta.org/go-hiking/hikes/peggys-pond"],"confidence":"high","evidence":"Mountaineers trip titled Cathedral Rock SW Face and Mount Daniel; WTA page says Peggy's Pond is the base for both peaks; several WTA reports combine them."},
+  {"a":"wa_mount_daniel_daniel_glacier","b":"wa_cathedral_rock_northwest_couloir","note":"Both are reached from the Peggy's Pond camp below Cathedral Pass, so Cathedral Rock's northwest side and Mount Daniel fit one stay at the pond.","sources":["https://www.mountaineers.org/activities/trip-reports/basic-rock-climb-cathedral-rock-southwest-face-mount-daniel","https://www.wta.org/go-hiking/hikes/peggys-pond"],"confidence":"medium","evidence":"Pages pair the two peaks from Peggy's Pond; catalog lists that camp for both routes."},
+  {"a":"wa_mount_washington_olympic_standard","b":"wa_mount_ellinor_standard","note":"Both start from the road end above Big Creek, a short distance apart, and the ridge between the two summits is crossed by parties. Mount Washington and Mount Ellinor fit one outing.","sources":["https://summitpost.org/ellinor-and-washington-in-one-day/526296","https://www.mountaineers.org/activities/activities/alpine-scramble-washington-ellinor-traverse-4","https://mazamas.org/activity/instance/9215/detail/"],"confidence":"high","evidence":"SummitPost Ellinor and Washington in one day; Mountaineers and Mazamas list a Washington-Ellinor traverse trip."},
+  {"a":"wa_washington_ellinor_traverse_ridge","b":"wa_mount_ellinor_standard","note":"The ridge traverse runs from Mount Washington's summit to Mount Ellinor, so the Ellinor trail is the way down. Both peaks share the Big Creek area base.","sources":["https://summitpost.org/ellinor-and-washington-in-one-day/526296","https://www.mountaineers.org/activities/activities/alpine-scramble-washington-ellinor-traverse-4"],"confidence":"medium","evidence":"Pages describe the traverse as one day linking the two summits; the catalog row says it starts from Washington's summit toward the connecting ridge."}
+ ],
+ "searched": [
+  {"peak":"Mount Hinman","result":"pair (La Bohn Peak)"},
+  {"peak":"La Bohn Peak","result":"pair (Mount Hinman)"},
+  {"peak":"Mount Daniel","result":"pair (Cathedral Rock)"},
+  {"peak":"Cathedral Rock","result":"pair (Mount Daniel)"},
+  {"peak":"Iron Cap Mountain","result":"no page joins it to a neighbour"},
+  {"peak":"Treen Peak","result":"no page joins it to a neighbour"},
+  {"peak":"Garfield Mountain","result":"no page joins it to a neighbour"},
+  {"peak":"Hubba Hubba","result":"skipped: ice venue cluster"},
+  {"peak":"Eightmile Buttress","result":"skipped: ice venue cluster"},
+  {"peak":"Icicle Buttress Routes","result":"skipped: ice venue cluster"},
+  {"peak":"Cashmere Mountain","result":"skipped: one-peak cluster"},
+  {"peak":"Mount Pershing","result":"no page joins it to a neighbour"},
+  {"peak":"Mount Washington","result":"pair (Mount Ellinor)"},
+  {"peak":"Mount Ellinor","result":"pair (Mount Washington)"},
+  {"peak":"Hook Creek Drainage","result":"skipped: both routes on The Mole"}
+ ],
+ "none": 20,
+ "remarks": "Daniel Lynch Glacier left out (approaches from Deception Pass, not Peggy's Pond); Treen Peak and Garfield only share a lake area, no combined trip found; Mount Pershing and Iron Cap found no joint page."
+}

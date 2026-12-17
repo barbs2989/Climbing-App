@@ -1,0 +1,14 @@
+{
+ "bc_ellison_park": {
+  "_expect": { "name": "Ellison Park", "region": "British Columbia" },
+  "blurb": "Ellison Park lies on the northeastern shore of Okanagan Lake, around 16 km from downtown Vernon. The cliffs are small granite faces by the water, and many routes are short enough to reach by top rope from above. Trad and sport make up nearly all of the climbing, with a few boulder problems, and the grades run from about 5.9 to 5.13, with the most routes at 5.10 and a handful of hard ones at the top end. Lakeside Wall holds the most climbs and is mostly sport, while Main Wall is mostly trad. Beach Boulder has a couple of problems and is the one spot that is shaded in the afternoon.",
+  "review": { "sources": ["https://www.mountainproject.com/area/120570635/ellison-park", "https://bcparks.ca/ellison-park/"] }
+ },
+ "_skipped": {
+  "wy_stonehenge": "Only one qualifying page (the Mountain Project listing); the other fetched page is a tourism-board page, which does not count.",
+  "ak_kodiak_island": "Searches returned only single-boulder listings and fishing/camping pages; no two fetchable pages about the island's climbing.",
+  "az_first_gully_boulders": "Only one useful page (Mountain Project); the topo site gave no rock, style or season, and the Flagstaff tourism page is about the Peaks Crag and is a travel board.",
+  "bc_bear_skull_sector": "Only Mountain Project pages (the sector and its parent Hunter Creek); the tourism page fetched never mentions Hunter Creek or bouldering.",
+  "bc_glen_lake_crag": "Only a scraped-style listing page and a club trip listing were fetchable; the club page gives no rock or sun and the other reads as machine-generated, so no two solid pages."
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "wa_lake_mountain_pasayten_scramble": {
+  "id": "wa_lake_mountain_pasayten_scramble",
+  "approach_variants": [
+   {
+    "name": "Lake of the Woods camp and the east ridge",
+    "camps": [
+     "Lake of the Woods and the Eureka Falls camp",
+     "Lake of the Woods"
+    ],
+    "notes": "There is no trail on the mountain itself; the whole climb is talus, scree and boulder-field walking off a high camp. The usual staging is a camp around 6,600 ft near Lake of the Woods, reached over Pistol Pass on the long-abandoned Pistol Ridge tread out of the Monument Creek valley. That approach has been unmaintained for decades and involves an unbridged ford of Eureka Creek that runs thigh to waist deep during snowmelt. From camp the peak is a couple of hours each way for a fit party, and most parties pair it with Monument Peak.",
+    "objHaz": [
+     "loose rock",
+     "remote terrain",
+     "exposure",
+     "river crossing"
+    ],
+    "season": "July to early October",
+    "hazards": [
+     "Unbridged ford of Eureka Creek: thigh to waist deep in snowmelt (June to early July)",
+     "Abandoned, unmaintained tread on Pistol Ridge with heavy deadfall and brush, faint and followed by cairns",
+     "No reliable water between the Eureka Creek ford and the Lake of the Woods basin",
+     "Loose talus near the summit and on the ridge crest",
+     "Short exposed class 3 blocky granite on the east ridge; steep north wall and northeast face off the standard line",
+     "Late snow on the last few hundred feet",
+     "No cell service, bear habitat, multi-day self-rescue distance"
+    ],
+    "primary": true,
+    "baseFinding": "From camp near Lake of the Woods, head uphill out of the lake basin toward the peak, which rises directly above camp. The base is where the open slope steepens toward the summit, and the mountain tells you where that is by refusing the obvious line. A subsidiary rock knob blocks a direct ascent from the south, and a cliff band bars a straight finish near 8,000 ft, so if you are looking up at a clean unbroken slope from the south side you are not below the standard start and pushing on will cliff you out. Bend instead onto the mountain's lower east ridge. That ridge is identifiable at its foot by larch: the lower slopes are studded with scattered larch groves, and the climbing proper begins where the larches thin out around 7,800 ft and the ground turns to boulder-hopping and coarse scree. Several gullies of much the same difficulty run up from there and any of them will go; take the one where hands come out only occasionally and the footing stays blocky rather than sliding. Early sections often feel like a staircase of granite blocks, which is a good sign you are on the ridge rather than in a scree runnel beside it. Two warnings on where not to be. The north wall and the northeast face are appreciably steeper and are not part of this route, so if the ground ahead drops away rather than rising, move back south. And the last few hundred feet hold snow late; footprints in it are a reasonable line but not proof of a good one."
+   },
+   {
+    "name": "Slate Pass and the Pasayten side",
+    "trip": {
+     "approachLogistics": {
+      "trailhead": "Buckskin Ridge Trailhead (Slate Pass)",
+      "trailheadLat": 48.7323,
+      "trailheadLng": -120.6683
+     }
+    },
+    "notes": "Start high at Slate Pass on the Harts Pass road and drop toward the Middle Fork Pasayten, then work east by Eureka Creek and around into the basin below the peak. Longer and more cross-country than Pistol Pass, but it starts thousands of feet higher. It reaches the same country by way of the Ferguson Lake trail and avoids the Eureka Creek ford, at the cost of tread that is harder still to follow.",
+    "objHaz": [
+     "loose rock",
+     "remote terrain",
+     "exposure",
+     "river crossing",
+     "route-finding"
+    ],
+    "hazards": [
+     "Long trail approach from Slate Pass down to the Middle Fork Pasayten, then the Ferguson Lake trail",
+     "Middle Fork Pasayten ford near the Whistler Cutoff, cold and high in snowmelt",
+     "Ferguson Lake trail is only sporadically maintained, with logs to cross, and its junction is easy to miss",
+     "About seven miles on the Ferguson Lake trail down to Eureka Creek, which still has to be crossed to reach the basin",
+     "Slide path on the Ferguson Lake trail crosses an open avalanche chute",
+     "Loose talus near the summit and on the ridge crest",
+     "Short exposed class 3 blocky granite on the east ridge; steep north wall and northeast face off the standard line",
+     "No cell service, bear habitat, multi-day self-rescue distance"
+    ],
+    "whyThisWay": "When starting high from the Harts Pass road to avoid the long Monument Creek valley, accepting longer, more cross-country travel and tread that is harder to follow."
+   }
+  ]
+ }
+}

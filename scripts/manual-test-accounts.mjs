@@ -5,6 +5,7 @@
 //   node scripts/manual-test-accounts.mjs reset-passwords   # accounts exist but the .local file was lost
 //   node scripts/manual-test-accounts.mjs link you@example.com   # show them in YOUR OWN account too
 //   node scripts/manual-test-accounts.mjs unlink you@example.com # take them back out of it
+//   node scripts/manual-test-accounts.mjs refresh  # move the upcoming crews + events forward again (keeps your replies)
 //   node scripts/manual-test-accounts.mjs delete   # remove every row this script made, then the accounts
 //
 // Sign in as AVERY (the account the checklist is written for). The sign-in details are written to
@@ -312,7 +313,9 @@ async function create() {
 
     // ── A weekly repeating event: one row per week, one shared series_id, the host RSVP'd to each ──
     const series = randomUUID();
-    for (const d of [day(-14), day(-7), day(0), day(7), day(14)]) {
+    // Its title says Tuesday, so the series sits on the Tuesday of this week (day() would land on whatever day create runs).
+    const tue = (2 - new Date().getUTCDay() + 7) % 7 - 7 * ((2 - new Date().getUTCDay() + 7) % 7 > 3 ? 1 : 0);
+    for (const d of [tue - 14, tue - 7, tue, tue + 7, tue + 14].map(day)) {
       const e = await insert("group_events", { group_id: g1.id, host: A.id, title: "Tuesday gym night (TEST)", event_date: d, event_time: "6:30 pm", location: "Vital Bellingham", descr: "Weekly training session.", capacity: 0, repeat: "weekly", series_id: series });
       await insert("group_event_rsvps", { event_id: e.id, user_id: A.id }, ["event_id", "user_id"]);
     }
@@ -395,9 +398,10 @@ async function link(email) {
   const acct = (tag) => { const a = st.accounts.find((x) => x.email.startsWith(tag + "@")); if (!a) throw new Error(`example account ${tag} missing — run create`); return a; };
   const A = acct("avery"), B = acct("blake"), C = acct("casey");
   made.length = 0;
+  const linkedAt = new Date().toISOString();
   const save = () => {
     const rest0 = (st.linked || []).filter((l) => l.id !== O);
-    st.linked = rest0.concat({ id: O, rows: made.slice() });
+    st.linked = rest0.concat({ id: O, rows: made.slice(), linkedAt });
     st.rows = (st.rows || []).filter((r) => !made.some((m) => m.table === r.table && m.filter === r.filter)).concat(made);
     writeFileSync(STATE, JSON.stringify(st, null, 2) + "\n", { mode: 0o600 });
   };
@@ -456,6 +460,74 @@ async function unlink(email) {
   console.log(`Unlinked ${email}: removed ${l.rows.length} rows.`);
 }
 
+// ── refresh: roll the upcoming crews and events forward, keeping everything else ──
+// Their dates were set relative to the day `create`/`link` ran, so a few weeks later the crew you are
+// asked to agree a day in has already passed -- and `unlink`+`link` would throw away whatever you did
+// with them (a reply, an accepted request, a picked day). This shifts ONLY dates, by whole weeks (the
+// weekly gym night stays on its weekday): each crew's proposed days, agreed day and float-plan times,
+// every ack on those days (the linked account's own included), and each event's date. A crew made
+// already in the past (the dismissed Colchuck crew) and logs dated in the past are left alone.
+// Each row records when it was last dated (st.datedAt), so a run that stops part-way can simply be
+// run again: a row already moved is not moved twice.
+const shiftDay = (s, n) => new Date(Date.parse(s.slice(0, 10) + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10) + s.slice(10);
+async function refresh() {
+  if (!existsSync(STATE)) throw new Error(`no ${STATE} — run create first`);
+  const st = JSON.parse(readFileSync(STATE, "utf8"));
+  st.datedAt = st.datedAt || {};
+  const linkedAt = new Map();
+  for (const l of st.linked || []) for (const r of l.rows) linkedAt.set(r.table + "?" + r.filter, l.linkedAt || st.created);
+  const anchor = (k) => st.datedAt[k] || linkedAt.get(k) || st.created;
+  const weeksSince = (iso) => Math.floor((Date.now() - Date.parse(iso)) / (7 * 86400000));
+  let crews = 0, acks = 0, events = 0;
+  const save = () => writeFileSync(STATE, JSON.stringify(st, null, 2) + "\n", { mode: 0o600 });
+  // A crew_day_acks row's date is part of its KEY, so the recorded filter that `delete` uses moves with it.
+  const rekey = (old, nu) => {
+    for (const rows of [st.rows || [], ...(st.linked || []).map((l) => l.rows)]) for (const r of rows) if (r.table === "crew_day_acks" && r.filter === old) r.filter = nu;
+  };
+  try {
+    for (const r of [...(st.rows || [])]) {
+      if (r.table !== "crews" && r.table !== "group_events") continue;
+      const k = r.table + "?" + r.filter;
+      const n = weeksSince(anchor(k)) * 7;
+      if (n < 7) continue;
+      if (r.table === "group_events") {
+        const ev = await one(`group_events?${r.filter}&select=id,event_date`);
+        if (ev.event_date) { await patch("group_events", `id=eq.${ev.id}`, { event_date: shiftDay(ev.event_date, n) }); events++; }
+        st.datedAt[k] = new Date().toISOString(); save();
+        continue;
+      }
+      const c = await one(`crews?${r.filter}&select=id,dates,agreed_date,float_plan,dismissed`);
+      const first = (c.dates || []).slice().sort()[0];
+      if (c.dismissed || !first || first < anchor(k).slice(0, 10)) continue; // made as a PAST crew
+      // Acks first, latest day first, so a moved ack never lands on a key another still holds.
+      const { status, body: al } = await rest(`crew_day_acks?crew_id=eq.${c.id}&select=user_id,date&order=date.desc`);
+      if (status !== 200 || !Array.isArray(al)) throw new Error(`reading acks for crew ${c.id} failed (${status})`);
+      const body = { dates: c.dates.map((d) => shiftDay(d, n)) };
+      if (c.agreed_date && /^\d{4}-\d{2}-\d{2}$/.test(c.agreed_date)) body.agreed_date = shiftDay(c.agreed_date, n);
+      if (c.float_plan && typeof c.float_plan === "object") {
+        const fp = { ...c.float_plan };
+        for (const f of ["depart", "ret"]) if (typeof fp[f] === "string" && /^\d{4}-\d{2}-\d{2}/.test(fp[f])) fp[f] = shiftDay(fp[f], n);
+        body.float_plan = fp;
+      }
+      await patch("crews", `id=eq.${c.id}`, body);
+      st.datedAt[k] = new Date().toISOString(); save();
+      crews++;
+      for (const a of al) {
+        const nd = shiftDay(a.date, n), old = `crew_id=eq.${c.id}&user_id=eq.${a.user_id}&date=eq.${a.date}`;
+        await patch("crew_day_acks", old, { date: nd });
+        rekey(old, `crew_id=eq.${c.id}&user_id=eq.${a.user_id}&date=eq.${nd}`); save();
+        acks++;
+      }
+    }
+    console.log(crews + events ? `Refreshed: ${crews} crew(s), ${acks} day ack(s) and ${events} event(s) moved forward.` : "Nothing to refresh — every date was set less than a week ago.");
+  } catch (e) {
+    save();
+    console.error("FAILED part-way: " + e.message);
+    console.error('What moved is recorded; run "refresh" again to finish (moved rows are not moved twice).');
+    process.exitCode = 1;
+  }
+}
+
 // reset-passwords: the accounts exist but manual-test-accounts.local was lost (it lives in whichever
 // checkout ran `create`, and a deleted worktree takes it along). Give ONLY the @climbmatch-manual.invalid
 // accounts new passwords and write a fresh state file. Their data stays; the rows list starts empty, so
@@ -497,8 +569,9 @@ try {
   else if (cmd === "status") await status();
   else if (cmd === "link") await link(process.argv[3]);
   else if (cmd === "unlink") await unlink(process.argv[3]);
+  else if (cmd === "refresh") await refresh();
   else if (cmd === "reset-passwords") await resetPasswords();
-  else { console.log("usage: node scripts/manual-test-accounts.mjs create | status | reset-passwords | link <email> | unlink <email> | delete"); process.exitCode = 2; }
+  else { console.log("usage: node scripts/manual-test-accounts.mjs create | status | reset-passwords | link <email> | unlink <email> | refresh | delete"); process.exitCode = 2; }
 } catch (e) {
   console.error(e.message);
   process.exitCode = 1;

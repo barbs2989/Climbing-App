@@ -1,0 +1,112 @@
+[
+ {
+  "id": "ca_bastille_buttress_beckey_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No published distance found; MP gives no mileage."
+ },
+ {
+  "id": "ca_michael_strassman_memorial_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives times only (20-30 min to Stone House, 2-3 h approach), no miles."
+ },
+ {
+  "id": "co_sublime_buttress",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [],
+  "unresolved": "No stated mileage to the wall found (only times and landmarks)."
+ },
+ {
+  "id": "co_tourist_tragedy",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [],
+  "unresolved": "No stated mileage to the wall found (only times and landmarks)."
+ },
+ {
+  "id": "id_se_face_2",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives about 8 mi total to Warbonnet lakes camp but the start point is ambiguous (boat dock vs far end of Redfish Lake); left out."
+ },
+ {
+  "id": "ut_caging_the_cobra",
+  "trailhead": "Bald Mountain Trailhead",
+  "waypoints": [],
+  "unresolved": "Only a 10-15 minute approach stated, no miles."
+ },
+ {
+  "id": "ca_west_chute",
+  "trailhead": "South Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/106842277"
+    ],
+    "note": "MP route page: start of Bishop Pass trail"
+   },
+   {
+    "type": "Junction",
+    "name": "Chocolate Lakes trail junction",
+    "distMi": 2.9,
+    "sources": [
+     "https://www.mountainproject.com/route/106842277"
+    ],
+    "note": "MP: 2.9 mi on Bishop Pass trail to the signed junction"
+   }
+  ],
+  "unresolved": "No published summit distance (sources disagree: 3.5 mi vs other figures). Reviewer dropped Base of West Chute: an \"about 4 mi\" reading."
+ },
+ {
+  "id": "co_north_ridge_5",
+  "trailhead": "Mitchell Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Mitchell Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746167"
+    ],
+    "note": "MP area page names this trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "Blue Lake",
+    "distMi": 3,
+    "sources": [
+     "https://www.mountainproject.com/area/105746167"
+    ],
+    "note": "MP: about 3 mi to Blue Lake"
+   }
+  ],
+  "unresolved": "No stated distance to the north-ridge saddle or summit."
+ },
+ {
+  "id": "wy_monkey_flower",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Only times (about 45-50 min from tram top); no miles."
+ },
+ {
+  "id": "wy_triple_roofs",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Only times (about 45-50 min from tram top); no miles."
+ },
+ {
+  "id": "ab_mount_temple_east_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Pullout start only described as a mile or two below Moraine Lake, about 2 km by SummitPost; no stated distance to ridge base."
+ },
+ {
+  "id": "mt_hate_street_dialogue",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Only a 1 hour hike stated for Wolverine Bowl; no miles."
+ }
+]

@@ -1,0 +1,153 @@
+[
+ {
+  "id": "ca_mount_san_antonio_mt_baldy_devil_s_backbone",
+  "trailhead": "Manker Flats (Falls Road gate)",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Manker Flats (Falls Road gate)",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106014400"
+    ],
+    "note": "MP area names the gate on Falls Road as the start"
+   },
+   {
+    "type": "Junction",
+    "name": "Baldy Notch",
+    "elev": null,
+    "distMi": 3.5,
+    "sources": [
+     "https://www.hikespeak.com/trails/baldy-notch/"
+    ],
+    "note": "hikespeak 3.5 mi up the dirt road from Manker Flats; a SummitPost note says about 3.25"
+   },
+   {
+    "type": "Summit",
+    "name": "Mount San Antonio (Mt. Baldy)",
+    "elev": 10068,
+    "distMi": 6.7,
+    "sources": [
+     "https://www.fs.usda.gov/r05/angeles/recreation/trails/devils-backbone-trail",
+     "https://en.wikipedia.org/wiki/Mount_San_Antonio"
+    ],
+    "note": "3.5 to the Notch plus USFS 3.24 mi Devil's Backbone Trail from the Notch to the summit; hikespeak gives 3.3 for the second leg"
+   }
+  ],
+  "unresolved": "Elevation of trailhead and Baldy Notch not sourced. The lift ride and the 'Backbone road about a mile' in the MP text start at the Notch, not the lot, so they were not used."
+ },
+ {
+  "id": "ca_mount_san_antonio_mt_baldy_upper_south_ridge",
+  "trailhead": "Manker Flats (Falls Road gate)",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Manker Flats (Falls Road gate)",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/108008399"
+    ],
+    "note": "MP route text: park at the gate on Falls Road"
+   },
+   {
+    "type": "Base",
+    "name": "Sierra Club Ski Hut",
+    "elev": null,
+    "distMi": 2.6,
+    "sources": [
+     "https://www.mountainproject.com/route/108008399",
+     "https://www.hikespeak.com/trails/baldy-bowl-ski-hut/"
+    ],
+    "note": "MP says about 2.5 mi and 2000 ft; hikespeak 2.6 mi. The ridge is approached from the hut | reviewer: stated 2.6 mi (hikespeak) used; MP gives about 2.5, others 2.4"
+   }
+  ],
+  "unresolved": "No published distance from the hut to the top of the Upper South Ridge; hut elevation not sourced."
+ },
+ {
+  "id": "ca_northwest_ridge_4",
+  "trailhead": "Sabrina Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Sabrina Lake Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/110944855"
+    ],
+    "note": "MP area text names the trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "Hungry Packer Lake",
+    "elev": null,
+    "distMi": 6.3,
+    "sources": [
+     "https://www.americansouthwest.net/california/eastern-sierra/sabrina-lake-trail.html",
+     "https://www.mountainproject.com/area/110944855"
+    ],
+    "note": "americansouthwest 6.3 mi one way; two trip reports (out-hiking.squarespace.com, alice-kao.squarespace.com) say 6.5"
+   }
+  ],
+  "unresolved": "No published distance to the 12,700 ft notch or to the summit. The earlier known approach (South Lake) is a different trailhead and was not used."
+ },
+ {
+  "id": "ca_east_face_direct",
+  "trailhead": "Mono Village hiker parking",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Mono Village hiker parking",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://stephabegg.com/?p=7057"
+    ],
+    "note": "guide starts at the hiker lot by the marina"
+   },
+   {
+    "type": "Junction",
+    "name": "Little Slide Canyon (level with the canyon mouth, on Barney Lake Trail)",
+    "elev": null,
+    "distMi": 2.5,
+    "sources": [
+     "https://stephabegg.com/?p=7057"
+    ],
+    "note": "guide: follow the trail about 2.5 mi until even with Little Slide Canyon"
+   }
+  ],
+  "unresolved": "Distance up the canyon to Outguard Spire not stated as a total from the trailhead (guide gives about 1.5 mi to a stream crossing, then more); no base or top distance given."
+ },
+ {
+  "id": "ca_damsel_fly",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives 0.85 mi and 1000 ft to Lake of the Domes only from the base of Drug Dome, not from a trailhead; the Cathedral Lakes trail option has no published distance to the Wart. Nothing usable from a trailhead."
+ },
+ {
+  "id": "ca_right_2",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives 0.85 mi and 1000 ft to Lake of the Domes only from the base of Drug Dome, not from a trailhead; the Cathedral Lakes trail option has no published distance to the Wart. Nothing usable from a trailhead."
+ },
+ {
+  "id": "ca_saving_grace",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives 0.85 mi and 1000 ft to Lake of the Domes only from the base of Drug Dome, not from a trailhead; the Cathedral Lakes trail option has no published distance to the Wart. Nothing usable from a trailhead."
+ },
+ {
+  "id": "ca_steel_driving_man",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives 0.85 mi and 1000 ft to Lake of the Domes only from the base of Drug Dome, not from a trailhead; the Cathedral Lakes trail option has no published distance to the Wart. Nothing usable from a trailhead."
+ },
+ {
+  "id": "ca_yosemite_barking_toads",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP gives 0.85 mi and 1000 ft to Lake of the Domes only from the base of Drug Dome, not from a trailhead; the Cathedral Lakes trail option has no published distance to the Wart. Nothing usable from a trailhead."
+ }
+]

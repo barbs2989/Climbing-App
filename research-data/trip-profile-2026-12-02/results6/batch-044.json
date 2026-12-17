@@ -1,0 +1,105 @@
+[
+ {
+  "id": "mt_dad_s_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No page found stating a distance from the Frazier Basin parking lot to the East Buttress; MP gives a descent and a under-quarter-mile leg only."
+ },
+ {
+  "id": "mt_where_s_jack",
+  "trailhead": "Sperry Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Sperry Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm"
+    ],
+    "note": "NPS: trail starts at the Sperry Trailhead by Lake McDonald Lodge"
+   },
+   {
+    "type": "Water",
+    "name": "Snyder Lakes",
+    "elev": null,
+    "distMi": 4.3,
+    "sources": [
+     "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm"
+    ],
+    "note": "NPS 4.3 mi one way; a Montana tourism snippet says 4.4 mi (https://www.visitmt.com/listings/general/national-park-trail/snyder-lake-trail)"
+   }
+  ],
+  "unresolved": "Route lies past the lower lake in the upper basin; no published distance beyond Snyder Lakes."
+ },
+ {
+  "id": "mt_standard_route_5",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP describes a scree climb from a 4x4 road, no distance."
+ },
+ {
+  "id": "nv_gold_dust",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP gives no distance or trailhead."
+ },
+ {
+  "id": "nm_chair_in_the_sky",
+  "trailhead": "Sandia Crest parking area",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Sandia Crest parking area",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105862607"
+    ],
+    "note": "Repeated from round-2 Yucca Flower Tower routes: MP Echo Canyon page, approach starts at the Sandia Crest lot"
+   },
+   {
+    "type": "Junction",
+    "name": "La Luz Trail junction",
+    "distMi": 0.6,
+    "elev": null,
+    "sources": [
+     "https://wikipedia.com/wiki/La_Luz_Trail",
+     "https://www.fs.usda.gov/r03/cibola/recreation/la-luz-trailhead-and-la-luz-trail-137"
+    ],
+    "note": "reviewer: Crest Spur Trail is 0.6 mi (USFS, Wikipedia)"
+   }
+  ],
+  "unresolved": "MP Yucca Flower Tower text gives about 0.3 mi further to leave the trail, but no distance to the route's own start, so no Base given."
+ },
+ {
+  "id": "or_dod_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP gives a forest road walk and 450 ft downhill, no distance for the road."
+ },
+ {
+  "id": "wy_rasberry_arete",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Rock Springs Buttress approach is published only as times (tram 45-50 min, 1.5 hr from below), no mileage found."
+ },
+ {
+  "id": "wy_swordfish_lipstick",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Rock Springs Buttress approach is published only as times, no mileage found."
+ },
+ {
+  "id": "wy_whistle_pigs",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Rock Springs Buttress approach is published only as times, no mileage found."
+ },
+ {
+  "id": "wy_tower_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Mt. Helen is deep in Titcomb Basin (Elkhart Park about 15 mi to the Titcomb Lakes); the figures found are from SummitPost/hikingwalking snippets with a derived Lower Titcomb figure and a long backcountry approach, not given. Seneca/Island Lake distances not on this route's own page."
+ }
+]

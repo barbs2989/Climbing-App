@@ -1,0 +1,34 @@
+{
+ "ca_flagpole_peak_area": {
+  "_expect": {
+   "name": "Flagpole Peak Area",
+   "region": "California"
+  },
+  "blurb": "Flagpole Peak Area is a granite climbing zone above Echo Lakes near Echo Summit, in the Lake Tahoe region, on the ridge between the Echo Lakes valley and the Tahoe basin. The area holds both trad and sport routes, with grades topping out at 5.10 and many moderates. Flagpole East Side holds the most climbs, ahead of Corkscrew Area, Flagpole Peak and Bat Wall. Corkscrew Area is a wall on the peak's southeast ridge at about 8,000 feet. Summer is the main season, as snow and ice linger on the slabs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105864078/corkscrew-area",
+    "https://summitpost.org/flagpole-peak/152834"
+   ]
+  }
+ },
+ "ca_gilligan_s_island_2": {
+  "_expect": {
+   "name": "Gilligan's Island",
+   "region": "California"
+  },
+  "blurb": "Gilligan's Island is a trad-focused area in the Wonderland North part of Joshua Tree National Park, set on a west-facing, rocky hillside. Three crags make up the area: Ginger's Face holds the most climbs, with Gilligan's Island Crag and Mary Ann's Face behind it. The climbing is mainly moderate cracks and faces on trad gear, with a handful of top-rope lines, and grades run mostly from 5.8 to 5.10. Many climbs face southwest, giving morning shade and afternoon sun, and spring, fall and winter are the main seasons.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105930411/gilligans-island",
+    "https://www.summitpost.org/gilligan-s-island-5-4-5-10d/833159"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_ice_caves_outer_area": "Only one page covers the Ice Caves themselves; the others cover the parent Sad Boulders and Volcanic Tablelands.",
+  "ca_incognito_boulders_the": "Only one fetched-quality page about the Incognito Boulders exists; the rest are single-problem pages or the wider Snow Valley area.",
+  "ca_island_lake_boulders": "Only one page about Island Lake Boulders was found; the rest cover the I-80 corridor or neighbouring areas.",
+  "ca_lassen_park_bouldering": "Only the park-level page was fetched; the bouldering-specific page timed out, so there is no second page about the bouldering."
+ }
+}

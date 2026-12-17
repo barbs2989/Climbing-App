@@ -1,0 +1,850 @@
+{
+ "state": "wa",
+ "batch": 7,
+ "clusters": [
+  [
+   {
+    "id": "wa_clean_break",
+    "name": "Clean Break",
+    "peak": "Juno Tower",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "trailhead": "Silver Star Creek pullout (SR-20, milepost 171)",
+    "camps": [
+     "Bench Camp — larch bench above the Wine Spires pullout"
+    ],
+    "approach": "Park at the pullout where SR-20 crosses Silver Star Creek near milepost 171, about 8.5 miles east of Washington Pass. A good climbers' trail follows the east side of the creek for a couple of miles, then crosses it and climbs talus and forest up the western ed…",
+    "at": [
+     48.5628,
+     -120.5973
+    ]
+   },
+   {
+    "id": "wa_zool_patch",
+    "name": "Zool Patch",
+    "peak": "Juno Tower",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Same approach as Clean Break: from Washington Pass, drive east on SR-20 to either the Silver Star Creek pullout (~8.5 miles) or the Wine Spires pullout (~4 miles), then hike/traverse to the east face of Juno Tower. Zool Patch starts about 150 feet left of Clea…",
+    "at": [
+     48.5628,
+     -120.5973
+    ]
+   },
+   {
+    "id": "wa_vasiliki_ridge_standard",
+    "name": "Standard Route (Ares Tower)",
+    "peak": "Vasiliki Ridge (Ares Tower high point)",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "trailhead": "Wine Spires / Burgundy Col pullout, SR-20",
+    "camps": [
+     "Bench Camp — larch bench above the Wine Spires pullout",
+     "The Bench",
+     "The Ledge bivy"
+    ],
+    "approach": "Park at the unsigned 'Wine Spires' pullout on SR-20, about 3.7 miles east of Washington Pass (roughly 0.7 mile past the Cutthroat Lake Road turnoff, near milepost 166), at about 4,300 ft elevation. A boot path drops down loose, scree-covered talus into the tre…",
+    "at": [
+     48.56,
+     -120.5954
+    ]
+   },
+   {
+    "id": "wa_northwest_face",
+    "name": "Mountaineers' Northwest Face",
+    "peak": "Vasiliki Tower",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": null,
+    "camps": [],
+    "approach": "Same approach as the South Face: from the SR-20 pullout near mile marker 166 (~4,300 ft), cross Early Winters Creek and follow the climber's trail up the timbered ridge left of Burgundy Creek, roughly 3 miles to Burgundy Col (~7,800 ft), passing the \"Ledge\" bi…",
+    "at": [
+     48.5555,
+     -120.593
+    ]
+   },
+   {
+    "id": "wa_south_face",
+    "name": "South Face",
+    "peak": "Vasiliki Tower",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "SR-20 Wine Spires pullout (milepost 166)",
+    "camps": [
+     "Bench Camp — larch bench above the Wine Spires pullout",
+     "The Ledge Bivy"
+    ],
+    "approach": "From the pullout, find a faint boot path descending loose talus/scree to the east into the trees, passing a trail register, then crossing Early Winters Creek on a log (~4,080 ft). The trail climbs the timbered rib north of Burgundy Creek, steeply gaining eleva…",
+    "at": [
+     48.5555,
+     -120.593
+    ]
+   },
+   {
+    "id": "wa_rampage",
+    "name": "Rampage",
+    "peak": "Paisano Pinnacle",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "trailhead": "Wine Spires / Silver Star Trailhead (SR-20 MP 166)",
+    "camps": [
+     "Bench Camp — larch bench above the Wine Spires pullout",
+     "Lone Fir, Klipchuck and Early Winters campgrounds"
+    ],
+    "approach": "Follow the shared Wine Spires trail: boot path down talus to Early Winters Creek, cross on a log, then climb steeply up the timbered rib north of Burgundy Creek to the ~6,500 ft basin/camp (roughly 2 hours from the car). For Rampage, keep climbing toward Burgu…",
+    "at": [
+     48.5537,
+     -120.593
+    ]
+   },
+   {
+    "id": "wa_west_ridge_2",
+    "name": "West Ridge",
+    "peak": "Paisano Pinnacle",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.8+",
+    "trailhead": "Wine Spires / Silver Star Trailhead (SR-20 MP 166)",
+    "camps": [
+     "Bench Camp — larch bench above the Wine Spires pullout",
+     "Lone Fir, Klipchuck and Early Winters campgrounds"
+    ],
+    "approach": "Follow the shared Wine Spires trail: boot path down talus to Early Winters Creek, cross on a log, then climb steeply up the timbered rib north of Burgundy Creek to the ~6,500 ft basin/camp (roughly 2 hours from the car). Paisano Pinnacle's West Ridge route sta…",
+    "at": [
+     48.5537,
+     -120.593
+    ]
+   },
+   {
+    "id": "wa_action_potential",
+    "name": "Action Potential",
+    "peak": "Burgundy Spire",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "trailhead": "SR-20 Burgundy Col Pullout",
+    "camps": [
+     "Burgundy Col high camp — west side, the Wine Spires",
+     "Burgundy Creek bench camp — west side",
+     "Lone Fir Campground, SR 20",
+     "Upper scree benches below Burgundy Col — west side",
+     "The Bench"
+    ],
+    "approach": "Shares the Burgundy Col approach used by Burgundy's other routes. From the SR-20 pullout (~4,310 ft, near milepost 166, ~3.75 mi east of Washington Pass, opposite Silver Star), a boot path drops through talus into forest, passes a register box, and crosses Ear…",
+    "at": [
+     48.5535,
+     -120.5907
+    ]
+   },
+   {
+    "id": "wa_burgundy_spire_corkscrew_route",
+    "name": "Corkscrew Route",
+    "peak": "Burgundy Spire",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.8 PG13",
+    "trailhead": "SR 20 pullout near milepost 166 (Burgundy Col trail)",
+    "camps": [],
+    "approach": "The lower part is roughly 8-10 pitches, none above 5.6, finishing in a couloir of 400ft that steepens to 50 degrees when snow-covered. Four more pitches, as hard as 5.8, reach the top. Come down the North Face.",
+    "at": [
+     48.5535,
+     -120.5907
+    ]
+   },
+   {
+    "id": "wa_burgundy_spire_north_face",
+    "name": "North Face",
+    "peak": "Burgundy Spire",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "SR-20 Pullout (Burgundy Col climbers' trail)",
+    "camps": [
+     "Burgundy Col high camp — west side, the Wine Spires",
+     "Burgundy Creek bench camp — west side",
+     "Lone Fir Campground, SR 20",
+     "Upper scree benches below Burgundy Col — west side"
+    ],
+    "approach": "From the SR-20 pullout (~4,310 ft, near milepost 166, about 3.75 mi east of Washington Pass and directly across the valley from Silver Star Mountain), a boot path drops down through loose talus to the east into forest — this is the trailhead for the shared Bur…",
+    "at": [
+     48.5535,
+     -120.5907
+    ]
+   },
+   {
+    "id": "wa_ultramega_ok",
+    "name": "Ultramega OK",
+    "peak": "Burgundy Spire",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "trailhead": "SR-20 Burgundy Col Pullout",
+    "camps": [
+     "Burgundy Col high camp — west side, the Wine Spires",
+     "Burgundy Creek bench camp — west side",
+     "Lone Fir Campground, SR 20",
+     "Upper scree benches below Burgundy Col — west side",
+     "The Bench"
+    ],
+    "approach": "Start at the long highway pullout on SR-20 (~4,310 ft, near milepost 166, roughly 3.75 mi east of Washington Pass and directly across the valley from Silver Star Mountain). A boot path drops east through loose talus into forest; look for a registration box a f…",
+    "at": [
+     48.5535,
+     -120.5907
+    ]
+   },
+   {
+    "id": "wa_chianti_spire_east_face",
+    "name": "East Face (Rebel Yell area / standard)",
+    "peak": "Chianti Spire",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "trailhead": "SR-20 Wine Spires pullout (milepost 166)",
+    "camps": [
+     "Burgundy Col high camp — west side, the Wine Spires",
+     "Burgundy Creek bench camp — west side",
+     "Lone Fir Campground, SR 20",
+     "Upper scree benches below Burgundy Col — west side"
+    ],
+    "approach": "From the SR-20 pullout near milepost ~166 (~0.7 mile west of the Cutthroat Lake Road turnoff), a steep, faint climber's trail descends to Early Winters Creek; cross the creek and follow the climber's path/talus benches switchbacking up the far side, gaining ab…",
+    "at": [
+     48.5534,
+     -120.5905
+    ]
+   },
+   {
+    "id": "wa_chianti_spire_lichen_bouquet",
+    "name": "Lichen Bouquet (East Face)",
+    "peak": "Chianti Spire",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "SR 20 pullout near milepost 166 (Burgundy Col trail)",
+    "camps": [],
+    "approach": "Identical to Rebel Yell. Drive SR 20 to Washington Pass, then about 4 miles east to a wide pullout on the south side of the highway near milepost 166, at roughly 4,250 ft (about 0.7 mile past the Cutthroat Lake road, about 2 miles east of the hairpin turn). No…",
+    "at": [
+     48.5534,
+     -120.5905
+    ]
+   },
+   {
+    "id": "wa_chianti_spire_north_face",
+    "name": "North Face (Original Route, 1952)",
+    "peak": "Chianti Spire",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "SR 20 pullout near milepost 166 (Burgundy Col trail)",
+    "camps": [],
+    "approach": "Reached from the notch between Chianti and Burgundy Spires (gained via a rappel from the west side per the original account, or by traversing in from Burgundy Col), then climbing the north face directly to the summit.",
+    "at": [
+     48.5534,
+     -120.5905
+    ]
+   },
+   {
+    "id": "wa_direct_west_face",
+    "name": "Direct West Face",
+    "peak": "Pernod Spire",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.10+",
+    "trailhead": "SR-20 Wine Spires pullout / Burgundy Col climbers' trail",
+    "camps": [
+     "Burgundy Col high camp — west side, the Wine Spires",
+     "Burgundy Creek bench camp — west side",
+     "Lone Fir Campground, SR 20",
+     "Upper scree benches below Burgundy Col — west side"
+    ],
+    "approach": "Park at the SR-20 pullout near milepost 166 (about 0.7 mile past the Cutthroat Lake Road turnoff heading west from Winthrop, roughly 4 miles east of Washington Pass). A climbers' boot path drops steeply off the highway shoulder through loose talus and duff and…",
+    "at": [
+     48.5526,
+     -120.5903
+    ]
+   },
+   {
+    "id": "wa_pernod_spire_standard",
+    "name": "Standard Rock Route",
+    "peak": "Pernod Spire",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "SR-20 Wine Spires pullout / Burgundy Col climbers' trail",
+    "camps": [
+     "Burgundy Col high camp — west side, the Wine Spires",
+     "Burgundy Creek bench camp — west side",
+     "Lone Fir Campground, SR 20",
+     "Upper scree benches below Burgundy Col — west side"
+    ],
+    "approach": "From the roadside pullout on SR-20 about 0.7 mile past the Cutthroat Lake Road turnoff (directly across the highway from the Wine Spires), a boot/climbers' trail drops off the shoulder, crosses Early Winters Creek on logs or a rock-hop (can run high and requir…",
+    "at": [
+     48.5526,
+     -120.5903
+    ]
+   },
+   {
+    "id": "wa_south_face_2",
+    "name": "South Face",
+    "peak": "Pernod Spire",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "SR-20 Wine Spires pullout (milepost 166)",
+    "camps": [
+     "Burgundy Col high camp — west side, the Wine Spires",
+     "Burgundy Creek bench camp — west side",
+     "Lone Fir Campground, SR 20",
+     "Upper scree benches below Burgundy Col — west side",
+     "The Bench (6,500 ft camp)"
+    ],
+    "approach": "From the SR-20 pullout near milepost 166 (0.7 mile past the Cutthroat Lake Road turnoff), the climbers' trail drops off the highway, crosses Early Winters Creek almost immediately (around 4,080 ft, via logs), and climbs steeply — gaining nearly 2,400 ft — to t…",
+    "at": [
+     48.5526,
+     -120.5903
+    ]
+   },
+   {
+    "id": "wa_east_face_2",
+    "name": "East Face",
+    "peak": "Chablis Spire",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "SR-20 Wine Spires pullout (milepost 166)",
+    "camps": [
+     "Burgundy Col high camp — west side, the Wine Spires",
+     "Burgundy Creek bench camp — west side",
+     "Lone Fir Campground, SR 20",
+     "Upper scree benches below Burgundy Col — west side"
+    ],
+    "approach": "Access via SR-20 north of Cascade Loop; drive past the hairpin turn just east of Washington Pass to the pullout near Milepost 166 on the south side of the highway. A climbers trail drops from the pullout, immediately crosses Early Winters Creek, and ascends st…",
+    "at": [
+     48.5526,
+     -120.5903
+    ]
+   },
+   {
+    "id": "wa_playing_not_spraying",
+    "name": "Playing Not Spraying",
+    "peak": "Silver Horn, The",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "trailhead": "Cedar Creek Trailhead (Trail #476, FR 5310-200)",
+    "camps": [
+     "Meadows below the Silver Horn's south face"
+    ],
+    "approach": "The Silver Horn is a sub-summit on the east ridge of Silver Star Mountain, east of the main summit, and both of its routes are on the clean white granite of its south face. That face is not reached from the Wine Spires pullout or Burgundy Col, which serve the …",
+    "at": [
+     48.5519,
+     -120.5901
+    ]
+   },
+   {
+    "id": "wa_the_chalice",
+    "name": "The Chalice",
+    "peak": "Silver Horn, The",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.10-",
+    "trailhead": "Cedar Creek Trailhead (Trail #476, FR 5310-200)",
+    "camps": [
+     "Meadows below the Silver Horn's south face"
+    ],
+    "approach": "The Silver Horn is a sub-summit on the east ridge of Silver Star Mountain, east of the main summit, and both of its routes are on the clean white granite of its south face. That face is not reached from the Wine Spires pullout or Burgundy Col, which serve the …",
+    "at": [
+     48.5519,
+     -120.5901
+    ]
+   },
+   {
+    "id": "wa_gato_negro",
+    "name": "Gato Negro",
+    "peak": "Whine Spire",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "trailhead": "SR-20 Wine Spires / Silver Star pullout (~MP 166, ~4 mi east of Washington Pass)",
+    "camps": [
+     "Burgundy Col high camp — west side, the Wine Spires",
+     "Burgundy Creek bench camp — west side",
+     "Lone Fir Campground, SR 20",
+     "Upper scree benches below Burgundy Col — west side"
+    ],
+    "approach": "From the pullout, find a faint boot path descending loose talus/scree to the east into the trees, passing a trail register, then crossing Early Winters Creek on a log (~4,080 ft). The trail climbs the timbered rib north of Burgundy Creek, steeply gaining eleva…",
+    "at": [
+     48.5502,
+     -120.5889
+    ]
+   },
+   {
+    "id": "wa_narcos",
+    "name": "Narcos",
+    "peak": "Cutthroat Creek Wall or Little Liberty Bell",
+    "region": "Cutthroat Lake Crags",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "Cutthroat Creek Trailhead",
+    "camps": [
+     "Cutthroat Creek trailhead",
+     "Lone Fir Campground",
+     "Klipchuck Campground, with Early Winters nearby",
+     "Cutthroat Wall base terrace"
+    ],
+    "approach": "This is a distinct approach from the one used for Cutthroat Peak, which starts from an unmarked highway pullout about 1.5 miles west of Washington Pass with no maintained trail. For Cutthroat Wall, start on the maintained Cutthroat Creek Trail #483 from the Cu…",
+    "at": [
+     48.5498,
+     -120.6435
+    ]
+   },
+   {
+    "id": "wa_wright_pond",
+    "name": "Wright-Pond",
+    "peak": "Cutthroat Creek Wall or Little Liberty Bell",
+    "region": "Cutthroat Lake Crags",
+    "discipline": "alpine",
+    "grade": "5.11b",
+    "trailhead": "Cutthroat Creek Trailhead",
+    "camps": [
+     "Cutthroat Creek trailhead",
+     "Lone Fir Campground",
+     "Klipchuck Campground, with Early Winters nearby",
+     "Cutthroat Wall base terrace"
+    ],
+    "approach": "From Winthrop, drive west on SR-20 for approximately 28 miles (4.5 miles east of Washington Pass). Turn right on Forest Service Road 400 and follow for 1 mile to the trailhead parking area on the left side of the road. From the parking area, hike about a quart…",
+    "at": [
+     48.5498,
+     -120.6435
+    ]
+   },
+   {
+    "id": "wa_east_ridge_3",
+    "name": "East Ridge",
+    "peak": "Silver Star Mountain",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "trailhead": "Cedar Creek Trailhead",
+    "camps": [
+     "Klipchuck Campground"
+    ],
+    "approach": "Start from the Cedar Creek trailhead near Mazama -- a different trailhead than the Silver Star Creek/Highway 20 pullout used for the Glacier and NE Ridge routes -- and gain the ridge near the confluence of Cedar and Early Winters Creeks, then follow the crest …",
+    "at": [
+     48.5479,
+     -120.5851
+    ]
+   },
+   {
+    "id": "wa_silver_star_glacier",
+    "name": "Silver Star Glacier",
+    "peak": "Silver Star Mountain",
+    "region": "Silver Star and Wine spires",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "trailhead": "SR-20 Burgundy Col pullout (MP 165)",
+    "camps": [
+     "Burgundy Col high camp — west side, the Wine Spires",
+     "Burgundy Creek bench camp — west side",
+     "Lone Fir Campground, SR 20",
+     "Upper scree benches below Burgundy Col — west side",
+     "Larch bench camp (\"the Bench\")"
+    ],
+    "approach": "Park at the broad pullout/overlook on SR-20 near milepost 165–166 (about 4 miles east of Washington Pass), where a sign points toward Silver Star Mountain. From the pullout, drop down the embankment roughly 150–200 ft to Early Winters Creek and cross on a log …",
+    "at": [
+     48.5479,
+     -120.5851
+    ]
+   },
+   {
+    "id": "wa_silver_star_ne_ridge",
+    "name": "Northeast Ridge",
+    "peak": "Silver Star Mountain",
+    "region": "Silver Star and Wine spires",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "SR-20 pullout near milepost 165-166 (Silver Star / Wine Spires)",
+    "camps": [
+     "Burgundy Creek bench camp — west side",
+     "Burgundy Col high camp — west side, the Wine Spires",
+     "Lone Fir Campground, SR 20",
+     "Upper scree benches below Burgundy Col — west side"
+    ],
+    "approach": "Same as the Silver Star Glacier route to Burgundy Col and onto the glacier (see that route for full trailhead-to-glacier detail), then trend toward the northeast side of the west summit.",
+    "at": [
+     48.5479,
+     -120.5851
+    ]
+   },
+   {
+    "id": "wa_silver_star_northwest_face",
+    "name": "Northwest Face",
+    "peak": "Silver Star Mountain",
+    "region": "Silver Star and Wine spires",
+    "discipline": "ice",
+    "grade": "WI4+",
+    "trailhead": "SR-20 pullout near milepost 165-166 (Silver Star / Wine Spires)",
+    "camps": [],
+    "approach": "Access via the Burgundy Col trail, then traverse southwest to reach the base of the face.",
+    "at": [
+     48.5479,
+     -120.5851
+    ]
+   },
+   {
+    "id": "wa_silver_star_west_face_couloir",
+    "name": "West Face Couloir",
+    "peak": "Silver Star Mountain",
+    "region": "Silver Star and Wine spires",
+    "discipline": "ice",
+    "grade": "AI2",
+    "trailhead": "SR-20 pullout near milepost 165-166 (Silver Star / Wine Spires)",
+    "camps": [],
+    "approach": "Approach via the Gato Negro descent gully on Whine Spire; 2-3 hours, snowshoes recommended in early-season snow.",
+    "at": [
+     48.5479,
+     -120.5851
+    ]
+   },
+   {
+    "id": "wa_ellen_pea",
+    "name": "Ellen Pea",
+    "peak": "M&M wall (AKA \"Supercave Wall\")",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "trailhead": "SR-20 pullout near milepost 166 (Washington Pass)",
+    "camps": [
+     "Lone Fir, Klipchuck and Early Winters campgrounds",
+     "SR 20 climbers' pullouts — the hairpin and the Silver Star Creek pullout"
+    ],
+    "approach": "M&M Wall, also known as Supercave Wall for the tennis-court-sized cave crossing the cliff at mid-height, is one of the largest roadside walls at Washington Pass. Park at a pullout near milepost 166 on SR-20, about 3 miles east of the hairpin turns below Washin…",
+    "at": [
+     48.5479,
+     -120.6398
+    ]
+   },
+   {
+    "id": "wa_the_exorcism_of_mark_hanna",
+    "name": "The Exorcism of Mark Hanna",
+    "peak": "M&M wall (AKA \"Supercave Wall\")",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "trailhead": "SR-20 pullout near milepost 166 (Washington Pass)",
+    "camps": [
+     "Lone Fir, Klipchuck and Early Winters campgrounds",
+     "SR 20 climbers' pullouts — the hairpin and the Silver Star Creek pullout"
+    ],
+    "approach": "M&M Wall, also known as Supercave Wall for the tennis-court-sized cave crossing the cliff at mid-height, is one of the largest roadside walls at Washington Pass. Park at a pullout near milepost 166 on SR-20, about 3 miles east of the hairpin turns (and a simil…",
+    "at": [
+     48.5479,
+     -120.6398
+    ]
+   },
+   {
+    "id": "wa_the_l_h_route_free_variation",
+    "name": "The L & H Route (Free Variation)",
+    "peak": "M&M wall (AKA \"Supercave Wall\")",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.12",
+    "trailhead": "SR-20 pullout near milepost 166 (Washington Pass)",
+    "camps": [
+     "Lone Fir, Klipchuck and Early Winters campgrounds",
+     "SR 20 climbers' pullouts — the hairpin and the Silver Star Creek pullout"
+    ],
+    "approach": "M&M Wall, also known as Supercave Wall for the tennis-court-sized cave crossing the cliff at mid-height, is one of the largest roadside walls at Washington Pass. Park at a pullout near milepost 166 on SR-20, about 3 miles east of the hairpin turns (and a simil…",
+    "at": [
+     48.5479,
+     -120.6398
+    ]
+   },
+   {
+    "id": "wa_the_tiger",
+    "name": "The Tiger",
+    "peak": "M&M wall (AKA \"Supercave Wall\")",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.12",
+    "trailhead": "SR-20 pullout near milepost 166 (Washington Pass)",
+    "camps": [
+     "Lone Fir, Klipchuck and Early Winters campgrounds",
+     "SR 20 climbers' pullouts — the hairpin and the Silver Star Creek pullout"
+    ],
+    "approach": "M&M Wall, also known as Supercave Wall for the tennis-court-sized cave crossing the cliff at mid-height, is one of the largest roadside walls at Washington Pass. Park at a pullout near milepost 166 on SR-20, about 3 miles east of the hairpin turns (and a simil…",
+    "at": [
+     48.5479,
+     -120.6398
+    ]
+   },
+   {
+    "id": "wa_easy_getaway",
+    "name": "Easy Getaway",
+    "peak": "Cutthroat Wall",
+    "region": "Cutthroat Lake Crags",
+    "discipline": "alpine",
+    "grade": "5.10-",
+    "trailhead": "Cutthroat Creek/Lake Trailhead",
+    "camps": [
+     "Cutthroat Creek trailhead",
+     "Lone Fir Campground",
+     "Klipchuck Campground, with Early Winters nearby",
+     "Cutthroat Wall base terrace"
+    ],
+    "approach": "This is a distinct approach from the one used for Cutthroat Peak, which starts from an unmarked highway pullout about 1.5 miles west of Washington Pass with no maintained trail. For Cutthroat Wall, start on the maintained Cutthroat Creek Trail #483 from the Cu…",
+    "at": [
+     48.5458,
+     -120.6479
+    ]
+   },
+   {
+    "id": "wa_one_piece_at_a_time",
+    "name": "One Piece at a Time",
+    "peak": "Cutthroat Wall",
+    "region": "Cutthroat Lake Crags",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "trailhead": "Cutthroat Creek/Lake Trailhead",
+    "camps": [
+     "Cutthroat Creek trailhead",
+     "Lone Fir Campground",
+     "Klipchuck Campground, with Early Winters nearby",
+     "Cutthroat Wall base terrace"
+    ],
+    "approach": "This is a distinct approach from the one used for Cutthroat Peak, which starts from an unmarked highway pullout about 1.5 miles west of Washington Pass with no maintained trail. For Cutthroat Wall, start on the maintained Cutthroat Creek Trail #483 from the Cu…",
+    "at": [
+     48.5458,
+     -120.6479
+    ]
+   },
+   {
+    "id": "wa_the_perfect_crime_with_variations",
+    "name": "The Perfect Crime (with variations...)",
+    "peak": "Cutthroat Wall",
+    "region": "Cutthroat Lake Crags",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "trailhead": "Cutthroat Creek/Lake Trailhead",
+    "camps": [
+     "Cutthroat Creek trailhead",
+     "Lone Fir Campground",
+     "Klipchuck Campground, with Early Winters nearby",
+     "Cutthroat Wall base terrace"
+    ],
+    "approach": "This is a distinct approach from the one used for Cutthroat Peak, which starts from an unmarked highway pullout about 1.5 miles west of Washington Pass with no maintained trail. For Cutthroat Wall, start on the maintained Cutthroat Creek Trail #483 from the Cu…",
+    "at": [
+     48.5458,
+     -120.6479
+    ]
+   },
+   {
+    "id": "wa_first_amendment",
+    "name": "First Amendment",
+    "peak": "Le Petit Cheval",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "trailhead": "SR-20 turnout below Le Petit Cheval (east of Washington Pass)",
+    "camps": [
+     "SR 20 climbers' pullouts — the hairpin and the Silver Star Creek pullout",
+     "Lone Fir, Klipchuck and Early Winters campgrounds"
+    ],
+    "approach": "From the pullout, an unmarked but well-worn climbers' trail drops steeply from the west/southwest end of the turnout through loose dirt and rock into the trees, marked intermittently by cairns. The path crosses Early Winters Creek (on logs) before climbing int…",
+    "at": [
+     48.5357,
+     -120.6221
+    ]
+   },
+   {
+    "id": "wa_spontaneity_arete",
+    "name": "Spontaneity Arete",
+    "peak": "Le Petit Cheval",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "trailhead": "SR-20 turnout below Le Petit Cheval (east of Washington Pass)",
+    "camps": [
+     "SR 20 climbers' pullouts — the hairpin and the Silver Star Creek pullout",
+     "Lone Fir, Klipchuck and Early Winters campgrounds"
+    ],
+    "approach": "From the pullout, an unmarked but well-worn climbers' trail drops steeply from the west/southwest end of the turnout through loose dirt and rock into the trees, marked intermittently by cairns. The path crosses Early Winters Creek (on logs) before climbing int…",
+    "at": [
+     48.5357,
+     -120.6221
+    ]
+   },
+   {
+    "id": "wa_spontaneous_distraction",
+    "name": "Spontaneous Distraction",
+    "peak": "Le Petit Cheval",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.10b",
+    "trailhead": "SR-20 turnout below Le Petit Cheval (east of Washington Pass)",
+    "camps": [
+     "SR 20 climbers' pullouts — the hairpin and the Silver Star Creek pullout",
+     "Lone Fir, Klipchuck and Early Winters campgrounds"
+    ],
+    "approach": "From the pullout, an unmarked but well-worn climbers' trail drops steeply from the west/southwest end of the turnout through loose dirt and rock into the trees, marked intermittently by cairns. The path crosses Early Winters Creek (on logs) before climbing int…",
+    "at": [
+     48.5357,
+     -120.6221
+    ]
+   },
+   {
+    "id": "wa_big_snagtooth_west_ridge",
+    "name": "West Ridge (Standard Route)",
+    "peak": "Big Snagtooth",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "trailhead": "SR-20 pullout (Silver Star / Willow Creek approach)",
+    "camps": [],
+    "approach": "Park in a highway pullout on SR-20 about 3.5 miles east of the Washington Pass summit (roughly 4,320 ft elevation). Descend to and cross Early Winters Creek, then head up into the Willow Creek valley, staying on the north side of the creek. The first ~3/4 mile…",
+    "at": [
+     48.5343,
+     -120.5884
+    ]
+   },
+   {
+    "id": "wa_summertime",
+    "name": "Summertime",
+    "peak": "Summertime Crag",
+    "region": "Washington Pass",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "trailhead": "Highway 20 pullout near Mazama (below Spires Gully)",
+    "camps": [
+     "SR 20 climbers' pullouts — the hairpin and the Silver Star Creek pullout",
+     "Lone Fir, Klipchuck and Early Winters campgrounds"
+    ],
+    "approach": "Summertime Crag uses a different trailhead than the other four areas' shared Blue Lake approach. From Winthrop, drive west on SR-20 through Mazama toward Washington Pass (or, coming from Seattle, continue past Washington Pass toward Mazama on SR-20); park at a…",
+    "at": [
+     48.5201,
+     -120.6398
+    ]
+   },
+   {
+    "id": "wa_mushroom_tower_standard",
+    "name": "Standard Route / South Side",
+    "peak": "Mushroom Tower",
+    "region": "Kangaroo Ridge",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "trailhead": "Hairpin Turn Pullout, SR-20",
+    "camps": [],
+    "approach": "From the large pullout on the inside of the Hairpin Turn on SR-20 (~Milepost 163, roughly 5,150 ft, just below Washington Pass), drop off the highway shoulder and ford Early Winters Creek directly across from the parking area — expect wet feet in early-season …",
+    "at": [
+     48.5199,
+     -120.6172
+    ]
+   },
+   {
+    "id": "wa_beckey_tate",
+    "name": "Beckey-Tate",
+    "peak": "Big Kangaroo",
+    "region": "Kangaroo Ridge",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "trailhead": "SR-20 Hairpin / Pond Pullout (east of Washington Pass)",
+    "camps": [
+     "SR 20 climbers' pullouts — the hairpin and the Silver Star Creek pullout",
+     "Lone Fir, Klipchuck and Early Winters campgrounds",
+     "Kangaroo Pass and the upper Early Winters Creek meadows"
+    ],
+    "approach": "From the Hairpin Turn pullout on SR-20, follow the cairned climbers' trail south along the west side of Early Winters Creek toward Kangaroo Temple/Wallaby Peak, but stay on the trail (right/west side of the creek) longer than the Southwest Rib/West Face line d…",
+    "at": [
+     48.5194,
+     -120.6175
+    ]
+   },
+   {
+    "id": "wa_big_kangaroo_going_down_under",
+    "name": "Going Down Under",
+    "peak": "Big Kangaroo",
+    "region": "Kangaroo Ridge",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "trailhead": "Hairpin Pullout (SR-20)",
+    "camps": [],
+    "approach": "Same south-face approach as Beckey-Tate: park at the Hairpin pullout on SR-20, follow the Kangaroo Temple/Wallaby Peak path along Early Winters Creek, cross the creek, and ascend the approach gully (left fork at the high Y-junction) to the base of the Beckey-T…",
+    "at": [
+     48.5194,
+     -120.6175
+    ]
+   },
+   {
+    "id": "wa_big_kangaroo_kearney_thomas",
+    "name": "Kearney-Thomas",
+    "peak": "Big Kangaroo",
+    "region": "Kangaroo Ridge",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "trailhead": "Hairpin Pullout (SR-20)",
+    "camps": [],
+    "approach": "Park at the Hairpin pullout on SR-20 (roughly Milepost 163, about 1 mile east of Washington Pass). Follow the Kangaroo Temple/Wallaby Peak climbers' path south along Early Winters Creek for roughly 2 miles, then leave the trail to cross the creek and ascend th…",
+    "at": [
+     48.5194,
+     -120.6175
+    ]
+   },
+   {
+    "id": "wa_big_kangaroo_skinny_start",
+    "name": "Skinny Start",
+    "peak": "Big Kangaroo",
+    "region": "Kangaroo Ridge",
+    "discipline": "alpine",
+    "grade": "5.11",
+    "trailhead": "Hairpin Pullout (SR-20)",
+    "camps": [],
+    "approach": "Same south-face approach as Kearney-Thomas/Beckey-Tate: park at the Hairpin pullout on SR-20, follow the Kangaroo Temple/Wallaby Peak path along Early Winters Creek, cross the creek, and ascend the approach gully (left fork at the high Y-junction) to the base …",
+    "at": [
+     48.5194,
+     -120.6175
+    ]
+   },
+   {
+    "id": "wa_big_kangaroo_walkabout",
+    "name": "Walkabout",
+    "peak": "Big Kangaroo",
+    "region": "Kangaroo Ridge",
+    "discipline": "alpine",
+    "grade": "5.11",
+    "trailhead": "Hairpin Pullout (SR-20)",
+    "camps": [],
+    "approach": "Same as Beckey-Tate/Kearney-Thomas: park at the Hairpin pullout on SR-20, follow the Kangaroo Temple/Wallaby Peak path south along Early Winters Creek, cross the creek, and ascend the prominent south-face approach gully (left fork at the high Y-junction). Expe…",
+    "at": [
+     48.5194,
+     -120.6175
+    ]
+   },
+   {
+    "id": "wa_big_kangaroo_west_face",
+    "name": "West Face / West Route",
+    "peak": "Big Kangaroo",
+    "region": "Kangaroo Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "trailhead": "SR-20 Hairpin / Pond Pullout (east of Washington Pass)",
+    "camps": [
+     "SR 20 climbers' pullouts — the hairpin and the Silver Star Creek pullout",
+     "Lone Fir, Klipchuck and Early Winters campgrounds",
+     "Kangaroo Pass and the upper Early Winters Creek meadows"
+    ],
+    "approach": "From the Hairpin Turn pullout on SR-20 (about 1 mile east of Washington Pass, near milepost 163), pick up the cairned climbers' trail on the west side of Early Winters Creek — the same start used for Kangaroo Temple and Wallaby Peak. Follow it roughly 0.5-0.7 …",
+    "at": [
+     48.5194,
+     -120.6175
+    ]
+   }
+  ]
+ ]
+}

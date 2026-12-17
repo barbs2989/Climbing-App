@@ -1,0 +1,34 @@
+{
+ "nh_fire_road_boulders": {
+  "_expect": {
+   "name": "Fire Road Boulders",
+   "region": "New Hampshire"
+  },
+  "blurb": "Fire Road Boulders is a set of small boulder groups in Pawtuckaway State Park, New Hampshire, strung along a woods road that runs down toward Round Pond. All of the climbing is bouldering, with problems from V0 to V4 spread fairly evenly across that range. Dwarf Boulders sits beside the trail and holds the most climbs, Bugland is in the middle, and Lower Fire Road lies next to a wash at the foot of the slope, where the higher and harder problems are found. The Lower Fire Road boulders stand well back in the forest and are easy to miss, and one of them sits in the sun while the rest stay shaded.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106129596/fire-road-boulders",
+    "https://www.mountainproject.com/area/106129641/lower-fire-road"
+   ]
+  }
+ },
+ "nh_mammoth_rock_area": {
+  "_expect": {
+   "name": "Mammoth Rock Area",
+   "region": "New Hampshire"
+  },
+  "blurb": "Mammoth Rock Area is a bouldering zone in the north end of Clough State Park, in New Hampshire's Merrimack Valley. Its namesake, The Mammoth Rock, is the biggest boulder in that part of the park and holds the most climbs of any boulder here. Bulbasaur Area, Illness Boulder and Project Boulder each add a few more problems, and Chilly Sloper Boulder has a single one. Problems run from V1 up to V8, with a handful of easy ones and a cluster of hard V7 and V8 lines.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113709434/mammoth-rock-area",
+    "https://www.mountainproject.com/area/114258674/the-mammoth-rock"
+   ]
+  }
+ },
+ "_skipped": {
+  "nj_rocky_hollow_area_at_garret_mountain": "the page flags access issues and a county park rule restricting climbing, so climbing may not be allowed",
+  "nm_overlook": "no fetched page about Overlook itself or its sub-areas; only the parent Roy appears in search results",
+  "nh_slablands_the": "Second source is the parent Yellowjacket Crags page only.",
+  "nm_sandia_foothills": "No page about the region itself; sources are the parent and one sub-area page."
+ }
+}

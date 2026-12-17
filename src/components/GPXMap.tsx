@@ -1,11 +1,10 @@
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { SOLID_FILL } from "../../lib/buttonStyles.js";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { C, WP_COLORS, WP_STYLE, uDistMi, uElev, wpDivIcon, wpPlaced, wpType } from "../../ClimbMatchCore.jsx";
-import { BaseLayerToggle, addTileCredit, applyBaseLayer, baseTileLayer, fitZoomToLayer, layerSharpZoom, loadLeaflet, locateLabel, slopeLayer, useFollowMe } from "../../lib/mapKit";
+import { C, WP_COLORS, WP_STYLE, WpIcon, uDistMi, uElev, wpDivIcon, wpIconHtml, wpPlaced, wpType } from "../../ClimbMatchCore.jsx";
+import { BaseLayerToggle, LocateButton, addTileCredit, useCreditLift, applyBaseLayer, baseTileLayer, fitZoomToLayer, layerSharpZoom, loadLeaflet, slopeLayer, useFollowMe } from "../../lib/mapKit";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "../../lib/popupChrome.js";
 import { splitAtSummit, trackIsJustTheWaypoints } from "../../lib/track.js";
-import Lbl from "./Lbl.tsx";
+import { mapAnchor, metres } from "../../lib/mapAnchor.js";
 
 const Route3DView = lazy(() => import("../../lib/Route3DView.jsx"));
 
@@ -23,7 +22,7 @@ export interface Waypoint {
 }
 /** A waypoint `wpPlaced()` accepted: it has a coordinate. */
 export interface PlacedWaypoint extends Waypoint { lat: number; lng: number }
-export interface Coord { lat?: number | null; lng?: number | null; name?: string | null }
+export interface Coord { lat?: number | null; lng?: number | null; name?: string | null; parking?: boolean }
 export interface BaseSpot { lat: number; lng: number; n: number; mine?: boolean; confirmed?: boolean }
 export interface GPXMapProps {
   /** The recorded track as [lat, lng, ...] samples; fewer than two draws no line. */
@@ -34,8 +33,10 @@ export interface GPXMapProps {
   /** What that empty-state pin IS, as a WP_STYLE type: "Summit" on a peak, "Crag" anywhere else.
    *  A crag climb used to get the Summit glyph and an alpine climb looked like a bare crag dot. */
   emptyPinType?: string | null;
-  /** What the two ends of the track are called; alpine routes pass legend types ("Trailhead"/"Summit"). */
-  endpointLabels?: { startLabel: string; startColor: string; finishLabel: string; finishColor: string } | null;
+  /** What the two ends of the track are, as WP_STYLE types: "Trailhead" and the place the climb ends ("Summit" on a peak, "Crag" at a crag). */
+  endpointLabels?: { startLabel: string; finishLabel: string } | null;
+  /** The climb's discipline (catOf): the Crag pin draws its icon (sport, trad, bouldering, ice, mixed, aid; else the carabiner). */
+  disc?: string | null;
   /** Tapping a waypoint row below the map: its index plus a nonce so the same row re-fires. */
   focusWp?: { i?: number | null; n?: number } | null;
   /** The trailhead the Directions button uses when it lives only in approach_logistics. */
@@ -51,7 +52,9 @@ export interface GPXMapProps {
 }
 /** One climber's recording drawn over the route: [lat, lng, ...] samples, its colour and its legend line. */
 export interface ExtraTrack { id: string; color: string; label: string; pts: ReadonlyArray<ReadonlyArray<number | null>> }
-interface WpStyle { color: string; glyph: string }
+interface WpStyle { color: string }
+/** One pin handed to the 3D view: a typed waypoint, and the discipline its Crag icon draws. */
+interface Pin3D { lat: number; lng: number; name?: string | null; type?: string | null; disc?: string | null }
 /** One drawn pin: its position and the card every layer that draws it opens. */
 interface Pin { ll: LeafletAny; html: string; chip: string }
 // Named so it cannot collide with core's own `escHtml` when the guard stitch pastes this body into
@@ -67,7 +70,7 @@ const escPinHtml = (t: unknown) => String(t == null ? "" : t).replace(/[&<>"]/g,
  * are `any` here, declared once in `src/types/leaflet-global.d.ts`. The body is core's, moved by
  * script; only types and narrowing (`track`, `pk`, `placed`) were added.
  */
-export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLabels,focusWp,derivedTrailhead,baseSpots,extraTracks,title,cursor}: GPXMapProps) {
+export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLabels,disc,focusWp,derivedTrailhead,baseSpots,extraTracks,title,cursor}: GPXMapProps) {
   /* The ONE placement test, as a type predicate over core's wpPlaced() — every other test below goes
      through it (check:waypoint-placement scopes to this body and requires exactly that). */
   const placed = (w: Waypoint | null | undefined): w is PlacedWaypoint => wpPlaced(w);
@@ -98,24 +101,55 @@ export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLab
   const [mapGen,setMapGen]=useState(0);
   const [baseLayer,setBaseLayer]=useState<string>("sat");/* SLOPE (item 23): an overlay over the base layer, off until asked for. */const [slopeOn,setSlopeOn]=useState(false);const slopeRef=useRef<LeafletAny>(null);const [view3d,setView3d]=useState(false);
   const wc=colors;
-  const ep=endpointLabels||{startLabel:"Start",startColor:C.green,finishLabel:"Finish",finishColor:C.red};
+  /* BOTH ENDS OF A TRACK ARE WAYPOINT TYPES (owner, 2026-12-16). Every non-alpine route used to label them "Start" and
+     "Finish": plain dots with no icon, the Finish in Hazard red, so a crag climb's own crag read as a danger. Now the
+     start is the Trailhead (at a crag, its parking) and the finish is where the climb is: the Summit on a peak, the Crag
+     otherwise, the same type the empty map draws. */
+  const ep=endpointLabels||{startLabel:"Trailhead",finishLabel:emptyPinType&&styles[emptyPinType]?emptyPinType:"Summit"};
   const hasPts=!!track;
   const wpPts=(waypoints||[]).filter(placed);
-  const hasPeak=!hasPts&&!(waypoints&&waypoints.length)&&!!pk;
+  /* Counted by PLACED pins: a route whose every waypoint lacks a coordinate drew nothing at all. */
+  const hasPeak=!hasPts&&!wpPts.length&&!!pk;
   /* THE EMPTY MAP FOLLOWS THE DISCIPLINE (owner, 2026-11-18: Golden Horn's Northeast Arete "looks
      like a sport or bouldering route"). With no track and no pin of its own a route drew ONE dot,
      the same on a 5.8 alpine arete as on a boulder. Now that pin is the place it is -- a Summit on a
      peak, the Crag otherwise -- with a legend, and on a peak the trailhead the route records in its
      approach logistics is drawn beside it, so the map reads trailhead-to-summit like every other
-     alpine map. A crag never draws a trailhead here: its parking is the crag's, not this pin's. */
+     alpine map. A crag draws its PARKING beside it the same way (owner, 2026-12-16: "for all types the
+     parking lot, trailhead, crag location or summit"). */
   const emptyType=emptyPinType&&styles[emptyPinType]?emptyPinType:"Summit";
-  const emptyTh=hasPeak&&emptyType==="Summit"&&derivedTrailhead&&derivedTrailhead.lat!=null&&derivedTrailhead.lng!=null?derivedTrailhead as {lat:number;lng:number;name?:string|null}:null;
+  /* Whether each end of the track gets its own pin: only when no placed waypoint sits on it and no NAMED waypoint
+     already says what that end is (see the note where they are drawn). Worked out here so the legend lists exactly the
+     pins the map draws. */
+  const nearWp=(pt: readonly number[])=>(waypoints||[]).some(w=>placed(w)&&Math.hypot(pt[0]-w.lat,pt[1]-w.lng)<0.0015);
+  const hasWpType=(...ts: string[])=>(waypoints||[]).some(w=>placed(w)&&ts.indexOf(wpType(w))>=0);
+  const emptyTh=hasPeak&&derivedTrailhead&&derivedTrailhead.lat!=null&&derivedTrailhead.lng!=null?derivedTrailhead as {lat:number;lng:number;name?:string|null;parking?:boolean}:null;
+  /* EVERY MAP SHOWS WHERE THE CLIMB IS (owner, 2026-12-16): the summit on a peak, the crag otherwise.
+     With a track or pins of its own a route drew the peak's coordinate nowhere, so a map of a
+     trailhead and a junction or two had no summit on it, and a crag map with one Water pin had no
+     crag. When no placed pin is already that place, the area's own coordinate is drawn, as the same
+     pin its type always is (one look per type, wpDivIcon); its popup says where the point came from. */
+  /* WHETHER it is drawn is lib/mapAnchor.js: never on top of a pin already drawn, never a Crag beside the
+     route's own Summit, and only when near enough to be this route's (measured; see there). Memoised: the
+     map re-renders on every scrub of the profile, and the test walks the whole track. */
+  const anchorPt=useMemo(()=>{if(hasPeak||!pk||!(hasPts||wpPts.length>0))return null;const th=derivedTrailhead&&derivedTrailhead.lat!=null&&derivedTrailhead.lng!=null?{lat:Number(derivedTrailhead.lat),lng:Number(derivedTrailhead.lng)}:null;
+    return mapAnchor({type:emptyType==="Summit"?"Summit":"Crag",area:{lat:Number(pk.lat),lng:Number(pk.lng)},pins:wpPts.map(w=>({lat:w.lat,lng:w.lng,type:wpType(w)})),track,trailhead:th}).draw?pk as {lat:number;lng:number;name?:string|null}:null;
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on the inputs by value: wpPts is a fresh filter of `waypoints` each render, and pk/derivedTrailhead are rebuilt by the parent each render
+  },[hasPeak,pk&&pk.lat,pk&&pk.lng,emptyType,track,waypoints,derivedTrailhead&&derivedTrailhead.lat,derivedTrailhead&&derivedTrailhead.lng]);
+  const startPin=!!track&&!nearWp(track[0])&&!hasWpType(ep.startLabel);
+  /* Where the area's own point is drawn (anchorPt) it IS the summit or crag, so the track's end gets no second pin of
+     the same type. And the end wears the Summit icon only where it IS the summit: a recording that ends within 300 m
+     of the peak. The Ptarmigan Traverse ends at a road and drew a summit there (2026-12-16 walk); anywhere else the
+     end is where the recording stops, and the line shows that without a pin. */
+  const trackEnd=track?track[track.length-1]:null;
+  const endAtSummit=!!trackEnd&&!!pk&&metres([Number(trackEnd[0]),Number(trackEnd[1])],[Number(pk.lat),Number(pk.lng)])<=300;
+  const finishPin=!!trackEnd&&!anchorPt&&(ep.finishLabel!=="Summit"||endAtSummit)&&!nearWp(trackEnd)&&!hasWpType("Summit","Topout",ep.finishLabel);
   /* The point the Snow layer lists satellite passes for: the peak, else the track's start, else the first placed pin. */
   const snowAt=(()=>{if(pk)return {lat:pk.lat,lng:pk.lng};if(track)return {lat:track[0][0],lng:track[0][1]};const w=(waypoints||[]).find(placed);return w?{lat:w.lat,lng:w.lng}:null;})();
   /* The derived trailhead is part of the signature: the effect is what draws it, and without it in
      here a route whose only change is that coordinate would keep the previous route's map. */
   const dtSig=derivedTrailhead&&derivedTrailhead.lat!=null?("t"+derivedTrailhead.lat+","+derivedTrailhead.lng):"";
-  const sig=(track?(track.length+":"+track[0][0]+","+track[0][1]):((waypoints&&waypoints.length)?("w"+waypoints.length):(hasPeak&&pk?("p"+emptyType+pk.lat+","+pk.lng):"none")))+dtSig;
+  const sig=(track?(track.length+":"+track[0][0]+","+track[0][1]):((waypoints&&waypoints.length)?("w"+waypoints.length):(hasPeak&&pk?("p"+emptyType+pk.lat+","+pk.lng):"none")))+dtSig+"|"+(disc||"")+(anchorPt?("a"+emptyType+anchorPt.lat+","+anchorPt.lng):"");
   useEffect(()=>{let cancelled=false;const init=()=>{if(cancelled||!mapDiv.current||mapRef.current||!window.L)return;const L: LeafletAny=window.L;const map=L.map(mapDiv.current,{attributionControl:false});if(map.zoomControl)map.zoomControl.getContainer().style.marginTop="46px";addTileCredit(map,L);tileRef.current=baseTileLayer(L,baseLayer).addTo(map);let b: LeafletAny=null;
     /* ONE POPUP FOR EVERY PIN, and it lists every pin within a fingertip of the one tapped.
        Each pin used to carry its own popup AND a tooltip — on two layers, the icon and a hit
@@ -151,26 +185,24 @@ export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLab
       pinPopup.setLatLng(p.ll).setContent(pinCard(p,near)).openOn(map);};
     /* `layers` are every Leaflet layer that draws this one pin; they all open the same card. */
     /* `chip` is the pin's button in a neighbour's "Also here" row: its legend glyph and its name. */
-    const addPin=(layers: LeafletAny[],ll: LeafletAny,html: string,name: string,type: string): Pin=>{const st=styles[type];const chip=(st?'<span aria-hidden="true" style="color:'+(wc[type]||st.color)+'">'+st.glyph+'</span>':"")+'<span>'+escPinHtml(name)+'</span>';const p: Pin={ll:L.latLng(ll),html,chip};pins.push(p);layers.forEach(m=>m.on("click",()=>openPins(p)).addTo(map));return p;};
+    const addPin=(layers: LeafletAny[],ll: LeafletAny,html: string,name: string,type: string): Pin=>{const st=styles[type];const chip=(st?wpIconHtml(type,13,wc[type]||st.color,disc):"")+'<span>'+escPinHtml(name)+'</span>';const p: Pin={ll:L.latLng(ll),html,chip};pins.push(p);layers.forEach(m=>m.on("click",()=>openPins(p)).addTo(map));return p;};
+    /* What the trailhead card says about where its point comes from: the crag's own parking (areas.parking_*), or the route's approach logistics. */
+    const thNote=(t: Coord)=>t.parking?"Where to park for this crag. It is the crag&#8217;s parking, shared by every climb here, rather than a waypoint of this climb":"Where the Directions button sends you. Recorded in this route&#8217;s approach logistics rather than as a waypoint";
     const pinHead=(name: string,type?: string)=>'<div style="font-weight:700;margin-bottom:2px">'+name+'</div>'+(type?'<div style="font-size:11.5px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;opacity:0.7">'+type+'</div>':"");
     openPinsRef.current=openPins;
-    if(track){const ll=track.map(p=>[p[0],p[1]]);const line=L.polyline(legs?legs.ascent.map(p=>[p[0],p[1]]):ll,{color:C.blue,weight:legs?6:4,opacity:0.9}).addTo(map);b=line.getBounds();if(legs&&legs.descent)b=b.extend(L.polyline(legs.descent.map(p=>[p[0],p[1]]),{color:C.orange,weight:2.5,opacity:1}).addTo(map).getBounds());const nearWp=(pt: readonly number[])=>(waypoints||[]).some(w=>placed(w)&&Math.hypot(pt[0]-w.lat,pt[1]-w.lng)<0.0015);
-    // A generic Start/Finish dot is only worth drawing when no NAMED waypoint already says
+    if(track){const ll=track.map(p=>[p[0],p[1]]);const line=L.polyline(legs?legs.ascent.map(p=>[p[0],p[1]]):ll,{color:C.blue,weight:legs?6:4,opacity:0.9}).addTo(map);b=line.getBounds();if(legs&&legs.descent)b=b.extend(L.polyline(legs.descent.map(p=>[p[0],p[1]]),{color:C.orange,weight:2.5,opacity:1}).addTo(map).getBounds());
+    // An end-of-track pin is only worth drawing when no NAMED waypoint already says
     // what that end of the track is. The proximity test alone was not enough: Mount Olympus'
     // Blue Glacier standard route has a recorded track that stops ~0.9 km short of the
     // summit — well outside the 0.0015° window — so the map drew a "Finish" pin beside the
     // "Summit" pin and the mountain appeared to have two summits. A named waypoint is
     // strictly more informative than "Finish", and the gap between the line's end and the
     // pin shows that the track runs out before it.
-    const hasWpType=(...ts: string[])=>(waypoints||[]).some(w=>placed(w)&&ts.indexOf(String(w.type))>=0);
-    /* The track endpoints follow the legend too WHEN THEY NAME A LEGEND TYPE. On an alpine route
-       endpointLabels is literally {startLabel:"Trailhead", finishLabel:"Summit"}, so these are the
-       same two types the legend lists and drawing them as bare dots was the same mismatch. A
-       non-alpine route labels them "Start"/"Finish", which are positions on a GPS track rather than
-       waypoint types — those keep a plain dot, because giving them a Trailhead glyph would assert a
-       type nobody recorded. */
-    if(!nearWp(ll[0])&&!hasWpType("Trailhead"))addPin([styles[ep.startLabel]?L.marker(ll[0],{icon:wpDivIcon(L,ep.startLabel),keyboard:false}):L.circleMarker(ll[0],{radius:6,color:"#ffffff",weight:2,fillColor:ep.startColor,fillOpacity:1,bubblingMouseEvents:false})],ll[0],'<div style="font-size:13px;line-height:1.45">'+pinHead(ep.startLabel)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">Where the recorded GPS track starts</div></div>',ep.startLabel,ep.startLabel);
-    if(!nearWp(ll[ll.length-1])&&!hasWpType("Summit","Topout"))addPin([styles[ep.finishLabel]?L.marker(ll[ll.length-1],{icon:wpDivIcon(L,ep.finishLabel),keyboard:false}):L.circleMarker(ll[ll.length-1],{radius:6,color:"#ffffff",weight:2,fillColor:ep.finishColor,fillOpacity:1,bubblingMouseEvents:false})],ll[ll.length-1],'<div style="font-size:13px;line-height:1.45">'+pinHead(ep.finishLabel)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">Where the recorded GPS track ends</div></div>',ep.finishLabel,ep.finishLabel);
+    /* The track's two ends are drawn as the waypoint types they are (`ep`, above), through the same builder as every
+       other pin, so they carry the legend's icon. startPin/finishPin are worked out with the render, so the legend
+       below lists them only when they are drawn. */
+    if(startPin)addPin([L.marker(ll[0],{icon:wpDivIcon(L,ep.startLabel,undefined,undefined,disc),keyboard:false})],ll[0],'<div style="font-size:13px;line-height:1.45">'+pinHead(ep.startLabel)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">Where the recorded GPS track starts</div></div>',ep.startLabel,ep.startLabel);
+    if(finishPin)addPin([L.marker(ll[ll.length-1],{icon:wpDivIcon(L,ep.finishLabel,undefined,undefined,disc),keyboard:false})],ll[ll.length-1],'<div style="font-size:13px;line-height:1.45">'+pinHead(ep.finishLabel)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">Where the recorded GPS track ends</div></div>',ep.finishLabel,ep.finishLabel);
     // NO CONNECTOR from the track's end out to a Trailhead/Summit pin (owner, 2026-10-25): the line
     // is the recorded track and stops where the recording stops; a pin past its end stays a pin.
     }markersRef.current={};(waypoints||[]).forEach((wp,wi)=>{if(!placed(wp))return;
@@ -190,16 +222,14 @@ export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLab
       +(wp.note?'<div style="font-size:12px;margin-top:4px">'+esc(wp.note)+'</div>':"")
       +'</div>';
     const hit=L.circleMarker([wp.lat,wp.lng],{radius:14,stroke:false,fillOpacity:0,interactive:true,bubblingMouseEvents:false});
-    const mk=L.marker([wp.lat,wp.lng],{icon:wpDivIcon(L,wpType(wp)),keyboard:false});
+    const mk=L.marker([wp.lat,wp.lng],{icon:wpDivIcon(L,wpType(wp),undefined,undefined,disc),keyboard:false});
     markersRef.current[wi]=addPin([hit,mk],[wp.lat,wp.lng],html,String(wp.name||wp.type||"Waypoint"),wpType(wp));
     if(!b){b=L.latLngBounds([[wp.lat,wp.lng]]);}else{b.extend([wp.lat,wp.lng]);}});
     /* THE START POINT THE DIRECTIONS BUTTON USES, when it lives only in approach_logistics and so
-       has no waypoint marker of its own. Drawn through `wpDivIcon` with derived=true — hollow and
-       dashed, carrying the Trailhead glyph and colour — rather than as a bare circleMarker: a
-       colour-only dot is a mystery the legend cannot explain, which is the defect #1194 removed
-       everywhere else on this map. The hollow form is the language for "the app worked this out",
-       so it cannot read as an N+1st pin somebody surveyed: the WAYPOINTS list below still shows N
-       rows and this is deliberately not the N+1st.
+       has no waypoint marker of its own. Drawn through `wpDivIcon` as the SAME Trailhead pin every
+       other trailhead is (owner, 2026-12-16: it was hollow and dashed and "looks different than the
+       other trailhead waypoints"; one look per type, check:wp-styles section 5). It is a stored
+       coordinate, not a guess; that it is not one of the WAYPOINTS rows below is said in its popup.
        Gated on the map already having real content, so the 10 routes that draw NO map keep drawing
        none — there the button and the map do not contradict each other and there is nothing to fix.
        Extending `b` is safe for the same reason: where `b` is empty this never runs, so the
@@ -209,13 +239,18 @@ export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLab
       const dEsc=escPinHtml;
       const dHtml='<div style="font-size:13px;line-height:1.45">'
         +pinHead(dEsc(dt.name||"Trailhead"),"Trailhead")
-        +'<div style="font-size:12px;opacity:0.8;margin-top:4px">Where the Directions button sends you. Recorded in this route&#8217;s approach logistics rather than as a waypoint, so it is not in the list below.</div></div>';
-      addPin([L.marker(dll,{icon:wpDivIcon(L,"Trailhead",22,null,true),keyboard:false})],dll,dHtml,String(dt.name||"Trailhead"),"Trailhead");
+        +'<div style="font-size:12px;opacity:0.8;margin-top:4px">'+thNote(dt)+', so it is not in the list below.</div></div>';
+      addPin([L.marker(dll,{icon:wpDivIcon(L,"Trailhead",undefined,undefined,disc),keyboard:false})],dll,dHtml,String(dt.name||"Trailhead"),"Trailhead");
       if(!b){b=L.latLngBounds([dll]);}else{b.extend(dll);}
     }
+    if(anchorPt){const all=[anchorPt.lat,anchorPt.lng];const aNote=emptyType==="Summit"?"The summit. This climb has no summit pin of its own, so the peak&#8217;s own point is shown.":"Where the crag is. This climb has no crag pin of its own, so the crag&#8217;s own point is shown.";
+      addPin([L.marker(all,{icon:wpDivIcon(L,emptyType,undefined,undefined,disc),keyboard:false})],all,'<div style="font-size:13px;line-height:1.45">'+pinHead(escPinHtml(anchorPt.name||emptyType),emptyType)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">'+aNote+'</div></div>',String(anchorPt.name||emptyType),emptyType);
+      /* Always framed: mapAnchor() only lets through a point near enough to be this route's. */
+      if(!b){b=L.latLngBounds([all]);}else{b.extend(all);}
+    }
     if(b&&b.isValid()){map.fitBounds(b.pad(0.25),{maxZoom:layerSharpZoom(baseLayer)});}else if(hasPeak&&pk){const pll=[pk.lat,pk.lng];const pNote=emptyType==="Summit"?(emptyTh?"The summit. No approach waypoints are recorded for this climb yet.":"The summit. No trailhead or approach waypoints are recorded for this climb yet."):"Where the crag is. This climb's own start is not pinned yet.";
-      addPin([L.marker(pll,{icon:wpDivIcon(L,emptyType,26,null,true),keyboard:false})],pll,'<div style="font-size:13px;line-height:1.45">'+pinHead(escPinHtml(pk.name||emptyType),emptyType)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">'+pNote+'</div></div>',String(pk.name||emptyType),emptyType);
-      if(emptyTh){const tll=[emptyTh.lat,emptyTh.lng];addPin([L.marker(tll,{icon:wpDivIcon(L,"Trailhead",22,null,true),keyboard:false})],tll,'<div style="font-size:13px;line-height:1.45">'+pinHead(escPinHtml(emptyTh.name||"Trailhead"),"Trailhead")+'<div style="font-size:12px;opacity:0.8;margin-top:4px">Where the Directions button sends you. Recorded in this route&#8217;s approach logistics rather than as a waypoint.</div></div>',String(emptyTh.name||"Trailhead"),"Trailhead");b=L.latLngBounds([pll,tll]);map.fitBounds(b.pad(0.25),{maxZoom:layerSharpZoom(baseLayer)});}
+      addPin([L.marker(pll,{icon:wpDivIcon(L,emptyType,undefined,undefined,disc),keyboard:false})],pll,'<div style="font-size:13px;line-height:1.45">'+pinHead(escPinHtml(pk.name||emptyType),emptyType)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">'+pNote+'</div></div>',String(pk.name||emptyType),emptyType);
+      if(emptyTh){const tll=[emptyTh.lat,emptyTh.lng];addPin([L.marker(tll,{icon:wpDivIcon(L,"Trailhead",undefined,undefined,disc),keyboard:false})],tll,'<div style="font-size:13px;line-height:1.45">'+pinHead(escPinHtml(emptyTh.name||"Trailhead"),"Trailhead")+'<div style="font-size:12px;opacity:0.8;margin-top:4px">'+thNote(emptyTh)+'.</div></div>',String(emptyTh.name||"Trailhead"),"Trailhead");b=L.latLngBounds([pll,tll]);map.fitBounds(b.pad(0.25),{maxZoom:layerSharpZoom(baseLayer)});}
       else map.setView(pll,12);}else{map.setView([39.5,-98.5],4);}fitZoomToLayer(map,baseLayer);boundsRef.current=b;mapRef.current=map;setReady(true);setMapGen(g=>g+1);setTimeout(()=>{try{map.invalidateSize();}catch{/* the map is already gone */}},150);};loadLeaflet(init,()=>setMapFail(true));const ft=setTimeout(()=>{if(!cancelled&&!mapRef.current)setMapFail(true);},9000);return ()=>{cancelled=true;clearTimeout(ft);if(mapRef.current){try{mapRef.current.remove();}catch{/* the map is already gone */}mapRef.current=null;tileRef.current=null;openPinsRef.current=null;}};
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the map is rebuilt on `sig` (route identity incl. the derived trailhead) and `fullscreen` ONLY, by design: every other value is read at build time, and re-running on them would re-fit the view (see the comments above)
   },[sig,fullscreen]);
@@ -232,16 +267,20 @@ export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLab
      pane of its own above the pins, and the map pans just far enough to keep it inside the area the
      controls leave clear: the layer row, the Slope button and the zoom buttons along the top and left,
      the Me button and the tile credit along the bottom. A dot already in that area moves nothing. */
+  /* How far a control along the foot must stand to clear the tile credit (Me does this itself): Reset view takes it
+     too, and the dot's clear area below grows with it. */
+  const lift=useCreditLift(()=>mapDiv.current,mapGen);const liftRef=useRef(lift);liftRef.current=lift;
   const cursorRef=useRef<LeafletAny>(null);const cLat=cursor?cursor[0]:null,cLng=cursor?cursor[1]:null;
   useEffect(()=>{const map=mapRef.current;if(!map||!window.L||cLat==null||cLng==null){if(cursorRef.current){try{cursorRef.current.remove();}catch{/* the map it sat on was rebuilt */}cursorRef.current=null;}return;}
     if(cursorRef.current&&cursorRef.current._map===map)cursorRef.current.setLatLng([cLat,cLng]);
     else{if(cursorRef.current){try{cursorRef.current.remove();}catch{/* the map it sat on was rebuilt */}}if(!map.getPane("cmCursor")){const pane=map.createPane("cmCursor");pane.style.zIndex="650";pane.style.pointerEvents="none";}cursorRef.current=window.L.circleMarker([cLat,cLng],{radius:7,color:"#ffffff",weight:2,fillColor:C.blue,fillOpacity:1,interactive:false,pane:"cmCursor"}).addTo(map);}
     /* Each figure is a control's edge plus the dot's 9px radius, measured on the 276x302 rail map: the
        layer row, the Slope button (its bottom edge 106px down) and the zoom buttons (112px) along the
-       top; the Me button (its top edge 63px up), Reset view and the tile credit along the bottom. */
-    try{map.panInside([cLat,cLng],{paddingTopLeft:[12,122],paddingBottomRight:[12,74],animate:false});}catch{/* the map is mid-rebuild */}
+       top; the Me button (its top edge 63px up over a one-line credit; 37px above `lift` when the credit wraps
+       and lifts it), Reset view and the tile credit along the bottom. */
+    try{map.panInside([cLat,cLng],{paddingTopLeft:[12,122],paddingBottomRight:[12,Math.max(74,liftRef.current+48)],animate:false});}catch{/* the map is mid-rebuild */}
   },[cLat,cLng,mapGen,ready]);
-  const me=useFollowMe(mapRef,{C,zoom:16,onFix:(_f,first)=>{if(first)setLocatedOnce(true);}}),locate=me.locate,geoErr=me.err;
+  const me=useFollowMe(mapRef,{C,zoom:16,onFix:(_f,first)=>{if(first)setLocatedOnce(true);}}),geoErr=me.err;
   useEffect(()=>{if(!mapRef.current)return;const t=setTimeout(()=>{try{mapRef.current.invalidateSize();}catch{/* the map is already gone */}},220);return ()=>clearTimeout(t);},[fullscreen]);
   /* Tapping a waypoint row below the map pans to that pin and opens its popup. `focusWp`
      carries a nonce as well as the index so that tapping the SAME row twice re-fires — an
@@ -278,8 +317,8 @@ export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLab
   },[mapGen,xSig]);
   if(!hasPts&&!(waypoints&&waypoints.length)&&!hasPeak)return null;
   const resetView=()=>{const map=mapRef.current;if(!map)return;me.release();if(boundsRef.current&&boundsRef.current.isValid())map.fitBounds(boundsRef.current.pad(0.25),{maxZoom:layerSharpZoom(baseLayer)});else if(hasPeak&&pk)map.setView([pk.lat,pk.lng],12);else map.setView([39.5,-98.5],4);};
-  const mapUI=<div style={fullscreen?{position:"fixed",inset:0,zIndex:9700,background:C.bg,padding:12,display:"flex",flexDirection:"column"}:{position:"relative"}} role={fullscreen?"dialog":undefined} aria-modal={fullscreen?"true":undefined} aria-label={fullscreen?"Route map":undefined}>{fullscreen?<div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:9}}><span style={{fontSize:14,fontWeight:700,color:C.text}}>Route map</span><button onClick={()=>setFullscreen(false)} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button></div>:null}<div style={{position:"relative",flex:fullscreen?1:"none"}}><div ref={mapDiv} style={{height:fullscreen?"100%":300,borderRadius:9,border:`1px solid ${C.border}`,overflow:"hidden",background:"#0e0d0b"}}/>{!ready?<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",color:C.textMuted,fontSize:12,pointerEvents:"none",textAlign:"center",padding:16}}>{mapFail?"Map couldn’t load — see waypoints below.":"Loading map…"}</div>:null}<BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} snow snowAt={snowAt} slope slopeOn={slopeOn} setSlopeOn={setSlopeOn} on3d={()=>setView3d(true)}/>{fullscreen?null:<button onClick={()=>setFullscreen(true)} aria-label="Full screen" title="Full screen" style={{...POP_CLOSE_MEDIA,position:"absolute",top:10,right:10,zIndex:1000}}>⤢</button>}{/* 3D is the last button of the layer row (BaseLayerToggle's on3d), beside Satellite; until 2026-11-14 it sat alone bottom-centre. */}{locatedOnce?<button onClick={resetView} style={{position:"absolute",bottom:26,left:10,zIndex:1000,background:C.surface,color:C.text,border:"1px solid "+C.border,borderRadius:9,padding:"7px 11px",fontSize:12,fontWeight:700,cursor:"pointer",boxShadow:"0 2px 8px rgba(0,0,0,0.4)"}}>↺ Reset view</button>:null}<button onClick={locate} style={{position:"absolute",bottom:26,right:10,zIndex:1000,...SOLID_FILL(C),color:C.onSolid,border:"none",borderRadius:9,padding:"7px 11px",fontSize:12,fontWeight:700,cursor:"pointer",boxShadow:"0 2px 8px rgba(0,0,0,0.4)"}}>{<Lbl s={"📍 "+locateLabel(me,"Me")}/>}</button></div>{geoErr?<div style={{fontSize:11.5,color:C.amber,marginTop:6}}>{geoErr}</div>:null}<div style={{padding:"7px 2px 0",display:"flex",gap:5,flexWrap:"wrap"}}>{legs?<span style={{display:"inline-flex",alignItems:"center",gap:5,fontSize:11.5,padding:"3px 8px",borderRadius:999,background:C.surface,border:"1px solid "+C.border,whiteSpace:"nowrap"}}><span aria-hidden="true" style={{display:"inline-block",width:16,borderTop:"5px solid "+C.blue}}/><span style={{color:C.textSub}}>Ascent</span></span>:null}{legs?<span style={{display:"inline-flex",alignItems:"center",gap:5,fontSize:11.5,padding:"3px 8px",borderRadius:999,background:C.surface,border:"1px solid "+C.border,whiteSpace:"nowrap"}}>{legs.descent?<span aria-hidden="true" style={{display:"inline-block",width:16,borderTop:"2px solid "+C.orange}}/>:null}<span style={{color:C.textSub}}>{legs.descent?"Descent":"Descent not recorded in this track"}</span></span>:null}{/* A legend describes THE MAP ABOVE IT, so it lists only the types this route actually uses. It used to print all of WP_STYLE unconditionally, which was already listing types the map did not draw; at 13 styled types that becomes a wall of pills that is mostly about other routes. Normalise before comparing — a raw "lake" must light the Water row. */Object.keys(WP_STYLE).filter(function(k){return (waypoints||[]).some(function(w){return wpType(w)===k;});}).map(k=><span key={k} style={{display:"inline-flex",alignItems:"center",gap:5,fontSize:11.5,padding:"3px 8px",borderRadius:999,background:C.surface,border:"1px solid "+C.border,whiteSpace:"nowrap"}}><span aria-hidden="true" style={{color:styles[k].color,fontSize:12.5,lineHeight:1}}>{styles[k].glyph}</span><span style={{color:C.textSub}}>{k}</span></span>)}{hasPeak?(emptyTh?["Trailhead",emptyType]:[emptyType]).map(k=><span key={"empty-"+k} style={{display:"inline-flex",alignItems:"center",gap:5,fontSize:11.5,padding:"3px 8px",borderRadius:999,background:C.surface,border:"1px solid "+C.border,whiteSpace:"nowrap"}}><span aria-hidden="true" style={{color:styles[k].color,fontSize:12.5,lineHeight:1}}>{styles[k].glyph}</span><span style={{color:C.textSub}}>{k}</span></span>):null}</div></div>;
+  const mapUI=<div style={fullscreen?{position:"fixed",inset:0,zIndex:9700,background:C.bg,padding:12,display:"flex",flexDirection:"column"}:{position:"relative"}} role={fullscreen?"dialog":undefined} aria-modal={fullscreen?"true":undefined} aria-label={fullscreen?"Route map":undefined}>{fullscreen?<div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:9}}><span style={{fontSize:14,fontWeight:700,color:C.text}}>Route map</span><button onClick={()=>setFullscreen(false)} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button></div>:null}<div style={{position:"relative",flex:fullscreen?1:"none"}}><div ref={mapDiv} style={{height:fullscreen?"100%":300,borderRadius:9,border:`1px solid ${C.border}`,overflow:"hidden",background:"#0e0d0b"}}/>{!ready?<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",color:C.textMuted,fontSize:12,pointerEvents:"none",textAlign:"center",padding:16}}>{mapFail?"Map couldn’t load — see waypoints below.":"Loading map…"}</div>:null}<BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} snow snowAt={snowAt} slope slopeOn={slopeOn} setSlopeOn={setSlopeOn} on3d={()=>setView3d(true)}/>{fullscreen?null:<button onClick={()=>setFullscreen(true)} aria-label="Full screen" title="Full screen" style={{...POP_CLOSE_MEDIA,position:"absolute",top:10,right:10,zIndex:1000}}>⤢</button>}{/* 3D is the last button of the layer row (BaseLayerToggle's on3d), beside Satellite; until 2026-11-14 it sat alone bottom-centre. */}{locatedOnce?<button onClick={resetView} style={{position:"absolute",bottom:Math.max(26,lift),left:10,zIndex:1000,background:C.surface,color:C.text,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12,fontWeight:700,cursor:"pointer",boxShadow:"0 2px 8px rgba(0,0,0,0.4)"}}>↺ Reset view</button>:null}{/* The map kit's one "Me" button, as every map draws it (lib/mapKit.jsx LocateButton). */}<LocateButton me={me} C={C}/></div>{geoErr?<div style={{fontSize:11.5,color:C.amber,marginTop:6}}>{geoErr}</div>:null}<div style={{padding:"8px 2px 0",display:"flex",gap:4,flexWrap:"wrap"}}>{legs?<span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:11.5,padding:"3px 8px",borderRadius:999,background:C.surface,border:"1px solid "+C.border,whiteSpace:"nowrap"}}><span aria-hidden="true" style={{display:"inline-block",width:16,borderTop:"5px solid "+C.blue}}/><span style={{color:C.textSub}}>Ascent</span></span>:null}{legs?<span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:11.5,padding:"3px 8px",borderRadius:999,background:C.surface,border:"1px solid "+C.border,whiteSpace:"nowrap"}}>{legs.descent?<span aria-hidden="true" style={{display:"inline-block",width:16,borderTop:"2px solid "+C.orange}}/>:null}<span style={{color:C.textSub}}>{legs.descent?"Descent":"Descent not recorded in this track"}</span></span>:null}{/* A legend describes THE MAP ABOVE IT, so it lists only the types this route actually uses. It used to print all of WP_STYLE unconditionally, which was already listing types the map did not draw; at 13 styled types that becomes a wall of pills that is mostly about other routes. Normalise before comparing — a raw "lake" must light the Water row. Only PLACED pins: a waypoint with no coordinate is not on the map, so its type is not either. */Object.keys(WP_STYLE).filter(function(k){return wpPts.some(function(w){return wpType(w)===k;})||(startPin&&k===ep.startLabel)||(finishPin&&k===ep.finishLabel);}).map(k=><span key={k} style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:11.5,padding:"3px 8px",borderRadius:999,background:C.surface,border:"1px solid "+C.border,whiteSpace:"nowrap"}}><WpIcon t={k} size={13} color={styles[k].color} disc={disc}/><span style={{color:C.textSub}}>{k}</span></span>)}{(hasPeak?(emptyTh?["Trailhead",emptyType]:[emptyType]):[...(derivedTrailhead&&derivedTrailhead.lat!=null&&derivedTrailhead.lng!=null&&(hasPts||wpPts.length>0)?["Trailhead"]:[]),...(anchorPt?[emptyType]:[])].filter(k=>!wpPts.some(w=>wpType(w)===k)&&!(startPin&&k===ep.startLabel)&&!(finishPin&&k===ep.finishLabel))).map(k=><span key={"empty-"+k} style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:11.5,padding:"3px 8px",borderRadius:999,background:C.surface,border:"1px solid "+C.border,whiteSpace:"nowrap"}}><WpIcon t={k} size={13} color={styles[k].color} disc={disc}/><span style={{color:C.textSub}}>{k}</span></span>)}</div></div>;
   /* The 3D view draws what this map draws: the recorded line, or the dashed sketch through the pins, the placed pins, the derived trailhead, and the climbers' tracks shown here. */
-  const view3dEl=view3d?<Suspense fallback={null}><Route3DView line={track?track.map(p=>[p[0],p[1]]):null} waypoints={wpPts.map(w=>({lat:w.lat,lng:w.lng,name:w.name,type:w.type})).concat(derivedTrailhead&&derivedTrailhead.lat!=null&&derivedTrailhead.lng!=null&&(hasPts||wpPts.length>0)?[{lat:derivedTrailhead.lat,lng:derivedTrailhead.lng,name:derivedTrailhead.name||"Trailhead",type:"Trailhead"}]:[]).concat(!hasPts&&!wpPts.length&&pk?[{lat:pk.lat as number,lng:pk.lng as number,name:pk.name||"Peak location",type:emptyType}]:[]).concat(emptyTh?[{lat:emptyTh.lat,lng:emptyTh.lng,name:emptyTh.name||"Trailhead",type:"Trailhead"}]:[])} tracks={(extraTracks||[]).map(t=>({id:t.id,color:t.color,label:t.label,pts:t.pts.map(p=>[p[0],p[1]])}))} title={title||undefined} onClose={()=>setView3d(false)}/></Suspense>:null;
+  const view3dEl=view3d?<Suspense fallback={null}><Route3DView line={track?track.map(p=>[p[0],p[1]]):null} waypoints={wpPts.map((w): Pin3D=>({lat:w.lat,lng:w.lng,name:w.name,type:w.type,disc})).concat(derivedTrailhead&&derivedTrailhead.lat!=null&&derivedTrailhead.lng!=null&&(hasPts||wpPts.length>0)?[{lat:derivedTrailhead.lat,lng:derivedTrailhead.lng,name:derivedTrailhead.name||"Trailhead",type:"Trailhead",disc}]:[]).concat(!hasPts&&!wpPts.length&&pk?[{lat:pk.lat as number,lng:pk.lng as number,name:pk.name||"Peak location",type:emptyType,disc}]:[]).concat(anchorPt?[{lat:anchorPt.lat,lng:anchorPt.lng,name:anchorPt.name||emptyType,type:emptyType,disc}]:[]).concat(emptyTh?[{lat:emptyTh.lat,lng:emptyTh.lng,name:emptyTh.name||"Trailhead",type:"Trailhead",disc}]:[])} tracks={(extraTracks||[]).map(t=>({id:t.id,color:t.color,label:t.label,pts:t.pts.map(p=>[p[0],p[1]])}))} title={title||undefined} onClose={()=>setView3d(false)}/></Suspense>:null;
   return <>{fullscreen?createPortal(mapUI,document.body):<div>{mapUI}</div>}{view3dEl}</>;
 }

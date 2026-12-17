@@ -186,6 +186,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   that one). Measured: ~99% of WA crag-discipline routes sit on an area of type `crag`; the rest
   (area_type null) keep the route editor. The anchors in section 3 hold the card, the pencil and the
   prop threading through RouteDetail → RouteOverviewTab → RoutePlanTab.
+  **Ice and mixed are two pages now (2026-12-02).** Waterfall ice and crag mixed take the crag page
+  (`lib/iceKind.js`, `cragShaped()`), so `scopeCtx` carries `iceCrag` and the planner fields
+  (`outingShape`, `timing`, `itinerary`, `whatToBring`, `gain`, `loss`, `angle`) are `mountainPlan`, not
+  `mountain`. The trap: a bare `{pitches: 3}` ice row has no grade and no area, so it IS a waterfall —
+  the MOUNTAIN trip-shape assertion now asks ice and mixed ON A PEAK. A dedicated block holds both
+  directions on named rows (WI4 / M6 off a peak vs AI3 / M5 on one): the crag-shaped pair must drop the
+  planner set and keep what its page still draws (approach, ways in, CLIMBING ROUTE, DESCENT, CAMPING,
+  distance, base, screws). Proven 2026-12-02: reverting `mountainPlan` to `mountain` fails it 14 times.
 - **`check:add-route-fields` §3b (2026-10-22): the add form is held LEVEL with the edit sheet, per
   discipline.** Since 2026-11-18 it imports `lib/fieldScope.js` (it used to evaluate SuggestFix's inline
   `DROP` literal via `Function`) and holds each of the ten types the add form offers to the sheet's
@@ -198,6 +206,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   `boulder` only, so `crux` is demanded of every non-boulder type. Measured when written: every one
   of the ten types had gaps, 3–17 keys each; also found the gear steppers wrote only `routes.gear`,
   an object `gearArr()` reads as empty — no guard asked whether that column reaches a screen.
+- **`check:edit-removes`** (static, no DB; in build) runs `lib/editRemoves.js` — the JS copy of the
+  database's `_edit_removes` (0351) — over ten cases, including the STALE one (a 3-waypoint edit sent onto a
+  page of 2, judged after the page grew to 4: a removal), and asserts the wiring: the Review desk's
+  `removes:` and the autopilot export's `removes_something:` both re-ask it against the page NOW, `decide()`
+  hands every removal to the owner, and the latest migration defining `guard_contribution_status` still
+  calls `_edit_removes` (0553's refusal of a removal approved by a reviewer or the review bot). It cannot
+  see whether the JS and SQL copies drift apart beyond those cases, nor whether the live function matches
+  the migration (`check:function-drift` asks that).
 - **`check:consensus-clustering`** asserts that three climbers who agree can actually be **counted**
   as agreeing. **Since 2026-10-15 (0307–0309, the owner's route quality control) the merge no
   longer applies a value on agreement**: every field edit is held `pending` until the owner
@@ -275,6 +291,17 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   section measures that it holds. It expands **every** list card in turn (Discipline Quiver
   excepted: it draws discipline chips, not rows) at **390 and 320px**, and compares the box of
   every text run in a row with every other run in that row and with the row's right edge.
+  - **It WAITS for the Challenges sub-tab (2026-12-09).** It used to load the Logbook, wait a fixed
+    2.5s and tap. The Logbook is a lazy screen the dev server compiles on first request; on a slow
+    runner it had not drawn, the tap found nothing and all eight checks failed at once (run
+    48441409415, the same commit green an hour before). It now polls for up to 60s. Eight failures
+    that all say "nothing rendered" are this, not eight findings.
+  - **Blind from about 2026-11-26 to 2026-12-02, and how it went blind.** The chip it clicks to open the
+    panel was found with `find()` over every span/div whose text starts "The Bulgers": the first hit was the
+    STRIP wrapping every chip, whose click opens nothing, so every later step measured nothing (0 cards, "added
+    no text"). It now takes the smallest `role="button"` match. Rows are found by `data-list-row`, not by their
+    inline style: the old `padding: 8px 6px` selector would have matched nothing once rows became bordered
+    boxes (2026-12-02), and would have counted every row as a CARD in the card list.
   - **It reads boxes, not text.** Overlapping text is still all there in `innerText`, so a text
     assertion cannot see this class at all.
   - **Fails closed:** a card that expands to no new rows, fewer than 5 cards, or a Fifty Classics
@@ -304,6 +331,27 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   Proved by re-pointing one id at a dead row: co14 and co_cent each dropped to "1 missing" naming it.
   `also` is the fix for containers: list ONLY the peak's own faces, never a neighbouring formation
   filed under it (Eldorado's Dorado Needle, McClellan's Nightmare Needles must not tick the peak).
+- **`audit:list-coverage` counted the Fifty Classics by TAG, capped at 1,000 rows (fixed 2026-11-26).**
+  It read "33 of 49" while the card showed 49: the card draws its rows from `FIFTY_CLASSICS` by route
+  id, and the tag read stops at PostgREST's 1,000-row cap. It now counts the roster ids that exist.
+- **`audit:list-pages`** (2026-11-26, owner note "do an audit on all lists to see if we have full pages
+  for all of them"): read-only. For each list peak it takes the peak's FULLEST route (a peak with one
+  full standard route and thin variations is not a gap), for the Fifty Classics each route, and
+  checks seven sections a party plans from: description (`overview`/`description` ≥ 200 chars),
+  approach (≥ 150 or `approach_variants`), descent (≥ 100), season, hazards, gain, and distance. It
+  also reports three it does not fill: gear, a trailhead pin, a summit pin. Gain and distance count as
+  present when a recorded track (`elev_pts`/`gpx`) or the pins' `distMi` supply them, as TRIP PROFILE
+  does. First run: 538 of 650 list pages thin, 1 with no route (Liberty Cap, then a Bulger). Measured
+  by the seven fillable sections: 3,171 of 4,550 missing before the 2026-11-26 research pass, 2,386
+  after its first 192 routes, 1,887 after round 2 (88 more). Filled share by list: Bulgers 100%,
+  Cascade volcanoes 95%, Colorado 14ers 84%, ADK 46 74%, Centennials 69%, Fifty Classics 59%,
+  California 14ers 57%, Desert Towers 51%, Sierra Peaks Section 27%. The SPS remainder (worklists
+  `ctx2/ctx-12..20`, ~100 remote peaks) is SOURCE-BLOCKED, not undone: the last three SPS batches
+  yielded 1-3 usable routes in 12, because their only full descriptions are on SummitPost, which
+  refuses scripted reads. A page rarely reads "full" because gear and the two pins are not filled
+  by that pass (pins need the ground checks in the waypoint skills).
+  `--json out.json` feeds `scripts/oneoff/list-pages-context.mjs`, which writes the research worklists in
+  `research-data/list-pages-2026-11-26/`.
 - **`check:list-summit-audit`** (2026-11-14): a peak list ticks only from a route that REACHES THE
   SUMMIT. The 2026-11-14 census found 1,496 routes able to tick a list peak, including a V1 boulder
   filed under Castleton Tower, crags on Pikes Peak and Mt Evans attached through `also`, and gulch ice
@@ -467,6 +515,47 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   `Conditions`, or no tick and no stars) over 5 rows, and fails if `scoutOnly:row.stars==null` or
   `if(row.stars==null)dbConds.push` comes back, or if fewer than 3 places call `isScoutRow(row)`.
   Injected both reverts: each fails naming itself.
+- **`check:grade-votes`** (2026-12-09, theCrag audit item 2, migration 0661) guards CLIMBERS' GRADE:
+  a log can name the grade the climber thinks the climb is (`climb_logs.grade_vote`), `route_stats`
+  counts one vote a climber as `grade_votes`, and Overview › Route stats draws the spread with
+  "Climbers say X" from 5 votes (`lib/gradeVotes.js`). It replays the summary on sample counts
+  (ladder order, the LOWER middle vote at an even count, nothing under `GRADE_VOTE_MIN`, a grade off
+  the ladder left out of the count), reads the ladders from `ClimbMatchCore.jsx`'s `ADDR_GRADES`
+  (every voting discipline has one, every rung fits the 16-character CHECK), and holds the round trip
+  by text: the log form saves `gradeVote`, App writes and hydrates `grade_vote`, `useMyLogs` selects
+  it, `LOG_COLS_0121` knows it, and the NEWEST migration defining `route_stats` still returns
+  `grade_votes` with `distinct on (user_id)`.
+  **Why no number column:** `gradeNumFor` is too coarse to rank votes (V3-, V3 and V3+ all score 3;
+  "Class 4" scores above "5.0"); the ladder's index is the order, so votes are counted per grade
+  string and ordered in the app.
+  **Cannot see:** whether the live database has 0661 applied (`check:schema` / `check:column-drift`
+  do), or what a climber picks on screen.
+  **Injection:** make the middle vote the UPPER one (`Math.floor(n / 2) + 1`) and the even-count case
+  fails ("got 5.10c, want 5.10a").
+
+- **`check:log-import`** replays IMPORT CLIMBS' rules (`lib/logImport.js`, theCrag audit
+  2026-12-02) on sample files, with no browser and no database. It checks: quoted CSV cells
+  (Mountain Project writes locations like "Central-East Cascades, Wenatchee, & Leavenworth"; a
+  naive split moves every later column one to the right); MP's real header mapped to the exact
+  columns; dates (ISO as it stands, a slashed column read day- or month-first by the WHOLE column,
+  31 February refused); every tick word the importer writes being in the route's own
+  `tickTypesFor` list, with the vocabulary READ from `ClimbMatchCore.jsx` rather than copied; and
+  `judge()` treating two climbs of one name as a choice, never a guess. In build.
+  - **Review of #4154 (2026-12-09), each held by a case:** a blank stars cell is no rating
+    (`Number("")` is 0, which read as one star); `14-Jul-2025`, a date with a time and year-first
+    slashes are read; `tickOrDefault` never writes a blank tick, over every list and word (a log
+    with no tick and no stars is a conditions report, and section 5b fails if `isScoutRow` changes);
+    an all-ISO column says `none`. Section 8 is WIRING, by regex over the sheet, `importClimbLogs`
+    and App: the date order is derived from the chosen column, a new file clears the old, Find
+    waits on `logsReady`, a hand-picked clash stays in the chooser, the insert does not throw, short
+    returns count as failed, and a failed chunk is checked for what landed before any re-send.
+  - **Injection case** (2026-12-02): renaming the importer's "Top-rope" to "Toprope" fails
+    "MP TR is Top-rope" (got null). The reverse drift, `TICKTYPES` renaming the word, fails the
+    same line, because the list is read from source.
+  - **Cannot see:** the catalog lookup and the write (`findImportCandidates` / `importClimbLogs` in
+    `lib/db-logs.js`), and whether a real site's export still uses the headers guessed here. Only
+    MP's header is known exactly; theCrag and 8a are guessed from their usual names, and the sheet
+    lets the climber correct any column. Routes store no MP id, so matching is by name + place.
 - **`check:suggestion-discs`** asserts that Suggested climbs covers **every** discipline a
   climber logs, and that a climb they merely **looked at** is never described as one they have
   climbed. `suggestionProfile` used to end `Object.keys(byDisc).sort(by count)[0]` — it kept the
@@ -616,6 +705,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **What it cannot see.** Whether the LIVE function matches the file (`check:function-drift`),
     whether the trigger actually fires (hand-run: suggest `aspect` on a crag with none and watch
     the row), and whether a renderer reads a field only to print nothing.
+  Since 2026-12-16 it also holds the Review desk's printing of a held area value: `areaValueLabel("season_months", [4, 5])`
+  must read month names with no digit (the desk showed *4, 5*, found in a live test), must return `""` for a field with no
+  `fmt` so the desk falls back to its own printer, and both `review/ReviewDesk.jsx` and `review/DeskSections.jsx` must call it.
+  It cannot see whether every display site in those files goes through it, only that each file uses it.
 - **`check:area-page-honest`** asserts three things about the area page's new sections
   (2026-10-15): every `facts.push` in `AreaFactsCard` sits on a line gated `if (area.<col>` (a
   fact nobody stored is not printed — `check:untracked-factors`' rule) and, since 2026-11-25 (owner:
@@ -649,6 +742,19 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   chip row on nearly every discipline. The guard holds the bar at 5% or lower and requires the share
   to be measured against the picked discipline's own total.
 
+  **Section 4 (2026-12-02): Latest from this area is on a PLACE.** Owner: not on the state page, more
+  focused, and North Cascades is a good place for it. The guard requires ONE `<AreaLatestReports` mount, written
+  `{showsLatestReports(area) ? <AreaLatestReports …`, and runs `showsLatestReports` (`lib/areaScope.js`) on eight
+  rows: false for the world, a country, a state and an `is_grouping` row; true for a region that is a place, a
+  region whose row predates 0569 (no column), a crag and a peak. Injection: replacing the gate with `true` fails
+  it (checked by hand when it was built). **What it cannot see:** whether `is_grouping` is set on the RIGHT rows.
+  That is a reviewed list (`audits/area-groupings/2026-12-02.md`, 134 areas), not a rule. A new catalog import can
+  add a grouping nobody has flagged; re-run `scripts/oneoff/area-groupings-census.mjs --snap DIR --fetch` and read
+  any name it proposes. **Measured non-finding, do not re-derive:** no size cut separates groupings from places.
+  North Cascades spans 118 km, as does Washington's *Central-East Cascades, Wenatchee & Leavenworth* grouping;
+  Connecticut's *Western Coastal Slope* grouping is 79 km, and one stray coordinate makes *Northeast Ohio*
+  9,352 km.
+
 - **`check:route-prose-format` (2026-11-25): a route field the edit sheet FORMATS is READ as
   formatting.** Owner note: "When edited climb, especially for sections that can be long paragraphs
   we should allow formatting options ... descriptions, approaches, descents". The audit of the sheet's
@@ -664,3 +770,29 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   and `proseHasMarkup` against seven sentences; 7 injection cases. **What it cannot see:** a NEW
   reader of these columns elsewhere (the printed route sheet, `lib/routeSheet.js`, reads them through
   its own escaped `para`); grep `route.overview`, `route.approach`, `descentBeta(` when adding one.
+
+
+**The lookup select (added 2026-12-02, audit).** Section 7 counts the parentheses of `IMPORT_CAND_SEL`. The first build shipped 7 opening and 6 closing: PostgREST answered every lookup with 400 PGRST100, so every row of every import would have read "Couldn't be checked". Type-check, lint and all of CI passed it; only a live read found it. Injection: drop the last `)` of the string and the check fails at depth 1.
+- **`check:area-warnings`** holds the promises of a climber's AREA WARNING (0662, owner-approved 2026-12-09, theCrag
+  audit item 4): a time-limited access or hazard warning on an area, live at once, marked "Reported by a climber",
+  also waiting on the Review desk (Area warnings section, Keep / Take down). Static text reads of the newest migration
+  defining each object plus `lib/areaWarnings.js`, `lib/db-contributions.js`, `lib/AreaWarningSheet.jsx`,
+  `src/components/AreaWarningsBanner.tsx`, `AreaPage.tsx` and `RouteOverviewTab.tsx`; in `npm run build`.
+  - **Rules (13):** `area_warnings_at` returns no contributor column, is definer + `pg_temp`, granted to anon and
+    authenticated, drops rejected and expired rows, walks ancestors by `areas.path @>`, newest first; the RESTRICTIVE
+    read policy keeps the rows from everyone but the raiser and a reviewer (a KEPT row would otherwise be public,
+    contributor uid included, under 0530's "approved" branch); the shape CHECK caps `ends` at `starts + 180`, needs
+    `ends >= starts`, an area and no route, 10-400 characters on one line, and is coalesced to false; the kinds in
+    `AREA_WARNING_KINDS` are the kinds the CHECK accepts; `guard_area_warning` caps 5 per rolling 24 hours, BEFORE
+    INSERT; `resolve_area_warning` is admin-only, pending-only, revoked from anon, and tells the raiser on a take-down;
+    `useAreaWarnings` throws its error and `contributionsReaders` names `["area-warnings"]`; the banner prints
+    "Couldn't check for access warnings" on a failed read, "Reported by a climber", no name-shaped field, and its
+    dates through `shortDate`; the sheet sends `starts: localYmd()` and claims sent only after the write; both pages
+    draw the banner (the area page under `</ScreenHero>`).
+  - **Its injection cases run on EVERY invocation, in memory** (20 cases, no file is edited, so it cannot collide with
+    `check:injection-anchors` or a parallel build). A case that does not change its text fails as "never landed", and a
+    rule with no case fails. Two cases first read clean because `String.replace` hit the phrase in the banner's header
+    COMMENT, not the JSX: a phrase that also appears in a comment needs `replaceAll`.
+  - **What it cannot see:** it reads text, not behaviour. That the rate limit or the CHECK actually refuse a row is the
+    database's to prove (`check:migration-replay` only proves the migration applies); the banner rendering is the
+    browser walks'. The Review desk queue is not covered here.

@@ -1,0 +1,340 @@
+[
+ {
+  "id": "ca_billy_from_the_hills",
+  "from": "ca_east_ridge_indirect",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Mosquito Flat Trailhead (Rock Creek Road)",
+    "distMi": 0,
+    "elev": 10220,
+    "sources": [
+     "https://www.americansouthwest.net/california/eastern-sierra/ruby-lake-mono-pass-mt-starr.html",
+     "https://www.mountainproject.com/area/108789863"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Ruby Lake",
+    "distMi": 2.2,
+    "elev": 11140,
+    "sources": [
+     "https://www.americansouthwest.net/california/eastern-sierra/ruby-lake-mono-pass-mt-starr.html",
+     "https://www.islands.com/2126445/ruby-lake-california-stunning-blue-crystal-clear-water-mountains-short-hike"
+    ]
+   }
+  ],
+  "why": "its location is described relative to Ruby Lake, so the walk goes via the lake",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_boom_town",
+  "from": "ca_east_ridge_indirect",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Mosquito Flat Trailhead (Rock Creek Road)",
+    "distMi": 0,
+    "elev": 10220,
+    "sources": [
+     "https://www.americansouthwest.net/california/eastern-sierra/ruby-lake-mono-pass-mt-starr.html",
+     "https://www.mountainproject.com/area/108789863"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Ruby Lake",
+    "distMi": 2.2,
+    "elev": 11140,
+    "sources": [
+     "https://www.americansouthwest.net/california/eastern-sierra/ruby-lake-mono-pass-mt-starr.html",
+     "https://www.islands.com/2126445/ruby-lake-california-stunning-blue-crystal-clear-water-mountains-short-hike"
+    ]
+   }
+  ],
+  "why": "its location is described relative to Ruby Lake, so the walk goes via the lake",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_daphne",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a sibling"
+ },
+ {
+  "id": "ca_don_t_take_your_love_to_town_center_route",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a sibling"
+ },
+ {
+  "id": "ca_east_arete_4",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a sibling"
+ },
+ {
+  "id": "ca_east_ridge_fins_towers",
+  "from": "ca_east_ridge_indirect",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Mosquito Flat Trailhead (Rock Creek Road)",
+    "distMi": 0,
+    "elev": 10220,
+    "sources": [
+     "https://www.americansouthwest.net/california/eastern-sierra/ruby-lake-mono-pass-mt-starr.html",
+     "https://www.mountainproject.com/area/108789863"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Ruby Lake",
+    "distMi": 2.2,
+    "elev": 11140,
+    "sources": [
+     "https://www.americansouthwest.net/california/eastern-sierra/ruby-lake-mono-pass-mt-starr.html",
+     "https://www.islands.com/2126445/ruby-lake-california-stunning-blue-crystal-clear-water-mountains-short-hike"
+    ]
+   }
+  ],
+  "why": "text starts at Mosquito Flat, takes the Mono Pass trail, turns off to Ruby Lake, then goes around it to the ridge base",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_the_gendarmes",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a sibling"
+ },
+ {
+  "id": "ca_wide_sargasso_sea",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no stated shared approach with a sibling"
+ },
+ {
+  "id": "ca_backside_of_beyond",
+  "from": "ca_venusian_blind",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Second Lake",
+    "distMi": 4.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ]
+   }
+  ],
+  "why": "same Glacier Lodge trail up the North Fork past the lakes to Third Lake; shared as far as Second Lake, then it goes over Contact Pass",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_barefoot_bynum",
+  "from": "ca_dark_star_4",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Second Lake",
+    "distMi": 4.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ]
+   }
+  ],
+  "why": "leaves the North Fork trail near Second or Third Lake to the north face beside Dark Star",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_eclipsed_arete",
+  "from": "ca_venusian_blind",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Second Lake",
+    "distMi": 4.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ]
+   }
+  ],
+  "why": "leaves the trail near Second Lake; approach stated as mostly the same as Venusian Blind",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_mendenhall_couloir",
+  "from": "ca_dark_star_4",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Second Lake",
+    "distMi": 4.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ]
+   }
+  ],
+  "why": "leaves the trail near Second or Third Lake to the foot of the north-east face beside the Dark Star buttresses",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_planaria",
+  "from": "ca_dark_star_4",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Second Lake",
+    "distMi": 4.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ]
+   }
+  ],
+  "why": "same North Fork trail, which passes Second Lake before Third Lake; then it leaves the trail near Third Lake toward the wall right of Dark Star",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_austrian_arete",
+  "from": "ca_north_couloir_4",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Second Lake",
+    "distMi": 4.3,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105804351"
+    ]
+   }
+  ],
+  "why": "its base lies just above the glacier on the south-east face, reached by the same Big Pine Creek North Fork approach the other Thunderbolt routes use",
+  "unresolved": ""
+ },
+ {
+  "id": "ca_southwest_chute_1",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no approach text; side of the peak and trailhead not stated"
+ },
+ {
+  "id": "ca_don_t_be_a_square",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no trailhead or lake named in its text; Geometry Wall approach unclear"
+ },
+ {
+  "id": "ca_vogelsang_peak_standard_route",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no approach text; trailhead for the standard route not stated"
+ },
+ {
+  "id": "co_arrow_peak_east_ramp",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "no approach text; trailhead not stated"
+ },
+ {
+  "id": "co_arrow_spire_west_face",
+  "from": "co_arrow_spire",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Molas Pass Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105746140"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Elk Park",
+    "distMi": 4,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105746140"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Large beaver pond on Elk Creek",
+    "distMi": 8,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/105746140"
+    ]
+   }
+  ],
+  "why": "text starts car-to-car from Molas Pass and hikes the trail from the Beaver Ponds to the west side of the spire",
+  "unresolved": ""
+ }
+]

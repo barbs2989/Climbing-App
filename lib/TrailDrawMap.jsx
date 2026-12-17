@@ -1,7 +1,8 @@
 import { tx } from "./tapWords.js";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { loadLeaflet, applyBaseLayer } from "./mapKit";
+import { loadLeaflet, applyBaseLayer, BaseLayerToggle, LocateButton, useFollowMe } from "./mapKit";
+import { C as APP_C, WpIcon, wpColor, wpDivIcon } from "../ClimbMatchCore.jsx";
 import { loadUnits } from "./units-pref";
 import { MIN_RECORDED_PTS } from "./track";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
@@ -66,9 +67,9 @@ function dropNear(via, at, end, m = 40, toward) {
 // Remembered for the session, not across them: a climber tracing two crags in one sitting keeps the mode.
 let followDefault = false;
 
-/* `marks` names the two pins: the crag default (P parking, C crag), or the desktop drawing tool's
-   T trailhead and S summit / B base on a route that is not a crag. */
-const CRAG_MARKS = { start: "P", end: "C", startName: "the parking pin", endName: "the crag" };
+/* `marks` names the two pins as waypoint types: the crag default (the parking, a Trailhead, and the Crag), or the
+   desktop drawing tool's trailhead and summit / top of the climb on a route that is not a crag. */
+const CRAG_MARKS = { start: "Trailhead", end: "Crag", startName: "the parking pin", endName: "the crag" };
 const HIT = 32; // the whole hit box of an anchor or handle; the dot inside is smaller
 // The point ON the leg nearest a tap: the hit line is 18px wide, and a tap at its edge would otherwise bend the leg out to it.
 function onLeg(map, L, leg, latlng) {
@@ -84,7 +85,7 @@ function onLeg(map, L, leg, latlng) {
 // `initialShape` / `onShape` carry the line as anchors + routed points between two drawers (the
 // desktop tool hands its line to the submission sheet): flat `pts` alone would come back as one
 // anchor per routed point.
-export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title, active, initialShape, onShape, minPts }) {
+export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title, active, initialShape, onShape, minPts, disc = null, parkMode = false, onPark = null }) {
   const need = minPts || MIN_RECORDED_PTS; // what the host can do with the line needs this many points
   const mk = marks || CRAG_MARKS;
   const mapDiv = useRef(null), mapRef = useRef(null), tileRef = useRef(null), drawn = useRef([]);
@@ -117,6 +118,9 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   const startKey = start ? start.lat + "," + start.lng : "", endKey = end ? end.lat + "," + end.lng : "";
   const propsRef = useRef({ start, end, follow, setPts, onShape });
   propsRef.current = { start, end, follow, setPts, onShape };
+  // While `parkMode` is on, a tap on the bare map places the PARKING pin (onPark) instead of a trail point.
+  const parkRef = useRef(null);
+  parkRef.current = parkMode && onPark ? onPark : null;
 
   // The line is owned here (nodes); `pts` is written out, never read back after mount. A host that
   // wants the line cleared re-mounts the drawer (a new route) or uses its Clear.
@@ -353,6 +357,12 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   };
   const api = useRef(null);
   api.current = { append, insertAt, moveAnchor, select: (id) => setSelectedId((s) => (s === id ? null : id)), flushRedraw: () => { if (redrawAfterDrag.current) { redrawAfterDrag.current = false; setZoomN((z) => z + 1); } } };
+  // ONE MAP KIT (owner, 2026-12-02): a trail is often drawn standing at its foot, so the drawer carries the route
+  // map's "Me" button. The kit's controls take the APP palette: `C` here is the cut-down one each host hands the
+  // drawer for its own line and tools, which lacks the keys the shared buttons and the location dot are drawn in.
+  const me = useFollowMe(mapRef, { C: APP_C, zoom: 17 });
+  // The GPS sheet keeps the drawer mounted, hidden, while Record or Paste is open (`active` false): stop the watch then.
+  useEffect(() => { if (active === false) me.halt(); }, [active]); // eslint-disable-line react-hooks/exhaustive-deps -- runs when the drawer is hidden or shown; `me` is a new object every render and halt reads only refs and setters
   const exitFullscreen = () => { setFullscreen(false); setTimeout(() => { try { expandBtn.current && expandBtn.current.focus({ preventScroll: true }); } catch (e) {} }, 0); };
 
   // The Leaflet map is rebuilt when the drawer goes full screen or comes back (the box it lives in
@@ -371,7 +381,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
       // Leaflet swallows the click that ends a marker drag; the guard is for the browsers where it does not.
       // A double tap is ONE point: with doubleClickZoom off Leaflet still fires click twice, and the
       // first version zoomed AND dropped two points on top of each other.
-      map.on("click", (e) => { if (tapOk(e, "map")) api.current.append(e.latlng.lat, e.latlng.lng); });
+      map.on("click", (e) => { if (!tapOk(e, "map")) return; if (parkRef.current) parkRef.current({ lat: +e.latlng.lat.toFixed(6), lng: +e.latlng.lng.toFixed(6) }); else api.current.append(e.latlng.lat, e.latlng.lng); });
       // Which legs are long enough for a midpoint handle depends on the zoom, so a zoom redraws.
       map.on("zoomend", () => setZoomN((z) => z + 1));
       mapRef.current = map; genRef.current += 1; setReady(genRef.current);
@@ -417,10 +427,11 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
     drawn.current = [];
     const keep = (l) => { l.addTo(map); drawn.current.push(l); return l; };
     const dot = (size, fill, border, ring) => L.divIcon({ className: "", iconSize: [HIT, HIT], iconAnchor: [HIT / 2, HIT / 2], html: '<div style="width:' + size + "px;height:" + size + "px;margin:" + (HIT - size) / 2 + "px;border-radius:50%;background:" + fill + ";border:2px solid " + border + ";box-sizing:border-box;box-shadow:" + (ring ? "0 0 0 3px " + ring + "," : "") + '0 1px 4px rgba(0,0,0,.5)"></div>' });
-    const pin = (p, label, color) => keep(L.marker([p.lat, p.lng], { keyboard: false, interactive: false, icon: L.divIcon({ className: "", iconSize: [24, 24], iconAnchor: [12, 12], html: '<div style="width:24px;height:24px;border-radius:50%;background:' + color + ';border:2px solid #fff;color:#fff;font:700 12px/20px system-ui;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.5)">' + label + "</div>" }) }));
+    // The two ends are the route map's own pins (core's wpDivIcon): a Trailhead, and the Crag (its discipline's icon), Summit or Topout.
+    const pin = (p, t) => keep(L.marker([p.lat, p.lng], { keyboard: false, interactive: false, icon: wpDivIcon(L, t, undefined, null, disc) }));
     const { start: s0, end: e0 } = propsRef.current;
-    if (s0) pin(s0, mk.start, C.accent);
-    if (e0) pin(e0, mk.end, C.warning);
+    if (s0) pin(s0, mk.start);
+    if (e0) pin(e0, mk.end);
     // One polyline per leg, dashed while its trail is being looked up; a wide invisible twin takes the taps.
     for (let i = 1; i < nodes.length; i++) {
       const leg = legPts(nodes, i), n = nodes[i];
@@ -452,7 +463,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
     });
   // The pins are read through propsRef and keyed by VALUE (startKey/endKey): the host builds fresh
   // {lat,lng} objects every render, and keying on the objects rebuilt every layer per tick.
-  }, [nodes, ready, zoomN, startKey, endKey, selectedId, C.accent, C.warning, C.bg70, C.border, mk.start, mk.end]);
+  }, [nodes, ready, zoomN, startKey, endKey, selectedId, C.accent, C.warning, C.bg70, C.border, mk.start, mk.end, disc]);
 
   const flat = flatten(nodes), n = flat.length, selected = selectedId != null && nodes.some((x) => x.id === selectedId);
   const anyPending = nodes.some((x) => x.pending);
@@ -460,7 +471,9 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   const btn = { padding: "8px 11px", borderRadius: 8, border: "1px solid " + C.border, background: C.bg70, color: C.text, fontSize: 13, fontWeight: 600, cursor: "pointer" };
   const off = { opacity: 0.4, cursor: "default" };
   const b = (on) => (on ? btn : Object.assign({}, btn, off));
-  const layerBtns = ready ? <div style={{ position: "absolute", top: 7, left: 7, zIndex: 1000, display: "flex", gap: 3 }}>{[["topo", "Topo"], ["sat", "Satellite"], ["street", "Street"]].map(([k, lbl]) => <button key={k} onClick={() => setBaseLayer(k)} aria-current={baseLayer === k ? "true" : undefined} style={{ padding: "5px 8px", borderRadius: 6, border: "1px solid " + (baseLayer === k ? C.accent : C.border), background: C.bg, color: baseLayer === k ? C.accent : C.text70, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 6px rgba(0,0,0,0.4)" }}>{lbl}</button>)}</div> : null;
+  // The kit's layer row, the one every map carries (it was a smaller hand-drawn copy here, Topo first).
+  const layerBtns = ready ? <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={APP_C} /> : null;
+  const geoErr = me.err ? <div style={{ fontSize: 12, color: me.asking ? C.text70 : C.warning, marginTop: 6, lineHeight: 1.45 }}>{me.err}</div> : null;
   const status = n ? (n < need ? n + " of at least " + need + " points" : n + " points") + " · " + fmtTrailLen(pathLenM(flat)) + (anyPending ? " · following the trail…" : tx(" · tap to keep going")) : start ? tx("Tap the map along the trail, starting at " + mk.start) : tx("Tap where you park, then along the trail to " + mk.endName);
   const mapBox = (
     <div style={{ position: "relative", flex: fullscreen ? 1 : "none", minHeight: fullscreen ? 160 : 0 }}>
@@ -468,15 +481,17 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
       {!ready ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: C.text70, fontSize: 13, pointerEvents: "none", textAlign: "center", padding: 16 }}>{mapFail ? "The map couldn't load. Upload or paste a recorded track instead." : "Loading map…"}</div> : null}
       {layerBtns}
       {/* ⤢ to go full screen and ✕ to leave it, in the SAME spot on the map, as the area map has it. */}
-      {fullscreen ? null : <button ref={expandBtn} onClick={() => setFullscreen(true)} aria-label="Full screen" title="Full screen" style={Object.assign({}, POP_CLOSE_MEDIA, { position: "absolute", top: 7, right: 7, zIndex: 1000, background: C.bg, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" })}>⤢</button>}
-      {ready ? <div style={{ position: "absolute", bottom: 7, left: 7, right: 7, zIndex: 1000, background: "rgba(18,17,15,0.85)", borderRadius: 7, padding: "4px 8px", fontSize: 12, color: "#fff", textAlign: "center", pointerEvents: "none" }}>{status}</div> : null}
+      {fullscreen ? null : <button ref={expandBtn} onClick={() => setFullscreen(true)} aria-label="Full screen" title="Full screen" style={Object.assign({}, POP_CLOSE_MEDIA, { position: "absolute", top: 10, right: 10, zIndex: 1000, background: C.bg, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" })}>⤢</button>}
+      {ready ? <LocateButton me={me} C={APP_C} /> : null}
     </div>
   );
+  // The status line sits UNDER the map: drawn over its foot it covered the tile credit, which the tile licences require.
+  const statusEl = ready ? <div role="status" style={{ fontSize: 12, color: C.text, textAlign: "center", marginTop: 5, lineHeight: 1.4 }}>{status}</div> : null;
   const tools = (
     <>
-      <div style={{ display: "flex", gap: 6, marginTop: 8, flexWrap: "wrap" }}>
-        {start ? <button onClick={() => { if (!nodesRef.current.length) append(start.lat, start.lng); }} disabled={n > 0} style={b(!n)}>{"Start at " + mk.start}</button> : null}
-        {end ? <button onClick={() => append(end.lat, end.lng)} disabled={!n || atEnd} style={b(n && !atEnd)}>{"Finish at " + mk.end}</button> : null}
+      <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
+        {start ? <button onClick={() => { if (!nodesRef.current.length) append(start.lat, start.lng); }} disabled={n > 0} style={b(!n)}>{"Start at " + mk.startName}</button> : null}
+        {end ? <button onClick={() => append(end.lat, end.lng)} disabled={!n || atEnd} style={b(n && !atEnd)}>{"Finish at " + mk.endName}</button> : null}
         <button onClick={undo} disabled={!histN.undo} style={b(histN.undo)}>Undo</button>
         <button onClick={redo} disabled={!histN.redo} style={b(histN.redo)}>Redo</button>
         {selected ? <button onClick={() => deleteAnchor(selectedId)} style={Object.assign({}, btn, { border: "1px solid " + C.error, color: C.error })}>Delete point</button> : null}
@@ -485,21 +500,23 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
       </div>
       {note ? <div role="status" style={{ fontSize: 12, color: C.warning, margin: "8px 0 0", lineHeight: 1.45 }}>{note}</div> : null}
       <p style={{ fontSize: 12, color: C.text70, margin: "8px 0 0", lineHeight: 1.45 }}>
-        {start ? <><b style={{ color: C.accent }}>{mk.start}</b>{" is " + mk.startName + (end ? " and " : ". ")}</> : null}{end ? <><b style={{ color: C.warning }}>{mk.end}</b>{(start ? " " : " is ") + mk.endName + ". "}</> : null}
+        {start ? <><span style={{ color: wpColor(mk.start) }}><WpIcon t={mk.start} size={13} disc={disc} /></span>{" is " + mk.startName + (end ? " and " : ". ")}</> : null}{end ? <><span style={{ color: wpColor(mk.end) }}><WpIcon t={mk.end} size={13} disc={disc} /></span>{(start ? " " : " is ") + mk.endName + ". "}</> : null}
         {tx("Tap along the trail the way you walk it. Drag a point to move it, drag or tap the hollow dot between two points to add one, tap a point and Delete to remove it.")} <b>Follow trails</b> {tx("bends each leg along the mapped footpaths between your points, so a switchbacking path takes two taps.")} Zoom in: Topo shows mapped paths, Satellite shows the ones that aren't.
       </p>
     </>
   );
   if (fullscreen) {
     return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Draw the trail"} style={{ position: "fixed", inset: 0, zIndex: 10000, background: C.bg, padding: 12, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 9 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 9 }}>
         <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title || "Draw the trail"}</span>
         <button onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
       </div>
       {mapBox}
+      {statusEl}
+      {geoErr}
       {/* On a short screen (a phone on its side) the tools scroll under a map that keeps at least 160px. */}
       <div style={{ flexShrink: 1, minHeight: 0, maxHeight: "45%", overflowY: "auto", overscrollBehavior: "contain" }}>{tools}</div>
     </div>, document.body);
   }
-  return <div>{mapBox}{tools}</div>;
+  return <div>{mapBox}{statusEl}{geoErr}{tools}</div>;
 }

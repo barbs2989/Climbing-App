@@ -54,16 +54,33 @@ The plan, rollbacks and apply logs are kept beside the MP crawl in `~/dev/mp-dat
 ## 4. Apply log
 
 (see below; each batch re-reads every row through `fillBlanks`, area asserted)
-- 2026-11-26: **nothing written yet.** The DB slot was granted twice, but `dbslot.mjs check` read 2.1-4.2 s
-  each time, so the job backed off without writing. A 20-row pilot started once after a failed check. The
-  session stopped it before any write: no rollback file was created.
+- 2026-11-26: nothing written at first: the DB slot was granted twice, but `dbslot.mjs check` read 2.1-4.2 s
+  each time, so the job backed off.
+- 2026-11-26/27: plan rows 0-6,019 written (20-row pilot, then 800 and three batches of up to 2,000). All 6,020
+  were re-read and verified. The run then stopped because the OS killed it for low memory.
+- 2026-12-02: rows 6,020-6,219 written (200, no errors, each re-read by `fillBlanks`). The gate then read slow,
+  and the resume driver was killed for low memory while it waited for the slot. `--apply` no longer parses
+  the MP exports (it reads only `plan.json`), so a resumed run holds far less memory.
+- 2026-12-02 (later): rows 6,220-8,819 written by `drive.sh` (2,598 of 2,600: 999 + 600 + 999; each
+  `wrote pitches` line is a `fillBlanks` re-read). Two rows were refused because they were no longer blank. The gate
+  read slow twice, and the driver was then killed for low memory while it slept between batches.
+- 2026-12-02/03: rows 8,820-13,006 written by `drive.sh` (five batches; the script backed off several times
+  on slow reads). Rows 6,220-13,006 were then bulk re-read with the service key (`verify.mjs`): 6,780 carry
+  Mountain Project's count, 7 are held, none blank, none different.
+- **Total: all 13,007 plan rows handled. 12,998 counts written; 9 held on purpose** (the rows
+  `audit:prose-length` researched, where the description itemises a different count, #4079). The fill is
+  finished. Rollbacks: `~/dev/mp-data/_mp/_pitches/rollback-*.json`.
+- DIFFERS (358) decision: **left as stored.** A stored count can be a researched one, and a mismatch with MP is
+  a fingerprint, not proof (standing rule). The list stays in `differs-and-conflicts.json`.
 
-### How to resume
+### How to re-run (the plan is complete; this is for counts on routes added later)
+0. Rebuild the plan first: run the script without `--apply`, with `MP_DIR=~/dev/mp-data/_mp`. Then use
+   K = 0 in step 3.
 1. Symlink `.env`, `.env.local` and `supabase/.temp` from the main checkout. Then `node ~/dev/db-throttle/dbslot.mjs acquire <id>`,
    and only continue once `node ~/dev/db-throttle/dbslot.mjs check` exits 0.
 2. Pilot: `MP_DIR=~/dev/mp-data/_mp node scripts/pipeline/fill-pitches-from-mp.mjs --apply --limit 20`.
    It writes from the saved `~/dev/mp-data/_mp/_pitches/plan.json` (no catalog re-read). Then re-read those 20 ids.
-3. Batches: `--apply --offset K --limit 2000` (K = 20, 2020, 4020 ... up to 13,007). Run `dbslot check` between
+3. Batches: `--apply --offset K --limit 1000`, continuing to the end of the plan. Run `dbslot check` between
    batches. The script stops by itself when the gate says slow, and prints the offset to resume from. Each write
    goes through `fillBlanks` (area asserted, the value must still be blank or 0, re-read reconciled), and the
    rollback is written before the first write.

@@ -1,0 +1,23 @@
+{
+ "batch": 17,
+ "pairs": [
+  {"a":"wa_cannon_mountain_northwest_ridge","b":"wa_enchantment_peak_east_ridge","note":"Both are reached from the Stuart Lake trailhead: the Cannon Mountain northwest ridge, then across Prusik Pass to Enchantment Peak's east ridge, with the return over Aasgard Pass.","sources":["https://www.wta.org/go-hiking/trip-reports/trip_report-2026-09-15.123009946717","https://www.nwhikers.net/forums/viewtopic.php?t=7961939","http://www.willhiteweb.com/washington_climbing/little_annunpurna/cannon_enchantment_085.htm"],"confidence":"high","evidence":"WTA report loops Cannon NW ridge back via Prusik Pass and Aasgard; NWHikers day plan combined Cannon and Enchantment Peak via Prusik Pass; willhiteweb lists both together."},
+  {"a":"wa_cannon_mountain_south_slopes","b":"wa_enchantment_peak_east_ridge","note":"Both can be done from a camp at the Snow Lakes: Cannon Mountain's south slopes and Enchantment Peak, which is reached from the upper basin via Prusik Pass.","sources":["https://www.mountaineers.org/activities/trip-reports/cannon-mountain-via-southeast-approach-and-mcclellan-peak-scramble-overnight-trip","https://www.wta.org/go-hiking/trip-reports/trip_report-2025-06-24.183505744203"],"confidence":"medium","evidence":"Overnight Mountaineers/WTA report from Upper Snow Lakes camp lists Cannon, McClellan and Enchantment Peak as summits of one trip."},
+  {"a":"wa_nw_ridge_2","b":"wa_dragontail_peak_east_ridge_aasgard_pass","note":"Both start at the Stuart Lake trailhead and use the Colchuck Lake approach, so Colchuck Balanced Rock's northwest ridge and Dragontail Peak can fill separate days of one stay.","sources":["https://stephabegg.com/?p=8703","https://stephabegg.com/trip-reports/washington/cbr-nw-ridge/"],"confidence":"medium","evidence":"One blogger climbed Dragontail (descending Aasgard Pass) on one day and the Balanced Rock northwest ridge two days later, both via Colchuck Lake."}
+ ],
+ "searched": [
+  {"peak":"Mount Stuart","result":"no page joins it to a neighbour"},
+  {"peak":"Cannon Mountain","result":"pair"},
+  {"peak":"Three Musketeers Ridge","result":"no page joins it to a neighbour"},
+  {"peak":"Colchuck Balanced Rock","result":"pair"},
+  {"peak":"The Temple","result":"no page joins it to a neighbour (pairing with The High Priest is attested but that peak is not in this input)"},
+  {"peak":"Enchantment Peak","result":"pair"},
+  {"peak":"Prusik Peak","result":"no page joins it to a neighbour"},
+  {"peak":"Stuart Range Traverses","result":"no page joins it to a neighbour"},
+  {"peak":"Stuart Lake Basin","result":"skipped: ice venue only"},
+  {"peak":"Viviane Campsite","result":"no page joins it to a neighbour"},
+  {"peak":"Dragontail Peak","result":"pair"}
+ ],
+ "none": 40,
+ "remarks": "cross-batch: wa_the_temple_south_ridge with The High Priest (Mountaineers review says parties on a longer weekend climb both; High Priest not in this input). Dragontail route chosen is the Aasgard Pass one while the source describes a Colchuck Glacier/col ascent; reviewer may prefer another Dragontail line. wa_the_temple_south_ridge is named 'West Side'. Other Colchuck Balanced Rock routes were not paired for lack of pages."
+}

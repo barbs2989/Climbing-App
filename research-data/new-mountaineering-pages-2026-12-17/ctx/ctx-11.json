@@ -1,0 +1,446 @@
+[
+ {
+  "id": "nv_charleston_peak_south_loop_trail",
+  "area_id": "nv_charleston_peak",
+  "state": "Nevada",
+  "peak": "Charleston Peak",
+  "route": "South Loop Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 36.2716,
+   "lng": -115.6956,
+   "elevation_ft": 11916
+  },
+  "stored": {
+   "gain_ft": 4300,
+   "dist_km": 13.4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "South Loop Trail",
+   "grade": "Class 1 trail",
+   "trailhead": "Cathedral Rock Picnic Area, SR-157",
+   "sources": [
+    "https://summitpost.org/south-loop-trail/156402",
+    "https://en.wikipedia.org/wiki/Charleston_Peak"
+   ],
+   "note": "8.3 mi one way. Catalog has region nv_mount_charleston only, so peak area is null."
+  }
+ },
+ {
+  "id": "nv_charleston_peak_north_loop_trail",
+  "area_id": "nv_charleston_peak",
+  "state": "Nevada",
+  "peak": "Charleston Peak",
+  "route": "North Loop Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 36.2716,
+   "lng": -115.6956,
+   "elevation_ft": 11916
+  },
+  "stored": {
+   "gain_ft": 4500,
+   "dist_km": 13.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "North Loop / Trail Canyon Trail",
+   "grade": "Class 1 trail",
+   "trailhead": "North Loop TH (SR-158) or Trail Canyon TH",
+   "sources": [
+    "https://www.summitpost.org/route/156418/north-loop-trail-canyon.html",
+    "https://en.wikipedia.org/wiki/Charleston_Peak"
+   ],
+   "note": "SummitPost: ~8.5 mi one way (6.5 North Loop plus 2 mi Trail Canyon connector)."
+  }
+ },
+ {
+  "id": "nv_griffith_peak_griffith_peak_trail",
+  "area_id": "nv_griffith_peak",
+  "state": "Nevada",
+  "peak": "Griffith Peak",
+  "route": "Griffith Peak Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 36.2325,
+   "lng": -115.645,
+   "elevation_ft": 11056
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Griffith Peak Trail",
+   "grade": "Class 1-2 (South Loop Trail to Griffith)",
+   "trailhead": "Cathedral Rock TH, SR-157 (not Lee Canyon)",
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/153436/griffith-peak.html",
+    "https://en.wikipedia.org/wiki/Griffith_Peak"
+   ],
+   "note": "Candidate trailhead Lee Canyon is wrong. SummitPost notes part of the land east of the summit was closed (2018 comment); check current access."
+  }
+ },
+ {
+  "id": "nv_jeff_davis_peak_north_slope",
+  "area_id": "nv_jeff_davis_peak",
+  "state": "Nevada",
+  "peak": "Jeff Davis Peak",
+  "route": "North Slope",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 38.9886,
+   "lng": -114.296,
+   "elevation_ft": 12771
+  },
+  "stored": {
+   "gain_ft": 3600,
+   "dist_km": 7.2
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Standard route",
+   "grade": "Class 2-3 (Wheeler traverse / North Slope)",
+   "trailhead": "Wheeler Peak Campground / Bristlecone trailhead, Great Basin NP",
+   "sources": [
+    "https://www.summitpost.org/jeff-davis-peak/153055",
+    "https://desertpeaks.org/archives/dps00601.htm",
+    "http://cpinthebackcountry.blogspot.com/2008/06/nevadas-3rd-highest-jeff-davis-peak.html"
+   ],
+   "note": "Three pages agree: north slope class 2-3 via the Bristlecone grove and the Wheeler-Jeff Davis cirque, optional traverse to Wheeler (class 2). Loop figures 9 mi/3,500-3,600 ft (SummitPost, blog); Desert Peaks says about 10 mi/3,600 ft. Park asks hikers to stay on trail in the bristlecone grove."
+  }
+ },
+ {
+  "id": "nv_mount_moriah_northwest_ridge",
+  "area_id": "nv_mount_moriah",
+  "state": "Nevada",
+  "peak": "Mount Moriah",
+  "route": "Northwest Ridge",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 39.2732,
+   "lng": -114.1988,
+   "elevation_ft": 12067
+  },
+  "stored": {
+   "gain_ft": 2500,
+   "dist_km": 4.4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Standard route",
+   "grade": "Class 2 (Northwest Ridge)",
+   "trailhead": "FR 469 bend, 4WD, off US-6",
+   "sources": [
+    "https://summitpost.org/northwest-ridge/200159",
+    "https://stavislost.com/hikes/trail/mount-moriah-loop-via-hendrys-creek/",
+    "https://desertpeaks.org/archives/dps00252.htm",
+    "https://girlonahike.com/?p=18546"
+   ],
+   "note": "SummitPost Northwest Ridge from the end of the 4WD road on FR 469: class 2, 5.5 mi round trip, 2,500 ft. Desert Peaks: 5 mi, 2,200 ft, class 1 loop. Big Canyon trailhead version about 9 mi, 2,000 ft (Girl on a Hike). Hendry Creek loop much longer (9,800 ft net). Summit 12,067-12,073 ft depending on source."
+  }
+ },
+ {
+  "id": "nv_mummy_mountain_standard_route",
+  "area_id": "nv_mummy_mountain",
+  "state": "Nevada",
+  "peak": "Mummy Mountain",
+  "route": "Standard Route",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 36.2994,
+   "lng": -115.6486,
+   "elevation_ft": 11533
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Standard route",
+   "grade": "Class 3 chute at the summit",
+   "trailhead": "Trail Canyon or North Loop TH",
+   "sources": [
+    "https://www.summitpost.org/mummy-mountain-nv/153403",
+    "https://en.wikipedia.org/wiki/Mummy_Mountain_(Nevada)"
+   ],
+   "note": "Most common route is North Loop to the ridge, then a Class 3 chute to the plateau."
+  }
+ },
+ {
+  "id": "nv_ruby_dome_from_lamoille_canyon",
+  "area_id": "nv_ruby_dome",
+  "state": "Nevada",
+  "peak": "Ruby Dome",
+  "route": "from Lamoille Canyon",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.6217,
+   "lng": -115.4754,
+   "elevation_ft": 11387
+  },
+  "stored": {
+   "gain_ft": 4865,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Standard route from Lamoille Canyon",
+   "grade": "Class 2",
+   "trailhead": "Griswold TH, Ruby Mountains",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ruby_Dome",
+    "https://fastestknowntime.com/comment/7237"
+   ],
+   "note": "Griswold Lake route, off-trail cairns after the lake. FKT page lists 4.7 mi and 4,865 ft; unclear if one way, so length left null. Lamoille Canyon is the access valley."
+  }
+ },
+ {
+  "id": "nv_turtlehead_peak_turtlehead_peak_trail",
+  "area_id": "nv_turtlehead_peak",
+  "state": "Nevada",
+  "peak": "Turtlehead Peak",
+  "route": "Turtlehead Peak Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 36.1803,
+   "lng": -115.4456,
+   "elevation_ft": 6324
+  },
+  "stored": {
+   "gain_ft": 2000,
+   "dist_km": 4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Standard scramble",
+   "grade": "Class 1-2",
+   "trailhead": "Sandstone Quarry (Red Rock Canyon NCA scenic drive)",
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/150683/turtlehead-peak.html",
+    "https://www.americansouthwest.net/nevada/red_rock_canyon/turtlehead-peak-trail.html"
+   ],
+   "note": "North-slope trail, 2.5 mi each way, no technical climbing; SummitPost rates it class 1-2 (walk-up, so mountaineering under the app rule, not scrambling). Best name: Turtlehead Peak Trail."
+  }
+ },
+ {
+  "id": "nv_wheeler_peak_wheeler_peak_summit_trail",
+  "area_id": "nv_wheeler_peak",
+  "state": "Nevada",
+  "peak": "Wheeler Peak",
+  "route": "Wheeler Peak Summit Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 38.9861,
+   "lng": -114.3133,
+   "elevation_ft": 13065
+  },
+  "stored": {
+   "gain_ft": 3100,
+   "dist_km": 6.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Wheeler Peak Summit Trail",
+   "grade": "Class 1",
+   "trailhead": "Summit TH, end of Wheeler Peak Scenic Drive",
+   "sources": [
+    "https://www.nps.gov/thingstodo/hike-to-wheeler-peak.htm",
+    "https://en.wikipedia.org/wiki/Wheeler_Peak_(Nevada)"
+   ],
+   "note": "NPS: 8.6 mi, 3,100 ft gain, start at Summit Trailhead (about 10,160 ft), strenuous, storm danger above treeline after the saddle. Wikipedia: summit 13,065 ft, class 1 summit trail."
+  }
+ },
+ {
+  "id": "nh_mount_adams_air_line",
+  "area_id": "nh_mount_adams",
+  "state": "New Hampshire",
+  "peak": "Mount Adams",
+  "route": "Air Line",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.3206,
+   "lng": -71.2914,
+   "elevation_ft": 5793
+  },
+  "stored": {
+   "gain_ft": 4500,
+   "dist_km": 6.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Air Line Trail",
+   "grade": "Class 2-3",
+   "trailhead": "Appalachia trailhead, US 2, Randolph",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Adams_(New_Hampshire)",
+    "https://bmhatfield.github.io/white-mountains/npresi.html",
+    "https://www.4000footers.com/adams.shtml"
+   ],
+   "note": "One guide's book-time table lists the Air Line at 8.6 mi round trip and 4,500 ft. The top is exposed and the knife-edge of Durant Ridge is mostly a view, not a hazard. Another guide puts the summit at 5,774 ft; Wikipedia says 5,793."
+  }
+ },
+ {
+  "id": "nh_mount_adams_valley_way",
+  "area_id": "nh_mount_adams",
+  "state": "New Hampshire",
+  "peak": "Mount Adams",
+  "route": "Valley Way",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.3206,
+   "lng": -71.2914,
+   "elevation_ft": 5793
+  },
+  "stored": {
+   "gain_ft": 4500,
+   "dist_km": 7.2
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Valley Way (to Madison Spring Hut, then Star Lake Trail)",
+   "grade": "Class 1",
+   "trailhead": "Appalachia trailhead, US 2, Randolph",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Adams_(New_Hampshire)",
+    "https://bmhatfield.github.io/white-mountains/npresi.html",
+    "https://www.4000footers.com/adams.shtml"
+   ],
+   "note": "Valley Way reaches Madison Hut in 3.8 mi and 3,550 ft; the hut-to-summit finish is on top. The guide lists Valley/Scar/Air Line at 10.0 mi rt. The 9 mi figure is the input's, not read directly. Easiest and best-protected ascent."
+  }
+ },
+ {
+  "id": "nh_mount_adams_king_ravine_trail",
+  "area_id": "nh_mount_adams",
+  "state": "New Hampshire",
+  "peak": "Mount Adams",
+  "route": "King Ravine Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.3206,
+   "lng": -71.2914,
+   "elevation_ft": 5793
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "King Ravine Trail (via Lowe's Path)",
+   "grade": "Class 3",
+   "trailhead": "Appalachia trailhead, US 2, Randolph (Lowe's Path starts at Lowe's Store; SummitPost routes through Appalachia)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Adams_(New_Hampshire)",
+    "https://www.summitpost.org/king-ravine-trail/164794"
+   ],
+   "note": "SummitPost rates it Class 1-3; the trail branches left from Lowe's Path at 1.8 mi, climbs boulders across the ravine floor and then the steep headwall, joining the Air Line about 0.5 mi below the summit. Length and gain not read on a page. Catalog holds King Ravine ice and snow climbs, not this trail."
+  }
+ }
+]

@@ -1,0 +1,464 @@
+[
+ {
+  "route": "ut_ff2",
+  "field": "character",
+  "claim": "4 cruxes: fist roof, thin hands/lieback corner, roof, thin fingers oblique corner; 10+ per Bloom guide",
+  "verdict": "not-on-page",
+  "page_says": "page says 'four different cruxes' (word); 10+ rating is stated"
+ },
+ {
+  "route": "ut_ff2",
+  "field": "hazards",
+  "claim": "suspect/dubious rock, an edge broke off; decking risk at ledge before crux 2; can split into 2 pitches at ledge",
+  "verdict": "not-on-page",
+  "page_says": "page says 'two pitches', 'crux two' (words)"
+ },
+ {
+  "route": "ut_fin_wall_lightning_lizard",
+  "field": "anchor",
+  "claim": "2 bolts with rap rings atop west-facing side of tower",
+  "verdict": "not-on-page",
+  "page_says": "page spells 'Two-bolt anchor'"
+ },
+ {
+  "route": "ut_fin_wall_lightning_lizard",
+  "field": "bolts",
+  "claim": "2-bolt anchor only",
+  "verdict": "not-on-page",
+  "page_says": "page spells 'Two-bolt anchor'"
+ },
+ {
+  "route": "ut_jewel_of_denial",
+  "field": "character",
+  "claim": "10 ft OW start closing to 1\" crack; lieback/jam crux 15 ft; face moves; chimney; roof move; hands in corner",
+  "verdict": "not-on-page",
+  "page_says": "page says 'a one inch crack' (word)"
+ },
+ {
+  "route": "ut_hurt_locker_area_master_lock",
+  "field": "rack",
+  "claim": ".4 (maybe .3), 2 of .4, heavy on .75",
+  "verdict": "not-on-page",
+  "page_says": "page gives '.4- 2' (a range) and '.4 ... might even want a .3'; no '2 of .4'"
+ },
+ {
+  "route": "ut_ied",
+  "field": "rack",
+  "claim": "many tiny cams purple to red C3/green Alien, 3-4 pieces in .3/yellow Alien/.4 range",
+  "verdict": "not-on-page",
+  "page_says": "page says 'three or four pieces' (words)"
+ },
+ {
+  "route": "ut_felix",
+  "field": "bolts",
+  "claim": "1 bolt on high face sequence",
+  "verdict": "not-on-page",
+  "page_says": "page says 'protected by a bolt' (no digit)"
+ },
+ {
+  "route": "ut_free_berlin",
+  "field": "character",
+  "claim": "P1 steep left-facing corner hand jams to slab, ledges; P2 left-facing corner hands to big hands/fists, then fingers to hands face-holds",
+  "verdict": "not-on-page",
+  "page_says": "page says 'Pitch one' / 'Pitch two' (words)"
+ },
+ {
+  "route": "ut_hairbald",
+  "field": "bolts",
+  "claim": "fixed pin P2; 1-2 bolts P3",
+  "verdict": "not-on-page",
+  "page_says": "page says 'a bolt(or two)'; '1-2' not stated as digits"
+ },
+ {
+  "route": "ut_holy_catrimony",
+  "field": "rack",
+  "claim": "offset nuts, doubles tiny to #3 Camalot, shallow #00 TCU",
+  "verdict": "not-on-page",
+  "page_says": "#3 is in Protection, #00 tcu is in Description; not contiguous"
+ },
+ {
+  "route": "ut_holy_catrimony",
+  "field": "anchor",
+  "claim": "2-bolt anchor, rappel",
+  "verdict": "not-on-page",
+  "page_says": "page spells 'two bolt anchor'"
+ },
+ {
+  "route": "ut_holy_catrimony",
+  "field": "descent",
+  "claim": "rappel from 2-bolt anchor",
+  "verdict": "not-on-page",
+  "page_says": "page spells 'two bolt anchor'"
+ },
+ {
+  "route": "ut_fistful_of_dollars",
+  "field": "bolts",
+  "claim": "4-bolt anchor",
+  "verdict": "not-on-page",
+  "page_says": "page says '(four bolts)' in words"
+ },
+ {
+  "route": "ut_gobbler_the",
+  "field": "rack",
+  "claim": "1 .3, 3 .5, 3 .75, 4 #1, 2 #2",
+  "verdict": "not-on-page",
+  "page_says": "page spells counts in words (One .3, Three .5's, ...)"
+ },
+ {
+  "route": "ut_h_man",
+  "field": "character",
+  "claim": "P1 hands to rattly fists from right-facing corner; P2 rattly fists; lots of laybacking",
+  "verdict": "not-on-page",
+  "page_says": "page says 'first pitch' / 'Second pitch' in words"
+ },
+ {
+  "route": "ut_h_man",
+  "field": "location",
+  "claim": "between Beers Later (5.10+) and The Crowning (5.10-); name stone at base",
+  "verdict": "not-on-page",
+  "page_says": "page writes the neighbour grades as 5:10+ and 5:10- (colon), not 5.10"
+ },
+ {
+  "route": "ut_fire_roasted_starfish",
+  "field": "rack",
+  "claim": "doubles red C3 to 1\" with extra .75\"; build anchor with 1.5\" and 2\" on arrival",
+  "verdict": "not-on-page",
+  "page_says": "protection says 'red C3's-1\" with extra 0.75\"'; the 1.5\" and 2\" anchor pieces are in the Location text, a separate field"
+ },
+ {
+  "route": "ut_ham_on_rye",
+  "field": "hazards",
+  "claim": "chossy start, dirty; major rockfall in area ~2005-06",
+  "verdict": "not-on-page",
+  "page_says": "page says \"around '05-'06\", not 2005-06"
+ },
+ {
+  "route": "ut_hamburger_rock_bermuda_triangle",
+  "field": "character",
+  "claim": "low right-to-left jug traverse, few feet, smearing needed",
+  "verdict": "not-on-page",
+  "page_says": "held: verifier flagged as a soft confirmation"
+ },
+ {
+  "route": "ut_jarni_zvrat_ky",
+  "field": "rack",
+  "claim": "5 blue TCU, 3 x 1\", 5 x #1, 1 #2, 3 x .4, 1 #4, 1 #3, 2 x .75, 00 C3s for roof",
+  "verdict": "not-on-page",
+  "page_says": "(5) blue tcus etc. is in Protection; '00 C3's' is in Description; not contiguous"
+ },
+ {
+  "route": "ut_jarni_zvrat_ky",
+  "field": "location",
+  "claim": "left of Binou's Crack 5.9 and Half Man/Half Alligator Shark 5.13; next to a tree; no plaque",
+  "verdict": "not-on-page",
+  "page_says": "page self-corrects: 'Left of Binou's Crack 5.9  I mean left of Half Man/Half Alligator Shark 5.13 R' - claim reads both as positions"
+ },
+ {
+  "route": "ut_habitado_el_guapo",
+  "field": "character",
+  "claim": "stem box with twin cracks, overhanging 6s and a 7, back to 5 and 4 at anchor",
+  "verdict": "not-on-page",
+  "page_says": "page says 'sixes', 'seven', 'five and four' (words)"
+ },
+ {
+  "route": "ut_habitado_hobbit_tito",
+  "field": "hazards",
+  "claim": "plaque-derived name/FA is a guess",
+  "verdict": "not-on-page",
+  "page_says": "held: verifier flagged as a soft confirmation"
+ },
+ {
+  "route": "ut_habitado_shayna_s_first_big_wall",
+  "field": "character",
+  "claim": "off-fingers, tight hands, bulge, wider pods, steeper off-fingers over 2nd bulge",
+  "verdict": "not-on-page",
+  "page_says": "page says 'second bulge' in words"
+ },
+ {
+  "route": "ut_holiday_pay",
+  "field": "hazards",
+  "claim": "small loose blocks removed; remaining blocks look solid; rocks on ledge half way",
+  "verdict": "differs",
+  "page_says": "The blocks seem solid; page does not mention small loose blocks removed or rocks on a ledge half way"
+ },
+ {
+  "route": "ut_humping_action",
+  "field": "hazards",
+  "claim": "not best rock; contributor feels 5.10+ vs 5.11- in book",
+  "verdict": "not-on-page",
+  "page_says": "held: verifier flagged as a soft confirmation"
+ },
+ {
+  "route": "ut_induced_labor",
+  "field": "rack",
+  "claim": "(2) green C3-.75, (1) #1 to new #5, (3) #6; blue bros possible",
+  "verdict": "not-on-page",
+  "page_says": "held: verifier flagged as a soft confirmation"
+ },
+ {
+  "route": "ut_insane_in_the_membrane",
+  "field": "location",
+  "claim": "left side of short pillar, ~1 min left of Pit of Despair",
+  "verdict": "not-on-page",
+  "page_says": "page says 'about a minute' (word)"
+ },
+ {
+  "route": "ut_jews_on_crack",
+  "field": "*",
+  "claim": "no page",
+  "verdict": "not found",
+  "page_says": ""
+ },
+ {
+  "route": "ut_jive_crack",
+  "field": "bolts",
+  "claim": "1 bolt + 1 drilled angle at anchor",
+  "verdict": "not-on-page",
+  "page_says": "page says 'one bolt and one drilled angle' in words"
+ },
+ {
+  "route": "ut_fisticuffs",
+  "field": "hazards",
+  "claim": "remote",
+  "verdict": "not-on-page",
+  "page_says": "held: verifier flagged as a soft confirmation"
+ },
+ {
+  "route": "ut_good_boy",
+  "field": "location",
+  "claim": "~100 ft left of Dangerous Lesions (13-); left-facing corner above small cave",
+  "verdict": "not-on-page",
+  "page_says": "page says 'a hundred feet' (word)"
+ },
+ {
+  "route": "ut_gunsmoke_3",
+  "field": "*",
+  "claim": "no page",
+  "verdict": "not found",
+  "page_says": ""
+ },
+ {
+  "route": "ut_jane_fonda_s_total_body_workout",
+  "field": "descent",
+  "claim": "170 ft anchor-to-ground length stated",
+  "verdict": "differs",
+  "page_says": "3 bolt anchor, 170 feet. (no mention of descent or anchor-to-ground)"
+ },
+ {
+  "route": "ut_infidel",
+  "field": "rack",
+  "claim": "thin to wide hands, one 5 inch piece",
+  "verdict": "not-on-page",
+  "page_says": "page says 'five inch' in words"
+ },
+ {
+  "route": "ut_instagram_whore",
+  "field": "*",
+  "claim": "no page",
+  "verdict": "not found",
+  "page_says": ""
+ },
+ {
+  "route": "ut_h_train",
+  "field": "character",
+  "claim": "one of 3 cracks up flare 30 ft, 6 inch crack, then diagonal cupped hands",
+  "verdict": "not-on-page",
+  "page_says": "page says 'one of three cracks' in words"
+ },
+ {
+  "route": "ut_high_horse_work_horse",
+  "field": "character",
+  "claim": "6/7 inch crack",
+  "verdict": "not-on-page",
+  "page_says": ""
+ },
+ {
+  "route": "ut_gash_the_chim_101",
+  "field": "location",
+  "claim": "5 ft L of Jutting Flake",
+  "verdict": "not-on-page",
+  "page_says": "page says 'Five feet left' (word)"
+ },
+ {
+  "route": "ut_heel_hook_mastery",
+  "field": "rack",
+  "claim": "none, boulder; spotter",
+  "verdict": "not-on-page",
+  "page_says": "held: verifier flagged as a soft confirmation"
+ },
+ {
+  "route": "ut_jesus_gave_me_beta",
+  "field": "rack",
+  "claim": "#2-#5 Camalots, a couple #4 for crux",
+  "verdict": "not-on-page",
+  "page_says": "page says 'a couple fours' in words"
+ },
+ {
+  "route": "ut_jesus_gave_me_beta",
+  "field": "bolts",
+  "claim": "two anchor bolts",
+  "verdict": "not-on-page",
+  "page_says": "held: verifier flagged as a soft confirmation"
+ },
+ {
+  "route": "ut_fishing_for_trango",
+  "field": "location",
+  "claim": "~50 ft R of 38 Special",
+  "verdict": "not-on-page",
+  "page_says": "page says 'Fifty feet or so right of 38 Special' (word)"
+ },
+ {
+  "route": "ut_gingivitis",
+  "field": "character",
+  "claim": "corner; P1 loose sandy, P2 thin hands/hands flake",
+  "verdict": "not-on-page",
+  "page_says": "page says 'first pitch'/'second pitch' in words, no P1/P2"
+ },
+ {
+  "route": "ut_gingivitis",
+  "field": "hazards",
+  "claim": "P1 loose hollow sandy rock",
+  "verdict": "not-on-page",
+  "page_says": "page says 'first pitch' in words, no P1"
+ },
+ {
+  "route": "ut_horsefly",
+  "field": "rack",
+  "claim": "rack leaves out gear the page lists",
+  "verdict": "incomplete",
+  "page_says": ""
+ },
+ {
+  "route": "ut_giulia",
+  "field": "*",
+  "claim": "no page",
+  "verdict": "not found",
+  "page_says": ""
+ },
+ {
+  "route": "ut_feliz_de_fin",
+  "field": "grade",
+  "claim": "stored 5.10",
+  "verdict": "one source differs",
+  "page_says": "5.10+"
+ },
+ {
+  "route": "ut_finger_fun",
+  "field": "pitches",
+  "claim": "stored 0 (invalid)",
+  "verdict": "text describes more than one pitch; type line gives no count",
+  "page_says": "Trad, 120 ft (36 m)"
+ },
+ {
+  "route": "ut_fledge",
+  "field": "grade",
+  "claim": "stored 5.7",
+  "verdict": "one source differs",
+  "page_says": "5.8"
+ },
+ {
+  "route": "ut_girl_next_door",
+  "field": "grade",
+  "claim": "stored 5.8",
+  "verdict": "one source differs",
+  "page_says": "5.9"
+ },
+ {
+  "route": "ut_gnar",
+  "field": "grade",
+  "claim": "stored 5.8+",
+  "verdict": "one source differs",
+  "page_says": "5.10-"
+ },
+ {
+  "route": "ut_good_excuse",
+  "field": "grade",
+  "claim": "stored 5.9",
+  "verdict": "one source differs",
+  "page_says": "5.9+"
+ },
+ {
+  "route": "ut_habitado_el_hada_travieso",
+  "field": "grade",
+  "claim": "stored 5.11d R",
+  "verdict": "one source differs",
+  "page_says": "5.11d"
+ },
+ {
+  "route": "ut_habitado_step_inside_my_hyundai",
+  "field": "grade",
+  "claim": "stored 5.11-",
+  "verdict": "one source differs",
+  "page_says": "5.10+"
+ },
+ {
+  "route": "ut_habitado_torro",
+  "field": "grade",
+  "claim": "stored 5.10",
+  "verdict": "one source differs",
+  "page_says": "5.10+"
+ },
+ {
+  "route": "ut_hail_of_a_beach",
+  "field": "pitches",
+  "claim": "stored 0 (invalid)",
+  "verdict": "no count on the page",
+  "page_says": "Trad"
+ },
+ {
+  "route": "ut_he_brews",
+  "field": "grade",
+  "claim": "stored 5.10+",
+  "verdict": "one source differs",
+  "page_says": "5.11a"
+ },
+ {
+  "route": "ut_hip_power",
+  "field": "grade",
+  "claim": "stored 5.10",
+  "verdict": "one source differs",
+  "page_says": "5.10-"
+ },
+ {
+  "route": "ut_hydroponic_pork",
+  "field": "pitches",
+  "claim": "stored 0 (invalid)",
+  "verdict": "no count on the page",
+  "page_says": "Trad"
+ },
+ {
+  "route": "ut_inigo_montoya",
+  "field": "grade",
+  "claim": "stored 5.10d",
+  "verdict": "one source differs",
+  "page_says": "5.11a"
+ },
+ {
+  "route": "ut_jack_the_ripper",
+  "field": "pitches",
+  "claim": "stored 0 (invalid)",
+  "verdict": "text describes more than one pitch; type line gives no count",
+  "page_says": "Trad, 80 ft (24 m)"
+ },
+ {
+  "route": "ut_jesus_gave_me_beta",
+  "field": "grade",
+  "claim": "stored 5.11-",
+  "verdict": "one source differs",
+  "page_says": "5.11b"
+ },
+ {
+  "route": "ut_jewel_of_denial",
+  "field": "grade",
+  "claim": "stored 5.11-",
+  "verdict": "one source differs",
+  "page_says": "5.11a/b"
+ },
+ {
+  "route": "ut_jive_crack",
+  "field": "grade",
+  "claim": "stored 5.11",
+  "verdict": "one source differs",
+  "page_says": "5.11c"
+ }
+]

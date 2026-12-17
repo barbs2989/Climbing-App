@@ -13,7 +13,12 @@
 //   4. an alpine route with no waypoints draws the TRIP PROFILE heading and an empty state that opens the
 //      waypoint editor; a car-to-car route's empty state opens the timing editor instead;
 //   5. a roadside ice line with no waypoints draws nothing (it has no legs to split);
-//   6. the distances path never reads a coordinate: a waypoint list with no lat/lng still has legs.
+//   6. the distances path never reads a coordinate: a waypoint list with no lat/lng still has legs;
+//   9. with no summit distance and no one-way figure of the route's own, the legs run to the farthest stated
+//      waypoint, timed by the walk model leg by leg, and the card says where they stop (2026-12-02);
+//  10. a LOOP or point to point draws its legs UP only, measured on their own figures (the route's distance is the
+//      whole outing, so nothing is split), no DOWN, and says the way down is in DESCENT; with no summit distance it
+//      draws no partial legs, since a loop's farthest stated point may be on the way down (2026-12-16).
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -98,9 +103,36 @@ const noTh = { ...base, waypoints: wps.slice(1), approachLogistics: { trailhead:
 const nth = tp(noTh);
 ok("no trailhead waypoint: the legs start at the route's trailhead, at 0", !!nth.legs && nth.legs.up.length === 3 && nth.legs.up[0].from.name === "Lake Road End", nth.reason || (nth.legs && nth.legs.up[0].from.name));
 
+// 9. No summit distance and no one-way figure of the route's own: the legs run to the farthest stated waypoint,
+//    each timed by the walk model on its own figures, and the card says where they stop (2026-12-02).
+const part = { ...base, distKm: null, gainFt: null, gainM: null, lossFt: null, lossM: null, waypoints: [wps[0], wps[1], wps[2], { ...wps[3], distMi: null }] };
+const pp = tp(part);
+ok("no summit distance, no route total: the legs run to the farthest stated waypoint", !!pp.legs && pp.partial && pp.legs.up.map(l => l.to.name).join(",") === "High Camp,The Notch" && pp.partial.end.name === "The Notch", JSON.stringify(pp.reason || (pp.legs && pp.legs.up.map(l => l.to.name))));
+if (pp.legs) {
+  ok("...measured, not split: the legs are the stated distances and heights", Math.abs(pp.totals.up.km - 5 * 1.609344) < 1e-9 && pp.legs.up[0].gainFt === 3000 && pp.legs.up[1].gainFt === 1000, `${pp.totals.up.km} / ${pp.legs.up.map(l => l.gainFt)}`);
+  ok("...and timed leg by leg, the walk back faster than the walk in", pp.legs.up.every(l => l.timeH > 0) && pp.totals.down.timeH < pp.totals.up.timeH, `${pp.totals.up.timeH} / ${pp.totals.down.timeH}`);
+}
+const ptxt = text(A.render(part, { onEditWaypoints: () => {} }));
+ok("...and the card says where the legs stop, and that the climb is not in them", /Walk to The Notch/.test(ptxt) && /Walk back from The Notch/.test(ptxt) && /No distance from The Notch to the summit is on file/.test(ptxt) && !/Whole approach and climb/.test(ptxt), ptxt);
+const partWithTotal = { ...base, waypoints: wps.slice(0, 2) };
+ok("...but a route WITH a one-way figure and no summit waypoint draws no partial legs (its total would disagree)", !tp(partWithTotal).legs, JSON.stringify(tp(partWithTotal).legs && tp(partWithTotal).legs.up.map(l => l.to.name)));
+
 // 6.
 const nocoord = { ...base, waypoints: wps.map(w => ({ ...w, lat: null, lng: null })) };
 ok("the distances path needs no coordinate", !!tp(nocoord).legs && tp(nocoord).legs.up.length === 3, tp(nocoord).reason);
+
+// 10. A loop or point to point: legs up only, measured, no legs down (2026-12-16).
+const loop = { ...base, outingShape: "loop", distKm: 14 * 1.609344, waypoints: [...wps, { type: "Camp", name: "Descent Camp", lat: 47.1, lng: -121.1, elev: 5000, distMi: 9 }] };
+const lp = tp(loop);
+ok("a loop draws its legs up, trailhead to summit, and none down", !!lp.legs && lp.oneWay && lp.legs.up.map(l => l.to.name).join(",") === "High Camp,The Notch,Top" && lp.legs.down.length === 0, JSON.stringify(lp.reason || (lp.legs && lp.legs.up.map(l => l.to.name))));
+if (lp.legs) ok("...measured, not split: the legs are the stated distances, not the loop's whole distance", Math.abs(lp.totals.up.km - 6 * 1.609344) < 1e-9 && lp.legs.up[0].gainFt === 3000 && lp.legs.up.every(l => l.timeH > 0), `${lp.totals.up.km}`);
+const ltxt = text(A.render(loop, { onEditWaypoints: () => {} }));
+ok("...and the card has no DOWN, and says the way down is in DESCENT", /Whole way up/.test(ltxt) && !/DOWN/.test(ltxt) && /comes down a different way[^]*in DESCENT/.test(ltxt), ltxt);
+const trav = { ...loop, waypoints: [...wps, { type: "Summit", name: "Second Top", lat: 47.09, lng: -121, elev: 9500, distMi: 8 }] };
+const tv = tp(trav);
+ok("...and a traverse runs over every summit to the LAST one", !!tv.legs && tv.legs.up.map(l => l.to.name).join(",") === "High Camp,The Notch,Top,Second Top", JSON.stringify(tv.reason || (tv.legs && tv.legs.up.map(l => l.to.name))));
+const loopNoTop = { ...loop, waypoints: loop.waypoints.map(w => (w.type === "Summit" ? { ...w, distMi: null } : w)) };
+ok("...but a loop whose summit states no distance draws no partial legs (its farthest point may be on the way down)", !tp(loopNoTop).legs, JSON.stringify(tp(loopNoTop).legs && tp(loopNoTop).legs.up.map(l => l.to.name)));
 
 console.log(`\ncheck:trip-profile: ${fail ? `${fail} of ${ran} FAILED` : `ok — the trip profile draws on every mountain route, and its legs split the route's own figures (${ran} assertions).`}`);
 process.exit(fail ? 1 : 0);

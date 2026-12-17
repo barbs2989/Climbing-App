@@ -35,6 +35,9 @@ const CASES = [
   { name: "3 nav-rename", edits: [[APP, 'label:"Ranks"', 'label:"Leaderboards"'], [HTML, "<div><b></b>Ranks</div>", "<div><b></b>Leaderboards</div>"]], expect: "fail", why: "a tab renamed in NAV must drag the tour with it (boot shell renamed too, so only section 2 can fail)" },
   { name: "4 anchor", edits: [[CORE, "const HELP_FEATS=[", "const HELP_FEATSX=["]], expect: "fail", why: "a renamed tour must fail closed, never pass" },
   { name: "5 extra-section", edits: [[CORE, '["","Groups","', '["","Weather","Not a tab.",["a."]],["","Groups","']], expect: "pass", why: "MUST STAY SILENT — a non-tab section is legitimate" },
+  // A VIEW of a tab (Find, the Crews tab's second view since 2026-12-02) is covered by its parent's entry, which must NAME it.
+  { name: "6 view-unnamed", edits: [[APP, 'label:"Find",bar:false,view:"crew"', 'label:"Explore",bar:false,view:"crew"']], expect: "fail", why: "a view the parent tab's entry never names is as lost as a tab with no entry" },
+  { name: "7 view-orphan", edits: [[APP, 'label:"Find",bar:false,view:"crew"', 'label:"Find",bar:false,view:"crewX"']], expect: "fail", why: "a view of a tab that does not exist must fail, never pass as covered" },
 ];
 
 let bad = 0;

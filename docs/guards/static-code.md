@@ -27,6 +27,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `NAV`, and **"Safety & Trust" appeared exactly ONCE in the whole codebase — inside that
     modal**, so it named no surface). Help is the one screen somebody opens *because* they are
     already lost.
+  - **A NAV entry marked `view:"<id>"` is a VIEW, covered by its parent's entry** (2026-12-02: Find, the
+    Crews tab's second view, replaced the Partners bar tab). The parent tab's tour entry must exist AND name the
+    view word for word, and a view whose parent id is not in NAV fails. Injection cases 6 and 7 in
+    `scripts/oneoff/inject-help-tour-cases.mjs` prove both.
   - **The rule is a SUPERSET test, not section 1's equality**, and that distinction is what keeps it
     honest: the tour may legitimately describe sections that are not tabs and may order them its own
     way. What it may not do is omit a tab, or spell one differently from the nav bar the reader is
@@ -404,6 +408,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     32px and 34px variants, a bordered 16px `×`; back as a zero-padding blue text link or a bordered
     pill at 13/15/16/17px, spelled `← Back` or `‹ Back`. All 73 moved to the tokens (52 close,
     21 back); the glyphs were normalised to `✕` and `← Back`.
+  - **Rule 7 (2026-12-16): a back button is the ARROW ALONE.** Owner: *"Some back buttons say back and some just have the arrow. I would like all of them to just be the arrow and no back text."* A `<button>` whose label starts `←` or *Back* (*Back to top* excepted), or whose aria-label starts *Back*, must show only `←` (`←`, `{"←"}` or `<span aria-hidden="true">←</span>`) and carry an aria-label starting *Back* — what a screen reader speaks, and what `lib/dialogA11y.js` (`isDismiss`, `isPageBack`) needs to find the way back once the text no longer says it. `POP_BACK` itself became the 36px arrow circle. Census at the change: ~55 back buttons, nearly all with words; 4 more surfaced only when the rule ran (AuthModal's *Back to sign in* text link the one real one). Injection-tested 2/2 (words put back on Help's Back; its aria-label taken off), restored.
+    - **`endOfTag` now skips `/* … */` inside a tag.** An apostrophe in a comment (*Facebook's*, in the group post Like button) opened a phantom string and swallowed the rest of ClimbMatch.jsx into one tag — later buttons' aria-labels and styles included — so rule 7 misfired there, and 2 `POP_CLOSE` + 1 `POP_BACK` uses had been invisible to every rule (counts went 93→95, 52→53).
   - **Rule 6 (2026-09-30): no `window.confirm(`, and no POP_REMOVE with a NEGATIVE margin.** Reported:
     *"the cancel button and ok are too close together"* on Remove crew, and the proposed-day ✕ *"too
     close"* to Evening. The browser draws `window.confirm`'s Cancel/OK and nothing of ours can space
@@ -937,6 +943,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     file and line. Gated by `npm run build`.
 - **`check:overlay-width-cap`** asserts that every **opaque full-screen view is drawn in the app's
   own 520px column**. Static, so it sits in `npm run build`.
+  - **Its two floors are a RATCHET that rots upward** (2026-12-09): views grew 28 → 36 while the
+    floors stayed at 26 views / 70 fixed styles, so reformatting all of `ClimbMatch.jsx` (6 views,
+    22 fixed styles) passed green and `inject-overlay-width-cap-cases` went 6/8. Now 34 / 110 against
+    36 / 124. When views are ADDED, raise the floors in the same PR (total − 2) and re-run the cases.
   - **THE APP HAS NO RESPONSIVE LAYOUT, and that is the finding this rests on.** Measured across
     `index.html` and the three app files: **one** width media query in the whole codebase — and it
     is `prefers-reduced-motion` — and **zero** `:hover` rules (the single `hover` hit in core is a
@@ -1370,6 +1380,18 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `scripts/oneoff/probe-dropdowns.mjs` (hand-run, quiet box) measures every dropdown in Chrome on
     every tab, the seed and four real DB routes and every overlay, AND clicks each at its centre to
     prove it opens there.
+  - **Rule 4, `<summary>`** (2026-12-02): a native `<details>`/`<summary>` dropdown carries no
+    `aria-expanded`, so rules 1-3 never saw it. The probe's first quiet run (tabs only) found Partners'
+    *Read the full safety guidance* summary drawn **31px** tall with a `›` glyph that never turned;
+    both summaries in `lib/PartnerSearch.jsx` became buttons (`fineOpen`, `safetyOpen`) and any
+    `<summary>` in app code must now set `minHeight` >= 44. Proven by planting a 4px-padded summary.
+    The same run also showed the PROBE counted every `<summary>` as "did not open" (it read
+    `aria-expanded`, which a summary lacks); it now reads the parent `<details>`'s `open`.
+    **First full probe run (2026-12-02, load ~18, "degraded" not quiet):** tabs 17, seed route 25,
+    popups 44 (65 screens) and four real routes 81 dropdowns: all 44px+ and all opening from their
+    centre once the probe scrolls and settles before measuring (scrolling a folded Capped section
+    unfolds it and moved *Hour by hour* off the measured point). The only short controls left were
+    the Link-ups card's 20px leg links, inside an opened dropdown, now 44px (`lib/LinkUps.jsx`).
   - **Rule 3, DIRECTION** (owner note 2026-11-25, *"I would like the collapsed view to point right when
     collapsed at all times"*): `Chevron` points right when closed and down when open, and three dropdowns
     escaped it: a text glyph `▾`/`▴`/`⌄`/`⌃` in code (the area page's *Climbs here by type* pointed DOWN while

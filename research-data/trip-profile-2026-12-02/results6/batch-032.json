@@ -1,0 +1,315 @@
+[
+ {
+  "id": "wy_emotional_rescue_direct",
+  "trailhead": "Lupine Meadows Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "elev": 6732,
+    "distMi": 0,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ],
+    "note": "repeated from round 2 (Grand Teton); MP says the Enclosure is a 3-6 hour approach from Lupine Meadows"
+   },
+   {
+    "type": "Junction",
+    "name": "The Meadows (Garnet Canyon)",
+    "elev": null,
+    "distMi": 4.7,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://hikingwalking.com/destinations/wy/wy_gt/grand_teton_np/garnet_canyon/garnet_canyon_detail"
+    ],
+    "note": "repeated from round 2 | reviewer: confirmed; hikingwalking.com 9.4 mi round trip (4.7), another guide about 4.8"
+   },
+   {
+    "type": "Junction",
+    "name": "Lower Saddle",
+    "elev": 11600,
+    "distMi": 7.0,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://gaiagps.com/hike/541/cleft-falls-via-amphitheater-lake-trail-and-garnet-canyon-trail",
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ],
+    "note": "repeated from round 2; MP route text starts the Valhalla Traverse to this route from the Lower Saddle"
+   }
+  ],
+  "unresolved": "No published distance for the Valhalla Traverse to the base (MP gives only 1.5 to 3+ hours)."
+ },
+ {
+  "id": "wy_northwest_ridge_3",
+  "trailhead": "Lupine Meadows Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "elev": 6732,
+    "distMi": 0,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ],
+    "note": "repeated from round 2 (Grand Teton)"
+   },
+   {
+    "type": "Junction",
+    "name": "The Meadows (Garnet Canyon)",
+    "elev": null,
+    "distMi": 4.7,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://hikingwalking.com/destinations/wy/wy_gt/grand_teton_np/garnet_canyon/garnet_canyon_detail"
+    ],
+    "note": "repeated from round 2 | reviewer: confirmed; hikingwalking.com 9.4 mi round trip (4.7), another guide about 4.8"
+   },
+   {
+    "type": "Junction",
+    "name": "Lower Saddle",
+    "elev": 11600,
+    "distMi": 7.0,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://gaiagps.com/hike/541/cleft-falls-via-amphitheater-lake-trail-and-garnet-canyon-trail",
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ],
+    "note": "repeated from round 2; the described upper third starts from the Valhalla Traverse Ledge, reached from the Lower Saddle"
+   }
+  ],
+  "unresolved": "No distance to the Valhalla Traverse Ledge or the route start."
+ },
+ {
+  "id": "wy_south_coulior",
+  "trailhead": "Lupine Meadows Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lupine Meadows Trailhead",
+    "elev": 6732,
+    "distMi": 0,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ],
+    "note": "repeated from round 2 (Grand Teton)"
+   },
+   {
+    "type": "Junction",
+    "name": "The Meadows (Garnet Canyon)",
+    "elev": null,
+    "distMi": 4.7,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://hikingwalking.com/destinations/wy/wy_gt/grand_teton_np/garnet_canyon/garnet_canyon_detail"
+    ],
+    "note": "repeated from round 2 | reviewer: confirmed; hikingwalking.com 9.4 mi round trip (4.7), another guide about 4.8"
+   },
+   {
+    "type": "Junction",
+    "name": "Lower Saddle",
+    "elev": 11600,
+    "distMi": 7.0,
+    "sources": [
+     "https://enjoyyourparks.com/grand-teton-national-park/hikes-and-places/garnet-canyon/",
+     "https://gaiagps.com/hike/541/cleft-falls-via-amphitheater-lake-trail-and-garnet-canyon-trail",
+     "https://en.wikipedia.org/wiki/Garnet_Canyon_Trail"
+    ],
+    "note": "repeated from round 2; MP route text says most parties start from the Lower Saddle"
+   }
+  ],
+  "unresolved": "No distance from the Lower Saddle to the Enclosure summit."
+ },
+ {
+  "id": "wy_red_cloud",
+  "trailhead": "Big Sandy Opening Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Opening Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105879410"
+    ],
+    "note": "repeated from round 2 (Shark's Nose, same trailhead)"
+   },
+   {
+    "type": "Junction",
+    "name": "Texas Pass Junction",
+    "elev": null,
+    "distMi": 8.5,
+    "sources": [
+     "https://www.mountainproject.com/area/105879410"
+    ],
+    "note": "repeated from round 2; one MP source only"
+   }
+  ],
+  "unresolved": "MP gives about 11 mi from the trailhead to the cirque (single source, 'about', long backcountry walk) so no Wolfs Head distance; Jackass Pass, Big Sandy Lake and the other disputed places are left out."
+ },
+ {
+  "id": "wy_white_buffalo",
+  "trailhead": "Big Sandy Opening Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Big Sandy Opening Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105879410"
+    ],
+    "note": "repeated from round 2 (Shark's Nose, same trailhead)"
+   },
+   {
+    "type": "Junction",
+    "name": "Texas Pass Junction",
+    "elev": null,
+    "distMi": 8.5,
+    "sources": [
+     "https://www.mountainproject.com/area/105879410"
+    ],
+    "note": "repeated from round 2; one MP source only"
+   }
+  ],
+  "unresolved": "MP gives about 11 mi from the trailhead to the cirque (single source, 'about', long backcountry walk) so no Wolfs Head distance; Jackass Pass, Big Sandy Lake and the other disputed places are left out."
+ },
+ {
+  "id": "ak_fine_nine",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP says only to follow the trail past the old hut site toward Lane Prospect; no published distance for Bear's Den found."
+ },
+ {
+  "id": "ak_straight_eight",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Same as Fine Nine; no published distance for Bear's Den."
+ },
+ {
+  "id": "ak_turecki_s_ten",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Same as Fine Nine; no published distance for Bear's Den."
+ },
+ {
+  "id": "ak_south_buttress",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "MP area text refers to a 'Mendenhall Towers description' with no figures; a search found nothing about the approach to the towers."
+ },
+ {
+  "id": "bc_bugaboo_spire_divine_intervention",
+  "trailhead": "Bugaboo Provincial Park parking lot",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park parking lot",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ],
+    "note": "repeated from round 2"
+   },
+   {
+    "type": "Junction",
+    "name": "Conrad Kain Hut",
+    "elev": null,
+    "distMi": 2.8,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ],
+    "note": "fixed shared figure; MP says the Bugaboo Spire east face is reached from the hut or Applebee"
+   },
+   {
+    "type": "Campsite",
+    "name": "Applebee Dome Campground",
+    "elev": null,
+    "distMi": 3.4,
+    "sources": [
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ],
+    "note": "fixed shared figure"
+   }
+  ],
+  "unresolved": "No published distance from camp to the face."
+ },
+ {
+  "id": "bc_crescent_spire_westside_story",
+  "trailhead": "Bugaboo Provincial Park trailhead parking",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park trailhead parking",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://bcparks.ca/bugaboo-park/"
+    ],
+    "note": "repeated from round 2 (Crescent Spire)"
+   },
+   {
+    "type": "Campsite",
+    "name": "Conrad Kain Hut",
+    "elev": null,
+    "distMi": 2.8,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/221206/crescent-spire.html",
+     "https://bcparks.ca/bugaboo-park/",
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ],
+    "note": "repeated from round 2; fixed shared figure"
+   },
+   {
+    "type": "Campsite",
+    "name": "Applebee Dome campground",
+    "elev": null,
+    "distMi": 3.4,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/221206/crescent-spire.html"
+    ],
+    "note": "repeated from round 2; fixed shared figure"
+   }
+  ],
+  "unresolved": "No published distance from camp to the Crescent Spire base."
+ },
+ {
+  "id": "bc_crescent_spire_woza_moya",
+  "trailhead": "Bugaboo Provincial Park trailhead parking",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bugaboo Provincial Park trailhead parking",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://bcparks.ca/bugaboo-park/"
+    ],
+    "note": "repeated from round 2 (Crescent Spire)"
+   },
+   {
+    "type": "Campsite",
+    "name": "Conrad Kain Hut",
+    "elev": null,
+    "distMi": 2.8,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/221206/crescent-spire.html",
+     "https://bcparks.ca/bugaboo-park/",
+     "https://nrs.objectstore.gov.bc.ca/kuwyyf/Bugaboo_trail_report_f2ad3608e1.pdf"
+    ],
+    "note": "repeated from round 2; fixed shared figure"
+   },
+   {
+    "type": "Campsite",
+    "name": "Applebee Dome campground",
+    "elev": null,
+    "distMi": 3.4,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/221206/crescent-spire.html"
+    ],
+    "note": "repeated from round 2; fixed shared figure"
+   }
+  ],
+  "unresolved": "No published distance from camp to the Crescent Spire base."
+ }
+]

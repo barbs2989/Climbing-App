@@ -23,7 +23,7 @@ export default function CrewStepSheet({ title, stepNo, stepOf, sub, onClose, nex
   const close = (e) => { if (e) e.stopPropagation(); onClose && onClose(); };
   return createPortal(<div onClick={close} role="dialog" aria-modal="true" aria-label={title} style={{ position: "fixed", inset: 0, zIndex: 1200, background: C.scrim, display: "flex", alignItems: wide ? "center" : "flex-end", justifyContent: "center", padding: wide ? 16 : 0, boxSizing: "border-box" }}>
     <div onClick={(e) => e.stopPropagation()} style={{ background: C.surface, color: C.text, borderRadius: wide ? 18 : "18px 18px 0 0", border: "1px solid " + C.border, width: "100%", maxWidth: 520, boxSizing: "border-box", maxHeight: wide ? "88vh" : "90vh", display: "flex", flexDirection: "column", boxShadow: "0 -10px 40px rgba(0,0,0,0.5)" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px 10px", borderBottom: "1px solid " + C.borderLight, flexShrink: 0 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px 12px", borderBottom: "1px solid " + C.borderLight, flexShrink: 0 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           {stepNo ? <div style={{ fontSize: 11.5, fontWeight: 800, color: C.textMuted, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 2 }}>{"Step " + stepNo + " of " + (stepOf || 7)}</div> : null}
           <div style={{ fontSize: 17, fontWeight: 800, overflowWrap: "anywhere" }}>{title}</div>
@@ -31,8 +31,8 @@ export default function CrewStepSheet({ title, stepNo, stepOf, sub, onClose, nex
         </div>
         <button type="button" onClick={close} aria-label="Close" style={POP_CLOSE}>✕</button>
       </div>
-      <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "14px 16px" }}>{children}</div>
-      <div style={{ display: "flex", gap: 10, padding: "10px 16px calc(12px + env(safe-area-inset-bottom, 0px))", borderTop: "1px solid " + C.borderLight, flexShrink: 0 }}>
+      <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "16px 16px" }}>{children}</div>
+      <div style={{ display: "flex", gap: 12, padding: "12px 16px calc(12px + env(safe-area-inset-bottom, 0px))", borderTop: "1px solid " + C.borderLight, flexShrink: 0 }}>
         {/* THE FOOTER NEVER REFLOWS (owner 2026-11-14: "the Done needs to be a more clear button"). Next
             used to appear only once the step was done, so Done swapped from full width to a narrow grey
             outline under the pointer -- a tap meant for Done landed on Next. Both now sit in the same
