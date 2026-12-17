@@ -1,0 +1,138 @@
+[
+ {
+  "route_id": "ca_se_arete_2",
+  "link_up_id": "ca_lu_sawtooth_traverse",
+  "variant": {
+   "name": "Along the crest from Blacksmith Peak (link-up)",
+   "notes": "This way belongs to the full Sawtooth Ridge traverse, a two-day alpine outing that begins at the Blacksmith end of the crest (some parties skip that and start at the Cleaver itself). Carry a lead rope, a second line for double-rope rappels and a small rack.\n\nFrom Blacksmith Peak you stay on the crest and down-climb the col to reach the Cleaver, whose serrated knife-edge is usually followed along its left side.\n\nCompared with starting at the Cleaver, you arrive with the ridge's route-finding and loose-chimney terrain already behind you, and the day continues south toward the Sawblade and the Three Teeth, with a bivouac near Slide Canyon later on.",
+   "hazards": [
+    "Down-climbing the col between the peaks",
+    "Serrated knife-edge exposure",
+    "Loose chimneys and route-finding on the crest"
+   ],
+   "whyThisWay": "Take it when you are doing the whole Sawtooth traverse from the Blacksmith end rather than approaching the Cleaver on its own."
+  }
+ },
+ {
+  "route_id": "ca_south_west_ridge_aka_yellow_brick_road",
+  "link_up_id": "ca_lu_temple_crag_gayley",
+  "variant": {
+   "name": "From Temple Crag over to Mount Gayley (link-up)",
+   "notes": "Base in the South Fork valley (overnight permit and bear canister needed, camp near the upper lakes) and climb Temple Crag first, by Contact Crack from Contact Pass or the southeast face chute.\n\nFrom there drop back toward the South Fork drainage, then climb the big gully beside the north faces up to the glacier and Glacier Notch. Gayley's ridge from the notch is class 3 on solid blocks just right of the crest. Expect a snowfield or an easy bergschrund crossing, and hard snow in the gully early in the season.\n\nThis is usually a separate day, or a long afternoon push after Temple Crag. Coming down, take the glacier gully toward the lakes, which is far quicker than the long meadow route.",
+   "season": "Summer to early fall",
+   "hazards": [
+    "Hard snow in the glacier gully early season",
+    "Snowfield or bergschrund crossing near the notch",
+    "Fatigue after a technical morning on Temple Crag"
+   ],
+   "whyThisWay": "Choose it when you are already based below Temple Crag and want to add Gayley the same day or the next."
+  }
+ },
+ {
+  "route_id": "ca_west_face_11",
+  "skip": "Williamson is reached from the shared Shepherd Pass camp on its own day, not through Tyndall.",
+  "link_up_id": "ca_lu_tyndall_williamson"
+ },
+ {
+  "route_id": "ca_mt_whitney_mount_whitney_trail_the",
+  "skip": "The Whitney Trail is the main route and Muir is only an optional side detour off it.",
+  "link_up_id": "ca_lu_whitney_muir"
+ },
+ {
+  "route_id": "ca_south_west_ridge_aka_yellow_brick_road",
+  "skip": "In the Winchell pairing Gayley is a separate day from camp, not reached through Winchell; the Temple Crag link-up variant covers this route.",
+  "link_up_id": "ca_lu_winchell_gayley"
+ },
+ {
+  "route_id": "co_mount_oxford_via_mount_belford",
+  "skip": "Existing approach already goes via Belford.",
+  "link_up_id": "co_lu_belford_oxford_missouri"
+ },
+ {
+  "route_id": "co_missouri_mountain_northwest_ridge",
+  "link_up_id": "co_lu_belford_oxford_missouri",
+  "variant": {
+   "name": "From Mount Oxford via Belford (link-up)",
+   "notes": "The big day starts from the gulch trailhead, climbing Belford by its northwest ridge and then walking the tundra ridge to Oxford. Plan for one very long day: about 15 miles and 7,600 ft round trip, so start before dawn and be off the ridges by early afternoon.\n\nFrom Oxford, backtrack toward Belford or drop to the tundra saddle between Belford and Missouri, then climb Missouri by its normal ridge. Avoid the direct east ridge of Missouri from the pass, which is loose and rotten.\n\nThe descent is Missouri's standard route into the gulch and out to the car, instead of retracing the approach trail you took in the morning.",
+   "hazards": [
+    "Huge total gain on class 2 ground",
+    "Loose, rotten east ridge of Missouri (avoid it)",
+    "Afternoon weather on the exposed ridges"
+   ],
+   "whyThisWay": "Take it when you are adding Missouri to Belford and Oxford in a single outing rather than doing it as its own trip."
+  }
+ },
+ {
+  "route_id": "co_windom_peak_west_ridge",
+  "skip": "Windom is a separate outing from camp, not reached through North Eolus.",
+  "link_up_id": "co_lu_chicago_basin_peaks"
+ },
+ {
+  "route_id": "co_sunlight_peak_south_face",
+  "skip": "Sunlight is a separate outing from camp, not reached through Windom.",
+  "link_up_id": "co_lu_chicago_basin_peaks"
+ },
+ {
+  "route_id": "co_crestone_needle_south_face",
+  "link_up_id": "co_lu_crestone_traverse",
+  "variant": {
+   "name": "Traverse from Crestone Peak (link-up)",
+   "notes": "The traverse is normally done Peak first, then Needle, as one long day or an overnight at South Colony. Start at the South Colony Lakes trailhead (the road is rough and four-wheel drive helps) and climb Crestone Peak by its south face.\n\nFrom the Peak, descend to about 13,650 ft and follow cairns across ledges and gullies below the crest, passing under a dark gendarme. The finish is the Needle's steep summit wall: a class 4 headwall with a 5.2 bulge. Rope is optional, but a fall on the headwall is likely fatal, so dry rock and calm wind matter.\n\nYou then descend the Needle by its standard south face route, which is shorter than coming down from the Peak.",
+   "hazards": [
+    "Class 4 headwall with a 5.2 bulge",
+    "Fall consequences on the headwall",
+    "Route-finding across ledges and gullies",
+    "Wet rock or wind"
+   ],
+   "whyThisWay": "Choose it when you want both Crestones in one push and are comfortable soloing or roping a class 4 headwall."
+  }
+ },
+ {
+  "route_id": "co_red_mountain_north_ridge_from_culebra_peak",
+  "skip": "Existing approach already runs over Culebra's summit.",
+  "link_up_id": "co_lu_culebra_red"
+ },
+ {
+  "route_id": "co_west_ridge_bypass",
+  "link_up_id": "co_lu_glacier_gorge_traverse",
+  "variant": {
+   "name": "Along the rim from Chiefs Head Peak (link-up)",
+   "notes": "This is part of the Glacier Gorge rim traverse, a very early start and about 13 to 15 hours for the shorter version, with a rope and rappel slings worth carrying. Up to Powell the ground is tundra and talus, and beyond McHenrys Notch it becomes airy and technical.\n\nAfter Chiefs Head Peak, a ridge of towers (partly bypassed, around an hour and a half of travel), you reach Pagoda. The West Ridge bypass is the hardest link in the traverse, low fifth class.\n\nFrom Pagoda the line goes on to Longs Peak and Storm Peak, and the way out is a long walk-off past Mills Lake or down the North Longs Peak trail.",
+   "hazards": [
+    "Low fifth class on the bypass",
+    "Towers and exposure on the ridge from Chiefs Head",
+    "Scarce water on the rim",
+    "Committing terrain far from an easy exit"
+   ],
+   "whyThisWay": "Take it when you are traversing the Glacier Gorge rim and arrive at Pagoda from Chiefs Head Peak instead of climbing it from below."
+  }
+ },
+ {
+  "route_id": "co_vestal_peak_south_face",
+  "link_up_id": "co_lu_grenadier_traverse",
+  "variant": {
+   "name": "From Arrow Peak over the saddle (link-up)",
+   "notes": "The traverse works from a camp in Vestal Basin, with Arrow Peak first by its northeast ramp. Most parties spend two or three days; a very fit party can do the whole line in one long day.\n\nFrom Arrow's summit cross the saddle to Vestal and take the south gully. The traverse then continues west to east over the three Trinities, where bailing becomes very hard once past West Trinity.\n\nThe day ends by descending East Trinity's east ridge, then scree to the upper lake and back to camp, with willow bashing and no clear trail. A saved track helps.",
+   "hazards": [
+    "Class 3 to 4 rock",
+    "High exposure to weather",
+    "Few bail options farther along the line"
+   ],
+   "whyThisWay": "Take it when you are linking Arrow, Vestal and the Trinities from a basin camp rather than climbing Vestal alone."
+  }
+ },
+ {
+  "route_id": "co_mount_columbia_west_slopes",
+  "link_up_id": "co_lu_harvard_columbia",
+  "variant": {
+   "name": "Along the ridge from Mount Harvard (link-up)",
+   "notes": "Start at the North Cottonwood Creek trailhead and climb Mount Harvard first, by the standard trail and then the south slopes. Many parties base in Horn Fork basin so each day is shorter; as a single outing it is about 15 miles and 6,000 ft.\n\nFrom Harvard, follow the high ridge south-east, dropping into the basin and re-climbing about 1,500 ft over boulders to Columbia's summit. Cairns are sparse, so navigation matters more than technical skill. A bypass hugging the crest adds class 3 scrambling for those who want to stay high.\n\nYou come down Columbia's trail to the trailhead, so the day is a loop and not a retrace.",
+   "hazards": [
+    "Slow boulder fields in the basin",
+    "Sparse cairns on the ridge",
+    "Large loss and regain of height"
+   ],
+   "whyThisWay": "Take it when you want Columbia and Harvard together as a loop rather than a second up-and-back from the trailhead."
+  }
+ }
+]
