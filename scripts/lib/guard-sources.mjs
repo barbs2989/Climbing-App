@@ -267,6 +267,7 @@ export const MOVED = {
     "src/components/DiscoverTab.tsx",
     "src/components/GroupsTab.tsx",
     "src/components/LogbookTab.tsx",
+    "src/components/LogMonthStrip.tsx",
     "src/components/MeTab.tsx",
     "src/components/GroupDiscussionTab.tsx",
     "src/components/GroupAboutTab.tsx",
