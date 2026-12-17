@@ -42986,3 +42986,63 @@ WebFetch (host not resolvable from this session's network allowlist) — worth a
 allow them if a future run needs primary-page detail rather than search snippets.
 
 Next batch continues id-ascending from `wa_south_face_8`.
+
+## Batch 630 (pass 9) — 2026-12-17
+
+Eight routes id-ascending from `wa_south_face_center` through
+`wa_southeast_mox_peak_beckey_route_west_ridge` (South Face Center on Concord Tower; South
+Gully/South Spur and South Rib on Guye Peak; South Headwall on Mount Stuart; South Ridge on
+Eldorado's Main Peak; North Ridge on South Twin Sister; Southeast Face on Sharkfin Tower; Beckey
+Route/West Ridge on Southeast Mox Peak). Skipped — `area_type` `crag`, not `peak`:
+`wa_south_face_of_the_mole` (Hook Creek Drainage), `wa_south_peak_dike_chimney_and_east_ridge` /
+`northeast_face` / `south_arete` / `southeast_face` / `southwest_face` / `wa_south_ridge` (all
+filed under area `wa_south_peak`), and `wa_south_ridge_6` (Aiguille de l'M).
+
+**Confirmed error (1), SQL in `audits/sql/2026-12-17-batch-630.sql`:**
+- `wa_south_headwall.grade`/`.rock_grade` (Mount Stuart) are stored as 5.8 (`grade_num` 8), but
+  this contradicts the row's own `watch_out` text ("Sustained 5.7 climbing on south-facing
+  vertical terrain") and the only outside source found — Mountain Project's South Headwall page
+  (confirmed via its OpenBeta mirror, which also matches this row's `fa` exactly: Paul Myhre &
+  Darrell Sorenson, 1966, 5 pitches, Grade II) — which states the technical pitches are "never
+  harder than 5.7," with two short 5.7 sections as the crux. No source supports 5.8. Fixed to
+  5.7 / `grade_num` 7.
+
+**Clean (6):**
+- `wa_south_face_center.high_point_ft` (7569, Concord Tower) sits within the spread of outside
+  sources (Mountain Project/Mountain-Forecast ~7,560 ft; one trip report 7,621 ft) and matches this
+  same peak's `wa_south_face_4` (7572, confirmed clean in batch 629) closely — ordinary source
+  spread, not a new discrepancy. No `fa` is stored or claimed (already flagged in `data_quality` as
+  unrecorded).
+- `wa_south_gully_south_spur.length_m` (457, Guye Peak) looked like it might be double Mountain
+  Project's commonly-cited "800 ft (242 m)" South Gully/South Spur figure, until a second Mountain
+  Project listing turned up for the same route's winter/mixed version: "1500 ft (455 m), 4
+  pitches" — a near-exact match (457 vs 455 m), and consistent with this row's own text describing
+  the route as climbed as a summer scramble and, under snow, as a winter mixed climb.
+  `high_point_ft` (5168) matches Wikipedia's NGVD29 figure for Guye Peak exactly.
+- `wa_south_rib.high_point_ft` (5168, Guye Peak) matches Wikipedia exactly, same as its sibling
+  above. Its grade ("5.0") is an already-flagged, unresolved grade-convention ambiguity (this row's
+  own `corrections` field already notes "Task grade ('4th') is slightly easier than MP's listed
+  'Easy 5th class'"); this run's search turned up a Mountain Project fixed-hardware page titled
+  "South Rib 4th" and an OpenBeta description calling it "fourth-class... then third-class steps" —
+  consistent with the row's own prior note, not a new finding.
+- `wa_south_ridge_4.high_point_ft` (8873, Eldorado Peak's "Main Peak" sub-area) sits within the
+  well-documented spread of outside figures for Eldorado (Wikipedia 8868, a newer Wikipedia mirror
+  8872.9, SummitPost 8876, ListsOfJohn LiDAR 8878) — not an outlier. "Main Peak" itself is a
+  legitimate sub-area under parent `wa_eldorado_peak` (lat/lng/elevation on file), not a generic
+  placeholder name — Eldorado's summit ridge has multiple named points.
+- `wa_south_twin_sister_north_ridge.high_point_ft` (7004, South Twin Sister) matches Peakbagger's
+  NAVD88 range (7004–7044 ft) and SummitPost's rounded 7000 ft; lower LiDAR/TopoZone readings
+  (6936–6965) are the outliers here, not our figure.
+- `wa_southeast_face.fa` (Jim Nelson, Jim Martin, Kit Lewis, Bill Liddell, Dave Bale, 1990,
+  Sharkfin Tower), `.pitches` (2), and `.length_m` (46, vs Mountain Project's "150 ft (45 m)")
+  all match Mountain Project exactly; the row's own `corrections` field already notes this FA was
+  verified directly against the MP page.
+
+**Flagged for human review — not new, already on file:**
+- `wa_southeast_mox_peak_beckey_route_west_ridge` is the near-empty duplicate of
+  `wa_southeast_mox_peak_se_rib` (same area, same FA, transposed name) that batch ~mid-pass already
+  flagged for a human merge/dedupe decision — surfaced again here only because this batch's
+  id-ascending range reached it; no new content to add beyond what's already logged, and still no
+  DELETE proposed.
+
+Next batch continues id-ascending from `wa_southeast_mox_peak_beckey_route_west_ridge`.
