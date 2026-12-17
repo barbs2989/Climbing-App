@@ -1,0 +1,106 @@
+{
+  "me_01_entrance_wall": {
+    "_expect": {
+      "name": "Entrance Wall",
+      "region": "Maine"
+    },
+    "blurb": "Entrance Wall is the far-left section of the cliff at Eagle Bluff in Clifton, Maine, below the left Practice Wall. It has eight routes: five sport, two trad and one top-rope line. They run from 5.6 up to 5.11. From the trail it is the first part of the cliff you reach, about ten minutes uphill from the northern parking lot.",
+    "parking_note": "Use the northernmost of the three gravel lots that serve Eagle Bluff.",
+    "approach": "From the north lot, follow the trail uphill for about ten minutes, passing large boulders and the kiosk. Keep right at the fork; Entrance Wall is the first section of cliff.",
+    "approach_min": 10,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125565566/entrance-wall",
+        "https://www.mountainproject.com/area/106269542/eagle-bluff"
+      ]
+    }
+  },
+  "me_flintstone_boulder": {
+    "_expect": {
+      "name": "Flintstone boulder",
+      "region": "Maine"
+    },
+    "blurb": "Flintstone boulder is one of the blocks at The Spot, a bouldering area in Camden Hills State Park, Maine, above the Guide Wall. It sits just left of the Geo Cache boulder and is a pile of large, tumbled blocks with problems that top out high. There are eight problems on gneiss, ranging from V1 up to V6, and a few of them are named for Flintstones characters.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118053288/flintstone-boulder",
+        "https://www.mountainproject.com/area/110778174/the-spot"
+      ]
+    }
+  },
+  "me_07_second_tier": {
+    "_expect": {
+      "name": "Second Tier",
+      "region": "Maine"
+    },
+    "blurb": "Second Tier is a trad crag on Tumbledown Dick Mountain in western Maine, sitting directly above the amphitheater. It has eight trad routes ranging from 5.7 to 5.11. Most routes start from a ledge system with a drop-off below. A ramp with a short hand line, just before the big alcove with a chimney, leads up to the tier, and the routes bunch together at the top of the ramp where it widens.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119140348/second-tier",
+        "https://www.bates.edu/outing-club/2017/03/10/tumbledown-dick"
+      ]
+    }
+  },
+  "me_3_natanis_pond_crag": {
+    "_expect": {
+      "name": "Natanis Pond Crag",
+      "region": "Maine"
+    },
+    "blurb": "Natanis Pond Crag is a small cliff beside Natanis Pond at Chain of Ponds, a string of lakes along the North Branch of the Dead River in western Maine. It stands just above Route 27 and can be seen from the road, with a very short trail to its base. There are eight routes, seven trad and one sport, from 5.7 to 5.11.",
+    "parking_note": "Pull off at the roadside pullout beside the crag on Route 27. Coming from the Eustis and Stratton side it is 3.5 miles beyond the Gold Brook lot, on the right; from Coburn Gore it is 0.4 miles past the scenic overlook, on the left.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125115671/natanis-pond-crag",
+        "https://mountainproject.com/area/125115635/chain-of-ponds"
+      ]
+    }
+  },
+  "me_off_the_beaten_path_walls": {
+    "_expect": {
+      "name": "Off the Beaten Path Walls",
+      "region": "Maine"
+    },
+    "blurb": "Off the Beaten Path Walls is a set of broken cliff bands at the east end of the Little Bigelow Mountain cirque in western Maine, a short distance below the Appalachian Trail. There are eight routes, six trad and two sport, from 5.8 to 5.10. Reaching the base means walking the Appalachian Trail south to a descent gully and then working through thick, unstable ground cover to a blocky fourth-class approach.",
+    "parking_note": "Parking is at the Appalachian Trail lot on East Flagstaff Road.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/117263886/off-the-beaten-path-walls",
+        "https://mountainproject.com/area/117263862/the-cirque-on-little-bigelow-mountain"
+      ]
+    }
+  },
+  "me_clearcut_crag": {
+    "_expect": {
+      "name": "Clearcut Crag",
+      "region": "Maine"
+    },
+    "blurb": "Clearcut Crag is a south-facing wall in the Bald Bluff area of western Maine. It has eight routes, six trad and two sport, with grades from 5.7 to 5.11. The walk in is mostly flat, crossing several streams and a clearcut, then stepping up onto a ridge marked by a cairn and continuing west past three creek crossings to the base, which sits near a small cave.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202047429/clearcut-crag",
+        "https://mountainproject.com/area/113796883/western-mountains"
+      ]
+    }
+  },
+  "me_prickly_pear_boulder_originally_upper_sector": {
+    "_expect": {
+      "name": "Prickly Pear Boulder ( originally \"Upper Sector\")",
+      "region": "Maine"
+    },
+    "blurb": "Prickly Pear Boulder, originally called Upper Sector, is part of the Grand Slab area (also known as Home Base) among the South Freeport boulders in Maine. It is a single low wall with a steep overhang of about 60 degrees, and its holds are mostly flat and sharp. Problems range from V1 to V10. The boulder sits just right of the top of the Grand Slab boulder, up the hill from the road.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119407171/prickly-pear-boulder-originally-upper-sector",
+        "https://www.mountainproject.com/area/120288077/grand-slab-area-aka-home-base"
+      ]
+    }
+  },
+  "_skipped": {
+    "me_zztemp_hold_ng_maybe_deleting": "placeholder holding area used to park routes before deletion; not a real crag, no description"
+  },
+  "_conflicts": {
+    "me_07_second_tier": "stored rock quartzite; the Bates outing club page (https://www.bates.edu/outing-club/2017/03/10/tumbledown-dick) says the area has schist",
+    "me_off_the_beaten_path_walls": "stored rock sandstone; the cirque page (https://mountainproject.com/area/117263862/the-cirque-on-little-bigelow-mountain) says the rock appears to be schist",
+    "me_prickly_pear_boulder_originally_upper_sector": "stored rock sandstone; the South Freeport boulders page (https://www.mountainproject.com/area/117562677/south-freeport-boulders) says granite"
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "va_chestnut_boulder": {
+  "_expect": {
+   "name": "Chestnut Boulder",
+   "region": "Virginia"
+  },
+  "blurb": "Chestnut Boulder is a bouldering spot near Big Stone Gap. It has six problems graded from V1 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119774990/chestnut-boulder",
+    "https://www.mountainproject.com/route/119775287/chestnut-arete"
+   ]
+  }
+ },
+ "_skipped": {
+  "va_bastion_boulder": "under Harkening Hill (Blue Ridge Parkway land)",
+  "va_bombora_boulder": "Grayson Highlands State Park",
+  "va_dinosaur_boulder": "Grayson Highlands State Park",
+  "va_fish_tank_boulder": "Grayson Highlands State Park",
+  "va_company_boulder": "under Spooky Rocks (rule skip)",
+  "va_election_boulder": "Samurai Area, Coeburn boulders (multiple landowners)",
+  "va_finite_element_boulder": "McAfee's Knob, Appalachian National Scenic Trail corridor (NPS unit)"
+ },
+ "_conflicts": {}
+}

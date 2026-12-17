@@ -1,0 +1,37 @@
+{
+ "ut_upper_utah_wall": {
+  "_expect": {
+   "name": "Upper Utah Wall",
+   "region": "Utah"
+  },
+  "blurb": "Upper Utah Wall is a crag near Ogden. It has five roped routes graded from 5.9 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106203236/upper-utah-wall",
+    "https://www.mountainproject.com/route/106203249/911"
+   ]
+  }
+ },
+ "ut_he_man_boulder": {
+  "_expect": {
+   "name": "He-Man Boulder",
+   "region": "Utah"
+  },
+  "blurb": "He-Man Boulder is a bouldering spot near Provo. It has five problems graded from V1 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118763995/he-man-boulder",
+    "https://www.mountainproject.com/route/118764006/he-man"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_pipsqueak_boulder": "place unsure: Lake Point; nearest incorporated town Tooele is 19.4 km and Magna (unincorporated metro township) is closer; no page names a town",
+  "ut_southern_corral_crag": "roped crag whose lowest stored bucket is 5.3",
+  "ut_tacos_diablos_boulder": "parent (Albion Basin / Little Cottonwood) carries the Gate Buttress / LDS Church lease box",
+  "ut_y_crack_simulator_crag": "place unsure: nearest incorporated town Monticello is 24 km away (over 20 km limit); also under Indian Creek raptor-closure notice",
+  "ut_jump_for_jesus_boulder": "Big Water / Grand Staircase area",
+  "ut_north_boulder": "likely inside Grand Staircase-Escalante monument area; no page names a town"
+ },
+ "_conflicts": {}
+}

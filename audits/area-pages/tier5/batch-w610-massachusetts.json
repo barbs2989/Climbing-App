@@ -1,0 +1,28 @@
+{
+ "ma_orange_splot_boulder": {
+  "_expect": {"name": "Orange Splot Boulder", "region": "Massachusetts"},
+  "blurb": "Orange Splot Boulder is a single granite block beside the orange-marked trail in Dogtown, on the Gloucester and Rockport side of Cape Ann. It has six boulder problems, ranging from V3 up to V7. To get there, follow the Wine Brook Trail until it meets the orange trail.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111770604/orange-splot-boulder", "https://www.mountainproject.com/area/111770580/orange-trail-boulders", "https://www.mountainproject.com/area/108092178/dogtown"]}
+ },
+ "ma_clubhouse_boulder": {
+  "_expect": {"name": "Clubhouse Boulder", "region": "Massachusetts"},
+  "blurb": "Clubhouse Boulder sits next to the golf course in Lynn Woods, about ten miles north of Boston. It has six boulder problems, ranging from V3 to V6. From the main parking lot, head up Great Woods Road for a few minutes, then drop downhill toward the course.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109572757/clubhouse-boulder", "https://www.mountainproject.com/area/109907658/golf-course-area", "https://www.mountainproject.com/area/105908096/lynn-woods"]}
+ },
+ "ma_area_69_bedford_ma": {
+  "_expect": {"name": "Area 69, Bedford, MA", "region": "Massachusetts"},
+  "blurb": "Area 69 is a single boulder in Bedford, on top of Pine Hill. It has six boulder problems, from V0 to V2. A clear trail leads up to it from the parking area.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117592166/area-69-beford-ma", "https://www.mountainproject.com/route/117592205/finger-jam-sandwich"]}
+ },
+ "_skipped": {
+  "ma_fire_pit_the": "Parent Redrocks and Vicinity page says land ownership is unclear and that the overflow lot carries no-trespassing signs with cars ticketed and towed",
+  "ma_new_wave_boulder": "Redrocks parent page: unclear land ownership, no-trespassing signs and towing at the overflow lot",
+  "ma_evil_boulder": "Parent Sector One page carries an Access Issue: boulders on private property, access unclear",
+  "ma_sponsor_boulder": "Own page and parent Sector One page carry an Access Issue: boulders on private property, access unclear",
+  "ma_05_french_king_buttress": "Parent Rose Ledge page describes conflicts with property owners and loss of access from Poplar Mountain Road; own page is a one-line stub"
+ },
+ "_conflicts": {
+  "ma_clubhouse_boulder": "Stored rock is rhyolite but the Lynn Woods page (https://www.mountainproject.com/area/105908096/lynn-woods) says the boulders are mostly Peabody granite; rock not changed or named.",
+  "ma_area_69_bedford_ma": "Area page says 2-3 routes on the boulder; stored route_count is 6 (page header lists 6 total climbs)."
+ }
+}

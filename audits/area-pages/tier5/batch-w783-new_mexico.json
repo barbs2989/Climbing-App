@@ -1,0 +1,24 @@
+{
+ "nm_10_red_light_district": {
+  "_expect": { "name": "Red Light District", "region": "New Mexico" },
+  "blurb": "Red Light District is a limestone crag near Placitas. It has eight roped routes graded from 5.7 to 5.13.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105962216/red-light-district", "https://www.mountainproject.com/area/105789978/palomas-peak"] }
+ },
+ "nm_right_side": {
+  "_expect": { "name": "Right Side", "region": "New Mexico" },
+  "blurb": "Right Side is a sandstone crag near Roy. It has eight roped routes graded from 5.8 to 5.12.",
+  "review": { "sources": ["https://www.mountainproject.com/area/122355946/right-side", "https://www.mountainproject.com/area/121887489/tiger-stripe-wall"] }
+ },
+ "nm_deep_creek": {
+  "_expect": { "name": "Deep Creek", "region": "New Mexico" },
+  "blurb": "Deep Creek is a bouldering spot near Rinconada. It has eight problems graded from V1 to V7.",
+  "review": { "sources": ["https://www.mountainproject.com/area/202927809/deep-creek", "https://www.mountainproject.com/area/202927778/rinconada-bouldering"] }
+ },
+ "_skipped": {
+  "nm_walt_s_wall_aka_the_outsider_wall": "seasonal raptor nesting warning on the crag's own page and its parent",
+  "nm_sextant_the": "mixes aid and free routes; under Ship Rock (tribal land)",
+  "nm_boulder_1": "parent Manitoba/Montgomery page notes boulders marked private property and the approach runs behind houses",
+  "nm_los_alamos_canyon_ice_climbing": "under Los Alamos Canyon (excluded)",
+  "nm_homestead_boulder_area": "no town named on its pages (place unsure) and the approach is by an oil-station road"
+ }
+}

@@ -1,0 +1,61 @@
+{
+  "ma_45_wall": {
+    "_expect": {
+      "name": "45 Wall",
+      "region": "Massachusetts"
+    },
+    "blurb": "45 Wall is a small group of granite boulders in Lynn Woods, roughly a 40 minute walk from the main parking lot. The blocks stand about 10 to 20 feet tall. Problems run from V1 to V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106936195/45-wall",
+        "https://www.mountainproject.com/area/112835588/nature-valley-area"
+      ]
+    }
+  },
+  "ma_beaver_pond_boulder_1": {
+    "_expect": {
+      "name": "Beaver Pond Boulder 1",
+      "region": "Massachusetts"
+    },
+    "blurb": "Beaver Pond Boulder 1 is a single granite block in the Bow Ridge part of Lynn Woods, a short walk in from the Route 1 side of the reservation. It has five boulder problems, running from V1 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113080792/beaver-pond-boulder-1",
+        "https://www.mountainproject.com/area/112510583/bow-ridge-area"
+      ]
+    }
+  },
+  "ma_raincheck_boulder": {
+    "_expect": {
+      "name": "Raincheck Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Raincheck Boulder is a single granite block in the Dogtown woods on Cape Ann, in the Gloucester and Rockport area. It stands about 14 feet tall and has five boulder problems, running from V2 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118649264/raincheck-boulder",
+        "https://www.mountainproject.com/area/108092178/dogtown"
+      ]
+    }
+  },
+  "ma_pub_boulder": {
+    "_expect": {
+      "name": "Pub Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Pub Boulder is a single granite block in the Pool Hill Forest section of Rockport, east of Dogtown on Cape Ann. It has five boulder problems, running from V2 to V5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109291798/pub-boulder",
+        "https://www.mountainproject.com/area/109269389/swamp-boulders",
+        "https://www.mountainproject.com/area/109269280/pool-hill-forest"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_lookout_rock": "under Spring Pond Woods (owner skip list)",
+    "ma_sunshine_boulder": "under Spring Pond Woods (owner skip list)",
+    "ma_grenade_boulder": "under Sector One (owner skip list)",
+    "ma_secluded_boulder": "under Sector One (owner skip list)"
+  }
+}

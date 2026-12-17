@@ -1,0 +1,37 @@
+{
+ "wa_moon_slab": {
+  "_expect": {
+   "name": "Moon Slab",
+   "region": "Washington"
+  },
+  "blurb": "Moon Slab is a bouldering spot near Skykomish. It has five problems graded from V2 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119609579/moon-slab",
+    "https://www.mountainproject.com/area/119609305/the-crown-cluster"
+   ]
+  }
+ },
+ "wa_organ_the": {
+  "_expect": {
+   "name": "Organ, The",
+   "region": "Washington"
+  },
+  "blurb": "The Organ is a bouldering spot near Skykomish. It has five problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119014317/the-organ",
+    "https://www.mountainproject.com/area/119014298/notre-dame-cluster"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_mod_squad": "place: nearest incorporated town Leavenworth is about 24 km away (over 20 km limit)",
+  "wa_mongolian_boulder": "page list holds a V-easy placeholder entry",
+  "wa_morning_rock_west_face": "page says map location is a best guess; list has an A0 aid entry; parent says Morning Rock is private land",
+  "wa_north_cluster": "V-easy placeholder entry on page; Kalaloch beach is in a national park unit",
+  "wa_novice_rocks": "place: Minnehaha / John Shields Park city park, parking in the park",
+  "wa_not_frank_s_rock": "boat-access only on Banks Lake beside Steamboat Rock State Park; launch likely in the park"
+ },
+ "_conflicts": {}
+}

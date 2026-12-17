@@ -1,0 +1,25 @@
+{
+ "sd_upper_danks": {
+  "_expect": {"name": "Upper Danks", "region": "South Dakota"},
+  "blurb": "Upper Danks is a limestone crag near Lead. It has nine roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117135963/upper-danks", "https://www.mountainproject.com/area/107559658/the-danks"]}
+ },
+ "sd_lord_of_the_flies_wall": {
+  "_expect": {"name": "Lord Of The Flies Wall", "region": "South Dakota"},
+  "blurb": "Lord Of The Flies Wall is a crag near Lead. It has nine roped routes graded from 5.8 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105881698/lord-of-the-flies-wall", "https://www.mountainproject.com/area/105866191/blue-sky"]}
+ },
+ "sd_blue_sky_boulder": {
+  "_expect": {"name": "Blue sky boulder", "region": "South Dakota"},
+  "blurb": "Blue Sky Boulder is a bouldering spot near Lead. It has nine problems graded from V2 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111780428/blue-sky-boulder", "https://www.mountainproject.com/area/111757643/roadside-boulders"]}
+ },
+ "_skipped": {
+  "sd_spire_five": "stub page (no real description) and an 'Unknown' placeholder route in its list",
+  "sd_split_creek_cracks": "stub page and an 'Unknown' placeholder route in its list",
+  "sd_bull_rock": "parent pages carry an NPS access issue (check for closures); page lists 8 against input 9",
+  "sd_upper_cliff": "list mixes 4th-class grades with terrain beside a meat packing plant; plant/fence approach, access unclear",
+  "sd_lower_danks": "stub page (placeholder description and directions)"
+ },
+ "_conflicts": {}
+}

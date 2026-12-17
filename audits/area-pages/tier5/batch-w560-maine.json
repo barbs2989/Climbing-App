@@ -1,0 +1,90 @@
+{
+  "me_hidden_wall": {
+    "_expect": {
+      "name": "Hidden Wall",
+      "region": "Maine"
+    },
+    "blurb": "Hidden Wall is a boulder and mini-cliff in Camden Hills State Park, set apart from the main cluster of boulders at The Spot. It is an overhanging wall that reaches 15 feet or more in places, and its nine problems run from V2 to V6 on gneiss. The wall lies roughly 150 yards along a faint hillside path from the Spot boulders, at the foot of a short, steep gully.",
+    "approach": "From the far left end of the Spot, past the Crackhouse boulder and the low traverse wall, walk the faint hillside path for roughly 150 yards, stepping over three rocky stream beds. Then descend a short steep gully on the left to reach the base of the wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118073475/hidden-wall",
+        "https://www.mountainproject.com/area/110778174/the-spot"
+      ]
+    }
+  },
+  "me_1_dead_man_s_area": {
+    "_expect": {
+      "name": "Dead Man's Area",
+      "region": "Maine"
+    },
+    "blurb": "Dead Man's Area is the northernmost of the four sections that make up South Freeport Boulders, close to Freeport. A large overhanging boulder anchors the area and carries several established problems. Smaller boulders are scattered south of it, both uphill and downhill. There are nine problems in total, ranging from V0 up to V9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120288042/dead-mans-area",
+        "https://www.mountainproject.com/area/117562677/south-freeport-boulders"
+      ]
+    }
+  },
+  "me_trailside_boulders_2": {
+    "_expect": {
+      "name": "Trailside Boulders",
+      "region": "Maine"
+    },
+    "blurb": "Trailside Boulders is a small group of boulders beside the path in Orris Falls Conservation Area, which straddles the South Berwick and Wells town line. They sit on the right side of the trail north of the trailhead parking, where it curves back left and begins to climb, next to a field. There are eight problems here, running from V1 to V7, on granite.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125991669/trailside-boulders",
+        "https://www.mountainproject.com/area/125943942/orris-falls-bouldering"
+      ]
+    }
+  },
+  "me_eagles_crag": {
+    "_expect": {
+      "name": "Eagles Crag",
+      "region": "Maine"
+    },
+    "blurb": "Eagles Crag is a small cliff tucked off the South Ridge of Cadillac Mountain in Acadia National Park. It has eight routes: four trad lines, three sport routes and one top-rope, with grades from 5.9 to 5.13. A faint climbers' trail splits off the South Ridge trail at a marker roughly a mile from the trailhead and ends at the base of the wall.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/112932506/eagles-crag",
+        "https://rakkup.com/guidebook/acadia-rock-climbing/eagles-crag/s14606"
+      ]
+    }
+  },
+  "me_tumbledown_mtn_rock": {
+    "_expect": {
+      "name": "Tumbledown Mtn Rock",
+      "region": "Maine"
+    },
+    "blurb": "Tumbledown Mtn Rock covers the granite cliffs of Tumbledown Mountain near Weld in western Maine. The south face rises more than 700 feet and forms the north wall of Byron Notch, while the East Peak has around 500 feet of rock on its western side. There are eight routes: seven trad lines from 5.5 to 5.8 and one WI2 ice line. The Brook Trail leads up toward the base of the East Peak wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106504013/tumbledown-mtn-rock",
+        "https://www.summitpost.org/mountain/rock/196800/tumbledown-mountain.html",
+        "https://equinoxguidingservice.com/tumbledown-climbing"
+      ]
+    }
+  },
+  "me_05_the_roofs": {
+    "_expect": {
+      "name": "The Roofs",
+      "region": "Maine"
+    },
+    "blurb": "The Roofs is a section of Eagle Bluff, a steep granite cliff in Clifton, Maine. It has eight routes, five sport and three trad, graded from 5.8 to 5.11. The rock here is overhung, with horizontal cracks and several large roofs.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125565622/the-roofs",
+        "https://www.mountainproject.com/area/106269542/eagle-bluff",
+        "https://www.nrcm.org/explore-maine-map/eagle-bluff/"
+      ]
+    }
+  },
+  "_skipped": {
+    "me_bird_s_perch": "Shagg Crag club page says Bird's Perch holds a peregrine falcon nest (nesting-season avoidance); its own page is a ledge reached only via other routes",
+    "me_parking_lot_buttress": "Reached only via the Precipice Trail inside the seasonal peregrine closure zone; closure coverage of the buttress could not be confirmed from fetched pages, so skipped to be safe"
+  },
+  "_conflicts": {
+    "me_1_dead_man_s_area": "Stored rock is sandstone but the parent page https://www.mountainproject.com/area/117562677/south-freeport-boulders describes the granite as sharp; rock left unchanged and unnamed in blurb"
+  }
+}

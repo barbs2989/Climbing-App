@@ -1,0 +1,371 @@
+[
+ {
+  "id": "mt_avanti_popolo",
+  "from": "mt_go_west",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elbow Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Elbow Lake",
+    "distMi": 8,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769",
+     "https://www.summitpost.org/mountain/800094"
+    ]
+   }
+  ],
+  "why": "camp at Elbow Lake, then up the east fork valley",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_black_jacque_shellacque",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "Only says west side buttress of Miney; approach not stated."
+ },
+ {
+  "id": "mt_conscious_water",
+  "from": "mt_go_west",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elbow Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Elbow Lake",
+    "distMi": 8,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769",
+     "https://www.summitpost.org/mountain/800094"
+    ]
+   }
+  ],
+  "why": "starts from Elbow Lake and the upper lake below Mo",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_direct_original_northeast_guides_route",
+  "from": "mt_northeast_arete_2",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elbow Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Elbow Lake",
+    "distMi": 8,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769",
+     "https://www.summitpost.org/mountain/800094"
+    ]
+   }
+  ],
+  "why": "text: approach as for the NE ridge of Cowen, from Elbow Lake",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_go_left",
+  "from": "mt_go_west",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elbow Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Elbow Lake",
+    "distMi": 8,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769",
+     "https://www.summitpost.org/mountain/800094"
+    ]
+   }
+  ],
+  "why": "text says approach as for Go West!, the sibling",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_mark_of_the_beast",
+  "from": "mt_montana_centennial_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elbow Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Elbow Lake",
+    "distMi": 8,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769",
+     "https://www.summitpost.org/mountain/800094"
+    ]
+   }
+  ],
+  "why": "starts from the base of the Centennial Route",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_moterin",
+  "from": "mt_go_west",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elbow Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Elbow Lake",
+    "distMi": 8,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769",
+     "https://www.summitpost.org/mountain/800094"
+    ]
+   }
+  ],
+  "why": "starts from Elbow Lake, up the couloir between Meenie and Minie",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_passive_aggressive_disorder",
+  "from": "mt_montana_centennial_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elbow Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Elbow Lake",
+    "distMi": 8,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769",
+     "https://www.summitpost.org/mountain/800094"
+    ]
+   }
+  ],
+  "why": "gully right of the Centennial Route base",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_standard_route_west_face_of_miney",
+  "from": "mt_go_west",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elbow Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Elbow Lake",
+    "distMi": 8,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769",
+     "https://www.summitpost.org/mountain/800094"
+    ]
+   }
+  ],
+  "why": "starts from Elbow Lake, up the left-side drainage",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_tensor_flow",
+  "from": "mt_go_west",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elbow Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Elbow Lake",
+    "distMi": 8,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769",
+     "https://www.summitpost.org/mountain/800094"
+    ]
+   }
+  ],
+  "why": "head up from Elbow Lake as for Centennial",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_the_standard_route",
+  "from": "mt_go_west",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Elbow Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Elbow Lake",
+    "distMi": 8,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/106881769",
+     "https://www.summitpost.org/mountain/800094"
+    ]
+   }
+  ],
+  "why": "text: trailhead at end of East Mill Creek Road, 8 miles in to Elbow Lake, then climbs from the lake",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_virtual_box",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "No usable approach text or too little to tie it to a sibling approach."
+ },
+ {
+  "id": "mt_lookers_left_labia",
+  "from": "",
+  "waypoints": [],
+  "why": "",
+  "unresolved": "Granite Peak: text gives no approach; sibling approach goes via Mystic Lake, not shown for this one."
+ },
+ {
+  "id": "mt_modern_direct",
+  "from": "mt_standard_route_2",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Rock Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110948286"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Rock Lake",
+    "distMi": 4,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110948286"
+    ]
+   }
+  ],
+  "why": "continues up from the pillar on the standard route",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_original_direct_finish",
+  "from": "mt_standard_route_2",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Rock Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110948286"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Rock Lake",
+    "distMi": 4,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110948286"
+    ]
+   }
+  ],
+  "why": "continues from the top of the pillar on the original route",
+  "unresolved": ""
+ },
+ {
+  "id": "mt_t_es_pas_game",
+  "from": "mt_standard_route_2",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Rock Lake Trailhead",
+    "distMi": 0,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110948286"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Rock Lake",
+    "distMi": 4,
+    "elev": null,
+    "sources": [
+     "https://www.mountainproject.com/area/110948286"
+    ]
+   }
+  ],
+  "why": "joins the standard route at the pillar",
+  "unresolved": ""
+ }
+]

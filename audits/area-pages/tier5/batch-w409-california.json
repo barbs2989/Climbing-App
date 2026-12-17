@@ -1,0 +1,89 @@
+{
+  "ca_lower_cathedral_boulders": {
+    "_expect": {
+      "name": "Lower Cathedral Boulders",
+      "region": "California"
+    },
+    "blurb": "A small cluster of boulders on the floor of Yosemite Valley, at roughly 3,950 feet, with five problems in all. Three of them are short and easy, around V0 to V1, and the other two are both V7. The taller of the hard pair stands about 15 feet high, lands on awkward ground and has no simple way to downclimb; a bolt beside its mantel can be used to set up a rope for getting off. That problem faces away from the road, and the second V7 sits right behind it.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118861482/lower-cathedral-boulders",
+        "https://www.mountainproject.com/route/120349764/do-bop"
+      ]
+    }
+  },
+  "ca_negativity_cave_the": {
+    "_expect": {
+      "name": "Negativity Cave, The",
+      "region": "California"
+    },
+    "blurb": "A shallow cave partway up a slab in the Benches section of the Emeralds, off Bowman Lake Road in the Lake Tahoe region, at about 4,800 feet. Every route here is bolted. Two sit in the low 5.10s, two are around 5.11 and one is 5.12, and an easier two-pitch line climbs the slab to a bench at the foot of the cave, then continues out over the lip. You can get to the cave by walking up the slabs beneath it, or by rappelling in from a bolted station above.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108126675/the-negativity-cave",
+        "https://www.mountainproject.com/route/108157965/cast-in-stone"
+      ]
+    }
+  },
+  "ca_lumberjack": {
+    "_expect": {
+      "name": "Lumberjack",
+      "region": "California"
+    },
+    "blurb": "A five-problem boulder in the Middle Bliss section of the Bliss bouldering, on the West Shore of Lake Tahoe, at an elevation above 6,000 feet. Grades run from V3 to V7: one V3, one V4, two V5s and a single V7. Several of the lines are sit-start versions of the same moves. It is a short hike from the road, and an arete line on a nearby boulder can be seen from it.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120596773/lumberjack",
+        "https://www.mountainproject.com/v/106565393"
+      ]
+    }
+  },
+  "ca_luminance_block": {
+    "_expect": {
+      "name": "Luminance Block",
+      "region": "California"
+    },
+    "blurb": "A big block in the Beehive area of Buttermilk Country, outside Bishop in the Eastern Sierra, at about 6,200 feet. It holds five problems: a V5, a V8, two V9s and a V10. The tallest face carries a highball of around 55 feet, and the ground beneath the harder lines is poor. The block sits down in a deep ravine, off to the left on the trail toward the neighbouring boulders, and its top can be seen from the main path.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111711151/luminance-block",
+        "https://mountainproject.com/route/111711154/too-big-to-flail",
+        "https://www.mountainproject.com/area/106616266/beehive-area"
+      ]
+    }
+  },
+  "ca_main_wall_5": {
+    "_expect": {
+      "name": "Main Wall",
+      "region": "California"
+    },
+    "blurb": "A tall, streaked wall on the eastern side of High Eagle, in the Shuteye Ridge area of the Sierra's western slope, at about 7,000 feet. It has five routes, four bolted and one trad, from the 5.10 range up to 5.12, with three at 5.12. The lines are long, and a 60 m rope reaches the ground on most of them, though the way down involves several rappels. The wall catches the morning sun and goes into shade by the middle of the afternoon.",
+    "approach": "Continue along the base of the wall beyond the Shape Shifter area and make a step-across move; this puts you at the right-hand end of the Main Wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108308230/main-wall",
+        "https://www.mountainproject.com/area/108308214/high-eagle"
+      ]
+    }
+  },
+  "ca_manny_rock": {
+    "_expect": {
+      "name": "Manny Rock",
+      "region": "California"
+    },
+    "blurb": "A small outcrop in the Pinto Basin part of Joshua Tree National Park, in the OZ and Magic Mountain section along Contact Mine Road, at about 3,200 feet. It is made up of two little faces with a pair of bolted lines apiece, plus one trad crack. The grades stay low, from 5.5 up to 5.8, with three routes at 5.8. At least one of the sport lines is about 40 feet tall, with three bolts to a rappel anchor, and you can also walk off.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/manny-rock/110220730",
+        "https://www.mountainproject.com/route/110220741/carmax"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_magic_pebble_the": "Only one fetched page (the crag's own page) describes it; a second search for Glorietta Canyon found no second page naming it.",
+    "ca_midway_dome": "Only the crag's own page fetched; the Shuteye Ridge parent page does not mention Midway Dome and no route page for it could be fetched (the one tried was a different dome near Echo Summit)."
+  },
+  "_conflicts": {
+    "ca_luminance_block": "Stored rock is granodiorite but both https://www.mountainproject.com/area/111711151/luminance-block and https://www.mountainproject.com/area/106616266/beehive-area say quartz monzonite."
+  }
+}

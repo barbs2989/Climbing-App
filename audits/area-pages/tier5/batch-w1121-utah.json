@@ -1,0 +1,19 @@
+{
+ "ut_sport_utility_wall": {
+  "_expect": {"name": "Sport Utility Wall", "region": "Utah"},
+  "blurb": "Sport Utility Wall is a quartzite crag near Holladay. It has six roped routes graded from 5.7 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105739560/sport-utility-wall", "https://www.mountainproject.com/area/105739304/mount-olympus"]}
+ },
+ "_skipped": {
+  "ut_sabbath_slab": "place unsure: nearest incorporated town (Grantsville) is about 20.6 km away, page names no town; page lists 5 climbs vs 6",
+  "ut_sandbox_the_2": "page says location is a best guess",
+  "ut_sea_monster_rises_from_the_deep": "single grade (all six V0); parent carries a closure/lease notice",
+  "ut_scorched_earth_crag": "page says location is a best guess; one route is 'Unknown' placeholder grade",
+  "ut_snakeskin_buttress": "place unsure: Confusion Range, no town within 20 km",
+  "ut_paul_s": "access depends on a private landowner lease (parent Access Issue); page text is a stub-like one-liner",
+  "ut_sunvana_wall": "place unsure: Moab is about 23.5 km from input coordinates"
+ },
+ "_conflicts": {
+  "ut_sport_utility_wall": "page GPS 40.65842,-111.80488 is about 2.9 km from input; page text says 5 bolted routes while list shows 6 (list used)"
+ }
+}

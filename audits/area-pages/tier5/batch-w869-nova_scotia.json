@@ -1,0 +1,61 @@
+{
+ "ns_old_mill": {
+  "_expect": {
+   "name": "Old Mill",
+   "region": "Nova Scotia"
+  },
+  "blurb": "Old Mill is a crag near Greenwood. It has nine roped routes graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122948999/old-mill",
+    "https://www.mountainproject.com/area/105894393/nova-scotia"
+   ]
+  }
+ },
+ "ns_herring_cove": {
+  "_expect": {
+   "name": "Herring Cove",
+   "region": "Nova Scotia"
+  },
+  "blurb": "Herring Cove is a bouldering spot near Halifax. It has nine problems graded from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/203577944/herring-cove",
+    "https://www.mountainproject.com/area/105894393/nova-scotia"
+   ]
+  }
+ },
+ "ns_moose_river_ice": {
+  "_expect": {
+   "name": "Moose River",
+   "region": "Nova Scotia"
+  },
+  "blurb": "Moose River is a crag near Parrsboro. Its ice routes are graded from WI3 to WI5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118582144/moose-river-ice",
+    "https://www.mountainproject.com/area/105894393/nova-scotia"
+   ]
+  }
+ },
+ "ns_eager_wall": {
+  "_expect": {
+   "name": "Eager Wall",
+   "region": "Nova Scotia"
+  },
+  "blurb": "Eager Wall is a crag near Stillwater. Its roped routes are graded from 5.5 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202610808/eager-wall-7-phase-1",
+    "https://www.mountainproject.com/area/202610700/legacy-walls"
+   ]
+  }
+ },
+ "_skipped": {
+  "ns_2_mr_puff_area": "parent Mainface page: access granted only to Climb Nova Scotia members, landowner may check cards (landowner agreement)",
+  "ns_apple_river": "no town supported by a fetched page or plainly nearest; approach is a rappel to a tidal beach",
+  "ns_upper_pools_west_bank": "approach crosses railroad tracks (parent Folly River Ice Crag page)",
+  "ns_36_chambers_ice_crag": "page asks climbers to stay clear of driveways for community goodwill (neighbour-sensitive farmland access)"
+ },
+ "_conflicts": {}
+}

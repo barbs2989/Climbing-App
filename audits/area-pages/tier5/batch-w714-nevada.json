@@ -1,0 +1,41 @@
+{
+  "nv_smears_for_fears_area": {
+    "_expect": {"name": "Smears for Fears Area", "region": "Nevada"},
+    "blurb": "Smears for Fears Area is a sandstone crag in Icebox Canyon at Red Rocks, near Las Vegas. It has six roped routes graded from 5.7 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/105822627/smears-for-fears-area", "https://www.mountainproject.com/area/105731945/icebox-canyon"]}
+  },
+  "nv_square_top": {
+    "_expect": {"name": "Square Top", "region": "Nevada"},
+    "blurb": "Square Top is a north-facing limestone crag near Ely. It has six roped routes graded from 5.11 to 5.12.",
+    "review": {"sources": ["https://www.mountainproject.com/area/121676137/square-top", "https://www.mountainproject.com/area/121648543/cave-lake-state-park"]}
+  },
+  "nv_tsunami_boulder_2": {
+    "_expect": {"name": "Tsunami Boulder", "region": "Nevada"},
+    "blurb": "Tsunami Boulder is a sandstone bouldering spot at Red Rocks, near Las Vegas. It has six problems graded from V3 to V10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/107453243/tsunami-boulder", "https://www.mountainproject.com/area/106657528/red-spring-boulders"]}
+  },
+  "nv_book_of_red_the": {
+    "_expect": {"name": "Book of Red, The", "region": "Nevada"},
+    "blurb": "The Book of Red is a crag near Gardnerville. It has six roped routes graded from 5.7 to 5.12.",
+    "review": {"sources": ["https://www.mountainproject.com/area/106314294/the-book-of-red", "https://www.mountainproject.com/area/120027248/carson-city-area"]}
+  },
+  "nv_your_wall": {
+    "_expect": {"name": "Your Wall", "region": "Nevada"},
+    "blurb": "Your Wall is a sandstone crag at Red Rocks, near Las Vegas. It has six roped routes graded from 5.8 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/117016082/your-wall", "https://www.mountainproject.com/area/123840084/ash-canyon"]}
+  },
+  "nv_crenellation_crag": {
+    "_expect": {"name": "Crenellation Crag", "region": "Nevada"},
+    "blurb": "Crenellation Crag is a crag in Keyhole Canyon, between Boulder City and Searchlight. It has six climbs graded from 5.5 to 5.10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/118038711/crenellation-crag", "https://www.mountainproject.com/area/113944686/western-fringe"]}
+  },
+  "nv_maximum_impact_wall": {
+    "_expect": {"name": "Maximum Impact Wall", "region": "Nevada"},
+    "blurb": "Maximum Impact Wall is a crag in Keyhole Canyon, between Boulder City and Searchlight. It has six roped routes graded from 5.7 to 5.10.",
+    "review": {"sources": ["https://www.mountainproject.com/area/111062317/maximum-impact-wall", "https://www.mountainproject.com/area/110918330/above-the-first-waterfall"]}
+  },
+  "_skipped": {
+    "nv_village_wall": "parent Castle Rock page carries a partial seasonal raptor closure that names Village Wall; own page lists 8 climbs against input 6"
+  },
+  "_conflicts": {}
+}

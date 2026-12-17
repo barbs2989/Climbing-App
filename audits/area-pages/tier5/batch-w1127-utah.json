@@ -1,0 +1,19 @@
+{
+ "ut_the_white_wall_2": {"_expect": {"name": "The White Wall", "region": "Utah"},
+  "blurb": "The White Wall is a crag near Hyrum. It has six roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/125146028/the-white-wall", "https://www.mountainproject.com/area/106210774/blacksmith-fork-canyon"]}},
+ "ut_buena_vista_wall": {"_expect": {"name": "Buena Vista Wall", "region": "Utah"},
+  "blurb": "Buena Vista Wall is a crag near Cottonwood Heights. It has five roped routes graded from 5.8 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111992687/buena-vista-wall", "https://www.mountainproject.com/area/105739280/big-cottonwood-canyon"]}},
+ "ut_art_major_wall": {"_expect": {"name": "Art Major Wall", "region": "Utah"},
+  "blurb": "Art Major Wall is a crag near Cottonwood Heights. It has five roped routes graded from 5.10 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105739431/art-major-wall", "https://www.mountainproject.com/area/105739280/big-cottonwood-canyon"]}},
+ "_skipped": {
+  "ut_b_crag_the": "list holds three 'Unknown' placeholder entries (5.5, 5.6, 5.7); count/range would rest on placeholders; ATV staging approach",
+  "ut_bottleneck_peak": "list mixes aid (A2/A3) routes with free routes",
+  "ut_eel_head_boulder": "Big Water boulders area (Grand Staircase region), excluded by instruction",
+  "ut_dorsal_fin": "list includes a 4th-class line mixed with roped routes",
+  "ut_curry_bowl_the": "Zion seasonal raptor closure on page, plus a V-easy placeholder entry; national park land"
+ },
+ "_conflicts": {}
+}

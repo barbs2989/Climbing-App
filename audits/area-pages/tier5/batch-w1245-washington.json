@@ -1,0 +1,21 @@
+{
+ "wa_backslider_wall": {
+  "_expect": {"name": "Backslider Wall", "region": "Washington"},
+  "blurb": "Backslider Wall is a crag near Leavenworth. It has six roped routes graded from 5.7 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108617793/backslider-wall", "https://www.mountainproject.com/area/106255416/lower-icicle-canyon"]}
+ },
+ "wa_aries_boulder": {
+  "_expect": {"name": "Aries Boulder", "region": "Washington"},
+  "blurb": "Aries Boulder is a bouldering spot near Index. It has six problems graded from V4 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119248595/aries-boulder", "https://www.mountainproject.com/area/119248542/aries-boulders"]}
+ },
+ "_skipped": {
+  "wa_mile_high_club_boulders": "Far Side Boulders under Exit 38 (Olallie state park area), skip by place",
+  "wa_rock_candy_boulder": "Rhino Boulders under Far Side, Exit 38 (Olallie state park area), skip by place",
+  "wa_eight_mile_rock": "about 1.3 km from Bridge Creek Wall, inside the 1.5 km golden eagle closure margin",
+  "wa_pines_the": "no incorporated town within 20 km (nearest Airway Heights 23.6 km)",
+  "wa_thunder_dome": "no incorporated town within 20 km (nearest Airway Heights about 24 km); page also lists a 5.12+ open project and 6 routes vs stored 6 with different range",
+  "wa_ice_cube": "about 0.6 km from Bridge Creek Wall, inside the golden eagle closure margin; page lists 4 problems vs stored 6"
+ },
+ "_conflicts": {}
+}

@@ -1,0 +1,21 @@
+{
+ "wa_tetris_boulder": {
+  "_expect": {"name": "Tetris Boulder", "region": "Washington"},
+  "blurb": "Tetris Boulder is a bouldering spot near Index. It has five problems graded from V1 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/115561825/tetris-boulder", "https://www.mountainproject.com/area/118251721/east-forest"]}
+ },
+ "wa_torture_chamber": {
+  "_expect": {"name": "Torture Chamber", "region": "Washington"},
+  "blurb": "Torture Chamber is a bouldering spot near Leavenworth. It has five problems graded from V3 to V14.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119830542/torture-chamber", "https://www.mountainproject.com/area/106811855/bouldering-in-tumwater-canyon"]}
+ },
+ "_skipped": {
+  "wa_t_rex": "within 1.6 km (about 0.7 km) of Bridge Creek Wall golden eagle closure point",
+  "wa_tent_and_awning_rock": "boat access only; page mixes a boulder problem, deep-water soloing and roped routes",
+  "wa_the_basin": "parent The Hillside page has Access Issue: not public property, unofficial trail",
+  "wa_the_inferno": "under Lookout Point Area at Index (Index Lookout Point skip by place)",
+  "wa_tigerlily_boulder": "parent Bridge Creek area seasonal raptor closure Access Issue; list has placeholder Unknown entries",
+  "wa_underclass_overhang": "Working Class Wall page says approach goes through a fence; fences to cross is a skip"
+ },
+ "_conflicts": {}
+}

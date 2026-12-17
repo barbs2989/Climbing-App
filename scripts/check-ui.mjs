@@ -695,7 +695,7 @@ try {
       fail("route", `the route page blanked after opening (${opened.length} chars) — a component threw during render`);
       for (const e of pageErrors) fail("route", `uncaught page error: ${e}`);
     }
-    for (const sub of ["Overview", "Plan", "Conditions", "Safety", "Photos"]) {
+    for (const sub of ["Overview", "Plan", "Conditions", "Reports", "Safety", "Photos"]) {
       if (!(await tap(sub))) continue;   // not every route exposes every sub-tab
       await capture("route:" + sub);
     }

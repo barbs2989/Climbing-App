@@ -1,0 +1,87 @@
+{
+ "mo_weenie_buttress": {
+  "_expect": {
+   "name": "Weenie Buttress",
+   "region": "Missouri"
+  },
+  "blurb": "Weenie Buttress is a limestone buttress on the Truman Lake shore at Warsaw, Missouri. Its routes range from 5.9 to 5.12. The east walk-down from the top of the bluff comes out at its base.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105899109/weenie-buttress",
+    "https://www.mountainproject.com/area/105899025/wm-warsaw"
+   ]
+  }
+ },
+ "mo_walk_down_area": {
+  "_expect": {
+   "name": "Walk Down Area",
+   "region": "Missouri"
+  },
+  "blurb": "Walk Down Area is a limestone bouldering spot at Capen Park in Columbia, Missouri. It has eight problems ranging from V1 to V9. A short trail from the main parking lot, crossing a footbridge, leads down to it.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112174244/walk-down-area",
+    "https://www.mountainproject.com/area/112174236/cm-capen-park"
+   ]
+  }
+ },
+ "mo_j_city_limits_wall": {
+  "_expect": {
+   "name": "City Limits Wall",
+   "region": "Missouri"
+  },
+  "blurb": "City Limits Wall is a dolomite wall at Robinson Bluff in eastern Missouri. It faces east, so it gets morning sun. It has eight routes from 5.9 to 5.11, ranging from about 30 to 65 feet tall.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118353306/city-limits-wall",
+    "https://www.mountainproject.com/area/114060981/em-robinson-bluff"
+   ]
+  }
+ },
+ "mo_warm_up_wall": {
+  "_expect": {
+   "name": "Warm Up Wall",
+   "region": "Missouri"
+  },
+  "blurb": "Warm Up Wall is a bouldering wall on the Fox Hollow Trail in Kansas City, Missouri. It has seven problems ranging from V1 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119946751/warm-up-wall",
+    "https://www.mountainproject.com/area/119946748/fox-hollow-trail"
+   ]
+  }
+ },
+ "mo_f_the_herd_and_the_den": {
+  "_expect": {
+   "name": "The Herd and The Den",
+   "region": "Missouri"
+  },
+  "blurb": "The Herd and The Den is a granite bouldering area in Elephant Rocks State Park, Missouri. It has seven problems ranging from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106732465/the-herd-and-the-den",
+    "https://www.mountainproject.com/area/106328972/em-elephant-rocks-sp"
+   ]
+  }
+ },
+ "mo_trundle_wall": {
+  "_expect": {
+   "name": "Trundle Wall",
+   "region": "Missouri"
+  },
+  "blurb": "Trundle Wall is a limestone crag at Capen Park in Columbia, Missouri. It has seven routes from 5.6 to 5.11. A steep trail leads down to it from the roadside parking.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122212863/trundle-wall",
+    "https://www.mountainproject.com/area/112174236/cm-capen-park"
+   ]
+  }
+ },
+ "_skipped": {
+  "mo_meadows_area": "Parent Wilton page says no longer open to the public (No Trespassing / No Climbing signs); private-property access box on its own page too",
+  "mo_opossum_hollow": "Parent Lake Jacomo page states it is unknown whether climbing is allowed there; access unconfirmed"
+ },
+ "_conflicts": {
+  "mo_warm_up_wall": "Stored rock sandstone, but parent page https://www.mountainproject.com/area/112205793/wm-swope-blue-river-limestone calls the rock Blue River limestone; rock not filled"
+ }
+}

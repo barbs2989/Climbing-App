@@ -1,0 +1,48 @@
+{
+ "ut_window_rock": {
+  "_expect": {
+   "name": "Window Rock",
+   "region": "Utah"
+  },
+  "blurb": "Window Rock is a crag near Brian Head. It has five roped routes graded from 5.9 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106049920/window-rock",
+    "https://www.mountainproject.com/area/105854492/the-overlook"
+   ]
+  }
+ },
+ "ut_zoo_the_2": {
+  "_expect": {
+   "name": "Zoo, The",
+   "region": "Utah"
+  },
+  "blurb": "The Zoo is a crag near Brian Head. Its roped routes are graded from 5.9 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108251356/the-zoo",
+    "https://www.mountainproject.com/area/105854492/the-overlook"
+   ]
+  }
+ },
+ "ut_demoisy_peak_2": {
+  "_expect": {
+   "name": "DeMoisy Peak",
+   "region": "Utah"
+  },
+  "blurb": "DeMoisy Peak is a quartzite crag near Huntsville. It has five roped routes graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107705030/demoisy-peak",
+    "https://www.mountainproject.com/area/108235680/snowbasin"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_overlooker_the": "stub page: no description, only a route list (Moe's Valley)",
+  "ut_shot_hole_boulder": "stub page: no description, only a route list (Moe's Valley)",
+  "ut_the_peninsula_wall": "place unsure: nearest incorporated town Moab is about 24.5 km away (over 20 km); also approach pitch from highway pullout",
+  "ut_slums_the": "count and grade range rest on a placeholder 'Unknown' route entry",
+  "ut_2nd_arch_wall": "page access issue: Box Canyon is privately owned (private land)"
+ }
+}

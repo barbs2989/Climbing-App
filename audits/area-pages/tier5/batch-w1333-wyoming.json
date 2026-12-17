@@ -1,0 +1,37 @@
+{
+  "wy_coffey_corner": {
+    "_expect": {
+      "name": "Coffey Corner",
+      "region": "Wyoming"
+    },
+    "blurb": "Coffey Corner is a crag near Cody. It has five roped routes graded from 5.5 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201124379/coffey-corner",
+        "https://www.mountainproject.com/area/123337269/the-green-mile"
+      ]
+    }
+  },
+  "wy_crystal_crag": {
+    "_expect": {
+      "name": "Crystal Crag",
+      "region": "Wyoming"
+    },
+    "blurb": "Crystal Crag is a crag near Cody. It has five roped routes graded from 5.7 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200437749/crystal-crag",
+        "https://www.mountainproject.com/area/106160383/upper-bridge-bands"
+      ]
+    }
+  },
+  "_skipped": {
+    "wy_black_dike_walls": "place unsure: nearest incorporated town Wheatland is 51.4 km away (limit 20 km); not fetched",
+    "wy_boy_scout_cirque_route_list": "mixed list (ice, top-rope, trad) and a route-list page; Teton Canyon area; not written",
+    "wy_campsite_2h3_boulders": "Yellowstone National Park (NPS unit)",
+    "wy_california_corner": "within 1.0 km of Munitions Roof (about 0.2 km), Ten Sleep raptor closure",
+    "wy_cody_night_rodeo_and_the_b_c_d_n": "within 1.0 km of Munitions Roof (about 0.5 km), Ten Sleep raptor closure",
+    "wy_dad_s_lake": "place unsure: nearest incorporated town Lander is 46.2 km away (limit 20 km); Wind River wilderness bouldering"
+  },
+  "_conflicts": {}
+}
