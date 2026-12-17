@@ -194,6 +194,9 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
 - **Flags.** A climber can file "this looks wrong" on a section without the right value
   (`route_flags`, one open flag per reporter per target, ≤5 a day). An open flag drops a
   medium field to low until the owner marks it fixed or dismissed; it never lowers a high field.
+  **Flag is available on EVERY level and on every mapped section** (owner note 2026-12-17: "only a locked
+  one can be flagged — is that true?" It was not; the help text implied it). A section with no level yet
+  still gets a bare Flag, and the chip tooltips and legend say so.
 - **Rate limit.** 20 field edits a day per account, 5 for accounts under 7 days old.
 - **A waiting or turned-down edit is private (0530, owner 2026-11-24 after the quality-control audit).** `contributions`
   is readable only where it is live (status approved, or a photo, pairing or sun vote, which are live when sent), by
