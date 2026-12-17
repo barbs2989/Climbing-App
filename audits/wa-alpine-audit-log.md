@@ -43270,3 +43270,55 @@ no outliers, and each area row's hierarchy placement (Olympic NP, Okanogan/Pasay
 Cascades NP, Mount Baker Wilderness) is correct.
 
 Next batch continues id-ascending from `wa_the_pleiades_scramble`.
+
+## 2026-12-17 — Pass 9, Batch 636
+
+Nine routes id-ascending from `wa_the_pyramid_picket_east_ridge` through
+`wa_the_triad_traverse`: East Ridge and South Route on The Pyramid; Ridge Traverse Route
+on The Rake; The Roof on Unicorn Peak; The Scoop on Colchuck Balanced Rock; West Side
+(South Ridge) and West Face on The Temple; East Peak Standard Route and the
+West-to-East Ridge Traverse on The Triad. Skipped (area_type crag, not peak) in this id
+range: `wa_the_tiger` (M&M Wall aka Supercave Wall), `wa_the_tooth_fairy` /
+`wa_the_tooth_indentured_servant` / `wa_the_tooth_north_ridge` (Summer-Fall rock), and
+`wa_the_tooth_south_face` (The Tooth Routes — filed as a crag sub-area even though The
+Tooth is itself a mountaineering objective; out of this audit's area_type=peak scope per
+its own established rule, not re-litigated here).
+
+WebFetch again could not reach any external host this run (cascadeclimbers.com,
+mountainproject.com both DNS-refused) — the same recurring constraint as recent
+batches. Supabase REST worked fine; all outside verification rests on WebSearch
+snippets, not a direct primary-source read.
+
+**Fixed (1 route) — see `audits/sql/2026-12-17-batch-636.sql`:** `wa_the_scoop_2`'s `fa`
+and `overview` both stated the first ascent (Matt Clifton, Evan Cabodi, Stewart
+Matthiesen) happened "August 9, 2010." A contemporaneous Cascade Climbers trip report
+from one of the first ascensionists is titled and dated "...FA 8/9/2009," and other
+climbing-database summaries of the route's history agree on 2009 — nothing found
+supports 2010. The climbers and the month/day were already correct; corrected only the
+year in both fields (and normalized one internal semicolon in the `overview` string so
+`check:sql`'s statement splitter could parse it cleanly).
+
+**Clean (8):** The Pyramid's two routes (7,920 ft stored) and The Rake's (7,869 ft) both
+sit within ordinary sub-100 ft cross-source scatter of the one figure found for each
+(7,960 ft and ~7,840 ft respectively) — not flagged, consistent with this audit's
+established tolerance for remote, non-surveyed Pickets summits. The Rake's FA
+(Wallace/Haley/Bunker, July 26, 2003) and the Pyramid East Ridge's uncredited FA both
+match the well-attested 2003 Southern Pickets Enchainment. Unicorn Peak's The Roof:
+grade (5.6), length, and elevation (6,971 ft) all match Mountain Project/SummitPost
+exactly; the row's own `corrections` field claims no source names "The Roof" explicitly,
+which this run's search contradicts (both MP and SummitPost name and describe it as a
+distinct line), but that's a stale confidence note rather than a factual error in the
+route data, so left alone. Colchuck Balanced Rock's own `high_point_ft` (8,240 ft)
+matches Wikipedia/listsofjohn exactly. The Temple's stored 8,295 ft (West Side/South
+Ridge route) matches PeakVisor exactly; the row's own `corrections` field already flags
+the West Side vs. South Ridge naming ambiguity — pre-existing, not a new finding here.
+The Temple West Face's FA (Rankin/Prestrud/Herston, 1946) could not be confirmed or
+denied by search. The Triad's East Peak and Traverse both store 7,520 ft, matching
+Wikipedia's figure for the East Peak exactly and sitting inside the row's own documented
+7,510–7,560 ft uncertainty range — not a new finding. The Pyramid South Route's FA (Don
+Gordon, 1951) could not be confirmed or denied either, but that route's own
+`data_quality.gaps` already flags it as unverified. All nine routes' coordinates and area
+placement (Southern Pickets/North Cascades NP, Tatoosh Range/Mount Rainier NP, Stuart
+Range, North Cascades core) check out.
+
+Next batch continues id-ascending from `wa_the_triad_traverse`.
