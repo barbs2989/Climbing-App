@@ -42862,3 +42862,61 @@ blocked by this run's network policy, so the Peakbagger LiDAR figure and the Cas
 report both came through WebSearch's own result summaries rather than a direct page fetch.
 
 Next batch continues id-ascending from `wa_sloan_peak_corkscrew`.
+
+## Batch 628 — 2026-12-17 (pass 9)
+
+Eight routes id-ascending from `wa_snowfield_peak_neve_glacier` through
+`wa_south_early_winters_spire_south_east_mank` (Snowfield Peak, Snowking Mountain, and six South
+Early Winters Spire routes). Skipped — area_type `crag`, not `peak`: `wa_smears_jugs_and_rock_roll`
+(Viviane Campsite), `wa_snoqualmie_mountain_boogie_wonderland` (Snoqualmie Mountain Northwest
+Face), `wa_snoqualmie_mountain_south_face` / `standard_route` / `west_ridge` (all three filed under
+area `wa_snoqualmie_mountain_climbs`, which is tagged `crag` despite holding actual summit routes
+— same shape as past skips, not something this audit fixes), and `wa_south_face` (Vasiliki Tower).
+
+No confirmed errors this batch.
+
+**Clean (6):**
+- `wa_snowfield_peak_neve_glacier.high_point_ft` (8351) matches Wikipedia's figure (which cites
+  Peakbagger) and sits within a foot of ListsOfJohn's LiDAR reading (8350); SummitPost's 8347 is
+  ordinary source spread. Its `fa` (William Degenhardt and Herbert Strandberg, August 1931) is
+  corroborated by a 1931 *Mountaineer Annual* account of the same two climbing "all the principal
+  summits in the Snowfield Peak area" that August, and the Mountaineers' own summit register for
+  the peak begins in 1931 — not a definitive match to "Snowfield Peak" by name, but reasonably
+  supportive.
+- `wa_snowking_mountain_standard.high_point_ft` (7433) matches Wikipedia, SummitPost, and WTA
+  exactly. Its null `fa` is consistent with no source anywhere naming a first-ascent party for the
+  mountain itself (only its sub-peaks have recorded climbs).
+- `wa_south_arete.fa` (Fred and Helmy Beckey, June 19, 1942) and `.high_point_ft` (7807) both match
+  SummitPost exactly.
+- `wa_south_early_winter_spire_direct_east_buttress.fa` (Fred Beckey and Doug Leen, 1968) matches
+  SummitPost and OpenBeta, plus a firsthand blog comment signed by Leen himself describing the
+  climb.
+- `wa_south_early_winter_spire_southwest_couloir.fa` (Kenneth Adam, Rafi Bedayn, W. Kenneth Davis,
+  July 20, 1937 — first ascent of the peak) matches Mountain Project's FA listing exactly.
+  SummitPost cites a Beckey-sourced caveat that the summit register itself shows only Bedayn and
+  Neil Ruge — a conflict between two *external* sources, not evidence against our row, so left
+  as-is.
+- `wa_south_early_winters_spire_backseat_driver.length_m` (177, vs Mountain Project's 176 m —
+  ordinary rounding), `.pitches` (7), and `.fa` party (Nathan Hadley, Andy Wyatt, Matt Carroll) all
+  match Mountain Project exactly. MP and a Rab Equipment first-ascent account both add the year
+  (2021) our `fa` field omits — a completeness gap for enrichment to fill later, not a stored
+  error.
+
+Waypoint/summit coordinates for South Arete, Passenger, and Southwest Couloir all converge on the
+same ~48.512, -120.655 @ 7807 ft point as South Early Winters Spire's own area coordinate —
+internally consistent, no bounding-box problem.
+
+**Flagged for human review (2):**
+- `wa_south_early_winter_spire_passenger.fa` (Bryan Burdo, Pete Doorish, Greg White, October 1991)
+  could not be independently confirmed. The only related hit was a different nearby route's page
+  that "believes but is still confirming" Burdo's involvement in one bolted pitch — no mention of
+  Doorish, White, or an October 1991 date anywhere else found. Needs a guidebook
+  (Nelson/Potterfield) or AAJ check.
+- `wa_south_early_winters_spire_south_east_mank` has no corroborating source at all beyond the row
+  itself (`length_m` 24, 1 pitch, 5.7, `fa` Leland Windham/James Mallory 1998) — a completeness gap
+  like last batch's Skookum Peak jaw/tooth route, not a confirmed error.
+
+`route_field_evidence` remains RLS-protected and returned empty under the anon key, so lock status
+could not be checked this run either. WebSearch only this run; no WebFetch attempted.
+
+Next batch continues id-ascending from `wa_south_early_winters_spire_south_east_mank`.
