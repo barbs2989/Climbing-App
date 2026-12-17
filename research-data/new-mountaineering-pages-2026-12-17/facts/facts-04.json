@@ -1,0 +1,528 @@
+{
+  "bc_cheam_peak_southwest_route": {
+    "area": "bc_cheam_peak",
+    "facts": {
+      "overview": [
+        {"fact": "Cheam Peak is the northern summit of the Cheam Range and the easiest peak in it; the south-side trail is the easiest way up", "url": "https://www.mountainproject.com/area/106001332/cheam-peak"},
+        {"fact": "Trail climbs through subalpine meadows, then moderately steeply to the top; it reaches the summit from the subalpine bowl on the southwest side", "url": "https://en.wikipedia.org/wiki/Mount_Cheam"},
+        {"fact": "Route is not technical but steep; the final push to the summit crosses a ridge", "url": "https://10adventures.com/hikes/fraser-valley/cheam-peak"},
+        {"fact": "Summit views: Fraser Valley to the north and west, Cheam Range and North Cascades to the south", "url": "https://en.wikipedia.org/wiki/Mount_Cheam"}
+      ],
+      "approach": [
+        {"fact": "Trail is 3.8 km from the trailhead to the summit (one way), gaining 632 m (about 2,073 ft)", "url": "https://en.wikipedia.org/wiki/Mount_Cheam"},
+        {"fact": "Lower trail is easy and crosses mountain streams and alpine meadows; about halfway up, a branch leaves for Lady Peak and the Cheam trail keeps going to the summit", "url": "https://10adventures.com/hikes/fraser-valley/cheam-peak"},
+        {"fact": "Summit push is fairly steep; GPS-measured return trip is 8.4 km with 668 m cumulative gain", "url": "https://10adventures.com/hikes/fraser-valley/cheam-peak"}
+      ],
+      "descent_text": [
+        {"fact": "Out and back: return by the same trail to the trailhead (8.4 km return trip, about 3.5 to 4.5 hours total)", "url": "https://10adventures.com/hikes/fraser-valley/cheam-peak"}
+      ],
+      "season": [
+        {"fact": "Best months July to October", "url": "https://10adventures.com/hikes/fraser-valley/cheam-peak"},
+        {"fact": "Upper trail holds snow early and late in the season; crampons or microspikes advised then", "url": "https://10adventures.com/hikes/fraser-valley/cheam-peak"}
+      ],
+      "hazards": [
+        {"fact": "Rock here is loose, flaky volcanic rock; rockfall is a hazard on the steeper routes of the peak", "url": "https://www.mountainproject.com/area/106001332/cheam-peak"},
+        {"fact": "Ground near the edges is unstable and can break away; keep back from drop-offs", "url": "https://10adventures.com/hikes/fraser-valley/cheam-peak"},
+        {"fact": "Bears are frequently seen on the trail; bear spray and noise advised", "url": "https://10adventures.com/hikes/fraser-valley/cheam-peak"},
+        {"fact": "Snow or ice on the steep upper trail early and late in the season", "url": "https://10adventures.com/hikes/fraser-valley/cheam-peak"}
+      ],
+      "approach_logistics": [
+        {"fact": "Trailhead is reached by old logging roads off Chilliwack Lake Road on the south side of the peak; reaching it without 4WD is difficult but possible", "url": "https://en.wikipedia.org/wiki/Mount_Cheam"},
+        {"fact": "From Chilliwack: south on Vedder Road 5.1 km, second exit at the roundabout onto Chilliwack Lake Road, 26.9 km to a left onto Foley Creek FSR, left again after 1.9 km, after another 1 km the road becomes Chipmunk Creek FSR, then 10.9 km to the trailhead", "url": "https://10adventures.com/hikes/fraser-valley/cheam-peak"},
+        {"fact": "Road is very rough; high-clearance or 4x4 vehicle advised", "url": "https://10adventures.com/hikes/fraser-valley/cheam-peak"},
+        {"fact": "The southern side of the mountain is reached from Chipmunk Creek FSR, which requires 4WD", "url": "https://www.mountainproject.com/area/106001332/cheam-peak"}
+      ],
+      "gain_ft": [
+        {"value": 2073, "fact": "632 m (2,073 ft) gain on the 3.8 km trail from the trailhead", "url": "https://en.wikipedia.org/wiki/Mount_Cheam"}
+      ],
+      "dist": [
+        {"miles": 2.4, "kind": "one way", "fact": "3.8 km trail trailhead to summit", "url": "https://en.wikipedia.org/wiki/Mount_Cheam"},
+        {"miles": 5.2, "kind": "round trip", "fact": "8.4 km out and back by GPS", "url": "https://10adventures.com/hikes/fraser-valley/cheam-peak"}
+      ]
+    },
+    "sources": ["https://en.wikipedia.org/wiki/Mount_Cheam", "https://10adventures.com/hikes/fraser-valley/cheam-peak", "https://www.mountainproject.com/area/106001332/cheam-peak"],
+    "doubts": "Mountain Project's Class 2 label refers to the Cheam-Lady Col line; Wikipedia calls the trail easy. Wikipedia's 3.8 km vs 10adventures 8.4 km return (4.2 km one way) are close. Wikipedia says 4WD not strictly required; others say 4x4 needed."
+  },
+  "bc_mount_rogers_south_face": {
+    "area": "bc_mount_rogers",
+    "facts": {
+      "overview": [
+        {"fact": "Rogers Peak is the westernmost and highest of the five summits of the Mount Rogers massif; the other four need 4th to low 5th class rock", "url": "https://stevensong.com/rogers-peak/"},
+        {"fact": "Standard route up the south face is a steep snow ascent in good conditions, aimed at the steep gully on the south face, reached by going up the Swiss Glacier", "url": "https://stevensong.com/rogers-peak/"},
+        {"fact": "Good early-season objective because the line is snow", "url": "https://stevensong.com/rogers-peak/"},
+        {"fact": "Terrain around Hermit Meadows is glacier travel, rock scrambling and snow climbing; Rogers is the highest peak there at 2,942 m by one page, 3,169 m by another", "url": "https://summitpost.org/mount-rogers-rogers-peak/150317"},
+        {"fact": "Elevation 3,169 m", "url": "https://peakbook.org/peakbook-element/69974/Mount+Rogers.html"}
+      ],
+      "approach": [
+        {"fact": "Start on the short, steep Hermit Trail from the highway to Hermit Meadows, about a two-hour hike", "url": "https://summitpost.org/mount-rogers-rogers-peak/150317"},
+        {"fact": "From the meadows, route goes through sparse trees near 1,800 m, onto moraines, then up the Swiss Glacier toward the base of the south face; one ski party took two hours from the glacier approach to the face base", "url": "https://snowbrains.com/skiing-off-rogers-peak"},
+        {"fact": "Another party bivied near the meadows, then worked east over gullies and ridges on rolling ground before the Swiss Glacier; the bergschrund at the face foot was well filled in", "url": "https://stevensong.com/rogers-peak/"},
+        {"fact": "Ski-mountaineering party started at Rogers Col top of skiable section, which tops out below the steep summit slope", "url": "https://snowbrains.com/skiing-off-rogers-peak"}
+      ],
+      "descent_text": [
+        {"fact": "Descent back down the south face, down-climbing the steep snow facing in; one party skirted the cornice at the col by choosing a better line", "url": "https://stevensong.com/rogers-peak/"},
+        {"fact": "Then down the Swiss Glacier and the Hermit Valley back to the parking lot", "url": "https://snowbrains.com/skiing-off-rogers-peak"}
+      ],
+      "season": [
+        {"fact": "Early season, while snow still fills the south face", "url": "https://stevensong.com/rogers-peak/"}
+      ],
+      "hazards": [
+        {"fact": "Avalanche debris and steep snow in the south face gully; avalanche hazard was present on the approach", "url": "https://stevensong.com/rogers-peak/"},
+        {"fact": "Glacier travel on the Swiss Glacier; a rope used for the face", "url": "https://snowbrains.com/skiing-off-rogers-peak"},
+        {"fact": "Cornice at the col near the top and a steep 45 degree, 300 m slope below the col entrance; wind-hardened icy snow", "url": "https://snowbrains.com/skiing-off-rogers-peak"},
+        {"fact": "Bergschrund at the base of the face", "url": "https://stevensong.com/rogers-peak/"}
+      ],
+      "approach_logistics": [
+        {"fact": "Trailhead is the Hermit trailhead at Rogers Pass in Glacier National Park; parking lot is 1.5 km east of the visitor centre; display a park permit on the windshield", "url": "https://summitpost.org/mount-rogers-rogers-peak/150317"},
+        {"fact": "Rogers Pass is on the Trans-Canada Highway, 80 km west of Golden and 72 km east of Revelstoke", "url": "https://summitpost.org/mount-rogers-rogers-peak/150317"},
+        {"fact": "Backcountry camping is allowed anywhere more than 5 km from a paved road; Hermit Meadows has tent platforms", "url": "https://summitpost.org/mount-rogers-rogers-peak/150317"}
+      ],
+      "gain_ft": [
+        {"value": 6398, "fact": "about 1,950 m of climbing from the parking lot to the summit", "url": "https://snowbrains.com/skiing-off-rogers-peak"}
+      ],
+      "dist": []
+    },
+    "sources": ["https://stevensong.com/rogers-peak/", "https://summitpost.org/mount-rogers-rogers-peak/150317", "https://snowbrains.com/skiing-off-rogers-peak", "https://peakbook.org/peakbook-element/69974/Mount+Rogers.html"],
+    "doubts": "No page gave a distance. Summit height is 2,942 m on one page and 3,169 m on others; snowbrains says 3,185 m. Ski trip reports are winter/spring, snow trip dates not stated. Month for the Stevensong ascent not read."
+  },
+  "bc_mount_seymour_seymour_trail": {
+    "area": "bc_mount_seymour",
+    "facts": {
+      "overview": [
+        {"fact": "Mount Seymour has three summits: Pump Peak (first), Tim Jones Peak (second) and Mount Seymour (third, highest at 1,449 m / 4,754 ft)", "url": "https://www.hikeoftheweek.com/?p=6042"},
+        {"fact": "The trail runs up past a ski run and chairlift, over Pump Peak and Tim Jones Peak, then a descent to a tight col and a climb on exposed ledge and rock to the wide summit", "url": "https://www.hikeoftheweek.com/?p=6042"},
+        {"fact": "Trail is rocky with many ups and downs; short scramble to Pump Peak summit block approached from the west", "url": "https://www.hikeoftheweek.com/?p=6042"},
+        {"fact": "Park trail description: busy trail crossing Brockton Point, First and Second Pump Peaks, rated moderate to difficult", "url": "https://bcparks.ca/mount-seymour-park/hiking/"}
+      ],
+      "approach": [
+        {"fact": "Starts at 1,020 m at the north end of Parking Lot 4; head north on a wide trail along the ski run and Mystery Peak chairlift, ignoring side trails left to Dog Mountain, Dinkey Peak and First Lake", "url": "https://www.hikeoftheweek.com/?p=6042"},
+        {"fact": "Stay left at the Elsay Lake Trail junction; trail gets steeper and rockier onto the open ridge below Pump Peak", "url": "https://www.hikeoftheweek.com/?p=6042"},
+        {"fact": "A 400 m side trail leads to First Peak; second peak is a short detour on the right; steep rocky sections follow orange paint marks on rock", "url": "https://www.vancouvertrails.com/trails/mount-seymour/"},
+        {"fact": "Trail is well signed at junctions with distances", "url": "https://www.vancouvertrails.com/trails/mount-seymour/"}
+      ],
+      "descent_text": [
+        {"fact": "Return the same way to the ski-area parking lot; descent is about the same time as the climb", "url": "https://www.vancouvertrails.com/trails/mount-seymour/"}
+      ],
+      "season": [
+        {"fact": "Snow free from July to October", "url": "https://www.hikeoftheweek.com/?p=6042"},
+        {"fact": "Season July to October", "url": "https://www.vancouvertrails.com/trails/mount-seymour/"}
+      ],
+      "hazards": [
+        {"fact": "Narrow rock section with steep drop below between Tim Jones Peak and the summit; exposed ledge near the top", "url": "https://www.vancouvertrails.com/trails/mount-seymour/"},
+        {"fact": "Loose rock on steep slopes and below the final ascent", "url": "https://www.vancouvertrails.com/trails/mount-seymour/"},
+        {"fact": "Orange paint marks on the rock can be worn and hard to see", "url": "https://www.vancouvertrails.com/trails/mount-seymour/"},
+        {"fact": "Trail is busy; weekends crowded", "url": "https://www.hikeoftheweek.com/?p=6042"},
+        {"fact": "Wrong turn at the final junction leads toward Elsay Lake", "url": "https://www.vancouvertrails.com/trails/mount-seymour/"}
+      ],
+      "approach_logistics": [
+        {"fact": "Trailhead is the top parking lot of Mount Seymour ski area (Parking Lot 4)", "url": "https://www.hikeoftheweek.com/?p=6042"},
+        {"fact": "From Vancouver, Highway 1 to exit 22B, Mount Seymour Parkway 4.4 km, left onto Mount Seymour Road, 13.3 km to the last parking lot at the ski area", "url": "https://www.hikeoftheweek.com/?p=6042"},
+        {"fact": "Lower lots are alternative parking; in winter months a free day-use vehicle pass is needed for other park trails", "url": "https://www.hikeoftheweek.com/?p=6042"}
+      ],
+      "gain_ft": [
+        {"value": 1476, "fact": "450 m elevation change on the main Seymour trail (BC Parks)", "url": "https://bcparks.ca/mount-seymour-park/hiking/"},
+        {"value": 1476, "fact": "450 m gain", "url": "https://www.vancouvertrails.com/trails/mount-seymour/"}
+      ],
+      "dist": [
+        {"miles": 2.5, "kind": "one way", "fact": "4 km length, 2.5 hours suggested one way", "url": "https://bcparks.ca/mount-seymour-park/hiking/"},
+        {"miles": 5.6, "kind": "round trip", "fact": "9 km round trip, about 5 hours", "url": "https://www.vancouvertrails.com/trails/mount-seymour/"}
+      ]
+    },
+    "sources": ["https://www.hikeoftheweek.com/?p=6042", "https://www.vancouvertrails.com/trails/mount-seymour/", "https://bcparks.ca/mount-seymour-park/hiking/"],
+    "doubts": "BC Parks gives 4 km one way (hike times are one way unless noted); Vancouver Trails 9 km return. Class number not stated by any page."
+  },
+  "bc_mt_stephen_mount_stephen_scramble": {
+    "area": "bc_mt_stephen",
+    "facts": {
+      "overview": [
+        {"fact": "Mount Stephen towers over the town of Field; about 1,900 m of climbing, called a highlight scramble by one writer, needing good, dry conditions", "url": "https://bobspirko.ca/Field/MtStephen/Mtstephen.html"},
+        {"fact": "Trail climbs steeply past the fossil beds, fades as terrain gets steeper and rockier, passes red rock bands and reaches a wide shoulder near 8,000 ft with an old bivy structure", "url": "https://summitpost.org/stephens-scramble/167736"},
+        {"fact": "From the shoulder: a gully through a rock band (about 400 ft), then roughly 1,400 ft of large scree and talus to the summit block", "url": "https://summitpost.org/stephens-scramble/167736"},
+        {"fact": "Crux is the last 700 ft or so: a few 20 m rock steps on cracks and ledges, then a ridge to the summit with a building (weather station) on top", "url": "https://summitpost.org/stephens-scramble/167736"},
+        {"fact": "After the crux, the party hiked below the ridge crest to the summit hut", "url": "https://bobspirko.ca/Field/MtStephen/Mtstephen.html"}
+      ],
+      "approach": [
+        {"fact": "Start at the Mount Stephen trailhead at the end of 1st Street, southeast corner of Field; ascend the trail several thousand feet past the fossil beds", "url": "https://summitpost.org/stephens-scramble/167736"},
+        {"fact": "Trail lower down is steep forest trail; the park's guided hike covers 4 km and 800 m gain to the trilobite beds from Field", "url": "https://parks.canada.ca/pn-np/bc/yoho/activ/burgess/stephen"},
+        {"fact": "Above the trail, continue northeast up steeper, rockier ground to the shoulder, then north up the gully", "url": "https://summitpost.org/stephens-scramble/167736"}
+      ],
+      "descent_text": [
+        {"fact": "Descend the same way; the broader view on the way down offers safer down-climbing options", "url": "https://summitpost.org/stephens-scramble/167736"},
+        {"fact": "Descent is long, steep and sustained", "url": "https://parks.canada.ca/pn-np/bc/yoho/activ/burgess/stephen"}
+      ],
+      "season": [
+        {"fact": "August is the best chance for dry conditions; snow and ice often turn parties back", "url": "https://bobspirko.ca/Field/MtStephen/Mtstephen.html"},
+        {"fact": "Guided hikes to the fossil beds run June to September", "url": "https://parks.canada.ca/pn-np/bc/yoho/activ/burgess/stephen"}
+      ],
+      "hazards": [
+        {"fact": "Lightning: a thunderstorm hit during one descent, a lightning strike was seen on a rock face, and a fossil hunter was reported killed by lightning on the mountain weeks earlier", "url": "https://bobspirko.ca/Field/MtStephen/Mtstephen.html"},
+        {"fact": "Large loose talus below the summit block; helmets worn, one rock rolled under a climber's foot", "url": "https://bobspirko.ca/Field/MtStephen/Mtstephen.html"},
+        {"fact": "Exposed ledge traverse with a big drop beside the route before the ridge", "url": "https://bobspirko.ca/Field/MtStephen/Mtstephen.html"},
+        {"fact": "Snow and ice on the ascent route can stop parties early or late in the season", "url": "https://bobspirko.ca/Field/MtStephen/Mtstephen.html"},
+        {"fact": "Very steep ground; one page rates the crux mid 5th class by a soloist; another climbed it with an optional rope and ice axe", "url": "https://summitpost.org/stephens-scramble/167736"}
+      ],
+      "approach_logistics": [
+        {"fact": "Park at the Mount Stephen trailhead at the end of 1st Street, southeast corner of Field", "url": "https://summitpost.org/stephens-scramble/167736"},
+        {"fact": "Must register at the Field (Yoho) information centre before climbing because the trail crosses fossil beds", "url": "https://summitpost.org/stephens-scramble/167736"},
+        {"fact": "The Walcott Quarry and Mount Stephen fossil sites are protected and closed to visitors except on guided hikes or with a research permit (park page)", "url": "https://parks.canada.ca/pn-np/bc/yoho/activ/burgess/stephen"},
+        {"fact": "Yoho visitor centre is on the Trans-Canada Highway in Field", "url": "https://parks.canada.ca/pn-np/bc/yoho/activ/burgess/stephen"}
+      ],
+      "gain_ft": [
+        {"value": 6266, "fact": "1,910 m (6,266 ft) cumulative gain on 12.4 km total trip", "url": "https://bobspirko.ca/Field/MtStephen/Mtstephen.html"},
+        {"value": 6300, "fact": "about 6,300 ft ascent day", "url": "https://summitpost.org/stephens-scramble/167736"}
+      ],
+      "dist": [
+        {"miles": 7.7, "kind": "round trip", "fact": "12.4 km (7.7 mi) round trip", "url": "https://bobspirko.ca/Field/MtStephen/Mtstephen.html"}
+      ]
+    },
+    "sources": ["https://bobspirko.ca/Field/MtStephen/Mtstephen.html", "https://summitpost.org/stephens-scramble/167736", "https://parks.canada.ca/pn-np/bc/yoho/activ/burgess/stephen"],
+    "doubts": "Parks Canada page says the fossil-bed site is closed to the public outside guided hikes, which may conflict with the SummitPost registration advice. Writer should avoid promising access. Grade not stated: Kane's rating (difficult scramble) came from the earlier pass, not re-read here; SummitPost soloist says mid 5th class moves. Bob Spirko reports 'Kane' only as a book label."
+  },
+  "bc_sky_pilot_mountain_sky_pilot_route": {
+    "area": "bc_sky_pilot_mountain",
+    "facts": {
+      "overview": [
+        {"fact": "Sky Pilot is the highest peak in the Britannia Range near Squamish, 2,083 m; a class 4 scramble with glacier and snow sections and exposure", "url": "https://explore-mag.com/sky-pilot-awaits-your-next-summit-challenge-in-squamish-bc/"},
+        {"fact": "From the gondola top: jeep road, then single track and creek bed, a 4-way junction with the Habrich cutoff (go straight), steep forest, then a meadow between Sky Pilot and Co-Pilot", "url": "https://www.theoutbound.com/canada/hiking/scramble-sky-pilot-127140"},
+        {"fact": "Up to the saddle, then along the west ridge to the first crux, the pink ledges (low 5th class by one party, with rappel rings), then cairned ground to a final sustained class 4 section on the summit scramble with long drops", "url": "https://www.theoutbound.com/canada/hiking/scramble-sky-pilot-127140"},
+        {"fact": "The last 500 m is steep 4th class scrambling with two optional rappels on the way down; harness and rappel device carried unless comfortable downclimbing high 4th/low 5th", "url": "https://bcmc.ca/events/1720503007"},
+        {"fact": "Terrain includes icefields, scree slopes and several no-fall zones; there is a glacier with crevasses and a headwall", "url": "https://explore-mag.com/sky-pilot-awaits-your-next-summit-challenge-in-squamish-bc/"}
+      ],
+      "approach": [
+        {"fact": "Approach by gravel path, dry creek bed, scree, steep forest, then alpine scrambling and snow fields", "url": "https://bcmc.ca/events/1720503007"},
+        {"fact": "The first part follows the old logging road for a few miles from the gondola, narrowing to single track", "url": "https://www.theoutbound.com/canada/hiking/scramble-sky-pilot-127140"},
+        {"fact": "Ice axe or crampons may be needed from about 4,000 ft depending on season", "url": "https://www.theoutbound.com/canada/hiking/scramble-sky-pilot-127140"}
+      ],
+      "descent_text": [
+        {"fact": "Return the same route; two optional rappels in the last section; take care in exposed parts", "url": "https://bcmc.ca/events/1720503007"},
+        {"fact": "Safe turnaround time is about 3 pm if planning to take the gondola back; last gondola down is 9 pm", "url": "https://www.theoutbound.com/canada/hiking/scramble-sky-pilot-127140"}
+      ],
+      "season": [
+        {"fact": "July through September have the most favorable weather", "url": "https://www.wikipedia.com/wiki/Sky_Pilot_Mountain_(British_Columbia)"}
+      ],
+      "hazards": [
+        {"fact": "Sustained class 4 (maybe low 5th) near the top with long drops; do not continue if the rock is wet or weather turns", "url": "https://www.theoutbound.com/canada/hiking/scramble-sky-pilot-127140"},
+        {"fact": "Snow and ice, a glacier with crevasses, and a headwall", "url": "https://explore-mag.com/sky-pilot-awaits-your-next-summit-challenge-in-squamish-bc/"},
+        {"fact": "Several no-fall zones; injuries and fatalities since the gondola opened; two people died on Stadium Glacier below the peak in 2014 and one died on the mountain in 2017", "url": "https://www.wikipedia.com/wiki/Sky_Pilot_Mountain_(British_Columbia)"},
+        {"fact": "Trail is poorly marked, especially with snow cover", "url": "https://www.theoutbound.com/canada/hiking/scramble-sky-pilot-127140"}
+      ],
+      "approach_logistics": [
+        {"fact": "Most parties start from the top of the Sea to Sky Gondola, off Highway 99 at Squamish; it opens at 9 am, with the last ride down at 9 pm; the lift raises you 885 m", "url": "https://bcmc.ca/events/1720503007"},
+        {"fact": "Alternative: drive the Mamquam River forest service road to a gate about 9 km from Highway 99 and walk the last 1.5 km; any car with decent clearance can make the road", "url": "https://bcmc.ca/events/1720503007"},
+        {"fact": "From Highway 99 below the Chief, turn onto Mamquam FSR, right after 3.9 km onto Stawamus-Indian FSR (4WD), 1.5 km, right 400 m after the river bridge onto the Shannon Creek branch up behind the Chief to a Forest Service blockade 9 km from the highway", "url": "https://mountainproject.com/area/113475716/sky-pilot"},
+        {"fact": "Hiking up from the base adds about 3,000 ft of gain; the route is about 15 km out and back and 1,200 m of vertical from the gondola", "url": "https://explore-mag.com/sky-pilot-awaits-your-next-summit-challenge-in-squamish-bc/"}
+      ],
+      "gain_ft": [],
+      "dist": [
+        {"miles": 9.3, "kind": "round trip", "fact": "about 15 km out and back from the gondola with 1,200 m gain", "url": "https://explore-mag.com/sky-pilot-awaits-your-next-summit-challenge-in-squamish-bc/"}
+      ]
+    },
+    "sources": ["https://bcmc.ca/events/1720503007", "https://www.theoutbound.com/canada/hiking/scramble-sky-pilot-127140", "https://explore-mag.com/sky-pilot-awaits-your-next-summit-challenge-in-squamish-bc/", "https://www.wikipedia.com/wiki/Sky_Pilot_Mountain_(British_Columbia)", "https://mountainproject.com/area/113475716/sky-pilot"],
+    "doubts": "Gondola ticket prices differ across pages ($35 vs $75) - do not state. Explore Mag calls the final push class 5 by most standards; BCMC calls it steep 4th. Gain: Explore says 1,200 m (3,940 ft matches stored). UBC VOC page would not load."
+  },
+  "bc_stawamus_chief_summit_chief_back_trail": {
+    "area": "bc_stawamus_chief_summit",
+    "facts": {
+      "overview": [
+        {"fact": "The Chief has three summits, South (Peak 1), Centre (Peak 2) and North (Peak 3), all reached by the maintained backside trails; Peak 3 is the highest at 702 m", "url": "https://www.outdoorvancouver.ca/trail-guide-the-chief"},
+        {"fact": "Trail is steep and rugged from the start, with stairs, ladders and chains bolted to the rock on steep slippery slabs", "url": "https://en.wikipedia.org/wiki/Stawamus_Chief"},
+        {"fact": "First Peak is the closest to the parking lot and the busiest; the trail then continues to Second and Third Peaks", "url": "https://www.exploresquamish.com/trails-routes/stawamus-chief"},
+        {"fact": "Summits have no railings or safety installations and drop off the cliff face", "url": "https://en.wikipedia.org/wiki/Stawamus_Chief"}
+      ],
+      "approach": [
+        {"fact": "From the parking lot walk through the campground to the trailhead; a wooden staircase climbs steeply for about a mile to a junction with the Sea to Summit Trail, stay straight", "url": "https://www.theoutbound.com/canada/hiking/hike-second-and-third-peak-of-stawamus-chief"},
+        {"fact": "Past a large boulder and clearing, the trail forks about ten minutes on: left to First Peak, straight to Second and Third", "url": "https://www.theoutbound.com/canada/hiking/hike-second-and-third-peak-of-stawamus-chief"},
+        {"fact": "Hiking trails follow Oleson Creek before dividing to each peak; trails also reachable from Shannon Falls Park (about 1.5 km walk from the Chief lot to the trail system per one listing)", "url": "https://bcparks.ca/stawamus-chief-park/"}
+      ],
+      "descent_text": [
+        {"fact": "Return the same way; descent is hard on knees and slippery on wet slabs and roots", "url": "https://besthikesbc.ca/hiking-the-stawamus-chief-the-chief-in-squamish/"},
+        {"fact": "Second and Third Peak are joined by a short walk along the top; Third can be reached from Second", "url": "https://www.theoutbound.com/canada/hiking/hike-second-and-third-peak-of-stawamus-chief"}
+      ],
+      "season": [
+        {"fact": "Year-round access, but stairs and treads may be slippery in winter with falling ice", "url": "https://bcparks.ca/stawamus-chief-park/"},
+        {"fact": "Year-round hike popular in every season", "url": "https://besthikesbc.ca/hiking-the-stawamus-chief-the-chief-in-squamish/"}
+      ],
+      "hazards": [
+        {"fact": "Steep rock faces, chains and ladders; slippery when wet and narrow single-file sections", "url": "https://besthikesbc.ca/hiking-the-stawamus-chief-the-chief-in-squamish/"},
+        {"fact": "Summit drop-offs have no railings; ledges and drop-offs on First and Second Peaks, and a 60 m wide North Gully gap between Second and Third", "url": "https://www.exploresquamish.com/trails-routes/stawamus-chief"},
+        {"fact": "Rockfall debris on the upper sections of Angel's Crest", "url": "https://bcparks.ca/stawamus-chief-park/"},
+        {"fact": "Parking fills fast on sunny days; illegally parked cars are towed", "url": "https://bcparks.ca/stawamus-chief-park/"},
+        {"fact": "Third Peak is harder to follow; navigation can be confusing", "url": "https://besthikesbc.ca/hiking-the-stawamus-chief-the-chief-in-squamish/"}
+      ],
+      "approach_logistics": [
+        {"fact": "The Chief is on Highway 99 just south of Squamish and north of Shannon Falls; turn off at Shannon Falls or Stawamus Chief Provincial Park; the trail begins near the Chief campground", "url": "https://www.exploresquamish.com/trails-routes/stawamus-chief"},
+        {"fact": "Hiking trails are accessed from the day-use parking area near the campground; park in designated lots only", "url": "https://bcparks.ca/stawamus-chief-park/"},
+        {"fact": "Trailhead coordinate listed as 49.678642, -123.154516", "url": "https://www.outdoorvancouver.ca/trail-guide-the-chief"}
+      ],
+      "trailhead": {"name": "Stawamus Chief Provincial Park trailhead", "lat": 49.678642, "lng": -123.154516, "coord_url": "https://www.outdoorvancouver.ca/trail-guide-the-chief"},
+      "gain_ft": [
+        {"value": 1755, "fact": "Net elevation to Peak 1 is 535 m; Peak 2 580 m; Peak 3 627 m", "url": "https://www.outdoorvancouver.ca/trail-guide-the-chief"}
+      ],
+      "dist": [
+        {"miles": 2.3, "kind": "round trip", "fact": "Peak 1: 3.7 km measured out and back from trailhead; Peak 2 and 3: 4 km each (page defines distance as out and back)", "url": "https://www.outdoorvancouver.ca/trail-guide-the-chief"},
+        {"miles": 2.5, "kind": "round trip", "fact": "First Peak is a 4 km round trip from the Chief parking lot, 2 to 3 hours", "url": "https://www.exploresquamish.com/trails-routes/stawamus-chief"},
+        {"miles": 3.8, "kind": "round trip", "fact": "6.1 km total for the hike, average gradient above 25 percent", "url": "https://besthikesbc.ca/hiking-the-stawamus-chief-the-chief-in-squamish/"}
+      ]
+    },
+    "sources": ["https://www.outdoorvancouver.ca/trail-guide-the-chief", "https://en.wikipedia.org/wiki/Stawamus_Chief", "https://www.exploresquamish.com/trails-routes/stawamus-chief", "https://www.theoutbound.com/canada/hiking/hike-second-and-third-peak-of-stawamus-chief", "https://bcparks.ca/stawamus-chief-park/", "https://besthikesbc.ca/hiking-the-stawamus-chief-the-chief-in-squamish/"],
+    "doubts": "Stored summit elevation 2,303 ft = 702 m is the Third Peak; the route is unclear on which summit. Distances differ by page (3.7 to 4 km for peaks 1-3 out and back vs 6.1 km for the full hike). No page gives a class number."
+  },
+  "bc_the_lions_lions_trail_to_west_lion": {
+    "area": "bc_the_lions",
+    "facts": {
+      "overview": [
+        {"fact": "West Lion is the usual objective when people say they hike the Lions; East Lion is reserved for experienced mountaineers", "url": "https://besthikesbc.ca/hiking-the-lions-binkert-trail-on-the-howe-sound/"},
+        {"fact": "Summit scramble has fixed ropes and a class 3 move with strong exposure; going down is harder than going up", "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail"},
+        {"fact": "The ropes on the final pitch are worn; some parties carry their own", "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail"},
+        {"fact": "Many hikers stop at the ridge below the West Lion where the views begin", "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail"}
+      ],
+      "approach": [
+        {"fact": "Go through the yellow gate and up the gravel road in switchbacks; stay right at the Mount Harvey junction and again at the next junction after 25-30 minutes; the trail flattens for about 30 minutes past waterfalls", "url": "https://vancouvertrails.com/trails/the-lions"},
+        {"fact": "Trail turns to dirt, roots and boulders, then a clearing in view of the two Lions; follow orange tape and paint across a boulder field", "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail"},
+        {"fact": "A washed-out path climbs a small ridge with a near-vertical piece needing hands on roots, then a junction to Unnecessary Mountain: stay left, onto the Howe Sound Crest Trail, then gully scramble to the ridge", "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail"},
+        {"fact": "A boot path leads to a lone tree with a rope for the drop to the col, then around the right side of the West Lion to the fixed ropes", "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail"}
+      ],
+      "descent_text": [
+        {"fact": "Retrace the route down the rocky slope following the orange markings; going straight past the ridge leads to Unnecessary Mountain by mistake", "url": "https://vancouvertrails.com/trails/the-lions"},
+        {"fact": "Return through the forest, cross the Harvey Creek bridge, follow the road down switchbacks to the yellow gate", "url": "https://vancouvertrails.com/trails/the-lions"}
+      ],
+      "season": [
+        {"fact": "July to October", "url": "https://vancouvertrails.com/trails/the-lions"},
+        {"fact": "Mainly a summer-only hike because of avalanche terrain around the peak", "url": "https://besthikesbc.ca/hiking-the-lions-binkert-trail-on-the-howe-sound/"}
+      ],
+      "hazards": [
+        {"fact": "People have needed rescue from the West Lion scramble, often because they could not downclimb; deaths from wrong route and loose rock", "url": "https://besthikesbc.ca/hiking-the-lions-binkert-trail-on-the-howe-sound/"},
+        {"fact": "Loose rock and gravel on the way down from the ridge", "url": "https://vancouvertrails.com/trails/the-lions"},
+        {"fact": "Worn fixed ropes on the summit pitch and dizzying exposure", "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail"},
+        {"fact": "Avalanche terrain in every direction in snow season", "url": "https://besthikesbc.ca/hiking-the-lions-binkert-trail-on-the-howe-sound/"},
+        {"fact": "Wrong turns easy in the boulders; follow orange paint", "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail"}
+      ],
+      "approach_logistics": [
+        {"fact": "Binkert Trail starts from the yellow gate in Lions Bay, north of the Horseshoe Bay ferry terminal; take Highway 99, exit at Lions Bay Avenue, left on Cross Creek Road over Harvey Creek bridge, right on Centre Road, left on Bayview Road, left on Mountain Drive", "url": "https://vancouvertrails.com/trails/the-lions"},
+        {"fact": "Pay parking in summer ($3 an hour or $24 a day as of July 2020); very few stalls by the gate and illegally parked cars are towed; overflow parking by the school adds about a kilometre each way", "url": "https://vancouvertrails.com/trails/the-lions"},
+        {"fact": "Around 15 stalls; usually full before 8 am on sunny weekends; road is 2WD accessible", "url": "https://besthikesbc.ca/hiking-the-lions-binkert-trail-on-the-howe-sound/"}
+      ],
+      "gain_ft": [
+        {"value": 4199, "fact": "1,280 m elevation gain round trip 16 km", "url": "https://vancouvertrails.com/trails/the-lions"},
+        {"value": 4921, "fact": "about 1,500 m elevation over 16 km", "url": "https://besthikesbc.ca/hiking-the-lions-binkert-trail-on-the-howe-sound/"}
+      ],
+      "dist": [
+        {"miles": 9.9, "kind": "round trip", "fact": "16 km round trip, about 8 hours", "url": "https://vancouvertrails.com/trails/the-lions"},
+        {"miles": 10, "kind": "round trip", "fact": "10 miles listed", "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail"}
+      ]
+    },
+    "sources": ["https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail", "https://besthikesbc.ca/hiking-the-lions-binkert-trail-on-the-howe-sound/", "https://vancouvertrails.com/trails/the-lions"],
+    "doubts": "Stored gain 5,400 ft is above every page's figure (1,280 to 1,500 m = 4,200 to 4,900 ft). Distance 8 km stored is one way, matching the 16 km round trip."
+  },
+  "bc_wedge_mountain_west_ridge_from_wedgemount_lake": {
+    "area": "bc_wedge_mountain",
+    "facts": {
+      "overview": [
+        {"fact": "Wedge Mountain, 2,895 m (9,498 ft), is the highest summit in the Garibaldi Ranges and in Garibaldi Provincial Park", "url": "https://en.wikipedia.org/wiki/Wedge_Mountain"},
+        {"fact": "From Wedgemount Lake the west side is reached by the glacier to the Wedge-Parkhurst col, then loose rock or snow to the base of the West Ridge couloir (about 45 degrees, wide), which leads to the summit ridge", "url": "https://summitpost.org/west-ridge-couloir/261504"},
+        {"fact": "Summit ridge is loose rock for about half a kilometre to the summit", "url": "https://summitpost.org/west-ridge-couloir/261504"},
+        {"fact": "The west side is a broad scree slope, an easy but poor-quality scramble used as a descent from the northeast arete", "url": "https://summitpost.org/northeast-arete/158970"},
+        {"fact": "Wedgemount Lake sits below the glacier and the summit; hut at the north end of the lake at about 1,920 m", "url": "https://en.wikipedia.org/wiki/Wedge_Mountain"}
+      ],
+      "approach": [
+        {"fact": "A steep trail of about 6 km (3.7 mi) from the parking lot leads to the Wedgemount Lake hut and camping area, roughly three hours without heavy gear", "url": "https://en.wikipedia.org/wiki/Wedge_Mountain"},
+        {"fact": "BC Parks hut and campsites at the lake: 10 tent pads on the ridge near the hut and 10 near the inlet; camping needs a reservation year-round", "url": "https://bcparks.ca/garibaldi-park/wedgemount-lake"},
+        {"fact": "From the lake, traverse around the left side to the glacier, ascend and walk south to the col between Wedge and Parkhurst", "url": "https://summitpost.org/west-ridge-couloir/261504"},
+        {"fact": "Last section of the lake trail is steep rocks needing hands; no markers but a worn path", "url": "https://www.vancouvertrails.com/trails/wedgemount-lake/"}
+      ],
+      "descent_text": [
+        {"fact": "Descend the couloir quickly if the snow is soft with care, or walk down the broad slope of loose rock on the southwest side back to the base of the couloir", "url": "https://summitpost.org/west-ridge-couloir/261504"},
+        {"fact": "The descent trail to the lake is hard on knees and wet roots in the forest are slippery", "url": "https://www.vancouvertrails.com/trails/wedgemount-lake/"}
+      ],
+      "season": [
+        {"fact": "Couloir is a steep snow/ice climb after July; before August step-kicking, after August front-pointing", "url": "https://summitpost.org/west-ridge-couloir/261504"}
+      ],
+      "hazards": [
+        {"fact": "Rope advised for crossing Wedgemount Glacier in July and earlier; crevasses on the glacier", "url": "https://summitpost.org/west-ridge-couloir/261504"},
+        {"fact": "Near-vertical 20 m snow or ice step at the top of the couloir; ice axe and crampons needed", "url": "https://summitpost.org/west-ridge-couloir/261504"},
+        {"fact": "Scree on the west slopes is loose, large and poorly settled; falling rock can be set in motion", "url": "https://summitpost.org/northeast-arete/158970"},
+        {"fact": "Steep final section of the lake trail and slippery roots on the descent", "url": "https://www.vancouvertrails.com/trails/wedgemount-lake/"}
+      ],
+      "approach_logistics": [
+        {"fact": "Turn right off Highway 99 about 13 km north of Whistler; cross the BC Rail track (uncontrolled crossing); parking lot is 2 km along a forest service road", "url": "https://bcparks.ca/garibaldi-park/wedgemount-lake"},
+        {"fact": "Gravel road: cross the tracks and a bridge, left a few hundred metres to a fork, right on the dirt road for a couple of kilometres to the parking lot; trail starts at the far end", "url": "https://www.vancouvertrails.com/trails/wedgemount-lake/"},
+        {"fact": "Follow the BC Parks reroute for the first 1.5 km of trail; pit toilets at the lot and near the hut", "url": "https://bcparks.ca/garibaldi-park/wedgemount-lake"}
+      ],
+      "gain_ft": [],
+      "dist": [
+        {"miles": 3.7, "kind": "one way", "fact": "about 6 km to Wedgemount Lake from the parking lot", "url": "https://en.wikipedia.org/wiki/Wedge_Mountain"},
+        {"miles": 4.3, "kind": "one way", "fact": "7 km to the lake with more than 1,100 m gain", "url": "https://www.vancouvertrails.com/trails/wedgemount-lake/"}
+      ]
+    },
+    "sources": ["https://en.wikipedia.org/wiki/Wedge_Mountain", "https://summitpost.org/west-ridge-couloir/261504", "https://summitpost.org/northeast-arete/158970", "https://bcparks.ca/garibaldi-park/wedgemount-lake", "https://www.vancouvertrails.com/trails/wedgemount-lake/"],
+    "doubts": "Class 3 rating not confirmed: the route read as a glacier crossing plus a steep snow/ice couloir, so it is more than a scramble. The Mountaineers West Ridge page (Cloudflare blocked) was not read. No page gave total gain to the summit; the lake trail gain is about 1,100 to 1,200 m per the trail pages (vancouvertrails: more than 1,100 m). Trail distance varies 4 to 7 km by page."
+  },
+  "ca_mt_darwin_west_ridge": {
+    "area": "ca_mt_darwin",
+    "facts": {
+      "overview": [
+        {"fact": "Standard (easiest) route on Mount Darwin is the class 3 West Ridge via the Darwin Glacier, usually done as a multi-day trip camped in the upper Darwin Canyon", "url": "https://www.summitpost.org/mountain/rock/150490/mount-darwin.html"},
+        {"fact": "Summit is a stack of huge granite blocks; rated class 3 to class 5 by different parties depending on exposure comfort; much loose rock on the peak", "url": "https://www.summitpost.org/mountain/rock/150490/mount-darwin.html"},
+        {"fact": "From the glacier base, a party roped for a bit of class 4 to reach the class 3 ledges to the notch, then easy class 2 to 3 scrambling on the West Ridge to the summit plateau and a block summit", "url": "https://sites.google.com/view/wacziarg-climbing/2018-07-mount-darwin"}
+      ],
+      "approach": [
+        {"fact": "Shortest approach is over Lamarck Col from the North Lake trailhead; the Lamarck Lakes trail is well marked for about 2 miles to Upper Lamarck Lake, then cross-country on the south side of the lake to the plateau below the col", "url": "https://www.mountainproject.com/area/105894876/mt-darwin"},
+        {"fact": "Lamarck Col is a 6-mile hike with 2,600 ft of gain", "url": "https://www.mountainproject.com/area/105894876/mt-darwin"},
+        {"fact": "Past the col, camp between the col and Darwin Canyon; from camp it is about 2 hours to the base of the West Ridge route at the Darwin Glacier", "url": "https://sites.google.com/view/wacziarg-climbing/2018-07-mount-darwin"}
+      ],
+      "descent_text": [
+        {"fact": "Descend the same way, back to the Darwin Glacier and camp (about 2.5 hours from the summit to camp), then over Lamarck Col to North Lake", "url": "https://sites.google.com/view/wacziarg-climbing/2018-07-mount-darwin"}
+      ],
+      "season": [
+        {"fact": "Best time is summer and fall, June to October", "url": "https://www.summitpost.org/mountain/rock/150490/mount-darwin.html"}
+      ],
+      "hazards": [
+        {"fact": "Much loose rock on the peak, especially on the east faces", "url": "https://www.summitpost.org/mountain/rock/150490/mount-darwin.html"},
+        {"fact": "Summit block exposure: climbing is not hard but the fall is", "url": "https://www.summitpost.org/mountain/rock/150490/mount-darwin.html"},
+        {"fact": "Afternoon thunderstorms with rain and hail in July; one party was caught at camp", "url": "https://sites.google.com/view/wacziarg-climbing/2018-07-mount-darwin"},
+        {"fact": "Class 4 section to gain the ledges to the notch", "url": "https://sites.google.com/view/wacziarg-climbing/2018-07-mount-darwin"}
+      ],
+      "approach_logistics": [
+        {"fact": "Take Highway 168 west from Bishop on US 395; the North Lake turnoff is past the Lake Sabrina turnoff; park in the overnight lot next to the stables; the trailhead is at the west end of the campground, about a mile from the lot", "url": "https://www.summitpost.org/mountain/rock/150490/mount-darwin.html"},
+        {"fact": "Wilderness permits are required for overnight stays; obtain at the ranger station in Bishop (popular trail, limited walk-in permits); parking free", "url": "https://www.mountainproject.com/area/105894876/mt-darwin"},
+        {"fact": "Overnight parking is 3/4 mile down the road at the North Lake turnoff", "url": "https://www.summitpost.org/mountain/rock/150490/mount-darwin.html"}
+      ],
+      "gain_ft": [
+        {"value": 2600, "fact": "2,600 ft gain from trailhead to Lamarck Col (6 miles), not to the summit", "url": "https://www.mountainproject.com/area/105894876/mt-darwin"}
+      ],
+      "dist": [
+        {"miles": 6, "kind": "one way", "fact": "6 miles from North Lake trailhead to Lamarck Col only", "url": "https://www.mountainproject.com/area/105894876/mt-darwin"}
+      ]
+    },
+    "sources": ["https://www.summitpost.org/mountain/rock/150490/mount-darwin.html", "https://sites.google.com/view/wacziarg-climbing/2018-07-mount-darwin", "https://www.mountainproject.com/area/105894876/mt-darwin"],
+    "doubts": "No page gave total gain or distance to the summit; the figures are to Lamarck Col only. The 2018 report started at the Lamarck Lakes trailhead. Mountain Project names North Lake parking 0.5 mile from the trailhead; SummitPost says about a mile."
+  },
+  "ca_mount_eddy_mount_eddy_trail": {
+    "area": "ca_mount_eddy",
+    "facts": {
+      "overview": [
+        {"fact": "Mount Eddy is the highest point in Trinity County and the highest summit west of Interstate 5 in the US, 9,037 ft by Wikipedia", "url": "https://en.wikipedia.org/wiki/Mount_Eddy"},
+        {"fact": "The trail passes the Deadfall Lakes and climbs to a summit with views of Mount Shasta to the east; the old fire lookout there (1912 to 1931) is a pile of boards", "url": "https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back"},
+        {"fact": "Summit trail climbs by switchbacks above timberline to alpine flowers; highest point west of Mount Shasta at 9,025 ft by the trail association", "url": "https://mountshastatrailassociation.org/?p=98"}
+      ],
+      "approach": [
+        {"fact": "Follow the Pacific Crest Trail south from the parking lot; at 0.7 mi cross an old logging road, 1.5 mi a spring-fed stream, 2.9 mi Upper Deadfall Meadows and Deadfall Creek, then a four-way junction", "url": "https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back"},
+        {"fact": "Turn left (southeast) on the Sisson-Callahan trail; Middle Deadfall Lake is 0.2 mi off to the right; first Upper Deadfall Lake at 3.7 mi, largest one at 3.9 mi; Deadfall Summit at 4.2 mi", "url": "https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back"},
+        {"fact": "At Deadfall Summit turn left (east) onto the Mount Eddy Summit Trail #6W25, 0.8 mi of relentless but well-graded climbing to the top", "url": "https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back"}
+      ],
+      "descent_text": [
+        {"fact": "Retrace the route to the Parks Creek trailhead", "url": "https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back"},
+        {"fact": "Loop option on return: the Deadfall Lakes Trail down through the meadows to Deadfall Meadow trailhead, then about 1 mile along paved FR 17 and 400 ft of climbing back to Parks Creek", "url": "https://mountshastatrailassociation.org/?p=98"}
+      ],
+      "season": [
+        {"fact": "Trails usually closed by snow between November and June; snow may stay on the upper slopes until late July", "url": "https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back"}
+      ],
+      "hazards": [
+        {"fact": "Seasonal streams along the PCT may be dry; water needs filtering", "url": "https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back"},
+        {"fact": "Lingering snow patches on upper slopes into July", "url": "https://www.summitpost.org/mount-eddy/climbers-log/151690"},
+        {"fact": "Wind on the summit; a pit at the old lookout site gives shelter", "url": "https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back"},
+        {"fact": "Cell service spotty on the road, none on the trail except the summit", "url": "https://mountshastatrailassociation.org/?p=98"}
+      ],
+      "approach_logistics": [
+        {"fact": "Parks Creek Trailhead: gravel lot on Forest Road 17 (42N17), room for 10+ vehicles, no amenities or potable water; also map kiosk and vault toilet", "url": "https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back"},
+        {"fact": "From Mount Shasta City north on I-5 past Weed to exit 751 (Edgewood/Stewart Springs), left under the freeway, right on Old Stage/Old 99, left on Stewart Springs Road, after 4 miles Forest Road 17 splits right", "url": "https://mountshastatrailassociation.org/?p=98"},
+        {"fact": "Follow Route 17 for 9.3 miles to Parks Creek Summit; large parking area on the east side of the road; the road is narrow and paved", "url": "https://discoversiskiyou.com/activities/pacific-crest-trail-parks-creek-trailhead"}
+      ],
+      "gain_ft": [
+        {"value": 2196, "fact": "2,196 ft gain on the out-and-back from Parks Creek", "url": "https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back"}
+      ],
+      "dist": [
+        {"miles": 10.4, "kind": "round trip", "fact": "10.4 mi out and back; summit at about 5.0 mi from the trailhead (4.2 plus 0.8)", "url": "https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back"}
+      ]
+    },
+    "sources": ["https://www.onxmaps.com/hiking/39yz3drgpqlk/mount-eddy-out-and-back", "https://mountshastatrailassociation.org/?p=98", "https://discoversiskiyou.com/activities/pacific-crest-trail-parks-creek-trailhead", "https://en.wikipedia.org/wiki/Mount_Eddy", "https://www.summitpost.org/mount-eddy/climbers-log/151690"],
+    "doubts": "A SummitPost log reports 15.43 mi and 3,658 ft for the same trailhead (a different track). Summit height 9,037 ft (Wikipedia) vs 9,025 ft (trail association). Stored dist 8.4 km (5.2 mi) does not match the 5.0 mi one-way to the summit well but close."
+  },
+  "ca_mount_mills_east_couloir": {
+    "area": "ca_mount_mills",
+    "facts": {
+      "overview": [
+        {"fact": "East Couloir (class 3) is the most common route to the summit of Mount Mills and the usual descent", "url": "https://www.mountainproject.com/area/119041785/mt-mills"},
+        {"fact": "The couloir is steep and sometimes loose and has a large chockstone, which is the crux; early season may hold ice or snow, later the top of the chockstone has loose sand", "url": "https://summitpost.org/east-couloir/157712"},
+        {"fact": "East Couloir is the right (northern) of the chutes seen from the top of the approach; the left chute is a harder, very loose class 3-4 variation", "url": "https://summitpost.org/east-couloir/157712"},
+        {"fact": "From the top of the couloir cross the summit plateau to the register", "url": "https://summitpost.org/east-couloir/157712"},
+        {"fact": "The true summit is hidden by a false summit on the north ridge when viewed from Mills Lake", "url": "https://summitpost.org/east-couloir/157712"}
+      ],
+      "approach": [
+        {"fact": "From Mosquito Flat take the trail about half a mile to the fork, stay on the Ruby Lake branch (not the Mono Pass branch), pass Ruby Lake on the east side, and continue up the drainage that feeds the lake", "url": "https://summitpost.org/east-couloir/157712"},
+        {"fact": "Stay in the bottom of the drainage, passing Mills Lake on the left (Ruby Lake at 2 mi, Mills Lake at 3 mi; maintained trail ends at Ruby Lake)", "url": "https://www.snwburd.com/bob/trip_reports/mills_1.html"},
+        {"fact": "Cross-country over boulders from Mills Lake to the base of the couloir; the grade is steady, about 2,000 ft in the first 4 miles", "url": "https://www.snwburd.com/bob/trip_reports/mills_1.html"},
+        {"fact": "A sandy ledge gully north of the true couloir leads to the north ridge and is not the East Couloir; contour farther south", "url": "https://summitpost.org/east-couloir/157712"}
+      ],
+      "descent_text": [
+        {"fact": "Descend the couloir; one party downclimbed it one at a time, waiting in side alcoves to avoid sending rocks onto each other", "url": "https://sites.google.com/view/wacziarg-climbing/2021-07-30-mount-mills"},
+        {"fact": "Return via Mills Lake and the Ruby Lake trail to Mosquito Flat", "url": "https://sites.google.com/view/wacziarg-climbing/2021-07-30-mount-mills"}
+      ],
+      "season": [
+        {"fact": "Rock Creek Road is not cleared in winter, so the trailhead is closed by snow; climbed in July and August in trip reports", "url": "https://www.summitpost.org/mount-mills/151476"},
+        {"fact": "Early season has snow and ice in the couloir (crampons used); later it is loose rock and sand", "url": "https://www.snwburd.com/bob/trip_reports/mills_1.html"}
+      ],
+      "hazards": [
+        {"fact": "Many loose rocks in the couloir; helmets strongly advised and small parties to limit rockfall", "url": "https://summitpost.org/east-couloir/157712"},
+        {"fact": "Rockfall concentrated in the narrow upper couloir; rocks 3 to 4 ft across have fallen", "url": "https://www.snwburd.com/bob/trip_reports/mills_1.html"},
+        {"fact": "Route-finding is tricky, picking the correct chute; left chute leads to dangerous class 4", "url": "https://summitpost.org/east-couloir/157712"},
+        {"fact": "Monsoon thunderstorms in July: the party left early to be off before noon rain", "url": "https://sites.google.com/view/wacziarg-climbing/2021-07-30-mount-mills"}
+      ],
+      "approach_logistics": [
+        {"fact": "Mosquito Flat trailhead is at about 10,300 ft, about 11 steep miles up Rock Creek Road from Highway 395 at Tom's Place; limited parking, overflow lot a mile back down; no fee", "url": "https://www.summitpost.org/mount-mills/151476"},
+        {"fact": "Overnight use needs a wilderness permit; Little Lakes Valley is a quota trail", "url": "https://www.summitpost.org/mount-mills/151476"},
+        {"fact": "About 45 minutes' drive from Mammoth Lakes; the road climbs 9 miles from the highway", "url": "https://www.snwburd.com/bob/trip_reports/mills_1.html"}
+      ],
+      "gain_ft": [
+        {"value": 2000, "fact": "about 2,000 ft rise over the first 4 miles, then steeper to the top", "url": "https://www.snwburd.com/bob/trip_reports/mills_1.html"}
+      ],
+      "dist": [
+        {"miles": 4, "kind": "one way", "fact": "a little over 4 miles to the east side of the peak, half on well-kept trail", "url": "https://www.summitpost.org/mount-mills/151476"}
+      ]
+    },
+    "sources": ["https://www.mountainproject.com/area/119041785/mt-mills", "https://summitpost.org/east-couloir/157712", "https://www.snwburd.com/bob/trip_reports/mills_1.html", "https://www.summitpost.org/mount-mills/151476", "https://sites.google.com/view/wacziarg-climbing/2021-07-30-mount-mills"],
+    "doubts": "Total gain to the summit was not stated by any page (the 2,000 ft is only for the first 4 miles; trailhead is about 10,300 ft and the summit 13,451 ft by general knowledge, not read). Mosquito Flat elevation listed as 10,300 ft; 11 miles vs 9 miles of road differs by page."
+  },
+  "ca_mt_ritter_southeast_glacier": {
+    "area": "ca_mt_ritter",
+    "facts": {
+      "overview": [
+        {"fact": "Southeast Glacier route is class 3, the standard route on Mount Ritter, a real alpine peak where a large glacier turns the climb from a scramble into a mountain route", "url": "https://www.snwburd.com/bob/emblem/route/ritter.html"},
+        {"fact": "Ritter towers almost 4,000 ft above Ediza Lake; summit 13,149 ft", "url": "https://www.mountainproject.com/area/105810175/mt-ritter"},
+        {"fact": "Up the glacier to its top, then a wide (about 30 yard) couloir known as the Secor Chute leads up the southeast face, full of loose sand and scree in mid-summer; then class 2 to the summit", "url": "https://www.snwburd.com/bob/emblem/route/ritter.html"},
+        {"fact": "A narrower chute on the left is harder (class 3-4 or 4); Owen's Chute higher up the glacier leads to an easier second-class chute to the upper bowl", "url": "https://www.summitpost.org/route/155688/southeast-glacier.html"}
+      ],
+      "approach": [
+        {"fact": "From Agnew Meadows take the River Trail west, flat for a quarter mile, then down about 500 ft to the San Joaquin River, then signs to Shadow Lake (bridge crossing); trail climbs the canyon wall for almost two miles to Shadow Lake, then on to Ediza Lake", "url": "https://www.summitpost.org/route/155688/southeast-glacier.html"},
+        {"fact": "Ediza Lake is 5.25 miles from the trailhead with 1,100 ft gain; camp west of the lake", "url": "https://www.mountainproject.com/area/105810175/mt-ritter"},
+        {"fact": "From Ediza go west into the bench below the Ritter-Banner saddle; get past the cliffs by the class 2 slabs left (southeast) of them, then angle west toward the Southeast Glacier", "url": "https://www.summitpost.org/route/155688/southeast-glacier.html"},
+        {"fact": "On the glacier, climb the snow or the loose rock along its right side; crampons are easier if you have a choice", "url": "https://www.snwburd.com/bob/emblem/route/ritter.html"}
+      ],
+      "descent_text": [
+        {"fact": "Descend the same route; the cliff band below the glacier can be bypassed by a grassy ramp that turns into a class 2 chute, following the leftmost stream", "url": "https://www.summitpost.org/route/155688/southeast-glacier.html"}
+      ],
+      "season": [
+        {"fact": "Glacier is hard icy snow even late; one party climbed in August-ish smoke season with ice axes, crampons and helmets; the chute has snow early in the season and loose sand once it melts", "url": "https://sep.stanford.edu/sep/morgan/adventures/yosemite/trips2001/mount_ritter.html"}
+      ],
+      "hazards": [
+        {"fact": "Glacier is hard ice; crampons and ice axe needed, plus helmets", "url": "https://sep.stanford.edu/sep/morgan/adventures/yosemite/trips2001/mount_ritter.html"},
+        {"fact": "Secor Chute holds very loose sand and rock once the snow melts", "url": "https://www.summitpost.org/route/155688/southeast-glacier.html"},
+        {"fact": "Confusing choice of chutes near the top of the glacier; the narrow left one is class 4", "url": "https://www.summitpost.org/route/155688/southeast-glacier.html"},
+        {"fact": "Ediza Lake outlet crossing is hard without wet boots; large loose boulders on the north shore", "url": "https://www.summitpost.org/route/155688/southeast-glacier.html"}
+      ],
+      "approach_logistics": [
+        {"fact": "Agnew Meadows trailhead: from US 395 west on SR 203 through Mammoth Lakes, right on Minaret Summit Road toward the ski resort, over Minaret Summit and 2.6 miles on, right turn at the hairpin on a dirt road to the trailhead", "url": "https://summitpost.org/trailhead/177316/agnew-meadows.html"},
+        {"fact": "The road beyond Minaret Summit is closed to passenger cars from 7 am to 7:30 pm; ride a mandatory shuttle from Mammoth Mountain (per-person fee); the first shuttle stop is Agnew Meadows", "url": "https://www.fs.usda.gov/r05/inyo/recreation/trails/shadow-creek-trail"},
+        {"fact": "Wilderness permit required for overnight stays in the Ansel Adams Wilderness; day hikes need none; Ediza has camping restrictions", "url": "https://summitpost.org/trailhead/177316/agnew-meadows.html"}
+      ],
+      "gain_ft": [
+        {"value": 2933, "fact": "Summitpost lists 1.27 mi and +2,933 ft for the glacier route stats (likely only part of the route, not the whole trip)", "url": "https://www.summitpost.org/route/155688/southeast-glacier.html"}
+      ],
+      "dist": [
+        {"miles": 5.25, "kind": "one way", "fact": "trailhead to Ediza Lake only", "url": "https://www.mountainproject.com/area/105810175/mt-ritter"}
+      ]
+    },
+    "sources": ["https://www.snwburd.com/bob/emblem/route/ritter.html", "https://www.summitpost.org/route/155688/southeast-glacier.html", "https://www.mountainproject.com/area/105810175/mt-ritter", "https://summitpost.org/trailhead/177316/agnew-meadows.html", "https://www.fs.usda.gov/r05/inyo/recreation/trails/shadow-creek-trail", "https://sep.stanford.edu/sep/morgan/adventures/yosemite/trips2001/mount_ritter.html"],
+    "doubts": "No page gave total trailhead to summit gain or distance; the 2,933 ft figure is the route page's own stats and likely covers the ground above Ediza only. Shuttle fees vary by page ($7 to $9), do not state. SummitPost grades most of it class 2 with easy class 3 at most; snwburd says class 3."
+  }
+}

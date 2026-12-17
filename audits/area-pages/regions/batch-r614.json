@@ -1,0 +1,48 @@
+{
+ "ca_western_belt": {
+  "_expect": {
+   "name": "Western Belt",
+   "region": "California"
+  },
+  "blurb": "Western Belt is the bouldering along the western edge of Geology Tour Road, in the Queen Valley area of Joshua Tree National Park, at around 4,000 feet. Almost every climb is a boulder problem, with grades from V-easy to V6 and most between V0 and V4. The bouldering along the road is spread out: most problems are close to it, while some take as much as 30 minutes of walking. The belt is divided into many small boulders and walls with only a few climbs each, among them Flood Zone, Mirage Boulder, Slash Boulder and Star Boulder.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106345256/western-belt",
+    "https://mountainproject.com/area/105908629/geology-tour-road-bouldering",
+    "https://www.mountainproject.com/area/106143009/mirage-boulder"
+   ]
+  }
+ },
+ "co_sedalia_crack_bouldering": {
+  "_expect": {
+   "name": "Sedalia Crack Bouldering",
+   "region": "Colorado"
+  },
+  "blurb": "Sedalia Crack Bouldering is a group of granite blocks scattered over about half a square mile in the South Platte. It is mostly crack climbing, with more than fifty crack problems, fist and off-width sizes being the most common, plus some finger, hand and chimney problems. Most of the climbs are bouldered. Grades run from 5.7 to 5.11, with the largest share at 5.10. Main Area holds the most climbs and has a dense concentration of problems split into five lettered sections, mixing boulder problems, trad and top-rope climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111608417/sedalia-crack-bouldering",
+    "https://www.mountainproject.com/area/111656366/main-area"
+   ]
+  }
+ },
+ "co_sleeping_beauty": {
+  "_expect": {
+   "name": "Sleeping Beauty",
+   "region": "Colorado"
+  },
+  "blurb": "Sleeping Beauty is a large rock above Boulder Creek in Boulder Canyon, with crack and face climbing on good edges, pockets and smears. Sport routes slightly outnumber trad, and grades run from 5.9 to 5.12, with most at 5.10. Early morning sun reaches the rock, and the late afternoon stays cool. The Main Wall holds the most climbs, and most of its routes begin on a long ledge system part way up. Lost Highway Area sits at the far right end of the rock, set apart from the rest. South Pillar and Ledge One are the other sections.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105746415/sleeping-beauty",
+    "https://www.mountainproject.com/area/105810553",
+    "https://mountainproject.com/area/105810556/lost-highway-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_asshole_rock_bouldering": "Fetched pages cover the trad rock and a single sub-area whose page calls its boulders smooth and holdless, which conflicts with our input; not enough solid bouldering description for the whole region.",
+  "co_bigger_pulloff_area": "The only fetched page that mentions it is the parent Wolf Creek Boulders; no page about the Bigger Pulloff Area itself.",
+  "co_sawatch_range": "The input's region value is null so the entry cannot be matched, and the climbs are scattered peaks across a very large range; only a general encyclopedia page was fetched, with no second page on a sub-area."
+ }
+}

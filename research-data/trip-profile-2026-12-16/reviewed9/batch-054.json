@@ -1,0 +1,311 @@
+[
+ {
+  "id": "bc_goat_lake_area_eternal_darkness",
+  "waypoints": [],
+  "unresolved": "MP gives only Goat Lake 4.5 km from Lake of the Woods camp; BC Parks lists the Goat Lake trail as closed and the Lakeview-to-Lake-of-the-Woods leg figures disagree (1 km vs 2 km past the core area, 15-16 km to Quiniscoe); no consistent trailhead distance."
+ },
+ {
+  "id": "bc_goat_lake_area_loose_caboose",
+  "waypoints": [],
+  "unresolved": "MP gives only Goat Lake 4.5 km from Lake of the Woods camp; BC Parks lists the Goat Lake trail as closed and the Lakeview-to-Lake-of-the-Woods leg figures disagree (1 km vs 2 km past the core area, 15-16 km to Quiniscoe); no consistent trailhead distance."
+ },
+ {
+  "id": "bc_goat_lake_area_needs_more_cowbell",
+  "waypoints": [],
+  "unresolved": "MP gives only Goat Lake 4.5 km from Lake of the Woods camp; BC Parks lists the Goat Lake trail as closed and the Lakeview-to-Lake-of-the-Woods leg figures disagree (1 km vs 2 km past the core area, 15-16 km to Quiniscoe); no consistent trailhead distance."
+ },
+ {
+  "id": "bc_grimface_grimface_se_chimney",
+  "waypoints": [],
+  "unresolved": "Only times from Wall Creek meadow camp (45 min / 1.5 h); no distance."
+ },
+ {
+  "id": "bc_grimface_matriarch_sw_face",
+  "waypoints": [],
+  "unresolved": "Only times from Wall Creek meadow camp (45 min / 1.5 h); no distance."
+ },
+ {
+  "id": "bc_grimface_se_notch",
+  "waypoints": [],
+  "unresolved": "Only times from Wall Creek meadow camp (45 min / 1.5 h); no distance."
+ },
+ {
+  "id": "ca_lamorck_subpeak_mindy_free_variation",
+  "trailhead": "North Lake",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "North Lake",
+    "elev": 9356,
+    "distMi": 0,
+    "sources": [
+     "https://hikingwalking.com/destinations/ca/ca_ses/bishop/lamarck_lakes/lamarck_lakes_detail"
+    ],
+    "note": "trailhead elevation from the same page; MP names North Lake as the start"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Lamarck Lake",
+    "elev": 10662,
+    "distMi": 2.2,
+    "sources": [
+     "https://hikingwalking.com/destinations/ca/ca_ses/bishop/lamarck_lakes/lamarck_lakes_detail"
+    ],
+    "note": "2.2 mi one way per hikingwalking.com"
+   },
+   {
+    "type": "Water",
+    "name": "Upper Lamarck Lake",
+    "elev": 10918,
+    "distMi": 2.9,
+    "sources": [
+     "https://hikingwalking.com/destinations/ca/ca_ses/bishop/lamarck_lakes/lamarck_lakes_detail",
+     "https://www.mountainproject.com/area/106606130"
+    ],
+    "note": "2.9 mi to the upper lake's outlet per hikingwalking.com; MP names the lake as the way to Lamarck Col"
+   }
+  ],
+  "unresolved": "No published distance to Lamarck Col, the wall, or the summit."
+ },
+ {
+  "id": "ca_mount_lamarck_mindy",
+  "trailhead": "North Lake",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "North Lake",
+    "elev": 9356,
+    "distMi": 0,
+    "sources": [
+     "https://hikingwalking.com/destinations/ca/ca_ses/bishop/lamarck_lakes/lamarck_lakes_detail"
+    ],
+    "note": "trailhead elevation from the same page; MP names North Lake as the start"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Lamarck Lake",
+    "elev": 10662,
+    "distMi": 2.2,
+    "sources": [
+     "https://hikingwalking.com/destinations/ca/ca_ses/bishop/lamarck_lakes/lamarck_lakes_detail"
+    ],
+    "note": "2.2 mi one way per hikingwalking.com"
+   },
+   {
+    "type": "Water",
+    "name": "Upper Lamarck Lake",
+    "elev": 10918,
+    "distMi": 2.9,
+    "sources": [
+     "https://hikingwalking.com/destinations/ca/ca_ses/bishop/lamarck_lakes/lamarck_lakes_detail",
+     "https://www.mountainproject.com/area/106606130"
+    ],
+    "note": "2.9 mi to the upper lake's outlet per hikingwalking.com; MP names the lake as the way to Lamarck Col"
+   }
+  ],
+  "unresolved": "No published distance to Lamarck Col, the wall, or the summit."
+ },
+ {
+  "id": "ca_mount_lamarck_standard_route",
+  "trailhead": "North Lake",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "North Lake",
+    "elev": 9356,
+    "distMi": 0,
+    "sources": [
+     "https://hikingwalking.com/destinations/ca/ca_ses/bishop/lamarck_lakes/lamarck_lakes_detail"
+    ],
+    "note": "trailhead elevation from the same page; MP names North Lake as the start"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Lamarck Lake",
+    "elev": 10662,
+    "distMi": 2.2,
+    "sources": [
+     "https://hikingwalking.com/destinations/ca/ca_ses/bishop/lamarck_lakes/lamarck_lakes_detail"
+    ],
+    "note": "2.2 mi one way per hikingwalking.com"
+   },
+   {
+    "type": "Water",
+    "name": "Upper Lamarck Lake",
+    "elev": 10918,
+    "distMi": 2.9,
+    "sources": [
+     "https://hikingwalking.com/destinations/ca/ca_ses/bishop/lamarck_lakes/lamarck_lakes_detail",
+     "https://www.mountainproject.com/area/106606130"
+    ],
+    "note": "2.9 mi to the upper lake's outlet per hikingwalking.com; MP names the lake as the way to Lamarck Col"
+   }
+  ],
+  "unresolved": "No published distance to Lamarck Col, the wall, or the summit."
+ },
+ {
+  "id": "ca_east_face_left_side",
+  "waypoints": [],
+  "unresolved": "Sample Meadow route is described only as 20 miles over two days with no leg figures; no verified distance to Sugarloaf Meadow or Cloud Canyon."
+ },
+ {
+  "id": "ca_north_ridge_11",
+  "waypoints": [],
+  "unresolved": "Sample Meadow route is described only as 20 miles over two days with no leg figures; no verified distance to Sugarloaf Meadow or Cloud Canyon."
+ },
+ {
+  "id": "ca_south_ridge_6",
+  "waypoints": [],
+  "unresolved": "Sample Meadow route is described only as 20 miles over two days with no leg figures; no verified distance to Sugarloaf Meadow or Cloud Canyon."
+ },
+ {
+  "id": "ca_over_the_hill",
+  "waypoints": [],
+  "unresolved": "No approach text or source found for this crag."
+ },
+ {
+  "id": "ca_where_there_is_a_wall_there_is_a_way",
+  "waypoints": [],
+  "unresolved": "No approach text or source found for this crag."
+ },
+ {
+  "id": "ca_where_there_is_a_will_there_is_a_way",
+  "waypoints": [],
+  "unresolved": "No approach text or source found for this crag."
+ },
+ {
+  "id": "ca_direct_east_face",
+  "waypoints": [],
+  "unresolved": "Gable Lakes trail reported about 4 mi (one trip report, 3.9 mi on an app) without a named point; Horton Lakes trailhead only gives road distances; no distance to a named point."
+ },
+ {
+  "id": "ca_four_gables_peak_12_801_peak_12_808_standard_route",
+  "waypoints": [],
+  "unresolved": "Gable Lakes trail reported about 4 mi (one trip report, 3.9 mi on an app) without a named point; Horton Lakes trailhead only gives road distances; no distance to a named point."
+ },
+ {
+  "id": "ca_northwest_ridge_2",
+  "waypoints": [],
+  "unresolved": "Gable Lakes trail reported about 4 mi (one trip report, 3.9 mi on an app) without a named point; Horton Lakes trailhead only gives road distances; no distance to a named point."
+ },
+ {
+  "id": "ca_north_palisade_clyde_couloir",
+  "waypoints": [],
+  "unresolved": "Approach passes Sam Mack Meadow / Palisade Glacier moraine (disputed, left out); nothing else found."
+ },
+ {
+  "id": "ca_north_palisade_northwest_ridge",
+  "waypoints": [],
+  "unresolved": "Approach passes Sam Mack Meadow / Palisade Glacier moraine (disputed, left out); nothing else found."
+ },
+ {
+  "id": "ca_north_palisade_southwest_buttress",
+  "waypoints": [],
+  "unresolved": "Approach passes Sam Mack Meadow / Palisade Glacier moraine (disputed, left out); nothing else found."
+ },
+ {
+  "id": "ca_banner_peak_northeast_buttress",
+  "waypoints": [],
+  "unresolved": "Agnew Meadows figures found (Ediza Lake 6.7-7.3 mi, Thousand Island Lake 8.5-8.75 mi) but sources disagree and which approach each route takes is not stated; Gem Lakes/Rush Creek trailhead distance to Thousand Island not consistent (one source 7.4 mi total loop-type)."
+ },
+ {
+  "id": "ca_north_arete_7",
+  "waypoints": [],
+  "unresolved": "Agnew Meadows figures found (Ediza Lake 6.7-7.3 mi, Thousand Island Lake 8.5-8.75 mi) but sources disagree and which approach each route takes is not stated; Gem Lakes/Rush Creek trailhead distance to Thousand Island not consistent (one source 7.4 mi total loop-type)."
+ },
+ {
+  "id": "ca_northwest_glacier_to_southeast_ridge",
+  "waypoints": [],
+  "unresolved": "Agnew Meadows figures found (Ediza Lake 6.7-7.3 mi, Thousand Island Lake 8.5-8.75 mi) but sources disagree and which approach each route takes is not stated; Gem Lakes/Rush Creek trailhead distance to Thousand Island not consistent (one source 7.4 mi total loop-type)."
+ },
+ {
+  "id": "ca_east_ridge_2",
+  "trailhead": "North Fork of Lone Pine Creek",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "North Fork of Lone Pine Creek",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trailhead table (Whitney Portal area)"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Boy Scout Lake",
+    "distMi": 1.8,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "FS table gives 1.8 mi (search snippet); another route description says 1.7 mi from Whitney Portal. MP names Lower Boy Scout Lake as the access to the Impala"
+   }
+  ],
+  "unresolved": "No distance to the Impala's base above the lake; Upper Boy Scout Lake (2.6 mi per FS table) not used since route text starts at the lower lake."
+ },
+ {
+  "id": "ca_south_face_12",
+  "trailhead": "North Fork of Lone Pine Creek",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "North Fork of Lone Pine Creek",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trailhead table (Whitney Portal area)"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Boy Scout Lake",
+    "distMi": 1.8,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "FS table gives 1.8 mi (search snippet); another route description says 1.7 mi from Whitney Portal. MP names Lower Boy Scout Lake as the access to the Impala"
+   }
+  ],
+  "unresolved": "No distance to the Impala's base above the lake; Upper Boy Scout Lake (2.6 mi per FS table) not used since route text starts at the lower lake."
+ },
+ {
+  "id": "ca_the_diagonal_route",
+  "trailhead": "North Fork of Lone Pine Creek",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "North Fork of Lone Pine Creek",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "Forest Service trailhead table (Whitney Portal area)"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Boy Scout Lake",
+    "distMi": 1.8,
+    "sources": [
+     "https://www.fs.usda.gov/media/122891"
+    ],
+    "note": "FS table gives 1.8 mi (search snippet); another route description says 1.7 mi from Whitney Portal. MP names Lower Boy Scout Lake as the access to the Impala"
+   }
+  ],
+  "unresolved": "No distance to the Impala's base above the lake; Upper Boy Scout Lake (2.6 mi per FS table) not used since route text starts at the lower lake."
+ },
+ {
+  "id": "ca_east_arete_mt_carl_heller",
+  "waypoints": [],
+  "unresolved": "No published mileage from Whitney Portal to Tulainyo Lake or Carl Heller; MP gives only driving directions."
+ },
+ {
+  "id": "ca_kind_line",
+  "waypoints": [],
+  "unresolved": "No published mileage from Whitney Portal to Tulainyo Lake or Carl Heller; MP gives only driving directions."
+ },
+ {
+  "id": "ca_tulainyo_tower",
+  "waypoints": [],
+  "unresolved": "No published mileage from Whitney Portal to Tulainyo Lake or Carl Heller; MP gives only driving directions."
+ }
+]

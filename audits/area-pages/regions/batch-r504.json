@@ -1,0 +1,58 @@
+{
+ "ma_the_hideaway": {
+  "_expect": {
+   "name": "The Hideaway",
+   "region": "Massachusetts"
+  },
+  "blurb": "The Hideaway is a bouldering area in Montague, in the Pioneer Valley of western Massachusetts. The stone is gneiss, found as scattered boulders and low cliff bands. All of the climbing is bouldering, with problems that start at V0 and reach up to V10 and V11. There are many easier problems and a smaller group of very hard ones. The Millenium Boulder and the Left Cliff Band hold the most climbs, while the Warm Up Area and the Sun Block Boulder have easier problems.",
+  "review": {
+   "sources": [
+    "https://climbgneiss.org/happy-valley-the-hideaway/",
+    "https://www.mountainproject.com/area/108540840/happy-valley-and-the-hideaway"
+   ]
+  }
+ },
+ "mn_carlton_peak": {
+  "_expect": {
+   "name": "Carlton Peak",
+   "region": "Minnesota"
+  },
+  "blurb": "Carlton Peak rises in the Sawtooth Mountains of Cook County, Minnesota, near Tofte and the Lake Superior shore. The rock is anorthosite, which is very hard and rough on skin and rope. Most of the climbing is on top rope, with a few trad leads and a small number of boulder problems. The roped climbs are on the peak's west and south sides, and they run from low fifth class up to the 5.12 range, with the most around 5.6 and 5.10. South Buttress holds the most climbs, followed by West Face and the South Face, while Carlton Boulder collects the bouldering.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/105814854/carlton-peak",
+    "https://summitpost.org/carlton-peak/627635"
+   ]
+  }
+ },
+ "mn_wolf_ridge_elc_area_north_shore": {
+  "_expect": {
+   "name": "Wolf Ridge ELC Area (North Shore)",
+   "region": "Minnesota"
+  },
+  "blurb": "This area lies on Minnesota's North Shore near the town of Finland. The climbing is overwhelmingly trad, with a few top-rope routes, and the grades run from 5.5 to 5.11, with many between 5.7 and 5.11. Mystical Mountain sits in the southern corner of the learning center's grounds. Its anorthosite cliffs reach about 110 feet, and the routes are long enough that top-roping needs a top belay and a rappel calls for full-length ropes. Wolf Lake Set / Johnson Lake Set holds the most climbs, with Mystical Mountain West and Mystical Mountain South close behind.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105814870/wolf-ridge-elc-area-north-shore",
+    "https://wolf-ridge.org/campus/explore/"
+   ]
+  }
+ },
+ "mo_mountain_right": {
+  "_expect": {
+   "name": "Mountain Right",
+   "region": "Missouri"
+  },
+  "blurb": "Mountain Right is one section of Sage Mountain Recreation Area, near Berger, Missouri, roughly midway between Hermann and Augusta. Bouldering and sport climbing share the ground, with a couple of top-rope lines and one trad route. Across the recreation area the rock is mostly a sandstone and limestone blend, and some sections overhang with cracks and good holds. The Rune Boulders and Rasberry Ridge Boulder Wall are boulder-only, with problems from V1 to V4, while Wizard's Point and Bandit's Edge carry the bolted routes, which run from 5.6 to 5.11. Bandit's Cove adds a few more.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/127092253/mountain-right",
+    "https://terrain-mag.com/sage-mountain-recreation-area-opens-in-berger-missouri/"
+   ]
+  }
+ },
+ "_skipped": {
+  "md_murray_hill_road_boulders": "Only one usable fetched page (a sub-area page, Wincopin Quarries); the other candidate is a personal blog trip report, which cannot be used.",
+  "mn_temperance_river_sp_north_shore": "Wrapper region that holds only one other input region (Carlton Peak, 44 of its 44 climbs); Carlton Peak gets the text."
+ }
+}

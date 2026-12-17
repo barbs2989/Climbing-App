@@ -1,0 +1,18 @@
+{
+ "ca_castle_rock_4": {
+  "_expect": { "name": "Castle Rock", "region": "California" },
+  "blurb": "Castle Rock sits in the Belle Campground area of Joshua Tree National Park, at roughly 3,800 feet. Nearly everything here is trad, with a single top-rope line, and the grades run from easy fifth class to the low 5.11s, with the biggest cluster between 5.9 and 5.11. The north side holds 18 of the 26 climbs, a mix of cracks and faces that mostly sit at 5.10 and below. It stays shaded through most of the day, and its rock is smoother and steeper than on the other side. The south side is the smaller of the two, with gritty rock, a number of slab routes and a sunnier exposure.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106289298/castle-rock-north-side", "https://mountainproject.com/area/105720687/castle-rock-south-side"] }
+ },
+ "ca_cave_corridor": {
+  "_expect": { "name": "Cave Corridor", "region": "California" },
+  "blurb": "Cave Corridor is in the Sheep Pass area of central Joshua Tree National Park, at about 4,400 feet. It is made up of two large formations, North Cave Rock and South Cave Rock, with a wide lane of open ground between them. Climbing is mostly trad, with a handful of sport and top-rope routes and one aid line, and the grades range from 5.6 to 5.11, with the largest numbers between 5.9 and 5.11. North Cave Rock has routes on every side, including its south face inside the corridor.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105924888/cave-corridor", "https://www.mountainproject.com/area/105948179"] }
+ },
+ "_skipped": {
+  "bc_solitude_sector": "only Mountain Project's parent Hunter Creek page was fetched, and it says almost nothing about Solitude; no second page about the sector",
+  "bc_ymir_swimming_hole": "only a Mountain Project sub-area page (Upper Bluffs, no rock) and a Sendage data page that reads as machine-generated; no second qualifying page",
+  "ca_bernasconi_ridge": "the fetched Big Rock Area page does not mention Bernasconi Ridge; other results were machine-generated guide sites or snippets",
+  "ca_bucks_lake_recreation_area": "only one fetched page (Mountain Project, no rock or season); the second fetch returned a different place and nothing else qualified"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "oh_paint_creek_state_park": {
+  "_expect": {
+   "name": "Paint Creek State Park",
+   "region": "Ohio"
+  },
+  "blurb": "Paint Creek State Park in southwest Ohio has its climbing on one long dolomite cliff near the Paint Creek Lake spillway, in the park's southeast section. Most of it lies in the Harmony Trail Area, where the cliff holds about twenty top-rope routes plus a few trad and sport lines, and the Harmony Boulders add bouldering. Smaller spots include Lakeside Bouldering and The Reservoir South Wall. The dolomite is mostly solid, and the cliff stays shaded all day. Bouldering and top-roping make up most of the climbing, with only a little trad and sport.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/107496085/paint-creek-state-park",
+    "https://mountainproject.com/area/107547861/harmony-trail-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "ns_eagle_s_nest": "only one fetched page (its Mountain Project page); the theCrag, rockclimbing.com and UKC fetches failed",
+  "oh_northwest_ohio": "the only fetched page covers the Whitehouse boulder wall alone; no page fetched for the Sawyer Quarry preserve or the region as a whole",
+  "on_central_ontario_toronto_region_and_west_of_hwy_11_to_sa": "a catch-all grouping spanning Muskoka to the North Channel; pages found cover single places or are tour and tourism pages",
+  "or_wall_of_shadows": "one page about the wall itself; the other fetch failed and the only other page is the parent Rocky Butte",
+  "nc_stony_bald": "Second source is a personal bouldering blog; only one real page."
+ }
+}

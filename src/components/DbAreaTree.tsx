@@ -105,7 +105,12 @@ function DbAreaTreeNode({ area, depth, currentId, pinIds, expanded, onToggle, on
             ? pinFirst(children, pinIds).map((k: DbAreaTreeArea) => <DbAreaTreeNode key={k.id} area={k} depth={depth + 1} currentId={currentId} pinIds={pinIds} expanded={expanded} onToggle={onToggle} onNavigate={onNavigate} C={C} />)
             : error
               ? <div style={{ padding: "10px 14px 10px " + (pad + 46) + "px", color: C.amber, fontSize: 12 }}>Couldn’t load what’s inside.</div>
-              : <div style={{ padding: "10px 14px 10px " + (pad + 46) + "px", color: C.textMuted, fontSize: 12 }}>No sub-areas.</div>
+              : n > 0
+                // A leaf that holds climbs: say so and open them (owner note 2026-12-17: "after they get
+                // to the last sub area ... should we show the list of climbs there?"). The area page IS
+                // the climb list, so the row is a button into it rather than a dead-end sentence.
+                ? <button onClick={() => onNavigate(area)} style={{ display: "block", textAlign: "left", width: "100%", minHeight: 44, padding: "10px 14px 10px " + (pad + 46) + "px", background: "transparent", border: "none", borderBottom: "1px solid " + C.borderLight, cursor: "pointer", color: C.blue, fontSize: 13, fontWeight: 700, fontFamily: "inherit" }}>{"No sub-areas. View the " + n.toLocaleString() + " climb" + (n !== 1 ? "s" : "") + " here →"}</button>
+                : <div style={{ padding: "10px 14px 10px " + (pad + 46) + "px", color: C.textMuted, fontSize: 12 }}>No sub-areas.</div>
       ) : null}
     </div>
   );
@@ -192,14 +197,11 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
       </div>
       <div style={{ padding: "12px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
         <input aria-label="Search areas, crags and peaks" value={q} onChange={e => setQ(e.target.value)} placeholder={"Search " + stateRoot.name + "’s areas, crags and peaks…"} style={{ width: "100%", padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 13.5, outline: "none", boxSizing: "border-box" }} />
-        {/* Say what each of the two tap targets does. They look alike and do opposite
-            things: the name OPENS the area (closing this screen), the ▸ only reveals
-            what is inside it without going anywhere. */}
-        <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 7, lineHeight: 1.45 }}>
-          {q.trim()
-            ? (total > 0 ? tx("Best matches first — tap one to open it.") : "Searches every area under " + stateRoot.name + ", at any depth.")
-            : tx("Tap a name to open that area and its climbs · the boxed arrow on the left just shows what’s inside it")}
-        </div>
+        {q.trim() && (
+          <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 7, lineHeight: 1.45 }}>
+            {total > 0 ? tx("Best matches first — tap one to open it.") : "Searches every area under " + stateRoot.name + ", at any depth."}
+          </div>
+        )}
       </div>
       <div ref={scrollRef} style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", paddingBottom: 30 }}>
         {q.trim() ? (

@@ -1,0 +1,48 @@
+{
+ "nv_christmas_tree_pass": {
+  "_expect": {
+   "name": "Christmas Tree Pass",
+   "region": "Nevada"
+  },
+  "blurb": "Christmas Tree Pass is a desert climbing area in Southern Nevada, about five miles west of Laughlin. The climbing is on quartz monzonite domes along a ridge that climbs toward the west, and large house-sized boulders lie among the approaches to the higher domes. Trad routes are the most numerous, followed by sport, with a small bouldering area and a top-rope line as well. Grades are mostly 5.9 and 5.10, with some easier and harder lines. Dali Dome holds the most climbs, with slab climbing and a crack route. Frock Rock is a tower out on the valley floor, not far from Dali Dome.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105797826/christmas-tree-pass",
+    "https://www.mountainproject.com/area/106148133/dali-dome",
+    "https://www.mountainproject.com/area/116156381/frock-rock"
+   ]
+  }
+ },
+ "nh_north_bald_cap": {
+  "_expect": {
+   "name": "North Bald Cap",
+   "region": "New Hampshire"
+  },
+  "blurb": "North Bald Cap is a large cliff in New Hampshire's Great North Woods Region, near Gorham and Berlin. On its main areas the climbs reach five or six pitches, though many are only two. Trad slabs are found around the Main Slab Area. Lost Boys Area, on the far right of the cliff, is a shorter and steeper section that is mostly sport and holds the most climbs, and some of its routes are always in shade. The Motherlode, on the far left of the big slabs, has steep single-pitch ice and mixed lines. A small bouldering area adds a few problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/north-bald-cap-/111628659",
+    "https://www.mountainproject.com/area/112003972/lost-boys-area",
+    "https://www.mountainproject.com/area/116627768/the-motherlode"
+   ]
+  }
+ },
+ "nm_sugarite_canyon_state_park": {
+  "_expect": {
+   "name": "Sugarite Canyon State Park",
+   "region": "New Mexico"
+  },
+  "blurb": "Sugarite Canyon State Park lies northeast of Raton, New Mexico, and its climbing is concentrated on Little Horse Mesa. The cliff is basalt, roughly 40 to 50 feet tall, with vertical cracks and face climbing. Nearly every route is trad, with just one sport route and one top-rope line, and grades run mostly from 5.8 to 5.10 with a few at 5.11 and 5.12. Many routes follow corners that take gear well. Spring and fall are the main seasons, and it faces southeast, so it can feel warm even at this elevation.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106186303/sugarite-canyon-state-park",
+    "https://summitpost.org/sugarite-canyon-5-6-5-12/1063086"
+   ]
+  }
+ },
+ "_skipped": {
+  "nv_upper_cliffs": "Only one fetched page (its own Mountain Project page) says anything about it, and that page gives no rock, style or season; the travel-board page returned 403.",
+  "nm_east_side": "All fetched facts come from the single New Canyon page; no second independent page about the east side of the Manzanos could be fetched.",
+  "nt_the_ravine": "Only one fetched page (Ravine Ice, a two-route sub-area) is about the place; the other candidates were a news site that returned 403 and a page about a different Ravine in California."
+ }
+}

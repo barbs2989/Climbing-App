@@ -1,0 +1,34 @@
+{
+ "ab_stanley_headwall_rock": {
+  "_expect": {
+   "name": "Stanley Headwall (Rock)",
+   "region": "Alberta"
+  },
+  "blurb": "Stanley Headwall sits on the toe of Stanley Peak in Banff National Park, along the Radium Highway. The face has winter ice and mixed lines, and in recent summers sport routes have been added. The rock is a mostly vertical face where the climbing is technical and balancey. Routes are single pitch and almost all sport, mostly 5.12 with a smaller group at 5.11 and 5.13 and a couple of 5.10s. The wall faces northeast and catches sun only in the morning, and it is climbed in summer. Gery's Wall holds the most climbs here.",
+  "review": {
+   "sources": [
+    "https://gripped.com/news/new-sport-crag-on-stanley-headwall-is-perfect-for-hot-days/",
+    "https://www.mountainproject.com/area/121076119/stanley-headwall-rock"
+   ]
+  }
+ },
+ "wy_2_north_facing_south_side": {
+  "_expect": {
+   "name": "North Facing/South Side",
+   "region": "Wyoming"
+  },
+  "blurb": "North Facing/South Side is an ice climbing area in the South Fork Shoshone valley, in the southern Absaroka Mountains about 35 miles southwest of Cody. Every climb here is ice, graded WI3 to WI6, with most at WI4 and WI5. The lines are mostly north facing, which helps them form more reliably. Across the valley, routes tend to follow creek drainages, approaches are long, and rock quality is poor, so ice screws protect most climbs. Majo Ranch/N. Facing holds the most climbs, followed by Lower Bench and Flying H Ranch.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125759696/north-facingsouth-side",
+    "https://summitpost.org/south-fork-shoshone-cody/273011"
+   ]
+  }
+ },
+ "_skipped": {
+  "wy_douthitt_mountain": "only one fetched page about Douthitt Mountain; the other fetched page covers the wider management area and never mentions it",
+  "wy_mecca": "only the Ark sub-area page describes it; the other fetched pages cover the parent canyon and never mention Mecca",
+  "wy_tensleep_bowl_bouldering": "no fetched page about Tensleep Bowl bouldering; search turned up only the sport crag and a different canyon",
+  "yt_south_klondike_highway": "a highway wrapper over Carcross and White Pass; only a White Pass page was fetched, no two pages about the region as a whole"
+ }
+}

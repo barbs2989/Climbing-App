@@ -23,3 +23,11 @@ Pipeline (scratch dir paths are hard-coded; this is the record of the run, not a
 6. `../apply-crag-parking-mp-audit.mjs` — writes guarded on the old pin, paced, rollback JSON first, reconciled.
 
 Decisions applied: `../data/crag-parking/mp-audit-*.json`.
+
+## Follow-up (2026-12-17): climbs that store their OWN parking pin
+205 crag-discipline climbs (sport, trad, ice, mixed) store a Trailhead waypoint or an approach_logistics trailhead.
+53 crags have one within 2 km of the climbs; the rest are mountain trailheads for peak climbs (miles away, correct).
+Judged against MP's text (`route-pin-verdicts-2026-12-17.json`): 47 keep, 2 wrong, 4 unsure (kept).
+Applied by `apply-route-pins.mjs`: Megadike North (10 routes, MP parks about 1.1 mi past the Middle Point Ridge
+trailhead) and East Face (1 route, "Black Systems Solar - Start" is a route start) lose the wrong Trailhead waypoint.
+Rollback: `scripts/rollback-crag-parking-route-pins-*.json`. Osprey Wall's crag pin (PCT lot) vs its climbs' pullout pin is unresolved.

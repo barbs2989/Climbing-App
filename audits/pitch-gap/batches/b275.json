@@ -1,0 +1,585 @@
+{
+ "skip_reasons": {
+  "bc_kookipi_creek_brambles_buttress_sky": "attempt on aid, no per-pitch text",
+  "bc_kootenay_crag_trainspotting": "no per-pitch text",
+  "bc_little_oliver_creek_ice_mean_bean": "terse grade listing only",
+  "bc_little_oliver_creek_ice_screaming_piss_clams": "terse grade listing only",
+  "bc_little_oliver_creek_ice_the_shawdow": "vague, no grades or lengths",
+  "bc_lower_apron_mickey_mouse": "terse grade listing only"
+ },
+ "bc_kicking_horse_canyon_pretty_nuts": {
+  "area": "bc_kicking_horse_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3-4",
+    "lengthM": 70,
+    "anchor": "tree",
+    "notes": "A rope-stretching run of ice up to a tree belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4",
+    "anchor": "tree",
+    "notes": "Plod up 20 m of snow to a tree anchor on the left, belay there, then climb a steep 10 m curtain (WI4) onto easy WI2 ice for about 30 m to a tree belay on the right."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 40,
+    "notes": "Hike 80 m straight right from the tree anchor, across two drainages, to the final ice pitch, which offers several lines."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118253920"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118253920": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_kicking_horse_canyon_pretty_nuts.txt"
+   },
+   "changed": "Wrote all 3 pitches; the 80 m hike between pitch 2 and 3 is in the notes. Descent is rappelling the route, with no stations given.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "bc_kitten_crag_laser_pointer": {
+  "area": "bc_kitten_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12b",
+    "lengthM": 35,
+    "bolts": 4,
+    "notes": "Begin up the first pitch of a neighbouring route, stopping just below its anchor, then follow the crack that slants diagonally left and laybacks to a small ledge (wet-weather access exists from another route). Another crack to layback leads to pumpy bolted face moves, ending to the right at the anchor on the large ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12c",
+    "lengthM": 30,
+    "bolts": 12,
+    "crux": true,
+    "notes": "A bolted sport pitch; a #0.4 cam over the flake is optional, and the rest of the rack stays at the belay. Undercling up and left from the anchor, then a face seam leads to the roof crux. Past it, big holds go right and back left to a pedestal; lean left into a layback and top out on the arete."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126636099"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126636099": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_kitten_crag_laser_pointer.txt"
+   },
+   "changed": "Wrote both pitches.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_lantern_wall_lamb_plight": {
+  "area": "bc_lantern_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 20,
+    "anchor": "bolted",
+    "notes": "The first pitch of a neighbouring route: a left-leaning corner, then walk left along a ledge to the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "lengthM": 35,
+    "bolts": 11,
+    "anchor": "bolted",
+    "notes": "Step right onto the bolt line, noting the high first bolt. A key directional bolt waits at the top ledge, which you cross to the anchor. Eleven bolts plus a single rack."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11",
+    "lengthM": 40,
+    "anchor": "bolted",
+    "notes": "Stay in the corner instead of veering right to the bolt. In the V-groove there is a spot for an optional gear anchor; otherwise keep going up the corner and the overhanging crack to an awkward mantle, then the perpetually wet crack to an anchor under the headwall. Watch rope drag. Dries out very slowly."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10d",
+    "lengthM": 30,
+    "anchor": "bolted",
+    "notes": "The corner turns the arete and enters a chimney, followed by a hand crack that threads a roof, with an awkward crux right at the end of it. Sling the roof's underside so the crack does not trap cams. Higher in the corner, skip the rotten stump and mantle the jugs of the arete. Bolted anchor."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10c",
+    "lengthM": 20,
+    "anchor": "bolted",
+    "notes": "Finishes the second half of a neighbouring route: balancy arete climbing to a rest near the top, where you can build a gear nest. Then an exciting move to the lip, helped by jugs a foot back from it."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201557129"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201557129": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lantern_wall_lamb_plight.txt"
+   },
+   "changed": "Wrote all 5 pitches. Descent is a trail description, not rappel stations.",
+   "pitch_count_found": 5,
+   "other_findings": "none"
+  }
+ },
+ "bc_lantern_wall_primitive_light_form": {
+  "area": "bc_lantern_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 20,
+    "anchor": "bolted",
+    "notes": "Left-leaning corner, then walk left along a ledge to a bolted belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 15,
+    "anchor": "bolted",
+    "notes": "Slabby ground along a diagonal, left-slanting crack of tips size, protected by small cams and RPs, leads to a comfortable ledge with a bolted anchor."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 30,
+    "anchor": "bolted",
+    "notes": "A fragile-feeling slabby crack takes RPs, and a directional bolt gets a sling before the small roof. Pass the roof by reaching and plugging gear (free, 5.11b; very reachy, said to be about V2 for tall climbers and V5-6 for short ones) or aid it with slings and cams (5.10d C0). A cruisy crack then gives a balancy rightward traverse to a bolted station; the second must make the last move before releasing the final bolt."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 35,
+    "anchor": "bolted",
+    "notes": "Hanging Corner. Two clumsy mantles lead to an arete bolt and better ground, up to a tree, then right under a roof on fun holds. A short crux in the hanging corner uses micro-cams and RPs and can be aided: free about 5.12-, with aid 5.10d. Exit right and finish on easy crack to a ledge beneath the chimney. Use slings against rope drag. An original aid-line variation (5.10c, 25 m) stays in the corner into a V-groove and crosses right on a diagonal crack around the arete to a tree belay, then 10 m of 5.7 rejoins."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10d",
+    "lengthM": 30,
+    "anchor": "bolted",
+    "notes": "Claustrophilia: a burly, cramped pitch. A short tight hands crack and a tree gain the ledge where it starts, and the upper half takes #3 cams, so bring extras. Extend the last cam at the top with a quickdraw to protect the rope from an edge. Carry only #0.75 to #3 cams plus draws."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "lengthM": 35,
+    "anchor": "tree",
+    "notes": "Step right and climb the arete's right side, trudge up a dirty ledge using trees, skip the bolted anchor and take the ramp cracks, then finish on a left-leaning crack to a tree anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201552249"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201552249": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lantern_wall_primitive_light_form.txt"
+   },
+   "changed": "Wrote all 6 pitches; P3/P4 free-vs-aid grades are alternatives so kept in notes. Descent is a trail description.",
+   "pitch_count_found": 6,
+   "other_findings": "stored route grade 5.10d C0 vs pitch 4 free alternative 5.12-"
+  }
+ },
+ "bc_lauretta_slabs_via_charlotte": {
+  "area": "bc_lauretta_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 35,
+    "anchor": "bolted",
+    "notes": "Easy slab to an anchor on a ledge below a roof."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 20,
+    "anchor": "bolted",
+    "crux": true,
+    "notes": "Traverse right, then up through a tricky crux on poor feet."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "lengthM": 35,
+    "anchor": "bolted",
+    "notes": "Up and leftward following bolts."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.5",
+    "lengthM": 27,
+    "anchor": "bolted",
+    "notes": "Traverse left, then up."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "anchor": "bolted",
+    "notes": "A second crux stepping onto a sloping ledge with no positive handhold. Once over it, aim left."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "lengthM": 22,
+    "anchor": "bolted",
+    "notes": "Climb up, then bear right."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "lengthM": 28,
+    "anchor": "bolted",
+    "notes": "The last pitch over easier slabby ground to the anchors."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122654335"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122654335": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lauretta_slabs_via_charlotte.txt"
+   },
+   "changed": "Wrote all 7 pitches. Rappel needs a 70 m rope or twin 60s from any anchor; no station list.",
+   "pitch_count_found": 7,
+   "other_findings": "none"
+  }
+ },
+ "bc_left_central_main_wall_agents_of_erosion": {
+  "area": "bc_left_central_main_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "bolts": 10,
+    "notes": "Ten bolts climb right of a shallow right-facing corner; two stations on the ledge, either works."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 25,
+    "bolts": 7,
+    "notes": "Up the corner on the left, a tricky reach right to a big jug, then face moves to the top. Skip the chained station and use the plain-hanger station 5 m higher by the gully. The right-hand bolt line is an alternative at 5.10a (6 bolts)."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 40,
+    "bolts": 11,
+    "notes": "Step up and cross the gully, face climb right of the bush, and follow a diagonal weakness to the large ledge. From here rappel straight down to chains on the slab (30 m) then 35 m to the ground; do not return to the top of the second pitch."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "lengthM": 35,
+    "bolts": 8,
+    "notes": "The surprisingly featured wall below a pothole, then out right on increasingly smooth face."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10b",
+    "lengthM": 35,
+    "bolts": 12,
+    "notes": "Face climbing through water-worn grooves and past a small roof to the right."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.10b",
+    "lengthM": 35,
+    "bolts": 13,
+    "notes": "Up the centre of the face above, then right across very smooth smears; the rock gets grippier toward the top, where a comfortable perch awaits."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200964324"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200964324": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_left_central_main_wall_agents_of_erosion.txt"
+   },
+   "changed": "Wrote all 6 pitches. Descent is rappelling anywhere with a single 70 m rope; only the pitch 3 detour is described, so no table.",
+   "pitch_count_found": 6,
+   "other_findings": "none"
+  }
+ },
+ "bc_little_oliver_creek_ice_java_monster": {
+  "area": "bc_little_oliver_creek_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI4+",
+    "lengthM": 50,
+    "notes": "A steep pillar that narrows through a constriction and leads to a snow and ice slope."
+   },
+   {
+    "pitch": "2",
+    "notes": "Short, to get over a car-sized chockstone: pass it on the right (M5) or take burly steep moves on the left (M6). Rock gear helps here."
+   },
+   {
+    "pitch": "3",
+    "notes": "Easier ground of snow slopes and ice up to a bend in the gully. Belay at trees on the left."
+   },
+   {
+    "pitch": "4",
+    "notes": "A snow slope to a short brittle ice pillar; go about 15 m higher to trees on the left."
+   },
+   {
+    "pitch": "5",
+    "grade": "WI3",
+    "lengthM": 50,
+    "notes": "Sweet moves up a narrow ice-filled gully, with the belay tucked on the left side."
+   },
+   {
+    "pitch": "6",
+    "grade": "WI5",
+    "lengthM": 40,
+    "crux": true,
+    "notes": "Ends on the apron, below a brief technical column of ice."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118322320"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118322320": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_little_oliver_creek_ice_java_monster.txt"
+   },
+   "changed": "Wrote all 6 pitches; P2 gives rock and ice grades as alternatives so left in notes. Anchors are trees mostly, lengths only given for 1, 5, 6.",
+   "pitch_count_found": 6,
+   "other_findings": "none"
+  }
+ },
+ "bc_lower_apron_ginger_s_journey": {
+  "area": "bc_lower_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "Start on the far-left diagonal crack and follow it rightward to where it ends beside a bolt from a neighbouring route's first pitch. A couple more bolts straight up the slab reach the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Begins as the neighbour's second pitch does, then veers left around the bolted slab through a shallow corner. A 70 m rope allows linking it with the first pitch."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10d",
+    "notes": "Head up to the steep wall over the anchor and mantel onto the upper slab (5.10b). Angle a little left across a neighbour's third pitch and beyond a fir tree to a steep wall a bit up and right of another route's final pitch; a boulder problem there leads into the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203824688"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203824688": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lower_apron_ginger_s_journey.txt"
+   },
+   "changed": "Wrote all 3 pitches; no lengths.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "bc_lower_apron_punch_line": {
+  "area": "bc_lower_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "Left Hook start: a right-slanting crack, then bolts directly up a slab that gets easier higher. The original Uppercut start, further right, is a steep bolted 5.10d slab over diagonal cracks that merges into the low-angle slab."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Bolts straight up low-angle slab. Links with the first pitch on a 70 m rope."
+   },
+   {
+    "pitch": "3",
+    "notes": "Go up and left from the anchor toward a bolt on a little steep slab, then take a crack leaning right that crosses a neighbour's third pitch and continues up and right to the anchor. Rated 5.8 as well."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203825297"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203825297": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lower_apron_punch_line.txt"
+   },
+   "changed": "Wrote all 3 pitches; no lengths.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "bc_lower_apron_senior_moment": {
+  "area": "bc_lower_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "Horizontal cracks lead until they fade. The first bolt marks a harder (5.9) variation; staying left in the cracks a bit longer keeps it near 5.7. Four or five bolts on the slab pass a rappel anchor near the top. A separate anchor above a short bulge serves the harder variation; this route instead bends slightly left to the anchor there. Length about 35 m, estimated."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "bolts": 6,
+    "notes": "Cracks first, drifting up-left and then right again. Overshoot left and you will meet another climb's bolt, but this pitch's bolts head right. Slab past six bolts. About 45 m, estimated."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "bolts": 6,
+    "notes": "Slab past 6 bolts; under 30 m."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126334507"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126334507": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lower_apron_senior_moment.txt"
+   },
+   "changed": "Wrote all 3 pitches; lengths are estimates in the text so left in notes.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "bc_lower_perching_wall_polly_s_one_eyed_goldfish": {
+  "area": "bc_lower_perching_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 30,
+    "anchor": "bolted rappel anchor",
+    "notes": "Starts at a corner leaning right below a roof. Face moves and stemming, jamming and pulling past large blocks reach a bolted rappel anchor on a nice ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "lengthM": 30,
+    "anchor": "bolted rappel anchor",
+    "notes": "The left-hand crack goes past a pine to an open book; from there choose the corner, crack or arete up to the bolted rappel anchor that tops the pitch."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10-",
+    "lengthM": 20,
+    "anchor": "rappel anchor on tree",
+    "crux": true,
+    "notes": "Pull over the overhang that sits up and left of the belay, follow its corner a short way, then take easy ground up and left to a large ledge. A hemlock tree holds the rappel anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117080614"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117080614": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lower_perching_wall_polly_s_one_eyed_goldfish.txt"
+   },
+   "changed": "Wrote all 3 pitches; descent is described partly as rappels but not a full station list.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "bc_lower_totem_cougar_crack": {
+  "area": "bc_lower_totem",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "rappel ring",
+    "notes": "Right-facing corner with finger locks that feel slick. A rappel ring anchor marks the belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "A steeper finger crack with some laybacking. There is no anchor at the top; one can be built from small gear to belay a second."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120242855"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120242855": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lower_totem_cougar_crack.txt"
+   },
+   "changed": "Wrote both pitches; no grades or lengths in the text. Gear to 2 inches.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_lower_valley_ice_climbing_hydro_rambles": {
+  "area": "bc_lower_valley_ice_climbing",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI2",
+    "lengthM": 70,
+    "anchor": "ice",
+    "notes": "Broken ice climbing, reached after a long WI2 walk with a few short bulges, ends at an ice anchor at the foot of pitch 2."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI3",
+    "lengthM": 60,
+    "notes": "The main pitch above the anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200501189"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200501189": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lower_valley_ice_climbing_hydro_rambles.txt"
+   },
+   "changed": "Wrote both pitches; thin text. Descent is a rappel then a walk off through forest, no stations.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_lower_apron_rambles": {
+  "area": "bc_lower_apron",
+  "rappel_detail": [
+   {
+    "n": 1,
+    "station": "Pitch 4 anchor",
+    "notes": "Rappel to the pitch 2 anchor."
+   },
+   {
+    "n": 2,
+    "station": "Pitch 2 anchor",
+    "notes": "Rappel to the end of a neighbouring route's pitch (the finish of Mickey Mouse)."
+   },
+   {
+    "n": 3,
+    "station": "Finish of the neighbouring route",
+    "notes": "Rappel to the ground. All anchors are bolted with chains."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107577227"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107577227": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_lower_apron_rambles.txt"
+   },
+   "changed": "Wrote the three listed rappels only; the text gives no per-pitch climbing detail, so no pitch_detail.",
+   "pitch_count_found": 0,
+   "other_findings": "none"
+  }
+ }
+}

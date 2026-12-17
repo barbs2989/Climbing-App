@@ -1,0 +1,22 @@
+{
+ "ar_fitzgerald_north": {
+  "_expect": { "name": "Fitzgerald North", "region": "Arkansas" },
+  "blurb": "Fitzgerald North is a climbing area on Fitzgerald Mountain in Springdale, in northwest Arkansas. Most of the climbing is bouldering, with a smaller group of sport routes and a couple of trad lines. The terrain mixes highballs, short easy problems and a few caves. Boulder problems are mostly V1 to V3. Coffee Cake Boulder and Coyote Cave Wall hold the most climbs, and Coyote Cave Wall is the main sport crag. At Coyote Cave the rock forms columns, cracks and roofs, though holds are scarce. Wizardry Boulders is another cluster of problems here.",
+  "review": { "sources": ["https://mountainproject.com/area/120253349/fitzgerald-north", "https://www.mountainproject.com/area/120253581/coyote-cave", "https://www.mountainproject.com/area/120235697/fitzgerald-mountain"] }
+ },
+ "bc_crest_creek_crags": {
+  "_expect": { "name": "Crest Creek Crags", "region": "British Columbia" },
+  "blurb": "Crest Creek Crags lies on the western edge of Strathcona Provincial Park on Vancouver Island, British Columbia. The cliffs are basalt, and the rock is generally good and stable, with loose pieces cleaned off regularly. Trad and sport routes sit on crags that range from slabs to overhanging faces, some with crack systems. Volunteers built up the area, and the approach trails include stairs and bridges, with gravel pads and benches at the base of many crags. Sun and shade vary from crag to crag, and many crags handle light rain. The top crags can be climbed nearly year-round, depending on snowfall. New Crest Creek holds the most climbs, along with Joint Wall, Sunrise Crags and Crow's Nest.",
+  "review": { "sources": ["https://www.mountainproject.com/area/112136827/crest-creek-crags", "https://gripped.com/?p=21511"] }
+ },
+ "bc_splitsville": {
+  "_expect": { "name": "Splitsville", "region": "British Columbia" },
+  "blurb": "Splitsville is a trad crack climbing area in Squamish, British Columbia, near Murrin Park. Nearly all of the climbs are traditional, with a single sport route. The routes are fairly steep and the grades run from 5.6 to 5.11, with the most at 5.10. The cliff faces west, and old-growth forest shades much of the afternoon, so it stays cool in summer. Upper Splitsville holds the most climbs, mostly finger-to-hand-sized splitter cracks along with several off-widths. Lower Splitsville has face holds beside thin cracks that widen higher up, and More Splitsville fills out the area.",
+  "review": { "sources": ["https://mountainproject.com/area/117688239/splitsville", "https://squamishclimbingmagazine.ca/new-area-splitsville-in-murrin-park-topo-development-news/"] }
+ },
+ "_skipped": {
+  "bc_constitution_hill": "only the Mountain Project area page (and its classics-list view) fetched; no independent second page about the area",
+  "bc_d_claim_it_all": "only one Mountain Project page loaded; theCrag and other pages refused or were snippets",
+  "bc_klo_creek": "only a Pipeline Wall sub-area page and a one-line mention elsewhere fetched; no second page about KLO Creek as a whole"
+ }
+}

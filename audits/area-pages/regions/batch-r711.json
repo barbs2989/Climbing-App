@@ -1,0 +1,34 @@
+{
+ "qc_hautes_gorges_de_la_rivi_re_malbaie_2": {
+  "_expect": {
+   "name": "Hautes-Gorges-de-la-Rivière-Malbaie",
+   "region": "Quebec"
+  },
+  "blurb": "Hautes-Gorges-de-la-Rivière-Malbaie is a deep river valley in the Laurentian Mountains of Charlevoix, Quebec, with steep walls that climb more than 800 meters above the Malbaie River. Climbing here leans toward winter: ice makes up a little over half of the climbs, graded WI3 to WI6, and the rest are trad rock routes mostly from 5.8 to 5.11. Mont de l'Equerre carries ice lines of several pitches, while Acropole des Draveurs is the main trad sector, with Mont de l'Enfer also holding rock routes. Winter is the main season for the ice.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/106652238/hautes-gorges-de-la-riviere-malbaie",
+    "https://en.wikipedia.org/wiki/Hautes-Gorges-de-la-Rivi%C3%A8re-Malbaie_National_Park"
+   ]
+  }
+ },
+ "qc_western_cwm": {
+  "_expect": {
+   "name": "Western CWM",
+   "region": "Quebec"
+  },
+  "blurb": "Western CWM is a small granite climbing zone in Gatineau Park, in Quebec's Outaouais region. The rock has large boulders and faces, and the routes are mostly trad and sport with a single toprope line. Grades are spread widely from easy to hard, topping out in the 5.11s. North Wall holds the most trad routes, Spindrift Wall is mostly sport, and Cave Wall and Reaper Buttress are the smaller faces beside them.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106593744/western-cwm",
+    "https://ncc-ccn.gc.ca/places/rock-climbing"
+   ]
+  }
+ },
+ "_skipped": {
+  "or_rusty_point": "only substantive page is the parent Lost World page; no second page about Rusty Point or Lost World reachable",
+  "pa_7_gibraltar_main_overlook": "only one fetchable page about the cliffs (the other fetched page, DCNR rock climbing, does not mention them); names also conflict between park names",
+  "pa_beartown_rocks": "only one page that covers climbing there; the state forest page never mentions climbing and the other is a tourism article; rock named differently by pages",
+  "pa_central_boulders": "pages found are about parent Roaring Run / Redtown Road, none about Central Boulders itself"
+ }
+}

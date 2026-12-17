@@ -1,0 +1,59 @@
+{
+ "ca_upper_hill": {
+  "_expect": {
+   "name": "Upper Hill",
+   "region": "California"
+  },
+  "blurb": "Upper Hill is a steep, rocky hillside in the North Shore Boulders zone near Big Bear Lake, in the San Bernardino Mountains, with large blocks standing above the surrounding plants. Most of the formations face south, so climbing is possible all year depending on snow. The mix is broad: sport routes lead, with trad lines, top-ropes and boulder problems alongside. Grades are mostly 5.7 to 5.10, and the boulders sit at V0 and V1. Taggers holds the most climbs and is a large, mostly low-angled formation, while Table Top Rock is a little block holding only a few routes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107293550/upper-hill",
+    "https://www.mountainproject.com/area/127099211/taggers",
+    "https://www.mountainproject.com/area/126800523/table-top-rock"
+   ]
+  }
+ },
+ "co_cimarron_mountains": {
+  "_expect": {
+   "name": "Cimarron Mountains",
+   "region": "Colorado"
+  },
+  "blurb": "The Cimarron Mountains are an ice climbing area in Colorado's San Juans, organized around the West, Middle and East Forks of the Cimarron plus Cow Creek, Little Cimarron and a few smaller drainages. Every climb here is ice, from WI3 up to WI6, with WI4 and WI5 making up most of them. Ice usually forms in early to mid November and many lines last into April, while a few form only late in the winter. Some climbs go untouched for whole seasons. Middle Fork holds the most climbs, followed by Cow Creek and East Fork.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116086770/cimarron-mountains",
+    "https://www.mountainproject.com/area/116086791/west-fork"
+   ]
+  }
+ },
+ "co_hillside_drive_in_san_juan_national_forest": {
+  "_expect": {
+   "name": "Hillside Drive in San Juan National Forest",
+   "region": "Colorado"
+  },
+  "blurb": "Hillside Drive in San Juan National Forest, in Colorado's Four Corners Area, strings together several crags and a boulder cluster along the forest road. Trad is the main style, with a good number of boulder problems and a handful of sport routes. Rope grades run from 5.9 to 5.12, centered on 5.10 and 5.11, and the boulder problems start at V0. At Joyland Boulders the rock is sandstone, with slabs and arêtes tucked into a shaded aspen grove, many moderate problems and mostly flat landings. Grindstone Crag sits near 9,900 feet, with trad and sport lines graded 5.9 to 5.12. Toby Crag holds the next most climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123183223/joyland-boulders",
+    "https://www.mountainproject.com/area/122979494/grindstone-crag"
+   ]
+  }
+ },
+ "co_north_gateway_rock": {
+  "_expect": {
+   "name": "North Gateway Rock",
+   "region": "Colorado"
+  },
+  "blurb": "North Gateway Rock is the largest formation in Garden of the Gods, in Colorado Springs, and the climbing is on soft sandstone. Trad leads, with a large share of sport routes and a lone aid line and top-rope. Grades run from 5.6 to 5.12, with most climbs between 5.9 and 5.11. The West Face holds the most climbs and gets afternoon sun. Southwest Face / Finger Face is a less-than-vertical slab with many well-protected moderates. The North Face / North End carries some difficult free lines, and the East Face has a few steep aid lines.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105745271/north-gateway-rock",
+    "https://www.mountainproject.com/area/107362105/west-face"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_crystal_wall": "pages disagree with our input on the style mix (sport vs top-rope) and the grade range, and nothing else substantive is stated (no rock, no season), so no supportable 80-word text",
+  "co_mosquito_range": "no fetched page describes the Mosquito Range as a whole (only a single ice area, Hoosier Pass/Lincoln Fall, was fetched), and the region has no state or coordinates in our input"
+ }
+}

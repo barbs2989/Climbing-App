@@ -127,8 +127,8 @@ export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLab
   /* EVERY MAP SHOWS WHERE THE CLIMB IS (owner, 2026-12-16): the summit on a peak, the crag otherwise.
      With a track or pins of its own a route drew the peak's coordinate nowhere, so a map of a
      trailhead and a junction or two had no summit on it, and a crag map with one Water pin had no
-     crag. When no placed pin is already that place, the area's own coordinate is drawn, hollow like
-     every point the route did not record itself. */
+     crag. When no placed pin is already that place, the area's own coordinate is drawn, as the same
+     pin its type always is (one look per type, wpDivIcon); its popup says where the point came from. */
   /* WHETHER it is drawn is lib/mapAnchor.js: never on top of a pin already drawn, never a Crag beside the
      route's own Summit, and only when near enough to be this route's (measured; see there). Memoised: the
      map re-renders on every scrub of the profile, and the test walks the whole track. */
@@ -201,8 +201,8 @@ export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLab
     /* The track's two ends are drawn as the waypoint types they are (`ep`, above), through the same builder as every
        other pin, so they carry the legend's icon. startPin/finishPin are worked out with the render, so the legend
        below lists them only when they are drawn. */
-    if(startPin)addPin([L.marker(ll[0],{icon:wpDivIcon(L,ep.startLabel,undefined,undefined,undefined,disc),keyboard:false})],ll[0],'<div style="font-size:13px;line-height:1.45">'+pinHead(ep.startLabel)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">Where the recorded GPS track starts</div></div>',ep.startLabel,ep.startLabel);
-    if(finishPin)addPin([L.marker(ll[ll.length-1],{icon:wpDivIcon(L,ep.finishLabel,undefined,undefined,undefined,disc),keyboard:false})],ll[ll.length-1],'<div style="font-size:13px;line-height:1.45">'+pinHead(ep.finishLabel)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">Where the recorded GPS track ends</div></div>',ep.finishLabel,ep.finishLabel);
+    if(startPin)addPin([L.marker(ll[0],{icon:wpDivIcon(L,ep.startLabel,undefined,undefined,disc),keyboard:false})],ll[0],'<div style="font-size:13px;line-height:1.45">'+pinHead(ep.startLabel)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">Where the recorded GPS track starts</div></div>',ep.startLabel,ep.startLabel);
+    if(finishPin)addPin([L.marker(ll[ll.length-1],{icon:wpDivIcon(L,ep.finishLabel,undefined,undefined,disc),keyboard:false})],ll[ll.length-1],'<div style="font-size:13px;line-height:1.45">'+pinHead(ep.finishLabel)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">Where the recorded GPS track ends</div></div>',ep.finishLabel,ep.finishLabel);
     // NO CONNECTOR from the track's end out to a Trailhead/Summit pin (owner, 2026-10-25): the line
     // is the recorded track and stops where the recording stops; a pin past its end stays a pin.
     }markersRef.current={};(waypoints||[]).forEach((wp,wi)=>{if(!placed(wp))return;
@@ -222,16 +222,14 @@ export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLab
       +(wp.note?'<div style="font-size:12px;margin-top:4px">'+esc(wp.note)+'</div>':"")
       +'</div>';
     const hit=L.circleMarker([wp.lat,wp.lng],{radius:14,stroke:false,fillOpacity:0,interactive:true,bubblingMouseEvents:false});
-    const mk=L.marker([wp.lat,wp.lng],{icon:wpDivIcon(L,wpType(wp),undefined,undefined,undefined,disc),keyboard:false});
+    const mk=L.marker([wp.lat,wp.lng],{icon:wpDivIcon(L,wpType(wp),undefined,undefined,disc),keyboard:false});
     markersRef.current[wi]=addPin([hit,mk],[wp.lat,wp.lng],html,String(wp.name||wp.type||"Waypoint"),wpType(wp));
     if(!b){b=L.latLngBounds([[wp.lat,wp.lng]]);}else{b.extend([wp.lat,wp.lng]);}});
     /* THE START POINT THE DIRECTIONS BUTTON USES, when it lives only in approach_logistics and so
-       has no waypoint marker of its own. Drawn through `wpDivIcon` with derived=true — hollow and
-       dashed, carrying the Trailhead glyph and colour — rather than as a bare circleMarker: a
-       colour-only dot is a mystery the legend cannot explain, which is the defect #1194 removed
-       everywhere else on this map. The hollow form is the language for "the app worked this out",
-       so it cannot read as an N+1st pin somebody surveyed: the WAYPOINTS list below still shows N
-       rows and this is deliberately not the N+1st.
+       has no waypoint marker of its own. Drawn through `wpDivIcon` as the SAME Trailhead pin every
+       other trailhead is (owner, 2026-12-16: it was hollow and dashed and "looks different than the
+       other trailhead waypoints"; one look per type, check:wp-styles section 5). It is a stored
+       coordinate, not a guess; that it is not one of the WAYPOINTS rows below is said in its popup.
        Gated on the map already having real content, so the 10 routes that draw NO map keep drawing
        none — there the button and the map do not contradict each other and there is nothing to fix.
        Extending `b` is safe for the same reason: where `b` is empty this never runs, so the
@@ -242,17 +240,17 @@ export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLab
       const dHtml='<div style="font-size:13px;line-height:1.45">'
         +pinHead(dEsc(dt.name||"Trailhead"),"Trailhead")
         +'<div style="font-size:12px;opacity:0.8;margin-top:4px">'+thNote(dt)+', so it is not in the list below.</div></div>';
-      addPin([L.marker(dll,{icon:wpDivIcon(L,"Trailhead",22,null,!dt.parking),keyboard:false})],dll,dHtml,String(dt.name||"Trailhead"),"Trailhead");
+      addPin([L.marker(dll,{icon:wpDivIcon(L,"Trailhead",undefined,undefined,disc),keyboard:false})],dll,dHtml,String(dt.name||"Trailhead"),"Trailhead");
       if(!b){b=L.latLngBounds([dll]);}else{b.extend(dll);}
     }
     if(anchorPt){const all=[anchorPt.lat,anchorPt.lng];const aNote=emptyType==="Summit"?"The summit. This climb has no summit pin of its own, so the peak&#8217;s own point is shown.":"Where the crag is. This climb has no crag pin of its own, so the crag&#8217;s own point is shown.";
-      addPin([L.marker(all,{icon:wpDivIcon(L,emptyType,24,null,true,disc),keyboard:false})],all,'<div style="font-size:13px;line-height:1.45">'+pinHead(escPinHtml(anchorPt.name||emptyType),emptyType)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">'+aNote+'</div></div>',String(anchorPt.name||emptyType),emptyType);
+      addPin([L.marker(all,{icon:wpDivIcon(L,emptyType,undefined,undefined,disc),keyboard:false})],all,'<div style="font-size:13px;line-height:1.45">'+pinHead(escPinHtml(anchorPt.name||emptyType),emptyType)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">'+aNote+'</div></div>',String(anchorPt.name||emptyType),emptyType);
       /* Always framed: mapAnchor() only lets through a point near enough to be this route's. */
       if(!b){b=L.latLngBounds([all]);}else{b.extend(all);}
     }
     if(b&&b.isValid()){map.fitBounds(b.pad(0.25),{maxZoom:layerSharpZoom(baseLayer)});}else if(hasPeak&&pk){const pll=[pk.lat,pk.lng];const pNote=emptyType==="Summit"?(emptyTh?"The summit. No approach waypoints are recorded for this climb yet.":"The summit. No trailhead or approach waypoints are recorded for this climb yet."):"Where the crag is. This climb's own start is not pinned yet.";
-      addPin([L.marker(pll,{icon:wpDivIcon(L,emptyType,26,null,true,disc),keyboard:false})],pll,'<div style="font-size:13px;line-height:1.45">'+pinHead(escPinHtml(pk.name||emptyType),emptyType)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">'+pNote+'</div></div>',String(pk.name||emptyType),emptyType);
-      if(emptyTh){const tll=[emptyTh.lat,emptyTh.lng];addPin([L.marker(tll,{icon:wpDivIcon(L,"Trailhead",22,null,!emptyTh.parking),keyboard:false})],tll,'<div style="font-size:13px;line-height:1.45">'+pinHead(escPinHtml(emptyTh.name||"Trailhead"),"Trailhead")+'<div style="font-size:12px;opacity:0.8;margin-top:4px">'+thNote(emptyTh)+'.</div></div>',String(emptyTh.name||"Trailhead"),"Trailhead");b=L.latLngBounds([pll,tll]);map.fitBounds(b.pad(0.25),{maxZoom:layerSharpZoom(baseLayer)});}
+      addPin([L.marker(pll,{icon:wpDivIcon(L,emptyType,undefined,undefined,disc),keyboard:false})],pll,'<div style="font-size:13px;line-height:1.45">'+pinHead(escPinHtml(pk.name||emptyType),emptyType)+'<div style="font-size:12px;opacity:0.8;margin-top:3px">'+pNote+'</div></div>',String(pk.name||emptyType),emptyType);
+      if(emptyTh){const tll=[emptyTh.lat,emptyTh.lng];addPin([L.marker(tll,{icon:wpDivIcon(L,"Trailhead",undefined,undefined,disc),keyboard:false})],tll,'<div style="font-size:13px;line-height:1.45">'+pinHead(escPinHtml(emptyTh.name||"Trailhead"),"Trailhead")+'<div style="font-size:12px;opacity:0.8;margin-top:4px">'+thNote(emptyTh)+'.</div></div>',String(emptyTh.name||"Trailhead"),"Trailhead");b=L.latLngBounds([pll,tll]);map.fitBounds(b.pad(0.25),{maxZoom:layerSharpZoom(baseLayer)});}
       else map.setView(pll,12);}else{map.setView([39.5,-98.5],4);}fitZoomToLayer(map,baseLayer);boundsRef.current=b;mapRef.current=map;setReady(true);setMapGen(g=>g+1);setTimeout(()=>{try{map.invalidateSize();}catch{/* the map is already gone */}},150);};loadLeaflet(init,()=>setMapFail(true));const ft=setTimeout(()=>{if(!cancelled&&!mapRef.current)setMapFail(true);},9000);return ()=>{cancelled=true;clearTimeout(ft);if(mapRef.current){try{mapRef.current.remove();}catch{/* the map is already gone */}mapRef.current=null;tileRef.current=null;openPinsRef.current=null;}};
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the map is rebuilt on `sig` (route identity incl. the derived trailhead) and `fullscreen` ONLY, by design: every other value is read at build time, and re-running on them would re-fit the view (see the comments above)
   },[sig,fullscreen]);

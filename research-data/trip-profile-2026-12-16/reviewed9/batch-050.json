@@ -1,0 +1,328 @@
+[
+ {
+  "id": "or_east_side_2_black_spider_fric_amos",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "or_east_side_2_black_spider_three_little_monkeys_burkhardt_getlin",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "or_east_side_2_newton_clark_headwall",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "or_east_side_2_wy_east",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "or_north_milk_creek_glacier",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "or_center_ridge",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "or_jefferson_park_glacier",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "or_mt_jefferson_north_ridge",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "or_partly_void_mostly_stars",
+  "waypoints": [],
+  "unresolved": "no published distance found for this route's approach"
+ },
+ {
+  "id": "or_h_mt_thielsen_east_face_aka_brainless_child_tyler_adams_memorial_rout",
+  "waypoints": [],
+  "unresolved": "no published distance found for this route's approach"
+ },
+ {
+  "id": "or_h_mt_thielsen_northeast_buttress_mclaughlin_memorial_route",
+  "waypoints": [],
+  "unresolved": "No distance to the foot of the buttress. | review: Howlock Mountain / Thielsen Creek trail junction: note reads as an estimate or a GPS track"
+ },
+ {
+  "id": "or_h_mt_thielsen_western_gulch",
+  "trailhead": "Mount Thielsen Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Mount Thielsen Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/109205346"
+    ],
+    "note": "MP area text: trailhead on Highway 138"
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Thielsen",
+    "distMi": 5,
+    "sources": [
+     "https://www.mountainproject.com/area/109205346",
+     "https://www.fs.usda.gov/wildflowers/regions/Pacific_Northwest/MtThielsen/index.shtml"
+    ],
+    "note": "MP: about 5 mi car to summit by the hikers route; Forest Service calls the trail five miles. Gulch joins the West Ridge to the summit.",
+    "elev": 9182
+   }
+  ],
+  "unresolved": "PCT junction figures disagree (3 to 3.6 mi), left out."
+ },
+ {
+  "id": "or_broken_top_2_full_richardson",
+  "trailhead": "Green Lakes Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Green Lakes Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/108309793"
+    ],
+    "note": "MP area text names the trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "Green Lakes",
+    "distMi": 4.5,
+    "sources": [
+     "https://www.oregonhikers.org/field_guide/Green_Lakes_via_Falls_Creek_Hike"
+    ],
+    "note": "Oregon Hikers 4.5 mi up the Falls Creek trail; another site says 4.4"
+   }
+  ],
+  "unresolved": "No published distance from the trailhead to the Broken Top base or summit."
+ },
+ {
+  "id": "or_broken_top_nine_o_clock_gully",
+  "trailhead": "Green Lakes Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Green Lakes Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/108309793"
+    ],
+    "note": "MP area text names the trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "Green Lakes",
+    "distMi": 4.5,
+    "sources": [
+     "https://www.oregonhikers.org/field_guide/Green_Lakes_via_Falls_Creek_Hike"
+    ],
+    "note": "Oregon Hikers 4.5 mi up the Falls Creek trail; another site says 4.4"
+   }
+  ],
+  "unresolved": "No published distance from the trailhead to the Broken Top base or summit."
+ },
+ {
+  "id": "or_eleven_o_clock_gully",
+  "trailhead": "Green Lakes Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Green Lakes Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/108309793"
+    ],
+    "note": "MP area text names the trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "Green Lakes",
+    "distMi": 4.5,
+    "sources": [
+     "https://www.oregonhikers.org/field_guide/Green_Lakes_via_Falls_Creek_Hike"
+    ],
+    "note": "Oregon Hikers 4.5 mi up the Falls Creek trail; another site says 4.4"
+   }
+  ],
+  "unresolved": "No published distance from the trailhead to the Broken Top base or summit."
+ },
+ {
+  "id": "or_high_noon_3",
+  "trailhead": "Green Lakes Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Green Lakes Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/108309793"
+    ],
+    "note": "MP area text names the trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "Green Lakes",
+    "distMi": 4.5,
+    "sources": [
+     "https://www.oregonhikers.org/field_guide/Green_Lakes_via_Falls_Creek_Hike"
+    ],
+    "note": "Oregon Hikers 4.5 mi up the Falls Creek trail; another site says 4.4"
+   }
+  ],
+  "unresolved": "No published distance from the trailhead to the Broken Top base or summit."
+ },
+ {
+  "id": "or_north_sister_2_east_buttress",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "or_north_sister_2_kids",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "or_north_sister_2_thayer_glacier_headwall",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "or_west_face_right",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "ut_flying_buttress_route",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "ut_hound_s_tooth",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "ut_lichen_it",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "ut_storm_watch",
+  "waypoints": [],
+  "unresolved": "no published walk-in distance found (Jefferson, Hood, Sister, Lone Peak sources disagree, start unnamed, or measure other points)"
+ },
+ {
+  "id": "wa_colchuck_balanced_rock_east_route",
+  "trailhead": "Stuart Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/stuart-lake-trailhead"
+    ],
+    "note": "Forest Service trailhead name"
+   },
+   {
+    "type": "Water",
+    "name": "Colchuck Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/trails/colchuck-lake-trail",
+     "https://www.onxmaps.com/hiking/y368pnywnqgm/colchuck-lake"
+    ],
+    "note": "Forest Service: 4 mi; onX about 4.1 mi"
+   }
+  ],
+  "unresolved": "No published distance to Colchuck Balanced Rock itself; only the lake figure."
+ },
+ {
+  "id": "wa_colchuck_balanced_rock_south_route",
+  "trailhead": "Stuart Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/stuart-lake-trailhead"
+    ],
+    "note": "Forest Service trailhead name"
+   },
+   {
+    "type": "Water",
+    "name": "Colchuck Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/trails/colchuck-lake-trail",
+     "https://www.onxmaps.com/hiking/y368pnywnqgm/colchuck-lake"
+    ],
+    "note": "Forest Service: 4 mi; onX about 4.1 mi"
+   }
+  ],
+  "unresolved": "No published distance to Colchuck Balanced Rock itself; only the lake figure."
+ },
+ {
+  "id": "wa_colchuck_balanced_rock_the_foot_of_faith_west_face_p3_variation",
+  "trailhead": "Stuart Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/stuart-lake-trailhead"
+    ],
+    "note": "Forest Service trailhead name"
+   },
+   {
+    "type": "Water",
+    "name": "Colchuck Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/trails/colchuck-lake-trail",
+     "https://www.onxmaps.com/hiking/y368pnywnqgm/colchuck-lake"
+    ],
+    "note": "Forest Service: 4 mi; onX about 4.1 mi"
+   }
+  ],
+  "unresolved": "No published distance to Colchuck Balanced Rock itself; only the lake figure."
+ },
+ {
+  "id": "wa_colchuck_balanced_rock_west_face_p3_1984_variation",
+  "trailhead": "Stuart Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/stuart-lake-trailhead"
+    ],
+    "note": "Forest Service trailhead name"
+   },
+   {
+    "type": "Water",
+    "name": "Colchuck Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/trails/colchuck-lake-trail",
+     "https://www.onxmaps.com/hiking/y368pnywnqgm/colchuck-lake"
+    ],
+    "note": "Forest Service: 4 mi; onX about 4.1 mi"
+   }
+  ],
+  "unresolved": "No published distance to Colchuck Balanced Rock itself; only the lake figure."
+ }
+]

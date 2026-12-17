@@ -1,0 +1,479 @@
+{
+ "bc_the_solarium_sunshine_breakfast": {
+  "area": "bc_the_solarium",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 15,
+    "anchor": "tree",
+    "notes": "Short lead up a crack in a left-facing corner, starting with a big cam, ending at a hemlock tree belay. Kept brief to limit rope drag."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 20,
+    "anchor": "bolts at a cedar tree",
+    "notes": "Tunnel behind the rock right of the tree, then move right along a flake past three bolts to a hand crack. Follow it to bolts by a cedar."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 30,
+    "anchor": "bolt station",
+    "notes": "Go up a left-facing corner but step right onto the arete early, since the corner's upper part is harder. A diagonal crack leads to a bolted belay on a horizontal crack."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "anchor": "tree",
+    "notes": "Start in the flakes left of the belay, reach the first bolt, then angle rightward over sloping ledges and overlaps, clipping bolts. The leftward option is runout 5.10. Finishes on Sunnyside Ledge at a tree."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106467453"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106467453": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_solarium_sunshine_breakfast.txt"
+   },
+   "changed": "Wrote the four pitches the text lists (stored count is 3); P4 has no stated length. No rappel table: stations only mentioned for P2 and P3 tops.",
+   "pitch_count_found": 4,
+   "other_findings": "Text describes 4 pitches; stored count is 3."
+  }
+ },
+ "bc_three_valley_gap_gap_falls": {
+  "area": "bc_three_valley_gap",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI4+",
+    "lengthM": 65,
+    "anchor": "bolt station",
+    "notes": "Long ice lead, steering clear of the daggers on climber's right. Belayer stands at a bolt at the base; a bolt station sits to the left at the top."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI5",
+    "lengthM": 50,
+    "anchor": "tree or built anchor",
+    "crux": true,
+    "notes": "Walk from the station to the pitch base. About 10 m of technical ice, then it eases. Anchor on a tree to the left or build one."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123943620"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123943620": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_three_valley_gap_gap_falls.txt"
+   },
+   "changed": "Two pitches written from the stated grades and lengths.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_top_shelf_crouching_liger": {
+  "area": "bc_top_shelf",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11b",
+    "lengthM": 25,
+    "anchor": "bolts on ledge",
+    "notes": "Begins as for Maker's Mark up a finger crack toward a chimney left of a big pillar. Traverse the pillar's front using long draws, then climb its right side. From the top clip a bolt, traverse a dyke delicately into a flake system and follow steep flakes to a big ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12b",
+    "lengthM": 15,
+    "crux": true,
+    "notes": "Steep finger cracks to a roof, which is passed at a seam with an awkward sequence. Fingers then hands lead to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114386033"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114386033": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_top_shelf_crouching_liger.txt"
+   },
+   "changed": "Two pitches. Descent line (2 raps with a 70 or walk off) is not a station list, so no rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_top_shelf_maker_s_mark": {
+  "area": "bc_top_shelf",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 20,
+    "anchor": "bolted anchor",
+    "notes": "Fingers or chimney on the pillar's left flank, finishing at a wide ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "lengthM": 25,
+    "anchor": "chain anchor",
+    "crux": true,
+    "notes": "Double cracks up the corner, then an exposed layback out the roof. Keep a .75 cam for the lip."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114385966"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114385966": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_top_shelf_maker_s_mark.txt"
+   },
+   "changed": "Two pitches. Descent rap count only, no station list.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_tortuga_mammacita": {
+  "area": "bc_tortuga",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+",
+    "lengthM": 15,
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "Climb up and left on fourth-class ground, using a big crack for feet, to a tree. A few moves lead to a left-facing corner with two bolts; steep moves up it and top out right. Wet, it can be aided to the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Right-facing corner to a ledge, clip a bolt on the left, then a finger crack above."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 25,
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "Slab moves past five bolts to a small overhang, over it to a bolt, then a short crack taking a small cam to a ledge."
+   },
+   {
+    "pitch": "4",
+    "anchor": "2 bolts",
+    "notes": "Traverse out right from the belay until you can climb the face, then follow bolts on good holds to the top of the feature."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118727922"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118727922": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_tortuga_mammacita.txt"
+   },
+   "changed": "Four pitches written; P4 has no grade or length stated. No rappels listed.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "bc_tortuga_tortuga": {
+  "area": "bc_tortuga",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 15,
+    "anchor": "2 bolts",
+    "notes": "Move up ledges and a short arete to a treed ledge. A bolt on the wall marks the way. The belay is two bolts off right, at the start of the traverse."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 35,
+    "anchor": "2 bolts",
+    "notes": "Traverse out past a bolt following a weakness to the belay. Protect the traverse well for the second."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "lengthM": 15,
+    "anchor": "tree",
+    "notes": "Up to a large crack (bring a #4) then to a big tree on a ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10+",
+    "lengthM": 20,
+    "anchor": "2 bolts",
+    "notes": "Steep jugs to the base of a corner, then the corner past bolts."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118727914"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118727914": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_tortuga_tortuga.txt"
+   },
+   "changed": "Four pitches written. Descent: traverse to the gully and rap Mammacita from its top anchor; not a full station list.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "bc_tower_of_power_2_funk_the_dumb_stuff": {
+  "area": "bc_tower_of_power_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11c",
+    "lengthM": 12,
+    "bolts": 6,
+    "anchor": "hanging midstation",
+    "crux": true,
+    "notes": "Cracks and face holds on slab with a short roof."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 14,
+    "anchor": "bolted anchors",
+    "notes": "Slab with cracks and edges."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114946361"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114946361": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_tower_of_power_2_funk_the_dumb_stuff.txt"
+   },
+   "changed": "Two short pitches from the stated grades and lengths.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_upper_perching_wall_ranger_patrol": {
+  "area": "bc_upper_perching_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "lengthM": 25,
+    "anchor": "bolts on ledge",
+    "crux": true,
+    "notes": "Belay on a big block at the crack base. Climb blocks, clip the new bolt on the right, and step back down. The fingertip crack gives the crux, using the right arete for balance. Above, the crack widens enough for good small gear, dog-legs through a lip and a last steep bit to a ledge. Skipping the first moves by aid or going high-left drops it to 5.9 C1."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": "bolted anchors",
+    "notes": "Follow the splitter finger crack above the ledge at an easy grade. Clipping the anchors over the lip is a bit awkward."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117080649"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117080649": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_upper_perching_wall_ranger_patrol.txt"
+   },
+   "changed": "Two pitches. Descent (two 30 m rappels) has no per-station detail, so no table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_upper_south_apron_dances_with_pigs": {
+  "area": "bc_upper_south_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Not hard but long and sparsely bolted."
+   },
+   {
+    "pitch": "2",
+    "notes": "The crux pitch, a bit better protected than the first."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.4",
+    "anchor": "tree",
+    "notes": "Easy slab walking to a tree anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106571193"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106571193": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_upper_south_apron_dances_with_pigs.txt"
+   },
+   "changed": "Three pitches described, most without grades or lengths. Descent: two-rope rappel or the Memorial Ledge/South Gully route.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_upper_south_apron_granville_street": {
+  "area": "bc_upper_south_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start just right of Boomstick: place a cam in the undercling, make a high reach, and step right off the ledge. Trend up-right on the face with one bolt to a tree and a crack; the crack goes by several anchors (a common rap line) until it fades at the last large tree. Roughly 200 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "anchor": "tree",
+    "notes": "Face climb straight up then slightly left past one bolt at the hardest move, then easy climbing through forest to a big ledge with a tree belay. Roughly 180 ft."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107272249"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107272249": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_upper_south_apron_granville_street.txt"
+   },
+   "changed": "Two pitches; the lengths are 'almost 200 ft' and 'about 180 ft', left in notes only.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_upper_totem_the_totem": {
+  "area": "bc_upper_totem",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Thin corner crack in a smooth dihedral, then broken cracks to a belay ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Overhanging wide corner crack that turns into an offwidth. Bring several 4s and 5s."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120244363"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120244363": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_upper_totem_the_totem.txt"
+   },
+   "changed": "Two pitches in order; no grades, lengths or bolt counts stated per pitch.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_victor_lake_wall_return_of_the_osprey": {
+  "area": "bc_victor_lake_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "lengthM": 45,
+    "notes": "Direct start up the lowest part of the slab."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "lengthM": 42,
+    "notes": "Second pitch of the shared lower section."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "notes": "Third shared pitch."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "lengthM": 42,
+    "notes": "Fourth shared pitch."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10b",
+    "lengthM": 38,
+    "notes": "Fifth shared pitch."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.5",
+    "lengthM": 45,
+    "notes": "Easy pitch."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.10b",
+    "lengthM": 40,
+    "notes": "Back to 5.10b climbing after the easy pitch."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.11b",
+    "lengthM": 42,
+    "crux": true,
+    "notes": "Technical moves around a series of roofs. Now retro-bolted at the start; no cams needed, though a 0.5 to 1 can go along."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.11a",
+    "lengthM": 38,
+    "notes": "Sustained vertical technical climbing."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.11a",
+    "lengthM": 30,
+    "notes": "Punchy, with two separate hard moves."
+   },
+   {
+    "pitch": "11",
+    "grade": "5.10b",
+    "lengthM": 40,
+    "notes": "Tenuous moves across roofs."
+   },
+   {
+    "pitch": "12",
+    "grade": "5.10a",
+    "lengthM": 25,
+    "notes": "Jugs to the finish."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200880154"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200880154": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_victor_lake_wall_return_of_the_osprey.txt"
+   },
+   "changed": "Twelve pitches with stated grades and lengths. Text says P1-5 and P12 are shared with Revelstoke Arete.",
+   "pitch_count_found": 12,
+   "other_findings": "Stored length 396 m but listed pitch lengths sum to 457 m."
+  }
+ },
+ "skip_reasons": {
+  "bc_tidal_zawn_blackest_of_faces": "no per-pitch text; one line about a possible short second pitch",
+  "bc_toad_hall_guimauve": "too thin: two pitches only by grade, second 'rarely climbed' extension",
+  "bc_toad_hall_retired": "too thin: two grades and a bolt total, little to describe",
+  "bc_tulip_falls_unknown_dyke_route": "author unsure of grade and gear; unverified route",
+  "bc_underworld_wall_it_s_ok_with_bruce": "only bolt counts, no pitch description",
+  "bc_underworld_wall_protector_of_the_dead": "only bolt counts, no pitch description",
+  "bc_upper_blanket_canyon_krypton": "terse grade listing only",
+  "bc_upper_blanket_canyon_searching_for_sugarman": "terse grade listing only"
+ }
+}
