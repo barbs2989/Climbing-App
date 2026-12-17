@@ -1,0 +1,424 @@
+[
+ {
+  "id": "co_north_face_cowboy_nudes",
+  "from": "co_raise_the_roof",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "elev": 9240,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/distances-and-elevations.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "distMi": 3,
+    "elev": 10221,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_theloch.htm",
+     "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm"
+    ]
+   }
+  ],
+  "why": "Own approach text walks in from Glacier Gorge to the Loch and up the talus; shared with the sibling up to the Loch.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_north_face_the_dark_tower",
+  "from": "co_raise_the_roof",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "elev": 9240,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/distances-and-elevations.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "distMi": 3,
+    "elev": 10221,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_theloch.htm",
+     "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm"
+    ]
+   }
+  ],
+  "why": "Same walk in to the Loch, then talus to the north face.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_ex_ranger_s_revenge",
+  "from": "co_cable_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Boulder Field",
+    "distMi": 5,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"
+    ]
+   }
+  ],
+  "why": "Described as a drier alternative to the Cable Route, so same walk to the Boulder Field.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_mary_s_ledges",
+  "from": "co_cable_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Boulder Field",
+    "distMi": 5,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm"
+    ]
+   }
+  ],
+  "why": "Buttress between the Cable Route and Keyhole Ridge, both of which pass the Boulder Field.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_webb_s_walk_up",
+  "waypoints": [],
+  "unresolved": "Sits on the north-face slab margin by the chimneys; which way in is not stated and siblings go via the Boulder Field."
+ },
+ {
+  "id": "co_finding_religion_on_the_spiral",
+  "from": "co_direct_south_ridge",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bear Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Lake Helene spur junction",
+    "distMi": 3,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ]
+   }
+  ],
+  "why": "Own approach text matches the siblings: Bear Lake, Fern Lake trail, down to Lake Helene.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_laid_back_a_k_a_ne_ridge",
+  "waypoints": [],
+  "unresolved": "NE corner pinnacle; no approach stated."
+ },
+ {
+  "id": "co_religion",
+  "from": "co_direct_south_ridge",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bear Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Lake Helene spur junction",
+    "distMi": 3,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ]
+   }
+  ],
+  "why": "Own approach text matches the siblings: Bear Lake, Fern Lake trail, down to Lake Helene.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_topnotch",
+  "from": "co_direct_south_ridge",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bear Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Lake Helene spur junction",
+    "distMi": 3,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ]
+   }
+  ],
+  "why": "Own approach text matches the siblings: Bear Lake, Fern Lake trail, down to Lake Helene.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_white_room",
+  "from": "co_direct_south_ridge",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bear Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Lake Helene spur junction",
+    "distMi": 3,
+    "sources": [
+     "https://www.mountainproject.com/area/105744835"
+    ]
+   }
+  ],
+  "why": "Wall right of Optimismus on the same east face, reached from Lake Helene.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_late_to_the_party_bypass",
+  "from": "co_north_buttress",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105838845"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_millslake.htm"
+    ]
+   }
+  ],
+  "why": "Starts just left of the North Buttress; same Glacier Gorge walk to Mills Lake.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_northeast_face",
+  "from": "co_north_buttress",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105838845"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_millslake.htm"
+    ]
+   }
+  ],
+  "why": "Slab wall left of the North Buttress; same walk to Mills Lake.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_neathawk_collett",
+  "from": "co_southwest_corner_2",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "elev": 9240,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/distances-and-elevations.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "distMi": 3,
+    "elev": 10221,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Timberline Falls",
+    "distMi": 3.8,
+    "elev": 10764,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Sky Pond",
+    "distMi": 4.6,
+    "elev": 10901,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm",
+     "https://www.summitpost.org/petit-grepon/150194"
+    ]
+   }
+  ],
+  "why": "Direct start to the Southwest Corner, so same walk to Sky Pond.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_walk_on_the_wild_side_3",
+  "waypoints": [],
+  "unresolved": "No text; sibling is the Barr Trail walk-up, not shown to be shared."
+ },
+ {
+  "id": "co_beardsley_route",
+  "waypoints": [],
+  "unresolved": "No text; shared approach not stated."
+ },
+ {
+  "id": "co_uncle_andy",
+  "waypoints": [],
+  "unresolved": "No text; shared approach not stated."
+ },
+ {
+  "id": "co_razor_s_edge",
+  "from": "co_kor_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "elev": 9240,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "distMi": 3,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.nps.gov/thingstodo/romo_theloch.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Sky Pond",
+    "distMi": 4.6,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.mountainproject.com/area/105745600"
+    ]
+   }
+  ],
+  "why": "Climbs the Saber southeast arete from the same ledge as the Kor Route; same walk to Sky Pond.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_the_pocketknife",
+  "from": "co_kor_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "elev": 9240,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "distMi": 3,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.nps.gov/thingstodo/romo_theloch.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Sky Pond",
+    "distMi": 4.6,
+    "sources": [
+     "https://dayhikesneardenver.com/?p=8919",
+     "https://www.mountainproject.com/area/105745600"
+    ]
+   }
+  ],
+  "why": "Text says the start is shared with the other Saber routes; same walk to Sky Pond.",
+  "unresolved": ""
+ },
+ {
+  "id": "co_south_prow",
+  "waypoints": [],
+  "unresolved": "review: no such sibling"
+ },
+ {
+  "id": "co_valhalla",
+  "waypoints": [],
+  "unresolved": "review: no such sibling"
+ },
+ {
+  "id": "co_variable",
+  "from": "co_sharkstooth_northeast_ridge",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "elev": 9180,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/152298/the-sharkstooth.html"
+    ]
+   },
+   {
+    "type": "Base",
+    "name": "Base of the Northeast Ridge",
+    "distMi": 4,
+    "sources": [
+     "https://www.summitpost.org/mountain/rock/152298/the-sharkstooth.html",
+     "https://www.mountainproject.com/route/105750940"
+    ]
+   }
+  ],
+  "why": "Starts 30-40 feet left of the Northeast Ridge, same base.",
+  "unresolved": ""
+ }
+]
