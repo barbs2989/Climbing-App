@@ -498,4 +498,4 @@ Before it — Area pages (0304): ABOUT, AREA FACTS, CLIMBS HERE + GRADE SPREAD, 
 - Only 5-digit values are sent as `postalcode=`; Canadian postal codes go through the free-text `q=` path.
 - Snow layer sharpness: `SNOW_PRODUCTS` caps magnification at zoom 14 (HLS) / 11 (VIIRS) and `baseTileLayer` tags snow tiles `cm-snow-tiles` (pixelated, `index.html`), so 30 m pixels read as crisp squares, not a blur.
 
-- Results header (2026-12-17): the "In <area>, <region>" line above the results is a *Searching in* card with a *Change area* button, and a wall heading on a wall sort is a card (blue left edge, trail muted above the wall name) with *Save area* centred beside it, in `RouteFinderPanel.tsx`.
+- Results header (2026-12-17): the "In <area>, <region>" line above the results is a *Searching in* card with a *Change area* button, and a wall heading on a wall sort is a card (bordered, trail muted above the wall name) with *Save area* centred beside it, in `RouteFinderPanel.tsx`.

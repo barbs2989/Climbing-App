@@ -525,7 +525,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
         const saved = isSaved(r.id);
         return <Fragment key={r.id}>
           {head ? (
-            <div style={{ display: "flex", alignItems: "center", gap: 10, margin: i ? "16px 0 8px" : "10px 0 8px", padding: "8px 10px 8px 12px", background: C.surface, borderLeft: "3px solid " + C.blue, borderRadius: 8 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, margin: i ? "16px 0 8px" : "10px 0 8px", padding: "8px 10px 8px 12px", background: C.surface, border: "1px solid " + C.border, borderRadius: 10 }}>
               <button onClick={() => onJumpToArea({ id: r.area_id, name: wall || "" })} style={{ ...BTN_LINK(C), flex: 1, minWidth: 0, textAlign: "left", padding: "2px 0", fontSize: 14, fontWeight: 800, color: C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{shownTrailOf(r.area_id).length ? <span style={{ display: "block", fontSize: 11.5, fontWeight: 600, color: C.textMuted, lineHeight: 1.35, marginBottom: 2 }}>{shownTrailOf(r.area_id).map(c => c.name).join(" › ")}</span> : null}{wall || "This wall"}{peakElev && peakElev[r.area_id] ? <span style={{ fontSize: 12, fontWeight: 600, color: C.textSub }}>{" · " + (uElevN(peakElev[r.area_id]) ?? 0).toLocaleString() + " " + uElevUnit()}</span> : null}{" ›"}</button>
               {onToggleBookmark ? <button onClick={() => onToggleBookmark(r.area_id)} aria-label={booked ? "Remove " + (wall || "this wall") + " from Saved" : "Save " + (wall || "this wall")} style={{ ...savePill(booked), alignSelf: "center" }}>{booked ? "★ Saved" : "☆ Save area"}</button> : null}
             </div>
