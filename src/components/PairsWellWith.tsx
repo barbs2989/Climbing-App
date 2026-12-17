@@ -8,7 +8,7 @@ import { useSession } from "../AuthContext.tsx";
 import DbClimbPicker from "./DbClimbPicker.tsx";
 
 export interface PairsWellWithProps {
-  route: { id: string };
+  route: { id: string; mountainId?: string | null };
   /** Opens the paired climb; without it the cards do nothing when tapped. */
   onOpenRoute?: ((route: PairRoute) => void) | null;
   /** Shows a toast. */
@@ -17,7 +17,7 @@ export interface PairsWellWithProps {
   underLinkUps?: boolean;
 }
 /** A climb a pairing points at, as the card prints it. */
-export interface PairRoute { id: string | number; name: string; grade?: string | null; _dbArea?: { name?: string | null } | null }
+export interface PairRoute { id: string | number; name: string; mountainId?: string | null; grade?: string | null; _dbArea?: { name?: string | null } | null }
 /** A pairing from the hand-written seed examples. */
 interface SeedPair { id: string; note: string; kind: "seed"; mine?: undefined }
 /** A researched pairing (route_pairs, 0656): the note says what the two climbs share. Printed with no attribution. */
@@ -37,6 +37,8 @@ interface LoggedRow { route_id?: string | null; climbers?: number | null }
 interface ErrLike { code?: string; message?: string }
 /** The card's title: the peak and the route on it ("Sharkfin Tower · Southeast Ridge"). A catalog route is often named only "Standard Route", which on another climb's page says nothing; the peak is left off when the route's own name already carries it, and on a seed route, which has no area row. */
 function pairTitle(r: PairRoute): string { const peak=r._dbArea&&r._dbArea.name?String(r._dbArea.name):""; return peak&&r.name.toLowerCase().indexOf(peak.toLowerCase())<0?peak+" · "+r.name:r.name; }
+/** A link-up joins two PEAKS: another route on the same mountain is that mountain's own approach or descent line, never a link-up (owner, 2026-12-17: North Ridge of Baker was suggested with Coleman-Deming, the descent most parties take). */
+function samePeak(a: {mountainId?: string | null} | null | undefined, b: {mountainId?: string | null} | null | undefined): boolean { return !!(a&&b&&a.mountainId&&b.mountainId&&a.mountainId===b.mountainId); }
 function errLike(x: unknown): ErrLike | null { return typeof x==="object" && x!==null ? x : null; }
 
 /** PAIRS WELL WITH, from real climbers (0223). It used to render only on seven seed Little Cottonwood
@@ -73,11 +75,12 @@ export default function PairsWellWith({route,onOpenRoute,notify,underLinkUps}: P
   const pwRoutesQ=useRoutesByIds(needIds);
   const pwById=useMemo(function(){const m: Record<string,PairRoute>={};(pwRoutesQ.data||[]).forEach(function(r: {id: string}){m[r.id]=dbRouteToCamel(r);});return m;},[pwRoutesQ.data]);
   const resolve=function(id: string): PairRoute | null{return ROUTES.find(function(x){return x.id===id;})||pwById[id]||null;};
-  const cards=seedCards.concat(known,suggShown,logged).map(function(c){const r2=resolve(c.id);return r2?Object.assign({},c,{r2:r2}):null;}).filter(function(c: (PairCard & {r2: PairRoute}) | null): c is PairCard & {r2: PairRoute} {return !!c;});
+  const cards=seedCards.concat(known,suggShown,logged).map(function(c){const r2=resolve(c.id);return r2?Object.assign({},c,{r2:r2}):null;}).filter(function(c: (PairCard & {r2: PairRoute}) | null): c is PairCard & {r2: PairRoute} {return !!c&&!samePeak(c.r2,route);});
   const plural=function(n: number){return n+" climber"+(n===1?"":"s");};
   async function save(){
     if(!pick||busy)return;
     if(pick.id===route.id){if(notify)notify("Pick a different climb — this is the one you’re on.");return;}
+    if(samePeak(pick,route)){if(notify)notify("That climb is on the same peak. A link-up joins two different peaks, so pick a climb on another one.");return;}
     if(sugg.some(function(s){return s.id===pick.id&&s.mine;})){if(notify)notify("You’ve already suggested that pairing.");return;}
     setBusy(true);
     try{const row=await submitRoutePairing(route.id,pick,note);if(!row)throw new Error("the database is not connected");setOpen(false);setPick(null);setNote("");await pairQ.refetch();if(notify)notify("Pairing added — it now shows on both climbs.");}
