@@ -1,0 +1,416 @@
+{
+ "skip_reasons": {
+  "tn_the_camp_buff_rubenesque": "Text only refers to pitches of another route; no own per-pitch text.",
+  "tn_the_camp_suck_boy": "Per-pitch text but dense aid/free mix with route-history asides; kept as skip for trust.",
+  "tn_upper_passes_right_upper_passes_right": "Text describes Auschwitz Direct/Hate Crimes with 3 pitches vs stored 4; identity doubtful.",
+  "tn_the_camp_brown_smack": "Text too thin/uncertain to trust.",
+  "tn_the_camp_kaboom": "Text too thin/uncertain to trust.",
+  "tn_the_camp_the_steve_mcqueen_memorial": "Text too thin/uncertain to trust."
+ },
+ "tn_main_face_felt": {
+  "area": "tn_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted anchor",
+    "notes": "Long slab pitch with interesting moves. The bolts are spaced a bit far apart low down, so stay alert. Belay at a bolted anchor behind a tree. A hand trimmer helps with the brush."
+   },
+   {
+    "pitch": "2",
+    "notes": "Shorter technical face to the top. Clip the anchors but stay on lead, since the finish is a bushy scramble to the cliff top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125296427"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125296427": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_main_face_felt.txt"
+   },
+   "changed": "Wrote the pitches the text describes one by one; no padding.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "tn_main_face_johnny_s_journey": {
+  "area": "tn_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 14,
+    "anchor": "2 bolts",
+    "notes": "Slopers and body-position moves up to the tree ledge, ending at the two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "lengthM": 24,
+    "crux": true,
+    "notes": "Thin slab on scalloped limestone with finger-sized features. The roof pull is the crux; then clip the anchors above it."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9+",
+    "lengthM": 24,
+    "notes": "Slab face to the top with a few crack features on the way."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125296438"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125296438": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_main_face_johnny_s_journey.txt"
+   },
+   "changed": "3 pitches, grades and lengths as given (ft to m).",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "tn_main_face_peaches_in_the_summertime": {
+  "area": "tn_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start on the slick right side of the standing pillar. Get past bolts two and three, then reach a ledge and follow the bulge along the bolt line to the first anchors."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Slab above the anchors to a bulge, over it, and on up the face. Belay at the top beside a small wild peach tree. Take care on the short scramble to the true cliff top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125294485"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125294485": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_main_face_peaches_in_the_summertime.txt"
+   },
+   "changed": "Wrote the pitches the text describes one by one; no padding.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "tn_main_face_praise_be_to_playbuoy": {
+  "area": "tn_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Start in the wide crack on the pillar's left side and climb the dihedral to the pillar's ramp-like top. Follow bolts through a bush to a good standing ledge with a two-bolt anchor. Can be dirty."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Bolted line up a thin wide dihedral with slab-style balance moves. The anchor is on a boulder at the top. Overgrowth returns fast, so bring clippers."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125294178"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125294178": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_main_face_praise_be_to_playbuoy.txt"
+   },
+   "changed": "Wrote the pitches the text describes one by one; no padding.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "tn_north_face_hyde": {
+  "area": "tn_north_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 23,
+    "bolts": 3,
+    "anchor": "chains",
+    "notes": "About 5.10a on 23 m with only three bolts, so it is runout, though the terrain is easy where the bolts are sparse. Chains at the ledge. A knob can be slung to shorten the runout."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Opens with two easy clips, then a crimpy crux to a ledge at the third bolt. Easy ground follows, but a fall at the crux risks the belay ledge below. Skip the loose blocks on the top ledge."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125210231"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125210231": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_north_face_hyde.txt"
+   },
+   "changed": "Wrote the pitches the text describes one by one; no padding.",
+   "pitch_count_found": 2,
+   "other_findings": "Text says pitch 1 around 5.10a; stored route grade 5.12a."
+  }
+ },
+ "tn_north_face_jekyll": {
+  "area": "tn_north_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 23,
+    "bolts": 3,
+    "anchor": "chains",
+    "notes": "Three bolts over about 23 m, runout, around 5.10a or 5.10b; you do not want to fall on the easier ground, so be solid at 5.8+. Chains at the ledge. A knob can be slung to shorten the runout."
+   },
+   {
+    "pitch": "2",
+    "notes": "Easy first clip, then traverse left to a crack where finger or hand gear fits, or climb the easy ground to the next clip. Traverse right and manage the clip to cut drag. Easy after the third bolt. Avoid the loose blocks at the top ledge."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125210304"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125210304": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_north_face_jekyll.txt"
+   },
+   "changed": "Wrote the pitches the text describes one by one; no padding.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "tn_the_camp_buff_rubes": {
+  "area": "tn_the_camp",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Right-facing dihedral, then straight up ledges and broken rock trending right to the base of a trough. Under small overhangs is the first solid band, with a horizontal crack taking medium units, a little under 100 ft up. Build the belay here; nothing solid exists higher until the trees."
+   },
+   {
+    "pitch": "2",
+    "notes": "Pull the overhang and continue up the line of blocks, staying straight up through bulges and overhangs rather than cutting left like the neighbouring route. Protect the belay well, since the second must follow it. Hard aid here sometimes goes faster by free climbing short sections."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118829092"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118829092": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_the_camp_buff_rubes.txt"
+   },
+   "changed": "2 pitches, no grades given. Rappel text is a rope-length remark, not stations.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "tn_the_camp_fantastic_voyage": {
+  "area": "tn_the_camp",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Reach the ledge by any route you like; belay at bolts on the ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Short pitch angling right over easy ground to the big overhang with a splitter crack. Belay on a huge ledge."
+   },
+   {
+    "pitch": "3",
+    "notes": "Up a corner, then clean aid through the roof crack and onto the face. Belay at a couple of rivets and a new bolt."
+   },
+   {
+    "pitch": "4",
+    "notes": "Jagged headwall with a few solid fixed pins; watch sharp edges. Free climbing eases it."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118829139"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118829139": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_the_camp_fantastic_voyage.txt"
+   },
+   "changed": "Wrote the pitches the text describes one by one; no padding.",
+   "pitch_count_found": 4,
+   "other_findings": "Text says pitches 1 and 2 can link; route also done in two pitches rope-solo."
+  }
+ },
+ "tn_the_camp_heavy_hors_d_oeuvres": {
+  "area": "tn_the_camp",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "anchor": "bolt and fixed nut",
+    "notes": "Pick one of a couple of starts to the main crack system and follow it until beneath huge flakes, then trend left under them. The belay, a bolt plus a fixed nut, is tucked above a bulge left of the flake system."
+   },
+   {
+    "pitch": "2",
+    "grade": "A3",
+    "notes": "Nail right from the belay through roofs on some loose rock, then up steep features to a vertical seam of good orange rock that ends at a big ledge."
+   },
+   {
+    "pitch": "3",
+    "notes": "Either go left and nail a steep loose roof, which makes the full A3, or cut right to a corner system and a slot to the top at about 5.9."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119980741"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119980741": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_the_camp_heavy_hors_d_oeuvres.txt"
+   },
+   "changed": "Wrote the pitches the text describes one by one; no padding.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "tn_the_camp_mace_chain": {
+  "area": "tn_the_camp",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the neighbouring route Ride the Pony, then scramble through trees on a ledge to the next rock band."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the overhang directly on better stone, then traverse right around the corner. The original line went right through the choss band at an easier grade."
+   },
+   {
+    "pitch": "3",
+    "notes": "Hammer, hook and hang out through the large roof and over the lip. Small cams speed it up a lot."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118805357"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118805357": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_the_camp_mace_chain.txt"
+   },
+   "changed": "3 pitches, no grades given. Rappel text gives two lengths, not a station list.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "tn_the_camp_sudden_death_play_off": {
+  "area": "tn_the_camp",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10+",
+    "notes": "Tricky boulder problem into the right-facing corner, then a horizontal rail traversed left to a large awkward ledge for the belay. A 5-inch cam is useful."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "notes": "Left from the belay through the face into the canoe feature, up it to the end, then back right onto the steep face. Ignore the tree with old slings on the right and keep going straight up."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122531661"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122531661": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_the_camp_sudden_death_play_off.txt"
+   },
+   "changed": "Wrote the pitches the text describes one by one; no padding.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "tn_the_west_wing_brokenhearted": {
+  "area": "tn_the_west_wing",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 3,
+    "notes": "From a flat belay perch with a small pine after some 4th class scrambling, pass three bolts on steep juggy rock (place small gear to clip the first), then more gear high. Anchors on the big ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Up and left of the anchor along the weakness, with plentiful gear; some rock sounds hollow. Anchors at the top of the wall."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202697821"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202697821": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_the_west_wing_brokenhearted.txt"
+   },
+   "changed": "Wrote the pitches the text describes one by one; no padding.",
+   "pitch_count_found": 2,
+   "other_findings": "Text mentions a 70 m rappel to the staging ledge; not a station list."
+  }
+ },
+ "tn_the_west_wing_mechatronics": {
+  "area": "tn_the_west_wing",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 21,
+    "notes": "Start left of the mossy gully on the angled buttress. Small gear to a bolt, easy ground to a second bolt, then a fun mini headwall. Gear anchor on the ledge with the small pine."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 21,
+    "notes": "Furthest-left line off the pine ledge, left of the chimney. Clip a bolt on the left, make airy moves up and slightly left, then straight up a mini arete with a bolt to anchors."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 21,
+    "notes": "Jug move onto the wall, up and slightly right for gear, then big holds to a ledge with a bolt. Follow the right ramp with quartz knobs to anchors."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202697804"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202697804": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_the_west_wing_mechatronics.txt"
+   },
+   "changed": "Wrote the pitches the text describes one by one; no padding.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "tn_the_west_wing_the_situation_room": {
+  "area": "tn_the_west_wing",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Climb the corner to where it ends; the belay ledge is to its left. Staying fully in the corner gives the 5.11 crux; cutting left earlier to the ledge is easier."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go up from the belay, drifting a little right and then back left. The Brokenhearted anchors can be used."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202697783"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202697783": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_the_west_wing_the_situation_room.txt"
+   },
+   "changed": "Wrote the pitches the text describes one by one; no padding.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ }
+}

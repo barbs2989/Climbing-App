@@ -1,0 +1,312 @@
+[
+ {
+  "area_id": "bc_mount_gandalf",
+  "area_character": "mountain",
+  "approach": "remote Phelix Creek via long forest road, then steep trail above Brian Waddington hut into alpine terrain",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mount_gandalf_a_red_sun_rises",
+    "verdict": "alpine",
+    "reason": "Granite face on a Tolkien-range peak in remote backcountry reached by a long road and a steep trail above a hut."
+   },
+   {
+    "id": "bc_mount_gandalf_crack_of_grima",
+    "verdict": "alpine",
+    "reason": "Granite face on a Tolkien-range peak in remote backcountry reached by a long road and a steep trail above a hut."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/123052186/mount-gandalf"
+  ]
+ },
+ {
+  "area_id": "bc_mount_gimli",
+  "area_character": "mountain",
+  "approach": "~5 km and 850 m gain from the trailhead at the end of a long forest road",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mount_gimli_another_dimension",
+    "verdict": "alpine",
+    "reason": "Multi-pitch faces on a 2,806 m Valhalla summit, 5 km and 850 m uphill from a remote road, with long rappel descents."
+   },
+   {
+    "id": "bc_mount_gimli_dark_side_of_the_moon",
+    "verdict": "alpine",
+    "reason": "Multi-pitch faces on a 2,806 m Valhalla summit, 5 km and 850 m uphill from a remote road, with long rappel descents."
+   },
+   {
+    "id": "bc_mount_gimli_rumble_in_the_jungle",
+    "verdict": "alpine",
+    "reason": "Multi-pitch faces on a 2,806 m Valhalla summit, 5 km and 850 m uphill from a remote road, with long rappel descents."
+   },
+   {
+    "id": "bc_mount_gimli_sailor_jerry",
+    "verdict": "alpine",
+    "reason": "Multi-pitch faces on a 2,806 m Valhalla summit, 5 km and 850 m uphill from a remote road, with long rappel descents."
+   },
+   {
+    "id": "bc_mount_gimli_space_jam",
+    "verdict": "alpine",
+    "reason": "Multi-pitch faces on a 2,806 m Valhalla summit, 5 km and 850 m uphill from a remote road, with long rappel descents."
+   }
+  ],
+  "sources": [
+   "https://www.ronperrier.net/2017/10/08/gimli-peak/"
+  ]
+ },
+ {
+  "area_id": "ca_mount_hutton",
+  "area_character": "mountain",
+  "approach": "~14-17 miles in from Courtright Reservoir trailhead",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_mount_hutton_the_crooked_walnut",
+    "verdict": "alpine",
+    "reason": "North face route reached by a 17-mile backcountry approach on the LeConte Divide."
+   }
+  ],
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/north-america-united-states-california-sierra-nevada-peak-11998-the-crooked-walnut/"
+  ]
+ },
+ {
+  "area_id": "wy_mount_koven",
+  "area_character": "mountain",
+  "approach": "more than 20 miles each way from trailheads, or a long cross-country route to the Gannett Glacier",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wy_mount_koven_direct_south_ridge",
+    "verdict": "alpine",
+    "reason": "Summit routes on a 13,265 ft Wind River peak entered from a glacier after a multi-day approach."
+   },
+   {
+    "id": "wy_mount_koven_east_face",
+    "verdict": "alpine",
+    "reason": "Summit routes on a 13,265 ft Wind River peak entered from a glacier after a multi-day approach."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/mount-koven/1054052"
+  ]
+ },
+ {
+  "area_id": "bc_mount_land",
+  "area_character": "mountain",
+  "approach": "bushwhack or ridge traverse from Ault Creek / Green Mountain, multi-hour",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mount_land_east_ridge",
+    "verdict": "alpine",
+    "reason": "Routes up a sharp 2,530 m granite spire in the Bridge River range reached by a long off-trail approach, some with steep snow."
+   },
+   {
+    "id": "bc_mount_land_northeast_face",
+    "verdict": "alpine",
+    "reason": "Routes up a sharp 2,530 m granite spire in the Bridge River range reached by a long off-trail approach, some with steep snow."
+   },
+   {
+    "id": "bc_mount_land_northwest_face",
+    "verdict": "alpine",
+    "reason": "Routes up a sharp 2,530 m granite spire in the Bridge River range reached by a long off-trail approach, some with steep snow."
+   },
+   {
+    "id": "bc_mount_land_northwest_ridge",
+    "verdict": "alpine",
+    "reason": "Routes up a sharp 2,530 m granite spire in the Bridge River range reached by a long off-trail approach, some with steep snow."
+   },
+   {
+    "id": "bc_mount_land_south_ridge",
+    "verdict": "alpine",
+    "reason": "Routes up a sharp 2,530 m granite spire in the Bridge River range reached by a long off-trail approach, some with steep snow."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119362093/mount-land"
+  ]
+ },
+ {
+  "area_id": "bc_mount_lapworth",
+  "area_character": "mountain",
+  "approach": "Echo Lake trail after a Squamish River crossing, or helicopter drop; camp at the base",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mount_lapworth_granite_mandala",
+    "verdict": "alpine",
+    "reason": "Three-pitch granite routes on a 1,568 m summit that needs a river crossing and a long trail or a helicopter, with camping at the base."
+   },
+   {
+    "id": "bc_mount_lapworth_granite_of_the_apes",
+    "verdict": "alpine",
+    "reason": "Three-pitch granite routes on a 1,568 m summit that needs a river crossing and a long trail or a helicopter, with camping at the base."
+   },
+   {
+    "id": "bc_mount_lapworth_great_passage",
+    "verdict": "alpine",
+    "reason": "Three-pitch granite routes on a 1,568 m summit that needs a river crossing and a long trail or a helicopter, with camping at the base."
+   },
+   {
+    "id": "bc_mount_lapworth_planet_granite",
+    "verdict": "alpine",
+    "reason": "Three-pitch granite routes on a 1,568 m summit that needs a river crossing and a long trail or a helicopter, with camping at the base."
+   },
+   {
+    "id": "bc_mount_lapworth_rock_star",
+    "verdict": "alpine",
+    "reason": "Three-pitch granite routes on a 1,568 m summit that needs a river crossing and a long trail or a helicopter, with camping at the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/200344045/mt-lapworth"
+  ]
+ },
+ {
+  "area_id": "ab_mount_louis",
+  "area_character": "mountain",
+  "approach": "~3 h 15 min car to base via Edith Pass trail",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ab_mount_louis_bucking_horse_rider",
+    "verdict": "alpine",
+    "reason": "Long limestone routes to the summit of Mount Louis, three hours from the car and descended by many rappels."
+   },
+   {
+    "id": "ab_mount_louis_homage_to_the_spider",
+    "verdict": "alpine",
+    "reason": "Long limestone routes to the summit of Mount Louis, three hours from the car and descended by many rappels."
+   },
+   {
+    "id": "ab_mount_louis_kor_fuller_to_greenwood_mackay",
+    "verdict": "alpine",
+    "reason": "Long limestone routes to the summit of Mount Louis, three hours from the car and descended by many rappels."
+   },
+   {
+    "id": "ab_mount_louis_the_gargoyle",
+    "verdict": "alpine",
+    "reason": "Long limestone routes to the summit of Mount Louis, three hours from the car and descended by many rappels."
+   },
+   {
+    "id": "ab_mount_louis_the_holeczi_slawinski",
+    "verdict": "alpine",
+    "reason": "Long limestone routes to the summit of Mount Louis, three hours from the car and descended by many rappels."
+   }
+  ],
+  "sources": [
+   "https://stephabegg.com/?p=7872",
+   "https://summitpost.org/gargoyle-iii-5-10a/637177"
+  ]
+ },
+ {
+  "area_id": "nu_mount_menhir",
+  "area_character": "mountain",
+  "approach": "Auyuittuq National Park, above the Thor Emergency Shelter in the Weasel Valley",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nu_mount_menhir_southwest_ridge",
+    "verdict": "alpine",
+    "reason": "Twelve-pitch ridge on an Arctic rock needle in a remote national park valley."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/201098572/mount-menhir"
+  ]
+ },
+ {
+  "area_id": "bc_mount_moby_dick",
+  "area_character": "mountain",
+  "approach": "glacial approach from Houston Lake in the remote Battle Range",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mount_moby_dick_ohno_wall",
+    "verdict": "alpine",
+    "reason": "Twenty-seven-pitch aid wall on the biggest face of a remote Selkirk peak reached by glacier."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106988400/mount-moby-dick"
+  ]
+ },
+ {
+  "area_id": "nu_mount_northumbria_2",
+  "area_character": "mountain",
+  "approach": "Auyuittuq National Park, Arctic Baffin; no detailed approach found",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nu_mount_northumbria_2_say_hello_to_heaven",
+    "verdict": "alpine",
+    "reason": "Nine-pitch route on a peak in remote Arctic national park terrain, known only through a ridge traverse report."
+   }
+  ],
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/north-america-canada-canadian-arctic-asgard-and-other-peaks-baffin-island/"
+  ]
+ },
+ {
+  "area_id": "bc_mount_proteus",
+  "area_character": "mountain",
+  "approach": "drive to Kellie Creek, then high camp and glacier to the summit",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mount_proteus_allen_horvath_tempus_fugit",
+    "verdict": "alpine",
+    "reason": "Twenty-two-pitch route on a heavily glaciated 3,249 m peak reached via high camp and moderate snow."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107295677/mount-proteus"
+  ]
+ },
+ {
+  "area_id": "bc_mount_rexford",
+  "area_character": "mountain",
+  "approach": "Centre Creek or Nesakwatch Creek access, 7 km road then trail up to the peak",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mount_rexford_common_knowledge_south_pillar_of_false_summit",
+    "verdict": "alpine",
+    "reason": "Granite spire with 650 m to 1,500 m of relief where all routes are alpine rock climbs on the peak itself."
+   },
+   {
+    "id": "bc_mount_rexford_east_ridge",
+    "verdict": "alpine",
+    "reason": "Granite spire with 650 m to 1,500 m of relief where all routes are alpine rock climbs on the peak itself."
+   },
+   {
+    "id": "bc_mount_rexford_rex_appeal",
+    "verdict": "alpine",
+    "reason": "Granite spire with 650 m to 1,500 m of relief where all routes are alpine rock climbs on the peak itself."
+   },
+   {
+    "id": "bc_mount_rexford_southwest_corner_south_pillar",
+    "verdict": "alpine",
+    "reason": "Granite spire with 650 m to 1,500 m of relief where all routes are alpine rock climbs on the peak itself."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/mount-rexford/226560"
+  ]
+ }
+]

@@ -1,0 +1,637 @@
+[
+ {
+  "area_id": "ca_east_face_5",
+  "area": "East Face",
+  "area_type": "crag",
+  "path": "East Face < North Eagle Beak < Eagle Beaks, The < Shuteye Ridge < Western Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "ca_thunder_road",
+    "name": "Thunder Road",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 8,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ut_east_face",
+  "area": "East Face",
+  "area_type": "crag",
+  "path": "East Face < Quartermoon Tower < Ibex < West Desert < Utah < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "ut_aurora_borealis_lunar_power",
+    "name": "Aurora Borealis/Lunar Power",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10a/b",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_eagle_terrace",
+    "name": "Eagle Terrace",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ut_east_face_slab",
+  "area": "East Face Slab",
+  "area_type": "crag",
+  "path": "East Face Slab < Back of Beyond < Big Cottonwood Canyon < Central Wasatch < Wasatch Range < Utah < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "ut_east_face_slab_the_eyrie",
+    "name": "The Eyrie",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.6",
+    "pitches": 8,
+    "length_m": 305,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_el_segundo_buttress",
+  "area": "El Segundo Buttress",
+  "area_type": "crag",
+  "path": "El Segundo Buttress < Whitney Portal < Lone Pine Area < Sierra Eastside < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "ca_chortle",
+    "name": "Chortle",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_elderberry_buttress",
+  "area": "Elderberry Buttress",
+  "area_type": "crag",
+  "path": "Elderberry Buttress < Scheelite Crags / PSOM Slab < Pine Creek Canyon < Bishop Area < Sierra Eastside < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "ca_casanova",
+    "name": "Casanova",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.12",
+    "pitches": 11,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "az_elephant_dome",
+  "area": "Elephant Dome",
+  "area_type": "crag",
+  "path": "Elephant Dome < Mendoza Canyon (aka Coyote Domes) < Southern Arizona < Arizona < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "az_b_cubed",
+    "name": "B Cubed",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "az_crater_genetics",
+    "name": "Crater Genetics",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "az_diagonemesis",
+    "name": "Diagonemesis",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "az_elephantiasis",
+    "name": "Elephantiasis",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "az_the_elephant_s_trunk",
+    "name": "The Elephant's Trunk",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "az_end_pinnacle",
+  "area": "End Pinnacle",
+  "area_type": "crag",
+  "path": "End Pinnacle < Rockfellow Group < East Stronghold < Cochise Stronghold < Southern Arizona < Arizona < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "az_the_way_the_world_ends",
+    "name": "The Way the World Ends",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_fifi_buttress",
+  "area": "Fifi Buttress",
+  "area_type": "crag",
+  "path": "Fifi Buttress < Leaning Tower Area < Valley South Side < Yosemite Valley < Yosemite National Park < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "ca_bird_of_prey_7",
+    "name": "Bird of Prey",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 7,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_center_of_the_universe",
+    "name": "Center of the Universe",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11-",
+    "pitches": 13,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_dream_team_2",
+    "name": "Dream Team",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.12c/d",
+    "pitches": 10,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_make_it_so",
+    "name": "Make It So",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.8",
+    "pitches": 8,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_prime_directive_4",
+    "name": "Prime Directive",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.12",
+    "pitches": 11,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_romulan_warbird",
+    "name": "Romulan Warbird",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.12c",
+    "pitches": 9,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_the_final_frontier_2",
+    "name": "The Final Frontier",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.13a/b",
+    "pitches": 9,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_the_nexus_aka_the_niels_tietze_memorial_route",
+    "name": "The Nexus AKA The Niels Tietze Memorial Route",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.13-",
+    "pitches": 10,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_voyager_2",
+    "name": "Voyager",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 7,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "mt_flathead_buttress",
+  "area": "Flathead Buttress",
+  "area_type": "crag",
+  "path": "Flathead Buttress < Blodgett Canyon < Northwest Region < Montana < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "mt_flathead_buttress_country_jungle",
+    "name": "Country Jungle",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.13a",
+    "pitches": 10,
+    "length_m": 290,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_flathead_buttress_every_mind_is_an_island",
+    "name": "Every Mind is An Island",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.10 A4+ R",
+    "pitches": 8,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_fresh_aire",
+    "name": "Fresh Aire",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.9+",
+    "pitches": 11,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_my_mom_s_burnt_cat_memorial",
+    "name": "My Mom's Burnt Cat Memorial",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.11",
+    "pitches": 7,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_my_moms_muscle_shirt",
+    "name": "My Moms Muscle Shirt",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10+",
+    "pitches": 8,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_rain_dance",
+    "name": "Rain Dance",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.9",
+    "pitches": 9,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_tango_to_the_top",
+    "name": "tango to the top",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.9",
+    "pitches": 8,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "az_flying_buttress",
+  "area": "Flying Buttress",
+  "area_type": "crag",
+  "path": "Flying Buttress < Moose's Butte Area < Sedona < Sedona Area < Northern Arizona < Arizona < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "az_arch_enemy",
+    "name": "Arch Enemy",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11+",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nv_friar_and_byrd_pinnacle_the",
+  "area": "Friar and Byrd Pinnacle, The",
+  "area_type": "crag",
+  "path": "Friar and Byrd Pinnacle, The < Oak Creek Canyon < Red Rocks < Southern Nevada < Nevada < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "nv_skyline",
+    "name": "Skyline",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 12,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nv_frigid_air_buttress",
+  "area": "Frigid Air Buttress",
+  "area_type": "crag",
+  "path": "Frigid Air Buttress < Icebox Canyon < Red Rocks < Southern Nevada < Nevada < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "nv_frigid_air_buttress",
+    "name": "Frigid Air Buttress",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.9+",
+    "pitches": 11,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nv_linda_s_route",
+    "name": "Linda's Route",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.9+",
+    "pitches": 11,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nv_middle_earth",
+    "name": "Middle Earth",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nv_tookish_instincts",
+    "name": "Tookish Instincts",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 8,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ }
+]

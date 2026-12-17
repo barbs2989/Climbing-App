@@ -1,0 +1,292 @@
+[
+ {
+  "area_id": "ca_north_temple_aka_the_alpha",
+  "area_character": "crag",
+  "approach": "Up the Altar Couloir to the Pyramids near Tahquitz Rock (time not stated; Tahquitz is a short hike from the road)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_3030",
+    "verdict": "trad",
+    "reason": "Mountain Project marks all four routes on this small Tahquitz-area formation as trad, a crag day with gear."
+   },
+   {
+    "id": "ca_automator",
+    "verdict": "trad",
+    "reason": "Mountain Project marks all four routes on this small Tahquitz-area formation as trad, a crag day with gear."
+   },
+   {
+    "id": "ca_interplanetary_hominids",
+    "verdict": "trad",
+    "reason": "Mountain Project marks all four routes on this small Tahquitz-area formation as trad, a crag day with gear."
+   },
+   {
+    "id": "ca_the_animator",
+    "verdict": "trad",
+    "reason": "Mountain Project marks all four routes on this small Tahquitz-area formation as trad, a crag day with gear."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/112302872/north-temple-aka-the-alpha",
+   "https://www.mountainproject.com/area/108089422/pleiades"
+  ]
+ },
+ {
+  "area_id": "co_northern_san_juan_traverses",
+  "area_character": "mountain",
+  "approach": "Imogene Pass road or climb of Emma/Campbell to reach the skyline; about an hour per peak along the ridge",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_northern_san_juan_traverses_campbell_to_emma_7x13",
+    "verdict": "alpine",
+    "reason": "Multi-summit ridge traverse on loose 13,000 ft peaks reached by road-end walking and summit climbs."
+   },
+   {
+    "id": "co_campbell_to_hayden_10x13",
+    "verdict": "alpine",
+    "reason": "Multi-summit ridge traverse on loose 13,000 ft peaks reached by road-end walking and summit climbs."
+   },
+   {
+    "id": "co_emma_to_t_zero",
+    "verdict": "alpine",
+    "reason": "Multi-summit ridge traverse on loose 13,000 ft peaks reached by road-end walking and summit climbs."
+   },
+   {
+    "id": "co_emma_gilpin_sneffels_ski_tour",
+    "verdict": "alpine",
+    "reason": "Multi-summit ridge traverse on loose 13,000 ft peaks reached by road-end walking and summit climbs."
+   },
+   {
+    "id": "co_imogene_to_emma_8x13",
+    "verdict": "alpine",
+    "reason": "Multi-summit ridge traverse on loose 13,000 ft peaks reached by road-end walking and summit climbs."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108439305/northern-san-juan-traverses",
+   "https://mountainproject.com/route/108451139/campbell-to-hayden-10x13"
+  ]
+ },
+ {
+  "area_id": "ak_nugget_boulder",
+  "area_character": "crag",
+  "approach": "About 1.5 mi up the Reed Lakes trail from the Archangel valley trailhead",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_almost_argyle",
+    "verdict": "unsure",
+    "reason": "A 30 ft granite boulder with five problems in Hatcher Pass bouldering, so none of alpine, trad, sport or toprope fits cleanly; it is not an alpine route."
+   },
+   {
+    "id": "ak_banana_show",
+    "verdict": "unsure",
+    "reason": "A 30 ft granite boulder with five problems in Hatcher Pass bouldering, so none of alpine, trad, sport or toprope fits cleanly; it is not an alpine route."
+   },
+   {
+    "id": "ak_mary_poppins",
+    "verdict": "unsure",
+    "reason": "A 30 ft granite boulder with five problems in Hatcher Pass bouldering, so none of alpine, trad, sport or toprope fits cleanly; it is not an alpine route."
+   },
+   {
+    "id": "ak_unknown_4",
+    "verdict": "unsure",
+    "reason": "A 30 ft granite boulder with five problems in Hatcher Pass bouldering, so none of alpine, trad, sport or toprope fits cleanly; it is not an alpine route."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109126377/nugget-boulder",
+   "https://rakkup.com/guidebook/hatcher-pass-rock-climbing/nugget-boulder/s22905"
+  ]
+ },
+ {
+  "area_id": "co_obelisk_the",
+  "area_character": "mountain",
+  "approach": "Upper valley meadows at about 12,200 ft on Grand Turk; trailhead and time not found",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_byzantium",
+    "verdict": "alpine",
+    "reason": "Sits in a 12,249 ft cirque on a Grand Turk flank; no route page found, so inferred from the high-mountain setting."
+   },
+   {
+    "id": "co_constantinople",
+    "verdict": "alpine",
+    "reason": "Same high basin as its neighbour, no route page found, inferred from the setting."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/120981319/astrids-area",
+   "https://mountainproject.com/area/120981206/grand-turk"
+  ]
+ },
+ {
+  "area_id": "ca_obelisk_the_3",
+  "area_character": "crag",
+  "approach": "Same approach as Indian Buttress plus 100 yards up Echo Gully (Tahquitz, short walk from road)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_access_line",
+    "verdict": "trad",
+    "reason": "Short crack on a Tahquitz-area cliff, a crag line with gear."
+   },
+   {
+    "id": "ca_obelisk_arete",
+    "verdict": "trad",
+    "reason": "Hard arete in the Tahquitz Wall of Echos; no page confirmed bolts so it stays trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111524256/the-wall-of-echos",
+   "https://www.mountainproject.com/route/114554630/access-line"
+  ]
+ },
+ {
+  "area_id": "co_old_goat_wall",
+  "area_character": "mixed",
+  "approach": "About 1.25 mi of tundra walking from a pullout on the Mt. Blue Sky road, or rappel in from the rim",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_ka_right_variation",
+    "verdict": "trad",
+    "reason": "A 5.10a gear line on a cliff about 30-40 min from the summit road, a road-accessible high-altitude crag."
+   },
+   {
+    "id": "co_kidding_around",
+    "verdict": "trad",
+    "reason": "Wilderness hand-drilled cliff reached by a short tundra walk from the road, climbed and left the same day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/118055721/old-goat-wall",
+   "https://app.advcollective.com/climbing/exploring-old-goat-wall-high-alpine-granite-climbing-in-colorado"
+  ]
+ },
+ {
+  "area_id": "wy_overhanging_tower",
+  "area_character": "mountain",
+  "approach": "25-mile dirt road then ~11-mile hike into the Cirque, then col scramble with snow",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wy_north_east_ridge",
+    "verdict": "alpine",
+    "reason": "Ridge climb to the tower's summit from the high col, deep in the Winds."
+   },
+   {
+    "id": "wy_northwest_ridge_west_face",
+    "verdict": "alpine",
+    "reason": "Easy-fifth snow-and-rock route to the summit of a Cirque tower after an 11-mile approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107265303/overhanging-tower",
+   "https://stephabegg.com/trip-reports/wyoming/cirque-of-towers-2014-1/"
+  ]
+ },
+ {
+  "area_id": "ut_pacman_wall",
+  "area_character": "crag",
+  "approach": "Short canyon wall; time not stated",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_pacman",
+    "verdict": "sport",
+    "reason": "Mountain Project lists it with nine bolts and rappel rings."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/119492245/pacman"
+  ]
+ },
+ {
+  "area_id": "nv_paint_tester",
+  "area_character": "unknown",
+  "approach": "Kings Canyon waterfall is about five minutes from Carson City",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nv_bobo_s_paint_mixer",
+    "verdict": "unsure",
+    "reason": "No route page found, the setting is a town-side canyon waterfall so it is not alpine but I cannot name the style."
+   }
+  ],
+  "sources": [
+   "https://travelnevada.com/?p=43826",
+   "https://nevadaappeal.com/news/2021/apr/22/kings-canyon-great-views-and-waterfalls-carson-cit"
+  ]
+ },
+ {
+  "area_id": "ca_panic_pillar",
+  "area_character": "mountain",
+  "approach": "Cathedral Peak trail from Tioga Road, a few miles with climbers trail branch about half a mile in",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_panic_pillar",
+    "verdict": "alpine",
+    "reason": "Pillar closest to the summit of Cathedral Peak, reached by a multi-mile trail approach, and the route ends at summit-level jugs."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/108207471/panic-pillar",
+   "https://www.mountainproject.com/area/105835696/cathedral-peak"
+  ]
+ },
+ {
+  "area_id": "ut_patsy_marley",
+  "area_character": "mountain",
+  "approach": "Brighton ski area to the ridge, unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_fly_trap",
+    "verdict": "unsure",
+    "reason": "No page found for this route on Patsy Marley, a ski-ridge peak that is mostly hiked."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/patsy-marley/395013",
+   "https://mountainproject.com/area/105739280/big-cottonwood-canyon"
+  ]
+ },
+ {
+  "area_id": "co_pawnee_peak",
+  "area_character": "mountain",
+  "approach": "Long Lake trailhead past Lake Isabelle to Pawnee Pass, about 10 mi round trip with 2,500+ ft gain, then off-trail ridge",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_little_pawnee_to_pawnee_traverse",
+    "verdict": "alpine",
+    "reason": "Scrambling ridge traverse between two summits above the Pawnee Pass trail."
+   },
+   {
+    "id": "co_pawnee_peak_my_little_pawnee",
+    "verdict": "alpine",
+    "reason": "Three-pitch route on a pinnacle that finishes on the traverse ridge, after a long Indian Peaks approach."
+   }
+  ],
+  "sources": [
+   "https://www.fs.usda.gov/r02/arp/recreation/trails/pawnee-pass-trail",
+   "https://summitpost.org/pawnee-peak-east-ridge/358317"
+  ]
+ }
+]
