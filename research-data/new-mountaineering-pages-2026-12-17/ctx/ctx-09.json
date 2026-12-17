@@ -1,0 +1,449 @@
+[
+ {
+  "id": "me_baxter_peak_saddle_trail",
+  "area_id": "me_baxter_peak",
+  "state": "Maine",
+  "peak": "Katahdin",
+  "route": "Saddle Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 45.9044,
+   "lng": -68.9228,
+   "elevation_ft": 5267
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Saddle Trail",
+   "grade": "Class 2",
+   "trailhead": "Roaring Brook Campground via Chimney Pond",
+   "sources": [
+    "https://www.summitpost.org/katahdin/150219",
+    "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/",
+    "https://en.wikipedia.org/wiki/Mount_Katahdin"
+   ],
+   "note": "2.2 mi from Chimney Pond; longer but less steep than Cathedral, loose rock; class not stated."
+  }
+ },
+ {
+  "id": "me_baxter_peak_cathedral_trail",
+  "area_id": "me_baxter_peak",
+  "state": "Maine",
+  "peak": "Katahdin",
+  "route": "Cathedral Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 45.9044,
+   "lng": -68.9228,
+   "elevation_ft": 5267
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Cathedral Trail",
+   "grade": "Class 3",
+   "trailhead": "Roaring Brook Campground via Chimney Pond",
+   "sources": [
+    "https://www.summitpost.org/katahdin/150219",
+    "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/",
+    "https://en.wikipedia.org/wiki/Mount_Katahdin"
+   ],
+   "note": "1.7 mi from Chimney Pond; very steep ridge; class not stated by sources."
+  }
+ },
+ {
+  "id": "me_baxter_peak_dudley_trail",
+  "area_id": "me_baxter_peak",
+  "state": "Maine",
+  "peak": "Katahdin",
+  "route": "Dudley Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 45.9044,
+   "lng": -68.9228,
+   "elevation_ft": 5267
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Dudley Trail",
+   "grade": "Class 3",
+   "trailhead": "Roaring Brook Campground via Chimney Pond",
+   "sources": [
+    "https://www.summitpost.org/katahdin/150219",
+    "https://en.wikipedia.org/wiki/Mount_Katahdin"
+   ],
+   "note": "1.3 mi from Chimney Pond to Pamola Peak, leads onto Knife Edge; summitpost says it was closed 2016-2020 after a slide (check current status). Candidate wrongly called it a variation near the Cathedral."
+  }
+ },
+ {
+  "id": "me_old_speck_mountain_old_speck_trail",
+  "area_id": "me_old_speck_mountain",
+  "state": "Maine",
+  "peak": "Old Speck Mountain",
+  "route": "Old Speck Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.5712,
+   "lng": -70.9537,
+   "elevation_ft": 4170
+  },
+  "stored": {
+   "gain_ft": 2847,
+   "dist_km": 6.1
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Old Speck Trail (AT) from Grafton Notch",
+   "grade": "Class 2",
+   "trailhead": "Old Speck Trail parking area on ME 26, Grafton Notch State Park (fee in season)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Old_Speck_Mountain",
+    "https://mymaine.squarespace.com/hikesandtrails/oldspeck",
+    "https://shehikesmountains.com/2020/11/05/old-speck-4170-ft-me/"
+   ],
+   "note": "Old Speck Trail follows the AT from the lot off ME 26. One guide gives 7.6 mi out and back with 2,847 ft gain; others quote about 7-7.4 mi. Rocky, rooty, with some scrambling, ice in winter. Summit is just past the Grafton Loop Trail junction, with a fire tower."
+  }
+ },
+ {
+  "id": "md_backbone_mountain_hoye_crest_trail",
+  "area_id": "md_backbone_mountain",
+  "state": "Maryland",
+  "peak": "Backbone Mountain",
+  "route": "Hoye-Crest Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 39.14722222,
+   "lng": -79.57,
+   "elevation_ft": 3360
+  },
+  "stored": {
+   "gain_ft": 686,
+   "dist_km": 1.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Hoye-Crest Trail (Maryland highpoint)",
+   "grade": "Class 1",
+   "trailhead": "Roadside pulloff on Hoye Crest Road, near US 219 (room for 4-5 cars)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Backbone_Mountain",
+    "https://eastcoasthiker.com/trails/backbone-mountain-maryland/",
+    "https://nuttyhiker.com/hoye-crest-backbone-mountain-maryland-highpoint/"
+   ],
+   "note": "Trailhead name in the input (Triple Fork Rd) is not supported; both guides start from Hoye Crest Road. About 1 mi each way up an old logging road with spray-paint blazes to the state line, then a short ridge walk to the highpoint at 3,360 ft. Wikipedia notes the land is private but open. The summit is in Maryland; the page coordinates belong to the WV top of Backbone."
+  }
+ },
+ {
+  "id": "ma_mount_greylock_appalachian_trail_from_wilburs_clearing",
+  "area_id": "ma_mount_greylock",
+  "state": "Massachusetts",
+  "peak": "Mount Greylock",
+  "route": "Appalachian Trail from Wilbur's Clearing",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 42.6373,
+   "lng": -73.166,
+   "elevation_ft": 3489
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 5.1
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "Appalachian Trail from Wilbur's Clearing (Notch Road)",
+   "grade": "Class 1-2",
+   "trailhead": "Wilbur's Clearing parking, Notch Road, Mount Greylock State Reservation (day use only)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Greylock",
+    "https://www.mountgreylockstatereservation.com/appalachian-trail",
+    "https://berkshiresoutside.org/place/wilburs-clearing-trailhead-north-adams-ma/"
+   ],
+   "note": "Two pages put the AT summit hike at 3.1-3.2 mi each way from Wilbur's Clearing. Notch Road is closed to cars mid-October to mid-May, so winter access is on foot only. Money Brook Trail is a separate steep route to the AT. Gain not read on an opened page."
+  }
+ },
+ {
+  "id": "ma_mount_greylock_hopper_trail",
+  "area_id": "ma_mount_greylock",
+  "state": "Massachusetts",
+  "peak": "Mount Greylock",
+  "route": "Hopper Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 42.6373,
+   "lng": -73.166,
+   "elevation_ft": 3489
+  },
+  "stored": {
+   "gain_ft": 1092,
+   "dist_km": 3.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Hopper Trail (with Sperry Road loop)",
+   "grade": "Class 1",
+   "trailhead": "Sperry Road campground / Hopper trailhead, Williamstown (Hopper Road side)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Greylock",
+    "https://earlybirdonthetrail.com/hike-mount-greylock-massachusetts/"
+   ],
+   "note": "One guide gives a 4.7 mi loop with 1,092 ft gain using Sperry Road and Hopper Trail, summer and fall only because the road closes November to mid-May. Search summaries give about 4.1-4.2 mi one way and 2,300-2,400 ft for the full Hopper Trail from the valley; those were not read on a page. Wikipedia says the trail was cut by Williams College students in 1830."
+  }
+ },
+ {
+  "id": "mn_eagle_mountain_eagle_mountain_trail",
+  "area_id": "mn_eagle_mountain",
+  "state": "Minnesota",
+  "peak": "Eagle Mountain",
+  "route": "Eagle Mountain Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 47.8974,
+   "lng": -90.5601,
+   "elevation_ft": 2301
+  },
+  "stored": {
+   "gain_ft": 656,
+   "dist_km": 5.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Eagle Mountain Trail",
+   "grade": "Class 1",
+   "trailhead": "Eagle Mountain Trailhead, reached from Caribou Trail (CR 4) to Forest Road 170 and Bally Creek Road, Superior National Forest",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Eagle_Mountain_(Minnesota)",
+    "https://www.fs.usda.gov/r09/superior/recreation/trails/eagle-mountain-trail",
+    "https://highpoint.guide/mn/"
+   ],
+   "note": "Forest Service says 3.5 mi each way, rocky, last mile steep. highpoint.guide gives 656 ft gain; Wikipedia's 550 ft is a lower figure, so stored gain is uncertain. Self-issued BWCAW day permit at the trailhead."
+  }
+ },
+ {
+  "id": "mt_crazy_peak_west_ridge",
+  "area_id": "mt_crazy_peak",
+  "state": "Montana",
+  "peak": "Crazy Peak",
+  "route": "West Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 46.0181,
+   "lng": -110.2767,
+   "elevation_ft": 11209
+  },
+  "stored": {
+   "gain_ft": 5300,
+   "dist_km": 8.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "West Ridge",
+   "grade": "Class 3",
+   "trailhead": "Half Moon Campground (Big Timber Creek)",
+   "sources": [
+    "https://www.summitpost.org/west-ridge/192870",
+    "https://theoutbound.com/montana/hiking/crazy-peak-scramble",
+    "https://peakery.com/crazy-peak-montana"
+   ],
+   "note": "SummitPost and the Outbound both describe the Half Moon Campground route (about 3 mi to Blue Lake, then the west ridge). The Outbound gives 11 mi and 5,300 ft, so gain is higher than round 1's 4,700; other logs run to 13 mi. Summit 11,214 ft per Outbound/peakery. High-clearance road to the campground."
+  }
+ },
+ {
+  "id": "mt_electric_peak_sportsman_lake_trail",
+  "area_id": "mt_electric_peak",
+  "state": "Montana",
+  "peak": "Electric Peak",
+  "route": "Sportsman Lake Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 45.0053,
+   "lng": -110.8375,
+   "elevation_ft": 10969
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 15.3
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "Sportsman Lake Trail",
+   "grade": "Class 1 trail, Class 3 finish",
+   "trailhead": "Glen Creek TH, Yellowstone",
+   "sources": [
+    "https://summitpost.org/sportsman-lake-trail/164394",
+    "https://www.hikingproject.com/trail/7017495/electric-peak"
+   ],
+   "note": "Both pages start at Glen Creek TH: about 6 mi on Glen Creek Trail to the junction, then the Electric Peak spur; Hiking Project lists 19 mi round trip and describes a final half mile of hands-on scrambling on steep ridge and loose scree. The 8 mi in round 1 was only the spur and is wrong. Gain not read on an opened page (logs near 3,700 ft). Bear management area: no off-trail travel May 1 to Nov 10, group of four or more advised; snow can last to mid-July."
+  }
+ },
+ {
+  "id": "mt_granite_peak_southwest_couloir",
+  "area_id": "mt_granite_peak",
+  "state": "Montana",
+  "peak": "Granite Peak",
+  "route": "Southwest Couloir",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 45.1634,
+   "lng": -109.8075,
+   "elevation_ft": 12807
+  },
+  "stored": {
+   "gain_ft": 4500,
+   "dist_km": 22.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Southwest Couloir",
+   "grade": "Class 3",
+   "trailhead": "Lady of the Lake / Aero Lakes TH (Cooke City)",
+   "sources": [
+    "https://summitpost.org/southwest-couloir/160092",
+    "https://en.wikipedia.org/wiki/Granite_Peak_(Montana)"
+   ],
+   "note": "Class 3, rockfall and snow crux; ~2 days. Wikipedia: easiest route. Elevation per Wikipedia (SummitPost 12,799)."
+  }
+ },
+ {
+  "id": "mt_holland_peak_rumble_creek",
+  "area_id": "mt_holland_peak",
+  "state": "Montana",
+  "peak": "Holland Peak",
+  "route": "Rumble Creek",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 47.5348,
+   "lng": -113.5831,
+   "elevation_ft": 9356
+  },
+  "stored": {
+   "gain_ft": 5200,
+   "dist_km": 8.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Rumble Creek climbers' trail",
+   "grade": "Class 2-3 (no formal class on page)",
+   "trailhead": "Rumble Creek TH, Swan Range (trail #192 start)",
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/154989/holland-peak.html",
+    "https://www.theoutbound.com/montana/hiking/climb-holland-peak"
+   ],
+   "note": "The Outbound has Rumble Creek Rd trailhead (about 4,550 ft), 11 mi and 5,200 ft, two lakes en route; SummitPost agrees on the Rumble Lakes line and about 5,000 ft. Neither page gives a formal class."
+  }
+ }
+]
