@@ -43322,3 +43322,54 @@ placement (Southern Pickets/North Cascades NP, Tatoosh Range/Mount Rainier NP, S
 Range, North Cascades core) check out.
 
 Next batch continues id-ascending from `wa_the_triad_traverse`.
+
+## 2026-12-17 — Pass 9, Batch 637
+
+Nine routes id-ascending from `wa_the_west_face` through `wa_tooth_and_claw` (West
+Face on North Early Winters Spire; This, My Friend on Dragontail Peak; North Peak,
+Middle Peak South Face, and South Peak via Lookout on Three Fingers; Middle Peak
+South Face–South Chimney and West Peak West Ridge–West Face on Three Queens;
+Freezeout Ridge Trail on Tiffany Mountain; Tooth and Claw on Lexington Tower).
+Skipped (area_type crag, not peak) in this id range: `wa_thunder_mountain_north_face`
+(Thunder Mountain and Slippery Slab Tower), `wa_tooth_chair_traverse` (Summer-Fall
+rock), `wa_tower_arete` (North Face Tiffany Mountain), `wa_vanishing_point` (Dolomite
+Tower), `wa_waterfall_buttress` (Waterfall Basin).
+
+WebSearch snippets (Mountain Project, SummitPost, SuperTopo, WTA, AAC Publications,
+Wikipedia, TopoZone/TopoQuest, ListsOfJohn) were the only outside-source check used
+this run.
+
+**No SQL fixes this batch** — nothing cleared the bar for a confident UPDATE.
+
+**Flagged for human review (3):**
+- `wa_three_fingers_south_peak_lookout` stores `gain_ft`=4400 but `loss_ft`=5600 for a
+  there-and-back route returning to the same trailhead — those should be equal. The
+  gap looks like two vintages of approach data got merged: 4400 is close to WTA's
+  long-standing 4200 ft trailhead-to-summit figure, and 5600 is almost exactly that
+  4200 ft plus the ~1400 ft the Mountaineers attribute to the now-permanent Tupso Pass
+  Road washout (this row's own `road.walkGainFt` already states 1400). No single
+  source gives one authoritative combined total, so flagged rather than guessed.
+- `wa_tooth_and_claw` stores `pitches`=7, matching a 1990 AAC first-ascent write-up
+  (seven pitches, crux on the fifth), but Mountain Project and SuperTopo's modern
+  route pages both list 8 pitches for the same route — a genuine conflict between the
+  original FA account and current guidebook-site consensus, left unchanged.
+- `wa_three_queens_west_peak`'s `access.notes` states a Three Queens Fire closure
+  (Order 06-17-03-2026-44) "effective September 18 through October 31, 2026" with no
+  check-current-conditions hedge (unlike the sibling Middle Peak route's notes for the
+  same closure). That window has passed as of this audit (2026-12-17) and nothing
+  found confirms whether it was rescinded on schedule or extended — flagged for a
+  human to re-verify with Cle Elum Ranger District.
+
+**Clean (6):** `wa_the_west_face`'s FA (Beckey/Beckstad 1965) and FFA (Risse/Tower
+1985) match Mountain Project and SummitPost exactly. `wa_this_my_friend`'s FA
+(Wyatt/Potts, Aug 2020), grade, pitches and length match Mountain Project's own route
+page for this line exactly. `wa_three_fingers_r1` and `wa_three_fingers_r2` both store
+equal, internally-consistent round-trip gain/loss; no source gives a route-specific
+figure for continuing past the lookout to either true summit, so left as unconfirmed
+estimates, not flagged. `wa_three_queens_middle_peak`'s and `wa_three_queens_west_peak`'s
+stored `high_point_ft` (6600 and 6400) match a Three Queens reference exactly; neither
+route's FA could be confirmed or denied. `wa_tiffany_mountain_freezeout_ridge_trail`'s
+coordinates match TopoZone/Wikipedia almost to the decimal, its elevation matches the
+plurality of sources, and its `gain_ft` (1685) matches WTA's own page exactly.
+
+Next batch continues id-ascending from `wa_tooth_and_claw`.
