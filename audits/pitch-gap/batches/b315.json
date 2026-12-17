@@ -1,0 +1,681 @@
+{
+ "co_altar_boy": {
+  "area": "co_cathedral_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Angles left over grassy ledges to a vegetated crack, then slab moves up to a bulge. Serious: protection is poor. Belay at the bulge to keep rope drag down. Off-route variations start near the roof."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 37,
+    "notes": "Follows the end of the roof, then a hand traverse left for about 25-30 feet. Easier 5.6 face climbing leads left to a ledge belay. Runout."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "notes": "About 130 feet. Roughly 50 feet with no gear at the start; angle left on good holds. Enough pieces appear higher to keep it R. Belay in a one-inch crack on the left."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "notes": "About 140 feet. Veer slightly left and piece together placements toward the open-book cracks in orange rock. Belay by a big boulder."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "lengthM": 46,
+    "notes": "Straight up to the left-facing dihedral, pulling right to the face; runout to the main corner. Two 5.9 bulges; belay at the second stance."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "lengthM": 27,
+    "notes": "Joins the traverse of a neighbouring route. Dihedral, then a long traverse left with nothing to clip until its end; a four-foot sling helps. Back right to one hard move below the belay."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "lengthM": 40,
+    "notes": "Short dihedral, then the traverse right past a roof and around the corner for about 50 feet. A cranky bulge reaches a good ledge. Runout in places."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.5",
+    "lengthM": 49,
+    "notes": "Ledges and blocks up to a right-facing V-slot in the last headwall."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106831860"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106831860": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_altar_boy.txt"
+   },
+   "changed": "Wrote 8 pitches; where two grades are listed the harder is used. Two off-route/variation pitches (1b, 1/2c) folded into pitch 1 notes only. Lengths with a tilde left out of lengthM. No bolts/anchors stated.",
+   "pitch_count_found": 8,
+   "other_findings": ""
+  }
+ },
+ "co_ambiguously_uncertain_crag_up_in_the_air": {
+  "area": "co_ambiguously_uncertain_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11-",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Shallow dihedral turning to a hand crack with solid gear, through some bulges to a big roof. The roof is the crux; a #5 cam helps but the fall is clean. Hand crack above to a bolted anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 10,
+    "notes": "Short and exposed. Arete slab with a single bolt that protects the belay from a big fall, then a chimney to a large flat ledge. Trad belay."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 25,
+    "notes": "Rated 5.8 to 5.9 depending on the variation chosen (left, centre or right), all with good gear. Each ends at the bolted rap anchor or the ledge just above it, where third-class ground leads to the top."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "station": "Bolted anchor below the ledge at the top of pitch 3",
+    "anchor": "bolts",
+    "notes": "Rappel to the pitch 1 anchor with a 70 m rope; a 60 m will probably not reach."
+   },
+   {
+    "n": 2,
+    "station": "Pitch 1 bolted anchor",
+    "anchor": "bolts",
+    "notes": "Rappel to the ground."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200982071"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200982071": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_ambiguously_uncertain_crag_up_in_the_air.txt"
+   },
+   "changed": "3 pitches; pitch 3 grade is a range so left out of grade. Two-station rappel table from the stated descent (no per-rap lengths given).",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_andrews_tower_north_face": {
+  "area": "co_andrews_creek_the_gash",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 61,
+    "notes": "About 200 feet of mixed snow and rock, M3 to M4, up the gully."
+   },
+   {
+    "pitch": "2",
+    "grade": "M5",
+    "notes": "Step right into a very steep, sustained corner. After about 60 feet, traverse back left and finish up the upper chimney."
+   },
+   {
+    "pitch": "3",
+    "grade": "M4",
+    "notes": "Very steep snow and M4 ground up under the cornice. At the headwall, a hard left leads to the arete."
+   },
+   {
+    "pitch": "4",
+    "notes": "Turn right along the ridge, mostly snow, linking to the col."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.3",
+    "notes": "Traverse due west on an awkward rock ledge, then up to the summit block. No anchors on top and none needed."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106394356"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106394356": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_andrews_tower_north_face.txt"
+   },
+   "changed": "5 pitches as described; pitch 1 gives a range so no grade. Descent is a downclimb, no rappels.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "co_angel_dust": {
+  "area": "co_e_byrd_s",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begins in a corner, or the crack beside it, and follows broken cracks to a bolted anchor near a big tree. An offwidth on the right near the top finishes at the same anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Takes the thinner crack on the right that holds a small tree, finishing at a bolted anchor. An offwidth to the left is a variation that returns to the main line."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105827221"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105827221": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_angel_dust.txt"
+   },
+   "changed": "2 pitches, no per-pitch grades or lengths stated, so none given.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_anniversary_route": {
+  "area": "co_tan_buttresses_the",
+  "pitch_detail": [
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "notes": "Step left around the arete to the front of the buttress, then easy ground and grassy steps for a little over 100 feet to a grassy ledge. Walk left about 25 feet to belay under a flake system."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "notes": "Into the flake system, then up the arete about 60 feet to another ledge, belaying below a steep hand-and-fist crack."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9+",
+    "notes": "Finishing crack, hands and fists, about 50 feet. A gully on the right bypasses it."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106858424"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106858424": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_anniversary_route.txt"
+   },
+   "changed": "Only pitches 3-5 are described; pitches 1-2 are said to be the first two of another route, so left out. Approximate lengths left out of lengthM.",
+   "pitch_count_found": 3,
+   "other_findings": "Text says pitches 1-2 are the neighbouring Gimp Route's; stored count 5 includes them."
+  }
+ },
+ "co_apple_cider": {
+  "area": "co_g_apple_cider",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Large right-facing flake to below a roof; hand cracks past it, then a chimney. Belay on a left-hand ledge at a bolted anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Broken rock to a boulder or flake top, step over to the crack and follow it to the bolted anchor at the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105827865"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105827865": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_apple_cider.txt"
+   },
+   "changed": "2 pitches, no grades or lengths stated. Descent is two rappels but the stations are not listed, so no rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_aqueduct_flows_12_oz_curls": {
+  "area": "co_aqueduct_flows",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI2+",
+    "lengthM": 30,
+    "notes": "Thin short step of ice, then shrubby low-angle ice for about 75 feet. Little gear. Belay at a good tree on the right."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI3 M3",
+    "crux": true,
+    "notes": "A steep 10-foot section leads to a snow ramp. Left from there up a thick ice ramp to a large icicle; sling it and climb it, using good rock feet on the left. About 90 feet to a tree."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105927368"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105927368": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_aqueduct_flows_12_oz_curls.txt"
+   },
+   "changed": "2 pitches; pitch 2 length is approximate so omitted.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_aretes_baroque_down_palace_free_gothic_pillar": {
+  "area": "co_aretes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11-",
+    "lengthM": 60,
+    "crux": true,
+    "notes": "Left-facing dihedral briefly, then step left to a steep face-holds crack up to a narrow ledge. Traverse the ledge left and belay under a right-facing corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "lengthM": 60,
+    "notes": "Dihedral and crack system to a big pegmatite band, which is crossed up and right (spicy, 5.9+ R). Then back left on easy runout ground to a slingable horn."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11-",
+    "lengthM": 35,
+    "notes": "Starts up an unprotected pegmatite seam for about 20 feet (5.10 R); a fall would hit the ledge. Gear improves, then a steep hand crack to the roof band, around it on the left to a ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10",
+    "lengthM": 60,
+    "notes": "Step left to a groove ending in steep hand jams, then easier. A full rope length."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "lengthM": 60,
+    "notes": "Easier terrain with many possible lines, to a belay under a big bushy chimney."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "lengthM": 70,
+    "notes": "Up the chimney a little, then out right before it gets bushy, cracks and face to the rope's end."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "lengthM": 60,
+    "notes": "Choose-your-own line to the top of the detached pillar."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Downclimb to the notch (5.5), then up to the rim."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122333227"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122333227": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_aretes_baroque_down_palace_free_gothic_pillar.txt"
+   },
+   "changed": "8 pitches matching stored count.",
+   "pitch_count_found": 8,
+   "other_findings": ""
+  }
+ },
+ "co_aretes_og_gothic_pillar_free": {
+  "area": "co_aretes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "lengthM": 50,
+    "notes": "Easy ledges and corners, climbed or scrambled; belay where the crack turns vertical."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 35,
+    "notes": "Crack to a pegmatite band (5.9 R), past it on thin cracks and face to above a small roof left of the crack. Step left to a bolt belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11+",
+    "lengthM": 45,
+    "notes": "Shallow left-facing corner past a bolt and a pin, into an A-frame feature, then arete moves left to a finger crack and a small stance below a red dihedral. Hard sections protect well but easier ground is runout."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.12",
+    "lengthM": 45,
+    "crux": true,
+    "notes": "Straight up the red corner, then stemming past two bolts and a spooky mantel to a diagonal crack with so-so gear. The roof band above is the crux. Hand-crack dihedral to a belay under a giant pegmatite band."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.12-",
+    "lengthM": 45,
+    "crux": true,
+    "notes": "Flake through the pegmatite, insecure traverse left, burly liebacks, then face moves to a splitter overhanging crack of about 40 feet, the crux. Belay on a small ledge above."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "lengthM": 60,
+    "notes": "Route finding pitch, runout. Face up and left to a horizontal roof, undercling right for 60 feet, then straight up small corners and cracks. Belay on a block that wiggles."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.10-",
+    "lengthM": 65,
+    "notes": "Over a juggy bulge and a 60-foot hand crack to a ledge with a detached rock spike. Left up the corner, then easier ground to a ledge under a bushy chimney."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.9",
+    "lengthM": 65,
+    "notes": "Chimney for a full rope length to a ledge."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.9",
+    "lengthM": 60,
+    "notes": "Chimney again to a giant ledge, then blunt arete face with long runouts to the pillar's top."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Downclimb 5.5 to the notch, then climb to the rim."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122344607"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122344607": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_aretes_og_gothic_pillar_free.txt"
+   },
+   "changed": "10 pitches with the text's own numbering; P4 and P5 both name a crux. Aid-line alternatives left out.",
+   "pitch_count_found": 10,
+   "other_findings": "Text lists 10 pitches; stored count is 9."
+  }
+ },
+ "co_aretes_the_ripe_stuff": {
+  "area": "co_aretes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "Left side of the roof on unexciting ground to a ledge. The nearby 5.10- first pitch of a neighbouring route is recommended instead."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Hard left from the ledge on solid rock to a shallow offset seam and an undercling roof, left along it to a right-facing corner, then a hard traverse right into a bigger peg corner about 15 feet above a green bush. R rated; belay wherever the gear is."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9+",
+    "notes": "Peg corner improves into a good corner. Belay left on a stance below the big corner. A runout 9+/10- option goes up and right to link with pitch 4."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10-",
+    "notes": "Chossy corner, traverse under the big roof with care for rope drag, pull a second roof, then a peg groove to a ledge below the steep corner."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11-",
+    "crux": true,
+    "notes": "Overhanging stemming corner with good gear, then hands and wide hands to a belay stance on the right."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9+",
+    "notes": "R rated and hard to protect, to a ledge. Step right to clean rock, then trend back left to the Pink Corner (5.8 R), which has no gear."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.7",
+    "notes": "Corner system to a bivy ledge, then a moderate crack above and right to a big ledge and a double-crack corner. Belay when rope drag builds."
+   },
+   {
+    "pitch": "8-10",
+    "grade": "4th class",
+    "notes": "Merges with a neighbouring arete route: roughly 800 feet of fourth class with short easy fifth sections and loose boulders. A short chimney high up has an exposed 5.7 slab above it."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123110993"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123110993": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_aretes_the_ripe_stuff.txt"
+   },
+   "changed": "Pitches 1-7 individually, 8-10 as one entry as the text does. No lengths stated.",
+   "pitch_count_found": 10,
+   "other_findings": ""
+  }
+ },
+ "co_armaj_das": {
+  "area": "co_pine_cone_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Easy cracks up and right to a stance belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Up and right on slabby face, ending right of an angled dihedral system. Walk off east."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105759723"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105759723": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_armaj_das.txt"
+   },
+   "changed": "2 short pitches, no grades or lengths stated.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_army_route": {
+  "area": "co_sheep_s_nose",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "Original line follows a left-facing dihedral; a repeat found it differently: from the chimney up and right on cracks to a ramp, a runout face stretch, a cave, and past an old pin with a bolt above into a left-facing groove to ledges. Rated 5.8 to 5.9, about 62 m."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9-",
+    "notes": "Slab to another left-facing dihedral and a ledge. A repeat started from the saddle, climbed cracks by the water streak past an old pin, moved right on slabs, then thin moves on a blank slab to a ledge. About 60 m."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8+",
+    "notes": "Crack until it fades, then 5.7 R slab to the summit area. A repeat went right along a horizontal crack into an easy bushy gully for about 40 m, then easy slab to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108134833"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108134833": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_army_route.txt"
+   },
+   "changed": "3 pitches; the text gives two differing accounts per pitch, so lengths are left in notes only and confidence is medium.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_arrow_spire_west_face": {
+  "area": "co_arrow_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 61,
+    "notes": "Up the dihedral; exit right to belay and avoid a chossy stretch of the corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 61,
+    "notes": "Back into the corner past a strenuous chockstone, then out right to belay to dodge more loose rock."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 61,
+    "notes": "Diagonal right around the dihedral's edge onto the face. Better rock but sparse gear; trend right to belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 61,
+    "notes": "Up and slightly left along the weakest line to a chimney or roof feature, such as the left one. Ends at the first comfortable ledge. Above it, about half a rope of easy ground can be simul-climbed or soloed."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8+",
+    "lengthM": 46,
+    "notes": "Steep perfect hand crack that turns into a traverse toward the right edge, then committing unprotected moves to an alcove. Long slings matter."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "lengthM": 18,
+    "crux": true,
+    "notes": "Line of weakness above the alcove; steep but well protected. Crux moves lead into a V-slot straight to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113493957"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113493957": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_arrow_spire_west_face.txt"
+   },
+   "changed": "6 pitches. Descent is rappel into the notch then north couloir with a couple of raps, but stations are not listed, so no rappel table.",
+   "pitch_count_found": 6,
+   "other_findings": ""
+  }
+ },
+ "co_auld_lang_syne": {
+  "area": "co_guard_house",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Off-fingers right-facing dihedral with two bushes, roughly 50 feet, to a wide ledge. Move left along the ledge, past another crack, to the next right-facing dihedral for the belay."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Follows the corner with short face detours to an offwidth/fist bulge, the crux, then more bushes, ramps and easy mantles to a belay ledge just below the local summit."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111774561"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111774561": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_auld_lang_syne.txt"
+   },
+   "changed": "2 pitches, no per-pitch grades. Descent is a single rappel, no table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_b2_archie_bunker": {
+  "area": "co_b2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Bolts up the shallow dihedral to anchors in the overhang. An offset cam about halfway eases a runout."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 30,
+    "crux": true,
+    "anchor": "2 bolts",
+    "notes": "Traverse left a few feet and follow bolts up the dihedral, another offset cam halfway. Face and slab to a short crux, by face or dirty corner."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Gear up a layback corner, exit left to a large ledge, avoiding a loose-looking block near the start. Then scramble 5.5 ground left to the top blocks. Sling a block for the anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200234938"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200234938": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_b2_archie_bunker.txt"
+   },
+   "changed": "3 pitches; bolt counts not stated. Descent is a walk-off.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_baby_helen_s_north_face_drifting_off": {
+  "area": "co_baby_helen_s_north_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 23,
+    "bolts": 7,
+    "notes": "Scramble to a high first bolt, then steepening face to dike jugs at bolt 5. Right at bolt 7 on an easy runout to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 23,
+    "bolts": 6,
+    "crux": true,
+    "notes": "Jug rail up and right to the first bolt, then a mantel crux onto a big ledge. Long easy runout up slab to bolt 3, then stem and chimney to anchors at the base of the large chimney."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203095083"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203095083": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_baby_helen_s_north_face_drifting_off.txt"
+   },
+   "changed": "2 pitches, can be linked as one.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "skip_reasons": {
+  "co_ames_wall_2_ames_ice_chode": "no per-pitch text",
+  "co_ancient_relics": "pitch 1 grade unknown and pitch 2 not climbed by the reporter; too thin",
+  "co_andrews_creek_the_gash_the_production": "stored table already covers the 3 pitches the text describes; text describes no more",
+  "co_arrowhead_2_sister_on_crack": "pitches not described one by one"
+ }
+}
