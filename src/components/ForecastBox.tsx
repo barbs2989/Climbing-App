@@ -354,7 +354,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
        the switch names the point and its height, and the line over the table says it. At mid-mountain the
        "This forecast" row (the summit's printed day) and the off-the-models marks are left out: they are the top's. */
     const m = atMid ? spMid : sp, where = atMid ? midWhere : topWhere;
-    return <ForecastModels head={<DayHead title="FORECAST MODELS" dayLabel={dayName(day, di)} nav={nav} />} rows={m ? modelDays(m, day.date) : []} state={m ? "ok" : (atMid ? spMidErr : spErr) ? "error" : "loading"} showFl={true}
+    return <ForecastModels head={<DayHead title="FORECAST MODELS" dayLabel={dayName(day, di)} date={new Date(day.date + "T12:00:00Z").toLocaleDateString(DLOCALE, { month: "short", day: "numeric", timeZone: "UTC" })} nav={nav} />} rows={m ? modelDays(m, day.date) : []} state={m ? "ok" : (atMid ? spMidErr : spErr) ? "error" : "loading"} showFl={true}
       hours={m ? modelHours(m, day.date, 3) : null} ens={m ? ensembleDay((m as { ens?: unknown }).ens, day.date) : null} split={atMid ? [] : (function () { const f = day.flags.find(function (x) { return x.key === "models-disagree"; }); return f && f.v && Array.isArray((f.v as { over?: unknown }).over) ? (f.v as { over: string[] }).over : []; })()}
       shown={atMid ? null : { hi: s.hi, lo: s.lo, gust: s.gust, rain: s.precip, fl: s.flMean, snow: s.snow, liquid: s.liquid }} where={where} at={atSw} atMid={atMid} onRetry={function () { if (atMid) setSpMidTries(spMidTries + 1); else setSpTries(spTries + 1); }} />;
   })()}
