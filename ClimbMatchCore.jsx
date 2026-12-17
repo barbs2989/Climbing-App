@@ -15,7 +15,7 @@ import { FONT_DISPLAY } from "./lib/fonts.js";
 import { useCountyAt, climbPoint, sarFor, countyPlace } from "./lib/rescueCounty";
 import { EditIconButton as AreaEditIconButton } from "./lib/areaChrome";
 import { DISC_LABELS as DL, DISC_SHORT as DS } from "./lib/discLabels";
-import { USE_DB, supabase } from "./lib/supabase";
+import { USE_DB } from "./lib/supabase";
 import { exportedTrackNotes, waypointCaveat, recordedTrackPts } from "./lib/track";
 import {usePartnerSignals,useVerifiedUsers,useRoutesWithLists,useStateClassics,useMyHomeStatePaths,useStates} from "./lib/db";
 import {searchClean, searchNorm} from "./lib/search";
@@ -2079,8 +2079,6 @@ function gdlabel(cl){var d=gdisc(cl);return d.length<=2?d.join(" · "):d.slice(0
 /* Is this climber a real account rather than a seed one? The id is the only reliable
    signal: a memo may set _real, but a browse row object need not carry it. */
 export function realProfileId(id){return (typeof id==="string"&&/^[0-9a-f]{8}-/.test(id))?id:null;}
-/* One climber's ✓, read with a plain effect. null = unknown (not real, not read yet, or the read failed). */
-export function useRealVerified(id){const rid=realProfileId(id);const [v,setV]=useState(null);useEffect(function(){var on=true;setV(null);if(rid&&supabase)supabase.rpc("verified_user_ids",{p_ids:[rid]}).then(function(r){if(on&&!r.error)setV((r.data||[]).some(function(x){return (typeof x==="string"?x:x&&x.verified_user_ids)===rid;}));},function(){});return function(){on=false;};},[rid]);return rid?v:null;}
 const BADWORDS=["fuck","shit","bitch","cunt","asshole","nigger","faggot","whore","slut","dick","pussy","bastard","retard","wank","twat","prick","cock"];
 function hasVulgarity(str){const t=(str||"").toLowerCase().replace(/[^a-z0-9]/g,"");return !!t&&BADWORDS.some(w=>t.indexOf(w)>=0);}
 
