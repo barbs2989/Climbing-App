@@ -1,0 +1,620 @@
+{
+ "co_south_ramp_cmc_route": {
+  "area": "co_south_ramp",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Gentle ground with good holds and a few cam spots; three recent bolts plus two old quarter-inch bolts. Belay on two newer bolts beneath a hand crack in the visor.",
+    "grade": "5.5 R",
+    "lengthM": 60,
+    "bolts": 3,
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Easiest to go right under the visor and up about 10 m to a two-bolt ledge, then scramble through a notch at roughly 5.2 to get above the visor. No bolts.",
+    "grade": "5.3",
+    "lengthM": 35,
+    "bolts": 0
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202238253"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202238253": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_ramp_cmc_route.txt"
+   },
+   "changed": "Wrote 2 pitches; no rappels (route is not set up for rappel).",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_south_ridge_13": {
+  "area": "co_pierson_point",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Featured slab, slightly runout but easy, then a corner on the left with a 5.8 move high up. Belay at a ledge with an angle piton. The variation uses a hanging dihedral on the left, entered with a 5.9 move about 40 feet up.",
+    "grade": "5.8",
+    "lengthM": 53,
+    "anchor": "angle piton"
+   },
+   {
+    "pitch": "2",
+    "notes": "A small headwall past a pin just above the belay (5.7), easier ground to the arete, right around a small roof, into a slot, and out over another small roof (rope drag). About 190 feet.",
+    "grade": "5.7"
+   },
+   {
+    "pitch": "3",
+    "notes": "Low fourth class to the summit; some unrope. Walk off to the right.",
+    "grade": "4th class"
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106256902"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106256902": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_ridge_13.txt"
+   },
+   "changed": "Wrote 3 pitches; approximate lengths left in notes.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_south_ridge_better_known_as_chase_the_sun": {
+  "area": "co_sunset_flatironette",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start 10 feet uphill of the ridge's lowest point, angle left onto the crest, and follow slab past a notch and a leaning pine to a belay in the second notch. Roughly 180 feet.",
+    "grade": "5.3"
+   },
+   {
+    "pitch": "2",
+    "notes": "The crux. Downclimb the notch, go up a runout groove to a right-leaning roof system (small TCU), and downclimb from the roof to the rib near a big hole as the easiest way past. Belay up and left on the arete. Rated at the Flatiron level F5, about 100 feet."
+   },
+   {
+    "pitch": "3",
+    "notes": "Downclimb to a notch and pass through a tunnel to the east face. Setting the belay at the first good ledge reduces drag. About 100 feet."
+   },
+   {
+    "pitch": "4",
+    "notes": "The tiptoe slab to the false summit, about 180 feet."
+   },
+   {
+    "pitch": "5",
+    "notes": "A short walk to the summit, about 50 feet."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105756631"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105756631": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_ridge_better_known_as_chase_the_sun.txt"
+   },
+   "changed": "Wrote 5 pitches; lengths are approximate so kept in notes.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "co_south_ridge_of_the_thumb": {
+  "area": "co_thumb_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Reached from the southeast side: go up to the big ledge above the school slabs, then left (south) past a few chain anchors to a two-bolt belay at the south end."
+   },
+   {
+    "pitch": "2",
+    "notes": "Wanders up and right above the overhang and then along the ridge to the summit. About 100 feet, somewhat runout but not hard. Belay on boulders, then walk west to a 100-foot rappel from a top anchor.",
+    "lengthM": 30
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105764148"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105764148": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_ridge_of_the_thumb.txt"
+   },
+   "changed": "Wrote 2 pitches; no grades per pitch. Single rappel, so no table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_south_rim_blue_balls": {
+  "area": "co_south_rim",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The crux: a short steep section, then easier ice. A full 60 m rope stretch to a tree with a rappel anchor. WI4, possibly harder if you look for it.",
+    "grade": "WI4",
+    "lengthM": 60,
+    "crux": true
+   },
+   {
+    "pitch": "2",
+    "notes": "Easy ice, about WI2-3, to a tree belay near the top where the gully starts.",
+    "grade": "WI2-3"
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106937552"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106937552": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_rim_blue_balls.txt"
+   },
+   "changed": "Wrote 2 pitches. Descent by v-threads or trees, not itemised.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_south_rim_routes_chimney_chunga": {
+  "area": "co_south_rim_routes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A short double crack, then mantel onto a loose ledge; belay under the roof.",
+    "lengthM": 9
+   },
+   {
+    "pitch": "2",
+    "notes": "Good jams at the roof, then a no-foothold pull with a chickenwing as the crack goes to #6 and #7. Keep a #5 and a #1 back for the anchor.",
+    "lengthM": 37
+   },
+   {
+    "pitch": "3",
+    "notes": "A big chimney, about 70 feet, all the way to the rim."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125207732"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125207732": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_rim_routes_chimney_chunga.txt"
+   },
+   "changed": "Wrote 3 pitches; no per-pitch grades.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_south_rim_routes_wonderland": {
+  "area": "co_south_rim_routes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Finger crack beside the chockstone anchor, straight up a slab past a bolt and an old piton, the bulge on the right pegmatite with vegetation, then a big easy flake. Belay at its top.",
+    "grade": "5.9",
+    "lengthM": 43
+   },
+   {
+    "pitch": "2",
+    "notes": "Left from the belay to an incut hold, back right to a finger crack, a roof with gear underneath, then another crack system with a fixed piton. Larger gear for the anchor.",
+    "grade": "5.9",
+    "lengthM": 46
+   },
+   {
+    "pitch": "3",
+    "notes": "Up and a little left toward the next roof, which has a hand crack on its right. Along the way: three buttonhead bolts, a piton and a fixed nut. Belay on a good stance above the crack. Use larger pieces.",
+    "grade": "5.9",
+    "lengthM": 30
+   },
+   {
+    "pitch": "4",
+    "notes": "Up right and then left through thick bushes to a terrace, then the offwidth, chimney, and a tunnel through the top. Belay in the tunnel; marginal protection, use chockstones.",
+    "grade": "5.8",
+    "lengthM": 61
+   },
+   {
+    "pitch": "5",
+    "notes": "A short pitch to the summit.",
+    "grade": "5.6",
+    "lengthM": 12
+   },
+   {
+    "pitch": "6",
+    "notes": "Downclimb roped from the summit toward the notch and traverse its left side to the notch top.",
+    "grade": "5.4",
+    "lengthM": 15
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201129344"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201129344": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_rim_routes_wonderland.txt"
+   },
+   "changed": "Wrote 6 pitches (stored 5). Rappel table for the two escape raps, in order as the text lists them.",
+   "pitch_count_found": 6,
+   "other_findings": "Stored pitches 5; text describes 6."
+  },
+  "rappel_detail": [
+   {
+    "n": 1,
+    "anchor": "slung stone and locking carabiner",
+    "station": "above the notch",
+    "notes": "Single 70 m rap; then coil the rope and walk down the gully staying left."
+   },
+   {
+    "n": 2,
+    "anchor": "2 buttonheads and a fixed nut",
+    "station": "lower gully",
+    "notes": "Single rap into the gully, then walk out to the gully trail."
+   }
+  ]
+ },
+ "co_south_rim_the_real_blue_creek": {
+  "area": "co_south_rim",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Done as two pitches on a 70 m rope; the first is easier ice.",
+    "grade": "WI3"
+   },
+   {
+    "pitch": "2",
+    "notes": "The harder second pitch.",
+    "grade": "WI4-5"
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105925058"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105925058": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_rim_the_real_blue_creek.txt"
+   },
+   "changed": "Wrote 2 pitches; text is brief but explicit.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_south_san_luis_peak_slabs_the_san_luis_stairmaster": {
+  "area": "co_south_san_luis_peak_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Step onto the right slab of the bushy gully and friction-hike low-angle rock to a big flat shelf of pine needles.",
+    "grade": "5.3"
+   },
+   {
+    "pitch": "2",
+    "notes": "Walk into the next gully, take the right slab on a fun face to another large shelf below a slab wall.",
+    "grade": "5.3"
+   },
+   {
+    "pitch": "3",
+    "notes": "Straight up a shallow corner mid-wall (small cam and stopper), an old piton as you angle left, a sling on a tree, then right to a tree anchor at the wall's top. Easier variations exist.",
+    "grade": "5.7"
+   },
+   {
+    "pitch": "4",
+    "notes": "Gain the ridge apex, downclimb a few moves left, up a big left-facing corner past two old pitons, then toward a slab with a short downclimb, aiming for a shallow dihedral going up right.",
+    "grade": "5.4"
+   },
+   {
+    "pitch": "5",
+    "notes": "Up the corner about 30 feet to a left-bisecting corner, then a sparse slab right, and scrambling along the left-hand exposure to a notch. From the notch a short friction walk reaches the small summit (5.3).",
+    "grade": "5.4"
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125217285"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125217285": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_san_luis_peak_slabs_the_san_luis_stairmaster.txt"
+   },
+   "changed": "Wrote 5 pitches; summit stretch folded into P5. Grades are the party's own estimates.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "co_south_side_slab_sector_down_under_plunder": {
+  "area": "co_south_side_slab_sector",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Bolted slab that stiffens as it goes, past a small roof onto the arete and up to a ledge anchor. Grainy in spots. Roughly 5.9. Can link to a neighbouring route's anchor up and right.",
+    "anchor": "bolted anchor"
+   },
+   {
+    "pitch": "2",
+    "notes": "Right along a ledge to a horn (finger cam protects the move to the bolt), slab past two bolts, flake overlaps with a hand-size cam, a short corner in a small roof, then bolts on feldspar knobs and a left-facing flake that is solid, then left along a ledge to the shared anchor. Mixed bolts and gear to a #2. Roughly 5.9. A 70 m rope is required to rappel."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203021340"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203021340": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_side_slab_sector_down_under_plunder.txt"
+   },
+   "changed": "Wrote 2 pitches; grades hedged in the text so left in notes only.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_south_side_slab_sector_straight_and_narrow": {
+  "area": "co_south_side_slab_sector",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Easy ground beside a shrub island to a long diagonal feature, with one bolt for face moves out of a wide groove. Follow it out, then easy ledges up right to a high bolted anchor. About 150 feet, graded 5.7?. Rap straight down.",
+    "lengthM": 46,
+    "anchor": "bolted anchor"
+   },
+   {
+    "pitch": "2",
+    "notes": "Step back left for slab moves to the first bolt, follow the crack, zig-zag up the knobby face to an overlap, step right to a thin move, then back left on a rail to a horizontal break and two-bolt belay. A 70 m rope or two ropes is needed to rappel.",
+    "grade": "5.10",
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "3",
+    "notes": "Optional pitch to the top, about 5.8."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203021288"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203021288": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_side_slab_sector_straight_and_narrow.txt"
+   },
+   "changed": "Wrote 3 pitches; P3 is optional and its grade is approximate, so left in notes.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_south_slabs_hurtling_somewhere": {
+  "area": "co_south_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Flake jugs on easy ground, through a break in a mini-roof system, stemming between inward-facing flakes to a ledge left of some bushes.",
+    "grade": "5.5",
+    "lengthM": 37
+   },
+   {
+    "pitch": "2",
+    "notes": "More juggy ground to a roof, round its right side to a roomy ledge. Use the huge block for the belay.",
+    "grade": "5.4",
+    "lengthM": 25
+   },
+   {
+    "pitch": "3",
+    "notes": "The crux comes right off the ledge: thin holds and sparse gear for 15 feet (starting up and left feels safer), then a giant ledge halfway where the pitch could be split at about 5.3. Easy ground above; the last 30-40 feet can be scrambled. Belay off a downed trunk.",
+    "grade": "5.6",
+    "lengthM": 50,
+    "crux": true
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201953062"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201953062": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_slabs_hurtling_somewhere.txt"
+   },
+   "changed": "Wrote 3 pitches. Rappel route is described by reference to another page, so no table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_south_southwest_ridge": {
+  "area": "co_twin_peaks",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Featured volcanic tuff on the south-southwest side of the tower, 90 feet into an alcove.",
+    "grade": "5.3",
+    "lengthM": 27
+   },
+   {
+    "pitch": "2",
+    "notes": "A chossy crack system up from the alcove, then right to a series of mantels; the top mantel is the crux, protected by a fixed pin. Hollow spires follow, to more solid rock.",
+    "grade": "5.6 PG-13",
+    "crux": true
+   },
+   {
+    "pitch": "3",
+    "notes": "From the pitch top, a class 3 ramp down to a notch, class 4 out of it to the middle summit, then across an exposed gap and a scramble to the east summit. About 180 feet.",
+    "grade": "5.0",
+    "lengthM": 55
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109212028"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109212028": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_southwest_ridge.txt"
+   },
+   "changed": "Wrote 3 pitches. Single 80-foot rap, no table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_south_wall_2_the_mountaineer_s_route": {
+  "area": "co_south_wall_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the base of the lower shield, a corner and dihedral system by the path of least resistance to the ledge below the main south wall; trad anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Walk about 150 feet left to the start, shared with another route. Blocky ground, then the back of a chimney up and left to a good ledge with a trad belay; a wide chimney straight up then reaches the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201130182"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201130182": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_wall_2_the_mountaineer_s_route.txt"
+   },
+   "changed": "Wrote 2 pitches; the wide chimney finish is unnumbered so folded into P2. Descent options not a station list.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored pitches 3."
+  }
+ },
+ "co_southeast_buttress": {
+  "area": "co_seldom_seen_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Left-facing corner and a small roof.",
+    "grade": "5.9"
+   },
+   {
+    "pitch": "2",
+    "notes": "Past the corner, then up and to the right.",
+    "grade": "5.7"
+   },
+   {
+    "pitch": "3",
+    "notes": "The chimney, then up and right on flakes.",
+    "grade": "5.4"
+   },
+   {
+    "pitch": "4",
+    "notes": "Past a chockstone to the base of the first headwall.",
+    "grade": "5.4"
+   },
+   {
+    "pitch": "5",
+    "notes": "A right-facing corner, then right; belay.",
+    "grade": "5.7"
+   },
+   {
+    "pitch": "6",
+    "notes": "Easy ground to a ramp that slants left to the spire's top.",
+    "grade": "5.7"
+   },
+   {
+    "pitch": "7",
+    "notes": "The line of weakness up and left to a small step.",
+    "grade": "5.9"
+   },
+   {
+    "pitch": "8",
+    "notes": "Round the arete to the right, then up and right to the foot of the big corner.",
+    "grade": "5.8"
+   },
+   {
+    "pitch": "9",
+    "notes": "Twenty feet right, then up and right.",
+    "grade": "5.7"
+   },
+   {
+    "pitch": "10",
+    "notes": "Into the chimney and up it to the top.",
+    "grade": "5.7"
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118212309"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118212309": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_southeast_buttress.txt"
+   },
+   "changed": "Wrote all 10 pitches; no lengths, bolts or anchors given.",
+   "pitch_count_found": 10,
+   "other_findings": ""
+  }
+ },
+ "co_southeast_ridge_8": {
+  "area": "co_hourglass_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Up the lichenous face under a wide crack that angles up left with small trees, aiming for a tree belay on the south edge at the waist of the rock. Only gear: a slung tree at 100 feet and perhaps a #3 above it. About 170 feet.",
+    "lengthM": 52
+   },
+   {
+    "pitch": "2",
+    "notes": "A low-angle crack just right of thin flakes for about 30 feet, then the face to another tree belay. Sparse small gear. About 180 feet.",
+    "lengthM": 55
+   },
+   {
+    "pitch": "3",
+    "notes": "Up and right on blocky ground to a big tree to sling, then straight up to the summit; the most friable rock, though easily avoided."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121604876"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121604876": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_southeast_ridge_8.txt"
+   },
+   "changed": "Wrote 3 pitches; no per-pitch grades.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_southeast_ridge_north_crag": {
+  "area": "co_shanahan_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Nice jugs up the east face to a ledge, right around an overlap and belay. Short."
+   },
+   {
+    "pitch": "2",
+    "notes": "Trend left up the slab to a ledge below a very short overhang."
+   },
+   {
+    "pitch": "3",
+    "notes": "Over the two-move overhang and nice slab to a flat area, then downclimb to a red alcove and belay."
+   },
+   {
+    "pitch": "4",
+    "notes": "Up the red slab and a steep step with a tree, about 5.5, then past slightly suspect flakes to a ledge with a leaning snag.",
+    "grade": "5.5"
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106367407"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106367407": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_southeast_ridge_north_crag.txt"
+   },
+   "changed": "Wrote 4 pitches; the text says lengths are rough guesses (soloed), so none given.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "skip_reasons": {
+  "co_south_rim_routes_fade_to_black": "route described as not completed (OW pitch never redpointed, no full line river to rim)",
+  "co_south_rock_creek_buttress_feel_the_rain_on_your_skin": "no per-pitch text, only 'follow the topo line'",
+  "co_south_side_johnny": "hedged, anecdotal; second pitch only guessed"
+ }
+}
