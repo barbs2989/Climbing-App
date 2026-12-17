@@ -2735,6 +2735,7 @@ function useCuratedLists(logs,routeById){
     {key:"co_cent",icon:"mountain",label:"Colorado Centennials",col:C.teal,scope:"State",total:99,blurb:"Colorado's 100 highest ranked peaks",routes:peakObjectives("co_cent")||inList("co_cent"),doneBy:peakDone},
     {key:"sps",icon:"mountain",label:"Sierra Peaks Section",col:C.blue,scope:"Regional",total:247,blurb:"247 peaks of California's Sierra Nevada",routes:peakObjectives("sps")||inList("sps"),doneBy:peakDone},
     {key:"adk46",icon:"mountain",label:"Adirondack 46",col:C.green,scope:"State",total:46,blurb:"The 46 High Peaks of New York",routes:peakObjectives("adk46")||inList("adk46"),doneBy:peakDone},
+    {key:"id12",icon:"mountain",label:"Idaho 12ers",col:C.blue,scope:"State",total:9,blurb:"The nine peaks over 12,000 feet in Idaho",routes:peakObjectives("id12")||inList("id12"),doneBy:peakDone},
     {key:"ne4k",icon:"mountain",label:"New England 4000-Footers",col:C.orange,scope:"Regional",total:67,blurb:"The 67 peaks of 4,000 feet or more in New Hampshire, Maine and Vermont",routes:peakObjectives("ne4k")||inList("ne4k"),doneBy:peakDone},
     {key:"cascade",icon:"mountain",label:"Cascade Volcanoes",col:C.red,scope:"Regional",total:18,blurb:"Major Cascade Range volcanoes",routes:peakObjectives("cascade")||inList("cascade"),doneBy:peakDone},
     
