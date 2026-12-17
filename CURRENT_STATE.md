@@ -26,6 +26,8 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Route finder results header redone** (owner note: "this text needs a better UI"): the bare "In Northwest Region, Washington · Change area" line is now a *Searching in* card (area name bold, its region under it, *Change area* as a button), and each wall heading on a wall sort is a card with a blue edge: trail small and muted, wall name bold, *Save area* centred beside it. `src/components/RouteFinderPanel.tsx`; see `docs/features/maps-and-area-browser.md`.
+
 - **Snow map less blurry** (owner note: "The snow map is very blurry"): the Snow base layer (`lib/mapKit.jsx`, NASA HLS 30 m passes) now stops enlarging at zoom 14 (was 15; VIIRS 11) and draws enlarged pixels crisp (`.cm-snow-tiles`, `image-rendering: pixelated`, in `index.html`) instead of smoothed. The data stays 30 m; see `docs/features/maps-and-area-browser.md`.
 
 - **About us audited**: it no longer promises "we read every one" (nothing in the app backs that) and now names the real Settings row, *Your data & account*. Version, Feedback and Rate buttons checked and hold ([profile and settings](docs/features/profile-and-settings.md)).
