@@ -1,0 +1,350 @@
+[
+ {
+  "id": "co_mount_columbia_west_slopes",
+  "trailhead": "North Cottonwood Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "North Cottonwood Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=colu2"
+    ],
+    "note": "14ers.com trailhead elevation",
+    "elev": 9900
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Columbia",
+    "distMi": 6.0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=colu2"
+    ],
+    "note": "14ers.com 12 mi round trip, halved",
+    "elev": 14075
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_mount_harvard_south_slopes",
+  "trailhead": "North Cottonwood Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "North Cottonwood Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=harv1"
+    ],
+    "note": "14ers.com",
+    "elev": 9900
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Harvard",
+    "distMi": 6.875,
+    "sources": [
+     "https://www.14ers.com/route.php?route=harv1"
+    ],
+    "note": "14ers.com 13.75 mi round trip, halved",
+    "elev": 14424
+   }
+  ],
+  "unresolved": "Intermediate distances (bridges, junction, Horn Fork) not plainly stated one way."
+ },
+ {
+  "id": "co_mount_massive_east_slopes",
+  "trailhead": "Mount Massive Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Mount Massive Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=mass1"
+    ],
+    "note": "14ers.com parking elevation",
+    "elev": 10080
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Massive",
+    "distMi": 6.875,
+    "sources": [
+     "https://www.14ers.com/route.php?route=mass1"
+    ],
+    "note": "14ers.com 13.75 mi round trip, halved",
+    "elev": 14427
+   }
+  ],
+  "unresolved": "Creek crossings given only as 'about' figures; left out."
+ },
+ {
+  "id": "co_mount_oklahoma_southeast_slopes",
+  "trailhead": "North Halfmoon Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "North Halfmoon Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/mount-oklahoma"
+    ],
+    "note": "climb13ers",
+    "elev": 10560
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Oklahoma",
+    "distMi": 4.0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/mount-oklahoma"
+    ],
+    "note": "climb13ers 8 mi round trip, halved",
+    "elev": 13843
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_mount_ouray_west_ridge",
+  "trailhead": "Marshall Pass Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Marshall Pass Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.cmc.org/education-adventure/trips/routes-places/mt-ouray"
+    ],
+    "note": "CMC trailhead name"
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Ouray",
+    "distMi": 3.2,
+    "sources": [
+     "https://www.cmc.org/education-adventure/trips/routes-places/mt-ouray"
+    ],
+    "note": "CMC 6.4 mi round trip from Marshall Pass TH, halved",
+    "elev": 13979
+   }
+  ],
+  "unresolved": "Other sources give 6.3-6.6 mi round trip; CMC figure used."
+ },
+ {
+  "id": "co_mount_yale_southwest_slopes",
+  "trailhead": "Denny Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Denny Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=yale1"
+    ],
+    "note": "14ers.com",
+    "elev": 9900
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Yale",
+    "distMi": 4.75,
+    "sources": [
+     "https://www.14ers.com/route.php?route=yale1"
+    ],
+    "note": "14ers.com 9.5 mi round trip, halved",
+    "elev": 14200
+   }
+  ],
+  "unresolved": "Log bridge / Hartenstein junction given only as approximate."
+ },
+ {
+  "id": "co_north_apostle_southwest_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Winfield trailhead sources conflict (11.6 mi round trip page disputes itself); no clean distance."
+ },
+ {
+  "id": "co_tabeguache_peak_via_mount_shavano",
+  "trailhead": "Shavano/Tabeguache Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Shavano/Tabeguache Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=tabe2"
+    ],
+    "note": "14ers.com",
+    "elev": 9750
+   },
+   {
+    "type": "Summit",
+    "name": "Tabeguache Peak",
+    "distMi": 6.0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=tabe2"
+    ],
+    "note": "14ers.com 12 mi round trip, halved",
+    "elev": 14158
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_west_face_direct_aka_routt_county_choss_rodeo",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP text describes off-trail approach from a saddle, no distance."
+ },
+ {
+  "id": "co_cosmic_chimney_right",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP says only due east of Mica Lake; no distance found."
+ },
+ {
+  "id": "co_posel_wachtel_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP gives a 1,200 ft climb from Gilpin Creek trail, no distance."
+ },
+ {
+  "id": "co_west_face_8",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Hard approach given as 1,800 vertical ft; no distance stated."
+ },
+ {
+  "id": "co_atlantic_peak_north_ridge",
+  "trailhead": "McCullough Gulch Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "McCullough Gulch Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/crystal-peak"
+    ],
+    "note": "climb13ers",
+    "elev": 11040
+   },
+   {
+    "type": "Summit",
+    "name": "Atlantic Peak",
+    "distMi": 4.25,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/crystal-peak",
+     "https://www.14ers.com/route.php?route=atla1"
+    ],
+    "note": "climb13ers states TH to Atlantic 4.25 mi (North Ridge approach); summit height from 14ers.com",
+    "elev": 13856
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_crystal_peak_northeast_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Only the Atlantic-Pacific-Crystal loop on SW ridge was stated; not this route's approach."
+ },
+ {
+  "id": "co_fletcher_mountain_southeast_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Only a 6.6 mi total of unstated type found."
+ },
+ {
+  "id": "co_pacific_peak_east_slopes",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No East Slopes distance found."
+ },
+ {
+  "id": "ct_4th_class_gully",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published approach found."
+ },
+ {
+  "id": "ct_class_4_scramble",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published approach found."
+ },
+ {
+  "id": "id_bighorn_crags_litner_group_of_peaks_pace_setter",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Ship Island Lake distance not found."
+ },
+ {
+  "id": "id_east_ridge_middle_canyon_approach",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No distance found."
+ },
+ {
+  "id": "id_howe_the_west_was_won",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No distance found."
+ },
+ {
+  "id": "id_pizza_boy_s_revenge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No distance found."
+ },
+ {
+  "id": "id_mt_idaho_east_face_mountaineer_s_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Merriam Lake sources conflict (2.0 vs 3.7 mi); left out."
+ },
+ {
+  "id": "id_mullladymillsap",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No distance found."
+ },
+ {
+  "id": "id_short_and_savage",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP: just over fifty meters off the road; not a trail distance."
+ },
+ {
+  "id": "id_the_high_lonesome",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No distance found."
+ },
+ {
+  "id": "id_south_rib",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Warbonnet/Feather Lake approach distance not found."
+ },
+ {
+  "id": "id_ping_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Tin Cup to El Capitan distance not found."
+ },
+ {
+  "id": "id_unknown",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No distance found."
+ },
+ {
+  "id": "id_tiptoes",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Hell Roaring Lake distances conflict (2.7/4/4.9 mi by trailhead); left out."
+ }
+]
