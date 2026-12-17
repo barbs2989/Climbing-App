@@ -1,0 +1,73 @@
+{
+  "id_southwest_ridge": {
+    "area": "id_mt_borah",
+    "set": {
+      "overview": "The southwest ridge is the standard way up Idaho's highest summit, 12,662 ft, in the Lost River Range. It is a long, steep hike and class 3 scramble that gains more than 5,000 ft in under five miles. The crux is the rocky step onto Chicken Out Ridge and the exposed, often snowy knife-edge beyond it, with no way around.",
+      "approach": "Turn off US-93 north of Mackay onto the signed gravel road to the Borah trailhead, then drive to its end at roughly 7,200 to 7,450 ft. A well-built trail leaves the lot, passes a saddle east of Point 8714 and reaches treeline. It then becomes a steep, zigzagging climbers' path that works up the southwest ridge to the main crest at Point 11898, where the scrambling starts at the foot of Chicken Out Ridge.",
+      "descent_text": "Go back down the way you climbed. Reverse the summit ridge to the saddle, re-cross the exposed knife-edge, downclimb Chicken Out Ridge with care, then follow the climbers' path and trail to the trailhead. Trekking poles help on the steep lower slope.",
+      "season": "Jul-Sep",
+      "hazards": [
+        "Exposed knife-edge ridge beyond Chicken Out Ridge, where a fall could be long",
+        "Snow or ice on the lower rocky section early in the season; an ice axe is advised then",
+        "Afternoon thunderstorms with no shelter above treeline",
+        "Loose rock on the upper talus slopes"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": ["https://idahoaclimbingguide.com/mount-borah-standard-route", "https://summitpost.org/southwest-chicken-out-ridge/155410"],
+      "confidence": "medium",
+      "notes": "Season window inferred from summer-crowd and early-season snow statements, no explicit months. Gain already stored; dist skipped (3.4 vs 4+ miles disagree, not in fill)."
+    }
+  },
+  "id_leatherman_peak_west_ridge": {
+    "area": "id_leatherman_peak",
+    "set": {
+      "season": "Jun-Sep"
+    },
+    "ledger": [],
+    "review": {
+      "sources": ["https://summitpost.org/southwest-face/159476"],
+      "confidence": "low",
+      "notes": "Window from a statement that snow gear is needed outside mid-June to mid-September. Gain/distance skipped: only a round-trip figure on a page whose route identity is disputed."
+    }
+  },
+  "ca_north_palisade_clyde_couloir": {
+    "area": "ca_north_palisade",
+    "set": {
+      "approach": "Drive from Big Pine up to the old Glacier Lodge site in the North Fork of Big Pine Creek and park in the paved lot. Hike the trail past the ranger cabin and the lakes, then take the left fork toward Sam Mack Meadows. Continue to the high camp near the glacier edge, then cross the Palisade Glacier to the base of the couloir, where the bergschrund guards the start.",
+      "descent_text": "Go back the way you came: from the top, rappel from the stations on the north side of the couloir's rock, using caution with old slings, and continue down to the glacier and the trail. Leave the couloir as early as possible to reduce exposure to falling debris.",
+      "hazards": [
+        "Bergschrund at the base, often wider and steeper than on neighbouring couloirs, needing steep ice climbing in some years",
+        "Rockfall funnelled by the narrow couloir; leave it early",
+        "Icefall from meltwater freezing on the left wall overnight and breaking off in the day",
+        "Fatal accidents on this route in the past from rockfall, icefall and rotten ice"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": ["https://www.summitpost.org/view_object.php?object_id=213924"],
+      "confidence": "medium",
+      "notes": "Single page. Gain, distance and season skipped: no figures or months stated."
+    }
+  },
+  "ca_swiss_arete": {
+    "area": "ca_mt_sill",
+    "set": {
+      "approach": "Park at the Glacier Lodge hiker lot above Big Pine and follow the North Fork of Big Pine Creek trail about 8.5 miles, passing the lakes and Temple Crag, to the Glacier Trail turnoff toward Sam Mack Meadows. Cross the meadow stream, follow cairns up the moraine to the glacier camp, then cross the Palisade Glacier to Glacier Notch. A short gully and the L-shaped couloir lead to the foot of the arete.",
+      "descent_text": "Descend Sill's west ridge over class 2 blocks, following cairns to angle onto the west face. Downclimb or rappel a steep class 4 half-pitch, then traverse class 3 ledges toward the notch between Apex Peak and Sill and drop the L-shaped couloir to Glacier Notch. Rappel stations are in place. Cross the glacier and hike out the way you came in.",
+      "hazards": [
+        "Early-season snow on the descent ledges, which makes rappelling the safer choice",
+        "Exposed step-around crux about halfway up the arete",
+        "The return route down the west face is hard to find",
+        "Blocky terrain at the start and high altitude from the long approach"
+      ]
+    },
+    "ledger": [],
+    "review": {
+      "sources": ["https://www.alpineinstitute.com/route-profile-mt-sill-swiss-ar-te-5-7/", "https://www.summitpost.org/route/156548/swiss-ar-te.html"],
+      "confidence": "medium",
+      "notes": "Gain skipped: one source says 6,100 ft but it is below summit minus trailhead elevation. Distance and season not stated."
+    }
+  }
+}

@@ -37,7 +37,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   button (signed out, Contributions) the number stays inside the profile button, so the whole row still opens
   the profile. `scripts/oneoff/probe-ranks-row-a11y.mjs` drives it signed in and as a guest, with axe (13/13).
 - **Climbing type** (All, Sport, Trad, Top rope, Bouldering, Alpine, Mountaineering, Scrambling, Ice, Mixed, Aid)
-  and **Ranking**, grouped Performance · Lists · Reliability · Community. Which boards a type offers is the `ids`
+  and **Ranking**, grouped Performance · Lists · This month · Community (no Reliability group: Belay and Vouched boards are gone). Which boards a type offers is the `ids`
   list in `Leaderboards`: Send points on every graded type (not Mountaineering/Scrambling, whose class grades weigh
   nothing), Onsight points on sport/trad/bouldering, Peaks on the three peak types. **Logged and Total sends were removed**
   (owner, 2026-12-02: Logged counted attempts and was the easiest to pad, Days already rewards getting out; Total sends
@@ -95,6 +95,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
 
 ## 2. How it works — the scoring (audited 2026-10-15, 0323)
 Every number for a real climber comes from `leaderboard()` on the server; the client only picks a column and sorts.
+**Logging a climb refreshes the board without a reload**: the Logbook's own numbers come from the `logs` state, and the server boards (`leaderboard`, `leaderboard-top-climbs`, `rank_breakdown`) are named in `logReaders` (`lib/db-logs.js`), so every create, edit and delete of a log re-reads them once the write has landed. The `version` signature in `Leaderboards` alone was not enough: it changes before the write commits and ignores edits that change scoring (summit flag, photo, track).
 - **Who comes back (0379, 0568)**: the server values every board the tab offers (every
   Climbing type × every Ranking) and returns each climber who places in the TOP 100 of any of them, plus you — so each
   board's top 100 is exact however many climbers a scope holds. Your row carries `stats.standing`,

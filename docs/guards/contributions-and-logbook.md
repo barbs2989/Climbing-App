@@ -796,3 +796,6 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **What it cannot see:** it reads text, not behaviour. That the rate limit or the CHECK actually refuse a row is the
     database's to prove (`check:migration-replay` only proves the migration applies); the banner rendering is the
     browser walks'. The Review desk queue is not covered here.
+
+
+**List pages round 3 (2026-12-17).** Fifty Classics, Desert Towers, California 14ers leftovers, Idaho 12ers and Cascade volcano worklists (`research-data/list-pages-2026-11-26/ctx3/`, 91 routes): only 6 routes had a field a page for THIS line supported (`batch3-apply.json`, rollback-apply6.json); 3 agents opened pages for 36 routes and the rest returned nothing usable (SummitPost-only descriptions, shared-trailhead figures belonging to another line, season never stated). Do not rerun without a new source such as a licensed guidebook.

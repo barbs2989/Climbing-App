@@ -1,0 +1,553 @@
+{
+ "skip_reasons": {
+  "bc_mount_gandalf_a_red_sun_rises": "stored pitch_detail already as complete as the text allows; no rappel stations listed",
+  "bc_mount_gimli_kristiansen_croston_direct_start": "pitch numbering in text skips P4 and runs inconsistently; unsafe to table",
+  "bc_mount_gimli_rumble_in_the_jungle": "terse grade listing only",
+  "bc_mount_gimli_sailor_jerry": "terse grade listing only",
+  "bc_mt_arrowsmith_tsuchinshan_atlas": "unfinished route: pitch 3 not yet climbed",
+  "bc_nicolum_knob_to_bolt_or_not_to_bee": "only pitch 1 graded; rest narrative"
+ },
+ "bc_mount_bryce_3_507m_rice_cooker": {
+  "area": "bc_mount_bryce_3_507m",
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 60,
+    "anchor": "tat on a tree",
+    "station": "Tree with tat, found by following the obvious ledge to climber's left",
+    "notes": "Full 60 m rope length."
+   },
+   {
+    "n": 2,
+    "lengthM": 60,
+    "anchor": "fixed nuts",
+    "station": "Fixed nuts",
+    "notes": "Full 60 m, ending across the gully."
+   },
+   {
+    "n": 3,
+    "lengthM": 60,
+    "anchor": "fixed nuts",
+    "station": "Fixed nuts",
+    "notes": "A full 60 m rope drops onto grass. Walk down to the final tree."
+   },
+   {
+    "n": 4,
+    "anchor": "tat on a tree",
+    "station": "Tree with tat",
+    "notes": "Rappel to the ground."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123571076"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123571076": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_mount_bryce_3_507m_rice_cooker.txt"
+   },
+   "changed": "Stored 7-pitch table already matches the text, left alone. Wrote the 4-rappel descent listed station by station.",
+   "pitch_count_found": 7,
+   "other_findings": ""
+  }
+ },
+ "bc_mount_gimli_kristiansen_croston": {
+  "area": "bc_mount_gimli",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "Thin right-facing flakes lead to a large ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "notes": "Angle up leftward across to a wide ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "notes": "Big left-facing flakes and corners, finishing with a jam crack in the headwall that ends in a comfortable alcove."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10d",
+    "notes": "Steep, well-holded rock with one bolt, leading into an extended layback and finger crack."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11+",
+    "notes": "Traverse right to a large bolted left-facing corner. The short crux can be muscled or aided on the bolts (5.9 C1 that way). Above, a steep roof goes on positive holds at 5.10a, then a ramble at 5.7 reaches the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108292628"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108292628": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_mount_gimli_kristiansen_croston.txt"
+   },
+   "changed": "Text numbers pitches 1-5; the roof (5.10a) and the final ramble (5.7) follow P5 unnumbered, so they are put in P5 notes only, not given their own labels",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "bc_mount_klapperhorn_aussi_beau_que_c_en_a_l_air": {
+  "area": "bc_mount_klapperhorn",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI5+",
+    "notes": "Two ice curtains, ending at a cave on the left."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI5+",
+    "notes": "A bigger curtain to a large ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI4",
+    "notes": "A single step, reached by a short walk up the snowy ledge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122044686"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122044686": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_mount_klapperhorn_aussi_beau_que_c_en_a_l_air.txt"
+   },
+   "changed": "3 pitches with grades; no lengths. Descent on threads, no station table",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_mount_klapperhorn_harder_than_it_looks": {
+  "area": "bc_mount_klapperhorn",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3",
+    "lengthM": 20,
+    "notes": "Short step up to the foot of the long flow."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4",
+    "lengthM": 30,
+    "notes": "Gentler at start and finish with a steep middle. Belay above the steep part, or link into pitch 3."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI3",
+    "lengthM": 40,
+    "notes": "Easy-angled ice, then a snow slope, brings you under the last flow."
+   },
+   {
+    "pitch": "4",
+    "grade": "WI4",
+    "lengthM": 35,
+    "notes": "The final ice curtain."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121954651"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121954651": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_mount_klapperhorn_harder_than_it_looks.txt"
+   },
+   "changed": "4 pitches with grades and lengths; descent on v-threads, no table",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "bc_mt_stephen_twisted": {
+  "area": "bc_mt_stephen",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3",
+    "lengthM": 35,
+    "notes": "Ice on the right to a snow ledge, then traverse left to old pins under a rock roof. Belay there and back it up with the pins."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4-5+",
+    "lengthM": 55,
+    "notes": "Steep, technical ice to a ledge, with a good ice belay stance on the right."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI4",
+    "lengthM": 20,
+    "notes": "Narrow gully between rock walls to an ice belay under a large boulder. A steel cable a little higher is an awkward alternative belay."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112549675"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112549675": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_mt_stephen_twisted.txt"
+   },
+   "changed": "3 pitches with grades and lengths. Descent is from v-threads",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_mt_wells_secret_cliff_butchered_gardens": {
+  "area": "bc_mt_wells_secret_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "lengthM": 28,
+    "crux": true,
+    "notes": "Fully bolted. Mossy 5.8-5.9 start, then a three-move boulder problem with a mantle at the roof, and more 5.8-5.9 on solid rock."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "lengthM": 15,
+    "notes": "All trad: steep, thin cracks."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126875432"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126875432": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_mt_wells_secret_cliff_butchered_gardens.txt"
+   },
+   "changed": "2 pitches with grades and lengths",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_mt_wells_slabs_upper_left_do_it_left": {
+  "area": "bc_mt_wells_slabs_upper_left",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 25,
+    "anchor": "bolts with rap rings",
+    "notes": "Trad. Short dike, then the crack in a left-facing corner. Where it fades, clip a bolt and step onto the slab to a ledge. Mostly 5.5 with one or two 5.8 slab moves."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 25,
+    "anchor": "bolts with rap rings",
+    "notes": "Sport, amply bolted, on features along the right side of the arete."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 27,
+    "anchor": "bolts with rap rings",
+    "notes": "Trad. Crack and grassy ledges in alpine style to the top anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126845834"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126845834": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_mt_wells_slabs_upper_left_do_it_left.txt"
+   },
+   "changed": "3 pitches with grades and lengths; all anchors bolted with rap rings",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_new_delhi_cliff_the_ganges": {
+  "area": "bc_new_delhi_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "anchor": "bolted",
+    "notes": "A moss-streaked crack turns into a dihedral facing left after about 10 m; a ramp above gains a roomy ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "lengthM": 25,
+    "anchor": "gear",
+    "notes": "Right along the ledge to a left-leaning crack, up to a huge block and undercling out left. Gear belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11c",
+    "notes": "Short, 10-15 m. Moderate layback to a bolt guarding a tricky move to a bolted anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10d",
+    "notes": "Long, slightly dirty pitch up the dihedral; a #4 and #5 Camalot help. One bolt covers the move left into the closing slot, after which it eases. The bolted anchor can be skipped for a belay in the trees."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11d",
+    "crux": true,
+    "notes": "Roughly 20-25 m. The crack looks flared but takes good gear; finger to tight hands with a well-defined crux near the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126584256"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126584256": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_new_delhi_cliff_the_ganges.txt"
+   },
+   "changed": "5 pitches with grades; lengths where stated (ranges in notes). Descent: rappel with a 60 m rope, no table",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "bc_no_signal_hungry_mice": {
+  "area": "bc_no_signal",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 25,
+    "bolts": 4,
+    "notes": "Easy start; linking with pitch 2 is suggested."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 32,
+    "bolts": 5,
+    "notes": "Bolted."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 35,
+    "bolts": 10,
+    "notes": "Short crux section."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 37,
+    "bolts": 7,
+    "notes": "Bolted."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6",
+    "lengthM": 30,
+    "bolts": 4,
+    "notes": "Bolted."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "lengthM": 33,
+    "bolts": 8,
+    "notes": "Bolted; its anchor is the top of the lower rappel line."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.4",
+    "lengthM": 40,
+    "bolts": 5,
+    "notes": "Exposed traverse with a short crux."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.4",
+    "lengthM": 65,
+    "bolts": 8,
+    "notes": "Low fifth class that turns into third class."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.9",
+    "lengthM": 36,
+    "bolts": 8,
+    "notes": "Bolted."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.8",
+    "lengthM": 35,
+    "bolts": 9,
+    "notes": "Final pitch."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203859515"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203859515": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_no_signal_hungry_mice.txt"
+   },
+   "changed": "10 pitches with grades, lengths, bolt counts. Descent is described in prose, not as a station-by-station table, so no rappel table",
+   "pitch_count_found": 10,
+   "other_findings": ""
+  }
+ },
+ "bc_north_apron_calculus_direct": {
+  "area": "bc_north_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "gear belay",
+    "notes": "Pass the bolt onto the slab to its right, then shift right to a dihedral. A tricky entry gets you into it; follow it about 40-50 ft until flakes appear, and trend right on them to a slanting ledge below several cracks. Build a gear belay. Shared start with Start from Scratch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "anchor": "2 bolts",
+    "notes": "Steep hand crack, then slightly left on cracks and a face with pods to a two-bolt anchor a few feet right. You are then at the base of Calculus Crack. Road noise makes talking to your partner hard."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109399403"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109399403": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_north_apron_calculus_direct.txt"
+   },
+   "changed": "2 pitches with grades; no lengths",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_north_apron_crack_slabbeth": {
+  "area": "bc_north_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "First 40 ft is hard friction, fairly well bolted; an alternate start at 5.10b joins after it. Last 20 ft is a slippery crack to a bolted belay below an overlap. Bolts are far apart, so not a sport pitch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "notes": "Short. Move left beneath the overlap and climb a corner by smearing and small edges on its right side, with fingertips in the crack and a few stems. Finger-size nuts and cams; a #3 or #3.5 under the overlap covers the moves off the belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Ends in the small stand of trees where St. Vitus Dance, Calculus Crack and Vector begin."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106018620"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106018620": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_north_apron_crack_slabbeth.txt"
+   },
+   "changed": "3 pitches (stored count 2); no P1 grade written since the text only gives the route grade and a 10b alternate start",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_north_apron_diamondback": {
+  "area": "bc_north_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The jagged crack. A nut tool will probably be needed for cleaning."
+   },
+   {
+    "pitch": "2",
+    "notes": "Step right around the bulge and follow the crack up to Broadway Ledge. Sustained at about 5.9 with good protection, then a crux slab section where your gear ends up below your feet; it ends with a good hold and protection."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106204041"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106204041": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_north_apron_diamondback.txt"
+   },
+   "changed": "2 pitches; no pitch grades or lengths stated for P1, P2 described as sustained 5.9 with a crux",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_north_apron_no_saints_left": {
+  "area": "bc_north_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a",
+    "anchor": "2 bolts",
+    "notes": "Lichen-covered slab left of Saint Vitus' Dance, well bolted by apron standards, with a hand crack near the top."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "notes": "Broken cracks that come close to or touch pitch 2 of Saint Vitus' Dance, then back left up a bulge with interesting moves protected by two bolts at the crux."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "notes": "Short low-angle hand crack, then a long, easy but runout friction slab. The belay is atop Calculus Crack. A 70 m rope does not reach the trees without simul-climbing."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202998040"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202998040": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_north_apron_no_saints_left.txt"
+   },
+   "changed": "3 pitches with grades; no lengths",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_north_apron_start_from_scratch": {
+  "area": "bc_north_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 20,
+    "bolts": 1,
+    "anchor": "bolted",
+    "notes": "Scramble to a steep wall fronted by two big trees. Behind the left one, twin finger cracks merge into shallow opposing corners. One bolt, then a ledge with an anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Face climb right past a bolt and traverse into the main corner. Its roof proves easier than it appears. The easy crack above runs 10 m; then go right to the Calculus Crack belay, which is bolted."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107230078"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107230078": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_north_apron_start_from_scratch.txt"
+   },
+   "changed": "2 pitches; P2 has no grade stated",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ }
+}

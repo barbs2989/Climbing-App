@@ -1,0 +1,377 @@
+{
+"id_hyndman_peak_east_ridge": {
+ "area": "id_hyndman_peak",
+ "facts": {
+  "overview": [
+   {"fact": "Hyndman Peak is 12,009 ft, the tallest summit in the Pioneer range and ninth tallest in Idaho; the east ridge is class 2, the north ridge class 3-4", "url": "https://climbingidaho.com/peaks/hyndman.html"},
+   {"fact": "East Ridge is the route most people use and is considered one of the easier Idaho 12ers; the upper ridge is mostly loose rubble with a use trail", "url": "https://www.idahoaclimbingguide.com/bookupdates/hyndman-peak-12009"},
+   {"fact": "Only Class II route among Idaho's 12ers (the others are III or harder); last stretch from the Hyndman/Old Hyndman saddle is an unexposed scramble, rock on the right side is a little more stable", "url": "https://summitpost.org/east-ridge/159480"}
+  ],
+  "approach": [
+   {"fact": "Park at the trailhead at the confluence of North Fork Hyndman Creek and Hyndman Creek, cross Hyndman Creek on a footbridge and follow an old jeep road through aspens and meadows", "url": "https://climbingidaho.com/peaks/hyndman.html"},
+   {"fact": "About 2 flat miles of old jeep road before the real climbing starts (some people bike it and stash bikes in trees); at the fork near the base of Cobb Peak stay left onto a single-track that climbs about 800 ft in one mile up a sagebrush hill", "url": "https://www.idahoaclimbingguide.com/bookupdates/hyndman-peak-12009"},
+   {"fact": "Past a small pond and sheepherder tarp the trail crosses Hyndman Creek in trees, climbs one more treeless hill, passes small waterfalls and enters Hyndman Basin; the trail fades in the basin and the goal is the saddle between Hyndman and Old Hyndman", "url": "https://climbingidaho.com/peaks/hyndman.html"},
+   {"fact": "Small lake (Hyndman Lake) sits below the saddle, may dry in low-snow years, snow banks linger there into August; creek from it is a water source", "url": "https://climbingidaho.com/peaks/hyndman.html"},
+   {"fact": "Leave the road near 7,900 ft and head north; the trail is clear to the 9,800 ft bowl where it may be lost, keep heading for the saddle", "url": "https://summitpost.org/east-ridge/159480"}
+  ],
+  "descent_text": [
+   {"fact": "Out and back by the same line: the page describes a round trip of about 12 miles and 5,000 ft of climbing", "url": "https://summitpost.org/east-ridge/159480"}
+  ],
+  "season": [],
+  "hazards": [
+   {"fact": "Loose unconsolidated rubble on the east ridge", "url": "https://www.idahoaclimbingguide.com/bookupdates/hyndman-peak-12009"},
+   {"fact": "Mountain goats on the talus slopes of Old Hyndman near the saddle; snow can remain in the upper basin into August", "url": "https://climbingidaho.com/peaks/hyndman.html"},
+   {"fact": "Trail fades in the open basin so route-finding toward the saddle is needed", "url": "https://summitpost.org/east-ridge/159480"}
+  ],
+  "approach_logistics": [
+   {"fact": "From Hailey/Highway 75 turn east onto the East Fork Wood River road, drive past Triumph and take the left fork onto Forest Service road 203 to the trailhead at the North Fork Hyndman Creek / Hyndman Creek confluence", "url": "https://climbingidaho.com/peaks/hyndman.html"},
+   {"fact": "About 5 miles from the fork past Triumph to the trailhead", "url": "https://summitpost.org/east-ridge/159480"},
+   {"fact": "Access road listed in the guide as North Fork Hyndman Creek Road", "url": "https://www.idahoaclimbingguide.com/bookupdates/hyndman-peak-12009"}
+  ],
+  "trailhead": {"name": "Hyndman Creek trailhead (North Fork Hyndman Creek, FS 203)"},
+  "gain_ft": [
+   {"value": 5000, "fact": "5,000 ft of gain, 6 miles from trailhead to top", "url": "https://climbingidaho.com/peaks/hyndman.html"},
+   {"value": 5000, "fact": "about 12 miles round trip and 5,000 vertical ft", "url": "https://summitpost.org/east-ridge/159480"}
+  ],
+  "dist": [
+   {"miles": 6, "kind": "one way", "fact": "6 miles trailhead to summit", "url": "https://climbingidaho.com/peaks/hyndman.html"},
+   {"miles": 12, "kind": "round trip", "fact": "12 miles round trip", "url": "https://summitpost.org/east-ridge/159480"}
+  ]
+ },
+ "sources": ["https://climbingidaho.com/peaks/hyndman.html","https://www.idahoaclimbingguide.com/bookupdates/hyndman-peak-12009","https://summitpost.org/east-ridge/159480"],
+ "doubts": "No season window found on a page. Stored dist_km 9.7 = 6 mi one way, consistent."
+},
+"id_leatherman_peak_west_ridge": {
+ "area": "id_leatherman_peak",
+ "facts": {
+  "overview": [
+   {"fact": "Leatherman Peak, 12,228 ft, is Idaho's second highest, in the Lost River Range; West Ridge is rated Class 3+ and was once the standard route, now less used than the northeast route", "url": "https://www.idahoaclimbingguide.com/bookupdates/leatherman-peak-12228"},
+   {"fact": "Class 3 moves are not hard but the ridge is steep and broken; the lower half is easy, the upper half genuinely steep and loose", "url": "https://www.idahoaclimbingguide.com/bookupdates/leatherman-peak-12228"},
+   {"fact": "From Leatherman Pass the route winds through gullies and ledges on the north side of the ridge rather than the crest, avoiding steps and notches; rated nothing harder than a delicate class 3", "url": "https://summitpost.org/the-west-ridge/169313"}
+  ],
+  "approach": [
+   {"fact": "Climbers approach from the west via Sawmill Gulch: a trail with occasional cairns leads up the gulch to a flat area at about 9,600 ft, then it is off-trail to Leatherman Pass with ambiguous route-finding and loose ground", "url": "https://www.idahoaclimbingguide.com/bookupdates/leatherman-peak-12228"},
+   {"fact": "The Sawmill Gulch trail leaves the old road at the first bend/switchback (marked by a small cairn), is faint in places, climbs to Sawmill Pass (meadows, whitebark pine, streams), then sidehills left to the desolate Leatherman Pass; the west ridge rises from the pass", "url": "https://summitpost.org/the-west-ridge/169313"}
+  ],
+  "descent_text": [
+   {"fact": "Descent is back down the same ridge, which is loose and rockfall-prone", "url": "https://summitpost.org/the-west-ridge/169313"}
+  ],
+  "season": [],
+  "hazards": [
+   {"fact": "Rockfall: steep broken ridge, care needed especially with more than one party on it", "url": "https://www.idahoaclimbingguide.com/bookupdates/leatherman-peak-12228"},
+   {"fact": "Rotten rock with showers of rockfall especially descending; shady spots with snow would make it harder", "url": "https://summitpost.org/the-west-ridge/169313"},
+   {"fact": "West-side access road requires 4WD and rough-road skill; west access has deteriorated", "url": "https://www.idahoaclimbingguide.com/bookupdates/leatherman-peak-12228"}
+  ],
+  "approach_logistics": [
+   {"fact": "Approaches from east and west both need 4WD, good rough-road skills and patience; west-side access has deteriorated", "url": "https://www.idahoaclimbingguide.com/bookupdates/leatherman-peak-12228"},
+   {"fact": "The Sawmill Gulch road from the highway is very rough, like an old streambed; the writer stopped well below treeline and walked and camped in the gulch bottom (2002)", "url": "https://summitpost.org/the-west-ridge/169313"}
+  ],
+  "trailhead": {"name": "Sawmill Gulch (west side, Lost River Range)"},
+  "gain_ft": [],
+  "dist": []
+ },
+ "sources": ["https://www.idahoaclimbingguide.com/bookupdates/leatherman-peak-12228","https://summitpost.org/the-west-ridge/169313"],
+ "doubts": "No gain, distance, season or road-directions figure found for the west side. A trip report from 2002 and a 2018 quote; access may be worse now. Earlier note said Leatherman Pass trailhead; pages say Sawmill Gulch."
+},
+"id_lost_river_peak_super_gully": {
+ "area": "id_lost_river_peak",
+ "facts": {
+  "overview": [
+   {"fact": "Lost River Peak (called Lost River Mountain in the guide) is 12,078 ft, Idaho's sixth highest; most climbers summit via the Super Gully, the peak's signature feature", "url": "https://www.idahoaclimbingguide.com/bookupdates/lost-river-mountain-12078"},
+   {"fact": "Super Gully is the south-east facing gully; best with snow in it but possible without; the Stadium of the Gods, a terraced stepped area, marks the entrance", "url": "https://summitpost.org/south-face-super-gully/159436"},
+   {"fact": "The gully leads to the false summit (just over 12,000 ft); from there a narrow knife-edge ridge about a quarter mile long leads to the true summit, with a short exposed class 3 step, crossed both up and down", "url": "https://thegranolachronicles.blogspot.com/2013/05/lost-river-peak.html"},
+   {"fact": "Spring trip with snow: the whole gully and summit ridge are a crampon snow climb, started 4 AM, summit about 11 AM", "url": "https://summitpost.org/lost-river-peak-sg/848823"}
+  ],
+  "approach": [
+   {"fact": "From the trailhead at the base of the mountain head toward point 8881 and at about 8600 ft turn north, passing through the Stadium of the Gods", "url": "https://summitpost.org/south-face-super-gully/159436"},
+   {"fact": "Lower canyon can pose route-finding problems", "url": "https://thegranolachronicles.blogspot.com/2013/05/lost-river-peak.html"}
+  ],
+  "descent_text": [
+   {"fact": "In snow season climbers descend the gully from the false summit by plunge-stepping then glissading; snow ended near 9,500 ft in early May 2013 and they walked out from there; some ski it", "url": "https://summitpost.org/lost-river-peak-sg/848823"}
+  ],
+  "season": [
+   {"fact": "Climbed in snow in spring (May 5, 2013 trip); most successful summits are with snow in the gully", "url": "https://www.idahoaclimbingguide.com/bookupdates/lost-river-mountain-12078"}
+  ],
+  "hazards": [
+   {"fact": "Super Gully known for rockfall, helmets necessary; crampons, ice axe and possibly a rope may be needed when it has snow", "url": "https://www.idahoaclimbingguide.com/bookupdates/lost-river-mountain-12078"},
+   {"fact": "Gully described as like a bowling alley; helmet needed; axe and crampons early season; no rope needed", "url": "https://summitpost.org/south-face-super-gully/159436"},
+   {"fact": "Narrow summit ridge with an exposed class 3 step; fresh wind-blown snow hides rocks and cracks", "url": "https://summitpost.org/lost-river-peak-sg/848823"},
+   {"fact": "Access over private land has been closed", "url": "https://www.idahoaclimbingguide.com/bookupdates/lost-river-mountain-12078"}
+  ],
+  "approach_logistics": [
+   {"fact": "Old route: US 93 about 9.5 miles north of Mackay to milepost 116 near Mackay Reservoir; turn east on unpaved Upper Cedar Creek Road, just over 3 miles to an irrigation canal (high clearance), take the second left (north) after the canal for almost 1 mile to the trailhead at the base of the mountain; a few gates", "url": "https://summitpost.org/south-face-super-gully/159436"},
+   {"fact": "June 2022 update: access via BLM road MK127 across private land was closed; a rider used a road just south of mile marker 116 that turns right after a gate, with little 4WD need but higher clearance; waypoint 43 58'25.8 N 113 43'05.5 W", "url": "https://www.idahoaclimbingguide.com/bookupdates/lost-river-mountain-12078"}
+  ],
+  "trailhead": {"name": "Super Gully trailhead (Upper Cedar Creek road, Lost River Range)"},
+  "dist": []
+ },
+ "sources": ["https://www.idahoaclimbingguide.com/bookupdates/lost-river-mountain-12078","https://summitpost.org/south-face-super-gully/159436","https://summitpost.org/lost-river-peak-sg/848823","https://thegranolachronicles.blogspot.com/2013/05/lost-river-peak.html"],
+ "doubts": "No round-trip distance stated on an opened page. Access status uncertain (closure 2022). Stored gain 4,500 ft came from earlier research, not re-verified here."
+},
+"id_mount_breitenbach_south_ridge": {
+ "area": "id_mount_breitenbach",
+ "facts": {
+  "overview": [
+   {"fact": "Mount Breitenbach is 12,140 ft, fifth tallest in Idaho; South Ridge is class 3", "url": "https://climbingidaho.com/peaks/mount-breitenbach.html"},
+   {"fact": "Route climbs Pete Creek to about 9,400 ft, then hard-packed scree up the basin north toward the first false summit, northeast to the 11,400 ft saddle, then along the ridge to the true summit tucked behind smaller points", "url": "https://summitpost.org/south-ridge/159430"},
+   {"fact": "At 9,600 ft turn right toward the saddle between Point 11,534 and Point 11,898 via loose scree; hike up Point 11,898 (possible false summit) then class 3 ridge to Breitenbach", "url": "https://climbingidaho.com/peaks/mount-breitenbach.html"}
+  ],
+  "approach": [
+   {"fact": "Pete Creek hike goes through overgrown brush and trees with stinging nettle; gradual until the creek disappears and the landscape turns to rock, then steepens fast; head for the waterfall angling slightly left", "url": "https://climbingidaho.com/peaks/mount-breitenbach.html"}
+  ],
+  "descent_text": [
+   {"fact": "A party turned back by lightning descended the way they came up", "url": "https://climbingidaho.com/peaks/mount-breitenbach.html"}
+  ],
+  "season": [],
+  "hazards": [
+   {"fact": "Stinging nettle and brush in the Pete Creek canyon", "url": "https://climbingidaho.com/peaks/mount-breitenbach.html"},
+   {"fact": "Loose scree below the saddle; hail and lightning storm on the trip report day", "url": "https://climbingidaho.com/peaks/mount-breitenbach.html"}
+  ],
+  "approach_logistics": [
+   {"fact": "Pete Creek Road leaves US 93 8.4 miles north of Mackay; cross a canal and look for a road left", "url": "https://summitpost.org/south-ridge/159430"},
+   {"fact": "Alternate: Upper Cedar Creek Road 6.1 miles north of Mackay, 4 miles northeast on broad gravel through a fence line and private property, a second gate, irrigation ditch needing 4WD early in the season (car OK August and later), left, then right in a tenth of a mile on a 4WD road to the Super Gully base", "url": "https://climbingidaho.com/peaks/mount-breitenbach.html"}
+  ],
+  "trailhead": {"name": "Pete Creek (Lost River Range)"},
+  "gain_ft": [{"value": 4500, "fact": "about 4,500 vertical ft", "url": "https://summitpost.org/south-ridge/159430"}],
+  "dist": [{"miles": 7, "kind": "round trip", "fact": "about 7 miles round trip", "url": "https://summitpost.org/south-ridge/159430"}]
+ },
+ "sources": ["https://climbingidaho.com/peaks/mount-breitenbach.html","https://summitpost.org/south-ridge/159430"],
+ "doubts": "Upper Cedar Creek alternate crosses private land that the Lost River Peak guide page says was closed in 2022."
+},
+"id_mount_church_east_ridge": {
+ "area": "id_mount_church",
+ "facts": {
+  "overview": [
+   {"fact": "Mount Church, 12,200 ft, third highest in Idaho, Lost River Range; East Ridge is the standard route, class 3", "url": "https://www.idahoaclimbingguide.com/bookupdates/mount-church-12200"},
+   {"fact": "Crux is generally agreed to be getting through the headwall to the Church/Donaldson saddle; then follow the ridge over Donaldson Peak and across to Church", "url": "https://www.idahoaclimbingguide.com/bookupdates/mount-church-12200"},
+   {"fact": "Often climbed together with Donaldson Peak", "url": "https://www.idahoaclimbingguide.com/bookupdates/mount-church-12200"}
+  ],
+  "approach": [
+   {"fact": "Newer approach is up North Fork Jones Creek: from the end of the two-track a good trail leads toward the canyon mouth, tread marked inside the canyon, cairns needed where it crosses the intermittent stream; above treeline the route to the pond at the base of the headwall is obvious", "url": "https://www.idahoaclimbingguide.com/bookupdates/mount-church-12200"},
+   {"fact": "Traditional approach via Jones Creek is a rugged drainage that changes each year", "url": "https://www.idahoaclimbingguide.com/bookupdates/mount-church-12200"}
+  ],
+  "descent_text": [],
+  "season": [],
+  "hazards": [
+   {"fact": "A fatality occurred on the traditional standard route in 2006; Jones Creek drainage unstable, route-finding and headwall are the crux", "url": "https://www.idahoaclimbingguide.com/bookupdates/mount-church-12200"}
+  ],
+  "approach_logistics": [
+   {"fact": "Follow Lone Cedar Creek Road to a ranch, turn right, and follow the two-track to its end for North Fork Jones Creek", "url": "https://www.idahoaclimbingguide.com/bookupdates/mount-church-12200"}
+  ],
+  "trailhead": {"name": "North Fork Jones Creek (end of two-track off Lone Cedar Creek Road)"},
+  "gain_ft": [],
+  "dist": []
+ },
+ "sources": ["https://www.idahoaclimbingguide.com/bookupdates/mount-church-12200"],
+ "doubts": "Only one page opened; no gain, distance, season or descent found. Page says the route description is on the Donaldson Peak page."
+},
+"id_scotchman_peak_scotchman_peak_trail": {
+ "area": "id_scotchman_peak",
+ "facts": {
+  "overview": [
+   {"fact": "Scotchman Peak (7,018 ft) is the highest point in Bonner County; Trail 65 leads to the summit; fire lookout stood there 1920s-1950s", "url": "https://en.wikipedia.org/wiki/Scotchman_Peak"},
+   {"fact": "Trail climbs steeply for the first mile to the first switchbacks, passes a large hillside meadow about two-thirds up, then follows the ridge to the summit; follow cairns through talus on the top", "url": "https://idahotrailsassociation.org/2012/04/scotchman-peak/"},
+   {"fact": "Mountain goats are common on the summit; views of Lake Pend Oreille and the Clark Fork valley", "url": "https://www.scotchmanpeaks.org/?p=274"}
+  ],
+  "approach": [
+   {"fact": "Trail starts at the end of Road 2294A and climbs; no water on the trail and the first two miles are on a mostly exposed sunny slope", "url": "https://www.scotchmanpeaks.org/?p=274"}
+  ],
+  "descent_text": [
+   {"fact": "Out and back on the same trail", "url": "https://www.scotchmanpeaks.org/?p=274"}
+  ],
+  "season": [],
+  "hazards": [
+   {"fact": "Grizzlies and mountain goats live here; take bear precautions and keep distance from goats which approach for salt", "url": "https://www.scotchmanpeaks.org/?p=274"},
+   {"fact": "No water on the trail; exposed sunny slope for the first two miles", "url": "https://www.scotchmanpeaks.org/?p=274"}
+  ],
+  "approach_logistics": [
+   {"fact": "From Clark Fork turn north at the Chevron, past the school, up Mosquito Creek Road 276 to the junction with Road 2295 (other page says 2294), right and a little over a mile, watch for Trail 65 signs, left on 2294, left on 2294A, a little over a mile to the road end and trailhead", "url": "https://www.scotchmanpeaks.org/?p=274"},
+   {"fact": "Highway 200 east from Sandpoint to Clark Fork; porta-potties at the trailhead May to September", "url": "https://idahotrailsassociation.org/2012/04/scotchman-peak/"}
+  ],
+  "trailhead": {"name": "Scotchman Peak Trailhead (Trail 65, end of Road 2294A)"},
+  "gain_ft": [{"value": 3700, "fact": "3,700 ft gain", "url": "https://www.scotchmanpeaks.org/?p=274"}],
+  "dist": [
+   {"miles": 3.5, "kind": "one way", "fact": "3.5 miles one way", "url": "https://idahotrailsassociation.org/2012/04/scotchman-peak/"},
+   {"miles": 4, "kind": "one way", "fact": "4 miles one way, 8 round trip", "url": "https://www.scotchmanpeaks.org/?p=274"},
+   {"miles": 4.2, "kind": "one way", "fact": "4.2 miles one way", "url": "https://en.wikipedia.org/wiki/Scotchman_Peak"}
+  ]
+ },
+ "sources": ["https://idahotrailsassociation.org/2012/04/scotchman-peak/","https://www.scotchmanpeaks.org/?p=274","https://en.wikipedia.org/wiki/Scotchman_Peak"],
+ "doubts": "One-way distance varies 3.5 / 4 / 4.2 mi by page. No season window stated on a page I read. Grade Class 2 is the dataset's; pages describe a trail with cairned talus at top."
+},
+"id_snowyside_peak_south_ridge": {
+ "area": "id_snowyside_peak",
+ "facts": {
+  "overview": [
+   {"fact": "Snowyside Peak, 10,651 ft, fifth highest in the Sawtooths, highpoint of Elmore County, easiest route class 3 scramble", "url": "https://www.summitpost.org/snowyside-peak/152314"},
+   {"fact": "Route reaches the saddle toward Toxaway Lake, ascends the ridge southwest then west to the south ridge, then north along or near the ridge to the summit; some easy third class on the south ridge, east side seemed easier, much loose rock on both sides", "url": "https://www.summitpost.org/snowyside-peak/152314"}
+  ],
+  "approach": [
+   {"fact": "About 6 miles from Tin Cup Hiker trailhead to Alice Lake, then Twin Lakes where the trail turns north and climbs to the saddle toward Toxaway Lake", "url": "https://www.summitpost.org/snowyside-peak/152314"},
+   {"fact": "Could be done in a long day from Pettit Lake, but a backpack to a base camp at Alice or Twin Lakes may be preferable", "url": "https://www.summitpost.org/snowyside-peak/152314"}
+  ],
+  "descent_text": [],
+  "season": [{"fact": "July through September is the best time", "url": "https://www.summitpost.org/snowyside-peak/152314"}],
+  "hazards": [
+   {"fact": "Much loose rock on both sides of the south ridge", "url": "https://www.summitpost.org/snowyside-peak/152314"}
+  ],
+  "approach_logistics": [
+   {"fact": "From Stanley take SR 75 south to the signed Pettit Lake road, turn right and follow signs to the Tin Cup Hiker Trailhead", "url": "https://www.summitpost.org/snowyside-peak/152314"},
+   {"fact": "A Sawtooth NRA parking permit is required ($15 annual, $5 three-day, as stated on the page); fill a wilderness permit at the trailhead", "url": "https://www.summitpost.org/snowyside-peak/152314"}
+  ],
+  "trailhead": {"name": "Tin Cup Hiker Trailhead (Pettit Lake)"},
+  "gain_ft": [],
+  "dist": []
+ },
+ "sources": ["https://www.summitpost.org/snowyside-peak/152314","https://en.wikipedia.org/wiki/Snowyside_Peak"],
+ "doubts": "No gain or total distance on a page. Page's fees may be dated."
+},
+"id_williams_peak_southeast_slopes": {
+ "area": "id_williams_peak",
+ "facts": {
+  "overview": [
+   {"fact": "Southeast Slopes is class 3; open south-facing terrain, a difficult slog of small scree on sand above Marshall Lake, solid rock once on the summit ridge; one of the few winter routes to a Sawtooth summit and good for backcountry skiing", "url": "https://summitpost.org/southeast-slopes/270191"},
+   {"fact": "Easiest summit route is the Southeast Slopes (Class 3); the serrated east ridge is harder, an east summit is bypassed", "url": "https://summitpost.org/southeast-slopes/270191"}
+  ],
+  "approach": [
+   {"fact": "Starts at the Redfish Lake Backpackers trailhead; the page lists the walk to Williams Peak as part of a one-way figure of 6.5 miles and 4,238 ft gain", "url": "https://summitpost.org/southeast-slopes/270191"}
+  ],
+  "descent_text": [],
+  "season": [{"fact": "Page lists spring, summer, fall and winter as seasons", "url": "https://summitpost.org/southeast-slopes/270191"}],
+  "hazards": [
+   {"fact": "Small scree over sand is tiring and challenging", "url": "https://summitpost.org/southeast-slopes/270191"}
+  ],
+  "approach_logistics": [],
+  "trailhead": {"name": "Redfish Lake Backpackers trailhead"},
+  "gain_ft": [{"value": 4238, "fact": "4,238 ft gain one way from Redfish Lake Backpackers trailhead", "url": "https://summitpost.org/southeast-slopes/270191"}],
+  "dist": [{"miles": 6.5, "kind": "one way", "fact": "6.5 miles one way from Redfish Lake Backpackers trailhead", "url": "https://summitpost.org/southeast-slopes/270191"}]
+ },
+ "sources": ["https://summitpost.org/southeast-slopes/270191"],
+ "doubts": "Page is thin: no driving directions, trail junctions or descent. Page parents it under Crown Point so route may be mis-parented on SummitPost; the route's own coordinates there are 44.1605N 115.0073W. Page header says 'all routes' share the 6.5 mi / 4,238 ft figure."
+},
+"me_bigelow_mountain_fire_wardens_trail": {
+ "area": "me_bigelow_mountain",
+ "facts": {
+  "overview": [
+   {"fact": "Fire Warden's Trail climbs from Stratton Brook Pond Road to the Appalachian Trail on Bigelow Range; West Peak (4,145 ft by one page, 4,134 by another) is the highest summit, Avery Peak next to it", "url": "https://en.wikipedia.org/wiki/Bigelow_Mountain"},
+   {"fact": "Trail runs 4.7 miles overall; wide track to Stratton Brook Pond and beyond, then narrower footpath; Horns Pond Trail joins at 2.1 miles; the next 1.4 miles is steeper with a long steep rock staircase; reaches the AT/Bigelow Range Trail at 3.5 miles", "url": "https://mainebyfoot.com/avery-peak-west-peak-and-the-horns-bigelow-preserve-near-carrabassett-valley/"},
+   {"fact": "From the AT junction it is 0.4 mile steep and rocky to Avery Peak (old fire tower base, wind block), then 0.7 mile back along the ridge to West Peak", "url": "https://mainebyfoot.com/avery-peak-west-peak-and-the-horns-bigelow-preserve-near-carrabassett-valley/"}
+  ],
+  "approach": [
+   {"fact": "Trail heads north from the parking lot, marked with a Maine Huts and Trails sign to tell it from the other dirt road leaving the lot", "url": "https://mainebyfoot.com/avery-peak-west-peak-and-the-horns-bigelow-preserve-near-carrabassett-valley/"}
+  ],
+  "descent_text": [
+   {"fact": "Popular loop: Fire Warden Trail up, AT over Avery and West Peak and the Horns, down Horns Pond Trail to rejoin the Fire Warden Trail at 2.3 miles and flat 2.1 miles to the car; 12.5 miles, about 3,900 ft gain", "url": "https://mainebyfoot.com/avery-peak-west-peak-and-the-horns-bigelow-preserve-near-carrabassett-valley/"}
+  ],
+  "season": [],
+  "hazards": [
+   {"fact": "Steep rock staircase on the upper Fire Warden Trail and a steep rock-strewn pitch to Avery Peak; above-treeline summits are open", "url": "https://mainebyfoot.com/avery-peak-west-peak-and-the-horns-bigelow-preserve-near-carrabassett-valley/"}
+  ],
+  "approach_logistics": [
+   {"fact": "From the Sugarloaf access road go 3.2 miles to gravel Stratton Brook Pond Road (Route 27), crosses the AT at 0.9 mile, ends at a large parking lot with a kiosk at a bit over 1.5 miles; lot fills early on weekends", "url": "https://mainebyfoot.com/avery-peak-west-peak-and-the-horns-bigelow-preserve-near-carrabassett-valley/"}
+  ],
+  "trailhead": {"name": "Stratton Brook Pond trailhead (Stratton Brook Pond Road off Route 27)"},
+  "gain_ft": [],
+  "dist": [{"miles": 3.5, "kind": "one way", "fact": "3.5 miles to the AT junction; then +0.4 to Avery, +0.7 further to West Peak (4.6 one way to West Peak)", "url": "https://mainebyfoot.com/avery-peak-west-peak-and-the-horns-bigelow-preserve-near-carrabassett-valley/"}]
+ },
+ "sources": ["https://en.wikipedia.org/wiki/Bigelow_Mountain","https://mainebyfoot.com/avery-peak-west-peak-and-the-horns-bigelow-preserve-near-carrabassett-valley/"],
+ "doubts": "The page says 4.7 mi trail total but also lists 3.5 mi to the AT, an internal mismatch; summit summit could be Avery or West. Only the loop gain (3,900 ft) is stated, not the out-and-back."
+},
+"me_baxter_peak_knife_edge": {
+ "area": "me_baxter_peak",
+ "facts": {
+  "overview": [
+   {"fact": "Knife Edge is 1.1 miles long, with 365 ft gain, between Pamola Peak and Baxter Peak; very technical in fully exposed conditions; narrow ridge of rocks, some places 4 ft wide with 2,000 ft drops either side", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"},
+   {"fact": "From Pamola, a steep descent over jagged boulders and an equally steep ascent before the narrow rolling ridge; hikers advised to traverse it in one direction only and not leave the ridge", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"},
+   {"fact": "Jagged arete a few feet wide in places; Katahdin is 5,267 ft, highest in Maine, northern end of the Appalachian Trail", "url": "https://www.summitpost.org/katahdin/150219"}
+  ],
+  "approach": [
+   {"fact": "Usual way to reach it: Helon Taylor Trail from Roaring Brook Campground (3.2 miles, 3,413 ft gain) to Pamola Peak, then Knife Edge; or Dudley Trail from Chimney Pond to Pamola (1.3 miles)", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"}
+  ],
+  "descent_text": [
+   {"fact": "Popular descent from Baxter Peak: Saddle Trail to Chimney Pond Trail and back to Roaring Brook; the full loop is about 9 miles", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"},
+   {"fact": "Saddle Trail from Chimney Pond is 2.2 miles", "url": "https://www.summitpost.org/katahdin/150219"}
+  ],
+  "season": [
+   {"fact": "Park season runs roughly May 15 to October 15; most climbs mid-June or July through autumn; winter conditions can be brutal", "url": "https://www.summitpost.org/katahdin/150219"}
+  ],
+  "hazards": [
+   {"fact": "Fully exposed narrow ridge with 2,000 ft drops; avoid bad weather, needs focus and agility", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"},
+   {"fact": "Day-use parking needs an online reservation presented at the gate, held only until 7 a.m.", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"}
+  ],
+  "approach_logistics": [
+   {"fact": "Roaring Brook Campground parking needs an online reservation; Roaring Brook Road gravel; from I-95 Medway/Millinocket exit to Millinocket, Katahdin Ave, left at Baxter State Park sign, about 16 miles to the park, then right onto Roaring Brook Road; park entrance fee; sign in at the campground", "url": "https://www.summitpost.org/katahdin/150219"}
+  ],
+  "trailhead": {"name": "Roaring Brook Campground (Baxter State Park)"},
+  "gain_ft": [{"value": 365, "fact": "Knife Edge section alone gains 365 ft; Helon Taylor Trail to Pamola gains 3,413 ft", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"}],
+  "dist": [{"miles": 9, "kind": "round trip", "fact": "Helon Taylor, Knife Edge, Saddle and Chimney Pond loop, 9 miles", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"}]
+ },
+ "sources": ["https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/","https://www.summitpost.org/katahdin/150219"],
+ "doubts": "Reservation and fee info may be dated (SummitPost fee $14 is old). Helon Taylor to summit listed as 4.3 mi on SummitPost vs 3.2 mi to Pamola + 1.1 Knife Edge on New England."
+},
+"me_baxter_peak_helon_taylor_trail": {
+ "area": "me_baxter_peak",
+ "facts": {
+  "overview": [
+   {"fact": "Helon Taylor Trail is 3.2 miles with 3,413 ft gain, rated very strenuous, from Roaring Brook Campground to Pamola Peak; moderate with some climbing below treeline, then very rocky above with careful footing and hands-and-knees scrambling; steep loose rocks and boulders; not for bad weather due to exposure", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"},
+   {"fact": "It leads directly to Pamola Peak and the Knife Edge to the summit, bypassing Chimney Pond; 4.3 miles to the Baxter summit per this page", "url": "https://www.summitpost.org/katahdin/150219"}
+  ],
+  "approach": [
+   {"fact": "Blue-blazed trail from Roaring Brook Campground; breaks treeline then the rocky section", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"}
+  ],
+  "descent_text": [
+   {"fact": "Descend by the Saddle Trail and Chimney Pond Trail, or reverse the route", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"}
+  ],
+  "season": [
+   {"fact": "Park season roughly May 15 to October 15; most climb mid-June/July through autumn", "url": "https://www.summitpost.org/katahdin/150219"}
+  ],
+  "hazards": [
+   {"fact": "Exposure above treeline, loose rocks and boulders; avoid in bad weather", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"}
+  ],
+  "approach_logistics": [
+   {"fact": "Day parking at Roaring Brook Campground requires online reservation shown at the gate; reservations held until 7 a.m.", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"},
+   {"fact": "From Millinocket follow Baxter State Park signs about 16 miles to the park, then Roaring Brook Road (gravel) to the right; entry fee; sign in at campground", "url": "https://www.summitpost.org/katahdin/150219"}
+  ],
+  "trailhead": {"name": "Roaring Brook Campground (Baxter State Park)"},
+  "gain_ft": [{"value": 3413, "fact": "3,413 ft gain on the trail (to Pamola Peak)", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"}],
+  "dist": [
+   {"miles": 3.2, "kind": "one way", "fact": "3.2 miles to Pamola Peak", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"},
+   {"miles": 4.3, "kind": "one way", "fact": "4.3 miles to the summit", "url": "https://www.summitpost.org/katahdin/150219"}
+  ]
+ },
+ "sources": ["https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/","https://www.summitpost.org/katahdin/150219"],
+ "doubts": "3,413 ft gain is to Pamola, not Baxter Peak. Route as a Baxter Peak route normally goes via Knife Edge; Helon Taylor alone ends at Pamola."
+},
+"me_baxter_peak_abol_trail": {
+ "area": "me_baxter_peak",
+ "facts": {
+  "overview": [
+   {"fact": "Abol Trail is the most direct route to Baxter Peak: steep and relentless, a steep walk-up with light scramble; the upper slide is the hardest part", "url": "https://www.summitpost.org/abol-trail-closed/162388"},
+   {"fact": "Trail was closed 2014 to 2016 after a 2013 rockslide; now reroutes west of the slide: 3.6 miles (was 3.2), average 30% instead of 47% on the slide part", "url": "https://www.summitpost.org/abol-trail-closed/162388"},
+   {"fact": "Starts as easy wooded trail at 1,340 ft following a streambed; at mile 1.4 and 2,560 ft veers west before the old slide, switchbacks to treeline", "url": "https://www.summitpost.org/abol-trail-closed/162388"}
+  ],
+  "approach": [
+   {"fact": "Trail head is in Abol Campground between lean-tos 11 and 12, about 0.1 mile from the parking lot at 1,300 ft", "url": "https://www.summitpost.org/abol-trail-closed/162388"}
+  ],
+  "descent_text": [
+   {"fact": "Can continue from Baxter Peak to South Peak, Knife Edge and Pamola; otherwise return the same way", "url": "https://www.summitpost.org/abol-trail-closed/162388"}
+  ],
+  "season": [
+   {"fact": "Park season roughly May 15 to October 15; most climb mid-June/July to autumn; winter can be brutal", "url": "https://www.summitpost.org/katahdin/150219"}
+  ],
+  "hazards": [
+   {"fact": "Upper rock slide section is the most challenging, steep scramble; official sources disagree on trail length (summit sign says 4.4 miles to campground)", "url": "https://www.summitpost.org/abol-trail-closed/162388"},
+   {"fact": "Timberline about 3,500 ft; exposed to weather above", "url": "https://www.summitpost.org/katahdin/150219"}
+  ],
+  "approach_logistics": [
+   {"fact": "Abol Campground is on Perimeter Road 5.8 miles from the park's southern entrance; parking lot at 1,300 ft", "url": "https://www.summitpost.org/abol-trail-closed/162388"},
+   {"fact": "Day parking needs an online reservation presented at the gate, held only until 7 a.m.; Abol trail starts from Abol Campground", "url": "https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"}
+  ],
+  "trailhead": {"name": "Abol Campground (Baxter State Park, Perimeter Road)"},
+  "gain_ft": [],
+  "dist": [{"miles": 3.6, "kind": "one way", "fact": "3.6 miles one way as measured on the page, versus 3.4 listed by the park and 4.4 on the summit sign", "url": "https://www.summitpost.org/abol-trail-closed/162388"}]
+ },
+ "sources": ["https://www.summitpost.org/abol-trail-closed/162388","https://www.summitpost.org/katahdin/150219","https://newengland.com/today/travel/maine/hiking-mount-katahdin-and-the-infamous-knife-edge-trail-in-maine/"],
+ "doubts": "No stated total gain; trail starts at 1,340 ft and summit is 5,267 ft (so about 3,900 ft). Page also puts the 'Hunt Trail' at 5.2 mi, not this route."
+}
+}

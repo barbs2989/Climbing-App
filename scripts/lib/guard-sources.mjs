@@ -159,7 +159,6 @@ export const MOVED = {
     "src/components/PhotoDescribeBox.tsx",
     "src/components/ShareExportRow.tsx",
     "src/components/ReactionPicker.tsx",
-    "src/components/PullToRefresh.tsx",
     "src/components/TopContribBadge.tsx",
     "src/components/PlaceMatches.tsx",
     "src/components/MiniCalendar.tsx",

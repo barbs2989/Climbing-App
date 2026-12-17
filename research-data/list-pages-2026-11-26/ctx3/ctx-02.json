@@ -1,0 +1,522 @@
+[
+ {
+  "list": "ca14",
+  "peak": "Split Mountain",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_st_jeans_couloir",
+   "area_id": "ca_split_mountain",
+   "name": "St Jeans Couloir",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "A snow and ice couloir on the east side of Split Mountain, reached from the Red Lake basin. It sits just right of the east-central couloir and climbs roughly 1,200 feet; it bends as it rises, so the top stays hidden from below. Expect firm snow near 50 degrees, steeper in places, with a bergschrund at the foot. At the top, bear left over two or so false summits to the summit.",
+   "description": null,
+   "approach": "Drive the rough dirt road to the Red Lake trailhead; high clearance is needed and washouts are common near the end. The trail leaves the road a short way north of Red Mountain Creek, switchbacks uphill, then turns west to Red Lake, where most parties camp. From the lake, cross talus and snow toward the base of Split Mountain and cross the debris fan to the foot of the couloir.",
+   "descent_text": "The couloir tops out on the broad northwest talus plain. Cross the talus and any snow patches to the standard north slope route (class 2) and follow it back down to Red Lake and the trailhead. The standard route can be hard to find without having seen it before.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Rockfall in the couloir, steady enough to need a helmet",
+    "Snow and ice vary widely by month, from soft snow to hard alpine ice to bare scree",
+    "Bergschrund at the base of the couloir",
+    "Finding the standard descent route in poor visibility"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": null,
+   "areas": {
+    "lat": 37.0209,
+    "lng": -118.4224,
+    "name": "Split Mountain",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Mount Langley",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_north_east_couloir",
+   "area_id": "ca_mt_langley",
+   "name": "North east couloir",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 7000,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "lat": 36.52333,
+     "lng": -118.23946,
+     "elev": 13991,
+     "name": "Mount Langley",
+     "type": "Summit",
+     "distMi": 5.6
+    }
+   ],
+   "areas": {
+    "lat": 36.5233,
+    "lng": -118.239,
+    "name": "Mt. Langley",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Mount Tyndall",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_northeast_arete_2",
+   "area_id": "ca_mt_tyndall",
+   "name": "Northeast Arete",
+   "grade": "5.8",
+   "discipline": "alpine",
+   "overview": "NE corner route to the summit, which lies southeast along the ridge. Sound rock gives a scramble of 3rd plus 4th class, then a ledge belay 150 feet up. Mid-route has somewhat loose rock where the line bears left at the fork of the Y. Climbers left near the edge has the best exposure. The final 100 feet steepen, with mid 5th directly or easier ground right.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": null,
+   "areas": {
+    "lat": 36.6556,
+    "lng": -118.3369,
+    "name": "Mt. Tyndall",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Mount Muir",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_from_trail_by_w_n_ridge",
+   "area_id": "ca_mt_muir",
+   "name": "From Trail by W + N ridge",
+   "grade": "5.6",
+   "discipline": "alpine",
+   "overview": "Be ready to down-climb: no rappel anchors are known near the top. Two 5.6 moves, an overhang and a narrow gap, are hard to reverse. Beforehand come sculpted granite (about 5.4), talus and a weakness in a short wall; afterward a slab traverse southward to the Normal route and then a wide crack to the crest.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "elev": 8360,
+     "name": "Whitney Portal Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "elev": 13777,
+     "name": "Trail Crest",
+     "type": "Junction",
+     "distMi": 8.5
+    }
+   ],
+   "areas": {
+    "lat": 36.5647,
+    "lng": -118.2912,
+    "name": "Mt. Muir",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Middle Palisade",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_northeast_face_4",
+   "area_id": "ca_middle_palisade",
+   "name": "Northeast Face",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "The most-used way up Middle Palisade, a third-class line of roughly 1,000 ft on the peak's northeast side in the Palisades of the High Sierra. From the moraine beside the Middle Palisade Glacier, the route crosses a red rock band, enters a long gully and works up broken granite to the summit crest. The summit block sits just along the ridge. Expect loose rock low down and a glacier that has shrunk, so late-season trips lean on the moraine instead.",
+   "description": null,
+   "approach": "Start at the Big Pine Creek trailhead and follow the South Fork Big Pine Creek trail up an old dirt road, then switchbacks, into the John Muir Wilderness. The trail passes above Willow Lake and ends at Brainerd Lake, about 5 miles and 2,700 ft up; many parties camp here. A rough social path continues past Finger Lake onto a broad moraine, about 2 miles and 2,000 ft more, which leads toward the Middle Palisade Glacier and the base of the face.",
+   "descent_text": "Downclimb the way you came up: the main gully, then the red rock band and the moraine, and back down the South Fork Big Pine Creek trail to the trailhead. The gully feels easier going down than up. Fix a prominent tower in your mind on the way up and drop to its left on the return so you do not wander into steeper side gullies.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose, rough rock on the red band that starts the route",
+    "Bergschrund crossing at the base when snow and ice remain on the glacier",
+    "Sustained exposure on the upper granite scramble, with little room for error",
+    "Slow route-finding over boulders and talus on the moraine"
+   ],
+   "gain_ft": null,
+   "dist_km": 11.51,
+   "high_point_ft": null,
+   "waypoints": null,
+   "areas": {
+    "lat": 37.07,
+    "lng": -118.47,
+    "name": "Middle Palisade",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "cascade",
+  "peak": "Mount Jefferson",
+  "fill": [
+   "distance"
+  ],
+  "row": {
+   "id": "or_mt_jefferson_whitewater_glacier",
+   "area_id": "or_mt_jefferson",
+   "name": "Whitewater Glacier",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "Jefferson's most-climbed line. From a Jefferson Park camp it crosses the moderately crevassed Whitewater Glacier to the southeast ridge, climbs loose scree to the Red Saddle, and crosses a steep snow-and-ice traverse where pickets are usual. The summit pinnacle is a short, exposed fourth-class finish of about 30 ft. Rope and glacier gear are standard.",
+   "description": null,
+   "approach": "From the end of the gravel Whitewater road, hike the Whitewater and Jefferson Park trails to the Pacific Crest Trail and into Jefferson Park, about 4.5 miles. Leave the trail by the moraine and climb to a bench near 7,100 ft where the glacier starts. A wilderness permit is needed from mid-June to mid-October.",
+   "descent_text": "Reverse the route: downclimb or rappel the pinnacle, cross back over the Red Saddle traverse, then descend the scree and the glacier. Rockfall above the traverse increases once the afternoon sun warms the face.",
+   "season": "Jun-Sep",
+   "best_season": "June through September; early summer gives better snow on the Red Saddle traverse, while late summer opens more crevasses on the glacier.",
+   "hazards": [
+    "Crevasses on the Whitewater Glacier, more open as the season advances",
+    "Steep snow and ice traverse below Red Saddle with a severe runout, where parties usually place pickets",
+    "Steep loose boulders and scree on the ridge leading to Red Saddle",
+    "Exposed scrambling near the north ridge and an airy class 4 summit pitch with a small summit"
+   ],
+   "gain_ft": 6500,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "lat": 44.70682,
+     "lng": -121.87511,
+     "elev": 4100,
+     "name": "Whitewater Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "lat": 44.6743,
+     "lng": -121.79964,
+     "name": "Mount Jefferson summit",
+     "type": "Summit"
+    }
+   ],
+   "areas": {
+    "lat": 44.676,
+    "lng": -121.7996,
+    "name": "Mt. Jefferson",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "cascade",
+  "peak": "North Sister",
+  "fill": [
+   "gain",
+   "distance"
+  ],
+  "row": {
+   "id": "or_north_sister_southeast_ridge",
+   "area_id": "or_north_sister",
+   "name": "Southeast Ridge",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "A long ridge of loose scree and rock on North Sister's southeast side, often preferred to the northwest ridge in summer. About 2,000 ft of unstable ground leads to a cluster of pinnacles, after which the route joins the South Ridge finish up the Bowling Alley gully to the summit. Rocks knocked down by your own party are the main danger.",
+   "description": null,
+   "approach": "From the Pole Creek trailhead take the trail toward Soap Creek, then leave it and travel west through forest to the foot of the ridge near 7,800 ft. There is no path; navigate by map and terrain.",
+   "descent_text": "Reverse the climb: downclimb or rappel the Bowling Alley, where rappel slings are usually in place, pass the pinnacles on their south side, and descend the ridge. Scree continues down to about 7,000 ft.",
+   "season": "Jul-Sep",
+   "best_season": null,
+   "hazards": [
+    "Loose, crumbly rock on the ridge in summer, with rocks easily knocked onto the party below",
+    "The Bowling Alley gully, steep snow when cold, guards the summit",
+    "The traverse to the Bowling Alley is hard to find even in good conditions"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "lat": 44.18754,
+     "lng": -121.70081,
+     "name": "Pole Creek Trailhead",
+     "type": "Trailhead"
+    },
+    {
+     "lat": 44.16661,
+     "lng": -121.77228,
+     "elev": 10085,
+     "name": "North Sister summit",
+     "type": "Summit"
+    }
+   ],
+   "areas": {
+    "lat": 44.16662,
+    "lng": -121.77214,
+    "name": "North Sister",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "cascade",
+  "peak": "Middle Sister",
+  "fill": [
+   "descent",
+   "season"
+  ],
+  "row": {
+   "id": "or_middle_sister_north_ridge_hayden_glacier",
+   "area_id": "or_middle_sister",
+   "name": "North Ridge (Hayden Glacier)",
+   "grade": "Grade II Snow",
+   "discipline": "mountaineering",
+   "overview": "A Grade II snow climb up Middle Sister from the Pole Creek side, about 7 miles one way with roughly 5,000 ft of gain. The line crosses burned forest and snowfields to the foot of the Hayden Glacier, climbs the ridge toward Prouty Point, then traverses west to a saddle beneath the north ridge. The final 900 ft or so follow that ridge, where the rock rib is better defined than the scree beside it. Ice axe and crampons are standard, and many parties camp near treeline.",
+   "description": null,
+   "approach": "From the Pole Creek trailhead, follow the Pole Creek trail through burned forest to a climbers' trail junction just below treeline, which needs a recreation pass for parking and a self-issued permit. Continue up snowfields and rock ridges toward Middle Sister to the foot of the Hayden Glacier. Climb the obvious ridge toward Prouty Point, then traverse west beneath it to a saddle below the north ridge.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Steep snow slopes of 35 degrees or more on the final ridge, where fixed lines or belays may be needed",
+    "Glacier travel on the Hayden Glacier, needing an ice axe and crampons"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "lat": 44.1874,
+     "lng": -121.70054,
+     "elev": 5313,
+     "name": "Pole Creek Trailhead",
+     "type": "Trailhead",
+     "distMi": 0,
+     "directions": "From Sisters, drive about 1.5 miles west on Highway 242 and turn left onto Forest Road 15. Follow it, paved at first and then washboard gravel, staying left at the Y at about 7 miles, to the road end at the Pole Creek Trailhead. A Northwest Forest Pass is required to park."
+    },
+    {
+     "lat": 44.1484,
+     "lng": -121.7841,
+     "elev": 10033,
+     "name": "Middle Sister",
+     "type": "Summit",
+     "distMi": 8.2,
+     "directions": "Follow the Pole Creek Trail about 1.5 miles, go south on the Green Lakes Trail 0.7 mile, then west on the Camp Lake Trail 1.9 miles to an unmarked climbers' path on the west side of a clearing. Climb old moraine terraces west to the Hayden Glacier, rope up for crevasses, and ascend to the col between North and Middle Sister. Climb the steep north ridge about 900 ft from the col, staying on the crest, to the summit."
+    }
+   ],
+   "areas": {
+    "lat": 44.14849,
+    "lng": -121.78406,
+    "name": "Middle Sister",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "cascade",
+  "peak": "Mount Bachelor",
+  "fill": [
+   "hazards"
+  ],
+  "row": {
+   "id": "or_mt_bachelor_trail",
+   "area_id": "or_mt_bachelor",
+   "name": "Mt. Bachelor Trail",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "The summer hiking trail to the top of Mount Bachelor, a volcanic cone in the Cascades near Bend, starting from the West Village base area. It is about 7 miles round trip with roughly 2,700 ft of gain. The path climbs a grassy slope, follows a signed dirt road, then turns up steep switchbacks. Trees thin out near the Sunrise Express lift building and the terrain turns rocky past the summit lift and several false summits. The top has 360-degree views.",
+   "description": null,
+   "approach": "Start at the West Village base and head east along the bottom of the slope to a service road with a signed turnoff for the summit trail; above that the path is clear and keeps mostly off the ski runs.",
+   "descent_text": "Retrace the same trail down. Near the upper Sunrise Express lift the path re-enters the trees and continues steeply to the West Village base area. The loose, rocky upper section is slow underfoot, so take care to stay on the signed path rather than cutting across the ski slopes.",
+   "season": "Jul-Oct",
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 2664,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "lat": 44.00289,
+     "lng": -121.67811,
+     "elev": 6416,
+     "name": "West Village Lodge",
+     "type": "Trailhead",
+     "distMi": 0,
+     "directions": "From Bend, follow Century Drive, which becomes the Cascade Lakes Highway, west about 22 miles to Mt. Bachelor and turn into the West Village base area parking lot."
+    },
+    {
+     "lat": 43.97932,
+     "lng": -121.68897,
+     "elev": 9047,
+     "name": "Mount Bachelor",
+     "type": "Summit",
+     "distMi": 2.6,
+     "directions": "From the West Village base area, follow the signed summit hiking trail up through the ski area, on service roads and forest trail across the ski runs, then switchback up the steep, rocky upper ridge to the summit. This is a summer hike; in winter the mountain is an operating ski area."
+    }
+   ],
+   "areas": {
+    "lat": 43.9794,
+    "lng": -121.6885,
+    "name": "Mt. Bachelor",
+    "elevation_ft": 9068
+   }
+  }
+ },
+ {
+  "list": "desert",
+  "peak": "Castleton Tower",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ut_kor_ingalls_route",
+   "area_id": "ut_castleton_tower",
+   "name": "Kor-Ingalls Route",
+   "grade": "5.9+",
+   "discipline": "trad",
+   "overview": "An ultra-classic tower route and probably the busiest of all, linking a series of corners that open leftward on the south wall: a crack and squeeze chimney, a jam crack, an off-width in a big dihedral, then a chimney behind a flake. Gear is adequate and it is easier than most desert towers.",
+   "description": null,
+   "approach": "Park at the primitive campground on Castle Valley road, a quarter to half mile past the cattle guard on the left. Hike up the wash following cairns to a dirt road, cross it at the cairn and signpost, and continue on the trail toward the tower. The climb up to the base is steep and takes about an hour for a fit party; it finishes with a short fourth class step and a ledge that circles round to the south side.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Wet sandstone is fragile, so stay off after rain",
+    "Summer heat can approach 100 F with no shade on the sunny south side",
+    "Calcite-crusted offwidth crux on the third pitch with a bolt that is poor",
+    "Stuck ropes on the rappels and other parties crowding the line, especially in spring and fall"
+   ],
+   "gain_ft": null,
+   "dist_km": 2.15,
+   "high_point_ft": null,
+   "waypoints": null,
+   "areas": {
+    "lat": 38.651,
+    "lng": -109.3678,
+    "name": "Castleton Tower",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "desert",
+  "peak": "The Rectory",
+  "fill": [
+   "descent",
+   "gain",
+   "distance"
+  ],
+  "row": {
+   "id": "ut_empirical_route",
+   "area_id": "ut_the_rectory",
+   "name": "Empirical Route",
+   "grade": "5.9",
+   "discipline": "trad",
+   "overview": "A single fine pitch, plus an awkward upper one. The line follows the chimney system that splits the mesa from its neighbouring towers; the first pitch is a secure full-rope chimney with good protection, and the second is a short hand crack, a muddy groove, and a last chimney. Many parties stop after pitch one and rappel.",
+   "description": null,
+   "approach": "Park at the climbers' campground on Castle Valley Road and take the Castleton Tower trail up the wash and the steep talus cone. Near the top of the cone, a trail crosses over the ridgeline and runs to the foot of the Rectory. The Empirical Route is the far-left line on the west face, in the right-facing corner that separates the Rectory from the Nuns. Allow about an hour for the approach, which is strenuous; stay on the trail.",
+   "descent_text": null,
+   "season": "Sep-May",
+   "best_season": null,
+   "hazards": [
+    "Third pitch is on rotten Wingate sandstone",
+    "Run-out sections carry an R rating",
+    "Wet sandstone is weak: do not climb in or just after rain",
+    "Summer heat and spring raptor closures in the area"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": null,
+   "areas": {
+    "lat": 38.6571,
+    "lng": -109.3678,
+    "name": "The Rectory",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "desert",
+  "peak": "The Priest",
+  "fill": [
+   "gain",
+   "distance"
+  ],
+  "row": {
+   "id": "ut_honeymoon_chimney",
+   "area_id": "ut_the_priest",
+   "name": "Honeymoon Chimney",
+   "grade": "5.11b",
+   "discipline": "trad",
+   "overview": "A chimney route up the western face of a free-standing spire. A wide crack climbed using arm-bars and layback moves leads into a squeeze chimney tunnelled upward, the chimney widens higher, and an aid ladder then free moves on a narrow arete gain the main tower, with an easier finish to the top.",
+   "description": null,
+   "approach": "Park at the climbers' campground on Castle Valley Road and take the Castleton Tower trail up the wash and talus cone. Near its top turn left at the short cliff band and continue toward the Rectory, traversing left slightly below the Rectory's base. The Priest is the lone tower at the Rectory's north end. The route starts on a large ledge on the tower's west side. Expect an hour or more of steep walking.",
+   "descent_text": "Rappel the route or the north face. One option uses two 60 m ropes down the climb; the other drops the north-face line (Excommunication) with a single 60 or 70 m rope. Ropes can jam or drag on the chimney pitches, and the summit anchor has needed backup, so carry webbing and spare hardware.",
+   "season": "Sep-May",
+   "best_season": null,
+   "hazards": [
+    "Long run-outs on the first two chimney pitches, and a real chance of getting stuck in the squeeze",
+    "Old, widely spaced and partly missing bolts on the third pitch bolt ladder",
+    "Aged webbing on slung chockstones and a summit rappel anchor that needs backing up",
+    "Strong wind on the tower; wet sandstone is weak so avoid rain"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": null,
+   "areas": {
+    "lat": 38.6588,
+    "lng": -109.3691,
+    "name": "The Priest",
+    "elevation_ft": null
+   }
+  }
+ }
+]
