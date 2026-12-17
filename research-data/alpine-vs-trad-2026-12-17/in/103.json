@@ -1,0 +1,687 @@
+[
+ {
+  "area_id": "ut_standard_ridge",
+  "area": "Standard Ridge",
+  "area_type": "crag",
+  "path": "Standard Ridge < Big Cottonwood Canyon < Central Wasatch < Wasatch Range < Utah < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "ut_standard_ridge",
+    "name": "Standard Ridge",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 9,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "id_steinfell_s_dome",
+  "area": "Steinfell's Dome",
+  "area_type": "crag",
+  "path": "Steinfell's Dome < City of Rocks < South Idaho < Idaho < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "id_andromeda",
+    "name": "Andromeda",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 7,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "id_orange_corner",
+    "name": "Orange Corner",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 7,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ab_stoney_mountain",
+  "area": "Stoney Mountain",
+  "area_type": "crag",
+  "path": "Stoney Mountain < Banff National Park < Alberta < Canada",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "ab_stoney_mountain_stoney_corner",
+    "name": "Stoney Corner",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.8",
+    "pitches": 6,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ut_sub_peak_of_meridian_tower",
+  "area": "Sub Peak of Meridian Tower",
+  "area_type": "crag",
+  "path": "Sub Peak of Meridian Tower < Oak Creek Drainages < Zion National Park < Southwest Utah < Utah < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "ut_sub_peak_of_meridian_tower_humdinger",
+    "name": "Humdinger",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.12",
+    "pitches": 14,
+    "length_m": 457,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_sub_peak_of_meridian_tower_kora",
+    "name": "Kora",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.12c PG13",
+    "pitches": 8,
+    "length_m": 305,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_na_gah_s_wall",
+    "name": "Na-Gah’s Wall",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.12",
+    "pitches": 10,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_the_omen",
+    "name": "The Omen",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_sundance_buttress",
+  "area": "Sundance Buttress",
+  "area_type": "crag",
+  "path": "Sundance Buttress < Lumpy Ridge < Estes Park Valley < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": 80,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "co_adrenaline",
+    "name": "Adrenaline",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 8,
+    "length_m": 244,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_cajun_capers",
+    "name": "Cajun Capers",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 6,
+    "length_m": 333,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_sundance_buttress_dance_dance_dance",
+    "name": "Dance, Dance, Dance",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_english_opening",
+    "name": "English Opening",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 6,
+    "length_m": 273,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_kor_s_flake",
+    "name": "Kor's Flake",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.7+",
+    "pitches": 6,
+    "length_m": 197,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_last_gasp",
+    "name": "Last Gasp",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 6,
+    "length_m": 227,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_laura_scudders",
+    "name": "Laura Scudders",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 6,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_sidetrack",
+    "name": "Sidetrack",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 6,
+    "length_m": 273,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_slim_pickens",
+    "name": "Slim Pickens",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 6,
+    "length_m": 212,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_turnkorner",
+    "name": "Turnkorner",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_3_sunshine_buttress",
+  "area": "Sunshine Buttress",
+  "area_type": "crag",
+  "path": "Sunshine Buttress < Half Dome < Valley South Side < Yosemite Valley < Yosemite National Park < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "ca_3_sunshine_buttress_cold_rain_and_snow",
+    "name": "Cold, Rain, and Snow",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10d PG13",
+    "pitches": 9,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "az_table_dome",
+  "area": "Table Dome",
+  "area_type": "crag",
+  "path": "Table Dome < Mendoza Canyon (aka Coyote Domes) < Southern Arizona < Arizona < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "az_table_for_two",
+    "name": "Table for Two",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "az_wily_javelina",
+    "name": "Wily Javelina",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "az_table_mountain",
+  "area": "Table Mountain",
+  "area_type": "crag",
+  "path": "Table Mountain < Pusch Ridge < Mount Lemmon (Santa Catalina Mountains) < Southern Arizona < Arizona < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "az_cherry_jam",
+    "name": "Cherry Jam",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "az_crescent_crack_left_variation",
+    "name": "Crescent Crack, Left Variation",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10-",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Use two 60 m ropes for the north rappel."
+   },
+   {
+    "id": "az_everybody_just_be_cool",
+    "name": "Everybody, Just Be Cool",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "az_table_for_the_boas",
+    "name": "Table for the Boas",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 7,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_tai_tower",
+  "area": "Tai tower",
+  "area_type": "crag",
+  "path": "Tai tower < Pine Creek Canyon < Bishop Area < Sierra Eastside < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "ca_medicine_for_the_people",
+    "name": "Medicine for the people",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_the_main_line",
+    "name": "The Main Line",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 10,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nv_tango_towers",
+  "area": "Tango Towers",
+  "area_type": "crag",
+  "path": "Tango Towers < Icebox Canyon < Red Rocks < Southern Nevada < Nevada < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "nv_tango_towers_taphophobia",
+    "name": "Taphophobia",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.8+",
+    "pitches": 6,
+    "length_m": 183,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nv_tank_peak_east_face",
+  "area": "Tank Peak, East Face",
+  "area_type": "crag",
+  "path": "Tank Peak, East Face < Ash Canyon < Calico Basin < Red Rocks < Southern Nevada < Nevada < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "nv_tank_peak_east_face_full_spate",
+    "name": "Full Spate",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10a",
+    "pitches": 9,
+    "length_m": 259,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_tehipite_dome",
+  "area": "Tehipite Dome",
+  "area_type": "crag",
+  "path": "Tehipite Dome < Sequoia & Kings Canyon NP < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-6p-mountain-named"
+  ],
+  "routes": [
+   {
+    "id": "ca_astro_gil",
+    "name": "Astro-Gil",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 11,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_in_the_niche_of_time",
+    "name": "In the Niche of Time",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.10",
+    "pitches": 21,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_one_for_the_homies",
+    "name": "One For The Homies",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10+",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Rappelling takes a pair of 60 m ropes."
+   },
+   {
+    "id": "ca_tehipite_dome_southwest_face_kroger",
+    "name": "Tehipite Dome - Southwest Face (Kroger)",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.9",
+    "pitches": 18,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_the_tehipite_sanction",
+    "name": "The Tehipite Sanction",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.13-",
+    "pitches": 17,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_tehipite_dome_there_and_back_again",
+    "name": "There and Back Again",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.11+ PG13",
+    "pitches": 12,
+    "length_m": 549,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_time_warp_beckey",
+    "name": "Time Warp (Beckey)",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 17,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_too_hip",
+    "name": "Too Hip",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_wall_of_ages",
+    "name": "Wall of Ages",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.11+",
+    "pitches": 26,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ }
+]

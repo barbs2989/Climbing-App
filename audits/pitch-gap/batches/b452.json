@@ -1,0 +1,771 @@
+{
+ "skip_reasons": {
+  "wy_the_waterfall_walls_leigh_creek_falls": "no per-pitch text",
+  "wy_triple_roofs": "no per-pitch text for the two pitches beyond one crux remark",
+  "wy_wandering_spirit": "no numbered pitches; mix of scrambling and loosely described sections",
+  "wy_warrior_1_1": "every described route pitch is stated 5.10 (validator would flag copied route grade); duplicate P5 labels afterwards; too uncertain"
+ },
+ "wy_the_left_handed_compliment": {
+  "area": "wy_china_wall_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9 C1",
+    "lengthM": 40,
+    "notes": "Steep finger crack in polished rock, past a small pine into a right-facing corner system and a bigger tree, then a corner finger crack and a step left to a sloping belay below a slabby corner crack. Free grade possibly 5.11."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "lengthM": 20,
+    "notes": "Slabby corner with some gardened-out gear spots, up to below a flake leading to a tree. Step right and belay under a finger crack through a bulge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10- C0",
+    "lengthM": 25,
+    "notes": "Finger crack through the bulge and the corner above, right around a small overlap and back left. Belay on a half-hanging stance under a roof that has a slot on its left."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10-",
+    "lengthM": 65,
+    "notes": "Go straight up and pass the roof to its left to a good stance; hand cracks through steps, then left into a gravelly gully with some loose rock and easy ground to a pillar belay 75 feet under a big tree and bench."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.5",
+    "lengthM": 35,
+    "notes": "Scramble east on third class, then up toward a tree shelf. Leave the ledge on its right side via a shallow chimney with hand and finger cracks, reaching a bushy ledge; east again and up to a shelf beneath a face of splitters."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.3",
+    "lengthM": 35,
+    "notes": "Skip the splitters. Move the belay east to a leaning pillar, climb under its base and traverse beneath it, straddle a wedged boulder and belay under a hand crack starting 15 feet up. Grade 5.0 to 5.3."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "lengthM": 68,
+    "notes": "Face moves to a hand crack, up toward the corner where the headwall meets your rock (some traversing), then hand and finger crack with small steps. Belay near a horn slung with faded tat, under a dihedral."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.8",
+    "lengthM": 45,
+    "notes": "Corner over steps, left then back right to dodge brush, a nice corner above, exit left, a slabby ramp and the top past a roof on its left; or split with a belay after the corner."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108298480"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108298480": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_left_handed_compliment.txt"
+   },
+   "changed": "Eight pitches with metres and grades. P1 C1 means multiple pulls on gear.",
+   "pitch_count_found": 8,
+   "other_findings": "none"
+  }
+ },
+ "wy_the_long_night": {
+  "area": "wy_rendezvous_mountain_north_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 15,
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "Crumbly but fine rock to a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "lengthM": 25,
+    "bolts": 12,
+    "crux": true,
+    "notes": "Crux: about 15 feet of 5.11b, then on to the big ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10+",
+    "lengthM": 35,
+    "bolts": 14,
+    "notes": "Bolted flakes and cracks, fairly close bolts, old-school feel. Rightmost of the three sport lines on the big ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 25,
+    "bolts": 8,
+    "notes": "Bolted 5.7 left of the huge roof, onto a ledge on the knife-edge ridge beneath the tower."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.5",
+    "lengthM": 35,
+    "notes": "Bolted but runout in places, ending on a chossy ledge just below the top. Solo fourth class to the summit; loose rock, 3-4 bolts."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109426007"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109426007": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_long_night.txt"
+   },
+   "changed": "Five bolted pitches with lengths and bolt counts stated.",
+   "pitch_count_found": 5,
+   "other_findings": "none"
+  }
+ },
+ "wy_the_nights_watch": {
+  "area": "wy_rendezvous_mountain_north_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "crux": true,
+    "notes": "First 35 m are very loose, about 5.8. The last 15 m are the crux, around mid-5.10, bolted on good rock."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Fixed pins protect the first fifteen feet where the pitch crux is; the rest is about 5.8 with a few bolts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Mostly 5.9, protected by several pins and a few bolts."
+   },
+   {
+    "pitch": "4",
+    "notes": "Bolted slab below the giant boulder. Go under and right of it to leave fifth-class ground."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109426012"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109426012": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_nights_watch.txt"
+   },
+   "changed": "Four pitches; grades approximate as stated. Lengths only where given, and only partial.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "wy_the_optimist_the_nolan_smythe_memorial_route": {
+  "area": "wy_mount_hooker",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 60,
+    "anchor": "fixed nut and piton",
+    "notes": "The Plank. Take the left-to-right leaning ramp past the finger crack on pitch 1 of Cache Pirates. Fixed nut and piton belay, or a gear belay 15 feet lower."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "lengthM": 50,
+    "anchor": "2 bolts",
+    "notes": "The splitter trends right to left; partway up, switch to a finger crack going straight up to a two-bolt ledge belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10+",
+    "lengthM": 50,
+    "anchor": "bolts",
+    "notes": "The Flakes. A right-facing corner from the left of the ledge, then a thin right-trending crack with flakes curving left to a bolted belay under a roof."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11",
+    "lengthM": 40,
+    "anchor": "bolts",
+    "notes": "Razor Roof. Finger splitter out the roof, then runout slabs to the traversing pitch of Cache Pirates and a bolted anchor right."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11-",
+    "lengthM": 40,
+    "notes": "Crack right 10 feet to a bolt overhead, tricky slab to a right-facing corner, easier ground, then two bolts out left to a small stance. Avoid pulling on the large block."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.12",
+    "lengthM": 40,
+    "crux": true,
+    "anchor": "1 bolt and fixed nut",
+    "notes": "The Optimist Slab. Bolts straight up, then out right through several roofs and corners, to a ledge with a bolt and fixed nut at the foot of a left-facing corner. Harder for short climbers; bring some rack."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.10",
+    "lengthM": 40,
+    "notes": "Up the left-facing corner, then up and left into a shallow right-facing corner. A 5.8 step right avoids the big block roof; left-trending cracks lead to a gear belay on a sloping stance."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.10",
+    "lengthM": 40,
+    "notes": "Triangle Roof. Thin seams to under the roof, right to below the triangle, a boulder problem through it, then cracks to the Der Major ledge. Gear belay."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.11",
+    "lengthM": 60,
+    "notes": "Thin finger crack up to the next ledge system, traverse left under a big offwidth corner, an arching undercling below a thin seam with two bolts, left to a right-facing corner, up to a bolted belay on a pillar. A 70 m rap returns to Der Major."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.12",
+    "lengthM": 40,
+    "notes": "Cold Sweats. Shallow left-facing corner to a ledge, right to a small corner, a fixed nut and a hand-crack roof, then up and left past three bolts to a small roof and a fourth bolt, to a bolted belay on the left. Extend gear early for rope drag."
+   },
+   {
+    "pitch": "11",
+    "grade": "5.11-",
+    "notes": "Birthday Corner. Balancy granite moves right, four bolts straight up to a splitter corner. Belay on gear at any ledge above; about 35 m."
+   },
+   {
+    "pitch": "12",
+    "grade": "5.10",
+    "notes": "Cracks up the corner system, left-side cracks are cleaner, to a mantel onto the summit; about 35 m. The last two pitches can be linked."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119430098"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119430098": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_optimist_the_nolan_smythe_memorial_route.txt"
+   },
+   "changed": "Twelve pitches, lengths in metres (P11 and P12 are stated as roughly 35). Rappel back to the Der Major ledge mentioned but not a station list.",
+   "pitch_count_found": 12,
+   "other_findings": "none"
+  }
+ },
+ "wy_the_pomeroy_wall_open_the_gate": {
+  "area": "wy_the_pomeroy_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7 PG13",
+    "lengthM": 35,
+    "bolts": 3,
+    "notes": "Shared first pitch with the neighbouring route to its left. Slab with three bolts to a ledge, then a wide section needing a #5 or #6; anchor right above."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7 PG13",
+    "lengthM": 25,
+    "bolts": 4,
+    "notes": "Directly up the slab from the anchor, four bolts, to the next big ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.4",
+    "lengthM": 25,
+    "notes": "Blocks and chicken heads with reasonable gear to the ridge feature right of the top pine tree."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124492859"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124492859": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_pomeroy_wall_open_the_gate.txt"
+   },
+   "changed": "Three pitches. No rappel table (rap the line or walk off).",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "wy_the_red_route": {
+  "area": "wy_b_central_sector",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "M6",
+    "lengthM": 28,
+    "notes": "Mixed climbing with a 12-15 foot hand crack section of 5.9+. Be gentle on the hollow flakes at the end."
+   },
+   {
+    "pitch": "2",
+    "grade": "M6",
+    "lengthM": 25,
+    "notes": "Superb hooking with about 20 feet of good ice and frozen moss. Start five feet right of the anchor. Solid gear."
+   },
+   {
+    "pitch": "3",
+    "grade": "M6",
+    "lengthM": 22,
+    "notes": "Dihedral under and behind the chockstone. Good ice, moss and a little offwidth with a #4 or #5 cam, about 5.8."
+   },
+   {
+    "pitch": "4",
+    "grade": "M5+",
+    "lengthM": 25,
+    "notes": "Frozen moss, good stemming and a steep hand crack with great gear."
+   },
+   {
+    "pitch": "5",
+    "grade": "M7",
+    "lengthM": 20,
+    "crux": true,
+    "notes": "Overhanging, featured offwidth or hand crack with hook moves and a few jams; about 12 feet of overhang. An alternative goes right around the last obstacle: overhanging M6 with good gear and ice sticks."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109979084"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109979084": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_red_route.txt"
+   },
+   "changed": "Five pitches, mixed grades (M). Rappel mention is generic, no table.",
+   "pitch_count_found": 5,
+   "other_findings": "none"
+  }
+ },
+ "wy_the_slot_machine": {
+  "area": "wy_peak_11034",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 52,
+    "notes": "Start a little right of a snow patch at a dike, up it to a grassy ramp, right to a short steep corner, anchor off a flat flake."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 37,
+    "notes": "A big crack system with face holds, trending right toward a roof, then left of it to a left-leaning crack and a small pine."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 24,
+    "notes": "Strenuous, awkward moves begin right off the tree stance and enter a wide crack. Easier ground follows to a spruce ledge; anchor on the big horn beside the tree."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 55,
+    "notes": "The open book with finger locks, hand jams and face knobs. Belay at the left of a ledge below an overhanging fist crack."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10a",
+    "lengthM": 59,
+    "crux": true,
+    "notes": "A #4 cam is needed. Overhanging fist crack to a rest, a wide slot right, cracks, then left onto the face toward an arching hand crack. Sling a chockstone, exit right to third class and belay."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "lengthM": 59,
+    "notes": "From the base of a long double-slot chimney or wide crack, choose a line; the overhanging wide crack has good gear and jugs. The hard part is short. Belay at a small pine."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.7",
+    "lengthM": 55,
+    "notes": "Ledge, then right into a corner crack system on low fifth class, with blocky options either way. Finish just below the summit."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114969588"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114969588": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_slot_machine.txt"
+   },
+   "changed": "Seven pitches; feet converted to metres. Descent is a gully walk, no rappel table.",
+   "pitch_count_found": 7,
+   "other_findings": "none"
+  }
+ },
+ "wy_the_sphinx_tower_antigone": {
+  "area": "wy_the_sphinx_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 18,
+    "bolts": 4,
+    "anchor": "bolted",
+    "notes": "Pocket pulling on a swirl past four bolts to a bolted ledge belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 15,
+    "crux": true,
+    "anchor": "bolted",
+    "notes": "Easy unprotected chimney to the crux: a move over a roof crack past one bolt and gear. Easier crack and face with a second bolt to a bolted ledge belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "lengthM": 25,
+    "notes": "The first-ascent line traversed right into the last pitch of Oedipus Rex; the direct variation instead goes left over a crux roof move, then crimps bolted face. The top half shares the finger-crack crux with Oedipus Rex."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "station": "P2 anchor",
+    "notes": "From the top, one rappel with a 60 m rope to the P2 anchor."
+   },
+   {
+    "n": 2,
+    "station": "Ground",
+    "notes": "A second rope-stretching rappel reaches the ground, uphill of the route start."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123048313"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123048313": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_sphinx_tower_antigone.txt"
+   },
+   "changed": "Three pitches. Descent states two rappels, the first to the P2 anchor and the second to the ground, so a two-line table was written.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "wy_the_sphinx_tower_oedipus_rex": {
+  "area": "wy_the_sphinx_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 40,
+    "anchor": "bolted",
+    "notes": "Moderate offwidth, an airy leftward traverse above a bolt, a cruxy mantle into a thin crack, then a chimney to a bolted belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10-",
+    "lengthM": 20,
+    "anchor": "bolted",
+    "notes": "Go left with an awkward mantle onto the face (the original went right), then crimps past three bolts to a thin crack with one more bolted move to a bolted belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10+",
+    "lengthM": 30,
+    "crux": true,
+    "anchor": "bolted",
+    "notes": "A bottomed-out corner past one bolt, mantle right of the diving-board feature, traverse left on a ledge to a finger-crack crux, then a bolted belay."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123048202"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123048202": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_sphinx_tower_oedipus_rex.txt"
+   },
+   "changed": "Three pitches, metres as stated. No rappel table (two rappels, stations not described).",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "wy_thieves_in_the_temple": {
+  "area": "wy_east_temple_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a R",
+    "lengthM": 49,
+    "notes": "Splitter, about 5.10a for the first 100 feet, then steep for the last 60 feet with sparse gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 24,
+    "notes": "Left-facing dihedral through a roof."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "notes": "Right-angling crack into a right-facing dihedral."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "lengthM": 37,
+    "notes": "The obvious wide crack."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11c",
+    "lengthM": 50,
+    "notes": "Left-facing dihedral on perfect stone."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.12a",
+    "lengthM": 24,
+    "crux": true,
+    "notes": "Through the crux roof on clean holds, with a final crux after it."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117744409"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117744409": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_thieves_in_the_temple.txt"
+   },
+   "changed": "Six pitches; feet converted to metres.",
+   "pitch_count_found": 6,
+   "other_findings": "none"
+  }
+ },
+ "wy_thunder_child": {
+  "area": "wy_cirque_of_the_sun",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "A faint finger crack up to a stance where two cracks converge at the hands splitter."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10-",
+    "notes": "Take the left crack through a small bulge with a blind piece, then step airily right into the splitter and jam until it fades. Belay on the right-hand top of a blocky dihedral."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9+",
+    "notes": "Traverse right to another crack system, fingers and hands to the foot of a dihedral with a small roof above."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10-",
+    "notes": "Stem the dihedral, turn the roof on jugs, follow cracks and step right to a stance beneath a mossy corner."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "notes": "Stem the corner, traverse left out under a roof, cross an easy slab past a steep dirty crack, then a flake into a left-facing corner that finishes at the buttress's right shoulder."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.11",
+    "crux": true,
+    "notes": "Right up an easy ramp to a short steep corner ending at a roof, a hand traverse left to a ledge, then left to another finger crack up to the ledges."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.6",
+    "notes": "Easy ground to the right and up to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108323619"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108323619": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_thunder_child.txt"
+   },
+   "changed": "Seven pitches with grades, no lengths.",
+   "pitch_count_found": 7,
+   "other_findings": "none"
+  }
+ },
+ "wy_trap_line_wall_the_cougar": {
+  "area": "wy_trap_line_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 32,
+    "crux": true,
+    "anchor": "chains",
+    "notes": "Straight up from the meadow to a small roof, pull it and wander right (close to Otis), then a short angling hand crack to the chains. Best for a follower to clean."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8+",
+    "lengthM": 17,
+    "notes": "Easy wandering on golden stone to the anchor. The two pitches combine with 20 draws. Lower straight down, keeping climber's left."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202837155"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202837155": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_trap_line_wall_the_cougar.txt"
+   },
+   "changed": "Two pitches; feet converted.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "wy_upper_curtis_gulch_xanadu": {
+  "area": "wy_upper_curtis_gulch",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "A shallow flared seam for about 10 feet, then left about 30 feet over slab and blocky cracks, and back right to the foot of the dihedral."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "crux": true,
+    "notes": "The big dihedral: thin hands and fingers, flakes, smears, stems and some offwidth, ending in a flared squeeze chimney. Long; big cams (#4-#6) would help. Right from the ledge to belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Another dihedral on easy hands about 20 feet, or flared offwidth, or right to an odd hand crack and flake. One more ledge under the final capping roof, which goes more easily than it looks."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122642920"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122642920": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_upper_curtis_gulch_xanadu.txt"
+   },
+   "changed": "Three pitches, no lengths. No fixed anchors on descent, no rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "wy_upper_vegas_wall_pretty_damn_western": {
+  "area": "wy_upper_vegas_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "notes": "Wide corner system with good gear, plenty of stemming and face holds."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "More stemming and chimneying with plenty of face holds."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 18,
+    "notes": "Short pitch to the summit; a bolt in a boulder keeps the rope out of the crack."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202834585"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202834585": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_upper_vegas_wall_pretty_damn_western.txt"
+   },
+   "changed": "Three pitches; feet converted. No rappel table (rap the route from the summit chains).",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "wy_upper_vegas_wall_sweet_honey": {
+  "area": "wy_upper_vegas_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "lengthM": 18,
+    "crux": true,
+    "notes": "Steep hand jam up to rounded lobes, then a short slabby corner to a great ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 34,
+    "notes": "Long run of crimps, jugs and stems to a hook anchor up and left; thread the rope through the hooks and lower back."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202834644"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202834644": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_upper_vegas_wall_sweet_honey.txt"
+   },
+   "changed": "Two pitches; feet converted.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "wy_wapiti_wall_2_the_impala": {
+  "area": "wy_wapiti_wall_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10-",
+    "lengthM": 40,
+    "notes": "Scramble to a two-bolt anchor or belay from the gully, then follow the bolt line with occasional gear in flaring cracks."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Short wander right and back left with one bolt, to a juggy crack and a second bolt, then easy ground left to the middle chains of three."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11-",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Double crack system with flared jams, pinches and stems. Not steep, just technical."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10",
+    "lengthM": 25,
+    "notes": "Straight up a flaring crack to a tricky mantle, or step right at the first bolt, left past the second and up a space-ship flake. Finish on cracks."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202658814"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202658814": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_wapiti_wall_2_the_impala.txt"
+   },
+   "changed": "Four pitches. Rappel text is not a clean station list, no table.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ }
+}

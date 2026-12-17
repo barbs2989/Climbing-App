@@ -1,0 +1,168 @@
+{
+ "wa_enchantment_enchainment": {
+  "waypoints": [
+   {
+    "lat": 47.52748,
+    "lng": -120.82086,
+    "elev": 3451,
+    "name": "Stuart Lake Trailhead",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "From US-2 at the west edge of Leavenworth, turn onto Icicle Creek Road and drive about 8.4 miles, then turn left onto FS Road 7601 (Eightmile Road) and follow the potholed gravel road about 3.7 miles to its end at the Stuart Lake Trailhead. A Northwest Forest Pass is required; day visitors self-issue a free Enchantment permit at the trailhead, and overnight stays need a lottery permit. FS Road 7601 is closed in winter, typically November to May."
+   },
+   {
+    "lat": 47.47516,
+    "lng": -120.90294,
+    "elev": 9257,
+    "name": "Mount Stuart",
+    "type": "Summit",
+    "distMi": 7.4
+   },
+   {
+    "lat": 47.47183,
+    "lng": -120.88881,
+    "elev": 8528,
+    "name": "Sherpa Peak",
+    "type": "Summit",
+    "distMi": 8.3
+   },
+   {
+    "lat": 47.47021,
+    "lng": -120.86156,
+    "elev": 8342,
+    "name": "Argonaut Peak",
+    "type": "Summit",
+    "distMi": 10.4
+   },
+   {
+    "lat": 47.47827,
+    "lng": -120.84632,
+    "elev": 8621,
+    "name": "Colchuck Peak",
+    "type": "Summit",
+    "distMi": 11.7
+   },
+   {
+    "lat": 47.47848,
+    "lng": -120.83323,
+    "elev": 8726,
+    "name": "Dragontail Peak",
+    "type": "Summit",
+    "distMi": 12.5
+   },
+   {
+    "lat": 47.46823,
+    "lng": -120.81461,
+    "elev": 8434,
+    "name": "Little Annapurna",
+    "type": "Summit",
+    "distMi": 13.9
+   },
+   {
+    "lat": 47.47018,
+    "lng": -120.78599,
+    "elev": 8235,
+    "name": "McClellan Peak",
+    "type": "Summit",
+    "distMi": 15.7
+   },
+   {
+    "lat": 47.50267,
+    "lng": -120.80234,
+    "elev": 8598,
+    "name": "Cannon Mountain",
+    "type": "Summit",
+    "distMi": 19.2
+   }
+  ]
+ },
+ "wa_lena_lake_to_mt_stone_traverse": {
+  "waypoints": [
+   {
+    "lat": 47.5998,
+    "lng": -123.1508,
+    "elev": 750,
+    "name": "Lena Lake Trailhead",
+    "note": "FS Road 25 trailhead on the Hamma Hamma River; well-graded Lena Lake Trail #810 starts here, Northwest Forest Pass required to park.",
+    "type": "Trailhead",
+    "distMi": 0,
+    "directions": "From Hoodsport, drive north on US 101 about 14 miles and turn left onto Hamma Hamma River Road (FS Road 25) near milepost 318. Follow it about 7.5 paved miles to the Lena Lake Trailhead, a lot for about 30 cars. A Northwest Forest Pass or Interagency pass is required to park."
+   },
+   {
+    "lat": 47.6235,
+    "lng": -123.1572,
+    "elev": 1800,
+    "name": "Lena Lake",
+    "note": "55-acre lake with an established Forest Service campground on the west shore; last reliable, easy-access water before the climb steepens toward the upper basin.",
+    "type": "Water",
+    "distMi": 3
+   },
+   {
+    "lat": 47.624686,
+    "lng": -123.160335,
+    "elev": 1816,
+    "name": "Lena Creek crossing",
+    "type": "Water"
+   },
+   {
+    "lat": 47.626282,
+    "lng": -123.243121,
+    "elev": 4263,
+    "name": "Scout Lake",
+    "type": "Water"
+   },
+   {
+    "lat": 47.6337,
+    "lng": -123.2096,
+    "elev": 4550,
+    "name": "Upper Lena Lake",
+    "note": "Backcountry camp basin just inside Olympic National Park; wilderness permit and bear canister required, and the trail ends here and the Scout Lake way-trail continues off-trail.",
+    "type": "Campsite",
+    "distMi": 6.5
+   },
+   {
+    "lat": 47.59658,
+    "lng": -123.27357,
+    "elev": 4900,
+    "name": "Lake of the Angels",
+    "type": "Campsite"
+   },
+   {
+    "lat": 47.624834,
+    "lng": -123.228267,
+    "elev": 5200,
+    "name": "Scout Pass",
+    "note": "Primitive way-trail crosses this pass through huckleberry-heather meadows past Lena Tarn and Scout Lake; tread is faint and easy to lose in fog or fresh snow.",
+    "type": "Junction",
+    "distMi": 8.5
+   },
+   {
+    "lat": 47.60399,
+    "lng": -123.26471,
+    "elev": 5934,
+    "name": "St. Peter's Gate",
+    "note": "Rocky notch in Mt. Stone's southeast ridge and the traverse's high point, reached via a steep snow/dirt ramp over loose glacial moraine above Ullin's Bathtubs; gap opens onto the Lake of the Angels basin beyond.",
+    "type": "Junction",
+    "distMi": null
+   },
+   {
+    "lat": 47.6063,
+    "lng": -123.2666,
+    "elev": 6612,
+    "name": "Mount Stone (South Summit)",
+    "note": "Class 3 scramble on solid pillow basalt from St. Peter's Gate; in fog it's easy to confuse the true south summit with the nearby Middle and North summits, and the final gully narrows to Class 3-4.",
+    "type": "Summit",
+    "distMi": 10.8
+   },
+   {
+    "lat": 47.593144,
+    "lng": -123.239673,
+    "elev": 3200,
+    "name": "Putvin Trail cliff/handline section",
+    "note": "Steep, eroded cliff band on the descent below Whitehorse Basin and the Pond of the False Prophet, rigged with a fixed handline and an exposed root system used as a ladder; greasy and dangerous when wet.",
+    "type": "Hazard",
+    "distMi": 13.3
+   }
+  ]
+ }
+}

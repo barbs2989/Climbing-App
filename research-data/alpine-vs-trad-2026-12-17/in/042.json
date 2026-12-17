@@ -1,0 +1,1271 @@
+[
+ {
+  "area_id": "id_silver_dollar_peak",
+  "area": "Silver Dollar Peak",
+  "area_type": "crag",
+  "path": "Silver Dollar Peak < Selkirk Crest, The < North Idaho < Idaho < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "id_silver_dollar_peak_west_face",
+    "name": "West Face",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10+",
+    "pitches": 2,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "id_west_ridge",
+    "name": "West Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.4",
+    "pitches": 4,
+    "length_m": 332,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "bc_slesse_mountain",
+  "area": "Slesse Mountain",
+  "area_type": "crag",
+  "path": "Slesse Mountain < Canadian Cascades < British Columbia < Canada",
+  "elevation_ft": 8002,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "bc_slesse_mountain_bamboozled_buttress",
+    "name": "Bamboozled Buttress",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10+ R",
+    "pitches": 14,
+    "length_m": 640,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_slesse_mountain_beached_az",
+    "name": "Beached Az",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9",
+    "pitches": 12,
+    "length_m": 457,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_slesse_mountain_crack_of_noon_club",
+    "name": "Crack Of Noon Club",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.7",
+    "pitches": 10,
+    "length_m": 282,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "From the Slesse Memorial trailhead, take the memorial trail to just short of the plaque, where a climbers' trail to Crossover Pass branches right. It drops to a",
+    "descent": "The route ends in heather meadows at a short wall with a bolted anchor. From there an easy scramble up and left on a cai"
+   },
+   {
+    "id": "bc_slesse_mountain_east_buttress_stoddard_mullen",
+    "name": "East Buttress (Stoddard/Mullen)",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10a",
+    "pitches": 22,
+    "length_m": 762,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_slesse_mountain_east_face_easton_edgar",
+    "name": "East Face (Easton/Edgar)",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid",
+     "alpine"
+    ],
+    "grade": "5.9 A3+ R",
+    "pitches": 23,
+    "length_m": 914,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_slesse_mountain_east_face_indirect",
+    "name": "East Face Indirect",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10+ R",
+    "pitches": 22,
+    "length_m": 701,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_slesse_mountain_east_pillar_direct",
+    "name": "East Pillar Direct",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10+",
+    "pitches": 23,
+    "length_m": 853,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_slesse_mountain_east_pillar_of_labour_day_horn_laing_spagnut",
+    "name": "East Pillar of Labour Day Horn (Laing/Spagnut)",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10b",
+    "pitches": 6,
+    "length_m": 457,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_slesse_mountain_fraser_ribber",
+    "name": "Fraser Ribber",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9",
+    "pitches": 20,
+    "length_m": 762,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_slesse_mountain_labour_day_buttress_of_labour_day_horn",
+    "name": "Labour Day Buttress of Labour Day Horn",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.7",
+    "pitches": 6,
+    "length_m": 244,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Follow the Slesse Memorial Trail to the Propeller Cairn. From there, traverse south across snowpatches and slabs to the foot of the north buttress, the most pro",
+    "descent": "The buttress crest leads to the top of Labour Day Horn. Go down its southwest side, then contour around the south flank "
+   },
+   {
+    "id": "bc_slesse_mountain_navigator_wall",
+    "name": "Navigator Wall",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10d PG13",
+    "pitches": 23,
+    "length_m": 761,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_slesse_mountain_northeast_buttress",
+    "name": "Northeast Buttress",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9 A2",
+    "pitches": 24,
+    "length_m": null,
+    "gain_ft": 6000,
+    "high_pt_ft": null,
+    "approach": "Start at the Slesse Memorial trailhead on the Nesakwatch Creek forest road. The trail crosses Nesakwatch Creek on a bridge, follows an old logging road for part",
+    "descent": "The descent is long and is often the hardest part of the day. The usual way is the Crossover descent, which returns to t"
+   },
+   {
+    "id": "bc_slesse_mountain_northwest_face",
+    "name": "Northwest Face",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8",
+    "pitches": 6,
+    "length_m": 274,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_slesse_mountain_rexford_slesse_horseshoe",
+    "name": "Rexford-Slesse Horseshoe",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9",
+    "pitches": 20,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Bolted anchors exist on Rexford and South Nesakwatch."
+   },
+   {
+    "id": "bc_slesse_mountain_southeast_buttress_of_the_south_peak",
+    "name": "Southeast Buttress of the South Peak",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8",
+    "pitches": 20,
+    "length_m": 823,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_slesse_mountain_station_d_peak_north_buttress",
+    "name": "Station D Peak North Buttress",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8",
+    "pitches": 9,
+    "length_m": 457,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Hike the Slesse Memorial Trail to the Propeller Cairn, then continue south across talus and snow beneath the Labour Day Horn buttress to Station D. The prominen",
+    "descent": "From the top, go down to the basin on the south side. Then follow the Labour Day Horn descent: traverse around the south"
+   },
+   {
+    "id": "bc_slesse_mountain_the_real_mckim",
+    "name": "The Real McKim",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10+",
+    "pitches": 18,
+    "length_m": 762,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_slesse_mountain_west_pillar",
+    "name": "West Pillar",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8",
+    "pitches": 6,
+    "length_m": 244,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "The west-side approach starts on the Slesse Creek road, where a very steep climbers' trail climbs straight to treeline. Traverse the meadowed slopes toward the ",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "id_south_dome",
+  "area": "South Dome",
+  "area_type": "crag",
+  "path": "South Dome < Lion Creek Drainage < Selkirk Crest, The < North Idaho < Idaho < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "id_south_dome_aerosmear",
+    "name": "Aerosmear",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8",
+    "pitches": 3,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Park at the Lion Creek water slides lot, pass through the concrete barricades and follow cairns and rough paths down to the creek crossing. Then work up and to ",
+    "descent": "The bolted anchor at the start of the route doubles as the way back down to the gully. At the top of the corner, an anch"
+   },
+   {
+    "id": "id_south_dome_cosmo_canyon",
+    "name": "Cosmo Canyon",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9-",
+    "pitches": 13,
+    "length_m": 427,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "id_the_gateway",
+    "name": "The Gateway",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 2,
+    "length_m": 55,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "id_the_lion_king",
+    "name": "The Lion King",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9+",
+    "pitches": 15,
+    "length_m": 396,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "id_urban_refugee",
+    "name": "Urban Refugee",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 2,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "id_white_slabbath",
+    "name": "White Slabbath",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 4,
+    "length_m": 85,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "wa_south_face",
+  "area": "South Face",
+  "area_type": "crag",
+  "path": "South Face < Squire Creek Walls < Darrington < Darrington and Mountain Loop Hwy < Northwest Region < Washington < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area"
+  ],
+  "routes": [
+   {
+    "id": "wa_concerto_in_c_for_drill_and_hammer",
+    "name": "Concerto in C for Drill and Hammer",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 14,
+    "length_m": 549,
+    "gain_ft": 2200,
+    "high_pt_ft": null,
+    "approach": "From Highway 530 in Darrington, go south on Madison Avenue to the T, turn right on Darrington Street and follow it as it becomes Squire Creek Road (FS 2040) to ",
+    "descent": "Rappel the line of ascent on fixed chain/bolt anchors; parties typically rappel to the Pitch 13 chain anchor near the su"
+   },
+   {
+    "id": "wa_doorway_flake",
+    "name": "Doorway Flake",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 5,
+    "length_m": 213,
+    "gain_ft": 2200,
+    "high_pt_ft": null,
+    "approach": "South Face is another wall within the same Squire Creek Walls complex as Waterfall Basin, reached from the same Darrington trailhead: I-5 to the Arlington exit,",
+    "descent": "Rappel the line of ascent using the fixed hand-drilled bolt and Fixe chain anchors. Bring two 60 m (about 200 ft) ropes "
+   },
+   {
+    "id": "wa_skeena26",
+    "name": "Skeena26",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 12,
+    "length_m": 457,
+    "gain_ft": 2200,
+    "high_pt_ft": null,
+    "approach": "South Face is another wall within the same Squire Creek Walls complex as Waterfall Basin, reached via the same Darrington-area approach: I-5 to the Arlington ex",
+    "descent": "Rappel the line of ascent, one rappel per pitch. The belays are close to 50 m apart, which is beyond what one 60 m rope "
+   },
+   {
+    "id": "wa_western_dihedral",
+    "name": "Western Dihedral",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 5,
+    "length_m": 213,
+    "gain_ft": 2200,
+    "high_pt_ft": null,
+    "approach": "South Face is the southwest-facing slab wall around the corner west of the Illusion Wall, with its own approach separate from Waterfall Basin. Take I-5 to the A",
+    "descent": "Descend by rappelling the line of ascent using the fixed hand-drilled bolt anchors. Bring two 60 m ropes for the rappel "
+   }
+  ]
+ },
+ {
+  "area_id": "bc_south_howser_tower",
+  "area": "South Howser Tower",
+  "area_type": "crag",
+  "path": "South Howser Tower < Purcell Mountains < British Columbia < Canada",
+  "elevation_ft": 10801,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "bc_south_howser_tower_lost_in_the_talus",
+    "name": "Lost In The Talus",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.11-",
+    "pitches": 15,
+    "length_m": 701,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "bc_south_howser_tower_west_buttress",
+    "name": "West Buttress",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8 A2 or 5.10",
+    "pitches": null,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "From the Kain hut or Applebee camp, allow two to three hours. Climb to the Bugaboo-Snowpatch Col, cross the upper Vowell Glacier westward toward its high point ",
+    "descent": "Descend the north face ridge by rappel, then work back toward the east ridge, using newer two-bolt stations with chains "
+   }
+  ]
+ },
+ {
+  "area_id": "ut_south_summit_wall",
+  "area": "South Summit Wall",
+  "area_type": "crag",
+  "path": "South Summit Wall < Lone Peak Cirque < Central Wasatch < Wasatch Range < Utah < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ut_be_here_now",
+    "name": "Be Here Now",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_south_summit_wall_brown_thumb",
+    "name": "Brown Thumb",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9+ X",
+    "pitches": 3,
+    "length_m": 168,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Reach the South Summit Wall directly from the meadow by crossing the talus field. The route begins to the right of the buttress that holds Center Thumb, as seen",
+    "descent": ""
+   },
+   {
+    "id": "ut_center_thumb",
+    "name": "Center Thumb",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 5,
+    "length_m": 168,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_da_black_and_gold",
+    "name": "Da Black and Gold",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11-",
+    "pitches": 0,
+    "length_m": 46,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_expanding_man",
+    "name": "Expanding Man",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 4,
+    "length_m": 168,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_free_mexican_air_force",
+    "name": "Free Mexican Air Force",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 4,
+    "length_m": 168,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_gold_wall",
+    "name": "Gold Wall",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 4,
+    "length_m": 137,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_heart_of_gold",
+    "name": "Heart of Gold",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_inner_vision",
+    "name": "Inner Vision",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 3,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_left_thumb",
+    "name": "Left Thumb",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 4,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_p_38",
+    "name": "P-38",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10+",
+    "pitches": 3,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_right_thumb",
+    "name": "Right Thumb",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_taivallista",
+    "name": "Taivallista",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 3,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_the_gardner_s_delight",
+    "name": "The Gardner's Delight",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 3,
+    "length_m": 137,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_the_great_escape",
+    "name": "The Great Escape",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9+",
+    "pitches": 4,
+    "length_m": 107,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_south_summit_wall_zeno_s_paradox",
+    "name": "Zeno's Paradox",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.11a/b",
+    "pitches": 3,
+    "length_m": 122,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Reach the South Summit Wall directly from the meadow by crossing the talus field. The route follows the first corner system to the left of Taivallista.",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_sphinx_the",
+  "area": "Sphinx, The",
+  "area_type": "crag",
+  "path": "Sphinx, The < Lee Vining Canyon / Tioga Road < Sierra Eastside < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_bighorn",
+    "name": "Bighorn",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 4,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_cerro_k_narl",
+    "name": "Cerro K'Narlé",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a/b",
+    "pitches": 4,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_great_googley_boogley",
+    "name": "Great Googley Boogley",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 4,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_sphinx_the_northeast_ridge",
+    "name": "Northeast Ridge",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.7",
+    "pitches": 12,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Pull off on the outer edge of Tioga Road right under the formation and climb the shattered slabs above the road to the base, or start from the Warren Creek trai",
+    "descent": "From the top there are several ways down. You can downclimb west on ledges to the small brushy basin on the backside, or"
+   },
+   {
+    "id": "ca_orange_chimney",
+    "name": "Orange Chimney",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 4,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_single_pitch_bolt_and_pro_route",
+    "name": "Single Pitch Bolt and Pro Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": 38,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_south_face_3",
+    "name": "South Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 4,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ak_spradlin_spire",
+  "area": "Spradlin spire",
+  "area_type": "crag",
+  "path": "Spradlin spire < Reed Lakes Bouldering and Climbing < Hatcher Pass < Anchorage & South Central Alaska < Alaska < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ak_brothers_in_arms",
+    "name": "Brothers in Arms",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 5,
+    "length_m": 244,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_spradlin_spire_zen_crack",
+    "name": "Zen Crack",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope",
+     "alpine"
+    ],
+    "grade": "5.9",
+    "pitches": 1,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "The descent is a walk-off."
+   }
+  ]
+ },
+ {
+  "area_id": "wy_squaretop_mountain",
+  "area": "Squaretop Mountain",
+  "area_type": "crag",
+  "path": "Squaretop Mountain < Green River Area < Wind River Range < Wyoming < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "wy_dennis_miller_memorial",
+    "name": "Dennis Miller Memorial",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10-",
+    "pitches": 10,
+    "length_m": 305,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Slung blocks serve as the top rappel anchor; there are no bolts or fixed gear otherwise."
+   },
+   {
+    "id": "wy_squaretop_mountain_west_face",
+    "name": "West Face",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10c/d",
+    "pitches": 10,
+    "length_m": 457,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "wy_st_lawrence_basin",
+  "area": "St. Lawrence Basin",
+  "area_type": "crag",
+  "path": "St. Lawrence Basin < Wind River Range < Wyoming < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "wy_adamantium",
+    "name": "Adamantium",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9+",
+    "pitches": 8,
+    "length_m": 380,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_bad_larry",
+    "name": "Bad Larry",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 5,
+    "length_m": 232,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_cac_route",
+    "name": "CAC Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 6,
+    "length_m": 244,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_st_lawrence_basin_ride_the_lightning",
+    "name": "Ride The Lightning",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9+",
+    "pitches": 7,
+    "length_m": 335,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "St. Lawrence Basin is a remote group of cirques approached from the east, above the valley floor near Dubois. The route climbs the evident arete on Lightning Ro",
+    "descent": "Rappel the route; all the anchors are bolted. Descend by rappelling."
+   },
+   {
+    "id": "wy_st_lawrence_basin_saddle_mountain_north_buttress",
+    "name": "Saddle  Mountain North Buttress",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8",
+    "pitches": 8,
+    "length_m": 366,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "St. Lawrence Basin is a remote group of cirques approached from the east, above the valley floor near Dubois. The route climbs a prominent spur jutting out from",
+    "descent": "No bolts or pitons are recalled being placed; something, probably a sling, was left at the rappel to the notch."
+   },
+   {
+    "id": "wy_wolverine_peak_the_wolverine_shield",
+    "name": "Wolverine Peak, The Wolverine Shield",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 9,
+    "length_m": 457,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_storm_king",
+  "area": "Storm King",
+  "area_type": "crag",
+  "path": "Storm King < Grenadiers, The < San Juans < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_north_face_3",
+    "name": "North Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7+",
+    "pitches": 15,
+    "length_m": 457,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_storm_king_northeast_ridge",
+    "name": "Northeast Ridge",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8+ PG13",
+    "pitches": 1,
+    "length_m": 549,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "The approach goes up Elk Creek to the trail into the Vestal drainage and continues east past a lake, over a pass between two high points. There is good camping ",
+    "descent": ""
+   },
+   {
+    "id": "co_se_ridge_2",
+    "name": "SE Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "wa_summer_fall_rock_2",
+  "area": "Summer-Fall (rock)",
+  "area_type": "crag",
+  "path": "Summer-Fall (rock) < The Tooth < Snoqualmie Pass Area < Central-West Cascades & Seattle < Washington < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "wa_summer_fall_rock_2_east_face",
+    "name": "East Face",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.8- PG13",
+    "pitches": 5,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wa_the_tooth_indentured_servant",
+    "name": "Indentured Servant",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 5,
+    "length_m": 152,
+    "gain_ft": 2700,
+    "high_pt_ft": 5606,
+    "approach": "Follow the normal South Face/Tooth Fairy approach (Snow Lake Trail from Alpental to the Source Lake talus/climbers' path, up toward Pineapple Pass), but below t",
+    "descent": "From the top of P5, clip one more bolt and continue onto the North Ridge for roughly 100m of scrambling to the true summ"
+   },
+   {
+    "id": "wa_the_tooth_north_ridge",
+    "name": "North Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "From the Alpental lot, hike the Snow Lake Trail to the signed split onto the Source Lake Overlook trail, and take it. Past Source Lake the path crosses talus, t",
+    "descent": "The usual way down is the South Face rappel line: from the summit, rappel the bolted route in about four rope lengths to"
+   },
+   {
+    "id": "wa_summer_fall_rock_2_south_face",
+    "name": "South Face",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.4",
+    "pitches": 4,
+    "length_m": 101,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wa_southwest_face",
+    "name": "Southwest Face",
+    "disc": "alpine",
+    "list": [
+     "alpine",
+     "trad"
+    ],
+    "grade": "5.5",
+    "pitches": 4,
+    "length_m": 107,
+    "gain_ft": 2500,
+    "high_pt_ft": 5606,
+    "approach": "From Alpental parking (~3,100 ft) off I-90 Exit 52, take the Snow Lake Trail about 1.5 miles, fork toward Source Lake, cross talus, and climb the steep gully to",
+    "descent": "From the summit, several parties instead scramble roughly 30 feet north along the summit ridge, descend a short gully/ch"
+   },
+   {
+    "id": "wa_the_tooth_fairy",
+    "name": "The Tooth Fairy",
+    "disc": "alpine",
+    "list": [
+     "alpine",
+     "sport"
+    ],
+    "grade": "5.9+",
+    "pitches": 7,
+    "length_m": 152,
+    "gain_ft": 2500,
+    "high_pt_ft": 5606,
+    "approach": "Same Alpental to Snow Lake Trail to Source Lake fork to Pineapple Pass approach as the standard Tooth routes (~3,100 ft trailhead); near the top, continue left ",
+    "descent": "From the top of P6 (the anchor is unequipped at the true summit — P7 is a short scramble with no rappel anchor), rappel "
+   },
+   {
+    "id": "wa_tooth_chair_traverse",
+    "name": "Tooth - Chair Traverse",
+    "disc": "alpine",
+    "list": [
+     "alpine",
+     "trad"
+    ],
+    "grade": "5.4",
+    "pitches": 8,
+    "length_m": 274,
+    "gain_ft": null,
+    "high_pt_ft": 6238,
+    "approach": "Begin via any Tooth route (historically the South Face) from the Alpental/Source Lake approach (~3,100 ft trailhead), then follow the crest toward Chair Peak: a",
+    "descent": "Chair Peak's standard descent downclimbs from the summit to a saddle and continues down the steep, SW-facing gully back "
+   },
+   {
+    "id": "wa_chair_peak_voie_de_chaise",
+    "name": "Voie de Chaise",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9-",
+    "pitches": 8,
+    "length_m": 244,
+    "gain_ft": 3000,
+    "high_pt_ft": 6238,
+    "approach": "From the Alpental parking lot, follow the standard summer trail toward Source Lake and the East Face approach, crossing talus fields and a snow patch, then a fi",
+    "descent": "Most parties rappel the route on a single 60 m rope, using two rappel stations added in 2023. Belay the leader back down"
+   }
+  ]
+ }
+]

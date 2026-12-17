@@ -1,0 +1,238 @@
+[
+ {
+  "area_id": "ut_upper_north_face",
+  "area_character": "mountain",
+  "approach": "Notch Canyon prow with fixed line, then rubble ledges under the face (~1 hr, time unstated)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_book_of_saturday",
+    "verdict": "alpine",
+    "reason": "Steep committing faces that finish on Notch Peak's summit, reached by a canyon approach with fixed line."
+   },
+   {
+    "id": "ut_la_fin_du_monde_2",
+    "verdict": "alpine",
+    "reason": "Steep committing faces that finish on Notch Peak's summit, reached by a canyon approach with fixed line."
+   },
+   {
+    "id": "ut_nightmare_2",
+    "verdict": "alpine",
+    "reason": "Steep committing faces that finish on Notch Peak's summit, reached by a canyon approach with fixed line."
+   },
+   {
+    "id": "ut_notch_your_business",
+    "verdict": "alpine",
+    "reason": "Steep committing faces that finish on Notch Peak's summit, reached by a canyon approach with fixed line."
+   },
+   {
+    "id": "ut_swiss_route",
+    "verdict": "alpine",
+    "reason": "Steep committing faces that finish on Notch Peak's summit, reached by a canyon approach with fixed line."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/120859105/upper-north-face"
+  ]
+ },
+ {
+  "area_id": "az_vaquero_peak",
+  "area_character": "crag",
+  "approach": "~30 min from Slavin Gulch trailhead, partly off trail",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "az_vaquero_peak_sombrero",
+    "verdict": "trad",
+    "reason": "Granite formation reached by a short half-hour hike; a crag-style day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123052093/vaquero-peak"
+  ]
+ },
+ {
+  "area_id": "ab_vermilion_buttress",
+  "area_character": "crag",
+  "approach": "short powerline or rest-stop drop-in beside Trans-Canada",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_vermilion_buttress_big_bear",
+    "verdict": "trad",
+    "reason": "Roadside wall above Banff town with mostly gear protection and few bolts."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/122797482/vermilion-buttress"
+  ]
+ },
+ {
+  "area_id": "bc_victor_lake_wall",
+  "area_character": "crag",
+  "approach": "short sign-posted trail from highway pullout; walk-off ~30-35 min to car",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_victor_lake_wall_satisfaction",
+    "verdict": "trad",
+    "reason": "Highway-side valley wall with a short approach and a marked walk-off back to the car."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119531440/victor-lake-wall"
+  ]
+ },
+ {
+  "area_id": "ca_voodoo_dome_2",
+  "area_character": "crag",
+  "approach": "45-90 min trail from the road at Needlerock Creek",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_voodoo_dome_2_crossbones",
+    "verdict": "trad",
+    "reason": "Granite dome crag about an hour from the road with a walk-off and short rappel."
+   },
+   {
+    "id": "ca_summer_sojourn",
+    "verdict": "trad",
+    "reason": "Granite dome crag about an hour from the road with a walk-off and short rappel."
+   },
+   {
+    "id": "ca_voodoo_dome_2_voodoo_ch_le",
+    "verdict": "trad",
+    "reason": "Granite dome crag about an hour from the road with a walk-off and short rappel."
+   },
+   {
+    "id": "ca_white_punks_on_dope",
+    "verdict": "trad",
+    "reason": "Granite dome crag about an hour from the road with a walk-off and short rappel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/105844449"
+  ]
+ },
+ {
+  "area_id": "ab_wasootch_tower",
+  "area_character": "mixed",
+  "approach": "short creek-bed walk from Wasootch day-use area, then ridge gain",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ab_wasootch_tower_north_ridge_of_wasootch_tower",
+    "verdict": "alpine",
+    "reason": "Ridge route that ends on a named 2350 m tower summit, though the approach is short."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/wasootch-tower/194741"
+  ]
+ },
+ {
+  "area_id": "wa_web_mountain_crags",
+  "area_character": "crag",
+  "approach": "short trail off I-90 exit 38",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_web_mountain_crags_mossy_ridge",
+    "verdict": "trad",
+    "reason": "Exit 38 is a roadside crag area; a 5.6 route there is a crag day."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ca_west_face_left_side",
+  "area_character": "crag",
+  "approach": "trail from Humber Park around Tahquitz Rock",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_jonah",
+    "verdict": "trad",
+    "reason": "Tahquitz is a trail-accessed granite crag with a walk-off."
+   },
+   {
+    "id": "ca_tradiban_s_traverse",
+    "verdict": "trad",
+    "reason": "Tahquitz is a trail-accessed granite crag with a walk-off."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105799969/the-north-buttress"
+  ]
+ },
+ {
+  "area_id": "ca_west_face_right_side",
+  "area_character": "crag",
+  "approach": "trail from Humber Park around Tahquitz Rock",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_west_face_grand_traverse",
+    "verdict": "trad",
+    "reason": "Tahquitz is a trail-accessed granite crag with a walk-off."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105799969/the-north-buttress"
+  ]
+ },
+ {
+  "area_id": "wa_west_face_7",
+  "area_character": "crag",
+  "approach": "short, roadside Beacon Rock",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_west_face_7_too_good_to_be_first",
+    "verdict": "trad",
+    "reason": "Roadside Gorge monolith; route character (bolts or gear) not confirmed so left as trad."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ca_west_face_18",
+  "area_character": "mountain",
+  "approach": "~6 mi cross-country via Tenaya Canyon slabs, ~7 mi out",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_my_favorite_things",
+    "verdict": "alpine",
+    "reason": "Long remote cross-country approach to a 15-pitch face on a summit dome."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "az_west_face_3",
+  "area_character": "mountain",
+  "approach": "high-clearance dirt road to camps at the base",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "az_west_face_3_ziggy_saguarodust",
+    "verdict": "trad",
+    "reason": "Approached by road with campsites at the base, so crag-style despite the length."
+   }
+  ],
+  "sources": []
+ }
+]

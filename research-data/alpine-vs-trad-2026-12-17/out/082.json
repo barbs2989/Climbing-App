@@ -1,0 +1,251 @@
+[
+ {
+  "area_id": "co_tower_1",
+  "area_character": "crag",
+  "approach": "bike path from Copper, then up an avalanche chute and a ledge system to the base; roughly an hour, unconfirmed",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_tower_1_c_m_r",
+    "verdict": "trad",
+    "reason": "A 350-400 ft wall beside the interstate with a short walk-in and a rappel back down, so a crag day despite the 10,800 ft elevation."
+   },
+   {
+    "id": "co_tower_1_hell_on_wheels",
+    "verdict": "trad",
+    "reason": "A 350-400 ft wall beside the interstate with a short walk-in and a rappel back down, so a crag day despite the 10,800 ft elevation."
+   },
+   {
+    "id": "co_tower_1_the_white_spirit",
+    "verdict": "trad",
+    "reason": "A 350-400 ft wall beside the interstate with a short walk-in and a rappel back down, so a crag day despite the 10,800 ft elevation."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/201026270/tower-1"
+  ]
+ },
+ {
+  "area_id": "co_tower_2",
+  "area_character": "crag",
+  "approach": "bike path from Copper, then hike just uphill from Tower 1; unconfirmed time",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_tower_2_ute_nation",
+    "verdict": "trad",
+    "reason": "A short roadside tower a few minutes above Tower 1 with a gully walk-off."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/201026270/tower-1"
+  ]
+ },
+ {
+  "area_id": "ab_tower_of_babel",
+  "area_character": "crag",
+  "approach": "~30-40 min from Moraine Lake lot via Consolation Lakes trail and talus climber's path",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_tower_of_babel_mutch_mckay_route",
+    "verdict": "trad",
+    "reason": "A seven-pitch wall with a half-hour approach from a lake parking lot and a gully descent back to the base, so a valley-wall day."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/109255216/tower-of-babel"
+  ]
+ },
+ {
+  "area_id": "id_trail_creek_lakes",
+  "area_character": "mountain",
+  "approach": "~12 mi hike from Grandjean to the bottom lake",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_trail_creek_lakes_before_the_rain",
+    "verdict": "alpine",
+    "reason": "A single dihedral in the backcountry reached only after a twelve-mile hike."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/125191122/trail-creek-lakes"
+  ]
+ },
+ {
+  "area_id": "wy_trapper_wall",
+  "area_character": "crag",
+  "approach": "unknown; Warm Spring Canyon walls sit near the trailhead",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wy_trapper_wall_the_moose",
+    "verdict": "trad",
+    "reason": "A one-pitch route on a canyon wall in the same area as other trailhead-near walls; no page describes it."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/121752440/natural-bridge"
+  ]
+ },
+ {
+  "area_id": "bc_tricouni_peak",
+  "area_character": "mountain",
+  "approach": "4x4 road then 1-2 hr meadow hike (4.1 km, 750 m gain) to the north glacier",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "bc_tricouni_peak_north_ridge",
+    "verdict": "alpine",
+    "reason": "A snow-and-rock ridge to a summit, crossing a glacier with axe and crampons."
+   }
+  ],
+  "sources": [
+   "https://altusmountainguides.com/trips/mount-tricouni-north-ridge"
+  ]
+ },
+ {
+  "area_id": "ca_turnout_boulders",
+  "area_character": "crag",
+  "approach": "5-10 min downhill from a turnout on Hwy 18",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_turnout_boulders_dead_battery",
+    "verdict": "trad",
+    "reason": "Short crack and face routes just below a road; no source says bolted or top-rope only."
+   },
+   {
+    "id": "ca_turnout_boulders_flat_spare_tire",
+    "verdict": "trad",
+    "reason": "Short crack and face routes just below a road; no source says bolted or top-rope only."
+   },
+   {
+    "id": "ca_turnout_boulders_hitchhiker",
+    "verdict": "trad",
+    "reason": "Short crack and face routes just below a road; no source says bolted or top-rope only."
+   },
+   {
+    "id": "ca_turnout_boulders_street_sweeper",
+    "verdict": "trad",
+    "reason": "Short crack and face routes just below a road; no source says bolted or top-rope only."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/201519292/turnout-boulders",
+   "https://www.mountainproject.com/area/119524986/highway-18-crags"
+  ]
+ },
+ {
+  "area_id": "ca_tuttle_south_basecamp_wall",
+  "area_character": "mountain",
+  "approach": "Tuttle Creek trail to the Ashram, then ~2 mi up the South Fork drainage on fading trail",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_tuttle_south_basecamp_wall_basecamp_hearsay",
+    "verdict": "alpine",
+    "reason": "An 80 m wall at 10,500 ft in a wilderness drainage, off trail with camping at its base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/202965978/tuttle-south-basecamp-wall"
+  ]
+ },
+ {
+  "area_id": "wa_twin_sisters_range_traverses",
+  "area_character": "mountain",
+  "approach": "~2 hr to the Green Creek Arete base after a river crossing and bushwhack; 11-13 mi and 8,000 ft day",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wa_twin_sisters_range_traverses_green_creek_circuit",
+    "verdict": "alpine",
+    "reason": "A multi-summit ridge linkup over a glacier, 12-hour day, remote cirque."
+   }
+  ],
+  "sources": [
+   "https://climberkyle.com/2021/08/19/green-creek-circuit/"
+  ]
+ },
+ {
+  "area_id": "ca_university_peak_cirque",
+  "area_character": "mountain",
+  "approach": "3.4-3.8 mi and ~4,400 ft gain from Onion Valley",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_university_peak_cirque_dabeloni_dihedral",
+    "verdict": "alpine",
+    "reason": "A six-pitch line in a high Sierra cirque below a 13,500 ft peak, reached by a steep multi-hour hike over talus and snow."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/university-peak/151291"
+  ]
+ },
+ {
+  "area_id": "nu_unnamed_tower",
+  "area_character": "mountain",
+  "approach": "unknown; remote Baffin Island, expedition access",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nu_unnamed_tower_follow_the_sun",
+    "verdict": "alpine",
+    "reason": "A 518 m tower route in remote Arctic wilderness where reaching it is expedition travel."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ca_upper_brownstone",
+  "area_character": "crag",
+  "approach": "2.8 mi up the Pine Creek trail from the pack station, then up the basin",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_upper_brownstone_alpine_creek",
+    "verdict": "trad",
+    "reason": "A canyon-wall crag on a maintained trail with rappel descents back to the pack; all five routes are listed as trad."
+   },
+   {
+    "id": "ca_upper_brownstone_thinking_makes_it_so",
+    "verdict": "trad",
+    "reason": "A canyon-wall crag on a maintained trail with rappel descents back to the pack; all five routes are listed as trad."
+   },
+   {
+    "id": "ca_upper_brownstone_this_is_water",
+    "verdict": "trad",
+    "reason": "A canyon-wall crag on a maintained trail with rappel descents back to the pack; all five routes are listed as trad."
+   },
+   {
+    "id": "ca_upper_brownstone_throwback_cracks",
+    "verdict": "trad",
+    "reason": "A canyon-wall crag on a maintained trail with rappel descents back to the pack; all five routes are listed as trad."
+   },
+   {
+    "id": "ca_upper_brownstone_unknown_upper_brownstone",
+    "verdict": "trad",
+    "reason": "A canyon-wall crag on a maintained trail with rappel descents back to the pack; all five routes are listed as trad."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/122581735/brownstone-mine",
+   "https://www.mountainproject.com/approach-trail/122932520/approach-to-upper-pine-creek"
+  ]
+ }
+]

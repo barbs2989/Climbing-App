@@ -1,0 +1,226 @@
+[
+ {
+  "area_id": "nt_fairly_meadows_cragging",
+  "area_character": "mountain",
+  "approach": "remote Nahanni backcountry camp at Fairy Meadows (5250 ft) reached by fly-in/long talus slog from Glacier Lake; route is a short crack a few minutes above the camp",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nt_fairly_meadows_cragging_bathroom_roof_crack",
+    "verdict": "alpine",
+    "reason": "Only a 15 m crack, but it sits at a remote high backcountry camp in the Cirque of the Unclimbables, so the day is a mountain trip."
+   }
+  ],
+  "sources": [
+   "https://gibell.net/cirque/guide_unabridged.html",
+   "https://www.mountainproject.com/area/105905649/the-cirque-of-the-unclimbables"
+  ]
+ },
+ {
+  "area_id": "co_fairy_tale_wall",
+  "area_character": "crag",
+  "approach": "park at George's Corner on the Pikes Peak highway, old mine road then talus; short approach (no time stated)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_fairy_tale_wall_fairy_tale_direct",
+    "verdict": "trad",
+    "reason": "A 4-pitch north-facing wall a short walk from a paved highway pullout at about 11,900 ft, a roadside formation high on a mountain, with a ridge walk-off to a ski run."
+   },
+   {
+    "id": "co_fairy_tale_wall_goldy_locks",
+    "verdict": "trad",
+    "reason": "Same roadside wall as its neighbour, a short gear route with a walk-off down gentle slopes."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/126521081/fairy-tale-wall",
+   "https://www.cmc.org/education-adventure/trips/routes-places/pikes-peak-glen-cove"
+  ]
+ },
+ {
+  "area_id": "wy_false_rock",
+  "area_character": "crag",
+  "approach": "two-track road then canyon bottom and a draw to the pillar; time not stated",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wy_false_rock_john_3_16",
+    "verdict": "trad",
+    "reason": "A one-pitch 5.8 on a small desert rock pillar listed as trad, with no mountain setting or summit involved."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/125228149/false-rock"
+  ]
+ },
+ {
+  "area_id": "ca_ferdinand_s_point",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_ferdinand_s_point_minotaur",
+    "verdict": "unsure",
+    "reason": "I could not find any page describing this area or route, so there is nothing to judge from."
+   },
+   {
+    "id": "ca_ferdinand_s_point_roy_o_gara_arete",
+    "verdict": "unsure",
+    "reason": "No page found for this route or Ferdinand's Point, so I will not guess."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105835696/cathedral-peak"
+  ]
+ },
+ {
+  "area_id": "co_fern_gully_2",
+  "area_character": "crag",
+  "approach": "as for The Anvil then down a fern gully; no time given (Pine River area, ~9,700 ft)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_fern_gully_2_spooky_scary_skeletons",
+    "verdict": "trad",
+    "reason": "A 5-pitch gear route on a north-facing sandstone tower finishing at the rim, not a summit, with no glacier or high camp noted; approach is only partly described."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/202059405/fern-gully"
+  ]
+ },
+ {
+  "area_id": "ca_finger_peak",
+  "area_character": "mountain",
+  "approach": "remote Blackcap Basin backcountry, far from the Courtright road (long multi-hour pack-in)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_finger_peak_affirmation_of_life",
+    "verdict": "alpine",
+    "reason": "An 8-pitch route on a peak deep in a roadless Sierra basin, so it needs a long backcountry approach; I found no page naming the route itself."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/mountain/490043",
+   "https://www.mountainproject.com/area/106032767/courtright-reservoir"
+  ]
+ },
+ {
+  "area_id": "ca_fins_the",
+  "area_character": "crag",
+  "approach": "~0.1 mi, a few minutes from the Hungover Wall parking on Keller Peak Road",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_fins_the_the_fins",
+    "verdict": "trad",
+    "reason": "An 11 m pinnacle route a couple of minutes from the road at a roadside crag area."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/approach-trail/113753978/approach-to-the-fins",
+   "https://www.mountainproject.com/area/105805625/hungover-wall"
+  ]
+ },
+ {
+  "area_id": "ab_first_wall",
+  "area_character": "crag",
+  "approach": "short trail from Highway 16 pullout, roughly 30 min per one source, a minute past a ladder",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_first_wall_lower_ramp",
+    "verdict": "trad",
+    "reason": "A low-grade slab ramp at a highway crag with a walk-off or short rappels; the page lists it as trad even though neighbours are retro-bolted."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119486951/first-wall",
+   "https://www.thecrag.com/en/climbing/canada/alberta/jasper/area/928831266"
+  ]
+ },
+ {
+  "area_id": "ut_flamingo_wall",
+  "area_character": "crag",
+  "approach": "no trail from the Big Cottonwood road, low fifth-class scramble to the first ledge; roadside canyon wall",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_flamingo_wall_albert_n_sons",
+    "verdict": "trad",
+    "reason": "A single-pitch quartzite face route on a roadside canyon wall, listed as trad."
+   },
+   {
+    "id": "ut_flamingo_wall_slot_machine",
+    "verdict": "trad",
+    "reason": "Same roadside canyon wall and style, listed as trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/124856423/flamingo-wall"
+  ]
+ },
+ {
+  "area_id": "ut_flying_raptor_s_area",
+  "area_character": "crag",
+  "approach": "switchbacks above the road parking at 10,400 ft, a few minutes; drive-up crag",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_flying_raptor_s_area_alpine_nutcracker",
+    "verdict": "unsure",
+    "reason": "The area is a drive-up crag so not alpine, but the page does not say whether this route is bolted or trad."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/106494756/jungle-on-the-aquarius-plateau"
+  ]
+ },
+ {
+  "area_id": "ca_forward_into_battle_boulder",
+  "area_character": "crag",
+  "approach": "a few minutes' walk from the end of Forest Road 2N86",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_forward_into_battle_boulder_forward_into_battle",
+    "verdict": "trad",
+    "reason": "A 9 m boulder problem a few minutes from the road; nothing here is a mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108211801/castle-grey-skull"
+  ]
+ },
+ {
+  "area_id": "ca_fox_pinnacle",
+  "area_character": "crag",
+  "approach": "15-45 min from pullouts on forest road 2N13D",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_fox_pinnacle_fox_trot",
+    "verdict": "trad",
+    "reason": "A one-pitch short route on a pinnacle reached by a short forest-road approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/201297511/crafts-peak-west"
+  ]
+ }
+]

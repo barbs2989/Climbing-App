@@ -247,6 +247,7 @@ room for side-panel ads later. The phone app keeps its own look.
     at every width (#2734), so a desktop Home has it beside the rail's card; both read `_alerts` and agree.
   - **Popups that slide up from the bottom** on a phone open as **centred windows** (rounded, at most
     85% of the window tall).
+  - **The site footer hides while a popup page is open** (owner 2026-12-17, Manage areas looked odd): popup pages (Manage areas, Listed areas, the Settings pages, Blocked climbers, Your conditions) are only the page column wide, but the footer is window-wide, so with the page behind scrolled to its end it showed in the strips beside and under the popup. `wideCss` now sets `footer{visibility:hidden}` while a popup page (`position:fixed; inset:0; max-width:520px`) is mounted; the scroll position behind is kept. Centred windows (Feedback, Add a climb…) sit over a dimmed page footer and all, which reads as a normal modal. Audited all 64 App overlays at 1280x900.
   - Controls brighten under the mouse; the browser tab names the page (*Coleman-Deming – ClimbMatch*).
   - **"Click", not "tap"** (owner 2026-11-04): the app's own sentences that say *tap…* go through `tx()`
     (`lib/tapWords.js`), which says *click* while the app is wide (App calls `__setTapWide(wide)` at the

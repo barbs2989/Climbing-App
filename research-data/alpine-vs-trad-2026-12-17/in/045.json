@@ -1,0 +1,849 @@
+[
+ {
+  "area_id": "ut_wolverine_cirque",
+  "area": "Wolverine Cirque",
+  "area_type": "crag",
+  "path": "Wolverine Cirque < Big Cottonwood Canyon < Central Wasatch < Wasatch Range < Utah < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ut_glutton_for_punishment",
+    "name": "Glutton For Punishment",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9+",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_running_free",
+    "name": "Running Free",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9+",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nm_yucca_flower_tower",
+  "area": "Yucca Flower Tower",
+  "area_type": "crag",
+  "path": "Yucca Flower Tower < Echo Canyon < Sandia Mountains < Albuquerque Area < New Mexico < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-in-mixed-area",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "nm_a_date_with_death",
+    "name": "A Date with Death",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.13c",
+    "pitches": 0,
+    "length_m": 27,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_aces_and_eights",
+    "name": "Aces and Eights",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 1,
+    "length_m": 55,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_chair_in_the_sky",
+    "name": "Chair in the Sky",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 3,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_yucca_flower_tower_conquistador",
+    "name": "Conquistador",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10",
+    "pitches": null,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_great_escape",
+    "name": "Great Escape",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 1,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_yucca_flower_tower_lesser_escape_lesser_of_two_exits",
+    "name": "Lesser Escape (Lesser of Two Exits)",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.5",
+    "pitches": 1,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_medicine_man",
+    "name": "Medicine Man",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.13d",
+    "pitches": 0,
+    "length_m": 26,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_rawhide",
+    "name": "Rawhide",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10+",
+    "pitches": 4,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_squash_blossom",
+    "name": "Squash Blossom",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12a",
+    "pitches": 2,
+    "length_m": 91,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_yucca_flower_tower_warpath",
+    "name": "Warpath",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 1,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_western_justice_frontier_justice",
+    "name": "Western Justice (Frontier Justice)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 52,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_where_eagles_dare",
+    "name": "Where Eagles Dare",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11",
+    "pitches": 0,
+    "length_m": 49,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_yucca_flower_tower",
+    "name": "Yucca Flower Tower",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 4,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "me_01_chimney_pond_south_basin_summer_rock_routes",
+  "area": "Chimney Pond (\"South\") Basin - Summer Rock Routes",
+  "area_type": "crag",
+  "path": "Chimney Pond (\"South\") Basin - Summer Rock Routes < Katahdin < The Maine Highlands (inc. BSP / Katahdin ) < Maine < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "me_american_beauty",
+    "name": "American Beauty",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 3,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "me_baron_s_direct",
+    "name": "Baron's Direct",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 7,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "me_01_chimney_pond_south_basin_summer_rock_routes_criminal_relativity",
+    "name": "Criminal Relativity",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10+ R",
+    "pitches": 2,
+    "length_m": 76,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "me_memorial_buttress",
+    "name": "Memorial Buttress",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 4,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "me_pamola_5_0",
+    "name": "Pamola 5.0",
+    "disc": "trad",
+    "list": null,
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "me_pamola_iv_ridge",
+    "name": "Pamola IV Ridge",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 11,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "me_radio_nowhere",
+    "name": "Radio Nowhere",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 4,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "me_the_diamond_area",
+    "name": "The \"Diamond Area\"",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "me_the_chimney_2",
+    "name": "The Chimney",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 5,
+    "length_m": 610,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "me_the_wind_in_the_willows",
+    "name": "The Wind in the Willows",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 4,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "me_the_wrong_chimney",
+    "name": "The Wrong Chimney",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "me_01_chimney_pond_south_basin_summer_rock_routes_wild_beasts_and_birds",
+    "name": "Wild Beasts and Birds",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10b",
+    "pitches": 5,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "bc_dione",
+  "area": "Dione",
+  "area_type": "crag",
+  "path": "Dione < Tantalus Range < Sea to Sky (Squamish to Whistler) < British Columbia < Canada",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "bc_dione_unnamed",
+    "name": "Unnamed",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10d",
+    "pitches": 15,
+    "length_m": 609,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "az_east_face_3",
+  "area": "East Face",
+  "area_type": "crag",
+  "path": "East Face < Baboquivari Peak < Southern Arizona < Arizona < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "az_don_s_crack",
+    "name": "Don's Crack",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 7,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "az_forbes_route_east_approach",
+    "name": "Forbes Route (East Approach)",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.4",
+    "pitches": 3,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "az_humungous_woosey",
+    "name": "Humungous Woosey",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 8,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "az_luca_and_the_fishes",
+    "name": "Luca and the Fishes",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.10",
+    "pitches": 9,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "az_moonscapes",
+    "name": "Moonscapes",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 6,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "az_east_face_3_spring_route",
+    "name": "Spring Route",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid"
+    ],
+    "grade": "5.9 A2-3 R",
+    "pitches": 13,
+    "length_m": 274,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "wa_green_giant_buttress",
+  "area": "Green Giant Buttress",
+  "area_type": "crag",
+  "path": "Green Giant Buttress < Darrington < Darrington and Mountain Loop Hwy < Northwest Region < Washington < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "wa_green_giant_buttress_dreamer",
+    "name": "Dreamer",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9",
+    "pitches": 10,
+    "length_m": 305,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wa_dreamer_direct",
+    "name": "Dreamer Direct",
+    "disc": "trad",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 2,
+    "length_m": 38,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ak_o_malley_peak_3",
+  "area": "O'Malley Peak",
+  "area_type": "crag",
+  "path": "O'Malley Peak < Anchorage & South Central Alaska < Alaska < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-beside-alpine",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ak_o_malley_peak_3_drillin_for_dollars",
+    "name": "Drillin' for Dollars",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9",
+    "pitches": 3,
+    "length_m": 94,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Class 3 to 5 lines on O'Malley start from the Little O'Malley switchbacks; climb them, then continue on the trail through the Ballpark. The route is on the nort",
+    "descent": "Walk off the top of the cliff to the west and rejoin the main O'Malley trail, or rappel back down the route."
+   },
+   {
+    "id": "ak_nw_ridge",
+    "name": "NW Ridge",
+    "disc": "trad",
+    "list": null,
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_o_malley_peak_3_unemployment_line",
+    "name": "Unemployment Line",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9+",
+    "pitches": 2,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Class 3 to 5 lines on O'Malley start from the Little O'Malley switchbacks; climb them, then continue on the trail through the Ballpark. The route starts up a sl",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "mt_sacajawea_peak",
+  "area": "Sacajawea Peak",
+  "area_type": "crag",
+  "path": "Sacajawea Peak < Bridger Range < Southwest Region < Montana < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "mt_sacajawea_peak_sacejaweener_ridge_north_east_ridge",
+    "name": "Sacejaweener Ridge (North East Ridge)",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.1",
+    "pitches": 1,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "id_abandon_mountain_basin",
+  "area": "Abandon Mountain Basin",
+  "area_type": "crag",
+  "path": "Abandon Mountain Basin < Selkirk Crest, The < North Idaho < Idaho < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "id_abandon_mountain_basin_my_tuna_has_a_spoon",
+    "name": "My Tuna Has a Spoon",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10a",
+    "pitches": 5,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "qc_acropole_des_draveurs",
+  "area": "Acropole des Draveurs",
+  "area_type": "crag",
+  "path": "Acropole des Draveurs < Hautes-Gorges-de-la-Rivière-Malbaie < Charlevoix < Quebec < Canada",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "qc_acropole_des_draveurs_contorsions",
+    "name": "Contorsions",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid",
+     "alpine"
+    ],
+    "grade": "5.11 A0",
+    "pitches": 6,
+    "length_m": 198,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "qc_acropole_des_draveurs_l_envol_du_monarque",
+    "name": "L'Envol du Monarque",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "aid",
+     "alpine"
+    ],
+    "grade": "5.10+ A1",
+    "pitches": 4,
+    "length_m": 201,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "qc_acropole_des_draveurs_la_farouche",
+    "name": "La farouche",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10",
+    "pitches": 5,
+    "length_m": 137,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "The Acropole des Draveurs is in Hautes-Gorges-de-la-Rivière-Malbaie National Park. Leave the car at the Mont Acropole parking lot, near the campsites south of t",
+    "descent": ""
+   },
+   {
+    "id": "qc_acropole_des_draveurs_momentum",
+    "name": "Momentum",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9+",
+    "pitches": 4,
+    "length_m": 183,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "The Acropole des Draveurs is in Hautes-Gorges-de-la-Rivière-Malbaie National Park. Leave the car at the Mont Acropole parking lot, near the campsites south of t",
+    "descent": ""
+   },
+   {
+    "id": "qc_acropole_des_draveurs_sens_unique",
+    "name": "Sens unique",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8+ R",
+    "pitches": 6,
+    "length_m": 183,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "The Acropole des Draveurs is in Hautes-Gorges-de-la-Rivière-Malbaie National Park. Leave the car at the Mont Acropole parking lot, near the campsites south of t",
+    "descent": "Walk down by the popular trail called the sentier de l'Acropole. Descend on foot via the popular sentier de l'acropole."
+   }
+  ]
+ },
+ {
+  "area_id": "ca_adair_buttress",
+  "area": "Adair Buttress",
+  "area_type": "crag",
+  "path": "Adair Buttress < Clark Range < Southern Yosemite < Yosemite National Park < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_adair_buttress_the_dimorphic_flank",
+    "name": "The Dimorphic Flank",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9",
+    "pitches": 5,
+    "length_m": 183,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "The buttress sits deep in the Clark Range backcountry, and the walk in is long. One way starts at Happy Isles and runs up Little Yosemite Valley past Merced Lak",
+    "descent": "From the last pitch, scramble up to the crest of the ridge above the buttress. Third- and fourth-class scrambling then l"
+   }
+  ]
+ },
+ {
+  "area_id": "ab_adams_lake_wall",
+  "area": "Adams Lake Wall",
+  "area_type": "crag",
+  "path": "Adams Lake Wall < Castle Wildland Provincial Park < Alberta < Canada",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ab_adams_lake_wall_mud_falcon_crack",
+    "name": "Mud Falcon Crack",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.10a PG13",
+    "pitches": 5,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "From Pincher Creek drive west on Highway 507 and follow township and range roads to a parking spot by the fence next to the natural-gas pump house beside Mill C",
+    "descent": "Rappel the route from its anchors. The upper pitches are long, so pull the rope at the ledge below the fourth belay and "
+   }
+  ]
+ }
+]

@@ -1,0 +1,519 @@
+{
+ "skip_reasons": {
+  "qc_01_gauche_les_deux_font_la_paire_gauche": "terse grade/bolt listing only; too thin",
+  "qc_07_l_aiguille_la_petite_laine": "no per-pitch text; second pitch unconfirmed",
+  "qc_1_amphitheatre_l_unique": "text too thin to trust (low confidence)",
+  "qc_15_droite_couleuvre_siffleuse": "text too thin to trust (low confidence)",
+  "qc_15_droite_prince_crapaud": "text too thin to trust (low confidence)"
+ },
+ "qc_02_fx_garneau_l_p_e_de_damocl_s": {
+  "area": "qc_02_fx_garneau",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "notes": "Diagonal line up to a flat platform. Rapping down from here is the easiest way off if you want to skip the rest."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.4",
+    "notes": "The diagonal continues across the slab to a tree, which makes the belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "notes": "Scrambly going up a dihedral choked with trees and brush; slings around trunks give the protection. The next pitch starts in the chimney on the left. Belay at a tree."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "notes": "Chimney under a block, exit right, then continue up the wall on the right to a tree belay at the top. The block sits on a pivot and could come down, so go gently around it."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123427929"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123427929": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_02_fx_garneau_l_p_e_de_damocl_s.txt"
+   },
+   "changed": "Four pitches written with stated grades. No rappel table: text only mentions the first-pitch rappel.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "qc_02_fx_garneau_myrtilophobia": {
+  "area": "qc_02_fx_garneau",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "bolts": 1,
+    "notes": "Begins right of the big horizontal chimney. Place gear before the traverse: apart from the single glue-in mid-way, the roof area is awkward to protect. After the traverse, take the obvious dihedral and bear left. Gear belays are plentiful. Rated PG."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 30,
+    "bolts": 1,
+    "notes": "Horizontal crack, then the slab level with the glue-in. Get a good piece into the last visible crack (small Totem, red C3 or a nut) before the crux, then keep traversing left to a glue-in belay. Rated PG."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "lengthM": 35,
+    "bolts": 1,
+    "notes": "Slab cut by horizontal cracks, with several gear belay options. Rated PG-13."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 35,
+    "notes": "Far less sustained. Easy slab with good gear all the way to the top, then a tree belay. Rated G."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123322800"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123322800": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_02_fx_garneau_myrtilophobia.txt"
+   },
+   "changed": "Four pitches with stated grades, lengths, bolts. No rappel table: descent text truncated.",
+   "pitch_count_found": 4,
+   "other_findings": "Text puts the crux piece under the P3 label in the English protection line but under P2 in the pitch text."
+  }
+ },
+ "qc_1_amphitheatre_faucon_rouge": {
+  "area": "qc_1_amphitheatre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Same as the first pitch of Amphitheatre: cross the slab, then mantle past the tree. Belay on gear in the corner."
+   },
+   {
+    "pitch": "2",
+    "notes": "Directly left of the first belay, go under the roof on orange lichen-covered rock to a good ledge. The gear belay is delicate."
+   },
+   {
+    "pitch": "3",
+    "notes": "Committing moves up from the ledge, then left at the big block onto another ledge. A 0.2 helps protect the start. A tat anchor here lets you lower; a 60 m rope barely reaches with some downclimbing, so bring a 70."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203262266"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203262266": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_1_amphitheatre_faucon_rouge.txt"
+   },
+   "changed": "Three pitches, no grades or lengths given. No rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "qc_1_gauche_h_t_roflexible": {
+  "area": "qc_1_gauche",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10+",
+    "notes": "Share Bicurieux's first pitch until the traverse near 30 m, marked by the only bolt. Instead of traversing, go straight up the dihedral to the big roof; the bolt is not worth clipping. Belay left of the roof on a small ledge. Roughly 36-37 m."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "crux": true,
+    "notes": "Attack the big roof; several sequences work. Once on the comfortable ledge, a thin finger crack leads as the wall steepens. Holds appear at the crack's end but the sequence is hard to read. Gear is good but not obvious. After moving left, a #3 is key in the flared crack, then two easy-ish lines reach the final hand crack. Belay on a ledge left of a large fir. Close to 35 m."
+   },
+   {
+    "pitch": "3",
+    "notes": "Pleasant hand crack with big feet for about 6-7 m, then a short walk to Bicurieux's last belay. Avoid leaning on the fir at the start. Around 15 m."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201763469"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201763469": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_1_gauche_h_t_roflexible.txt"
+   },
+   "changed": "Three pitches. Lengths are approximate in the text so left in notes. No rappel table: descent is via a neighbouring route.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "qc_11_secteur_principal_de_gauche_en_haut_de_l_chelle_la_voie_de_paul": {
+  "area": "qc_11_secteur_principal_de_gauche_en_haut_de_l_chelle",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 3,
+    "notes": "Hand crack through a bulging roof, then slab with three glue-ins, then flakes and cracks to the belay. If continuing, go to the second anchor on the left."
+   },
+   {
+    "pitch": "2",
+    "notes": "A crack system leads to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203346030"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203346030": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_11_secteur_principal_de_gauche_en_haut_de_l_chelle_la_voie_de_paul.txt"
+   },
+   "changed": "Two pitches; no grades. No rappel table (two raps with a 70 m rope, stations not listed).",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "qc_15_droite_la_revanche_de_ladybug": {
+  "area": "qc_15_droite",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10+",
+    "lengthM": 40,
+    "notes": "Crack that briefly widens; #4, #5 and #6 are suggested for the wide part. Rated PG."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 20,
+    "notes": "Wall of cracks and crimps up to the glue-in belay."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121456389"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121456389": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_15_droite_la_revanche_de_ladybug.txt"
+   },
+   "changed": "Two pitches with grades and lengths.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "qc_17_l_hippocampe_juliette_et_rom_o": {
+  "area": "qc_17_l_hippocampe",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Slabby opening along a horizontal crack that steepens, past two small bulges to the anchor. Bring doubles in the bigger sizes, and protect your second."
+   },
+   {
+    "pitch": "2",
+    "notes": "Airy corner with good holds to the anchor; standard rack. Anchors are bolted."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123366365"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123366365": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_17_l_hippocampe_juliette_et_rom_o.txt"
+   },
+   "changed": "Two pitches; no grades.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "qc_19_le_fou_la_valse_des_retrait_s": {
+  "area": "qc_19_le_fou",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7+",
+    "lengthM": 20,
+    "bolts": 8,
+    "notes": "Sport. From the low chimney, move onto the slab on the right and follow bolts to a small crack with a few precarious moves, then the bolted anchor. A ninth bolt can be skipped."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 25,
+    "bolts": 7,
+    "notes": "Mixed. Begin by the big flake just right of the roof. Three bolts get you to the horizontal crack under the roof; roughly 20 feet of it takes gear, and bolts finish it. Cleaning on rappel is nearly impossible, so a following climber helps. Small to wide fingers; tricams optional."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117840132"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117840132": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_19_le_fou_la_valse_des_retrait_s.txt"
+   },
+   "changed": "Two pitches with grades, lengths, bolts.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "qc_19_le_fou_le_centenaire": {
+  "area": "qc_19_le_fou",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "bolts": 6,
+    "notes": "Follow bolts up the ramp rising left to a ledge, or take the easier new start on the left (2 bolts) up to the anchor right of the rib. You can also just continue three bolts of the next pitch and belay at a tree."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "bolts": 3,
+    "notes": "Up the crack on three bolts, then walk right and slightly down to a belay at the foot of another crack. May be linked with the first pitch."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "bolts": 8,
+    "notes": "Short crack, then a nice slab to a belay, or top out on the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109021496"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109021496": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_19_le_fou_le_centenaire.txt"
+   },
+   "changed": "Three pitches. No rappel table: text gives destinations (P3 belay, wall-edge belay, ground), not stations to be inferred.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "qc_19_le_fou_lollypops": {
+  "area": "qc_19_le_fou",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+",
+    "notes": "Steep face right of Maudit Fou."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8+",
+    "notes": "Up and right to the rib behind a tree, then layback or undercling it to its end and make a technical move onto a crystal ramp."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11b",
+    "crux": true,
+    "notes": "Vertical crack under a small roof."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109021417"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109021417": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_19_le_fou_lollypops.txt"
+   },
+   "changed": "Three pitches with grades; the 12 bolts are a route total so not assigned.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "qc_19_le_fou_maudit_fou": {
+  "area": "qc_19_le_fou",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "notes": "Sport. Delicate face moves traversing a diagonal crack, with few hand holds and fewer feet. A directional or two allow top-roping."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "notes": "Sport. Straight up the face to the rib and onward."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "notes": "Mixed. Traverse left, then follow the vertical crack right of the arete; small rack."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109021382"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109021382": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_19_le_fou_maudit_fou.txt"
+   },
+   "changed": "Three pitches with grades.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "qc_2_amphith_tre_big_iron_on_his_hip": {
+  "area": "qc_2_amphith_tre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 20,
+    "notes": "Gully up to a large tree growing from a roof. Loose rock, so watch your belayer."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 25,
+    "notes": "Straight up into a stem box that protects poorly, then a committing slab step to the seam beneath the roof and a hard traverse right. Go up the gully and build the belay near the roof."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10+",
+    "lengthM": 35,
+    "crux": true,
+    "notes": "A short, powerful crux right off the anchor, then a lovely dihedral. The belay is at the top of that corner."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "lengthM": 35,
+    "notes": "Hard left traverse, then corners to a steep crack and a dynamic finish. Tree belay close to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119099661"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119099661": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_2_amphith_tre_big_iron_on_his_hip.txt"
+   },
+   "changed": "Four pitches. All belays natural gear; no bolts.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "qc_2_centre_d_sob_issance_civile": {
+  "area": "qc_2_centre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 20,
+    "anchor": "2 bolts",
+    "notes": "Finger crack splitting the face on the right, then easy ground to a ledge belay. Same as the first pitch of Examen final."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 20,
+    "anchor": "2 bolts",
+    "bolts": 1,
+    "notes": "Traverse right along the ledge to a small tree, climb straight up past one bolt, and find the belay on your left."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 40,
+    "bolts": 2,
+    "notes": "Rightward traverse on small holds past two bolts to a small vertical crack, then diagonal up (PG) to a tree ledge with a gear belay. A few branches at the end of the traverse still need trimming."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119287244"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119287244": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_2_centre_d_sob_issance_civile.txt"
+   },
+   "changed": "Three pitches. Bolt counts on P1 refer to anchor bolts, so P1 bolts omitted by hand.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "qc_2_centre_l_examen_de_rattrapage": {
+  "area": "qc_2_centre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 20,
+    "anchor": "2 bolts",
+    "notes": "Finger crack splitting the right-hand face (the first pitch of Examen final), then easy ground to a ledge belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a/b",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Walk about 7 m right to a small tree under a triangular roof. Pass the roof on its right, a first precarious crux beyond the bolt leads to a midway anchor on the left, worth using to cut rope drag. Then a dihedral with good holds, a stout mantle at one bolt, and a second dihedral at one bolt. After your second arrives, traverse 5 m left along the ledge to the next anchor. A 70 m rope is needed to rappel this pitch."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12a/b",
+    "lengthM": 40,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Easy start for a few metres, then a powerful, technical crux that is hard to protect, up to a flake under a small roof. Beautiful crack harder than it looks, to an anchor just above a fir. Calling between anchors is hard even in calm air."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "lengthM": 20,
+    "notes": "Harder than it looks and not fully cleaned. Follow the left crack to a ledge, traverse right, then the smooth dihedral to a final crack, still a bit dirty. Two bolts."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119287049"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119287049": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_2_centre_l_examen_de_rattrapage.txt"
+   },
+   "changed": "Four pitches. No rappel table: text gives a destination list (top P3, start P3, top P1, ground), not stations.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "qc_2_centre_le_refus_global": {
+  "area": "qc_2_centre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 25,
+    "bolts": 2,
+    "notes": "Beautiful left-facing dihedral with a wide crack. It looks intimidating from below but can be climbed without much force. Big Camalots, #4 to #6, are for this pitch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Straight up an overhanging crack that ends in a chimney. Very sequential and hard on sight, and often wet in spring or after rain."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119286952"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119286952": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_2_centre_le_refus_global.txt"
+   },
+   "changed": "Two pitches with grades and lengths.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ }
+}

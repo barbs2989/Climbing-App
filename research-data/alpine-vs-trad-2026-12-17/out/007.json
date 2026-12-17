@@ -1,0 +1,347 @@
+[
+ {
+  "area_id": "co_crestolita",
+  "area_character": "mountain",
+  "approach": "long Cottonwood Creek approach with high camp or very long day (no time given)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_analemma_aka_northeast_ridge",
+    "verdict": "alpine",
+    "reason": "Fourth-class ridge to the top of a 13,270 ft Sangre de Cristo summit, reached by a long wilderness approach."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/crestolita/152998",
+   "https://open-tacos-obzngx0g7-openbeta-dev.vercel.app/climb/af2450bd-d721-516c-a141-91ba94cf2926/analemma-aka-northeast-ridge"
+  ]
+ },
+ {
+  "area_id": "id_crooked_rock",
+  "area_character": "crag",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_axilla",
+    "verdict": "unsure",
+    "reason": "Searches found no page for this area or its routes, so nothing here supports a call either way."
+   },
+   {
+    "id": "id_dog_who_stole_things",
+    "verdict": "unsure",
+    "reason": "Searches found no page for this area or its routes, so nothing here supports a call either way."
+   },
+   {
+    "id": "id_lawnboy",
+    "verdict": "unsure",
+    "reason": "Searches found no page for this area or its routes, so nothing here supports a call either way."
+   },
+   {
+    "id": "id_rift",
+    "verdict": "unsure",
+    "reason": "Searches found no page for this area or its routes, so nothing here supports a call either way."
+   },
+   {
+    "id": "id_runaway_jim",
+    "verdict": "unsure",
+    "reason": "Searches found no page for this area or its routes, so nothing here supports a call either way."
+   },
+   {
+    "id": "id_sleeping_monkey",
+    "verdict": "unsure",
+    "reason": "Searches found no page for this area or its routes, so nothing here supports a call either way."
+   },
+   {
+    "id": "id_weekapaug_groove",
+    "verdict": "unsure",
+    "reason": "Searches found no page for this area or its routes, so nothing here supports a call either way."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105708958/idaho"
+  ]
+ },
+ {
+  "area_id": "ca_alpine_multi_pitch",
+  "area_character": "mixed",
+  "approach": "~45 min from Lake George parking via Crystal Lake trail",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_aretes_of_crystal_crag_direct",
+    "verdict": "alpine",
+    "reason": "Multi-pitch arete line that finishes on the summit of Crystal Crag, a peak."
+   },
+   {
+    "id": "ca_east_face_central_gully",
+    "verdict": "alpine",
+    "reason": "Gully-type line on the peak's east side, a mountain route to the summit rather than a crag climb."
+   },
+   {
+    "id": "ca_south_ridge",
+    "verdict": "alpine",
+    "reason": "Easy fifth-class ridge finishing at the summit of the peak."
+   },
+   {
+    "id": "ca_west_face_5",
+    "verdict": "alpine",
+    "reason": "Third-class summit route up the peak's west side."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105983733/crystal-crag",
+   "https://www.mountainproject.com/route/108308670/aretes-of-crystal-crag-direct"
+  ]
+ },
+ {
+  "area_id": "tx_dad_boulder",
+  "area_character": "crag",
+  "approach": "~0.25 mile from a cul-de-sac trailhead in a city park",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "tx_trad_dad",
+    "verdict": "trad",
+    "reason": "Short 12 m gear line on a small boulder in an Austin neighborhood park, nothing alpine about it."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/121109270/springfield-park",
+   "https://www.mountainproject.com/area/202106383/bushless-mound-trad-dad-corridor"
+  ]
+ },
+ {
+  "area_id": "ca_dark_arts_wall",
+  "area_character": "mixed",
+  "approach": "~4 miles and ~1,200 ft up a trail from the road",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_keystone_roof",
+    "verdict": "alpine",
+    "reason": "A roof on a marble wall in a remote wilderness basin after a four-mile climb in, with no summit; counted alpine on the long backcountry approach only."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119877142/dark-arts-wall",
+   "https://mountainproject.com/area/117127488/marble-mountain"
+  ]
+ },
+ {
+  "area_id": "nv_dead_snag_aka_great_white_wall",
+  "area_character": "crag",
+  "approach": "roadside, about a mile below Thomas campground in Lamoille Canyon (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nv_feather",
+    "verdict": "sport",
+    "reason": "Single-pitch line lowered or rappelled from bolts on a bolted roadside wall."
+   },
+   {
+    "id": "nv_freako_suave",
+    "verdict": "sport",
+    "reason": "Two-pitch route on a wall whose listings describe thirteen bolted routes."
+   },
+   {
+    "id": "nv_he_s_back",
+    "verdict": "sport",
+    "reason": "Bolted wall climb in Lamoille Canyon beside the road."
+   },
+   {
+    "id": "nv_yodel_free_zone",
+    "verdict": "sport",
+    "reason": "Its own page lists four bolts and anchors, tagged sport."
+   }
+  ],
+  "sources": [
+   "https://rockclimbing.com/routes/North_America/United_States/Nevada/Northern_Nevada/Lamoille_Canyon/Dead_Snag/",
+   "https://mountainproject.com/route/119382443/yodel-free-zone"
+  ]
+ },
+ {
+  "area_id": "wy_deep_lake_dome",
+  "area_character": "mountain",
+  "approach": "several hours: Big Sandy trailhead past Big Sandy Lake and Clear Lake to Deep Lake at ~10,500 ft (one report under 3 h, most longer)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_center_route",
+    "verdict": "alpine",
+    "reason": "Wind River dome above 10,000 ft reached by a long backcountry hike, high-camp style area."
+   },
+   {
+    "id": "wy_deep_fake",
+    "verdict": "alpine",
+    "reason": "Wind River dome above 10,000 ft reached by a long backcountry hike, high-camp style area."
+   },
+   {
+    "id": "wy_deep_state",
+    "verdict": "alpine",
+    "reason": "Wind River dome above 10,000 ft reached by a long backcountry hike, high-camp style area."
+   },
+   {
+    "id": "wy_hand_crack_3",
+    "verdict": "alpine",
+    "reason": "Wind River dome above 10,000 ft reached by a long backcountry hike, high-camp style area."
+   },
+   {
+    "id": "wy_headstrong",
+    "verdict": "alpine",
+    "reason": "Wind River dome above 10,000 ft reached by a long backcountry hike, high-camp style area."
+   },
+   {
+    "id": "wy_deep_lake_dome_wag_bag_inspector",
+    "verdict": "alpine",
+    "reason": "Five-pitch dome route with a third-class walk-off, in a remote high cirque after a long approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105827756/deep-lake-area",
+   "https://www.mountainproject.com/area/classics/105823538/wind-river-range"
+  ]
+ },
+ {
+  "area_id": "mt_denmark",
+  "area_character": "crag",
+  "approach": "~45-60 min hike from the Brackett Creek lot to the Wolverine Bowl meadow",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "mt_ass",
+    "verdict": "sport",
+    "reason": "Bolted limestone wall route in a sub-alpine sport crag reached by a roughly one-hour hike."
+   },
+   {
+    "id": "mt_im_a_little_tea_pot",
+    "verdict": "sport",
+    "reason": "Bolted limestone wall route in a sub-alpine sport crag reached by a roughly one-hour hike."
+   },
+   {
+    "id": "mt_love_your_shotgun",
+    "verdict": "sport",
+    "reason": "Bolted limestone wall route in a sub-alpine sport crag reached by a roughly one-hour hike."
+   },
+   {
+    "id": "mt_you_re_my_cup_of_tea",
+    "verdict": "sport",
+    "reason": "Bolted limestone wall route in a sub-alpine sport crag reached by a roughly one-hour hike."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109341880/wolverine-bowl",
+   "https://www.mountainproject.com/route/119284004/second-from-left?print=1"
+  ]
+ },
+ {
+  "area_id": "ak_department_of_defense_wall",
+  "area_character": "crag",
+  "approach": "short walk down a two-track from the Thompson Pass drop-off",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_free_america",
+    "verdict": "sport",
+    "reason": "Listed as a sport route on a short steep wall by the pass road."
+   },
+   {
+    "id": "ak_national_paranoia",
+    "verdict": "sport",
+    "reason": "Listed as a sport route on a short steep wall by the pass road."
+   },
+   {
+    "id": "ak_old_proj",
+    "verdict": "sport",
+    "reason": "Listed as a sport route on a short steep wall by the pass road."
+   },
+   {
+    "id": "ak_why_knot",
+    "verdict": "trad",
+    "reason": "Listed as the one gear route on a short roadside wall."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/110945635/department-of-defense-wall",
+   "https://www.mountainproject.com/area/107034714"
+  ]
+ },
+ {
+  "area_id": "ca_desolation_wilderness_routes",
+  "area_character": "mountain",
+  "approach": "long wilderness day, ~20 mi loop with ~4,800 ft gain for the Pyramid-Price loop",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_crystal_range_traverse",
+    "verdict": "alpine",
+    "reason": "Mostly third-class ridge traverse linking Pyramid Peak to Mount Price summits."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/113415493/crystal-range-traverse",
+   "https://fastestknowntime.com/route/crystal-range-pyramid-peak-mt-price-loop-ca"
+  ]
+ },
+ {
+  "area_id": "ak_developer_n_a",
+  "area_character": "crag",
+  "approach": "~1.3 miles of trail from the Chilkat State Park lot",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_route_1",
+    "verdict": "sport",
+    "reason": "One of four bolted lines on a short forest cliff, tagged sport."
+   },
+   {
+    "id": "ak_route_2_2",
+    "verdict": "sport",
+    "reason": "One of four bolted lines on a short forest cliff, tagged sport."
+   },
+   {
+    "id": "ak_route_3",
+    "verdict": "sport",
+    "reason": "One of four bolted lines on a short forest cliff, tagged sport."
+   },
+   {
+    "id": "ak_route_4",
+    "verdict": "sport",
+    "reason": "One of four bolted lines on a short forest cliff, tagged sport."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/118916370/developer-na",
+   "https://dnr.alaska.gov/parks/aspunits/southeast/chilkatsp.htm"
+  ]
+ },
+ {
+  "area_id": "id_devil_s_bedstead",
+  "area_character": "mountain",
+  "approach": "~2.5 h from Kane Creek to the base of the ridge",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "id_ne_ridge",
+    "verdict": "alpine",
+    "reason": "Roughly 1,600 ft of third/fourth-class to easy fifth ridge climbing to the peak's summit after a multi-hour approach."
+   }
+  ],
+  "sources": [
+   "https://sawtoothguides.com/?p=11721",
+   "https://www.mountainproject.com/area/117544809/devils-bedstead"
+  ]
+ }
+]

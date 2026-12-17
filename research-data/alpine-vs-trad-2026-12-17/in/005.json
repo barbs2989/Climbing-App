@@ -1,0 +1,747 @@
+[
+ {
+  "area_id": "ca_carson_peak_alpine",
+  "area": "Carson Peak Alpine",
+  "area_type": "crag",
+  "path": "Carson Peak Alpine < Carson Peak < June Lake Area < Sierra Eastside < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_saint_s_way_aka_y_couloir",
+    "name": "Saint's Way (AKA Y-Couloir)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9-",
+    "pitches": 2,
+    "length_m": 305,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nm_castle_the",
+  "area": "Castle, The",
+  "area_type": "crag",
+  "path": "Castle, The < Chimney Canyon < Sandia Mountains < Albuquerque Area < New Mexico < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "nm_crujida_fria",
+    "name": "Crujida Fria",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.11c",
+    "pitches": 5,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_crujida_puta",
+    "name": "Crujida Puta",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 2,
+    "length_m": 49,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_crujida_de_la_reina",
+    "name": "Crujida de la Reina",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9",
+    "pitches": 2,
+    "length_m": 49,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_upper_south_ridge",
+    "name": "Upper South Ridge",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10+",
+    "pitches": 5,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ak_castle_the",
+  "area": "Castle, The",
+  "area_type": "crag",
+  "path": "Castle, The < Valdez Area Rock < Anchorage & South Central Alaska < Alaska < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ak_chalkstone_chimney",
+    "name": "Chalkstone Chimney",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 2,
+    "length_m": 55,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_fingers_to_hands",
+    "name": "Fingers to hands",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 2,
+    "length_m": 37,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_layback_to_jams",
+    "name": "Layback to Jams",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 2,
+    "length_m": 37,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_layback_to_the_future",
+    "name": "Layback to the Future",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 2,
+    "length_m": 43,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_cataract_lake_heeney_colorado",
+  "area": "Cataract Lake (Heeney, Colorado)",
+  "area_type": "crag",
+  "path": "Cataract Lake (Heeney, Colorado) < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_cataract_crack",
+    "name": "Cataract Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_cathedral_range_enchainments",
+  "area": "Cathedral Range Enchainments",
+  "area_type": "crag",
+  "path": "Cathedral Range Enchainments < Cathedral Range < Tuolumne Meadows < Yosemite National Park < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_cathedral_range_traverse",
+    "name": "Cathedral Range Traverse",
+    "disc": "alpine",
+    "list": null,
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_tenaya_matthes_cathedral_traverse",
+    "name": "Tenaya, Matthes, Cathedral Traverse",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 1433,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_central_cottage_dome",
+  "area": "Central Cottage Dome",
+  "area_type": "crag",
+  "path": "Central Cottage Dome < Cottage Domes < Daff Area < Tuolumne Meadows < Yosemite National Park < California < United States",
+  "elevation_ft": null,
+  "approach_min": 5,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_baby_snakes",
+    "name": "Baby Snakes",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12a",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_dead_ranger",
+    "name": "Dead Ranger",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11d",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_driller_elite",
+    "name": "Driller Elite",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11d",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_far_right_2",
+    "name": "Far Right",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 26,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_fist_fight_3",
+    "name": "Fist Fight",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 46,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_new_world_order_3",
+    "name": "New World Order",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11d",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_polaris",
+    "name": "Polaris",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12a",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_rugburn",
+    "name": "Rugburn",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 43,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_sex_on_the_flag",
+    "name": "Sex on the Flag",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12a",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_the_pregnant_virgin",
+    "name": "The Pregnant Virgin",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 2,
+    "length_m": 43,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_unknown_136",
+    "name": "Unknown",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_unknown_135",
+    "name": "Unknown",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_warm_fuzzies_2",
+    "name": "Warm Fuzzies",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nm_central_slabs",
+  "area": "Central Slabs",
+  "area_type": "crag",
+  "path": "Central Slabs < Questa Dome < Taos Area < New Mexico < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "nm_unnamed_17",
+    "name": "Unnamed",
+    "disc": "alpine",
+    "list": null,
+    "grade": "Easy 5th",
+    "pitches": 2,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_chicago_creek_rock",
+  "area": "Chicago Creek Rock",
+  "area_type": "crag",
+  "path": "Chicago Creek Rock < Mt. Blue Sky (formerly Mt. Evans) < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_badabing",
+    "name": "BaDaBing",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_badaboom",
+    "name": "BaDaBoom",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12a",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_ptsd",
+    "name": "PTSD",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 2,
+    "length_m": 58,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_super_d",
+    "name": "Super D",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_chicken_foot_cracks",
+  "area": "Chicken Foot Cracks",
+  "area_type": "crag",
+  "path": "Chicken Foot Cracks < Lee Vining Canyon / Tioga Road < Sierra Eastside < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_left_chicken_foot_crack",
+    "name": "Left Chicken Foot Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": 11,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_left_chicken_foot_crack_continuation",
+    "name": "Left Chicken Foot Crack Continuation",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "There are no anchors on top; rappel from tied-off chockstones."
+   },
+   {
+    "id": "ca_right_chicken_foot_crack",
+    "name": "Right Chicken Foot Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": 11,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "or_chicken_rock",
+  "area": "Chicken Rock",
+  "area_type": "crag",
+  "path": "Chicken Rock < Lower Menagerie < Menagerie Wilderness < Willamette Valley < Oregon < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "or_chicken_rock_rawhide",
+    "name": "Rawhide",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8 R",
+    "pitches": 1,
+    "length_m": 23,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "Park at the Rooster Rock trailhead and take the steep trail up to Rooster Rock, going right at the fork. Below Rooster Rock, climbers' trails descend through sc",
+    "descent": "Chicken Rock is descended by a rappel from the top."
+   },
+   {
+    "id": "or_sticky_fingers",
+    "name": "Sticky Fingers",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c/d",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nm_chimney_the",
+  "area": "Chimney, The",
+  "area_type": "crag",
+  "path": "Chimney, The < Chimney Canyon < Sandia Mountains < Albuquerque Area < New Mexico < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "nm_arrow_heads_and_pitons",
+    "name": "Arrow Heads and Pitons",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7+",
+    "pitches": 2,
+    "length_m": 70,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_north_face_direct",
+    "name": "North Face Direct",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.4",
+    "pitches": 2,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_chimney_the_rocky_raccoon",
+    "name": "Rocky Raccoon",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.7",
+    "pitches": 2,
+    "length_m": 73,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_rocky_racoon",
+    "name": "Rocky Racoon",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nm_smoke_on_the_horizon",
+    "name": "Smoke on the Horizon",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 2,
+    "length_m": 69,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_chimneys_of_treasure",
+  "area": "Chimneys of Treasure",
+  "area_type": "crag",
+  "path": "Chimneys of Treasure < Elk Mountains < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "co_donkey_ear",
+    "name": "Donkey Ear",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_chimneys_of_treasure_handcracks",
+    "name": "Handcracks",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.9",
+    "pitches": 1,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "The Chimneys of Treasure are a group of small alpine spires in the Elk Mountains, and the approach crosses private land, so work it out with a map and respect t",
+    "descent": "Rappel from the anchor at the top of the route. The rope needs to be long enough to reach the ground, and the cord there"
+   },
+   {
+    "id": "co_roger_s_route",
+    "name": "Roger's Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 2,
+    "length_m": 76,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ }
+]

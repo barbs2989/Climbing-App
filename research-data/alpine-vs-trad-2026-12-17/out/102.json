@@ -1,0 +1,590 @@
+[
+ {
+  "area_id": "nv_south_face_2",
+  "area_character": "mountain",
+  "approach": "~1.5-2 hr canyon trail with 1500-2000 ft gain to the base (no time stated)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nv_a_song_a_prayer",
+    "verdict": "alpine",
+    "reason": "Long approach to a summit face of Windy Peak with all routes topping out on the peak and a cairned scramble descent."
+   },
+   {
+    "id": "nv_ain_t_no_saint",
+    "verdict": "alpine",
+    "reason": "Long approach to a summit face of Windy Peak with all routes topping out on the peak and a cairned scramble descent."
+   },
+   {
+    "id": "nv_crocodile_rock",
+    "verdict": "alpine",
+    "reason": "Long approach to a summit face of Windy Peak with all routes topping out on the peak and a cairned scramble descent."
+   },
+   {
+    "id": "nv_marion_s_melody",
+    "verdict": "alpine",
+    "reason": "Long approach to a summit face of Windy Peak with all routes topping out on the peak and a cairned scramble descent."
+   },
+   {
+    "id": "nv_st_stephen",
+    "verdict": "alpine",
+    "reason": "Long approach to a summit face of Windy Peak with all routes topping out on the peak and a cairned scramble descent."
+   },
+   {
+    "id": "nv_thriller",
+    "verdict": "alpine",
+    "reason": "Long approach to a summit face of Windy Peak with all routes topping out on the peak and a cairned scramble descent."
+   },
+   {
+    "id": "nv_western_swing",
+    "verdict": "alpine",
+    "reason": "Long approach to a summit face of Windy Peak with all routes topping out on the peak and a cairned scramble descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105732096/south-face",
+   "https://summitpost.org/south-face-5-7-5-10b/471169"
+  ]
+ },
+ {
+  "area_id": "ab_south_peak",
+  "area_character": "mountain",
+  "approach": "~1-1.5 hr cairned trail from Bow Valley Parkway",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_south_peak_hoka_hey",
+    "verdict": "alpine",
+    "reason": "Nine-pitch face on a peak of Mt Cory reached by a backcountry hike of 1-1.5 hr, a mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111899354/south-peak"
+  ]
+ },
+ {
+  "area_id": "ut_south_summit",
+  "area_character": "mountain",
+  "approach": "~3.75 mi, ~4200 ft gain up Olympus trail then bushwhack to the ridge base; most of a day",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ut_geurt_s_ridge",
+    "verdict": "alpine",
+    "reason": "Ridge scramble-climb on Olympus reaching the south summit after a long steep approach."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/guert-s-ridge/164214"
+  ]
+ },
+ {
+  "area_id": "nu_south_tower",
+  "area_character": "mountain",
+  "approach": "multi-day arctic approach via Akshayuk Pass / Parade Glacier",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "nu_south_tower_bavarian_route",
+    "verdict": "alpine",
+    "reason": "Remote Baffin big wall on a tower summit reached by glacier and boat/heli access."
+   },
+   {
+    "id": "nu_south_tower_never_laugh_at_live_dragons",
+    "verdict": "alpine",
+    "reason": "Remote Baffin big wall on a tower summit reached by glacier and boat/heli access."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/107109026/mount-asgard"
+  ]
+ },
+ {
+  "area_id": "nv_southeast_buttress",
+  "area_character": "crag",
+  "approach": "~30 min from Pine Creek trail (input), up the south fork",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nv_cat_in_the_hat",
+    "verdict": "trad",
+    "reason": "Short Red Rocks canyon approach and a 5.6 canyon-wall route with descent options back to the canyon."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105732159/mescalito"
+  ]
+ },
+ {
+  "area_id": "ca_3_southeast_face",
+  "area_character": "crag",
+  "approach": "short walk from Yosemite Valley road to El Cap base",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_3_southeast_face_atlantic_ocean_wall",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_3_southeast_face_aurora",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_born_under_a_bad_sign",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_3_southeast_face_continental_drift",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_eagle_s_way",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_3_southeast_face_el_ni_o",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_ephemeron",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_lost_in_america",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_lunar_eclipse_5",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_mescalito",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_neptune_2",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_new_dawn",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_3_southeast_face_pacific_ocean_wall",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_3_southeast_face_reticent_wall",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_scorched_earth_2",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_3_southeast_face_sea_of_dreams",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_south_seas",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_the_dawn_wall",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_tribal_rite",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_wall_of_early_morning_light",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   },
+   {
+    "id": "ca_3_southeast_face_wyoming_sheep_ranch",
+    "verdict": "trad",
+    "reason": "El Capitan is a valley wall reached by a short approach, so by the owner's rule it is trad however big."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "nc_southeast_face",
+  "area_character": "crag",
+  "approach": "short trail from the parking lot loop, down a gully to the cliff base",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nc_arm_and_hammer",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_bloody_bolts_and_brown_trousers",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_catholic_school_girls_direct",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_children_of_the_sun",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_connections",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_crown_of_thorns",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_dirty_dikes_ddc",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_mainline",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_new_diversions",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_new_perversions",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_original_route_aka_gom_jabber",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_parental_guidance",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_southeast_face_spearfinger",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_the_great_ah_ha",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_the_matrix",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_the_route_doctors",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_the_volunteer_wall",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_traditions",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_warriors_way",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_whippin_boy",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   },
+   {
+    "id": "nc_whiteside_girdle",
+    "verdict": "trad",
+    "reason": "A roadside Appalachian cliff with a short walk-in; long but a crag day with gear protection."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105965579/southeast-face",
+   "https://carolinaclimbers.org/climbing-areas/whiteside.html"
+  ]
+ },
+ {
+  "area_id": "ca_2_southwest_face",
+  "area_character": "crag",
+  "approach": "short walk from El Cap Meadow road",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_2_southwest_face_aquarian_wall",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_2_southwest_face_cosmos",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_dihedral_wall",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_2_southwest_face_el_corazon",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_2_southwest_face_excalibur",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_flight_of_the_albatross",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_freeblast",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_golden_gate",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_grape_race",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_2_southwest_face_horse_chute",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_2_southwest_face_jolly_roger",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_lurking_fear",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_magic_mushroom_3",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_mr_midwest",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_muir_wall_2",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_quo_vadis",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_salathe_wall",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_2_southwest_face_son_of_heart",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_sunkist_2",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_the_nose_7",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_the_shield_2",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_triple_direct",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_west_buttress_2",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   },
+   {
+    "id": "ca_wings_of_steel",
+    "verdict": "trad",
+    "reason": "Yosemite Valley wall with a roadside approach, a crag day by rule."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ca_3_southwest_face",
+  "area_character": "mountain",
+  "approach": "~6 mi, 2.5-4 hr via Mist Trail and climbers trail behind Liberty Cap",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_blond_ike",
+    "verdict": "alpine",
+    "reason": "Long hike-in to a summit dome face and cables-route descent make it a mountain day."
+   },
+   {
+    "id": "ca_eye_in_the_sky_2",
+    "verdict": "alpine",
+    "reason": "Long hike-in to a summit dome face and cables-route descent make it a mountain day."
+   },
+   {
+    "id": "ca_snake_dike",
+    "verdict": "alpine",
+    "reason": "Long hike-in to a summit dome face and cables-route descent make it a mountain day."
+   },
+   {
+    "id": "ca_the_southwest_face",
+    "verdict": "alpine",
+    "reason": "Long hike-in to a summit dome face and cables-route descent make it a mountain day."
+   },
+   {
+    "id": "ca_two_hoofers",
+    "verdict": "alpine",
+    "reason": "Long hike-in to a summit dome face and cables-route descent make it a mountain day."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/route/105836362/snake-dike"
+  ]
+ },
+ {
+  "area_id": "ut_southwest_face",
+  "area_character": "mountain",
+  "approach": "unknown, remote backcountry hike (unstated)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_direct_south_face_airavata",
+    "verdict": "alpine",
+    "reason": "Remote 1400 ft face on a desert range summit with rap-from-summit descent; approach time not found."
+   },
+   {
+    "id": "ut_southwest_face_left",
+    "verdict": "alpine",
+    "reason": "Remote 1400 ft face on a desert range summit with rap-from-summit descent; approach time not found."
+   },
+   {
+    "id": "ut_witch_doctor",
+    "verdict": "alpine",
+    "reason": "Remote 1400 ft face on a desert range summit with rap-from-summit descent; approach time not found."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "nm_spinnaker_tower",
+  "area_character": "mountain",
+  "approach": "long 4WD road then boulder-field trail with exposed 4th class",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nm_challenger_chimney",
+    "verdict": "unsure",
+    "reason": "Remote Navajo volcanic tower with a scrambly approach but time and descent not documented."
+   },
+   {
+    "id": "nm_her_swollen_belly_sail_swept_the_sea",
+    "verdict": "unsure",
+    "reason": "Remote Navajo volcanic tower with a scrambly approach but time and descent not documented."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/114500793/spinnaker-tower"
+  ]
+ },
+ {
+  "area_id": "bc_squamish_buttress",
+  "area_character": "crag",
+  "approach": "short trail from Chief parking",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_squamish_buttress_the_squamish_butt_face_butt_lite",
+    "verdict": "trad",
+    "reason": "A Stawamus Chief valley-wall route with walk-off, a crag day."
+   },
+   {
+    "id": "bc_squamish_buttress_the_squamish_buttress",
+    "verdict": "trad",
+    "reason": "A Stawamus Chief valley-wall route with walk-off, a crag day."
+   }
+  ],
+  "sources": []
+ }
+]

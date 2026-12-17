@@ -88,7 +88,7 @@ export default function Route3DView({ line, waypoints, tracks, title, view, kind
               sat: { type: "raster", tiles: [MAP_TILE_URLS.sat], tileSize: 256, maxzoom: 19, attribution: TILE_CREDIT.sat.html },
               dem: { type: "raster-dem", tiles: [TERRAIN_TILES], tileSize: 256, maxzoom: 14, encoding: "terrarium", attribution: TERRAIN_CREDIT },
             },
-            layers: [{ id: "sat", type: "raster", source: "sat" }],
+            layers: [{ id: "sat", type: "raster", source: "sat" }, { id: "relief", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": 0.3, "hillshade-shadow-color": "#000000", "hillshade-highlight-color": "#ffffff" } }],
             terrain: { source: "dem", exaggeration },
           },
           center: view ? [(view.minLng + view.maxLng) / 2, (view.minLat + view.maxLat) / 2] : all[0], zoom: 12,

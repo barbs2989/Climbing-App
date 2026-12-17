@@ -1,0 +1,549 @@
+{
+ "ny_potter_mountain_same_as_it_ever_was": {
+  "area": "ny_potter_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "major mid-face ledge",
+    "notes": "Begins in the Brazilian cave and works up to the ice, possibly needing rock gear and moves up to M4. Moderate ice, then steep moves, to the ledge that splits the face."
+   },
+   {
+    "pitch": "2",
+    "notes": "The ice sheet above the ledge."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113986011"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113986011": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_potter_mountain_same_as_it_ever_was.txt"
+   },
+   "changed": "2 pitches; no per-pitch grades or lengths stated (WI4 PG13 overall).",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_shanty_too_post_nasal_dip": {
+  "area": "ny_shanty_too",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "fixed anchor",
+    "bolts": 2,
+    "notes": "Follow the corner until it fades (bolt), make a tricky move onto the slab, then easier slab and ledges past a second bolt to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "anchor": "fixed anchor",
+    "notes": "Over the overlap, trend slightly left up slab to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203859907"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203859907": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_shanty_too_post_nasal_dip.txt"
+   },
+   "changed": "2 pitches with grades. Rappel needs: two raps on a 60 m or one on a 70 m, stations not listed: no table.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_southeast_slopes_sola_gratia": {
+  "area": "ny_southeast_slopes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "oak tree",
+    "notes": "Climb to the corner with the oak tree. Roughly 70 ft; distances on this route are estimates."
+   },
+   {
+    "pitch": "2",
+    "notes": "Swathe of thin ice slanting up left to a big ledge (belay possible). Then a narrow band to a tiny right-slanting ramp through a 20 ft headwall, passed with mixed moves around the overhang above. About 90 ft by estimate."
+   },
+   {
+    "pitch": "3",
+    "notes": "Ice winding up toward the top of the South Corner cliff, about 140 ft by estimate."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106691397"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106691397": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_southeast_slopes_sola_gratia.txt"
+   },
+   "changed": "3 pitches. Lengths are the text's own estimates, so kept in notes and not in lengthM.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_southeast_slopes_tier_drops": {
+  "area": "ny_southeast_slopes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI2-",
+    "lengthM": 21,
+    "notes": "Easy iced slab, often snowy, to the notch."
+   },
+   {
+    "pitch": "2",
+    "grade": "M2",
+    "lengthM": 15,
+    "notes": "Little notch onto a sloping ice shelf, 20 ft left to boulders, scramble through them over the steep headwall and walk to the base of the overhanging wall."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI4-",
+    "lengthM": 9,
+    "crux": true,
+    "notes": "Full-length pillar on the right of the iced overhang. Harder variations exist: a narrow ice band at M3 to the left, a thinly iced face above the notch at WI5/M5, and icicles through a double overhang at WI5/M5."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107460286"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107460286": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_southeast_slopes_tier_drops.txt"
+   },
+   "changed": "3 pitches with grades and lengths (70, 50, 30 ft).",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_southeast_slopes_underworld": {
+  "area": "ny_southeast_slopes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3-",
+    "lengthM": 12,
+    "anchor": "oak tree",
+    "notes": "Thinly iced slab to a ramp and an oak tree. Two screws."
+   },
+   {
+    "pitch": "2",
+    "grade": "M4",
+    "lengthM": 18,
+    "crux": true,
+    "anchor": "oak tree",
+    "notes": "Dirty frozen crack up and left from the belay; a hard move gains a left-rising crack above thin ice on the slab. Follow it left to easy ground and another oak."
+   },
+   {
+    "pitch": "3",
+    "grade": "M4",
+    "crux": true,
+    "notes": "Walk a big left-rising ramp to a corner with three crack systems; use any of them. Second crux. A #4 Camalot helps."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107453880"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107453880": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_southeast_slopes_underworld.txt"
+   },
+   "changed": "3 pitches with grades; P3 length not stated.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_sugarloaf_inca_roads": {
+  "area": "ny_sugarloaf",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 37,
+    "bolts": 10,
+    "anchor": "bolted anchor",
+    "notes": "Easy ground from the V, over the flake and across above the ledge into a left-leaning groove, a stance, then a steep move to the last slab. Harder for short climbers. Alpine draws help."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 34,
+    "anchor": "anchor in trees",
+    "notes": "Bolts up right, then left along a faint leaning arete, easier to a crack (optional #1) and a roof, then slab to a shaded belay. Harder than it looks."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b/c",
+    "lengthM": 43,
+    "crux": true,
+    "notes": "Bolts up, then right and back left to a belay under a small pillar. Sustained. Alpine draws help."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 34,
+    "anchor": "top anchor",
+    "notes": "Up the pillar on either side to a small roof; bolts to the top anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203550897"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203550897": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_sugarloaf_inca_roads.txt"
+   },
+   "changed": "4 pitches with grades and lengths. Descent is a rappel on one 70 m rope, no stations listed: no table.",
+   "pitch_count_found": 4
+  }
+ },
+ "ny_sugarloaf_the_grand_wazoo": {
+  "area": "ny_sugarloaf",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 43,
+    "bolts": 12,
+    "anchor": "belay ledge",
+    "notes": "Start from the belay ledge beside the Return to Sender corner, exposed right away. Twelve bolts rise slightly right to a ledge. Graded 5.9/5.10a."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 49,
+    "notes": "Hand-line up unstable turf to Klub Kevin Lounge belay. Bolts across moon rock to a roof, more moon rock, a short crack and small apex roof, then thin face to the trees. Graded 5.10a/b. Belay at the first big pine or a bolted anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 37,
+    "notes": "Go straight up or right to the foot of the outside corner."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203554651"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203554651": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_sugarloaf_the_grand_wazoo.txt"
+   },
+   "changed": "3 pitches; P1/P2 grades are slash ranges so kept in notes.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_traffic_slab_bad_traffic": {
+  "area": "ny_traffic_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5 G",
+    "notes": "Slippery ramp rising right to a notch onto the slab. At the highest horizontal, go left to a vertical crack and the vegetated ledge (belay here to reduce drag). Walk up right to a right-rising crack beside the ledge, then a vertical crack over the headwall."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.3 G",
+    "notes": "Back 10 ft to the base of Upper Traffic Slab and up the vertical crack on its left side."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203859800"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203859800": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_traffic_slab_bad_traffic.txt"
+   },
+   "changed": "2 pitches with grades.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_triple_bulges": {
+  "area": "ny_f_the_guides_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.3",
+    "lengthM": 23,
+    "notes": "The wide left-leaning crack to the big ledge on top of Guide's Wall, but do not stop at the bolted ledge; go 15 ft further to a larger ledge."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 40,
+    "anchor": "bolted anchor",
+    "notes": "Face climbing trending right, about 130 ft, to a bolted anchor on GT Ledge. The old rappel station before the last roofs is gone."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105810522"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105810522": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_triple_bulges.txt"
+   },
+   "changed": "2 pitches described; stored 3, no third invented.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored 3 pitches; text describes 2."
+  }
+ },
+ "ny_twin_oaks": {
+  "area": "ny_f_the_guides_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "anchor": "tree",
+    "notes": "Nice face for 10 to 15 ft (crux) past horizontals to the crack, then the crack or the face left of it, finishing either side. Rappel from a tree about 15 ft left."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.3 G",
+    "notes": "Straight up the pebbly face to a large ledge, step left 7 ft, climb the short arcing left-facing corner under a small overhang on thin holds, trend up and left to a long small overhang with a ring piton, then straight up to big overhanging ledges with a tricky flake move. Pitch is about 150 ft plus 30 ft more to a belay tree; watch rope drag."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106139499"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106139499": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_twin_oaks.txt"
+   },
+   "changed": "2 pitches described; stored 3, no third invented.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored 3 pitches; text describes 2."
+  }
+ },
+ "ny_wallface_jim_s_faith": {
+  "area": "ny_wallface",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8 PG13",
+    "lengthM": 15,
+    "notes": "Twin cracks left of the rap line, then right on crimps to a grassy ledge. Shared with Lewis Elijah."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7 PG13",
+    "lengthM": 30,
+    "notes": "Over a downward-facing flake, then the crack right toward the black streak. At a stance go left to a bolt, then straight to a hollow flake or traverse hard left 8 ft. Finish in birches on a tree ledge. Pitches 1 and 2 can be linked."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5 G",
+    "lengthM": 15,
+    "notes": "Through trees, then either a gully to an alcove under a triangular overhang or the slab with a hairline crack beside it, mantling to the alcove ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8 G",
+    "lengthM": 49,
+    "notes": "Vertical crack right of the first roof, right of the second, then an ever-widening crack to a third roof. Airy traverse left around an arete, a stemming corner, and joining Lewis Elijah's fifth pitch to a large roof with a comfy ledge."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.5 G",
+    "lengthM": 15,
+    "notes": "Left up a ramp beside the big roof, crossing Diagonal's fourth pitch, to an open book corner."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9 G",
+    "lengthM": 34,
+    "notes": "Loose rock. Flakes and a crack to a cedar stump, layback the big crack and on to the next cedar, step right to a big balanced block, gain the right-facing corner and go left around the arete into a hand crack by a wedged block. Small crack system up and left for the belay."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9 G",
+    "lengthM": 15,
+    "notes": "The arching crack. Save a #4. A detached tombstone-sized block near the start is spooky. Belay at the end of the arch with some fixed pieces and tat."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.10a PG",
+    "lengthM": 26,
+    "crux": true,
+    "notes": "Through a small roof and a right-facing chimney; good gear at the crux, sparse on the easier crack above. Past a cedar and blocks (right side) to a chimney alcove belay."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.8 PG",
+    "lengthM": 9,
+    "notes": "From the alcove, onto a ledge or block on the left and up a dirty, mossy chimney past one old piton."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203562641"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203562641": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_wallface_jim_s_faith.txt"
+   },
+   "changed": "9 pitches, grades and lengths as stated (feet to metres).",
+   "pitch_count_found": 9
+  }
+ },
+ "ny_wallface_rubicon": {
+  "area": "ny_wallface",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7 PG",
+    "lengthM": 46,
+    "notes": "Open book corner past cedars to a crack going to the skyline, then dwarf cedars, a crack taking a good cam, and a traverse right to a pointed flake and cedar ledge. Steep crack likely harder than 5.7. Belay in a cedar tangle on mixed small gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9 G",
+    "lengthM": 15,
+    "notes": "Right a few moves to a roof split on its left; jams over it, then left-rising flakes to a small ledge beside a vertical crack. Clean, protected, short crux."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9 R",
+    "lengthM": 49,
+    "crux": true,
+    "notes": "Open book crack to three left-rising slashes under a right-leaning arete; get onto the left face and clip the lone bolt. Crux moves up and right onto lower-angle rock are on slopers and crumbly friction, with the bolt far below. Ramp up left to the Mental Blocks pitch 4 anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8 G",
+    "lengthM": 50,
+    "notes": "The clean crack left of a mossy one in a right-facing corner, ledges at 15 and 30 ft, then an offwidth or chimney (a lower-angle face to its left avoids the offwidth but is unprotected), and a low-angle chimney to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201786347"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201786347": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_wallface_rubicon.txt"
+   },
+   "changed": "4 pitches with grades and lengths. Descent: three raps on two 70 m ropes down Mental Blocks, stations not all listed: no table.",
+   "pitch_count_found": 4
+  }
+ },
+ "ny_wasp": {
+  "area": "ny_k_the_slime_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 49,
+    "crux": true,
+    "notes": "Crack and shallow left-facing corner (the crux, low down), then a right-facing corner and crack, still hard, to a small overhang. Step left and easy face to GT Ledge. Can be split with a semi-hanging gear belay at the small roof."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "notes": "From the belay, a shallow right-facing corner straight toward a notch in the roof; airy move left then right through it, with drag if gear is not extended. Above is lichen and loose rock to the cliff top, or diagonal up right to the Sticky Gate tree with rings and slings. The Stubai to You roof variation is 5.9."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105830801"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105830801": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_wasp.txt"
+   },
+   "changed": "2 pitches with grades; descent notes have no full station list.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_wilmington_notch_high_falls_crag_tannin_bomb_aka_yellow_pillars": {
+  "area": "ny_wilmington_notch_high_falls_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "M4",
+    "anchor": "tree",
+    "notes": "Chimney into the middle of a left-rising ramp, then the snowy ramp leftward to a belay tree on a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4+",
+    "crux": true,
+    "notes": "Traverse up and right to the hanging ice (sketchy depending on conditions) and climb it to the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113855618"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113855618": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_wilmington_notch_high_falls_crag_tannin_bomb_aka_yellow_pillars.txt"
+   },
+   "changed": "2 pitches with grades.",
+   "pitch_count_found": 2
+  }
+ },
+ "on_1_south_end_parallax_mellow_yellow_area_highness": {
+  "area": "on_1_south_end_parallax_mellow_yellow_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 35,
+    "anchor": "trees",
+    "notes": "Ice apron into a vertical pillar, ending at trees on a sloped ledge."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 35,
+    "notes": "Sustained bumps and grooves to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201741503"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201741503": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_1_south_end_parallax_mellow_yellow_area_highness.txt"
+   },
+   "changed": "2 pitches with lengths; no per-pitch grades.",
+   "pitch_count_found": 2
+  }
+ },
+ "on_1_south_end_parallax_mellow_yellow_area_hully_gully": {
+  "area": "on_1_south_end_parallax_mellow_yellow_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "slings in trees",
+    "notes": "About 25 to 30 m of ice, printed as 2+ but closer to 3 for one climber. Belay from slings in trees to the right, then slog roughly 50 m of snow to the next real ice."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI2+",
+    "lengthM": 30,
+    "anchor": "slings in trees",
+    "notes": "Often capped with wind-blown ice formations."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107752381"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107752381": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_1_south_end_parallax_mellow_yellow_area_hully_gully.txt"
+   },
+   "changed": "2 pitches as the text counts them (printed sources say 4).",
+   "pitch_count_found": 2,
+   "other_findings": "Stored 2 pitches, consistent with the text."
+  }
+ },
+ "skip_reasons": {
+  "ny_raven_s_right_scramble_on_rayose": "not pitch by pitch; a scramble with an optional second pitch",
+  "ny_southwest_slopes_dark_speed": "too thin: no per-pitch details",
+  "ny_sugarloaf_sisu": "terse two-line text",
+  "ny_the_pump_factory_horny_for_fall": "P2 barely described; low confidence"
+ }
+}

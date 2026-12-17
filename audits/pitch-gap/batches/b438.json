@@ -1,0 +1,870 @@
+{
+ "skip_reasons": {
+  "wa_snagglepuss": "pitches described in groups, grades only as a list; not one by one",
+  "wa_south_early_winters_spire_nothing": "stored table already as good as text allows"
+ },
+ "wa_sisyphus": {
+  "area": "wa_goat_wall_climbs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 30,
+    "bolts": 6,
+    "notes": "Bolted. Links with pitch 2 on a 60 m rope."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 30,
+    "bolts": 7,
+    "notes": "Bolted, links with the pitch below."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "lengthM": 46,
+    "bolts": 10,
+    "notes": "Starts with an unprotected fourth-class ramp out right, then bolts."
+   },
+   {
+    "pitch": "4",
+    "grade": "easy 5th",
+    "lengthM": 43,
+    "bolts": 3,
+    "notes": "Chains are passed on the left; three bolts."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "lengthM": 30,
+    "bolts": 7,
+    "notes": "Bolted face."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.11a",
+    "lengthM": 24,
+    "bolts": 8,
+    "crux": true,
+    "notes": "Very thin, well-protected crux."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.10a",
+    "lengthM": 49,
+    "bolts": 12,
+    "notes": "Bolted. Many parties stop and descend here."
+   },
+   {
+    "pitch": "8",
+    "grade": "3rd class",
+    "notes": "Ledges."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.9",
+    "lengthM": 30,
+    "bolts": 10,
+    "notes": "Bolted."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.6",
+    "lengthM": 30,
+    "bolts": 7,
+    "notes": "Bolted; links with pitch 9."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 15,
+    "station": "Top of pitch 7",
+    "notes": "To an intermediate anchor in the middle of pitch 7."
+   },
+   {
+    "n": 2,
+    "lengthM": 25,
+    "station": "Middle of pitch 7",
+    "notes": "Down the rest of pitch 7."
+   },
+   {
+    "n": 3,
+    "lengthM": 24,
+    "station": "Pitch 6 anchor",
+    "notes": "Down pitch 6."
+   },
+   {
+    "n": 4,
+    "lengthM": 30,
+    "station": "Pitch 5 anchor",
+    "notes": "Down pitch 5; reaches just to the rope end."
+   },
+   {
+    "n": 5,
+    "lengthM": 10,
+    "station": "Pitch 4 anchor",
+    "notes": "Short, to an intermediate anchor on pitch 4."
+   },
+   {
+    "n": 6,
+    "lengthM": 26,
+    "station": "Intermediate anchor on pitch 4",
+    "notes": "Down the rest of pitch 4."
+   },
+   {
+    "n": 7,
+    "lengthM": 25,
+    "station": "Pitch 3 anchor",
+    "notes": "Straight down, not along the pitch 3 traverse, to the next bolted anchor on a ledge."
+   },
+   {
+    "n": 8,
+    "lengthM": 25,
+    "station": "Ledge anchor below pitch 3",
+    "notes": "Down to the scramble at the foot of pitch 3, then about 10 m to the top of pitch 2."
+   },
+   {
+    "n": 9,
+    "lengthM": 29,
+    "station": "Top of pitch 2",
+    "notes": "Down pitch 2."
+   },
+   {
+    "n": 10,
+    "lengthM": 28,
+    "station": "Top of pitch 1",
+    "notes": "Down pitch 1 to the ground."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107192123"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107192123": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_sisyphus.txt"
+   },
+   "changed": "Wrote ten pitches and the ten-rappel list (from the top of pitch 7). Lengths are feet converted; pitch 8 length not given.",
+   "pitch_count_found": 10,
+   "other_findings": ""
+  }
+ },
+ "wa_smorgasbord_crag_nuts_at_your_lip": {
+  "area": "wa_smorgasbord_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12+",
+    "crux": true,
+    "notes": "The crux comes early: steep, thin, bouldery moves over the lip (5.12+, or easy aid) after a few bolts. Then a mix of bolts and gear up the face to a chain anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "notes": "Direct line of bolts and small gear."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122553638"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122553638": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_smorgasbord_crag_nuts_at_your_lip.txt"
+   },
+   "changed": "Wrote two pitches. Gear: 8 bolts, rack to 2 inches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "wa_smorgasbord_crag_rambling_man": {
+  "area": "wa_smorgasbord_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Deep chimney to a belay stance."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "notes": "Thin crack over a small roof, then a bolted face."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122553893"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122553893": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_smorgasbord_crag_rambling_man.txt"
+   },
+   "changed": "Wrote two short pitches; text is brief.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "wa_smorgasbord_crag_smorgasbord": {
+  "area": "wa_smorgasbord_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "notes": "A traverse sequence leftward to the belay station."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "crux": true,
+    "notes": "Bolts pass a flaring slot to a knobby buttress. Hand-size cams add protection."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122553359"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122553359": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_smorgasbord_crag_smorgasbord.txt"
+   },
+   "changed": "Wrote two pitches; text is brief. Eleven bolts in total.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "wa_snake_charmer": {
+  "area": "wa_witch_doctor_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 40,
+    "anchor": "bolted",
+    "notes": "Left-leaning flake, mostly hand-size, up to a ledge; traverse left to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10-",
+    "lengthM": 35,
+    "anchor": "bolted",
+    "notes": "Cracks continue left to a short flare, left past a bolt and through a little muck to a small roof with another bolt."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "lengthM": 30,
+    "anchor": "bolted",
+    "notes": "Steep flake by layback, jam and undercling with a crux low down. Some face moves on gear and one bolt to finish."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11a",
+    "lengthM": 35,
+    "anchor": "bolted",
+    "crux": true,
+    "notes": "Traverse the bolted rail, then up through a run of left-facing corners and steep cracks."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10",
+    "lengthM": 35,
+    "anchor": "bolted",
+    "notes": "Easy ground right, intermittent cracks, then six bolts arching up and left."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.10",
+    "lengthM": 15,
+    "anchor": "rap station at a notch to the left",
+    "notes": "Up and right to steep cracks in bubbly rock, to the arete beside the big top roof. Could link with pitch 5, or skip by scrambling left."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114980575"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114980575": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_snake_charmer.txt"
+   },
+   "changed": "Wrote six pitches. Rappel text gives only a two-rappel line from the top of pitch 2, not a full station list, so no table.",
+   "pitch_count_found": 6,
+   "other_findings": ""
+  }
+ },
+ "wa_snow_creek_wall_nebula": {
+  "area": "wa_snow_creek_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 60,
+    "notes": "Long slab with two distinct cruxes, then into a flake with good jams and gear, one bolt (use a runner), left to the next bolt and the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11+",
+    "lengthM": 40,
+    "notes": "Up and right past the first bolt, traverse left into the corner, boulder over a bulge by a hidden crimp, undercling, and traverse right to a white A-frame roof. Two bolts right through a fin feature, a short corner, then easy unprotected ground to the Jungle Ledge anchor. Hard to hear your partner."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 45,
+    "bolts": 18,
+    "notes": "Long, hard bolted face on perfect rock into a finger crack; when it ends, move left at the bolt. Moves around 11+ are unavoidable and it is easy to cheat by standing in a sling."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10",
+    "lengthM": 50,
+    "notes": "Thin cracks right to where it steepens, up to a bolt on dikes, a scramble to a small tower (optional belay), then clean flakes to bolted face climbing. Shared belay below Jimmy's Roof."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11-",
+    "lengthM": 50,
+    "notes": "Bolted face into a roof, extend the third bolt, a #1 in the roof, then wildly right to a stance and an exposed tips traverse. Face climbing past 2 bolts to a horizontal crack; build a belay if drag is bad, otherwise right to the next bolt and knobs to Diving Board Ledge."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.7X",
+    "lengthM": 40,
+    "notes": "Traverse far left along the ledge, up a juggy flake to a bolt, pull the roof and go right along its lip, then up easy unprotected chickenheads to a bolted anchor under the big corner."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.12+",
+    "lengthM": 15,
+    "bolts": 7,
+    "notes": "Five feet up the corner, then over right on a horizontal to the arete's first bolt. A few arete moves, then relentless dihedral climbing and an exposed mantle at the top. Pins are in place."
+   },
+   {
+    "pitch": "8",
+    "grade": "easy 5th",
+    "lengthM": 20,
+    "notes": "Unprotected knobs straight up; belay from a tree."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201790830"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201790830": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_snow_creek_wall_nebula.txt"
+   },
+   "changed": "Wrote eight pitches. P3 has no usable grade in the text so left blank.",
+   "pitch_count_found": 8,
+   "other_findings": ""
+  }
+ },
+ "wa_snow_creek_wall_nebula_lite_nebulite": {
+  "area": "wa_snow_creek_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 60,
+    "notes": "Slab with two cruxes, then a flake with jams and gear, one bolt, then left to an anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11+",
+    "notes": "Traverse left into the corner, boulder over a bulge, traverse right to the white A-frame roof, bolts through a fin feature and a short corner, then easy unprotected ground to Jungle Ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12-",
+    "lengthM": 25,
+    "notes": "Move the belay about 15 ft right to a two-bolt anchor under a crack. Climb it about 25 m to a small rooflet and the leftward undercling traverse; do not go to the higher undercling. Place a good 0.4 or 0.5 in the undercling, to a bolt by a bouldery finger crack, then left at the next bolt to the anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10",
+    "notes": "Thin cracks trend right to where it steepens, then a bolt on dikes. Scramble to a small tower and climb clean flakes with bolts. Shared belay under Jimmy's Roof."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11-",
+    "notes": "Bolted face into a roof (extend the third bolt), a #1 cam in the roof, then right along the horizontal to a stance and a tips traverse, knobs to Diving Board ledge."
+   },
+   {
+    "pitch": "6-7",
+    "grade": "5.7X",
+    "notes": "Finish as a neighbouring route does, possibly as one pitch with a double-extended first bolt: left along the ledge, juggy flake, pull the roof and traverse right to a bolted anchor. Or continue into the big corner (5.9) and belay at the tree above."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124843848"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124843848": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_snow_creek_wall_nebula_lite_nebulite.txt"
+   },
+   "changed": "Wrote the pitches described (P1-5 and a linked 6-7); stored count is 7.",
+   "pitch_count_found": 6,
+   "other_findings": ""
+  }
+ },
+ "wa_snow_creek_wall_remorse": {
+  "area": "wa_snow_creek_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "Low-angle slab with easy cracks, trending left; dirty and wandering but protects well. Belay on a big slung horn under the roof of the neighbouring route."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Traverse left along a large flake, undercling it, make sloppy moves off the slab and keep left then up to a ledge with a ramp on the right. Build a gear anchor in a crack."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "anchor": "fixed anchor",
+    "notes": "Up the ramp to the two-tree ledge, by the slab then left to the crack, or the wide crack with off-width and laybacks. Pass trees and a squeeze chimney under a fallen boulder."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126289579"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126289579": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_snow_creek_wall_remorse.txt"
+   },
+   "changed": "Wrote the first three pitches only; the text covers only these.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored count is 7; text describes 3."
+  }
+ },
+ "wa_sore_thumb_lumpy_gravy": {
+  "area": "wa_sore_thumb",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 27,
+    "bolts": 9,
+    "notes": "Intricate face climbing to a bolted belay on the large White Zone ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 24,
+    "bolts": 8,
+    "notes": "Walk 20 ft right along the ledge to a clean dihedral that faces right, then, where it flips to face left, go up and left to a bolted belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 27,
+    "bolts": 7,
+    "notes": "Clean arete just right of the belay to a ledge, then easier to a bolted belay a short scramble below the summit."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125865665"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125865665": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_sore_thumb_lumpy_gravy.txt"
+   },
+   "changed": "Wrote three pitches.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "wa_sore_thumb_ovary_the_hill": {
+  "area": "wa_sore_thumb",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 21,
+    "bolts": 5,
+    "crux": true,
+    "notes": "Easy face to a short left-facing dihedral, the crux, to a bolted belay at a tree."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 27,
+    "bolts": 6,
+    "crux": true,
+    "notes": "The crux is just above the belay; the face then eases and becomes a ridge, to a bolted belay on a ramp."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 21,
+    "bolts": 3,
+    "crux": true,
+    "notes": "Short hand-to-fist crack left of the belay is the crux, then easier slab to anchors just below the summit."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125865264"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125865264": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_sore_thumb_ovary_the_hill.txt"
+   },
+   "changed": "Wrote three pitches; each is described with its own crux.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "wa_south_buttress_2_chinook": {
+  "area": "wa_south_buttress_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11c",
+    "lengthM": 27,
+    "bolts": 9,
+    "notes": "Right-trending diagonal seam to a mantle and a runout to the next bolt, then featured rock to a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11+",
+    "lengthM": 27,
+    "bolts": 9,
+    "notes": "Flakes below a jutting roof, a tough sequence into a hole, right and up the black headwall, then a rightward traverse through huecos."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11+",
+    "lengthM": 24,
+    "bolts": 9,
+    "notes": "Up to the first roof and through it, then technical climbing past three bolts to a belay perch under the big roof."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10",
+    "lengthM": 24,
+    "bolts": 9,
+    "notes": "Pull the roof, then a slab and a roof move to a big ledge. Can link into the fourth pitch of the neighbouring route."
+   },
+   {
+    "pitch": "5",
+    "lengthM": 15,
+    "notes": "Short pitch to the top with loose blocks near the first three bolts. Belay followers from a boulder or tree well back."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202629258"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202629258": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_south_buttress_2_chinook.txt"
+   },
+   "changed": "Wrote five pitches (feet converted).",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "wa_south_buttress_2_climate_change": {
+  "area": "wa_south_buttress_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "bolts": 7,
+    "anchor": "2-bolt rap anchor",
+    "notes": "Past some boulder moves to a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "bolts": 9,
+    "anchor": "2-bolt rap anchor in a large pocket",
+    "notes": "Straight up featured rock."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11a",
+    "lengthM": 30,
+    "bolts": 7,
+    "notes": "Steep, on good rock, to a ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10b",
+    "bolts": 3,
+    "notes": "Short pitch to a large ledge system."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11a",
+    "notes": "Final pitch on compact rock."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120102401"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120102401": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_south_buttress_2_climate_change.txt"
+   },
+   "changed": "Wrote five pitches. Five rappels with a 60 m rope, not listed station by station.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "wa_south_buttress_2_fake_news": {
+  "area": "wa_south_buttress_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 27,
+    "bolts": 8,
+    "anchor": "2-bolt rap anchor",
+    "notes": "Good rock with a technical finish to a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "lengthM": 30,
+    "notes": "Steep, positive holds."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10d",
+    "anchor": "2-bolt anchor in a gold cave",
+    "notes": "Right from the belay and through a roof to a great belay ledge. Short; can be linked with pitch 2 or 4."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11a",
+    "anchor": "2-bolt anchor",
+    "notes": "Out of the cave rightward on positive holds to a headwall crux hidden from your belayer; pass rap anchors to a ledge with a two-bolt belay."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "notes": "Up, then left onto a clean face, and on to the top of the wall."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120102898"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120102898": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_south_buttress_2_fake_news.txt"
+   },
+   "changed": "Wrote five pitches.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "wa_south_buttress_2_fantasy": {
+  "area": "wa_south_buttress_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "chains",
+    "notes": "A short finger crack at the start, then right onto a clean face and bolts to a chain anchor high on a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "lengthM": 30,
+    "notes": "Through large huecos and pockets to a finish just below chains on a ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "anchor": "chains",
+    "notes": "Left off the belay, pockets and a traverse back right to chains below a big overhang. The route does not top out."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120102784"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120102784": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_south_buttress_2_fantasy.txt"
+   },
+   "changed": "Wrote three pitches (99 ft converted).",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "wa_south_buttress_2_pandemic": {
+  "area": "wa_south_buttress_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Same as the first pitch of Climate Change."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "anchor": "semi-hanging belay",
+    "notes": "Traverse left along the ledge from the anchor, then straight up."
+   },
+   {
+    "pitch": "3",
+    "crux": true,
+    "notes": "Rated 5.12 and then some. Up to a large overhang and through it onto a steep, pocketed headwall. Jumars or prussic cord are recommended for leader and follower: a fall off the overhang can leave you hanging free without enough rope to lower. No rappel anchors above the overhang."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10b",
+    "notes": "Right to join the short fourth pitch of Climate Change and up to a large ledge system."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11b",
+    "notes": "Left of Climate Change, compact rock. Descend by rappelling Climate Change or walking off."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120102692"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120102692": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_south_buttress_2_pandemic.txt"
+   },
+   "changed": "Wrote five pitches; P1 refers to another route and P3 grade is not exact in the text.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "wa_south_cluster_worlds_shortest_multi_pitch": {
+  "area": "wa_south_cluster",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The Overhang. Take the start holds at head height and mantle onto the ledge; start from the sand without using the nearby rocks."
+   },
+   {
+    "pitch": "2",
+    "notes": "The Chimney. Traverse right to under the chimney and stem up it, rocking left onto the next ledge. Bail onto the rock behind if the first pitch felt hard."
+   },
+   {
+    "pitch": "3",
+    "notes": "The Slab. A short, easy slab to the top. Check your holds."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201183892"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201183892": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_south_cluster_worlds_shortest_multi_pitch.txt"
+   },
+   "changed": "Wrote three pitches; this is effectively a highball boulder with no protection.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "wa_south_east_corner": {
+  "area": "wa_south_face_4",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "anchor": "bolted anchor",
+    "notes": "Right-leaning corner then a crack to a ledge. Loose rocks may sit at the lip."
+   },
+   {
+    "pitch": "2",
+    "grade": "3rd class",
+    "anchor": "bolted anchors",
+    "notes": "Traverse down a few feet, then right for a full pitch. Gear is sparse and the moves are easy; most parties link it to pitch 1."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Mantle up and left of the anchor, then the ramp or the dihedral beside it, past old pins you should not trust. Short traverse right round the corner to a hand crack, then up to the large ledge and tree. Do not belay from the tree."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 40,
+    "anchor": "gear anchor",
+    "notes": "Left-leaning dihedral and ramp up and left. Build a gear anchor on the narrow dirty ledge."
+   },
+   {
+    "pitch": "5",
+    "lengthM": 20,
+    "anchor": "gear anchor",
+    "notes": "Left a very short way along the dirty ledge, then right up a wide, shallow, loose gully to a short off-width. Anchor at the top of the off-width."
+   },
+   {
+    "pitch": "6",
+    "lengthM": 40,
+    "anchor": "gear anchor",
+    "notes": "Low-angle ramp up and right, clip an ancient bolt at the top, right along a ledge and around a corner, then up the face to the big ledge."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.4",
+    "lengthM": 30,
+    "notes": "Easy and often soloed: up and left on the low-angle spine of clean rock to a ledge with a piton and a bolt scar. Body belay or redirect off the piton. Do not go up the scree to the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105800483"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105800483": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_south_east_corner.txt"
+   },
+   "changed": "Wrote seven pitches (stored count is 6). The 5.4 grade on the last is marked with a question mark in the text.",
+   "pitch_count_found": 7,
+   "other_findings": "Stored pitch count 6; text describes 7."
+  }
+ },
+ "wa_south_face_3_blazing_saddles": {
+  "area": "wa_south_face_3",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "notes": "Easy slab to a belay on a good ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "notes": "Along the left side of a big groove."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "crux": true,
+    "notes": "Cross a rock spine to a short face under a large roof; pull through the roof to reach the belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "notes": "Easy ground to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201346079"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201346079": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_south_face_3_blazing_saddles.txt"
+   },
+   "changed": "Wrote four pitches.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ }
+}
