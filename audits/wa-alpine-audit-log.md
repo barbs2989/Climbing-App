@@ -43217,3 +43217,56 @@ a few unconfirmable-but-uncontradicted FA claims, which this audit doesn't flag 
 conflict.
 
 Next batch continues id-ascending from `wa_the_horn_scramble`.
+
+## 2026-12-17 — Pass 9, Batch 635
+
+Eight routes id-ascending from `wa_the_incisor_scramble` through `wa_the_pleiades_scramble`:
+Knife-Edge Ridge (The Incisor), The Monk - Le Gibet / Ondine / Scarbo / West Cracks Left Crack /
+West Cracks Right Crack (all five routes on The Monk, Pasayten Wilderness), Neve Glacier
+Approach/Standard (The Needle), Glacier/Scramble Route (The Pleiades). Skipped (area_type crag,
+not peak) in this id range: `wa_the_l_h_route_free_variation` and `wa_the_tiger` (M&M Wall aka
+Supercave Wall), `wa_the_perfect_crime_with_variations` (Cutthroat Wall), `wa_the_tooth_fairy`
+(Summer-Fall rock).
+
+WebFetch could not reach any external host this run (listsofjohn.com, mountainproject.com,
+stevensong.com and en.wikipedia.org all DNS-refused) — same recurring constraint as several
+recent batches. Supabase REST worked fine; all outside verification below rests on WebSearch
+snippets, not a direct primary-source read.
+
+**Fixed (1 row family, 5 routes) — see `audits/sql/2026-12-17-batch-635.sql`:** all five Monk
+routes stored `high_point_ft = 8606`. That is Cathedral Peak's own summit elevation (Wikipedia
+8,606 ft NAVD88; Mountaineers.org 8,601 ft) — the large neighboring peak these routes' approach
+passes, not The Monk itself. ListsOfJohn carries The Monk as its own, independently-recognized
+summit (its own saddle at ~7,898–7,940 ft giving ~111 ft of prominence off Cathedral, which is
+listed as its parent) at 8,009 ft LiDAR / 8,020 ft map — about 600 ft below Cathedral, matching
+these routes' own overview text, which consistently places them on "The Monk's South Face," not
+Cathedral's. Corrected all five rows to 8,020 ft (the map figure; LiDAR's 8,009 ft is 11 ft off
+and not worth resolving further).
+
+**Flagged for human review, not fixed (3):** `wa_the_monk_le_gibet`, `wa_the_monk_odine` and
+`wa_the_monk_west_cracks_left_crack` all store `gain_ft = 6000` alongside `loss_ft = 1300` — a
+net gain of ~4,700 ft for a round trip that starts and ends at the same trailhead, which isn't
+physically possible. Their two siblings on the same peak, same trailhead, same descent gully
+(`wa_the_monk_scabo` and `wa_the_monk_west_cracks_right_crack`), store `loss_ft` of 5,450 and
+5,200 instead — much closer to the 6,000 ft gain, as an out-and-back should be. No guidebook or
+land-manager page gives mile-by-mile gain/loss specific to an individual Monk route, so there's
+no authoritative figure to write in rather than guess; flagging for a human to pick a number
+(likely ~5,200–6,000 ft, matching the two correct siblings) rather than fabricating one.
+
+**Clean (4):** `wa_the_incisor_scramble`'s FA (Kent Heathershaw & Bob McKee, 1958) could not be
+confirmed or denied by search. Its 7,440 ft high point is 90 ft off a Mountaineers.org Royal Basin
+page's figure of 7,350 ft for the same peak — a single, non-surveyed secondary source, and the
+kind of sub-100 ft cross-source scatter this audit has repeatedly found to be ordinary variance
+for remote peaks rather than a stored mistake, so left unchanged absent a stronger or second
+source. `wa_the_needle_neve_glacier`'s FA (Degenhardt & Strandberg, Aug 1 1931) is confirmed by
+multiple sources; its 8,079 ft high point and the area row's own coordinates (48.645875,
+-121.158395) both match ListsOfJohn almost exactly (8,081 ft LiDAR / 8,060 ft map; 48.64588,
+-121.15838). `wa_the_pleiades_scramble`'s 7,371 ft (Peak 3, the group's highest) sits within a
+range this row's own `data_quality.gaps` already documents as unresolved across sources
+(7,346–7,371 ft on file, 7,334 ft per SummitPost found this run) — a pre-existing, already-caveated
+spread, not a new finding. All four routes' coordinates/waypoints fall in the correct named region
+(Royal Basin/Needles, Pasayten/Cathedral Peak, Snowfield/Neve Glacier, Twin Lakes/Larrabee) with
+no outliers, and each area row's hierarchy placement (Olympic NP, Okanogan/Pasayten, North
+Cascades NP, Mount Baker Wilderness) is correct.
+
+Next batch continues id-ascending from `wa_the_pleiades_scramble`.
