@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Trip shape moved next to distance (owner note 2026-12-17: "Trip shape should be placed somewhere else?")**: in the Suggest-a-fix editor the *Trip shape* field (`outingShape`: out and back / loop / point to point) sat under *Logistics*, beside permits and commitment; it now sits in the getting-there group right after *Distance* and before *Elev. gain*, since the shape decides what that distance and gain mean. Order change only, same key and column. `src/components/SuggestFix.tsx` (`GROUPS`).
 - **Route finder results header redone** (owner note: "this text needs a better UI"): the bare "In Northwest Region, Washington · Change area" line is now a *Searching in* card (area name bold, its region under it, *Change area* as a button), and each wall heading on a wall sort is a card bordered: trail small and muted, wall name bold, *Save area* centred beside it. `src/components/RouteFinderPanel.tsx`; see `docs/features/maps-and-area-browser.md`.
 - **Partners here audited** (owner note, 2026-12-17): the card's count is of other climbers, so once you are listed it says "N other climbers", and "You’re listed. Nobody else is yet." at zero instead of "be the first" beside *Listed ✓*.
 
