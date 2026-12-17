@@ -1,0 +1,240 @@
+[
+ {
+  "area_id": "mt_gray_pro_wall_area",
+  "area_character": "crag",
+  "approach": "about 45 min on the Mill Creek trail and approach trail to the No Sweat gully, then ledges up to the wall",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "mt_gray_pro_wall_area_amnesia",
+    "verdict": "unsure",
+    "reason": "Approach is a trail walk of about 45 minutes with bolted rappel anchors, but I never opened a page saying whether the route itself is bolted."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107756982/no-sweat",
+   "https://www.mountainproject.com/area/111621064/the-great-awakening-wall"
+  ]
+ },
+ {
+  "area_id": "ab_grey_ghost_wall",
+  "area_character": "crag",
+  "approach": "from Devil's Gap parking cross the river and follow a gully trail up past West Phantom Crag (about an hour-ish, 'most of a day' route)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_grey_ghost_wall_bonanza",
+    "verdict": "trad",
+    "reason": "A 6-7 pitch gear route that ends at the cliff top with a rappel or walk-off, and the approach is a trail from a parking lot rather than glacier or camp travel."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/route/229682/Bonanza-5-8-260m.html",
+   "https://www.mountainproject.com/area/107242807/devils-gap"
+  ]
+ },
+ {
+  "area_id": "bc_grimface",
+  "area_character": "mountain",
+  "approach": "trail to a camp in Cathedral Park then about 1.25 h to the Matriarch-Deacon col and flank of Matriarch",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_grimface_matriarch_macabre_grimface_traverse",
+    "verdict": "alpine",
+    "reason": "A ridge traverse over three summits from a backcountry park camp, finishing on the Grimface summit with rappels."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/119338737/matriarch-macabre-grimface-traverse",
+   "https://www.ubc-voc.com/wiki/Cathedral_Park"
+  ]
+ },
+ {
+  "area_id": "bc_guanaco_peak",
+  "area_character": "mountain",
+  "approach": "rough forest road then flagged trail and ridge climbing toward the peak",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_guanaco_peak_culicidae",
+    "verdict": "alpine",
+    "reason": "A 4-pitch route on the highest peak of the Anderson River group, reached by a rough road and ridge approach; I found no page naming the route."
+   }
+  ],
+  "sources": [
+   "https://www.wikipedia.org/wiki/Guanaco_Peak",
+   "https://www.mountainproject.com/area/114545468/anderson-river-group"
+  ]
+ },
+ {
+  "area_id": "bc_guardian_peak",
+  "area_character": "mountain",
+  "approach": "long approach from the end of Center Creek forest road, then steep climb to the base of slabs",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_guardian_peak_south_face_slabs",
+    "verdict": "alpine",
+    "reason": "Slab climbing up a summit in the Chilliwack range after a long forest-road and steep-hillside approach."
+   },
+   {
+    "id": "bc_guardian_peak_wide_warfare",
+    "verdict": "alpine",
+    "reason": "Same remote summit face as the slabs route; no page found naming this specific line."
+   }
+  ],
+  "sources": [
+   "https://stevensong.com/coastal-interior-bc/bc-cascades/guardian-peak-south-face/",
+   "https://bcmc.ca/events/1748316083"
+  ]
+ },
+ {
+  "area_id": "ak_gunnysack_creek",
+  "area_character": "mixed",
+  "approach": "trail from Black Rapids Lodge to the pipeline cut then south into the creek; a 3 km creek walk in the one source I opened",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ak_gunnysack_creek_stairway_to_heaven",
+    "verdict": "unsure",
+    "reason": "I found no page on this rock route, only ice routes in the creek, so I cannot place the day."
+   }
+  ],
+  "sources": [
+   "https://alaskaiceclimbing.com/?p=819",
+   "https://www.mountainproject.com/area/classics/106538321/delta-range"
+  ]
+ },
+ {
+  "area_id": "ca_gunslinger_rock",
+  "area_character": "crag",
+  "approach": "about 350 yards from parking down Jacoby Canyon",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_gunslinger_rock_gym_climb",
+    "verdict": "trad",
+    "reason": "A 9 m route on a tiny crag a few minutes from the car, listed as trad with no fixed anchors."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106737817/gunslinger-rock"
+  ]
+ },
+ {
+  "area_id": "or_gym_wall",
+  "area_character": "crag",
+  "approach": "park on Touchstone Rd and take a short trail or rappel into West Gully",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "or_gym_wall_crag_to_gym",
+    "verdict": "unsure",
+    "reason": "It is a short aid route and I did not find a page saying how it is protected."
+   },
+   {
+    "id": "or_gym_wall_11_gym_crack",
+    "verdict": "trad",
+    "reason": "A 15 m crack on a small sandstone crag reached by a short spur-road walk; the page lists gear cracks in this gully."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/201039585/west-gully",
+   "https://www.mountainproject.com/area/200927241/scorpion-buttress"
+  ]
+ },
+ {
+  "area_id": "bc_hall_peak",
+  "area_character": "mountain",
+  "approach": "multi-day Dewar Creek hike (about 10 miles of brush over a pass), camp below the east face, glaciers",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "bc_hall_peak_quarter_life_crisis_original_east_face",
+    "verdict": "alpine",
+    "reason": "A 12-pitch east face of the highest Leaning Towers peak reached by a long bushwhack and a glacier camp."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111225737/hall-peak",
+   "https://gripped.com/?p=9058"
+  ]
+ },
+ {
+  "area_id": "wa_hannegan_buttress",
+  "area_character": "crag",
+  "approach": "trail from Hannegan Pass trailhead, drop down talus after the second switchback (short)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wa_hannegan_buttress_negligence",
+    "verdict": "trad",
+    "reason": "A 4-pitch gear route with bolted anchors on a buttress just off the trailhead trail, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://cascadeclimbers.com/forum/topic/108196-hannegan-buttress-negligence-510d"
+  ]
+ },
+ {
+  "area_id": "co_hazzard_county_submitted_as_rumdoodle_ridge",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_hazzard_county_submitted_as_rumdoodle_ridge_boss_hogg",
+    "verdict": "unsure",
+    "reason": "I found no page with its approach or setting."
+   },
+   {
+    "id": "co_hazzard_county_submitted_as_rumdoodle_ridge_brain_matter_direct",
+    "verdict": "unsure",
+    "reason": "Listed as trad and alpine on Pikes Peak but no source I opened gives its approach."
+   },
+   {
+    "id": "co_hazzard_county_submitted_as_rumdoodle_ridge_friction_loss",
+    "verdict": "unsure",
+    "reason": "No page found on this single-pitch route's protection or approach."
+   },
+   {
+    "id": "co_hazzard_county_submitted_as_rumdoodle_ridge_samsara",
+    "verdict": "unsure",
+    "reason": "No page found on this single-pitch route's protection or approach."
+   }
+  ],
+  "sources": [
+   "https://www.cmc.org/education-adventure/trips/routes-places/pikes-peak-glen-cove"
+  ]
+ },
+ {
+  "area_id": "wa_headlight_s_dribble",
+  "area_character": "mountain",
+  "approach": "trail from Esmerelda trailhead over Ingalls Pass into Headlight Basin, upper campsites, then west",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_headlight_s_dribble_blue_marmot",
+    "verdict": "alpine",
+    "reason": "A 3-pitch low-angle buttress in a high basin reached by a pass hike and camp."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123051721/headlights-dribble",
+   "https://www.mountainproject.com/area/119685461/headlight-basin"
+  ]
+ }
+]
