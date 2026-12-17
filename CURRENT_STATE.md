@@ -27,6 +27,7 @@ the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
 - **Home: no rule between the logo bar and the greeting** (owner note, follow-up to #4461): the two boxes already share one topo picture, but a 1px border still ran under the bar on a phone and read as a seam between "two images". Dropped on Home only. → [logbook, crews, home](docs/features/logbook-crews-home.md)
+- **Route finder: a pitch RANGE** (owner note 2026-12-17): the Filters sheet's Pitches section gains an *Up to* row beside the minimum, so 3 to 5 pitches can be asked for; the chip reads "3–5 pitches". Length already filters by band (min and max). `routes_in_subtree*` take `max_pitches` (0666); see `docs/features/maps-and-area-browser.md`.
 - **Route header: grade · pitches · length on their own row under the name** (owner note 2026-12-17): the strap no longer sits beside the name; the trail below it starts at the state. See `docs/features/route-page.md`.
 
 - **Crew day step cleaner; chat quick replies scroll on one line, with more replies** (owner note, 2026-12-17): see `docs/features/logbook-crews-home.md`.
