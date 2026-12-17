@@ -1,0 +1,693 @@
+{
+ "skip_reasons": {
+  "bc_parking_lot_wall_zed_ridge": "anecdotal account, no per-pitch grades or detail",
+  "bc_pigeon_feathers_wild_fire": "text covers only the first four of 11 pitches (nobody climbed the rest)",
+  "bc_polymar_neanderthal": "terse grade listing only",
+  "bc_psyche_slab_solstice": "no per-pitch text"
+ },
+ "bc_north_apron_the_terror": {
+  "area": "bc_north_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 15,
+    "notes": "Begin on a big flake at the slab's left edge and angle upward across it to the belay under the roof."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "lengthM": 12,
+    "crux": true,
+    "notes": "Rightward traverse through the roof corner on jams, locks and underclings, with good gear."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201332935"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201332935": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_north_apron_the_terror.txt"
+   },
+   "changed": "2 pitches with grades and lengths",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_north_apron_whirlwind": {
+  "area": "bc_north_apron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "notes": "Bolted slab; take the right fork whenever there is a choice."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "notes": "More bolted slab, just follow the bolts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b/11a",
+    "anchor": "tree",
+    "notes": "Bolts go left, then up the slab and back right to a tree belay; a little dirty. The straight-up bolted variation, Buckets Ahoy, is 5.11a and better. A few finger-size pieces help on the 5.10b version."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10c",
+    "anchor": "bolted",
+    "notes": "Traverse the ledge left to a bolt anchor, then a bolted slabby arete."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10b",
+    "anchor": "bolted",
+    "notes": "Go right and descend onto the following slab beside a tree; either follow the bolts up it or take the grubby corner. A new bolted anchor sits at a good stance below the corner."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.10c",
+    "notes": "Overhanging crack. Belay at its top and exit right for the standard finish; skipping the belay and exiting left leads to Voodoo Amour, a roof crack at 5.11d."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "notes": "Slab to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111845565"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111845565": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_north_apron_whirlwind.txt"
+   },
+   "changed": "7 pitches with grades; no lengths. Descent: walk-off, no rappel table",
+   "pitch_count_found": 7,
+   "other_findings": ""
+  }
+ },
+ "bc_north_star_wall_ursa_minor_ursa_minor": {
+  "area": "bc_north_star_wall_ursa_minor",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 30,
+    "bolts": 9,
+    "notes": "Bolted."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 15,
+    "bolts": 5,
+    "notes": "Bolted."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 15,
+    "bolts": 6,
+    "notes": "Bolted."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "lengthM": 15,
+    "bolts": 6,
+    "notes": "Bolted."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.4",
+    "lengthM": 30,
+    "bolts": 7,
+    "notes": "Bolted. From its top, go right to pick up a flagged trail to the last pitch."
+   },
+   {
+    "pitch": "6",
+    "grade": "5th class",
+    "lengthM": 10,
+    "bolts": 3,
+    "notes": "Low fifth class that most will hike, or clip the three bolts."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117688156"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117688156": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_north_star_wall_ursa_minor_ursa_minor.txt"
+   },
+   "changed": "6 pitches; P6 has no grade beyond low 5th class",
+   "pitch_count_found": 6,
+   "other_findings": ""
+  }
+ },
+ "bc_observation_mountain_choice_architect": {
+  "area": "bc_observation_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.1",
+    "lengthM": 38,
+    "anchor": "2 connected rings",
+    "notes": "Sparsely bolted; plenty of loose rock on ledges."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.3",
+    "lengthM": 37,
+    "anchor": "2 connected rings",
+    "notes": "Sparsely bolted, with loose rock and vegetation."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.2",
+    "lengthM": 30,
+    "anchor": "2 connected rings",
+    "notes": "Finish just below the trail. Walk off instead of rappelling."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200962244"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200962244": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_observation_mountain_choice_architect.txt"
+   },
+   "changed": "3 pitches with grades and lengths",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_observation_mountain_gateway_drug": {
+  "area": "bc_observation_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 25,
+    "anchor": "bolted",
+    "notes": "Right variant: bolted corner with one short steep, slightly tricky bit; near the top it jogs left and back right to the anchor. Left variant, 5.7: up the corner then out left onto the exposed arete, to a two-bolt anchor left of it or back right to the other anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 25,
+    "anchor": "bolted",
+    "notes": "Slab trending left by the easiest line; two alternate lines nearby are much harder. Anchor near the cliff top, or continue 10 m higher to a tree."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203513914"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203513914": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_observation_mountain_gateway_drug.txt"
+   },
+   "changed": "2 pitches; P1 has two variants (right 5.8, left 5.7), both described in the first entry",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_observation_mountain_kootenay_condor": {
+  "area": "bc_observation_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.3",
+    "lengthM": 25,
+    "anchor": "bolted",
+    "notes": "Corner in the lowest band left of the southeast ridge; anchor up and left."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 25,
+    "anchor": "bolted",
+    "notes": "Up and right through the large chimney system."
+   },
+   {
+    "pitch": "3",
+    "grade": "3rd class",
+    "lengthM": 20,
+    "bolts": 2,
+    "anchor": "bolted",
+    "notes": "Slightly right then up leftward along a ledge system to the big ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.3",
+    "lengthM": 20,
+    "anchor": "bolted",
+    "notes": "Bolted climbing to a sheltered belay."
+   },
+   {
+    "pitch": "5",
+    "grade": "3rd class",
+    "lengthM": 40,
+    "bolts": 2,
+    "anchor": "bolted",
+    "notes": "Left, then up and left across the upper slab from a dead tree. Several variants end in the same place at the same grade; anchor near a tree."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203514089"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203514089": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_observation_mountain_kootenay_condor.txt"
+   },
+   "changed": "5 pitches with grades and lengths",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "bc_old_town_road_wall_old_town_road": {
+  "area": "bc_old_town_road_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "gear",
+    "notes": "Begin in the offwidth at the wall's right side and shift into a finger crack a few feet up. Gear anchor on the mid-height ledge."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted",
+    "notes": "Above the ledge, a hook-shaped finger crack up the upper wall's right side. Cams to 4 inches overall."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126465337"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126465337": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_old_town_road_wall_old_town_road.txt"
+   },
+   "changed": "2 pitches; no grades or lengths stated",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_old_town_road_wall_squeeling_signage": {
+  "area": "bc_old_town_road_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "gear",
+    "notes": "Left crack system on the lower wall; trad anchor in the crack at the ledge."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted",
+    "notes": "Short crack system above the ledge, then an easy slab to a bolted anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126481449"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126481449": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_old_town_road_wall_squeeling_signage.txt"
+   },
+   "changed": "2 pitches; no grades or lengths stated",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_original_wall_better_bells": {
+  "area": "bc_original_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10-",
+    "notes": "Steep, thin face climbing. Midway a horizontal break needs a short traverse to link bolt lines, shared with two neighbours; a long sling helps."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "notes": "Powerful climbing around overhanging white rock."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123706742"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123706742": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_original_wall_better_bells.txt"
+   },
+   "changed": "2 pitches with grades; the first pitch route-finding (a traverse at a horizontal break shared with neighbouring routes) is in the notes",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_original_wall_insecticide": {
+  "area": "bc_original_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10-",
+    "notes": "Mossy slabby face, better than it appears, then a fun orange crack."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "notes": "Meandering face climbing, bolted."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123706795"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123706795": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_original_wall_insecticide.txt"
+   },
+   "changed": "2 pitches with grades",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_overly_hanging_out_2_underly_hanging_out": {
+  "area": "bc_overly_hanging_out_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "Awkward corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "notes": "From the jug rest after the first layback, skip the bolt above and traverse the lower roof on thin underclings with well-spaced feet. Easier than the original line, which goes up to the bolt."
+   },
+   {
+    "pitch": "3",
+    "notes": "Committing arete. The first bolt sits oddly: clip it, downclimb, then traverse onto the arete. Felt around 5.9 to those who did it, much harder if you follow the first bolt."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125973906"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125973906": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_overly_hanging_out_2_underly_hanging_out.txt"
+   },
+   "changed": "3 pitches; P3 grade is only a hedged impression so left out; P2 10c is the stated rating",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_playground_need_of_vittles": {
+  "area": "bc_playground",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 10,
+    "bolts": 3,
+    "anchor": "bolted",
+    "notes": "Optional approach pitch: easy moves past two bolts, a mossy scramble to the wall base, then right to the anchor. A newer third bolt allows a more direct line."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 18,
+    "anchor": "rap rings",
+    "notes": "Steeper than it looks. Start below the anchor, a couple of tricky moves to a jug ledge, then straight up the face to the anchor above the lip. About 9 draws."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 20,
+    "notes": "From the anchor go right and up a ramp, clip a bolt before it steepens, get out of the dihedral onto a block and up to a ledge. A few fun moves lead to the headwall; the last bolt line is harder, the featured rock to its left easier. About 6 draws."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126719927"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126719927": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_playground_need_of_vittles.txt"
+   },
+   "changed": "3 pitches with lengths; no grades per pitch. Anchors 2 and 3 are rappel-equipped; no table",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_polished_wall_via_escondida": {
+  "area": "bc_polished_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "bolts": 5,
+    "notes": "Slab and face."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "bolts": 9,
+    "notes": "Slab and face. A 70 m rope reaches the ground on the way down."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114379246"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114379246": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_polished_wall_via_escondida.txt"
+   },
+   "changed": "2 pitches with grades and bolts",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_polymar_go_fuck_a_dinosaur": {
+  "area": "bc_polymar",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "lengthM": 33,
+    "notes": "Easy low-angle ground left of the waterfall to a bolt, a ledge, then casual fourth class to the foot of a right-facing corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Corner on bolts and gear, left arete, traverse right across the corner via a flake, then slab to a steep headwall. Go right on fourth class to a big ledge with a single bolt."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10-",
+    "lengthM": 28,
+    "notes": "Bolted slab above the ledge, with the hardest moves in the first few bolts. Trend left on a grassy rail then up easy slab to another ledge; traverse left to belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Wide crack, dirty inside and clean outside. Bolts and gear. Can link with pitch 5."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6",
+    "lengthM": 33,
+    "notes": "Another wide crack in the same style, then right onto a big sloping ledge."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.4",
+    "lengthM": 30,
+    "notes": "Wavy slab, bolts and gear."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Steep dyke right of the waterfall, bolted. Linking with pitch 8 gives rope drag."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Slab with gear placements soon after the belay; bolts and gear."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.4",
+    "lengthM": 30,
+    "notes": "Left and around a steep block on easy terrain; bolted."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Bolted, straightforward."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122791689"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122791689": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_polymar_go_fuck_a_dinosaur.txt"
+   },
+   "changed": "10 pitches with grades and lengths. Descent text is not a station list, no rappel table",
+   "pitch_count_found": 10,
+   "other_findings": ""
+  }
+ },
+ "bc_pov_extended_play": {
+  "area": "bc_pov",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "bolts": 5,
+    "notes": "Five bolts on steep rock reach a ledge. After easy ground comes a second steep bit, a traverse on a quartz vein and another mantle, then easy terrain up-left to the anchor. Rope drag; use alpine draws."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "crux": true,
+    "notes": "Up and right on featured rock, pull a small roof on its left (the crux), easy ground to a ledge, then more thoughtful climbing to a huge ledge and anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "notes": "Steep moves left off the ledge, easy ground to an exposed corner system with a hard-to-read crux halfway, then an anchor. Exit left carefully to the Bad Apples descent."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123539751"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123539751": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_pov_extended_play.txt"
+   },
+   "changed": "3 pitches with grades; no lengths. Rappel from pitches 1-2 is possible; no table",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_prohibition_ridge_prohibition_ridge": {
+  "area": "bc_prohibition_ridge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "lengthM": 20,
+    "notes": "Start at a good stance below a short finger crack. Easy cracks lead up-left to a level, boulder-strewn belay spot."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 40,
+    "notes": "Flake crack into blocky ground; belay in a small alcove 15-20 m back, or closer on a windy day."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 25,
+    "notes": "Right onto slabs under a smooth wall, up through a notch to an easy corner; mantle it and belay in cracks."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 40,
+    "notes": "Stump crack to ledges, hand-traverse right under a light-coloured wall into a corner, up it to a belay at top-left. Splittable; mind rope drag."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Short but tricky: clip a bolt in a small left-facing corner, place a cam, move onto easier ground, then a thin corner crack and a mini arete."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "lengthM": 25,
+    "notes": "Bouldery start into a right-facing corner, follow it to a pedestal, exit left onto a broad ledge."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.6",
+    "lengthM": 30,
+    "anchor": "2 pins plus slingable blocks",
+    "notes": "Up and right by the easiest line; clip a hidden bolt around a corner on the way to a large ledge."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.9+",
+    "lengthM": 20,
+    "crux": true,
+    "notes": "Slabby terrain to a corner, balanced moves past a bolt to hard-to-spot jugs. Belay on gear or a slung boulder. The easier-looking line on the left has a loose pillar."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.5",
+    "lengthM": 55,
+    "notes": "Easy ground, then a smooth steeper wall with a crack (a sensible place to split); step left to a bolt, blocky rock to easier terrain, tree belay. Loose rock remains."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 30,
+    "station": "Hidden ring-bolt station on an exposed stance",
+    "notes": "Fall line, drifting slightly climber's right to a stance. Take care pulling the ropes."
+   },
+   {
+    "n": 2,
+    "lengthM": 25,
+    "notes": "Fall line, slightly to climber's right."
+   },
+   {
+    "n": 3,
+    "lengthM": 30,
+    "notes": "Fall line."
+   },
+   {
+    "n": 4,
+    "lengthM": 30,
+    "notes": "Climber's right down to the ground."
+   },
+   {
+    "n": 5,
+    "lengthM": 15,
+    "anchor": "2 bolts with carabiners",
+    "station": "Short step at a small bluff",
+    "notes": "Optional: shoulder the ropes, walk skier's left to the bluff, and rap to a shaded ledge below a huge tree."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203909031"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203909031": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_prohibition_ridge_prohibition_ridge.txt"
+   },
+   "changed": "9 pitches with grades and lengths. Descent rappels R1-R4 plus an optional fifth listed in order with lengths",
+   "pitch_count_found": 9,
+   "other_findings": ""
+  }
+ }
+}

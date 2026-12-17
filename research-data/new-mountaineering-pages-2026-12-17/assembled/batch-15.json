@@ -1,0 +1,369 @@
+{
+ "or_strawberry_mountain_strawberry_basin_trail": {
+  "area": "or_strawberry_mountain",
+  "set": {
+   "overview": "A maintained trail leads out and back, about 12.6 mi round trip, to the top of Strawberry Mountain, the Strawberry Mountain Wilderness's high point. Along the way it goes by Strawberry Lake and Strawberry Falls, then rises through meadows into whitebark pine parkland. Nine switchbacks on loose shale make up the last push, which is the final 330 ft of ascent above the Onion Creek–Summit trail junction. A lookout cabin once occupied the summit, and its guy cable is still there.",
+   "approach": "Start up Strawberry Basin Trail #375 through conifer forest. The wilderness boundary is about 200 yards in. At about 1 mile reach the first Strawberry Basin–Slide Basin junction and keep right. Keep right at the second Slide Basin junction, then stay left at the Strawberry Lake north junction to follow the lake's east shore. About 3/4 mile past the lake the trail passes 50-ft Strawberry Falls and crosses Strawberry Creek on a footbridge to the Little Strawberry Lake junction. Higher up, pass a meadow with an old cabin ruin and Strawberry Spring, then traverse to the ridgecrest and the Onion Creek–Summit junction.",
+   "descent_text": "Return the way you came. For a loop, descend north on Onion Creek Trail to FR 6001, then walk 1.25 miles up the road back to the trailhead. The loop is shorter than the out-and-back.",
+   "hazards": [
+    "Loose shale on the upper slope",
+    "Steep nine-switchback final climb; stay on the main track"
+   ],
+   "approach_logistics": {
+    "trailhead": "Strawberry Basin Trailhead (Strawberry Campground)",
+    "trailheadDirection": "From Prairie City, follow Bridge Street 0.5 mi, then go south on Strawberry Road (County Road 60, which becomes FR 6001) for 11.0 mi to Strawberry Campground. The road is paved, then good gravel, then rougher but passable by passenger car. Park at the trailhead by the campground."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://www.oregonhikers.org/field_guide/Strawberry_Mountain_Hike",
+    "https://en.wikipedia.org/wiki/Strawberry_Mountain_(Oregon)",
+    "https://www.oregonhikers.org/field_guide/Strawberry_Mountain_(from_Roads_End)_Hike"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "sd_black_elk_peak_black_elk_peak_trail": {
+  "area": "sd_black_elk_peak",
+  "set": {
+   "overview": "Trail 9 runs out and back from Sylvan Lake to South Dakota's highest point, roughly 7 mi round trip. Each way is about 3.5 mi of rolling terrain, for about 1,500 ft of total gain. In the Black Elk Wilderness, the summit is a bare granite crown with a historic stone fire lookout tower and views all around.",
+   "approach": "Both Trail 9 and Trail 4 leave the large lot on Sylvan Lake's east side. Trail 9 South reaches the summit in about 3.5 miles, rising from about 6,100 ft. As an alternative, Trail 4 goes 2.3 mi to the Trail 3 junction, which connects to Trail 9, and then about 1.4 mi further.",
+   "descent_text": "Return the same way on Trail 9, or make a loop and come down Trail 4, which is steeper than Trail 9. Trail 4 has optional side trails to Little Devils Tower (+0.6 mi) and Cathedral Spires (+1 mi).",
+   "hazards": [
+    "Bare, open summit rock with nothing to block the weather",
+    "Steeper footing on Trail 4 if used for the descent"
+   ],
+   "approach_logistics": {
+    "trailhead": "Sylvan Lake trailhead, east side lot (Custer State Park)",
+    "trailheadDirection": "Head west from Rapid City on Highway 16 for about 30 mi to Hill City. Drive 3.2 mi beyond Hill City, then turn east onto Highway 87. After 6.1 mi the Sylvan Lake recreation area appears on the left, and you park in its large lot on the lake's east side."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://highpoint.guide/sd/",
+    "https://en.wikipedia.org/wiki/Black_Elk_Peak",
+    "https://wherearethosemorgans.com/black-elk-peak/"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "tn_mount_le_conte_alum_cave_trail": {
+  "area": "tn_mount_le_conte",
+  "set": {
+   "overview": "Of the five trails up Mount Le Conte, this is the steepest and shortest. Arch Rock comes first, followed at about 2.3 mi by Alum Cave Bluffs, an 80-ft curled cliff that is not truly a cave. Spruce-fir forest then leads to the LeConte Lodge area. Cliffs have been cut into by the trail between the bluffs and the top, with cables for balance and short drop-offs. Near the lodge it ends where it meets the Rainbow Falls Trail. Spurs run on to the summits, the highest at 6,593 ft.",
+   "approach": "Start at 3,834 ft and climb gradually through old-growth hemlock and yellow birch. The trail follows Alum Cave Creek, crosses Walker Camp Prong, then crosses Styx Branch to Arch Rock, where steps lead through the arch. Continue past Inspiration Point to Alum Cave Bluffs, about 2.2 to 2.3 mi from the trailhead.",
+   "descent_text": "Descend the way you came. This is the steepest of the trails, and the cables protect the ledge sections in adverse conditions. Take care on the ledges in snow, ice or rain.",
+   "hazards": [
+    "Open ledge sections with bolted cables above Alum Cave; take care in snow, ice or rain",
+    "Ice on the trail and falling icicles in cold weather",
+    "Loose rocks",
+    "Extreme crowding and limited parking"
+   ],
+   "approach_logistics": {
+    "trailhead": "Alum Cave Trailhead (Newfound Gap Road, US 441)",
+    "trailheadDirection": "The trailhead is on Newfound Gap Road (US 441), about 13 mi and 30 minutes from Gatlinburg. There is a parking lot with pit toilets, and overflow parks on the shoulder. Arrive early; the lot and shoulder fill by midday."
+   },
+   "gain_ft": 2700
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2700,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Alum_Cave_Trail",
+      "retrieved_at": "2026-12-17",
+      "fact": "2,700 ft elevation change, trailhead 3,834 ft"
+     },
+     {
+      "url": "https://www.earthtrekkers.com/hiking-mt-leconte-smoky-mountains/",
+      "retrieved_at": "2026-12-17",
+      "fact": "2,800 ft gain, 11 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/thingstodo/leconte-via-alum-cave-trail.htm",
+    "https://www.earthtrekkers.com/hiking-mt-leconte-smoky-mountains/",
+    "https://en.wikipedia.org/wiki/Alum_Cave_Trail",
+    "https://www.lecontelodge.com/trails",
+    "https://www.hikingproject.com/trail/7007998/alum-cave-trail",
+    "https://en.wikipedia.org/wiki/Mount_Le_Conte_(Tennessee)"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "tn_mount_le_conte_rainbow_falls_trail": {
+  "area": "tn_mount_le_conte",
+  "set": {
+   "overview": "Strenuous climb to Mount Le Conte past a waterfall, with rocky ascents, stairs and forest views, about 13 mi round trip. Rainbow Falls, the highest single drop in the park, comes first, after three bridges and a creek crossing. Past the falls the trail meets the Bullhead, Alum Cave and Trillium Gap trails before the summit area. Near the top, signed spurs lead to Cliff Top and Myrtle Point. The climb from the parking area to the summit lodge is almost 4,000 ft.",
+   "approach": "Follow LeConte Creek to Rainbow Falls, passing three bridges and a creek. The falls are the highest single drop in the park. About 3.4 mi and 2,000 vertical ft past the falls, the trail rejoins Bullhead Trail for the last 0.2 mi and 600 ft to the lodge.",
+   "descent_text": "Return the same way, or make a loop and descend Bullhead Trail, about 12 mi round trip. In high water on LeConte Creek, use Bullhead Trail instead; it is 13.6 mi round trip.",
+   "hazards": [
+    "Ice and falling icicles in cold weather",
+    "High water on LeConte Creek",
+    "Steep, rocky trail with stairs",
+    "Extreme crowding and limited parking at the trailhead"
+   ],
+   "approach_logistics": {
+    "trailhead": "Rainbow Falls Trailhead (Cherokee Orchard Road)",
+    "trailheadDirection": "The trailhead is on Cherokee Orchard Road in Gatlinburg. A restroom is at the trailhead. Parking is limited, so consider a shuttle."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://www.nps.gov/thingstodo/leconte-via-rainbow-falls-trail.htm",
+    "https://www.summitpost.org/mountain/rock/150497/mount-leconte.html",
+    "https://en.wikipedia.org/wiki/Mount_Le_Conte_(Tennessee)",
+    "https://en.wikipedia.org/wiki/Rainbow_Falls_Trail"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "tn_mount_le_conte_boulevard_trail": {
+  "area": "tn_mount_le_conte",
+  "set": {
+   "overview": "The longest trail to Mount Le Conte, about 8 mi from Newfound Gap and exposed to high-elevation weather the whole way. It follows the Appalachian Trail along the state line for 2.7 mi, then the Boulevard Trail north along a steep-sided ridge to the lodge. The Boulevard never drops below 5,500 ft, and its many ups and downs make it fairly strenuous. Net gain is about 1,100 ft, the least of the five trails. It is the only trail that passes over the true summit, High Top.",
+   "approach": "Start at the Newfound Gap parking area, about 5,048 ft. Follow the Appalachian Trail 2.7 mi east along the state line crest to the Boulevard Trail junction. The Boulevard begins there and runs north along the ridge toward the lodge.",
+   "descent_text": "Return along the same trail, or come down one of the other four trails if you have a car shuttle. Expect to be exposed to weather the whole way back.",
+   "hazards": [
+    "Fully exposed to high-elevation weather the entire way",
+    "Open ledge areas with cables in places"
+   ],
+   "approach_logistics": {
+    "trailhead": "Newfound Gap (Appalachian Trail)",
+    "trailheadDirection": "Park at the Newfound Gap parking area on Newfound Gap Road (US 441), at the state line crossing."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://www.lecontelodge.com/trails",
+    "https://www.summitpost.org/mountain/rock/150497/mount-leconte.html",
+    "https://en.wikipedia.org/wiki/Mount_Le_Conte_(Tennessee)",
+    "https://www.nps.gov/thingstodo/leconte-via-alum-cave-trail.htm"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "tn_mount_le_conte_trillium_gap_trail": {
+  "area": "tn_mount_le_conte",
+  "set": {
+   "overview": "Forested route to Mount Le Conte with a gentler grade than the other trails, about 13 mi round trip. The trail passes behind 25-ft Grotto Falls about 1.5 mi in, then climbs steadily to Trillium Gap at about 2.7 mi and about 4,700 ft, on the shoulder of Brushy Mountain. About 3.6 mi more lead to the lodge. Supply llamas use this trail, and spring brings wildflowers.",
+   "approach": "Start at the Grotto Falls/Trillium Gap Trailhead. Reach Grotto Falls at 1.5 mi and the ridge at Trillium Gap at about 2.7 mi, which is about halfway and has views of Le Conte. From the gap it is about 3.6 mi and almost 2,000 ft to the summit buildings.",
+   "descent_text": "Return the same way, 13 mi round trip, or combine with other trails to Le Conte. Consult a map before linking trails.",
+   "hazards": [
+    "Ice in winter and loose rocks",
+    "Stream crossings that can be dicey",
+    "Extreme crowding and limited parking"
+   ],
+   "approach_logistics": {
+    "trailhead": "Trillium Gap / Grotto Falls Trailhead (Roaring Fork Motor Nature Trail)",
+    "trailheadDirection": "The trailhead is on the one-way Roaring Fork Motor Nature Trail near Gatlinburg. Park at the Grotto Falls Parking Area off that road."
+   },
+   "gain_ft": 3200
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3200,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Trillium_Gap_Trail",
+      "retrieved_at": "2026-12-17",
+      "fact": "3,200 ft elevation change"
+     },
+     {
+      "url": "https://www.summitpost.org/mountain/rock/150497/mount-leconte.html",
+      "retrieved_at": "2026-12-17",
+      "fact": "gains over 3,300 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/thingstodo/leconte-via-trillium-gap-trail.htm",
+    "https://www.lecontelodge.com/trails",
+    "https://www.summitpost.org/mountain/rock/150497/mount-leconte.html",
+    "https://en.wikipedia.org/wiki/Mount_Le_Conte_(Tennessee)",
+    "https://en.wikipedia.org/wiki/Trillium_Gap_Trail"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "tx_el_capitan_via_guadalupe_peak_trail": {
+  "area": "tx_el_capitan",
+  "set": {
+   "overview": "Off-trail route to El Capitan, 8,085 ft, the 7th-highest peak in Texas, in Guadalupe Mountains National Park. There is no trail to the peak. The route leaves the Guadalupe Peak Trail about 250-300 ft below Guadalupe's summit and crosses ridges and a bowl. Four prominent ridges lead down to the bowl, and the western two lose the least elevation. Stay near the western cliff in the bowl, where faint path remnants lead to the summit. The ground is brushy, navigation is challenging, and the route is exposed all the way. A metal box sits on a lower summit and on the true summit.",
+   "approach": "Hike the Guadalupe Peak Trail from Pine Springs. Steep switchbacks gain 1,000 ft in the first mile, then the trail runs through forest and finishes with open switchbacks. Leave the trail about 250-300 ft below Guadalupe Peak's summit, where the off-trail route begins.",
+   "descent_text": "Climb back out of the bowl and return to the Guadalupe Peak Trail, then descend it to Pine Springs. Descent on that trail is often harder than the climb.",
+   "hazards": [
+    "Cliff-edge exposure, scrub and sharp rock; beware of snakes",
+    "No water on the trails; carry at least a gallon",
+    "Strong wind November-March, gusts 50-80 mph",
+    "Summer thunderstorms; avoid ridges in lightning",
+    "Brush and cacti; wear long pants"
+   ],
+   "approach_logistics": {
+    "trailhead": "Pine Springs Trailhead (Guadalupe Peak Trail)",
+    "trailheadDirection": "The trailhead is beside the Pine Springs Visitor Center on Highway 62/180. Drive past the campground to the large lot at the end of the campground road. Restrooms and water are at the trailhead."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://debravanwinegarden.blogspot.com/2022/10/guadalupe-peak-8749-and-el-capitan-8085.html",
+    "https://www.theoutbound.com/texas/hiking/summit-el-capitan-in-guadalupe-mountain-np",
+    "https://en.wikipedia.org/wiki/El_Capitan_(Texas)",
+    "https://highpoint.guide/tx/",
+    "https://www.nps.gov/thingstodo/gumo_hike_guadalupe_peak.htm",
+    "https://www.nps.gov/gumo/planyourvisit/safety.htm"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "tx_emory_peak_emory_peak_trail": {
+  "area": "tx_emory_peak",
+  "set": {
+   "overview": "Big Bend National Park's highest point is reached by taking Pinnacles Trail 3.8 mi to a saddle at the foot of the peak, then Emory Peak Trail, which climbs all the way for about 1,000 ft of gain. Steep ground covers the last 0.25 mi, and the final 25 ft are an exposed scramble on solid rock, with no rope, rails or handholds. Radio antenna equipment stands on the summit, which has 360-degree views.",
+   "approach": "From the Chisos Basin parking lot, follow Laguna Meadows Trail about 0.3 mi to a fork, then bear left onto Pinnacles Trail. That trail climbs steadily, with switchbacks near its end, for 3.8 mi to the saddle beneath Emory Peak. A toilet and bear boxes stand at the saddle, and Boot Canyon Trail runs on from it to the South Rim. Emory Peak Trail begins at this same junction.",
+   "descent_text": "Retrace the same route to the Chisos Basin visitor center. Take care on the final 25 ft of scramble coming down.",
+   "hazards": [
+    "Final 25 ft is a scramble with no rope, rails or handholds",
+    "Do not attempt the last mile in thunderstorms, especially July-September",
+    "Heat; temperatures reached 90 F in early March",
+    "Parking lot fills early"
+   ],
+   "approach_logistics": {
+    "trailhead": "Chisos Basin trailhead (Laguna Meadows/Pinnacles)",
+    "trailheadDirection": "Look for the trailhead by the Chisos Basin parking lot and visitor center. Since the big lot fills early, get there around sunrise."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://www.nps.gov/places/emory-peak-trail.htm",
+    "https://www.earthtrekkers.com/EMORY-PEAK-HIKE-BIG-BEND-NATIONAL-PARK/"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "tx_guadalupe_peak_guadalupe_peak_trail": {
+  "area": "tx_guadalupe_peak",
+  "set": {
+   "overview": "The highest point in Texas, 8,751 ft. A very strenuous hike of about 3,000 ft of gain, taking 6-8 hours. The trail is engineered into bedrock and begins a mile above sea level. Steep switchbacks gain 1,000 ft in the first mile, then the trail runs through pinyon pine and Douglas fir forest before open switchbacks to the top. A stainless steel pyramid was placed on the summit in 1958.",
+   "approach": "The trail starts at Pine Springs. Steep switchbacks gain 1,000 ft in the first mile, then the trail levels slightly through forest. The final ascent is more switchbacks across open terrain to the summit. A stock trail adds a mile each direction but is less steep.",
+   "descent_text": "Return the same way. Descent is often harder than the climb because of the rocky surface and fatigue, and trekking poles help.",
+   "hazards": [
+    "Strong wind November-March, gusts 50-80 mph",
+    "Summer thunderstorms; avoid ridges and hilltops",
+    "No water along the trails; bring a gallon per person",
+    "High altitude for those with medical conditions"
+   ],
+   "approach_logistics": {
+    "trailhead": "Pine Springs Trailhead (Guadalupe Mountains National Park)",
+    "trailheadDirection": "Off Highway 62/180, the trailhead sits next to the Pine Springs Visitor Center. Drive through the campground to the large lot where the road ends, past the RV camping area. Water and restrooms are at the trailhead. No gas is sold within 35 miles in either direction of the visitor center."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://www.nps.gov/thingstodo/gumo_hike_guadalupe_peak.htm",
+    "https://highpoint.guide/tx/",
+    "https://www.nps.gov/gumo/planyourvisit/safety.htm",
+    "https://debravanwinegarden.blogspot.com/2022/10/guadalupe-peak-8749-and-el-capitan-8085.html"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ut_bald_mountain_summit_bald_mountain_trail": {
+  "area": "ut_bald_mountain_summit",
+  "set": {
+   "overview": "Short alpine summit hike on a Forest Service-maintained trail, one of the easiest peaks above 11,000 ft in Utah. The trail is easy to follow and climbs 1,250 ft in 1.75 mi above treeline in the High Uintas, with 360-degree views from the top. It is used for well over 99% of ascents. An optional extension runs to Reids Peak down the northwest ridge talus, with no trail.",
+   "approach": "Start at the Bald Mountain Trailhead sign on Highway 150, the Mirror Lake Scenic Byway. The trail climbs about 1.75 mi and 1,250 ft to the summit above treeline. It is also a two-mile trail from Baldy Pass.",
+   "descent_text": "Return the same way down the trail. If you extend to Reids Peak by the northwest ridge, expect talus with no trail.",
+   "season": "Jul-Sep",
+   "hazards": [
+    "Snow on the trail in June",
+    "Highway 150 closed in winter, making access a multi-day trip by snowmobile"
+   ],
+   "approach_logistics": {
+    "trailhead": "Bald Mountain Trailhead (Highway 150, Mirror Lake Scenic Byway)",
+    "trailheadDirection": "The trailhead is on Highway 150, 29 mi east and north of Kamas, or 49 mi south of Evanston. A sign marks the trailhead. Pass Lake Trailhead is 32 mi north and east of Kamas on the same highway."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://summitpost.org/bald-mountain/151805",
+    "https://visitutah.com/articles/hike-bald-mountain"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ut_ben_lomond_summit_ben_lomond_trail_north_skyline": {
+  "area": "ut_ben_lomond_summit",
+  "set": {
+   "overview": "Long hike on the North Skyline Trail, 8.2 mi each way, to the top of Ben Lomond, 9,716 ft. The trail switchbacks up south slopes for a couple of miles, follows the east side of the ridge, then crosses to the west side where the peak first shows. About 2 mi farther is the junction with the North Fork Park trail at 8,794 ft, just under 1,000 ft below the summit. The trail zigzags up the summit cone; the steepest parts are the very start and very end.",
+   "approach": "The trailhead is at the North Ogden Divide at the top of the canyon road, 6,200 ft. A sign at the start says the summit is 8.2 miles away. The trail switchbacks up south slopes for a couple of miles, then follows the east side of the ridge.",
+   "descent_text": "Return the same way on the North Skyline Trail, 8.2 mi back to the divide, or descend the Ben Lomond Trail to North Fork Park if you have a shuttle.",
+   "hazards": [
+    "Snow on the route into May and on the summit cone into mid-June",
+    "Little shade and very hot in summer; carry all your water",
+    "Shared with mountain bikes and motorcycles in summer"
+   ],
+   "approach_logistics": {
+    "trailhead": "North Ogden Divide Trailhead (North Skyline Trail)",
+    "trailheadDirection": "Drive North Ogden Divide Canyon Road to the top of the divide; the road links North Ogden to Liberty and Pineview Reservoir. The trailhead has a paved lot and a restroom. Park in the main lot and cross the road to the trailhead."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://summitpost.org/north-ogden-divide-trailhead/725842",
+    "https://summitpost.org/skyline-trail-north-ogden-pass/162320",
+    "https://www.theoutbound.com/utah/hiking/hike-the-ben-lomond-trail",
+    "https://www.roadtripryan.com/go/t/utah/wasatch/ben-lomond-peak"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ut_box_elder_peak_dry_creek_trail": {
+  "area": "ut_box_elder_peak",
+  "set": {
+   "overview": "Long hike from the Alpine foothills to Box Elder Peak, 11,101 ft, in the Lone Peak Wilderness; the easiest route is class 1+. The Dry Creek Trail climbs a shaded route along the south side of Dry Creek, past a creek and waterfall, and gets more rugged higher up. At 9,800 ft the trail turns south and circumvents the peak. Cross a very broad flat ridge, then climb the open grassy south slopes to the summit; no real route is needed. Snow tongues in the drainages last until mid-summer and allow a snow climb or glissade.",
+   "approach": "The trail climbs a shaded route out of the Alpine foothill suburbs along the south side of Dry Creek. It passes a creek and waterfall and becomes more rugged higher up. The trail forks; take the right fork toward the north cirque. The right fork, at about 8,300 ft, is less maintained. At 9,800 ft the trail turns south and circumvents the peak.",
+   "descent_text": "Return by the same route. Early in the season, snow tongues in the drainages allow a glissade on the way down.",
+   "hazards": [
+    "Trail becomes more rugged and less maintained higher up",
+    "Snow in gullies until mid-summer",
+    "No water in the heart of summer"
+   ],
+   "approach_logistics": {
+    "trailhead": "Dry Creek Trailhead (Grove Drive, Alpine)",
+    "trailheadDirection": "From I-15 exit 287 (UT-92), go east on UT-92 for 5.6 mi. Turn left on UT-74 (Alpine Hwy) for about 2 mi, then right on 200 N to 200 E, and north on Grove Drive. The road becomes dirt; continue northeast on the main gravel road to a turnaround with a parking lot and the trailhead."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://summitpost.org/south-slopes-via-dry-creek/163932",
+    "https://en.wikipedia.org/wiki/Box_Elder_Peak_(Utah_County,_Utah)",
+    "https://www.theoutbound.com/utah/hiking/dry-creek-trail-to-box-elder-peak"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ }
+}

@@ -1,0 +1,443 @@
+[
+ {
+  "id": "mt_kintla_peak_southeast_ridge",
+  "area_id": "mt_kintla_peak",
+  "state": "Montana",
+  "peak": "Kintla Peak",
+  "route": "Southeast Ridge",
+  "grade": "Class 4",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 48.9439,
+   "lng": -114.1711,
+   "elevation_ft": 10106
+  },
+  "stored": {
+   "gain_ft": 3850,
+   "dist_km": 8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Southeast Ridge",
+   "grade": "Class 3-4",
+   "trailhead": "None (Boulder Pass backcountry; Kintla Lake Rd)",
+   "sources": [
+    "https://summitpost.org/southeast-ridge-route/656100",
+    "https://en.wikipedia.org/wiki/Kintla_Peak"
+   ],
+   "note": "3+ days car to car; Class 4 outcrop and gully."
+  }
+ },
+ {
+  "id": "mt_lone_mountain_southeast_ridge",
+  "area_id": "mt_lone_mountain",
+  "state": "Montana",
+  "peak": "Lone Mountain",
+  "route": "Southeast Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 45.27805556,
+   "lng": -111.45027778,
+   "elevation_ft": 11167
+  },
+  "stored": {
+   "gain_ft": 1903,
+   "dist_km": 1.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Southeast Ridge (Bone Crusher)",
+   "grade": "Class 3",
+   "trailhead": "Big Sky Mountain Village; lift or Moose Tracks to Swift Current lift top",
+   "sources": [
+    "https://www.hikingproject.com/trail/7056649/summit-climb-bone-crusher",
+    "https://www.explorebigsky.com/9-reasons-to-climb-lone-mountain-this-summer/21889",
+    "https://en.wikipedia.org/wiki/Lone_Mountain_(Montana)"
+   ],
+   "note": "Hiking Project: 2.3 mi out and back, 1,903 ft. Explore Big Sky describes the same path: Moose Tracks to Swift Current top, Bone Crusher run, then the rocky exposed southeast ridge to 11,166 ft. Resort lifts and rules apply; early start advised."
+  }
+ },
+ {
+  "id": "mt_mount_blackmore_blackmore_trail",
+  "area_id": "mt_mount_blackmore",
+  "state": "Montana",
+  "peak": "Mount Blackmore",
+  "route": "Blackmore Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 45.4444,
+   "lng": -111.0028,
+   "elevation_ft": 10154
+  },
+  "stored": {
+   "gain_ft": 3434,
+   "dist_km": 8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Blackmore Trail (Southeast Ridge)",
+   "grade": "Class 1-2 walk-up",
+   "trailhead": "Blackmore TH, Hyalite (Trail #423)",
+   "sources": [
+    "https://summitpost.org/blackmore-trail/161082",
+    "https://outsidebozeman.com/spring-2004/mount-blackmore",
+    "https://en.wikipedia.org/wiki/Mount_Blackmore"
+   ],
+   "note": "SummitPost calls it a walk-up; Outside Bozeman's article places the trailhead at the Blackmore picnic area in Hyalite and cites about 5 mi and 3,434 ft each way, so I doubled the distance. Other guides list about 12 mi round trip; treat length as 10-12."
+  }
+ },
+ {
+  "id": "mt_mount_cleveland_stoney_indian_pass_route",
+  "area_id": "mt_mount_cleveland",
+  "state": "Montana",
+  "peak": "Mount Cleveland",
+  "route": "Stoney Indian Pass Route",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 48.9249,
+   "lng": -113.8482,
+   "elevation_ft": 10479
+  },
+  "stored": {
+   "gain_ft": 6500,
+   "dist_km": 8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Stoney Indian Pass route",
+   "grade": "Class 3",
+   "trailhead": "Goat Haunt (boat from Waterton)",
+   "sources": [
+    "https://summitpost.org/stony-indian-pass/1006509",
+    "https://sverdina.com/cleveland1.asp",
+    "https://stevensong.com/mount-cleveland/"
+   ],
+   "note": "Stoney Indian Route is the long standard line: boat from Waterton to Goat Haunt, trail to Stoney Indian Lake, then ledge traverses around Stoney Indian Peaks. A trip report and a blog both describe it as non-technical but exposed and multi-day. Permits for the single Stoney Indian Lake camp are scarce. Numbers conflict: 10 mi / 6,500 ft is the SummitPost total; summit 10,466 ft (trip report) vs 10,479. Goat Haunt access was closed in 2019 per the blog, so check status. Catalog has no Cleveland peak."
+  }
+ },
+ {
+  "id": "mt_mount_cleveland_west_face",
+  "area_id": "mt_mount_cleveland",
+  "state": "Montana",
+  "peak": "Mount Cleveland",
+  "route": "West Face",
+  "grade": "Class 4",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 48.9249,
+   "lng": -113.8482,
+   "elevation_ft": 10479
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "West Face",
+   "grade": "Class 3-4",
+   "trailhead": "Goat Haunt / Waterton Valley",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Cleveland_(Montana)",
+    "https://www.summitpost.org/mount-cleveland/386386"
+   ],
+   "note": "Easiest route, first climbed 1920/1924 (sources differ); no route page with mileage opened."
+  }
+ },
+ {
+  "id": "mt_mount_gould_west_face_ledges",
+  "area_id": "mt_mount_gould",
+  "state": "Montana",
+  "peak": "Mount Gould",
+  "route": "West Face Ledges",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 48.7428,
+   "lng": -113.7144,
+   "elevation_ft": 9557
+  },
+  "stored": {
+   "gain_ft": 3793,
+   "dist_km": 2.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "West Face / Southwest Face ledges",
+   "grade": "Class 2-3",
+   "trailhead": "Haystack Creek climber's trail / Highline Trail",
+   "sources": [
+    "https://www.summitpost.org/route/442627/west-face-route.html",
+    "https://en.wikipedia.org/wiki/Mount_Gould_(Montana)"
+   ],
+   "note": "Shortest approach 3.5 mi one way; fatal fall July 2025 on west-face descent."
+  }
+ },
+ {
+  "id": "mt_mount_siyeh_south_slopes_via_siyeh_pass",
+  "area_id": "mt_mount_siyeh",
+  "state": "Montana",
+  "peak": "Mount Siyeh",
+  "route": "South Slopes via Siyeh Pass",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 48.7292,
+   "lng": -113.6497,
+   "elevation_ft": 10019
+  },
+  "stored": {
+   "gain_ft": 4164,
+   "dist_km": 4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "South Slope (via Siyeh Pass)",
+   "grade": "Class 3",
+   "trailhead": "Siyeh Bend",
+   "sources": [
+    "https://www.summitpost.org/route/443654/south-slope-route.html",
+    "https://en.wikipedia.org/wiki/Mount_Siyeh"
+   ],
+   "note": "Via Preston Park; Class 2-3 with route-finding. Confirmed on SummitPost plus Wikipedia's Preston Park route."
+  }
+ },
+ {
+  "id": "mt_reynolds_mountain_north_face_and_east_couloir",
+  "area_id": "mt_reynolds_mountain",
+  "state": "Montana",
+  "peak": "Reynolds Mountain",
+  "route": "North Face and East Couloir",
+  "grade": "Class 4",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 48.6715,
+   "lng": -113.7233,
+   "elevation_ft": 9125
+  },
+  "stored": {
+   "gain_ft": 2500,
+   "dist_km": 6.4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "North Face & East Couloir",
+   "grade": "Class 4",
+   "trailhead": "Logan Pass",
+   "sources": [
+    "https://summitpost.org/north-face-east-couloir/163206",
+    "https://www.summitpost.org/reynolds-mountain-mt/150946",
+    "https://www.theoutbound.com/montana/hiking/summit-reynolds-mountain-via-the-north-face-ascent-route"
+   ],
+   "note": "SummitPost: Class 4 (GMS III) with an exposed diagonal ledge and the east couloir; snow on the ledge can call for a rope. The Outbound gives 7.9 mi and 2,500 ft from Logan Pass (SummitPost 5 mi). Going-to-the-Sun Road closes in winter."
+  }
+ },
+ {
+  "id": "mt_trapper_peak_trapper_peak_trail",
+  "area_id": "mt_trapper_peak",
+  "state": "Montana",
+  "peak": "Trapper Peak",
+  "route": "Trapper Peak Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 45.8899,
+   "lng": -114.2969,
+   "elevation_ft": 10157
+  },
+  "stored": {
+   "gain_ft": 3794,
+   "dist_km": 6.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Standard (Trail 133)",
+   "grade": "Class 2",
+   "trailhead": "Trapper Peak trailhead (FR 5630-A, West Fork Rd)",
+   "sources": [
+    "https://www.summitpost.org/route/165144/standard-trail-133.html",
+    "https://www.fs.usda.gov/r01/bitterroot/recreation/trapper-peak-trailhead",
+    "https://www.hikingproject.com/trail/gpx/7047051"
+   ],
+   "note": "Forest Service names Trail 133 as the main route from Trapper Peak TH (few parking spaces; Selway-Bitterroot Wilderness rules after about 1 mi); SummitPost gives 4.2 mi one way and 3,794 ft, Hiking Project also lists 4.2 mi. Class 2. Roughly 10 mi of forest road from the West Fork road."
+  }
+ },
+ {
+  "id": "nv_arc_dome_arc_dome_trail",
+  "area_id": "nv_arc_dome",
+  "state": "Nevada",
+  "peak": "Arc Dome",
+  "route": "Arc Dome Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 38.8327,
+   "lng": -117.353,
+   "elevation_ft": 11780
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Standard trail route",
+   "grade": "Class 1 trail",
+   "trailhead": "Columbine Campground, Reese River Valley",
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/151778/arc-dome.html",
+    "https://en.wikipedia.org/wiki/Arc_Dome"
+   ],
+   "note": "Normal route via the Stewart Creek jeep trail to the plateau, then switchbacks. Distance and gain not confirmed."
+  }
+ },
+ {
+  "id": "nv_boundary_peak_queen_mine_trail",
+  "area_id": "nv_boundary_peak",
+  "state": "Nevada",
+  "peak": "Boundary Peak",
+  "route": "Queen Mine Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 37.8461,
+   "lng": -118.3513,
+   "elevation_ft": 13147
+  },
+  "stored": {
+   "gain_ft": 3340,
+   "dist_km": 6.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Queen Mine Trail (standard)",
+   "grade": "Class 2",
+   "trailhead": "Queen Mine TH off Kennedy Point saddle, high clearance 4WD",
+   "sources": [
+    "https://summitpost.org/nailing-nevada-s-highpoint-via-the-queen-mine-trail/809180",
+    "https://en.wikipedia.org/wiki/Boundary_Peak_(Nevada)"
+   ],
+   "note": "SummitPost report: 4.2 mi to summit, 3,340 ft net, 13,140 ft flag. Catalog area has zero routes."
+  }
+ },
+ {
+  "id": "nv_boundary_peak_boundary_to_montgomery_traverse",
+  "area_id": "nv_boundary_peak",
+  "state": "Nevada",
+  "peak": "Boundary Peak",
+  "route": "Boundary to Montgomery Traverse",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 37.8461,
+   "lng": -118.3513,
+   "elevation_ft": 13147
+  },
+  "stored": {
+   "gain_ft": 5600,
+   "dist_km": 4.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Boundary-Montgomery traverse",
+   "grade": "Class 2-3",
+   "trailhead": "Queen Canyon TH",
+   "sources": [
+    "https://summitpost.org/traverse-over-boundary/159980",
+    "https://stavislost.com/hikes/trail/boundary-peak-and-montgomery-peak/"
+   ],
+   "note": "Traverse is about 1/4 mi to saddle then 1/3 mi to Montgomery Peak (13,441 ft). Stavislost out-and-back: 11.8 mi total, 5,600 ft, Class 3."
+  }
+ }
+]

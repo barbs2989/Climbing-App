@@ -1,0 +1,596 @@
+{
+ "bc_victor_lake_wall_the_last_spike": {
+  "area": "bc_victor_lake_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 30,
+    "notes": "Begin left of the roof at the base, go up the steep corner to the first bolt, then link slabs to a belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "A few steps left, then up a corner."
+   },
+   {
+    "pitch": "3-4",
+    "grade": "5.4",
+    "lengthM": 80,
+    "notes": "Easy ground trending right to the foot of the main wall. Belay at the leftmost of three anchors set close together."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "lengthM": 40,
+    "notes": "Follow bolts diagonally leftward."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.10d",
+    "lengthM": 35,
+    "notes": "Step right a few metres and go straight up past the roof into a corner, then traverse right onto left-facing flakes. Exposed face climbing."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.10-",
+    "lengthM": 35,
+    "notes": "Step right into a corner system and pass a couple of ledges."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.10c",
+    "lengthM": 35,
+    "notes": "Short wall with crimpy face moves, then easy ground right to a good belay ledge."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.7",
+    "lengthM": 32,
+    "notes": "A few steep moves for the grade, then straight up the final wall to a belay mid-face."
+   },
+   {
+    "pitch": "10",
+    "notes": "Crimpy moves right toward the arete. Either face just left of it (about 5.11b, only a couple of moves) or around the arete on its right side at 5.10c, clipping the same bolts. Very exposed."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201620403"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201620403": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_victor_lake_wall_the_last_spike.txt"
+   },
+   "changed": "Nine entries from the text's own numbering (pitches 3 and 4 are described together). P10 gives two options so no single grade. No rappel stations listed.",
+   "pitch_count_found": 10,
+   "other_findings": "Text numbers 10 pitches; stored 10."
+  }
+ },
+ "bc_voyage_cliff_don_t_change_my_world": {
+  "area": "bc_voyage_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "bolted anchor",
+    "notes": "Reach it by downclimbing from the left end of the via ferrata cables, then moving left to a bolted anchor. Airy, with water just below your feet. Same ground as the second pitch of Walk the Plank, done in reverse."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "notes": "Awkward start, then sustained slab with larger holds higher. Continue through a blocky system of roofs and a dihedral to an anchor on the right."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10c",
+    "notes": "Traverse right then left on slab, with well-spaced bolts, to a roof and a second one before the anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10c",
+    "notes": "Pumpy dihedral and roofs: good hand holds, poor feet. Loose rock. Traverse left to the anchors."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10b",
+    "notes": "Easy slab up to the crux."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201384434"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201384434": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_voyage_cliff_don_t_change_my_world.txt"
+   },
+   "changed": "Five pitches as listed; no lengths or bolt counts per pitch.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "bc_wakesiah_wall_freeloader": {
+  "area": "bc_wakesiah_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 23,
+    "bolts": 8,
+    "anchor": "2 bolts with rap rings",
+    "crux": true,
+    "notes": "Sustained moves over the lower four fifths, with the crux about the third to fourth bolt."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 14,
+    "bolts": 6,
+    "anchor": "2 bolts with rap rings",
+    "notes": "Easy upper pitch."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124509235"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124509235": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_wakesiah_wall_freeloader.txt"
+   },
+   "changed": "Two pitches; stated grades, lengths, bolts.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_wakesiah_wall_harewood_boys": {
+  "area": "bc_wakesiah_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "bolts": 9,
+    "anchor": "2 bolts with rap rings",
+    "crux": true,
+    "notes": "Starts from a hand-crack stance for the first bolt. The roof is the crux and stiff; long reach helps, shorter climbers need intermediates to reach the jug."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "bolts": 6,
+    "anchor": "2 bolts with rap rings",
+    "notes": "Easier second pitch."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124573992"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124573992": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_wakesiah_wall_harewood_boys.txt"
+   },
+   "changed": "Two pitches; no lengths stated.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_wakesiah_wall_liken_the_lichen": {
+  "area": "bc_wakesiah_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "bolts": 13,
+    "anchor": "2 bolts with rap rings",
+    "notes": "Generously bolted, with pumpy climbing after the seventh bolt."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "bolts": 6,
+    "anchor": "2 bolts with rap rings",
+    "notes": "Easy upper pitch."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124573945"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124573945": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_wakesiah_wall_liken_the_lichen.txt"
+   },
+   "changed": "Two pitches; no lengths stated.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_wakesiah_wall_square_one": {
+  "area": "bc_wakesiah_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "bolts": 9,
+    "anchor": "2 bolts with rap rings",
+    "notes": "Steep start with awkward, balancy moves; much of it is no-fall, so not a good first 5.8 lead."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "bolts": 5,
+    "anchor": "2 bolts with rap rings",
+    "notes": "Bolted line. A 5.7 trad variation follows the crack right of the anchor (gear to 1.5 inch) and uses the last anchor shared with High Stakes."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124305915"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124305915": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_wakesiah_wall_square_one.txt"
+   },
+   "changed": "Two pitches; no lengths stated.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_wakesiah_wall_stone_cold": {
+  "area": "bc_wakesiah_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "bolts": 9,
+    "anchor": "2 bolts with rap rings",
+    "crux": true,
+    "notes": "Thin crux over the fourth bolt toward the fifth. Starts on a slab that is often mossy and covered in needles; stick-clip the first bolt."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "bolts": 6,
+    "anchor": "2 bolts with rap rings",
+    "notes": "Easier second pitch."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124305642"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124305642": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_wakesiah_wall_stone_cold.txt"
+   },
+   "changed": "Two pitches; no lengths stated.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_welcome_wall_halaw": {
+  "area": "bc_welcome_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 25,
+    "bolts": 10,
+    "notes": "Scramble ledges to a bright white arete, climb it to a ledge, then a short hand crack (or a wandering slab to its left) to the anchor under the roof."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 25,
+    "bolts": 10,
+    "notes": "Strenuous: start right, go around the roof onto the slab, then up a steepening chimney feature to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126292430"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126292430": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_welcome_wall_halaw.txt"
+   },
+   "changed": "Two pitches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_welcome_wall_salad_days": {
+  "area": "bc_welcome_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10-",
+    "notes": "Slab with several overlaps, starting at the right-hand bolt over the ledge, ending at a Saskatoon bush belay. The start can be made from the ground, or split into an extra pitch at the ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Traverse right toward the corner, pull onto the column at the little tree alcove, and follow it straight up."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126444791"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126444791": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_welcome_wall_salad_days.txt"
+   },
+   "changed": "Two pitches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "bc_welcome_wall_tick_tak_tao": {
+  "area": "bc_welcome_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 18,
+    "bolts": 6,
+    "notes": "Easy first pitch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "lengthM": 25,
+    "bolts": 8,
+    "notes": "Steep, tricky climbing on big blocky holds with good rests. An anchor part way up allows two rappels with a 60 m rope."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10+",
+    "lengthM": 20,
+    "bolts": 6,
+    "crux": true,
+    "notes": "A refrigerator-shaped block with a rail on the left and an arete and offwidth on the right."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126292377"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126292377": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_welcome_wall_tick_tak_tao.txt"
+   },
+   "changed": "Three pitches; stated grades, lengths and bolt counts.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_wells_main_wall_summerbreeze": {
+  "area": "bc_wells_main_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "crux": true,
+    "notes": "Finger crack with gear to a right-facing corner, then bolts through a boulder-like roof. Go right at a stud missing its hanger (a #3 cam fits well). The slab above is 5.10+ or can be aided at A0. About 25 m."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Short face and crack to a grassy ledge, then walk to a face and pull a bulge on its left with gear. Bolts up a slab, then a second headwall with pockets. A gear pull before the bolt means hitting the belay ledge. About 25 m."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Easy slab to the headwall, clip a bolt, pull the crux, then slab with gear to the anchor. About 25 m."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125187668"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125187668": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_wells_main_wall_summerbreeze.txt"
+   },
+   "changed": "Three pitches; lengths are approximate in the text so left in notes. Walking off is preferred over rappel.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_west_wing_fire_ban": {
+  "area": "bc_west_wing",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 25,
+    "bolts": 9,
+    "notes": "Steep rock to an overlap, pull the lip, then right wall to the arete."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 20,
+    "bolts": 6,
+    "notes": "Cross a ledge to a slab and crack, then steep face. Loose blocks, take care."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "lengthM": 15,
+    "bolts": 5,
+    "crux": true,
+    "notes": "Steep exposed wall to a shallow corner, then up an exposed arete."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126404037"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126404037": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_west_wing_fire_ban.txt"
+   },
+   "changed": "Three pitches. Descent text mentions a 70 m rap to the top of P1 only; no table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "bc_where_s_the_brown_hoot_wall_where_the_wild_things_are": {
+  "area": "bc_where_s_the_brown_hoot_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "bolts": 9,
+    "notes": "Up and left out of a cave on bolts to a pedestal top, step left around the arete then back right to a large belay ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 30,
+    "bolts": 11,
+    "notes": "Left of the belay to a bolt, then bolts to a belay stance. A bail point."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 20,
+    "bolts": 5,
+    "notes": "Five bolts total: four up to a grassy ledge, then left to find a bolt on the face and a brief leftward move to the belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 25,
+    "bolts": 7,
+    "notes": "Left around a big roof, through a small overhang and on to a belay. A rappel is possible here. Going left from the top reaches Wynonas Big Brown Beaver."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.5",
+    "lengthM": 30,
+    "bolts": 10,
+    "notes": "Angle right past bolts to a large ledge across the face. A bail point."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "lengthM": 30,
+    "bolts": 14,
+    "notes": "Head right along the ledge, passing the rappel anchors, to a bolt. A short pedestal, then rightward-rising bolts to the belay."
+   },
+   {
+    "pitch": "7-8",
+    "grade": "5.8",
+    "lengthM": 40,
+    "bolts": 12,
+    "anchor": "tree",
+    "notes": "Shares an anchor with Hootenanny. Thin face to easier ground, long sling on the P8 anchors, then out left to a tree that overhangs the roof. Climb the tree's left side onto the roof to a tree belay."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122983747"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122983747": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_where_s_the_brown_hoot_wall_where_the_wild_things_are.txt"
+   },
+   "changed": "Seven entries following the text's numbering (7 and 8 combined). Descent is described as five 30 m rappels but without station detail, so no table.",
+   "pitch_count_found": 8,
+   "other_findings": ""
+  }
+ },
+ "bc_where_s_the_brown_hoot_wall_wynonas_big_brown_beaver": {
+  "area": "bc_where_s_the_brown_hoot_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 20,
+    "notes": "Start on the right arete of the chimney using finger cracks and jugs, climb into the chimney and work up and left out of it to a big ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 37,
+    "crux": true,
+    "notes": "Moderate face moves drift right to a crack. Parallel cracks lead to a roof mantle, then a technical crux going left and sustained 5.8 up to the belay ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 37,
+    "notes": "Easy at first, building into sustained face climbing past two small roofs, then straight up to the belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "lengthM": 35,
+    "notes": "Up and left to a small ledge; one bolt there has a permadraw needed for a directional rappel. Continue up the steep featured right arete of the chimney, past an anchor with rings, over to the left side of the chimney. Drag can be bad, extend the draws."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "From the ledge left of the chimney, walk deep inside it to a bolt line on the right wall and stem up to a ledge outside on the left. Easy to miss."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "lengthM": 20,
+    "notes": "Face and arete on the left side of the chimney to the anchor below the trees."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201585956"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201585956": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_where_s_the_brown_hoot_wall_wynonas_big_brown_beaver.txt"
+   },
+   "changed": "Six pitches. Descent says rappel the route with a 70 m rope, no per-station list, so no rappel table.",
+   "pitch_count_found": 6,
+   "other_findings": ""
+  }
+ },
+ "bc_welcome_wall_jeremy": {
+  "area": "bc_welcome_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the ledge, head left across the slab, get onto the steep wall, and work thinly up-left to a ledge before stepping back right to the anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Thin, hard slab to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126444753"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126444753": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_welcome_wall_jeremy.txt"
+   },
+   "changed": "Two pitches, no grades, lengths or bolts given per pitch.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "skip_reasons": {
+  "bc_victoria_peak_the_sceptre": "stored table already holds all ten pitches the text describes",
+  "bc_viennese_peak_direct_north_face_bohemian_rhapsody_viennese_peak": "stored table already holds all 21 pitches the text describes (text claims 23 but numbers only 21)",
+  "bc_victor_lake_wall_revelstoke_ar_te": "text numbers restart for the arete section; writing 13 pitches would mean relabeling",
+  "bc_west_ear_helix": "terse grade listing only",
+  "bc_west_wing_the_eagle_has_landed": "terse grade/bolt listing only"
+ }
+}

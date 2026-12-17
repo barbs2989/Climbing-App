@@ -48,6 +48,8 @@
     <meta property="og:image:height" content="512" />
     <meta name="twitter:card" content="summary" />
     <style>
+      /* Snow-layer satellite tiles are 30 m pixels enlarged on screen; draw them as crisp squares, not a smooth blur. */
+      .cm-snow-tiles { image-rendering: pixelated; image-rendering: crisp-edges; }
       /* Mobile baseline */
       html { -webkit-text-size-adjust: 100%; }
       * { -webkit-tap-highlight-color: transparent; }

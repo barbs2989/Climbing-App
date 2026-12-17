@@ -6,10 +6,11 @@ import TrailDrawMap from './TrailDrawMap'
 import { MIN_RECORDED_PTS } from './track'
 import { supabase } from './supabase'
 import { tx } from './tapWords.js'
+import { submitContribution } from './db'
 import ActionIcon from '../src/components/ActionIcon.tsx'
 import { C } from '../ClimbMatchCore.jsx'
 
-export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, cragAt, onClose, onSuccess, initialPts, initialShape }) {
+export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, parkAt, cragAt, onClose, onSuccess, initialPts, initialShape }) {
   // A crag's trail can be TRACED on the map ('draw') as well as recorded. It opens first on a crag
   // whenever the map has somewhere to open: the parking pin or the crag's own coordinate.
   // ...or when a line drawn in the desktop tool is handed over: it drew without a pin, so this can show it.
@@ -18,6 +19,13 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
   // A line already drawn in the desktop drawing tool (lib/DrawRoute.jsx) arrives here to be submitted.
   const [drawPts, setDrawPts] = useState(() => (canDraw && initialPts && initialPts.length ? initialPts : []))
   const drawing = tab === 'draw'
+  // A crag with no parking pin on file lets the climber drop one while tracing the trail: the pin
+  // becomes the trail's start AND goes to review as the crag's parking pin (an area edit, 0378).
+  const canMarkParking = !!(crag && !parkAt && areaId && drawing)
+  const [parkPt, setParkPt] = useState(null)
+  const [markingPark, setMarkingPark] = useState(false)
+  const [sendPark, setSendPark] = useState(true)
+  const [parkFailed, setParkFailed] = useState(false)
   // A leg still being routed: what is on screen is about to change, so it is not yet a line to submit.
   const [drawPending, setDrawPending] = useState(false) // a handed-over line never carries a pending leg: the desktop tool waits for routing before it hands over
   const [coordinates, setCoordinates] = useState('')
@@ -239,6 +247,13 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
         .then(d => { if (d && d.emailed) setEmailed(true) })
         .catch(err => console.error('Climber notification failed:', err))
 
+      // The parking spot they dropped goes to review as the crag's parking pin. A failure here must
+      // not undo the trail that was accepted, but it is said, not swallowed.
+      if (canMarkParking && parkPt && sendPark) {
+        try { await submitContribution({ area_id: areaId, route_id: null, kind: 'field', field: 'parking_pin', value: { lat: parkPt.lat, lng: parkPt.lng } }) }
+        catch (err) { console.error('Parking pin submission failed:', err); setParkFailed(true) }
+      }
+
       // Notify admin
       fetch(`${SUPABASE_URL}/functions/v1/notify-gps-admin`, {
         method: 'POST',
@@ -300,6 +315,7 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
         <p style={{ margin: '0 0 16px', fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>
           {crag ? "Once it's approved the trail shows on the crag map of every climb at this crag." : "Once it's approved your track shows up on this route's page."} Thank you for helping the climbing community!
           {emailed ? " We've emailed you a receipt." : ''}
+          {canMarkParking && parkPt && sendPark ? (parkFailed ? " Your parking spot could not be sent for review; use Suggest an edit on the crag page to send it." : ' Your parking spot was sent for review too.') : ''}
         </p>
         <button style={S.primary} onClick={onClose}>Done</button>
       </div>
@@ -337,7 +353,11 @@ export default function GpsSubmissionModal({ routeId, routeName, crag, parkAt, c
         </div>
 
         {/* Kept MOUNTED behind the other tabs: unmounting it would turn a routed line back into one anchor per point and lose Undo. */}
-        {canDraw && <div style={{ display: tab === 'draw' ? 'block' : 'none' }}><TrailDrawMap start={parkAt} end={cragAt} pts={drawPts} setPts={setDrawPts} C={mapC} active={tab === 'draw'} onShape={(s) => setDrawPending(s.some((x) => x.pending))} initialShape={initialShape && initialShape.length ? initialShape : null} /></div>}
+        {canMarkParking && <div style={{ marginBottom: 8 }}>
+          <button type="button" aria-pressed={markingPark} onClick={() => setMarkingPark(m => !m)} style={{ padding: '10px 12px', minHeight: 44, borderRadius: 8, border: '1px solid ' + (markingPark ? mapC.accent : mapC.border), background: markingPark ? mapC.accent : mapC.bg70, color: mapC.text, fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>{markingPark ? 'Tap the map where you park (tap here to go back to the trail)' : parkPt ? 'Move the parking spot' : 'Add the parking spot'}</button>
+          {parkPt && <label style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 8, fontSize: 12, color: mapC.text70, minHeight: 44 }}><input type="checkbox" checked={sendPark} onChange={e => setSendPark(e.target.checked)} />{"Also suggest this as the crag's parking pin (checked before it shows)"}</label>}
+        </div>}
+        {canDraw && <div style={{ display: tab === 'draw' ? 'block' : 'none' }}><TrailDrawMap start={parkAt || parkPt} end={cragAt} pts={drawPts} setPts={setDrawPts} C={mapC} active={tab === 'draw'} parkMode={markingPark && canMarkParking} onPark={(p) => { setParkPt(p); setMarkingPark(false) }} onShape={(s) => setDrawPending(s.some((x) => x.pending))} initialShape={initialShape && initialShape.length ? initialShape : null} /></div>}
 
         {tab === 'paste' && (
           <div>
