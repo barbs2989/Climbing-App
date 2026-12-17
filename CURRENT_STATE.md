@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **The bell lists new alerts first and marks them** (owner note: "do new notifications show up at the top and are they highlighted as new?"): the panel marks everything read on open, so it never showed what was new; unread rows now sort to the top of Requests and Activity with a blue edge and a *NEW* tag. See `docs/features/logbook-crews-home.md`.
 
 - **Crowds panel shows the busiest and quietest day of the week** (owner note: a crowd map of the least and most busy days from the day of climb logged): *Busiest days* bar strip, Sun–Sat, from climbs logged on a route, once 5 carry a date. `CrowdsPanel`; see `docs/features/route-page.md`.
 - **Friend activity: no line inside a person** (owner note, 2026-12-17): on Home's Recent friend activity and Crew › Friends' recent activity, the rule between the avatar/name and the climb line is gone; the only lines left separate one person's card from the next (`TodayTab`, `FriendsFeed`).
