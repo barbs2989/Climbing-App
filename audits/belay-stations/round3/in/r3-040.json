@@ -1,0 +1,571 @@
+[
+ {
+  "id": "az_sean_s_wall_evensung_2",
+  "name": "Evensung",
+  "grade": "5.5",
+  "area": "Sean's Wall",
+  "parent": "High Rappel Area",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/az_sean_s_wall_evensung_2.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.3",
+    "lengthM": null,
+    "anchor": "2 bolts",
+    "notes": "Same as the first pitch of the neighbouring classic: two bolts and mid-size gear up to a pair of anchor bolts under the large boulder.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.5",
+    "lengthM": null,
+    "anchor": "gear anchor",
+    "notes": "Go up and left around the boulder on very secure ground with optional small to medium gear, to a crumbly chimney. A few jamming moves, exit left, being careful not to pull rock off. A few more moves to a shoulder-high ledge for a gear anchor.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "az_wu_tang_wall_protect_ya_neck",
+  "name": "Protect Ya Neck",
+  "grade": "5.10b",
+  "area": "Wu Tang Wall",
+  "parent": "McNutt Climbing area",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/az_wu_tang_wall_protect_ya_neck.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": "permanent anchor",
+    "notes": "Loose sandstone at the start leads to better rock with little fall risk. A roof about halfway up is pulled onto the next band of rock, one of the harder spots on the route.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": "permanent anchor; hanging belay",
+    "notes": "Starts from a hanging belay with nowhere to rest or shed gear. The rock is better here, though several stretches rely on small crimps.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_1_north_faces_from_fairy_meadow_magog",
+  "name": "Magog",
+  "grade": "5.6",
+  "area": "North Faces (from Fairy Meadow)",
+  "parent": "The Adamants",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_1_north_faces_from_fairy_meadow_magog.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Cross the moat to rock below the notch between the two crags. Easy, somewhat fractured rock leads to the notch; go through or around it to the west face and traverse left to a comfortable belay under a wide crack or narrow chimney. Rope drag through the notch may argue for splitting it into two pitches.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.6",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Climb up to the wide crack, probably the crux (grade uncertain), follow it, then trend up and left to the summit.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_brandywine_arrogant_frog",
+  "name": "Arrogant Frog",
+  "grade": "5.7",
+  "area": "Brandywine",
+  "parent": "Sea to Sky (Squamish to Whistler)",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_brandywine_arrogant_frog.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.7",
+    "lengthM": null,
+    "anchor": "chains",
+    "notes": "Rambling rock with a few interesting moves, about 8 draws. Belay at the chains on the grassy ledge.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.7",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Hard move right off the stance, then steady climbing the rest of the way; budget about 9 draws.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_brandywine_copper_moon",
+  "name": "Copper Moon",
+  "grade": "5.10-",
+  "area": "Brandywine",
+  "parent": "Sea to Sky (Squamish to Whistler)",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_brandywine_copper_moon.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Bouldery start, then easy climbing to a large ledge left of the old adit. The next five bolts above are surprisingly steep, with the technical crux just under the anchor.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Weave left and right around a blunt prow; easier above.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_brandywine_goats_do_roam",
+  "name": "Goats do Roam",
+  "grade": "5.7+",
+  "area": "Brandywine",
+  "parent": "Sea to Sky (Squamish to Whistler)",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_brandywine_goats_do_roam.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.4",
+    "lengthM": 20,
+    "anchor": null,
+    "notes": "A short scrambly pitch with about four bolts.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.7",
+    "lengthM": 27,
+    "anchor": null,
+    "notes": "One move rated 5.7 or 5.8 right after the anchor, then it eases. Its anchor is also used by the neighbouring route Arrogant Frog.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_icefall_brook_deep_throat",
+  "name": "Deep Throat",
+  "grade": "WI5",
+  "area": "Icefall Brook",
+  "parent": "Golden",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_icefall_brook_deep_throat.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": 60,
+    "anchor": null,
+    "notes": "Starts with a steep wide pillar and belays on a bench at the top, over 60 m up.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Steepening ice above the ledge finishing below the rock headwall, where ice pours out of the wall. It can form as a massive hollow tube with thin ice, so be wary of hollow-sounding ice.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_icefall_brook_deviation",
+  "name": "Deviation",
+  "grade": "WI5+",
+  "area": "Icefall Brook",
+  "parent": "Golden",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_icefall_brook_deviation.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": 35,
+    "anchor": null,
+    "notes": "Moderate ice early on goes bad after about 35 m. Steep snice follows, then a rising traverse right over snow-dusted rock to the foot of a lovely ice-filled groove. The final 10 m or so are poor quality.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Steep, sustained ice up the groove to the top.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_icefall_brook_sun_pillar",
+  "name": "Sun Pillar",
+  "grade": "WI6",
+  "area": "Icefall Brook",
+  "parent": "Golden",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_icefall_brook_sun_pillar.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "WI4",
+    "lengthM": 40,
+    "anchor": null,
+    "notes": "Very wet. Start at the left edge and take the driest line to a sheltered belay directly behind the pillar.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "WI6",
+    "lengthM": 60,
+    "anchor": null,
+    "notes": "Go around to the front of the pillar, about 1 m across, and climb dead vertical ice that trembles underfoot. The pillar stands free for 25 m, merges with the upper curtain, and 35 m higher the ice lies back to easy ground.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_mount_poland_area_polish_peacock",
+  "name": "Polish Peacock",
+  "grade": "WI5-",
+  "area": "Mount Poland Area",
+  "parent": "Blaeberry Valley North",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_mount_poland_area_polish_peacock.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "WI4",
+    "lengthM": 30,
+    "anchor": "cave behind pillars",
+    "notes": "About 30 m of awkward ice leads to a long snow ramp ending in an ice cave behind pillars.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "WI5-",
+    "lengthM": 20,
+    "anchor": "tree",
+    "notes": "Leave the cave and climb 20 m of steep ice. It was originally given WI4 but was harder, WI5-, when climbed. Snow follows to a tree anchor.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_mount_shadowfax_not_so_grand_sorta_central_ns_couloir",
+  "name": "Not-so-grand Sorta-central (NS) Couloir",
+  "grade": "M4- Steep Snow",
+  "area": "Mount Shadowfax",
+  "parent": "Phelix Creek",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_mount_shadowfax_not_so_grand_sorta_central_ns_couloir.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "M4-",
+    "lengthM": null,
+    "anchor": "small tree",
+    "notes": "A short M3 boulder problem guards the start of the gully proper. Beyond it wade steep snow, then a slightly longer M4- boulder problem. Belay from the small tree on the right side, with a piton available to back it up.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "M2",
+    "lengthM": null,
+    "anchor": "piton",
+    "notes": "Go up the steep snow ramp. When cold this may be easy snice, but with a thin cover it climbs as chossy mixed ground. Snow and turf continue to a piton belay on the left. Above, the gully broadens and you pick your own way to the sub-summit, with some optional M3 boulder problems.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_mt_arrowsmith_irish_yoga",
+  "name": "Irish Yoga",
+  "grade": "WI4- M4",
+  "area": "Mt Arrowsmith",
+  "parent": "Vancouver Island",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_mt_arrowsmith_irish_yoga.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": "rock belay in cleft",
+    "notes": "A steep but short ice step, protected in the rock to its right, is followed by runout snow and mixed ground up into the cleft. Below the crux a small solid crack makes a good rock belay. The initial belay is poor but can be backed up with rock gear about 6 ft up and right.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": "cracks in a small roof",
+    "notes": "The crux. Difficulties start at once with steep, thin, hollow ice over a featureless slab; rock gear on the right side of the cleft allows stemming and rests. Above the ice crux the angle eases to rambling snow and ice toward a possible cornice finish. Over the top, cracks in a small overhanging roof give belay options.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_mt_hunter_the_french_maid",
+  "name": "The French Maid",
+  "grade": "WI6",
+  "area": "Mt. Hunter",
+  "parent": "Golden",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_mt_hunter_the_french_maid.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": "shelf",
+    "notes": "Steep climbing that may offer chandelier ice and bulges. Belay on a shelf about halfway up, right or left depending on the side climbed.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Pure power ice climbing, steep all the way.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_mt_maclean_andy_s_marmots",
+  "name": "Andy's Marmots",
+  "grade": "5.6",
+  "area": "Mt. MacLean",
+  "parent": "Northern BC",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_mt_maclean_andy_s_marmots.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.6",
+    "lengthM": null,
+    "anchor": "fixed nut",
+    "notes": "Follow the cracked prow, with an easy roof about three quarters up, to a decent ledge. Gear belay with a fixed nut.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": "fixed nut",
+    "notes": "The prow and its cracks continue up to a narrow notch at the finish. Gear belay backed by a fixed nut.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_nesakwatch_spires_chew_the_nuun",
+  "name": "Chew the Nuun",
+  "grade": "5.10d PG13",
+  "area": "Nesakwatch Spires",
+  "parent": "Western Chilliwack Range",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_nesakwatch_spires_chew_the_nuun.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.10+",
+    "lengthM": 30,
+    "anchor": "tree",
+    "notes": "Begin in a brief, very thin corner on stemming and face holds. Use the crack above plus some blocky ground to its right until you commit fully to the thin-hands splitter. A brief wider stretch accepts #1 cams deep in the crack, so carry two. A small tree gives a belay or a rappel point. This pitch works well as a stand-alone single pitch.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.10-",
+    "lengthM": 50,
+    "anchor": "ledge",
+    "notes": "A mossy, mediocre-rock pitch: from the tree go up and left on a gently right-leaning crack past poor rock into a long stemming corner. The fun 5.9 stemming has a damp mossy crack for protection (mostly #3 size) and ends at a very good belay ledge. Easier terrain above leads out, but the route has been climbed no higher.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_phyllis_engine_back_stack",
+  "name": "Back Stack",
+  "grade": "5.10d",
+  "area": "Phyllis' Engine",
+  "parent": "Garibaldi Park",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_phyllis_engine_back_stack.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": "belay stance",
+    "notes": "Trend left until you are under the belay stance, then go straight up.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.10d",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "Climb the corner with twin cracks to beneath a small roof, then go straight up the finger crack until you can balance left onto easier ground to the summit.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_secret_spires_show_goat",
+  "name": "Show Goat",
+  "grade": "5.10d",
+  "area": "Secret Spires",
+  "parent": "East Kootenay",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_secret_spires_show_goat.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.11a",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "The climb starts right of a gully; avoid wearing away the belayer's built-up platform. Despite the friendly angle, it is pumpy and hard, with a cruxy roof right at the start. A line of bolts leaning right leads to anchors on a small ledge.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.10b",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "This is the same as the second pitch of Ticks Flying Everywhere.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_secret_spires_spirit_of_a_black_bear",
+  "name": "Spirit of a Black Bear",
+  "grade": "5.11a",
+  "area": "Secret Spires",
+  "parent": "East Kootenay",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_secret_spires_spirit_of_a_black_bear.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.10d",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "The terrain changes a lot, and one tricky offwidth section calls for fist jams.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.11a",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "From the anchors, keep low as you traverse left, then enjoy mixed face moves leading to a demanding arete. Join the final few metres of Crystalline to top out.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_secret_spires_ticks_flying_everywhere",
+  "name": "Ticks Flying Everywhere",
+  "grade": "5.10c",
+  "area": "Secret Spires",
+  "parent": "East Kootenay",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_secret_spires_ticks_flying_everywhere.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.7",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "Access it by following a narrow ledge that runs right from the large tree on Goat Ledge. Good rock and excellent climbing, with the belay at an anchor slightly left.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.10b",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "Tricky moves through the corner system, then an exposed step right onto the arete before topping out.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "bc_the_big_scoop_wall_chocolate_chip",
+  "name": "Chocolate Chip",
+  "grade": "5.10b PG13",
+  "area": "The Big Scoop Wall",
+  "parent": "Squamish",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/bc_the_big_scoop_wall_chocolate_chip.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": "station at the headwall",
+    "notes": "Begin on the lower scoop at a small horizontal fault, marked by a single bolt, working up through a bushy corner containing a dead tree that leans. Climb the slab to the rocky headwall, trend right past a bolt to the big slanting terrace, and belay at the headwall station.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.10b",
+    "lengthM": 25,
+    "anchor": null,
+    "notes": "Move left and around to a long left-facing corner. Near the top, transfer up and right onto a broader face past a few bolts and top out on the ledge.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3-4",
+    "grade": "5.10a",
+    "lengthM": 40,
+    "anchor": null,
+    "notes": "Begin out to the right on the face and climb bolts to a steep featured wall with twin cracks. The 40 m can be done as two 20 m pitches or as one linked lead.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ }
+]

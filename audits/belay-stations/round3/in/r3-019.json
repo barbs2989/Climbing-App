@@ -1,0 +1,1399 @@
+[
+ {
+  "id": "nv_prince_of_darkness",
+  "name": "Prince of Darkness",
+  "grade": "5.10c",
+  "area": "Black Velvet Wall",
+  "parent": "Black Velvet Canyon",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/nv_prince_of_darkness.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.6",
+    "lengthM": null,
+    "anchor": "bolts",
+    "notes": "Shared with the neighbouring route. Small corners facing right lead up to a crack; the ground is easy enough that some parties solo it, others place a few pieces, to the bolted station.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.10b",
+    "lengthM": null,
+    "anchor": "bolts",
+    "notes": "A bolt line goes directly up the face. Holds are mostly incut edges, with a handful of slopers and moves that ask for balance. Ends at bolts. Some parties rate this the route's hardest pitch. When descending, use the rappel station off to the left, not this belay.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.10a",
+    "lengthM": null,
+    "anchor": "bolts",
+    "notes": "More of the same straight above, on edges and with plenty of bolts; a couple of pieces of gear fit the crack near the start. Ends at bolts.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.9",
+    "lengthM": null,
+    "anchor": "bolts",
+    "notes": "Similar to the pitch below but slightly easier.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.9",
+    "lengthM": null,
+    "anchor": "bolts",
+    "notes": "The angle eases toward slab, and the gaps between bolts grow in places. Ends at the station under the last pitch.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "6",
+    "grade": "5.10c",
+    "lengthM": null,
+    "anchor": "bolts",
+    "notes": "The crux comes immediately, between the belay and the second bolt. Incut edges give way to smooth slab split by a faint, shallow crack, taken on tiny holds and smears. The first bolt is a stretch, and falling before it can swing you onto the belayer. Higher up the edges come back, the difficulty drops, and the route finishes at a roomy ledge, the one belay on the climb where you are not hanging.",
+    "has_belay": true,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "on_mile_38_road_aman_ta_km_17",
+  "name": "Aman Ta - KM 17",
+  "grade": "WI4 Easy Snow",
+  "area": "Mile 38 Road",
+  "parent": "Montreal River Harbour / Batchawana Bay",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/on_mile_38_road_aman_ta_km_17.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "WI2",
+    "lengthM": 25,
+    "anchor": "bolted belay on a boulder",
+    "notes": "A lower-angle gully with occasional bulges, ending at a bolted boulder belay. After heavy snowfall the ice can be mostly buried, but it is an easy lead everyone in a group can take.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "WI4",
+    "lengthM": 30,
+    "anchor": "tat anchor",
+    "notes": "The best pitch: tall vertical pillars into a run of steep ramps. Good top-rope potential across the flow. An easier lower-angle line exists on the right.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "WI2+",
+    "lengthM": 17,
+    "anchor": null,
+    "notes": "After topping out pitch 2, trudge through snow and trees to another low-angle gully finishing in a 3 m vertical ice step.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "WI3",
+    "lengthM": 15,
+    "anchor": null,
+    "notes": "Walk further through snow with a couple of short vertical ice steps to reach a wide, bulgy ice sheet.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "WI3+",
+    "lengthM": 5,
+    "anchor": null,
+    "notes": "A short but dead-vertical piece of ice seen through the trees. Beyond it a short bushwhack through dense woods leads to a mountaintop marsh.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "ut_ibantik_lake_sarah_s_line",
+  "name": "Sarah's Line",
+  "grade": "5.11",
+  "area": "Ibantik Lake",
+  "parent": "Uinta Mountains",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/ut_ibantik_lake_sarah_s_line.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Start up black rock that turns orange, where a boulder-problem crux comes early. Above it a flake takes the rest of the pitch with face and crack climbing, then a few mantles reach the two-bolt anchor on top of a pedestal. The belay can be moved 30 ft to the left, to a large ledge under a small roof, where a bolt sits at head height.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.11a",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Sustained edge climbing that never gets easier or harder, zigzagging up the face.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": null,
+    "lengthM": null,
+    "anchor": "2 bolts",
+    "notes": "Grade is uncertain, around 5.11b. About 35 m or a little more, airy. Go up and right around the roof, clip its bolt, then step left onto the bolt line. The penultimate bolt hides until you step right, when straight up stops looking possible. A last bolt on easy ground precedes a two-bolt anchor on a ledge. To reach the upper headwall, traverse about 50 m up and right along the midway ramp, mindful of loose rock; the next pitch has no anchor at its base.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": null,
+    "lengthM": 40,
+    "anchor": "2 bolts",
+    "notes": "Grade is uncertain, around 5.11a. An awkward start eases to a rest. After it, unlikely-looking moves go out left, then straight up the face to the belay ledge. Do not give up before the mantle.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": null,
+    "lengthM": 45,
+    "anchor": "2 bolts",
+    "notes": "Grade is uncertain, around 5.11a. A few moderate bolts lead into the hard moves under the roof, where a high reach is needed. The pitch is steep and feels steeper; keep fighting after the roof. Two-bolt anchor on a comfortable ledge. The summit is about 35 m above via an easy 5th-class dihedral, and the descent walks off west to the saddle.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "ut_mt_ogden_2_southeast_ridge",
+  "name": "Southeast Ridge",
+  "grade": "5.7 M3-4 Mod. Snow",
+  "area": "Mt. Ogden",
+  "parent": "Snowbasin",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/ut_mt_ogden_2_southeast_ridge.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.5 M2",
+    "lengthM": 35,
+    "anchor": null,
+    "notes": "Find the cracks that lean up and left and follow the parallel finger and fist cracks in the middle until the angle eases and rock quality drops. Belay wherever suits. Afterward, shorten the rope for about 50 m of third class and moderate snow, heading slightly right to a ramp with an obvious tree.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.6 M3",
+    "lengthM": 20,
+    "anchor": null,
+    "notes": "Climb a corner until a little roof forces you left into a second corner, then use turf and front-pointing, and a left horizontal back onto the ridge. Belay on a slung horn.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.6 M3",
+    "lengthM": 35,
+    "anchor": null,
+    "notes": "Keep trending up and left toward dark red rock. A sporty downclimb traverses left under a roof; loose rock, so protect the follower. The belay is on hand-sized gear in a grubby corner under the crux chimney.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.7 M4",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "Straight up the red chimney from the belay; a #4 cam is useful. Belay on a slung horn, and avoid dropping anything on the belayer.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5-6",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Follow the ridge on gear or slung belays. Then shorten the rope, cross scree to a moderate snow slope, and go up and left to beneath a large patch of bushes.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "7",
+    "grade": "5.5 M2",
+    "lengthM": 38,
+    "anchor": null,
+    "notes": "Aim for the bushes by the easiest path, then follow a left-trending weakness back to the ridge and continue along it. Gear belay. Above, unrope for third class and gully scrambling to the summit.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "ut_north_summit_turf_war",
+  "name": "Turf War",
+  "grade": "WI3 M5 Mod. Snow",
+  "area": "North Summit",
+  "parent": "Mount Olympus",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/ut_north_summit_turf_war.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "M5",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Climb a thin smear of ice and turf, then snow to a large chimney, a first crux: stem, jam and hook up it, then a slab to a belay below a wide crack.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "M4",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Climb the offwidth to a snow field, then right in the snow to a belay below a slab that leads to a large left-facing corner system.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "M5",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Steep snow to a slab, then the massive corner, with a tricky overhang; belay above it.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "M4",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Reach the large ledge just above, walk left to the left-facing corner system, and climb it until rope drag calls for a belay, or use a tree.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "M3",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Snow and easy mixed ground lead to the trees and the north summit. Rappel the route off blocks and trees, or continue to the main summit.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "ut_the_mezzanines_the_great_amphitheater",
+  "name": "The Great Amphitheater",
+  "grade": "WI3 M5+ Steep Snow",
+  "area": "The Mezzanines",
+  "parent": "Ogden",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/ut_the_mezzanines_the_great_amphitheater.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "M4+",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "Rope up below the first small icicle, where hand-size gear in the roof makes a belay. Trend up and left through poor ice, then over overhanging rock steps. A little fixed tat sits on a ledge 20 ft left, or climb one more tier to a natural anchor. Watch rope drag.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "M3",
+    "lengthM": 45,
+    "anchor": "hex/beak/pin combination, back up with a cam",
+    "notes": "Head straight up from the natural belay, keeping left where the gear is good. The anchor is an old hex, beak and pin combination, so back it up with a 0.75 cam.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "M5 WI3",
+    "lengthM": 50,
+    "anchor": "pin anchor",
+    "notes": "Steeper than the first two. A few short roofs alternate between thin ice and mixed ground, followed by steep snow to a belay below a roof that has a grubby, dripping offwidth. Pin anchor.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "M5+",
+    "lengthM": 50,
+    "anchor": "tree",
+    "notes": "Open route-finding. One line traverses hard right across the amphitheater over snow and short vertical terraces to a big blocky chimney/offwidth; avoid it without a deep freeze, since big blocks are frozen in. Above the huge detached block is one hard, exposed move to a tree belay.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "M3 WI2+",
+    "lengthM": 60,
+    "anchor": null,
+    "notes": "Get to the middle of the amphitheater via sloping snow shelves; this is where the best ice of the route is. Clip the slung pine halfway up, then finish through a little scratching and mixed snow-ice and more rock to the long snow slope above, which could count as two more pitches.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "ut_top_notch_buttress_40_lb_mustache",
+  "name": "40 lb Mustache",
+  "grade": "5.11a",
+  "area": "Top Notch Buttress",
+  "parent": "Notch Mountain",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/ut_top_notch_buttress_40_lb_mustache.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.10b",
+    "lengthM": 20,
+    "anchor": "2 bolts",
+    "notes": "A boulder-problem start with a hanging mantle gains a ledgy stance and a high first bolt, the only bolt on the route. Cracks continue straight up to a big piece in the roof; pull over onto a technical face, and mantle to a two-bolt belay on a large ledge. Skip the sandy 5.7 funnel on the right.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.11a",
+    "lengthM": 25,
+    "anchor": "2 bolts",
+    "notes": "Jams and laybacks reach the corner above. Go straight up and move carefully around the loose block below the roof, without placing gear in the crack behind it. Establish under the .5 crack through the center of the roof and crank through on finger locks and small gritty holds. Above, easier ground wanders left about 50 ft to a two-bolt anchor under the big flake.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.10c",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "A huge vertical flake that steepens as you climb. Climb some loose ground and a small corner to a stance and bush that guard its start. The flake begins wide, narrows with blind gear, and gets more strenuous; smear, stem and lieback up and out left at the chossy roof to a two-bolt anchor.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.9",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Wandery and loose at first. Go up to the big blocky ledge, work right to a corner crack that takes gear, and pull a thin crux to a short hand crack and a two-bolt belay at a hanging block.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.8",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "The easiest pitch, but worth doing. Thrash up the tree-covered ledge past a rappel anchor toward the obvious splitter on the summit tower, and jam to a belay on a ledge beneath the top, out left. Length is given as 40 m or more.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_action_potential",
+  "name": "Action Potential",
+  "grade": "5.10c",
+  "area": "Burgundy Spire",
+  "parent": "Silver Star and Wine spires",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_action_potential.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.9",
+    "lengthM": 45,
+    "anchor": "Sling (horn)",
+    "notes": "An enjoyable flake system up to a roof, which you pull over and lieback on the left; the scramble concludes at a horn wrapped in fixed webbing.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.9",
+    "lengthM": 30,
+    "anchor": "Gear",
+    "notes": "Step left to a sweet, right-trending finger crack; pull a bulge and cut hard left to a stance.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.10c",
+    "lengthM": 45,
+    "anchor": "Gear (belay ledge)",
+    "notes": "The steepest pitch: a lichen-covered finger crack up spooky flakes to a good belay ledge.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "4th class",
+    "lengthM": 35,
+    "anchor": "Gear",
+    "notes": "Trend left toward the chimney and belay on its left side.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.8",
+    "lengthM": 60,
+    "anchor": "Gear",
+    "notes": "A fun, mostly solid chimney; the blocks are generally sound but warrant care.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "6",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": "Gear",
+    "notes": "Poorer-quality rock requiring a left traverse to a right-facing corner.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "7",
+    "grade": "5.10",
+    "lengthM": 45,
+    "anchor": "Gear (beyond arete)",
+    "notes": "Steep bulges with just enough gear to feel heads-up in the mid-5.10 range; belay beyond the arête.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "8",
+    "grade": "5.7",
+    "lengthM": 40,
+    "anchor": "Walk-off (no belay)",
+    "notes": "Rambling terrain, up to 5.7, to the skyline and true summit, or finish by traversing Burgundy Ledge into the standard North Face route.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_beckey_tate",
+  "name": "Beckey-Tate",
+  "grade": "5.9+",
+  "area": "Big Kangaroo",
+  "parent": "Kangaroo Ridge",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_beckey_tate.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.4",
+    "lengthM": 40,
+    "anchor": "Gear",
+    "notes": "Low-5th-class climbing up the obvious central ramp that splits the south face; easy ground used mainly to gain height and get established below the meat of the route.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.7",
+    "lengthM": 45,
+    "anchor": "Gear",
+    "notes": "Burly, slightly runout chimney climbing on rock that has a faintly unsettling, loose flavor typical of this face; bridge and stem rather than jamming to keep weight off suspect holds.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.6",
+    "lengthM": 40,
+    "anchor": "Tree (sling)",
+    "notes": "Good, positive climbing up a ramp-and-corner system to a belay slung off a tree above the ramp — one of the more straightforward pitches on the route.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.8+",
+    "lengthM": 50,
+    "anchor": "Gear",
+    "notes": "Sustained chimney climbing where the gear (large #3/#4-size cams) sits far back in the crack, making the moves feel runout even though the pitch is technically protected; a fixed hex has been left in place at one of the harder placements — clip or back it up rather than relying on it alone.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.9+",
+    "lengthM": 55,
+    "anchor": "Gear",
+    "notes": "The technical crux: the chimney above the previous belay resolves into a clean finger crack with secure, positive holds — reported as some of the best rock on the route, a welcome contrast to the looser climbing below.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "6",
+    "grade": "5.8",
+    "lengthM": 45,
+    "anchor": "Gear (belay below final summit block)",
+    "notes": "A wavy hand crack/corner finishes the technical face pitches in excellent rock. From this belay a short scramble reaches the notch below the true summit; tagging it means joining the original 1942 West Face line for its last short pitches, ending in an exposed, essentially unprotected 5.6 slab move, guarded only by a single old 1/4-inch bolt most parties don't fully trust.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_boston_peak_west_face",
+  "name": "West Face of Boston",
+  "grade": null,
+  "area": "Boston Peak",
+  "parent": "Boston Basin",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_boston_peak_west_face.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Steep snow heading northeast; stop under a bulge on the right side.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "More steep northeast snow, up to the point where a big gully branches off toward the east.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Head east up the large gully. You may find a few rocks to hook in the snow.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Continue up to just below the ridge crest, about 200 ft north of the summit.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Cross over a small gendarme and continue along the exposed crest to the true summit.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_clean_break",
+  "name": "Clean Break",
+  "grade": "5.10c",
+  "area": "Juno Tower",
+  "parent": "Silver Star and Wine spires",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_clean_break.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.10c",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "From a good ledge with a low fixed pin, climb the namesake splitter: a sustained thin-hands crack up clean, vertical white granite. It is the hardest pitch of the route; extra 0.5 and 0.75 cams help anyone without small hands. Parties sometimes retreat after this pitch, but the 5.10 pitches above are easier.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.9",
+    "lengthM": 23,
+    "anchor": null,
+    "notes": "Skip the dirty right-facing corner and take the 3-inch crack, trending up and right over a small roof, past a 4-inch horizontal, up a slab and over a second roof (about 5.10a). To keep it at 5.9, traverse left into the original corner instead of taking the second roof. Belay on a small ledge with a bushy tree.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.7",
+    "lengthM": 24,
+    "anchor": null,
+    "notes": "Traverse briefly left, then climb a left-facing corner and angle right past a tree to belay at a horn. Published topos disagree on this section and on the next traverse, and parties commonly go off route in the first few pitches.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.8",
+    "lengthM": 27,
+    "anchor": null,
+    "notes": "Go down and right only a short way from the belay (roughly 5 ft down and 15 ft right, not a long descent), then make an insecure move around the arete onto a ledge. Climb blocks to a belay beside a huge flake. Going left here, or down too far, leads off route; the right-hand traverse puts you below the next thin cracks.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "Climb the thin crack to a fixed pin, then make a delicate 15-ft traverse left to a second thin crack, where the first cam goes in blind before the move. Follow the crack to a roomy ledge.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "6",
+    "grade": "5.6",
+    "lengthM": 55,
+    "anchor": null,
+    "notes": "A full-length pitch: go up a chimney, then blocky ground, to a tree belay beneath the Hercules Tower.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "7",
+    "grade": "5.10b",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "A pitch with plenty of variety. Follow the ramp rightward to a steep wall and a left-sweeping crack that widens from 2 to 4 inches where it turns vertical (5.10a; a #4 cam is the one place it is really useful). Over the bulge, follow a ramp to a 5.10a slab traverse right to a thin crack, and climb it on fingertips to a jug, the pitch's crux.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "8",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "Climb a hand crack, move right around the crest, and follow flakes to a ledge. This pitch and the next easy chimney can be run together as one.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "9",
+    "grade": "5.0",
+    "lengthM": 18,
+    "anchor": null,
+    "notes": "An easy chimney leads to a large ledge of blocks.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "10",
+    "grade": "5.9",
+    "lengthM": 24,
+    "anchor": null,
+    "notes": "Strong hand jams and some stemming up a short, steep face, then traverse right along a narrow ledge and climb blocks to a huge ledge. The stemming section is also graded 5.10a and is the last hard move of the route.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "11-15",
+    "grade": "5.0-5.5",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Pass through a hole and cross the crest to the right, reaching a big ledge, then simul-climb mostly low- to mid-fifth-class ground, staying on or right of the crest. Many options exist and the upper rock is less travelled and lower quality than below, so it can feel ambiguous; keep heading up. A 5.10a hand crack is an optional finish near the top.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_cutthroat_south_buttress",
+  "name": "South Buttress",
+  "grade": "5.8",
+  "area": "Cutthroat Peak",
+  "parent": "Washington Pass",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_cutthroat_south_buttress.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.6",
+    "lengthM": 25,
+    "anchor": "Tree",
+    "notes": "Ropes up about 100 ft below where the approach gully forks; climbs the gully's left side up to the ridge crest, then heads left along the crest to a tree belay.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.6",
+    "lengthM": 30,
+    "anchor": "Gear",
+    "notes": "Follows the ridge crest staying right of the steeper faces, then breaks left up an obvious ramp to a huge ledge.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.7",
+    "lengthM": 25,
+    "anchor": "Tree (ledge)",
+    "notes": "Either stays on the blocky crest or traverses left on 4th/5th-class terrain via a gully/ramp; grainy, friable rock low down gives way to cleaner slab where some parties switch to approach shoes.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.7",
+    "lengthM": 20,
+    "anchor": "Gear (suspect rock)",
+    "notes": "Threads a notch, then an awkward slabby traverse with big exposure on the right to a small ledge system; belays at the base of a chimney on rock several parties call the most questionable on the route.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.6",
+    "lengthM": 20,
+    "anchor": "Gear (ledge above blocks)",
+    "notes": "Climbs the chimney onto the face and eases into a sandy ramp; crawl under a large chockstone (a reliable on-route landmark) before bouldering up to the belay.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "6",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": "Tree/gear",
+    "notes": "Traverses ledges right off the belay then climbs cracks and flakes (a squeeze-chimney option exists); widely reported as the most enjoyable pitch on the route and nearly a full ropelength.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "7",
+    "grade": "5.7",
+    "lengthM": 20,
+    "anchor": "Gear (notch)",
+    "notes": "Fun, sustained laybacking and jamming up short steps to a small belay notch directly below the route's technical crux.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "8",
+    "grade": "5.8",
+    "lengthM": 25,
+    "anchor": "Gear (limited pro)",
+    "notes": "The crux pitch: climbs a ramp into a wide chimney/stembox with limited protection, steps right onto a cracked face, then makes an awkward left move into a sandy gully; a variant right of the true line adds a harder, off-route overhanging lieback.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "9",
+    "grade": "5.6",
+    "lengthM": 20,
+    "anchor": "Gear (corner base)",
+    "notes": "Downclimbs a short notch, traverses a loose gully, then climbs a face to gain the upper gully leading toward the false summit.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "10",
+    "grade": "5.7",
+    "lengthM": 20,
+    "anchor": "Gear",
+    "notes": "Climbs a corner and a slabby lieback boulder problem to a short offwidth crack (a #4 cam protects it well); tops out near the false summit with reachy, bouldery moves.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "11",
+    "grade": "5.6",
+    "lengthM": 20,
+    "anchor": "Gear",
+    "notes": "A short downclimb off the false summit followed by easy face climbing across to the base of the final headwall, matching the route's described dip before its last push to the true summit.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "12",
+    "grade": "5.7",
+    "lengthM": 15,
+    "anchor": "Gear (summit)",
+    "notes": "The final airy pitch to Cutthroat's true summit (8,065 ft); exposed but moderate, after which most parties transition straight into the West Ridge or reversed-buttress descent.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_dirty_sanchez",
+  "name": "The Dirty",
+  "grade": "5.8",
+  "area": "Goose Egg Mountain",
+  "parent": "Tieton River",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_dirty_sanchez.txt",
+  "pitches": [
+   {
+    "label": "Scramble to the first belay",
+    "grade": "Class 3",
+    "lengthM": 46,
+    "anchor": null,
+    "notes": "The route begins on the second obvious rib, not the first, below a huge tree that marks the top of pitch 1. Scramble loose ground from the base to a small tree and belay there; the rib is easy to misidentify, so look for the big tree above before starting.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "1",
+    "grade": "5.3",
+    "lengthM": 30,
+    "anchor": "tree",
+    "notes": "Face and mossy slab up and right on flakes to the route's only bolt on this pitch, just below a huge tree. The tree is too thick for a short cordelette — bring a long sling or about 10 ft of cord to go around it. Given as 5.3-5.4.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.8",
+    "lengthM": 40,
+    "anchor": "bolted",
+    "notes": "Climb up and right to a left-facing corner on small ledges; the bolts are close together low and spread out near the top, where small gear (under 3/4 inch) can supplement them. Ends at a two-bolt anchor.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.7",
+    "lengthM": 27,
+    "anchor": "bolted",
+    "notes": "Follow a right-facing corner up to a crack-and-face feature; on the left it climbs as face, and on the right you can jam it. Many of the cracks are small, dirty or flaring gaps between detached blocks, so good placements take searching. Top out on the corner to a two-bolt anchor in a left-facing corner.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.6",
+    "lengthM": 27,
+    "anchor": "bolted",
+    "notes": "Follow a left-facing corner on relatively good rock until it fades about 80 ft up, then look immediately right for a three-bolt anchor — it sits just before the half-rope mark on a 60 m rope and is easy to climb past.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.7",
+    "lengthM": 40,
+    "anchor": "gear",
+    "notes": "Leave the anchor with scarce protection straight up toward a prominent right-facing corner; one bolt protects the moves into a tricky notch, then jam the corner as it narrows to a finger crack. Lichen and smeary feet make it feel harder than 5.7. Build a gear anchor in the deep notch; the blocks there need care.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "6",
+    "grade": "5.8",
+    "lengthM": 15,
+    "anchor": "bolted",
+    "notes": "Short, steep face past four bolts to a two-bolt anchor. The clips above the first bolt are awkward, and holds here can break off — test everything and keep your belayer out of the fall line.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "7",
+    "grade": "5.5",
+    "lengthM": 49,
+    "anchor": "single bolt",
+    "notes": "The Jenga Traverse: cross an exposed knife-edge with little or no protection (a projecting block about halfway can be slung), then climb up through loose blocks and rubble. Place a couple of solid pieces just before topping out and finish at a single bolt; back it up with gear. Easy climbing, but the protection and rock make it feel much harder than 5.5.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_doorway_flake",
+  "name": "Doorway Flake",
+  "grade": "5.9",
+  "area": "South Face",
+  "parent": "Squire Creek Walls",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_doorway_flake.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.8",
+    "lengthM": null,
+    "anchor": "bolted",
+    "notes": "The namesake flake sits about 6 m above the talus at the nearest point of the far western wall. Boulder up sculpted knobs up to the lower edge of the flake, where a solid crack accepts various sizes of gear, and stem past the lip. A 4-inch cam in the top of the flake protects knobs to a bolt; step right up cracks and ledges past another bolt, then back left via a quartz-studded block to a big ledge and smear past two bolts to the anchor.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.9",
+    "lengthM": null,
+    "anchor": "bolted",
+    "notes": "From the right end of the ledge, face moves lead right to a visible bolt. Easy ground reaches a steep block protected by a 1.5-inch horizontal, then a vertical edge that faces right, then left past an alcove, with four bolts: sustained, fun 5.9 face climbing. Step down left to a narrow ledge and a high bolt, undercling out left to a diving-board feature (3/4-inch gear), and climb its dihedral past one bolt.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.7",
+    "lengthM": null,
+    "anchor": "bolted",
+    "notes": "Go left off the ledge up edges with a slot for gear and a bolt, then straight up to a large ring of bushes and pass it on the left. Reach left on smears to a clean system of cracks via the White Spot, go by a hanging block that has a white stump at its left side, shift right onto a 1-inch crack, and traverse right into an easy trough to the anchor.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.6",
+    "lengthM": null,
+    "anchor": "bolted",
+    "notes": "Cruise easy dihedrals, among them a lengthy 4-inch layback crack. At the point where it bends to the right, either step left for protection or walk up to a lone bolt at a stance beneath a cluster of bushes; after that, smear up and rightward by the dangling branches and shift left around them to reach the anchor.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.6",
+    "lengthM": null,
+    "anchor": "bolted",
+    "notes": "A single bolt guards the slabby hump that heads directly toward the summit; scramble the blocks above to a chain anchor. Descent is by rappelling the route with two ropes.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_fish_whistle",
+  "name": "Fish & Whistle",
+  "grade": "5.10-",
+  "area": "Vesper Peak",
+  "parent": "Darrington and Mountain Loop Hwy",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_fish_whistle.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.9",
+    "lengthM": 25,
+    "anchor": "2-bolt anchor",
+    "notes": "Sustained friction-slab climbing on excellent granite, thin smearing past 5 bolts that eases just before the belay.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.7",
+    "lengthM": 35,
+    "anchor": "Fixed anchor",
+    "notes": "Easier connector pitch up a slab past 2 bolts and a fixed pin, then a traverse across heather with a short bit of 4th-class scrambling to the anchor.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.9",
+    "lengthM": 25,
+    "anchor": "2-bolt anchor",
+    "notes": "The standout pitch: juggy rock climbing up and right along a long, thin seam protected by a mix of cams and bolts.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.6",
+    "lengthM": 20,
+    "anchor": "2-bolt anchor",
+    "notes": "Short, easier connector pitch past 4 bolts, trending up then right to link into the final headwall pitch.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.10-",
+    "lengthM": 45,
+    "anchor": "Gear/cordelette anchor",
+    "notes": "The route's crux and namesake finish: progressively harder, sustained face climbing past 9 bolts on clean rock, topped by a small-cam or cordelette belay.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_liberty_and_injustice_for_all",
+  "name": "Liberty and Injustice for All",
+  "grade": "5.12b",
+  "area": "Liberty Bell Mountain",
+  "parent": "Liberty Bell Group",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_liberty_and_injustice_for_all.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.12-",
+    "lengthM": 45,
+    "anchor": "2-bolt anchor (fixed biners)",
+    "notes": "A well-bolted pitch (14 draws plus long slings) with a short bouldery 5.12- crux right off the deck, easing above.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.12-",
+    "lengthM": 40,
+    "anchor": "2-bolt anchor (fixed biners)",
+    "notes": "A second short bouldery crux near the start of the pitch on solid edges and thin crack features, then progressively easier climbing.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.11",
+    "lengthM": 40,
+    "anchor": "2-bolt anchor (fixed biners)",
+    "notes": "Easier technical climbing; this is the top of the shorter variation -- parties bailing here skip the P2 anchor and rappel directly to the P1 anchor in two raps.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.10",
+    "lengthM": 35,
+    "anchor": "2-bolt anchor",
+    "notes": "Continued easing of angle and difficulty on the same well-protected granite.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.9",
+    "lengthM": 37,
+    "anchor": "Joins Thin Red Line's P7 anchor",
+    "notes": "The final pitch joins Thin Red Line at the top of its 7th pitch, about 200m (650 ft) of climbing from the ground; from here continue climbing or rappel this route with two ropes.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_liberty_bell_independence_route",
+  "name": "The Independence Route",
+  "grade": "5.12a",
+  "area": "Liberty Bell Mountain",
+  "parent": "Liberty Bell Group",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_liberty_bell_independence_route.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": "Gear",
+    "notes": "Climbs the right edge of the East Face on horizontal breaks and cracks to a belay near a yellow lichen patch by a pine tree.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.10a/b",
+    "lengthM": 35,
+    "anchor": "Bolted anchor",
+    "notes": "Crimp right then traverse left on a flake through a bolted section that follows the historic aid pendulum's line.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.10b",
+    "lengthM": 35,
+    "anchor": "Gear (ledge with large horn)",
+    "notes": "A left-facing quartz corner with a hard right-stemming sequence near two bolts.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": "Gear (small alcove)",
+    "notes": "Chimney/offwidth climbing for about 40 ft to a small alcove below the red 'Baer Ceiling,' an original aid pitch.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.11c",
+    "lengthM": 35,
+    "anchor": "Gear (flake belay)",
+    "notes": "A ramp into a shallow corner with cruxy face moves protected by a fixed pin and copperheads; a mantle and slab move reach the belay. A sneaky, often-underrated crux.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "6",
+    "grade": "5.11b/c",
+    "lengthM": 35,
+    "anchor": "Gear",
+    "notes": "A thin, piton-protected crack passes three stacked 'Cascade Ceilings' via a mantle move.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "7",
+    "grade": "5.11",
+    "lengthM": 35,
+    "anchor": "Gear (above pine tree)",
+    "notes": "A technical rightward traverse into a shallow corner above a pine tree, with a reach-dependent boulder-problem section -- the original crux before the route's belays were repositioned.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "8",
+    "grade": "5.12a",
+    "lengthM": 35,
+    "anchor": "Bolted hanging belay (aging bolts)",
+    "notes": "Technical, classic granite stemming and jamming up an exposed corner beneath the 'Well Hung Ceiling' -- the route's overall crux pitch, matching its full free grade.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "9",
+    "grade": "5.5",
+    "lengthM": 20,
+    "anchor": "M&M Ledge (large, sloping)",
+    "notes": "Short pitch moving the belay left onto M&M Ledge, shared with Liberty Crack and Thin Red Line.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "10",
+    "grade": "5.8",
+    "lengthM": 35,
+    "anchor": "Gear",
+    "notes": "Chimney and blocky corner climbing past red roofs to the base of a splitter wide crack; an alternate left-trending ramp also exists.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "11",
+    "grade": "5.10",
+    "lengthM": 35,
+    "anchor": "Bolted anchor (below Hercan Roofs)",
+    "notes": "A nice splitter 2-3 inch crack leads to a clean slab and bolted anchor beneath the Hercan Roofs.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "12",
+    "grade": "5.8",
+    "lengthM": 40,
+    "anchor": "Walk-off (no belay)",
+    "notes": "A slab traverse up and right gains the ridge crest, followed by 3rd-class scrambling to the summit.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_marvin_s_ear",
+  "name": "Marvin's Ear",
+  "grade": "5.10b",
+  "area": "Morning Star Peak",
+  "parent": "Darrington and Mountain Loop Hwy",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_marvin_s_ear.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "anchor": "Bolted anchor",
+    "notes": "Scramble up to a high first bolt; above it is fun stemming, on mostly good rock.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.10a",
+    "lengthM": 27,
+    "anchor": "Bolted anchor",
+    "notes": "Edges and slab moves lead more or less directly upward from the belay.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.0",
+    "lengthM": 30,
+    "anchor": "Bolted anchor",
+    "notes": "Walk/scramble along ledges, clipping one bolt on the way to the anchor.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.9",
+    "lengthM": 35,
+    "anchor": "Bolted anchor",
+    "notes": "A sustained line of 9 bolts up the broad, golden-granite ridge crest, with pumpy dihedral moves easing off just before the two-bolt anchor.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.10-",
+    "lengthM": 30,
+    "anchor": "Bolted anchor",
+    "notes": "Bolts trend left toward the end of the pitch to reach the next belay.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "6",
+    "grade": "5.10b",
+    "lengthM": 35,
+    "anchor": "Bolted anchor",
+    "notes": "The technical crux: a cruxy move over a bulge into another sustained, cruxy section; extend a few draws to manage rope drag.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "7",
+    "grade": "5.10-",
+    "lengthM": 30,
+    "anchor": "Bolted anchor (near summit)",
+    "notes": "A cool leftward traverse, then up a fun corner to the anchor just below the summit.",
+    "has_belay": true,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_mile_high_club",
+  "name": "Mile High Club",
+  "grade": "5.10a",
+  "area": "Morning Star Peak",
+  "parent": "Darrington and Mountain Loop Hwy",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_mile_high_club.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.10a",
+    "lengthM": 35,
+    "anchor": "Bolted anchor",
+    "notes": "Hero climbing leads up and left on steep jugs to a beautiful face and arête.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.9",
+    "lengthM": 21,
+    "anchor": "Bolted anchor",
+    "notes": "Carry on up the featured face, belaying on the crest.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.9",
+    "lengthM": 46,
+    "anchor": "Bolted anchor",
+    "notes": "Cross a large ledge, ascend a 30-foot headwall of cracks and good holds, then easier climbing to the next headwall; a bolted intermediate anchor sits about 15 feet right, used on the rappel descent.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.10a",
+    "lengthM": 21,
+    "anchor": "Bolted anchor",
+    "notes": "Move right and follow a clean face to the foot of a dihedral.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.10a",
+    "lengthM": 24,
+    "anchor": "Bolted anchor",
+    "notes": "Follow the stunning dihedral, then leave it up and to the right for an airy belay.",
+    "has_belay": true,
+    "kind": null
+   },
+   {
+    "label": "6",
+    "grade": "5.10a",
+    "lengthM": 35,
+    "anchor": "Bolted anchor",
+    "notes": "Up the lower arête, balance onto a large flake, then climb a beautiful face (the technical crux) and move left to a spectacular arête finishing on the crest.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "7",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": "Bolted anchor (summit)",
+    "notes": "One or two tricky moves past bolts on a vertical face, after which you go right across ledges to the final headwall and a clean ramp to the summit.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "wa_paisano_pinnacle_those_effers",
+  "name": "Those Effers",
+  "grade": "5.10d",
+  "area": "Paisano Pinnacle",
+  "parent": "Silver Star and Wine spires",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/wa_paisano_pinnacle_those_effers.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.4",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Climb a micro ridge starting about 150 ft right of the route Rampage.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.7",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "A nice hand crack leads to a ledge.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3",
+    "grade": "5.10d",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "A shallow corner of about 20 ft off the left side of the ledge, protected only by micro gear dug out of dirt, leads to some sloping ledges. It sits just left of an ugly-looking chimney.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "4",
+    "grade": "5.9 R",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "More sloping ledges lead to a nervy, unprotected 5.9 face traverse over gravelly rock, ending at a 4 inch crack.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "5",
+    "grade": "5.4",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Follow the wide crack to its top, then continue up the north face of the neighbouring peak for more enjoyable climbing.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ }
+]

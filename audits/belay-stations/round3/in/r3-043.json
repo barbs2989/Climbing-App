@@ -1,0 +1,571 @@
+[
+ {
+  "id": "co_lost_needle_north_ridge",
+  "name": "North Ridge",
+  "grade": "5.4 PG13",
+  "area": "Lost Needle",
+  "parent": "The Needles",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_lost_needle_north_ridge.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "After class 3 ground to a good ledge, climb a full 30 m or a bit more to a notch on the ridgeline. Small to medium cams and nuts.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": 15,
+    "anchor": null,
+    "notes": "A slab for about 15 m to another big ledge. Build a belay with small gear on the left side of the ledge. A single 60 m rope can link pitches 1 and 2. Class 3 ledges lead on to the summit.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_main_wall_15_zephyr_enrag",
+  "name": "Zephyr Enragé",
+  "grade": "5.11a",
+  "area": "Main Wall",
+  "parent": "Halidome, The",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_main_wall_15_zephyr_enrag.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.10d",
+    "lengthM": 17,
+    "anchor": null,
+    "notes": "Follow the right-hand line up a slab with a hard spot near bolt 7, then trend back left near the top to join the anchor shared with the sister finish.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.11a",
+    "lengthM": 21,
+    "anchor": null,
+    "notes": "Clip a few shared bolts, then step right to the arete. The crux is around bolt 11, and this is the line that tops out.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_mccullough_gulch_claim_jumper",
+  "name": "Claim Jumper",
+  "grade": "WI3 M3",
+  "area": "McCullough Gulch",
+  "parent": "Quandary Peak",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_mccullough_gulch_claim_jumper.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "WI3 M3",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Mixed runnel to the large right-facing corner; belay in a sheltered alcove on rock gear, which can be tricky to find.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "WI3 M3",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Leave the right-facing corner and climb slabby ice into a chimney that takes OK protection. Bring pitons and 3-4 16 cm and 13 cm screws. Descent: traverse east and go down the boxed couloir, watching avalanche conditions.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_mcreynold_s_peak_mcreynold_s_chimney",
+  "name": "McReynold's Chimney",
+  "grade": "5.9",
+  "area": "McReynold's Peak",
+  "parent": "Pike's Peak",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_mcreynold_s_peak_mcreynold_s_chimney.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.8",
+    "lengthM": 24,
+    "anchor": null,
+    "notes": "Blocky ground to a shallow left-facing dihedral, aiming for the mouth of the chimney. About 80 feet.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.9",
+    "lengthM": 37,
+    "anchor": null,
+    "notes": "Up the chimney, with gear from a finger crack that grows to hand size, past a large flake, then out of the chimney onto a splitter that goes from hands to fists and back to hands, ending over a bulge. Great views and belay. About 120 feet. Pro to 4 inches in doubles.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_middle_fork_blue_headed_stepchild",
+  "name": "Blue-Headed Stepchild",
+  "grade": "WI2-3",
+  "area": "Middle Fork",
+  "parent": "Cimarron Mountains",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_middle_fork_blue_headed_stepchild.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "WI2",
+    "lengthM": 15,
+    "anchor": null,
+    "notes": "Low-angle, uneven ice for about 15 m to trees. Likely buried by midwinter. A short walk separates it from pitch 2.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "WI3",
+    "lengthM": 15,
+    "anchor": null,
+    "notes": "A short steeper pitch; the top-out is exciting when the ice is thin. Screws only.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_middle_fork_giant_j_tunn_aka_precipillar",
+  "name": "Giant (Jǫtunn) aka Precipillar",
+  "grade": "WI5",
+  "area": "Middle Fork",
+  "parent": "Cimarron Mountains",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_middle_fork_giant_j_tunn_aka_precipillar.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "WI2-3",
+    "lengthM": 50,
+    "anchor": null,
+    "notes": "Climb the slab to a belay stance under the main pillar. The belay is hard to protect.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "WI5",
+    "lengthM": 40,
+    "anchor": null,
+    "notes": "The vertical pillar, topping out into the basin above. Trees for an anchor stand 20-30 feet back on the climber's right; look for cord. In very deep snow it may be possible to cross the slab from the right and lead only the steep ice as one pitch of about 220 feet to the trees. Late in the season it eases to about WI4. A second pillar may form to the left.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_middle_fork_spirit_andimbreath_aka_red_tail",
+  "name": "Spirit (Andimbreath) aka Red Tail",
+  "grade": "WI5",
+  "area": "Middle Fork",
+  "parent": "Cimarron Mountains",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_middle_fork_spirit_andimbreath_aka_red_tail.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "WI3-4",
+    "lengthM": 50,
+    "anchor": "screws in the watercourse or trees",
+    "notes": "A wide, classic ice pitch. Belay on screws in the watercourse or on trees above, then walk up the slope to the next pitch.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "WI5",
+    "lengthM": 60,
+    "anchor": "trees",
+    "notes": "Climb the large bell-shaped flow to a short, stout curtain, then belay from trees above. Best done as a single long pitch.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_telepherique",
+  "name": "Telepherique",
+  "grade": "M1-2 Steep Snow",
+  "area": "Mt. Blue Sky (formerly Mount Evans)",
+  "parent": "Mt. Blue Sky (formerly Mt. Evans)",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_telepherique.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "M2",
+    "lengthM": 61,
+    "anchor": null,
+    "notes": "Many belay options along about 200 feet.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "M2",
+    "lengthM": 15,
+    "anchor": null,
+    "notes": "About 50 feet to a belay on the ridge.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_mt_craig_caveat_emptor",
+  "name": "Caveat Emptor",
+  "grade": "WI3+ M3 R",
+  "area": "Mt Craig",
+  "parent": "Rocky Mountain National Park",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_mt_craig_caveat_emptor.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "WI3",
+    "lengthM": 60,
+    "anchor": null,
+    "notes": "Several lines are possible; a belay on the right is probably better protected. It is about 60 m to the base of the vertical stretch. Moving right to trees to belay is possible but needs an extra belay higher up.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": 45,
+    "anchor": null,
+    "notes": "Climb strange thin ice up several steps, then snow-covered rock slab to the trees, with runouts near the top.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_mt_craig_glazed_and_confused",
+  "name": "Glazed and Confused",
+  "grade": "WI3",
+  "area": "Mt Craig",
+  "parent": "Rocky Mountain National Park",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_mt_craig_glazed_and_confused.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": 37,
+    "anchor": null,
+    "notes": "Begin left of Tunnel Vision. Low-angle ice with a few short steep bits crosses several rock steps to a wide ledge holding big trees, with a short ice wall at its right. Some ice is thin and badly attached to the rock. Belay off large trees. About 120 feet.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": 12,
+    "anchor": null,
+    "notes": "From the ledge, 15 feet of good moderate ice to a bushy ledge, then bash through bushes to the start of Tunnel Vision's second pitch. Belay from screws or long slings on bushes if desired. The route can also be done as one pitch.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_mt_craig_logjammin",
+  "name": "Logjammin'",
+  "grade": "WI3",
+  "area": "Mt Craig",
+  "parent": "Rocky Mountain National Park",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_mt_craig_logjammin.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": 61,
+    "anchor": null,
+    "notes": "Mostly solid staircase ice, easy going, running out about 200 feet to a semi-hanging belay.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": 46,
+    "anchor": null,
+    "notes": "More ramp-like, ending at a stand of solid pines about 150 feet higher. Harder mixed variations exist here. Watch for ropes sticking on wet, low-angle ice. Use 8-10 medium to long screws.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_mt_craig_tunnel_vision",
+  "name": "Tunnel Vision",
+  "grade": "WI4-5",
+  "area": "Mt Craig",
+  "parent": "Rocky Mountain National Park",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_mt_craig_tunnel_vision.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": 49,
+    "anchor": null,
+    "notes": "Begin on good ice atop a snow ramp; solid sticks soon turn into careful hooking on cauliflower ice. After 40 feet there is a well-protected rest. Step left over a hollow curtain into the chimney, where room is tight and swings are restricted. Exit onto a hollow snow ramp above running water to a big flat belay, about 160 feet in total. Bushes or a tree there are the rappel anchor shared with the first pitch of Glazed and Confused.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "A short curtain leads to a low-angle slab with thin ice. Move up the rock past an okay fixed knifeblade-type pin. Traverse right and down to rappel from screws or V-threads, or better, right and up 30 feet to a bush with a thick trunk carrying 2 long slings and 2 carabiners. Rappel about 190 feet down the smear.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_north_face_cowboy_nudes",
+  "name": "Cowboy Nudes",
+  "grade": "5.8",
+  "area": "North Face",
+  "parent": "Thatchtop Mountain",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_north_face_cowboy_nudes.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.8",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "From the midway ledge, start at a short fist/offwidth splitter of about 20 feet, then wander up through white rock and face climbing back left to a short vertical section. Climb in right-facing dihedral climbing next to the tower wall; the rock is poor in places. Then lower-angle scrambling leads to the foot of the main splitter. About 180 feet. A good belay takes 0.5, 0.75 and 1 cams just under the crack.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.8",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "The splitter crack, a mere 35 feet or so, with 2 to 4 inch gear and some wider spots; hardest at the crack at about 5.8. Follow the good ledge around the corner and belay below a crack choked with vegetation.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "3-4",
+    "grade": "5.7",
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Climb up and right on easy 5.6 face without protection, staying 5-10 feet right of the vegetated crack. Return left before the roof to low-angle cracks reaching a ledge that links the mini-tower back to the main face, where it joins the end of Raise the Roof. Mostly easy with a couple of roof pulls, about 5.7. Roughly 500 feet total, which went in two full 70 m lengths simul-climbing. Few belay spots. Some runouts.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_north_star_yukon_jack",
+  "name": "Yukon Jack",
+  "grade": "WI3 M3-4 Mod. Snow",
+  "area": "North Star",
+  "parent": "Quandary Peak",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_north_star_yukon_jack.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "WI3 M3-4",
+    "lengthM": 46,
+    "anchor": null,
+    "notes": "First 150 ft of ice with some mixed moves, ending at a belay that is also the rappel point for descent.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "WI3 M2",
+    "lengthM": 46,
+    "anchor": null,
+    "notes": "Second 150 ft pitch, easier on the mixed side. From the top, walk off down to the first belay.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_ophir_area_cracked_canyon_ice",
+  "name": "Cracked Canyon Ice",
+  "grade": "WI5 M5",
+  "area": "Ophir Area",
+  "parent": "Ophir",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_ophir_area_cracked_canyon_ice.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Usually climbed on rock to a hanging dagger of ice past a fixed pin. With less ice, a hand-crack ramp to the left works, or you can skip the pitch by walking in along a ledge coming from the right.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Follow an ice or mixed groove, shallow and facing right, up to the foot of the headwall; thin ice may be detached from the rock, so test it. Climb over the pillar and continue on gentler ice.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_pigeon_peak_heroes_idiots",
+  "name": "Heroes & Idiots",
+  "grade": "5.8+ PG13",
+  "area": "Pigeon Peak",
+  "parent": "The Needles",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_pigeon_peak_heroes_idiots.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Climb high on stemmy 5.7 features on grainy rock before the first protection. Then two or three pieces are available out left; climb up and right toward an offwidth that takes a #1 and finish on a good ledge.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "The chossy corner up and right has good cracks and plenty of gear. Top out and belay from gear.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_ptarmigan_towers_pika_kombat_pk",
+  "name": "Pika Kombat (PK)",
+  "grade": "5.11",
+  "area": "Ptarmigan Towers",
+  "parent": "Rocky Mountain National Park",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_ptarmigan_towers_pika_kombat_pk.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5.11",
+    "lengthM": 40,
+    "anchor": "2 bolts",
+    "notes": "A small, shallow corner starts the route; quickly move right on jugs to a crack that reaches a ledge. Aim for the ledge's right end and an evident corner, which shifts right then arcs left into another crack, finishing on a narrow foot ledge.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.10+ or 5.11+ PG13",
+    "lengthM": 42,
+    "anchor": "2 bolts",
+    "notes": "Climb the right-slanting crack, then directly to a roof. Pass it slightly leftward via an overhanging finger-to-hand crack, then thin finger cracks lead up and right. A mantel gains a small ledge at the foot of the big orange pillar; continue up and left past a bush growing in the crack onto a juggy face with two bolts, reaching a ledge and then a stepped ledge with a two-bolt anchor. The 5.11+ PG13 variation climbs the pillar's arete/corner directly, with marginal gear and a fixed piton, until reaching the first bolt on the juggy face.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_sneffels_range_the_rift",
+  "name": "The Rift",
+  "grade": "WI4 Steep Snow",
+  "area": "Sneffels Range",
+  "parent": "Northern San Juans (Sneffels Range)",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_sneffels_range_the_rift.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "Move fast to a stance beneath the large rock bulge, or headwall, and get your partners out of the rockfall zone. Another option is to belay above the steep part, roughly 210 ft up.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "The headwall goes most easily on the right; above it, more than 50 ft of rambling, sun-softened ice remains.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_the_wall_the_wakizashi_cracks",
+  "name": "The Wakizashi Cracks",
+  "grade": "5.11",
+  "area": "The Wall",
+  "parent": "Pike's Peak",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_the_wall_the_wakizashi_cracks.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "5th class",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "Access pitch to a good belay ledge just under the main difficulties. Traverse around the corner past a neighbouring route, then look up for grassy ledges to the foot of the wide crack. A bolted anchor three-quarters up belongs to a different route and could serve; a better ledge is about 20 ft higher. You can rappel from the top to that ledge and skip this pitch.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": "5.11",
+    "lengthM": 30,
+    "anchor": null,
+    "notes": "Begin up a thin left-facing dihedral system until the crack ends at a good hand jam. Shift 5 ft to the right into the wide crack and stem and jam upward until a steep hand crack opens in the right-hand wall; this takes you to the closing squeeze chimney and the belay ledge.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ },
+ {
+  "id": "co_upper_cow_creek_hydra",
+  "name": "Hydra",
+  "grade": "WI5",
+  "area": "Upper Cow Creek",
+  "parent": "Cimarron Mountains",
+  "text_path": "~/dev/mp-data/_mp/_belaytext/co_upper_cow_creek_hydra.txt",
+  "pitches": [
+   {
+    "label": "1",
+    "grade": "WI2",
+    "lengthM": 55,
+    "anchor": null,
+    "notes": "Climb all the WI2 slab, 50 to 60 m, to a sheltered belay behind the pillar. Reaching the top in a single 60 m pitch needs climbing well over halfway up the slab, so two pitches are suggested.",
+    "has_belay": false,
+    "kind": null
+   },
+   {
+    "label": "2",
+    "grade": null,
+    "lengthM": null,
+    "anchor": null,
+    "notes": "The short pillar, then easier, thinner ice, 30 to 40 m, topping out near a small tree on the left.",
+    "has_belay": false,
+    "kind": null
+   }
+  ]
+ }
+]
