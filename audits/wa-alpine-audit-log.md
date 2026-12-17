@@ -43046,3 +43046,46 @@ filed under area `wa_south_peak`), and `wa_south_ridge_6` (Aiguille de l'M).
   DELETE proposed.
 
 Next batch continues id-ascending from `wa_southeast_mox_peak_beckey_route_west_ridge`.
+
+---
+
+## 2026-12-17 — Pass 9, Batch 631
+
+Seven routes id-ascending from `wa_southern_man` through `wa_spider_mountain_north_face`:
+South Early Winters Spire (Southern Man), Dorado Needle (Southwest Buttress), Bonanza Peak
+Southwest Peak (Soviet Route), Spectre Peak (South Ridge "Spirited Away"), Sperry Peak (East
+Face (2002); Upper South Ridge), Spider Mountain (North Face, Kloke-Tindall Route). Re-reached
+`wa_southeast_mox_peak_se_rib` first (sorts before batch 630's stop point) — same already-flagged
+duplicate, not counted in this batch's 7.
+
+WebFetch again could not resolve any external host this run (mountainproject.com,
+cascadeclimbers.com, americanalpineclub.org, an OpenBeta mirror, even nps.gov/wikipedia/
+google.com all DNS-refused) — same recurring constraint as prior batches. Verification below is
+WebSearch-snippet-only, no primary-source read.
+
+**No confirmed errors; no SQL.**
+
+**Clean (4):** `wa_southern_man`'s FA/grade history (Allen/Falley/Kauffman 2008 aid, freed by
+Matthews/Burdo 2010 at 5.11d) matches a Cascade Climbers FA trip-report summary; the row's own
+text already correctly hedges the conflicting "Burdo freed it in 2009 at 5.12a" claim as
+unconfirmed, so nothing new. `wa_southwest_buttress`'s 5.8/9-pitch figures (Dorado Needle) match
+Mountain Project's primary listing; a Mountaineers.org page citing 13 pitches/5.7 is the outlier.
+`wa_sperry_peak_upper_south_ridge` stores no FA or coordinates — nothing to check.
+`wa_spider_mountain_north_face`'s FA (Dallas Kloke and Reed Tindall, 1972) is independently
+confirmed by a ski-descent writeup citing the same names/year for the original route.
+
+**Flagged for human review, not fixed (3):** `wa_soviet_route`'s stored FA date "Sept 10-12,
+1975" vs an AAJ snippet's single date "September 12, 1975" — plausibly the summit day of a
+multi-day push, not resolvable from a snippet alone. `wa_spectre_peak_south_route`'s FA party for
+"Spirited Away": the 2022 FA trip-report snippet names only "Joe Manning and a partner" at 5.8,
+while a 2025 second-ascent report credits "Sam Boyce and Joe Manning" at 5.9 (matching this row)
+— could be the later report just naming the unnamed partner, or a real discrepancy.
+`wa_sperry_peak_east_face`'s FA "Mike Preiss and M. Bunker, Sept 2002" has no external
+corroboration; a same-peak Mountain Project route named "East Face Variation" credits "M. Preiss
+and D. Preiss" with winter 1995 instead — different partner initial, earlier year, possibly a
+different line entirely (Sperry has multiple documented East Face lines) rather than a conflict.
+
+Coordinate sanity: all 7 routes' summit waypoints sit within normal survey variance (<0.6 km) of
+their parent peak's stored coordinate.
+
+Next batch continues id-ascending from `wa_spider_mountain_north_face`.
