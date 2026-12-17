@@ -1,0 +1,25 @@
+{
+ "wy_03_helium_wall": {
+  "_expect": {
+   "name": "Helium Wall",
+   "region": "Wyoming"
+  },
+  "blurb": "Helium Wall is a crag near Afton. Its roped routes are graded from 5.11 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/124679925/helium-wall",
+    "https://www.mountainproject.com/area/123669033/periodic-table"
+   ]
+  }
+ },
+ "_skipped": {
+  "wy_1_hoback_shield_left": "place: nearest incorporated town Jackson is 28.0 km away (>20 km limit)",
+  "wy_2_hoback_shield_right": "place: nearest incorporated town Jackson is 27.9 km away (>20 km limit)",
+  "wy_1_nautilus_area": "place: Story and Big Horn are unincorporated; nearest incorporated town Sheridan is 26.6 km away (>20 km limit)",
+  "wy_3_flying_h_ranch": "place: nearest incorporated town Cody ~60 km, Meeteetse ~55 km, Dubois ~70 km; also ice-only ranch location",
+  "wy_2_la_vaca": "place: nearest incorporated town Lander is 29.0 km away (>20 km limit); Sinks Canyon area",
+  "wy_6_broken_hearts_drainage": "place: nearest incorporated town Cody ~60 km, Meeteetse ~55 km (>20 km limit)",
+  "wy_barronette_peak_ice": "national park: Yellowstone National Park (parent)"
+ },
+ "_conflicts": {}
+}

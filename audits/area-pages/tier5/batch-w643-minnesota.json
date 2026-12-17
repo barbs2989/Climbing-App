@@ -1,0 +1,89 @@
+{
+  "mn_7_sunday_buttress": {
+    "_expect": {
+      "name": "Sunday Buttress",
+      "region": "Minnesota"
+    },
+    "blurb": "Sunday Buttress is a wall in Blue Mounds State Park, a few miles from Luverne in the southwest corner of Minnesota. It has six roped routes on quartzite, from 5.9 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105827322/sunday-buttress",
+        "https://www.mountainproject.com/area/105813164/prairie-walls-area",
+        "https://www.mountainproject.com/area/105812716/blue-mounds-state-park-luverne"
+      ]
+    }
+  },
+  "mn_bessie_the_cow": {
+    "_expect": {
+      "name": "Bessie The Cow",
+      "region": "Minnesota"
+    },
+    "blurb": "Bessie The Cow is a single boulder in the bouldering section of Blue Mounds State Park, near Luverne in southwest Minnesota. It sits a short step off the Bur Oak Trail and holds problems from V1 to V4 on quartzite.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106959303/bessie-the-cow",
+        "https://www.mountainproject.com/area/106763274/bur-oak-trail",
+        "https://www.mountainproject.com/area/105812716/blue-mounds-state-park-luverne"
+      ]
+    }
+  },
+  "mn_reznor_butress": {
+    "_expect": {
+      "name": "Reznor Butress",
+      "region": "Minnesota"
+    },
+    "blurb": "Reznor Butress is a small outcrop at Interstate State Park, beside the St. Croix River at Taylors Falls, Minnesota. Its base starts right at the water. There are six routes from 5.7 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201319813/reznor-butress",
+        "https://www.mountainproject.com/area/105812647/interstate-sp-taylors-falls"
+      ]
+    }
+  },
+  "mn_reservoir_dogs": {
+    "_expect": {
+      "name": "Reservoir Dogs",
+      "region": "Minnesota"
+    },
+    "blurb": "Reservoir Dogs is the northern end of the Sandstone Ice Park, in the town of Sandstone, Minnesota. It has six mixed routes, graded M5 to M8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106916016/reservoir-dogs",
+        "https://www.mountainproject.com/area/106915985/sandstone-ice-park"
+      ]
+    }
+  },
+  "mn_stewart_creek_boulders": {
+    "_expect": {
+      "name": "Stewart Creek Boulders",
+      "region": "Minnesota"
+    },
+    "blurb": "Stewart Creek Boulders is a bouldering area along Stewart Creek in the Duluth area of Minnesota.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120070023/stewart-creek-boulders",
+        "https://www.mountainproject.com/area/111642705/duluth-area"
+      ]
+    }
+  },
+  "mn_bc_s_wilderness_challenge_bwcaw": {
+    "_expect": {
+      "name": "BC's Wilderness Challenge (BWCAW)",
+      "region": "Minnesota"
+    },
+    "blurb": "BC's Wilderness Challenge is a cliff in the Boundary Waters Canoe Area Wilderness, reached from the Gunflint Trail northwest of Grand Marais, Minnesota. It has six climbs: two boulder problems from VB to V3 and four roped routes from 5.7 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107292072/bcs-wilderness-challenge-bwcaw",
+        "https://www.mountainproject.com/area/202186827/gunflint-trail"
+      ]
+    }
+  },
+  "_skipped": {
+    "mn_monkey_wrench_boulder": "Skink Boulders parent page says CLOSED TO CLIMBING (Scientific & Natural Area, Swede's Forest)",
+    "mn_point_o_rocks": "Access Issue box: private land closed to climbing"
+  },
+  "_conflicts": {
+    "mn_bc_s_wilderness_challenge_bwcaw": "stored rock tonalite, page says granite (https://www.mountainproject.com/area/107292072/bcs-wilderness-challenge-bwcaw); rock not named in blurb"
+  }
+}

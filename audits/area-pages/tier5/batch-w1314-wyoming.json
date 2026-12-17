@@ -1,0 +1,24 @@
+{
+ "wy_brown_wall_the": {
+  "_expect": {"name": "Brown Wall, The", "region": "Wyoming"},
+  "blurb": "The Brown Wall is a granite crag near Cody. It has eight roped routes graded from 5.10 to 5.13.",
+  "rock": "granite",
+  "review": {"sources": ["https://www.mountainproject.com/area/108508516/the-brown-wall", "https://www.mountainproject.com/route/108508531/the-bolus"]}
+ },
+ "wy_cellular_service_wall": {
+  "_expect": {"name": "Cellular Service Wall", "region": "Wyoming"},
+  "blurb": "Cellular Service Wall is a north-facing granite crag near Cody. It has eight roped routes graded from 5.8 to 5.13.",
+  "rock": "granite",
+  "aspect": "N",
+  "review": {"sources": ["https://www.mountainproject.com/area/109546898/cellular-service-wall", "https://www.mountainproject.com/area/106159177/lower-canyon-granite"]}
+ },
+ "_skipped": {
+  "wy_1_kashmir_area": "Sinks Canyon State Park: approach starts from the Main Wall parking (state park); page does not show it is outside the park",
+  "wy_3_pronghorn_pinnacle": "place: nearest incorporated town Lander is about 29 km away (over 20 km)",
+  "wy_bunker_the": "place: nearest town Laramie about 22.7 km (over 20 km); also mixes boulder problems with roped routes",
+  "wy_glacial_boulder": "Yellowstone National Park",
+  "wy_gaudi_park": "crag's own name contains park",
+  "wy_grade_ii_wall": "Sinks Canyon State Park: approach starts at the Rise parking area in the state park"
+ },
+ "_conflicts": {}
+}

@@ -1,0 +1,39 @@
+{
+  "ma_nubble_the": {
+    "_expect": {
+      "name": "Nubble, The",
+      "region": "Massachusetts"
+    },
+    "blurb": "The Nubble is a granite outcrop at the mouth of Westport Harbor in Westport, Massachusetts. It has six boulder problems, running from VB up to V10.",
+    "rock": "granite",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106013130/the-nubble",
+        "https://www.mountainproject.com/area/106013127/westport-river"
+      ]
+    }
+  },
+  "ma_11_lori_wall": {
+    "_expect": {
+      "name": "Lori Wall",
+      "region": "Massachusetts"
+    },
+    "blurb": "Lori Wall is a bouldering wall in the Painted Wall and First Overlook section of the Jerusalem Road Boulders, within Wendell State Forest in Wendell, Massachusetts. It has six problems on gneiss, graded from V0 to V2. The approach follows the New England Trail, curving to the left, until the wall comes into view ahead and a short cut down the slope reaches its base.",
+    "rock": "gneiss",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123087731/11-lori-wall",
+        "https://www.mountainproject.com/area/123052789/painted-wallfirst-overlook-areas"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_starbag_boulder": "Under Hammond Pond (excluded area)",
+    "ma_cuba_boulder": "Under Hammond Pond (excluded area)",
+    "ma_mosquito_walls": "Under Hammond Pond (excluded area)",
+    "ma_lower_wall_middle": "Under Hammond Pond (excluded area)",
+    "ma_eliminator_boulder": "Under Hammond Pond (excluded area)",
+    "ma_alcove_entrance_boulder": "Under Hammond Pond (excluded area)"
+  },
+  "_conflicts": {}
+}

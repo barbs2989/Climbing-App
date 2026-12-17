@@ -823,6 +823,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     every number in a line appears in that route's own text, no two-rope wording (the
     `audit:rappel-one-rope` pattern) and no stated drop past one rope's reach, and a line opening *None* must read as none to `rappelsAreNone`
     while any other line must not.
+  - **Trap the checks could not see (2026-12-16 review):** the fixed two-rope sentence (*"A single rope
+    does not reach the stations…"*) passed the checks on routes whose text gives a one-rope option for
+    PART of the descent (*"the first works on a single rope"*, *"or one 80 m"*, the Diamond's *"one
+    double-rope or two single-rope rappels"*). 24 of about 2,000 lines, found by two readers plus a
+    sweep, were taken out before writing; one already written was corrected. A future fill must not
+    use that sentence where the route's own text says *single rope*, *one rope* or *80 m* anywhere.
+    Also check `rappels` is still empty on the LIVE row before writing (`enrich:apply` overwrites):
+    `scripts/oneoff/rappel-gap-live-filter.mjs`.
   - The render half is `descentMentionsRappel()` in `lib/rappelText.js`: the empty box now says the
     descent notes mention rappelling and that the breakdown is what is missing.
 - **`audit:rappel-one-rope`** — the RAPPELS section describes ONE rope only (owner note, 2026-11-26).
@@ -1367,3 +1375,10 @@ editor and saving shrank every distance by 1.6x and raised every height by 3.3x.
 untouched box submits the stored number itself (`_o` in `SuggestFix.tsx`).
 
 **Follow-up (same day): the summit sits at the route's own one-way distance.** Of the 463 mountain routes with waypoints but no profile, most lacked only the summit's `distMi`; research agents filled about 1 route in 10 (SummitPost, The Mountaineers and Mountain Project refuse automated reads). The route's stored trailhead-to-summit distance is the end of that leg by definition, so `measureByPins` uses it, refusing when a stated waypoint lies between it and 1.5x it. 343 -> 530 routes (snapshot census, `measure-trip-profile-coverage.mjs --snapshot`, no DB slot).
+
+**Follow-up (2026-12-16): loops and traverses (section 10).** `tripProfile()` returned "not an out and back" for every
+route whose way down is another walk: 138 mountain routes, 25 of them with stated distances. A one-way route now draws
+its legs up only, to the LAST stated summit (a traverse's earlier summits are leg ends), MEASURED, not split (the
+route's distance is the whole outing). It draws no partial legs, because a loop's farthest stated waypoint can lie on
+the way down: measured on the real 138, 18 draw; the rest have no waypoints (91) or no summit distance or trailhead.
+Trap: the first version ended at the FIRST summit, so the Three Sisters traverse stopped at South Sister.

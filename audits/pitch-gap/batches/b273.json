@@ -1,0 +1,567 @@
+{
+ "skip_reasons": {
+  "bc_gondolarium_cruising_the_cableways": "terse, no grades or detail per pitch",
+  "bc_gondolarium_the_fondleers": "terse text, vague pitch descriptions",
+  "bc_grub_street_rosebud": "no grades or lengths, vague pitch text"
+ },
+ "bc_gilligan_s_island_ladder_direct": {
+  "area": "bc_gilligan_s_island",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "lengthM": 28,
+    "notes": "Leaves straight up from the ladder and tracks the rappel line. Begins with easy jug-hauling that settles into relaxed climbing, with a couple of technical cruxes: pulling around an arete and finishing out of a corner."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 29,
+    "notes": "From just left of the anchor, climb a corner system, pass a two-bolt belay, and follow easy but thoughtful slab to the top. Graded roughly 5.10b. An easier variation goes up and left to join the 5.8 on the right."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200804793"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200804793": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_gilligan_s_island_ladder_direct.txt"
+   },
+   "changed": "Wrote both pitches; P2 grade is approximate in the text so left in notes. About 12 bolts total.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_gilligan_s_island_madness": {
+  "area": "bc_gilligan_s_island",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "notes": "Follows a line immediately right of a neighbouring route, sharing its first bolt and then branching right at the fork. Bolted with chain anchors."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "crux": true,
+    "notes": "Directly up from the belay and above the chains, then left under a roof (the crux), past a dihedral onto a slab finish with some moss. Short and stout."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203876475"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203876475": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_gilligan_s_island_madness.txt"
+   },
+   "changed": "Wrote both pitches; text is brief and gives no lengths or bolt counts.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_gilligan_s_island_no_panic_in_the_titanic": {
+  "area": "bc_gilligan_s_island",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11b",
+    "lengthM": 40,
+    "crux": true,
+    "notes": "Move up and left from the belay, staying left to avoid joining a neighbouring route to the right. Bolts lead into a big roof, passed under and to its left before pulling onto a small ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Mossy slab at 5.7 or 5.8. It can mostly be skipped by going left and up ledgy blocks from the belay, reaching over to clip the bolt if the slab is too wet. Can be linked with the last pitch of a neighbouring route, so pick a line that avoids other parties."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203453025"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203453025": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_gilligan_s_island_no_panic_in_the_titanic.txt"
+   },
+   "changed": "Wrote both pitches; P2 grade is a range so kept in notes. 19 bolts overall.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_gilligan_s_island_ravens_call": {
+  "area": "bc_gilligan_s_island",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a",
+    "crux": true,
+    "notes": "Walk the ledge rightward to its far end. The opening moves by the belay are hard, then big holds carry you through a daunting roof. A harder bolted line to the right is also 5.11a."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "notes": "Starts as 5.8 choss, then turns into clean, enjoyable face. Traverse right to the belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "anchor": "tree",
+    "notes": "A short pitch ending at a tree belay. Walk off afterwards."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201369472"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201369472": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_gilligan_s_island_ravens_call.txt"
+   },
+   "changed": "Wrote all 3 pitches; lengths not given per pitch.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "bc_goat_wall_starters": {
+  "area": "bc_goat_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 20,
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "An optional extra pitch when snow allows. Find the first bolt and climb a featured slab toward the second, reaching a loose slanting ledge with a two-bolt anchor. Two bolts plus gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 20,
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "notes": "Featured slabs go up and right 8 m to the first bolt, then up and left past two more to a two-bolt anchor on a small ledge. Can be linked with pitch 1."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 29,
+    "bolts": 6,
+    "anchor": "2 bolts",
+    "notes": "Bolts cross a small overlap, then the line drifts left toward the main right-facing corner. Smear the corner, then a layback crack on gear higher up ends at a two-bolt belay stance on the left wall. Six bolts plus gear."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "lengthM": 29,
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "Keep going up the corner to the first bolt, then a leftward step (5.9) begins a rising traverse to the second. Pass a third bolt up and left, take a broken groove straight up and a thin finger crack, and end with a bolt-protected slab move (5.9) to the two-bolt anchor capping the wall. Five bolts plus gear."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114367593"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114367593": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_goat_wall_starters.txt"
+   },
+   "changed": "Wrote all 4 pitches.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "bc_gobsmacking_wall_hunters_moon": {
+  "area": "bc_gobsmacking_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Starts as a neighbouring route does, then continues left past the large ledge to the arete. After a tricky slab move a concealed dike offers brief respite; clip its single bolt. From the dike go right and up a thin crack that turns into a flare, a short interesting section needing creative solutions. Slab then leads to a treed ledge. Doubles to #1 Camalot, one #2, many thin placements."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "notes": "A face crack at 5.10, often dirty, up to the anchors shared with the neighbouring route."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106148284"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106148284": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_gobsmacking_wall_hunters_moon.txt"
+   },
+   "changed": "Wrote both pitches; grade of P1 not stated in the text (route 5.11d), no lengths given.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_golden_gate_crag_rest_in_peace": {
+  "area": "bc_golden_gate_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "lengthM": 18,
+    "notes": "A flaring crack past a small bulge, a little spooky, protected by small gear and nuts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "lengthM": 25,
+    "notes": "A finger crack that widens, so save some #3s for the top."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "lengthM": 20,
+    "notes": "Finger to small-hand crack."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121179903"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121179903": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_golden_gate_crag_rest_in_peace.txt"
+   },
+   "changed": "Wrote all 3 pitches.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "bc_gomer_wall_the_generator": {
+  "area": "bc_gomer_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+",
+    "bolts": 9,
+    "anchor": "2 bolts",
+    "notes": "The crux is low, pulling a bolt-protected roof about 3 m off the ground; a second hard spot comes near the anchors (going right is easier than left). Nine bolts, two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "bolts": 6,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Easy fourth and low fifth class on lichen-covered, partly loose rock, past a few bolts, reaches the real climbing: a vertical face with mini roofs pinching into a right-facing, off-vertical corner. Keep the bolt line over your left shoulder, exit onto the face, clip the second and third bolts, pull under the larger top roof, and traverse airily left over your last bolt, finishing through a gap in the roof to the chains. Loose blocks; the top belay is hanging and awkward, so wear a helmet. Long draws on the first four bolts help. Six bolts, two-bolt anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118748179"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118748179": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_gomer_wall_the_generator.txt"
+   },
+   "changed": "Wrote both pitches; both are under 30 m. The text advises not linking them (rope drag).",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_gonzales_creek_wall_candyland": {
+  "area": "bc_gonzales_creek_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "bolts": 4,
+    "notes": "Opens on jugs along the right edge of the thin buttress, then mixes stemming, laybacking and face moves on bolts and gear up it to an anchor on a small ledge to the left. Technical, with several cruxes. Four bolts, about 25 m."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "bolts": 3,
+    "notes": "Follow the little buttress via cracks and face holds to a crux of stemming or laybacking past two bolts. Easy to link with pitch 1. Three bolts, about 20 m."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10c",
+    "bolts": 6,
+    "notes": "A crack above the belay leads up; work rightward at the first chance, clip one bolt, and keep stemming upward to an engaging step onto the main face. The slab above is cruxy, protected by bolts, and easily aided, ending at an anchor. Six bolts, about 25 m."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "bolts": 6,
+    "notes": "The first bolt has a hard move, then the slab relaxes. At an overlap, move left past a bolt to an anchor on a lovely ledge. Six bolts, about 30 m."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114550259"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114550259": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_gonzales_creek_wall_candyland.txt"
+   },
+   "changed": "Wrote all 4 pitches; lengths are marked approximate (about) so kept in notes. Descent: single-rope rappels, no station list.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "bc_gonzales_creek_wall_hungry_hungry_hippos": {
+  "area": "bc_gonzales_creek_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "bolts": 2,
+    "notes": "Use a neighbouring route to get to its right-facing corner. Traverse right by hand along the rail, mantle under a bolt, then walk the feet across to an anchor. Two bolts, about 20 m."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "bolts": 2,
+    "notes": "Past two bolts to a roof crux (small cam useful), then big holds, left to steep flake laybacks and the anchor. Two bolts, about 20 m. Linking the pitches is possible but stubborn."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114550111"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114550111": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_gonzales_creek_wall_hungry_hungry_hippos.txt"
+   },
+   "changed": "Wrote both pitches; lengths approximate so in notes.",
+   "pitch_count_found": 2,
+   "other_findings": "stored route grade 5.11a is above both pitch grades (10b, 10d)"
+  }
+ },
+ "bc_gonzales_creek_wall_roll_the_dice": {
+  "area": "bc_gonzales_creek_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12c",
+    "bolts": 3,
+    "crux": true,
+    "notes": "Starts just right of the bay, under a bolt. Face holds and cracks reach a ledge, where a thin crux gets you to the dike above. Three bolts, about 25 m."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11d",
+    "bolts": 7,
+    "notes": "A layback flake leads to a technical crux where the corner pinches out. Above the flake, a ramp heads back left to an anchor that a neighbouring route shares. Seven bolts, about 25 m."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11c",
+    "bolts": 6,
+    "notes": "Sustained, featured slab directly overhead. A dike eventually offers relief and leads up and right to an anchor. Six bolts, about 25 m."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11a",
+    "bolts": 4,
+    "notes": "Straight above to a flake and easier ground, finishing up or right in a shallow dihedral shared with a neighbour. Four bolts, about 20 m."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/115410584"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115410584": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_gonzales_creek_wall_roll_the_dice.txt"
+   },
+   "changed": "Wrote all 4 pitches; lengths approximate so in notes.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "bc_gonzales_creek_wall_snakes_and_ladders": {
+  "area": "bc_gonzales_creek_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "Gain the corner from the right and leave it leftward when possible, with a gear belay by a stump higher up. The original start joins via ledges about 10 m up the gully to the right. About 20 m."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "bolts": 2,
+    "notes": "The curving corner above, then a thin slabby ramp traversing left to a bolted belay. Two bolts, about 25 m."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11a",
+    "bolts": 6,
+    "crux": true,
+    "notes": "Strong dike features lead rightward and up to a ledge with a bolted belay. Reaching the first bolt takes committing moves. Six bolts, about 20 m."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "bolts": 1,
+    "notes": "More dike features on the right reach easier terrain and a ramp that goes to the top. One bolt, about 20 m."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114550343"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114550343": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_gonzales_creek_wall_snakes_and_ladders.txt"
+   },
+   "changed": "Wrote all 4 pitches; lengths approximate so in notes.",
+   "pitch_count_found": 4,
+   "other_findings": "stored grade 5.11b is above all pitch grades (top 5.11a)"
+  }
+ },
+ "bc_grad_wall_career_path": {
+  "area": "bc_grad_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "notes": "Start atop the boulder, clip its bolt, then step airily onto the wall. Climb up, cross right beneath a bulge, climb a groove, and finish by crossing left onto slab."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 20,
+    "anchor": "2 bolts",
+    "notes": "From the belay climb to the roof, where one tricky but well-protected move gets over it. A blocky ladder leads to a flake, finishing at a two-bolt anchor on the wall's top corner."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119857501"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119857501": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_grad_wall_career_path.txt"
+   },
+   "changed": "Wrote both pitches; no per-pitch grades in text. Descent two rappels or a walk off, not a station list.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_grand_wall_base_area_aged_in_oak": {
+  "area": "bc_grand_wall_base_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a",
+    "notes": "Reach the right side of the access ramp and clip a bolt, then head left along ledges and up the face on bolts, with possible gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "bolts": 5,
+    "notes": "Up and left past five bolts to a stance with a belay station."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107252097"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107252097": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_grand_wall_base_area_aged_in_oak.txt"
+   },
+   "changed": "Wrote both pitches. A possible continuation onto a neighbouring route is stated uncertainly and left out; the descent is two rappels, not a station list.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "bc_grand_wall_base_area_friendly_lizard": {
+  "area": "bc_grand_wall_base_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "A sustained fingers layback that tends to surprise leaders. A bolted anchor at the top. Carry plenty of finger-size cams."
+   },
+   {
+    "pitch": "2",
+    "notes": "From the anchor, traverse left around trees to a ledge around the corner, then climb a right-facing corner. Loose holds, moss and lichen; a few moves of 5.9. The anchor is a faded series of slings behind a flake, so bring sling material for the trees nearby."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116632925"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116632925": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_grand_wall_base_area_friendly_lizard.txt"
+   },
+   "changed": "Wrote both pitches; no lengths. A variation, Hangup, is not described as a pitch.",
+   "pitch_count_found": 2,
+   "other_findings": "P2 has no real anchor in the text's account"
+  }
+ },
+ "bc_grand_wall_base_area_the_spectre": {
+  "area": "bc_grand_wall_base_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "notes": "Face climbing up a dark slab and a corner feature, finishing with a rightward traverse to a bolted belay on a good stance. All bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11d",
+    "crux": true,
+    "notes": "Step right from the belay, then steep juggy cracks, technical moves, a traverse along a steep wall and delicate climbing to an arete and a stance. All bolts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10c",
+    "notes": "Big flakes that turn into liebacking. Cross right beneath a chimney to a hidden-ish belay above a big stump. A single rack and quickdraws suffice."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10c",
+    "notes": "A lengthy dihedral that takes about .5-size cams for a long way before thinning and getting technical on the upper half. Bring one #3, doubles from .2 to #2, triples of .4 and .5, and nuts."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203595201"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203595201": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_grand_wall_base_area_the_spectre.txt"
+   },
+   "changed": "Wrote all 4 pitches (the text says 3 in its overview but lists 4). Descent: three full rappels with two ropes or an 80 m, not a station list.",
+   "pitch_count_found": 4,
+   "other_findings": "overview says 3 pitches; four are listed"
+  }
+ },
+ "bc_great_white_2_chalk_addiction": {
+  "area": "bc_great_white_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "Easy crack up to the top of some blocks."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "notes": "Opens somewhat in your face before easing midway."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106218813"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106218813": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_great_white_2_chalk_addiction.txt"
+   },
+   "changed": "Wrote both pitches; text is brief. Six bolts per pitch with anchors; a 60 m rope barely reaches the ground (knot the ends).",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ }
+}

@@ -259,6 +259,20 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     so a guard firing on exactly the right rule read as a miss. Match on a FAIL **line**, not from
     its start.
 - **`check:wp-styles`** asks whether the app can *draw* every kind of waypoint it *recognises*.
+  - **Section 5: one look per type (owner, 2026-12-16: "the trailhead looks different than the other trailhead
+    waypoints. Make the consistency a rule").** Storm King's North Face stores one waypoint (a camp), so its map drew
+    the trailhead from `approach_logistics` and the summit from the peak's coordinate, both HOLLOW and DASHED (the
+    `derived` variant from #1185) at 22/24px beside solid 20px pins. `wpDivIcon` now has no variant: the section fails
+    a parameter list other than `(L,t,size,ring,disc)`, a dashed/hollow/derived branch in its body, a call with more
+    than 5 arguments, and any call in root/lib/src that passes a size without a selection `ring` (the editor's active
+    pin, the base-check-in spot). Injection cases 11 and 12 measured caught. It reads every app file that calls
+    `wpDivIcon` directly, not through `readAppFile`, because WalkInMap and TrailDrawMap are not MOVED children.
+    Not covered: `Route3DView` draws its own pins (one style per type already, no derived variant).
+  - **The icons are drawn, not typed (2026-12-16).** Section 2 used to fail an emoji glyph; WP_STYLE no longer has
+    glyphs, so it now fails a WP_STYLE type with no `WP_SVG` entry (the Crag draws `DiscIcon`) and a `glyph:` field
+    coming back. Section 4 counts `data-wp-icon="<Type>"` on the rendered page instead of the old characters, and the
+    unstyled fallback is `data-wp-icon="unknown"`. Measured: deleting Pass from WP_SVG fails section 2 (section 4 stays
+    green, since the type is still named on the hollow ring); breaking the attribute fails section 4 for all six.
   - **Section 2b measures whether two types can be TOLD APART** (owner, 2026-10-24: "the legend waypoints are too similar in color"). Every colour was a different hex string, so nothing failed, but Campsite and Approach were 8.2 apart in CIEDE2000, which reads as one purple on a 20px pin. The section resolves each `WP_STYLE` colour through `C` and fails any pair under **18**, a floor just under Summit vs Hazard (19.5), the closest pair among the familiar colours. Twelve categories is close to the limit for colour alone: a search of the sRGB cube for all twelve plus the grey fallback found at best 20.6, so don't try to raise the floor much. The glyph stays the primary signal. Injections 9 (Approach back to `C.indigo`) and 10 (an unknown `C.` token) are caught.
   Two maps in `ClimbMatchCore.jsx` describe waypoint types and were maintained separately:
   `WP_TYPE_MAP` turns ~30 raw spellings into a canonical type (`"lake"` → `Water`), and

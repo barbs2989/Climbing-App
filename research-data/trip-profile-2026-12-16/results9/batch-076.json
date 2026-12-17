@@ -1,0 +1,258 @@
+[
+ {
+  "id": "wa_cutthroat_peak_a_virtuous_circle",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Only a time (10 minutes on the PCT from Rainy Pass to a creek, 2-3 hours car to route); no distance published."
+ },
+ {
+  "id": "wa_cutthroat_the_swarm",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "South Buttress pullout is 1.5 mi west of Washington Pass by road; no trail distance to the base is published."
+ },
+ {
+  "id": "wa_golden_horn_east_face",
+  "trailhead": "Rainy Pass north trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Rainy Pass north trailhead",
+    "elev": 4800,
+    "distMi": 0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/golden-horn"
+    ],
+    "note": "WTA names the north trailhead at Rainy Pass and gives 4,800 ft"
+   },
+   {
+    "type": "Junction",
+    "name": "Cutthroat Pass",
+    "distMi": 5,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/golden-horn",
+     "https://www.mountaineers.org/activities/routes-places/pacific-crest-trail-routes/rainy-pass-to-snowy-lakes"
+    ],
+    "note": "WTA says about 5 mi from the trailhead; Mountaineers listing also gives 5 mi from Rainy Pass. Pass height left out, sources differ"
+   },
+   {
+    "type": "Water",
+    "name": "Snowy Lakes",
+    "distMi": 10.9,
+    "sources": [
+     "https://www.theoutbound.com/washington/backpacking/camp-at-snowy-lakes",
+     "https://www.mountaineers.org/activities/routes-places/pacific-crest-trail-routes/rainy-pass-to-snowy-lakes",
+     "https://www.wta.org/go-hiking/hikes/golden-horn"
+    ],
+    "note": "Outbound 21.74 mi round trip halved (spur at 10.5, lakes about half a mile on); Mountaineers backpack 22.0 mi round trip and WTA 23.0 agree within 10%"
+   }
+  ],
+  "unresolved": "No source gives a distance to the base of this route or the summit."
+ },
+ {
+  "id": "wa_golden_horn_northeast_arete",
+  "trailhead": "Rainy Pass north trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Rainy Pass north trailhead",
+    "elev": 4800,
+    "distMi": 0,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/golden-horn"
+    ],
+    "note": "WTA names the north trailhead at Rainy Pass and gives 4,800 ft"
+   },
+   {
+    "type": "Junction",
+    "name": "Cutthroat Pass",
+    "distMi": 5,
+    "sources": [
+     "https://www.wta.org/go-hiking/hikes/golden-horn",
+     "https://www.mountaineers.org/activities/routes-places/pacific-crest-trail-routes/rainy-pass-to-snowy-lakes"
+    ],
+    "note": "WTA says about 5 mi from the trailhead; Mountaineers listing also gives 5 mi from Rainy Pass. Pass height left out, sources differ"
+   },
+   {
+    "type": "Water",
+    "name": "Snowy Lakes",
+    "distMi": 10.9,
+    "sources": [
+     "https://www.theoutbound.com/washington/backpacking/camp-at-snowy-lakes",
+     "https://www.mountaineers.org/activities/routes-places/pacific-crest-trail-routes/rainy-pass-to-snowy-lakes",
+     "https://www.wta.org/go-hiking/hikes/golden-horn"
+    ],
+    "note": "Outbound 21.74 mi round trip halved (spur at 10.5, lakes about half a mile on); Mountaineers backpack 22.0 mi round trip and WTA 23.0 agree within 10%"
+   }
+  ],
+  "unresolved": "No source gives a distance to the base of this route or the summit."
+ },
+ {
+  "id": "wa_castle_peak_pasayten_east_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wa_castle_peak_pasayten_north_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wa_gully_1",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wa_gully_2",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wa_mount_adams_avalanche_white_salmon_glaciers",
+  "trailhead": "Cold Springs",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Cold Springs",
+    "elev": 5600,
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r06/giffordpinchot/recreation/trails/trail-183-south-climb",
+     "https://www.summitpost.org/route/155590/south-spur.html"
+    ],
+    "note": "South Climb trailhead at Cold Springs campground, 5,600 ft per route text and search snippet"
+   }
+  ],
+  "unresolved": "No source states a distance to the Avalanche Glacier basin or bowl. The Round the Mountain junction is about 1 mi (WTA) vs 1.75 mi (another guide), so it is left out."
+ },
+ {
+  "id": "wa_mount_adams_pinnacle_glacier_headwall",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Riley Camp round trip is 10.0 mi (WTA) but no distance to the PCT junction or Pinnacle Glacier moraines is published."
+ },
+ {
+  "id": "wy_a_shimmering_abstraction",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_medicine_crow",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_electrical_circuits",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_shink_schock",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_big_horn_feat",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_hornmaster",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_lazy_bones",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_los_huesos",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_boulder_island_8_routes",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Only approximate 3/4 mi to the portage signs plus a swim; no plain distance."
+ },
+ {
+  "id": "wy_sw_side",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Only approximate 3/4 mi to the portage signs plus a swim; no plain distance."
+ },
+ {
+  "id": "wy_attritus",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_the_snake",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_kim_schmitz_memorial_route",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Garnet Canyon fork is about 3 mi from Lupine Meadows (NPS, MP) but no source gives the base of this route."
+ },
+ {
+  "id": "wy_magpie_acres",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Garnet Canyon fork is about 3 mi from Lupine Meadows (NPS, MP) but no source gives the base of this route."
+ },
+ {
+  "id": "wy_hand_crack",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_red_desert_varnish",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_plausible_deniability",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_unnamed",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_drama_free_zone",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ },
+ {
+  "id": "wy_hard_sayn_not_knowin",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "No source found that states a distance for this approach."
+ }
+]

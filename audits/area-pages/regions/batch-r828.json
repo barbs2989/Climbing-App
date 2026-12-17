@@ -1,0 +1,36 @@
+{
+ "sd_nacho": {
+  "_expect": {
+   "name": "Nacho",
+   "region": "South Dakota"
+  },
+  "blurb": "Nacho is a cluster of four sport walls in Spearfish Canyon, South Dakota, where limestone bands cap the steep canyon slopes. Every one of the 22 climbs is a bolted sport route, with most of them at 5.11 and the rest spread from 5.10 up to 5.13. The routes are long and pumpy, mostly around 30 metres. The Main wall holds the most climbs, and the Cheetos wall, the Encarnacion pillar and the Pillar of Eagle Powers add a few each. The walls take the sun from the morning until about half past three, so Nacho is climbed in the canyon's cold months.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122314385/nacho",
+    "https://www.mountainproject.com/area/105714282/spearfish-canyon",
+    "https://www.mountainproject.com/area/122314547/cheetos-wall"
+   ]
+  }
+ },
+ "sd_north_canyon_wall": {
+  "_expect": {
+   "name": "North Canyon Wall",
+   "region": "South Dakota"
+  },
+  "blurb": "North Canyon Wall is the main cliff of Falling Rock, a canyon with limestone walls near Rapid City, South Dakota. Sport routes make up most of its 22 climbs, with a handful of trad lines, and nearly all fall between 5.8 and 5.11, with 5.10 the most common grade. Climbing in the canyon is vertical and shorter than half a rope length, and most routes here are in the sun all day. The Main Wall holds the most climbs. The Intimacy Wall is a separate, easier wall tucked deeper in the drainage; it starts with a big low roof, is a little less than vertical above it, and gets early sun before staying cool.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105714312/north-canyon-wall",
+    "https://www.mountainproject.com/area/116147412/intimacy-wall",
+    "https://www.mountainproject.com/area/105714240/falling-rock"
+   ]
+  }
+ },
+ "_skipped": {
+  "or_humbug_cliff": "only one fetched page (Mountain Project) found about the cliff; no second page",
+  "or_trillium_lake_crag_mosquito_butte": "only one usable fetched page; the page does not name the rock and no second page about the crag found",
+  "qc_laurentides_du_nord": "no fetchable page about the region or its sub-areas; the one topo found returned 404",
+  "tx_miller_springs_bouldering": "only pages about the parent Miller Springs and Lake Belton; none about the bouldering region itself"
+ }
+}

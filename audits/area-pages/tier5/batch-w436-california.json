@@ -1,0 +1,100 @@
+{
+  "ca_scodie_spire": {
+    "_expect": {
+      "name": "Scodie Spire",
+      "region": "California"
+    },
+    "blurb": "Scodie Spire is a small trad spire in the southern Sierra, beside Highway 178 between Ridgecrest and Kernville, at about 5,660 feet. There are five routes: three at 5.9, one at 5.10 and one at 5.11, and one of the 5.9 lines includes an A3 aid section. The base is reached by a steep uphill trek of around 2.6 miles that crosses class 3 ground and gains more than 2,000 feet.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/120933768/scodie-spire",
+        "https://www.mountainproject.com/approach-trail/120933787/approach-to-scodie-spire"
+      ]
+    }
+  },
+  "ca_sonora_pass_ice_and_mixed": {
+    "_expect": {
+      "name": "Sonora Pass",
+      "region": "California"
+    },
+    "blurb": "Sonora Pass is a small set of winter ice and mixed lines along Highway 108 near the top of the pass, at roughly 9,600 feet in the Sierra. There are five routes: two at WI2, two at WI3 and one at WI4. Two of the lines are top-rope ice falls, while the others are trad leads, including a snow-filled gully and a steep line that carries a serious X rating.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125429577/sonora-pass-ice-and-mixed",
+        "https://www.mountainproject.com/area/107299550/sonora-pass-highway-108"
+      ]
+    }
+  },
+  "ca_twins_boulders": {
+    "_expect": {
+      "name": "Twins Boulders",
+      "region": "California"
+    },
+    "blurb": "Twins Boulders is a pair of blocks within Buttermilks Main, part of the Buttermilk Country bouldering near Bishop in the Eastern Sierra, at about 6,500 feet. They lie a short walk downhill from Iron Man Boulder, passing Grovel Roof Boulder on the way. There are five problems, four at V0 and one at V1, spread across the left twin and the right twin.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201663627/twins-boulders",
+        "https://www.mountainproject.com/area/106132808/buttermilks-main"
+      ]
+    }
+  },
+  "ca_dna_boulder": {
+    "_expect": {
+      "name": "DNA Boulder",
+      "region": "California"
+    },
+    "blurb": "DNA Boulder is a small boulder with an overhanging face, part of the Woodcrest Ridge group of the Nut Tree boulders in the Bay Area's Wine Country, near Vacaville. It has five problems, running from V3 up to V9, with two around V5 and one at V8. It belongs to a cluster of four boulders reached by a faint trail after a second gate along the gravel path from the road, about 50 yards on foot beyond that gate.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119338431/dna-boulder",
+        "https://www.mountainproject.com/area/120301665/woodcrest-ridge-boulders"
+      ]
+    }
+  },
+  "ca_cattle_drive_rock": {
+    "_expect": {
+      "name": "Cattle Drive Rock",
+      "region": "California"
+    },
+    "blurb": "Cattle Drive Rock is a boulder roughly 15 feet tall on Woodcrest Ridge, part of the Nut Tree boulders in the Bay Area's Wine Country near Vacaville. Its west face is topped by an overhanging roof that juts out several feet. There are five problems from V0 to V3, including highball face lines and traverses. The boulder sits about 30 yards to the left of the main path, around five minutes' walk from the road.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105734471/cattle-drive-rock",
+        "https://www.mountainproject.com/area/120301665/woodcrest-ridge-boulders"
+      ]
+    }
+  },
+  "ca_boulder_of_bloody_madness_the": {
+    "_expect": {
+      "name": "Boulder of Bloody Madness, The",
+      "region": "California"
+    },
+    "blurb": "The Boulder of Bloody Madness is one of the boulders on Woodcrest Ridge, in the Nut Tree boulders near Vacaville in the Bay Area's Wine Country. It sits uphill from Stonewall Rock, about a one to two minute hike. There are five problems, spanning V2 to V5, with two at V5. A rockfall removed most of the face.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105734489/the-boulder-of-bloody-madness",
+        "https://www.mountainproject.com/area/120301665/woodcrest-ridge-boulders"
+      ]
+    }
+  },
+  "ca_storm_drain_cats_boulder_the": {
+    "_expect": {
+      "name": "Storm Drain Cats Boulder, The",
+      "region": "California"
+    },
+    "blurb": "The Storm Drain Cats Boulder is a top-rope boulder in Culp Valley, in the San Diego County desert, at about 3,500 feet. It stands beside the developed trail that heads north from the campground. There are five top-rope routes, ranging from easy fifth class up to 5.9. The boulder is fairly tall for bouldering and the ground below holds many rocks and sharp trees.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/116800578/the-storm-drain-cats-boulder",
+        "https://www.mountainproject.com/area/106116317/culp-valley"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_steel_rails_boulder": "no fetched page names Steel Rails Boulder or Valley of the Dolls (checked Riverside Area, Box Springs Mountain Reserve, Scotty's Backyard, Pigeon Pass, Sandals Hillside, VOTM Bouldering (a different place in San Diego County)); could not find even one page about the crag"
+  },
+  "_conflicts": {
+    "ca_cattle_drive_rock": "stored rock is sandstone but https://www.mountainproject.com/area/105734471/cattle-drive-rock says a basalt boulder",
+    "ca_storm_drain_cats_boulder_the": "stored rock is tonalite but the parent page https://www.mountainproject.com/area/106116317/culp-valley describes Culp Valley as granite bouldering"
+  }
+}

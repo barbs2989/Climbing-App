@@ -1,0 +1,403 @@
+{
+ "ab_mt_bourgeau_from_bourgeau_lake": {
+  "area": "ab_mt_bourgeau",
+  "set": {
+   "overview": "Mount Bourgeau is a long out-and-back on trail the whole way. It is technically a Class 1 scramble, little more than a hike. The trail passes Bourgeau Lake and Harvey Pass, then heads east to the summit at 9,616 ft (2,931 m). A fairly clear path leads all the way up the western slopes.",
+   "approach": "Expect a broad, firmly packed, slippery trail. About 700 m of height is gained at an easy to moderate grade, and Bourgeau Lake is 7.5 km along, around 2 hours. Beyond the lake, a gap to the west leads past a second lake; then veer left toward Harvey Pass, which lies 2 km further on and 300 m above Bourgeau Lake. Forest covers about 16 km of the round trip.",
+   "descent_text": "Return the same way as the ascent, back over Harvey Pass and down past Bourgeau Lake to the trailhead. The round trip is 24 km, so keep energy and daylight in reserve for the long walk out.",
+   "season": "Jul-Sep",
+   "hazards": [
+    "Cold, windy summit even when the valley is mild",
+    "Very long day of 24 km round trip",
+    "Small trailhead lot fills early"
+   ],
+   "approach_logistics": {
+    "trailhead": "Bourgeau Lake trailhead (Trans-Canada Highway)",
+    "trailheadDirection": "Look for the signed parking area on the Trans-Canada Highway's south side, about 13 km west of Banff and just beyond the point where the highway turns into a divided road. Drivers heading from Banff can use a highway turnaround. Since the lot is small and fills quickly, get there early."
+   },
+   "gain_ft": 4921,
+   "dist_km": 12
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4921,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://10adventures.com/scrambling/banff-national-park/mount-bourgeau-scramble",
+      "retrieved_at": "2026-12-17",
+      "fact": "over 1,500 m (about 4,920 ft) of gain on the 24 km round trip"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 12,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://10adventures.com/scrambling/banff-national-park/mount-bourgeau-scramble",
+      "retrieved_at": "2026-12-17",
+      "fact": "24 km round trip (page text); its own GPS file measures 22.4 km return"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://10adventures.com/scrambling/banff-national-park/mount-bourgeau-scramble",
+    "https://en.wikipedia.org/wiki/Mount_Bourgeau"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ab_mount_brazeau_south_glacier": {
+  "area": "ab_mount_brazeau",
+  "set": {
+   "overview": "The normal route climbs the south and southwest slopes from the Brazeau Icefield. It is low-angle glacier travel over one to two days. Slopes run 20 to 25 degrees, with a short 30 degree section near the top, and the summit is easily reached. Crevasses on the icefield are often hidden. The peak is often combined with Valad Peak and Mt Henry Macleod, a simple snow traverse south along the ridge.",
+   "approach": "Start from a bivy at the southwest edge of the icefield. Cross the crevassed southwest toe of the icefield, probing and choosing the route with care. Once on the flat glacier, go to Brazeau first, then loop back to camp over Valad and Henry Macleod.",
+   "descent_text": "Descend the same way as the ascent, back down the south and southwest slopes to the icefield and your bivy. Probe and rope up again across the crevassed toe of the icefield on the way out.",
+   "season": "Jun-Sep",
+   "hazards": [
+    "Many crevasses on the icefield toe and plateau, many of them hidden",
+    "Whiteouts are common on the glacial plateau",
+    "Loose rock and rockfall on the south face snow and ice",
+    "Significant avalanche potential depending on snow; climb early in cool temperatures",
+    "Cold high camp"
+   ],
+   "approach_logistics": {
+    "trailhead": "Poboktan Creek trailhead (Icefields Parkway)",
+    "trailheadDirection": "The trailhead is on the left of Highway 93 (Icefields Parkway), 72 km south of Jasper or about 165 km north of the Trans-Canada. Elevation is 1,540 m. A backcountry use permit from a Jasper National Park visitor centre is needed to bivouac."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/south-glacier-of-mt-brazeau-alpine-ii/738118",
+    "https://parks.canada.ca/pn-np/ab/jasper/activ/passez-stay/arrierepays-backcountry/sugg-sentiers_trip-ideas/poboktan"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ab_mount_columbia_east_face": {
+  "area": "ab_mount_columbia",
+  "set": {
+   "overview": "This is the summer route up the east face from the icefield, the same line as the spring ski route. It is rarely climbed in summer. The face is a fairly sustained 45 degrees, steepest near the middle rock band, and a short wind-scoured ridge leads to the summit.",
+   "approach": "From the Saskatchewan Glacier side, park in an unsigned lot near the Big Bend, cross the bridge and walk 1 km upstream, then follow a trail into the woods. Cross the river near the canyon by log jam or a calf-deep ford, then gain the glacier and the icefield. From the Athabasca Glacier, park at the toe, walk the tourist trail, and enter the glacier at the guided-group-only sign. Follow the snow-coach road, go climber's right to pass icefalls one and two, cross the Snow Dome serac runout and climb the ramp in the third icefall. On the icefield, head for a low saddle halfway in (the Trench, with crevasses near it), then aim for the south edge of the east face.",
+   "descent_text": "Descend the same face. Deep snow forced glissading on the lower face, and the snow was back to ankle depth on the flat. Then cross the icefield and return by your approach.",
+   "hazards": [
+    "East-facing face wind-loads and softens quickly; slab slides are possible",
+    "Many poorly covered transverse crevasses above the ramp on the Athabasca approach",
+    "Athabasca approach crosses the runout of the Snow Dome seracs",
+    "Whiteout navigation is difficult on the endless icefield; carry GPS and compass",
+    "Alpine start advised"
+   ],
+   "approach_logistics": {
+    "trailhead": "Big Bend lot (Icefields Parkway)",
+    "trailheadDirection": "The unsigned lot is near the Big Bend on the Icefields Parkway, at 52 deg 10.352' N, 117 deg 3.858' W. For the Athabasca Glacier approach, park at the toe of the glacier instead. Call the Jasper park office for a bivouac camping permit."
+   },
+   "gain_ft": 7387,
+   "dist_km": 20.7
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7387,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/east-face-in-summer/1047281",
+      "retrieved_at": "2026-12-17",
+      "fact": "+7,387 ft gain on a recorded one-way track, 29 h; high point 12,271 ft; uncertain which approach it started on"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 20.7,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/east-face-in-summer/1047281",
+      "retrieved_at": "2026-12-17",
+      "fact": "12.84 mi one-way recorded track"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/east-face-in-summer/1047281"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ab_mount_edith_normal_route": {
+  "area": "ab_mount_edith",
+  "set": {
+   "overview": "With three summits and limestone rock, Mount Edith is reached by following the Cory Pass trail, then breaking off at the rocky pass toward North Peak, which is the true summit. A full traverse takes in North, Centre and South peaks. At the col below North Peak, cairns mark the right chimney to follow. On South Peak you must squeeze through a tunnel that has good holds. Among the listed climbs is a Three Summits Scramble graded 4th class.",
+   "approach": "Begin at the Fireside picnic area: head for the lot's east edge, cross the bridge by the old fireplace, and turn right onto the signed Cory Pass trail. The trail runs through forest before a left turn into a steep opening stretch. After reaching a ridge, bear right and pass one brief section needing hands. A trail forking right at Cory Pass is the Edith scramble, and no signs mark the way beyond.",
+   "descent_text": "From the South Peak, go back through the tunnel to the col, then down to the Cory Pass trail, which makes a small circuit. Return down the Cory Pass trail to the picnic area.",
+   "season": "Jun-Sep",
+   "hazards": [
+    "Exposure on the traverse; helmet strongly recommended",
+    "No signage once off the Cory Pass trail; routefinding is hard",
+    "Easy to lose the way coming off the top"
+   ],
+   "approach_logistics": {
+    "trailhead": "Fireside Picnic Area (Bow Valley Parkway)",
+    "trailheadDirection": "Heading west on the Trans-Canada Highway out of Banff, take the exit onto the Bow Valley Parkway (1A) and turn right. The first right after that goes into Fireside Picnic Area, and the trailhead stands at the bridge along the lot's east side."
+   },
+   "gain_ft": 4449,
+   "dist_km": 6.3
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4449,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.10adventures.com/scrambling/banff-national-park/mount-edith/",
+      "retrieved_at": "2026-12-17",
+      "fact": "1,356 m cumulative gain on its GPS file (about 4,450 ft)"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.3,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.10adventures.com/scrambling/banff-national-park/mount-edith/",
+      "retrieved_at": "2026-12-17",
+      "fact": "12.6 km return per GPS file, 5-6 h"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.10adventures.com/scrambling/banff-national-park/mount-edith/",
+    "https://www.mountainproject.com/area/106115229/mount-edith"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ab_mount_edith_cavell_west_ridge": {
+  "area": "ab_mount_edith_cavell",
+  "set": {
+   "overview": "The two standard routes on Mount Edith Cavell are the 5.3 east ridge and a moderately difficult scramble up the west ridge. The usual traverse climbs the east ridge and descends the west. The summit is 3,363 m, about 1,663 m (5,456 ft) above the 1,700 m base. The full traverse day is 21.6 km.",
+   "approach": "Start on the paved Cavell Meadows trail and moraine path from the end of Cavell Road, and follow it to the east col. That is about 1 hour 15 minutes and 563 m of gain, and it is the approach for the east ridge.",
+   "descent_text": "From the third summit, the west-ridge scramble heads to the Edith Cavell/Sorrow col over scree where no hands are needed. Continue to the very bottom of the col, otherwise cliffs will stop you. Next the bowl leads down to Verdant Pass, with some big rock steps near its base.",
+   "hazards": [
+    "Very loose scree in the descent bowl",
+    "Loose debris falls on parties below, so space out",
+    "Cliff bands below if you leave the col line early",
+    "Falling rock and ice remain hazards in the Cavell area"
+   ],
+   "approach_logistics": {
+    "trailhead": "Cavell Road trailhead (end of Cavell Road)",
+    "trailheadDirection": "From Jasper, go 7 km south on Highway 93, turn right onto 93A and travel 5.4 km, then turn right onto the 14 km Cavell Road. It is narrow with tight switchbacks; no trailers or large motorhomes. Cavell Road is closed Nov 1 to May 15 each year."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://giantsgate.com/destinations/mount_edith_cavell/",
+    "https://parks.canada.ca/pn-np/ab/jasper/activ/experience/sentiers-trails/cavell"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ab_mount_fairview_fairview_mountain_trail": {
+  "area": "ab_mount_fairview",
+  "set": {
+   "overview": "A trail runs all the way to the summit of Fairview Mountain, one of the easiest ascents at Lake Louise. From Saddleback Pass, a side trail goes through a stand of larches, then switchbacks up a talus slope to the top.",
+   "approach": "The Saddleback trail begins close to the Lake Louise boathouse, a wide signed path. A steep shortcut around 3 km along cuts 250 m before it merges with the main trail again, and larches take over from pines higher up. Following the main trail brings you to Saddleback Pass, and a side trail there heads off to the summit.",
+   "descent_text": "Return the same way down the trail, back through the larches to Saddleback Pass and down the broad path to the Lake Louise boathouse. Stay on the trail and avoid shortcuts across fragile subalpine ground.",
+   "hazards": [
+    "Heavy crowds; the Lake Louise lot fills fast",
+    "Fragile subalpine terrain: avoid shortcuts across it"
+   ],
+   "approach_logistics": {
+    "trailhead": "Saddleback trail (Lake Louise)",
+    "trailheadDirection": "Lake Louise parking fills quickly. A shuttle bus runs about 15 minutes from the overflow lot on Highway 1 to the lake. The trail starts near the boathouse."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://www.bobspirko.ca/LakeLouise/MtFairview/MtFairview.htm"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ab_mount_indefatigable_south_peak": {
+  "area": "ab_mount_indefatigable",
+  "set": {
+   "overview": "An unmaintained trail, decommissioned in 2005, leads to the South Peak and is now well used. The summit is 100 m past a repeater station along a narrow ridge with slight exposure. The route leaves the lot along the east shore of Upper Kananaskis Lake and finishes on a stony ridge.",
+   "approach": "From the lot, go briefly along the east shore of Upper Kananaskis Lake to the side trail for Indefatigable, 300 m from the lot. The trail is braided and follows a rocky spur for 300 m. Yellow flagging marks the south peak junction. Then follow the trail through trees, up a grassy slope and along a stony ridge. Go left up a slope topped by a cliff, where it is easier to go left (south). Reach the ridge crest and the repeater station.",
+   "descent_text": "Descend by the trail along the crest. At a cairn there is a weak spot in the cliff band; climbing down straight beneath the cairn is easier. After that, get back on the main trail and walk out to the lot.",
+   "hazards": [
+    "Trail has been closed many times for grizzly activity; carry bear spray",
+    "Narrow ridge with slight exposure beyond the repeater station",
+    "Cliff band on the descent"
+   ],
+   "approach_logistics": {
+    "trailhead": "North Interlakes Day Use (Kananaskis Lakes Trail)",
+    "trailheadDirection": "Drive to the end of Kananaskis Lakes Trail and park at the North Interlakes Day Use area. It is reached by paved Highway 40 or by the gravel Smith-Dorrien road (Highway 742). No permit or parking pass is required."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://bobspirko.ca/Kananaskis/MtIndefatigable/IndefatigableSouth.htm",
+    "https://summitpost.org/mount-indefatigable/154593"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ab_mount_kidd_standard_route": {
+  "area": "ab_mount_kidd",
+  "set": {
+   "overview": "A steep slog. The route follows a terrace trail, crosses a creekbed and climbs beside a waterfall into a big bowl. Scree and rock slabs lead to the summit ridge, then a short ridge walk reaches the top. Views are limited on the way. The peak has two summits; the north is the true summit and both have moderate scramble routes.",
+   "approach": "From the Galatea Creek lot, hike up the Terrace (Galatea) trail for about an hour. Cross a creekbed and ascend alongside a waterfall to reach the bowl below the summit. Then go straight up a steep slope.",
+   "descent_text": "Return by the same route, down the bowl and past the waterfall to the terrace trail and the Galatea Creek lot. The last 300 vertical metres are loose scree, so take care on the way down.",
+   "season": "Jun-Sep",
+   "hazards": [
+    "Loose scree on the last 300 vertical metres",
+    "Hot, dry slog with no water in summer",
+    "Active grizzly country; carry bear spray",
+    "Galatea Creek trail has had seasonal closures"
+   ],
+   "approach_logistics": {
+    "trailhead": "Galatea Creek Day Use (Highway 40)",
+    "trailheadDirection": "Take Highway 40 from the Trans-Canada Highway, about 33 km south, to Galatea Creek Day Use on the right. There are restrooms. No permit or parking fee."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://bobspirko.ca/Elbow/MtKidd/MtKidd.html",
+    "https://summitpost.org/mount-kidd/150889"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ab_lady_macdonald_lady_macdonald_trail": {
+  "area": "ab_lady_macdonald",
+  "set": {
+   "overview": "A steep trail climbs to the old tea house site on the ridge, then an exposed narrow ridge leads to a false summit and the true summit. Past the bench, the summit route is unmaintained, with sheer drops and loose rock, for experienced scramblers only. The ridge from the false summit looks very narrow and jagged, with awkward downclimbs. The crux is the exposed traverse to the true summit.",
+   "approach": "Follow the Cougar Creek trail for 0.8 km, then branch onto the Lady Macdonald trail. Climb steep zig-zags through a rocky area, following orange tape past a split, to the tea house site and weather station after about 2.5 hours. Above the tea house the path splits: straight up the ridge crest is very exposed, while a lower route beneath the ridge is easier to the false summit.",
+   "descent_text": "Descend the way you came. About 15 minutes below the tea house the path splits: left is the ascent trail, and right follows a steeper ridge. Take care to pick the ascent trail.",
+   "hazards": [
+    "Narrow exposed ridge with drops and loose rock beyond the bench",
+    "Very little water on the trail"
+   ],
+   "approach_logistics": {
+    "trailhead": "Cougar Creek / Mount Lady Macdonald lot (Canmore)",
+    "trailheadDirection": "The lot is in Canmore, near Elk Run Boulevard. It is busy and fills, so start early."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://bobspirko.ca/Canmore/MtLadyMacdonald/LadyMacdonald.html",
+    "https://www.travelalberta.com/listings/lady-macdonald-trail-28423",
+    "https://www.10adventures.com/hikes/canmore/lady-macdonald-tea-house/"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ab_mt_rundle_summit_west_flank": {
+  "area": "ab_mt_rundle_summit",
+  "set": {
+   "overview": "The standard Banff-side route takes the gently sloping right-hand profile seen from town. It is non-technical but very steep hiking to the 9,675 ft (2,949 m) summit. A constructed trail crosses the forest and switchbacks through a cliff band. The Central Gully marks the end of trail and the start of scrambling. Cross the gully, go up the forested ridge, then follow the Dragon's Back and a scree slog to the summit ridge. Go 100 m right along the crest to the cairn.",
+   "approach": "Leave your vehicle at Bow Falls day-use area, cross the bridge, then follow Golf Course Road for 350 m to the kiosk at the Spray River East trailhead. Walk 100 m west and choose the branch farthest east, going uphill. After 600 m on Spray River East, a junction on the left marks the Mount Rundle Trail. Its built path crosses a forested slope, and a dozen switchbacks appear after nearly an hour. The Central Gully is where the trail finishes.",
+   "descent_text": "Retrace the route exactly. At the Central Gully, stay on the marked trail and follow the yellow markers. There is no alternate descent into either gully.",
+   "hazards": [
+    "Do not climb the Central Gully: smooth slabs where several people have died",
+    "Cliff band above the first switchbacks; fatal falls when descending climbers missed the trail",
+    "Cornices on the summit ridge in snow",
+    "Slippery when wet; loose gravel on the Dragon's Back with steep cliffs on both sides"
+   ],
+   "approach_logistics": {
+    "trailhead": "Bow Falls Day-use Area (Spray River bridge)",
+    "trailheadDirection": "Drive toward the Bow Falls viewpoint and Banff Springs Golf Course, and the Spray River bridge on that road is by the trailhead. Use the Bow Falls Day-use Area for parking. Downtown Banff is a 20-minute walk away."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://parks.canada.ca/pn-np/ab/banff/activ/escalade-scrambling/rundle"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ab_mount_sir_douglas_west_ridge": {
+  "area": "ab_mount_sir_douglas",
+  "set": {
+   "overview": "The West Ridge is listed Alpine III, 5.5. It goes up the small northwest glacier below some ice-fall hazard to a col, then follows the west ridge. Rock is loose and snow patchy. About 1,500 ft of glacier and steep snow or ice leads to the col, then 2,000+ ft of 4th and 5th class on the ridge. The final 1,000 ft is exposed and hard to protect.",
+   "approach": "Hike to Burstall Pass, about 7.5 km. There is no trail past the gravel flats. Head south toward South Burstall Pass, over a spur, then up a scree ramp. It is about 4 hours to a bivy on the moraine below the right-hand glacier. Bivy on the west side below the northwest glacier, where good water is close by.",
+   "descent_text": "Descend the west ridge with rappels; stations are in place on the way down. An alternative is to follow the ridge over small towers to a small summit, then descend to a col and 10 minutes of scree north into the valley.",
+   "hazards": [
+    "Extreme hanging ice forces the route to stay glacier-left",
+    "Ice fall and rock fall at night in warm temperatures",
+    "Very loose rock on the ridge and the glacier tongue",
+    "Ice steps and cornices when late in the season",
+    "Active grizzly country; carry bear spray"
+   ],
+   "approach_logistics": {
+    "trailhead": "Burstall Pass trailhead (Spray Lakes Road)",
+    "trailheadDirection": "From Canmore Nordic Centre, drive 42 km south on Spray Lakes Road (gravel) and turn right into the Burstall Pass trailhead. No climbing permit or parking pass is needed in Peter Lougheed Provincial Park."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://summitpost.org/mount-sir-douglas/150941",
+    "https://summitpost.org/sir-douglas-w-ridge/170044",
+    "https://acmgmcrarc.blogspot.com/2005/08/mcr-sir-douglas-w-ridge.html"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ },
+ "ab_mount_sparrowhawk_standard_route": {
+  "area": "ab_mount_sparrowhawk",
+  "set": {
+   "overview": "A difficult hike or easy scramble. A trail leads to Read's Ridge, then scree climbs the back side, and a steep final scree chute leads off the summit block. The summit has a weather/communications device anchored by a thin cable.",
+   "approach": "The trail begins across the road from the lot. After about 1 km, reach a cairned junction: straight goes to the basin below Mt Bogart, left goes to Sparrowhawk or Read's Tower. Make a very steep climb of about 300 m to Read's Ridge. Head for Read's Tower, turn left into the basin when level, ascend the gully near the tower, then climb 500 m of scree to the col right of the summit, where a shed stands.",
+   "descent_text": "Descend the way you came. Take the loose scree chute below the summit carefully, then retrace the scree, the gully by Read's Tower and the trail back to the lot.",
+   "season": "Jul-Sep",
+   "hazards": [
+    "Final scree chute is the hardest section, loose in places, and a problem if snow-covered",
+    "Strong winds common on the summit",
+    "Ice and snow on the steep rock can slow the ascent"
+   ],
+   "approach_logistics": {
+    "trailhead": "Sparrowhawk Day Use Area (Smith-Dorrien Trail)",
+    "trailheadDirection": "From the Canmore Nordic Centre, go west on Smith-Dorrien (Highway 742) for 22.7 km. Sparrowhawk Day Use Area is on the right and has toilets. The trailhead is across the road."
+   }
+  },
+  "review": {
+   "sources": [
+    "https://www.10adventures.com/scrambling/kananaskis/mount-sparrowhawk-scramble/",
+    "https://www.bobspirko.ca/SmithDorrien/MtSparrowhawk/Sparrowhawk.html"
+   ],
+   "confidence": "medium",
+   "notes": "new-mountaineering pages 2026-12-17: facts researched, prose written from the fact list only"
+  }
+ }
+}

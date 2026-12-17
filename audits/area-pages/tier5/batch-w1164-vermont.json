@@ -1,0 +1,36 @@
+{
+  "vt_arborist_the": {
+    "_expect": {
+      "name": "Arborist, The",
+      "region": "Vermont"
+    },
+    "blurb": "The Arborist is a gneiss bouldering spot near Winhall. It has five problems graded from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119089668/the-arborist",
+        "https://www.mountainproject.com/area/119041267/left-vale"
+      ]
+    }
+  },
+  "vt_butchers_crag_east": {
+    "_expect": {
+      "name": "Butchers Crag East",
+      "region": "Vermont"
+    },
+    "blurb": "Butchers Crag East is a crag near Johnson. It has five roped routes graded from 5.7 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114502751/butchers-crag-east",
+        "https://www.mountainproject.com/area/114502742/butchers-crag"
+      ]
+    }
+  },
+  "_skipped": {
+    "vt_a_booty_wall_area": "Upper West parent page: parking closures/town mitigation note, Bolton Upper West raptor-closure area",
+    "vt_beken_kampestein": "Sunny Valley parent: town land/GMNF with approach from a golf course business parking lot; no clear public access",
+    "vt_bejesus_boulder": "Smugglers' Notch (state park)",
+    "vt_betula_boulder": "Bolton bouldering; own page says private property",
+    "vt_big_air_boulder": "list includes placeholder Laidback Steve V-easy that sets the VB bucket",
+    "vt_broken_swinger_boulder": "Smugglers' Notch (state park)"
+  }
+}

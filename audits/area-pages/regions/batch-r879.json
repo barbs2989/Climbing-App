@@ -1,0 +1,22 @@
+{
+ "or_wallowa_mountains": {
+  "_expect": {
+   "name": "Wallowa Mountains",
+   "region": "Oregon"
+  },
+  "blurb": "The Wallowa Mountains fill a corner of northeast Oregon, with trailheads out of Joseph and Halfway. The climbs here are mostly alpine routes, along with five scrambles and a single mountaineering objective, and they run from Class 2 and 3 up to about 5.7 through 5.10. Most peaks in the range can be reached by walk-up or scramble routes, and technical rock is limited to a few spots, including the Matterhorn's large west wall. Many walls stand from 100 to over 1,000 feet tall. The season runs roughly July through September because of the heavy snowpack. Lakes Basin, Benthos Buttress, the Matterhorn and Ice Lake Peaks are among the places with the most climbs.",
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/wallowa-mountains/171205",
+    "https://www.mountainproject.com/area/105917105/wallowa-mountains"
+   ]
+  }
+ },
+ "_skipped": {
+  "or_west_gully": "no fetched page about West Gully itself; the only pages found are about the parent Scorpion Buttress and individual routes, and the one access page is a permit page",
+  "pa_mdt_otter_creek_to_shanks_mare": "searches turned up nothing on this place; no pages fetched that describe it",
+  "pa_valley_green": "the only substantive page is its parent, Wissahickon Valley Park, and it gives Valley Green one line with no detail",
+  "pa_washington_run_gorge_perryopolis": "only one substantive page, and it is mostly about which crags are closed; no second page about the gorge",
+  "qc_a_lac_blanc": "only the parent Les Contreforts page was readable; the regional federation topo PDF would not parse"
+ }
+}

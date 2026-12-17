@@ -1,0 +1,25 @@
+{
+ "ri_suicide_boulder": {"_expect": {"name": "Suicide Boulder", "region": "Rhode Island"},
+  "blurb": "Suicide Boulder is a bouldering spot near Lincoln. It has six problems graded from V2 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106890152/suicide-boulder", "https://www.mountainproject.com/area/105913161/lincoln-woods"]}},
+ "ri_upper_tomato": {"_expect": {"name": "Upper Tomato", "region": "Rhode Island"},
+  "blurb": "Upper Tomato is a bouldering spot near Lincoln. It has six problems graded from V0 to V1.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120687757/upper-tomato", "https://www.mountainproject.com/area/120726006/the-tomato-boulders"]}},
+ "ri_upper_try_again": {"_expect": {"name": "Upper Try Again", "region": "Rhode Island"},
+  "blurb": "Upper Try Again is a bouldering spot near Lincoln. It has six problems graded from V2 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113935202/upper-try-again", "https://www.mountainproject.com/area/105913161/lincoln-woods"]}},
+ "ri_creeping_tide_boulder": {"_expect": {"name": "Creeping Tide Boulder", "region": "Rhode Island"},
+  "blurb": "Creeping Tide Boulder is a bouldering spot near Narragansett. It has six problems graded from V1 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203797151/creeping-tide-boulder", "https://www.mountainproject.com/area/113887632/bass-rock"]}},
+ "ri_shin_buster_face": {"_expect": {"name": "Shin Buster Face", "region": "Rhode Island"},
+  "blurb": "Shin Buster Face is a bouldering spot near Lincoln. It has six problems graded from V0 to V1.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109611703/shin-buster-face", "https://www.mountainproject.com/area/112507321/shin-buster-boulder"]}},
+ "ri_sink_or_swim_wall": {"_expect": {"name": "Sink or Swim Wall", "region": "Rhode Island"},
+  "blurb": "Sink or Swim Wall is a bouldering spot near Lincoln. It has six problems graded from V3 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120262771/sink-or-swim-wall", "https://www.mountainproject.com/area/112540800/pond-cave-area"]}},
+ "_skipped": {
+  "ri_troll_toll": "page list holds a project entry (Troll Toll Project V8-9) the stored upper grade rests on",
+  "ri_lower_boulders": "page list holds a V-easy placeholder entry (Easy Boulder)"
+ },
+ "_conflicts": {}
+}

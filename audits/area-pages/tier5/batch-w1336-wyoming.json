@@ -1,0 +1,37 @@
+{
+ "wy_roadkill": {
+  "_expect": {
+   "name": "Roadkill",
+   "region": "Wyoming"
+  },
+  "blurb": "Roadkill is a bouldering spot near Cody. It has five problems graded from V1 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/127256879/roadkill",
+    "https://www.mountainproject.com/area/108389369/rattlesnakesphinx"
+   ]
+  }
+ },
+ "wy_runaway_truck_ramp": {
+  "_expect": {
+   "name": "Runaway Truck Ramp",
+   "region": "Wyoming"
+  },
+  "blurb": "Runaway Truck Ramp is a crag near Ten Sleep. It has five roped routes graded from 5.10 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108222391/runaway-truck-ramp",
+    "https://www.mountainproject.com/area/108222337/dry-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "wy_sawmill_canyon": "Access Issue box: easiest access over private land and bridge; Sinks Canyon (state park side) crag",
+  "wy_routt": "place unsure: nearest incorporated town Encampment 47.5 km (over 20 km); also mixes boulder problems with roped routes",
+  "wy_specter_wall": "single grade (all five 5.12)",
+  "wy_south_side_of_death_canyon": "Grand Teton National Park (skip by place)",
+  "wy_sphinx_wall": "within 1.0 km of Munitions Roof / Oblivion Roof (1.0 km / 0.6 km), Ten Sleep raptor closure rule; nearest town Ten Sleep 19.7 km",
+  "wy_salutations_wall": "Jackson Hole ski resort land; approach by paid gondola/tram on resort land (consistent with First Round Wall Right and North Side)"
+ },
+ "_conflicts": {}
+}

@@ -110,6 +110,13 @@ const CLASSIC_GUIDE_STARS = 3, CLASSIC_CLIMBER_STARS = 3.5;
 function isAreaClassic(r: AreaPageRoute) { return !!r.classic || (r.guide_stars != null && r.guide_stars >= CLASSIC_GUIDE_STARS) || (r.stars != null && r.stars >= CLASSIC_CLIMBER_STARS); }
 // Best first, as area_classics (0393) orders the areas above: the classic score, else guidebook stars, else ours.
 function classicQuality(r: AreaPageRoute) { return Number(r.classic_score ?? r.guide_stars ?? r.stars ?? 0); }
+// The discipline the Getting there map's crag pin draws (owner, 2026-12-16: the crag pin is the climb's discipline icon):
+// ONE discipline when every climb here is it ("rock" split by style, the way catOf does), else none, which draws the
+// carabiner. A crag of sport and trad is not a sport crag.
+function pinDisc(routes: AreaPageRoute[] | null | undefined): string | null {
+  const ds = new Set((routes || []).map(r => { const d = String(r.discipline || "").toLowerCase(); return d === "rock" ? String(r.style || "trad").toLowerCase() : d; }).filter(Boolean));
+  return ds.size === 1 ? [...ds][0] : null;
+}
 function areaClassics(routes: AreaPageRoute[]) {
   return routes.filter(isAreaClassic).sort((a: AreaPageRoute, b: AreaPageRoute) => (b.classic ? 1 : 0) - (a.classic ? 1 : 0) || classicQuality(b) - classicQuality(a) || (b.guide_stars || 0) - (a.guide_stars || 0) || (b.stars || 0) - (a.stars || 0) || a.name.localeCompare(b.name));
 }
@@ -209,7 +216,7 @@ export interface AreaPageProps {
 }
 // THE HEADER CARD'S BUTTONS: Save area, Area tree and Fire map are ONE size (owner, 2026-11-18: "fire map needs to be
 // the same size as save area") -- 34px, the height Save was given on 2026-11-14 -- and one width; only the colour differs.
-const HEAD_BTN: CSSProperties = { flexShrink: 0, boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5, height: 34, minWidth: 100, padding: "0 12px", borderRadius: 9, fontSize: 12, fontWeight: 800, cursor: "pointer", lineHeight: 1, whiteSpace: "nowrap" };
+const HEAD_BTN: CSSProperties = { flex: "1 1 auto", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5, height: 34, minWidth: 0, padding: "0 9px", borderRadius: 9, fontSize: 12, fontWeight: 800, cursor: "pointer", lineHeight: 1, whiteSpace: "nowrap" };
 export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uElevN, uElevUnit, uDistMi, booked, onToggleSave, onToggleWish, onLog, onDrill, onFinder, onNear, onObjectives, onAllAreas, onOpenRoute, onOpenReport, onJumpToArea, C, onAddClimb, onAddArea, TopContributors, onViewContributor, onFireMap, onSuggestAreaEdit, myId, PartnerRow, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, notify, onStartCrew, onCrewsHere, onGroupsHere, onGroupEvent, openCrewCountAt, headerNav}: AreaPageProps) {
   const [wrongOpen, setWrongOpen] = useState(false);
   // RAISE A WARNING (0662): the sheet where a signed-in climber files a time-limited access or hazard warning here.
@@ -549,7 +556,7 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
           return (
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 12, paddingTop: 12, borderTop: "1px solid " + C.border }}>
               {headerNav ? headerNav.back : null}
-              <div style={{ marginLeft: "auto", display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 8, minWidth: 0 }}>{save}{log}{tree}{guide}{fire}</div>
+              <div style={{ marginLeft: "auto", flex: "1 1 0", display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 6, minWidth: 0 }}>{save}{log}{tree}{guide}{fire}</div>
             </div>
           );
         })()}
@@ -602,7 +609,7 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
       {/* GETTING THERE -- the one drive control on the area page: the words first, then the map. ONLY where a
           destination is actionable: "Directions to Colorado" routes you to a state centroid. A crag, peak or
           wall has somewhere you can actually park (check:area-surfaces reads this gate). */}
-      {["crag", "peak", "wall"].includes(area.area_type) ? section(<AreaGettingThere area={area} C={C} onEdit={editOn} flat trailRoute={(routes || []).find(r => String(r.area_id) === String(area.id)) || null} />) : null}
+      {["crag", "peak", "wall"].includes(area.area_type) ? section(<AreaGettingThere area={area} C={C} onEdit={editOn} flat disc={pinDisc(routes)} trailRoute={(routes || []).find(r => String(r.area_id) === String(area.id)) || null} />) : null}
 
       {wide ? null : partnersEl}
 

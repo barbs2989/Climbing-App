@@ -1,0 +1,46 @@
+{
+ "tx_pecos_river_boat_ramp": {
+  "_expect": {
+   "name": "Pecos River Boat Ramp",
+   "region": "Texas"
+  },
+  "blurb": "Pecos River Boat Ramp sits on the east bank of the Pecos River in Texas, close to the Highway 90 bridge and around 40 miles west of Del Rio. The limestone walls here rise to as much as 250 feet. Nearly all of the climbing is sport, with a few trad lines and a single boulder problem. Grades run from 5.7 to 5.13, centred on 5.10 and 5.11. The rock is mostly vertical or slabby, with overhangs on the harder lines. Some routes never catch the sun. Lawless Wall holds the most climbs, followed by Whiskey Wall and Slain Buffalo Ledge.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112472534/pecos-river-boat-ramp",
+    "https://www.mountainproject.com/area/112472777/lawless-wall"
+   ]
+  }
+ },
+ "ut_ophir_canyon": {
+  "_expect": {
+   "name": "Ophir Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Ophir Canyon lies in the Oquirrh Mountains, in Utah's West Desert, near the former mining town of Ophir. The rock is mostly limestone, and every climb here is sport. Grades are centred on 5.10 and 5.11, with a smaller group of 5.8 and 5.9 routes and a handful at 5.12. The climbing is divided among a number of separate walls and crags rather than one big cliff. Portwoods Wall holds the most climbs, followed by Silveropolis Wall, with Ganja Wall, Addict Crag and Haunted Woods holding a few each.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107696908/ophir-canyon",
+    "https://www.mountainproject.com/area/105947432/portwoods-wall"
+   ]
+  }
+ },
+ "wa_upper_skagit_valley": {
+  "_expect": {
+   "name": "Upper Skagit Valley",
+   "region": "Washington"
+  },
+  "blurb": "The Upper Skagit Valley follows Highway 20 through the North Cascades, with crags strung along the Skagit River from around Newhalem toward Ross Lake. The rock is mostly solid gneiss. Almost all of the climbing is sport, with grades from 5.10 to 5.13 and the largest share at 5.12. Ryan's Wall holds the most climbs and faces west and south, in a wooded, steep valley. Diablo Wall comes next, and Newhalem Town Crags has a single trad route.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110834897/upper-skagit-valley",
+    "https://www.mountainproject.com/area/106116502/ryans-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_henry_mountains_the": "Only one fetchable page about the Henry Mountains climbing (and it gives no rock type); the other candidates were a 404 and a scraped site.",
+  "wa_lucid_boulders": "Only one real page (Mountain Project); the second candidate is a scraped mirror of it and no other page about the area could be found.",
+  "ut_cart_bridge_boulders": "Second source is a tourism-board article; only one real page."
+ }
+}

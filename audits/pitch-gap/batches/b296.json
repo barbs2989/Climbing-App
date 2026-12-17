@@ -1,0 +1,832 @@
+{
+ "skip_reasons": {
+  "ca_goat_rock_3_up_a_crook_without_a_paddle": "variation text relies on another route's pitches; no standalone per-pitch description",
+  "ca_gong_show_wall_not_the_father": "text is a tangle of variations per pitch, no single reliable line",
+  "ca_golden_trout_spire_dry_flyin": "stored table already as good as the text allows",
+  "ca_h_west_face_predator": "no per-pitch text",
+  "ca_harvey_s_wallbangers_right": "no per-pitch text"
+ },
+ "ca_god_s_grace": {
+  "area": "ca_wells_peak_rabbit_ears",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10-",
+    "bolts": 6,
+    "anchor": "bolted",
+    "notes": "Arete at the tower's right edge, left over a dike-slab, then cracks to a belay on a big rounded block. Six bolts plus gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "anchor": "bolted",
+    "notes": "Sustained slab straight up, about 10 or 11 bolts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9/10-",
+    "bolts": 7,
+    "anchor": "bolted",
+    "notes": "Up and right through a small roof/flake, then the face above. Seven bolts plus gear."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11a",
+    "anchor": "tree",
+    "crux": true,
+    "notes": "Face past six bolts, then right past 4-5 more through a blank smearing section that feels harder than its grade. Lieback corner above, then left onto a big ledge. Roughly 10-11 bolts plus gear."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10a R",
+    "anchor": "bolted",
+    "notes": "Off route-finding with the topo here. Left off the belay, up a crack, left along a dike to a thin right-leaning flake, over a small roof and left past a fragile flake. Gear to a bolted anchor; short."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "lengthM": 15,
+    "anchor": "gear",
+    "notes": "Traverse straight right for about 50 ft past bushes to a gear anchor in a handcrack flake. Short; an exit into the gully is possible from here."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.8 R",
+    "notes": "Steep face past one hard-to-spot old bolt, left to the corner, then bushy loose cracks."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.7",
+    "notes": "More bushy cracks to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111206761"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111206761": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_god_s_grace.txt"
+   },
+   "changed": "8 pitches with stated grades; bolt counts only where exact.",
+   "pitch_count_found": 8,
+   "other_findings": "Final three pitches are shared with other routes; descent is a third-class gully."
+  }
+ },
+ "ca_golden_idol": {
+  "area": "ca_key_hole_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "fixed KB",
+    "notes": "Left-trending flake, then a thin golden low-angle clean left-facing corner to a belay on a fixed knifeblade."
+   },
+   {
+    "pitch": "2",
+    "anchor": "tree",
+    "notes": "Short steep corner to a tree belay."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114529061"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114529061": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_golden_idol.txt"
+   },
+   "changed": "2 pitches, no grades or lengths.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_golden_opportunity": {
+  "area": "ca_ogre_aka_mt_hubris_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "About 100 ft of face climbing with small cracks and horns, many line choices, to a small ledge with a tiny pine."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "anchor": "pine",
+    "notes": "About 150 ft; right-trending flake system that takes cams and nuts well. Belay on a bigger ledge with a larger pine, or link into the next pitch."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.0",
+    "anchor": "pine",
+    "notes": "About 60 ft of easy ground, many options, to a large ledge with a large pine."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "notes": "Shared with Cosmic Wall."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6",
+    "notes": "Shared with Cosmic Wall."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113003854"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113003854": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_golden_opportunity.txt"
+   },
+   "changed": "5 pitches; last two only named as shared with another route, so thin notes.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "ca_golden_triangle": {
+  "area": "ca_flatiron_butte_shangri_la",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 15,
+    "anchor": "tree",
+    "notes": "From the snow's edge, up the obvious corner to a large pine."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 37,
+    "notes": "Traverse left on the ledge about 50 ft, then easy ground up and left of a roof to a ledge under a crack."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "lengthM": 61,
+    "notes": "Leave the anchor, step right at the loose blocks into a grubby white dihedral with a flake beside it, and follow it to the broad ledge across the face."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9+",
+    "lengthM": 37,
+    "notes": "Work up and left across a dirty dike ledge into a blocky corner system; a hand-crack gets through a small roof to a good stance."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "lengthM": 58,
+    "notes": "Clean dihedral past an offwidth, then easy ledges trending left to a ledge under a right-facing dihedral."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.10",
+    "lengthM": 58,
+    "notes": "Hollow flake into a dihedral, swing left around the arete on a jug, then a vegetated dihedral to the top. Trend right over blocky ground to the base of a left-trending ramp."
+   },
+   {
+    "pitch": "7",
+    "lengthM": 34,
+    "notes": "Vegetated ramp to a corner with a 5.8 offwidth, ending at an alcove with loose blocks."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Follow the loose line up left, passing a wide corner that has a hand crack inside."
+   },
+   {
+    "pitch": "9-10",
+    "lengthM": 91,
+    "notes": "Scramble left around a gendarme and a pine through blocky terrain, about 300 ft of easy fifth class, to the base of a hand crack."
+   },
+   {
+    "pitch": "11",
+    "grade": "5.4",
+    "lengthM": 18,
+    "notes": "Hand crack up to the summit ridge."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111983113"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111983113": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_golden_triangle.txt"
+   },
+   "changed": "10 entries covering 11 pitches (9 and 10 are one scramble in the text). Rappels not written.",
+   "pitch_count_found": 10,
+   "other_findings": ""
+  }
+ },
+ "ca_goode_adventure": {
+  "area": "ca_mt_goode",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 35,
+    "notes": "Broken corner past dirty ledges and a small bulge, then stay in the corner just right of a big detached block. Belay at a clear stance on medium cams and nuts. Easy fifth-class scrambling for about 100 ft leads to the start."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "lengthM": 35,
+    "crux": true,
+    "notes": "Move right into a shallow stone-filled chimney, pass a small roof, then climb the main right-facing corner on fingers and tips. Belay at a good stance on small and medium gear."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "lengthM": 38,
+    "notes": "Another move right, then the corner hand crack up to a break; cross it rightward and continue in hand and large-hand sizes to a stance under the offwidth."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10 A0",
+    "lengthM": 40,
+    "notes": "A few aid moves at the start on small brass nuts; the corner might stem at about 11c/d. Then a bucket flake, corner and left crack, a short offwidth, then rightward over broken ground to a big ledge."
+   },
+   {
+    "pitch": "5",
+    "notes": "Easy fifth class for 200+ ft to the summit; simul-climb or unrope."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121141774"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121141774": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_goode_adventure.txt"
+   },
+   "changed": "5 pitches; descent is a walk-off.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "ca_grand_sentinel_cosmopolis": {
+  "area": "ca_grand_sentinel",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 38,
+    "notes": "Right-leaning ramp to a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 38,
+    "notes": "Ledge traverse right, around a big block, belaying where it ends; a dihedral is on the left flank of the larger block overhead."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "lengthM": 38,
+    "notes": "Free the dihedral; stance belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "A3",
+    "lengthM": 50,
+    "anchor": "ledge",
+    "notes": "Aid the dihedral through a grassy section to a bivy ledge system."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6 A3",
+    "lengthM": 38,
+    "notes": "Reposition right, to the corner under a large flake. Aid the shifting corners next to the flake, one free move, stance belay."
+   },
+   {
+    "pitch": "6",
+    "grade": "A3",
+    "lengthM": 30,
+    "notes": "Aid the vertical crack and a right-leaning seam to another stance belay."
+   },
+   {
+    "pitch": "7",
+    "grade": "A2",
+    "lengthM": 43,
+    "notes": "Cracks and a small roof, with a fixed pin in place."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.6 A1",
+    "lengthM": 41,
+    "notes": "Cracks to a ledge."
+   },
+   {
+    "pitch": "9",
+    "grade": "A3",
+    "lengthM": 46,
+    "notes": "Aid more cracks to the walk-off ledge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203779855"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203779855": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_grand_sentinel_cosmopolis.txt"
+   },
+   "changed": "9 pitches; aid grades as stated.",
+   "pitch_count_found": 9,
+   "other_findings": ""
+  }
+ },
+ "ca_grand_sentinel_invisible_nebulae": {
+  "area": "ca_grand_sentinel",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "lengthM": 46,
+    "notes": "Hidden ramp climbing up and right."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 44,
+    "notes": "Layback."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.4",
+    "lengthM": 46,
+    "notes": "Easy ramp climbing."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 46,
+    "anchor": "ledge",
+    "notes": "Mostly easy ramp until a steeper crack at the end; belay at the top of the ramp."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10 A4",
+    "lengthM": 46,
+    "anchor": "ledge",
+    "notes": "The No Reverse Traverse: a vertical crack beneath a gap in the overhang is the switch to aid; pass a fixed pin, then traverse right to a ledge."
+   },
+   {
+    "pitch": "6",
+    "grade": "A4",
+    "lengthM": 30,
+    "bolts": 2,
+    "anchor": "vegetated ledge",
+    "crux": true,
+    "notes": "Aid up a ramp to the right, hook to another crack (the crux), cross right using a bolt to another crack, then a second bolt to pendulum down to a vegetated ledge."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.7",
+    "lengthM": 43,
+    "notes": "Chimney above."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.10b",
+    "lengthM": 38,
+    "anchor": "large ledge",
+    "notes": "Cracks joined by easy face, with a chimney at the end to the big ledge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203779472"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203779472": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_grand_sentinel_invisible_nebulae.txt"
+   },
+   "changed": "8 pitches; no reverse traverse is the aid committing section.",
+   "pitch_count_found": 8,
+   "other_findings": ""
+  }
+ },
+ "ca_grand_sentinel_robbins_chouinard_a_k_a_north_face": {
+  "area": "ca_grand_sentinel",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8 A1",
+    "lengthM": 46,
+    "notes": "Start in a seasonal-waterfall gully that climbs up and left to a big chockstone."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9 A2",
+    "lengthM": 47,
+    "notes": "Free and aid past flakes and bushes."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "lengthM": 30,
+    "notes": "Face climbing to a fourth-class ramp left. Length stated as 100 ft."
+   },
+   {
+    "pitch": "4",
+    "grade": "A1",
+    "notes": "Short aid crack, about 100 ft."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9 A2+",
+    "lengthM": 47,
+    "notes": "Belay moves to the right of the ledge; right-facing dihedral into a 2-4 inch aid crack."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.6",
+    "anchor": "ledge",
+    "notes": "Loose, ledgy climbing to a big bivy ledge where a neighbouring route splits off right. About 120 ft."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.7 A1",
+    "anchor": "flakes",
+    "notes": "Loose cracks and ledges leftward, belaying at flakes. About 120 ft."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.6 A2+",
+    "lengthM": 46,
+    "notes": "Aid cracks into a big open right-facing corner."
+   },
+   {
+    "pitch": "9",
+    "grade": "A2+",
+    "lengthM": 46,
+    "notes": "Aid a 4-inch corner through roofs, shift right to a second corner, and aid over blocks to a stance."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.9 A3",
+    "anchor": "ledge",
+    "notes": "Corner with loose blocks leading to a ledge. About 120 ft."
+   },
+   {
+    "pitch": "11",
+    "grade": "5.8 A1",
+    "notes": "Aid the crack on the left of the left-facing corner. About 100 ft."
+   },
+   {
+    "pitch": "12",
+    "grade": "5.9 A3",
+    "notes": "Aid cracks and flakes right, then the rotten corner to a squeeze chimney; belay under a triangular chockstone. About 120 ft."
+   },
+   {
+    "pitch": "13",
+    "grade": "4th class",
+    "notes": "Loose fourth class to below a crack. About 120 ft."
+   },
+   {
+    "pitch": "14",
+    "grade": "5.7",
+    "lengthM": 47,
+    "notes": "Broken cracks, free."
+   },
+   {
+    "pitch": "15",
+    "grade": "5.5",
+    "notes": "Loose blocks, about 150 ft."
+   },
+   {
+    "pitch": "16",
+    "grade": "5.6",
+    "lengthM": 18,
+    "notes": "Broken terrain to the walk-off ledge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203780165"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203780165": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_grand_sentinel_robbins_chouinard_a_k_a_north_face.txt"
+   },
+   "changed": "16 pitches. The text says the topo marks several pitches loose or rotten.",
+   "pitch_count_found": 16,
+   "other_findings": ""
+  }
+ },
+ "ca_great_googley_boogley": {
+  "area": "ca_sphinx_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begins in an alcove of crumbly rock. Climb to a horizontal roof and pass beneath it, using sparse footholds."
+   },
+   {
+    "pitch": "2",
+    "anchor": "block belay",
+    "notes": "Around stacked blocks to a traversing horizontal crack with almost no feet, then jamming steep corners to a belay on a small block."
+   },
+   {
+    "pitch": "3",
+    "notes": "Steep start, a roof, then traverse out left on small footholds; a large loose block sits below the belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "notes": "Low-angle climbing to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112008940"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112008940": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_great_googley_boogley.txt"
+   },
+   "changed": "4 pitches; the first three are all 5.10 per the text, not graded individually, so no grades written.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "ca_grizzly_crack_2": {
+  "area": "ca_grizzly_lake",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "Easy fourth/fifth class turning to lower-angle slab, staying about 15 ft right of the waterfall."
+   },
+   {
+    "pitch": "2",
+    "notes": "Once steep, head right towards a block with two cracks. A lot of choss."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "crux": true,
+    "notes": "Clean vertical offwidth, about 80 ft; the right crack was followed, and a few moves were French-freed."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9+",
+    "notes": "Scramble boulders left, go around the big rock, and enter two squeeze chimneys."
+   },
+   {
+    "pitch": "5",
+    "notes": "Easy chossy scramble to the lake, then walk off."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107778000"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107778000": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_grizzly_crack_2.txt"
+   },
+   "changed": "5 loosely described pitches.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "ca_grognar": {
+  "area": "ca_second_terrace",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "crux": true,
+    "notes": "Golden rock: easy ledges and a crack to a small right-facing gold corner, then 5.10ish moves becoming 10b as you leave the corner (thin gear), and one slick 5.9 R move straight up. A good anchor may be hard to find."
+   },
+   {
+    "pitch": "2",
+    "notes": "Easy up to a ledge. The rest is scrambling to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113744951"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113744951": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_grognar.txt"
+   },
+   "changed": "2 pitches, loosely described.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_h_illilouette_canyon_radical_left": {
+  "area": "ca_h_illilouette_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "lengthM": 57,
+    "anchor": "gear",
+    "notes": "Left-angling crack steepening to a roof; the free variation takes the low traverse under the roof. Gear belay, .5-2."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 55,
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "Step out left and keep traversing nearly a full rope to the corner crack, then up and left to a stance."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11a",
+    "anchor": "gear",
+    "crux": true,
+    "notes": "Powerful move through a small roof, then a left-angling crack to a stance. Gear belay, .5-2. Its stated length is evidently a typo, so omitted."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7 PG13",
+    "lengthM": 25,
+    "notes": "Easy lower-angle terrain with limited protection."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10a",
+    "lengthM": 55,
+    "notes": "Traverse left again on edges to a stance in a giant corner."
+   },
+   {
+    "pitch": "6",
+    "lengthM": 75,
+    "notes": "Long finishing pitch where rope drag is the issue; a mid-pitch belay is possible."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 30,
+    "anchor": "pines",
+    "station": "two small pines, reached by heading climbers right",
+    "notes": "Down to the pines."
+   },
+   {
+    "n": 2,
+    "lengthM": 37,
+    "anchor": "pine",
+    "station": "large pine above a big ledge",
+    "notes": "Second rappel."
+   },
+   {
+    "n": 3,
+    "lengthM": 35,
+    "station": "top of pitch 4, reached heading climbers left",
+    "notes": "Third rappel."
+   },
+   {
+    "n": 4,
+    "lengthM": 50,
+    "station": "top of pitch 2, straight down",
+    "notes": "Fourth rappel."
+   },
+   {
+    "n": 5,
+    "lengthM": 55,
+    "station": "ground",
+    "notes": "Last rappel; two ropes."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202009181"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202009181": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_h_illilouette_canyon_radical_left.txt"
+   },
+   "changed": "6 pitches and 5-rappel table written.",
+   "pitch_count_found": 6,
+   "other_findings": ""
+  }
+ },
+ "ca_hai_nanu": {
+  "area": "ca_laurel_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 40,
+    "anchor": "bolt",
+    "notes": "Left over black third-class slabs to the corner where black and white rock meet; moderate, poorly protected corner climbing that pinches down, then right to a sloping ledge with a belay bolt."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 65,
+    "notes": "Return left to the corner system, with a choice to cross into a steep crack on the face; sustained, then easing to a small ledge."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 55,
+    "notes": "Right-facing corner up and right; steep, then a hand crack in the dihedral. Belay on the ledge over it."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 55,
+    "bolts": 1,
+    "anchor": "bolt",
+    "notes": "Sloping ledge rightward to a second corner, using either crack; it relaxes after 15 m. The belay is the biggest ledge, with one bolt, under a huge dihedral."
+   },
+   {
+    "pitch": "5",
+    "lengthM": 50,
+    "bolts": 1,
+    "anchor": "bolt",
+    "notes": "The dihedral to a small ledge with a bolt. Probably the crux pitch."
+   },
+   {
+    "pitch": "6",
+    "lengthM": 60,
+    "notes": "Slanting ledges rightward lead to a shallow corner. Where it steepens you may go left, centre, or right onto white rock; steep blocks end at a stance."
+   },
+   {
+    "pitch": "7",
+    "lengthM": 65,
+    "notes": "Easy terrain steepening to hard-to-protect moderate face left of a deep gully, then up into the gully toward a notch with a suspended chockstone."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109276526"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109276526": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hai_nanu.txt"
+   },
+   "changed": "7 pitches written; the 3000 ft ridge above is not pitched and is left out.",
+   "pitch_count_found": 7,
+   "other_findings": ""
+  }
+ },
+ "ca_hand_me_down": {
+  "area": "ca_fault_zone_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 37,
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "Hand crack trending right for roughly 70 ft, thinning to fingers and a seam. Then about 50 ft of easy unprotected slab to a belay on two bolts in an alcove."
+   },
+   {
+    "pitch": "2",
+    "bolts": 1,
+    "anchor": "1 bolt",
+    "notes": "Knobs, drifting right, to a gentle chute and a one-bolt belay. About 80 ft, fourth class to easy fifth."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107351888"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107351888": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_hand_me_down.txt"
+   },
+   "changed": "2 pitches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "ca_harlequin_dome_harlequin_dome": {
+  "area": "ca_harlequin_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11c",
+    "lengthM": 21,
+    "bolts": 4,
+    "crux": true,
+    "notes": "Thin technical climbing past four bolts to a mantle onto a right-trending ramp, then delicately along the ramp to a slim finger crack holding an old pin, ending at the anchors. About 70 ft; a .75 cam helps the first moves."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "lengthM": 30,
+    "notes": "Starts at a separate set of bolts well right of the first anchors. Liebacking and face climbing on gear and bolts, about 100 ft, then joins The Sting. Described secondhand."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117715821"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117715821": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_harlequin_dome_harlequin_dome.txt"
+   },
+   "changed": "2 pitches; second pitch not climbed by the text's author.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ }
+}

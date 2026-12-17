@@ -1,0 +1,24 @@
+{
+ "ut_graveside_boulder": {
+  "_expect": {
+   "name": "Graveside Boulder",
+   "region": "Utah"
+  },
+  "blurb": "Graveside Boulder is a sandstone bouldering spot near Cedar City. It has six problems graded from V1 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110535167/graveside-boulder",
+    "https://www.mountainproject.com/area/106266589/graveside-matter-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_blacksmith_right": "page says its map location is a best guess",
+  "ut_camels_head_rincon": "route list includes an 'Unknown' placeholder entry",
+  "ut_winter_wall": "no incorporated town within 20 km (Castle Dale about 26 km); parent Upper Buckhorn page also calls location a best guess; place unsure",
+  "ut_playground_school_kids_slab": "list includes 'Unknown North Face Problem' placeholder entry that sets the top grade",
+  "ut_2_4_mile_unknown": "page lists only 3 climbs against input 6; also an 'unknown wall' with no real name",
+  "ut_suess_wall_the": "route list includes 'Unknown Crack' and 'Unknown Offwidth' placeholder entries",
+  "ut_leach_canyon": "lowest bucket 5.3"
+ }
+}

@@ -1,0 +1,98 @@
+{
+  "nh_2_height_of_land": {
+    "_expect": {
+      "name": "Height of Land",
+      "region": "New Hampshire"
+    },
+    "blurb": "Height of Land is a granite crag near Albany. It has eight roped routes graded from 5.2 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109433715/height-of-land",
+        "https://www.mountainproject.com/area/106158274/rainbow-slabs",
+        "https://www.mountainproject.com/area/106520295/wm-kancamagus-eastern"
+      ]
+    }
+  },
+  "nh_1_main_slab": {
+    "_expect": {
+      "name": "Main Slab",
+      "region": "New Hampshire"
+    },
+    "blurb": "Main Slab is a crag near Ossipee. It has eight roped routes graded from 5.5 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/115324206/main-slab",
+        "https://www.mountainproject.com/area/106699036/browns-ridge-aka-ossipee-whiteface"
+      ]
+    }
+  },
+  "nh_winter_wall_2": {
+    "_expect": {
+      "name": "Winter Wall",
+      "region": "New Hampshire"
+    },
+    "blurb": "Winter Wall is a crag near Woodstock. It has eight roped routes graded from 5.7 to 5.13.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120721453/winter-wall",
+        "https://www.mountainproject.com/area/120706547/russell-crags-in-merriam-woods"
+      ]
+    }
+  },
+  "nh_swiss_wall": {
+    "_expect": {
+      "name": "Swiss Wall",
+      "region": "New Hampshire"
+    },
+    "blurb": "Swiss Wall is a southeast-facing crag near Barrington. It has eight roped routes graded from 5.10 to 5.13.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203586273/swiss-wall",
+        "https://www.mountainproject.com/area/107723014/stonehouse-pond"
+      ]
+    }
+  },
+  "nh_geezer_wall": {
+    "_expect": {
+      "name": "Geezer Wall",
+      "region": "New Hampshire"
+    },
+    "blurb": "Geezer Wall is a crag near Barrington. It has eight roped routes graded from 5.8 to 5.13.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203586231/geezer-wall",
+        "https://www.mountainproject.com/area/107723014/stonehouse-pond"
+      ]
+    }
+  },
+  "nh_cannon_ice_climbs": {
+    "_expect": {
+      "name": "Cannon",
+      "region": "New Hampshire"
+    },
+    "blurb": "Cannon is a crag in Franconia Notch, near Franconia. Its ice routes are graded from WI3 to WI5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106099665/cannon-ice-climbs",
+        "https://www.mountainproject.com/area/107340274/cannon-cliff",
+        "https://www.mountainproject.com/area/110931937/wm-franconia-notch"
+      ]
+    }
+  },
+  "nh_enchanted_forest_sub_area": {
+    "_expect": {
+      "name": "Enchanted Forest (Sub-Area)",
+      "region": "New Hampshire"
+    },
+    "blurb": "Enchanted Forest is a crag near Woodstock. It has eight roped routes graded from 5.5 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120783361/enchanted-forest",
+        "https://www.mountainproject.com/area/120706547/russell-crags-in-merriam-woods"
+      ]
+    }
+  },
+  "_skipped": {
+    "nh_mount_huntington": "own page lists only three routes against an input count of eight (ice routes not on page); thin page, count unverifiable"
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "ut_big_brain": {
+  "_expect": {"name": "Big Brain", "region": "Utah"},
+  "blurb": "Big Brain is a sandstone bouldering spot near Moab. It has six problems graded from V3 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107150313/big-brain", "https://www.mountainproject.com/area/105716793/kane-springs-canyon"]}
+ },
+ "ut_flying_buttress": {
+  "_expect": {"name": "Flying Buttress", "region": "Utah"},
+  "blurb": "Flying Buttress is a crag near Alpine. It has six roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105739727/flying-buttress", "https://www.mountainproject.com/area/105739307/lone-peak-cirque"]}
+ },
+ "_skipped": {
+  "ut_big_spud": "page hedges its own map location ('pretty sure the map location is accurate'), so treated as a location guess",
+  "ut_bongeater_buttress": "page carries an Access Issue box about a church-owned recreational lease (access depends on a landowner agreement)",
+  "ut_clandestine_block": "place unsure: Dolores River canyon boulders with no incorporated town within about 20 km of the coordinates",
+  "ut_dark_side_of_the_house_the": "list mixes a boulder problem with roped routes and includes an 'Unknown' placeholder entry; also no town in range (West Desert)",
+  "ut_east_face": "place unsure: Ibex area of the West Desert, no town within range of the coordinates",
+  "ut_fang_boulder_the": "page carries a sensitive-area Access Issue box (state trust land, Moe's Valley)"
+ }
+}

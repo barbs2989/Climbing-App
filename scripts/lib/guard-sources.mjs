@@ -159,12 +159,16 @@ export const MOVED = {
     "src/components/PhotoDescribeBox.tsx",
     "src/components/ShareExportRow.tsx",
     "src/components/ReactionPicker.tsx",
-    "src/components/PullToRefresh.tsx",
     "src/components/TopContribBadge.tsx",
     "src/components/PlaceMatches.tsx",
     "src/components/MiniCalendar.tsx",
     "src/components/SunCorrect.tsx",
     "src/components/AreaRegionSelect.tsx",
+    "src/components/AreaNameSearch.tsx",
+    "src/components/PickedPlaceChip.tsx",
+    "src/components/AreaPlacePicker.tsx",
+    "src/components/ClimbBrowseByArea.tsx",
+    "src/components/ClimbNameSearch.tsx",
     "src/components/TopContributors.tsx",
     "src/components/PhotoStrip.tsx",
     "src/components/ReportStats.tsx",
@@ -378,6 +382,9 @@ export const MOVED = {
     "src/components/TypicalConditions.tsx", // moved out of RouteOverviewTab (expectEl) to the Conditions tab, 2026-12-02
     "src/components/RouteShareSheet.tsx",
     "src/components/RoutePhotoLightbox.tsx",
+    // Not moved OUT of RouteDetail -- born 2026-12-16 for the photo gallery -- but registered so the guards that read
+    // the route page (popup chrome, a11y names, scroll containment) see the swiper its photo tab and viewer draw.
+    "src/components/PhotoSwiper.tsx",
     "src/components/RoutePlanTab.tsx",
   ],
 };

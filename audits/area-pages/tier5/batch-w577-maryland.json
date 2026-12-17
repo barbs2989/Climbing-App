@@ -1,0 +1,56 @@
+{
+  "md_upper_west_view_sunset_wall": {
+    "_expect": {
+      "name": "Upper West View / Sunset Wall",
+      "region": "Maryland"
+    },
+    "blurb": "Upper West View, also called Sunset Wall, is a quartzite wall on the west side of Sugarloaf Mountain in Maryland. It holds a short set of routes graded from 5.5 up to 5.11. Climbers have long used the Upper West View name, while many hikers and locals say Sunset. The wall is reached from the West View parking lot by trail.",
+    "parking_note": "Park in the West View lot, on the one-way road inside the Sugarloaf Mountain entrance.",
+    "approach": "From the West View lot, climb the Green Trail toward the wooded summit; the wall lies below the ledge on the mountain's west side.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110744911/upper-west-view-sunset-wall",
+        "https://Summitpost.org/upper-west-view-5-5-5-11d/970264"
+      ]
+    }
+  },
+  "md_ethan_2_boulder": {
+    "_expect": {
+      "name": "Ethan^2 Boulder",
+      "region": "Maryland"
+    },
+    "blurb": "Ethan^2 Boulder is a small group of quartzite boulders directly below the North Overlook in the White Rocks section of Sugarloaf Mountain, Maryland. It is a bouldering-only spot, with problems running from V0 up to V5. The blocks sit on the slope beneath the viewpoint, with the first problem a short way down and to the left of the overlook and the remaining boulders alongside or a little lower.",
+    "rock": "quartzite",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120035967/ethan2-boulder",
+        "https://www.mountainproject.com/area/118676549/bouldering"
+      ]
+    }
+  },
+  "md_8_the_pinnacle": {
+    "_expect": {
+      "name": "8 The Pinnacle",
+      "region": "Maryland"
+    },
+    "blurb": "The Pinnacle is a wall on the left-hand end of the TWS Rocks group, in the Thurmont Watershed just outside Thurmont, Maryland, on the northeast side of Cunningham Falls State Park. There are seven climbs: five routes from 5.6 to 5.9 and two boulder problems at V1 and V2. The rock is quartzite. The pinnacle stands apart from the hillside wall behind it, with a gap between the two.",
+    "parking_note": "Park on Pryor Road near Thurmont, at the few spaces just up the fire road or along the road shoulders.",
+    "approach": "Follow the fire road uphill from Pryor Road, then take the west side trail to the outcrops.",
+    "approach_min": 20,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120063275/the-pinnacle",
+        "https://www.mountainproject.com/area/120063067/tws-rocks",
+        "https://potomacmountainclub.org/?p=7048"
+      ]
+    }
+  },
+  "_skipped": {
+    "md_underground_railroad": "own page is a two-sentence stub and carries the Harpers Ferry seasonal raptor closure notice; no second page about the crag",
+    "md_flying_squirrel_boulder": "own page is a stub (one-line description); no second page about this boulder",
+    "md_ferry_hill": "own page is a stub (safety note and one direction); no second page about the crag",
+    "md_shepherdstown_crag": "Shepherdstown Crags page covers old railroad pillars in the Potomac (railroad property, boat access); no page about this crag itself",
+    "md_solitude": "only one page describes this island; no second page found"
+  },
+  "_conflicts": {}
+}

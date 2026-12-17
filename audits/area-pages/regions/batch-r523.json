@@ -1,0 +1,47 @@
+{
+ "mt_mill_creek_2": {
+  "_expect": {
+   "name": "Mill Creek",
+   "region": "Montana"
+  },
+  "blurb": "Mill Creek is a roadside canyon near Livingston, in Montana's Paradise Valley. The rock is granite, and the climbing is single-pitch sport and trad with a few top-rope lines. Grades sit mostly between 5.9 and 5.11, with 5.10 the most common and a handful of 5.12s. Many of the crags are only a short walk from the road. Ladyfingers Buttress holds the most climbs, followed by Peanuts Wall. The valley has a summer season that runs from late May through October, and because it sits in the mountains, the weather can turn.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/107692578/mill-creek",
+    "https://mountainproject.com/area/107784380/paradise-valley"
+   ]
+  }
+ },
+ "nv_old_spanish_trail_crags_story_crags": {
+  "_expect": {
+   "name": "Old Spanish Trail Crags (Story Crags)",
+   "region": "Nevada"
+  },
+  "blurb": "Old Spanish Trail Crags, also called Story Crags, sit on the west side of Mount Potosi in southern Nevada. Nearly all of the climbing here is sport, with most routes at 5.11 and a good number at 5.10 and 5.12, plus a few easier lines at 5.8 and 5.9. Story Crag Main Wall holds the most climbs, followed by Science Wall, Footnote Wall and Novella Wall. The cliff is high and faces north-northwest, so even in midsummer most walls catch direct sun for only a few hours. It stays mostly shaded in summer, and it can be cold on days that are mild in town. The longest routes reach about 200 feet.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120270707/old-spanish-trail-crags-story-crags",
+    "https://www.mountainproject.com/area/107690045/mount-potosi",
+    "https://www.mountainproject.com/area/120270714/story-crag-main-wall"
+   ]
+  }
+ },
+ "nm_early_wall_2": {
+  "_expect": {
+   "name": "Early Wall",
+   "region": "New Mexico"
+  },
+  "blurb": "Early Wall is a broad cliff in Diablo Canyon, in the Santa Fe area of New Mexico. Most of the climbs are sport, with some trad mixed in, and almost all fall between 5.10 and 5.12, with 5.11 the most common. The cliff has three sections. Runway (Lower Tier) holds the most climbs, with Left End and Observatory Wall (Upper Tier) making up the rest. The wall faces east, so it gets sun early in the day and shade afterward. The upper tier has the better rock.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106556850/early-wall",
+    "https://summitpost.org/early-wall/244692"
+   ]
+  }
+ },
+ "_skipped": {
+  "nm_echo_canyon": "no second usable page; fetched pages give no rock type or season",
+  "nm_las_huertas_canyon": "wrapper region that holds only one other input region (The Snow Play Area)",
+  "nh_beaver_brook": "only one page about the bouldering; the other does not mention climbing"
+ }
+}

@@ -1,0 +1,90 @@
+{
+  "mt_05_duck_face": {
+    "_expect": {
+      "name": "Duck Face",
+      "region": "Montana"
+    },
+    "blurb": "Duck Face is a crag at Stone Hill, by Lake Koocanusa southwest of Eureka, Montana. It has six roped routes ranging from 5.7 to 5.11. The walk-in takes about two minutes.",
+    "approach_min": 2,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124276954/05-duck-face",
+        "https://www.mountainproject.com/area/126996619/hold-up-roadside"
+      ]
+    }
+  },
+  "mt_09_tip_toe_area_tanman_buttress": {
+    "_expect": {
+      "name": "Tip Toe Area (Tanman Buttress)",
+      "region": "Montana"
+    },
+    "blurb": "Tip Toe Area (Tanman Buttress) is a crag at Stone Hill, along Lake Koocanusa southwest of Eureka, Montana. It has six roped routes ranging from 5.7 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106079963/09-tip-toe-area-tanman-buttress",
+        "https://www.mountainproject.com/area/126996619/hold-up-roadside"
+      ]
+    }
+  },
+  "mt_1_bridget_s_buttress": {
+    "_expect": {
+      "name": "Bridget's Buttress",
+      "region": "Montana"
+    },
+    "blurb": "Bridget's Buttress is a crag at Stone Hill, along Lake Koocanusa southwest of Eureka, Montana. It has six roped routes ranging from 5.9 to 5.11. The walk-in is under ten minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200746927/1-bridgets-buttress",
+        "https://www.mountainproject.com/area/200776857/1-north-sector"
+      ]
+    }
+  },
+  "mt_sunset_slab": {
+    "_expect": {
+      "name": "Sunset Slab",
+      "region": "Montana"
+    },
+    "blurb": "Sunset Slab is a west-facing limestone wall on Mount Helena, above Helena, Montana. It has six roped routes. The walk-in takes about half an hour.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113550683/sunset-slab",
+        "https://www.mountainproject.com/area/113550630/mount-helena"
+      ]
+    }
+  },
+  "mt_frat_boy_wall": {
+    "_expect": {
+      "name": "Frat Boy Wall",
+      "region": "Montana"
+    },
+    "blurb": "Frat Boy Wall is a west-facing limestone wall at Bozeman Pass, in Rocky Canyon east of Bozeman, Montana. Its roped routes range from 5.8 to 5.10. The walk in takes roughly 15 to 30 minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106597227/frat-boy-wall",
+        "https://www.mountainproject.com/area/106597148/bozeman-pass"
+      ]
+    }
+  },
+  "mt_the_far_side_geezer_cliffs_west": {
+    "_expect": {
+      "name": "The Far Side (Geezer Cliffs West)",
+      "region": "Montana"
+    },
+    "blurb": "The Far Side (Geezer Cliffs West) is a south-facing crag at Point of Rocks, roughly midway between Whitefish and Eureka, Montana. Its roped routes range from 5.10 to 5.12. The walk-in is under ten minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/127146456/the-far-side-geezer-cliffs-west",
+        "https://www.mountainproject.com/area/118838463/point-of-rocks"
+      ]
+    }
+  },
+  "_skipped": {
+    "mt_prow_the": "own page is a stub with no description (only a parent canyon page names it)",
+    "mt_naked_cliff": "named in the seasonal raptor closure on the parent pages"
+  },
+  "_conflicts": {
+    "mt_sunset_slab": "page says all climbs are 5.7 or under; input has one 5.9 (grade range omitted)",
+    "mt_frat_boy_wall": "page says 8-10 routes, input has 6 (count omitted)",
+    "mt_the_far_side_geezer_cliffs_west": "page says about 10 routes, input has 6 (count omitted)"
+  }
+}

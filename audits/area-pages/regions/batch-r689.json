@@ -1,0 +1,46 @@
+{
+ "co_boston_peak": {
+  "_expect": {
+   "name": "Boston Peak",
+   "region": "Colorado"
+  },
+  "blurb": "Boston Peak is a sport-climbing area in Poudre Canyon, west of Rustic and roughly 49 miles from Fort Collins. Most of the routes are bolted sport lines, with a handful of trad lines mixed in. Three crags make up the area. Orange Wall holds the most climbs, Hall of Fame comes next, and South Ridge has the fewest. Hall of Fame sits on the south-facing side of the peak and is mostly sport, with a few trad lines.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110484011/boston-peak",
+    "https://www.mountainproject.com/area/110484104/hall-of-fame"
+   ]
+  }
+ },
+ "co_castle_view_crags_roped": {
+  "_expect": {
+   "name": "Castle View Crags (Roped)",
+   "region": "Colorado"
+  },
+  "blurb": "Castle View Crags is the roped-climbing centre of Wonderland, in the South Platte area of Colorado. Most routes are sport, with a smaller number of trad lines. The rock is mostly granite and granitic gneiss, with pegmatite in places, and it is well featured with pebbles, edges, flakes, cracks and dikes. Freeze and thaw cycles loosen blocks. Grades start at 5.4 and climb from there, with many 5.5 to 5.7 routes and a few at 5.10 and 5.11. Dystopian Wall, Wild Thing Wall and Palette Wall are among the named sub-areas.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107988289/castle-view-crags-roped",
+    "https://www.mountainproject.com/area/200280311/wonderland-roped"
+   ]
+  }
+ },
+ "co_crystal_fortress": {
+  "_expect": {
+   "name": "Crystal Fortress",
+   "region": "Colorado"
+  },
+  "blurb": "Crystal Fortress is a granite crag in Colorado's South Platte, north of Eleven Mile Canyon and about an hour from Colorado Springs. The granite is steep, which is unusual for the South Platte, and the upper tier of the larger sport wall has creamy rock with pegmatite bands that hold crystal pockets. Most of the climbing is sport, athletic and on big sculpted jugs, with routes around thirty meters long, concentrated at 5.12 and running from 5.11 up to 5.14. There are also a couple of trad lines and a small bouldering area with problems from V4 to V7. The crag faces southeast and gets midday shade, and it can be climbed year-round.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/119079427/crystal-fortress",
+    "https://mountainproject.com/area/119086022/macv-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_the_land_of_david_south": "Only the sibling Land of David (North) page was fetched; no fetched page describes the southern half itself.",
+  "ca_tiers_the": "Only one substantive fetched page (the area's own page); the second, Cloudburst Canyon, is its parent and adds almost nothing about The Tiers.",
+  "ca_top_gun_area": "Only one substantive fetched page (Top Gun Boulders); the other available pages are about the parent Happy Boulders."
+ }
+}

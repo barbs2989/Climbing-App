@@ -1,0 +1,25 @@
+{
+ "mt_buster_scruggs_boulder": {
+  "_expect": {"name": "Buster Scruggs Boulder", "region": "Montana"},
+  "blurb": "Buster Scruggs Boulder is a bouldering spot on Homestake Pass, east of Butte. It has six problems, from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/124125023/buster-scruggs-boulder", "https://www.mountainproject.com/area/124124963/spaghetti-western-boulders"]}
+ },
+ "mt_beach_the": {
+  "_expect": {"name": "Beach, The", "region": "Montana"},
+  "blurb": "The Beach is a bouldering spot at Yankee Jim in Paradise Valley, north of Gardiner. It has six problems with grades running from V1 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111674715/the-beach", "https://www.mountainproject.com/area/106849919/yankee-jim"]}
+ },
+ "mt_jedi_boulders": {
+  "_expect": {"name": "Jedi Boulders", "region": "Montana"},
+  "blurb": "Jedi Boulders is a bouldering spot at Yankee Jim in Paradise Valley, north of Gardiner. It has six problems with grades running from V2 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112206446/jedi-boulders", "https://www.mountainproject.com/area/106849919/yankee-jim"]}
+ },
+ "_skipped": {
+  "mt_gillette_edge": "Sits along the railroad tracks (railroad property); skipped",
+  "mt_astrophysics_boulder": "Could not locate the Big Sky Lakeside Boulders / Astrophysics Boulder pages; only an Idaho Lakeside Boulders found",
+  "mt_earth_sciences_wall": "Parent Schoolhouse Crag page says route info is historical because the land is in a conservation easement; access unclear",
+  "mt_sentinel_slabs_right": "No page found for Sentinel Slabs by navigation or search",
+  "mt_crew_crag": "Same Madison River stretch as Schoolhouse Crag, whose page says the land is in a conservation easement (historical info); access unclear"
+ },
+ "_conflicts": {}
+}

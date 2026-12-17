@@ -1,0 +1,49 @@
+{
+ "wa_gem_stone_the": {
+  "_expect": {
+   "name": "Gem Stone, The",
+   "region": "Washington"
+  },
+  "blurb": "The Gem Stone is a crag near Spokane Valley. It has seven roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105882662/the-gem-stone",
+    "https://www.mountainproject.com/area/105853957/rocks-of-sharon"
+   ]
+  }
+ },
+ "wa_great_slab": {
+  "_expect": {
+   "name": "Great Slab",
+   "region": "Washington"
+  },
+  "blurb": "Great Slab is a bouldering spot near Skykomish. It has seven problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119645138/great-slab",
+    "https://www.mountainproject.com/area/119609305/the-crown-cluster"
+   ]
+  }
+ },
+ "wa_hanta_man_boulder": {
+  "_expect": {
+   "name": "Hanta Man Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Hanta Man Boulder is a bouldering spot near Leavenworth. It has seven problems graded from V5 to V11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119101957/hanta-man-boulder",
+    "https://www.mountainproject.com/area/106577303/mad-meadows"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_friction_slab": "no Washington Mountain Project page found; stored list mixes 4th-class/5.2 top rope and 5.4 trad with sport (lowest bucket 5.3 or lower)",
+  "wa_green_boulders": "page lists 5 climbs vs 7 stored (two or more below); stored list also mixes V and 5.x boulder grades",
+  "wa_hairy_spotter_boulder": "page lists 5 climbs vs 7 stored (two or more below)",
+  "wa_hall_creek_rock": "under Exit 38 / Deception Crags (Olallie state park area)",
+  "wa_highball_with_the_devil_boulder": "place unsure: nearest incorporated town Darrington is about 25.6 km from the coordinates, over the 20 km limit"
+ },
+ "_conflicts": {}
+}
