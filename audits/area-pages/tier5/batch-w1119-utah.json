@@ -1,0 +1,62 @@
+{
+ "ut_bonezone_boulders": {
+  "_expect": {
+   "name": "Bonezone Boulders",
+   "region": "Utah"
+  },
+  "blurb": "Bonezone Boulders is a bouldering spot near Brighton. It has six problems graded from V1 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122731497/bonezone-boulders",
+    "https://www.mountainproject.com/area/113695625/brighton-boulders"
+   ]
+  }
+ },
+ "ut_lou_s_tavern": {
+  "_expect": {
+   "name": "Lou's Tavern",
+   "region": "Utah"
+  },
+  "blurb": "Lou's Tavern is a conglomerate crag near Fountain Green. Its roped routes are graded from 5.9 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107762842/lous-tavern",
+    "https://www.mountainproject.com/area/106479933/middle-fork",
+    "https://www.mountainproject.com/area/105739298/maple-canyon"
+   ]
+  }
+ },
+ "ut_maybird_east_side": {
+  "_expect": {
+   "name": "Maybird East Side",
+   "region": "Utah"
+  },
+  "blurb": "Maybird East Side is a quartz monzonite crag near Alta. It has six roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105985744/maybird-east-side",
+    "https://www.mountainproject.com/area/105984586/maybird-slide-area"
+   ]
+  }
+ },
+ "ut_meadow_rappel_rock": {
+  "_expect": {
+   "name": "Meadow Rappel Rock",
+   "region": "Utah"
+  },
+  "blurb": "Meadow Rappel Rock is a crag near Meadow. It has six roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107724855/meadow-rappel-rock",
+    "https://www.mountainproject.com/area/107724785/fishlake-national-forest"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_joe_wilson_canyon": "page list mixes aid grades (A0/A2/C1/C2) with free routes",
+  "ut_mammoth_head": "stub page (description and directions are TBA)",
+  "ut_mars_rock": "place unsure: no incorporated town within about 20 km of the coordinates (White Rocks, W Desert); page lists 8 routes vs input 6",
+  "ut_job_board": "stored and page GPS sit in Moab town, 1.2 km from centre; parent says crag is 45-60 min out (location placeholder)"
+ },
+ "_conflicts": {}
+}

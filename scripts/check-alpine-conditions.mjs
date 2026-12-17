@@ -623,7 +623,7 @@ const safetyHike = A.render(Object.assign({}, BASE, { discipline: "hiking" }), "
 /* 2026-11-11 the owner took the forecast back OFF Safety where the Conditions tab already carries it
    ("Forecast at key points should be removed from safety tab since it's already on the conditions tab.
    Same with WEATHER & MOUNTAIN FORECASTS"), superseding 2026-10-24's "at the top of safety tab". A route
-   with no Conditions tab kept it on Safety until 2026-12-02, when Reports merged into Conditions and EVERY route
+   with no Conditions tab kept it on Safety until 2026-12-02, when EVERY route
    got the tab (owner): weather now lives once, on Conditions, for a hike or an aid line as well. */
 eq("the weather panel stays off Safety on an alpine route (its Conditions tab carries it)", [/Weather &amp; mountain forecasts/.test(safetyAlp), /Forecast at key points/.test(safetyAlp)], [false, false]);
 eq("...and off Safety on a hike too, which has a Conditions tab since the merge", /Weather &amp; mountain forecasts/.test(safetyHike), false);
@@ -747,7 +747,7 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
     eq("...and the card's own day total counts it the same way (daySummary)", A.daySummary(fcM, dd[0]).precip, 0.4);
   }
   eq("...and the flag states the range", /rain 0\.04"–1\.56"/.test(A.flagText({ key: "models-disagree", level: "caution", v: r1 })), true);
-  eq("...from a spread read that asks for precipitation", /export function fetchAlpineSpread[\s\S]{0,700}freezing_level_height,precipitation,snowfall&models=/.test(fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8")), true);
+  eq("...from a spread read that asks for precipitation, and rain and showers apart from it (each model's RAIN, 2026-12-16)", /export function fetchAlpineSpread[\s\S]{0,700}freezing_level_height,precipitation,snowfall,rain,showers&models=/.test(fs.readFileSync(path.join(ROOT, "lib", "forecast.js"), "utf8")), true);
 }
 {
   // SIX MODELS (Windy audit 2026-11-25): with four or more answering, one model alone off on its own is an outlier,
@@ -789,9 +789,18 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
     const mh = A.modelHours(sixS, "2026-01-15", 3), uk = mh.rows.find((r) => r.model === "ukmo_seamless"), ai = mh.rows.find((r) => r.model === "ecmwf_aifs025_single");
     eq("BY HOUR: eight 3-hour steps across the day, each model's gust its highest in the step, the snow that FELL in the first step (stamps 1-3 AM), AIFS's missing gust null",
       [mh.slots.length, mh.slots.map((s) => s.hr).join(","), uk.cells[0].gust, Math.round(uk.cells[0].snow * 100) / 100, uk.cells[1].snow, ai.cells[0].gust], [8, "0,3,6,9,12,15,18,21", 77, Math.round(3 * A.snowCapRatio(30) / 7 * 100) / 100, 0, null]);
+    // RAIN vs SNOW (owner 2026-12-16): `rain` stays the total the spread is judged on; `liquid` is what fell AS rain.
+    SIX.forEach((m, j) => { if (j !== 1) { sixS.hourly["rain_" + m] = sixS.hourly.time.map((_, i) => (j === 5 ? 0 : 0.01)); sixS.hourly["showers_" + m] = sixS.hourly.time.map(() => 0); } });
+    const lq = A.modelDays(sixS, "2026-01-15"), hq = A.modelHours(sixS, "2026-01-15", 3);
+    eq("RAIN apart from SNOW: a model's rain + showers is its own liquid (24 x 0.01 = 0.24), an all-snow model's is 0 while its total stays 0.50, a model with no rain series is null (never 0), and the by-hour step sums the hours that FELL in it",
+      [lq[0].liquid.toFixed(2), lq[5].liquid, lq[5].rain.toFixed(2), lq[1].liquid, hq.rows[0].cells[0].liquid.toFixed(2)], ["0.24", 0, "0.50", null, "0.03"]);
+    const fcL = { utc_offset_seconds: 0, hourly: { time: sixS.hourly.time, precipitation: sixS.hourly.time.map(() => 0.02), rain: sixS.hourly.time.map(() => 0.005), showers: sixS.hourly.time.map(() => 0.005), snowfall: sixS.hourly.time.map(() => 0.1), temperature_2m: sixS.hourly.time.map(() => 30) } };
+    eq("...and the card's own day says the same: liquid is rain + showers, null when the read had neither", [A.daySummary(fcL, A.localDays(fcL)[0]).liquid.toFixed(2), A.daySummary({ ...fcL, hourly: { ...fcL.hourly, rain: undefined, showers: undefined } }, A.localDays(fcL)[0]).liquid], ["0.24", null]);
     eq("...and the day's new snow reaches the table's row, at the card's cold-scaled ratio (3 in at 7:1 and 30 F is 4.4)", Math.round(A.modelDays(sixS, "2026-01-15").find((r) => r.model === "ukmo_seamless").snow * 100) / 100, Math.round(3 * A.snowCapRatio(30) / 7 * 100) / 100);
   }
   const fmSrc = readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx"));
+  eq("RAIN and SNOW are told apart in the table: a drop and 'rain', a snowflake and 'snow', 'precip' where a model does not split them, and the middle row says it counts both as water",
+    [/line\("drop", C\.blue, uPrecip\(wetAmt\) \+ \(split \? " rain" : " precip"\)/.test(fmSrc), /line\("snowflake", C\.text, uSnowfall\(snow as number\) \+ " snow"/.test(fmSrc), /"rain \+ snow, as water"/.test(fmSrc), /liquid: s\.liquid/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastBox.tsx")))], [true, true, true, true]);
   eq("gusts in the table are coloured by the FLAGS' own limits, not new numbers", /g >= LIMITS\.gustWarn \? C\.red : g >= LIMITS\.gustCaution \? C\.amber/.test(fmSrc), true);
   eq("both cards hand the table the day by the hour and the columns the flag says split", [/hours=\{sp \? modelHours\(sp, day\.date, 3\) : null\}[^\n]{0,120} split=/.test(readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))), /hours=\{sp\?modelHours\(sp,day\.date,3\):null\}[^\n]{0,120} split=\{/.test(readAppFile(path.join(ROOT, "RouteDetail.jsx")))], [true, true]);
   // HOW SURE (plan PR 4, 2026-12-02): the ensembles' members, read into P10/P50/P90 and a level in words.

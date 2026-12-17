@@ -1,0 +1,36 @@
+{
+ "or_metalocalypse_wall": {
+  "_expect": {
+   "name": "Metalocalypse Wall",
+   "region": "Oregon"
+  },
+  "blurb": "Metalocalypse Wall is a west-facing basalt crag near Terrebonne. It has five roped routes graded from 5.10 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125643083/metalocalypse-wall",
+    "https://www.mountainproject.com/area/125643021/metal-metal-land"
+   ]
+  }
+ },
+ "or_five_mile_wall_camas_creek": {
+  "_expect": {
+   "name": "Five Mile Wall, Camas Creek",
+   "region": "Oregon"
+  },
+  "blurb": "Five Mile Wall, Camas Creek is a west-facing basalt crag near Ukiah. It has five roped routes graded from 5.8 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202210209/five-mile-wall-camas-creek",
+    "https://www.mountainproject.com/area/106007730/northeast-oregon"
+   ]
+  }
+ },
+ "_skipped": {
+  "or_allies_alcove": "place unsure (no town supported; Parkdale is a hamlet) and page notes ecologically sensitive area, discreet parking, no large groups (low-profile note)",
+  "or_iron_mountain_boulders": "place unsure: no town on pages, nearest incorporated town Sweet Home is about 47 km away",
+  "or_the_alcove": "place unsure: Hood River and Cascade Locks both about 15 km, no page names a town",
+  "or_west_side_3": "catch-all whole west side of the mountain; glacier/snow alpine routes, not a crag",
+  "or_babaharimoss_boulder": "place unsure: nearest supported town Hood River is about 34 km away",
+  "or_boys_in_the_woods_boulder": "parent Garden Boulders page has a do-not-block-the-private-road access-threat note"
+ }
+}

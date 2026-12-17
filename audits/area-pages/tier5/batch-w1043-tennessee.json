@@ -1,0 +1,25 @@
+{
+ "tn_holy_boulder": {
+  "_expect": {"name": "Holy Boulder", "region": "Tennessee"},
+  "blurb": "Holy Boulder is a bouldering spot near Chattanooga. It has six problems graded from V3 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/202884270/holy-boulder", "https://www.mountainproject.com/area/202441496/raccoon-mountain"]}
+ },
+ "tn_mini_wall": {
+  "_expect": {"name": "Mini Wall", "region": "Tennessee"},
+  "blurb": "Mini Wall is a bouldering spot near Chattanooga. It has six problems graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200594619/mini-wall", "https://www.mountainproject.com/area/125027396/waldens-ridge-park"]}
+ },
+ "tn_wild_wall": {
+  "_expect": {"name": "Wild Wall", "region": "Tennessee"},
+  "blurb": "Wild Wall is a south-facing crag near Oneida. It has six roped routes graded from 5.6 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111729800/wild-wall", "https://www.mountainproject.com/area/106465172/big-south-fork"]}
+ },
+ "_skipped": {
+  "tn_copperhead_rock": "Fall Creek Falls (Tennessee state park; climbing registration)",
+  "tn_main_face": "Keller Bend Bluff: page says the only legal approach is by boat, no parking, vehicles towed, homeowner friction",
+  "tn_d_black_buttress": "Little Brushy: gate code and posted crag rules under a leased-access parent page (same as gate-code form)",
+  "tn_corner_the": "King's Bluff (gate-code form)",
+  "tn_o_w_wall": "page mixes aid (Vertigo A2) with free routes and its description is a stub ('To be determined')"
+ },
+ "_conflicts": {}
+}

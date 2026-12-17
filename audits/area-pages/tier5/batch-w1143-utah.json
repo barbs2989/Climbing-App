@@ -1,0 +1,24 @@
+{
+ "ut_shooting_range": {
+  "_expect": {
+   "name": "Shooting Range",
+   "region": "Utah"
+  },
+  "blurb": "Shooting Range is a bouldering spot near Castle Dale. It has five problems graded from V0 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116806235/shooting-range",
+    "https://www.mountainproject.com/route/116806254/crackers"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_shamrock_scare_buttress": "place unsure: Ibex is remote, no incorporated town within 20 km of the coordinates",
+  "ut_thing_ii_the": "place unsure: Ibex coordinates, no incorporated town within 20 km",
+  "ut_shapeshifter_wall": "list holds an 'Unknown' 5.13 placeholder entry, so count and range would rest on it",
+  "ut_small_chinese_boulder": "parent Little Cottonwood pages carry the Gate Buttress / LDS Church lease access box",
+  "ut_south_side": "parent Garth Rocks page: essentially all on private property, housing developments, access issues (Aerial Wall named)",
+  "ut_sunbeam_wall": "lowest stored bucket is 5.3 (single-grade 5.3 roped crag)",
+  "ut_strawberry_fields_wall": "Santaquin Canyon: route info withheld at developers' wishes (consistency with Game Time Wall, Avalanche Wall)"
+ }
+}

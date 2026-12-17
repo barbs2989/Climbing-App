@@ -1,0 +1,51 @@
+{
+  "nh_dungeon_boulder": {
+    "_expect": {
+      "name": "Dungeon Boulder",
+      "region": "New Hampshire"
+    },
+    "blurb": "Dungeon Boulder is a bouldering spot near Weare. It has six problems graded from V0 to V6.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114258696/dungeon-boulder",
+        "https://www.mountainproject.com/area/114187488/south-side",
+        "https://www.nhstateparks.org/visit/state-parks/clough-state-park"
+      ]
+    }
+  },
+  "nh_grilled_cheese_boulder": {
+    "_expect": {
+      "name": "Grilled Cheese Boulder",
+      "region": "New Hampshire"
+    },
+    "blurb": "Grilled Cheese Boulder is a bouldering spot in Sandwich Notch, near Center Sandwich. It has six problems graded from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111929905/grilled-cheese-boulder",
+        "https://www.mountainproject.com/area/111822534/lower-falls-area",
+        "https://www.mountainproject.com/area/106590302/sandwich-notch"
+      ]
+    }
+  },
+  "nh_holderness_corner": {
+    "_expect": {
+      "name": "Holderness Corner",
+      "region": "New Hampshire"
+    },
+    "blurb": "Holderness Corner is a crag near Rumney. It has six roped routes graded from 5.8 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105907990/holderness-corner",
+        "https://www.mountainproject.com/area/105907977/the-meadows"
+      ]
+    }
+  },
+  "_skipped": {
+    "nh_central_wall": "under Mt. Molly (excluded)",
+    "nh_mega_ramp_boulder": "Skatepark Boulders page: part of trail on private land subject to closure, private parking, keep a low profile",
+    "nh_lovell_boulder": "under Oak Mountain (excluded); River Boulders page notes private property",
+    "nh_blood_donor_boulder": "under Oak Mountain (excluded); Entrance Boulders page notes private property",
+    "nh_red_oak_boulder": "under Oak Mountain (excluded)"
+  },
+  "_conflicts": {}
+}

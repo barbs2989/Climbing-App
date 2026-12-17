@@ -1,0 +1,97 @@
+{
+  "ma_stud_finder": {
+    "_expect": {
+      "name": "Stud Finder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Stud Finder is a single glacial erratic about 12 feet tall in Douglas State Forest, Massachusetts. The granite boulder has seven problems, ranging from V1 up to V7. It is reached on foot from the Streeter Trail trailhead, a walk of roughly 450 meters.",
+    "parking_note": "Park at the Streeter Trail trailhead on Southwest Main Street in Douglas State Forest.",
+    "rock": "granite",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120698316/stud-finder",
+        "https://www.mountainproject.com/area/120684913/streeter-area"
+      ]
+    }
+  },
+  "ma_aldrich_pond_boulders": {
+    "_expect": {
+      "name": "Aldrich Pond Boulders",
+      "region": "Massachusetts"
+    },
+    "blurb": "Aldrich Pond Boulders are a pair of granite glacial erratics in Douglas State Forest, Massachusetts, with seven problems between VB and V5. The walk is about 15 minutes at an easy pace, out along Streeter Trail and then onto Aldrich Pond Trail, where the boulders sit right beside the path.",
+    "parking_note": "Park at the Streeter Trail trailhead on Southwest Main Street in Douglas State Forest.",
+    "approach_min": 15,
+    "rock": "granite",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121279052/aldrich-pond-boulders",
+        "https://www.mountainproject.com/area/120684913/streeter-area"
+      ]
+    }
+  },
+  "ma_amazonia": {
+    "_expect": {
+      "name": "Amazonia",
+      "region": "Massachusetts"
+    },
+    "blurb": "Amazonia is a lone glacial erratic about 17 feet tall in the Schmidt area of Douglas State Forest, Massachusetts. It carries seven problems from V0 to V3. It is reached by a short walk through the woods from the Schmidt Trail, ending on a faint climbers' path.",
+    "parking_note": "Park at the southern side of the large trailhead lot along Route 16, about a mile west of the Cedar Street intersection.",
+    "rock": "granite",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125589635/amazonia",
+        "https://www.mountainproject.com/area/125589578/schmidt-area",
+        "https://www.mountainproject.com/area/120469887/douglas-state-forest"
+      ]
+    }
+  },
+  "ma_building_blocks": {
+    "_expect": {
+      "name": "Building Blocks",
+      "region": "Massachusetts"
+    },
+    "blurb": "Building Blocks is a small crag about 30 feet tall in Den Rock Park, Lawrence, Massachusetts. The wall faces east and has six roped routes from 5.2 to 5.6, with a V3 traverse.",
+    "aspect": "E",
+    "rock": "granite",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105908183/building-blocks",
+        "https://www.mountainproject.com/area/105908171/den-rock-park"
+      ]
+    }
+  },
+  "ma_burbank_boulder": {
+    "_expect": {
+      "name": "Burbank Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Burbank Boulder is a single erratic, roughly 10 to 15 feet tall, perched on bedrock in Wompatuck State Park, in the Cohasset and Hingham area of Massachusetts. It has six problems ranging from VB to V8. The Doane Street entrance in Cohasset is the usual way in: a walk along the paved fire road, then a short stretch of the NS-1 trail.",
+    "parking_note": "Use the Doane Street entrance in Cohasset, where there is a lot for about 20 cars.",
+    "rock": "granite",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119497874/burbank-boulder",
+        "https://www.mountainproject.com/area/119497864/doane-street-entrance-east"
+      ]
+    }
+  },
+  "ma_1_end_crags": {
+    "_expect": {
+      "name": "End Crags",
+      "region": "Massachusetts"
+    },
+    "blurb": "End Crags is a short wall, a little over 30 feet tall, on Crow Hill in Leominster State Forest, Massachusetts. It has six routes, from 5.4 to 5.10, on gneiss. A gully beside the wall carries the Midstate Trail to the clifftop.",
+    "rock": "gneiss",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105907653/end-crags",
+        "https://www.mountainproject.com/area/105905492/crow-hill"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_brine_boulder_cluster": "own page is a stub (one-line shape note) and the only other page is a parent with no description of it",
+    "ma_nickerson_state_park": "own page is nearly a stub (one boulder at Cliff Pond) and no second page about it beyond a route page"
+  }
+}

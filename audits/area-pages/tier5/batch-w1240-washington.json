@@ -1,0 +1,49 @@
+{
+ "wa_mountain_beaver": {
+  "_expect": {
+   "name": "Mountain Beaver",
+   "region": "Washington"
+  },
+  "blurb": "Mountain Beaver is a crag near Washougal. It has seven roped routes graded from 5.9 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/127005279/mountain-beaver",
+    "https://www.mountainproject.com/area/120733498/columbia-gorge"
+   ]
+  }
+ },
+ "wa_premium_coffee": {
+  "_expect": {
+   "name": "Premium Coffee",
+   "region": "Washington"
+  },
+  "blurb": "Premium Coffee is a bouldering spot near Leavenworth. It has seven problems graded from V0 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106527665/premium-coffee",
+    "https://www.mountainproject.com/area/106048999/swiftwater-boulders"
+   ]
+  }
+ },
+ "wa_revolution_rock": {
+  "_expect": {
+   "name": "Revolution Rock",
+   "region": "Washington"
+  },
+  "blurb": "Revolution Rock is a bouldering spot near Leavenworth. It has seven problems graded from V3 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/203315193/revolution-rock",
+    "https://www.mountainproject.com/area/106288739/bouldering-in-icicle-creek"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_nosebleed": "page list carries a placeholder entry (Unknown (left arete)) and page total 9 vs stored 7",
+  "wa_riverside": "parent Kettle Valley page says public lands interspersed with private property, surrounded by private land: mixed/unclear ownership",
+  "wa_roadhouse_dry_tooling": "all M-grade dry tooling (mixed) and under Exit 38 (Olallie state park)",
+  "wa_shangri_la_wall": "Tumtum parent mixes private (Craiglandia) and DNR land with unclear ownership for this wall, and no incorporated town within 20 km of coordinates (Reardan about 20.3 km)",
+  "wa_sjw_wall_sw_face": "approach starts by climbing over a locked Forest Service gate"
+ },
+ "_conflicts": {}
+}

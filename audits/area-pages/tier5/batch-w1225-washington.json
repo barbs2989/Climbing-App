@@ -1,0 +1,73 @@
+{
+ "wa_cowboy_bebop_boulder": {
+  "_expect": {
+   "name": "Cowboy Bebop Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Cowboy Bebop Boulder is a bouldering spot near Index. It has eight problems graded from V0 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122305892/cowboy-bebop-boulder",
+    "https://www.mountainproject.com/area/119113207/grand-line-boulders"
+   ]
+  }
+ },
+ "wa_cracked_egg_boulder": {
+  "_expect": {
+   "name": "Cracked Egg Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Cracked Egg Boulder is a bouldering spot near Index. It has eight problems graded from V2 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115790639/cracked-egg-boulder",
+    "https://www.mountainproject.com/area/118251721/east-forest"
+   ]
+  }
+ },
+ "wa_equinox_boulder": {
+  "_expect": {
+   "name": "Equinox Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Equinox Boulder is a bouldering spot near Index. It has eight problems graded from V0 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112936814/equinox-boulder",
+    "https://www.mountainproject.com/area/112936602/clearcut"
+   ]
+  }
+ },
+ "wa_duty_dome": {
+  "_expect": {
+   "name": "Duty Dome",
+   "region": "Washington"
+  },
+  "blurb": "Duty Dome is a crag near Leavenworth. It has eight roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105825928/duty-dome",
+    "https://www.mountainproject.com/area/105825918/duty-dome-warrior-wall-peek-a-boo-area"
+   ]
+  }
+ },
+ "wa_east_face_4": {
+  "_expect": {
+   "name": "East Face",
+   "region": "Washington"
+  },
+  "blurb": "East Face is a crag near Spokane Valley. It has eight roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119017381/east-face",
+    "https://www.mountainproject.com/area/109174232/the-triplets"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_couch_boulder": "Within the Bridge Creek Wall golden eagle closure buffer: page location is 0.68 km from it (input coords 0.84 km), so cannot show it is outside 0.8 km",
+  "wa_diablo_wall": "North Cascades NPS complex (Ross Lake NRA) land with raptor closure/CMA rules",
+  "wa_east_end_wall": "Page says the wall is reached only across private property (Wilridge Vineyard / Cowiche Canyon Conservancy land); also unnamed placeholder routes (Route A/B/C/[x])"
+ },
+ "_conflicts": {}
+}

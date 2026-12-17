@@ -1,0 +1,20 @@
+{
+ "ut_priapism_pillar": {
+  "_expect": {"name": "Priapism Pillar", "region": "Utah"},
+  "blurb": "Priapism Pillar is a crag near Moab. It has six roped routes graded from 5.9 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112776236/priapism-pillar", "https://www.mountainproject.com/area/200250383/left-side-shady"]}
+ },
+ "ut_playground_boulder": {
+  "_expect": {"name": "Playground Boulder", "region": "Utah"},
+  "blurb": "Playground Boulder is a bouldering spot near East Carbon. It has six problems graded from V0 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121747614/playground-boulder", "https://www.mountainproject.com/area/121747603/c-canyon"]}
+ },
+ "_skipped": {
+  "ut_hogwarts_wall": "place unsure: Lake Powell shoreline wall, no town within 20 km",
+  "ut_minions_of_chaos_area": "place and land unsure: no supported town (Alta/Snowbird/Sandy ambiguous); parent notes LDS Church land and lease terms for the canyon",
+  "ut_beer_can_cave_area": "page list mixes boulder problems with a top-rope 5.13 route",
+  "ut_needles_district_the": "catch-all page for a whole district, mixes bouldering and trad",
+  "ut_olympus_boulder": "parent Garth Rocks page says essentially all of it is private property",
+  "ut_roof_boulder": "under Big Water Boulders (excluded area)"
+ }
+}

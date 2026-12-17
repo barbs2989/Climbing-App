@@ -1,0 +1,28 @@
+{
+ "ut_western_washing_machine_boulder": {
+  "_expect": {"name": "Western Washing Machine Boulder", "region": "Utah"},
+  "blurb": "Western Washing Machine Boulder is a bouldering spot near Orangeville. It has five problems graded from V1 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114348430/western-washing-machine-boulder", "https://www.mountainproject.com/area/114348055/the-wash-boulders"]}
+ },
+ "ut_counter_clockwork": {
+  "_expect": {"name": "Counter Clockwork", "region": "Utah"},
+  "blurb": "Counter Clockwork is a bouldering spot near Orangeville. It has five problems graded from V1 to V12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119984264/counter-clockwork", "https://www.mountainproject.com/area/105880394/right-fork"]}
+ },
+ "ut_snowmelt_vale": {
+  "_expect": {"name": "Snowmelt Vale", "region": "Utah"},
+  "blurb": "Snowmelt Vale is a bouldering spot near Herriman. It has five problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123491839/snowmelt-vale", "https://www.mountainproject.com/area/107696891/oquirrh-mountains"]}
+ },
+ "ut_5_78_boulder_the": {
+  "_expect": {"name": "5.78 Boulder, The", "region": "Utah"},
+  "blurb": "The 5.78 Boulder is a bouldering spot near Alpine. It has five problems graded from V2 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112925043/the-578-boulder", "https://www.mountainproject.com/area/112924926/south-side-boulders"]}
+ },
+ "_skipped": {
+  "ut_windy_ridge": "own page carries the Moab raptor-closure access box (and a private-land note)",
+  "ut_static_wall": "page text says three routes but list holds five; sits in a reservable picnic area with camp hosts",
+  "ut_flake_boulder": "parent Gate Boulders carries the Gate Buttress / LDS Church lease access box",
+  "ut_bad_apple_boulders": "list holds 'Unknown' placeholder entries and a traverse; count/grades rest on placeholders"
+ }
+}

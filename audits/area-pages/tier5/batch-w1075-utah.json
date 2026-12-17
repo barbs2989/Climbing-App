@@ -1,0 +1,17 @@
+{
+ "ut_maximum_main_wall": {
+  "_expect": {"name": "Maximum Main Wall", "region": "Utah"},
+  "blurb": "Maximum Main Wall is a conglomerate crag near Fountain Green. Its roped routes are graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114382738/maximum-main-wall", "https://www.mountainproject.com/area/114382633/the-maximum"]}
+ },
+ "_skipped": {
+  "ut_bird_nest_boulder": "page mixes boulder problems, top-rope and trad lines; count would mislead",
+  "ut_campsite_east": "place unsure: nearest incorporated town Delta is 72 km away (computed)",
+  "ut_cow_the": "place unsure: nearest incorporated town Delta is 80.6 km away (computed)",
+  "ut_engagement_alcove": "list includes a placeholder 'Unknown right of UF' entry",
+  "ut_l_crags_sinister_slab_area": "place unsure: nearest incorporated town Green River is 28.4 km away (computed), over the 20 km limit",
+  "ut_block_the": "Little Cottonwood north-side rock owned by or crossed via LDS Church land; access rests on a landowner arrangement",
+  "ut_monitor_and_merrimac_buttes": "page mixes aid (A2) with free trad routes"
+ },
+ "_conflicts": {}
+}

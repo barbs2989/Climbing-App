@@ -1,0 +1,39 @@
+{
+ "wy_trap_line_wall": {
+  "_expect": {
+   "name": "Trap Line Wall",
+   "region": "Wyoming"
+  },
+  "blurb": "Trap Line Wall is a crag near Cody. It has eight roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123445094/trap-line-wall",
+    "https://www.mountainproject.com/area/123337269/the-green-mile"
+   ]
+  }
+ },
+ "wy_trump_tower": {
+  "_expect": {
+   "name": "Trump Tower",
+   "region": "Wyoming"
+  },
+  "blurb": "Trump Tower is a crag near Ten Sleep. It has eight roped routes graded from 5.10 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201292517/trump-tower",
+    "https://www.mountainproject.com/area/117332547/old-road-crags"
+   ]
+  }
+ },
+ "_skipped": {
+  "wy_tiggers_treehouse": "parent page (Honey Pot) says the whole area is on private land",
+  "wy_tilt_a_wall": "place unsure: nearest incorporated town Ten Sleep is 21.8 km away (over the 20 km limit)",
+  "wy_trailhead_boulder": "list has placeholder entries (Unknown, Unknown V1, Project Far Left)",
+  "wy_trundle_wall": "Access Issue box on its page and Wilson Canyon parent: wildlife closure Dec 1 to May 1 for all recreation",
+  "wy_whiny_baby_wall": "place unsure: nearest incorporated town Ten Sleep is 20.06 km away (over the 20 km limit); page is a near-stub",
+  "wy_old_folks_wall": "Vedauwoo; nearest incorporated town Laramie 23.8 km away (over the 20 km limit)"
+ },
+ "_conflicts": {
+  "wy_trap_line_wall": "page says gray granite, stored rock is gneiss: rock not named"
+ }
+}

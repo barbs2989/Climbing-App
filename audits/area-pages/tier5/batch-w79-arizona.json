@@ -1,0 +1,36 @@
+{
+  "az_promenade_wall": {
+    "_expect": {
+      "name": "Promenade Wall",
+      "region": "Arizona"
+    },
+    "blurb": "Promenade Wall is a compact sport wall inside the Colosseum sector of the Catalina Highway cliffs on Mount Lemmon, outside Tucson. It is really two short walls: one leans out a little and has a roomy ledge for belaying, and the other runs alongside the trail up to the cliff. Six routes, five of them bolted and one on gear, spread from 5.7 into the 5.11 range, with a cluster around 5.10. It works as a warm-up before harder neighbours, or as a relaxed day of moderate climbing when linked with the Aqueducts routes nearby.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123642009/promenade-wall",
+        "https://www.mountainproject.com/area/122278239/colosseum"
+      ]
+    }
+  },
+  "az_glade_wall": {
+    "_expect": {
+      "name": "Glade Wall",
+      "region": "Arizona"
+    },
+    "blurb": "Glade Wall is a west-facing wall in Queen Creek Canyon near Superior, within the Faulty Towers section of Lower Devil's Canyon, with a small glade at its centre. Six routes, mostly trad with a single bolted line, range from 5.8 into the 5.11 range, with about half sitting at 5.9. The protection ranges from fully gear-protected to one sport route.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107382062/glade-wall",
+        "https://www.mountainproject.com/route/107383588/fault-line"
+      ]
+    }
+  },
+  "_skipped": {
+    "az_down_under_the": "no fetched page about the crag itself: only the La Milagrosa Canyon parent page lists it (the MP pages titled Down Under are in Alberta); one page only",
+    "az_five_two_slab_area": "access sweep: Phoenix South Mountain: climbing restricted by the City of Phoenix (Closures in Effect)",
+    "az_moby_dick": "access sweep: Phoenix South Mountain: climbing restricted by the City of Phoenix (Closures in Effect)",
+    "az_red_bull_and_bananas_boulder": "access sweep: Phoenix South Mountain: climbing restricted by the City of Phoenix (Closures in Effect)",
+    "az_tyrannosaurus_rex": "access sweep: Phoenix South Mountain: climbing restricted by the City of Phoenix (Closures in Effect)",
+    "az_scrap_metal": "access sweep: Phoenix South Mountain, Mormon Trail (Closures in Effect) area"
+  }
+}

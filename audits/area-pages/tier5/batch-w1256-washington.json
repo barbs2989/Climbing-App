@@ -1,0 +1,49 @@
+{
+ "wa_sun_sail_boulder": {
+  "_expect": {
+   "name": "Sun Sail Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Sun Sail Boulder is a bouldering spot near Index. Its problems are graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115385333/sun-sail-boulder",
+    "https://www.mountainproject.com/route/117401952/sun-sail"
+   ]
+  }
+ },
+ "wa_throne_room": {
+  "_expect": {
+   "name": "Throne Room",
+   "region": "Washington"
+  },
+  "blurb": "Throne Room is a bouldering spot near Skykomish. It has six problems graded from V2 to V13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120376160/the-throne-room",
+    "https://www.mountainproject.com/route/120376171/king-slayer"
+   ]
+  }
+ },
+ "wa_tri_point_boulder": {
+  "_expect": {
+   "name": "Tri-Point Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Tri-Point Boulder is a bouldering spot near Skykomish. Its problems are graded from V0 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120801667/tri-point-boulder",
+    "https://www.mountainproject.com/route/120801951/commitment-issues"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_steam_roller_cave": "two Project entries (sit and stand project) in page list; grade range would rest on placeholders",
+  "wa_sw_end_ambush_wall": "parent McLoughlin Canyon page: much of canyon is private land, gate/leased grazing land, rural neighborhood; access unclear",
+  "wa_the_classic_boulder": "page list includes a [Project] placeholder (North Face, V11+)",
+  "wa_the_eye": "place unsure: nearest incorporated town (Leavenworth) is about 24 km away, over the 20 km limit",
+  "wa_the_millennium_boulder": "page carries Seasonal Raptor Closure Access Issue and says a house is very close, be respectful of the land (neighbour note)"
+ },
+ "_conflicts": {}
+}

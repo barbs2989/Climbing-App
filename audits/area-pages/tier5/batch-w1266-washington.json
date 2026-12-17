@@ -1,0 +1,25 @@
+{
+ "wa_aggro_rock": {
+  "_expect": {
+   "name": "Aggro Rock",
+   "region": "Washington"
+  },
+  "blurb": "Aggro Rock is a crag near Spokane Valley. It has five roped routes graded from 5.9 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112154984/aggro-rock",
+    "https://www.mountainproject.com/area/105853957/rocks-of-sharon"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_1_the_arena_of_pleasure": "page calls map location a best guess; lowest grade 5.2",
+  "wa_20_meter_freestyle_area": "mixed list (boulder traverse V0-1 with roped routes); page lists 4 vs stored 5; boat-access deep-water site",
+  "wa_5_fir_tree_ledge": "ledge feature, not standalone crag; Access Issue box on page warns of towing and crag shutdown",
+  "wa_3_blind_dikes": "1.04 km from Bridge Creek Wall raptor closure point (within 1.5 km)",
+  "wa_6_main_wall": "place: nearest incorporated town (White Salmon) about 25 km, beyond 20 km limit",
+  "wa_a_quarry": "Index Town Walls state park area parking; single-grade (all 5.11)",
+  "wa_alpina": "under Exit 38 (Olallie state park) by page breadcrumb"
+ },
+ "_conflicts": {}
+}

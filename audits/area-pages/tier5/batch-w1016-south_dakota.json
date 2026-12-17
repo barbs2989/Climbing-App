@@ -1,0 +1,25 @@
+{
+ "sd_g_unit": {
+  "_expect": {"name": "G Unit", "region": "South Dakota"},
+  "blurb": "G Unit is a bouldering spot near Lead. Its problems are graded from V3 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119912716/g-unit", "https://www.mountainproject.com/area/110909697/delicacy-wall-bouldering"]}
+ },
+ "sd_bullpen_the": {
+  "_expect": {"name": "Bullpen, The", "region": "South Dakota"},
+  "blurb": "The Bullpen is a north-facing bouldering spot near Custer. It has six problems graded from V4 to V11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118098440/the-bullpen", "https://www.mountainproject.com/area/117402948/bonanza-road-boulders"]}
+ },
+ "sd_spire_one": {
+  "_expect": {"name": "Spire One", "region": "South Dakota"},
+  "blurb": "Spire One is a crag near Hill City. It has six roped routes graded from 5.7 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105714327/spire-one", "https://www.mountainproject.com/area/105714246/cathedral-spires"]}
+ },
+ "_skipped": {
+  "sd_perch_boulder": "page list includes placeholder 'V-easy' entries (count/range would rest on them)",
+  "sd_sherpa_wall": "within about 3 km of Mount Rushmore (about 1.4 km)",
+  "sd_north_nostril_cave": "within about 3 km of Mount Rushmore (about 2.7 km)",
+  "sd_razorback": "within about 3 km of Mount Rushmore (about 1 km)",
+  "sd_sentinel_rock_2": "within about 3 km of Mount Rushmore (about 1.8 km)"
+ },
+ "_conflicts": {}
+}

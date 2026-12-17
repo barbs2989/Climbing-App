@@ -1,0 +1,17 @@
+{
+ "wy_tall_boy": {"_expect": {"name": "Tall Boy", "region": "Wyoming"},
+  "blurb": "Tall Boy is a bouldering spot near Cody. It has five problems graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127352480/tall-boy", "https://www.mountainproject.com/area/108389369/rattlesnakesphinx"]}},
+ "wy_twin_creek": {"_expect": {"name": "Twin Creek", "region": "Wyoming"},
+  "blurb": "Twin Creek is a sandstone crag near Diamondville. It has five roped routes graded from 5.6 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112026648/twin-creek", "https://www.mountainproject.com/area/116077226/kemmerer-area"]}},
+ "_skipped": {
+  "wy_tash_s_lookout": "place unsure: nearest incorporated town Laramie is 24.5 km, over the 20 km limit",
+  "wy_the_metamorphosis_boulder": "place unsure: nearest incorporated town Ten Sleep is 23.0 km, over the 20 km limit",
+  "wy_the_upper_deck": "Sinks Canyon crag (American Water, parking at Bruce's Bridge lot on Sinks Canyon Road); no page states it is outside Sinks Canyon State Park",
+  "wy_vulvus_godzilicus": "within 1.0 km (0.996 km) of Munitions Roof, Ten Sleep raptor closure",
+  "wy_wall_of_love_the": "page says the area's map location is our best guess",
+  "wy_warrior_1": "Cirque of the Towers alpine face, long mountaineering approach, alpine/trad mix; nearest town 38 km"
+ },
+ "_conflicts": {}
+}
