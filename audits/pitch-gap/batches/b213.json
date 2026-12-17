@@ -216,42 +216,6 @@
    "other_findings": "Stored pitch count 2; the text describes 3."
   }
  },
- "ut_quarantine": {
-  "area": "ut_prophesy_wall",
-  "pitch_detail": [
-   {
-    "pitch": "1",
-    "grade": "5.8",
-    "bolts": 5,
-    "anchor": "chains",
-    "notes": "Five bolts to a chain anchor."
-   },
-   {
-    "pitch": "2",
-    "bolts": 9,
-    "anchor": "chains",
-    "notes": "Steep with big holds, graded 5.10b/c. A 70 m rope reaches the ground from the top of this pitch."
-   },
-   {
-    "pitch": "3",
-    "bolts": 8,
-    "anchor": "chains",
-    "notes": "Steep at the start, probably around 5.10a/b and expected to improve as it cleans up."
-   }
-  ],
-  "review": {
-   "confidence": "high",
-   "sources": [
-    "https://www.mountainproject.com/route/118620917"
-   ],
-   "source_texts": {
-    "https://www.mountainproject.com/route/118620917": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_quarantine.txt"
-   },
-   "changed": "Wrote 3 pitches. Anchors listed as chains from the text's general statement; P2 and P3 grades are hedged ranges so left in notes.",
-   "pitch_count_found": 3,
-   "other_findings": ""
-  }
- },
  "ut_quartermoon": {
   "area": "ut_north_face",
   "pitch_detail": [
@@ -654,6 +618,7 @@
  },
  "skip_reasons": {
   "ut_prodigal_sun": "stored pitch_detail already covers all nine pitches with every grade, length and note the text supports",
+  "ut_quarantine": "terse bolt/grade listing only: no description of the climbing on any pitch",
   "ut_rip_curl": "no per-pitch text: no individual pitch is described, only general character"
  }
 }
