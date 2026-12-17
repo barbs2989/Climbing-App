@@ -840,7 +840,8 @@ eq("...and ordinary disagreement (gusts 10 mph apart) flags nothing", msC && msC
     const acc = readAppFile(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"));
     eq("FORECAST MODELS can be read mid-mountain: the Weather panel's own middle point, a real step down, and the top's row left out there",
       [/forecastPointsOf\(route\.waypoints \|\| \[\], null, false\)\.find\(function \(w\) \{ return w\.role === "Camp" \|\| w\.role === "Midpoint"; \}\)/.test(acc), /export const MID_DROP_FT = 1000;/.test(acc), /kind === "waterfall" \|\| kind === "cragmixed" \? null : forecastMidPoint\(route, pt\)/.test(acc) && !/<ForecastModels[^\n]*\sat=\{/.test(fs.readFileSync(path.join(ROOT, "src", "components", "ConditionsScoreCard.tsx"), "utf8")), /\+m\.elev > pt\.elevFt - MID_DROP_FT/.test(acc),
-        /shown=\{atMid \? null : \{/.test(acc), /"Read partway up, not at the top: the flags above/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx"))), /\{"Read at " \+ where \+ "\."\}/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx")))], [true, true, true, true, true, true, true]);
+        /shown=\{atMid \? null : \{/.test(acc), /"Read partway up, not at the top: the flags above are still read at the top/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx"))), /\{"Read at " \+ where \+ "\."\}/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx")))], [true, true, true, true, true, true, true]);
+    eq("...and at mid-mountain the Confidence box does not say its ranges are laid around a printed forecast it does not have", /spread" \+ \(shown \? ", laid around this forecast" : ""\)/.test(readAppFile(path.join(ROOT, "src", "components", "ForecastModels.tsx"))), true);
   }
 }
 {
