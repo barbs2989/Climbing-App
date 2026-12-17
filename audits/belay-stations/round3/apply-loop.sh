@@ -6,7 +6,7 @@
 cd "$(dirname "$0")/../../.."
 NAME=38f891e5c9; slow=0
 node ~/dev/db-throttle/dbslot.mjs acquire $NAME >/dev/null || exit 2
-for f in audits/belay-stations/round3/apply/r3-*.json; do
+for f in audits/belay-stations/round3/apply/r3-*.json audits/belay-stations/round3/apply/web-*.json; do
   b=$(basename "$f" .json); [ -f "audits/belay-stations/round3/apply/$b.done" ] && continue
   until node ~/dev/db-throttle/dbslot.mjs check >/dev/null; do
     slow=$((slow+1)); [ $slow -gt 12 ] && { node ~/dev/db-throttle/dbslot.mjs release $NAME; echo "GAVE UP before $b: DB slow"; exit 4; }
