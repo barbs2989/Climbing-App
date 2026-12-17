@@ -1,0 +1,372 @@
+[
+ {
+  "area_id": "co_innuendo_spire",
+  "area_character": "mixed",
+  "approach": "drive to Summit Lake, then hike down toward Upper Chicago Lake and traverse to the cliffs (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_big_jim_slade",
+    "verdict": "trad",
+    "reason": "Single-pitch line on a small spire in a cliff group reached by a short walk from the high road, climbed with gear and walked off."
+   },
+   {
+    "id": "co_the_northeast_face",
+    "verdict": "trad",
+    "reason": "About 18 m crack on the spire, single pitch with walk-off or downclimb, a roadside-high crag outing."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107696359/the-alpine-lite-cliffs",
+   "https://app.advcollective.com/climbing/the-northeast-face-at-innuendo-spire-a-direct-trad-ascent-in-the-alpine-lite-cliffs"
+  ]
+ },
+ {
+  "area_id": "nv_iron_horse_wall",
+  "area_character": "crag",
+  "approach": "short walk from the Hinkey Summit road parking",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nv_ridin_out_the_storm",
+    "verdict": "trad",
+    "reason": "Five-pitch mixed bolt and gear route on a crag formation near the road, with rappels or a walk-off back to the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/121575436/ridin-out-the-storm",
+   "https://www.mountainproject.com/area/119885807/hinkey-summit"
+  ]
+ },
+ {
+  "area_id": "co_jagged_mountain",
+  "area_character": "mountain",
+  "approach": "multi-day: 4x4 plus Hunchback Pass / Jagged Pass trek, camp below the peak (~3 hr from camp)",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_jagged_mountain_holladay_schiavone",
+    "verdict": "alpine",
+    "reason": "Hard single pitch on a remote 13,800 ft San Juan peak that needs a long backcountry approach and camp."
+   },
+   {
+    "id": "co_north_face_submitted_as_normal_route",
+    "verdict": "alpine",
+    "reason": "Normal route to the summit of Jagged Mountain after a very long approach."
+   },
+   {
+    "id": "co_jagged_mountain_trundling_trout",
+    "verdict": "alpine",
+    "reason": "Single pitch on the same remote peak, only reachable with a multi-day approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/jagged-mountain/105746832",
+   "https://summitpost.org/mountain/154515"
+  ]
+ },
+ {
+  "area_id": "co_james_peak",
+  "area_character": "mountain",
+  "approach": "from St Mary's Glacier trail down into the cirque, then snow couloir",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_superstar_couloir",
+    "verdict": "alpine",
+    "reason": "Steep snow couloir on the east face of James Peak topping out near the summit, with a 5.x scramble around a cornice."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/super-star-couloir/157406",
+   "https://www.mountainproject.com/area/105745055/james-peak"
+  ]
+ },
+ {
+  "area_id": "ca_junior_wall",
+  "area_character": "crag",
+  "approach": "~4 mi trail from Glen Aulin trailhead (Lembert Dome) to Twin Bridges",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_go_cat_go",
+    "verdict": "sport",
+    "reason": "Short 11 m face line with bolts at Twin Bridges, a bolted cragging wall."
+   },
+   {
+    "id": "ca_mighty_mite",
+    "verdict": "sport",
+    "reason": "Mountain Project types it sport and top-rope, three bolts, quickdraws, 11 m."
+   },
+   {
+    "id": "ca_one_for_the_money",
+    "verdict": "sport",
+    "reason": "Same-height bolted face line on Junior Wall, by style with its neighbours."
+   },
+   {
+    "id": "ca_rolo_solo",
+    "verdict": "sport",
+    "reason": "Same-height line beside Slate Quarry on the bolted wall."
+   },
+   {
+    "id": "ca_slate_quarry",
+    "verdict": "sport",
+    "reason": "Neighbour of Mighty Mite on the bolted wall."
+   },
+   {
+    "id": "ca_three_to_get_ready_2",
+    "verdict": "sport",
+    "reason": "Same bolted wall, short face line."
+   },
+   {
+    "id": "ca_two_for_the_money",
+    "verdict": "sport",
+    "reason": "Same bolted wall, short face line."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/119030504/mighty-mite?print=1",
+   "https://www.mountainproject.com/area/114401120/glen-aulin-area"
+  ]
+ },
+ {
+  "area_id": "ca_just_another_social_distancing_crag",
+  "area_character": "crag",
+  "approach": "~30 min hike from Ellery Dam",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_bashful_bigfoot",
+    "verdict": "trad",
+    "reason": "Listed trad on a ~100 ft outcrop a half-hour from the road."
+   },
+   {
+    "id": "ca_bigfoot_arete",
+    "verdict": "trad",
+    "reason": "Listed trad on the same outcrop."
+   },
+   {
+    "id": "ca_coelacanth_crisis_hotline",
+    "verdict": "trad",
+    "reason": "Listed trad on the same outcrop."
+   },
+   {
+    "id": "ca_flakey_date_walnut_pastry_recipe",
+    "verdict": "trad",
+    "reason": "Listed trad on the same outcrop."
+   },
+   {
+    "id": "ca_the_shy_sasquatch",
+    "verdict": "trad",
+    "reason": "Listed trad on the same outcrop."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119297930/just-another-social-distancing-crag"
+  ]
+ },
+ {
+  "area_id": "ca_karst_crag",
+  "area_character": "crag",
+  "approach": "~0.3 mi off the PCT on Marble Gap Trail (trailhead distance not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_bo_job",
+    "verdict": "trad",
+    "reason": "Typed trad and top-rope on a 65 ft wall."
+   },
+   {
+    "id": "ca_dream_sequence",
+    "verdict": "trad",
+    "reason": "Typed trad on the wall."
+   },
+   {
+    "id": "ca_hazard_pay",
+    "verdict": "trad",
+    "reason": "Typed trad and top-rope on the wall."
+   },
+   {
+    "id": "ca_karst_corner",
+    "verdict": "trad",
+    "reason": "Typed trad and top-rope on the wall."
+   },
+   {
+    "id": "ca_no_bull",
+    "verdict": "trad",
+    "reason": "Typed trad and top-rope on the wall, 12 m."
+   },
+   {
+    "id": "ca_praying_mantle_2",
+    "verdict": "trad",
+    "reason": "Typed trad and top-rope on the wall."
+   },
+   {
+    "id": "ca_scoots",
+    "verdict": "trad",
+    "reason": "Typed trad on the wall."
+   },
+   {
+    "id": "ca_undone",
+    "verdict": "trad",
+    "reason": "Typed trad and top-rope on the wall."
+   },
+   {
+    "id": "ca_walk_hard",
+    "verdict": "trad",
+    "reason": "Typed trad on the wall."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117127556/karst-crag",
+   "https://www.mountainproject.com/area/117127488/marble-mountain"
+  ]
+ },
+ {
+  "area_id": "nm_keep_the",
+  "area_character": "crag",
+  "approach": "about 1/4 mi along the Sandia Crest trail from the crest lot, then descent/rappel into Pinnacle Valley",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nm_the_escape_route",
+    "verdict": "trad",
+    "reason": "Moderate trad line in Pinnacle Valley beside a road-accessible crest, no mountain travel."
+   },
+   {
+    "id": "nm_the_keep",
+    "verdict": "trad",
+    "reason": "30 m hand crack on a pinnacle reached by a rappel from the crest, with a rappel descent to the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/107731012/the-keep?print=1",
+   "https://mountainproject.com/area/106001932/pinnacle-valley"
+  ]
+ },
+ {
+  "area_id": "ca_key_hole_tower",
+  "area_character": "crag",
+  "approach": "Tahquitz area trail approach, about 30-60 min (no tower-specific time found)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_crystal_skull",
+    "verdict": "trad",
+    "reason": "Short single pitch at a Tahquitz-area tower, gear protected."
+   },
+   {
+    "id": "ca_key_hole_tower_dihedral_of_doom",
+    "verdict": "trad",
+    "reason": "Two-pitch dihedral at a Tahquitz crag area."
+   },
+   {
+    "id": "ca_key_hole_tower_don_t_call_me_junior",
+    "verdict": "trad",
+    "reason": "Single-pitch trad line at the tower."
+   },
+   {
+    "id": "ca_golden_idol",
+    "verdict": "trad",
+    "reason": "Two-pitch route on a Tahquitz-area tower, tagged trad."
+   },
+   {
+    "id": "ca_raiders_of_the_lost_ark",
+    "verdict": "trad",
+    "reason": "Short single pitch at the tower."
+   },
+   {
+    "id": "ca_sankara_stones",
+    "verdict": "trad",
+    "reason": "Short single pitch at the tower."
+   },
+   {
+    "id": "ca_short_round",
+    "verdict": "trad",
+    "reason": "Short route at the tower."
+   },
+   {
+    "id": "ca_key_hole_tower_the_first_crusade",
+    "verdict": "trad",
+    "reason": "Two-pitch trad line at the tower."
+   },
+   {
+    "id": "ca_the_grail",
+    "verdict": "trad",
+    "reason": "Single pitch at the tower."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/105788020/tahquitz-suicide-rocks",
+   "https://www.mountainproject.com/area/114526490/hinterland-wall"
+  ]
+ },
+ {
+  "area_id": "ca_killer_pillar",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_southwest_buttress",
+    "verdict": "unsure",
+    "reason": "I could not find a page describing a Southwest Buttress at a Whitney-area Killer Pillar; the Killer Pillar I found is a bolted Yosemite crag."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119865266/killer-pillar",
+   "https://stg.openbeta.io/climb/1fec92bc-b8a3-574c-b8f9-661479929748/southwest-buttress"
+  ]
+ },
+ {
+  "area_id": "wy_la_bouteille_route_list",
+  "area_character": "crag",
+  "approach": "short walk above a Boy Scout camp water tower in Teton Canyon (one source says 1 hour)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wy_original_route_se_ar_te",
+    "verdict": "trad",
+    "reason": "18 m arete up a small bottle-shaped summit block near the road, with a 20 m fixed-anchor rappel to the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/original-route-se-arte/113584320",
+   "https://www.mountainproject.com/area/113584307/la-bouteille-route-list"
+  ]
+ },
+ {
+  "area_id": "co_la_plata",
+  "area_character": "mountain",
+  "approach": "Lake Creek trailhead on Hwy 82, ~1,300 ft talus then the ridge, ~6,000 ft gain",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_ellingwood_ridge",
+    "verdict": "alpine",
+    "reason": "Class 3-4 ridge of a 14,336 ft peak, a full mountain day with 6,000 ft of gain."
+   },
+   {
+    "id": "co_southeast_ridge",
+    "verdict": "alpine",
+    "reason": "Fourth-class ridge up the same 14er to its summit."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/route/161794/ellingwood-ridge.html",
+   "https://www.mountainproject.com/route/105757222/ellingwood-ridge"
+  ]
+ }
+]

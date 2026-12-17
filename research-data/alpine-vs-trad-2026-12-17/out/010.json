@@ -1,0 +1,352 @@
+[
+ {
+  "area_id": "co_eyrie_sector_the",
+  "area_character": "crag",
+  "approach": "20-25 min from a roadside pullout 3.2 mi west of Empire, crag at ~10,000 ft",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_the_aerialist",
+    "verdict": "trad",
+    "reason": "A two-pitch crack-and-roof line with a gear first pitch and bolted second, on a roadside crag reached in about 25 minutes, so a crag day despite the altitude."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/112125737/the-halidome",
+   "https://stg.openbeta.io/climb/401dc61b-7f28-50d2-95b1-24600b830895/the-aerialist"
+  ]
+ },
+ {
+  "area_id": "ak_face_mountain",
+  "area_character": "mountain",
+  "approach": "trail to Lost Lake off the Dyea road, then heavy bushwhack and glacier; 14-16 hr car to car",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_the_brow",
+    "verdict": "alpine",
+    "reason": "A 5.6 pitch on a rocky sub-peak at a col reached via bushwhack, a glacier and a rappel descent, a full mountain day."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/117651125/face-mountain",
+   "https://www.wikipedia.org/wiki/Face_Mountain"
+  ]
+ },
+ {
+  "area_id": "ca_false_cloud_ripper_tower_the",
+  "area_character": "crag",
+  "approach": "follow the steep Death March climber trail toward Hinterland Buttress in Tahquitz's Others Cirque (time not stated)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_the_false_ripper_direct",
+    "verdict": "trad",
+    "reason": "A short 5.6 on a small tower near Tahquitz that is climbed with gear; no source shows snow, camp or a summit-ridge objective."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109909589"
+  ]
+ },
+ {
+  "area_id": "md_ferry_hill",
+  "area_character": "crag",
+  "approach": "walk the canal towpath upstream until the cliff is on the right (short)",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "md_cut_em_off_at_the_pass",
+    "verdict": "toprope",
+    "reason": "The area page lists every route here as top rope only."
+   },
+   {
+    "id": "md_davis_special_direct",
+    "verdict": "toprope",
+    "reason": "The area page lists every route here as top rope only."
+   },
+   {
+    "id": "md_jakes_right",
+    "verdict": "toprope",
+    "reason": "The area page lists every route here as top rope only."
+   },
+   {
+    "id": "md_the_grin_reaper",
+    "verdict": "toprope",
+    "reason": "The area page lists every route here as top rope only."
+   },
+   {
+    "id": "md_the_shawn_davis_special",
+    "verdict": "toprope",
+    "reason": "The area page lists every route here as top rope only."
+   },
+   {
+    "id": "md_two_mules_for_sister_sara",
+    "verdict": "toprope",
+    "reason": "The area page lists every route here as top rope only."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107988809/ferry-hill",
+   "https://www.mountainproject.com/route/117346291/davis-special-direct?print=1"
+  ]
+ },
+ {
+  "area_id": "wy_first_round_wall_left",
+  "area_character": "crag",
+  "approach": "lift-served resort crag in Tensleep Bowl at the top of Jackson Hole Mountain Resort (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wy_anxious_attachment",
+    "verdict": "sport",
+    "reason": "The wall is part of the well-bolted Happy Hour Wall sport crag at the ski resort; per-route pages for this sub-wall were not found."
+   },
+   {
+    "id": "wy_first_round",
+    "verdict": "sport",
+    "reason": "The wall is part of the well-bolted Happy Hour Wall sport crag at the ski resort; per-route pages for this sub-wall were not found."
+   },
+   {
+    "id": "wy_pregame",
+    "verdict": "sport",
+    "reason": "The wall is part of the well-bolted Happy Hour Wall sport crag at the ski resort; per-route pages for this sub-wall were not found."
+   },
+   {
+    "id": "wy_walk_of_shame",
+    "verdict": "sport",
+    "reason": "The wall is part of the well-bolted Happy Hour Wall sport crag at the ski resort; per-route pages for this sub-wall were not found."
+   }
+  ],
+  "sources": [
+   "https://www.climbingwyoming.com/2017/08/happy-hour-wall/",
+   "https://www.tetongravity.com/rock-climbing-at-jackson-hole-resort"
+  ]
+ },
+ {
+  "area_id": "wy_first_round_wall_right",
+  "area_character": "crag",
+  "approach": "lift-served resort crag in Tensleep Bowl at the top of Jackson Hole Mountain Resort (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wy_first_truelove",
+    "verdict": "sport",
+    "reason": "The wall is part of the well-bolted Happy Hour Wall sport crag at the ski resort; per-route pages for this sub-wall were not found."
+   },
+   {
+    "id": "wy_hear_me_rohr",
+    "verdict": "sport",
+    "reason": "The wall is part of the well-bolted Happy Hour Wall sport crag at the ski resort; per-route pages for this sub-wall were not found."
+   },
+   {
+    "id": "wy_opening_line",
+    "verdict": "sport",
+    "reason": "The wall is part of the well-bolted Happy Hour Wall sport crag at the ski resort; per-route pages for this sub-wall were not found."
+   },
+   {
+    "id": "wy_stage_5_clinger",
+    "verdict": "sport",
+    "reason": "The wall is part of the well-bolted Happy Hour Wall sport crag at the ski resort; per-route pages for this sub-wall were not found."
+   },
+   {
+    "id": "wy_third_wheel",
+    "verdict": "sport",
+    "reason": "The wall is part of the well-bolted Happy Hour Wall sport crag at the ski resort; per-route pages for this sub-wall were not found."
+   },
+   {
+    "id": "wy_wingman",
+    "verdict": "sport",
+    "reason": "The wall is part of the well-bolted Happy Hour Wall sport crag at the ski resort; per-route pages for this sub-wall were not found."
+   }
+  ],
+  "sources": [
+   "https://www.climbingwyoming.com/2017/08/happy-hour-wall/",
+   "https://www.tetongravity.com/rock-climbing-at-jackson-hole-resort"
+  ]
+ },
+ {
+  "area_id": "ca_first_and_second_terrace",
+  "area_character": "mountain",
+  "approach": "1.1 mi up the Lassen Peak trail then 60-90 min through boulders or snow; descent as long",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_another_non_communicator",
+    "verdict": "alpine",
+    "reason": "A crag on the flank of Lassen Peak reached by a long boulder-and-snowfield approach that the page calls a committing full day; several lines are listed as trad."
+   },
+   {
+    "id": "ca_brunelli_route",
+    "verdict": "alpine",
+    "reason": "A crag on the flank of Lassen Peak reached by a long boulder-and-snowfield approach that the page calls a committing full day; several lines are listed as trad."
+   },
+   {
+    "id": "ca_busload_of_faith",
+    "verdict": "alpine",
+    "reason": "A crag on the flank of Lassen Peak reached by a long boulder-and-snowfield approach that the page calls a committing full day; several lines are listed as trad."
+   },
+   {
+    "id": "ca_cobb_route",
+    "verdict": "alpine",
+    "reason": "A crag on the flank of Lassen Peak reached by a long boulder-and-snowfield approach that the page calls a committing full day; several lines are listed as trad."
+   },
+   {
+    "id": "ca_easily_amused_2",
+    "verdict": "alpine",
+    "reason": "A crag on the flank of Lassen Peak reached by a long boulder-and-snowfield approach that the page calls a committing full day; several lines are listed as trad."
+   },
+   {
+    "id": "ca_pinacoidal_cleavage",
+    "verdict": "alpine",
+    "reason": "A crag on the flank of Lassen Peak reached by a long boulder-and-snowfield approach that the page calls a committing full day; several lines are listed as trad."
+   },
+   {
+    "id": "ca_sweet_crack_center",
+    "verdict": "alpine",
+    "reason": "A crag on the flank of Lassen Peak reached by a long boulder-and-snowfield approach that the page calls a committing full day; several lines are listed as trad."
+   },
+   {
+    "id": "ca_sweet_crack_left",
+    "verdict": "alpine",
+    "reason": "A crag on the flank of Lassen Peak reached by a long boulder-and-snowfield approach that the page calls a committing full day; several lines are listed as trad."
+   },
+   {
+    "id": "ca_sweet_crack_right",
+    "verdict": "alpine",
+    "reason": "A crag on the flank of Lassen Peak reached by a long boulder-and-snowfield approach that the page calls a committing full day; several lines are listed as trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/110596679/the-plug",
+   "https://www.mountainproject.com/route/110660714/sweet-crack-right"
+  ]
+ },
+ {
+  "area_id": "co_fist_or_hippo_head_the",
+  "area_character": "crag",
+  "approach": "from Chautauqua via Royal Arch trail then steep loose trail west, roughly an hour (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_east_face_hippo_head",
+    "verdict": "trad",
+    "reason": "A two-pitch 5.6 on a Flatiron reached by trail from Chautauqua, gear protected, hiking descent."
+   },
+   {
+    "id": "co_fist_or_hippo_head_the_east_ridge",
+    "verdict": "unsure",
+    "reason": "A class 3 scramble listed only on partial pages; no source describes it, so I leave the label."
+   },
+   {
+    "id": "co_north_face_12",
+    "verdict": "trad",
+    "reason": "A 5.7 gear route on the same Flatiron crag near town."
+   },
+   {
+    "id": "co_south_ramp_3",
+    "verdict": "trad",
+    "reason": "A three-pitch gear route on the Flatiron with a trail descent."
+   },
+   {
+    "id": "co_south_ramp_left_variation",
+    "verdict": "trad",
+    "reason": "A variation of the South Ramp on the same Flatiron."
+   },
+   {
+    "id": "co_south_ridge_5",
+    "verdict": "trad",
+    "reason": "A four-pitch 5.6 ridge of a Flatiron, walked off back to Chautauqua."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105745400/the-fist-or-hippo-head",
+   "https://mountainproject.com/route/105754213/east-facehippo-head"
+  ]
+ },
+ {
+  "area_id": "co_foil_the",
+  "area_character": "mountain",
+  "approach": "~5 mi to Sky Pond from Glacier Gorge, then talus; closures apply",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_south_face_5",
+    "verdict": "alpine",
+    "reason": "A multi-pitch route up a summit spire above Sky Pond with a rappel descent, a long RMNP mountain day."
+   },
+   {
+    "id": "co_the_poc_club",
+    "verdict": "alpine",
+    "reason": "A five-pitch route on the same spire past Sky Pond, with the summit and rappels, a full mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105745666/the-foil",
+   "https://www.mountainproject.com/route/110709414/the-poc-club",
+   "https://stephabegg.com/?p=11987"
+  ]
+ },
+ {
+  "area_id": "co_forgotten_wall",
+  "area_character": "mountain",
+  "approach": "~8 mi from Dunraven trailhead to Lost Meadow campsite, then bushwhack up a moraine; backcountry permit",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_lost_roof",
+    "verdict": "alpine",
+    "reason": "A 2-pitch route on a backcountry buttress that needs an eight-mile permit hike and camp to reach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/107884091",
+   "https://www.nps.gov/romo/planyourvisit/climbing.htm"
+  ]
+ },
+ {
+  "area_id": "co_forsaken_tower",
+  "area_character": "mountain",
+  "approach": "~8 mi from Dunraven trailhead to Lost Meadow campsite, then bushwhack up a moraine; backcountry permit",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_skeleton_key",
+    "verdict": "alpine",
+    "reason": "A 2-pitch route on a tower in the remote Lost Meadow crags, an eight-mile backcountry approach with camping."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/107884091",
+   "https://www.nps.gov/romo/planyourvisit/climbing.htm"
+  ]
+ },
+ {
+  "area_id": "id_gfc_wall",
+  "area_character": "crag",
+  "approach": "faint cairned trail up Cedar Creek from a road end 2.5 mi past a gate (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_pizza_boy_s_revenge",
+    "verdict": "sport",
+    "reason": "A 9 m 5.13a on a limestone wall in a drainage described as mostly sport; the route page itself was not found."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111810456/cedar-creek"
+  ]
+ }
+]

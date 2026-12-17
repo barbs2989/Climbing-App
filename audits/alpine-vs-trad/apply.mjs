@@ -21,6 +21,7 @@ for (const f of files) {
     if (!VALID.has(r.verdict)) { held.invalid++; continue; }
     if (r.verdict === c.disc) { held.same++; continue; }
     if (!["high", "medium"].includes(a.confidence)) { held.lowconf++; continue; }
+    if (["sport", "toprope"].includes(r.verdict) && a.confidence !== "high") { held.lowconf++; continue; } // protection style needs a page that says it
     if ((a.sources || []).length < 2) { held.fewsrc++; continue; }
     plan.push({ id: r.id, name: c.name, area: c.area, from: c.disc, to: r.verdict, list: c.list, reason: r.reason, conf: a.confidence });
   }
