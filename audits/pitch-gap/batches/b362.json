@@ -1,0 +1,588 @@
+{
+ "skip_reasons": {
+  "mt_legacy": "text describes the climber's own variation, not the guidebook route",
+  "mt_libido_formation_libido_formation": "two terse lines; too thin",
+  "mt_northeast_face_knickerbocker_and_the_bull_moose": "narrative overview, not pitch by pitch",
+  "mt_palm_springs_buttress_if_i_had_a_hammer": "stored pitch_detail already covers all 4 pitches the text describes; stored count 5, no fifth pitch in text"
+ },
+ "mt_go_left": {
+  "area": "mt_cowen_massif",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 52,
+    "notes": "Straight up from the broken pillar on intermittent cracks and face features, angling slightly left under the big roof system. Near 100 ft turn left onto easier ground under a small diving-board feature, a few steep face moves lead to a walkable ledge, then right to a huge ledge. About 170 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 41,
+    "crux": true,
+    "notes": "Easier ground to a diagonal crack in the red face, right of the prominent left-facing corner. Awkward flared finger and hand jams and some laybacking, a little lichen, then a mantle out to a stance, left on big knobs and straight up to another large ledge. About 135 ft."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 49,
+    "notes": "Shallow blocky dihedral starting left of the big ledge, a bit vegetated. Below the large roof, follow quartz holds up and right to the right side of the blunt arete (long slings help), then a crack through a short bulge and easy face to a small stance. About 160 ft."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "lengthM": 34,
+    "notes": "Right-trending juggy flake into a small dihedral, then the left of two cracks to the summit. About 110 ft."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117693200"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117693200": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_go_left.txt"
+   },
+   "changed": "Four pitches as the text gives them (stored count 6). Walk off climber's left to the first rappel station; no station list so no rappel table.",
+   "pitch_count_found": 4,
+   "other_findings": "Text describes 4 pitches; stored 6."
+  }
+ },
+ "mt_guide_route": {
+  "area": "mt_gallatin_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Short, about 40-50 ft, ending at two bolt hangers on a ledge over 8 ft wide."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolts",
+    "notes": "Up and right to the big grassy ledge, bolt hangers at its edge. Chains 15 ft left belong to the descent rappel, so avoid them. Can combine with pitch 1 into one 35 m lead."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 30,
+    "anchor": "chains",
+    "crux": true,
+    "notes": "Hardest moves come low, by two bolts (about 5.6 or 5.7), then a narrow chimney takes good gear. About 30 m. Chains at the top; take care about ropes from rappellers."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107332141"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107332141": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_guide_route.txt"
+   },
+   "changed": "Three pitches the text numbers (stored 2). P1/P2 combine option noted. Descent via chains on the north side, with rope-length remarks, but not as a station list, so no rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": "Text numbers 3 pitches; stored 2."
+  }
+ },
+ "mt_hooves_and_claws": {
+  "area": "mt_gamma",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "One bolt, then a flake system and several more bolts lead into the steep layback crux. A hand crack exits left; mantle a dike, then friction slab angling right finishes at a belay with two bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "anchor": "rock",
+    "notes": "Corner crack up to a face, ending on a dirt ramp. Belay from a rock jutting over the east face."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106422871"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106422871": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_hooves_and_claws.txt"
+   },
+   "changed": "Two pitches with stated grades.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "mt_kitchen_wall_get_it_while_it_s_hot": {
+  "area": "mt_kitchen_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 34,
+    "bolts": 15,
+    "anchor": "chains",
+    "notes": "About 110 ft of bolted climbing to chains at a semi-hanging belay on a small stance."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 30,
+    "bolts": 11,
+    "anchor": "chains",
+    "notes": "About 100 ft on bolts to the chain anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121009448"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121009448": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_kitchen_wall_get_it_while_it_s_hot.txt"
+   },
+   "changed": "Two pitches with stated grades, lengths and bolt counts. Descent is rappelling the route, no station list.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "mt_lakeside_walls_2_keeper_of_the_flame": {
+  "area": "mt_lakeside_walls_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "anchor": "mid-anchor",
+    "notes": "About 100 ft; messy for the first 20 ft, then better. A confident leader needs no gear; a #2 cam is optional in a brief 5.7 runout close to the mid-anchor."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 14,
+    "anchor": "chains",
+    "notes": "About 45 ft, with three lines to choose from above the mid-anchor: the left is 5.8 mixed, the middle (Stenger Direct) 5.10a sport, the right 5.10c sport. All end at Mussy hooks. It links easily with the first pitch."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114370492"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114370492": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_lakeside_walls_2_keeper_of_the_flame.txt"
+   },
+   "changed": "Two pitches; P2 has three variations with different grades so the pitch grade is omitted.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "mt_leap_of_faith": {
+  "area": "mt_frazier_lake",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 27,
+    "anchor": "2 bolts",
+    "notes": "Clip a bolt and step across, more bolts past a tree, then when the shallow dihedral slabs out cut hard right to the anchor. About 90 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 21,
+    "anchor": "2 bolts",
+    "notes": "Right from the belay along a line of bolts, traverse from under a roof to a small dihedral. Extra gear between the last bolt and anchor is welcome; some loose blocks. About 70 ft."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10c",
+    "lengthM": 49,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Long and sustained along the bolts with some added gear: overlaps and traversing slab problems. The clip after the crux is hard, and the last bolt to the anchor is far, though a runnel takes a #2. Uncomfortable hanging belay. About 160 ft."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Up and left clipping bolts; the last bolt is easy to miss, so look for it before traversing. Two-bolt anchor above. About 100 ft."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113383697"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113383697": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_leap_of_faith.txt"
+   },
+   "changed": "Four pitches with stated grades and lengths. Anchors are bolted with rap hardware, but no per-station list, so no rappel table.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "mt_legatee": {
+  "area": "mt_leggat_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "Short face to a finger crack in a corner, a fist crack through a short roof, then a chimney slot to a face. Belay about 150 ft up."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 46,
+    "notes": "Face to a ramp (5.8), then a thin crack with face moves, about 150 ft to a shallow ledge."
+   },
+   {
+    "pitch": "3",
+    "notes": "Easy fifth class and fourth class to a shallow grassy ledge."
+   },
+   {
+    "pitch": "4",
+    "notes": "Short fourth-class pitch trending toward the dark chimney cleft to the ridge top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106608362"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106608362": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_legatee.txt"
+   },
+   "changed": "Four pitches. No anchors fixed per text.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "mt_leggat_spire_bootleggar": {
+  "area": "mt_leggat_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 46,
+    "anchor": "ledge",
+    "notes": "A left-leaning corner for 30 ft, then a 20 ft arete above a dirty gully, well protected. Follow the easiest line to a ledge just right of the big block mid-face. About 150 ft."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 40,
+    "anchor": "ridge",
+    "notes": "Move the belay toward the gully corner, climb easiest ground up and left to a broken-crack arete (50 ft), then to an overhang below a right-facing crack (50 ft), then up left of it to a good belay on the ridge. About 130 ft."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203666604"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203666604": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_leggat_spire_bootleggar.txt"
+   },
+   "changed": "Two pitches described (stored 3). No grades per pitch.",
+   "pitch_count_found": 2,
+   "other_findings": "Text describes 2 pitches; stored 3."
+  }
+ },
+ "mt_long_wall_mallard_flight": {
+  "area": "mt_long_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 1,
+    "anchor": "2 bolts",
+    "notes": "Follows the left-hand of two shallow troughs; the lone bolt is a bit exciting. A ledge off to the left holds a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Straight up and through an overhanging offwidth."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125091704"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125091704": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_long_wall_mallard_flight.txt"
+   },
+   "changed": "Two pitches, no pitch grades.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "mt_magic_mountain_alchemy": {
+  "area": "mt_magic_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 30,
+    "bolts": 11,
+    "anchor": "chains",
+    "notes": "Start left of a rock-scarred tree in an alcove; steep flake to solid gray rock. First anchor (ramshorns) works as a single pitch; otherwise up and left to a ledge with chains. About 100 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 34,
+    "bolts": 16,
+    "anchor": "chains",
+    "notes": "Steep juggy flakes, then a thoughtful slab with steep bits and a corner past the rap anchor to a sloping ledge with chains. About 110 ft."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12a",
+    "lengthM": 35,
+    "bolts": 15,
+    "anchor": "bolts",
+    "crux": true,
+    "notes": "Crack to the first bolt, left at a small roof on sidepulls (crux), then a sustained vertical chert ribbon, a slabby left exit into the gully and a short 5.8 to the summit perch. About 115 ft."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203868747"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203868747": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_magic_mountain_alchemy.txt"
+   },
+   "changed": "Three pitches with stated grades, lengths and bolts. Descent mentions the top-of-P2 anchor being nearly 35 m but gives only part of the rappel stations, so no rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "mt_main_wall_the_giggler": {
+  "area": "mt_main_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "chains",
+    "notes": "Most common of three variations: blocky ground past a tree and through bushes to a slab with a fixed pin, then a short broken crack to a chain-anchored ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "anchor": "chains",
+    "crux": true,
+    "notes": "Straight up to the arching corner and crack, through the first roof leftward into the upper crack, then leftward again over the second roof, finishing on jugs at a chained ledge. A fixed piton is on this pitch."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126700190"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126700190": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_main_wall_the_giggler.txt"
+   },
+   "changed": "Two pitches with stated grades.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "mt_montana_big_pie_east_seventh_stomach": {
+  "area": "mt_montana_big_pie_east",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "bolts": 8,
+    "anchor": "2 bolts",
+    "notes": "Well bolted slab. The first two sills are dirty with some loose rock, cleaner from the third. Ends at a small ledge with two bolts and lowering carabiners."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "bolts": 5,
+    "anchor": "chains",
+    "notes": "Steeper slab on edges to a right-leaning fissure, a slight runout through weakness in blocks to two chains with quick links."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202939314"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202939314": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_montana_big_pie_east_seventh_stomach.txt"
+   },
+   "changed": "Two pitches with stated grades and bolt counts.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "mt_north_end_horse_s_mane": {
+  "area": "mt_horsehead_arch",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 30,
+    "anchor": "fixed anchor",
+    "notes": "Corner crack system up to the crest. About 100 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 61,
+    "anchor": "slung ridge",
+    "crux": true,
+    "notes": "Along the narrow ridge to the top, with decent gear until the last 20 ft, which are runout lichen slab. About 200 ft. Sling part of the ridge for the anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/115163428"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115163428": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_north_end_horse_s_mane.txt"
+   },
+   "changed": "Two pitches. Descent is a counterbalance rappel, not a station list.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "mt_north_grove_creek_railroad_trax": {
+  "area": "mt_north_grove_creek",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "ledge",
+    "notes": "Parallel splitters to a huge belay ledge; the best pitch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "notes": "Optional second pitch of about 5.7."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Optional final pitch, wider, about 5.9."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200697010"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200697010": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_north_grove_creek_railroad_trax.txt"
+   },
+   "changed": "Three pitches, thin text.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "mt_nws": {
+  "area": "mt_fins_the_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "anchor": "ledge",
+    "notes": "Face climbing with good gear to a large ledge. About 100 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 30,
+    "anchor": "ledge",
+    "notes": "Broken face with good gear to a ledge. About 100 ft."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11b",
+    "lengthM": 61,
+    "anchor": "ledge",
+    "crux": true,
+    "notes": "Finger crack at 5.10 to a roof. Going left leads to an unprotectable 5.11b stem box; climbing straight through the roof may be smarter. R/X. About 200 ft."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 61,
+    "anchor": "ledge",
+    "notes": "Ridge scramble, about 200 ft."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11",
+    "lengthM": 30,
+    "anchor": "ledge",
+    "notes": "Splitter finger crack in a slightly overhanging dihedral. About 100 ft."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8/9",
+    "lengthM": 30,
+    "notes": "Chimney to the ridge, then scramble to the back of the formation. About 100 ft."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117994590"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117994590": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_nws.txt"
+   },
+   "changed": "Six pitches with stated grades and lengths. Single rappel off the back not a station list.",
+   "pitch_count_found": 6,
+   "other_findings": ""
+  }
+ },
+ "mt_paradise_lost": {
+  "area": "mt_st_paul_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 60,
+    "notes": "Right-facing corner with a 5 ft roof 50-60 ft up; the left wall's crack gives gear for getting past it. Good jams and gear for a full 60 m pitch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Face climbing on a rising diagonal rightward for about 30 ft reaches a left-facing corner cut by finger cracks. Ledges above hold the belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.2",
+    "notes": "Slabs for 30-60 ft to a very large ledge across the face. Belay left at a small buttress; may need simul-climbing."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "notes": "Up the buttress or easier ground 20-30 ft left. Easy; likely simul-climbed for roughly 250 ft."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "notes": "Left-facing corner with a tricky step past a roof (small stopper or RP), then up and right along a grassy ledge to a prow."
+   },
+   {
+    "pitch": "6-8",
+    "grade": "5.7",
+    "notes": "Three more pitches up the featured prow, with several line options, good rock and enough gear."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/115134299"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115134299": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_paradise_lost.txt"
+   },
+   "changed": "P1-5 plus P6-8 as the text groups them; lengths only where stated as a fact.",
+   "pitch_count_found": 6,
+   "other_findings": ""
+  }
+ }
+}
