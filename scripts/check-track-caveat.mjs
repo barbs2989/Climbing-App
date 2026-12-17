@@ -387,7 +387,7 @@ else ok("predicate: a two-point waypoint join yields to the waypoint-line caveat
 //
 //    SINCE 2026-12-02 (owner: one tab per question, each field once) the section holds RECORDED
 //    TRACKS ONLY, headed "Recorded tracks": a recording answers "how do I do it", so it stays on
-//    Plan, and the trip reports and logged climbs are the list on the Conditions tab. The heading
+//    Plan, and the trip reports and logged climbs are the list on the Reports tab. The heading
 //    is now TRUE only while the list really drops every report that carries no recording -- so the
 //    rule is held from both sides: a report with no track must NOT render under it, and a real
 //    recorded line MUST (or the section has been deleted, which also satisfies the first half).
@@ -408,7 +408,7 @@ else ok("predicate: a two-point waypoint join yields to the waypoint-line caveat
     if (head !== "Recorded tracks") fail(`the section is headed "${head}", not "Recorded tracks"`);
     else ok("the section is headed Recorded tracks");
     if (segOf(dbHtml).includes(REPORTS[0].user)) fail("a trip report with no recorded track renders under \"Recorded tracks\" - the heading claims a recording it does not have");
-    else ok("a trip report with no recording is not listed under Recorded tracks (it is on the Conditions tab)");
+    else ok("a trip report with no recording is not listed under Recorded tracks (it is on the Reports tab)");
     if (!/No recorded tracks yet/.test(segOf(dbHtml))) fail("with reports but no recording, the section does not say it has no recorded tracks");
     else ok("with no recording, the section says so");
   }
@@ -416,11 +416,11 @@ else ok("predicate: a two-point waypoint join yields to the waypoint-line caveat
   const trHtml = render(TRACKED, "planner", REPORTS);
   if (!segOf(trHtml).includes("Sam Rope")) fail("a real recorded track did not render under Recorded tracks - the assertions above would be vacuous");
   else ok("a real recorded track renders under Recorded tracks");
-  // ...and the trip reports themselves are not lost: they are on the Conditions tab.
-  if (!text(render(route({ gpxPts: REAL, waypoints: WPS }), "forecast", REPORTS)).includes(REPORTS[0].user)) fail("the trip report renders on neither Plan nor Conditions - it reaches no screen");
-  else ok("the trip report renders on the Conditions tab");
+  // ...and the trip reports themselves are not lost: they are on the Reports tab.
+  if (!text(render(route({ gpxPts: REAL, waypoints: WPS }), "conditions", REPORTS)).includes(REPORTS[0].user)) fail("the trip report renders on neither Plan nor Reports - it reaches no screen");
+  else ok("the trip report renders on the Reports tab");
 
-  // A SPORT OR AID LINE: the same section, the same heading, and its logged climbs on Conditions.
+  // A SPORT OR AID LINE: the same section, the same heading, and its logged climbs on Reports.
   const LOGS = [{ user: "Maya Chen", date: "2026-07-12", tickType: "Redpoint", stars: 3, text: "Crux is the third bolt.", avatar: "" }];
   for (const [d, g] of [["sport", "5.10a"], ["aid", "C2"]]) {
     const html = render(route({ discipline: d, grade: g, pitches: d === "aid" ? 6 : 1 }), "planner", LOGS);
