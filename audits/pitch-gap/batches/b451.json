@@ -1,0 +1,846 @@
+{
+ "skip_reasons": {
+  "wy_south_buttress_right_mt_moran": "pitch text interleaves grades and gear in a run-on, pitch breaks and grades unclear (stated 7 pitches, text gives about 5); too uncertain",
+  "wy_south_side_of_death_canyon_predator": "stored pitch_detail already covers all four pitches the text describes; upper three pitches not climbed or described"
+ },
+ "wy_south_and_east_faces_delta_i": {
+  "area": "wy_south_and_east_faces",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9-",
+    "lengthM": 46,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Left-angling slab past a juniper, then into a double crack system; jam the left crack (the right one is bushy). Small cams to the crux where the crack goes vertical, then a hand crack, and a small roof needing a big cam just under the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 15,
+    "notes": "Either stay in the same crack (large cams) or take the crack left of the anchor with hand-size cams and traverse back right. Anchor on a ledge with fist-size cams."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "lengthM": 30,
+    "notes": "Low-angle wide crack to a big ledge with a bush, a wide crack behind it, then a short step to a horizontal crack at the meadows. Alternatively traverse right around a column to another anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125162588"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125162588": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_south_and_east_faces_delta_i.txt"
+   },
+   "changed": "Three numbered pitches written. The text also opens with a 4th-class approach pitch (80 ft, two rusty bolts below a juniper), left out as unnumbered.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored 4 pitches; text numbers 3 plus an approach pitch."
+  }
+ },
+ "wy_south_buttress": {
+  "area": "wy_pingora",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow the groove beside the ridge crest to a ledge, then right and up to a bigger ledge; alternatively start up the ridge apex and traverse right. About 45 m; the rope bends badly, so consider splitting it."
+   },
+   {
+    "pitch": "2",
+    "notes": "Right-facing corner and hand crack to a big ledge on the left, about 30 m. A comfortable stance, better than stretching further."
+   },
+   {
+    "pitch": "3",
+    "notes": "Exit right from the ledge and follow cracks in a right-facing corner to the big ledge at the K Cracks' base, about 50 m."
+   },
+   {
+    "pitch": "4",
+    "notes": "Two options. 5.6: down and left to cracks up to a dihedral. 5.8: straight up a fine crack, wide then hand and finger; the K crack on the left is 5.8, a right-hand variation 5.8+. Belay on a ledge above the rappel station."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "anchor": "bolts with rings",
+    "station": "Top of the K Cracks",
+    "notes": "About 30 m. Line of rappels is left of the route."
+   },
+   {
+    "n": 2,
+    "anchor": "bolts with rings",
+    "notes": "About 32 m."
+   },
+   {
+    "n": 3,
+    "anchor": "bolts with rings",
+    "notes": "About 25 m."
+   },
+   {
+    "n": 4,
+    "lengthM": 30,
+    "anchor": "bolts with rings",
+    "notes": "A 70 m rope or two ropes is easiest."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105827746"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105827746": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_south_buttress.txt"
+   },
+   "changed": "Four pitches, no precise grades except pitch 4 variations; lengths marked approximate in the text are in notes. Rappel table written from the stated four rappels.",
+   "pitch_count_found": 4,
+   "other_findings": "Stored rappels line says three; text lists four."
+  }
+ },
+ "wy_south_chimney_finish_of_southeast_buckingham_ridge_of_m": {
+  "area": "wy_middle_teton",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 37,
+    "notes": "Curving dihedral with a hand crack, grade uncertain. Belay in the deep chimney above it."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 23,
+    "notes": "Up the chimney past a few loose blocks to a chockstone; face moves around it feel about 5.9. Belay there."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "More chimney, grade uncertain, to a blocky ledge. May be combined with pitch 2. Easy ground then leads to the South Summit."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114109074"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114109074": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_south_chimney_finish_of_southeast_buckingham_ridge_of_m.txt"
+   },
+   "changed": "Three pitches; grades are hedged in the text so are flagged uncertain in notes.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "wy_south_face_base_south_face": {
+  "area": "wy_south_face_base",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "Step up the slab about 15 feet right of a black corner, to a ledge with a leftward traverse. Take the left water streak up a corner and over a bulge, two cams in seams trending left, then a runout slab of slopers to a stance under a flake."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "notes": "Traverse right across both water streaks, then up and left to a big ledge. Continue by quartz jugs and cracks (about 5.3) to the next lateral ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "notes": "Start at the right end of the ledge system. A tricky step off the ledge onto an easy slab, a hand crack over an easy bulge, then left across a ledge to rappel bolts."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.4",
+    "notes": "Easy cracks and face to the right of the corner system lead to final rappel bolts; walk left to the summit ridge."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126352098"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126352098": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_south_face_base_south_face.txt"
+   },
+   "changed": "Four pitches with grades only; no lengths given.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "wy_south_gully": {
+  "area": "wy_tiger_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "lengthM": 56,
+    "notes": "Up the gully to a big ledge on its left side. Mostly class 4 with a few easy 5th-class moves."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 56,
+    "notes": "Continue up the gully to a belay under steep flakes. Class 2-4 with short easy 5th-class sections."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 30,
+    "notes": "Left side of the steep flakes, then easier ground to the ridge just above the Pingora and Tiger Tower notch."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.0",
+    "lengthM": 76,
+    "notes": "Simul-climb or solo up to the summit. Class 3-4 with a few easy fifth-class moves."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 8,
+    "anchor": "natural",
+    "station": "East Ridge descent after a 30 ft class 4 downclimb",
+    "notes": "About 25 ft."
+   },
+   {
+    "n": 2,
+    "lengthM": 8,
+    "anchor": "natural",
+    "notes": "About 25 ft, then a short 5.0 section and class 4 ridge to the saddle."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112140542"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112140542": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_south_gully.txt"
+   },
+   "changed": "Four pitches with feet converted. Two descent rappels written as a table since both are stated.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "wy_south_tower_summit": {
+  "area": "wy_shark_s_nose",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Belay at the big ledge and traverse the connecting ridge to the South Tower, staying on its west side. The crux is a short, burly, exposed boulder problem of 2-3 moves, reaching a higher ridge with a decent belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Sling the horn or build an anchor in the crack on the east side. Rope drag may split it into two pitches; about 50 feet of easier ground to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112097446"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112097446": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_south_tower_summit.txt"
+   },
+   "changed": "Two pitches; no grade except the crux move.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "wy_southern_wall_left": {
+  "area": "wy_haystack_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "notes": "Go up and right to a ledge under two shallow right-facing dihedrals."
+   },
+   {
+    "pitch": "2",
+    "notes": "Up the right-hand dihedral, curving right at the top, then a slab traverse right to a left-facing corner."
+   },
+   {
+    "pitch": "3",
+    "notes": "Up, left around a flake, then left-facing corners to a sizeable ledge."
+   },
+   {
+    "pitch": "4",
+    "notes": "More left-facing corners to a big sloping ledge at the foot of a large open book."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "notes": "Cracks up the crease, left then back right, then a shallow overlap to a stance 10-15 feet below a bulging right-facing corner. Grade approximate."
+   },
+   {
+    "pitch": "6",
+    "crux": true,
+    "notes": "Crux: the bulging right-facing corner, then a ramp with a thin crack, then a steep thin crack to the right end of a big sloping ledge."
+   },
+   {
+    "pitch": "7",
+    "notes": "Finger crack through a small overlap, up and right to a ledge; descend the ledge right to below the second right-facing dihedral."
+   },
+   {
+    "pitch": "8",
+    "notes": "Challenging slab to a right-facing corner. Traverse left on knobs, a roof with a hand traverse left, about 15 m to a stance below a right-facing corner."
+   },
+   {
+    "pitch": "9",
+    "notes": "Low-angle right-facing corner, steep move left 5-7 m up, a crack to a big ledge, then right to corner cracks. Belay when the rope runs out."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106234677"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106234677": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_southern_wall_left.txt"
+   },
+   "changed": "Nine pitches written as numbered (stored 8); only P1 has a length and P5 an approximate grade.",
+   "pitch_count_found": 9,
+   "other_findings": "none"
+  }
+ },
+ "wy_southwest_arete": {
+  "area": "wy_lost_temple_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 30,
+    "anchor": "fixed",
+    "notes": "Short crack on the left of the base to the ramp, then around a roof, up and left to a big ledge with a fixed anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 40,
+    "anchor": "fixed",
+    "notes": "Finger and hand crack up a right-facing dihedral to a ledge, right under a roof, then a second corner with a hand crack to an anchor above a rectangular block."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 37,
+    "anchor": "fixed",
+    "notes": "Step right over a small roof into a wide hand crack, follow terraces to a fixed belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "lengthM": 46,
+    "notes": "Wanders up and right; a fixed belay may be passed near 45 m depending on line. Step down and right across a gap to a hand crack and ledge. Stated elsewhere as a full 60 m."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10a",
+    "lengthM": 21,
+    "notes": "Left-facing corner about 20 feet to a ramp and right-facing corner, then easier to a big ledge; walk down left to the base of the next pitch."
+   },
+   {
+    "pitch": "6-7",
+    "grade": "5.10b",
+    "lengthM": 37,
+    "crux": true,
+    "notes": "Left onto a slab, thin crack to a ledge, headwall of thin crack and edges to an overlap. Traverse right where the roof crack widens, seams to a second roof, then right to a hanging belay left of the chimney."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Face and chimney, gear in the right wall, up and right to a hand crack, chimney to a roof, pull it into a wide hand crack to a big ledge. Then easy ground to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106013239"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106013239": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_southwest_arete.txt"
+   },
+   "changed": "Eight entries as numbered, pitches 6 and 7 combined as the text does; feet converted. The grades appear with typos in the source and are read as 5.10a / 5.10b. No rappel table.",
+   "pitch_count_found": 7,
+   "other_findings": "none"
+  }
+ },
+ "wy_southwest_face_midsummer_s_dome": {
+  "area": "wy_midsummer_s_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 61,
+    "notes": "Start below and left of the large right-facing corner and trend left to a sizeable ledge."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 61,
+    "notes": "Trend left toward a ledge with krummholz, then left to trees; belay at a crack trending up and right."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 23,
+    "notes": "Up the crack, right across to a big ledge."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 30,
+    "notes": "Cracks to a sloping ledge, then flakes and corners to a small ledge below an odd section of crack."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "lengthM": 15,
+    "notes": "The short odd crack to a roomy ledge beneath a right-facing corner and double cracks."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "lengthM": 46,
+    "notes": "Step right and follow the double cracks beside a black water streak to a right-facing chimney. Scramble 4th class to finish."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106560771"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106560771": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_southwest_face_midsummer_s_dome.txt"
+   },
+   "changed": "Six pitches as numbered (stored 5); feet converted to metres. The text also says the first two are about 57 m, which disagrees with 200 ft.",
+   "pitch_count_found": 6,
+   "other_findings": "none"
+  }
+ },
+ "wy_southwest_face_right": {
+  "area": "wy_pingora",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "Easy right-facing corner up to a flake top; featured rock, good gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Thin crack, awkward moves and stacked blocks to a comfortable belay. Small cams help the first 20 feet. A standout pitch."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 58,
+    "notes": "Left-trending corner system, somewhat flared and grovelly, easier than it looks. Small to medium cams. About 190 feet to an alcove under a small triangular roof."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "crux": true,
+    "notes": "Hardest moves are right off the belay, then a move around the roof with a big hold for the left hand. Up to a big ledge; continue through a steep slot or traverse right about 100 feet to the South Buttress rappel anchors."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106232307"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106232307": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_southwest_face_right.txt"
+   },
+   "changed": "Four pitches, no rappel table (3-4 raps, stations not listed).",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "wy_southwest_ridge": {
+  "area": "wy_symmetry_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Shallow cracks up for 20 feet, then easier ground to an open dihedral."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "notes": "Open book (5.5), a left-leaning ramp, then double cracks beside the arete (5.6) and easier blocks. Belay below the dihedrals under a triple roof."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "notes": "The slick dihedrals (5.7), or step right to a 5.6 crack, passing the roofs on the right. Stay near the arete over broken ground to the foot of a yellow slab."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "notes": "Left onto the yellow slab to an old pin, backup stopper in a diagonal crack, a friction move (5.7) up to a ledge. Easy ground, a bulge in a constriction, dark rock, then a featured black face left of the crest to a big ledge. Long pitch."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6",
+    "notes": "Lower the belay to a right-slanting ramp, then cracks up the steep wall toward a big flake on the arete. Pass it behind in the chimney or outside by a nice crack. Step right to the large ledge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106418617"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106418617": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_southwest_ridge.txt"
+   },
+   "changed": "Five pitches; no lengths given. No rappel table (one single-rope rap mentioned).",
+   "pitch_count_found": 5,
+   "other_findings": "none"
+  }
+ },
+ "wy_state_of_mind": {
+  "area": "wy_black_widow_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 40,
+    "notes": "Start up the right-facing dihedral, veering right at the top, for instance by chimneying a slot behind a rectangular block and traversing right. Go as far as rope drag allows."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 55,
+    "notes": "Either side of the vegetated gully has decent rock; mostly the right side, on the triangular nose beside a dark streaked wall. Belay where gear is good, about 30 feet under the top of the spike."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 58,
+    "notes": "To the top of the spike, a few airy moves right, then up to a blocky ledge. Several similar lines."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 76,
+    "notes": "Optional. Move the belay back over 100 feet of talus, or simul-climb, then scramble the last headwall: mostly third class with a few fifth-class moves. Skipping it by exiting right along talus also works."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119431505"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119431505": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_state_of_mind.txt"
+   },
+   "changed": "Four pitches, feet converted, no per-pitch grades (text says mostly 5.6).",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "wy_taminah_arete": {
+  "area": "wy_taminah_arete",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "Stemming corner to an orange face cut by cracks. The leftmost splitter was about 20 feet of purple-cam size. Other options exist further right."
+   },
+   {
+    "pitch": "2",
+    "notes": "Blocky ridge traverse to the base of a face."
+   },
+   {
+    "pitch": "3",
+    "notes": "Face with quartz crystals."
+   },
+   {
+    "pitch": "4",
+    "notes": "Starts up an unprotected face, belay in a blocky notch."
+   },
+   {
+    "pitch": "5",
+    "grade": "4th class",
+    "notes": "Class 4 blocks; stop low so the next leader can choose left or right."
+   },
+   {
+    "pitch": "6",
+    "notes": "Chimney at the back of the large left-facing corner left of a sharp prow, about 5.8 or 5.9. The right side of the prow is a 5.6 face."
+   },
+   {
+    "pitch": "7",
+    "notes": "Easy blocky climbing toward the summit ridge, with pitch 8."
+   },
+   {
+    "pitch": "8",
+    "notes": "Easy blocky ground to the summit ridge."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107313056"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107313056": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_taminah_arete.txt"
+   },
+   "changed": "Eight entries as numbered; short text, only P1 and P6 graded. No rappel table.",
+   "pitch_count_found": 8,
+   "other_findings": "none"
+  }
+ },
+ "wy_technicolor_odyssey": {
+  "area": "wy_south_side_of_death_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "Climb the two lower pitches of The Bees Knees and belay at the right end of the large tree ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "crux": true,
+    "notes": "Right on the ramp under a bulge about 20 feet, step back left above it (5.8, little gear). Edges and flakes to the crux of reachy, strenuous moves to an undercling (5.10), a second undercling, then right to an orange dihedral (5.9) and out left to a stance under the headwall."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10+",
+    "notes": "Up and right to the headwall base, steep face past a small fixed nut (5.10+), then a roof (5.10+). Fingers (5.9), hands (5.8), and left onto the big right-leaning ramp. Could be 5.11-."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "notes": "Cracks up and left from the tree, left around a black block and up jugs to the summit. Short and dirty."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121034974"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121034974": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_technicolor_odyssey.txt"
+   },
+   "changed": "The first two pitches are the first two pitches of The Bees Knees, written as one entry '1-2'. No rappel table.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "wy_the_africa_wall_no_kings": {
+  "area": "wy_the_africa_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start in a double crack, 15 feet up clip a bolt on the left, undercling a flake and do the crux before the second bolt. Then a ledge and about 30 feet of ordinary granite to a chain anchor. Roughly 5.11+ to 5.12- depending on height."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12-",
+    "crux": true,
+    "notes": "Folded flakes on the left, gear low then mostly bolts for the upper two thirds; an aid-pull is easy at the crux. Follow bolts right into more folds and a short grovel to a ledge with chained bolts. The route becomes its own line at the rightward traverse."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Folds up, then left into a chimney; climb a few metres to chained bolts on the right."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10b",
+    "notes": "Out of the big chimney, go up by two bolts to a short hand crack (gear high to cut drag), then follow bolts onto the right-hand face to a chained anchor."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "notes": "Step left onto a plank, cross the poop ledge, then the squeeze with gear. Ignore the shiny chains of the rap line; the belay is 20 feet left. Sparse protection on the upper chimney (5.6 R)."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "notes": "Juggy crack and dihedral past two bolts, top the ridge and traverse left about 60 feet to chains."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.10+",
+    "notes": "One hard jamming move, then good jams with exposure, easier crack and ledges. A rap anchor is on the right; climb 15-20 feet further to a chained anchor."
+   },
+   {
+    "pitch": "8",
+    "notes": "Cross a rock bridge unprotected to a cracked face, hand jams to a ledge, then a juggy 5.7 crack to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201744832"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201744832": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_africa_wall_no_kings.txt"
+   },
+   "changed": "Eight pitches. P1 grade is size dependent in the text so left ungraded; no rappel table.",
+   "pitch_count_found": 8,
+   "other_findings": "none"
+  }
+ },
+ "wy_the_alien_wall": {
+  "area": "wy_south_side_of_death_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 55,
+    "notes": "Shared with Raven Crack and Predator."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 30,
+    "notes": "Up and slightly left over a small bulge with good finger locks, to a belay above a small fir tree. Grade approximate."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 50,
+    "notes": "Traverse left about 20 m across a steep wall on face holds and small cracks, round an edge, then up solid rock to a grassy ledge. 5.8 or 5.9."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 60,
+    "notes": "Up and a little right on a featured wall with good gear, then back left. Many ledges to belay on."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "lengthM": 55,
+    "notes": "Tight left-facing corner with excellent gear, then left onto an exposed flake with finger locks, back into the corner to a belay on a block."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "lengthM": 55,
+    "notes": "Crack system to a small offwidth, then good hand and finger cracks to a second tight left-facing corner. Entry has a few loose blocks that are easy to avoid. Belay on a big block."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "lengthM": 55,
+    "notes": "Shallow crack on a steepening headwall to a small bulge; looks harder than it is. Left 3 m, then up and back right along a crack system."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106559349"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106559349": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_alien_wall.txt"
+   },
+   "changed": "Seven pitches, lengths in metres as stated. No rappel table.",
+   "pitch_count_found": 7,
+   "other_findings": "none"
+  }
+ },
+ "wy_the_bees_knees": {
+  "area": "wy_south_side_of_death_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "anchor": "fixed pin",
+    "notes": "From a big grassy ledge, a weakness past a dead tree left to a ledge, then a leaning left-facing corner past a fixed pin and beak to a right-leaning ramp. The pin anchor can be backed up with a cam."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "anchor": "fixed",
+    "notes": "Left to a short crack into a corner below a large roof, another fixed beak, then right below the roof into a big corner with a 5.7 finger crack. Near the top the crack gets dirty, so step left onto the face. Ledge with fixed anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "anchor": "fixed",
+    "notes": "Up on easier rock then a right-trending crack (5.6 rail), a 5.8 finger crack or flake, a ledge, and right to a broken left-trending ramp (5.6) to an anchor below an open book. Variation at 5.6: keep traversing right to a big grassy ledge with a tree, then up and left on easy ground to rejoin."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "anchor": "fixed",
+    "notes": "Stem the steep corner, right along a sloping hand rail, past a small stump, then steep face and a small bulge (5.8) to easier ground and a grassy ledge with anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120808248"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120808248": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_bees_knees.txt"
+   },
+   "changed": "Four pitches plus a variation on pitch 3 in notes. Four-rappel line has no station list, so no table.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "wy_the_candy_shop": {
+  "area": "wy_warrior_1",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10+",
+    "lengthM": 45,
+    "notes": "Steep parallel cracks in a right-facing corner (30 ft, 5.9) to a ledge, then a strenuous wide crack (4-5 in) for about 30 m to the buttress top. Two big cams are useful."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 40,
+    "notes": "Along the arete past a white band, step right to a hand crack, up a wide crack in a large right-facing corner, then right 15 feet to a ledge. Some loose rock; skip the thin crack on the left."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10d",
+    "lengthM": 50,
+    "notes": "Overhung right-leaning hand crack through flakes to a roof (5.10), over it (5.10d) into a broad dihedral, stem up, then left into a short chimney (5.9+) and a 5-inch crack to a ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10d",
+    "lengthM": 50,
+    "notes": "Flared weakness trending right then back left (5.9), up a big right-facing corner to an undercling flake (5.10d), round it and left to a pinnacle-top ledge."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "lengthM": 60,
+    "notes": "Traverse left across diagonal flakes to a big alcove (5.9), exit left, and run the rope up ramps to the base of the large right-facing corner."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.10b",
+    "lengthM": 50,
+    "notes": "The corner through a small roof to a large ledge."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "lengthM": 58,
+    "notes": "Stem the corner, through a roof to a hand crack, to a good ledge under a chimney."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.9",
+    "lengthM": 40,
+    "notes": "Through the chimney, left over a bulge by a hand crack, and follow it to the summit ridge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107245254"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107245254": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_the_candy_shop.txt"
+   },
+   "changed": "Eight pitches with metres as stated. Descent is an exploratory rap gully, no rappel table.",
+   "pitch_count_found": 8,
+   "other_findings": "none"
+  }
+ }
+}

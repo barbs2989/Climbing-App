@@ -1,0 +1,483 @@
+{
+ "ny_center_of_progress_whisper_to_jesus": {
+  "area": "ny_center_of_progress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "M3",
+    "anchor": "fixed anchor",
+    "notes": "Same first pitch as the summer line Silver Flake, extended up easier ground past that route's right turn. Fixed anchor on the right wall under a left-slanting crack."
+   },
+   {
+    "pitch": "2",
+    "grade": "M4",
+    "crux": true,
+    "notes": "Easy chimney at the start, then two steeper steps. Getting past a chockstone is the hard part. Step left afterward to a belay on a small birch."
+   },
+   {
+    "pitch": "3",
+    "grade": "M5+",
+    "crux": true,
+    "notes": "Step right into the steep chimney and work through an overhanging band that has a hand crack. Above a stance the wide crack leads to easy ground and the top."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "station": "Red pine at the top of the route",
+    "notes": "Double ropes down to the fixed anchor at the top of pitch 1."
+   },
+   {
+    "n": 2,
+    "station": "Fixed anchor at the top of pitch 1",
+    "notes": "Double ropes to the ground."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119911700"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119911700": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_center_of_progress_whisper_to_jesus.txt"
+   },
+   "changed": "3 pitches with grades from the text's summary line; 2 rappel stations named in order. No per-pitch lengths stated (235 ft total).",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_chapel_pond_canyon_duncan_t_asha_g": {
+  "area": "ny_chapel_pond_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3",
+    "lengthM": 18,
+    "anchor": "tree with rap rings",
+    "notes": "Low-angle gully, snowy late in the season, with one short WI3 step about 15 ft tall. Ends on a big ledge. Belay from a large tree off to the right, which is an easy downclimb."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 18,
+    "anchor": "tree",
+    "notes": "Opens with a 10 ft vertical curtain that can be thin and may need mixed moves. Lower-angle ice follows to a tree. At the top, go right up an easy drainage, or take the direct 25 ft bulge for a WI4 finish."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118639409"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118639409": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_chapel_pond_canyon_duncan_t_asha_g.txt"
+   },
+   "changed": "2 pitches, lengths about 60 ft each. No grade given for P2 as a whole (WI4 only on the optional bulge).",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_chapel_pond_chouinard_s_right": {
+  "area": "ny_chapel_pond",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3 to WI3+",
+    "lengthM": 37,
+    "anchor": "tree",
+    "notes": "Scramble frozen ground to a stance, climb the steep ice slab, then step left into the gully and follow it to a tree belay. Roughly 120 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI3+",
+    "lengthM": 37,
+    "crux": true,
+    "notes": "Gully continues to the upper flows. The steeper Pillar is the crux, with easier ice above. Roughly 120 ft."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111966553"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111966553": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_chapel_pond_chouinard_s_right.txt"
+   },
+   "changed": "2 pitches with stated grades and lengths (120 ft = 37 m). Rappel text is only 'rap the route': no table.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_chapel_pond_shipton_s_extension": {
+  "area": "ny_chapel_pond",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Left-hand gully to a treed ledge system. Turf placements, scrappy, soloable, hard to grade. Belay at the highest point of the ledges, up and left."
+   },
+   {
+    "pitch": "2",
+    "grade": "M5",
+    "notes": "Rock to roofs under an overhanging chimney, then a leftward traverse to the Tilman's Arete fixed anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113904986"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113904986": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_chapel_pond_shipton_s_extension.txt"
+   },
+   "changed": "2 pitches. P1 ungraded in text. Descent is 2 single-rope rappels down Tilman's Arete but no stations listed: no table.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_chapel_pond_tahawas": {
+  "area": "ny_chapel_pond",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "tree",
+    "notes": "A face about 6 m high, thin early season, then an easy thin slab. Two trees for belay. A narrow ledge avoids the face. Short screws; rock gear early on."
+   },
+   {
+    "pitch": "2",
+    "anchor": "tree",
+    "notes": "Very easy ground, then an alpine snow section, ending at a second tree belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI3",
+    "notes": "Thick WI3 ice. Possibly the crux if the bottom face was bypassed."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110003208"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110003208": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_chapel_pond_tahawas.txt"
+   },
+   "changed": "3 pitches; no lengths or per-pitch grades beyond P3's WI3. Crux not marked: text hedges it.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_criss_cross_direct": {
+  "area": "ny_a_beginning_of_cliff_to_gelsa",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 18,
+    "anchor": "3 pitons with chains",
+    "notes": "Start at a 10 ft right-facing corner with a hand crack through the overhang above. Jam and layback it, then straight up past a fixed pin and small overhangs to a tiny stance. A .75 Camalot covers the bouldery moves to the pin."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 37,
+    "notes": "Rarely climbed. Up and left past a left-facing corner and an overhang to another corner and a roof, then exit right and continue to the top. About 120 ft."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105826534"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105826534": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_criss_cross_direct.txt"
+   },
+   "changed": "2 pitches; P1 grade and length stated, P2 no grade.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_d_closure_to_harvest_moon_good_water": {
+  "area": "ny_d_closure_to_harvest_moon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4 PG",
+    "notes": "Start up Two Feather Flake. Most parties belay on the ledge here; a bolted belay is optional."
+   },
+   {
+    "pitch": "2",
+    "notes": "Up and right past a bolt, a section that is wet after rain, then up and left and around the big corner to a large ledge. Walk left along it about 50 ft, past an optional bolt, to the next anchors."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7 G",
+    "notes": "Straight up. This is the same pitch as on Good View."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6 G",
+    "notes": "Keep right of the small roof, which would be 5.7."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8 G",
+    "crux": true,
+    "notes": "Step down and left a few feet to the left crack (or clip the bolt first). Right-facing corner, a crimp on the face, one bolt, the 5.8 move, then up over the roof to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126596234"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126596234": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_d_closure_to_harvest_moon_good_water.txt"
+   },
+   "changed": "5 pitches; no lengths or anchors given except P1 ledge/optional bolts. Descent is Good View (no stations).",
+   "pitch_count_found": 5
+  }
+ },
+ "ny_dark_side_lower_tier_escalator": {
+  "area": "ny_dark_side_lower_tier",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 12,
+    "anchor": "large tree",
+    "notes": "Reach the base by rappelling from a big tree beside the trail. About 40 ft of steep steps, then the angle eases and you hike roughly 30 ft to the rap tree. Belay there."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 15,
+    "anchor": "slings on a tree",
+    "notes": "Starts at the trail. Pick lower-angle steps on the left or a steeper section on the right. About 50 ft to slings around a tree."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120249136"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120249136": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_dark_side_lower_tier_escalator.txt"
+   },
+   "changed": "2 pitches; lengths from the text's ~40 ft and ~50 ft. Per-pitch grades not stated (overall WI2+/3).",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_e_harvest_moon_to_the_end_de_colores": {
+  "area": "ny_d_harvest_moon_to_the_end",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6 PG",
+    "lengthM": 24,
+    "anchor": "pine tree",
+    "notes": "Crack, duck under the tree to the right, then the face past a tiny pinching left-facing corner and low-angle slab. Belay at a pine to the left, joining Keystone Kop."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126985354"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126985354": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_e_harvest_moon_to_the_end_de_colores.txt"
+   },
+   "changed": "Only P1 is described; P2 (5.5) is stated as not described, so left out.",
+   "pitch_count_found": 1
+  }
+ },
+ "ny_e_harvest_moon_to_the_end_little_white_mushroom": {
+  "area": "ny_d_harvest_moon_to_the_end",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "fixed anchor",
+    "notes": "Good stemming up the corner to the belay tree. Gear is trickier than a first-time 5.3 leader might expect. Fixed anchor at the top."
+   },
+   {
+    "pitch": "2",
+    "anchor": "fixed anchor",
+    "notes": "Bold start: a 5.1 slab with no protection for about 20 ft, where a fall is serious. Then either the steep headwall (maybe 5.6) or stay in the corner. Loose blocks throughout, so place gear before the needle-covered top-out; one more short slippery slab, then trees."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122335778"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122335778": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_e_harvest_moon_to_the_end_little_white_mushroom.txt"
+   },
+   "changed": "2 pitches; no per-pitch grades stated firmly, so omitted. Stored grade 5.3 R.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_e_the_mac_wall_no_existence": {
+  "area": "ny_e_the_mac_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9 R",
+    "notes": "Face up and left with sparse protection to a belay in the Overhanging Layback dihedral."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "crux": true,
+    "notes": "Up the dihedral, a short jamming section, then through a notch in the roof. Much better protection than below."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203120723"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203120723": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_e_the_mac_wall_no_existence.txt"
+   },
+   "changed": "Text describes 2 pitches (stored 3); no third invented.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored 3 pitches; text describes only 2."
+  }
+ },
+ "ny_e_the_mac_wall_overhanging_existence": {
+  "area": "ny_e_the_mac_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "gear",
+    "notes": "Climb the first pitch of Overhanging Layback to a comfortable ledge with a gear anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Straight up the large corner system past an overhanging hand-jam section and later an easy but exposed chimney, to the GT ledge."
+   },
+   {
+    "pitch": "3",
+    "notes": "Easy, dirty climbing to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125992579"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125992579": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_e_the_mac_wall_overhanging_existence.txt"
+   },
+   "changed": "3 pitches, no grades or lengths stated per pitch.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_easy_keyhole": {
+  "area": "ny_a1_the_uberfall_left",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "new bolted rappel station",
+    "notes": "Low crux in the corner, protected well by a #6, then the climbing eases. Exit left at the overhang if stopping here, or continue."
+   },
+   {
+    "pitch": "2",
+    "notes": "Old pins lead to a ledge by the Black Fly tree. The orange corner goes up to a big pillar with an aging rap station; cross its far side (a bold step) and climb into the trees for the belay."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106437310"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106437310": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_easy_keyhole.txt"
+   },
+   "changed": "2 pitches described; stored 3, no third invented. No grades per pitch.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored 3 pitches; text describes 2."
+  }
+ },
+ "ny_echo_cliffs_at_panther_mountain_further_up_further_in_link_up": {
+  "area": "ny_echo_cliffs_at_panther_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7 G",
+    "lengthM": 20,
+    "anchor": "2-bolt chain anchor",
+    "notes": "Slabby start diagonally left into a wide broken chimney. At a stance 25-30 ft up, work around to the right side past a bolt to a large flat ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "lengthM": 11,
+    "crux": true,
+    "anchor": "2-bolt chain anchor",
+    "notes": "Crack over the bulge to a stance, then hard thin fingers to the anchor. Small to medium cams, .2 to #3, all the way."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203530764"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203530764": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_echo_cliffs_at_panther_mountain_further_up_further_in_link_up.txt"
+   },
+   "changed": "2 pitches with stated grades and lengths (65 ft, 35 ft).",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_exit_30_cliff_the_fecalator": {
+  "area": "ny_exit_30_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "M8",
+    "notes": "Begins in a sheltered cave. High piece in the splitter crack, then long steep pulls over a bulge on poor feet. Second bulge, then secure chimney climbing left to a ledge. Bolt belay. About 20 m."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI6 M10",
+    "crux": true,
+    "notes": "The main pitch. Mantle right, follow the slab into a splitter crack that goes from fists to fingers, then power through steep ground to jugs and a foot ramp on the right. Finish around the final dagger into the forest. About 20 m."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202178972"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202178972": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_exit_30_cliff_the_fecalator.txt"
+   },
+   "changed": "2 pitches with stated grades; lengths given only as approximate, in notes.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_f_the_guides_wall_easy_virgin": {
+  "area": "ny_f_the_guides_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.0 PG",
+    "lengthM": 12,
+    "notes": "Up the big block to a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.3 PG",
+    "lengthM": 30,
+    "notes": "Up and right to a pine tree, then up to the left-facing corner leading to GT Ledge. Smaller cams help."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106280313"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106280313": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_f_the_guides_wall_easy_virgin.txt"
+   },
+   "changed": "2 pitches with grades and lengths. Descent rap not given as stations: no table.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "ny_center_of_progress_cliff_wasted_reprise": "text is one continuous description, not pitch by pitch",
+  "ny_emperor_slabs_left_side_route": "no per-pitch text (only a photo reference); rappel list handled as skip to avoid a table without pitches",
+  "ny_emperor_slabs_right_side_route": "too thin, narrative trip account"
+ }
+}
