@@ -26,6 +26,8 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+
+- **About us audited**: it no longer promises "we read every one" (nothing in the app backs that) and now names the real Settings row, *Your data & account*. Version, Feedback and Rate buttons checked and hold ([profile and settings](docs/features/profile-and-settings.md)).
 - **The bell lists new alerts first and marks them** (owner note: "do new notifications show up at the top and are they highlighted as new?"): the panel marks everything read on open, so it never showed what was new; unread rows now sort to the top of Requests and Activity with a blue edge and a *NEW* tag. See `docs/features/logbook-crews-home.md`.
 
 - **Blocked and restricted climbers audited** (2026-12-17): the three block guarantees still hold (`check:block-guarantees`, #1561). Restricted climbers were already kept out of the bell, the Requests badge, inbox badges, people-you-may-know and the lock screen; the one place left was the Alerts list on Home / the bell's *Unfinished business*, which still named a restricted climber's friend request. It no longer does (they stay in Crew › Requests). See [partners.md](docs/features/partners.md).
