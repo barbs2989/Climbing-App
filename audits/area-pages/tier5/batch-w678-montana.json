@@ -1,0 +1,37 @@
+{
+ "mt_peanuts_wall": {
+  "_expect": {"name": "Peanuts Wall", "region": "Montana"},
+  "blurb": "Peanuts Wall is a granite crag in Mill Creek, near Livingston. It has six roped routes, with grades running from 5.10 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107758451/peanuts-wall", "https://www.mountainproject.com/area/107692578/mill-creek"]}
+ },
+ "mt_road_slide_boulders": {
+  "_expect": {"name": "Road Slide Boulders", "region": "Montana"},
+  "blurb": "Road Slide Boulders is a bouldering spot in Gallatin Canyon, near Big Sky. It has six problems, with grades running from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109577530/road-slide-boulders", "https://www.mountainproject.com/area/109243308/sagebrush-point-boulders"]}
+ },
+ "mt_riverside_retreat": {
+  "_expect": {"name": "Riverside Retreat", "region": "Montana"},
+  "blurb": "Riverside Retreat is a bouldering area in Gallatin Canyon, near Big Sky. It has six problems, with grades running from V1 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113679182/riverside-retreat", "https://www.mountainproject.com/area/114100805/stormcastle"]}
+ },
+ "mt_snooter_boulder": {
+  "_expect": {"name": "Snooter Boulder", "region": "Montana"},
+  "blurb": "Snooter Boulder is a boulder at Pipestone, near Butte. It has six problems, with grades running from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118969956/snooter-boulder", "https://www.mountainproject.com/area/118204765/the-trailer-boulders"]}
+ },
+ "mt_split_pinnacle": {
+  "_expect": {"name": "Split Pinnacle", "region": "Montana"},
+  "blurb": "Split Pinnacle is a formation at Homestake Pass, east of Butte. Its roped routes run from 5.7 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106503637/split-pinnacle", "https://www.mountainproject.com/area/106503586/homestake-pass"]}
+ },
+ "mt_war_wall": {
+  "_expect": {"name": "War Wall", "region": "Montana"},
+  "blurb": "War Wall is a limestone crag in Indian Creek, near Townsend. It has six roped routes, with grades running from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/110634118/war-wall", "https://www.mountainproject.com/area/107827777/indian-creek"]}
+ },
+ "_skipped": {
+  "mt_sick_bay": "Kootenai Canyon parent page lists Sick Bay among closed areas on private land north of the canyon trail",
+  "mt_upper_wall": "Kila Crags parent and the crag's own page say access is open but keep a low profile, plus a trail erosion access issue"
+ },
+ "_conflicts": {}
+}

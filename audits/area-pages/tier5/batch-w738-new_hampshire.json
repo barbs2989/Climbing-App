@@ -1,0 +1,12 @@
+{
+ "nh_paperboy_boulder": {"_expect": {"name": "Paperboy Boulder", "region": "New Hampshire"}, "blurb": "Paperboy Boulder is a bouldering spot near Rumney. It has eight problems graded from V0 to V4.", "review": {"sources": ["https://www.mountainproject.com/area/117944475/paperboy-boulder", "https://www.mountainproject.com/area/117934653/upper-black-jacks"]}},
+ "nh_vestige_boulder": {"_expect": {"name": "Vestige Boulder", "region": "New Hampshire"}, "blurb": "Vestige Boulder is a bouldering spot near Waterville Valley. It has eight problems graded from V0 to V8.", "review": {"sources": ["https://www.mountainproject.com/area/124190241/vestige-boulder", "https://www.mountainproject.com/area/108657193/upper-bowl"]}},
+ "nh_slab_wall_2": {"_expect": {"name": "Slab Wall", "region": "New Hampshire"}, "blurb": "Slab Wall is a crag near Rumney. It has eight roped routes graded from 5.3 to 5.9.", "review": {"sources": ["https://www.mountainproject.com/area/113494118/slab-wall", "https://www.mountainproject.com/area/113494053/the-buffalo-corral"]}},
+ "nh_crescent_area": {"_expect": {"name": "Crescent Area", "region": "New Hampshire"}, "blurb": "Crescent Area is a bouldering spot near Rumney. It has eight problems graded from V1 to V8.", "review": {"sources": ["https://www.mountainproject.com/area/120034983/crescent-area", "https://www.mountainproject.com/area/120034767/zig-zag-area"]}},
+ "nh_lower_fire_road": {"_expect": {"name": "Lower Fire Road", "region": "New Hampshire"}, "blurb": "Lower Fire Road is a bouldering spot near Nottingham. It has eight problems graded from V0 to V4.", "review": {"sources": ["https://www.mountainproject.com/area/106129641/lower-fire-road", "https://www.mountainproject.com/area/106129596/fire-road-boulders"]}},
+ "nh_the_establishment_upper": {"_expect": {"name": "The Establishment (Upper)", "region": "New Hampshire"}, "blurb": "The Establishment (Upper) is a crag near Waterville Valley. It has eight roped routes graded from 5.8 to 5.12.", "review": {"sources": ["https://www.mountainproject.com/area/201092432/the-establishment-upper", "https://www.mountainproject.com/area/201069304/exile-crag"]}},
+ "_skipped": {
+  "nh_main_wall": "Boganville approach follows a railroad bed past a posted sign (parent page); own page says 7 routes plus 2 closed projects vs input 8; unsure access",
+  "nh_conception_boulder": "parent Kinsman Notch page carries an Access Issue about private land (Lost River Reservation)"
+ }
+}

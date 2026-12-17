@@ -1,0 +1,110 @@
+{
+ "mt_public_service_wall": {
+  "_expect": {
+   "name": "Public Service Wall",
+   "region": "Montana"
+  },
+  "blurb": "Public Service Wall is a limestone crag on Bozeman Pass in southwest Montana. It has five roped routes ranging from 5.6 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107664980/public-service-wall",
+    "https://www.mountainproject.com/area/106597148/bozeman-pass"
+   ]
+  }
+ },
+ "mt_recess_wall": {
+  "_expect": {
+   "name": "Recess Wall",
+   "region": "Montana"
+  },
+  "blurb": "Recess Wall is a limestone crag on Bozeman Pass in southwest Montana. It has five roped routes ranging from 5.8 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107668210/recess-wall",
+    "https://www.mountainproject.com/area/106597148/bozeman-pass"
+   ]
+  }
+ },
+ "mt_rooftop_access": {
+  "_expect": {
+   "name": "Rooftop Access",
+   "region": "Montana"
+  },
+  "blurb": "Rooftop Access is a bouldering spot in Gallatin Canyon, close to Big Sky. It has five problems ranging from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109331228/rooftop-access",
+    "https://www.mountainproject.com/area/109243308/sagebrush-point-boulders"
+   ]
+  }
+ },
+ "mt_stooges_the": {
+  "_expect": {
+   "name": "Stooges, The",
+   "region": "Montana"
+  },
+  "blurb": "The Stooges is a granite crag on Stucky Ridge near Anaconda. It has five roped routes ranging from 5.9 to 5.12. The walk in takes about 30 to 45 minutes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115170647/the-stooges",
+    "https://mountainproject.com/climbing-near-me/anaconda-mt"
+   ]
+  }
+ },
+ "mt_wave_boulder": {
+  "_expect": {
+   "name": "Wave Boulder",
+   "region": "Montana"
+  },
+  "blurb": "Wave Boulder is a bouldering spot at Whiskey Gulch near Butte, with problems ranging from V1 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112269348/wave-boulder",
+    "https://www.mountainproject.com/area/112269337/the-west-side"
+   ]
+  }
+ },
+ "mt_wall_of_smiling_faces": {
+  "_expect": {
+   "name": "Wall of Smiling Faces",
+   "region": "Montana"
+  },
+  "blurb": "Wall of Smiling Faces is a limestone wall at Buck Creek, just south of Big Sky. It has five roped routes ranging from 5.8 to 5.10. The walk in is about a quarter mile.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118976762/wall-of-smiling-faces",
+    "https://www.mountainproject.com/area/118976714/buck-creek"
+   ]
+  }
+ },
+ "mt_hidden_boulder": {
+  "_expect": {
+   "name": "Hidden Boulder",
+   "region": "Montana"
+  },
+  "blurb": "Hidden Boulder is a boulder at Whiskey Gulch near Butte. It has five problems ranging from V4 to V11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119909809/hidden-boulder",
+    "https://www.mountainproject.com/area/112269268/hidden-area"
+   ]
+  }
+ },
+ "mt_ojibway_peak": {
+  "_expect": {
+   "name": "Ojibway Peak",
+   "region": "Montana"
+  },
+  "blurb": "Ojibway Peak is an alpine peak in the Cabinet Mountains, south of Libby. It has five routes ranging from 5.7 to 5.10, on quartzite.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110948286/ojibway-peak",
+    "https://en.wikipedia.org/wiki/Ojibway_Peak"
+   ]
+  }
+ },
+ "_skipped": {},
+ "_conflicts": {
+  "mt_stooges_the": "stored aspect W; page says the fins sit on the sunny south flank (https://www.mountainproject.com/area/115170647/the-stooges). No aspect written."
+ }
+}

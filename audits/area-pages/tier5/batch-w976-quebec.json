@@ -1,0 +1,24 @@
+{
+ "qc_la_griffe": {
+  "_expect": {"name": "La Griffe", "region": "Quebec"},
+  "blurb": "La Griffe is a crag near Rouyn-Noranda. It has six roped routes graded from 5.5 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119405497/la-griffe", "https://www.mountainproject.com/area/108351397/abitibi-temiscamingue"]}
+ },
+ "qc_21_petit_canyon": {
+  "_expect": {"name": "Petit Canyon", "region": "Quebec"},
+  "blurb": "Petit Canyon is a crag near La Conception. It has six roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117626386/21-petit-canyon", "https://www.mountainproject.com/area/108127866/montagne-dargent"]}
+ },
+ "qc_eleanor": {
+  "_expect": {"name": "Eleanor", "region": "Quebec"},
+  "blurb": "Eleanor is a bouldering spot near Val-David. Its problems are graded from V1 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/125113255/eleanor", "https://www.mountainproject.com/area/109318086/elizabeth-boulders"]}
+ },
+ "_skipped": {
+  "qc_09_foug_re_me_plaire": "own page says cliff insured by FQME, membership or day pass required",
+  "qc_parc_beaus_jour_rimouski": "name contains Parc (park); page also mixes boulders and routes",
+  "qc_bloc_3_sisyphe": "own page: FQME liability insurance, membership or day pass required",
+  "qc_left_of_pond": "own page: insured by FQME, membership or day pass required",
+  "qc_05_panoramique": "own page: FQME liability insurance, membership or day pass required"
+ }
+}

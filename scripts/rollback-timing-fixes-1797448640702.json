@@ -1,0 +1,84 @@
+[
+ {
+  "id": "wa_nooksack_tower_south_face",
+  "field": "timing",
+  "before": {
+   "totalHrs": 20,
+   "summitTimeHrs": 8,
+   "descentTimeHrs": 4,
+   "approachTimeHrs": 8,
+   "recommendedStart": "Depart bivouac or camp by 3-4 am to get high on the face before afternoon heating and rockfall acceleration"
+  },
+  "after": {
+   "totalHrs": 30,
+   "summitTimeHrs": 9,
+   "descentTimeHrs": 13,
+   "approachTimeHrs": 8,
+   "recommendedStart": "Depart bivouac or camp by 3-4 am to get high on the face before afternoon heating and rockfall acceleration",
+   "sectionBreakdown": [
+    {
+     "hrs": 8,
+     "section": "Approach",
+     "fromTo": "Trailhead to high camp",
+     "note": "Ruth Creek and the Price Lake moraine, then across to the East Nooksack Glacier"
+    },
+    {
+     "hrs": 9,
+     "section": "Climb",
+     "fromTo": "High camp to summit",
+     "note": "Glacier to the base, then the face"
+    },
+    {
+     "hrs": 8,
+     "section": "Descent",
+     "fromTo": "Summit to high camp",
+     "note": "Many rappels and downclimbing; slower than the way up"
+    },
+    {
+     "hrs": 5,
+     "section": "Descent",
+     "fromTo": "High camp to trailhead",
+     "note": "Hike out"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wa_mount_blum_north_ridge",
+  "field": "timing",
+  "before": {
+   "totalHrs": 20,
+   "summitTimeHrs": 6,
+   "descentTimeHrs": null,
+   "approachTimeHrs": null,
+   "recommendedStart": "Early — plan for a full day of glacier crossing plus multi-pitch climbing after establishing camp near Blum Lakes."
+  },
+  "after": {
+   "totalHrs": 20,
+   "summitTimeHrs": 9,
+   "descentTimeHrs": 5,
+   "approachTimeHrs": 6,
+   "recommendedStart": "Early — plan for a full day of glacier crossing plus multi-pitch climbing after establishing camp near Blum Lakes.",
+   "sectionBreakdown": [
+    {
+     "hrs": 6,
+     "section": "Approach",
+     "fromTo": "Trailhead to Blum Lakes camp",
+     "note": "Same climbers' path as the South Ridge"
+    },
+    {
+     "hrs": 9,
+     "section": "Climb",
+     "fromTo": "Camp, North Ridge, back to camp",
+     "note": "Glacier crossing, about 6 hr on the ridge, then the gully descent"
+    },
+    {
+     "hrs": 5,
+     "section": "Descent",
+     "fromTo": "Blum Lakes camp to trailhead",
+     "note": "Hike out"
+    }
+   ]
+  }
+ }
+]

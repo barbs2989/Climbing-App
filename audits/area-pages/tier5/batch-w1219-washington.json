@@ -1,0 +1,37 @@
+{
+ "wa_memorial_buttress": {
+  "_expect": {
+   "name": "Memorial Buttress",
+   "region": "Washington"
+  },
+  "blurb": "Memorial Buttress is a crag near Leavenworth. It has eight roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107642765/memorial-buttress",
+    "https://www.mountainproject.com/area/105790237/icicle-creek"
+   ]
+  }
+ },
+ "wa_ski_tracks_crack": {
+  "_expect": {
+   "name": "Ski Tracks Crack",
+   "region": "Washington"
+  },
+  "blurb": "Ski Tracks Crack is a south-facing crag near Leavenworth. Its roped routes are graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106255435/ski-tracks-crack",
+    "https://www.mountainproject.com/area/106255416/lower-icicle-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_witch_doctor_wall": "page list carries aid (A2/A3) ratings mixed with free routes",
+  "wa_burbs_the": "Riverside State Park (Fisk day-use, McLellan Rocks)",
+  "wa_split_rock_2": "Riverside State Park (Fisk day-use, McLellan Rocks)",
+  "wa_5_the_green_wall": "lowest stored bucket is class 2 (below 5.4), mixed non-5.x grades",
+  "wa_hidden_wall_north": "Mt Erie / Anacortes Community Forest Lands",
+  "wa_wall_of_voodoo": "Index Town Walls (Forks of the Sky state park); list also has an open project"
+ },
+ "_conflicts": {}
+}

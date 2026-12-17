@@ -441,6 +441,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       Mount Rahm's camp-to-summit whole day, Nooksack Tower's three confused rows, Mount Washington
       (Olympics, two search-snippet club reports at 7-7.5 hr against 5), Stuart West Ridge (two
       trailheads mixed; 14% short of the Longs Pass parties alone), and more.
+      **ALL SETTLED BY 2026-12-16** (`audits/2026-12-16-route-timing-held-rows.json`): Golden Horn East
+      Face, Rahm, Prusik Burgner-Stanley, Spider North Ridge and the Nooksack Beckey row by the
+      2026-11-18 trip-time passes; Nooksack South Face (camp round trip 12 against its own 17 hr
+      first-ascent figure, now 8 / 9 / 13 / 30) and Blum North Ridge (legs 6 / 9 / 5 under its stored
+      20) written; Mount Washington re-read (5 reports, median 5.9 hr, 15% short) and Liberty Crack
+      (free 10 hr vs aid 18.5 hr, no third party) kept under the unchanged bar.
     - **THE 211 EMPTY ROWS WERE SAMPLED, NOT FINISHED, AND THAT WAS DELIBERATE.** After the pass,
       211 WA alpine-family rows were left that store no time and no distance or gain. The first 32
       (two batches of 16) were researched the same way. NONE has a timed report of its own. The
@@ -817,6 +823,14 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     every number in a line appears in that route's own text, no two-rope wording (the
     `audit:rappel-one-rope` pattern) and no stated drop past one rope's reach, and a line opening *None* must read as none to `rappelsAreNone`
     while any other line must not.
+  - **Trap the checks could not see (2026-12-16 review):** the fixed two-rope sentence (*"A single rope
+    does not reach the stations…"*) passed the checks on routes whose text gives a one-rope option for
+    PART of the descent (*"the first works on a single rope"*, *"or one 80 m"*, the Diamond's *"one
+    double-rope or two single-rope rappels"*). 24 of about 2,000 lines, found by two readers plus a
+    sweep, were taken out before writing; one already written was corrected. A future fill must not
+    use that sentence where the route's own text says *single rope*, *one rope* or *80 m* anywhere.
+    Also check `rappels` is still empty on the LIVE row before writing (`enrich:apply` overwrites):
+    `scripts/oneoff/rappel-gap-live-filter.mjs`.
   - The render half is `descentMentionsRappel()` in `lib/rappelText.js`: the empty box now says the
     descent notes mention rappelling and that the breakdown is what is missing.
 - **`audit:rappel-one-rope`** — the RAPPELS section describes ONE rope only (owner note, 2026-11-26).

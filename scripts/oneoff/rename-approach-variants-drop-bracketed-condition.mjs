@@ -4,6 +4,9 @@
 // CONDITION ("(deep snow only)", "(late season, once the couloir has melted out)", "(standard)") that
 // the card's own season window, its WHY GO THIS WAY line or its Most used badge already states, so the
 // card said it twice and the name wrapped. The bracket is dropped; nothing else in the variant changes.
+// A CLOSURE stays too (decided 2026-12-16): "(closed since the 2003 flood)" on Glacier Peak's White Chuck
+// trail and "(road closed at milepost 12)" on Lizard Mountain's south approach warn a party off a way in,
+// which is not a repeat of a season window. That leaves 16 names on 15 routes.
 // Brackets that IDENTIFY the way in stay: a road number "(FR 4096)", "(Chair 8)", "(Holden Village)",
 // a face "(west face)".
 //
@@ -25,9 +28,7 @@ const RENAMES = [
   ["wa_colchuck_peak_colchuck_glacier", "wa_colchuck_peak", 0, "Colchuck Lake, snow-covered glacier (early season)", "Colchuck Lake, snow-covered glacier"],
   ["wa_colchuck_peak_colchuck_glacier", "wa_colchuck_peak", 1, "Colchuck Lake, bare-ice glacier (late season)", "Colchuck Lake, bare-ice glacier"],
   ["wa_forbidden_peak_west_ridge", "wa_forbidden_peak", 1, "Cat Scratch gullies (late season, once the couloir has melted out)", "Cat Scratch gullies"],
-  ["wa_glacier_peak_sitkum_glacier", "wa_glacier_peak", 1, "White Chuck River Trail #643 (closed since the 2003 flood)", "White Chuck River Trail #643"],
   ["wa_ingalls_peak_south_ridge", "wa_ingalls_peak", 1, "Ingalls Way Alternate #1390.2 through Headlight Basin (the camping branch)", "Ingalls Way Alternate #1390.2 through Headlight Basin"],
-  ["wa_lizard_mountain_south_route", "wa_lizard_mountain", 1, "From the south — Downey Creek and Bachelor Creek (road closed at milepost 12)", "From the south — Downey Creek and Bachelor Creek"],
   ["wa_eldorado_peak_east_ridge", "wa_main_peak", 1, "Late-spring snow cover (skis or boots)", "Late-spring snow cover"],
   ["wa_mount_shuksan_north_face", "wa_mount_shuksan_climbs", 0, "White Salmon Lodge road (standard)", "White Salmon Lodge road"],
   ["wa_mount_shuksan_sulphide_glacier", "wa_mount_shuksan_climbs", 0, "Shannon Ridge Trail #742 (standard)", "Shannon Ridge Trail #742"],

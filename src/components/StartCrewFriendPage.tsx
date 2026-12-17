@@ -46,7 +46,7 @@ export default function StartCrewFriendPage<F extends StartCrewFriend>({ friends
   const field = { minWidth: 0, height: 44, boxSizing: "border-box" as const, borderRadius: 12, border: "1px solid " + C.field, background: C.surface, color: C.text, fontFamily: "inherit" };
   return createPortal(<div role="dialog" aria-modal="true" aria-label="Start a crew with a friend" style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 9500, display: "flex", flexDirection: "column", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto", boxSizing: "border-box" }}>
     <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
-      <button onClick={onClose} style={POP_BACK}>{"← Back"}</button>
+      <button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button>
       <div style={{ fontSize: 16, fontWeight: 800, color: C.text, flex: 1, minWidth: 0 }}>Start a crew with a friend</div>
     </div>
     <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", padding: "16px 16px 40px" }}>

@@ -1,0 +1,85 @@
+{
+ "ri_moonwalk_boulder": {
+  "_expect": {
+   "name": "Moonwalk Boulder",
+   "region": "Rhode Island"
+  },
+  "blurb": "Moonwalk Boulder is a bouldering spot near Lincoln. It has five problems graded from V1 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121776382/moonwalk-boulder",
+    "https://www.mountainproject.com/area/112512211/super-crack-2-area"
+   ]
+  }
+ },
+ "ri_picasso_s_tower": {
+  "_expect": {
+   "name": "Picasso's Tower",
+   "region": "Rhode Island"
+  },
+  "blurb": "Picasso's Tower is a bouldering spot near Westerly. It has five problems graded from V0 to V2.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126001806/picassos-tower",
+    "https://www.mountainproject.com/area/126001797/main-crag"
+   ]
+  }
+ },
+ "ri_glade_boulder": {
+  "_expect": {
+   "name": "Glade Boulder",
+   "region": "Rhode Island"
+  },
+  "blurb": "Glade Boulder is a bouldering spot near Lincoln. It has five problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/127162773/glade-boulder",
+    "https://www.mountainproject.com/area/125059719/handy-pond-preserve"
+   ]
+  }
+ },
+ "ri_the_crag": {
+  "_expect": {
+   "name": "The Crag",
+   "region": "Rhode Island"
+  },
+  "blurb": "The Crag is a bouldering spot near Westerly. It has five problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123744875/the-crag",
+    "https://www.mountainproject.com/area/123698333/pond-area"
+   ]
+  }
+ },
+ "ri_lodi_s_warmup": {
+  "_expect": {
+   "name": "Lodi's Warmup",
+   "region": "Rhode Island"
+  },
+  "blurb": "Lodi's Warmup is a bouldering spot near Lincoln. It has five problems graded from VB to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107990037/lodis-warmup",
+    "https://www.mountainproject.com/area/105913161/lincoln-woods"
+   ]
+  }
+ },
+ "ri_standing_stone_and_alien_boulder_eratics": {
+  "_expect": {
+   "name": "Standing Stone and Alien Boulder Eratics",
+   "region": "Rhode Island"
+  },
+  "blurb": "Standing Stone and Alien Boulder Eratics is a bouldering spot near Westerly. It has five problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123677176/standing-stone-and-alien-boulder-eratics",
+    "https://www.mountainproject.com/area/123659681/woody-hill-south-county"
+   ]
+  }
+ },
+ "_skipped": {
+  "ri_blank_slate": "page list holds a project entry (TBD 1 project V8) the stored upper grade rests on",
+  "ri_razer_rock": "page list holds a V-easy placeholder entry (Blunt Sword Slab)"
+ },
+ "_conflicts": {}
+}

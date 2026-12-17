@@ -7,6 +7,7 @@ import { LIMITS, modelMiddle, spreadOfRows } from "../../lib/alpineConditions.js
 import { clockHr } from "../../lib/HourTiles.jsx";
 import LoadingRows from "./LoadingRows.tsx";
 import Chevron from "./Chevron.tsx";
+import ActionIcon from "./ActionIcon.tsx";
 
 /* FORECAST MODELS, side by side (Windy audit, owner's note 2026-11-25: Windy lets you cross-reference several
    forecast models, the European ones especially). One day, one row per model -- ECMWF's 9 km run and its AI
@@ -18,21 +19,25 @@ import Chevron from "./Chevron.tsx";
    the range the flag is judged on, the one model the trim set aside at each end of a column is dimmed, a column
    that splits says so, gusts are coloured by the same limits the flags use, new snow sits under the rain, and
    "By hour" opens the day in 3-hour steps, one row per model, as Windy's Compare view does. */
-export interface ForecastModelRow { model: string; hi: number | null; lo: number | null; gust: number | null; fl: number | null; rain: number | null; snow?: number | null }
-export interface ForecastModelHours { slots: { at: number; hr: number }[]; rows: { model: string; cells: { t: number | null; gust: number | null; rain: number | null; snow: number | null }[] }[] }
+export interface ForecastModelRow { model: string; hi: number | null; lo: number | null; gust: number | null; fl: number | null; rain: number | null; snow?: number | null; liquid?: number | null }
+export interface ForecastModelHours { slots: { at: number; hr: number }[]; rows: { model: string; cells: { t: number | null; gust: number | null; rain: number | null; snow: number | null; liquid?: number | null }[] }[] }
 export interface ForecastModelsProps {
   /** The heading row: a DayHead on the alpine card, a plain CardHead on the crag card. */
   head: ReactNode;
   /** modelDays(sp, date): one row per model that answered for the day. Ignored while `state` is not "ok". */
   rows: ForecastModelRow[];
   /** The day as this card prints it (the NBM blend): the first row, so the others read against it. */
-  shown: { hi: number | null; lo: number | null; gust: number | null; rain: number | null; fl: number | null; snow?: number | null } | null;
+  shown: { hi: number | null; lo: number | null; gust: number | null; rain: number | null; fl: number | null; snow?: number | null; liquid?: number | null } | null;
   /** "loading" until the read returns, "error" when it failed. */
   state: "loading" | "error" | "ok";
   /** Show the freezing-level column, new snow and alpine forecast note; a crag card leaves them out. */
   showFl: boolean;
   /** Where the models are read, e.g. "at 10,781 ft". */
   where: string;
+  /** The summit / mid-mountain switch (alpine card, a route with a camp or mid-route waypoint well below the top); null hides it. */
+  at?: { sel: "top" | "mid"; onPick: (k: "top" | "mid") => void; top: string; mid: string } | null;
+  /** True while the models are read at mid-mountain: the note says the flags above are still the top's. */
+  atMid?: boolean;
   /** Reads the models again after a failed read. */
   onRetry: () => void;
   /** modelHours(sp, date): the day in 3-hour steps, for "By hour". */
@@ -47,7 +52,6 @@ const dash = "—";
 const label = function (m: string) { return MODEL_LABELS[m as keyof typeof MODEL_LABELS] || m; };
 // The colour a gust is drawn in: the same limits the flags use (LIMITS.gustCaution / gustWarn), so a colour and a flag never disagree.
 const gustColor = function (g: number | null | undefined) { return g == null ? C.text : g >= LIMITS.gustWarn ? C.red : g >= LIMITS.gustCaution ? C.amber : C.text; };
-const wetColor = function (v: number | null | undefined) { return v != null && v >= 0.01 ? C.blue : C.text; };
 // "9–28 mph", not "9 mph–28 mph": the unit once, when both ends carry the same one.
 const span = function (a: string, b: string) { const ua = /^(.*?)\s*([^\d\s.,°"-]+)$/.exec(a), ub = /^(.*?)\s*([^\d\s.,°"-]+)$/.exec(b); return a === b ? a : ua && ub && ua[2] === ub[2] ? ua[1] + "–" + b : a + "–" + b; };
 const WHY: Record<string, string> = { high: "the high", gust: "the gusts", rain: "whether it rains or snows at all" };
@@ -88,7 +92,7 @@ function Confidence({ e, shown, split, mSplit }: { e: ForecastEnsembleDay; shown
     <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{"From " + e.n + " runs of the European and American models, each started from slightly different weather. Each range is how far 8 runs in 10 spread, laid around this forecast" + (offRuns ? " (the high: the runs’ own, as this forecast sits outside them)" : "") + "."}</div>
   </div>;
 }
-export default function ForecastModels({ head, rows, shown, state, showFl, where, onRetry, hours, split, ens }: ForecastModelsProps) {
+export default function ForecastModels({ head, rows, shown, state, showFl, where, at, atMid, onRetry, hours, split, ens }: ForecastModelsProps) {
   const [byHour, setByHour] = useState(false);
   const temp = function (r: { hi: number | null; lo: number | null }) { return r.hi != null ? uTemp(r.hi) + (r.lo != null ? " / " + uTemp(r.lo) : "") : dash; };
   const fl = function (v: number) { return uElev(Math.round(v / 100) * 100); };
@@ -105,31 +109,48 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
   const isOut = function (k: string, m: string) { return !!mid[k] && mid[k].out.indexOf(m) >= 0; };
   /* An OUTLIER (a model outside the trimmed range) is drawn in the muted text colour, not at 55% opacity: opacity took the amber, red and blue figures to 2.4-3.5:1 on the card (check:axe, 2026-12-03), and the muted colour says the same thing at 6:1. Spread AFTER a cell's own colour, so it wins. */
   const dim = function (out: boolean) { return out ? { color: C.textMuted } : {}; };
-  const snowLine = function (v: number | null | undefined, out?: boolean) { return showFl && v != null && v >= 0.05 ? <div style={{ fontSize: 10.5, color: out ? "inherit" : C.blue, marginTop: 1 }}>{uSnowfall(v) + " snow"}</div> : null; };
+  /* RAIN AND SNOW, told apart (owner 2026-12-16: "rain vs snow ... difficult to distinguish"). They were one blue total
+     with a small blue "snow" line under it, the total counting melted snow as rain. Now each is its own line with its
+     own icon, word and colour: a blue drop and "rain" for what falls as rain (the model's rain + showers, `liquid`),
+     a white snowflake and "snow" for the new snow. A model that does not split them says "precip". A crag card
+     (showFl false) prints no snow, so its one figure stays "rain", as it always read. */
+  const wetLines = function (total: number | null | undefined, liquid: number | null | undefined, snow: number | null | undefined, out: boolean, size: number) {
+    if (total == null) return <span>{dash}</span>;
+    const snowOn = showFl && snow != null && snow >= 0.05, split = !showFl || liquid != null;
+    const wetAmt = !showFl ? total : liquid != null ? liquid : total, wetOn = wetAmt >= 0.01;
+    const line = function (icon: string, color: string, txt: string, bold: boolean) {
+      return <div style={{ display: "flex", alignItems: "center", gap: 3, color: out ? C.textMuted : color, fontWeight: bold ? 700 : undefined, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ display: "inline-flex", flex: "none" }}><ActionIcon name={icon} size={size} color={out ? C.textMuted : color} /></span>{txt}</div>;
+    };
+    if (!wetOn && !snowOn) return <span style={{ color: out ? C.textMuted : C.textSub }}>dry</span>;
+    return <>
+      {wetOn ? line("drop", C.blue, uPrecip(wetAmt) + (split ? " rain" : " precip"), false) : null}
+      {snowOn ? line("snowflake", C.text, uSnowfall(snow as number) + " snow", true) : null}
+    </>;
+  };
   const row = function (key: string, name: string, r: ForecastModelRow, bold: boolean) {
     const w = bold ? 800 : 400, m = r.model;
     return <tr key={key}>
       <th scope="row" style={{ ...td, fontWeight: bold ? 800 : 600, textAlign: "left" }}>{name}</th>
       <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("hi", m)) }}>{temp(r)}{bold && off("high") ? offLine : null}</td>
       <td style={{ ...td, fontWeight: w, color: gustColor(r.gust), ...dim(!bold && isOut("gust", m)) }}>{r.gust != null ? uWind(r.gust) : dash}{bold && off("gust") ? offLine : null}</td>
-      <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("rain", m)) }}><span style={{ color: !bold && isOut("rain", m) ? "inherit" : wetColor(r.rain) }}>{r.rain != null ? uPrecip(r.rain) : dash}</span>{snowLine(r.snow, !bold && isOut("rain", m))}{bold && off("rain") ? offLine : null}</td>
+      <td style={{ ...td, fontWeight: w }}>{wetLines(r.rain, r.liquid, r.snow, !bold && isOut("rain", m), 12)}{bold && off("rain") ? offLine : null}</td>
       {showFl ? <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("fl", m)) }}>{r.fl != null ? fl(r.fl) : dash}</td> : null}
     </tr>;
   };
   // The MIDDLE row: each column's range after the trim, amber with "split" where the models split among themselves.
-  const midCell = function (k: string, flagKey: string, f: (n: number) => string) {
+  const midCell = function (k: string, flagKey: string, f: (n: number) => string, note?: string) {
     const x = mid[k];
     if (!x) return <td style={{ ...td, color: C.textMuted }}>{dash}</td>;
     const s = mSplit.indexOf(flagKey) >= 0, a = f(x.range[0]), b = f(x.range[1]);
     const txt = span(a, b);
-    return <td style={{ ...td, color: s ? C.amber : C.textSub, fontWeight: s ? 800 : 600 }}>{txt}{s ? <div style={{ fontSize: 10.5, marginTop: 1 }}>split</div> : null}</td>;
+    return <td style={{ ...td, color: s ? C.amber : C.textSub, fontWeight: s ? 800 : 600 }}>{txt}{note ? <div style={{ fontSize: 10.5, fontWeight: 400, color: C.textMuted, marginTop: 1 }}>{note}</div> : null}{s ? <div style={{ fontSize: 10.5, marginTop: 1 }}>split</div> : null}</td>;
   };
   const anyOut = Object.keys(mid).some(function (k) { return mid[k].out.length > 0; });
   const hourTable = function (h: ForecastModelHours) {
     const cellTd = { fontSize: 11.5, color: C.text, padding: "5px 8px 5px 0", borderTop: "1px solid " + C.border, verticalAlign: "top" as const, whiteSpace: "nowrap" as const };
     return <div data-cm-scroll-x="" tabIndex={0} role="region" aria-label="Each forecast model by the hour" style={{ overflowX: "auto", overscrollBehavior: "contain", marginTop: 8, paddingBottom: 4 }}>
       <table style={{ borderCollapse: "collapse", minWidth: "100%" }}>
-        <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model in 3-hour steps, " + where}</caption>
+        <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model in 3-hour steps, read at " + where}</caption>
         <thead><tr>
           <th scope="col" style={{ ...th, position: "sticky", left: 0, background: C.card, minWidth: 92 }}>Model</th>
           {h.slots.map(function (s) { return <th key={s.at} scope="col" style={{ ...th, whiteSpace: "nowrap", paddingRight: 8 }}>{clockHr(s.hr)}</th>; })}
@@ -141,8 +162,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
               return <td key={i} style={cellTd}>
                 <div style={{ fontWeight: 700 }}>{c.t != null ? uTemp(c.t) : dash}</div>
                 <div style={{ color: gustColor(c.gust) }}>{c.gust != null ? uWind(c.gust) : dash}</div>
-                <div style={{ color: wetColor(c.rain) }}>{c.rain != null && c.rain >= 0.01 ? uPrecip(c.rain) : c.rain != null ? "dry" : dash}</div>
-                {showFl && c.snow != null && c.snow >= 0.05 ? <div style={{ color: C.blue }}>{uSnowfall(c.snow) + " snow"}</div> : null}
+                {wetLines(c.rain, c.liquid, c.snow, false, 11)}
               </td>;
             })}
           </tr>;
@@ -150,15 +170,25 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
       </table>
     </div>;
   };
+  const pick = at ? <div role="group" aria-label="Where the models are read" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
+    {(["top", "mid"] as const).map(function (k) {
+      const on = at.sel === k;
+      return <button key={k} onClick={function () { at.onPick(k); }} aria-pressed={on} style={{ minHeight: 44, padding: "8px 12px", borderRadius: 16, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{k === "top" ? at.top : at.mid}</button>;
+    })}
+  </div> : null;
+  // Said ABOVE the table, not only in the note under it (owner 2026-12-16): which point, and how high.
+  const whereLine = showFl ? <div style={{ fontSize: 12, color: C.textSub, marginBottom: 8 }}>{"Read at " + where + "."}</div> : null;
   return <div style={BOX}>
     {head}
+    {pick}
+    {whereLine}
     {state === "loading" ? <LoadingRows C={C} label="Loading the other forecast models…"/>
       : state === "error" ? <div><div style={MUTED}>Couldn’t load the other forecast models, so this says nothing about whether they agree.</div><button onClick={onRetry} style={RETRY}>Try again</button></div>
       : !rows.length ? <div style={MUTED}>The other forecast models don’t reach this day, so there is nothing to compare it with.</div>
       : <div>
         {ens ? <Confidence e={ens} shown={shown} split={split} mSplit={mSplit} /> : null}
         <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
-          <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model’s day, " + where}</caption>
+          <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model’s day, read at " + where}</caption>
           <thead><tr>
             <th scope="col" style={{ ...th, width: showFl ? "30%" : "36%" }}>Model</th>
             <th scope="col" style={th}>High / low</th>
@@ -173,7 +203,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
               <th scope="row" style={{ ...td, fontWeight: 700, textAlign: "left", color: C.textSub }}>Middle of the models</th>
               {midCell("hi", "high", function (v) { return uTemp(v); })}
               {midCell("gust", "gust", uWind)}
-              {midCell("rain", "rain", uPrecip)}
+              {midCell("rain", "rain", function (v) { return uPrecip(v); }, showFl ? "rain + snow, as water" : undefined)}
               {showFl ? midCell("fl", "fl", fl) : null}
             </tr> : null}
           </tbody>
@@ -185,7 +215,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
           {byHour ? hourTable(hours) : null}
         </> : null}
         {showFl ? <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 6 }}>
-          {"Read " + where + ". Rain is the day’s total, snow melted in; new snow is under it. When the models sit close together the forecast is more likely to hold; when they split, plan for the worse one." + (anyOut ? " The middle row leaves out the highest and lowest model in each column; a model outside it is dimmed." : "") + (noGust || noFl ? " A dash: that model does not publish " + (noGust && noFl ? "gusts or a freezing level" : noGust ? "gusts" : "a freezing level") + "." : "")}
+          {(atMid ? "Read partway up, not at the top: the flags above, and this card’s own forecast, are read at the top, so the “This forecast” row is left out here. " : "") + "Rain (the drop) is what falls as rain; snow (the snowflake) is the depth of new snow. The middle row counts both as water, snow melted down, which is what the models are compared on. When the models sit close together the forecast is more likely to hold; when they split, plan for the worse one." + (anyOut ? " The middle row leaves out the highest and lowest model in each column; those are dimmed." : "") + (noGust || noFl ? " A dash: that model does not publish " + (noGust && noFl ? "gusts or a freezing level" : noGust ? "gusts" : "a freezing level") + "." : "")}
         </div> : null}
       </div>}
   </div>;

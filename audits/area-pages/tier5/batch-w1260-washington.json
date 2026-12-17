@@ -1,0 +1,49 @@
+{
+  "wa_west_side": {
+    "_expect": {
+      "name": "West Side",
+      "region": "Washington"
+    },
+    "blurb": "West Side is a crag near Oroville. It has five roped routes graded from 5.9 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108182203/west-side",
+        "https://www.mountainproject.com/route/108182222/west-side-story"
+      ]
+    }
+  },
+  "wa_rare_earth": {
+    "_expect": {
+      "name": "Rare Earth",
+      "region": "Washington"
+    },
+    "blurb": "Rare Earth is a crag near Leavenworth. It has five roped routes graded from 5.7 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117750274/rare-earth",
+        "https://www.mountainproject.com/route/117750299/rare-earth"
+      ]
+    }
+  },
+  "wa_roadside_rock_south": {
+    "_expect": {
+      "name": "Roadside Rock South",
+      "region": "Washington"
+    },
+    "blurb": "Roadside Rock South is a granite crag near Electric City. Its roped routes are graded from 5.7 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201634992/roadside-rock-south",
+        "https://www.mountainproject.com/route/109488877/renaldo"
+      ]
+    }
+  },
+  "_skipped": {
+    "wa_wall_e": "place: Mt Erie / Anacortes Community Forest Lands (city forest)",
+    "wa_nelson_s_wall": "place: Mt Erie / Anacortes Community Forest Lands (city forest)",
+    "wa_big_snag_wall": "place: Mt Erie / Anacortes Community Forest Lands (city forest)",
+    "wa_black_sea_the": "place: Index Town Walls (Forks of the Sky state park), Upper Cheeks; parking is the Index Town Walls lot",
+    "wa_pioneer_boulders": "place: Northrup Canyon (state park land), Neo South; V-easy VB/V0 only anyway"
+  },
+  "_conflicts": {}
+}

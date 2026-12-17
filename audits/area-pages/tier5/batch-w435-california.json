@@ -1,0 +1,112 @@
+{
+  "ca_5_the_lair": {
+    "_expect": {
+      "name": "The Lair",
+      "region": "California"
+    },
+    "blurb": "The Lair is a sport wall on Table Rock, in the Palisades section of Mt. St. Helena above Calistoga, in California's wine country. It has five bolted routes: two at 5.9, two at 5.10 and one at 5.12. The wall sits below the Shock Block and Iron Curtain and has three parts: a shorter black wall on the left, a taller vertical middle section, and a slabbier right side that has no routes yet. Across Table Rock the climbing is on pockets, crimps and jugs, from slab to steep overhangs, and the rock is soft in places.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107828924/5-the-lair",
+        "https://www.mountainproject.com/area/107828736/table-rock"
+      ]
+    }
+  },
+  "ca_upper_tenaja_boulder": {
+    "_expect": {
+      "name": "Upper Tenaja Boulder",
+      "region": "California"
+    },
+    "blurb": "Upper Tenaja Boulder is a small bouldering area at the top of Tenaja Falls in the Santa Ana Mountains. It is one of two sub-areas of the Tenaja Falls Boulders, and the other holds a single problem. There are five short problems here, all at the easy end of the scale: two at VB, one V0, one V1 and one V2. The boulders are reached by hiking up to the falls.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112541418/upper-tenaja-boulder",
+        "https://www.mountainproject.com/area/112541406/tenaja-falls-boulders"
+      ]
+    }
+  },
+  "ca_tortuga_the": {
+    "_expect": {
+      "name": "Tortuga, The",
+      "region": "California"
+    },
+    "blurb": "The Tortuga is a boulder-and-spire formation in the Galapagos, a remote cluster of rock islands on the desert plain west of Geology Tour Road in Joshua Tree National Park. It is among the larger jumbles in the group and is reached on foot from Ryan Campground. There are five trad routes, running from 5.5 up to 5.11, with two at 5.9. The main feature is a wide offwidth crack protected by two bolts on a clean southwest-facing wall.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105861771/the-tortuga",
+        "https://www.mountainproject.com/area/105861296/the-galapagos"
+      ]
+    }
+  },
+  "ca_wart_the": {
+    "_expect": {
+      "name": "Wart, The",
+      "region": "California"
+    },
+    "blurb": "The Wart is a small formation in Real Hidden Valley, part of the Hidden Valley area of Joshua Tree National Park, about a minute off the loop trail. Its top is bulbous and covered in dark varnish. There are five routes of roughly 35 to 50 feet: three trad lines and two top-ropes, graded from 5.10 to 5.12 with most at 5.11. The lines follow hand cracks, a roof, an arete and an off-width. There are no fixed anchors, so top-rope setups are built from gear on top.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/105806247/the-wart",
+        "https://www.summitpost.org/the-wart-5-10a-5-12b/1012621"
+      ]
+    }
+  },
+  "ca_rattlesnake_rock": {
+    "_expect": {
+      "name": "Rattlesnake Rock",
+      "region": "California"
+    },
+    "blurb": "Rattlesnake Rock is one of the formations that make up Heller Rocks, a cluster of easy to moderate routes in Indian Wells Canyon, in the southern Eastern Sierra of California. It is the second rock reached on the walk in from the abandoned road. There are five trad routes ranging from 5.2 to 5.6, with two of the five at the top of that range. Anchors are bolts fitted with washers in place of hangers. The rock sits across the valley from the Five Fingers.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108908143/rattlesnake-rock",
+        "https://www.mountainproject.com/area/108150589/heller-rocks"
+      ]
+    }
+  },
+  "ca_wiggly_fingers": {
+    "_expect": {
+      "name": "Wiggly Fingers",
+      "region": "California"
+    },
+    "blurb": "Wiggly Fingers is one of two crags at Shark's Tooth, a small sport area on the Marin coast near Mickey's Beach. It has five bolted sport routes, two at 5.10 and three at 5.11, laid out from easiest to hardest going right to left. A couple of the easier lines are on the slab, and the wall is steep further left. Some of the rock is loose. The crag is a short walk down the trail from the Highway 1 pullout.",
+    "approach": "A short walk down a steep trail from the pullout on Highway 1.",
+    "approach_min": 5,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201464079/wiggly-fingers",
+        "https://www.mountainproject.com/area/200856079/sharks-tooth"
+      ]
+    }
+  },
+  "ca_soot_patrol_boulder": {
+    "_expect": {
+      "name": "Soot Patrol Boulder",
+      "region": "California"
+    },
+    "blurb": "Soot Patrol Boulder is one of the larger blocks at the Brickyard, a shaded sandstone bouldering area in the mountains above Santa Barbara. A big cave on one side shelters two of the problems. There are five problems in all: one around V4, one around V5, two at V7 and one at V9. The boulder stands just south of the Dancing Outlaw boulder, a short way off the main trail.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106768494/soot-patrol-boulder",
+        "https://www.mountainproject.com/area/105885226/the-brickyard"
+      ]
+    }
+  },
+  "ca_tube_zone": {
+    "_expect": {
+      "name": "Tube Zone",
+      "region": "California"
+    },
+    "blurb": "Tube Zone is a small sport crag within the Lover's Leap area of Northwest California, a limestone plug on a ridgeline above Scott Valley. It sits down and to the left of the 45 Wall, looking at the cliff. The base is reached by dropping down a scree slope and scrambling up to a cave. There are five bolted routes: three at 5.10 and two at 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110262703/tube-zone",
+        "https://www.mountainproject.com/area/110085778/lovers-leap-limestone"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {
+    "ca_wart_the": "Position within Real Hidden Valley differs: mountainproject.com/area/105806247/the-wart says southeast section, summitpost.org/the-wart-5-10a-5-12b/1012621 says northeast corner; face given as west (MP) vs south (SummitPost). No stored value changed; direction left out of the blurb."
+  }
+}

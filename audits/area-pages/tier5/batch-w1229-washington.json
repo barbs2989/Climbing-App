@@ -1,0 +1,37 @@
+{
+ "wa_south_side": {
+  "_expect": {
+   "name": "South Side",
+   "region": "Washington"
+  },
+  "blurb": "South Side is a crag near Oroville. It has eight roped routes graded from 5.6 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108182227/south-side",
+    "https://www.mountainproject.com/area/108163260/windy-point"
+   ]
+  }
+ },
+ "wa_veteran_s_club": {
+  "_expect": {
+   "name": "Veteran's Club",
+   "region": "Washington"
+  },
+  "blurb": "Veteran's Club is a crag near Leavenworth. It has eight roped routes graded from 5.8 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106609857/veterans-club",
+    "https://www.mountainproject.com/area/111405834/eight-mile-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_temple_boulder": "place unsure: nearest incorporated town (Skykomish) about 24.6 km away, over 20 km limit",
+  "wa_tombstone": "no incorporated town within 20 km (Randle/Packwood unincorporated; Morton about 40 km)",
+  "wa_tonata_creek_wall_lower_wall": "no incorporated town within 20 km (Curlew unincorporated, Republic about 33 km); page also notes private land north and east of the approach",
+  "wa_truck_town": "under Exit 38 / Olallie state park area (breadcrumb Exit 38 > Far Side)",
+  "wa_underwear_rock": "within 1.0 km (0.82 km computed) of Bridge Creek Wall raptor closure point",
+  "wa_upper_tier_4": "no incorporated town within 20 km (Tieton River; Naches about 46 km)"
+ },
+ "_conflicts": {}
+}

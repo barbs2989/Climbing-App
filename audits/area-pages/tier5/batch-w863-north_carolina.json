@@ -1,0 +1,60 @@
+{
+ "nc_family_boulders": {
+  "_expect": {
+   "name": "Family Boulders",
+   "region": "North Carolina"
+  },
+  "blurb": "Family Boulders is a bouldering spot near Lake Lure. Its problems are graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116998990",
+    "https://www.mountainproject.com/area/106286581"
+   ]
+  }
+ },
+ "nc_fun_filled_boulder": {
+  "_expect": {
+   "name": "Fun-Filled Boulder",
+   "region": "North Carolina"
+  },
+  "blurb": "Fun-Filled Boulder is a bouldering spot near Lake Lure. It has five problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119664799",
+    "https://www.mountainproject.com/area/106286581"
+   ]
+  }
+ },
+ "nc_brevard_fault_the": {
+  "_expect": {
+   "name": "Brevard Fault, The",
+   "region": "North Carolina"
+  },
+  "blurb": "The Brevard Fault is a bouldering spot near Lake Lure. It has five problems graded from V2 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107971601",
+    "https://www.mountainproject.com/area/107971586"
+   ]
+  }
+ },
+ "nc_crowd_pleaser_berry_patio": {
+  "_expect": {
+   "name": "Crowd Pleaser & Berry Patio",
+   "region": "North Carolina"
+  },
+  "blurb": "Crowd Pleaser & Berry Patio is a bouldering spot near Lake Lure. It has five problems graded from V0 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113830104",
+    "https://www.mountainproject.com/area/113828546"
+   ]
+  }
+ },
+ "_skipped": {
+  "nc_sport_wall_the": "own page lists a boulder problem among sport/trad routes, count would mislead",
+  "nc_top_rope_wall": "parent Pickens Nose carries a seasonal raptor closure of east-face routes and the page mentions east-side climbs, cannot show crag is outside it",
+  "nc_dog_and_pony_show_area": "Moore's Wall, on the skip list",
+  "nc_over_easy_wall": "Moore's Wall, on the skip list"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "ca_swamp_things_boulders_alcove_area": {
+  "_expect": {"name": "Swamp Things Boulders (Alcove Area)", "region": "California"},
+  "blurb": "A small cluster of three large boulders forming a cove beside the footpath at the eastern end of Camp 4, on the north side of Yosemite Valley. The area sits at roughly 4,000 feet and belongs to the wider Camp 4 bouldering zone. It has six problems, all bouldering, and the spread is wide: a pair of very easy starter problems, a couple around V3, then a single V9 and a single V12 at the top end. The cove is only a few paces off the main trail between the Upper Falls trailhead and the main Camp 4 blocs.",
+  "review": {"sources": ["https://mountainproject.com/area/113075418/swamp-things-boulders-alcove-area", "https://www.mountainproject.com/area/105833471/camp-4-boulders"]}
+ },
+ "ca_pow_pow_alcove": {
+  "_expect": {"name": "Pow Pow Alcove", "region": "California"},
+  "blurb": "A tiny enclosed pocket in the Pow Pow Area of the Sad Boulders, part of the Volcanic Tablelands north of Bishop in the Eastern Sierra. It has six boulder problems and no roped routes. The grades split into three pairs: two at V1, two at V2, and two at V8, so an easy pair, a middle pair and a hard pair sit within a few steps of each other. The alcove lies about a hundred yards south of the upper parking area, so the walk is very short. The Sad Boulders as a whole are known for narrow channels, low caves and steep overhangs.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106068476/pow-pow-alcove", "https://www.mountainproject.com/area/106068462/sad-boulders"]}
+ },
+ "ca_strength_in_numbers": {
+  "_expect": {"name": "Strength in Numbers", "region": "California"},
+  "blurb": "A compact bouldering spot in the Sad Boulders of the Volcanic Tablelands, near Bishop in the Eastern Sierra, at about 4,400 feet. The focus is a large boulder just south of the Ice Caves, with an overhanging face, set just off the trail on the right when heading up the canyon. It holds six problems that climb steadily in difficulty, one each at V2, V4, V5, V6, V7 and V8. The wider Strength in Numbers Area has nine problems in all, and the surrounding Sad Boulders are mostly steep and low, with caves and tight channels between the blocs.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106068935/strength-in-numbers", "https://www.mountainproject.com/area/106068462/sad-boulders"]}
+ },
+ "_skipped": {
+  "ca_west_face_corridor": "fetched Lone Rock page lists it only as a sub-area with counts; no page about the corridor itself",
+  "ca_trail_boulder_2": "only parent Cathedral Boulders pages (MP, thetopo) fetched; no page about Trail Boulder itself",
+  "ca_sloth_boulder": "only a route page and a Swan Slab page that does not mention the boulder; no page about the crag itself",
+  "ca_soto_boulder": "two searches found only the Ahwahnee Boulders parent and route listings; no page about Soto Boulder itself",
+  "ca_wave_the": "Cerro Romauldo and The Wave pages state the area is closed to climbing"
+ },
+ "_conflicts": {}
+}

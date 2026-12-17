@@ -1,0 +1,27 @@
+{
+ "va_tortoise_block": {
+  "_expect": {
+   "name": "Tortoise Block",
+   "region": "Virginia"
+  },
+  "blurb": "Tortoise Block is a bouldering spot near Buena Vista. It has six problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119608544/tortoise-block",
+    "https://www.mountainproject.com/area/119608341/reid-hollow-road"
+   ]
+  }
+ },
+ "_skipped": {
+  "va_snail_boulder": "parent is Blue Ridge Parkway land (Virginia rule: skip by place)",
+  "va_sunset_boulder": "Massie Gap lot / Grayson Highlands (state park, skip by place)",
+  "va_telepath_boulder": "page breadcrumb is Grayson Highlands (Picnic Area > Upchurch Area > Hinterland), skip by place",
+  "va_the_blast_lab": "under The Buttermilks, Richmond city park (skip by place)",
+  "va_the_flying_saucer": "breadcrumb Cascades Bouldering > Cascadia Area (Cascades Recreation Area, skip by place)",
+  "va_the_perch_boulder": "breadcrumb Blue Ridge Parkway > C-137 Area (parkway land, skip by place)",
+  "va_the_arena": "Gasland, Coeburn cluster (multiple landowners, skip by place)"
+ },
+ "_conflicts": {
+  "va_tortoise_block": "page parent states charnockite; stored rock granite, so no rock named"
+ }
+}

@@ -1,0 +1,89 @@
+{
+  "id_granite_point": {
+    "_expect": {
+      "name": "Granite Point",
+      "region": "Idaho"
+    },
+    "blurb": "Granite Point is a small cliff band on the eastern shore of Lake Pend Oreille in North Idaho, northeast across the water from Bayview and about 2,100 feet above sea level. The rock rises directly out of the lake. There are five traditional routes, running from 5.5 up to the 5.10 range, with one route at each step between. One of the routes follows an off-width crack on a large cliff face, and old pitons have been found in some of the cracks.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113701147/granite-point",
+        "https://www.mountainproject.com/area/112960830/north-idaho",
+        "https://cdapress.com/news/2017/oct/21/call-of-the-cliffs-5/"
+      ]
+    }
+  },
+  "id_3_tropical": {
+    "_expect": {
+      "name": "Tropical",
+      "region": "Idaho"
+    },
+    "blurb": "Tropical is the third of six sections along the Main Corridor in the Tumbleweeds area near Pocatello, at roughly 4,800 feet. The corridor is a basalt cliff band 15 to 25 feet tall that trends northwest to southeast, and this section lies just beyond the Main Section as you walk southeast. There are five boulder problems. Two are V0, then come a V2, a V3-4 and one around V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111774398/tropical",
+        "https://www.mountainproject.com/area/111774318/main-corridor"
+      ]
+    }
+  },
+  "id_lilly_s_boulder": {
+    "_expect": {
+      "name": "Lilly's Boulder",
+      "region": "Idaho"
+    },
+    "blurb": "Lilly's Boulder, also known as the Nielsen boulder, is a single block in the Lower Teton River Canyon, beside the road about a quarter mile downstream of the Teton Dam site in East Idaho, at around 5,100 feet. It holds five boulder problems: two at V2, then one each near V4, V5 and V6. The namesake problem is a one-move mantle that starts from a jug beneath a roof and finishes by mantling to the right.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106989671/lillys-boulder",
+        "https://www.mountainproject.com/route/106989724/lillys-mantle"
+      ]
+    }
+  },
+  "id_03_alt_rock": {
+    "_expect": {
+      "name": "Alt Rock",
+      "region": "Idaho"
+    },
+    "blurb": "Alt Rock is sector 03 of Mortal Earth, a limestone cliff area in The Fins of Central Idaho, at about 6,750 feet. It is a large crag of long single-pitch sport routes, five in total, in the 5.10 to 5.11 range: two at 5.10 and three at 5.11. The wall stands roughly 150 feet from Classic Rock, the neighbouring sector, and the short trail between them drops through a small steep gully.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119122949/alt-rock",
+        "https://www.mountainproject.com/area/113384606/mortal-earth"
+      ]
+    }
+  },
+  "id_lower_ledge": {
+    "_expect": {
+      "name": "Lower Ledge",
+      "region": "Idaho"
+    },
+    "blurb": "Lower Ledge is a sub-area of Arcane, a steep cave crag in East Idaho at about 5,200 feet. The routes are on the headwall to the left of the cave, a short walk of roughly 60 meters up a faint climber's trail. There are five sport routes, three at 5.12 and two at 5.11. Lines begin as vertical edge and stemming climbing, then steepen toward the top into bigger moves on big holds. The rock at Arcane is fractured in places, so holds can break.",
+    "approach": "About 60 meters up a faint but visible trail to the headwall left of the cave.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/115167170/lower-ledge",
+        "https://www.mountainproject.com/area/115167144/arcane"
+      ]
+    }
+  },
+  "id_main_area": {
+    "_expect": {
+      "name": "Main Area",
+      "region": "Idaho"
+    },
+    "blurb": "Main Area is a bouldering spot in Reynolds Creek, West Idaho, around an hour's drive from Boise and at about 4,200 feet. It has five problems: a V1, two V2s, a V8 and a V10. The V8 and V10 are on the Catalysis and Lorax boulders.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119818107/main-area",
+        "https://www.mountainproject.com/area/107468737/reynolds-creek"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_martial_arts_boulder": "Massacre Rocks State Park (closed to climbing)",
+    "id_trojan": "Massacre Rocks area, Underworld Cluster (closed to climbing)"
+  },
+  "_conflicts": {
+    "id_03_alt_rock": "Stats count 5 routes; https://www.mountainproject.com/area/119122949/alt-rock lists 4."
+  }
+}

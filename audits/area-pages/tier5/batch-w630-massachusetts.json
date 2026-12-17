@@ -1,0 +1,74 @@
+{
+  "ma_09_lookout_wall": {
+    "_expect": {
+      "name": "Lookout Wall",
+      "region": "Massachusetts"
+    },
+    "blurb": "Lookout Wall is a bouldering spot in Wendell State Forest, in the hills of western Massachusetts. It has five problems on gneiss, ranging from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123087776",
+        "https://www.mountainproject.com/area/123052789"
+      ]
+    }
+  },
+  "ma_2_pine_rock_left_wall": {
+    "_expect": {
+      "name": "Pine Rock Left Wall",
+      "region": "Massachusetts"
+    },
+    "blurb": "Pine Rock Left Wall sits in Sherrin Woods, in the Hyde Park neighborhood of Boston. It has five boulder problems, from V0 to V4.",
+    "approach": "A short walk along the path from the Austin Street entrance, or in view ahead from the Sherrin Street entrance.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/118793628",
+        "https://www.mountainproject.com/area/114970292"
+      ]
+    }
+  },
+  "ma_lawrence_road_cut": {
+    "_expect": {
+      "name": "Lawrence Road Cut",
+      "region": "Massachusetts"
+    },
+    "blurb": "Lawrence Road Cut is a small roadside cliff on Lawrence Road in Medford, in the Boston area. It has five boulder problems from V0 to V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108394037",
+        "https://www.mountainproject.com/area/109941156"
+      ]
+    }
+  },
+  "ma_composition_boulder": {
+    "_expect": {
+      "name": "Composition Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Composition Boulder is a single granite boulder in Willard Brook State Forest, on the Townsend and Ashby line in north-central Massachusetts. It has five problems, from V1 to V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122165653",
+        "https://www.mountainproject.com/area/122015096"
+      ]
+    }
+  },
+  "ma_assonet_ledge_bouldering": {
+    "_expect": {
+      "name": "Assonet Ledge bouldering",
+      "region": "Massachusetts"
+    },
+    "blurb": "This is a small cluster of three granite boulders on a wooded hill in Freetown, in southeastern Massachusetts. They hold five problems, from VB to V2, and are reached by a walk along a gravel road.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124404517",
+        "https://www.mountainproject.com/area/116610547"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_lower_wall_right": "own page is a one-line stub with only an opinion; no usable description",
+    "ma_brother_boulder_1": "own page is a stub (one line); parent pages do not describe it",
+    "ma_rollstone_boulder": "a monument boulder on Main Street, not a natural crag; only one climbing page found"
+  },
+  "_conflicts": {}
+}

@@ -1,0 +1,38 @@
+{
+  "ak_eyes_of_the_world": {
+    "_expect": {
+      "name": "Eyes of the World",
+      "region": "Alaska"
+    },
+    "blurb": "A small, little-developed bolted cliff in the Tee Harbor zone of Juneau, on the slope above the Tee Harbor boulder field. Five sport climbs are on record, mostly around 5.9 with one easier line and one 5.11. The cliff top sits near 1,050 feet, and the view from up there gives the place its name. The rock is solid and looks like the same stone as the boulders below. This is not a roadside crag: there is no path to the base, so you climb down by rope from the rim and climb back up.",
+    "approach": "A faint, brushy, poorly marked trail starts across from the pullout and climbs through alders to the top of the cliff. There is no trail to the base of the routes.",
+    "approach_min": 45,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117658295/eyes-of-the-world",
+        "https://writingonrock.blogspot.com/2019/08"
+      ]
+    }
+  },
+  "ak_nugget_boulder": {
+    "_expect": {
+      "name": "Nugget Boulder",
+      "region": "Alaska"
+    },
+    "blurb": "A single granite block of roughly 30 feet in the Lower Reed Valley, part of the Hatcher Pass climbing zone in Southcentral Alaska. It has five climbs, running from about 5.6 up to 5.11, and they mix trad, bolted and top-rope lines. Most lines are short. It stands across the stream from the Snowbird Slab, and the walk in follows the Reed Lakes trail past old mine remains. Top anchors allow a rappel or walk-off.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109126377/nugget-boulder",
+        "https://rakkup.com/guidebook/hatcher-pass-rock-climbing/nugget-boulder/s22905"
+      ]
+    }
+  },
+  "_skipped": {
+    "ak_fisherman_boulder": "no fetched page about this boulder itself: the Bird Creek parent page only counts it as a sub-area with 5 problems; the other 'Fisherman Boulder' page found is in New Hampshire",
+    "ak_north_wall": "no page about this North Wall found; the only North Wall page is Yosemite, and the Jaw Point page does not list it as a sub-area",
+    "ak_zoolander_campus_boulders": "no page found about this boulder; the Zoolander Boulder found is in Virginia, and the Monolith page lists no such sub-area",
+    "ak_paradise_boulder": "only one page (a Juneau bouldering blog on the Fish Creek Knob / Paradise area); the Mountain Project Paradise Boulder is in Virginia",
+    "ak_crack_in_the_woods_roadcut": "only a route page; no page about the crag itself",
+    "ak_birds_of_prey": "rewrite: no town"
+  }
+}

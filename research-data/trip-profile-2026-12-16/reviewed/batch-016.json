@@ -1,0 +1,434 @@
+[
+ {
+  "id": "ny_mt_colden_lake_arnold_trail",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "ny_chimney_crack",
+  "from": "ny_kerr_route",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Noonmark (Stimson) Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106153892"
+    ]
+   },
+   {
+    "type": "Base",
+    "name": "Noonmark Mountain cliff",
+    "distMi": 2.1,
+    "sources": [
+     "https://www.mountainproject.com/area/106153892"
+    ]
+   }
+  ],
+  "why": "Text places it at the first climb on the cliff bottom, ten feet from Kerr Route, so same base.",
+  "unresolved": ""
+ },
+ {
+  "id": "or_matterhorn_west_face_chimney",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "or_matterhorn_west_face_wall",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "or_center_ridge",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "or_jefferson_park_glacier",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "or_mt_jefferson_north_ridge",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "or_north_milk_creek_glacier",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "or_southeast_spur",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "or_north_ridge",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "or_old_crater_route",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "or_south_sister_2_north_face_couloir",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "or_south_sister_2_north_face_of_the_northwest_ridge",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "or_south_sister_2_silver_couloir",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "or_south_sister_prouty_glacier",
+  "waypoints": [],
+  "unresolved": "No stated shared approach with a sibling with usable points (different trailhead/line, no text, or siblings lack figures)."
+ },
+ {
+  "id": "ut_super_troopers",
+  "from": "ut_hogum_s_heroes",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   }
+  ],
+  "why": "Same Hogum Fork cirque as the two siblings, which agree; text starts from the meadow below Planet Rock.",
+  "unresolved": ""
+ },
+ {
+  "id": "ut_northeast_face",
+  "from": "ut_north_ridge_4",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/route/106001823"
+    ]
+   }
+  ],
+  "why": "Route text says approach is via Maybird Gulch, same as the sibling.",
+  "unresolved": ""
+ },
+ {
+  "id": "ut_northwest_face_2",
+  "from": "ut_north_ridge_4",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/route/106001823"
+    ]
+   }
+  ],
+  "why": "Route text says approach is via Maybird Gulch, same as the sibling.",
+  "unresolved": ""
+ },
+ {
+  "id": "ut_northwest_ramp",
+  "from": "ut_north_ridge_4",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/route/106001823"
+    ]
+   }
+  ],
+  "why": "Route text says approach is via Maybird Gulch, same as the sibling.",
+  "unresolved": ""
+ },
+ {
+  "id": "ut_bodegas_trapiche",
+  "from": "ut_azal_tinto",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   }
+  ],
+  "why": "Same crag as all five siblings, which agree on these two points; route text only locates the start within the crag.",
+  "unresolved": ""
+ },
+ {
+  "id": "ut_boxed_wine",
+  "from": "ut_azal_tinto",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   }
+  ],
+  "why": "Same crag as all five siblings, which agree on these two points; route text only locates the start within the crag.",
+  "unresolved": ""
+ },
+ {
+  "id": "ut_cavas_de_weinert",
+  "from": "ut_azal_tinto",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   }
+  ],
+  "why": "Same crag as all five siblings, which agree on these two points; route text only locates the start within the crag.",
+  "unresolved": ""
+ },
+ {
+  "id": "ut_chateau_lafitte",
+  "from": "ut_azal_tinto",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   }
+  ],
+  "why": "Same crag as all five siblings, which agree on these two points; route text only locates the start within the crag.",
+  "unresolved": ""
+ },
+ {
+  "id": "ut_la_rioja_alta",
+  "from": "ut_azal_tinto",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   }
+  ],
+  "why": "Same crag as all five siblings, which agree on these two points; route text only locates the start within the crag.",
+  "unresolved": ""
+ },
+ {
+  "id": "ut_periquita",
+  "from": "ut_azal_tinto",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   }
+  ],
+  "why": "Same crag as all five siblings, which agree on these two points; route text only locates the start within the crag.",
+  "unresolved": ""
+ },
+ {
+  "id": "ut_romanee_conti",
+  "from": "ut_azal_tinto",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   }
+  ],
+  "why": "Same crag as all five siblings, which agree on these two points; route text only locates the start within the crag.",
+  "unresolved": ""
+ },
+ {
+  "id": "ut_tawny_porto",
+  "from": "ut_azal_tinto",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   }
+  ],
+  "why": "Same crag as all five siblings, which agree on these two points; route text only locates the start within the crag.",
+  "unresolved": ""
+ },
+ {
+  "id": "ut_unknown_85",
+  "from": "ut_azal_tinto",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "White Pine Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Maybird Gulch bridge turnoff",
+    "distMi": 2.7,
+    "elev": 8950,
+    "sources": [
+     "https://www.visitutah.com/places-to-go/cities-and-towns/salt-lake-city/trails/maybird-lakes",
+     "https://www.mountainproject.com/area/105840526"
+    ]
+   }
+  ],
+  "why": "Same crag as all five siblings, which agree on these two points; route text only locates the start within the crag.",
+  "unresolved": ""
+ }
+]

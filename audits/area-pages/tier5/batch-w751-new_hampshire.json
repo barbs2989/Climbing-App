@@ -1,0 +1,24 @@
+{
+ "nh_red_devil_area": {
+  "_expect": {"name": "Red Devil Area", "region": "New Hampshire"},
+  "blurb": "Red Devil Area is a bouldering spot near Nottingham. It has six problems graded from V1 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121960489/red-devil-area", "https://www.mountainproject.com/area/105944315/devils-den-bouldering"]}
+ },
+ "nh_red_right_hand_universal_socket": {
+  "_expect": {"name": "Red Right Hand/ Universal Socket", "region": "New Hampshire"},
+  "blurb": "Red Right Hand/ Universal Socket is a bouldering spot near Nottingham. It has six problems graded from V2 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121960394/red-right-hand-universal-socket", "https://www.mountainproject.com/area/105944315/devils-den-bouldering"]}
+ },
+ "nh_far_cliff_the": {
+  "_expect": {"name": "Far Cliff, The", "region": "New Hampshire"},
+  "blurb": "The Far Cliff is a crag near Conway. It has six roped routes graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107589639/the-far-cliff-left-end", "https://www.mountainproject.com/area/107756087/sundown-ledge"]}
+ },
+ "_skipped": {
+  "nh_hillside_aka_summit_boulder_area": "no page of its own; Hillside sub-areas (Hillside Crags 16, Mir/Summit/Kiosk 13) do not match a 6-climb mixed boulder/trad/TR crag, identity unsure",
+  "nh_main_cliff_the_4": "Dumplingtown Hill is reached along the Rockingham Recreation Trail (a rail bed); railroad",
+  "nh_bruisemasters_block": "own page says to follow railroad beds to reach it; railroad",
+  "nh_arethusa_falls": "page lists only 2 rock climbs against input's mixed ice+trad 6; count would mislead",
+  "nh_2_texaco_amphitheater": "parent Crawford Notch ice page warns of an active railway through the notch; railroad crossing on the approach unconfirmed, skipped to be safe"
+ }
+}

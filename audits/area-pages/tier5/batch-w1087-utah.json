@@ -1,0 +1,21 @@
+{
+ "ut_psychobabble_wall": {
+  "_expect": {"name": "Psychobabble Wall", "region": "Utah"},
+  "blurb": "Psychobabble Wall is a crag near Cottonwood Heights. It has eight roped routes graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105739593/psychobabble-wall", "https://www.mountainproject.com/area/105798348/storm-mountain-picnic-area"]}
+ },
+ "ut_lower_sector": {
+  "_expect": {"name": "Lower Sector", "region": "Utah"},
+  "blurb": "Lower Sector is a crag near Cottonwood Heights. It has eight roped routes graded from 5.5 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114618529/lower-sector", "https://www.mountainproject.com/area/114618418/disciple-ridge"]}
+ },
+ "_skipped": {
+  "ut_sunny_s_boulders": "remote West Desert (Ibex) boulders; no incorporated town within 20 km; place unsure",
+  "ut_tool_monkey": "list includes placeholder entries (V-easy, Old Project TR) and a rated crack line; count and grade range would rest on them",
+  "ut_buzz_boulder_the": "page carries the Gate Buttress Area Recreational Lease access issue",
+  "ut_freezer_buttress": "parent Freeze Creek page says private property (homeowners association), visiting technically discouraged",
+  "ut_whipper_wall": "page carries the Gate Buttress lease access issue and says its map location is a best guess",
+  "ut_hammerhead_boulder": "parent is the Petroglyph area (petroglyph site)"
+ },
+ "_conflicts": {}
+}

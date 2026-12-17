@@ -1,0 +1,20 @@
+{
+ "nm_mexican_blanco_boulder": {
+  "_expect": {"name": "Mexican Blanco Boulder", "region": "New Mexico"},
+  "blurb": "Mexican Blanco Boulder is a sandstone bouldering spot near Roy. It has five problems graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116551843/mexican-blanco-boulder", "https://www.mountainproject.com/area/116551832/the-bench"]}
+ },
+ "nm_roadside_attraction_boulder": {
+  "_expect": {"name": "Roadside Attraction Boulder", "region": "New Mexico"},
+  "blurb": "Roadside Attraction Boulder is a sandstone bouldering spot near Roy. It has five problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116551930/roadside-attraction-boulder", "https://www.mountainproject.com/area/116551925/roadside-attraction"]}
+ },
+ "_skipped": {
+  "nm_45_degree_boulder": "under El Rito (skip list)",
+  "nm_schoolhouse_slab": "under El Rito (skip list)",
+  "nm_ferngully_boulder": "under Aguirre Bouldering (skip list)",
+  "nm_dean_martin_boulder": "list mixes boulder problems with a roped 5.x route",
+  "nm_trundle_wall": "page (Block Ridge / Trundle Wall) is reached from Sandia Crest parking / Crest Spur Trail",
+  "nm_the_point_ramp_area": "page is reached from Sandia Crest / Crest Spur Trail and the crest"
+ }
+}

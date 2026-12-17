@@ -1,0 +1,13 @@
+{
+ "tn_q_project_zone": {"_expect": {"name": "Project Zone", "region": "Tennessee"}, "blurb": "Project Zone is a south-facing crag near Dunlap. It has seven roped routes graded from 5.9 to 5.12.", "review": {"sources": ["https://www.mountainproject.com/area/122208760/project-zone", "https://www.mountainproject.com/area/122074444/woodcock-cove"]}},
+ "tn_c_jack_of_all_wall_top_of_the_slope": {"_expect": {"name": "Jack of All Wall (Top of the Slope)", "region": "Tennessee"}, "blurb": "Jack of All Wall (Top of the Slope) is a south-facing crag near Dunlap. It has six roped routes graded from 5.9 to 5.11.", "review": {"sources": ["https://www.mountainproject.com/area/122210012/jack-of-all-wall-top-of-the-slope", "https://www.mountainproject.com/area/122074444/woodcock-cove"]}},
+ "_skipped": {
+  "tn_conspiracy_buttress": "Big Soddy Gorge (skip list)",
+  "tn_sugar_plum_walls": "place unsure: no fetched page names a town; Powells Crossroads is unincorporated, nearest incorporated town not plain",
+  "tn_four_horsemen": "Denny Cove / Denny East (skip list)",
+  "tn_king_s_bluff_east": "King's Bluff (gate code from the coalition)",
+  "tn_king_s_bluff_west": "King's Bluff (gate code from the coalition)",
+  "tn_music_city_the_5_9_area": "Foster Falls (skip list)"
+ },
+ "_conflicts": {}
+}

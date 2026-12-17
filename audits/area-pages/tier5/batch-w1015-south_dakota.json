@@ -1,0 +1,25 @@
+{
+ "sd_lady_in_red": {
+  "_expect": {"name": "Lady In Red", "region": "South Dakota"},
+  "blurb": "Lady In Red is a crag near Lead. It has six roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105868444/lady-in-red", "https://www.mountainproject.com/area/105866143/the-mohican"]}
+ },
+ "sd_crossroads_the": {
+  "_expect": {"name": "Crossroads, The", "region": "South Dakota"},
+  "blurb": "The Crossroads is a crag near Lead. It has six roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108279244/the-crossroads", "https://www.mountainproject.com/area/105864643/big-picture-gully"]}
+ },
+ "sd_incisor": {
+  "_expect": {"name": "Incisor", "region": "South Dakota"},
+  "blurb": "Incisor is a crag near Custer. It has six roped routes graded from 5.8 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105714588/incisor", "https://www.mountainproject.com/area/105714294/picket-fence"]}
+ },
+ "_skipped": {
+  "sd_boaring_ridge": "within about 3 km of Mount Rushmore (about 2 km)",
+  "sd_munge_mound": "within about 3 km of Mount Rushmore (about 2.3 km)",
+  "sd_cleaver": "within about 3 km of Mount Rushmore (about 1 km)",
+  "sd_oinker_wall": "within about 3 km of Mount Rushmore (about 1.8 km)",
+  "sd_brown_bear": "stored grades start at 5.3/5.4 (class-terrain end) mixed with roped routes"
+ },
+ "_conflicts": {}
+}

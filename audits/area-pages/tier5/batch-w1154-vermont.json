@@ -1,0 +1,20 @@
+{
+ "vt_invisible_boulder": {
+  "_expect": {"name": "Invisible Boulder", "region": "Vermont"},
+  "blurb": "Invisible Boulder is a bouldering spot near Killington. It has nine problems graded from V0 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107227513/invisible-boulder", "https://www.mountainproject.com/area/107209718/dekd-killington"]}
+ },
+ "vt_perfect_60": {
+  "_expect": {"name": "Perfect 60", "region": "Vermont"},
+  "blurb": "Perfect 60 is a bouldering spot near Manchester. It has nine problems graded from V0 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/119042303/perfect-60", "https://www.mountainproject.com/area/119041231/right-vale"]}
+ },
+ "_skipped": {
+  "vt_lower_quarry": "page lists 13 climbs against stored 9 (mix of top-rope, ice and M-grade lines); under Bolton Quarry; place/count unsure",
+  "vt_lone_rock_bouldering": "parent Lone Rock Point is by permit only; deep-water boulder reached by canoe",
+  "vt_middle_cliff": "parent Prospect Rock page carries a seasonal peregrine closure (Mar 15 to Aug 1)",
+  "vt_no_eyed_deer_area": "parent Prospect Rock page carries a seasonal peregrine closure (Mar 15 to Aug 1)",
+  "vt_pig_boulder": "page list includes a 'Swine Flu Project' (V7+) that the stored V7 top end rests on",
+  "vt_roof_of_rumors_boulder": "under Bolton Notch Rd Boulders: Bolton bouldering page says landowners are losing patience with climber access; no own page found"
+ }
+}

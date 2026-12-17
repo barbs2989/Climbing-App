@@ -1,0 +1,51 @@
+{
+ "tn_outer_circle_ampitheatre_the": {
+  "_expect": {
+   "name": "Outer Circle Ampitheatre, The",
+   "region": "Tennessee"
+  },
+  "blurb": "The Outer Circle Ampitheatre is a crag near Wartburg. It has nine roped routes graded from 5.6 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108724974/the-outer-circle-ampitheatre",
+    "https://www.mountainproject.com/area/106065022/south-clear-creek"
+   ]
+  }
+ },
+ "tn_buena_vista": {
+  "_expect": {
+   "name": "Buena Vista",
+   "region": "Tennessee"
+  },
+  "blurb": "Buena Vista is a bouldering spot near Chattanooga. It has eight problems graded from V2 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118194789/buena-vista",
+    "https://www.mountainproject.com/area/113784468/the-boulders-on-old-wauhatchie-pike"
+   ]
+  }
+ },
+ "tn_wauhatchie": {
+  "_expect": {
+   "name": "Wauhatchie",
+   "region": "Tennessee"
+  },
+  "blurb": "Wauhatchie is a bouldering spot near Chattanooga. It has eight problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118194618/wauhatchie",
+    "https://www.mountainproject.com/area/113784468/the-boulders-on-old-wauhatchie-pike"
+   ]
+  }
+ },
+ "_skipped": {
+  "tn_hemlock_block_proper": "Deep Creek / Cumberland Trail state-park daily climbing registration required",
+  "tn_creekside": "Deep Creek / Cumberland Trail state-park daily climbing registration required",
+  "tn_west_side_boulders": "Freedom Hills is private campground land; page requires lodge check-in and waiver",
+  "tn_entrance_boulders": "Laurel Snow / Dayton Pocket parent page: daily online state-park climbing registration required",
+  "tn_dynamic_wall_the": "access needs a gate code obtained from the climbers' coalition website (treated as registration)"
+ },
+ "_conflicts": {
+  "tn_outer_circle_ampitheatre_the": "stored rock conglomerate vs Obed pages saying sandstone; rock not named"
+ }
+}

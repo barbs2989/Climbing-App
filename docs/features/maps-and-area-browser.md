@@ -34,8 +34,10 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   so. Not on a peak (each climb has its own route sheet) or a region. **Topos** (2026-12-16): each wall's visible topo
   photos print under its heading with their visible lines drawn over them (a percent SVG, as `TopoDrawer` stores them;
   variants dashed), each line numbered with its climb's row in that wall's table (`topoPlacements`). A photo goes to the
-  section holding most of its drawn climbs, only `https:` photos print, at most 60, and a failed topo read prints the
-  guide without them and says so (`topoFailed`).
+  section holding most of its drawn climbs (the other wall's lines are left off it), each climb's NEWEST line only (as the
+  app's own topo draws it), only `https:` photos print, at most 60 photos that carry a line (a cut is said, `topoCut`),
+  and a failed topo read prints the guide without them and says so (`topoFailed`). The print dialog waits for the
+  page's images, up to 8 seconds (`printSheet`), so a slow photo is not printed blank.
 - **Area page sections** (0304, `lib/AreaPageSections.jsx`): on a crag, peak or wall — **ABOUT** (`areas.blurb`, or an invitation to write one; past 600 characters it opens at about nine lines with *Read more* / *Show less*, like the route page's comment clamp),
   **AREA FACTS** (drawn directly under the description, in both page orders, owner 2026-11-18; rock, which way it faces, elevation, walk-in minutes, parking name, and a 12-month **Season** strip from `areas.season_months`;
   **every fact is listed whether or not it is stored** (owner note 2026-11-25: "It should show all even if there's no data for it so that we can allow users to add that information via the edit"):
@@ -404,7 +406,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `src/components/AreaGettingThere.tsx` | `AreaGettingThere`, an area's Getting there card (`flat` in the area sheet: words, then the map) |
 | `src/components/AreaActionRow.tsx` | `AreaActionRow`, the Route finder · Objectives · Map row: three equal 48px buttons in the palette's blue (dark `blueBg` fill, light-blue `blue` edge), not the `actionSolid` fill, which the warm palette made orange (owner 2026-11-24) |
 | `src/components/AreaChildrenList.tsx` | `AreaChildrenList`, every sub-area: on the website (1280px+) portalled by the area page into App's left panel (`#cm-left-panel`; map thumbnail — centred on the area, with an orange C pin ONLY on a crag or wall, never on a state, region, range or peak (owner 2026-11-18) — and ★ objectives, no grade bars), otherwise the phone section |
-| `src/components/AreaPhotoStrip.tsx` | `AreaPhotoStrip`, the thin photo strip: area photos, every topo and every Photos-tab route photo under the area (0411, 0541); drawn only where `area_takes_photos` says the area is one place, through its `wrap` prop |
+| `src/components/AreaPhotoStrip.tsx` | `AreaPhotoStrip`, the PHOTOS card: 150x200 photo cards scrolled sideways, each naming the climb it was posted on, the Add tile last, *See all* for two across (owner 2026-12-16, replacing the 64px thin strip of 2026-11-11); its full-screen viewer swipes through every photo (`PhotoSwiper`, ‹ › and the arrow keys too) with *Open <climb>*. Area photos, every topo and every Photos-tab route photo under the area (0411, 0541); drawn only where `area_takes_photos` says the area is one place, through its `wrap` prop |
 | `src/components/AddHereFooter.tsx` | `AddHereFooter`, the add-a-climb footer |
 | `src/components/AreaWarningsBanner.tsx` | `AreaWarningsBanner`, the active area warnings under the area hero and on a climb's Overview (0662) |
 | `lib/AreaWarningSheet.jsx` | default export `AreaWarningSheet`, the Raise a warning sheet |

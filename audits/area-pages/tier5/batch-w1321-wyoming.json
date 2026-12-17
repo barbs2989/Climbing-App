@@ -1,0 +1,61 @@
+{
+  "wy_toadstool_boulder": {
+    "_expect": {
+      "name": "Toadstool Boulder",
+      "region": "Wyoming"
+    },
+    "blurb": "Toadstool Boulder is a bouldering spot near Cody. It has seven problems graded from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/127255270/toadstool-boulder",
+        "https://www.mountainproject.com/area/108389369/rattlesnakesphinx"
+      ]
+    }
+  },
+  "wy_turnstile_wall_the": {
+    "_expect": {
+      "name": "Turnstile Wall, The",
+      "region": "Wyoming"
+    },
+    "blurb": "The Turnstile Wall is a crag near Cody. It has seven roped routes graded from 5.9 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/110259545/the-turnstile-wall",
+        "https://www.mountainproject.com/area/106159177/lower-canyon-granite"
+      ]
+    }
+  },
+  "wy_upper_vegas_wall": {
+    "_expect": {
+      "name": "Upper Vegas Wall",
+      "region": "Wyoming"
+    },
+    "blurb": "Upper Vegas Wall is a crag near Cody. It has seven roped routes graded from 5.10 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/202834527/upper-vegas-wall",
+        "https://www.mountainproject.com/area/106159177/lower-canyon-granite"
+      ]
+    }
+  },
+  "wy_sheep_camp": {
+    "_expect": {
+      "name": "Sheep Camp",
+      "region": "Wyoming"
+    },
+    "blurb": "Sheep Camp is a bouldering spot near Cody. It has six problems graded from V1 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119234901/sheep-camp",
+        "https://www.mountainproject.com/area/106160486/cedar-mountain"
+      ]
+    }
+  },
+  "_skipped": {
+    "wy_togwotee_crown": "place unsure: nearest incorporated town Dubois is 42.5 km away (limit 20 km)",
+    "wy_wapiti_wall": "place unsure: nearest incorporated town Lander is 27.2 km away (Hudson 37.6 km; limit 20 km)",
+    "wy_watchtower_the": "Grand Teton National Park (Garnet Canyon, NPS unit); also nearest town Jackson 28.2 km and mixed v/yds list with alpine terrain",
+    "wy_hypertension": "place unsure: nearest incorporated town Laramie is 22.7 km away (Cheyenne 47.0 km; limit 20 km); also mixed boulder and roped list"
+  },
+  "_conflicts": {}
+}
