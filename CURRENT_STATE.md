@@ -27,6 +27,7 @@ the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
 
+- **Pull-down-to-refresh on Home is gone, and so is its "Up to date" toast** (owner note 2026-12-17: "Remove the up to date feature and popup when you swipe down"): a downward drag at the top of Today now just scrolls as normal. `PullToRefresh` was deleted (it was only used by `TodayTab`), along with the three props it alone needed (`dbContribs`, `myConnQ`, `myCrewsQ`). Home still reads live queries as before; only the gesture and its message are removed.
 - **About us audited**: it no longer promises "we read every one" (nothing in the app backs that) and now names the real Settings row, *Your data & account*. Version, Feedback and Rate buttons checked and hold ([profile and settings](docs/features/profile-and-settings.md)).
 - **The bell lists new alerts first and marks them** (owner note: "do new notifications show up at the top and are they highlighted as new?"): the panel marks everything read on open, so it never showed what was new; unread rows now sort to the top of Requests and Activity with a blue edge and a *NEW* tag. See `docs/features/logbook-crews-home.md`.
 
