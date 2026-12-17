@@ -1,0 +1,443 @@
+[
+ {
+  "id": "co_left_middle_right",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP points to the approach for the Windows; no distance found"
+ },
+ {
+  "id": "co_nazar_boncu_u",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "no sources found"
+ },
+ {
+  "id": "co_arrow_peak_east_ramp",
+  "trailhead": "Molas Pass - Elk Park Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Molas Pass - Elk Park Trailhead",
+    "elev": 10630,
+    "distMi": 0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/arrow-peak"
+    ],
+    "note": "climb13ers"
+   },
+   {
+    "type": "Water",
+    "name": "Elk Creek Beaver Ponds",
+    "elev": null,
+    "distMi": 6.5,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/arrow-peak"
+    ],
+    "note": "climb13ers 13 mi round trip; halved. Height not given"
+   },
+   {
+    "type": "Campsite",
+    "name": "Vestal Creek Campsite",
+    "elev": 11760,
+    "distMi": 9.0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/arrow-peak"
+    ],
+    "note": "climb13ers 18 mi round trip approach; halved"
+   },
+   {
+    "type": "Summit",
+    "name": "Arrow Peak",
+    "elev": 13817,
+    "distMi": 12.0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/arrow-peak"
+    ],
+    "note": "climb13ers 24 mi round trip from trailhead; halved; matches 9.0 + 3.0 stated from campsite"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_weekend_bromance_mt_silex_north_face",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "no stated distance from Stony Pass found"
+ },
+ {
+  "id": "co_flight_of_the_trundlebee",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Trinity Lake approach: no stated distance found"
+ },
+ {
+  "id": "co_east_face_2",
+  "trailhead": "Molas Pass - Elk Park Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Molas Pass - Elk Park Trailhead",
+    "elev": 10630,
+    "distMi": 0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/vestal-peak"
+    ],
+    "note": "climb13ers"
+   },
+   {
+    "type": "Water",
+    "name": "Elk Creek Beaver Ponds",
+    "elev": null,
+    "distMi": 6.5,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/vestal-peak"
+    ],
+    "note": "climb13ers 13 mi round trip to the beaver ponds; halved. Height given only as just below 10,000 ft, so left blank"
+   },
+   {
+    "type": "Campsite",
+    "name": "Vestal Creek Campsite",
+    "elev": 11760,
+    "distMi": 9.0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/vestal-peak"
+    ],
+    "note": "climb13ers 18 mi round trip approach to this campsite; halved"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_half_peak_northwest_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "climb13ers round-trip figures for Carson Pass TH (26 mi) and its approach total (15.15 mi) disagree; left out"
+ },
+ {
+  "id": "co_jones_mountain_northeast_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "climb13ers measures Jones from American Peak and its round-trip figures assume the whole American-Jones-Niagara sequence; no clean trailhead distance"
+ },
+ {
+  "id": "co_jupiter_mountain_southwest_slopes",
+  "trailhead": "Needleton Bridge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Needleton Bridge Trailhead",
+    "elev": 8235,
+    "distMi": 0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/jupiter-mountain"
+    ],
+    "note": "climb13ers trailhead elevation"
+   },
+   {
+    "type": "Summit",
+    "name": "Jupiter Mountain",
+    "elev": 13838,
+    "distMi": 8.5,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/jupiter-mountain"
+    ],
+    "note": "climb13ers 17 mi round trip from Needleton Bridge; halved. Chicago Basin left out (disputed)"
+   }
+  ],
+  "unresolved": "Chicago Basin and other disputed points left out"
+ },
+ {
+  "id": "co_mount_eolus_northeast_ridge",
+  "trailhead": "Needleton Dropoff",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Needleton Dropoff",
+    "elev": 8220,
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=eolu3"
+    ],
+    "note": "14ers.com starting-point elevation"
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Eolus",
+    "elev": 14087,
+    "distMi": 9.0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=eolu3"
+    ],
+    "note": "14ers.com lists 18 mi round trip from Needleton; halved. Chicago Basin left out (disputed)"
+   }
+  ],
+  "unresolved": "Chicago Basin and other disputed points left out"
+ },
+ {
+  "id": "co_niagara_peak_northeast_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "climb13ers gives 9.6 mi round trip from Burns Gulch but its own segment legs (American 4.1 + Jones 1.2 + Niagara 0.9) do not reconcile with it; left out"
+ },
+ {
+  "id": "co_t_3_northeast_corner",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "no stated distance found"
+ },
+ {
+  "id": "co_the_hand_north_arete",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "no stated distance found for the Sneffels north-side approach to The Hand"
+ },
+ {
+  "id": "co_gladstone_peak_north_ridge",
+  "trailhead": "Sunshine Mesa Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Sunshine Mesa Trailhead",
+    "elev": 9780,
+    "distMi": 0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/gladstone-peak"
+    ],
+    "note": "climb13ers"
+   },
+   {
+    "type": "Summit",
+    "name": "Gladstone Peak",
+    "elev": 13923,
+    "distMi": 6.25,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/gladstone-peak"
+    ],
+    "note": "climb13ers 12.5 mi round trip from Sunshine Mesa for the North Ridge; halved"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_ten_high",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "climb13ers gives Mears distances from a different trailhead (Sheep Creek-Deep Creek) and a different route; not used"
+ },
+ {
+  "id": "co_mount_wilson_southwest_slopes",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "sources found give conflicting round trips from Kilpacker (hiiker ~12 mi, CMC traverse 13.25); none stated by an agency/14ers page"
+ },
+ {
+  "id": "co_potosi_peak_north_couloir",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "no stated distance found; approach varies by season"
+ },
+ {
+  "id": "co_wilson_group_luttrell_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "no stated distance from Navajo Lake / Rock of Ages found for the NW couloir"
+ },
+ {
+  "id": "co_nw_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "14ers.com page found is the Wilson Peak SW ridge, not the NW ridge; nothing for this route"
+ },
+ {
+  "id": "co_little_finger_by_fa_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "no stated distance found after searching"
+ },
+ {
+  "id": "co_phoenix_peak_south_ridge_and_slopes",
+  "trailhead": "East Willow Creek",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "East Willow Creek",
+    "elev": 10340,
+    "distMi": 0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/un13895--phoenix-peak"
+    ],
+    "note": "climb13ers names it East Willow Creek TH, the upper trailhead at the end of the 4WD section"
+   },
+   {
+    "type": "Summit",
+    "name": "Phoenix Peak",
+    "elev": 13904,
+    "distMi": 4.7,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/un13895--phoenix-peak"
+    ],
+    "note": "climb13ers 9.4 mi round trip from that trailhead; halved"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_redcloud_peak_northeast_ridge",
+  "trailhead": "Silver Creek / Grizzly Gulch Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Silver Creek / Grizzly Gulch Trailhead",
+    "elev": 10400,
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=redc1"
+    ],
+    "note": "14ers.com"
+   },
+   {
+    "type": "Summit",
+    "name": "Redcloud Peak",
+    "elev": 14037,
+    "distMi": 4.5,
+    "sources": [
+     "https://www.14ers.com/route.php?route=redc1"
+    ],
+    "note": "14ers.com 9 mi round trip; halved"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_choss_bubbles_summer_var_to_an_existing_winter_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "no stated distance found for the South Mineral basin approach"
+ },
+ {
+  "id": "co_san_luis_peak_northeast_ridge",
+  "trailhead": "Stewart Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stewart Creek Trailhead",
+    "elev": 10500,
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=sanl1"
+    ],
+    "note": "14ers.com"
+   },
+   {
+    "type": "Junction",
+    "name": "Treeline",
+    "elev": 12000,
+    "distMi": 4.25,
+    "sources": [
+     "https://www.14ers.com/route.php?route=sanl1"
+    ],
+    "note": "14ers.com mile marker"
+   },
+   {
+    "type": "Summit",
+    "name": "San Luis Peak",
+    "elev": 14023,
+    "distMi": 6.75,
+    "sources": [
+     "https://www.14ers.com/route.php?route=sanl1"
+    ],
+    "note": "14ers.com 13.5 mi round trip; halved"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_stewart_peak_east_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "climb13ers publishes the SW Ridge from Stewart Creek, not this Nutras Creek east ridge; no distance for this route"
+ },
+ {
+  "id": "co_sunlight_peak_south_face",
+  "trailhead": "Needleton Dropoff",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Needleton Dropoff",
+    "elev": 8220,
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=sunl2"
+    ],
+    "note": "14ers.com starting-point elevation"
+   },
+   {
+    "type": "Summit",
+    "name": "Sunlight Peak",
+    "elev": 14061,
+    "distMi": 9.0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=sunl2"
+    ],
+    "note": "14ers.com lists 18 mi round trip from Needleton; halved. Chicago Basin left out (disputed)"
+   }
+  ],
+  "unresolved": "Chicago Basin and other disputed points left out"
+ },
+ {
+  "id": "co_sunshine_peak_via_redcloud_peak",
+  "trailhead": "Silver Creek / Grizzly Gulch Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Silver Creek / Grizzly Gulch Trailhead",
+    "elev": 10400,
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=redc1"
+    ],
+    "note": "14ers.com"
+   },
+   {
+    "type": "Summit",
+    "name": "Redcloud Peak",
+    "elev": 14037,
+    "distMi": 4.5,
+    "sources": [
+     "https://www.14ers.com/route.php?route=redc1"
+    ],
+    "note": "14ers.com 9 mi round trip; halved"
+   },
+   {
+    "type": "Summit",
+    "name": "Sunshine Peak",
+    "elev": null,
+    "distMi": 6.0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=redc1",
+     "https://thenextsummit.org/colorado-14ers/hiking-redcloud-and-sunshine-peaks/"
+    ],
+    "note": "Redcloud 4.5 plus the 1.5 mi ridge stated by thenextsummit; its 12.25 mi two-peak round trip agrees (6.1). Height not read, left blank"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_index_by_fa_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Ruby Creek approach: only hours stated on the page, no distances found"
+ },
+ {
+  "id": "co_noname_needle_standard_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "sources disagree on the Noname Creek turnoff (1.5, 2.5, 3 mi from Needleton); no stated distance to the needle"
+ },
+ {
+  "id": "co_south_face_direct",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "no stated distance for West Eolus; Chicago Basin disputed so not used"
+ }
+]

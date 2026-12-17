@@ -1,0 +1,506 @@
+[
+ {
+  "id": "co_honcho_boncho_buttress",
+  "trailhead": "Lawn Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lawn Lake Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/107782891"
+    ],
+    "note": "MP Getting There"
+   },
+   {
+    "type": "Water",
+    "name": "Lawn Lake",
+    "elev": null,
+    "distMi": 6.3,
+    "sources": [
+     "https://www.mountainproject.com/area/107782891"
+    ],
+    "note": "MP Getting There: 6.3 mi along the approach"
+   },
+   {
+    "type": "Water",
+    "name": "Little Crystal Lake",
+    "elev": null,
+    "distMi": 7.5,
+    "sources": [
+     "https://www.mountainproject.com/area/107782891"
+    ],
+    "note": "MP Getting There: 7.5 mi"
+   },
+   {
+    "type": "Water",
+    "name": "Crystal Lake",
+    "elev": null,
+    "distMi": 7.9,
+    "sources": [
+     "https://www.mountainproject.com/area/107782891"
+    ],
+    "note": "MP Getting There: 7.9 mi"
+   }
+  ],
+  "unresolved": "Base: remaining ~0.6 mi is approximate and rough scrambling, so no Base distance given."
+ },
+ {
+  "id": "co_the_poc_club",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this approach found in MP text or a short search."
+ },
+ {
+  "id": "co_the_rasp",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Sources disagree on Bear Lake to Lake Helene (3 to 3.5 mi), so no distance given."
+ },
+ {
+  "id": "co_flight_of_the_kiwi",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this approach found in MP text or a short search."
+ },
+ {
+  "id": "co_the_secret_garden",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/107446444"
+    ],
+    "note": "MP Getting There names this trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "elev": null,
+    "distMi": 2.5,
+    "sources": [
+     "https://www.mountainproject.com/area/107446444"
+    ],
+    "note": "Fixed shared figure; MP approach starts from Mills Lake"
+   }
+  ],
+  "unresolved": "Walk from Mills Lake to the buttress has no stated distance (only hours)."
+ },
+ {
+  "id": "co_spearhead_burning_spear",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this approach found in MP text or a short search."
+ },
+ {
+  "id": "co_stoneman_pass_the_stoneman",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/122932495"
+    ],
+    "note": "MP Getting There names this trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "elev": null,
+    "distMi": 2.5,
+    "sources": [
+     "https://www.mountainproject.com/area/122932495"
+    ],
+    "note": "Fixed shared figure; trails to Black Lake pass Mills Lake"
+   }
+  ],
+  "unresolved": "Black Lake is a disputed place, left out; pass and tower have no stated distance."
+ },
+ {
+  "id": "co_north_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this approach found in MP text or a short search."
+ },
+ {
+  "id": "co_rap_descent_from_top_of_lower_east_face",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP says Chasm Lake is 4.5 mi from the Longs trailhead, which differs from the fixed 4.2 mi, so the point is left out."
+ },
+ {
+  "id": "co_webb_s_walk_up",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this approach found in MP text or a short search."
+ },
+ {
+  "id": "co_kiener_s_route",
+  "trailhead": "Longs Peak Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746979"
+    ],
+    "note": "Route approach text starts here"
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "elev": null,
+    "distMi": 4.2,
+    "sources": [
+     "https://www.mountainproject.com/area/105746979"
+    ],
+    "note": "Fixed shared figure 4.2 mi; matches the route's own approach text"
+   }
+  ],
+  "unresolved": "Notch Couloir base has no stated distance."
+ },
+ {
+  "id": "co_lost_roof",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this approach found in MP text or a short search."
+ },
+ {
+  "id": "co_skeleton_key",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this approach found in MP text or a short search."
+ },
+ {
+  "id": "co_stormy_night",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this approach found in MP text or a short search."
+ },
+ {
+  "id": "co_laid_back_a_k_a_ne_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Sources disagree on Bear Lake to Lake Helene (3 to 3.5 mi), so no distance given."
+ },
+ {
+  "id": "co_the_path",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106897218"
+    ],
+    "note": "MP Getting There names this trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": null,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.mountainproject.com/area/106897218"
+    ],
+    "note": "Fixed shared figure from Glacier Gorge Trailhead; MP text puts this approach through Loch Vale"
+   }
+  ],
+  "unresolved": "Distance past The Loch to the formation not stated as a plain figure (Zowie text says '~4 miles' approximately, not used)."
+ },
+ {
+  "id": "co_clean_up_crew",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/111028758"
+    ],
+    "note": "MP Getting There names this trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": null,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.mountainproject.com/area/111028758"
+    ],
+    "note": "Fixed shared figure from Glacier Gorge Trailhead; MP text puts this approach through Loch Vale"
+   }
+  ],
+  "unresolved": "Distance past The Loch to the formation not stated as a plain figure (Zowie text says '~4 miles' approximately, not used)."
+ },
+ {
+  "id": "co_trundle_bunny_warehouse",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/111028755"
+    ],
+    "note": "MP Getting There names this trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": null,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.mountainproject.com/area/111028755"
+    ],
+    "note": "Fixed shared figure from Glacier Gorge Trailhead; MP text puts this approach through Loch Vale"
+   }
+  ],
+  "unresolved": "Distance past The Loch to the formation not stated as a plain figure (Zowie text says '~4 miles' approximately, not used)."
+ },
+ {
+  "id": "co_the_smokey_birthday_climb_9_7_10",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106885637"
+    ],
+    "note": "MP Getting There names this trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": null,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.mountainproject.com/area/106885637"
+    ],
+    "note": "Fixed shared figure from Glacier Gorge Trailhead; MP text puts this approach through Loch Vale"
+   }
+  ],
+  "unresolved": "Distance past The Loch to the formation not stated as a plain figure (Zowie text says '~4 miles' approximately, not used)."
+ },
+ {
+  "id": "co_the_thrill_s_not_gone",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/111028751"
+    ],
+    "note": "MP Getting There names this trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": null,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.mountainproject.com/area/111028751"
+    ],
+    "note": "Fixed shared figure from Glacier Gorge Trailhead; MP text puts this approach through Loch Vale"
+   }
+  ],
+  "unresolved": "Distance past The Loch to the formation not stated as a plain figure (Zowie text says '~4 miles' approximately, not used)."
+ },
+ {
+  "id": "co_green_chili",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105745459"
+    ],
+    "note": "MP Getting There names this trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": null,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.mountainproject.com/area/105745459"
+    ],
+    "note": "Fixed shared figure from Glacier Gorge Trailhead; MP text puts this approach through Loch Vale"
+   }
+  ],
+  "unresolved": "Distance past The Loch to the formation not stated as a plain figure (Zowie text says '~4 miles' approximately, not used)."
+ },
+ {
+  "id": "co_southeast_face",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105837076"
+    ],
+    "note": "MP Getting There names this trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": null,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.mountainproject.com/area/105837076"
+    ],
+    "note": "Fixed shared figure from Glacier Gorge Trailhead; MP text puts this approach through Loch Vale"
+   }
+  ],
+  "unresolved": "Distance past The Loch to the formation not stated as a plain figure (Zowie text says '~4 miles' approximately, not used)."
+ },
+ {
+  "id": "co_snark",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746051"
+    ],
+    "note": "MP Getting There names this trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": null,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746051"
+    ],
+    "note": "Fixed shared figure from Glacier Gorge Trailhead; MP text puts this approach through Loch Vale"
+   },
+   {
+    "type": "Water",
+    "name": "Sky Pond",
+    "elev": null,
+    "distMi": 4.6,
+    "sources": [
+     "https://www.mountainproject.com/area/105746051"
+    ],
+    "note": "Fixed shared figure from Glacier Gorge Trailhead; MP approach is via Loch Vale and Sky Pond"
+   }
+  ],
+  "unresolved": "Peak itself has no stated distance."
+ },
+ {
+  "id": "co_hallett_south_side_chaos_couloir",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "Lake Haiyaha distance not stated in MP text."
+ },
+ {
+  "id": "co_the_terror_and_the_joy",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this approach found in MP text or a short search."
+ },
+ {
+  "id": "co_valhalla",
+  "trailhead": "Glacier Gorge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105745133"
+    ],
+    "note": "MP Getting There names this trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "The Loch",
+    "elev": null,
+    "distMi": 3.0,
+    "sources": [
+     "https://www.mountainproject.com/area/105745133"
+    ],
+    "note": "Fixed shared figure from Glacier Gorge Trailhead; MP text puts this approach through Loch Vale"
+   }
+  ],
+  "unresolved": "Distance past The Loch to the formation not stated as a plain figure (Zowie text says '~4 miles' approximately, not used)."
+ },
+ {
+  "id": "co_sky_pilot",
+  "trailhead": "Bear Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Bear Lake Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/106010173"
+    ],
+    "note": "MP Getting There"
+   },
+   {
+    "type": "Base",
+    "name": "Snowdrift Buttress",
+    "elev": null,
+    "distMi": 8.5,
+    "sources": [
+     "https://www.mountainproject.com/area/106010173"
+    ],
+    "note": "MP Getting There: 8.5 mi one-way from Bear Lake trailhead"
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_misericorde",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this approach found in MP text or a short search."
+ },
+ {
+  "id": "co_sundance_mountain_north_face_couloir_of_sundance",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this approach found in MP text or a short search."
+ },
+ {
+  "id": "co_gilpin_peak_south_couloir",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this approach found in MP text or a short search."
+ }
+]

@@ -1,0 +1,255 @@
+[
+ {
+  "id": "ca_wheel_mountain_standard_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_bermuda_highway",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_grant_submission",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_first_communion",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_little_leopold",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_baby_bear",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_yankee_doodle_dandy",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_bambi_and_the_ogre",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_bucket_drop",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_kaopectate_blues",
+  "trailhead": "Woodpecker Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Woodpecker Trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/118008670"
+    ],
+    "note": "MP: Woodpecker Meadow trail starts off Sherman Pass road; a search snippet names Woodpecker Trailhead"
+   },
+   {
+    "type": "Water",
+    "name": "Trout Creek",
+    "elev": null,
+    "distMi": 3.75,
+    "sources": [
+     "https://www.mountainproject.com/area/118008670"
+    ],
+    "note": "MP area text states 3.75 mi down the trail to Trout Creek"
+   },
+   {
+    "type": "Base",
+    "name": "Columbia Dome",
+    "elev": null,
+    "distMi": 6,
+    "sources": [
+     "https://www.mountainproject.com/area/118008670"
+    ],
+    "note": "MP states total approach 6 mi"
+   }
+  ],
+  "unresolved": "Cross-country final stretch not separately stated; summit/top distance not published."
+ },
+ {
+  "id": "ca_three_sisters_standard_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_amy_s_5_3",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_gray_peak_standard_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_merced_peak_standard_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_west_face_of_mount_starr_king",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_red_peak_standard_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_unknown_134",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_the_original_route_2",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_south_buttress_2",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_echo_peaks_echo_ridge_echo_peak_9_sw_face",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_fletcher_peak_left_west_buttress_of_fletcher_peak",
+  "trailhead": "Rafferty Creek trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Rafferty Creek trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://home.nps.gov/yose/planyourvisit/tuolumne-meadows-backpacking-trails.htm"
+    ],
+    "note": "NPS lists Rafferty Creek trailhead for the Vogelsang hike"
+   },
+   {
+    "type": "Junction",
+    "name": "Vogelsang",
+    "elev": null,
+    "distMi": 7.2,
+    "sources": [
+     "https://home.nps.gov/yose/planyourvisit/tuolumne-meadows-backpacking-trails.htm"
+    ],
+    "note": "NPS Vogelsang hike 14.4 mi round trip, halved"
+   }
+  ],
+  "unresolved": "Distance to the buttress base not published; MP area says about 7 mi hike from Tuolumne Meadows, consistent with 7.2."
+ },
+ {
+  "id": "ca_vogelsang_peak_standard_route",
+  "trailhead": "Rafferty Creek trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Rafferty Creek trailhead",
+    "elev": null,
+    "distMi": 0,
+    "sources": [
+     "https://home.nps.gov/yose/planyourvisit/tuolumne-meadows-backpacking-trails.htm"
+    ],
+    "note": "NPS lists Rafferty Creek trailhead for the Vogelsang hike"
+   },
+   {
+    "type": "Junction",
+    "name": "Vogelsang",
+    "elev": null,
+    "distMi": 7.2,
+    "sources": [
+     "https://home.nps.gov/yose/planyourvisit/tuolumne-meadows-backpacking-trails.htm"
+    ],
+    "note": "NPS Vogelsang hike 14.4 mi round trip, halved"
+   }
+  ],
+  "unresolved": "No published distance to the Vogelsang Peak summit."
+ },
+ {
+  "id": "ca_the_matthes_crest_sphinx",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "MP area gives 3 mi trail + 3 mi cross-country to Matthes Crest's south end, but the Sphinx is on the north end past it; no figure for this route."
+ },
+ {
+  "id": "ca_boss_man",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_rover_take_over",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_north_buttress_3_east_arete",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_yellow_brick_road_2",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_unnamed_route_on_the_thumb_s_north_face",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_water_streak_2",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ },
+ {
+  "id": "ca_the_chief_4",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No published distance for this place's approach found in MP text or searches."
+ }
+]

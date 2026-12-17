@@ -1,0 +1,463 @@
+[
+ {
+  "id": "co_trinity_peak_west_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_turret_peak_northwest_slope",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_un_13_820_southwest_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_un_13_838_west_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_coxcomb_north_face",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_vermilion_peak_southeast_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_windom_peak_west_ridge",
+  "trailhead": "Needleton",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Needleton",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=wind1"
+    ],
+    "note": "14ers.com Needleton drop-off",
+    "elev": 8220
+   },
+   {
+    "type": "Summit",
+    "name": "Windom Peak",
+    "distMi": 9.0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=wind1"
+    ],
+    "note": "halved 14ers.com 18 mi round trip from Needleton",
+    "elev": 14089
+   }
+  ],
+  "unresolved": "Chicago Basin left out (disputed place)."
+ },
+ {
+  "id": "co_california_peak_south_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_challenger_point_north_slope",
+  "trailhead": "Willow Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Willow Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=chal1"
+    ],
+    "note": "14ers.com",
+    "elev": 8850
+   },
+   {
+    "type": "Water",
+    "name": "Willow Lake",
+    "distMi": 4.25,
+    "sources": [
+     "https://thenextsummit.org/colorado-14ers/hiking-challenger-point/",
+     "https://www.14ers.com/route.php?route=chal1"
+    ],
+    "note": "Next Summit gives 4.25 mi trailhead to lake; elevation from 14ers.com start-point table",
+    "elev": 11550
+   },
+   {
+    "type": "Summit",
+    "name": "Challenger Point",
+    "distMi": 6.75,
+    "sources": [
+     "https://www.14ers.com/route.php?route=chal1"
+    ],
+    "note": "halved 14ers.com round trip of 13.5 mi",
+    "elev": 14086
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_analemma_aka_northeast_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_crestone_peak_south_face",
+  "trailhead": "South Colony Lakes Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Colony Lakes Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=cpea2"
+    ],
+    "note": "14ers.com 4WD trailhead",
+    "elev": 9900
+   },
+   {
+    "type": "Summit",
+    "name": "Crestone Peak",
+    "distMi": 6.75,
+    "sources": [
+     "https://www.14ers.com/route.php?route=cpea2"
+    ],
+    "note": "halved 14ers.com round trip of 13.5 mi from the 4WD trailhead",
+    "elev": 14299
+   }
+  ],
+  "unresolved": "Lower South Colony Lake and Broken Hand Pass have elevations but no stated distance."
+ },
+ {
+  "id": "co_culebra_peak_northwest_ridge",
+  "trailhead": "Upper Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Upper Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=cule1"
+    ],
+    "note": "14ers.com 4WD upper trailhead",
+    "elev": 11650
+   },
+   {
+    "type": "Summit",
+    "name": "Culebra Peak",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.14ers.com/route.php?route=cule1"
+    ],
+    "note": "halved 14ers.com 5 mi round trip from the upper trailhead",
+    "elev": 14053
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_wrong_peak",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_huerfano_peak_south_slopes",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_humboldt_peak_west_ridge",
+  "trailhead": "South Colony Lakes Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Colony Lakes Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/php14ers/14er.php?peakid=10037"
+    ],
+    "note": "trailhead elevation from the route's own approach text",
+    "elev": 9950
+   },
+   {
+    "type": "Summit",
+    "name": "Humboldt Peak",
+    "distMi": 5.25,
+    "sources": [
+     "https://www.14ers.com/php14ers/14er.php?peakid=10037",
+     "https://thenextsummit.org/colorado-14ers/hiking-humboldt-peak/"
+    ],
+    "note": "halved 10.5 mi round trip from the 4WD trailhead (14ers.com listing; Next Summit agrees); elevation from https://www.14ers.com/route.php?route=humb2",
+    "elev": 14068
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_the_mcr_route",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_mount_adams_west_ridge_via_willow_creek",
+  "trailhead": "Willow Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Willow Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=chal1"
+    ],
+    "note": "14ers.com trailhead elevation (same trailhead)",
+    "elev": 8850
+   },
+   {
+    "type": "Water",
+    "name": "Willow Lake",
+    "distMi": 4.25,
+    "sources": [
+     "https://thenextsummit.org/colorado-14ers/hiking-challenger-point/",
+     "https://www.14ers.com/route.php?route=chal1"
+    ],
+    "note": "same Willow Creek trail as Challenger Point",
+    "elev": 11550
+   }
+  ],
+  "unresolved": "No stated trailhead-to-summit distance for this route; guidebook and trip-report totals disagree (10-14 mi round trip), so the summit is left out."
+ },
+ {
+  "id": "co_mount_lindsey_northwest_gully",
+  "trailhead": "Huerfano/Lily Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Huerfano/Lily Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=lind1"
+    ],
+    "note": "14ers.com trailhead elevation",
+    "elev": 10700
+   },
+   {
+    "type": "Junction",
+    "name": "Lily Lake trail junction",
+    "distMi": 1.0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=lind1"
+    ],
+    "note": "14ers.com: junction 1 mile from parking"
+   },
+   {
+    "type": "Summit",
+    "name": "Mount Lindsey",
+    "distMi": 4.125,
+    "sources": [
+     "https://www.14ers.com/route.php?route=lind1"
+    ],
+    "note": "halved 14ers.com round trip of 8.25 mi",
+    "elev": 14055
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_marmots_for_breakfast",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_red_mountain_north_ridge_from_culebra_peak",
+  "trailhead": "Upper Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Upper Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=cule1"
+    ],
+    "note": "14ers.com 4WD upper trailhead",
+    "elev": 11650
+   },
+   {
+    "type": "Junction",
+    "name": "Culebra Peak",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.14ers.com/route.php?route=cule1"
+    ],
+    "note": "halved 14ers.com 5 mi round trip; route runs over Culebra to Red",
+    "elev": 14053
+   }
+  ],
+  "unresolved": "No stated distance to Red Mountain's summit (only a 1.6 mi round-trip add-on in a hiking blog)."
+ },
+ {
+  "id": "co_casco_peak_north_ridge",
+  "trailhead": "South Halfmoon Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Halfmoon Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/casco-peak"
+    ],
+    "note": "climb13ers",
+    "elev": 10290
+   },
+   {
+    "type": "Summit",
+    "name": "Casco Peak",
+    "distMi": 6.5,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/casco-peak"
+    ],
+    "note": "sum of stated legs: trailhead to French 5.0, French to Frasco 0.6, Frasco to Casco 0.9",
+    "elev": 13905
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_cronin_peak_north_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_emerald_peak_south_southwest_ridge",
+  "trailhead": "Rockdale/Clohesy Lake Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Rockdale/Clohesy Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/emerald-peak_s-sw-ridge"
+    ],
+    "note": "trailhead elevation conflicts in sources, left out"
+   },
+   {
+    "type": "Junction",
+    "name": "Missouri Mountain trail intersection",
+    "distMi": 0.7,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/emerald-peak_s-sw-ridge"
+    ],
+    "note": "climb13ers"
+   },
+   {
+    "type": "Summit",
+    "name": "Emerald Peak",
+    "distMi": 4.4,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/emerald-peak_s-sw-ridge"
+    ],
+    "note": "halved climb13ers 8.8 mi round trip",
+    "elev": 13916
+   }
+  ],
+  "unresolved": ""
+ },
+ {
+  "id": "co_french_mountain_southeast_ridge",
+  "trailhead": "South Halfmoon Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "South Halfmoon Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/casco-peak"
+    ],
+    "note": "climb13ers",
+    "elev": 10290
+   },
+   {
+    "type": "Summit",
+    "name": "French Mountain",
+    "distMi": 5.0,
+    "sources": [
+     "https://www.climb13ers.com/colorado-13ers/casco-peak"
+    ],
+    "note": "climb13ers one-way trailhead to French"
+   }
+  ],
+  "unresolved": "No sourced summit elevation read."
+ },
+ {
+  "id": "co_holy_cross_ridge_north_section_from_half_moon_creek",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_north_ridge_7",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_finnegan_to_gold_dust",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_ice_mountain_northeast_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_lackawanna_north_northwest_ridge",
+  "trailhead": null,
+  "waypoints": [],
+  "unresolved": "No source states a distance for this route's approach (searched 14ers.com/climb13ers/search; MP text, where present, gives none or a different route/disputed place)."
+ },
+ {
+  "id": "co_missouri_mountain_northwest_ridge",
+  "trailhead": "Missouri Gulch Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Missouri Gulch Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.14ers.com/route.php?route=miss1"
+    ],
+    "note": "14ers.com",
+    "elev": 9650
+   },
+   {
+    "type": "Summit",
+    "name": "Missouri Mountain",
+    "distMi": 5.25,
+    "sources": [
+     "https://www.14ers.com/route.php?route=miss1"
+    ],
+    "note": "halved 14ers.com round trip of 10.5 mi",
+    "elev": 14071
+   }
+  ],
+  "unresolved": ""
+ }
+]
