@@ -1,0 +1,922 @@
+{
+ "ab_hillside_area_tombstone": {
+  "area": "ab_hillside_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 6,
+    "anchor": "bolts",
+    "notes": "Fairly direct climbing on good holds and feet, six bolts, ending at a ledge just right of a big pine; the bolted anchor is there. Can be wet from run-off."
+   },
+   {
+    "pitch": "2",
+    "bolts": 12,
+    "anchor": "bolts",
+    "crux": true,
+    "notes": "Good climbing leads to a roof move with solid protection, which is enjoyable; keep moving through it. The real crux follows the roof, just beneath the anchor, where thin holds appear in orange rock. Twelve bolts."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121038085"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121038085": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_hillside_area_tombstone.txt"
+   },
+   "changed": "Wrote 2 pitches; no grades or lengths per pitch given.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "ab_icefields_parkway_north_ice_curtain_call": {
+  "area": "ab_icefields_parkway_north_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "screws or cord",
+    "notes": "A short ice apron leads to the base, then the rope runs out to the middle of the route, meeting overhanging mushrooms near the end of the pitch. These are not hard but make protection awkward. Belay on screws or cord, usually on the right and sometimes on the left."
+   },
+   {
+    "pitch": "2",
+    "anchor": "screws and v-threads",
+    "notes": "Starts up mushrooms again, then better ice to the top. A very long pitch; belay on screws and v-threads. Descend by rappelling from v-threads."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107261987"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107261987": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_icefields_parkway_north_ice_curtain_call.txt"
+   },
+   "changed": "Wrote 2 pitches; no per-pitch grade or length stated.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "ab_icefields_parkway_north_ice_shades_of_beauty": {
+  "area": "ab_icefields_parkway_north_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI2-3",
+    "notes": "Two easy, enjoyable ice steps to a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4",
+    "lengthM": 15,
+    "anchor": "bolts",
+    "notes": "A 15 m curtain, ending at a bolted anchor on the left, set into the rear of the ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI4",
+    "anchor": "bolts",
+    "notes": "The longer, best pitch. A bolted anchor sits below the overhang, back at the rear of the ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111779324"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111779324": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_icefields_parkway_north_ice_shades_of_beauty.txt"
+   },
+   "changed": "Wrote 3 pitches; only P2 has a length.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "ab_lake_louise_ice_dark_nature": {
+  "area": "ab_louise_falls_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "M5",
+    "lengthM": 40,
+    "notes": "Start on easy ice into a chimney containing a chockstone, leave it to the left with fun, awkward moves around 5.9, and reach a snow ledge. Surmount a bulge and walk the low-angle snow to the ice below P2. Roughly 40 m up, a two-bolt anchor sits off right on a cliff (the second rappel anchor on the descent) and can serve as an interim belay; otherwise continue 60 m or more and set up a screw anchor at the foot of P2."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI5+",
+    "lengthM": 40,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "A vertical ribbon of ice with good stemming off the rock, protected with a mix of rock and ice gear; difficulty reaches M6. It finishes in an alcove at the top of the ribbon at a two-bolt anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116166418"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116166418": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_lake_louise_ice_dark_nature.txt"
+   },
+   "changed": "Wrote 2 pitches. The text's P3 is a separate route (Dark Matter) and was left out. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "ab_mcgillivray_slabs_old_man_rules": {
+  "area": "ab_mcgillivray_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a/b",
+    "lengthM": 35,
+    "notes": "Bolted slab pitch of 35 m with a rap-ring anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a/b",
+    "lengthM": 32,
+    "notes": "Bolted slab pitch of 32 m with a rap-ring anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "lengthM": 35,
+    "notes": "Traverse left around the roof; 35 m, bolted, rap-ring anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10b",
+    "lengthM": 35,
+    "notes": "Bolted 35 m pitch with a rap-ring anchor."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10b",
+    "lengthM": 32,
+    "notes": "Bolted 32 m pitch with a rap-ring anchor."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.10b/c",
+    "lengthM": 35,
+    "notes": "Two lines: at 5.10b/c, climb the wider crack for three bolts then drift right across the slabs; at 5.11b/c, go straight up the slab through the tricky undercling."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "lengthM": 35,
+    "notes": "Bolted 35 m pitch, the easiest of the main pitches."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.10a/b",
+    "lengthM": 35,
+    "notes": "Bolted 35 m pitch with a rap-ring anchor."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.10b/c",
+    "lengthM": 35,
+    "notes": "Two lines: at 5.10b/c, traverse left after the first three bolts and use the arete to help on the slab; at 5.11b/c, traverse right after the first three bolts and stay directly on the slab."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.4",
+    "lengthM": 25,
+    "notes": "Optional last pitch, only for the walk-off descent. Skip it if you rappel, since there are no rap rings up here."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121376106"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121376106": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mcgillivray_slabs_old_man_rules.txt"
+   },
+   "changed": "Wrote the text's 10 pitches in its own numbering (P10 is an optional walk-off pitch). Mostly grade and length only. No rappel table.",
+   "pitch_count_found": 10,
+   "other_findings": "Stored pitches=9; the text lists 10 including the optional P10. Variant lines on P6 and P9 give a hard 5.11b/c option."
+  }
+ },
+ "ab_moonlight_snowline_area_2_low_4_zero": {
+  "area": "ab_moonlight_snowline_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "slung pine",
+    "notes": "Bolted for most of its length, though bolts can be hard to find as the route ices up. Scratch and hook up about 100 ft of low-angle ground, or until it is pure ice, then keep on ice to a good belay over a short ice wall: a slung pine on the right side of the ledge."
+   },
+   {
+    "pitch": "2",
+    "anchor": "fixed trees",
+    "notes": "Continues up, then traverses left to tree anchors fixed in place. Fixed anchors are also found left of the top-out."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107905104"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107905104": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_moonlight_snowline_area_2_low_4_zero.txt"
+   },
+   "changed": "Wrote 2 pitches; no per-pitch grades.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "ab_moonlight_snowline_area_moonlight": {
+  "area": "ab_moonlight_snowline_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3-4",
+    "notes": "Opening ice pitch, 40-45 m depending on how it is climbed."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4-5",
+    "lengthM": 30,
+    "notes": "The steepest pitch, 30 m."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI3-4",
+    "lengthM": 30,
+    "notes": "Final 30 m of ice. Descend by rappelling from slung trees or v-threads (bring cord)."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107419376"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107419376": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_moonlight_snowline_area_moonlight.txt"
+   },
+   "changed": "Wrote the text's 3 pitches (grade and length only).",
+   "pitch_count_found": 3,
+   "other_findings": "Stored pitches=2; the text lists three pitches."
+  }
+ },
+ "ab_mount_edith_spectacular_megafauna": {
+  "area": "ab_mount_edith",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "lengthM": 40,
+    "bolts": 14,
+    "notes": "Opening pitch on the slabby face, technical, with plenty of bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "lengthM": 38,
+    "bolts": 17,
+    "notes": "Technical slab climbing; rests are available on the hard parts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11b",
+    "lengthM": 30,
+    "bolts": 16,
+    "notes": "First pitch of 5.11, shorter, on the same slabby, technical terrain."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11c",
+    "lengthM": 38,
+    "bolts": 15,
+    "notes": "One of two pitches at the route's top grade."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11c",
+    "lengthM": 38,
+    "bolts": 17,
+    "notes": "Second 5.11c pitch in a row, long and bolted."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.10d",
+    "lengthM": 22,
+    "bolts": 9,
+    "notes": "Short final pitch of 22 m with nine bolts."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110997650"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110997650": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mount_edith_spectacular_megafauna.txt"
+   },
+   "changed": "Wrote 6 pitches; the text gives only length, bolts and grade per pitch, so notes lean on route-wide remarks (slabby, technical, rests on the hard parts). No crux flags (two 5.11c pitches).",
+   "pitch_count_found": 6,
+   "other_findings": "none"
+  }
+ },
+ "ab_mount_indefatigable_thriller": {
+  "area": "ab_mount_indefatigable",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 60,
+    "bolts": 12,
+    "notes": "Easy slab and edging to start the day, a full rope length."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 60,
+    "bolts": 12,
+    "notes": "Another full-rope slab pitch; slings help with drag on the long pitches."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 55,
+    "bolts": 12,
+    "notes": "Difficulty begins to build as the slab steepens."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8+",
+    "lengthM": 55,
+    "bolts": 12,
+    "notes": "First of the 5.8+ pitches."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8+",
+    "lengthM": 55,
+    "bolts": 12,
+    "notes": "Steady 5.8+ slab, bolted."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8+",
+    "lengthM": 60,
+    "bolts": 14,
+    "notes": "Long pitch with more bolts, a sustained calf burn."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.7",
+    "lengthM": 60,
+    "bolts": 12,
+    "notes": "A brief easing of the grade at 5.7."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.8+",
+    "lengthM": 60,
+    "bolts": 14,
+    "notes": "Back to 5.8+ on a full-rope pitch."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.8",
+    "lengthM": 60,
+    "bolts": 12,
+    "notes": "Full rope length at 5.8."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.8+",
+    "lengthM": 60,
+    "bolts": 14,
+    "notes": "Final pitch, 5.8+ with fourteen bolts. Anchors on the route are all bolted; walking off is preferred to rappelling because of rockfall onto parties below."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200310107"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200310107": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mount_indefatigable_thriller.txt"
+   },
+   "changed": "Wrote 10 pitches (grade, length, bolts); notes use route-wide remarks. No crux flags. No rappel table (rapping is discouraged).",
+   "pitch_count_found": 10,
+   "other_findings": "The text says the stated grade is 5.8+ while the stored grade is 5.7+."
+  }
+ },
+ "ab_mount_kidd_the_fold": {
+  "area": "ab_mount_kidd",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 35,
+    "notes": "Up the ridge to a belay at a block or tower with cams. Alternatively go up and right a few metres to a concealed pair of pins on the face under the obvious crack."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 50,
+    "crux": true,
+    "notes": "Up and right on face holds to a hidden pin, then into a steep crack mid-ridge; the start of the crack is the crux. Move left at its top into a wide crack or chimney. Belay just below the crest, or stop earlier at the base of the wide crack."
+   },
+   {
+    "pitch": "3",
+    "grade": "5th class",
+    "notes": "Right and up to the ridge crest, then easy ridge to a belay in cracks before the next steep wall, 30-35 m. A few metres further is a small nut and a slung hole."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 50,
+    "notes": "Pass a loose-looking pillar on its right side, then return left at the pillar's top to a steep, well-protected crack-and-face line up to the ridge crest. Walk back along it to a grassy ledge and belay in cracks."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6",
+    "lengthM": 50,
+    "notes": "Follow the ridge over water-worn rock with solid protection to a steeper wall. Bypass it on the left, then cut back right via a weakness. Belay in cracks, or sling a pod-like hole."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.6",
+    "lengthM": 50,
+    "notes": "Stay with the ridge on sound rock to a little dirt ledge holding pins and cracks beneath a steep wall. Belay there, or step higher to a medium-size crack."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.7",
+    "lengthM": 25,
+    "anchor": "2 bolts",
+    "notes": "Cross the chasm to the right on grey rock to the foot of a chimney. Go up and left beyond a concealed crack, then steep rock with good holds to a ledge with a two-bolt belay."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.6",
+    "notes": "A groove above the belay, then two choices: left gully past a couple of pins (5.7 or 5.8) to a ledge with pins and a cam beside chopped bolt studs, or right gully (a piton) on its right side at 5.6, stepping back left to the same ledge."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.7",
+    "lengthM": 50,
+    "notes": "No clear line and a bit run out in places; loose rock. Up and slightly left about 15 m, back right to a crack beside a small broken pillar, then onto easier ground left of a scoop or roof to a scree ledge. Belay on pitons at its left side."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.7",
+    "notes": "Ten or thirty metres depending on where you belay. A steep yellow wall with big holds, going up and to the right, has no protection. Belay on pins and small cams, or walk across the scree ledge to a bolted rappel station on the rear wall."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107207273"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107207273": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mount_kidd_the_fold.txt"
+   },
+   "changed": "Wrote the text's 10 pitches in its own numbering (lengths approximate, pitches can be split differently). No rappel table: descent mixes a two-bolt rap, a free-hanging 45-50 m rappel with an optional break, and a tree rappel, not a clean list.",
+   "pitch_count_found": 10,
+   "other_findings": "Stored pitches=11, text says 10 pitches."
+  }
+ },
+ "ab_mount_murchison_murchison_falls": {
+  "area": "ab_mount_murchison",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI2",
+    "lengthM": 60,
+    "notes": "Ice and snow at the start of the falls."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI3",
+    "lengthM": 60,
+    "notes": "Straightforward 60 m of ice."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI4",
+    "lengthM": 40,
+    "notes": "First steep pitch of the route."
+   },
+   {
+    "pitch": "4",
+    "grade": "WI4+",
+    "lengthM": 50,
+    "notes": "Sustained thick ice."
+   },
+   {
+    "pitch": "5",
+    "grade": "WI4+",
+    "lengthM": 70,
+    "notes": "Longest pitch, 70 m; the top-out can be very windy, so do not search long for the rappel anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 60,
+    "anchor": "bolts",
+    "notes": "Bolted anchors sit around the corner right of the belay. The belay anchor tends to twist the ropes on the pull, and several parties have been stuck under hanging ice."
+   },
+   {
+    "n": 2,
+    "lengthM": 50,
+    "anchor": "v-thread",
+    "notes": "Rappel from a v-thread."
+   },
+   {
+    "n": 3,
+    "lengthM": 60,
+    "anchor": "bolts",
+    "notes": "Bolted anchor."
+   },
+   {
+    "n": 4,
+    "lengthM": 30,
+    "anchor": "v-thread",
+    "notes": "V-thread, or downclimb the snow."
+   },
+   {
+    "n": 5,
+    "lengthM": 40,
+    "anchor": "v-thread",
+    "notes": "Final v-thread rappel."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108715729"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108715729": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mount_murchison_murchison_falls.txt"
+   },
+   "changed": "Wrote the text's 5 pitches and 5 rappel stations.",
+   "pitch_count_found": 5,
+   "other_findings": "Stored pitches=4; the text lists 5 pitches (280 m) and 5 rappels, whereas stored length_m is 183."
+  }
+ },
+ "ab_mount_murchison_virtual_reality": {
+  "area": "ab_mount_murchison",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI4+",
+    "lengthM": 60,
+    "notes": "Undulating ice of good quality, climbed through several steep steps to a roomy ledge belay. Similar to the first pitch of its neighbour."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI5",
+    "lengthM": 35,
+    "notes": "Shorter pitch of steep ice that varies in character, ending on a ledge with a comfortable belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI6",
+    "lengthM": 40,
+    "crux": true,
+    "notes": "The crux, which takes a different shape each year. Step left off the belay and expect very steep, at times rotten ice through a cluster of pillars. If the ice is thin, a fixed pin is available. Belay once the quality ice runs out."
+   },
+   {
+    "pitch": "4",
+    "grade": "WI3+",
+    "lengthM": 30,
+    "notes": "Climb on from the belay, then angle across ice and snow toward the right to reach the top. To descend, use the bolted rappel station at the right edge of the neighbouring falls, building v-threads on the way down."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111374309"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111374309": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mount_murchison_virtual_reality.txt"
+   },
+   "changed": "Wrote 4 pitches. No rappel table.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "ab_mount_wilson_ice_nine": {
+  "area": "ab_mount_wilson",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 45,
+    "anchor": "bolts",
+    "notes": "A free-standing pillar for 45 m, to bolted anchors on the left at its top. The pillar may collapse without warning after warm sunny days in March, so go early and be off before it warms."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 50,
+    "crux": true,
+    "notes": "The crux: either a true pillar or a tangle of icicles, a full 50 m to the very top. Some parties rappel from the ice before the lip; small trees with rappel cord stand up and right of the top-out."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118611775"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118611775": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mount_wilson_ice_nine.txt"
+   },
+   "changed": "Wrote 2 pitches. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "ab_nanny_goat_dark_decade": {
+  "area": "ab_nanny_goat",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 15,
+    "bolts": 7,
+    "anchor": "2 ring bolts",
+    "notes": "Leave the ground right of a right-facing corner onto overlapping slab with good holds. Continue right of a steep wall into a slot, then step right around a pinnacle to find the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "lengthM": 25,
+    "bolts": 11,
+    "anchor": "2 ring bolts",
+    "crux": true,
+    "notes": "Mostly a rising leftward traverse. Pull a steep wall with side pulls onto good slab, keep moving up and left to a high bolt where the line jogs further left (clip with an alpine draw), then step down and traverse technically leftward, finishing with a no-hands slab sequence to the belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10c",
+    "lengthM": 28,
+    "bolts": 10,
+    "anchor": "2 ring bolts",
+    "notes": "Stem and mantle from a corner past a small roof to easier ground, then a steep wall split by a vertical finger crack leads to a groove and a protected belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "bolts": 5,
+    "anchor": "2 ring bolts",
+    "notes": "Poor rock and climbing; clip a bolt left of the belay and the difficulty quickly eases. Belay either at the first station beneath the tree island, about 25 m, or continue into the forest to a bolted belay on the back wall, 35 m. Afterwards, move the belay 30 m left through the forest to two bolts to start the second half."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10b",
+    "lengthM": 25,
+    "bolts": 11,
+    "anchor": "2 ring bolts",
+    "notes": "Bolts off the tree island ledge up thin, slabby holds; where the rock worsens, stay just right of the bolts for thin crimp rails. Side pulls lead to an obvious roof with a hidden jug above, then rock over onto good slab to a belay in a small bay."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.10c",
+    "lengthM": 30,
+    "bolts": 11,
+    "anchor": "2 ring bolts",
+    "notes": "A boulder problem right off the belay with two close bolts, then the route returns to sharp textured limestone. A right-facing vertical corner leads into a ramp system and out onto an exposed slab."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.10b",
+    "lengthM": 30,
+    "bolts": 9,
+    "anchor": "2 ring bolts",
+    "notes": "Lead under a roof and go around it to the right, pulling an overlap with hidden holds, onto fine slab where the difficulty eases to a comfortable ledge belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122714305"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122714305": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_nanny_goat_dark_decade.txt"
+   },
+   "changed": "Wrote all 7 pitches. P4 length is '25 or 35' so it is in notes only. No rappel table (a 70 m rope is needed but no station list).",
+   "pitch_count_found": 7,
+   "other_findings": "none"
+  }
+ },
+ "ab_north_ghost_cryophobia": {
+  "area": "ab_north_ghost",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3",
+    "lengthM": 50,
+    "notes": "Ice up and to the right to a belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "M7+",
+    "lengthM": 30,
+    "anchor": "bolts",
+    "notes": "Go by some ice blobs to a seam, then make a delicate traverse rightward to the bolted station. Climbing to the next bolt before traversing may be easier."
+   },
+   {
+    "pitch": "3",
+    "grade": "M8",
+    "lengthM": 30,
+    "crux": true,
+    "anchor": "bolts",
+    "notes": "Move left and up to the roofs using solid tool placements; the pull through them is the crux. Above it, an ice curtain and then easy ice reach a station."
+   },
+   {
+    "pitch": "4",
+    "grade": "M7",
+    "lengthM": 30,
+    "anchor": "bolts",
+    "notes": "Climb to and through a bulge on good holds, then follow the overhanging wall to a station on its right. Harder when ice has filled the crack being followed."
+   },
+   {
+    "pitch": "5",
+    "grade": "M7+",
+    "lengthM": 30,
+    "anchor": "bolts",
+    "notes": "Up and left onto the overhanging wall on good holds that soon run out, then pull through to ice on poor feet and long reaches to a bolted station."
+   },
+   {
+    "pitch": "6",
+    "grade": "WI5+",
+    "lengthM": 30,
+    "notes": "Climb up and around onto the ice face and belay where the angle eases. Can be combined with P5."
+   },
+   {
+    "pitch": "7",
+    "grade": "WI4+",
+    "lengthM": 35,
+    "notes": "Ice continues to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "rappel_detail": [
+   {
+    "n": 1,
+    "station": "top to top of P5",
+    "notes": "From the top down to the station at the top of P5; 70 m ropes."
+   },
+   {
+    "n": 2,
+    "station": "top of P5 to top of P3",
+    "notes": "Down to the top of the third pitch."
+   },
+   {
+    "n": 3,
+    "station": "top of P3 to top of P1",
+    "notes": "Down to the top of the first pitch."
+   },
+   {
+    "n": 4,
+    "station": "top of P1 to the ground",
+    "notes": "Final rappel to the ground."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108665221"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108665221": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_north_ghost_cryophobia.txt"
+   },
+   "changed": "Wrote 7 pitches and a 4-station rappel table. Anchor 'bolts' only where the text says station or bolted.",
+   "pitch_count_found": 7,
+   "other_findings": "none"
+  }
+ },
+ "ab_north_ghost_fang_fist": {
+  "area": "ab_north_ghost",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI5",
+    "lengthM": 50,
+    "crux": true,
+    "notes": "The crux: a free-standing pillar that can be engaging when thin. Above it the angle eases on ice and some snow, up to the second pillar."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI5",
+    "lengthM": 50,
+    "notes": "Another steep free-standing pillar, probably sturdier than the first, followed by a steep ice wall to a belay under a short step."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 40,
+    "notes": "Climb the short step, then snow up to the foot of a short ice wall."
+   },
+   {
+    "pitch": "4",
+    "grade": "WI3",
+    "lengthM": 50,
+    "notes": "Easy ice, then a snow slog to the start of the last pitch."
+   },
+   {
+    "pitch": "5",
+    "grade": "WI4-",
+    "lengthM": 40,
+    "anchor": "tree",
+    "notes": "A short, steep pitch followed by snow to a belay at a tree on the right. The rappel from the top uses that tree; otherwise build v-threads."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107499112"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107499112": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_north_ghost_fang_fist.txt"
+   },
+   "changed": "Wrote 5 pitches. No rappel table.",
+   "pitch_count_found": 5,
+   "other_findings": "none"
+  }
+ },
+ "ab_north_ghost_the_sorcerer": {
+  "area": "ab_north_ghost",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolts",
+    "notes": "Moderate ice leads to a steep little pillar, after which the ice narrows and trends up and right to the first belay, which has bolts."
+   },
+   {
+    "pitch": "2",
+    "notes": "Short, with snow and easy ice, to a comfortable ledge on the right below the big column."
+   },
+   {
+    "pitch": "3",
+    "anchor": "bolts",
+    "notes": "Left from the belay and up excellent steep ice to the big cave on the right, which has bolts."
+   },
+   {
+    "pitch": "4",
+    "crux": true,
+    "notes": "Leave the cave by traversing left onto vertical or slightly overhanging ice (crux), then a long pitch where the ice eases with height."
+   },
+   {
+    "pitch": "5",
+    "notes": "Optional short, easy pitch to the top. The top has no bolts, so carry cord for v-threads."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "rappel_detail": [
+   {
+    "n": 1,
+    "station": "top to the big cave",
+    "notes": "Start at the v-threads, or at a small tree to climber's right, and drop to the bolts inside the big cave; 70 m ropes."
+   },
+   {
+    "n": 2,
+    "anchor": "bolts",
+    "station": "cave to the snow ledge base",
+    "notes": "From the cave to the foot of the snow ledge, on new bolts on climber's right. An old bolt with tat on the left is poor."
+   },
+   {
+    "n": 3,
+    "station": "to the base",
+    "notes": "The last rappel reaches the ground."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107331485"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107331485": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_north_ghost_the_sorcerer.txt"
+   },
+   "changed": "Wrote the text's 5 pitches (P5 optional) and 3 rappel stations. No grades or lengths per pitch.",
+   "pitch_count_found": 5,
+   "other_findings": "Stored pitches=4; text lists 5 with the last optional."
+  }
+ },
+ "skip_reasons": {
+  "ab_hillside_area_traffic": "no per-pitch text (one line on each pitch)",
+  "ab_mcgillivray_slabs_creature_from_the_black_lagoon": "grades only per pitch, no description of any pitch",
+  "ab_mothers_day_buttress_mothers_day_buttress": "no per-pitch text (only an overview and an accident note)"
+ }
+}

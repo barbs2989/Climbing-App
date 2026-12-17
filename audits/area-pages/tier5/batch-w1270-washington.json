@@ -1,0 +1,61 @@
+{
+ "wa_east_wall": {
+  "_expect": {
+   "name": "East Wall",
+   "region": "Washington"
+  },
+  "blurb": "East Wall is a crag near George. It has five roped routes graded from 5.6 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202155956/east-wall",
+    "https://www.mountainproject.com/area/202155950/judith-pond"
+   ]
+  }
+ },
+ "wa_east_warm_up_boulder": {
+  "_expect": {
+   "name": "East Warm-up Boulder",
+   "region": "Washington"
+  },
+  "blurb": "East Warm-up Boulder is a granodiorite bouldering spot near Index. It has five problems graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115561759/east-warm-up-boulder",
+    "https://www.mountainproject.com/area/118251721/east-forest"
+   ]
+  }
+ },
+ "wa_eight_mile_buttress_lower": {
+  "_expect": {
+   "name": "Eight-Mile Buttress, Lower",
+   "region": "Washington"
+  },
+  "blurb": "Lower Eight-Mile Buttress is a crag near Leavenworth. It has five roped routes graded from 5.6 to 5.13.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106802139/eight-mile-buttress-lower",
+    "https://www.mountainproject.com/area/111034610/eight-mile-buttresses"
+   ]
+  }
+ },
+ "wa_hidden_hollow_wall": {
+  "_expect": {
+   "name": "Hidden Hollow Wall",
+   "region": "Washington"
+  },
+  "blurb": "Hidden Hollow Wall is a gneiss crag near Tonasket. It has five roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121127001/hidden-hollow-wall",
+    "https://www.mountainproject.com/area/121122658/burge-hollow-hidden-canyon-south"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_east_side_brave_new_world_wall": "McLoughlin Canyon parent page says much of the canyon is private land with unmarked boundaries and rock north of the county road is off limits; unclear ownership; page also lists 6 not 5 routes",
+  "wa_golf_course_upper_tier": "parent Golf Course Crags page says access (and maybe the climbing) is reportedly on private land, keep a low profile",
+  "wa_goblin_s_fortress": "approach follows powerline and old pipeline grade through a tunnel (powerline/right-of-way approach)",
+  "wa_hilltop_boulder": "list includes a Project V11-12 placeholder entry that sets the stored V12 top grade"
+ },
+ "_conflicts": {}
+}

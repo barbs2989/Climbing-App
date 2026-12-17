@@ -1,0 +1,80 @@
+{
+ "nh_beaver_block": {
+  "_expect": {
+   "name": "Beaver Block",
+   "region": "New Hampshire"
+  },
+  "blurb": "Beaver Block is a bouldering spot near Rumney. It has six problems graded from V0 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117799941/beaver-block",
+    "https://www.mountainproject.com/area/117759567/vader-boulders",
+    "https://www.mountainproject.com/area/105899478/black-jack-boulders"
+   ]
+  }
+ },
+ "nh_beginners_area": {
+  "_expect": {
+   "name": "Beginners Area",
+   "region": "New Hampshire"
+  },
+  "blurb": "Beginners Area is a bouldering spot near Rumney. It has six problems graded from V0 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106312142/beginners-area",
+    "https://www.mountainproject.com/area/120032893/the-dill-bundle",
+    "https://www.mountainproject.com/area/105899478/black-jack-boulders"
+   ]
+  }
+ },
+ "nh_the_lookout_boulder": {
+  "_expect": {
+   "name": "The Lookout Boulder",
+   "region": "New Hampshire"
+  },
+  "blurb": "The Lookout Boulder is a bouldering spot near Lincoln. It has six problems graded from V1 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201836380/the-lookout-boulder",
+    "https://www.mountainproject.com/area/107587878/lincoln-crag-bouldering",
+    "https://www.mountainproject.com/area/106520396/lincoln-crag"
+   ]
+  }
+ },
+ "nh_the_establishment_lower": {
+  "_expect": {
+   "name": "The Establishment (Lower)",
+   "region": "New Hampshire"
+  },
+  "blurb": "The Establishment (Lower) is a crag near Waterville Valley. It has six roped routes graded from 5.5 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/203156936/the-establishment-lower",
+    "https://www.mountainproject.com/area/201069304/exile-crag",
+    "https://www.mountainproject.com/area/107346408/wm-waterville-valley"
+   ]
+  }
+ },
+ "nh_meat_and_potatoes_boulder": {
+  "_expect": {
+   "name": "Meat and Potatoes Boulder",
+   "region": "New Hampshire"
+  },
+  "blurb": "Meat and Potatoes Boulder is a bouldering spot near Nottingham. It has six problems graded from V3 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120037481/meat-and-potatoes-boulder",
+    "https://www.mountainproject.com/area/105946021/blair-woods",
+    "https://www.mountainproject.com/area/105929413/pawtuckaway"
+   ]
+  }
+ },
+ "_skipped": {
+  "nh_vessel_boulder": "parent Oak Mountain East is under the Oak Mountain skip list",
+  "nh_approach_boulders_2": "parent Oak Mountain is on the skip list",
+  "nh_pit_stop": "under Western Black Jacks, on the skip list"
+ },
+ "_conflicts": {
+  "nh_beginners_area": "page calls the problems fairly easy but stored grades reach V10"
+ }
+}

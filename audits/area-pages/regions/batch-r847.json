@@ -1,0 +1,34 @@
+{
+ "ny_duck_pond_point_boulders": {
+  "_expect": {
+   "name": "Duck Pond Point Boulders",
+   "region": "New York"
+  },
+  "blurb": "Duck Pond Point Boulders is a beachside bouldering area on Long Island, near Cutchogue in Southold, New York. All of the climbing is bouldering, from V0 to V7, with most problems between V0 and V2. The Halfway Cluster holds the most climbs, a group of smaller boulders with problems at the easier end of the scale. The Golden Boulder is another named block. The Stairway Boulder is a further stop along the shore.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116124857/duck-pond-point-boulders",
+    "https://www.mountainproject.com/area/118095286/the-halfway-cluster"
+   ]
+  }
+ },
+ "ny_f_the_central_region": {
+  "_expect": {
+   "name": "The Central Region",
+   "region": "New York"
+  },
+  "blurb": "The Central Region is the ice-climbing zone for the Adirondack cliffs south of the High Peaks, reaching from the Pharaoh Mountain area across to Indian Lake. Every climb here is ice, graded WI3 to WI5, with WI3 the most common and many WI5 lines. Hoffman Notch holds the most climbs along with Nameless Knob. Hoffman Notch is a narrow notch with many winter routes, and it has both ice and mixed lines. Hayes Mountain, Barton High Cliff, OK Slip Falls and Pharaoh Mountain add a few more.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112488301/the-central-region",
+    "https://mountainproject.com/area/109837848/hoffman-notch"
+   ]
+  }
+ },
+ "_skipped": {
+  "nm_ship_rock_area": "the page says climbing is prohibited at Ship Rock (Navajo Nation)",
+  "ny_first_overlook": "the parent page says climbing has no official permission here and its sub-area layout disagrees with the input; only one page about the place itself",
+  "ny_g_the_southern_region": "no page about the Southern Region as a grouping; only a West Canada Cliff sub-area page and an index listing",
+  "ny_belleview": "No page about the region itself; sources are one sub-area page and the parent."
+ }
+}

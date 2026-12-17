@@ -1,0 +1,21 @@
+{
+ "oh_auttie_s_boulders": {
+  "_expect": {"name": "Auttie’s Boulders", "region": "Ohio"},
+  "blurb": "Auttie’s Boulders is a bouldering spot near Coshocton. It has seven problems graded from VB to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117585126/autties-boulders", "https://www.mountainproject.com/route/119608246/huntsmans-hideout"]}
+ },
+ "oh_parking_lot_boulders": {
+  "_expect": {"name": "Parking Lot Boulders", "region": "Ohio"},
+  "blurb": "Parking Lot Boulders is a bouldering spot near Lisbon. It has seven problems graded from V1 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120190935/parking-lot-boulders", "https://www.mountainproject.com/area/105916080/logtown-stone-quarry-county-park"]}
+ },
+ "_skipped": {
+  "oh_school_of_rock": "own page sits under a nature preserve (Mad River Gorge Nature Preserve)",
+  "oh_private_parts_boulder": "page says the boulders are on private property",
+  "oh_green_trail_boulders": "Access Issue: registration and waiver required",
+  "oh_cave_and_waterfall_trail_boulders": "Access Issue: possibly private property, asks climbers to refrain",
+  "oh_high_bridge_glen_park": "no land access, private downstream land; placeholder grade (5.??) and park in name",
+  "oh_coal_train_boulder": "private property, low-profile note, approach along railroad tracks"
+ },
+ "_conflicts": {}
+}

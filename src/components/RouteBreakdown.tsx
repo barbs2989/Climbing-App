@@ -157,8 +157,8 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
         /* A LONG terrain is a sentence, so it is drawn as one: a small full-width line under the leg's name, not a
            right-aligned chip that wraps beside the label, and not a third-width bold tile when the row opens
            (owner note 2026-10-28, Mount Logan's "Hiking, steep descent through alpine meadows and forest" read
-           stacked in both). A short one ("Class 2", "Scree, Class 2") is still a chip. */
-        const longTerrain=!isPitch&&!!r.grade&&(String(r.grade).length>18||String(r.grade).trim().split(/\s+/).length>3);
+           stacked in both). Owner note 2026-12-16: a short one ("Class 2") used to stay a chip beside the name while "Class 2 talus and slabs" was a line, so neighbouring legs looked different; EVERY leg's terrain is now this same line. */
+        const longTerrain=!isPitch&&!!r.grade;
         /* A pitch's tiles drop an empty value the same way a leg's do: a row of "—" told the climber nothing, and PitchConsensus below already asks for what is missing. */
         const stageTiles=((isPitch?[["Length",r.lengthM!=null?uLen(r.lengthM):null,C.blue],["Bolts (this pitch)",r.bolts!=null?String(r.bolts):null,C.amber]]:[["Terrain",longTerrain?null:r.grade,C.amber],["Length",r.lengthM!=null?uLen(r.lengthM):null,C.blue],["Anchor / belay",r.anchor,C.blue]]) as [string,string|null|undefined,string][]).filter(t=>t[1]);
         return <div key={r._i} data-kind={r._kind} data-label={isPitch?("P"+r._badge+(r._title?" "+r._title:"")):r._label} id={isPitch?("pitch-"+r._pIdx):undefined} style={{display:"flex",gap:12,scrollMarginTop:"80px"}}>

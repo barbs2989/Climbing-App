@@ -1,0 +1,34 @@
+{
+ "wa_boston_basin": {
+  "_expect": {
+   "name": "Boston Basin",
+   "region": "Washington"
+  },
+  "blurb": "Boston Basin is a high alpine cirque in the North Cascades, in the Cascade River drainage, with the basin floor sitting near 5,700 feet. Nearly every objective here is an alpine outing, and most need snow travel, glacier travel or both. The climbing is almost all alpine rock and mountaineering, with a single ice route, and the rock routes stay between 5.6 and 5.8 alongside several Class 4 climbs and a pair of WI2 pitches. Glaciers, bergschrunds and moats shape the approaches, and the gullies below the peaks hold loose rock and scree. Forbidden Peak holds the most climbs, followed by Boston Peak and Sharkfin Tower.",
+  "review": {
+   "sources": [
+    "https://www.nps.gov/noca/blogs/climbing-conditions-for-boston-basin-area.htm",
+    "https://www.mountainproject.com/area/106450546/boston-basin"
+   ]
+  }
+ },
+ "wa_hairpin_crags": {
+  "_expect": {
+   "name": "Hairpin Crags",
+   "region": "Washington"
+  },
+  "blurb": "Hairpin Crags is a small cluster of crags in the North Cascades near Washington Pass, sitting around 5,200 feet and close to the highway. It stays cooler than nearby Mazama. Most of the climbing is sport, with a handful of trad lines, and the grades run from 5.7 to 5.11 with most routes around 5.10. Spire Gully holds the most climbs and is a former ski line that now carries many bolted routes, with a choice of sun or shade; its approach is still snow-covered early in the season. Quicksilver Slabs and the two Ice Box walls add more routes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113263587/hairpin-crags",
+    "https://www.mountainproject.com/area/113263604/spire-gully?print=1"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_east_tower": "Only one fetchable page (a Mountain Project page on the whole Marymoor structure, i.e. the parent); the second page was refused (403), so no second page about the tower itself.",
+  "wa_land_of_snee": "Searches found no page naming Land of Snee or its sub-areas; only generic Mazama bouldering pages (parent).",
+  "wa_marcus": "Only one fetched page (a state climbers' coalition page) covers Marcus; a second page could not be fetched, and a nearby China Bend page describes a different cliff.",
+  "wa_pigeon_stool_group_lower": "No page about the region itself; sources are the parent and one sub-area page."
+ }
+}

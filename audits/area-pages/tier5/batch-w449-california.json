@@ -1,0 +1,110 @@
+{
+  "ca_stone_boulder": {
+    "_expect": {
+      "name": "Stone Boulder",
+      "region": "California"
+    },
+    "blurb": "Stone Boulder sits at the lower end of the Stone Master Camp cluster in Boulder Basin on Black Mountain, in the San Jacinto Mountains, at roughly 7,350 feet. It is the first boulder a climber meets on the way up the group, in an area that used to be the old climbers' campground. There are five problems on two of its faces, running from V1 up to V5, with two at V3 and two at V5. The holds are rails, edges, slopers and huecos.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/117747927/stone-boulder",
+        "https://www.mountainproject.com/area/117747861/stone-master-camp"
+      ]
+    }
+  },
+  "ca_v1_boulder": {
+    "_expect": {
+      "name": "V1 Boulder",
+      "region": "California"
+    },
+    "blurb": "V1 Boulder is a small block in the Inner Circle section of the Underground, part of the Queen Mountain boulders in the Queen Valley area of Joshua Tree National Park, at about 5,330 feet. It is the first boulder reached at the Stone Garden. There are five short problems: four around V1 (a left line, a center line, a reverse line and a right line) and a traverse at about V2. Nearby in the Inner Circle, harder lines such as V3 to V5 faces sit on neighbouring blocks.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109965092/v1-boulder",
+        "https://www.mountainproject.com/area/106151235/inner-circle"
+      ]
+    }
+  },
+  "ca_seven_grain_boulder": {
+    "_expect": {
+      "name": "Seven Grain Boulder",
+      "region": "California"
+    },
+    "blurb": "Seven Grain Boulder is a medium-sized block among the Stonehenge Boulders in Joshua Tree National Park, at about 4,400 feet, just southeast of the large Hoi Polloi Boulder. Most of its faces are slabby. It has five problems, all easy: two at VB, one at V0, an athletic arete at V1 and a technical slab at V2. A short downclimb on the east face brings you back to the ground.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106044883/seven-grain-boulder",
+        "https://www.mountainproject.com/area/106040729/stonehenge-boulders"
+      ]
+    }
+  },
+  "ca_rainbow_wall_aka_burl_ives_dome": {
+    "_expect": {
+      "name": "Rainbow Wall (aka Burl Ives Dome )",
+      "region": "California"
+    },
+    "blurb": "Rainbow Wall, also called Burl Ives Dome, is a rock formation in the southern part of the Galapagos cluster in Joshua Tree National Park, at about 4,300 feet. It stands between Evolution Rock and Darwin Dome. There are five trad routes, with most of the lines on the south face. Grades run from 5.4 to 5.10: two at 5.4, then one each at 5.7, 5.8 and 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106806271/rainbow-wall-aka-burl-ives-dome",
+        "https://www.mountainproject.com/area/105861296/the-galapagos"
+      ]
+    }
+  },
+  "ca_red_baron_the": {
+    "_expect": {
+      "name": "Red Baron, The",
+      "region": "California"
+    },
+    "blurb": "The Red Baron is a boulder in the Central Basin of Boulder Basin on Black Mountain, in the San Jacinto Mountains, at around 7,450 feet. The basin also holds the Daring Boulder, Way Too High and Pink Crack. There are five problems spanning VB through V5, with one each at VB, V1 and V3 and two at V5. One of them, Super Bump, is graded V4-5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119303506/the-red-baron",
+        "https://www.mountainproject.com/area/110245583/central-basin"
+      ]
+    }
+  },
+  "ca_uncle_jamie_boulder": {
+    "_expect": {
+      "name": "Uncle Jamie Boulder",
+      "region": "California"
+    },
+    "blurb": "Uncle Jamie Boulder is a small block in the Camp Boulders group of Holcomb Valley, in the San Bernardino Mountains near Big Bear Lake, at about 7,370 feet. It stands on the left beside the road into the camp, so there is almost no walk. The five slab-style problems run from VB through V2: a VB, a V0, two around V1 and the V2 that gives the boulder its name.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114424610/uncle-jamie-boulder",
+        "https://www.mountainproject.com/area/114424594/camp-boulders"
+      ]
+    }
+  },
+  "ca_uncertain_boulder": {
+    "_expect": {
+      "name": "Uncertain Boulder",
+      "region": "California"
+    },
+    "blurb": "Uncertain Boulder is part of the Towers of Uncertainty bouldering area off Geology Tour Road in the Queen Valley section of Joshua Tree National Park, at about 4,270 feet. It is reached by heading northeast from Cave Rock. The problems are on the north face, where a right-slanting crack and a hole on the left side mark the features. There are five, from a VB crack to a thin seam at V3-4, with two face problems around V2.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120093906/uncertain-boulder",
+        "https://www.mountainproject.com/area/107087541/towers-of-uncertainty"
+      ]
+    }
+  },
+  "ca_planet_of_the_apes_area": {
+    "_expect": {
+      "name": "Planet of the Apes Area",
+      "region": "California"
+    },
+    "blurb": "Three boulders sit at the foot of the Planet of the Apes formation in Malibu Creek State Park, in the Santa Monica Mountains of the Los Angeles Basin, at about 520 feet. They hold five problems: a V2 prow, a V3 arete and three at V6, including a roof and a traverse. A separate top-rope wall rises above the same boulders.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112914747/planet-of-the-apes-area",
+        "https://mountainproject.com/area/112914670/malibu-creek-state-park-bouldering"
+      ]
+    }
+  },
+  "_skipped": {},
+  "_conflicts": {
+    "ca_red_baron_the": "Stored count is 5 problems; the area page https://www.mountainproject.com/area/119303506/the-red-baron lists 4."
+  }
+}

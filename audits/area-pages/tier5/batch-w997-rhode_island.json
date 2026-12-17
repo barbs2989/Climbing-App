@@ -1,0 +1,19 @@
+{
+ "ri_egg_swamp": {"_expect": {"name": "Egg Swamp", "region": "Rhode Island"},
+  "blurb": "Egg Swamp is a bouldering spot near Lincoln. It has five problems graded from V4 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117913298/egg-swamp", "https://www.mountainproject.com/area/105913161/lincoln-woods"]}},
+ "ri_far_dam": {"_expect": {"name": "Far Dam", "region": "Rhode Island"},
+  "blurb": "Far Dam is a bouldering spot near Lincoln. It has five problems graded from V1 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106895786/far-dam", "https://www.mountainproject.com/area/106841881/dam-boulders"]}},
+ "ri_midway_boulder_the": {"_expect": {"name": "Midway boulder, The", "region": "Rhode Island"},
+  "blurb": "The Midway boulder is a bouldering spot near Charlestown. It has five problems graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108383151/the-midway-boulder", "https://www.mountainproject.com/area/107405557/the-buckeye-boulders"]}},
+ "_skipped": {
+  "ri_grandma_s_house": "parent Connors Farm: town permission that could be withdrawn, land trust land; own page lists only one climb against input five",
+  "ri_frisbee_boulder": "approach crosses a railroad track (Rocky Point parent and Railroad Area page)",
+  "ri_grain_boulder_the": "parent Stubtown Rd. Boulders: no trespassing signs, private/conservancy land, keep a low profile; Rockville parent anti-climbing note",
+  "ri_main_wall_3": "no own page found under the input parent Blue Pond Boulders (the only Main Wall in RI is under Arcadia/Mt Tom, a different place); Rockville parent warns of access problems",
+  "ri_venom_crag_7": "page list mixes a roped route (Venom 5.10) with boulder problems"
+ },
+ "_conflicts": {}
+}

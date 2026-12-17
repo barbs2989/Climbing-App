@@ -29,3 +29,8 @@ Files: hold-live.json (the 18 with stored and found counts), research-batch-1.js
 - wa_forbidden_peak_west_ridge: KEEP 8 (high). Mountain School and Northwest Alpine Guides both say eight pitches; the Mountaineers says four (dissent).
 - wa_spontaneity_arete: KEEP 7 (medium). WTA report says "a nice 7-pitch route"; Mountain Project 6 plus optional 7th fits; Supertopo says 8.
 - wa_eldorado_peak_eldorado_glacier_nw: still UNCLEAR, stored 8 kept. No two sources agree.
+
+## Pass 3 (2026-12-17)
+- **wa_clean_break: stored pitches 13 -> 15 (APPLIED, re-read verified).** Mountain Project (15 pitches, grade IV) and Steph Abegg's Juno Tower report (15 pitches) agree. The 13-row table is kept as is (rows 1-10 are numbered; no source gives pitch-level text for 14-15). Rollback: rollback-wa_clean_break.json; script: scripts/apply-clean-break-pitches.mjs.
+- Web access re-probed: Mountain Project route pages, SummitPost and Peakbagger still 301/403/404 to direct fetches; only search snippets are readable, so the 21 skipped breakdowns and 141 missing beta rows stay blocked on print guidebook text.
+- East McMillan Spire NE Buttress (AAC 29 vs 25), Serpentine Arete (13 vs 14), Dorado Needle (about 10 vs 14), North Face Left Buttress, Skeena26, Johannesburg: each has one dissenting source only; stored count kept under the two-source rule.

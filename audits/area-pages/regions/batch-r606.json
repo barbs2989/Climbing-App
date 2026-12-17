@@ -1,0 +1,35 @@
+{
+ "or_carver_cliff": {
+  "_expect": {
+   "name": "Carver Cliff",
+   "region": "Oregon"
+  },
+  "blurb": "Carver Cliff is a small crag in the town of Carver, Oregon, in the Portland and Columbia Gorge region. The cliff stands roughly 80 feet tall. Climbing here splits almost evenly between sport and trad, with a single top-rope line. Most grades fall between 5.10 and 5.12, with a handful of climbs at 5.8 and 5.9, a couple of easy ones, and two at 5.13. The climbs are divided between two walls. Yellow Wall holds the most climbs and leans trad, while Rockgarden Wall is mostly sport.",
+  "review": {
+   "sources": [
+    "https://www.thetopo.com/crags/carver",
+    "https://www.mountainproject.com/area/105812478/carver-cliff"
+   ]
+  }
+ },
+ "sd_bone_collector": {
+  "_expect": {
+   "name": "Bone Collector",
+   "region": "South Dakota"
+  },
+  "blurb": "Bone Collector is a bouldering area in the Rapid City Area of South Dakota. The rock is sandstone, generally of decent quality though fragile or grainy in places. The area has three sections: Low Side, which holds the most climbs, High Side, and Bone Collector Proper. At Low Side, problems sit on or beneath a broken cliff band and in a boulder field, and they come in many styles. High Side also has a cliff band with tall, technical problems and a boulder field with shorter, steeper moves. Grades run from V1 to V8, with most between V1 and V7.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/106238756/bone-collector",
+    "https://mountainproject.com/area/106238773/low-side",
+    "https://mountainproject.com/area/106238768/high-side"
+   ]
+  }
+ },
+ "_skipped": {
+  "or_quartzville_scenic_byway": "only one fetched page about the bouldering (a climbing-database page); the other results were land-agency pages about the byway with no climbing content",
+  "or_upstream_boulders": "no fetched page describes this area; pages found cover only its parent Cline Falls, and the Waterfall Boulders page found is in California",
+  "qc_louise_boulders": "only one fetched page about the region's own boulder; the rest are about its parent Les Dames and the wider Val-David area",
+  "or_widgi_creek": "Second source is a news story; only one real page."
+ }
+}

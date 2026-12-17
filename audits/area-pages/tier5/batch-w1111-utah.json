@@ -1,0 +1,20 @@
+{
+ "ut_sherpa_boulders": {
+  "_expect": {"name": "Sherpa Boulders", "region": "Utah"},
+  "blurb": "Sherpa Boulders is a bouldering spot near Brighton. It has six problems graded from V2 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120546517/sherpa-boulders", "https://www.mountainproject.com/area/113695625/brighton-boulders"]}
+ },
+ "ut_face_to_face": {
+  "_expect": {"name": "Face to Face", "region": "Utah"},
+  "blurb": "Face to Face is a north-facing crag near Cottonwood Heights. It has six roped routes graded from 5.4 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105739500/face-to-face", "https://www.mountainproject.com/route/105740381/face-to-face"]}
+ },
+ "_skipped": {
+  "ut_research_station_the": "place unsure: Aquarius Plateau, no incorporated town within about 20 km (Escalante about 26 km); no page names a town",
+  "ut_vagination_alcove": "stub page (description 'A few climbs here.')",
+  "ut_high_rise_area_the": "page says its map location is a best guess",
+  "ut_tic_tac_the": "page and parents carry a Sensitive Area access issue (Moe's Valley)",
+  "ut_triangle_wall": "mixes ice (WI3, WI4) with roped rock routes",
+  "ut_cedar_canyon": "page says its map location is a best guess; catch-all page of ice flows"
+ }
+}

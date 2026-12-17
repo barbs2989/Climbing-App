@@ -1,0 +1,40 @@
+{
+ "mo_upper": {
+  "_expect": {"name": "Upper", "region": "Missouri"},
+  "blurb": "Upper is a granite crag at the Silver Mines in the St. Francois Mountains of eastern Missouri. It has eight roped routes, graded from 5.6 up to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200379641/upper", "https://www.mountainproject.com/area/200379608/third-dike"]}
+ },
+ "mo_cm_deadwood_boulder": {
+  "_expect": {"name": "Deadwood Boulder", "region": "Missouri"},
+  "blurb": "Deadwood Boulder is a small sandstone boulder outcrop in central Missouri, reached on foot from the Kaintuck Natural Bridge parking area. It has eight problems, graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123865469/cm-deadwood-boulder", "https://www.mountainproject.com/route/123865735/captain-crunch"]}
+ },
+ "mo_planet_express": {
+  "_expect": {"name": "Planet Express", "region": "Missouri"},
+  "blurb": "Planet Express is a boulder in St. Francois State Park in eastern Missouri, found along the west loop of the Mooner's Hollow trail. Its problems run from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118934111/planet-express", "https://www.mountainproject.com/area/116560309/mooners-hollow-west-loop-trail"]}
+ },
+ "mo_k_north_quarry_pool_area": {
+  "_expect": {"name": "North Quarry Pool Area", "region": "Missouri"},
+  "blurb": "North Quarry Pool Area is a bouldering spot at Elephant Rocks State Park in eastern Missouri, on the outer edge of a water-filled quarry. It has eight granite problems, graded from V2 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118607400/north-quarry-pool-area", "https://www.mountainproject.com/area/106328972/em-elephant-rocks-sp"]}
+ },
+ "mo_dragon_s_lair_the": {
+  "_expect": {"name": "Dragon's Lair, The", "region": "Missouri"},
+  "blurb": "The Dragon's Lair is a bouldering area on Sage Mountain in eastern Missouri. Its problems run from V1 to V7. It is reached by walking up the gravel road from the parking lot.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121575923/dragons-lair-cave", "https://www.mountainproject.com/area/121568608/em-sage-mountain-recreation-area"]}
+ },
+ "mo_rabit_ear_boulder": {
+  "_expect": {"name": "Rabit Ear Boulder", "region": "Missouri"},
+  "blurb": "Rabit Ear Boulder is a boulder on Sage Mountain in eastern Missouri, a short walk from the parking lot. It has eight problems, graded from V0 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/121575835/rabit-ear-boulder", "https://www.mountainproject.com/area/127092215/mountain-left"]}
+ },
+ "_skipped": {
+  "mo_hiker_s_boulder_2": "parent area is titled '(closed)'; closure",
+  "mo_river_bend": "parent Devils Elbow page carries access notes about locals upset with climbers' parking and a Forest Service agreement restricting work; skipped as landowner/neighbour problem"
+ },
+ "_conflicts": {
+  "mo_dragon_s_lair_the": "stored rock dolomite; Sage Mountain page says sandstone (no rock written): https://www.mountainproject.com/area/121568608/em-sage-mountain-recreation-area",
+  "mo_rabit_ear_boulder": "stored rock dolomite; Sage Mountain page says sandstone (no rock written): https://www.mountainproject.com/area/121568608/em-sage-mountain-recreation-area"
+ }
+}

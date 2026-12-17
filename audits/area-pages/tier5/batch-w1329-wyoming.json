@@ -1,0 +1,37 @@
+{
+ "wy_voodoo_lounge": {
+  "_expect": {
+   "name": "Voodoo Lounge",
+   "region": "Wyoming"
+  },
+  "blurb": "Voodoo Lounge is a crag near Cody. It has six roped routes graded from 5.11 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202431381/voodoo-lounge",
+    "https://www.mountainproject.com/area/123337269/the-green-mile"
+   ]
+  }
+ },
+ "wy_west_end_2": {
+  "_expect": {
+   "name": "West End",
+   "region": "Wyoming"
+  },
+  "blurb": "West End is a crag near Cody. Its roped routes are graded from 5.6 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/113985102/west-end",
+    "https://www.mountainproject.com/area/106159495/east-bridge-bands"
+   ]
+  }
+ },
+ "_skipped": {
+  "wy_west_face_2": "Sinks Canyon (Lizard Lab, Sinks Canyon Boulders, Lander Area): all Sinks Canyon crags skipped; page does not state it is outside the state park",
+  "wy_west_face_3": "place unsure: nearest incorporated town Buffalo is 23.3 km away (over 20.0 km limit); Ten Sleep 48.3 km",
+  "wy_zephyr_wall": "place unsure: nearest incorporated town Wheatland is 39.8 km away",
+  "wy_buford": "place unsure: nearest incorporated town Laramie 22.7 km (over 20.0 km); Buford is unincorporated; Vedauwoo shared placeholder coordinates",
+  "wy_schoolyard_the": "place unsure: nearest incorporated town Laramie 22.7 km (over 20.0 km); also mixed boulder V-grade range",
+  "wy_h_i_crag_aka_alka_seltzer_wall": "place unsure: nearest incorporated town Laramie 22.7 km (over 20.0 km)"
+ },
+ "_conflicts": {}
+}

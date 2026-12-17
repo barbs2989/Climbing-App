@@ -1,0 +1,20 @@
+{
+ "ut_east_ridge": {
+  "_expect": {"name": "East Ridge", "region": "Utah"},
+  "blurb": "East Ridge is a bouldering spot near Leeds. It has eight problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/126100463/east-ridge", "https://www.mountainproject.com/area/121270853/grandpas-hideout"]}
+ },
+ "ut_broken_heart_boulder_2": {
+  "_expect": {"name": "Broken Heart Boulder", "region": "Utah"},
+  "blurb": "Broken Heart Boulder is a bouldering spot near Leeds. It has eight problems graded from V1 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/126182225/broken-heart-boulder", "https://www.mountainproject.com/area/121270853/grandpas-hideout"]}
+ },
+ "_skipped": {
+  "ut_american_fork_twins": "mixes ice routes, a sport route and mountaineering; no honest count",
+  "ut_central_corral_crag": "remote West Desert (Ibex) crag, no incorporated town within 20 km; place unsure",
+  "ut_cecret_stash": "page carries the Gate Buttress Area Recreational Lease access box",
+  "ut_creekside_wall": "page carries the Gate Buttress Area Recreational Lease access box",
+  "ut_crimpin_connies": "page carries the Gate Buttress Area Recreational Lease access box",
+  "ut_dirt_bag_boulders": "page list includes a V-easy placeholder entry"
+ }
+}

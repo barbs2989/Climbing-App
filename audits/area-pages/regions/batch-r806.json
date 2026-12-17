@@ -1,0 +1,14 @@
+{
+ "nm_city_of_rocks": {
+  "_expect": { "name": "City of Rocks", "region": "New Mexico" },
+  "blurb": "City of Rocks sits in the Chihuahuan Desert of Grant County, New Mexico, near Deming. Its boulders and pinnacles, some up to about 40 feet tall, stand close together in an open grassy meadow, and the bedrock beneath them is volcanic tuff. Almost all the climbing is bouldering, with a single trad line. Problems run from V0 to V6, with most of them in the V0 to V3 range and a handful at the hard end. The climbing is on steep to vertical faces with crimps and blades, common vertical cracks, blunt overhangs and a few slabs. Huecos, monos and deep pockets turn up too, though not in large numbers, and the rock carries a patina.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106077527/city-of-rocks", "https://en.wikipedia.org/wiki/City_of_Rocks_State_Park"] }
+ },
+ "_skipped": {
+  "nv_south_fork": "only one substantive fetched page (the area's own Mountain Project page, which gives no season or sun); no second page about it or its sub-areas",
+  "nv_the_sewers": "no fetched page; searches returned only single-boulder and single-climb pages plus access-closure notes",
+  "ny_lake_gulley": "only one page about it, and it carries conflicting notes on whether climbing is allowed in the park",
+  "ny_mercury_area": "only pages about the parent Ice Pond were fetched; no second page about Mercury Area itself",
+  "ny_starbuck_right": "both fetched pages are the same site's Starbuck Right and parent Starbuck Mountain listings, with no rock type or season, and they disagree with our grades; too thin to write honestly"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id_wolverine_canyon": {
+  "_expect": {
+   "name": "Wolverine Canyon",
+   "region": "Idaho"
+  },
+  "blurb": "Wolverine Canyon is a canyon northeast of Blackfoot in East Idaho. The climbing splits between sport routes and mixed lines, with a few trad climbs and an ice line, and the mixed grades run from M4 to M6. Sirius Wall is a single-pitch sport wall of pale limestone crossed by wide bands of chert. Town Hall holds the most climbs; Upper Town Hall is a small gully crag of dry-tool routes. Bonsai Slab and Sky Wall add more sport climbing.",
+  "review": {
+   "sources": [
+    "https://www.blm.gov/visit/wolverine-canyon",
+    "https://www.mountainproject.com/area/201854479/sirius-wall",
+    "https://www.mountainproject.com/area/200310780/upper-town-hall"
+   ]
+  }
+ },
+ "md_wolf_rock": {
+  "_expect": {
+   "name": "Wolf Rock",
+   "region": "Maryland"
+  },
+  "blurb": "Wolf Rock is a small quartzite outcrop in Catoctin Mountain Park, near Thurmont, Maryland. Routes are short, around 20 to 30 feet, and can be led or top-roped. The rock is a mix of fissures, crack systems, blocks and faces. Grades are easy to moderate, topping out around 5.6. Climbs sit on all four sides, and the surrounding forest gives a lot of shade, so some sides are sunny while others are shaded. The Main Wall holds the most climbs, followed by Wolf's Head Pillar, Darth Vader Dome and Ebola Monkey Wall.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112136160/wolf-rock",
+    "https://potomacmountainclub.org/climbing-crags-beta/maryland-crags/wolf-rock/"
+   ]
+  }
+ },
+ "_skipped": {
+  "ia_east_lake_trail_south_gate_beach_entrance": "only pages about the parent Backbone State Park; none about this sub-area",
+  "me_the_basin": "no fetched climbing page found for the place; only a hiking guide for the preserve",
+  "ma_bob_johnson_crag": "only one page about the crag itself; the second is its parent Lynn Woods",
+  "il_d_east_falls": "Second source is a climbing blog guide about the parent Jackson Falls only."
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "me_big_chick_hill": {
+  "_expect": {
+   "name": "Big Chick Hill",
+   "region": "Maine"
+  },
+  "blurb": "Big Chick Hill is a cliff in the Clifton Crags area near Bangor, Maine, with sport and trad routes in roughly equal numbers. Sport lines are gathered on the left side of the cliff, and slab lines run to the right, where the Main Face carries moderate trad leads. Most climbs fall between 5.8 and 5.10 and take one to three pitches, with a few easier routes and a couple at 5.11. Left End and Left Face holds the most climbs, with the Main Face next.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106411411/big-chick-hill",
+    "https://www.mountainproject.com/area/106411426/main-face"
+   ]
+  }
+ },
+ "me_ten_degree_wall": {
+  "_expect": {
+   "name": "Ten Degree Wall",
+   "region": "Maine"
+  },
+  "blurb": "Ten Degree Wall is a trad-focused cliff in Maine's Western Mountains, with a few sport routes and one ice climb at Angel Falls. The Main Wall is clean granite up to about 350 feet tall, cut by cracks and steep, featured faces, and divided into the Bemis Area, Central Wall, Wavy Wall and Friction Slabs. The Central Wall has many multi-pitch routes, from 5.9 up to 5.12. East Side has climbs of up to about 100 feet with several cracks. Grades across the whole cliff run from 5.7 to 5.12, mostly 5.9 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112282466/main-wall",
+    "https://www.mountainproject.com/area/112284041/central-wall",
+    "https://mountainproject.com/area/112282470/east-side?print=1"
+   ]
+  }
+ },
+ "mi_palmer": {
+  "_expect": {
+   "name": "Palmer",
+   "region": "Michigan"
+  },
+  "blurb": "Palmer is a small mining town in Michigan's Upper Peninsula, about 20 to 30 minutes from Marquette, and its climbing is split between Slugg's Bluff Roped and Isabella. Slugg's Bluff Roped holds the most climbs. That cliff is quartzite, around 80 feet tall, with sport and trad routes plus a few top-rope lines, running from roughly 5.5 up to 5.12. People have climbed at the bluff since the 1970s. Across Palmer, trad and sport routes are nearly equal in number, and most grades sit between 5.8 and 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106576902/sluggs-bluff-roped",
+    "https://www.accessfund.org/latest-news/news-and-events/news/climbers-permanently-protect-privately-owned-michigan-crag"
+   ]
+  }
+ },
+ "_skipped": {
+  "ma_rifle_range_boulders": "Only the region's own Mountain Project page describes it; the other fetched page (Dogtown) is its parent, and no second page about the Rifle Range blocks themselves could be found.",
+  "ma_whitney_thayer_woods": "Only one fetched page covers its bouldering; the Trustees page never mentions climbing and the Whitney Spur Rail Trail page is a small sub-area with almost no facts.",
+  "mt_spire_rock": "Could not get a second substantive page: rockclimbing.com timed out twice, and the only other fetched page covers just the small Interface Rocks wall."
+ }
+}

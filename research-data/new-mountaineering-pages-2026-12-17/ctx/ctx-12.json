@@ -1,0 +1,443 @@
+[
+ {
+  "id": "nh_mt_chocorua_all_summit_areas_summit_piper_trail",
+  "area_id": "nh_mt_chocorua_all_summit_areas_summit",
+  "state": "New Hampshire",
+  "peak": "Mount Chocorua",
+  "route": "Piper Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 43.9542,
+   "lng": -71.2733,
+   "elevation_ft": 3490
+  },
+  "stored": {
+   "gain_ft": 2700,
+   "dist_km": 6.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Piper Trail",
+   "grade": "Class 2",
+   "trailhead": "Piper Trailhead, dirt road off NH 16 behind Davies campground, Tamworth/Conway area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Chocorua",
+    "https://www.fs.usda.gov/r09/whitemountain/recreation/piper-trailhead"
+   ],
+   "note": "Forest Service: 4.3 mi to the summit and 2,700 ft gain (about 8.6 round trip; Wikipedia says 4.2 each way). Camp Penacook shelter is at 2.8 mi. Parking is on a dirt road 6.1 mi south of the NH 112 junction. Trailhead is on the south side, not the east."
+  }
+ },
+ {
+  "id": "nh_mt_chocorua_all_summit_areas_summit_champney_falls_trail",
+  "area_id": "nh_mt_chocorua_all_summit_areas_summit",
+  "state": "New Hampshire",
+  "peak": "Mount Chocorua",
+  "route": "Champney Falls Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 43.9542,
+   "lng": -71.2733,
+   "elevation_ft": 3490
+  },
+  "stored": {
+   "gain_ft": 2500,
+   "dist_km": 6.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Champney Falls Trail",
+   "grade": "Class 2",
+   "trailhead": "Champney Falls Trailhead, Kancamagus Highway (NH 112)",
+   "sources": [
+    "https://www.hikingproject.com/trail/7010624/champney-falls-trail",
+    "https://www.summitpost.org/mt-chocorua-via-champney-falls-trail/473880",
+    "https://en.wikipedia.org/wiki/Mount_Chocorua"
+   ],
+   "note": "Summitpost: 4.1 mi to the summit including the falls loop, about 2,500 ft gain, parking lot on NH 112 with a day-use fee; Hiking Project describes the same trail (falls loop at 1.4 mi, switchbacks from 2.4 mi). Other listings run 7.6-8.4 mi rt and 2,200-2,400 ft. Summit ledges are bare rock; the Piper Trail joins near the top."
+  }
+ },
+ {
+  "id": "nh_mount_flume_flume_slide_trail",
+  "area_id": "nh_mount_flume",
+  "state": "New Hampshire",
+  "peak": "Mount Flume",
+  "route": "Flume Slide Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.109,
+   "lng": -71.6279,
+   "elevation_ft": 4328
+  },
+  "stored": {
+   "gain_ft": 2950,
+   "dist_km": 6.3
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Flume Slide Trail (via Liberty Spring Trail)",
+   "grade": "Class 3",
+   "trailhead": "Whitehouse (Flume Visitor Center) trailhead, I-93 exit 34A, Franconia Notch",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Flume",
+    "https://www.4000footers.com/flume.shtml"
+   ],
+   "note": "4000footers gives 7.8 mi for Flume alone (10.1 mi with Liberty), starting at the Flume Visitor Center, with very steep ledges on the Flume Slide Trail; Wikipedia says 4.1 mi and 2,950 ft to the summit. Use for ascent only; the slide is slippery when wet or icy."
+  }
+ },
+ {
+  "id": "nh_13_mt_jefferson_castle_ravine_flatirons_summit_caps_ridge_trail",
+  "area_id": "nh_13_mt_jefferson_castle_ravine_flatirons_summit",
+  "state": "New Hampshire",
+  "peak": "Mount Jefferson",
+  "route": "Caps Ridge Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.3042,
+   "lng": -71.3169,
+   "elevation_ft": 5712
+  },
+  "stored": {
+   "gain_ft": 2700,
+   "dist_km": 4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Caps Ridge Trail",
+   "grade": "Class 2-3",
+   "trailhead": "Jefferson Notch Road (3,009 ft)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Jefferson_(New_Hampshire)",
+    "https://www.4000footers.com/jefferson.shtml",
+    "https://bmhatfield.github.io/white-mountains/npresi.html"
+   ],
+   "note": "Two guides read: 5.0 mi round trip, 2,700 ft, starting at about 3,000 ft on Jefferson Notch Road. The 4000footers page says about 2.1 mi to the Cornice junction then 0.4 mi on to the summit, with rock scrambling in the second half. The AMC-style guide calls it steep and rough with ledge scrambles. Jefferson Notch Road is seasonal."
+  }
+ },
+ {
+  "id": "nh_mt_lafayette_franconia_ridge_loop",
+  "area_id": "nh_mt_lafayette",
+  "state": "New Hampshire",
+  "peak": "Mount Lafayette",
+  "route": "Franconia Ridge Loop",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.1607,
+   "lng": -71.6444,
+   "elevation_ft": 5260
+  },
+  "stored": {
+   "gain_ft": 3900,
+   "dist_km": 7.2
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Franconia Ridge Loop (Old Bridle Path, Greenleaf Trail, Falling Waters)",
+   "grade": "Class 2",
+   "trailhead": "Lafayette Place (Franconia Notch)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Lafayette_(New_Hampshire)",
+    "https://www.4000footers.com/lafayette.shtml",
+    "https://bmhatfield.github.io/white-mountains/franconia.html"
+   ],
+   "note": "Wikipedia says 8.9 mi and about 3,900 ft; the 4000footers page says about 9 mi with Lincoln and Little Haystack; the other guide gives 8.9 mi, 3,550-3,900 ft for loops. Long exposed ridge above treeline. Summit 5,260 ft per 4000footers vs 5,249 on Wikipedia."
+  }
+ },
+ {
+  "id": "nh_mt_lafayette_greenleaf_trail",
+  "area_id": "nh_mt_lafayette",
+  "state": "New Hampshire",
+  "peak": "Mount Lafayette",
+  "route": "Greenleaf Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.1607,
+   "lng": -71.6444,
+   "elevation_ft": 5260
+  },
+  "stored": {
+   "gain_ft": 3300,
+   "dist_km": 6.1
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Greenleaf Trail",
+   "grade": "Class 1",
+   "trailhead": "Cannon Mountain tramway lot, Franconia Notch (Old Bridle Path from Lafayette Place reaches the same hut)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Lafayette_(New_Hampshire)",
+    "https://bmhatfield.github.io/white-mountains/franconia.html",
+    "https://www.outdoors.org/destinations/new-hampshire/greenleaf-hut/"
+   ],
+   "note": "One guide gives the Greenleaf Trail alone as 7.6 mi, 3,300 ft; the hut is 2.7 mi up. The hut is seasonal and cannot serve as winter shelter. Old Bridle Path from Lafayette Place reaches the hut in 2.9 mi; with Greenleaf to the summit it is about 8.0 mi, 3,600 ft."
+  }
+ },
+ {
+  "id": "nh_mount_madison_valley_way_and_osgood_trail",
+  "area_id": "nh_mount_madison",
+  "state": "New Hampshire",
+  "peak": "Mount Madison",
+  "route": "Valley Way and Osgood Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.3288,
+   "lng": -71.2768,
+   "elevation_ft": 5367
+  },
+  "stored": {
+   "gain_ft": 4100,
+   "dist_km": 6.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Osgood Trail via Valley Way (Appalachia) to Madison Hut",
+   "grade": "Class 2",
+   "trailhead": "Appalachia trailhead, US 2, Randolph; Great Gulf trailhead off NH 16 is the alternate",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Madison_(New_Hampshire)",
+    "https://bmhatfield.github.io/white-mountains/madison.html"
+   ],
+   "note": "Trailhead in the input (Route 16 / Pinkham) is not the usual start. One guide lists Valley Way plus Osgood at 8.4 mi, 4,100 ft; Great Gulf plus Osgood at 10.2 mi. The Osgood Trail above the hut is exposed and rocky. AT is just below the summit."
+  }
+ },
+ {
+  "id": "nh_mount_monadnock_white_dot_trail",
+  "area_id": "nh_mount_monadnock",
+  "state": "New Hampshire",
+  "peak": "Mount Monadnock",
+  "route": "White Dot Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 42.8614,
+   "lng": -72.1081,
+   "elevation_ft": 3165
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 3.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "White Dot Trail",
+   "grade": "Class 2",
+   "trailhead": "Monadnock State Park headquarters, Poole Road, Jaffrey",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Monadnock",
+    "https://www.nhstateparks.org/visit/state-parks/monadnock-state-park"
+   ],
+   "note": "2.2 mi to the summit, shortest and steepest; hiking pass needed. Catalog only has a park region (nh_monadnock_state_park, 3 routes), no peak area; gain not stated by either page."
+  }
+ },
+ {
+  "id": "nh_mount_monadnock_white_cross_trail",
+  "area_id": "nh_mount_monadnock",
+  "state": "New Hampshire",
+  "peak": "Mount Monadnock",
+  "route": "White Cross Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 42.8614,
+   "lng": -72.1081,
+   "elevation_ft": 3165
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "White Cross Trail",
+   "grade": "Class 2",
+   "trailhead": "Monadnock State Park headquarters, Poole Road, Jaffrey",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Monadnock",
+    "https://www.nhstateparks.org/visit/state-parks/monadnock-state-park"
+   ],
+   "note": "Named as a main trail from HQ beside White Dot; neither page gives length or gain, so the candidate's 4 mi / 1800 ft is unverified."
+  }
+ },
+ {
+  "id": "nh_mount_moosilauke_beaver_brook_trail",
+  "area_id": "nh_mount_moosilauke",
+  "state": "New Hampshire",
+  "peak": "Mount Moosilauke",
+  "route": "Beaver Brook Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 44.0245,
+   "lng": -71.8309,
+   "elevation_ft": 4802
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 6.1
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "Beaver Brook Trail",
+   "grade": "Class 2-3",
+   "trailhead": "Beaver Brook Trail parking, Kinsman Notch, NH 112",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Moosilauke",
+    "https://www.4000footers.com/moosilauke.shtml"
+   ],
+   "note": "4000footers gives the Beaver Brook route as 7.6 mi, about 1.5 mi up to the shelter and a very steep, wet climb beside the cascades; it calls the route difficult and slippery. Wikipedia says very steep with waterfalls. Gain not read on a page. The AT follows it."
+  }
+ },
+ {
+  "id": "nh_mount_moosilauke_glencliff_trail",
+  "area_id": "nh_mount_moosilauke",
+  "state": "New Hampshire",
+  "peak": "Mount Moosilauke",
+  "route": "Glencliff Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.0245,
+   "lng": -71.8309,
+   "elevation_ft": 4802
+  },
+  "stored": {
+   "gain_ft": 3300,
+   "dist_km": 6.3
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Glencliff Trail",
+   "grade": "Class 1",
+   "trailhead": "High Street (Sanatorium Road), Glencliff, near NH 25",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Moosilauke",
+    "https://www.summitpost.org/glencliff-trail/165870"
+   ],
+   "note": "SummitPost rates it Class 1-2, climbing the west side to the saddle by an old logging road, with an option over South Peak. Search summaries give about 7.8 mi and 3,300 ft; those were not read on a page. The trailhead is on High Street in the Glencliff village, not on NH 25 itself."
+  }
+ },
+ {
+  "id": "nh_mount_washington_summit_tuckerman_ravine_trail",
+  "area_id": "nh_mount_washington_summit",
+  "state": "New Hampshire",
+  "peak": "Mount Washington",
+  "route": "Tuckerman Ravine Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.2705,
+   "lng": -71.3033,
+   "elevation_ft": 6288
+  },
+  "stored": {
+   "gain_ft": 4250,
+   "dist_km": 6.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Tuckerman Ravine Trail",
+   "grade": "Class 1-2",
+   "trailhead": "AMC Pinkham Notch Visitor Center",
+   "sources": [
+    "https://www.summitpost.org/mount-washington/150248",
+    "https://mountwashington.org/?p=14788",
+    "https://en.wikipedia.org/wiki/Mount_Washington_(New_Hampshire)"
+   ],
+   "note": "Not in catalog (area holds only winter ice/snow gullies in Tuckerman, e.g. Lion's Head Gully, and no summer trail). Summitpost: Class 2, 4.2 mi one way."
+  }
+ }
+]

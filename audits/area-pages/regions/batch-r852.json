@@ -1,0 +1,36 @@
+{
+ "ut_emigration_canyon": {
+  "_expect": {
+   "name": "Emigration Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Emigration Canyon is a small canyon in the central Wasatch, just east of Salt Lake City, that climbs away from the University of Utah toward Little Dell Reservoir. Sport routes make up most of the climbing, with a few trad lines and one aid line, and grades run from 5.8 to 5.12 with the bulk between 5.9 and 5.11. Freeze Creek holds the most climbs: it has a limestone buttress, and toward the head of its drainage there are sandstone crags with face and friction climbing that take some bushwhacking to reach. A small slab area in an old quarry has moderate sport routes, sunny through the day and shaded by evening. War Wall and Baby Ruth add a few more climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107255787",
+    "https://www.mountainproject.com/area/105855617/freeze-creek",
+    "https://www.mountainproject.com/area/107249355/this-is-the-choss-a-choss-climbing-park"
+   ]
+  }
+ },
+ "ut_fruita_area": {
+  "_expect": {
+   "name": "Fruita Area",
+   "region": "Utah"
+  },
+  "blurb": "Fruita Area is a small cluster of climbs in Capitol Reef National Park in south-central Utah, reached from the town of Fruita along Route 24 and sitting between Torrey and Cainville. Trad climbing dominates, mostly crack lines from 5.10 to 5.11 with a couple of easier 5.8s, alongside a few boulder problems and one top-rope. Grand Wash holds nearly all of the climbs, split between a trad wall and a handful of boulders, while Fruita Environs and The Castle Area add a few more. Sandstone is the rock across the park, and the Wingate cliffs see the most climbing because their natural fractures form many cracks. Wingate can flake without warning, and sandstone in general is weak when wet.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/119416348/fruita-area",
+    "https://www.mountainproject.com/area/105717078/grand-wash",
+    "https://www.nps.gov/care/planyourvisit/rockclimbingandbouldering.htm"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_east_gate_boulders": "Only the parent Gate Boulders page (and a single-boulder page) loaded; no fetched page is about East Gate Boulders itself, the second page timed out.",
+  "ut_guardsman": "Only one fetched page (a bare listing with no rock, season or grade information); no second page about the area was found.",
+  "ut_le_grand_classique": "Only its own listing is about the region; the other usable page describes the parent Devil's Playground area, and no second page about the formation or its sub-areas was found.",
+  "ut_roof_area_the": "Only pages about the parent roadside pullout and Big Water Boulders loaded; none describes The Roof Area itself."
+ }
+}

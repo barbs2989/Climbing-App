@@ -1,0 +1,339 @@
+[
+ {
+  "id": "co_chossinator",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Dallas Peak: MP gives only a depart-point on the Sneffels Highline at 2.5 mi from an unstated start; Mill Creek TH leg not stated plainly with a named point; no usable published distance."
+ },
+ {
+  "id": "co_rappel_route_dihedral",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Dallas Peak: no published distance from the Mill Creek trailhead to the peak or base found."
+ },
+ {
+  "id": "co_byzantium",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "The Obelisk: only a 30-45 minute walk stated, no distance or trailhead."
+ },
+ {
+  "id": "co_constantinople",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "The Obelisk: only a 30-45 minute walk stated, no distance or trailhead."
+ },
+ {
+  "id": "co_north_face_3",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Storm King: sources give no stated distances for the Elk Creek / Vestal approach."
+ },
+ {
+  "id": "co_se_ridge_2",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Storm King: sources give no stated distances for the Elk Creek / Vestal approach."
+ },
+ {
+  "id": "co_direct_north_rib",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Sneffels north side: Blue Lakes/East Dallas Creek TH (9,330 ft) to Blaine Basin is stated as about 3 mi in snippets whose URLs could not be tied to the figure; nothing to the rib base."
+ },
+ {
+  "id": "co_east_chimney_2",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Sneffels north side: same; no distance to the rib or couloir found."
+ },
+ {
+  "id": "co_north_face_variation",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Pigeon Peak: Needleton to Chicago Basin is a disputed place and left out; no other published distance found."
+ },
+ {
+  "id": "co_pigeon_peak_northwest_couloir",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Pigeon Peak: Chicago Basin disputed, left out; guide figures (8.5 mi RT Needleton Bridge) are round trips to the summit with no named points."
+ },
+ {
+  "id": "co_south_southwest_ridge",
+  "trailhead": "La Garita TH",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "La Garita TH",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/109212022"
+    ],
+    "note": "MP names the La Garita TH; no elevation stated"
+   },
+   {
+    "type": "Junction",
+    "name": "Saddle between Twin Peaks and Point 12,086",
+    "distMi": 3.8,
+    "sources": [
+     "https://www.mountainproject.com/area/109212022"
+    ],
+    "note": "MP: 3.8 mi on Trail 866"
+   },
+   {
+    "type": "Base",
+    "name": "Summit tower base",
+    "distMi": 5.0,
+    "sources": [
+     "https://www.mountainproject.com/area/109212022"
+    ],
+    "note": "3.8 mi trail plus 1.2 mi west, both stated by MP"
+   }
+  ],
+  "unresolved": "No separate summit figure."
+ },
+ {
+  "id": "co_southeast_face_3",
+  "trailhead": "La Garita TH",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "La Garita TH",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/109212022"
+    ],
+    "note": "MP names the La Garita TH; no elevation stated"
+   },
+   {
+    "type": "Junction",
+    "name": "Saddle between Twin Peaks and Point 12,086",
+    "distMi": 3.8,
+    "sources": [
+     "https://www.mountainproject.com/area/109212022"
+    ],
+    "note": "MP: 3.8 mi on Trail 866"
+   },
+   {
+    "type": "Base",
+    "name": "Summit tower base",
+    "distMi": 5.0,
+    "sources": [
+     "https://www.mountainproject.com/area/109212022"
+    ],
+    "note": "3.8 mi trail plus 1.2 mi west, both stated by MP"
+   }
+  ],
+  "unresolved": "No separate summit figure."
+ },
+ {
+  "id": "co_crestone_needle_south_face",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Crestone Needle: Cottonwood vs South Colony approaches unclear; 14ers.com gives only round trips from start points, no one-way distance stated."
+ },
+ {
+  "id": "co_ellingwood_ledges",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Crestone Needle: only 2.5 hours stated to the first pitch, no distance."
+ },
+ {
+  "id": "co_kit_carson_peak_via_challenger",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Kit Carson: 14ers.com tables give Willow Lake as 5.5 mi on one page and 4 mi on another under an RT column; conflicting, left out."
+ },
+ {
+  "id": "co_north_ridge_of_kit_carson",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Kit Carson: Willow Creek TH 8,850 ft; Willow Lake distance conflicts across 14ers.com pages (4 mi, 5.5 mi, 9.5 RT) so left out."
+ },
+ {
+  "id": "co_grizzly_peak_grizzly_couloir",
+  "trailhead": "Grizzly trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Grizzly trailhead",
+    "elev": 10560,
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/route/105762594"
+    ],
+    "note": "MP route page"
+   },
+   {
+    "type": "Water",
+    "name": "Grizzly Lake",
+    "elev": 12400,
+    "distMi": 3.5,
+    "sources": [
+     "https://www.mountainproject.com/route/105762594"
+    ],
+    "note": "MP: 3.5 mi up the trail"
+   }
+  ],
+  "unresolved": "No stated distance to the summit (13,988 ft); couloir snow start not given as a distance."
+ },
+ {
+  "id": "co_grizzly_peak_south_ridge_from_garfield_peak",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Different approach from Garfield Peak; no published distance found."
+ },
+ {
+  "id": "co_la_plata_peak_northwest_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "La Plata: CMC gives 9.25 mi without saying round trip or naming points; 14ers.com page found describes Ellingwood Ridge; no point distances."
+ },
+ {
+  "id": "co_southeast_ridge",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "La Plata: no published distance found."
+ },
+ {
+  "id": "co_hon_solo",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Silver Basin Main Buttress: MP gives no distance or trailhead."
+ },
+ {
+  "id": "co_nate_s_fate",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Silver Basin Main Buttress: MP gives no distance or trailhead."
+ },
+ {
+  "id": "co_deadbeat_mom_s_club",
+  "trailhead": "Slavonia Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Slavonia Trailhead",
+    "elev": 8400,
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r02/mbrtb/recreation/trails/slavonia-trailhead-trail-115011611162"
+    ],
+    "note": "FS lists 8,400 ft; another listing 8,480"
+   },
+   {
+    "type": "Water",
+    "name": "Gilpin Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/106395051"
+    ],
+    "note": "MP: 4 miles; crag lies south of the lake, no distance past it"
+   }
+  ],
+  "unresolved": "No stated distance to the base beyond the lake."
+ },
+ {
+  "id": "co_rumors_and_lies",
+  "trailhead": "Slavonia Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Slavonia Trailhead",
+    "elev": 8400,
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r02/mbrtb/recreation/trails/slavonia-trailhead-trail-115011611162"
+    ],
+    "note": "FS lists 8,400 ft; another listing 8,480"
+   },
+   {
+    "type": "Water",
+    "name": "Gilpin Lake",
+    "distMi": 4,
+    "sources": [
+     "https://www.mountainproject.com/area/106395051"
+    ],
+    "note": "MP: 4 miles; crag lies south of the lake, no distance past it"
+   }
+  ],
+  "unresolved": "No stated distance to the base beyond the lake."
+ },
+ {
+  "id": "co_east_face_south_summit_block",
+  "trailhead": "Slavonia Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Slavonia Trailhead",
+    "elev": 8400,
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r02/mbrtb/recreation/trails/slavonia-trailhead-trail-115011611162"
+    ],
+    "note": "FS 8,400 ft"
+   },
+   {
+    "type": "Water",
+    "name": "Mica Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.mountainproject.com/area/113319264/mica-basin"
+    ],
+    "note": "MP: 1.5 mi on Gilpin Lake Trail plus 2.7 mi on Mica Basin trail; another source says 3.8 mi"
+   }
+  ],
+  "unresolved": "No distance from Mica Lake to the peak or its saddle."
+ },
+ {
+  "id": "co_south_ridge_10",
+  "trailhead": "Slavonia Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Slavonia Trailhead",
+    "elev": 8400,
+    "distMi": 0,
+    "sources": [
+     "https://www.fs.usda.gov/r02/mbrtb/recreation/trails/slavonia-trailhead-trail-115011611162"
+    ],
+    "note": "FS 8,400 ft"
+   },
+   {
+    "type": "Water",
+    "name": "Mica Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.mountainproject.com/area/113319264/mica-basin"
+    ],
+    "note": "MP: 1.5 mi on Gilpin Lake Trail plus 2.7 mi on Mica Basin trail; another source says 3.8 mi"
+   }
+  ],
+  "unresolved": "No distance from Mica Lake to the peak or its saddle."
+ },
+ {
+  "id": "co_split_turret_left",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Sawtooth Range: no distance; routes' location along the ridge unknown."
+ },
+ {
+  "id": "co_west_ridge_5",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Sawtooth Range: no distance found."
+ },
+ {
+  "id": "co_power_tools_are_people_too",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Wasatch Mountain Walls: only 'roughly 1.5 hour' approach stated; Bear Creek Falls 2.2-2.5 mi sources disagree and the wall is beyond it."
+ },
+ {
+  "id": "co_wildfire",
+  "trailhead": "",
+  "waypoints": [],
+  "unresolved": "Wasatch Mountain Walls: only 'roughly 1.5 hour' approach stated, no distance."
+ }
+]

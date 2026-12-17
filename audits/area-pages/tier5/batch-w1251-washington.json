@@ -1,0 +1,51 @@
+{
+ "wa_f_wolf_block": {
+  "_expect": {
+   "name": "Wolf Block",
+   "region": "Washington"
+  },
+  "blurb": "Wolf Block is a crag near North Bend. It has six roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126922445/wolf-block",
+    "https://www.mountainproject.com/area/123607801/world-wall-2-and-the-black-forest"
+   ]
+  }
+ },
+ "wa_french_exit_boulder": {
+  "_expect": {
+   "name": "French Exit Boulder",
+   "region": "Washington"
+  },
+  "blurb": "French Exit Boulder is a bouldering spot near Skykomish. Its problems are graded from V0 to V4.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118691663/french-exit-boulder",
+    "https://www.mountainproject.com/area/108277314/420-zone"
+   ]
+  }
+ },
+ "wa_heel_hook_rock": {
+  "_expect": {
+   "name": "Heel Hook Rock",
+   "region": "Washington"
+  },
+  "blurb": "Heel Hook Rock is a bouldering spot near Leavenworth. It has six problems graded from V0 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106527726/heel-hook-rock",
+    "https://www.mountainproject.com/area/106527628/swiftwater-picnic-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_fci_splash_zone": "stub page (no description or directions) and filed under Deception Pass (state park)",
+  "wa_girls_club": "page list includes a 'Girls Club Project' V6-7 placeholder entry that sets the top grade; stub-like page",
+  "wa_green_wall_2": "place: Mt Erie / Anacortes Community Forest Lands",
+  "wa_helm_the": "within 0.5 km of Bridge Creek Wall (golden eagle closure buffer); page lists 5.13a vs stored top 5.12",
+  "wa_hexxus_boulder": "parent Bouldering in Icicle Creek says some sectors are private/privatized (mixed or unclear ownership), page silent on this crag's land"
+ },
+ "_conflicts": {
+  "wa_french_exit_boulder": "page lists 5 problems vs stored 6 (no-count form used); stored rock granodiorite vs page 'granite', rock not named"
+ }
+}

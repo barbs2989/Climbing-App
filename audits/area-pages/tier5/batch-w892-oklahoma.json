@@ -1,0 +1,60 @@
+{
+  "ok_cedar_rock": {
+    "_expect": {
+      "name": "Cedar Rock",
+      "region": "Oklahoma"
+    },
+    "blurb": "Cedar Rock is an east-facing granite crag near Indiahoma. It has six roped routes graded from 5.6 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114156773/cedar-rock",
+        "https://www.mountainproject.com/area/106426609/charons-gardens"
+      ]
+    }
+  },
+  "ok_secret_agent_dome": {
+    "_expect": {
+      "name": "Secret Agent Dome",
+      "region": "Oklahoma"
+    },
+    "blurb": "Secret Agent Dome is a granite crag near Indiahoma. It has six roped routes graded from 5.7 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112389430/secret-agent-dome",
+        "https://www.mountainproject.com/area/106426609/charons-gardens"
+      ]
+    }
+  },
+  "ok_tiny_bubbles": {
+    "_expect": {
+      "name": "Tiny Bubbles",
+      "region": "Oklahoma"
+    },
+    "blurb": "Tiny Bubbles is a granite crag near Indiahoma. It has six roped routes graded from 5.5 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105866711/tiny-bubbles",
+        "https://www.mountainproject.com/area/106426609/charons-gardens"
+      ]
+    }
+  },
+  "ok_daddy_dangler": {
+    "_expect": {
+      "name": "Daddy Dangler",
+      "region": "Oklahoma"
+    },
+    "blurb": "Daddy Dangler is a sandstone bouldering spot near Mannford. It has six problems graded from V0 to V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/123632903/daddy-dangler",
+        "https://www.mountainproject.com/area/123632884/lower-stones"
+      ]
+    }
+  },
+  "_skipped": {
+    "ok_big_whiskey": "list mixes a boulder problem with roped routes; count would mislead",
+    "ok_moon_rock": "page calls its map location a best guess",
+    "ok_breakfast_boulders": "only matching page is Morning Glow Wall (AKA Breakfast Boulders) under McGee Creek (earlier batch recorded a ranger-station permit); it lists ten problems against input six, identity unsure",
+    "ok_picnic_wall": "page calls its map location a best guess; list mixes boulder problems with roped routes"
+  }
+}

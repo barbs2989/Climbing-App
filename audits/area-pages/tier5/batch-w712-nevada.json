@@ -1,0 +1,41 @@
+{
+  "nv_the_x_cave": {
+    "_expect": {"name": "The X-Cave", "region": "Nevada"},
+    "blurb": "The X-Cave is an east-facing limestone crag near Las Vegas. It has six roped routes, graded from 5.10 to 5.13.",
+    "review": {"sources": ["https://www.mountainproject.com/area/122024377/the-x-cave", "https://www.mountainproject.com/area/113755154/southern-nevada"]}
+  },
+  "nv_20_degree_wall": {
+    "_expect": {"name": "20 Degree Wall", "region": "Nevada"},
+    "blurb": "20 Degree Wall is a sandstone bouldering spot at Red Rocks, near Las Vegas. It has six problems, graded from V0 to V8.",
+    "review": {"sources": ["https://www.mountainproject.com/area/107338314/20-degree-wall", "https://www.mountainproject.com/area/106657528/red-spring-boulders"]}
+  },
+  "nv_basin_wall_and_outlaw_wall": {
+    "_expect": {"name": "Basin Wall and Outlaw Wall", "region": "Nevada"},
+    "blurb": "Basin Wall and Outlaw Wall is a sandstone crag at Red Rocks, near Las Vegas. It has six roped routes, graded from 5.9 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/106151357/basin-wall-and-outlaw-wall", "https://www.mountainproject.com/area/105731951/mount-wilson"]}
+  },
+  "nv_ballin_alley_the": {
+    "_expect": {"name": "Ballin' Alley, The", "region": "Nevada"},
+    "blurb": "The Ballin' Alley is a limestone crag in the Mormon Mountains, near Mesquite. It has six roped routes, graded from 5.10 to 5.14.",
+    "review": {"sources": ["https://www.mountainproject.com/area/106626907/the-ballin-alley", "https://www.mountainproject.com/area/108685644/mormon-mountains"]}
+  },
+  "nv_boulder_a_2": {
+    "_expect": {"name": "Boulder A", "region": "Nevada"},
+    "blurb": "Boulder A is a bouldering spot south of Reno. It has six problems, graded from V0 to V5.",
+    "review": {"sources": ["https://www.mountainproject.com/area/106308020/boulder-a", "https://www.mountainproject.com/area/106303125/washoe-boulders"]}
+  },
+  "nv_cauldron_wall": {
+    "_expect": {"name": "Cauldron Wall", "region": "Nevada"},
+    "blurb": "Cauldron Wall is a sandstone crag at Red Rocks, near Las Vegas. It has six roped routes, graded from 5.9 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/112081242/cauldron-wall", "https://www.mountainproject.com/area/105731945/icebox-canyon"]}
+  },
+  "nv_cowpie_boulder": {
+    "_expect": {"name": "Cowpie Boulder", "region": "Nevada"},
+    "blurb": "Cowpie Boulder is a bouldering spot north of Reno. It has six problems, graded from V3 to V9.",
+    "review": {"sources": ["https://www.mountainproject.com/area/106302552/cowpie-boulder", "https://www.mountainproject.com/area/106302452/pig-rock-area"]}
+  },
+  "_skipped": {
+    "nv_chudo_area": "its own page and its parent pages (East Side / West Side) carry an Access Issue box: construction zone, keep a low profile"
+  },
+  "_conflicts": {}
+}

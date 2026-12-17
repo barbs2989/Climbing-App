@@ -1,0 +1,443 @@
+[
+ {
+  "id": "or_strawberry_mountain_strawberry_basin_trail",
+  "area_id": "or_strawberry_mountain",
+  "state": "Oregon",
+  "peak": "Strawberry Mountain",
+  "route": "Strawberry Basin Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 44.3123,
+   "lng": -118.7166,
+   "elevation_ft": 9042
+  },
+  "stored": {
+   "gain_ft": 3320,
+   "dist_km": 10.3
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Strawberry Basin Trail to Summit Trail",
+   "grade": "Class 1",
+   "trailhead": "Strawberry Campground / Strawberry Basin TH (long route); Roads End (short route)",
+   "sources": [
+    "https://www.oregonhikers.org/field_guide/Strawberry_Mountain_(from_Roads_End)_Hike",
+    "https://www.summitpost.org/strawberry-basin/157148",
+    "https://en.wikipedia.org/wiki/Strawberry_Mountain_(Oregon)"
+   ],
+   "note": "SummitPost Strawberry Basin: ~6.4 mi to the summit, +3,320 ft, from Strawberry Campground (about 12.8 mi RT, near the 12.6 candidate). Oregon Hikers Roads End route: 7.5 mi RT, +1,200 ft. Summit 9,042 per candidate (other sources 9,038). Self-issued wilderness permit at the kiosk; water scarce up high."
+  }
+ },
+ {
+  "id": "sd_black_elk_peak_black_elk_peak_trail",
+  "area_id": "sd_black_elk_peak",
+  "state": "South Dakota",
+  "peak": "Black Elk Peak",
+  "route": "Black Elk Peak Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 43.8658,
+   "lng": -103.5324,
+   "elevation_ft": 7244
+  },
+  "stored": {
+   "gain_ft": 1500,
+   "dist_km": 5.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Trail 9 (Sylvan Lake)",
+   "grade": "Class 1",
+   "trailhead": "Sylvan Lake, Custer State Park (east-side lot)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Black_Elk_Peak",
+    "https://highpoint.guide/sd/"
+   ],
+   "note": "The catalog area has only one ice route and no Trail 9 walk. highpoint.guide gives ~1500 ft total gain (the candidate said 1100). Park pass needed."
+  }
+ },
+ {
+  "id": "tn_mount_le_conte_alum_cave_trail",
+  "area_id": "tn_mount_le_conte",
+  "state": "Tennessee",
+  "peak": "Mount Le Conte",
+  "route": "Alum Cave Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 35.6542,
+   "lng": -83.4367,
+   "elevation_ft": 6593
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "Alum Cave Trail",
+   "grade": "Class 1",
+   "trailhead": "Alum Cave trailhead, Newfound Gap Road (trailhead not named on the pages I read)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Le_Conte_(Tennessee)",
+    "https://www.lecontelodge.com/trails"
+   ],
+   "note": "4.9 mi (Wikipedia) or 5 mi (lodge) one way, so about 10 mi rt, not 11. Gain not read. Trail goes to LeConte Lodge; High Top is the summit."
+  }
+ },
+ {
+  "id": "tn_mount_le_conte_rainbow_falls_trail",
+  "area_id": "tn_mount_le_conte",
+  "state": "Tennessee",
+  "peak": "Mount Le Conte",
+  "route": "Rainbow Falls Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 35.6542,
+   "lng": -83.4367,
+   "elevation_ft": 6593
+  },
+  "stored": {
+   "gain_ft": 4000,
+   "dist_km": 10.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Rainbow Falls Trail",
+   "grade": "Class 1",
+   "trailhead": "Rainbow Falls trailhead, Cherokee Orchard Road, Gatlinburg",
+   "sources": [
+    "https://www.nps.gov/thingstodo/leconte-via-rainbow-falls-trail.htm",
+    "https://en.wikipedia.org/wiki/Mount_Le_Conte_(Tennessee)"
+   ],
+   "note": "NPS (opened): 13 mi round trip, strenuous, from the trailhead on Cherokee Orchard Road; falls at about 2.2 mi; Wikipedia says 6.6 mi each way. NPS gives no gain; the 4,000 ft is from third-party snippets and unconfirmed. Trail continues past the Bullhead, Alum Cave and Trillium Gap junctions to the lodge area."
+  }
+ },
+ {
+  "id": "tn_mount_le_conte_boulevard_trail",
+  "area_id": "tn_mount_le_conte",
+  "state": "Tennessee",
+  "peak": "Mount Le Conte",
+  "route": "Boulevard Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 35.6542,
+   "lng": -83.4367,
+   "elevation_ft": 6593
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 12.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "Boulevard Trail",
+   "grade": "Class 1",
+   "trailhead": "Newfound Gap (Appalachian Trail), or the Boulevard junction on the AT",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Le_Conte_(Tennessee)",
+    "https://www.lecontelodge.com/trails"
+   ],
+   "note": "8.0 mi (Wikipedia) or 8.1 mi (lodge) from Newfound Gap; 5.4 mi from the AT junction. Lodge page says it is the longest route and fully exposed to high-elevation weather. Class 1-2 in the candidate; trail walking is Class 1."
+  }
+ },
+ {
+  "id": "tn_mount_le_conte_trillium_gap_trail",
+  "area_id": "tn_mount_le_conte",
+  "state": "Tennessee",
+  "peak": "Mount Le Conte",
+  "route": "Trillium Gap Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 35.6542,
+   "lng": -83.4367,
+   "elevation_ft": 6593
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": 10.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft"
+  ],
+  "earlier_research": {
+   "route": "Trillium Gap Trail",
+   "grade": "Class 1",
+   "trailhead": "Grotto Falls trailhead (Trillium Gap parking)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Le_Conte_(Tennessee)",
+    "https://www.lecontelodge.com/trails"
+   ],
+   "note": "Lodge: 6.7 mi from Grotto Falls trailhead; Wikipedia: 6.5 mi from the Trillium Gap lot, 8.9 mi from the standard start. Gain not stated."
+  }
+ },
+ {
+  "id": "tx_el_capitan_via_guadalupe_peak_trail",
+  "area_id": "tx_el_capitan",
+  "state": "Texas",
+  "peak": "El Capitan",
+  "route": "via Guadalupe Peak Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 31.8772,
+   "lng": -104.8581,
+   "elevation_ft": 8085
+  },
+  "stored": {
+   "gain_ft": 3035,
+   "dist_km": 6.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "El Capitan via Guadalupe Peak Trail (off-trail)",
+   "grade": "Class 3",
+   "trailhead": "Pine Springs trailhead, Guadalupe Peak Trail, leaving it ~250-300 ft below Guadalupe Peak",
+   "sources": [
+    "https://www.theoutbound.com/texas/hiking/summit-el-capitan-in-guadalupe-mountain-np",
+    "https://summitpost.org/el-capitan-bushwack-from-guadalupe-peak-trail/169637",
+    "https://en.wikipedia.org/wiki/El_Capitan_(Texas)"
+   ],
+   "note": "No trail. The Outbound lists 8.14 mi, 3,035 ft from the Guadalupe Peak trailhead, leaving the peak trail below Guadalupe's summit and crossing several ridges. 'South Ridge' is not an established name. Search snippets (unopened) rate SummitPost's East Gully class 2/3 with a cliff-band crux; Class 3 kept as an estimate. Cacti and brush: long pants."
+  }
+ },
+ {
+  "id": "tx_emory_peak_emory_peak_trail",
+  "area_id": "tx_emory_peak",
+  "state": "Texas",
+  "peak": "Emory Peak",
+  "route": "Emory Peak Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 29.2459,
+   "lng": -103.3051,
+   "elevation_ft": 7825
+  },
+  "stored": {
+   "gain_ft": 2500,
+   "dist_km": 8.4
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Emory Peak Trail",
+   "grade": "Class 3 (final ~25 ft)",
+   "trailhead": "Chisos Basin trailhead (Pinnacles Trail, then Emory Peak spur)",
+   "sources": [
+    "https://www.nps.gov/places/emory-peak-trail.htm",
+    "https://www.earthtrekkers.com/EMORY-PEAK-HIKE-BIG-BEND-NATIONAL-PARK/",
+    "https://en.wikipedia.org/wiki/Emory_Peak"
+   ],
+   "note": "NPS: 10.5 mi rt, about 2,500 ft, 6-8 hr; Pinnacles Trail 3.8 mi to the spur, then 1.4 mi to the peak; the last 25 ft is an exposed rock scramble with no rope or handholds. Earth Trekkers: 10.4 mi, 2,440 ft. Avoid in thunderstorms."
+  }
+ },
+ {
+  "id": "tx_guadalupe_peak_guadalupe_peak_trail",
+  "area_id": "tx_guadalupe_peak",
+  "state": "Texas",
+  "peak": "Guadalupe Peak",
+  "route": "Guadalupe Peak Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 31.8912,
+   "lng": -104.8605,
+   "elevation_ft": 8751
+  },
+  "stored": {
+   "gain_ft": 3000,
+   "dist_km": 6.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Guadalupe Peak Trail",
+   "grade": "Class 1",
+   "trailhead": "Pine Springs trailhead, beside the visitor center",
+   "sources": [
+    "https://highpoint.guide/tx/",
+    "https://en.wikipedia.org/wiki/El_Capitan_(Texas)"
+   ],
+   "note": "TX highpoint. highpoint.guide gives 8.5 mi rt and 3000 ft. The Wikipedia El Capitan page confirms the 4.5-mile Guadalupe Peak Trail, so the second source is indirect. NPS page timed out."
+  }
+ },
+ {
+  "id": "ut_bald_mountain_summit_bald_mountain_trail",
+  "area_id": "ut_bald_mountain_summit",
+  "state": "Utah",
+  "peak": "Bald Mountain",
+  "route": "Bald Mountain Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.699,
+   "lng": -110.902,
+   "elevation_ft": 11943
+  },
+  "stored": {
+   "gain_ft": 1250,
+   "dist_km": 2.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Bald Mountain Trail (standard)",
+   "grade": "Class 1",
+   "trailhead": "Bald Mountain TH, Hwy 150 at Bald Mountain Pass (~10,700 ft)",
+   "sources": [
+    "https://summitpost.org/bald-mountain/151805",
+    "https://visitutah.com/articles/hike-bald-mountain",
+    "https://en.wikipedia.org/wiki/Bald_Mountain_(Utah)"
+   ],
+   "note": "Candidate coords (40.6742,-110.8742) were off; summitpost 40.6990,-110.9020. Sources give 1.4-2 mi each way, ~1,250 ft. Elevation 11,940-11,948 by source."
+  }
+ },
+ {
+  "id": "ut_ben_lomond_summit_ben_lomond_trail_north_skyline",
+  "area_id": "ut_ben_lomond_summit",
+  "state": "Utah",
+  "peak": "Ben Lomond",
+  "route": "Ben Lomond Trail (North Skyline)",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 41.3632737,
+   "lng": -111.9604982,
+   "elevation_ft": 9716
+  },
+  "stored": {
+   "gain_ft": 3671,
+   "dist_km": 12.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Ben Lomond Trail (North Skyline)",
+   "grade": "Class 1",
+   "trailhead": "Ben Lomond TH / North Ogden Pass (North Skyline Trail, Right Fork North Ogden Canyon)",
+   "sources": [
+    "https://www.theoutbound.com/utah/hiking/hike-the-ben-lomond-trail",
+    "https://summitpost.org/skyline-trail-north-ogden-pass/162320",
+    "https://en.wikipedia.org/wiki/Ben_Lomond_Peak"
+   ],
+   "note": "Trail crosses the summit; summitpost says ~8 mi each way, Class 1, 3,500 ft. Four trailheads per Wikipedia. Coordinates not read."
+  }
+ },
+ {
+  "id": "ut_box_elder_peak_dry_creek_trail",
+  "area_id": "ut_box_elder_peak",
+  "state": "Utah",
+  "peak": "Box Elder Peak",
+  "route": "Dry Creek Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.4898,
+   "lng": -111.6964,
+   "elevation_ft": 11101
+  },
+  "stored": {
+   "gain_ft": 6100,
+   "dist_km": 10.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Box Elder Peak from Deer Creek / Dry Creek (Alpine)",
+   "grade": "Class 1+/2",
+   "trailhead": "Dry Creek canyon (Alpine side)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Box_Elder_Peak_(Utah_County,_Utah)",
+    "https://www.theoutbound.com/utah/hiking/dry-creek-trail-to-box-elder-peak",
+    "https://summitpost.org/south-slopes-via-dry-creek/163932"
+   ],
+   "note": "Outbound gives 13.42 mi RT and 6,119 ft from Dry Creek; Summitpost's Dry Creek route runs trail up Dry Creek to the north cirque then the south slopes. Wikipedia's 9 mi / 5,400 ft is shorter; trust GPS figure. Use only Utah County Box Elder (Wasatch), not the Wellsvilles one. Coordinates from Wikipedia."
+  }
+ }
+]

@@ -1,0 +1,13 @@
+{
+ "tn_funky_blocs": {"_expect": {"name": "Funky Blocs", "region": "Tennessee"}, "blurb": "Funky Blocs is a bouldering spot near Signal Mountain. It has five problems graded from V2 to V6.", "review": {"sources": ["https://www.mountainproject.com/area/124669316/funky-blocs", "https://www.mountainproject.com/area/121800803/upper-middle-creek"]}},
+ "tn_font_bloc": {"_expect": {"name": "Font Bloc", "region": "Tennessee"}, "blurb": "Font Bloc is a bouldering spot near Signal Mountain. It has five problems graded from V1 to V3.", "review": {"sources": ["https://www.mountainproject.com/area/125362841/font-bloc", "https://www.mountainproject.com/area/121800803/upper-middle-creek"]}},
+ "_skipped": {
+  "tn_stallion_cave": "Deep Creek (skip list)",
+  "tn_willie_world": "Deep Creek (skip list)",
+  "tn_funhouse_boulder": "Stone Fort (skip list: private, sign-in and fee)",
+  "tn_moat_the": "its page says the area closes seasonally for peregrine falcon nesting",
+  "tn_rocket_slab": "Foster Falls (skip list)",
+  "tn_shaman_cave_the": "Denny East / Denny Cove (skip list)"
+ },
+ "_conflicts": {}
+}

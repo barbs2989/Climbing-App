@@ -1,0 +1,35 @@
+{
+ "wa_glacier_peak_wilderness": {
+  "_expect": {
+   "name": "Glacier Peak Wilderness",
+   "region": "Washington"
+  },
+  "blurb": "Glacier Peak Wilderness covers a stretch of the North Cascades east of the Cascade crest. The climbing is mostly alpine and trad, often on lesser peaks, with a scramble or two, and routes range from class 4 and easy fifth class up to 5.10. The Gunsight Range holds the most climbs and is a cluster of granite spires with steep crack and face routes. Itswoot Crag, Mount David and White Chuck Mountain are other places with climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120288416/glacier-peak-wilderness",
+    "https://www.mountainproject.com/area/106324284/the-gunsight-range"
+   ]
+  }
+ },
+ "wa_wildcat_creek": {
+  "_expect": {
+   "name": "Wildcat Creek",
+   "region": "Washington"
+  },
+  "blurb": "Wildcat Creek is a group of three walls on the Tieton River in south-central Washington, facing mostly north. Wildcat Wall holds the most climbs and is a wall of tall columns with cracks and a few sport lines. The Honeycomb Buttress and The Beehive lean toward sport, with slab and slightly overhanging climbing on the sides and ends of horizontal columns. Grades run from 5.8 to 5.12, with the weight at 5.10 and 5.11. The Honeycomb Buttress gets little to no sun, and Wildcat Wall stays shaded until late afternoon in late spring.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126297525/wildcat-creek?print=1",
+    "https://www.mountainproject.com/area/105983216/wildcat-wall",
+    "https://www.mountainproject.com/area/107292508/the-honeycomb-buttress"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_main_area_2": "pages for the plateau and this area give almost no character, and the second page is about the parent plateau",
+  "wa_serene_area_boulders": "the region page is usable but the other pages are about the parent Gold Bar area or a single boulder",
+  "wv_entrance_boulder_area": "pages disagree on which Rock City area it belongs to and give no description of the area itself",
+  "wv_junction_boulders": "only one usable page; the other pages are about the parent management area or would not load"
+ }
+}

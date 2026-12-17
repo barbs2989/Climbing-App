@@ -1,0 +1,34 @@
+{
+ "or_vv_staender_ridge": {
+  "_expect": {
+   "name": "(vv)Staender Ridge",
+   "region": "Oregon"
+  },
+  "blurb": "Staender Ridge is a line of rock spires in Smith Rock State Park in Central Oregon, standing above an irrigation canal and in view from the turnaround at the end of the park road. From the low end, the formations run Adit Rock, Control Tower, Independence Tower, The Mole, Bette's Needles, Flat Top and Staender Summit. Both trad and sport routes are found here, and most formations need only one or two pitches to reach the top. The newer sport lines are on the lower formations around Adit Rock. Climbs run from about 5.4 to 5.12, with the bulk between 5.7 and 5.10. Rock quality swings widely. Spring and fall are the main seasons; summer can be hot and winter snow often covers the rock.",
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/152521/smith-staender-ridge.html",
+    "https://www.mountainproject.com/area/105843062/adit-rock"
+   ]
+  }
+ },
+ "tn_collegedale_park": {
+  "_expect": {
+   "name": "Collegedale Park",
+   "region": "Tennessee"
+  },
+  "blurb": "Collegedale Park is a small park in Collegedale, Tennessee, near Southern Adventist University and not far from Chattanooga. It combines boulder problems with bolted sport routes and a few top-rope areas. The boulders mostly fall between V1 and V3, while the roped climbs run from about 5.6 to 5.10. Goliath wall holds the most climbs. At the university's Student Park, the Goliath Wall is a cleared former quarry with more than 200 horizontal feet of climbing, on faces roughly 40 to 60 feet tall, graded 5.6 to 5.10+. The smaller sub-areas include Huck and Chuck boulder, Roadside Wall and Topside boulder.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105842458/collegedale-park",
+    "https://www.southern.edu/academics/pehw/outdoor-programming/facilities/goliath-wall.html"
+   ]
+  }
+ },
+ "_skipped": {
+  "pa_gifford_pinchot_state_park": "Only one fetched page (Hiking Project, about the park's diabase boulders); no second page about climbing there, and nothing confirms bouldering is allowed.",
+  "qc_eric_boulders": "Only a parent (Les Hommes) page was fetched; no page about the Eric boulders themselves.",
+  "tn_a_the_towers": "Only parent (Sunset Park) pages; the sector page gives a route count and coordinates only.",
+  "tn_t_wall_bouldering": "Only the Prentice Cooper parent page mentions it; no page about T Wall Bouldering itself."
+ }
+}

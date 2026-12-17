@@ -1,0 +1,564 @@
+{
+ "ma_water_from_an_ancient_well": {
+  "area": "ma_acorn_face_squirrel_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Take any Acorn Wall route to the ledge above. The ledge is loose and has no anchors below pitch 2, so belay off nearby trees. Start of pitch 2 is at the far left of this ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "anchor": "bolted anchor",
+    "crux": true,
+    "notes": "Bolts lead through a run of roofs and ledges, ending on a little ledge with a bolted anchor. Groundfall is possible in a few places."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "anchor": "bolted anchor",
+    "notes": "Climb a pillar (hornets live on its left side), then some roofs with cruxy moves, to bolted anchors on a big ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10b",
+    "anchor": "bolted anchor",
+    "notes": "Short pitch to a bolted anchor; top-roping it saves time."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121467099"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121467099": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ma_water_from_an_ancient_well.txt"
+   },
+   "changed": "Four pitches as numbered; pitch 1 is any neighbouring route up to the ledge so has no grade. No rappel table.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "md_hard_up_direct": {
+  "area": "md_sign_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 15,
+    "anchor": "bolts with chains",
+    "notes": "Up a left-facing corner and face to the white streak under the sign, then step left to chains. Sometimes a little vegetation."
+   },
+   {
+    "pitch": "2",
+    "notes": "Slant up-left on the steep ramp, then step out left around an overhanging block beside the main rappel chains and mount it to reach the foot of a vertical crack. Gear or clips near the chains add drag if you link pitches 2 and 3, which is recommended."
+   },
+   {
+    "pitch": "3",
+    "anchor": "tree",
+    "notes": "About 10 ft of vertical crack, then it leads left up a steep right-facing ramp onto a wide platform. Watch for loose rock. A wide crack on an outside corner (about 6 ft) leads left onto a wide low-angle face and up to a boulder-strewn ledge with a tree."
+   },
+   {
+    "pitch": "4",
+    "anchor": "main rappel chains",
+    "notes": "Behind the tree, a squeeze chimney (roughly 8 ft), then the crack system for around 20 ft past two trees into the wide chimney. The main rappel chains hang on its left back wall."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107720049"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107720049": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/md_hard_up_direct.txt"
+   },
+   "changed": "Four pitches; only pitch 1 has a length given (about 50 ft). No grades per pitch in the text.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_waterfall_gully": {
+  "area": "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3",
+    "anchor": "ice ledge",
+    "notes": "Ice up to a ledge for a belay, then traverse a snow patch to reach the crux gully."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4",
+    "lengthM": 45,
+    "anchor": "rock belay",
+    "crux": true,
+    "notes": "An impressive gully, sheltered from wind, WI4 (WI4+ if you go left). Top out to a good belay on a rock. Turning back is possible from here; anyone not through the crux by noon should retreat."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110041244"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110041244": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_waterfall_gully.txt"
+   },
+   "changed": "Two pitches with grades and the crux length. Further snow gully and descent options left out.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "me_a_m_c_route_variation": {
+  "area": "me_tumbledown_mtn_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 52,
+    "anchor": "2-bolt anchor on a tree ledge",
+    "notes": "Start on the left crack and drift right via a weakness holding a vertical crack, then across the face past flakes and bushes to a tree ledge. The right-hand crack is a committing alternative at 5.7 R."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6+ PG13",
+    "lengthM": 43,
+    "anchor": "2-bolt anchor",
+    "notes": "Straight up the face on more cracks and flakes to an anchor below a big tree-filled ledge. Some hollow flakes about 40 ft up are a concern. Scramble 20 ft to the tree ledge to belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.4",
+    "lengthM": 46,
+    "anchor": "tree",
+    "notes": "Crack-filled face, then just right of the exposed arete, past a big ledge to a tree belay on a good ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112058667"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112058667": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_a_m_c_route_variation.txt"
+   },
+   "changed": "Three pitches with grades and lengths (feet converted); the alternative right crack for pitch 1 is in the notes.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "me_buck_s_ledge_event_horizon": {
+  "area": "me_buck_s_ledge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 14,
+    "bolts": 4,
+    "anchor": "rappel station",
+    "notes": "Flakes, jugs and rails up an overhanging wall, finishing with a mantle onto a tree ledge. It is an existing route."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 35,
+    "bolts": 9,
+    "anchor": "rappel station",
+    "notes": "Up and left onto the slab; tricky moves to the fifth bolt, then a long runout on nearly walkable ground to the sixth clip. A tricky boulder problem leads to a ledge and a last burly overhang to the belay ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11d",
+    "lengthM": 32,
+    "bolts": 9,
+    "anchor": "rappel station",
+    "crux": true,
+    "notes": "Steep (a free-hanging rappel). Slab moves to a mantle, juggy overhanging flakes, then a bouldery crux and a rest ledge. More overhangs on edges and jugs, then a rightward slab traverse above the big overhang to the headwall and a second, crimpy crux."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 32,
+    "bolts": 6,
+    "anchor": "anchor near the summit",
+    "notes": "Thin slab easing into very low-angle terrain to a last overhang (5.7) just under the summit; mantle onto it. From the anchor the summit is a 50 ft hike uphill."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126494661"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126494661": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_buck_s_ledge_event_horizon.txt"
+   },
+   "changed": "Four pitches with grades, lengths (feet converted), bolt counts. Four rappels, no per-station detail.",
+   "pitch_count_found": 4,
+   "other_findings": "Stored length 114 m; pitch lengths sum to about 110 m. Text says rappels need a 70 m rope."
+  }
+ },
+ "me_c_main_face_echoes_of_life": {
+  "area": "me_c_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 24,
+    "bolts": 7,
+    "anchor": "bolt anchor",
+    "crux": true,
+    "notes": "Straight up past the first bolt to a bulge or overlap; pulling it to clip the second bolt is the crux. Continue up and left onto easy slab to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.4",
+    "lengthM": 24,
+    "bolts": 5,
+    "anchor": "bolt anchor",
+    "notes": "Low-angle, well-featured slab to an anchor beneath the headwall."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120600244"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120600244": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_c_main_face_echoes_of_life.txt"
+   },
+   "changed": "Two pitches with grades, bolts and lengths.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "me_green_mt_breakdown": {
+  "area": "me_precipice_aka_the_south_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 15,
+    "anchor": "gear, semi-hanging",
+    "notes": "Begin on a neighbouring corner route, and after 50 ft cross up right to broken cracks and a semi-hanging gear belay on a ledge."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Follow a corner and ramp to a small roof; pulling it is the crux. Then face climbing to a belay ledge with a two-bolt anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106616203"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106616203": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_green_mt_breakdown.txt"
+   },
+   "changed": "Two pitches; no grades per pitch.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "me_my_time": {
+  "area": "me_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted rappel anchor",
+    "notes": "Arching right-facing corner to its top, continue right to a left-facing flake beside a small maple in the crack. Move 30 ft right to a rappel anchor on the belay ledge, from which a 60 m rope reaches the ground."
+   },
+   {
+    "pitch": "2",
+    "bolts": 2,
+    "anchor": "anchor on a sloping ledge",
+    "notes": "Traverse right along a dike; small cams and tricams fit if you look. Before the white pine, look up for two bolts leading to the anchor."
+   },
+   {
+    "pitch": "3",
+    "bolts": 6,
+    "anchor": "bolted rappel anchor",
+    "notes": "Six bolts straight up, then left after the last one. Fairly runout, and the bolts blend into the rock. A bolted alternate finish at about 5.5 reaches the same anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106411946"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106411946": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_my_time.txt"
+   },
+   "changed": "Three pitches as numbered; no grades or lengths. An alternate last pitch is noted. No rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "me_overnite_sensation": {
+  "area": "me_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 15,
+    "anchor": "bolt anchors",
+    "notes": "Scramble to a flat grassy ledge with a bolted anchor, then up and right below the bushes to a crack, and crack or face to anchors. Single rack to 4 inches."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 43,
+    "anchor": "2-bolt anchor",
+    "notes": "Sustained climbing straight up a knobby white face with bolts and a tricam or 0.75 cam at a flake, then left through brown streaks to the anchor. Two 60 m rappels return to the start ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106530374"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106530374": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_overnite_sensation.txt"
+   },
+   "changed": "Two pitches; bolt count not written (text gives two numbers).",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "me_pandora": {
+  "area": "me_04_barrett_s_cove_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 3,
+    "anchor": "small stance",
+    "notes": "Scramble the ramp in the gully to a tricky slab angling left. Three bolts (5.10a to 5.10c), then grassy steps to a small stance for the belay."
+   },
+   {
+    "pitch": "2",
+    "bolts": 5,
+    "anchor": "anchor",
+    "notes": "Cross right onto the slab, clip the first bolt, and continue bolt to bolt to the anchor. Five draws."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107272953"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107272953": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_pandora.txt"
+   },
+   "changed": "Two pitches; the first bolt section ranges 10a to 10c.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "me_scary_monsters": {
+  "area": "me_natanis_perch",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "2-bolt anchor",
+    "notes": "Corner crack to a steep bulge, through the crux, then double cracks to the top."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "notes": "Stem and layback the corner below the roof, wrestle through the roof, and reach a handcrack above. Doubles in #2 help."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121344052"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121344052": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_scary_monsters.txt"
+   },
+   "changed": "Two pitches with grades.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "me_sea_gypsy": {
+  "area": "me_precipice_aka_the_south_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 15,
+    "anchor": "2-bolt anchor",
+    "notes": "Right side of the buttress, up a corner to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8 PG-13/R",
+    "lengthM": 21,
+    "bolts": 1,
+    "anchor": "2-bolt anchor",
+    "crux": true,
+    "notes": "Insecure slabby moves off the anchor to a bolt about 15 ft up; blowing them risks a factor-2 fall on the anchor. Then easier, slightly runout, right then left up a ramp."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9+",
+    "lengthM": 27,
+    "anchor": "2-bolt anchor",
+    "notes": "Pass under a small roof, clip a cord tied to a piton over the lip, step into the corner, go right then back left under the roof crack. Place a #1 or #2, then exit the roof on jams and face crimps to the left, to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106813121"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106813121": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_sea_gypsy.txt"
+   },
+   "changed": "Three pitches with grade, length (feet converted).",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "me_super_creeps": {
+  "area": "me_natanis_perch",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2-bolt belay",
+    "notes": "Begin in the corner of a neighbouring route and step right into a handcrack to a turfy ledge. A bolt, then the crack to its end, with face holds helping (around 5.8/5.9). Belay under a traversing ramp."
+   },
+   {
+    "pitch": "2",
+    "anchor": "gear or tree",
+    "notes": "Can be split. Up and right in a low-angle dihedral to a 90 degree stemming corner and a large ledge. Resist bailing left; the final headwall crack goes to the summit at about 5.9. Rappel another route or walk off right."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121344094"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121344094": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_super_creeps.txt"
+   },
+   "changed": "Two pitches; grades are hedged in the text so left in the notes.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "me_witch_wonder": {
+  "area": "me_05_the_roofs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "big belay ledge",
+    "notes": "Either a bolted arete (5.7) or a dirty dihedral and slot chimney (5.9)."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "anchor": "anchor bolts",
+    "crux": true,
+    "notes": "Up the crack through a very tight squeeze chimney; getting into it is the crux. Then easy crack to bolts at the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106925250"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106925250": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_witch_wonder.txt"
+   },
+   "changed": "Two pitches; pitch 1 has two options at different grades so is left ungraded.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "mi_27_beyond_hell_above_heaven": {
+  "area": "mi_main_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "lengthM": 23,
+    "bolts": 8,
+    "anchor": "anchors",
+    "crux": true,
+    "notes": "A 5.9 start, then steadily harder climbing to a well-protected high crux with hidden holds."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 21,
+    "bolts": 7,
+    "anchor": "anchors below a large oak",
+    "notes": "Go left from the first anchors into a crack system, climb a slabby crack to large blocks and onto a ledge under a roof. Exit left around the roof on a sharp arete, then right up a slab. Both pitches link with some drag; two rappels are needed."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114798357"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114798357": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mi_27_beyond_hell_above_heaven.txt"
+   },
+   "changed": "Two pitches with grade, length (feet converted) and bolts.",
+   "pitch_count_found": 2,
+   "other_findings": "Text grades pitch 1 5.10d and pitch 2 5.10c; stored grade 5.10b. Stored length 43 m, pitch lengths sum to about 44 m."
+  }
+ },
+ "mi_cat_mouse": {
+  "area": "mi_cat_mouse_walls",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 15,
+    "anchor": "tree",
+    "notes": "A jagged, right-angling crack with big features, gear, and comfortable stances. Anchor off the red pine left of the top."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 15,
+    "anchor": "bolted anchor",
+    "notes": "Walk right about 30 ft from the top of pitch 1 to a dihedral crack system with stepped overhangs. More technical and airy, with stemming and mantles, to a bolted anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119870802"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119870802": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mi_cat_mouse.txt"
+   },
+   "changed": "Two pitches with grades and lengths.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "skip_reasons": {
+  "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_mini_pinnacle_2": "too thin: two one-line pitch descriptions without grades",
+  "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_pamola_s_fury_left": "too thin: grade and length only, one-clause belays",
+  "me_chitlin_s_corner": "text describes one pitch while an admin note says the first is 5.7; ambiguous numbering",
+  "mn_assassin_s_creed": "no per-pitch text; one or two pitches, ~40 ft and ~25 ft"
+ }
+}

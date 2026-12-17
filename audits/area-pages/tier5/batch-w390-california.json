@@ -1,0 +1,87 @@
+{
+  "ca_condor_crags": {
+    "_expect": {
+      "name": "Condor Crags",
+      "region": "California"
+    },
+    "blurb": "Condor Crags is a small group of formations on a bench along the High Peaks Trail in Pinnacles National Park. Nearby spires include North Finger, South Finger and Long's Folly. It has five routes: three trad and two sport, running from 5.7 up to 5.9, with several of them multi-pitch. Pinnacles rock is loose in places. The bench can be reached from either end of the trail: the northern way in is the shorter one and passes exposed drop-offs with railings and cut steps, while the southern walk is longer. California condors roost on the cliffs and are often seen overhead.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119058373/condor-crags",
+        "https://themtsarecalling.com/condorcrags/"
+      ]
+    }
+  },
+  "ca_bridalveil_boulder": {
+    "_expect": {
+      "name": "Bridalveil Boulder",
+      "region": "California"
+    },
+    "blurb": "Bridalveil Boulder is one of five sub-areas that make up the Bridalveil Boulders in Yosemite Valley, a short distance from the Bridalveil Falls parking lot. It holds five problems, all hard: the grades start at V5 and climb through V7 and two at V9 to a single V11. The boulder is about a dozen feet tall and sits near the waterfall. Further problems sit on neighbouring boulders such as Crossroads, Bathroom and Barrel of Laughs.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/106418470/bridalveil-boulders",
+        "https://madboulder.org/yosemite-valley"
+      ]
+    }
+  },
+  "ca_blob_east_face_the": {
+    "_expect": {
+      "name": "Blob - East Face, The",
+      "region": "California"
+    },
+    "blurb": "This is the steep face of The Blob that looks into Hidden Valley Campground in Joshua Tree National Park, on the formation just north of The Old Woman. It has five routes, mostly trad with one top-rope line, ranging from 5.6 (with aid) through the 5.10s and 5.11 to 5.13. Surrealistic Pillar, a steep crack system, and the seldom-repeated I'm Not Afraid Anymore are two of the lines. The approach follows the paved campground loop past The Old Woman.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106044095/the-blob-east-face",
+        "https://mountainproject.com/area/105720720/the-blob"
+      ]
+    }
+  },
+  "ca_chocolate_chip": {
+    "_expect": {
+      "name": "Chocolate Chip",
+      "region": "California"
+    },
+    "blurb": "Chocolate Chip is a tiny block tucked between Chocolate Boulder 1 and Chocolate Boulder 2, in the Chocolate Boulders cluster of the Quail Springs bouldering zone in Joshua Tree National Park. It has five short problems. Three are very easy, ranging from the lowest rung of the V scale up to V0, and the hardest is a V1. The cluster it belongs to sits on the low slope below The Negropolis, a few minutes on foot from the road, and most problems there finish over flat landings.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105789402/chocolate-chip",
+        "https://www.mountainproject.com/area/105789382/chocolate-boulders"
+      ]
+    }
+  },
+  "ca_mayhem_cove_climbs": {
+    "_expect": {
+      "name": "Mayhem Cove Routes",
+      "region": "California"
+    },
+    "blurb": "Mayhem Cove is a bolted sport crag in Eagle Creek Canyon on the west shore of Lake Tahoe, above Emerald Bay. These five routes fall between 5.10 and 5.13, with three clustered at 5.12, on granite that runs from vertical to overhanging and is covered in features. Most lines on the crag are well bolted with lower-off hardware, and the harder ones often carry fixed draws. The walls look out over the bay and the lake.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105734180/mayhem-cove",
+        "https://www.thetopo.com/crags/mayhem-cove"
+      ]
+    }
+  },
+  "ca_ancient_kingdom": {
+    "_expect": {
+      "name": "Ancient Kingdom",
+      "region": "California"
+    },
+    "blurb": "Ancient Kingdom is a crack-climbing crag high on the south side of Johnson Canyon, in the Indian Cove area of Joshua Tree National Park. It has five routes, four of them trad and one sport, from 5.7 to 5.10. The cracks span finger-width to offwidth, and the routes are short, roughly 50 to 75 feet. Spanish Bayonet is a varnished finger crack at 5.9. The walk in goes up the boulder-strewn drainage past the Left Entrance Wall and can take half an hour or more.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105721283/ancient-kingdom",
+        "https://Summitpost.org/ancient-kingdom-5-7-5-9/1017124"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_attic_boulder_the": "no page about the boulder itself; only parent + route page",
+    "ca_8_south_buttress": "crag page ~3 km from stored coords and rock disagrees (volcanic vs granodiorite); identity unconfirmed"
+  },
+  "_conflicts": {
+    "ca_8_south_buttress": "stored rock is granodiorite, but https://www.mountainproject.com/area/105911993/bear-crag describes Bear Crag as blocky volcanic rock; stored value left unchanged."
+  }
+}

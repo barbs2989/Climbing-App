@@ -1,0 +1,614 @@
+{
+ "mt_original_route_aka_javaman": {
+  "area": "mt_beehive_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "notes": "Begins in a small overhanging corner on the left of the face, directly above the black dike. A few bouldery moves with no gear give way to intermittent cracks, which lead through a calmer section. Belay on a small stance before the vertical, wider-than-fist stretch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 52,
+    "crux": true,
+    "notes": "Take the big crack directly or use the features inside it; a 5.9 mini-crux comes early and a hand-sized cam fits well. Above it, follow the corner system past small roofs and a slab to the crux corner, which can be climbed in the corner itself or up the overhanging splitter on its left. Belay in the roof crack at the top of the corner."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7+",
+    "lengthM": 43,
+    "notes": "Traverse left from beneath the roof along a nearly horizontal angling crack with good hands and poor feet, to a stack of seemingly stable blocks at its end. Above the blocks, angle up and left on moderate, partly protected ground to a large gravelly ledge, roughly 15 ft left of and 20 ft below the next pitch's crux roof. This may not be the intended line."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "lengthM": 55,
+    "notes": "Move up and right on easy, poorly protected ground toward the black roof. One offset nut in a constriction was the only good gear before the roof; once over it the climbing eases. Continue to an overhanging narrow corner and belay there, though other belay spots are possible."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.7",
+    "lengthM": 37,
+    "notes": "Pull one last 5.7 section in the overhanging corner, then it is easy fifth class and fourth class to the top. The first big ledge makes a handy terrain belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113359551"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113359551": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_original_route_aka_javaman.txt"
+   },
+   "changed": "Wrote all five pitches with grades and feet converted to metres. Crux set on P2, which the text calls the crux corner. No rappel table: the descent is a scramble with an optional single rap off a horn.",
+   "pitch_count_found": 5,
+   "other_findings": "Text: base to summit 3:15, car to base 2:30; consistent with stored count."
+  }
+ },
+ "mt_owl_dihedral": {
+  "area": "mt_dragon_s_back",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "Climb the big dihedral to a tree on a ledge near mid-height of the face. Gear up to 3 inches protects it."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "The crack system carries on up the face to the top. A bolted belay station sits mid-face between the two pitches, and the pair can be linked as one long lead."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108122080"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108122080": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_owl_dihedral.txt"
+   },
+   "changed": "Wrote both pitches; the text gives only a grade and a line for each. No rappel table: it only says to rap from bolts at the top, with intermediate bolts mid-face for a single 60 m rope.",
+   "pitch_count_found": 2
+  }
+ },
+ "mt_panthalassa": {
+  "area": "mt_east_crags",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "Works as an approach pitch. It begins just right of the block and cave, rises, then bends a little left to a good ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "bolts": 11,
+    "crux": true,
+    "notes": "A tricky bit of face climbing a few bolts up, on excellent rock, is the crux and about boulder-problem length; easier ground follows to the anchor. Eleven bolts plus the anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "bolts": 11,
+    "notes": "Reached by a short traverse line (the Cockles Traverse) left through a few bolts to a second anchor, then a walk left to the two bolts that form the belay. The pitch itself has some hollow rock, so test holds before trusting them. Eleven bolts plus the anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10",
+    "bolts": 11,
+    "notes": "Goes directly up, then along a shallow corner leaning right, to an anchor. Big pockets. Eleven bolts plus the anchor."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.5",
+    "lengthM": 5,
+    "notes": "A very short pitch up and right to the summit, with good bolts on the ridge. Only needed for the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 5,
+    "anchor": "summit-side anchor",
+    "notes": "A short rap from the anchor about 15 ft under the summit. Do not try to rap past it; rope drag over the summit choss is severe."
+   },
+   {
+    "n": 2,
+    "lengthM": 26,
+    "notes": "Second rap, about 85 ft."
+   },
+   {
+    "n": 3,
+    "lengthM": 24,
+    "notes": "Third rap, about 80 ft."
+   },
+   {
+    "n": 4,
+    "lengthM": 9,
+    "notes": "Fourth rap, about 30 ft."
+   },
+   {
+    "n": 5,
+    "lengthM": 27,
+    "notes": "Fifth rap, about 90 ft."
+   },
+   {
+    "n": 6,
+    "lengthM": 27,
+    "notes": "Final rap to the ground, about 90 ft. A 60 m rope works but needs care."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107631207"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107631207": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_panthalassa.txt"
+   },
+   "changed": "Wrote five pitches in the text's own numbering; the belay-move traverse between its second and third pitch sits in P3's notes rather than getting a number. Rappel lengths are those listed top to bottom; the text says only that anchors are bolts with chains, so only the first row carries an anchor entry.",
+   "pitch_count_found": 5,
+   "other_findings": "Text counts four main pitches plus a short summit pitch; stored 4."
+  }
+ },
+ "mt_pineapple_thunderpussy": {
+  "area": "mt_pineapple_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "crux": true,
+    "notes": "Up the dihedral in orange-tinted rock to the first roof, then veer left around it and go about 15 ft up a vertical crack on the north face to a small ledge. The crux is an airy roof traverse two thirds of the way up that is scarier than it is hard. Anchors on the ledge must be built from gear."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb directly above the ledge until a traverse right to the arete becomes possible."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105961779"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105961779": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_pineapple_thunderpussy.txt"
+   },
+   "changed": "Wrote both pitches; P2 has no stated grade so none given. No rappel table: the text only says two 35 m rappels from anchors to climber's left.",
+   "pitch_count_found": 2,
+   "other_findings": "Text: no fixed gear; anchors are made with gear."
+  }
+ },
+ "mt_poison_flower": {
+  "area": "mt_shoshone_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow the left-slanting corner to the right-hand tree, about 80 ft up."
+   },
+   {
+    "pitch": "2",
+    "notes": "Obvious cracks lead to a sporty finish protected mostly by nuts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11-",
+    "notes": "Another obvious crack leads to a corner and overhang. Easier climbing might exist by bailing left, but the original line continues straight up after the overhang."
+   },
+   {
+    "pitch": "4",
+    "notes": "Go up the big left-facing corner to just under the summit roof, then escape right (east) and up into a flared chimney offering good jams and holds."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107521988"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107521988": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_poison_flower.txt"
+   },
+   "changed": "Wrote four pitches; the text is brief and grades only P3.",
+   "pitch_count_found": 4
+  }
+ },
+ "mt_rich_man_poor_man": {
+  "area": "mt_right_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Boulder past a bulge onto a low-angle slab and climb it to the splitter crack, which widens from hands to ragged fists in its top third. Then the chimney: excellent gear sits in the back, but it gets more tiring the deeper you go. Turn the right-hand lip and belay on a sloping ledge using nuts and mid-size cams."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the face over the ledge on good edges and cracks, drifting left under the roof, with some finger jams. Finish up a ragged low-angle crack to bolt anchors, where you can rap or walk off."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112139717"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112139717": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_rich_man_poor_man.txt"
+   },
+   "changed": "Wrote both pitches; no per-pitch grades or lengths stated. No rappel table.",
+   "pitch_count_found": 2
+  }
+ },
+ "mt_sacred_silence": {
+  "area": "mt_ross_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "A big easy crack leads to the first bolt, whose height varies with snow level, under a right-arching dihedral and overlap. Surmount the overlap and the runnels above to a small ledge, trend right with a few more bolts to a thin crack beside the final bolt, then step left past it to a bolted belay beside a small shrub."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "crux": true,
+    "notes": "A few careful moves off the belay reach a good stance and the first bolt. Push through the main crux overlap, then three more cruxy overlaps, to a bolted belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Up and left off the belay onto a slab with a long run of chert patina, then an easy ramp rising right to a bolted belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "notes": "Low-angle ground leads to a big left-facing dihedral. Run-out but easy climbing up it as it steepens, until you stem and climb onto the feature, then step right onto the face, clipping two bolts, to a bolted belay under small trees. Exposed and adventurous; watch for loose rock."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.3",
+    "notes": "Traverse about 40 ft right across fourth-class ground (stay roped) to the large gully system, cross it, and make an unprotected easy fifth-class move into a small drainage heading to the upper headwall, past a big downed dead tree. A tree partway up on the left can serve as a belay; otherwise continue over a small block with a few 5.3 moves into a slot with a ledge and bolted belay. Loose rock. The fourth-class gully crossed here leads to the summit if you need an escape."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.7",
+    "notes": "Climb the easy dihedral up and right of the belay to a first bolt hidden from below but clippable from a ledge, then work up the face, drifting left, to a bolted belay on a reasonable stance."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.8",
+    "notes": "Go left off the belay up a feature that is more solid than it looks, to the first bolt and a small ledge, then up and right to a small bulge. Clip above the bulge, traverse left beneath it, and pull over on its left, then follow bolts up a nice panel to a bolted belay on a comfortable ledge under the final pitch."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.8",
+    "notes": "Walk left about 20 ft to a small crack with a bolt beside it, near a tree. Climb to a ledge with another tree, then follow bolts up a small gray bulge and a featured slab to an inset corner and a good ledge holding the final belay, also bolted. Expect slightly loose rock in the final 20 ft."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114557271"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114557271": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_sacred_silence.txt"
+   },
+   "changed": "Wrote all eight pitches. Left out the unprotected summit scramble above the last belay. No rappel table: the text only says double ropes are needed to rap.",
+   "pitch_count_found": 8,
+   "other_findings": "Text recommends a 70 m rope."
+  }
+ },
+ "mt_servus": {
+  "area": "mt_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "bolts": 7,
+    "anchor": "chain anchors",
+    "notes": "Follow the bolts past big pockets lined with crystals to the next large ledge, which has chain anchors, a little over 100 ft up. It also serves as the way up to the other upper pitches."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 43,
+    "notes": "Walk left about 20 ft along the ledge to a bolt line and climb toward a gully; you will find the anchors to your left once past a shallow dihedral. This is the pitch that slants right, starting about 25 ft left of the first anchor. Bolts are spaced far apart over an easy slab for about 30 ft below the anchors, and gear there is scarce."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108122765"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108122765": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_servus.txt"
+   },
+   "changed": "Wrote both pitches; P1 length is given only as 100+ ft so it stays in the notes. No rappel table: the text says two double-rope rappels from chain anchors.",
+   "pitch_count_found": 2,
+   "other_findings": "Text: other climbs start above P1 as alternates (Ribbit, Amber Variant)."
+  }
+ },
+ "mt_shoshone_south_face": {
+  "area": "mt_shoshone_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 61,
+    "notes": "Cracks near the west arete, with many start options; the original goes up the central splitter of the small tower. Another is a slung tree on the west side of the spire, then the dihedral above it, which takes 3-inch gear. Climb until the rope ends and belay from a tree."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 61,
+    "notes": "Many variations reach the ledge that divides the spire into two sections, called the lunch ledge. Both pitches can be bypassed by scrambling to this ledge from the east."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 24,
+    "notes": "Start beneath and slightly left of a small tree about 80 ft up and take the railroad tracks, where a fixed cam and a pin sit. Belay at the tree, using gear or a sling."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 49,
+    "notes": "Straight up from the belay on cracks and flares to the big ledge. Belay on gear or a slung block."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "lengthM": 49,
+    "crux": true,
+    "notes": "From under the roof, step right to avoid it and regain the face. A few face moves, the crux, lead to cracks and the next big ledge, where you belay on gear or slung blocks. Walk north and around to top out."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106679643"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106679643": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_shoshone_south_face.txt"
+   },
+   "changed": "Wrote all five pitches. No rappel table: the text describes one double-rope rappel off a 2-bolt chain anchor at a bonsai tree, with an intermediate anchor for a single 60 m rope.",
+   "pitch_count_found": 5,
+   "other_findings": "Rack to 3 inches, with a 4 inch helpful for anchors."
+  }
+ },
+ "mt_shotgun_wedding_2": {
+  "area": "mt_birdhead_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 18,
+    "notes": "Starts at the foot of a left-facing chimney, which is crumbly and often used just to reach the face below the first bolt. Follow the face along the bolt line to anchors under a bulge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "lengthM": 29,
+    "notes": "Overhanging rock with large holds, very airy, finishing on a slab. It feels easier than the grade."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10d",
+    "lengthM": 29,
+    "notes": "Steep crimping gives way to easier slabs, then a chert-filled face, ending at a right-facing corner."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119250216"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119250216": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_shotgun_wedding_2.txt"
+   },
+   "changed": "Wrote all three pitches. No rappel table: the text only says to rap the route.",
+   "pitch_count_found": 3,
+   "other_findings": "Protection listed as bolts only."
+  }
+ },
+ "mt_silver_foxes": {
+  "area": "mt_watchtower_upper_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 37,
+    "bolts": 11,
+    "anchor": "chain anchor",
+    "notes": "Climb 20 ft over a small overlap, then follow the bolts on surprisingly good rock to the anchor. A 0.2 cam helps."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 27,
+    "bolts": 8,
+    "anchor": "chain anchor",
+    "notes": "More face climbing; the bolt line drifts right to dodge a loose, ledgy patch on the way to the anchor. One #2 or #3 cam is useful. An optional belay lies 25 ft above the chains on the big ledge under the crux bulge, needing #1 and #4 cams."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a/b",
+    "lengthM": 34,
+    "bolts": 7,
+    "anchor": "gear anchor",
+    "crux": true,
+    "notes": "Pleasant face climbing with one somewhat tricky, airy 5.10 bulge move. A few small cams help. Build the belay from #2-3 cams and small stoppers, or sling one of several boulders or horns. A 5.6 trad line of similar length runs left of it."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114452149"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114452149": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_silver_foxes.txt"
+   },
+   "changed": "Wrote the three main pitches; the 5.6 trad alternative to P3 sits in P3's notes. No rappel table: the text only says P1 and P2 can each be rapped with a 70 m rope.",
+   "pitch_count_found": 3,
+   "other_findings": "Route links the lower Watchtower and Pineapple Buttress climbs with the Sparerib area."
+  }
+ },
+ "mt_south_end_horse_s_nose": {
+  "area": "mt_horsehead_arch",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "notes": "About 100 ft, roughly 5.9+ by an approximate estimate. Jam the steep splitter on the inside of the arch, then slab up cracks to the arch's base. The blocks are a bit worrying but feel solid."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 15,
+    "notes": "About 50 ft, roughly 5.6 by approximate estimate. One airy bouldery step left reaches the top of the arch; crawl along to the foot of the summit block, with medium cam placements here and there. A good flake just below the block takes the belay anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/115163561"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115163561": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_south_end_horse_s_nose.txt"
+   },
+   "changed": "Wrote two pitches with the grades kept in the notes only, since they are approximate. No rappel table: the descent is a counterbalance rappel with doubled ropes.",
+   "pitch_count_found": 2
+  }
+ },
+ "mt_southwest_face": {
+  "area": "mt_wedge_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "Climb the flake toward two adjacent bolts (one a thin old bolt) while moving into the crack right of a small roof. Follow it about 25 ft, until horns and knobs on the left lead into a small dihedral. Place gear, then traverse 20 ft left into the dihedral and continue up the crack to webbing. Extend the placement made at the dihedral heavily to keep rope drag down. The first pitch is shared with another route; back up the anchor with a #1 cam."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "After about 20 ft, take the right-hand crack to the Cyclops Eye's right corner. Before reaching the chimney, move left onto a small ledge that has two bolts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "notes": "Step right from the belay ledge toward the chimney on the right of the Cyclops Eye. Two old bolts come first, then a third that needs a nut slung on it. Continue up the chimney to a vertical crack, then a horizontal crack on the left that takes a #2, and traverse back into the chimney. Large wedged blocks make a good belay. The rock turns loose if you stray off line."
+   },
+   {
+    "pitch": "4",
+    "notes": "Graded 5.6 or 5.7. Continue up the large crack about 70 ft and belay, or run it to the summit and accept rope drag. Anchor on the ridgeline."
+   },
+   {
+    "pitch": "5",
+    "lengthM": 30,
+    "notes": "Graded 5.3 or 5.4. Run-out slab climbing with a single gear placement in about 100 ft, up to anchor bolts at the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108184861"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108184861": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_southwest_face.txt"
+   },
+   "changed": "Wrote all five pitches; the stated grade ranges for P4 and P5 stay in the notes. No rappel table: the descent is a knife-edge walk to bolts and a rappel with a 70 m rope, with intermediate bolts for shorter ropes.",
+   "pitch_count_found": 5,
+   "other_findings": "Text: nothing harder than 5.8, sustained."
+  }
+ },
+ "mt_sparerib": {
+  "area": "mt_sparerib_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 15,
+    "anchor": "bolted anchor",
+    "notes": "Up the middle of the buttress through a 2-ft-wide groove to an ample ledge."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 46,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Follow the right-hand pair of cracks past two small overhangs, which hold the crux, to the top of the rib. Exposed. The anchor is two bolts with chains; bring a standard rack plus a #4."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105961561"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105961561": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_sparerib.txt"
+   },
+   "changed": "Wrote both pitches. No rappel table: the descent is a walk-off either side of the buttress.",
+   "pitch_count_found": 2,
+   "other_findings": "P2 grade not stated; crux named there."
+  }
+ },
+ "mt_standard_route_2": {
+  "area": "mt_ojibway_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 73,
+    "notes": "Starts in the big right-facing corner that reaches the large roof. Use part of the crack and the slabby featured face to a belay ledge on climber's left shortly before the roof. Gear to 2.5 inches protects it at about 5.4. Simulclimbing may be needed to do it in one lead; a 70 m rope helps."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 55,
+    "notes": "The roof pitch. Climb the right-leaning slab to the base of the roof; a #4 fits here, otherwise reach to a perfect hand-size placement. Continue up the crack slanting right to a small live tree and belay on its ledge."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 35,
+    "notes": "Climb up and left onto a ledge, then traverse left with hard-to-spot gear until beneath the dead-tree ledge and the right-facing corner that marks the podium. Go directly up to the ledge, where two fixed pitons serve as the anchor."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 30,
+    "notes": "The podium. Start just left of the big left-facing corner to dodge a bushy start, then traverse right into it. Gear and climbing are great; it ends atop the podium, where a horn helps with a tricky anchor."
+   },
+   {
+    "pitch": "5",
+    "lengthM": 60,
+    "notes": "From the podium top, traverse directly left along a ledge about a foot wide with decent gear and one or two new bolts, to a left-swooping vegetated crack. Climb it on incut holds either side, then shuffle briefly left to a ledge holding a dead tree. It can be split at a good stance by the dead tree in the crack, or run with long slings against the drag."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110948294"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110948294": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_standard_route_2.txt"
+   },
+   "changed": "Wrote all five pitches with the text's metre lengths; no per-pitch grades stated so none given. Belay anchor types left to the notes where unclear.",
+   "pitch_count_found": 5
+  }
+ },
+ "skip_reasons": {
+  "mt_original_route": "Author did not climb the first two pitches; text is speculation.",
+  "mt_over_exposed": "No per-pitch text beyond bolts-then-gear.",
+  "mt_savor_the_flavor": "Text describes a single pitch (optionally linked with another route's second pitch); not a per-pitch listing.",
+  "mt_sawed_off_heads_variation": "Covers only 4 of 9 pitches, two of them one-line; too thin to trust.",
+  "mt_sphinx_helmet_area_lowe_route": "Stored pitch_detail already as good as the text allows."
+ }
+}

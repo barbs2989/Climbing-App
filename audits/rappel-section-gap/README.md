@@ -51,17 +51,9 @@ and dropped any route that had gained a `rappels` line or a `rappel_detail` sinc
 (`enrich:apply` would otherwise overwrite it). What it wrote is in `batch-NNN.live.json`. Writes were
 paced at 1 s each, and each batch was confirmed by reading it back.
 
-## Where it stands (2026-12-16)
+## Where it stands (2026-12-17)
 
-- Written and verified on re-read: batches 001-011, **939 routes** (89 + 86 + 87 + 93 + 86 + 85 + 76 +
-  83 + 88 + 84 + 82), plus the Resignation Arete correction. The `rappels: null` state of every row
-  before its write is in `rollback/rollback-<ms>.json`.
-- Written lines prepared, checked and reviewed but **not yet written**: batches 012-024, about 1,049
-  routes. The database stayed slow (over 5 s a keyed read) for two hours at batch 012, so the run stopped.
-- To resume, for each batch from 012 to 024: acquire the DB slot, run
-  `node scripts/oneoff/rappel-gap-live-filter.mjs audits/rappel-section-gap/batch-NNN.json`, then
-  `npm run enrich:apply -- --from audits/rappel-section-gap/batch-NNN.live.json --pace 1000`, and
-  confirm the "verified on re-read" count matches the live count.
+- DONE. Written and verified on re-read: batches 001-024, **1,987 routes** (batches 018-024 on 2026-12-17: 86 + 88 + 86 + 68 + 92 + 82 + 55; batch 021 lost one route whose area changed, so it was dropped by the live filter). Each row's prior state is in `rollback/rollback-<ms>.json`.
 
 ## Files
 

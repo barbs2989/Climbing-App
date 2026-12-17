@@ -1,0 +1,72 @@
+{
+ "ri_railroad_area": {
+  "_expect": {
+   "name": "Railroad Area",
+   "region": "Rhode Island"
+  },
+  "blurb": "Railroad Area is a group of boulders at Rocky Point in Rhode Island, and all of its climbing is bouldering. Most problems fall between V0 and V5, with a few harder ones above that. Boulder 1 holds the most climbs. Buttcrack Wall and Overhang comes next: a wall roughly 12 feet tall and 20 yards long that finishes in a blocky overhang with aretes on both sides. Frisbee Boulder and Coffee Milk Boulder are smaller, with a handful of problems each.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111340860/railroad-area",
+    "https://www.mountainproject.com/area/111341141/buttcrack-wall-and-overhang"
+   ]
+  }
+ },
+ "sd_babylon": {
+  "_expect": {
+   "name": "Babylon",
+   "region": "South Dakota"
+  },
+  "blurb": "Babylon is a sport cliff in the Black Hills of South Dakota, near Rapid City. The rock is limestone, and the climbing leans toward crimps rather than pockets, with some chert blobs in the wall. Most routes are slightly slabby, with bulges that range from mild to moderately overhanging. Grades run from 5.10 to 5.13, with most routes between 5.11 and 5.13. The cliff splits into four walls: The Akkadian Wall holds the most climbs, The Chertch Wall comes next, and The River Wall is the steepest cave, home to the hardest routes. The Empire is the black face in the middle. Mornings are shaded, the late-afternoon and evening sun depends on the time of year, and spring and fall are the main seasons.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126884472/babylon",
+    "https://www.mountainproject.com/area/126884615/the-river-wall"
+   ]
+  }
+ },
+ "sd_hanna_road_crags": {
+  "_expect": {
+   "name": "Hanna Road Crags",
+   "region": "South Dakota"
+  },
+  "blurb": "Hanna Road Crags is a sport-climbing area in Spearfish Canyon, in the northern Black Hills of South Dakota, where steep canyon slopes are capped by bands of limestone. Every climb here is a sport route. Holy Hanna holds the most climbs, around twenty-five, and has two walls. The left one faces mostly north and sits in morning shade, while the right side goes into shade later in the day. The Wildcat Wall adds a smaller group of long, slightly overhanging routes with punchy cruxes. There, shade lasts until about eleven in the morning and then strong sun takes over until dusk, which makes for a short season that starts in April and ends once it gets too hot.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114059659/hanna-road-crags",
+    "https://www.mountainproject.com/area/114059665/holy-hanna",
+    "https://www.mountainproject.com/area/200734083/the-wildcat-wall",
+    "https://www.mountainproject.com/area/105714282/spearfish-canyon"
+   ]
+  }
+ },
+ "ut_basecamp": {
+  "_expect": {
+   "name": "Basecamp",
+   "region": "Utah"
+  },
+  "blurb": "Basecamp is a collection of sport crags in Utah's West Desert, within the Devil's Playground and Devil's Spires area. Nearly all of its climbs are sport routes, with one trad route at The Rock & Skyline Face. Grades run from 5.6 up to about 5.10, mostly between 5.7 and 5.9. The crags hold shorter climbs of moderate difficulty. The Rock & Skyline Face holds the most climbs. Gateway Slabs has eight, on a west-facing slab wall that gets afternoon sun, and Basecamp and Disruptor Wall have five each.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202649109/basecamp",
+    "https://www.mountainproject.com/area/126429104/gateway-slabs"
+   ]
+  }
+ },
+ "ut_dry_creek": {
+  "_expect": {
+   "name": "Dry Creek",
+   "region": "Utah"
+  },
+  "blurb": "Dry Creek is a small bouldering area in the Southern Wasatch of Utah, just outside Alpine. It is built around a handful of granite boulders. Almost everything is a boulder problem, from V2 up to V7, spread fairly evenly across the middle grades, and a single ice route sits at North Dry Creek. The South Side Boulders hold the largest concentration of boulders and the most climbs. They are all granite and have fairly clear landings. The North Side Boulders add a smaller group of problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112924877/dry-creek",
+    "https://www.mountainproject.com/area/112924926/south-side-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "sd_dalton_lake_wonderland_cave_area": "wrapper region that holds only Babylon, which is also in this batch"
+ }
+}

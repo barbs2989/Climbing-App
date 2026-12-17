@@ -1,0 +1,36 @@
+{
+ "mt_pebble_beach": {
+  "_expect": {"name": "Pebble Beach", "region": "Montana"},
+  "blurb": "Pebble Beach is a crag by Lake Koocanusa, near Eureka. It has five roped routes, graded from 5.10 to 5.11. The walk-in takes about two minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/125997717/pebble-beach", "https://www.mountainproject.com/area/122564215/2-pebble-beach", "https://www.mountainproject.com/area/105942120/stone-hill"]}
+ },
+ "mt_old_south_stone": {
+  "_expect": {"name": "Old South Stone", "region": "Montana"},
+  "blurb": "Old South Stone is a west-facing crag near Eureka, above Lake Koocanusa. It has five roped routes, graded from 5.7 to 5.11. The walk-in takes about ten minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/123976739/old-south-stone", "https://www.mountainproject.com/area/123264013/5-south-stone-area", "https://www.mountainproject.com/route/123976779/mooses-tooth"]}
+ },
+ "mt_the_skullder": {
+  "_expect": {"name": "The Skullder", "region": "Montana"},
+  "blurb": "The Skullder is a bouldering spot near Sheridan, in the Tobacco Root Mountains. It has five problems, graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/126781199/the-skullder", "https://www.mountainproject.com/area/126781144/leggat-boulders", "https://www.mountainproject.com/route/126781265/the-punisher"]}
+ },
+ "mt_the_fern_garden": {
+  "_expect": {"name": "The Fern Garden", "region": "Montana"},
+  "blurb": "The Fern Garden is a crag in Gallatin Canyon, south of Bozeman. It has five roped routes, graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203700141/the-fern-garden", "https://www.mountainproject.com/area/203678372/retirement-crags", "https://www.mountainproject.com/route/203700274/neko"]}
+ },
+ "mt_tsunami_area": {
+  "_expect": {"name": "Tsunami Area", "region": "Montana"},
+  "blurb": "Tsunami Area is a limestone crag in Bear Canyon, east of Bozeman. It has roped routes graded from 5.9 to 5.11. The walk-in takes roughly 10 to 15 minutes.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112850578/tsunami-area", "https://www.mountainproject.com/area/118844932/upper-bear-canyon", "https://www.mountainproject.com/route/114802071/tsunami"]}
+ },
+ "mt_brain_bucket_wall_lower": {
+  "_expect": {"name": "Brain Bucket Wall - Lower", "region": "Montana"},
+  "blurb": "Brain Bucket Wall - Lower is a granite crag in the Mill Creek valley, near Livingston. It has five roped routes, graded from 5.9 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113141331/brain-bucket-wall-lower", "https://www.mountainproject.com/area/107692578/mill-creek", "https://www.mountainproject.com/route/108296408/more-desire-than-fire"]}
+ },
+ "_skipped": {
+  "mt_report_card_wall": "parent Schoolhouse Crag page says its route information is historical because the land is in a conservation easement (access unclear)",
+  "mt_redrock_falls_wall": "its page says all grades are for hiking shoes, a water-side wall inside Glacier NP; not reliable to describe"
+ }
+}
