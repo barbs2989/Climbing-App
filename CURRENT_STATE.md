@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Snow map less blurry** (owner note: "The snow map is very blurry"): the Snow base layer (`lib/mapKit.jsx`, NASA HLS 30 m passes) now stops enlarging at zoom 14 (was 15; VIIRS 11) and draws enlarged pixels crisp (`.cm-snow-tiles`, `image-rendering: pixelated`, in `index.html`) instead of smoothed. The data stays 30 m; see `docs/features/maps-and-area-browser.md`.
 
 - **Crowds panel shows the busiest and quietest day of the week** (owner note: a crowd map of the least and most busy days from the day of climb logged): *Busiest days* bar strip, Sun–Sat, from climbs logged on a route, once 5 carry a date. `CrowdsPanel`; see `docs/features/route-page.md`.
 - **Friend activity: no line inside a person** (owner note, 2026-12-17): on Home's Recent friend activity and Crew › Friends' recent activity, the rule between the avatar/name and the climb line is gone; the only lines left separate one person's card from the next (`TodayTab`, `FriendsFeed`).
