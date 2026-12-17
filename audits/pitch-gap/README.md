@@ -81,3 +81,20 @@ Afterwards `scripts/oneoff/audit-multipitch-sections.mjs --ids=<the 893>`: every
 and RAPPELS as headed sections, and the synthetic "a route that gains pitches gains both sections" pass holds. Its
 empty-section regex expected a pencil glyph the no-emoji rule removed, so it flagged every empty section on every
 route; fixed to accept the icon.
+
+## 4. Round 2 (2026-12-17): the crawled pages
+
+The 6,984 Mountain Project pages the first session left crawling finished (6,869 saved, 107 skipped, 8 failed).
+`mptext.py` was rebuilt, `census.mjs` rerun (22,105 routes, 21,002 with a gap; the catalog has grown since round 1) and
+`build-worklist.mjs` found **8,098** routes whose saved text goes pitch by pitch: `lists/b050.txt` .. `b454.txt`, 20 per
+batch, ranked classic > guide stars > MP stars. Same brief, same checks, same apply path (`apply.sh` order:
+`scan-sources.mjs`, `validate.mjs`, `enrich-approach-rappel-bivy.mjs --pace 1000`, re-read). Applied batches are in
+`applied.txt`; the yield is about 90% of routes per batch.
+
+Rules added in round 2, after reading the first batches: an agent may not renumber or shift pitches so the count
+matches the stored count (2 routes whose numbering had been shifted were dropped before applying); a terse
+grade-and-bolts listing is a skip, never a "medium"-confidence write (2 such routes dropped from b078). Stored-count
+disagreements stay in `review.other_findings`.
+
+To resume: rerun `node audits/pitch-gap/census.mjs` and `build-worklist.mjs` (already-filled routes drop out), write new
+lists from the first batch number not in `applied.txt`'s successor, and continue as in section 3.
