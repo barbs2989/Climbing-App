@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Home: no rule between the logo bar and the greeting** (owner note, follow-up to #4461): the two boxes already share one topo picture, but a 1px border still ran under the bar on a phone and read as a seam between "two images". Dropped on Home only. → [logbook, crews, home](docs/features/logbook-crews-home.md)
 - **Route header: grade · pitches · length on their own row under the name** (owner note 2026-12-17): the strap no longer sits beside the name; the trail below it starts at the state. See `docs/features/route-page.md`.
 
 - **Crew day step cleaner; chat quick replies scroll on one line, with more replies** (owner note, 2026-12-17): see `docs/features/logbook-crews-home.md`.
