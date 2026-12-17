@@ -126,8 +126,8 @@ export default function Route3DView({ line, waypoints, tracks, title, view, kind
           if (w.name) {
             const lb = document.createElement("span");
             lb.setAttribute("aria-hidden", "true");
-            lb.textContent = w.name;
-            lb.style.cssText = "position:absolute;top:26px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;pointer-events:none;font-size:11px;font-weight:700;line-height:1.2;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000";
+            lb.textContent = w.name.length > 26 ? w.name.slice(0, 25) + "…" : w.name;
+            lb.style.cssText = "position:absolute;top:26px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;font-size:11px;font-weight:700;line-height:1.2;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000";
             el.style.position = "relative";
             el.appendChild(lb);
             labels.push({ lb, idx: wi });
