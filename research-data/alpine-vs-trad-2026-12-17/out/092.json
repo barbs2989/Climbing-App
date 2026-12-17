@@ -1,0 +1,321 @@
+[
+ {
+  "area_id": "ut_geode_dome",
+  "area_character": "mountain",
+  "approach": "about 2.5 hours of heavy bushwhacking uphill from the Rock Corral lot, no trail, per the area page",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_the_gods_must_be_crazy",
+    "verdict": "alpine",
+    "reason": "A remote, trailless multi-hour approach to the largest dome in the range, with poor rock and no easy way in or out, makes this a backcountry mountain day rather than a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/115362579/geode-dome"
+  ]
+ },
+ {
+  "area_id": "nv_ginger_buttress",
+  "area_character": "crag",
+  "approach": "unknown; Oak Creek or Pine Canyon trail then off-trail up an alcove drainage",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nv_dry_rub",
+    "verdict": "trad",
+    "reason": "A Red Rocks buttress with a canyon-trail approach, rappel descents and no snow or glacier travel, and the page says it has no distinct summit, so trad."
+   },
+   {
+    "id": "nv_ginger_cracks",
+    "verdict": "trad",
+    "reason": "A Red Rocks buttress with a canyon-trail approach, rappel descents and no snow or glacier travel, and the page says it has no distinct summit, so trad."
+   },
+   {
+    "id": "nv_grab_em",
+    "verdict": "trad",
+    "reason": "A Red Rocks buttress with a canyon-trail approach, rappel descents and no snow or glacier travel, and the page says it has no distinct summit, so trad."
+   },
+   {
+    "id": "nv_idiocracy",
+    "verdict": "trad",
+    "reason": "A Red Rocks buttress with a canyon-trail approach, rappel descents and no snow or glacier travel, and the page says it has no distinct summit, so trad."
+   },
+   {
+    "id": "nv_snake_buttress",
+    "verdict": "trad",
+    "reason": "A Red Rocks buttress with a canyon-trail approach, rappel descents and no snow or glacier travel, and the page says it has no distinct summit, so trad."
+   },
+   {
+    "id": "nv_somewhere_over_the_rainbow",
+    "verdict": "trad",
+    "reason": "A Red Rocks buttress with a canyon-trail approach, rappel descents and no snow or glacier travel, and the page says it has no distinct summit, so trad."
+   },
+   {
+    "id": "nv_ginger_buttress_the_ginger_buttress_full",
+    "verdict": "trad",
+    "reason": "A Red Rocks buttress with a canyon-trail approach, rappel descents and no snow or glacier travel, and the page says it has no distinct summit, so trad."
+   },
+   {
+    "id": "nv_thyme_alone",
+    "verdict": "trad",
+    "reason": "A Red Rocks buttress with a canyon-trail approach, rappel descents and no snow or glacier travel, and the page says it has no distinct summit, so trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105732018/ginger-buttress"
+  ]
+ },
+ {
+  "area_id": "nv_global_peak",
+  "area_character": "mountain",
+  "approach": "1.5 to 3 hours of exposed scrambling approach up Mud Spring Canyon (reports vary)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nv_chuckwalla_21",
+    "verdict": "alpine",
+    "reason": "A remote six-pitch route that tops out on Global Peak after a long, tricky approach with fifth-class steps, and is descended by rappel and scrambling, so a mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/105932269/chuckwalla-21?print=1"
+  ]
+ },
+ {
+  "area_id": "ab_gobi_buttress",
+  "area_character": "mixed",
+  "approach": "~5 min up the drainage then a steep established trail from the Heart Creek lot (no total time given)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ab_gobi_buttress_gobi_65",
+    "verdict": "trad",
+    "reason": "A six-pitch mixed bolt-and-gear line on a low buttress of Mount McGillivray reached by a short steep trail, so a crag-style trad day on thin evidence."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123339114/gobi-buttress"
+  ]
+ },
+ {
+  "area_id": "ca_4_goodrich_pinnacle_area",
+  "area_character": "crag",
+  "approach": "short walk from the usual Valley parking lot",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_4_goodrich_pinnacle_area_deep_throat",
+    "verdict": "trad",
+    "reason": "Glacier Point Apron is a Yosemite Valley wall reached from the parking lot, so these long slab routes are valley-wall trad."
+   },
+   {
+    "id": "ca_galactic_hitchhiker",
+    "verdict": "trad",
+    "reason": "Glacier Point Apron is a Yosemite Valley wall reached from the parking lot, so these long slab routes are valley-wall trad."
+   },
+   {
+    "id": "ca_goodrich_pinnacle_right_side",
+    "verdict": "trad",
+    "reason": "Glacier Point Apron is a Yosemite Valley wall reached from the parking lot, so these long slab routes are valley-wall trad."
+   },
+   {
+    "id": "ca_goodrich_to_the_oasis",
+    "verdict": "trad",
+    "reason": "Glacier Point Apron is a Yosemite Valley wall reached from the parking lot, so these long slab routes are valley-wall trad."
+   },
+   {
+    "id": "ca_hall_of_mirrors",
+    "verdict": "trad",
+    "reason": "Glacier Point Apron is a Yosemite Valley wall reached from the parking lot, so these long slab routes are valley-wall trad."
+   },
+   {
+    "id": "ca_4_goodrich_pinnacle_area_hoser_s_highway_aka_hoosier_s_highway",
+    "verdict": "trad",
+    "reason": "Glacier Point Apron is a Yosemite Valley wall reached from the parking lot, so these long slab routes are valley-wall trad."
+   },
+   {
+    "id": "ca_patio_pinnacle_regular_route",
+    "verdict": "trad",
+    "reason": "Glacier Point Apron is a Yosemite Valley wall reached from the parking lot, so these long slab routes are valley-wall trad."
+   },
+   {
+    "id": "ca_4_goodrich_pinnacle_area_the_mouth",
+    "verdict": "trad",
+    "reason": "Glacier Point Apron is a Yosemite Valley wall reached from the parking lot, so these long slab routes are valley-wall trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113584762/goodrich-pinnacle-area"
+  ]
+ },
+ {
+  "area_id": "az_granite_mountain_link_ups",
+  "area_character": "crag",
+  "approach": "about 2 miles up Trail 261 plus a climber's trail to the wall",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "az_altar_of_the_sun",
+    "verdict": "trad",
+    "reason": "A high-desert granite cliff about two miles from the trailhead with rappel or scramble walk-offs and no snow, so trad."
+   },
+   {
+    "id": "az_flying_pig_aka_witblitz_direct_sorcerer_witblitz_altar_",
+    "verdict": "trad",
+    "reason": "A high-desert granite cliff about two miles from the trailhead with rappel or scramble walk-offs and no snow, so trad."
+   },
+   {
+    "id": "az_soul_man_traverse_aka_hot_line_camptown_races_slammerja",
+    "verdict": "trad",
+    "reason": "A high-desert granite cliff about two miles from the trailhead with rappel or scramble walk-offs and no snow, so trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105787785/granite-mountain"
+  ]
+ },
+ {
+  "area_id": "ca_hammer_dome",
+  "area_character": "crag",
+  "approach": "30-40 min along Cathedral Creek from the Daff Dome parking",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_smoke_screen",
+    "verdict": "trad",
+    "reason": "A steep face dome reached by a half-hour creekside hike with a back-to-the-car day, so trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108207543/hammer-dome"
+  ]
+ },
+ {
+  "area_id": "ca_happy_dome",
+  "area_character": "mountain",
+  "approach": "trail of unstated length gaining about 3,000 ft, done as a day trip per a trip report",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_happy_dome_men_in_heat",
+    "verdict": "unsure",
+    "reason": "Only a single trip report covers it, describing a 2,000 ft ten-pitch dome route after a 3,000 ft climb to the base, which is too thin to call crag or mountain."
+   }
+  ],
+  "sources": [
+   "https://vividrea1ity.blogspot.com/2016/06"
+  ]
+ },
+ {
+  "area_id": "co_harmonica_dome",
+  "area_character": "crag",
+  "approach": "60-90 min from Goose Creek trailhead including a creek crossing and some bushwhack",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_a_madman_dreams_of_turing_machines",
+    "verdict": "trad",
+    "reason": "A 400 ft granite dome reached in about an hour and a half of wilderness walking with no snow or camp, so trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/124660141/harmonica-dome"
+  ]
+ },
+ {
+  "area_id": "co_helen_s_dome",
+  "area_character": "crag",
+  "approach": "~30 min to the base; 45 min walk-off",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_helen_s_dome_helen_wheels",
+    "verdict": "trad",
+    "reason": "A friction-slab dome about thirty minutes from the road with rap stations and a walk-off, so a crag day; the page says protection is mostly bolts but does not say these routes are fully bolted."
+   },
+   {
+    "id": "co_helen_s_dome_knockin_on_helen_s_door",
+    "verdict": "trad",
+    "reason": "A friction-slab dome about thirty minutes from the road with rap stations and a walk-off, so a crag day; the page says protection is mostly bolts but does not say these routes are fully bolted."
+   },
+   {
+    "id": "co_sticks_n_stones",
+    "verdict": "trad",
+    "reason": "A friction-slab dome about thirty minutes from the road with rap stations and a walk-off, so a crag day; the page says protection is mostly bolts but does not say these routes are fully bolted."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105744758/helens-dome"
+  ]
+ },
+ {
+  "area_id": "ca_hermit_spires",
+  "area_character": "crag",
+  "approach": "unknown; the Needles take about an hour from the trailhead and Hermit is reported to be about half that",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_hermit_spires_fantastic_delusion",
+    "verdict": "trad",
+    "reason": "A granite spire in the Needles area reached by a short trail walk and climbed in a day, so trad."
+   },
+   {
+    "id": "ca_rising_spirits",
+    "verdict": "trad",
+    "reason": "A granite spire in the Needles area reached by a short trail walk and climbed in a day, so trad."
+   },
+   {
+    "id": "ca_south_face_4",
+    "verdict": "trad",
+    "reason": "A granite spire in the Needles area reached by a short trail walk and climbed in a day, so trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105851693"
+  ]
+ },
+ {
+  "area_id": "ca_hetch_hetchy_dome",
+  "area_character": "mixed",
+  "approach": "3-5 miles along the reservoir trail, time not given",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_resurrection_5",
+    "verdict": "unsure",
+    "reason": "The page gives only a vague 3-5 mile trail walk and no descent details for these big-wall and aid lines, so I cannot place them."
+   },
+   {
+    "id": "ca_hetch_hetchy_dome_rowell_route_south_face_vi_5_10_a3",
+    "verdict": "unsure",
+    "reason": "The page gives only a vague 3-5 mile trail walk and no descent details for these big-wall and aid lines, so I cannot place them."
+   },
+   {
+    "id": "ca_hetch_hetchy_dome_the_ork",
+    "verdict": "unsure",
+    "reason": "The page gives only a vague 3-5 mile trail walk and no descent details for these big-wall and aid lines, so I cannot place them."
+   },
+   {
+    "id": "ca_hetch_hetchy_dome_zeus_v_5_10_c4",
+    "verdict": "unsure",
+    "reason": "The page gives only a vague 3-5 mile trail walk and no descent details for these big-wall and aid lines, so I cannot place them."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119513671/hetch-hetchy-dome"
+  ]
+ }
+]
