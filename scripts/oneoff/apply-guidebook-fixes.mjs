@@ -26,7 +26,9 @@ const FIELDS = new Set(["overview", "name", "grade", "rock_grade", "ice_grade", 
   "bolts", "guide_stars", "alt_names", "variations", "ffa", "fwa", "anchor", "features", "location",
   "rack_items", "sun", "wet", "rock_quality", "fixed_gear", "beta",
   // 2026-12-17 mountain-route fill: blanks only (`from: null`), researched-data/guidebook-fill-2026-12-17
-  "approach", "descent_text", "high_point_ft", "best_season", "hazards"]);
+  "approach", "descent_text", "high_point_ft", "best_season", "hazards",
+  // 2026-12-17 second round: every other mountain-route field the app offers that a book can state
+  "rappels", "loss_ft", "obj_haz", "what_to_bring"]);
 // A grade proposed with a protection suffix ("5.10a R") is split: the grade keeps the difficulty, prot_rating takes the suffix.
 const PROT = /^(.*\S)\s+(PG-?13|R|X)$/i;
 const [file, flag] = process.argv.slice(2);
