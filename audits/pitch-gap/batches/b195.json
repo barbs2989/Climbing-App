@@ -1,0 +1,526 @@
+{
+ "skip_reasons": {
+  "or_west_face_route_5_10d_or_5_6_a3": "anecdotal account that combines pitches 1 and 2; no pitch-by-pitch description to trust",
+  "qc_08_cric_crac_croc_crac": "terse: one-line grade/length per pitch (\"6 glue-ins\"), no climbing description",
+  "qc_08_mont_de_l_equerre_la_loutre": "stored pitch_detail (P4-P6) already as good as the text allows; text for P1-P3 is empty",
+  "qc_08_mont_de_l_equerre_la_pomme_d_or": "stored pitch_detail already as good as the text allows (only P5-6 combined, same as text)"
+ },
+ "or_wombat_the_wombat_wrastlin": {
+  "area": "or_wombat_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 35,
+    "anchor": "bolted anchor",
+    "notes": "The moderate start climbs a flake crack (a #3 and #4 protect it well) and then 8 bolts to the anchor. The original start, 60 feet down and right, is all bolts at 5.11b: an overhang, a stemmy feature, a ledge after four bolts, a crux over four or five bolts, then pocketed 5.10 to the anchors. Pitches 1 and 2 link with a 70 m rope and 20+ draws."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "bolts": 12,
+    "notes": "A 5.10a move off the belay, then easier climbing and an easy ramp on the bolt line into the main corner system."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10c",
+    "lengthM": 35,
+    "bolts": 5,
+    "anchor": "bolted anchor",
+    "notes": "The mostly trad pitch. Past a bolt and a small roof into a seam, easier than it looks if you stem. The crack widens to hand size, then break right past a slight overhang and two bolts to a small ledge. The crux is next: finger locks (reach is height-dependent), then fingery underclings on smeary feet out left under a roof. Short easy squeeze chimney to the anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10d",
+    "lengthM": 25,
+    "bolts": 12,
+    "crux": true,
+    "anchor": "summit ridge bolted anchor",
+    "notes": "Up and left through dirty chossy blocks (medium cams help), onto a ledge with the first bolt at head height. The crux is slightly overhanging terrain with positive hueco holds past about five bolts, then bolts left through poor rock and another mini roof to the summit ridge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126670727"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126670727": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_wombat_the_wombat_wrastlin.txt"
+   },
+   "changed": "Four pitches written with grades, lengths and bolt counts as stated; pitch 1 grade is the moderate start, with the harder start in the notes. No rappel table: four rappels are mentioned without stations.",
+   "pitch_count_found": 4,
+   "other_findings": "Pitch 1 start has two versions (5.10b and 5.11b); stored route grade 5.10d matches the top pitch."
+  }
+ },
+ "pa_boca_roca_grande": {
+  "area": "pa_boca_roca_grande",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7+",
+    "lengthM": 37,
+    "anchor": "gear belay",
+    "notes": "Begin on a narrow ledge above the trail. Up the corner past two trees to a large roof, finagle past the awkward roof, and belay just above it on small to medium gear. Can be done as one pitch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 18,
+    "anchor": "finger-size gear belay",
+    "notes": "Up to the second roof and pass it on the right. A short wide crack (only .75 cams needed) leads to a tree that blocks the way, so swing left onto a short white slab to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109298338"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109298338": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_boca_roca_grande.txt"
+   },
+   "changed": "Both pitches written. No rappel table: the descent is a walk off.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "pa_dirty_sanchez": {
+  "area": "pa_i_orangutan_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 24,
+    "bolts": 7,
+    "anchor": "2 bolts with chains",
+    "notes": "Stiff start up a short, shallow open book below the first bolt, then an interesting jaunt up the face to a roomy ledge three-quarters of the way up the cliff."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "lengthM": 9,
+    "bolts": 4,
+    "crux": true,
+    "anchor": "2 bolts with chains",
+    "notes": "Tackle the roof just off the ledge with finesse and strength, then haul over the bulge up the short steep wall to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107478445"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107478445": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_dirty_sanchez.txt"
+   },
+   "changed": "Both pitches written with grades, bolt counts and lengths as stated. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "pa_high_falls": {
+  "area": "pa_c_the_practice_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Easy climbing up the bottom of the wall through a short hand crack past a single bolt to a ledge. Often skipped, since you can traverse in along a catwalk ledge or use it for a top-rope."
+   },
+   {
+    "pitch": "2",
+    "anchor": "small belay ledge",
+    "notes": "Follow the easiest line up the face to a large left-facing corner. Left of a rotting tree, go up a small right-facing corner then traverse right into the bigger one; or right of the tree up lichen-covered rock to the base. Stem clean rock up the corner to a small ledge below a long roof."
+   },
+   {
+    "pitch": "3",
+    "crux": true,
+    "anchor": "optional semi-hanging belay or ledge with old tree anchor",
+    "notes": "Traverse 15 feet right until the roof ends, then up the face and right-facing corner (the crux, well protected) to another roof. Traverse right beneath it on great gear to a weakness at its right end. A semi-hanging belay with feet in a horizontal crack keeps drag manageable; otherwise continue 20 feet and pull a notch onto a ledge, though drag is bad that way."
+   },
+   {
+    "pitch": "4",
+    "anchor": "trees",
+    "notes": "From the final ledge, move up the corner or the face left of it to the top and belay from trees. A variation from the semi-hanging belay diagonals right to the crux moves of a neighbouring route."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107670493"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107670493": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_high_falls.txt"
+   },
+   "changed": "Four pitches written as numbered, none graded individually. A linkup variation is in the notes only. No rappel table: the descent gives only the first two stations.",
+   "pitch_count_found": 4,
+   "other_findings": "Text describes four pitches plus a variation; stored count is 3."
+  }
+ },
+ "pa_hollywood": {
+  "area": "pa_main_wall_4",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 34,
+    "notes": "Climb the face, then a small crack without using holds on its right side. Reach the overhang and go through the V-notch at the lip, up the face to a small ledge, then up the center of the left-hand face to the Riverview Ledge."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 15,
+    "notes": "From the entrance of the ledge, traverse right 7 feet, then climb the face to the right to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107273680"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107273680": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_hollywood.txt"
+   },
+   "changed": "Two pitches written. No grades per pitch; lengths converted from feet.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "pa_madame_bovary_fa_s_original_name": {
+  "area": "pa_2_5_alpine_wall_aka_tall_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 27,
+    "crux": true,
+    "anchor": "bolted anchor",
+    "notes": "An obvious dihedral of about 90 feet north of a hand crack, an off-width. The crux is roughly 30 feet long with a balancy stem section on top. Five #5 cams were suggested."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 18,
+    "anchor": "bolted anchor",
+    "notes": "Corner and face to the anchors."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108855412"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108855412": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_madame_bovary_fa_s_original_name.txt"
+   },
+   "changed": "Two pitches written. Lengths converted from feet; no grades per pitch.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "pa_main_wall_8_main_flow": {
+  "area": "pa_main_wall_8",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3",
+    "lengthM": 21,
+    "notes": "About 70 feet, maybe WI3. Belay off a tree from either side at the top; there are no chains here."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4",
+    "lengthM": 23,
+    "crux": true,
+    "notes": "About 75 feet and the crux. This is the pitch that forms last; check from the road whether the curtain or pillar is touching down."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 56,
+    "notes": "The final long pitch of about 185 feet. At the top you can stop short at a ledge for a top-rope or continue all the way up."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106681651"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106681651": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_main_wall_8_main_flow.txt"
+   },
+   "changed": "Three ice pitches written with approximate lengths. No rappel table: two double-rope rappels are mentioned without stations.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "pa_metamorphosis": {
+  "area": "pa_south_buttress_linoy_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Climb straight up to a two-bolt belay below the overhanging rock. Trees on this pitch can be slung."
+   },
+   {
+    "pitch": "2",
+    "notes": "The money pitch. Right from the start, pull the first overhang (protected by one bolt), then straight up through two vertical sections to the top. A big evergreen about 15 feet back from the edge, probably slung, serves as a belay and rappel anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108183393"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108183393": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_metamorphosis.txt"
+   },
+   "changed": "Two pitches written. No grades, lengths or bolt counts per pitch; no rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "pa_neanderthal": {
+  "area": "pa_c_neolithic_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "anchor": "bolted belay",
+    "notes": "Climb a crack into the obvious bombay chimney 25 feet up, step left out of it to a stance below the crux ceiling, then climb the ceiling at the notch to the large Neolithic Ledge with a bolted belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "The left-facing corner above the belay to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106135073"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106135073": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_neanderthal.txt"
+   },
+   "changed": "Two pitches written. No pitch grades, lengths or bolt counts.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "pa_osprey": {
+  "area": "pa_h_high_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "Easy terrain up to a small indent with a roof. Pass the roof on the left (5.6) and belay on the flat ledge above. About 80-90 feet."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 37,
+    "anchor": "bolts and rings at the top",
+    "notes": "Straight up the obvious line past three small roofs, about 120 feet, so use long slings. A roof with a crack is known to jam ropes for both leader and follower. At the top, skirt a huge roof to the left and finish on a dirty, loose ledge with a good tree."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106417145"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106417145": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_osprey.txt"
+   },
+   "changed": "Two pitches written. Pitch 1 length is a range, so it is given in the notes only. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "pa_pleasure_feeds_addiction": {
+  "area": "pa_h_high_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "anchor": "2 bolts",
+    "notes": "Straight up the arete on clean rock with good gear, passing a large ominous block on the right (avoid it). Rated PG."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "anchor": "2 bolts",
+    "notes": "Straight up from the belay to the largest part of the overhang and pull it on good gear. Continue on clean rock to a very thin seam, unlock the sequence, and finish at the anchor. A variation goes up and left from the belay around the arete to a neighbouring route and brings the grade down to 5.6."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "notes": "Possible but very loose and scary, rated R. Most parties rappel after pitch 2."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112241178"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112241178": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_pleasure_feeds_addiction.txt"
+   },
+   "changed": "Three pitches written as described; pitch 3 is optional and loose. Lengths not given. No rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": "Text also describes a third pitch (5.10R, very loose); stored count is 2."
+  }
+ },
+ "pa_surprise": {
+  "area": "pa_f_land_of_the_giants",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 17,
+    "notes": "Up a white open book for about 55 feet to a small tiered overhang. Step right and pull the center of the overhang to an optional belay ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Step 6 feet left, go up through a slight notch, step back right, and follow weaknesses just left of the prow to the summit. Bolted rap anchors at the midpoint and top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107238582"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107238582": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_surprise.txt"
+   },
+   "changed": "Two pitches written. No grades given per pitch. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "pa_virgin_suicides": {
+  "area": "pa_i_sun_wall_long_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 11,
+    "crux": true,
+    "anchor": "semi-hanging belay",
+    "notes": "Delicate slab that rewards precise footwork. The crux comes about two thirds of the way up, past the sixth bolt."
+   },
+   {
+    "pitch": "2",
+    "bolts": 3,
+    "anchor": "semi-hanging belay",
+    "notes": "A very short second pitch with three bolts to the second anchor. Wear a helmet; loose material falls from above."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106607810"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106607810": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_virgin_suicides.txt"
+   },
+   "changed": "Two pitches written. No pitch grades or lengths. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "qc_02_fx_garneau_zeste_de_bleuet": {
+  "area": "qc_02_fx_garneau",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "lengthM": 30,
+    "bolts": 4,
+    "anchor": "bolted station",
+    "notes": "Up an easy slab beside the big flake, then follow bolts up before traversing right to the large roof. It looks intimidating but may not be the crux. Protect the crack on the left, then a dynamic move and a mantle over the lip reach the first anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 35,
+    "anchor": "bolted station below the dihedral",
+    "notes": "Rated G. Follow the obvious crack to a leftward traverse (easy, maybe 5.7, small C3 cams) to the second station under the dihedral."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 25,
+    "anchor": "gear anchor on a ledge below the big crack",
+    "notes": "Rated PG. Up the small slab to the first good holds of the dihedral; when it closes, go slightly right to easier terrain. An optional belay on the ledge helps with drag. Continue up slabby cracks to the massive crack and build a gear anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10b/c",
+    "lengthM": 25,
+    "bolts": 2,
+    "anchor": "trees",
+    "notes": "Rated PG. The big crack and flake lead to the foot of a slab with two bolts protecting the slab sections. Move slowly on tiny crystals. Belay from trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121340458"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121340458": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_02_fx_garneau_zeste_de_bleuet.txt"
+   },
+   "changed": "Four pitches written from the English version, with grades, lengths and bolt counts as stated.",
+   "pitch_count_found": 4,
+   "other_findings": "Highest pitch grade in the text is 5.10d, while the stored route grade is 5.11a PG13."
+  }
+ },
+ "qc_07_grand_canyon_combustion_lente": {
+  "area": "qc_07_grand_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "A broken face turns into a left-facing crack and dihedral, to an intermediate belay after 24-26 m. Then a nice slab with one bolt for 7-8 m to a cozy belay."
+   },
+   {
+    "pitch": "2",
+    "bolts": 4,
+    "notes": "Less travelled, harder and more committing. Corners, small ledges and hanging traverses protected by 4 bolts and small to very small cams, 25-30 m. Grade given as 5.9 with a question mark."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/115190333"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115190333": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_07_grand_canyon_combustion_lente.txt"
+   },
+   "changed": "Two pitches written. Pitch 1 has an intermediate belay and two length figures, given in the notes. Pitch 2 grade is uncertain in the text, so no grade is written.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "qc_07_grand_canyon_litige": {
+  "area": "qc_07_grand_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 32,
+    "anchor": "bolted anchor on a ledge",
+    "notes": "Thin slab past the first couple of bolts, then straightforward climbing to a ledge anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8+",
+    "lengthM": 25,
+    "crux": true,
+    "notes": "Traverse left along the edge to an obvious right-facing corner and crack, go over a small roof as the crack widens to off-width, and finish at anchors on top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117989339"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117989339": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_07_grand_canyon_litige.txt"
+   },
+   "changed": "Both pitches written with grades and lengths as stated.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ }
+}
