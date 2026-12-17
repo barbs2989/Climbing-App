@@ -43373,3 +43373,48 @@ coordinates match TopoZone/Wikipedia almost to the decimal, its elevation matche
 plurality of sources, and its `gain_ft` (1685) matches WTA's own page exactly.
 
 Next batch continues id-ascending from `wa_tooth_and_claw`.
+
+## Batch 638 (2026-12-17, pass 9)
+
+Eight routes id-ascending from `wa_tower_mountain_southwest_route` through
+`wa_union_peak_se_route`. Skipped (area_type crag, not peak) in this id range:
+`wa_tooth_chair_traverse` (Summer-Fall rock), `wa_tower_arete` (North Face Tiffany
+Mountain), `wa_vanishing_point` (Dolomite Tower). WebSearch was the only outside-source
+check available this run; WebFetch failed with DNS resolution errors on summitpost.org
+(same recurring pattern as recent batches), so no direct page loads were attempted.
+
+**No SQL fixes this batch** — nothing cleared the bar for a confident UPDATE.
+
+**Flagged for human review (2):**
+- `wa_ultramega_ok` (Burgundy Spire NE Buttress) stores `pitches`=8 with a full
+  pitch-by-pitch grade sequence (5.8/5.8/5.9/5.11a/5.9/5.9/5.9/5.8), matching current
+  Mountain Project's 8-pitch guidebook listing for the area. But the 2004 first-ascent
+  trip report (Mark Allen/Tom Smith's own CascadeClimbers account) describes only
+  seven pitches (5.8/5.9/5.8/5.11/5.9+/5.9/5.8) — a genuine conflict between the
+  original FA account and the current guidebook-site consensus, the same shape of
+  disagreement flagged for `wa_tooth_and_claw` last batch. Left unchanged.
+- `wa_traverse_of_mount_index`'s FA field states Schoening and Beckey completed the
+  August 1950 first traverse "in sneakers over two nights." The primary 1951 AAJ
+  account (the FA party's own report) confirms sneakers and an August 12 weekend
+  return in clear weather, but does not state a specific night count — "two nights"
+  traces only to a secondary modern route database. Not contradicted, but unconfirmed
+  against the primary source, so flagged rather than left asserted as fact.
+
+**Clean (6):** `wa_tower_mountain_southwest_route`'s FA (1913, peak survey party) and
+elevation (8,444 ft) match Wikipedia, SummitPost and WTA exactly.
+`wa_trapper_mountain_north_couloir`'s FA (Roper/Avreitt/Ferguson, 1970s climbed; first
+ski descent Stewart/Spoonde, 2012) matches a 2025 Turns All Year trip report's history
+account exactly, though it rests on that one secondary source. `wa_true_grit_2`'s FA
+(Darin Berdinka, 2015), grade (5.8), pitch count (5) and length (180m vs Mountain
+Project's 590ft/179m) all match Mountain Project's own route page. `wa_tupshin_peak_east_face`'s
+stored summit coordinates (48.29701, -120.750681) match Wikipedia/TopoZone almost to
+the decimal; its `high_point_ft` (8,348) sits one foot off the best-supported figure
+(8,347, Wikipedia/ListsOfJohn) but well within the ~110 ft spread across all sources
+found (8,235-8,347), so left unchanged as ordinary survey noise.
+`wa_tye_peak_e_route`'s elevation (5,476 ft) matches multiple Mountaineers club route
+listings and Wenatchee Outdoors exactly; its coordinates could not be independently
+verified (no source gives a summit lat/lng) but sit geographically consistent with the
+stored trailhead and approach distance/gain, so not flagged on that alone.
+`wa_union_peak_se_route`'s elevation (5,696 ft) matches WTA and SummitPost exactly.
+
+Next batch continues id-ascending from `wa_union_peak_se_route`.
