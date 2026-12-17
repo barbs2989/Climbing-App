@@ -1,0 +1,25 @@
+{
+ "wa_u2_boulder": {
+  "_expect": {
+   "name": "U2 Boulder",
+   "region": "Washington"
+  },
+  "blurb": "U2 Boulder is a bouldering spot near Leavenworth. It has seven problems graded from V0 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118760128/u2-boulder",
+    "https://www.mountainproject.com/route/107165002/commander-jerbot"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_triassic_boulder": "Minnehaha (Spokane city park) parent; skip by place",
+  "wa_tin_man_boulder": "page lists 3 problems vs 7 stored (two or more below)",
+  "wa_blueberry_hill_proxima_wall": "page lists 5 multi-pitch routes vs 7 stored; Jacobs Ladder carries aid option; mixed",
+  "wa_barney_s_rubble_climbs": "page lists 3 routes (5.6-5.10a) vs 7 stored (two or more below)",
+  "wa_main_area_bouldering_climbs": "Sehome Arboretum (university/city land); page lists 4 vs 7 stored; stored lowest bucket VB uncertain",
+  "wa_from_russia_with_love": "page lists 1 problem vs 7 stored",
+  "wa_c_wall_c_f": "Mt Erie (Anacortes community forest land); page lists 3 vs 7 stored"
+ },
+ "_conflicts": {}
+}

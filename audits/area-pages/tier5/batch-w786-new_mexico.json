@@ -1,0 +1,28 @@
+{
+ "nm_04_the_balcony": {
+  "_expect": {"name": "The Balcony", "region": "New Mexico"},
+  "blurb": "The Balcony is a north-facing sandstone crag near Gallup. It has seven roped routes graded from 5.7 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105805577/the-balcony", "https://www.mountainproject.com/area/105805504/new-side"]}
+ },
+ "nm_sanctuary_the": {
+  "_expect": {"name": "Sanctuary, The", "region": "New Mexico"},
+  "blurb": "The Sanctuary is a crag in Capulin Canyon, near Los Alamos. It has seven roped routes graded from 5.9 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/110554888/the-sanctuary", "https://www.mountainproject.com/area/108406340/capulin-canyon"]}
+ },
+ "nm_ursa_major_boulder": {
+  "_expect": {"name": "Ursa Major boulder", "region": "New Mexico"},
+  "blurb": "Ursa Major boulder is a bouldering spot near Socorro. Its problems are graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120280024/ursa-major-boulder", "https://www.mountainproject.com/area/105791881/northern-box-areas"]}
+ },
+ "nm_l4_dammit_samet_wall": {
+  "_expect": {"name": "Dammit Samet Wall", "region": "New Mexico"},
+  "blurb": "Dammit Samet Wall is an east-facing basalt crag near Taos. It has seven roped routes graded from 5.8 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106568502/dammit-samet-wall", "https://www.mountainproject.com/area/106568028/utopian-vistas"]}
+ },
+ "_skipped": {
+  "nm_gnar_wall_and_route_canal": "under El Rito (listed skip parent)",
+  "nm_lightfoot": "under Aguirre Bouldering (listed skip parent)",
+  "nm_mixed_arete_area": "Sandia Mountains Tram area, covered by the Sandia Crest/West Side closure (listed skip)",
+  "nm_southern_end": "Sandia Mountains Tridents, covered by the Sandia Crest/West Side closure (listed skip)"
+ }
+}

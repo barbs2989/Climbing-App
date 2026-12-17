@@ -1,0 +1,47 @@
+{
+ "sd_perspective_boulder": {
+  "_expect": {
+   "name": "Perspective Boulder",
+   "region": "South Dakota"
+  },
+  "blurb": "Perspective Boulder is a sandstone bouldering spot near Rapid City. It has five problems graded from V4 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106238833/perspective-boulder",
+    "https://www.mountainproject.com/area/106238756/bone-collector"
+   ]
+  }
+ },
+ "sd_lion_s_club_boulder": {
+  "_expect": {
+   "name": "Lion's Club Boulder",
+   "region": "South Dakota"
+  },
+  "blurb": "Lion's Club Boulder is a sandstone bouldering spot near Rapid City. It has five problems graded from V1 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118313575/lions-club-boulder",
+    "https://www.mountainproject.com/area/106238756/bone-collector"
+   ]
+  }
+ },
+ "sd_voltage_wall": {
+  "_expect": {
+   "name": "Voltage Wall",
+   "region": "South Dakota"
+  },
+  "blurb": "Voltage Wall is a crag near Custer. It has five roped routes graded from 5.9 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107580409/voltage-wall",
+    "https://www.mountainproject.com/area/107580397/lightning-creek"
+   ]
+  }
+ },
+ "_skipped": {
+  "sd_integral_sign": "page lists only two climbs against five in the input",
+  "sd_green_monster_the": "under Meat Packing Plant (skip rule)",
+  "sd_south_central_rocks": "list includes a placeholder entry (Little Monster 5.15d, TR/aid/mixed), so count and range unreliable",
+  "sd_inside_corner_store": "lowest bucket 5.3, class-terrain level mixed with roped routes (consistency with sd_tower_of_the_gods)"
+ }
+}

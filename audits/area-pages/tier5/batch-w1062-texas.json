@@ -1,0 +1,25 @@
+{
+ "tx_bee_wall": {
+  "_expect": {"name": "Bee Wall", "region": "Texas"},
+  "blurb": "Bee Wall is a crag near Briarcliff. It has six roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114373198/bee-wall", "https://www.mountainproject.com/area/107788017/reimers-ranch-north-shore"]}
+ },
+ "tx_tidal_wave_boulder": {
+  "_expect": {"name": "Tidal Wave Boulder", "region": "Texas"},
+  "blurb": "Tidal Wave Boulder is a bouldering spot near Rio Vista. It has six problems graded from V2 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203394474/tidal-wave-boulder", "https://www.mountainproject.com/area/106987330/hostility-boulders"]}
+ },
+ "tx_sandcrawler_boulder": {
+  "_expect": {"name": "Sandcrawler Boulder", "region": "Texas"},
+  "blurb": "Sandcrawler Boulder is a bouldering spot near Gordon. It has six problems graded from V2 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/203501828/sandcrawler-boulder", "https://www.mountainproject.com/area/202477748/lakeview-intersection-boulders"]}
+ },
+ "_skipped": {
+  "tx_lower_forest": "West Mountain, Hueco Tanks (state park)",
+  "tx_factor_boulder": "Grapevine North, Big Bend (national park)",
+  "tx_new_year_boulder": "Franklin Mountains (state park)",
+  "tx_windbreak_shores": "Boquillas Canyon, Big Bend (national park)",
+  "tx_solarium_the": "Continental Ranch, private property (Access Issue box)"
+ },
+ "_conflicts": {}
+}

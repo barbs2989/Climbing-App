@@ -1,0 +1,546 @@
+[
+ {
+  "id": "co_directagonal",
+  "from": "co_alexander_s_chimney",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "elev": 9400,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.mountainproject.com/area/105857372"
+    ]
+   }
+  ],
+  "why": "Lower East Face of Longs, reached by the Chasm Lake trail like every sibling on this face",
+  "unresolved": ""
+ },
+ {
+  "id": "co_endless_summer",
+  "from": "co_alexander_s_chimney",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "elev": 9400,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.mountainproject.com/area/105857372"
+    ]
+   }
+  ],
+  "why": "Lower East Face, starts from Mills Glacier above Chasm Lake",
+  "unresolved": ""
+ },
+ {
+  "id": "co_grey_pillar",
+  "from": "co_alexander_s_chimney",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "elev": 9400,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.mountainproject.com/area/105857372"
+    ]
+   }
+  ],
+  "why": "lies between Directagonal and Fields Chimney on the same face",
+  "unresolved": ""
+ },
+ {
+  "id": "co_lower_east_face_diagonal_direct",
+  "from": "co_diagonal_super_direct",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "elev": 9400,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.mountainproject.com/area/105857372"
+    ]
+   }
+  ],
+  "why": "same Diagonal line start, same face",
+  "unresolved": ""
+ },
+ {
+  "id": "co_lower_east_face_overhang_dihedral",
+  "from": "co_alexander_s_chimney",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "elev": 9400,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.mountainproject.com/area/105857372"
+    ]
+   }
+  ],
+  "why": "same face; all siblings use the Chasm Lake trail (no route text)",
+  "unresolved": ""
+ },
+ {
+  "id": "co_lower_east_face_shining_slab",
+  "from": "co_alexander_s_chimney",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "elev": 9400,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.mountainproject.com/area/105857372"
+    ]
+   }
+  ],
+  "why": "a short way right of Grey Pillar on the same face",
+  "unresolved": ""
+ },
+ {
+  "id": "co_rap_descent_from_top_of_lower_east_face",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "co_dog_cheese",
+  "from": "co_dog_star",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105745588"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_millslake.htm"
+    ]
+   }
+  ],
+  "why": "starts near and left of Dog Star",
+  "unresolved": ""
+ },
+ {
+  "id": "co_house_of_cards_2",
+  "from": "co_dog_star",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105745588"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_millslake.htm"
+    ]
+   }
+  ],
+  "why": "starts up Dog Star before stepping right",
+  "unresolved": ""
+ },
+ {
+  "id": "co_ne_ridge_or_arrowhead_arete",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "co_pair_of_jacks_aka_jacks_or_better_to_open",
+  "from": "co_dog_star",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Glacier Gorge Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105745588"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Mills Lake",
+    "distMi": 2.5,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_millslake.htm"
+    ]
+   }
+  ],
+  "why": "same northeast buttress as Dog Star and House of Cards",
+  "unresolved": ""
+ },
+ {
+  "id": "co_se_ridge",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "co_direct_east_face",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "co_mount_neva_peace_is_for_the_valleys_war_is_for_the_mountains",
+  "from": "co_mount_neva_juliet",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Fourth of July Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746397"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Arapaho Pass",
+    "distMi": 3.25,
+    "sources": [
+     "https://www.cmc.org/education-adventure/trips/routes-places/ipw-mount-neva"
+    ]
+   }
+  ],
+  "why": "Arapaho Pass trail to Lake Dorothy at the pass, same as Juliet",
+  "unresolved": ""
+ },
+ {
+  "id": "co_northwest_slopes",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "co_direct_north_rib",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "co_east_chimney_2",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "co_north_buttress_2",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "co_bodenhamer_lester_torrisi_blt",
+  "from": "co_central_ramp",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Wild Basin Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746042"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Lion Lakes turnoff",
+    "distMi": 5,
+    "sources": [
+     "https://www.mountainproject.com/area/105746042"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lion Lake No. 1",
+    "distMi": 7,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/upload/2021_Wild-Basin-Summer-Trail-Guide.pdf",
+     "https://www.npshistory.com/publications/romo/brochures/wild-basin-summer-2014.pdf"
+    ]
+   }
+  ],
+  "why": "east face pillar next to the Central Ramp",
+  "unresolved": ""
+ },
+ {
+  "id": "co_chimney_sweep",
+  "from": "co_central_ramp",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Wild Basin Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746042"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Lion Lakes turnoff",
+    "distMi": 5,
+    "sources": [
+     "https://www.mountainproject.com/area/105746042"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lion Lake No. 1",
+    "distMi": 7,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/upload/2021_Wild-Basin-Summer-Trail-Guide.pdf",
+     "https://www.npshistory.com/publications/romo/brochures/wild-basin-summer-2014.pdf"
+    ]
+   }
+  ],
+  "why": "east face of Alice above the snow tongue",
+  "unresolved": ""
+ },
+ {
+  "id": "co_left_of_left",
+  "from": "co_central_ramp",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Wild Basin Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746042"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Lion Lakes turnoff",
+    "distMi": 5,
+    "sources": [
+     "https://www.mountainproject.com/area/105746042"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lion Lake No. 1",
+    "distMi": 7,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/upload/2021_Wild-Basin-Summer-Trail-Guide.pdf",
+     "https://www.npshistory.com/publications/romo/brochures/wild-basin-summer-2014.pdf"
+    ]
+   }
+  ],
+  "why": "joins the Central Ramp on the east face",
+  "unresolved": ""
+ },
+ {
+  "id": "co_left_side",
+  "from": "co_central_ramp",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Wild Basin Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746042"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Lion Lakes turnoff",
+    "distMi": 5,
+    "sources": [
+     "https://www.mountainproject.com/area/105746042"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lion Lake No. 1",
+    "distMi": 7,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/upload/2021_Wild-Basin-Summer-Trail-Guide.pdf",
+     "https://www.npshistory.com/publications/romo/brochures/wild-basin-summer-2014.pdf"
+    ]
+   }
+  ],
+  "why": "face right of the ramp route, east face",
+  "unresolved": ""
+ },
+ {
+  "id": "co_sheryl_s_peryl",
+  "from": "co_central_ramp",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Wild Basin Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.mountainproject.com/area/105746042"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Lion Lakes turnoff",
+    "distMi": 5,
+    "sources": [
+     "https://www.mountainproject.com/area/105746042"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Lion Lake No. 1",
+    "distMi": 7,
+    "sources": [
+     "https://www.nps.gov/romo/planyourvisit/upload/2021_Wild-Basin-Summer-Trail-Guide.pdf",
+     "https://www.npshistory.com/publications/romo/brochures/wild-basin-summer-2014.pdf"
+    ]
+   }
+  ],
+  "why": "starts and ends where the Central Ramp does",
+  "unresolved": ""
+ },
+ {
+  "id": "co_bands_and_brothers",
+  "from": "co_heat_seeker",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "elev": 9400,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.nps.gov/romo/planyourvisit/upload/Longs-Peak-Area-Trail-Guide-2022_GPO.pdf"
+    ]
+   }
+  ],
+  "why": "left of Sunshine Column on Meeker above Chasm Lake",
+  "unresolved": ""
+ },
+ {
+  "id": "co_mt_meeker_the_loft_route",
+  "from": "co_heat_seeker",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Longs Peak Trailhead",
+    "distMi": 0,
+    "elev": 9400,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Chasm Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/thingstodo/romo_chasmlake.htm",
+     "https://www.nps.gov/romo/planyourvisit/upload/Longs-Peak-Area-Trail-Guide-2022_GPO.pdf"
+    ]
+   }
+  ],
+  "why": "own description follows the Longs Peak trail to Chasm Lake",
+  "unresolved": ""
+ },
+ {
+  "id": "co_the_flying_buttress",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "co_the_iron_finger",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "co_north_face_of_dicker_s_peck",
+  "from": "co_dicker_s_peck",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Long Lake Trailhead",
+    "distMi": 0,
+    "elev": 10500,
+    "sources": [
+     "https://www.mountainproject.com/area/105746022"
+    ]
+   },
+   {
+    "type": "Water",
+    "name": "Small tarn below the Navajo snowfield",
+    "distMi": 3.6,
+    "sources": [
+     "https://outdoorproject.com/node/92495"
+    ]
+   }
+  ],
+  "why": "text says start as for the standard route",
+  "unresolved": ""
+ }
+]

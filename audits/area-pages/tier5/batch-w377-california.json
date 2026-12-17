@@ -1,0 +1,51 @@
+{
+  "ca_out_of_sight_boulder_area": {
+    "_expect": {
+      "name": "Out of Sight Boulder Area",
+      "region": "California"
+    },
+    "blurb": "Out of Sight Boulder Area is a small cluster of big boulders on Mount Woodson in north San Diego County. It has six routes, five of them trad and one sport. Grades begin around 5.8 and climb through 5.9 and 5.10, with a single 5.12 as the hardest. One boulder carries a 35-foot crack with a wide start that leads into a hand-sized crack. Mid-size and larger cams cover most of the protection, and the way down is a walk off the back of the boulder.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105931351/out-of-sight-boulder-area",
+        "https://www.mountainproject.com/route/105932005/out-of-sight",
+        "https://www.mountainproject.com/area/105791148/mount-woodson"
+      ]
+    }
+  },
+  "ca_grand_central_station": {
+    "_expect": {
+      "name": "Grand Central Station",
+      "region": "California"
+    },
+    "blurb": "Grand Central Station is a small, tucked-away spot on Mount Woodson in north San Diego County, at roughly 2,250 feet. It has six climbs: four trad routes, one top-rope and one boulder problem (V2). Most routes sit at 5.9, with one 5.10 and one 5.12 above them. The main boulder carries a pair of 5.9 splitter cracks, and the stone is clean. The area lies west of Uncertainty Principle and south of Jaws, reached by a faint trail from the switchback below Uncertainty Principle.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106759904/grand-central-station",
+        "https://www.mountainproject.com/area/105791148/mount-woodson"
+      ]
+    }
+  },
+  "ca_south_face_9": {
+    "_expect": {
+      "name": "South Face",
+      "region": "California"
+    },
+    "blurb": "South Face is the main wall at Chezem Cliffs, a small sport area in the Redwood Creek valley of northwest California. The wall is a clean, steep face with a bulge near its middle. It holds six sport routes between 5.8 and 5.10, with the spread weighted toward 5.9 and 5.10; the same lines can also be top-roped. Holds are mostly edges, and anchors are two bolts. The cliffs sit among oaks and madrones at low elevation, inland from the coast.",
+    "approach": "From the parking area, walk downhill and east along the base of the cliff, then go up the east side of the outcrop and drop down to reach the south side.",
+    "approach_min": 3,
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114557201/south-face",
+        "https://www.mountainproject.com/area/114557159/chezem-cliffs"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_scoop_the": "no fetched page about this crag itself: only a page for one problem and the Stress Management Left boulder, which do not describe it",
+    "ca_warm_up_boulder_13": "no page found for this Warm Up Boulder under Fairview Dome Bouldering; parent page does not mention it",
+    "ca_slander_boulder": "no page found for a Slander Boulder in Riverside Quarry Bouldering; only the sport Slander Sector exists, a different place",
+    "ca_uneventful_boulder_patch": "parent Hardy Boy Area page only lists it by name; no page about the patch itself found, only one page mentions it",
+    "ca_predator_wall_north_face": "only the whole-Predator-Wall page covers the north face; no page about the north face itself could be fetched (second fetch timed out)"
+  }
+}

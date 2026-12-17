@@ -1,0 +1,16 @@
+{
+ "vt_regular_boulder": {"_expect": {"name": "Regular Boulder", "region": "Vermont"},
+  "blurb": "Regular Boulder is a bouldering spot near Killington. It has five problems graded from V0 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107227439/regular-boulder", "https://www.mountainproject.com/area/107209718/dekd-killington"]}},
+ "vt_red_light_special": {"_expect": {"name": "Red Light Special", "region": "Vermont"},
+  "blurb": "Red Light Special is a bouldering spot near Westmore. It has five problems graded from V2 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127332204/red-light-special", "https://www.mountainproject.com/area/106915027/red-light-district"]}},
+ "_skipped": {
+  "vt_kinked_birch_birth_boulder": "under Bolton Bouldering (Bolton skip rule)",
+  "vt_moon_tower_boulder": "Smugglers' Notch (state park skip rule)",
+  "vt_roots_boulder_the": "Smugglers' Notch (state park skip rule)",
+  "vt_october_wall": "parent 82 Crag page says the red trail crosses private property (approach)",
+  "vt_reach_out": "Burnt Mountain (unofficial, unclear land)",
+  "vt_ship_s_prow": "own page is a stub (description 'ddd', directions 'lll')"
+ }
+}

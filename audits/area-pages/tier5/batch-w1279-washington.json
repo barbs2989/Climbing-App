@@ -1,0 +1,49 @@
+{
+ "wa_whisky_rock": {
+  "_expect": {
+   "name": "Whisky Rock",
+   "region": "Washington"
+  },
+  "blurb": "Whisky Rock is a crag near Spokane Valley. It has five roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107183290/whisky-rock",
+    "https://www.mountainproject.com/area/105853957/rocks-of-sharon"
+   ]
+  }
+ },
+ "wa_west_face_4": {
+  "_expect": {
+   "name": "West Face",
+   "region": "Washington"
+  },
+  "blurb": "West Face is a crag near Spokane Valley. It has five roped routes graded from 5.7 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119054949/west-face",
+    "https://www.mountainproject.com/area/109174232/the-triplets"
+   ]
+  }
+ },
+ "wa_warmup_boulder": {
+  "_expect": {
+   "name": "Warmup boulder",
+   "region": "Washington"
+  },
+  "blurb": "Warmup boulder is a bouldering spot near Leavenworth. It has five problems graded from V0 to V1.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118735183/warmup-boulder",
+    "https://www.mountainproject.com/area/115327971/the-forest"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_upper_420s": "page location (47.563,-120.776) is about 4.6 km from input coordinates; also lists V8-9 range",
+  "wa_upper_tier_2": "list includes ungraded 'Easy 5th' line and lowest bucket 5.3 (trad)",
+  "wa_v3_boulder_the": "page says map location is a best guess",
+  "wa_valhalla": "no incorporated town within 20 km (Winthrop about 27 km; Mazama unincorporated) - place unsure",
+  "wa_waikiki_crag": "in a state park (Cape Disappointment); mixed Class 3 with roped routes"
+ },
+ "_conflicts": {}
+}

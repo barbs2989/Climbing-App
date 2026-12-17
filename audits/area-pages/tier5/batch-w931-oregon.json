@@ -1,0 +1,20 @@
+{
+ "or_fireplace_boulder": {
+  "_expect": {"name": "Fireplace Boulder", "region": "Oregon"},
+  "blurb": "Fireplace Boulder is a bouldering spot near Terrebonne. It has five problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120404207/fireplace-boulder", "https://www.mountainproject.com/area/120404195/old-climbers-camp-boulders"]}
+ },
+ "or_h_the_peanut": {
+  "_expect": {"name": "The Peanut", "region": "Oregon"},
+  "blurb": "The Peanut is a crag near Terrebonne. It has five roped routes graded from 5.6 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105789067/the-peanut", "https://www.mountainproject.com/area/105788989/smith-rock"]}
+ },
+ "_skipped": {
+  "or_b_yosemite_boulder": "Carver: page Access Issue says private property, membership required",
+  "or_b_angry_squirrel_boulder": "Carver: page Access Issue says private property, membership required",
+  "or_b_birthday_boulder": "Carver: parent page Access Issue says private property, membership required",
+  "or_ledge_boulder": "Carver (Bonzai Boulders): page Access Issue says private property, membership required",
+  "or_singer_slab": "page Access Issue: walk-in permit required on private timberland",
+  "or_delirium_tremens": "own page lists only two routes against an input count of five"
+ }
+}

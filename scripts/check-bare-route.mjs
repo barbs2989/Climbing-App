@@ -236,6 +236,24 @@ for (const d of [...CRAG, "alpine"]) {
   else ok("nearby fire: not on Conditions");
   if (hits(located("alpine"), "conditions")) fail("nearby fire: duplicated onto the Reports tab");
   else ok("nearby fire: not on Reports");
+  // REPORTS IS ITS OWN TAB (owner, 2026-12-16: on Conditions the reports sat too far down). The reports,
+  // "Been here lately?" and the tab bar's report COUNT belong to Reports (sub-tab `conditions`) and to
+  // nothing else: the first cut of the split left the count on Conditions ("Conditions 2", with no
+  // report on that tab), which every guard here passed because none of them looked.
+  {
+    const day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+    const ACT = [{ user: "Maya Chen", date: day(3), text: "Snow to the notch.", avatar: "", condTags: ["Dry"] },
+                 { user: "Leo Park", date: day(9), text: "Dry and warm.", avatar: "", condTags: ["Dry"] }];
+    for (const d of [...CRAG, ...ALPINE]) {
+      const r = { ...bare(d, "5.9"), activity: ACT };
+      const rep = text(render(r, "conditions")), cond = text(render(r, "forecast"));
+      const leaks = ["Been here lately?", "Maya Chen", "Trip Reports", "Send Reports"].filter((k) => cond.includes(k));
+      if (!rep.includes("Been here lately?") || !rep.includes("Maya Chen") || !rep.includes("Leo Park")) fail(`${d}: the Reports tab does not list the route's reports`);
+      else if (leaks.length) fail(`${d}: the Conditions tab still shows what climbers reported (${leaks.join(", ")})`);
+      else if (!/Reports\s+2\s+Safety/.test(rep) || /Conditions\s+2\s/.test(rep)) fail(`${d}: the tab bar's report count is not beside Reports`);
+      else ok(`${d}: reports and their count on Reports, none on Conditions`);
+    }
+  }
   // The bare crag route is the case the whole design turns on — it is 99.5% of the catalog, and
   // it is the one that had nowhere to put a wildfire while the Safety tab was gated on content.
   for (const d of CRAG) {

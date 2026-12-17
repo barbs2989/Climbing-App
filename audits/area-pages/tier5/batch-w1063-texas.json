@@ -1,0 +1,17 @@
+{
+ "tx_the_caves": {
+  "_expect": {"name": "The Caves", "region": "Texas"},
+  "blurb": "The Caves is a bouldering spot near Universal City. It has six problems graded from V0 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/200615202/the-caves", "https://www.mountainproject.com/area/200615130/cibolo-creek-caves"]}
+ },
+ "_skipped": {
+  "tx_white_trash_wall": "parent Wimberley page says there is no public land or protected climbing and to respect landowners; page lists 8 climbs against input 6",
+  "tx_upper_balcony": "Little Dome (Enchanted Rock state natural area); also mixes boulder problems with a roped route",
+  "tx_ziltch_wall": "Kingdom of Zilch (Enchanted Rock state natural area); also mixes boulder problems with roped routes",
+  "tx_sopwhip_boulders_the": "Echo Canyon (Enchanted Rock state natural area); also mixes boulder problems with roped routes",
+  "tx_tora_bora_cave": "parent page reaches it from a home-builder office building parking lot through an undeveloped greenbelt (business lot, unclear access)",
+  "tx_purgatory_creek_natural_area": "whole natural-area catch-all page filed directly under Texas (no parent listing it as second page); page location about 3.5 km from San Marcos, place unsure",
+  "tx_refrigerator": "Mineral Wells State Park"
+ },
+ "_conflicts": {}
+}

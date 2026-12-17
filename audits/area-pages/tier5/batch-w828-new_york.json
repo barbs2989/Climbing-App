@@ -1,0 +1,25 @@
+{
+  "ny_rubble_boulder": {
+    "_expect": {
+      "name": "Rubble Boulder",
+      "region": "New York"
+    },
+    "blurb": "Rubble Boulder is a bouldering spot near Peekskill. It has six problems graded from V0 to V3.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/122894492/rubble-boulder",
+        "https://www.mountainproject.com/area/121815725/blue-mountain-park"
+      ]
+    }
+  },
+  "_skipped": {
+    "ny_carhartt_wall": "under Shelving Rock (skip list)",
+    "ny_in_between_the": "no page found under Indian River Lakes; the only NY match is under Grand Lake Reserve (skip list, different place)",
+    "ny_granite_knolls": "parent page says 'No one climbs here so don't give us a bad name' (low-profile note)",
+    "ny_leaning_tower": "under Hailes Cave South / Thacher State Park (Thacher skip)",
+    "ny_crown_the": "no town named on any page and none plainly nearest; place unsure",
+    "ny_oliver_leavitt": "page mixes boulder problems and roped routes (count would mislead); access to the cliff described as unresolved",
+    "ny_hutch_hollow_ferrone_woods_preserve": "top grade comes from a placeholder entry; no town named on any page"
+  },
+  "_conflicts": {}
+}

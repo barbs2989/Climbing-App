@@ -1,0 +1,17 @@
+{
+ "wa_geronimo_area": {
+  "_expect": {"name": "Geronimo Area", "region": "Washington"},
+  "blurb": "Geronimo Area is a bouldering spot near Leavenworth. It has five problems graded from V0 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/108147382/geronimo-area", "https://www.mountainproject.com/area/105790727/mountain-home-road-boulders"]}
+ },
+ "_skipped": {
+  "wa_volunteer_park_water_tower": "name contains park (Seattle city park); also a structure and mixed boulder/sport/top-rope list",
+  "wa_ptsbee": "page GPS (47.795,-121.064) is far more than 3 km from input coordinates; page also notes a beehive behind the landing",
+  "wa_southwest_side": "Peshastin Pinnacles state park (parent Grand Central Tower); page lists 4 climbs vs stored 5",
+  "wa_guide_rock": "no incorporated town within 20 km (Ashford is unincorporated; nearest Eatonville is over 20 km); page also describes moss and loose rock",
+  "wa_sore_thumb": "no incorporated town within 20 km (Forks about 33 km); Olympic National Forest road-access crag",
+  "wa_big_rock_boulder": "parent Greater Seattle page carries an Access Issue box (climbing on structures/private discouraged); roadside boulder in town with business-lot parking",
+  "wa_wrinkle_in_time_pressure_drop": "under Larrabee (Lost Ledge), Larrabee State Park Chuckanut crags"
+ },
+ "_conflicts": {}
+}

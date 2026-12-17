@@ -1,0 +1,21 @@
+{
+ "tn_fall_the": {
+  "_expect": {"name": "Fall, The", "region": "Tennessee"},
+  "blurb": "The Fall is a bouldering spot near Chattanooga. It has seven problems graded from V0 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118194763/the-fall", "https://www.mountainproject.com/area/113784468/the-boulders-on-old-wauhatchie-pike"]}
+ },
+ "tn_dino": {
+  "_expect": {"name": "Dino", "region": "Tennessee"},
+  "blurb": "Dino is a bouldering spot near Chattanooga. It has seven problems graded from V1 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120261827/dino", "https://www.mountainproject.com/area/113784468/the-boulders-on-old-wauhatchie-pike"]}
+ },
+ "_skipped": {
+  "tn_hydro_wall": "Deep Creek (state park crag, daily climbing registration)",
+  "tn_forty_five_boulders": "Cumberland Boulders: Mowbray Pike trailhead of the Cumberland Trail (state park crag, registration); page also lists only 5 of 7 climbs",
+  "tn_riverfront": "Cumberland Boulders: Cumberland Trail State Park crag (registration); page lists 6 of 7 climbs",
+  "tn_chronic_boulders": "Stone Fort (private, sign-in and fee)",
+  "tn_fire_crack_boulder": "Stone Fort (private, sign-in and fee); also V-easy placeholder entry",
+  "tn_tanqueray_boulder": "Stone Fort (private, sign-in and fee)"
+ },
+ "_conflicts": {}
+}

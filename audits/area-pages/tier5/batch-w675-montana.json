@@ -1,0 +1,90 @@
+{
+ "mt_energy_wall": {
+  "_expect": {
+   "name": "Energy Wall",
+   "region": "Montana"
+  },
+  "blurb": "Energy Wall is a limestone wall near Big Sky, Montana, in Gallatin Canyon. It has six roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108227672/energy-wall",
+    "https://www.mountainproject.com/area/106170539/red-cliff-campground"
+   ]
+  },
+  "rock": "limestone"
+ },
+ "mt_main_wall_west_end": {
+  "_expect": {
+   "name": "Main Wall - West End",
+   "region": "Montana"
+  },
+  "blurb": "Main Wall - West End is a wall in Blackleaf Canyon, near Bynum, Montana. It has roped routes graded from 5.9 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106943410/main-wall-west-end",
+    "https://www.mountainproject.com/area/106447499/blackleaf-canyon"
+   ]
+  }
+ },
+ "mt_cloudbank": {
+  "_expect": {
+   "name": "Cloudbank",
+   "region": "Montana"
+  },
+  "blurb": "Cloudbank is a cliff near Red Lodge, Montana, with six roped routes graded from 5.11 to 5.13. The walk in takes 5 to 10 minutes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/203903558/cloudbank",
+    "https://www.mountainproject.com/area/114381256/red-lodge"
+   ]
+  },
+  "approach": "About 5 to 10 minutes of uphill walking from the car.",
+  "approach_min": 10
+ },
+ "mt_lizard_slabs": {
+  "_expect": {
+   "name": "Lizard Slabs",
+   "region": "Montana"
+  },
+  "blurb": "Lizard Slabs is a crag at Stone Hill, near Eureka, Montana. It has six roped routes graded 5.7 and 5.8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117064547/12-lizard-slabs",
+    "https://www.mountainproject.com/area/105942120/stone-hill"
+   ]
+  }
+ },
+ "mt_bear_trap_boulder": {
+  "_expect": {
+   "name": "Bear Trap Boulder",
+   "region": "Montana"
+  },
+  "blurb": "Bear Trap Boulder is a boulder near Bozeman, Montana, with six problems graded from VB to V4. The walk in is about 200 metres.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116174071/bear-trap-boulder",
+    "https://www.mountainproject.com/area/111574644/bear-trap-road-boulders"
+   ]
+  }
+ },
+ "mt_jollywood_wall_east_fork_drainage": {
+  "_expect": {
+   "name": "Jollywood Wall (East Fork Drainage)",
+   "region": "Montana"
+  },
+  "blurb": "Jollywood Wall is an ice climbing wall in the East Fork drainage of Hyalite Canyon, near Bozeman, Montana. It has six routes graded WI2 to WI3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125528424/jollywood-wall-east-fork-drainage",
+    "https://www.mountainproject.com/area/106291254/hyalite-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "mt_the_ruins": "Seasonal peregrine closure named on the crag page and every parent page lists The Ruins as a closed crag",
+  "mt_senile_boulder": "Parent Whiskey Gulch page warns of private property in the area (access caution)"
+ },
+ "_conflicts": {
+  "mt_main_wall_west_end": "Stored rock dolomite; Blackleaf Canyon page calls the rock chert limestone (rock not written). Crag page shows 5 routes vs 6 stored (no count given)."
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "tx_buzzards_roof": {
+    "_expect": {
+      "name": "Buzzards Roof",
+      "region": "Texas"
+    },
+    "blurb": "Buzzards Roof is a limestone crag near Briarcliff. It has eight roped routes graded from 5.7 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109054572/buzzards-roof",
+        "https://www.mountainproject.com/area/107788017/reimers-ranch-north-shore"
+      ]
+    }
+  },
+  "_skipped": {
+    "tx_hog_wall": "page mixes sport routes with a boulder problem, so a count would mislead",
+    "tx_cheap_wine_wall": "Main Dome (Enchanted Rock state natural area, day-use reservations)",
+    "tx_maiden_gully": "East Mountain, Franklin Mountains state park land",
+    "tx_mushroom_boulder_2": "Palo Duro Canyon state park land (Boulder Gardens)",
+    "tx_burbs_the": "Little Dome (Enchanted Rock state natural area); also mixes boulder problems with roped routes",
+    "tx_bone_yard_the": "Continental Ranch, private property ranch",
+    "tx_axis_mundi_roof_aka_the_roof": "McKinney Falls State Park"
+  },
+  "_conflicts": {}
+}

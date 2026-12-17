@@ -1,0 +1,37 @@
+{
+ "wa_gavel_boulder": {
+  "_expect": {
+   "name": "Gavel Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Gavel Boulder is a bouldering spot near Skykomish. It has eight problems graded from V0 to V14.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120106449/gavel-boulder",
+    "https://www.mountainproject.com/area/108277314/420-zone"
+   ]
+  }
+ },
+ "wa_grotto_the": {
+  "_expect": {
+   "name": "Grotto, The",
+   "region": "Washington"
+  },
+  "blurb": "The Grotto is a bouldering spot near Skykomish. It has eight problems graded from V0 to V7.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119609492/the-grotto",
+    "https://www.mountainproject.com/area/119609288/fern-gully-cluster"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_fats_boulder": "page marks its map location as a best guess",
+  "wa_kuba_slab_cluster": "page marks its map location as a best guess",
+  "wa_garden_boulder_the": "Index Town Walls, a state park heritage site (skip by place)",
+  "wa_girlfriend_wall": "page marks location as best guess; list includes a Project entry",
+  "wa_hidden_slot": "list has placeholder V-easy entry and mixes boulder with roped routes",
+  "wa_inca_boulder": "list has placeholder V-easy entry (Ibex)"
+ },
+ "_conflicts": {}
+}

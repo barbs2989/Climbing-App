@@ -1,0 +1,37 @@
+{
+ "wa_fraggle_rock_group": {
+  "_expect": {
+   "name": "Fraggle Rock Group",
+   "region": "Washington"
+  },
+  "blurb": "Fraggle Rock Group is a bouldering spot near Index. It has eight problems graded from V2 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112936699/fraggle-rock-group",
+    "https://www.mountainproject.com/area/112936602/clearcut"
+   ]
+  }
+ },
+ "wa_upper_canyon_east_end": {
+  "_expect": {
+   "name": "Upper Canyon - East End",
+   "region": "Washington"
+  },
+  "blurb": "Upper Canyon - East End is an east-facing crag near Oroville. It has eight roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108417196/upper-canyon-east-end",
+    "https://www.mountainproject.com/area/108162359/whistler-canyon-trailhead-oroville"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_rock_candy": "Riverside State Park land (Fisk day-use area, Discover Pass); state park skip",
+  "wa_summer_fall_rock_2": "Mixed list: 4th class and Easy 5th with roped routes, on Tooth/Guye/Chair/Kaleetan peak pages; alpine, not a crag",
+  "wa_main_area_right": "Lowest grades 5.2/5.3 (top-rope slab in Sehome Arboretum, a city park); roped crag with lowest bucket below 5.4",
+  "wa_there_will_be_blood_boulder": "Place unsure: at Stevens Pass, nearest incorporated town Skykomish is about 24 km away (over 20 km)",
+  "wa_the_rib_boulder_frontside_alcove": "Page lists only 4 problems against stored 8 (two or more below)",
+  "wa_crackstar_lounge": "a ledge reached after pitch 2-3 of a multi-pitch route, not a standalone crag"
+ },
+ "_conflicts": {}
+}

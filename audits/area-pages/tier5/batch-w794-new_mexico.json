@@ -1,0 +1,28 @@
+{
+ "nm_branch_office_the": {
+  "_expect": {"name": "Branch Office, The", "region": "New Mexico"},
+  "blurb": "The Branch Office is a crag near Socorro. It has six roped routes graded from 5.8 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106149353/the-branch-office", "https://www.mountainproject.com/area/106149288/east-side"]}
+ },
+ "nm_corner_block": {
+  "_expect": {"name": "Corner Block", "region": "New Mexico"},
+  "blurb": "Corner Block is a crag near Socorro. It has six roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106374215/corner-block", "https://www.mountainproject.com/area/105791881/northern-box-areas"]}
+ },
+ "nm_dog_house_the": {
+  "_expect": {"name": "Dog House, The", "region": "New Mexico"},
+  "blurb": "The Dog House is a basalt crag in Diablo Canyon, near Santa Fe. It has six roped routes graded from 5.8 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/109235444/the-dog-house", "https://www.mountainproject.com/area/108271408/the-shack"]}
+ },
+ "nm_far_side_right": {
+  "_expect": {"name": "Far Side Right", "region": "New Mexico"},
+  "blurb": "Far Side Right is a crag near Alamogordo. It has six roped routes graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105923934/far-side-right", "https://www.mountainproject.com/area/105923900/shady-side"]}
+ },
+ "_skipped": {
+  "nm_arrakis": "place unsure: no fetched page names a town, and the nearest town to the coordinates is not plain (Jemez Springs vs Los Alamos)",
+  "nm_boulder_a_2": "own page is a stub (one-line description: first boulder off the main trail)",
+  "nm_bulge_wall": "under New Canyon (excluded parent)",
+  "nm_cobble_cave": "under Little River Wall in El Rito (excluded parent; raptor nesting warning on El Rito page)"
+}
+}

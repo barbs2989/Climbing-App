@@ -1,0 +1,92 @@
+{
+  "id_slick_rock": {
+    "_expect": {
+      "name": "Slick Rock",
+      "region": "Idaho"
+    },
+    "blurb": "Slick Rock is a large wall in the Payette National Forest, in the Lick Creek country east of McCall. The routes are long multi-pitch lines, the longest running eight to ten pitches, and the wall lies at a low to moderate angle with slab-style climbing. There are five routes in all, three trad and two sport, with grades from about 5.6 to 5.10. Some lines are sparsely protected. The base is reached on foot, a walk of roughly 15 to 20 minutes from the road.",
+    "review": {
+      "sources": [
+        "https://www.fs.usda.gov/r04/payette/recreation/slick-rock",
+        "https://www.idahomountainguides.com/slick-rock",
+        "https://idahoaclimbingguide.com/bookupdates/slick-rock"
+      ]
+    }
+  },
+  "id_tahitian_rocks": {
+    "_expect": {
+      "name": "Tahitian Rocks",
+      "region": "Idaho"
+    },
+    "blurb": "Tahitian Rocks is a sizable rock formation on the east side of City of Rocks, with its climbing on a west-facing wall. There are five routes: four sport and one trad, with grades from 5.8 to the low 5.10s. The formation lies a short distance north of the road beyond the final gate on the dirt track.",
+    "aspect": "W",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105739656/tahitian-rocks",
+        "https://rakkup.com/guidebook/city-of-rocks-climbing/tahitian-rocks/s13785"
+      ]
+    }
+  },
+  "id_hunger_games": {
+    "_expect": {
+      "name": "Hunger Games",
+      "region": "Idaho"
+    },
+    "blurb": "Hunger Games is a small wall in the Graham Creek drainage of City of Rocks, in the northern part of the reserve. It has five routes, all traditional, with no fixed anchors; most follow steep cracks, including a fist crack on the line that gives the crag its name. Grades run from 5.8 to 5.11. The descent is a rappel to the west from a slung pillar.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203317401/hunger-games",
+        "https://www.mountainproject.com/area/202343850/graham-creek"
+      ]
+    }
+  },
+  "id_baby_problems": {
+    "_expect": {
+      "name": "Baby Problems",
+      "region": "Idaho"
+    },
+    "blurb": "Baby Problems is a small roadside wall west of McCall, past Little Payette Lake. It has five routes, three top-rope and two trad, with grades from 5.3 to 5.10. The wall has no bolts; anchors are built around trees at the top. The routes were first climbed in 2017.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/113561483/baby-problems",
+        "https://www.mountainproject.com/area/106012768/mccall-area"
+      ]
+    }
+  },
+  "id_fern_the": {
+    "_expect": {
+      "name": "Fern, The",
+      "region": "Idaho"
+    },
+    "blurb": "The Fern is a small boulder area inside Q'Emiln Park at Post Falls in northern Idaho. It has five problems, running from V1 up to about V7, with others in between at V3 and V4. The boulders sit off the wagon trail beyond Outback Wall, reached by a short side trail that branches left and climbs through shrubs.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119262458/the-fern",
+        "https://www.mountainproject.com/area/105838015/qemiln-park"
+      ]
+    }
+  },
+  "id_john_day_basin": {
+    "_expect": {
+      "name": "John Day Basin",
+      "region": "Idaho"
+    },
+    "blurb": "John Day Basin is a small granite crag in the Nez Perce National Forest of west Idaho, reached from the Slate Creek side north of McCall. The climbing is short crack routes, all done with trad gear or as top-rope. Grades run from 5.7 to 5.10. The walk to the cliffs takes about 20 minutes and is steep but brief.",
+    "rock": "granite",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111211776/john-day-basin",
+        "https://www.mountainproject.com/area/112960887/west-idaho"
+      ]
+    }
+  },
+  "_skipped": {
+    "id_three_spires": "Located in Castle Rocks State Park (Castle Rocks excluded by instruction); not City of Rocks proper.",
+    "id_white_wall": "Own Mountain Project page says to respect the landowner and not climb or hike there; access lost, park officials and CRAG working to regain it."
+  },
+  "_conflicts": {
+    "id_john_day_basin": "Input has 5 routes (5.7 + four 5.10); both fetched pages (https://www.mountainproject.com/area/111211776/john-day-basin, https://www.mountainproject.com/area/112960887/west-idaho) list only 3. Blurb omits a count.",
+    "id_fern_the": "Page coordinates 47.70053,-116.96823 differ about 1.5 km from input 47.71088,-116.95361 (same park); https://www.mountainproject.com/area/119262458/the-fern",
+    "id_slick_rock": "Wall height differs between pages (about 1,000 ft vs 1,200 ft); height omitted. https://idahoaclimbingguide.com/bookupdates/slick-rock vs https://www.idahomountainguides.com/slick-rock"
+  }
+}
