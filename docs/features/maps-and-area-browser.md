@@ -497,3 +497,5 @@ Before it — Area pages (0304): ABOUT, AREA FACTS, CLIMBS HERE + GRADE SPREAD, 
 - The chart runs on the area's stored `discipline`; a route filed with none is counted in the headline's "+N filed with no type" line, not in a bar.
 - Only 5-digit values are sent as `postalcode=`; Canadian postal codes go through the free-text `q=` path.
 - Snow layer sharpness: `SNOW_PRODUCTS` caps magnification at zoom 14 (HLS) / 11 (VIIRS) and `baseTileLayer` tags snow tiles `cm-snow-tiles` (pixelated, `index.html`), so 30 m pixels read as crisp squares, not a blur.
+
+- Results header (2026-12-17): the "In <area>, <region>" line above the results is a *Searching in* card with a *Change area* button, and a wall heading on a wall sort is a card (bordered, trail muted above the wall name) with *Save area* centred beside it, in `RouteFinderPanel.tsx`.
