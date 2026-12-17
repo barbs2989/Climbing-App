@@ -25,3 +25,10 @@ the buttress top and not the summit, an aspect read off a route name, points the
 `scripts/oneoff/apply-trip-profile-new-waypoints.mjs`.
 
 **Not here:** the agent inputs and outputs (they hold book paragraphs) are in `~/dev/research-archive/2026-12-17-guidebook-fill/`.
+
+## Round 2 (2026-12-17, later): every other mountain-route field the app offers
+Fields per `lib/fieldScope.js` (bail and turnaround are no longer offered, owner): face, commitment, crux, rock, loss_ft, max_angle,
+obj_haz, what_to_bring, rappels. Run over the existing corpus (books before 1970 excluded, owner rule; newest books ranked first).
+24 batches, reviewer + hand read: 47 fields on 41 routes written (`rollback-guidebook-fixes-1797546050462.json`). Yield is low
+because paragraphs rarely tie a stated fact to one route. The 53 fields that rested only on pre-1970 books were removed
+(`rollback-guidebook-fixes-1797546146447.json`). 180 more batches remain in the archive (`new/input-old`).

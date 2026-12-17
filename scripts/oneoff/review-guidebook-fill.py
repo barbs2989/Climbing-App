@@ -30,8 +30,12 @@ HEIGHTS = sys.argv[4] if len(sys.argv) > 4 else None  # (area elevation_ft by id
 os.makedirs(OUT, exist_ok=True)
 rows = pickle.load(open(SNAP, 'rb'))[0] if SNAP else {}
 
-NUMFIELDS = {'high_point_ft', 'gain_ft', 'pitches', 'length_m'}
-PROSE = {'overview', 'approach', 'descent_text', 'best_season'}
+NUMFIELDS = {'high_point_ft', 'gain_ft', 'pitches', 'length_m', 'loss_ft', 'max_angle'}
+PROSE = {'overview', 'approach', 'descent_text', 'best_season', 'crux', 'face', 'rappels'}
+ROCKS = {'monzogranite','granodiorite','quartz monzonite','monzonite','tonalite','quartz diorite','diorite','syenite','pegmatite','gabbro','granite','quartzite','conglomerate','breccia','arkose','greywacke','quartz-cemented sandstone','sandstone','dolomite','travertine','chert','limestone','shale','mudstone','siltstone','argillite','welded tuff','tuff','rhyolite','dacite','latite','trachyte','andesite','phonolite','felsite','basalt','diabase','volcanic rock','marble','gneiss','schist','phyllite','slate','amphibolite','hornfels','greenstone','metamorphic rock'}
+OBJ_HAZ = {'Rockfall': 'rockfall', 'Avalanche': 'avalanche', 'Crevasse': 'crevasse', 'Serac': 'serac', 'Cornice': 'cornice'}
+ROPE_ITEM = re.compile(r'rope|harness|belay|rappel|rack|\bcams?\b|\bnuts?\b|piton|sling|carabiner|quickdraw|prusik', re.I)
+ROPES_PLURAL = re.compile(r'\b(two|2|double|twin|both|pair of|second)\b[^.;]{0,25}\bropes?\b|\bropes\b|\b(60|70|80)[- ]?(m|meter|metre)\b[^.;]{0,20}\b(two|double|twice)\b', re.I)
 ASPECTS = {'N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'}
 MON = r'(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)'
 SEASON = re.compile(r'^(early |mid-|late )?' + MON + r'(-(early |mid-|late )?' + MON + r')?$', re.I)
@@ -147,10 +151,12 @@ for f in sorted(glob.glob(os.path.join(ARCH, 'results', 'batch-*.json'))):
                 else: ok = stated(v, texts, 'int')
                 if field == 'high_point_ft' and not (1000 <= v <= 23000): ok = False
                 if field == 'pitches' and not (1 <= v <= 60): ok = False
+                if field == 'loss_ft' and not (50 <= v <= 20000): ok = False
+                if field == 'max_angle' and not (10 <= v <= 90): ok = False
                 if field == 'high_point_ft' and route_pin.get(rid) and abs(route_pin[rid] - v) > 25:
                     drop(field, 'height disagrees with the route\'s own summit pin', v); continue
                 if not ok: drop(field, 'number not stated in the cited paragraph', v); continue
-                if field == 'gain_ft' and all(0 < books.get(c[0], 0) < 1995 for c in cs):
+                if field in ('gain_ft', 'loss_ft') and all(0 < books.get(c[0], 0) < 1995 for c in cs):
                     drop(field, 'gain only from a pre-1995 book', v); continue
             elif field == 'aspect':
                 if v not in ASPECTS: drop(field, 'aspect shape', v); continue
@@ -158,6 +164,31 @@ for f in sorted(glob.glob(os.path.join(ARCH, 'results', 'batch-*.json'))):
                 if not SEASON.match(str(v).strip()): drop(field, 'season shape', v); continue
             elif field == 'hazards':
                 if not (isinstance(v, list) and all(isinstance(x, str) and 8 <= len(x) <= 240 for x in v)): drop(field, 'hazards shape', v); continue
+            if field == 'commitment':
+                if v not in ('I', 'II', 'III', 'IV', 'V', 'VI'): drop(field, 'commitment shape', v); continue
+                if not re.search(r'\bgrade\s+' + v + r'\b', ' '.join(texts), re.I) or not any(n in ' ' + norm(t).replace('mt ', 'mount ') + ' ' for n in pname[rid] for t in texts): drop(field, 'commitment not stated for the route', v); continue
+            if field == 'rock':
+                if not isinstance(v, str) or v.strip().lower() not in ROCKS: drop(field, 'rock not in the app list', v); continue
+                v = v.strip().lower()
+                if not re.search(r'\b' + re.escape(v) + r'\b', ' '.join(texts).lower()) or not any(n in ' ' + norm(t).replace('mt ', 'mount ') + ' ' for n in pname[rid] for t in texts): drop(field, 'rock not stated for the place', v); continue
+            if field == 'obj_haz':
+                if not (isinstance(v, list) and v and all(x in OBJ_HAZ for x in v)): drop(field, 'obj_haz shape', v); continue
+                low = ' '.join(texts).lower()
+                if not all(OBJ_HAZ[x] in low for x in v): drop(field, 'obj_haz not stated', v); continue
+            if field == 'what_to_bring':
+                if not (isinstance(v, list) and 1 <= len(v) <= 10 and all(isinstance(x, str) and 3 <= len(x) <= 40 for x in v)): drop(field, 'what_to_bring shape', v); continue
+                g = str((row or {}).get('grade') or '').lower(); dsc = (row or {}).get('discipline')
+                walkup = dsc in ('scrambling', 'mountaineering') and not re.search(r'5\.\d', g) or re.search(r'class\s*[123]\b|^\s*[123]rd|^\s*4th', g)
+                if walkup and any(ROPE_ITEM.search(x) for x in v): drop(field, 'rope gear on a walk-up', v); continue
+                low = ' '.join(texts).lower()
+                if not all(any(w in low for w in re.findall(r'[a-z]{4,}', x.lower())[:2]) for x in v): drop(field, 'gear item not stated', v); continue
+                if any(shingles(x, 4) & sh for x in v): drop(field, 'copied: gear list', v); continue
+            if field == 'rappels':
+                if (row or {}).get('discipline') in ('scrambling',) or not isinstance(v, str): drop(field, 'rappels not asked here', v); continue
+                if ROPES_PLURAL.search(v): drop(field, 'rappel text needs more than one rope', v); continue
+                if len(v) > 300 or re.search(r'\d+\s*(rappels|raps)\b', v, re.I): drop(field, 'rappels too long or counts raps', v); continue
+            if field in ('crux', 'face') and (not isinstance(v, str) or len(v) > (140 if field == 'crux' else 40)): drop(field, field + ' shape', v); continue
+            if field in ('face', 'crux', 'rappels') and not any(n in ' ' + norm(t).replace('mt ', 'mount ') + ' ' for n in pname[rid] for t in texts): drop(field, 'cited paragraph does not name the place or route', v); continue
             if field in PROSE or field == 'hazards':
                 prose = ' '.join(v) if isinstance(v, list) else str(v)
                 if shingles(prose) & sh: drop(field, 'copied: a 6-word run from the book', v); continue
