@@ -1403,3 +1403,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **Injection-tested**: dropping `aria-expanded` from Calendar's "Plan the day" failed rule 2
     (that toggle was removed 2026-11-25; any other Chevron dropdown serves);
     setting FriendsFeed's "Show all" to `minHeight:40` fails rule 1.
+
+- **`check:double-submit`** (owner to-do, 2026-12-17: "clicking a button twice") asserts that `lib/inflight.js` `once()` coalesces
+  identical in-flight calls (never distinct ones, never a repeat after settle) and that the 25 non-idempotent inserts
+  (comments, crews, groups, messages, vouches, reports, logs…) are wrapped in `lib/db.js`, and that no screen imports one
+  straight from a `db-*.js` file. Why at the data layer: ~100 call sites, most already hold a `busy` flag, but a flag set after
+  an `await` or an Enter-plus-tap still slipped two writes through. It cannot see a NEW insert function: add it to the list in
+  the script and to the wrapper block at the bottom of `lib/db.js`.

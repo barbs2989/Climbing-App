@@ -1,0 +1,701 @@
+{
+ "nc_north_side_zombie_zoo": {
+  "area": "nc_north_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11 A2",
+    "anchor": "bolts",
+    "notes": "Start on The Glass Menagerie and climb to the ledge that leaves right; instead continue up to a bolt, pendulum left into a corner, and go up to a bolted belay."
+   },
+   {
+    "pitch": "2-3",
+    "notes": "Leave the belay on bat hooks to a thin seam that opens now and then into a crack. Very small heads and beaks. Both belays are bolted."
+   },
+   {
+    "pitch": "4",
+    "grade": "A3+",
+    "notes": "Out a steep roof with fun hooking and good exposure."
+   },
+   {
+    "pitch": "5",
+    "notes": "Up the crack, traversing left to the Meat Grinder and up it to its end for the belay. Free-or-aid status uncertain: 5.11 or C1."
+   },
+   {
+    "pitch": "6",
+    "grade": "C2 5.11",
+    "notes": "Free and clean-aid out the roof on a flared crack with bad cams to a tricky dangerous mantle, edges left into a neighbouring route, then right on slab to the summit. Going straight up is very dangerous; a safer exit exists via the finishing 5.9 crack of The Glass Menagerie, though that leaves this line."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122848849"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122848849": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_north_side_zombie_zoo.txt"
+   },
+   "changed": "Wrote pitches 1, 2-3 (described together), 4, 5, 6 with the grades the text gives; P5 grade is uncertain in the text so kept in notes. No lengths stated.",
+   "pitch_count_found": 5,
+   "other_findings": "stored 6 pitches; text covers 2 and 3 in one paragraph"
+  }
+ },
+ "nc_razors_edge_canyon_fern_warrior": {
+  "area": "nc_razors_edge_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 35,
+    "notes": "Past Gazelle Crack a way. Tricky start, then juggy but poorly protected climbing wandering up, a small traverse right, belay at an overhang flap on good gear. 35 m, 5.9 R."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 35,
+    "notes": "Sling the block, pull the flap, continue to the top. 35 m, 5.9."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126075759"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126075759": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_razors_edge_canyon_fern_warrior.txt"
+   },
+   "changed": "2 pitches, both stated at 5.9 (kept in notes); P1 also R.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "nc_razors_edge_canyon_lost_llama": {
+  "area": "nc_razors_edge_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9-",
+    "lengthM": 40,
+    "notes": "Wide-body corner with an awkward start; surmount the huge block, go around its right edge near a small tree and continue directly up. Dirty top-out, but needed for a full ascent; easy to skip. A yellow C3 fits at the top."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8+",
+    "lengthM": 20,
+    "notes": "Short, good crack with excellent small gear; belay on trees or rock gear."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 55,
+    "notes": "Excellent corner from the ledge, large gear helpful (up to a #5 cam). May be split in two."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7+",
+    "lengthM": 40,
+    "notes": "Step left from the top of pitch 3 to a 10-ft crack, then right onto the face just right of the arete; near the top cross the arete leftward and finish on easier terrain."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126074138"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126074138": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_razors_edge_canyon_lost_llama.txt"
+   },
+   "changed": "4 pitches with grades and lengths.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "nc_razors_edge_canyon_sound_of_one_hand_holding": {
+  "area": "nc_razors_edge_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 46,
+    "notes": "Follow the obvious right-facing corner as it arches right until it runs out, then straight up to a big ledge."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 15,
+    "notes": "From the right end of the ledge go up a large left-facing corner to the top, or step out right onto the arete, which is better when the corner is wet."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203847181"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203847181": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_razors_edge_canyon_sound_of_one_hand_holding.txt"
+   },
+   "changed": "2 pitches; lengths in feet converted; no grades.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "nc_razors_edge_canyon_thirsty_camel": {
+  "area": "nc_razors_edge_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 40,
+    "notes": "Right side of a body-width crack in a block, straight up through choss to the top of the lower guardian. A yellow C3 fits at the top."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7+",
+    "lengthM": 20,
+    "notes": "Short offwidth; a #4 and #5 help."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 55,
+    "notes": "Long excellent crack right of the double feature with many rests; step left at the top and belay from trees or gear."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "lengthM": 40,
+    "notes": "Cross the airy ledge rightward on foot (the second may go first), then an easy shallow broken crack on easing terrain to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126074427"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126074427": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_razors_edge_canyon_thirsty_camel.txt"
+   },
+   "changed": "4 pitches with grades and lengths.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "nc_shortoff_mountain_big_corner": {
+  "area": "nc_shortoff_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start on the big boulder, step off the blocks, climb chockstones to a stance in a chimney. Stay in the corner or, if wet, take the face and rejoin above the bush. Another chockstone, a short offwidth squeeze to the sloping ledge on the right, then a short steep left-face section to a good belay. The belay takes .75 to 1 cams."
+   },
+   {
+    "pitch": "2",
+    "notes": "A cruxy start off the belay (loose blocks), easier ground to beneath the top roofs, then onto the left face to top out."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201485385"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201485385": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_shortoff_mountain_big_corner.txt"
+   },
+   "changed": "Text describes 2 of the stored 4 pitches; wrote those. No grades or lengths.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "nc_shortoff_mountain_face_n_flake": {
+  "area": "nc_shortoff_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Face up and right to a ledge with excellent gear. Belay in the back right corner so your partner is shielded from rockfall from pitch 2."
+   },
+   {
+    "pitch": "2",
+    "notes": "Delicate, very clean flaky face up and left. The top anchor is probably a slung boulder or bushes, so it may be tricky."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200508204"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200508204": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_shortoff_mountain_face_n_flake.txt"
+   },
+   "changed": "2 pitches; no grades or lengths.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "nc_shortoff_mountain_short_corner": {
+  "area": "nc_shortoff_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 24,
+    "notes": "Enjoyable corner for roughly 80 ft (24 m), then some face, with the hardest move near the top to reach the large pine ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Straight up a jug-filled wall; walk off right of the big roof."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125124757"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125124757": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_shortoff_mountain_short_corner.txt"
+   },
+   "changed": "2 pitches; P1 label implied (text starts the first pitch unlabeled).",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "nc_shortoff_mountain_short_crack": {
+  "area": "nc_shortoff_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Starts on the face left of the left-facing corner and works up a somewhat broken crack system to a big ledge with several large pines."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the weakness up and left through delicate flakes."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125124634"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125124634": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_shortoff_mountain_short_crack.txt"
+   },
+   "changed": "2 pitches; no grades or lengths.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "nc_south_end_over_there": {
+  "area": "nc_south_end",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 27,
+    "anchor": "tree",
+    "notes": "Climb behind a small tree to a ledge 20 ft up, move right to the first gear, and follow the easy arete up to a flake facing right. Belay on a tree ledge. Walk 30 ft left for pitch 2."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 46,
+    "notes": "Lichen corner or chimney with many options, merge right to the left-facing corner and past another one. At about 140 ft a slightly overhung 5.7 move by moss pads goes up and left to a good belay; a #5 helps there."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 55,
+    "anchor": "tree",
+    "notes": "Low-angle slab past clean moss pads, then the right-arching crack under the huge roof to the tree ledge at the upper right of the buttress. Some avoidable loose blocks near the tree."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 27,
+    "anchor": "tree",
+    "notes": "Ramp out right, then the crack out of view of the belayer, continuing right. Below the cave-like ledge go right to avoid loose blocks or climb them carefully. Tree belay at the right of the ledge."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.7",
+    "lengthM": 27,
+    "anchor": "trees",
+    "notes": "Walk 30 ft to the white corner and climb it to trees."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.3",
+    "lengthM": 30,
+    "notes": "After walking about 300 ft up and slightly left, climb a 12-ft chimney (or go right for exposure; brambles are the alternative). Belay at the hiker's lookout."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202873944"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202873944": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_south_end_over_there.txt"
+   },
+   "changed": "6 pitches with grades and lengths in metres; feet converted.",
+   "pitch_count_found": 6,
+   "other_findings": "none"
+  }
+ },
+ "nc_south_face_funky_fibula": {
+  "area": "nc_south_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.2 R",
+    "lengthM": 34,
+    "anchor": "tree",
+    "notes": "Straight up the featured slab from the lowest point to a tree of your choice, aiming slightly left to line up with the next start."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6 R",
+    "lengthM": 27,
+    "anchor": "tree",
+    "crux": true,
+    "notes": "At a small headwall, either the left end (sparse gear, slopey holds) or the right side under a detached overhanging rock (better gear). Then fourth-class slab on hollow flakes, traversing left to a tree."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.4 R",
+    "lengthM": 34,
+    "anchor": "tree",
+    "notes": "Left-facing corner on hollow white slab with a few cams, then a lichen-covered unprotected crux, then another headwall to a tree belay. An unprotected 5.6 alternative steps left onto the main headwall: cleaner but a dangerous runout."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.2 R",
+    "lengthM": 24,
+    "anchor": "tree",
+    "notes": "Straight up through a brief easy fifth-class headwall (one cam) to a tree belay right of another headwall."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.4 R",
+    "lengthM": 27,
+    "anchor": "tree",
+    "notes": "The last 20-ft headwall, then third-class walking to a tree belay; a minute of scrambling reaches a game trail to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126521490"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126521490": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_south_face_funky_fibula.txt"
+   },
+   "changed": "5 pitches (stored 6) with grades and lengths in metres. No rappel table.",
+   "pitch_count_found": 5,
+   "other_findings": "text describes 5 pitches"
+  }
+ },
+ "nc_south_side_the_arch": {
+  "area": "nc_south_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the top of the approach follow the left-facing corner until it turns left into a big roof, then traverse along it and belay midway. A bolt above the roof and/or small tricams and cams below make a gear anchor. About 30 m, uncertain."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts with rings",
+    "notes": "Continue the traverse: a piton to clip, a wet streak, a bushy scramble, and at the roof's end head up and a little right to a two-bolt anchor with rings in a big bowl; the rusty rings blend in. A lone bolt in a water groove means you have gone too far. About 30 m, uncertain."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124615506"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124615506": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_south_side_the_arch.txt"
+   },
+   "changed": "2 pitches; lengths are tentative in the text so only in notes.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "nc_starshine_area_earthshine": {
+  "area": "nc_starshine_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "anchor",
+    "notes": "Slab to steeper, more featured rock, with an anchor above."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "notes": "Up and slightly left on the face above. No anchor yet at the top; as things stand, the way off is up and out right onto Moonshine's short final pitch."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126736762"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126736762": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_starshine_area_earthshine.txt"
+   },
+   "changed": "2 pitches with grades; short text.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "nc_stone_depot_broken_compass": {
+  "area": "nc_stone_depot",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 35,
+    "anchor": "bolts",
+    "notes": "Up to a downward-facing flake, friction moves to a bolt, through the groove past another crux and a bolt, then drift up and a bit left to the anchors. About 5.10 with some runout. An alternate start links the first pitch of a neighbouring route with a traverse."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "anchor": "bolts",
+    "notes": "Flakes, knobs, corners, grooves and slab to a bolted anchor, or go 30 ft higher to a gear belay on larger cams. 115 or 140 ft."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "notes": "Right-facing corner or ramp, then a bulge with good holds and gear; wander toward the trees. 110 or 150 ft depending on the finish."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126073796"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126073796": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_stone_depot_broken_compass.txt"
+   },
+   "changed": "3 pitches; lengths with alternatives are left in notes except P1. No rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "nc_stone_depot_desk_jockey_dilemma": {
+  "area": "nc_stone_depot",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "bolts": 1,
+    "anchor": "bolts",
+    "notes": "Left-facing corner up a small ramp, a committing pull, then slab past one bolt to anchors. An alternate start in the dirty corner on the right avoids the pull."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "anchor": "gear",
+    "notes": "Slab and a dike lead directly up, one bolt plus gear, over tiered features to a gear belay inside an alcove."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "notes": "A boulder-problem crux off the anchor to a bolt, then continuous easy climbing."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200895134"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200895134": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_stone_depot_desk_jockey_dilemma.txt"
+   },
+   "changed": "3 pitches with grades. No rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": "none"
+  }
+ },
+ "nc_stone_depot_flying_buttress": {
+  "area": "nc_stone_depot",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 35,
+    "anchor": "gear",
+    "notes": "From the ledge or the second-pitch anchor of Sky Palace, climb to the bowl 35 m up and belay on gear."
+   },
+   {
+    "pitch": "2",
+    "bolts": 2,
+    "anchor": "bolts",
+    "notes": "Up and left to a water groove 15 ft above the bowl; a tricky move gains it. Follow the groove past two bolts to its end, then trend right to the anchors of Pegasus."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202959508"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202959508": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_stone_depot_flying_buttress.txt"
+   },
+   "changed": "2 pitches above the Sky Palace ledge; the approach is the first two pitches of Sky Palace, not written here. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "nc_stone_depot_pegasus": {
+  "area": "nc_stone_depot",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 35,
+    "anchor": "gear",
+    "notes": "From the ledge or the second-pitch anchor of Sky Palace, climb to the bowl 35 m up and belay on gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 35,
+    "anchor": "bolts",
+    "notes": "Straight up past gear to a bolt, to a second bolt, then straddle two grooves up and right past gear to a bolted anchor under the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202953826"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202953826": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_stone_depot_pegasus.txt"
+   },
+   "changed": "2 pitches above the Sky Palace ledge. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "nc_stone_depot_sky_palace": {
+  "area": "nc_stone_depot",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "low 5th class",
+    "lengthM": 50,
+    "anchor": "bolts",
+    "notes": "Easy low fifth-class terrain to a bolted anchor in a bowl."
+   },
+   {
+    "pitch": "2",
+    "grade": "low 5th class",
+    "lengthM": 35,
+    "anchor": "bolts",
+    "notes": "More easy low fifth class, ending at a ledge with bolted anchor. Climbing or bush pushing left from here reaches the Sky Palace ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 35,
+    "anchor": "bolts",
+    "notes": "Straight off the ledge to a bolt beside a shallow water groove, up it on gear to a second bolt. Go straight up at 5.9 or step left for easier 5.8 to a bowl, then take the easiest line, protected by gear, to a ledge anchored with bolts."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10",
+    "lengthM": 35,
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Easiest line up a steep water groove past 3 bolts and gear, then easing ground and gear to a two-bolt anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202953012"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202953012": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_stone_depot_sky_palace.txt"
+   },
+   "changed": "4 pitches with grades and lengths. No rappel table.",
+   "pitch_count_found": 4,
+   "other_findings": "none"
+  }
+ },
+ "nc_stone_depot_sunstroke_serenade": {
+  "area": "nc_stone_depot",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11",
+    "lengthM": 21,
+    "bolts": 3,
+    "anchor": "bolts",
+    "crux": true,
+    "notes": "Straight up on thin moves with three bolts, ending at an anchor. Rated 5.11 with 5.8 R runouts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 34,
+    "notes": "Right and up off the belay on more bolts plus finger to hand size gear and tricams."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/127332421"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127332421": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_stone_depot_sunstroke_serenade.txt"
+   },
+   "changed": "2 pitches with grades; feet converted. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": "none"
+  }
+ },
+ "nc_stone_mountain_north_face_gritty_city": {
+  "area": "nc_stone_mountain_north_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 1,
+    "anchor": "anchors",
+    "notes": "Very easy slab with a single bolt, ending at anchors."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "bolts": 2,
+    "anchor": "anchors",
+    "notes": "Past 2 more bolts to anchors."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "anchor": "anchors",
+    "notes": "The ground steepens a little; a line of bolts leads to anchors below and right of a big flake."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8+",
+    "anchor": "anchors",
+    "notes": "Up right of the flake, then slightly left to a bolt on a steepening face. The rock is gritty, so brushing helps. Anchors above the steeper section."
+   },
+   {
+    "pitch": "5",
+    "anchor": "tree",
+    "notes": "Very easy but crumbling rock to the top; belay from a tree."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126503283"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126503283": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_stone_mountain_north_face_gritty_city.txt"
+   },
+   "changed": "5 pitches; grades where stated, no lengths.",
+   "pitch_count_found": 5,
+   "other_findings": "none"
+  }
+ },
+ "skip_reasons": {}
+}

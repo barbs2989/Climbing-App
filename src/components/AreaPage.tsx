@@ -197,19 +197,13 @@ export interface AreaPageProps {
   /** Absent hides every edit control; null opens the editor with no field chosen. */
   onSuggestAreaEdit?: ((area: AreaPageArea, field: string | null) => void) | null;
   myId?: string | null;
-  PartnerRow?: PartnersHereCardProps["PartnerRow"];
   uid?: PartnersHereCardProps["uid"];
   myListings?: PartnersHereCardProps["myListings"];
   onListMe?: PartnersHereCardProps["onListMe"];
   onFindPartnersInArea?: PartnersHereCardProps["onFindPartnersInArea"];
-  onViewProfile?: PartnersHereCardProps["onViewProfile"];
   notify?: PartnersHereCardProps["notify"];
-  onStartCrew?: PartnersHereCardProps["onStartCrew"];
-  onCrewsHere?: PartnersHereCardProps["onCrewsHere"];
   onGroupsHere?: PartnersHereCardProps["onGroupsHere"];
-  onGroupEvent?: PartnersHereCardProps["onGroupEvent"];
   openCrewCountAt?: PartnersHereCardProps["openCrewCountAt"];
-  findKit?: PartnersHereCardProps["findKit"];
   /** The area browser's Back and the path above this area, drawn in this page's header card (DbAreaBrowser
    *  areaNav); `names` are the areas on that path, so the facts line does not print one of them again. */
   headerNav?: { back: ReactNode; path: ReactNode; names: string[] } | null;
@@ -217,7 +211,7 @@ export interface AreaPageProps {
 // THE HEADER CARD'S BUTTONS: Save area, Area tree and Fire map are ONE size (owner, 2026-11-18: "fire map needs to be
 // the same size as save area") -- 34px, the height Save was given on 2026-11-14 -- and one width; only the colour differs.
 const HEAD_BTN: CSSProperties = { flex: "1 1 auto", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5, height: 34, minWidth: 0, padding: "0 9px", borderRadius: 9, fontSize: 12, fontWeight: 800, cursor: "pointer", lineHeight: 1, whiteSpace: "nowrap" };
-export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uElevN, uElevUnit, uDistMi, booked, onToggleSave, onToggleWish, onLog, onDrill, onFinder, onNear, onObjectives, onAllAreas, onOpenRoute, onOpenReport, onJumpToArea, C, onAddClimb, onAddArea, TopContributors, onViewContributor, onFireMap, onSuggestAreaEdit, myId, PartnerRow, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, notify, onStartCrew, onCrewsHere, onGroupsHere, onGroupEvent, openCrewCountAt, headerNav}: AreaPageProps) {
+export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElevUnit, uDistMi, booked, onToggleSave, onToggleWish, onLog, onDrill, onFinder, onNear, onObjectives, onAllAreas, onOpenRoute, onOpenReport, onJumpToArea, C, onAddClimb, onAddArea, TopContributors, onViewContributor, onFireMap, onSuggestAreaEdit, myId, uid, myListings, onListMe, onFindPartnersInArea, notify, onGroupsHere, openCrewCountAt, headerNav}: AreaPageProps) {
   const [wrongOpen, setWrongOpen] = useState(false);
   // RAISE A WARNING (0662): the sheet where a signed-in climber files a time-limited access or hazard warning here.
   const [warnOpen, setWarnOpen] = useState(false);
@@ -378,7 +372,7 @@ export default function AreaPage({ area: areaRow, findKit, onSignIn, uElev, uEle
   const metaParts = [area.region && area.region !== area.name && !(headerNav && headerNav.names.includes(area.region)) ? area.region : null, area.elevation_ft ? (uElev ? uElev(area.elevation_ft) : area.elevation_ft.toLocaleString() + " ft") : null, area.prominence_ft ? ((uElev ? uElev(area.prominence_ft) : area.prominence_ft.toLocaleString() + " ft") + " prom") : null, area.rock ? String(area.rock).replace(/^./, (x: string) => x.toUpperCase()) : null, area.approach_min != null && Number(area.approach_min) > 0 ? Number(area.approach_min) + " min walk" : null].filter(Boolean);
 
   // Partners here and the area/route search are placed differently on the website and the phone (see their sites below).
-  const partnersEl = PARTNER_CARD_TYPES.includes(area.area_type) ? <PartnersHereCard area={area} C={C} uid={uid} myListings={myListings} onListMe={onListMe} onFindPartnersInArea={onFindPartnersInArea} onViewProfile={onViewProfile} PartnerRow={PartnerRow} notify={notify} onStartCrew={onStartCrew} onCrewsHere={onCrewsHere} onGroupsHere={onGroupsHere} onGroupEvent={onGroupEvent} openCrewCountAt={openCrewCountAt} findKit={findKit} /> : null;
+  const partnersEl = PARTNER_CARD_TYPES.includes(area.area_type) ? <PartnersHereCard area={area} C={C} uid={uid} myListings={myListings} onListMe={onListMe} onFindPartnersInArea={onFindPartnersInArea} notify={notify} onGroupsHere={onGroupsHere} openCrewCountAt={openCrewCountAt} /> : null;
   // PHONE: the area/route search sits DIRECTLY UNDER "Climbs here by type" (owner, 2026-11-18), the first
   // thing in the sheet after the grade spread, and pins near the top as you scroll (usePinnedBar, released at
   // listEndRef at the foot of the page). The website keeps it under the Route finder · Objectives · Map row.

@@ -1,0 +1,570 @@
+{
+ "skip_reasons": {
+  "nm_rastafari": "anecdote only; no pitch-by-pitch climbing text",
+  "nm_seamingly_hard": "single pitch route (stored 2); text describes one continuous lead",
+  "nm_slab_smear_gully_south_peak_smear": "stored pitch_detail already matches the text",
+  "nm_southern_end_capillary_action": "text says P2 still needs cleaning and is not recommended; unfinished",
+  "nm_the_point_ramp_area_rudder": "finish of another route; first pitch is 'climb that route'"
+ },
+ "nm_prow_the_northwest_ridge": {
+  "area": "nm_prow_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From a ledge on the north side of the ridge, a little 3rd and 4th class leads to a steeper corner of poor but juggy rock. Belay just above it or run it out; a second belay below the next steep section is reasonable."
+   },
+   {
+    "pitch": "2",
+    "anchor": "slung tree",
+    "notes": "The harder of the two. Straight up to an obvious crack system, then ledgy ground to a slung tree. Finish is 3rd class and loose scree to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126600668"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126600668": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_prow_the_northwest_ridge.txt"
+   },
+   "changed": "Two pitches; no grades given per pitch. Descent rappels mentioned, not tabulated.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "nm_ramshackle": {
+  "area": "nm_lower_slabs_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "bolts": 4,
+    "anchor": "anchor on a ledge",
+    "notes": "Scramble to a short left-facing corner, climb to its tree ledge and clip a bolt, then a second bolt guards a thin 5.9 section. Easier ground past a fixed pin to a last bolt and another 5.9 stretch to a good ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 20,
+    "bolts": 1,
+    "anchor": "bolted anchor right of where the crack ends",
+    "notes": "Go a little left from the anchor to a bolt; a crack system then runs directly to the finish. Doing both as one pitch gives rope drag."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109705805"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109705805": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_ramshackle.txt"
+   },
+   "changed": "Two pitches. No rappel table: two raps on a single 60 m rope, stations not named.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "nm_revenge_of_the_elderly": {
+  "area": "nm_gemstone_east",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 3,
+    "anchor": "tree, with a rope-and-webbing sling",
+    "notes": "Friction up a slab past three bolts, delicate at the top one, to a ledge with a tree at its far left. A piece above the bolt line helps protect the second before the traverse. A crack beside the tree can back up the anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "gear at the cave mouth, or the rap anchor at the back of the tunnel",
+    "notes": "Short. Up and right on easy blocks toward the huge left-facing dihedral, up it a short way to a cave in its wall, and crawl through the tunnel to a solid stance. Look low and right so you do not overshoot the cave."
+   },
+   {
+    "pitch": "3",
+    "anchor": "gear in the arched crack, left side of the alcove",
+    "notes": "Out of the crawl, slightly right up broken low-angle face to a ledge below a dark chimney. Stem the chimney to its narrowing top, a short face, then a roof with an arc-shaped crack at its base. A slung horn lower left may be a rap spot."
+   },
+   {
+    "pitch": "4",
+    "anchor": "3 bolts with 2 chains",
+    "notes": "Around the left of the alcove, a short distance left, a broken slab trending right, a broad shallow chimney with twin cracks, then a delicate, slightly runout friction face up and right to the anchor."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 46,
+    "anchor": "2 bolts with chains",
+    "station": "top of the route",
+    "notes": "Two 60 m ropes; about 150 feet."
+   },
+   {
+    "n": 2,
+    "anchor": "rope in tubular webbing with two rings",
+    "station": "cave and tunnel at the top of pitch 2",
+    "notes": "Keep the rings facing climber's right (west) or the ropes jam. Lands at the base of the neighbouring route; about 135 feet to the start of this one."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106136454"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106136454": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_revenge_of_the_elderly.txt"
+   },
+   "changed": "Four pitches; two-station rappel table. Lengths not stated.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "nm_roadside_distraction_the_scenic_route": {
+  "area": "nm_roadside_distraction",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start on the boulder and follow the crack system up and right; gear begins when it turns vertical about 50 feet up. A flaring crack, steps and ledges, then a hand-sized jagged crack in a corner. Aim for the big ledge before the chimney, or stop earlier on one of the comfortable choss ledges. Expect rope drag."
+   },
+   {
+    "pitch": "2",
+    "notes": "A tight chimney, where a #6 fits or a sling can go round a broken chockstone, then ledges and very runout, loose ground. Choose your own way to the top of the wall."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202946506"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202946506": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_roadside_distraction_the_scenic_route.txt"
+   },
+   "changed": "Two pitches; the distances in the text are hedged marks, so no lengths.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "nm_serpentine_sun_rot_dihedral": {
+  "area": "nm_sunny_side_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "trad gear near an old bolt",
+    "notes": "Thorny approach to a bouldery start, the hardest climbing on the route, with a bad fall zone even with a pad. Above, a shallow black dihedral of about 5.9 with worsening rock until the crack ends at an old quarter-inch bolt. Belay on gear; the natural stance is on a loose-looking block."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse to the grassy ledge and climb a black drainage, about 5.9. Gear in the crack is surprisingly solid, but some rock is rotten."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105793915"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105793915": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_serpentine_sun_rot_dihedral.txt"
+   },
+   "changed": "Two pitches; hedged grades kept in the notes.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "nm_slipping_into_darkness": {
+  "area": "nm_shield",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "anchor": "2 bolts",
+    "notes": "Start as for the neighbouring route with a 5.8 boulder problem behind the aspens, then left and up a 5.4 ramp to the belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts below an open book",
+    "notes": "Route-finding pitch of about 180 feet diagonally up and left. The easiest way steps down from the belay, traverses left and goes up to the open book; split at a small pine if rope drag bites. A more direct way pulls a steep boulder problem 10 feet left, with weak protection."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Corner with stemming and chimney moves, some bushes, to below the roof. Hang the belay or link into the next pitch (about 190 feet together)."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10c",
+    "crux": true,
+    "notes": "Traverse right under the big roof and pull around the corner. An old bolt sits at a stance there. Up 10 feet, swing left on a big hold to a ledge."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10c",
+    "crux": true,
+    "notes": "Stem and lieback a thin corner on RPs and thin gear, then work right along a ledge to reach the bivouac ledge. Techy and heady but adequately protected."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106050369"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106050369": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_slipping_into_darkness.txt"
+   },
+   "changed": "Pitches 1-5 written; 6-11 only say to finish as for another route, so not described.",
+   "pitch_count_found": 5,
+   "other_findings": "Stored count 11; text details only the first five."
+  }
+ },
+ "nm_southeast_face": {
+  "area": "nm_yataghan",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 23,
+    "notes": "Poor rock, about 5.6. Deep chimney to a good ledge on the left."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 38,
+    "notes": "Poor rock, about 5.7-. Continue up the chimney, trend right past its top to a sloping broken ledge with one fixed pin."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 43,
+    "notes": "Poor to fair rock, about 5.7+. A shallow gully with a large hollow flake on its right side; at the top go left to a ledge holding a fir. Severe rope drag."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 34,
+    "bolts": 1,
+    "notes": "Poor to fair rock, about 5.7-. Slightly right up a blocky shallow dihedral, left at its top past a bolt, to the right side of the big ledge."
+   },
+   {
+    "pitch": "5",
+    "lengthM": 52,
+    "notes": "Excellent rock and exposure, about 5.7+ to 5.8-. Up slightly right, left toward a small tree, then to the top, with two fixed pins; reachable in one lead with a 60 m rope."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106494204"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106494204": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_southeast_face.txt"
+   },
+   "changed": "Five pitches with lengths from feet; stored count 6.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "nm_southeast_ridge_2": {
+  "area": "nm_ego_boost",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Short, over blocks up the southeast ridge, with a couple of loose big blocks. Ends at a horizontal platform sunk between rocks, perhaps on the east side."
+   },
+   {
+    "pitch": "2",
+    "anchor": "gear at a ledge with a boulder",
+    "notes": "Return about 20 feet up to the crest, descend slightly left, then up and left across to the south-face amphitheatre, very exposed. End on a ledge with a boulder."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7+",
+    "crux": true,
+    "anchor": "single piton plus gear behind a tree",
+    "notes": "Roughly 100 feet. Mantle, then a move or two of layback (or a painful jam) as the crux, an easy finger traverse right on slab, up past a chockstone, trending left of a healthy tree. Extend the belay to the edge so you can talk over the tram noise."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106092867"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106092867": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_southeast_ridge_2.txt"
+   },
+   "changed": "Three pitches; the final scramble is not a pitch.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored count 2."
+  }
+ },
+ "nm_southern_end_between_the_downpour": {
+  "area": "nm_southern_end",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 20,
+    "bolts": 2,
+    "anchor": "bolts in a small alcove",
+    "crux": true,
+    "notes": "Over a starting bulge to a pine and the first bolt, then a slightly right-leaning seam (crux) past a second bolt to a ledge, back left toward a small pine. Creative gear helps."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 34,
+    "bolts": 2,
+    "anchor": "bolted anchor",
+    "crux": true,
+    "notes": "Up and left from the anchor, traversing below a roof on two bolts at 5.10d, or down-left on face at 5.9-. Above, a left-facing flake and crack system of about 5.10 to the anchor. Feels more committing than expected."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8+",
+    "lengthM": 32,
+    "bolts": 2,
+    "anchor": "bolted anchor shared with a neighbouring route",
+    "crux": true,
+    "notes": "Up and right to a small roof protected by a bolt, then easy low-angle ground with one more bolt, runout."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203851613"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203851613": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_southern_end_between_the_downpour.txt"
+   },
+   "changed": "Three pitches with grades, lengths from feet.",
+   "pitch_count_found": 3,
+   "other_findings": "Route grade 5.10d; the text's hardest move is the 5.10d roof on pitch 2."
+  }
+ },
+ "nm_southern_end_rain_riddle": {
+  "area": "nm_southern_end",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 32,
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "notes": "The start is a single bolt at the head of the slim gully running south from the belay ledge. A gentle ramp leads up-left beside a left-facing corner that takes gear, then two bolts guard face moves to the anchors. Fine alone as a moderate warm-up."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "lengthM": 35,
+    "crux": true,
+    "anchor": "anchor",
+    "notes": "Head left from the anchor onto a little pillar and its first bolt; a short, powerful and cryptic crux follows, reaching a rest under a crack. Sporty crack, then a face with one bolt to a jug finish."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "lengthM": 27,
+    "bolts": 3,
+    "anchor": "anchors shared with a neighbouring route",
+    "notes": "Immediate crux on two bolts needing precise feet, then easy fifth class with one more bolt. Mainly for those who want the summit."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203851494"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203851494": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_southern_end_rain_riddle.txt"
+   },
+   "changed": "Three pitches.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "nm_sugarloaf_right_eyebrow": {
+  "area": "nm_sugarloaf",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 55,
+    "notes": "Slabs up the apron right of the cave feature to a ledge about level with its roof corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6 PG13",
+    "lengthM": 30,
+    "bolts": 1,
+    "notes": "Cross the Eye roof leftward almost entirely, choosing between higher and lower lines. A bolt midway allows an optional belay with extra gear. Finish where a long crack slanting right begins."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 43,
+    "anchor": "3 bolts",
+    "notes": "Up the right-angling crack and the slab to its right, intermittent gear and a fixed pin."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 43,
+    "crux": true,
+    "anchor": "2 bolts",
+    "notes": "Continue the crack and slab; a short layback and a thin section higher are the cruxes."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.7 R",
+    "lengthM": 55,
+    "notes": "Steep flakes left, an exciting 30 foot traverse left with small gear, then straight up knobs to a left-facing corner and slot, a finger crack and slabs to a ledge 20 feet below a small roof."
+   },
+   {
+    "pitch": "6-7",
+    "grade": "5.6",
+    "lengthM": 61,
+    "notes": "Reach the roof, go around its right side, then finish up the dike and cracks, ending at the top or on slabs below it."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123867406"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123867406": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_sugarloaf_right_eyebrow.txt"
+   },
+   "changed": "Pitches 6 and 7 are one entry in the text; stored count 7.",
+   "pitch_count_found": 6,
+   "other_findings": ""
+  }
+ },
+ "nm_surf_naked": {
+  "area": "nm_gemstone_east",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Rated 5.6 or 5.7. From a black water streak on a 7 foot vertical face, trend left up the slab right of a neighbouring route, past a bolt into a large left-facing dihedral, to the tunnel that ends the neighbouring route's second pitch. About 150 feet."
+   },
+   {
+    "pitch": "2",
+    "notes": "Rated 5.5 or 5.6. Above the tunnel, left on easier dirty, vegetated and hollow-block ground; belay above a small deciduous tree, about 60 feet past the tunnel."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 27,
+    "anchor": "ledge in a large slot",
+    "notes": "Excellent rock; a left-angling crack that widens to hand size, then a thinner vertical crack on increasingly runout ground beside vegetation. Possible dirt footholds near the end."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105957966"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105957966": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_surf_naked.txt"
+   },
+   "changed": "Three pitches; stored count 2. Descent options not tabulated.",
+   "pitch_count_found": 3,
+   "other_findings": "Text describes three pitches; stored pitches is 2."
+  }
+ },
+ "nm_thai_cookin": {
+  "area": "nm_hermit_s_cave",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "1 bolt plus gear",
+    "notes": "Left-facing dihedral for 40-50 feet to a small roof; pull it at 5.9 to a good ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11d",
+    "crux": true,
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "A dihedral for about 30 feet to a big overhang, through it on two bolts at 5.11d, then easier ground left to a ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11c",
+    "anchor": "2 bolts",
+    "notes": "Sparse gear up a dihedral for 50-60 feet toward a big triangular roof; bolt, traverse right and up 20-30 feet, another bolt, then good holds and a steep bouldery bit. Up a left-facing hand-crack dihedral to a ledge, then left around an arete to the anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11d",
+    "crux": true,
+    "notes": "Left 5 feet and up a corner, left past a bolt to an arete ledge, two bolts straight up, undercling right, a dihedral, then delicate face right to a bolt, a shallow crack to a huge ledge with a tree."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107091654"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107091654": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_thai_cookin.txt"
+   },
+   "changed": "Four pitches. No rappel table: the stations are not fully listed.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "nm_the_maze": {
+  "area": "nm_elevenses_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Up a ramp on the left, protecting with placed gear or slung nubbins, then turn right onto a grassy ledge. A walk-off is possible from here."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "A second, outward-sloping ramp to the left, with holds sometimes missing; at its end turn right onto the face. An important piece goes in a hidden crack behind a flake at the base of the face and guards the crux move; most of the pitch is about 5.7. Ends on a narrow sloping ledge below the last grassy ledge. Alpine draws cut rope drag."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117398267"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117398267": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_the_maze.txt"
+   },
+   "changed": "Two pitches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "nm_the_secret_slit": {
+  "area": "nm_mother_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "anchor": "gear at the base of a juggy tower",
+    "notes": "Sloping ledges to a 10 foot tree, sling it, then a small concave ledge with a crack to a 6 foot tree. Protect, go left up the face (5.7), then back right behind the tree to a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "notes": "Climb the jug-covered tower, then airy moves through a block jumble reach a grassy ledge. Can link with pitch 1 if rope drag is managed."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.1",
+    "anchor": "belay on exiting the slit",
+    "notes": "Bushy chimney on climber's left until it turns left, then squeeze through the slit into upper Bear Gully."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112164307"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112164307": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_the_secret_slit.txt"
+   },
+   "changed": "Three pitches.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ }
+}

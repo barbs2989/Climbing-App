@@ -1,0 +1,230 @@
+[
+ {
+  "area_id": "ca_silliman_point",
+  "area_character": "mountain",
+  "approach": "~4 mi with bushwhacking and ~3000 ft gain",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_silliman_point_west_recess",
+    "verdict": "alpine",
+    "reason": "Long bushwhacking approach into a high cirque, and the route finishes on a ridge to the summit."
+   }
+  ],
+  "sources": [
+   "https://fresnoclimber.blogspot.com/2018/07/sequoia-sillliman-point.html"
+  ]
+ },
+ {
+  "area_id": "co_sister_peak",
+  "area_character": "mountain",
+  "approach": "unknown",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_sister_peak_south_chimney",
+    "verdict": "alpine",
+    "reason": "A short scramble chimney that reaches the top of a Sneffels-range summit, with no approach info found."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/200943128/south-chimney"
+  ]
+ },
+ {
+  "area_id": "id_siwashing_wall",
+  "area_character": "mountain",
+  "approach": "Selkirk Crest approaches are described as under 5 mi but brutal; wall-specific time unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_siwashing_wall_the_yukon_super_cub",
+    "verdict": "alpine",
+    "reason": "The wall is on the above-treeline Selkirk Crest, which is described as alpine with hard approaches, but nothing wall-specific was found."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/110398161/the-selkirk-crest"
+  ]
+ },
+ {
+  "area_id": "bc_skid_row_west",
+  "area_character": "crag",
+  "approach": "a few minutes' walk beyond Skid Row from the Hidden Walls lot (exact time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_skid_row_west_come_on_jam",
+    "verdict": "trad",
+    "reason": "An 8 m crack at a roadside forest crag with rappel anchors, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123048488/skid-row",
+   "https://www.mountaineers.org/activities/routes-places/crest-creek-rock-climbing-strathcona-park"
+  ]
+ },
+ {
+  "area_id": "ca_sky_blue_diamond",
+  "area_character": "mountain",
+  "approach": "multi-day backcountry via Cottonwood/Army/Arc Pass, camp in Miter Basin (~17 mi from Cottonwood Pass TH to the basin area)",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_sky_blue_diamond_spankin_the_marmot_aka_andrew_s_crack",
+    "verdict": "alpine",
+    "reason": "A 9-pitch High Sierra wall reached by a multi-day pass approach with camping in the basin."
+   }
+  ],
+  "sources": [
+   "https://app.advcollective.com/climbing/sky-blue-diamond-steep-trad-climbs-in-californias-high-sierra",
+   "https://stephabegg.com/trip-reports/california/chamberlin-and-miter/"
+  ]
+ },
+ {
+  "area_id": "ca_sky_blue_spire_3",
+  "area_character": "mountain",
+  "approach": "multi-day backcountry via Cottonwood/Army/Arc Pass, camp at Sky Blue Lake",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_sky_blue_spire_3_the_conclavity",
+    "verdict": "alpine",
+    "reason": "A 6-pitch spire in Miter Basin reached over a pass with a backcountry camp, with a summit-tower descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/126604245/sky-blue-spire",
+   "https://stephabegg.com/trip-reports/california/chamberlin-and-miter/"
+  ]
+ },
+ {
+  "area_id": "ca_sky_buttress",
+  "area_character": "crag",
+  "approach": "~50-60 min from a Tioga Road pull-off",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_sky_buttress_flyin_high",
+    "verdict": "trad",
+    "reason": "A 3-pitch crack route about an hour from the road that returns by rappel, so a crag day despite the high elevation."
+   },
+   {
+    "id": "ca_sky_buttress_mr_blue_sky",
+    "verdict": "trad",
+    "reason": "A one-pitch 5.7 with a rappel anchor, about an hour from the road."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/126290913/sky-buttress"
+  ]
+ },
+ {
+  "area_id": "nh_slabs",
+  "area_character": "crag",
+  "approach": "long talus walk from the Franconia Notch lot (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nh_slabs_fleabitten_mid_climb_variation",
+    "verdict": "trad",
+    "reason": "A short slab route on a road-accessed cliff, gear and aid, not a summit day."
+   },
+   {
+    "id": "nh_slabs_unknown",
+    "verdict": "trad",
+    "reason": "A 2-pitch slab route on a road-accessed cliff, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107340274/cannon-cliff"
+  ]
+ },
+ {
+  "area_id": "ca_slack_wall",
+  "area_character": "crag",
+  "approach": "2-3 min from the Parking Lot Rock lot",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_slack_wall_2_cams_2_bolts_too_old_guys",
+    "verdict": "trad",
+    "reason": "A short route a couple of minutes from the car, with cams plus bolts, so trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105937750/slack-wall"
+  ]
+ },
+ {
+  "area_id": "bc_sluice_wall",
+  "area_character": "crag",
+  "approach": "a short trail from a roadside pullout",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_sluice_wall_sluicebox_crack",
+    "verdict": "trad",
+    "reason": "A short trad crack at a roadside crag with a walk-off."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113693166/sluice-wall"
+  ]
+ },
+ {
+  "area_id": "mt_smash_n_grab_slab_the",
+  "area_character": "crag",
+  "approach": "~15 min from the road one mile west of Logan Pass",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "mt_smash_n_grab_slab_the_tee_time",
+    "verdict": "trad",
+    "reason": "A 3-pitch slab line with only a 15-minute approach from the road, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117378495/the-smash-n-grab-slab",
+   "https://www.mountainproject.com/route/124842077/tee-time"
+  ]
+ },
+ {
+  "area_id": "co_snowpack_ridge",
+  "area_character": "mixed",
+  "approach": "Brookside trail switchbacks from Payne Creek TH to the crest (time unknown)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_snowpack_ridge_metamorphic_tower",
+    "verdict": "trad",
+    "reason": "A one-pitch tower of about 27 m on a ridge reached by trail, with no sign of a mountain day."
+   },
+   {
+    "id": "co_snowpack_ridge_snowpack_crack",
+    "verdict": "trad",
+    "reason": "A tiny one-pitch crack; no evidence of mountain travel beyond a trail."
+   },
+   {
+    "id": "co_snowpack_ridge_snowpack_tower",
+    "verdict": "trad",
+    "reason": "A tiny one-pitch tower with an easy downclimb, so crag-style."
+   }
+  ],
+  "sources": [
+   "https://fs.usda.gov/r02/psicc/recreation/trails/brookside-mccurdy-trail-607"
+  ]
+ }
+]

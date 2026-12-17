@@ -1,0 +1,251 @@
+{
+ "id": "wa_ptarmigan_traverse",
+ "waypoints": [
+  {
+   "lat": 48.4754,
+   "lng": -121.0751,
+   "elev": 3600,
+   "name": "Cascade Pass Trailhead (end of Cascade River Road)",
+   "note": "Also the standard trailhead for the reverse Ptarmigan Traverse exit at Downey Creek is different (Suiattle River Rd), but Cascade Pass is the traditional/most common starting trailhead.",
+   "type": "Trailhead",
+   "elevFt": 3600,
+   "directions": "Drive SR-20 to Marblemount and, where the highway turns left, keep straight onto Cascade River Road. Follow it about 23 miles, roughly an hour, to its end at the Cascade Pass Trailhead (about 3,600 ft). No parking pass is needed; camping in the national park section of the traverse requires a backcountry permit from the Wilderness Information Center in Marblemount."
+  },
+  {
+   "lat": 48.306578,
+   "lng": -121.092049,
+   "elev": 5349,
+   "name": "Cub Lake",
+   "type": "Water",
+   "distMi": 16.3
+  },
+  {
+   "lat": 48.4683,
+   "lng": -121.06,
+   "elev": 5392,
+   "name": "Cascade Pass",
+   "note": "Maintained trail ends here; traverse continues cross-country.",
+   "type": "Junction",
+   "distMi": 3.6,
+   "directions": "Follow the maintained Cascade Pass Trail up its long switchbacks about 3.7 miles to the broad saddle of Cascade Pass (5,392 ft). This is the last graded tread and the last easy water of the trip."
+  },
+  {
+   "lat": 48.4484594,
+   "lng": -121.0528892,
+   "elev": 6903,
+   "name": "Cache Col",
+   "note": "Glacier-travel notch south of Cascade Pass; gateway to the traverse proper.",
+   "type": "Junction",
+   "distMi": 5.5,
+   "directions": "Do not follow the trail on east down toward Pelton Basin. Turn south at the pass, step off the tread onto heather and talus, and climb toward the apron of permanent snow under the ridge; rope up and ascend the Cache Glacier to the notch of Cache Col at its head, watching for a cornice on the lip."
+  },
+  {
+   "lat": 48.439276,
+   "lng": -121.046228,
+   "elev": 6120,
+   "name": "Kool-Aid Lake",
+   "note": "First bivy; the exposed 'Red Ledges' traverse below Art's Knoll follows.",
+   "type": "Campsite",
+   "distMi": 7.5,
+   "directions": "From Cache Col, descend the snow and talus on the south side and traverse to Kool-Aid Lake, the usual first bivy at about 6,100 ft."
+  },
+  {
+   "lat": 48.43093,
+   "lng": -121.050711,
+   "elev": 6339,
+   "name": "Red Ledges (Art's Knoll)",
+   "note": "Narrow, exposed ledge crossing; a fall here would be serious.",
+   "type": "Hazard",
+   "distMi": null,
+   "directions": "From Kool-Aid Lake, head south to the Red Ledges below Art's Knoll, a narrow, exposed class 3 ledge crossing on lichen-covered rock; it is especially treacherous when wet."
+  },
+  {
+   "lat": 48.410474,
+   "lng": -121.047578,
+   "elev": 7303,
+   "name": "Spider-Formidable Col",
+   "note": "High col crossing toward the LeConte Glacier and Sentinel/Old Guard Peaks.",
+   "type": "Junction",
+   "distMi": null,
+   "directions": "Beyond the ledges, get onto the Middle Cascade Glacier and climb it roped, through crevasses and past the bergschrund at its head, to Spider-Formidable Col."
+  },
+  {
+   "lat": 48.3917734,
+   "lng": -121.0569268,
+   "elev": 5852,
+   "name": "Yang-Yang Lakes",
+   "note": "Second common bivy, below Spider-Formidable Col.",
+   "type": "Campsite",
+   "distMi": null,
+   "directions": "From the col, descend the steep gullies and snow on the south side to the Yang Yang Lakes bivy."
+  },
+  {
+   "lat": 48.3395954,
+   "lng": -121.052078,
+   "elev": 6200,
+   "name": "White Rock Lakes / South Cascade Glacier Col",
+   "note": "Third bivy; reached off the south end of the South Cascade Glacier, with the Dana Glacier leading on toward Spire Point.",
+   "type": "Campsite",
+   "distMi": 18,
+   "directions": "From Yang Yang Lakes, climb onto the Le Conte Glacier and cross it roped, as it is often the most crevassed section of the traverse. Then descend steep gullies and snowfields to the South Cascade Glacier and follow it south to White Rock Lakes."
+  },
+  {
+   "lat": 48.31563,
+   "lng": -121.06769,
+   "elev": 7797,
+   "name": "Spire Col (below Spire Point)",
+   "note": "Snow col at the top of the Dana Glacier, just east of Spire Point's summit; the high point of the traverse proper.",
+   "type": "Junction",
+   "distMi": 21,
+   "directions": "From White Rock Lakes, rope up and climb the Dana Glacier south, watching for the bergschrund near its head, to Spire Col, the notch just east of Spire Point at about 7,800 ft."
+  },
+  {
+   "lat": 48.30676,
+   "lng": -121.074298,
+   "elev": 6400,
+   "name": "Itswoot Ridge camp (above Cub Lake)",
+   "note": "Fourth bivy on Itswoot Ridge above Cub and Itswoot Lakes.",
+   "type": "Campsite",
+   "distMi": null,
+   "directions": "From Spire Col, descend south down snow and talus to Itswoot Ridge and the bivy sites above Cub Lake."
+  },
+  {
+   "lat": 48.3034,
+   "lng": -121.0295,
+   "elev": 8920,
+   "name": "Dome Peak",
+   "note": "Optional side summit near the traverse's south end; the traverse itself does not cross it.",
+   "type": "Landmark",
+   "distMi": null,
+   "elevFt": 8920,
+   "directions": "From the Itswoot Ridge camp, climb northeast onto the Dome Glacier and ascend it, about 35 degrees, to the summit ridge; a short exposed class 3 scramble along the knife-edged crest gains the summit. This is an optional side trip, and the traverse itself does not cross the peak."
+  }
+ ],
+ "pitch_detail": [
+  {
+   "grade": "2nd class",
+   "notes": "Established trail from trailhead to Cascade Pass (3.7 miles, 1,691 ft gain); well-maintained; typical hiking. Beyond Cascade Pass, route-finding required.",
+   "pitch": "Cascade Pass approach"
+  },
+  {
+   "grade": "Glacier travel, Class 3 scramble",
+   "notes": "Navigate Cache Glacier and cross Cache Col; glacier travel with rope skills required. Potential cornices and moat hazard. Historic steep snow step has degraded; current conditions typically easier but variable.",
+   "pitch": "Cache Col crossing"
+  },
+  {
+   "grade": "Class 3",
+   "notes": "Narrow, exposed scrambling below Arts Knoll on lichen-covered rock ledges; significant fall exposure (1,000+ feet). Lichen and loose rock hazard, especially when wet. Original 1938 party onsighted this section. Can be bypassed via Class 4 terrain in poor conditions.",
+   "pitch": "Red Ledges traverse"
+  },
+  {
+   "grade": "Glacier travel, Class 2",
+   "notes": "Traverse Middle Cascade Glacier crossing crevasse fields. Significant glacier hazard; rope travel required. Bergschrund at glacier head may require belayed crossing or alternate route.",
+   "pitch": "Spider-Formidable Col via Middle Cascade Glacier"
+  },
+  {
+   "grade": "Glacier travel, Class 3",
+   "notes": "Cross Le Conte Glacier and descend complex terrain via gullies and snowfields. Le Conte Glacier is noted as potentially the most crevassed section; exercise caution and rope up. Descent steep (Class 3 scrambling).",
+   "pitch": "Le Conte Ridge traverse to White Rock Lakes"
+  },
+  {
+   "grade": "35-degree ice/snow glacier travel, Class 2-3",
+   "notes": "Ascend Dana Glacier with 35-degree slope; crevasse hazard and bergschrund crossing. Self-arrest skills essential. Spire Point option via east face Class 3 scramble.",
+   "pitch": "Dana Glacier ascent to Dome Peak base"
+  },
+  {
+   "grade": "2nd-3rd class ice, Class 3 rock",
+   "notes": "Dome Glacier route features 35-degree glacier approach with moderate ice climbing; final summit block involves Class 3 rock on knife-edged ridge. Crampons/axe needed for glacier; rock climbing gear may be used for belay on rock pitches. Full ascent/descent ~4-6 hours from base camp.",
+   "pitch": "Dome Peak summit (optional)"
+  },
+  {
+   "grade": "Class 3 scramble, optional rock climbing",
+   "notes": "Optional traverse over Spire Point (8,264 ft) involves Class 3-4 scrambling on rock with exposure. Direct climbing possible via short rock pitches (5.4-5.6 range) but typically descended. Complex route-finding in this area.",
+   "pitch": "Spire Point approach and traverse"
+  },
+  {
+   "grade": "Class 2, log-hopping scramble",
+   "notes": "Steep descent through forest with significant elevation loss (2,500+ feet). Numerous log-crossing sections; route-finding required. 2020 fire impact has improved visibility but fallen trees may block path. Total descent 8-12 hours.",
+   "pitch": "Bachelor Creek descent"
+  }
+ ],
+ "itinerary": {
+  "cal": "Season is July to August. Faster alternatives are an out-and-back from Cascade Pass (4-5 days), or extend the trip to the Dome Peak summit and add Sentinel Peak/Old Guard (7-8 days). Dome Peak (8,924 ft) is climbed from the Itswoot Ridge camp via the Dome Glacier route (35-degree snow and ice) as an extra day after Day 5.",
+  "days": [
+   {
+    "n": 1,
+    "note": "Hike the Cascade Pass Trail 3.7 miles to the pass, then go off-trail south and cross Cache Col on the Cache Glacier. Descend to the Kool-Aid Lake bivouac at about 6,100 ft; expect 4-6 hours and about 3,300 ft of gain.",
+    "hours": 5,
+    "miles": null,
+    "title": "Cascade Pass to Kool-Aid Lake",
+    "gainFt": 3300,
+    "lossFt": 780,
+    "packLb": 45,
+    "schedule": [],
+    "objective": "Cross Cache Col to the Kool-Aid Lake bivouac"
+   },
+   {
+    "n": 2,
+    "note": "Cross the exposed Red Ledge below Art's Knoll (Class 3 scrambling) and climb the Middle Cascade Glacier to Spider-Formidable Col. Descend to the Yang-Yang Lakes bivouac; plan on 8-11 hours with about 2,500 ft of gain and loss.",
+    "hours": 9.5,
+    "miles": null,
+    "title": "Kool-Aid Lake to Yang-Yang Lakes",
+    "gainFt": 2500,
+    "lossFt": 2500,
+    "packLb": 42,
+    "schedule": [],
+    "objective": "Cross Red Ledge and Spider-Formidable Col"
+   },
+   {
+    "n": 3,
+    "note": "Traverse Le Conte Ridge and cross the Le Conte Glacier, which has crevasse hazards. Descend to the White Rock Lakes bivouac, the visual highlight of the route; plan on 7-11 hours with about 2,000 ft of gain and loss.",
+    "hours": 9,
+    "miles": null,
+    "title": "Yang-Yang Lakes to White Rock Lakes",
+    "gainFt": 2000,
+    "lossFt": 2000,
+    "packLb": 40,
+    "schedule": [],
+    "objective": "Traverse Le Conte Ridge and Glacier"
+   },
+   {
+    "n": 4,
+    "note": "Day 4 is an optional rest day or peak day at White Rock Lakes.",
+    "hours": 0,
+    "miles": 0,
+    "title": "Rest day at White Rock Lakes",
+    "gainFt": 0,
+    "lossFt": 0,
+    "packLb": null,
+    "schedule": [],
+    "objective": "Rest or take a peak day"
+   },
+   {
+    "n": 5,
+    "note": "Ascend the Dana Glacier, crossing the bergschrund, then summit Spire Point (8,264 ft) or traverse below it on the east face. Descend to the Itswoot Ridge bivouac; plan on 8-10 hours with about 3,000 ft of gain.",
+    "hours": 9,
+    "miles": null,
+    "title": "White Rock Lakes to Itswoot Ridge",
+    "gainFt": 3000,
+    "lossFt": 2800,
+    "packLb": 38,
+    "schedule": [],
+    "objective": "Cross the Dana Glacier past Spire Point"
+   },
+   {
+    "n": 6,
+    "note": "Descend Bachelor Creek through forest and follow the trail out to the Downey Creek Trailhead. Plan on 8-12 hours.",
+    "hours": 10,
+    "miles": 12.8,
+    "title": "Itswoot Ridge to Downey Creek",
+    "gainFt": 800,
+    "lossFt": 5700,
+    "packLb": 35,
+    "schedule": [],
+    "objective": "Hike out to the Downey Creek Trailhead"
+   }
+  ],
+  "totalNote": "A six-day north-to-south traverse from Cascade Pass to Downey Creek, camping at Kool-Aid Lake, Yang-Yang Lakes, White Rock Lakes (with a rest day) and Itswoot Ridge."
+ },
+ "beta": "This is a serious alpine mountaineering objective requiring off-trail wilderness navigation, extensive glacier travel, crevasse rescue skills, and the ability to self-rescue. The traverse crosses multiple glacier systems (Cache, Middle Cascade, Le Conte, Dana, South Cascade, Chikamin, and Garden glaciers) with significant crevasse hazards and variable snow conditions. Parties are limited to 6 people maximum. Most ascents take 4-8 days, with 6-7 days typical for guided trips. Route-finding is essential; a faint use trail exists but GPS and navigation skills are required. Snow conditions vary dramatically year to year, and late-season options may require Class 4 scrambles to bypass exposed ice.",
+ "loss_ft": 11000
+}

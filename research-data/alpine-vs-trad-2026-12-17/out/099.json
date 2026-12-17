@@ -1,0 +1,263 @@
+[
+ {
+  "area_id": "nv_rainbow_mountain_east_face",
+  "area_character": "crag",
+  "approach": "short trail from Oak Creek then ~5 min on Knoll Trail and a faint trail plus ~300 ft of 4th-class choss to the base",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nv_rainbow_mountain_east_face_enter_sandman",
+    "verdict": "trad",
+    "reason": "Gear-only line that ends at the top of the wall, with four rappels back to packs near a short approach."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/enter-sandman-5-11-6-pitches/1084789",
+   "https://www.mountainproject.com/area/113240132/rainbow-mountain-east-face"
+  ]
+ },
+ {
+  "area_id": "ut_red_arch_mountain",
+  "area_character": "crag",
+  "approach": "~15-20 min from the Grotto shuttle stop in Zion Canyon",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_bits_and_pieces",
+    "verdict": "trad",
+    "reason": "Zion canyon-wall buttress a short walk from the shuttle, finished by rappelling the route, and it stops below the true summit."
+   },
+   {
+    "id": "ut_rites_of_passage_2",
+    "verdict": "trad",
+    "reason": "Zion canyon-wall buttress a short walk from the shuttle, finished by rappelling the route, and it stops below the true summit."
+   },
+   {
+    "id": "ut_shune_s_buttress",
+    "verdict": "trad",
+    "reason": "Zion canyon-wall buttress a short walk from the shuttle, finished by rappelling the route, and it stops below the true summit."
+   },
+   {
+    "id": "ut_red_arch_mountain_shune_lite_buttress",
+    "verdict": "trad",
+    "reason": "Zion canyon-wall buttress a short walk from the shuttle, finished by rappelling the route, and it stops below the true summit."
+   },
+   {
+    "id": "ut_wigs_in_space",
+    "verdict": "trad",
+    "reason": "Zion canyon-wall buttress a short walk from the shuttle, finished by rappelling the route, and it stops below the true summit."
+   }
+  ],
+  "sources": [
+   "https://stephabegg.com/trip-reports/utah/shunes-buttress/",
+   "https://www.mountainproject.com/area/105880153/red-arch-mountain"
+  ]
+ },
+ {
+  "area_id": "co_redgarden_s_buttress",
+  "area_character": "crag",
+  "approach": "short walk from the park road over the bridge and up the trail (no time stated)",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_redgarden_s_buttress_redgarden_girdle_traverse",
+    "verdict": "trad",
+    "reason": "Eldorado Canyon roadside wall, gear-protected, with walk-off or rappel descents back to the base."
+   },
+   {
+    "id": "co_redguard",
+    "verdict": "trad",
+    "reason": "Eldorado Canyon roadside wall, gear-protected, with walk-off or rappel descents back to the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/106037727",
+   "https://www.mountainproject.com/area/105807698/redgarden-tower-two"
+  ]
+ },
+ {
+  "area_id": "co_redgarden_tower_one",
+  "area_character": "crag",
+  "approach": "short walk from the park road over the bridge and up the trail (no time stated)",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_eleven",
+    "verdict": "trad",
+    "reason": "Eldorado Canyon roadside wall, gear-protected, with walk-off or rappel descents back to the base."
+   },
+   {
+    "id": "co_ruper",
+    "verdict": "trad",
+    "reason": "Eldorado Canyon roadside wall, gear-protected, with walk-off or rappel descents back to the base."
+   },
+   {
+    "id": "co_the_yellow_spur",
+    "verdict": "trad",
+    "reason": "Eldorado Canyon roadside wall, gear-protected, with walk-off or rappel descents back to the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/106037727",
+   "https://www.mountainproject.com/area/105807698/redgarden-tower-two"
+  ]
+ },
+ {
+  "area_id": "co_redgarden_tower_two",
+  "area_character": "crag",
+  "approach": "short walk from the park road over the bridge and up the trail (no time stated)",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_jules_verne",
+    "verdict": "trad",
+    "reason": "Eldorado Canyon roadside wall, gear-protected, with walk-off or rappel descents back to the base."
+   },
+   {
+    "id": "co_t2",
+    "verdict": "trad",
+    "reason": "Eldorado Canyon roadside wall, gear-protected, with walk-off or rappel descents back to the base."
+   },
+   {
+    "id": "co_the_naked_edge",
+    "verdict": "trad",
+    "reason": "Eldorado Canyon roadside wall, gear-protected, with walk-off or rappel descents back to the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/106037727",
+   "https://www.mountainproject.com/area/105807698/redgarden-tower-two"
+  ]
+ },
+ {
+  "area_id": "ca_reed_s_pinnacle_2",
+  "area_character": "crag",
+  "approach": "~2 min from the parking at Reed's, beside the Big Oak Flat road",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_beyond_lunacy",
+    "verdict": "trad",
+    "reason": "Roadside pinnacle with a two-minute approach and a rappel back down, so a crag day despite its length."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/108513504/beyond-lunacy",
+   "https://www.mountainproject.com/area/105863765/at-reeds-pinnacle-area"
+  ]
+ },
+ {
+  "area_id": "az_reef_rock_on_mica_mt",
+  "area_character": "mountain",
+  "approach": "~6 miles / 3-6 hours from Turkey Creek trailhead, camp at Spud Rock",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "az_5a_mc_runner",
+    "verdict": "alpine",
+    "reason": "The 600 ft face sits at 7,200 ft behind a multi-hour, roughly 6-mile backcountry approach with camping, which makes it a mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106241715/reef-rock-on-mica-mt",
+   "https://stg.openbeta.io/climb/5e811415-98b6-5eb5-8c31-8e335738c06f/5a-mc-runner"
+  ]
+ },
+ {
+  "area_id": "co_restriction_ridge",
+  "area_character": "unknown",
+  "approach": "unknown (reached from the Eagle's Peak trail west of the USAFA visitor center; no time found)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_b_u_r_l",
+    "verdict": "unsure",
+    "reason": "Only a thin listing describes this linkup of the ridge's faces, with no approach time or summit information found."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119444695/eagles-peak",
+   "https://www.mountainproject.com/area/106937097/air-force-academy"
+  ]
+ },
+ {
+  "area_id": "co_ridge_1_aka_stairway_to_heaven",
+  "area_character": "crag",
+  "approach": "30-60 min trail from NCAR lot via Mesa Trail, then bushwhack up Skunk Canyon",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_stairway_to_heaven_2",
+    "verdict": "trad",
+    "reason": "Foothill rib above the Mesa Trail with a sub-hour approach and a walk-off back down, so it is a crag-style outing."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/route/449928/Angel-s-Way.html",
+   "https://www.mountainproject.com/area/105874599/skunk-canyon"
+  ]
+ },
+ {
+  "area_id": "co_ridge_3_aka_angel_s_way",
+  "area_character": "crag",
+  "approach": "30-60 min trail from NCAR lot via Mesa Trail, then bushwhack up Skunk Canyon",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_angel_s_way",
+    "verdict": "trad",
+    "reason": "Foothill rib above the Mesa Trail with a sub-hour approach and a walk-off back down, so it is a crag-style outing."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/route/449928/Angel-s-Way.html",
+   "https://www.mountainproject.com/area/105874599/skunk-canyon"
+  ]
+ },
+ {
+  "area_id": "co_ridge_4_aka_mohling_arete",
+  "area_character": "crag",
+  "approach": "30-60 min trail from NCAR lot via Mesa Trail, then bushwhack up Skunk Canyon",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_mohling_arete",
+    "verdict": "trad",
+    "reason": "Foothill rib above the Mesa Trail with a sub-hour approach and a walk-off back down, so it is a crag-style outing."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/route/449928/Angel-s-Way.html",
+   "https://www.mountainproject.com/area/105874599/skunk-canyon"
+  ]
+ },
+ {
+  "area_id": "az_right_dome",
+  "area_character": "crag",
+  "approach": "trail up Mendoza Canyon through private ranch, then a cairned path and class 3 scramble to the dome (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "az_right_dome_fly_like_a_beagle",
+    "verdict": "trad",
+    "reason": "Desert granite dome with gear-protected slab climbing and no glacier or high-camp travel, though the approach time was not found."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/125957516/right-dome",
+   "https://www.summitpost.org/view_object.php?object_id=150270"
+  ]
+ }
+]

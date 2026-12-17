@@ -1,0 +1,677 @@
+[
+ {
+  "area_id": "ca_keeler_needle",
+  "area_character": "mountain",
+  "approach": "Mountaineer's Route up North Fork of Lone Pine Creek from Whitney Portal, then ~0.5 mi over moraine from Iceberg Lake to the east base; usually a bivy",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_blood_of_the_monkey",
+    "verdict": "alpine",
+    "reason": "East face of a 14,000 ft Whitney-group needle reached by a long trail then moraine, with high bivy and summit finish."
+   },
+   {
+    "id": "ca_keeler_needle_east_face_right_side",
+    "verdict": "alpine",
+    "reason": "East face of a 14,000 ft Whitney-group needle reached by a long trail then moraine, with high bivy and summit finish."
+   },
+   {
+    "id": "ca_harding_route_2",
+    "verdict": "alpine",
+    "reason": "East face of a 14,000 ft Whitney-group needle reached by a long trail then moraine, with high bivy and summit finish."
+   },
+   {
+    "id": "ca_keeler_needle_keelhaul",
+    "verdict": "alpine",
+    "reason": "East face of a 14,000 ft Whitney-group needle reached by a long trail then moraine, with high bivy and summit finish."
+   },
+   {
+    "id": "ca_keeler_needle_the_crimson_wall",
+    "verdict": "alpine",
+    "reason": "East face of a 14,000 ft Whitney-group needle reached by a long trail then moraine, with high bivy and summit finish."
+   },
+   {
+    "id": "ca_wnw_edge",
+    "verdict": "alpine",
+    "reason": "East face of a 14,000 ft Whitney-group needle reached by a long trail then moraine, with high bivy and summit finish."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/keeler-needle/208312"
+  ]
+ },
+ {
+  "area_id": "or_lee_s_peak",
+  "area_character": "mountain",
+  "approach": "partway up the Hoffer Lakes trail then up to the base; no time stated (Hoffer Lakes loop is 3.2 mi)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "or_left_of_the_ramp",
+    "verdict": "alpine",
+    "reason": "Snow-covered granite ramp face on a peak above the lakes; moderate snow climb in spring."
+   },
+   {
+    "id": "or_ramp_route",
+    "verdict": "alpine",
+    "reason": "Snow-covered granite ramp face on a peak above the lakes; moderate snow climb in spring."
+   },
+   {
+    "id": "or_lee_s_peak_too_big_to_bail",
+    "verdict": "unsure",
+    "reason": "Two-pitch route on the same face; the page does not say whether it tops the peak."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106030226/lees-peak?print=1"
+  ]
+ },
+ {
+  "area_id": "mt_leggat_spire",
+  "area_character": "mountain",
+  "approach": "about a mile of easy bushwhack west of Branham Lakes",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "mt_leggat_spire_bootleggar",
+    "verdict": "alpine",
+    "reason": "Spire on a 10,089 ft mountain spur, multipitch with a ridge descent, in a cirque that holds late snow."
+   },
+   {
+    "id": "mt_legacy",
+    "verdict": "alpine",
+    "reason": "Spire on a 10,089 ft mountain spur, multipitch with a ridge descent, in a cirque that holds late snow."
+   },
+   {
+    "id": "mt_legatee",
+    "verdict": "alpine",
+    "reason": "Spire on a 10,089 ft mountain spur, multipitch with a ridge descent, in a cirque that holds late snow."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/leggat-spire/106608358"
+  ]
+ },
+ {
+  "area_id": "ca_light_bender_tower",
+  "area_character": "crag",
+  "approach": "Indian Buttress approach plus 100 yards into Echo Gully at Tahquitz (30-60 min from Humber Park)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_light_bender_tower_bright_idea",
+    "verdict": "trad",
+    "reason": "Crack routes on a Tahquitz tower with a short approach and a rappel or gully return."
+   },
+   {
+    "id": "ca_light_bender_tower_echo_eater",
+    "verdict": "trad",
+    "reason": "Crack routes on a Tahquitz tower with a short approach and a rappel or gully return."
+   },
+   {
+    "id": "ca_light_bender",
+    "verdict": "trad",
+    "reason": "Crack routes on a Tahquitz tower with a short approach and a rappel or gully return."
+   },
+   {
+    "id": "ca_light_bender_tower_lights_out",
+    "verdict": "trad",
+    "reason": "Crack routes on a Tahquitz tower with a short approach and a rappel or gully return."
+   },
+   {
+    "id": "ca_light_bender_tower_shrubbery_f_ckery",
+    "verdict": "trad",
+    "reason": "Crack routes on a Tahquitz tower with a short approach and a rappel or gully return."
+   },
+   {
+    "id": "ca_light_bender_tower_weight_of_silence",
+    "verdict": "trad",
+    "reason": "Crack routes on a Tahquitz tower with a short approach and a rappel or gully return."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111524256/the-wall-of-echos",
+   "https://www.mountainproject.com/area/105788031/tahquitz-rock"
+  ]
+ },
+ {
+  "area_id": "co_lincoln_lake_slabs",
+  "area_character": "crag",
+  "approach": "short walk from the Mt Blue Sky road; cliff sits right beside the road, no time stated",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_a_line",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_another_load_of_ginormous_excitement_aka_the_cichon_var",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_b_line",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_codeine",
+    "verdict": "sport",
+    "reason": "Tagged sport on the area page, bolted."
+   },
+   {
+    "id": "co_columbine_crack",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_dan_hare_s_route",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_dear_sergio",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_double_exposure",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_easy_corner",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_easy_flakes_name_unknown",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_ewoks_don_t_sport_climb",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_gettysburg_address",
+    "verdict": "sport",
+    "reason": "Tagged sport on the area page, bolted."
+   },
+   {
+    "id": "co_golden_slab",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_jabba",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_jack_sally",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_keasbey_nights",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_kneel_armstrong",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_lincoln_lake_apron",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_loose_bolt_slab",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_marzipan",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_pika",
+    "verdict": "sport",
+    "reason": "Tagged sport on the area page, bolted."
+   },
+   {
+    "id": "co_pneumoxia_crack",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_secret_ramp",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_short_arete",
+    "verdict": "sport",
+    "reason": "Tagged sport on the area page, bolted."
+   },
+   {
+    "id": "co_sick_puppy",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_sport_dike",
+    "verdict": "sport",
+    "reason": "Tagged sport on the area page, bolted."
+   },
+   {
+    "id": "co_strobe_light_rodeo",
+    "verdict": "sport",
+    "reason": "Tagged sport on the area page, bolted."
+   },
+   {
+    "id": "co_the_gorilla_steps",
+    "verdict": "sport",
+    "reason": "Tagged sport on the area page, bolted."
+   },
+   {
+    "id": "co_uncle_puffy",
+    "verdict": "sport",
+    "reason": "Tagged sport on the area page, bolted."
+   },
+   {
+    "id": "co_lincoln_lake_slabs_unknown_5_10",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_unlisted_corner",
+    "verdict": "trad",
+    "reason": "Roadside slab high on a mountain, route tagged trad on the area page."
+   },
+   {
+    "id": "co_west_colfax",
+    "verdict": "sport",
+    "reason": "Tagged sport on the area page, bolted."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106199323/lincoln-lake-slabs"
+  ]
+ },
+ {
+  "area_id": "co_lizard_head",
+  "area_character": "mountain",
+  "approach": "~3 mi trail to the pass, then grass and scree to the tower base; rappels back",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_lizard_head_mark_of_zorro",
+    "verdict": "alpine",
+    "reason": "Summit pinnacle at 13,113 ft reached by a multi-mile trail plus scree, with rappel descent."
+   },
+   {
+    "id": "co_southwest_chimney_2",
+    "verdict": "alpine",
+    "reason": "Summit pinnacle at 13,113 ft reached by a multi-mile trail plus scree, with rappel descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105746421/lizard-head"
+  ]
+ },
+ {
+  "area_id": "co_lone_eagle_peak",
+  "area_character": "mountain",
+  "approach": "7.8 mi and 2,500 ft from Monarch Lake trailhead to the saddle",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "co_east_face_center",
+    "verdict": "alpine",
+    "reason": "Peak in a remote Indian Peaks cirque reached by a long 7.8 mile approach."
+   },
+   {
+    "id": "co_mohling_traverse",
+    "verdict": "alpine",
+    "reason": "Peak in a remote Indian Peaks cirque reached by a long 7.8 mile approach."
+   },
+   {
+    "id": "co_north_face_5",
+    "verdict": "alpine",
+    "reason": "Peak in a remote Indian Peaks cirque reached by a long 7.8 mile approach."
+   },
+   {
+    "id": "co_north_face_direct",
+    "verdict": "alpine",
+    "reason": "Peak in a remote Indian Peaks cirque reached by a long 7.8 mile approach."
+   },
+   {
+    "id": "co_lone_eagle_peak_one_eyed_doctor",
+    "verdict": "alpine",
+    "reason": "Peak in a remote Indian Peaks cirque reached by a long 7.8 mile approach."
+   },
+   {
+    "id": "co_sleep_in_block",
+    "verdict": "alpine",
+    "reason": "Peak in a remote Indian Peaks cirque reached by a long 7.8 mile approach."
+   },
+   {
+    "id": "co_solo_flight",
+    "verdict": "alpine",
+    "reason": "Peak in a remote Indian Peaks cirque reached by a long 7.8 mile approach."
+   },
+   {
+    "id": "co_sound_of_music_north_face_variation",
+    "verdict": "alpine",
+    "reason": "Peak in a remote Indian Peaks cirque reached by a long 7.8 mile approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/approach-trail/113553564/approach-to-lone-eagle-peak"
+  ]
+ },
+ {
+  "area_id": "ca_lone_pine_peak",
+  "area_character": "mountain",
+  "approach": "from Whitney Portal road or Tuttle Creek dirt road; no time stated, long cross-country approach",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_bastille_buttress_beckey_route",
+    "verdict": "alpine",
+    "reason": "Long granite routes up a 12,900 ft peak reached by cross-country travel."
+   },
+   {
+    "id": "ca_bastille_buttress_papillon",
+    "verdict": "alpine",
+    "reason": "Long granite routes up a 12,900 ft peak reached by cross-country travel."
+   },
+   {
+    "id": "ca_lone_pine_peak_czech_pillar",
+    "verdict": "alpine",
+    "reason": "Long granite routes up a 12,900 ft peak reached by cross-country travel."
+   },
+   {
+    "id": "ca_direct_south_face",
+    "verdict": "alpine",
+    "reason": "Long granite routes up a 12,900 ft peak reached by cross-country travel."
+   },
+   {
+    "id": "ca_michael_strassman_memorial_route",
+    "verdict": "alpine",
+    "reason": "Long granite routes up a 12,900 ft peak reached by cross-country travel."
+   },
+   {
+    "id": "ca_ne_ridge_full",
+    "verdict": "alpine",
+    "reason": "Long granite routes up a 12,900 ft peak reached by cross-country travel."
+   },
+   {
+    "id": "ca_north_ridge_4",
+    "verdict": "alpine",
+    "reason": "Long granite routes up a 12,900 ft peak reached by cross-country travel."
+   },
+   {
+    "id": "ca_lone_pine_peak_summer_ridge_route",
+    "verdict": "alpine",
+    "reason": "Long granite routes up a 12,900 ft peak reached by cross-country travel."
+   },
+   {
+    "id": "ca_lone_pine_peak_three_arrows",
+    "verdict": "alpine",
+    "reason": "Long granite routes up a 12,900 ft peak reached by cross-country travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105914909/lone-pine-peak"
+  ]
+ },
+ {
+  "area_id": "nt_lotus_flower_tower",
+  "area_character": "mountain",
+  "approach": "remote Cirque of the Unclimbables; only Wikipedia opened, no access detail",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nt_lotus_flower_tower_southeast_face",
+    "verdict": "alpine",
+    "reason": "Tower in a remote Northwest Territories range with only expedition-style access."
+   },
+   {
+    "id": "nt_lotus_flower_tower_southeast_face_2",
+    "verdict": "alpine",
+    "reason": "Tower in a remote Northwest Territories range with only expedition-style access."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lotus_Flower_Tower"
+  ]
+ },
+ {
+  "area_id": "wa_m_m_wall_aka_supercave_wall",
+  "area_character": "crag",
+  "approach": "0.5 mi and ~1,285 ft steep trail and gully with fixed lines from Hwy 20",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wa_ellen_pea",
+    "verdict": "trad",
+    "reason": "Wall just above the highway with a short steep approach and a rappel or ramp walk-off back to the base."
+   },
+   {
+    "id": "wa_the_exorcism_of_mark_hanna",
+    "verdict": "trad",
+    "reason": "Wall just above the highway with a short steep approach and a rappel or ramp walk-off back to the base."
+   },
+   {
+    "id": "wa_the_l_h_route_free_variation",
+    "verdict": "trad",
+    "reason": "Wall just above the highway with a short steep approach and a rappel or ramp walk-off back to the base."
+   },
+   {
+    "id": "wa_the_tiger",
+    "verdict": "trad",
+    "reason": "Wall just above the highway with a short steep approach and a rappel or ramp walk-off back to the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/approach-trail/126868220/approach-to-mm-wall-supercave"
+  ]
+ },
+ {
+  "area_id": "nh_03_main_slab",
+  "area_character": "crag",
+  "approach": "Hatties Garden path from Crawford Notch, the shortest approach; no time stated",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nh_a_night_climb_for_two_knights",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_across_the_universe",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_asteroid_belt",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_03_main_slab_bear_minimum_to_intercept_star_trek_night_climb",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_bob_ralph_s_most_excellent_adventure",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_bradley_s_main_slab_route",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_butterfingers",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_celestial_path_mid_cliff_start",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_falling_bodies_right_mid_cliff_start",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_falling_bodies_direct_mid_cliff_start",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_first_knight_returns_1_pitch",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_gamma_ray_mid_cliff_start",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_grey_ghost_1_pitch",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_hugo_s_horror_revisited",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_lost_in_space_mid_cliff_start",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_middle_of_the_night_1_pitch",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_sputnik_2",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_standard_route_left_variant_lower_1929_route_upper",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_03_main_slab_star_trek_slab_s_left_side_route_mid_cliff_start",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_star_trek_and_the_lost_in_space_5_7_r_variant",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_time_space_continuum",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_unknown_mid_cliff_start",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_03_main_slab_unknown_traverse_mid_cliff_start",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_ursa_major",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   },
+   {
+    "id": "nh_woodnote_arete",
+    "verdict": "trad",
+    "reason": "Slab climbs near the highway of Crawford Notch with a short path approach; tagged trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109317671/main-slab"
+  ]
+ },
+ {
+  "area_id": "co_main_wall",
+  "area_character": "crag",
+  "approach": "drive to Summit Lake, hike down to Upper Chicago Lake and east across the slope; page says little approach time",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_highrise_buttress_left",
+    "verdict": "trad",
+    "reason": "Cliff just off a high road with a short hike and walk back to the road; page tags it trad."
+   },
+   {
+    "id": "co_main_wall_kazeemo",
+    "verdict": "trad",
+    "reason": "Cliff just off a high road with a short hike and walk back to the road; page tags it trad."
+   },
+   {
+    "id": "co_moss_and_choss",
+    "verdict": "trad",
+    "reason": "Cliff just off a high road with a short hike and walk back to the road; page tags it trad."
+   },
+   {
+    "id": "co_perennials",
+    "verdict": "trad",
+    "reason": "Cliff just off a high road with a short hike and walk back to the road; page tags it trad."
+   },
+   {
+    "id": "co_the_german_and_the_scot",
+    "verdict": "trad",
+    "reason": "Cliff just off a high road with a short hike and walk back to the road; page tags it trad."
+   },
+   {
+    "id": "co_west_face_ramble",
+    "verdict": "trad",
+    "reason": "Cliff just off a high road with a short hike and walk back to the road; page tags it trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107696359/the-alpine-lite-cliffs"
+  ]
+ }
+]

@@ -1,0 +1,233 @@
+[
+ {
+  "area_id": "ca_mount_robinson",
+  "area_character": "mountain",
+  "approach": "Glacier Lodge trailhead up the North Fork of Big Pine Creek to Sam Mack Meadow, then up toward the Palisade Glacier",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_mount_robinson_lichen_arete",
+    "verdict": "alpine",
+    "reason": "Nine-pitch arete on a 12,967 ft Palisades peak reached by a long backcountry hike; the specific route is not described online."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/mount-robinson/154659"
+  ]
+ },
+ {
+  "area_id": "bc_mount_shadowfax",
+  "area_character": "mountain",
+  "approach": "Phelix Creek forest road then Brian Waddington hut area; exact route approach not found",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mount_shadowfax_an_unexpected_journey",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line on a 2,315 m Cadwallader Range peak in remote Phelix Creek, reached by a long forest road and hut-based approach."
+   },
+   {
+    "id": "bc_mount_shadowfax_dancing_with_the_ents",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line on a 2,315 m Cadwallader Range peak in remote Phelix Creek, reached by a long forest road and hut-based approach."
+   },
+   {
+    "id": "bc_mount_shadowfax_fool_of_a_took",
+    "verdict": "unsure",
+    "reason": "One short pitch of 20 m with no page found; it may be a crag line near the hut rather than a mountain route."
+   },
+   {
+    "id": "bc_mount_shadowfax_riders_of_rohan",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line on a 2,315 m Cadwallader Range peak in remote Phelix Creek, reached by a long forest road and hut-based approach."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mount_Shadowfax",
+   "https://mountainproject.com/area/123052186/mount-gandalf"
+  ]
+ },
+ {
+  "area_id": "nu_mount_sheehan",
+  "area_character": "mountain",
+  "approach": "about 4.6 km along Weasel River from Thor shelter, then moraine to a bivy at 4.3 km and 700 m gain, 1.5 km of glacier with crampons",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nu_mount_sheehan_first_air",
+    "verdict": "alpine",
+    "reason": "Ten-pitch route on a peak deep on a glacier in Auyuittuq reached via bivouac and crampon travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/202316981/mount-sheehan"
+  ]
+ },
+ {
+  "area_id": "bc_mount_sheer",
+  "area_character": "mountain",
+  "approach": "long hike via the BCMC Mountain Lake hut, or the gondola over Goat Ridge and Copilot col",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_mount_sheer_sheerly_beloved",
+    "verdict": "alpine",
+    "reason": "Three-pitch route in an alpine bowl on a 1,752 m peak reached by a challenging hut or ridge approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/201334832/mount-sheer"
+  ]
+ },
+ {
+  "area_id": "bc_mount_sloan",
+  "area_character": "mountain",
+  "approach": "about 2 h from cars up Ault Creek to the lakes and campsites, bushy trail",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mount_sloan_south_central",
+    "verdict": "alpine",
+    "reason": "Buttress routes on a 2,469 m summit reached by a bushy two-hour hike to a camp."
+   },
+   {
+    "id": "bc_mount_sloan_southwest_buttress",
+    "verdict": "alpine",
+    "reason": "Buttress routes on a 2,469 m summit reached by a bushy two-hour hike to a camp."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119362066/mount-sloan-and-vicinity"
+  ]
+ },
+ {
+  "area_id": "nu_mount_thor",
+  "area_character": "mountain",
+  "approach": "Auyuittuq National Park, 46 km from Pangnirtung via the Akshayuk Valley",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nu_mount_thor_south_ridge",
+    "verdict": "alpine",
+    "reason": "The classic ridge to the summit of Thor in a remote Arctic national park."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107712660/mount-thor"
+  ]
+ },
+ {
+  "area_id": "bc_mount_tupper",
+  "area_character": "mountain",
+  "approach": "approach couloir up from Highway 1, roughly 3 h of steep snow slog to the rib",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mount_tupper_south_rib_full",
+    "verdict": "alpine",
+    "reason": "Twenty-pitch rib to the summit of a 2,581 m Rogers Pass peak after a snowy couloir approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113467983/mount-tupper"
+  ]
+ },
+ {
+  "area_id": "ab_mount_victoria_north_summit",
+  "area_character": "mountain",
+  "approach": "about 3 h from Lake Louise to the glacier, then crevassed glacier to the ridge",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ab_mount_victoria_north_summit_northeast_ridge",
+    "verdict": "alpine",
+    "reason": "Glacier approach and a snow ridge to the summit, rated moderate snow; a classic Rockies mountaineering route."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113524126/mount-victoria-north-summit"
+  ]
+ },
+ {
+  "area_id": "nu_mount_zacky",
+  "area_character": "mountain",
+  "approach": "Summit Lake Shelter then up the Caribou Glacier toward Asgard",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nu_mount_zacky_beach_vacation",
+    "verdict": "alpine",
+    "reason": "Fifteen-pitch 700 m wall reached by glacier travel in Auyuittuq, done as a long push with rappel descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117589231/mount-zacky"
+  ]
+ },
+ {
+  "area_id": "bc_mouses_tooth",
+  "area_character": "mountain",
+  "approach": "about 2 h or less up an overgrown spur road and creek trail from North Joffre Lake parking, snowfield possible",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "bc_mouses_tooth_north_joffre_freak",
+    "verdict": "alpine",
+    "reason": "Granite alpine route with a two-hour approach that continues to the summit, descended by rappel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/113427644/mighty-mouse"
+  ]
+ },
+ {
+  "area_id": "wy_mouth_the",
+  "area_character": "crag",
+  "approach": "quarter to half mile walk from the highway",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_the_mouth_of_the_clark_s_fork_almost_forever",
+    "verdict": "trad",
+    "reason": "Roadside limestone slab a short walk from the highway, climbed and rappelled back down, so a crag day however tall."
+   },
+   {
+    "id": "wy_the_mouth_of_the_clark_s_fork_the_east_face",
+    "verdict": "trad",
+    "reason": "Roadside limestone slab a short walk from the highway, climbed and rappelled back down, so a crag day however tall."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/121275708/the-mouth"
+  ]
+ },
+ {
+  "area_id": "bc_mt_arrowsmith",
+  "area_character": "mixed",
+  "approach": "logging roads off Pass Main; approach time to this route not found",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_mt_arrowsmith_resurgence",
+    "verdict": "unsure",
+    "reason": "Six-pitch trad route with bolted rappel anchors on a mountain whose approach time to this start was not found."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/201147698/resurgence",
+   "https://www.mountainproject.com/area/110940700/mt-arrowsmith"
+  ]
+ }
+]

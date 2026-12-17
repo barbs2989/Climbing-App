@@ -200,6 +200,7 @@ export const MOVED = {
     "src/components/Contributions.tsx",
     "src/components/DbAreaPicker.tsx",
     "src/components/AscentPyramid.tsx",
+    "src/components/SendsCairn.tsx",
     "src/components/DbClimbPicker.tsx",
     "src/components/LoginScreen.tsx",
     "src/components/FloatPlan.tsx",
@@ -210,6 +211,9 @@ export const MOVED = {
     "src/components/PolicyUpdateNotice.tsx",
     // Ranks › By area's card and picker, out of lib/Leaderboards.jsx (itself moved from core).
     "src/components/RankAreaPicker.tsx",
+    "src/components/GradeFeelLadder.tsx",
+    // The ridge above the Ranks table (2026-12-16): new, but it is Leaderboards' drawing, so its guards read it.
+    "src/components/RankRidge.tsx",
   ],
   "lib/AlpineConditionsCard.jsx": [
     "src/components/AirSection.tsx",
@@ -265,6 +269,7 @@ export const MOVED = {
     "src/components/DiscoverTab.tsx",
     "src/components/GroupsTab.tsx",
     "src/components/LogbookTab.tsx",
+    "src/components/LogMonthStrip.tsx",
     "src/components/MeTab.tsx",
     "src/components/GroupDiscussionTab.tsx",
     "src/components/GroupAboutTab.tsx",
