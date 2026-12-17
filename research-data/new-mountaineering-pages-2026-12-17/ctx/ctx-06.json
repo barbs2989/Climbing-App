@@ -1,0 +1,439 @@
+[
+ {
+  "id": "co_el_diente_peak_mount_wilson_el_diente_to_mount_wilson_traverse",
+  "area_id": "co_el_diente_peak_mount_wilson",
+  "state": "Colorado",
+  "peak": "El Diente Peak",
+  "route": "El Diente to Mount Wilson Traverse",
+  "grade": "Class 4",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 37.83924,
+   "lng": -108.00096,
+   "elevation_ft": 14165
+  },
+  "stored": {
+   "gain_ft": 4800,
+   "dist_km": 10.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "El Diente-Mount Wilson Traverse",
+   "grade": "Class 4",
+   "trailhead": "Kilpacker Trailhead (10,100 ft)",
+   "sources": [
+    "https://www.14ers.com/route.php?route=mwil5",
+    "https://thenextsummit.org/colorado-14ers/climbing-el-diente-peak/"
+   ],
+   "note": "Fatal-fall ridge (July 2024); Class 4, helmet. Summit coords not read."
+  }
+ },
+ {
+  "id": "co_ellingwood_point_south_face",
+  "area_id": "co_ellingwood_point",
+  "state": "Colorado",
+  "peak": "Ellingwood Point",
+  "route": "South Face",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 37.5826,
+   "lng": -105.4925,
+   "elevation_ft": 14057
+  },
+  "stored": {
+   "gain_ft": 5400,
+   "dist_km": 11.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "South Face (Standard)",
+   "grade": "Difficult Class 2",
+   "trailhead": "Lake Como (rough road)",
+   "sources": [
+    "https://www.14ers.com/route.php?route=elli2",
+    "https://en.wikipedia.org/wiki/Ellingwood_Point",
+    "https://www.14ers.com/peaks/10042/ellingwood-point?t=map"
+   ],
+   "note": "Standard route; catalog only has Wrong Peak on this area."
+  }
+ },
+ {
+  "id": "co_flattop_mountain_flattop_mountain_trail",
+  "area_id": "co_flattop_mountain",
+  "state": "Colorado",
+  "peak": "Flattop Mountain",
+  "route": "Flattop Mountain Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.3753,
+   "lng": -105.616,
+   "elevation_ft": null
+  },
+  "stored": {
+   "gain_ft": 2877,
+   "dist_km": 6.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Flattop Mountain Trail",
+   "grade": "Class 1",
+   "trailhead": "Bear Lake",
+   "sources": [
+    "https://trails.colorado.gov/routes/165243",
+    "https://en.wikipedia.org/wiki/Hallett_Peak"
+   ],
+   "note": "Trail climbs 2,877 ft; 4.25 mi RT per Colorado Trail Explorer (NPS lists ~8.8 mi, that page did not load). Peak elevation/coords not read."
+  }
+ },
+ {
+  "id": "co_hallett_peak_via_flattop_mountain",
+  "area_id": "co_hallett_peak",
+  "state": "Colorado",
+  "peak": "Hallett Peak",
+  "route": "via Flattop Mountain",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.3033,
+   "lng": -105.686,
+   "elevation_ft": 12720
+  },
+  "stored": {
+   "gain_ft": 3250,
+   "dist_km": 8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Tyndall Gorge / Flattop Mountain Walk-up",
+   "grade": "Class 2 (off-trail talus; no class published)",
+   "trailhead": "Bear Lake",
+   "sources": [
+    "https://cmc.org/education-adventure/trips/routes-places/hallett-peak",
+    "https://en.wikipedia.org/wiki/Hallett_Peak"
+   ],
+   "note": "Flattop Mountain Trail then south along the ridge; walk-up. Coordinate not read."
+  }
+ },
+ {
+  "id": "co_mt_alice_boulder_grand_pass",
+  "area_id": "co_mt_alice",
+  "state": "Colorado",
+  "peak": "Mount Alice",
+  "route": "Boulder-Grand Pass",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 40.2392,
+   "lng": -105.6633,
+   "elevation_ft": 13315
+  },
+  "stored": {
+   "gain_ft": 4810,
+   "dist_km": 13.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Boulder-Grand Pass Route",
+   "grade": "Class 2+ to 3",
+   "trailhead": "Wild Basin (Sandbeach/Bluebird Lake TH)",
+   "sources": [
+    "https://www.climb13ers.com/colorado-13ers/mount-alice",
+    "https://en.wikipedia.org/wiki/Mount_Alice_(Colorado)"
+   ],
+   "note": "South Ridge via Boulder-Grand Pass; sources split Class 2 / 3. Catalog has Hourglass Ridge only."
+  }
+ },
+ {
+  "id": "co_mt_audubon_audubon_trail",
+  "area_id": "co_mt_audubon",
+  "state": "Colorado",
+  "peak": "Mount Audubon",
+  "route": "Audubon Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.0989,
+   "lng": -105.6164,
+   "elevation_ft": 13229
+  },
+  "stored": {
+   "gain_ft": 2663,
+   "dist_km": 6.2
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Audubon Trail (Class 2)",
+   "grade": "Class 2",
+   "trailhead": "Beaver Creek Trailhead (Brainard Lake)",
+   "sources": [
+    "https://trails.colorado.gov/routes/893",
+    "https://cmc.org/education-adventure/trips/routes-places/mount-audubon",
+    "https://en.wikipedia.org/wiki/Mount_Audubon"
+   ],
+   "note": "Trail, then cairned talus; no source publishes a numeric class. Catalog has only Crooked Couloir."
+  }
+ },
+ {
+  "id": "co_mt_evans_summit_west_ridge_from_summit_lake",
+  "area_id": "co_mt_evans_summit",
+  "state": "Colorado",
+  "peak": "Mount Blue Sky",
+  "route": "West Ridge from Summit Lake",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 39.5883,
+   "lng": -105.6438,
+   "elevation_ft": 14266
+  },
+  "stored": {
+   "gain_ft": 1783,
+   "dist_km": 2.2
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "West Ridge via Summit Lake / Mount Evans Road",
+   "grade": "Class 2",
+   "trailhead": "Summit Lake (Mount Blue Sky Road)",
+   "sources": [
+    "https://trails.colorado.gov/routes/164725",
+    "https://en.wikipedia.org/wiki/Mount_Blue_Sky"
+   ],
+   "note": "Standard route over Mt. Spalding; road needs timed entry in season. Printed area ids are co_mt_evans (region) and crag-level ids; no peak-level area."
+  }
+ },
+ {
+  "id": "co_mount_elbert_south_mount_elbert_trail",
+  "area_id": "co_mount_elbert",
+  "state": "Colorado",
+  "peak": "Mount Elbert",
+  "route": "South Mount Elbert Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 39.1178,
+   "lng": -106.4453,
+   "elevation_ft": 14440
+  },
+  "stored": {
+   "gain_ft": 4200,
+   "dist_km": 9.1
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "South Elbert Trail",
+   "grade": "Class 1",
+   "trailhead": "South Mount Elbert (4WD) / paved 2WD lot",
+   "sources": [
+    "https://www.14ers.com/route.php?route=elbe2",
+    "https://thenextsummit.org/colorado-14ers/hiking-mount-elbert/",
+    "https://en.wikipedia.org/wiki/Mount_Elbert"
+   ],
+   "note": "14ers.com calls it East Ridge; 15 mi/5000 ft from 2WD lot. Catalog has only Northeast Ridge."
+  }
+ },
+ {
+  "id": "co_mount_elbert_black_cloud_trail",
+  "area_id": "co_mount_elbert",
+  "state": "Colorado",
+  "peak": "Mount Elbert",
+  "route": "Black Cloud Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 39.1178,
+   "lng": -106.4453,
+   "elevation_ft": 14440
+  },
+  "stored": {
+   "gain_ft": 5300,
+   "dist_km": 8.9
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Black Cloud Trail (via South Elbert)",
+   "grade": "Class 2",
+   "trailhead": "Black Cloud Trailhead",
+   "sources": [
+    "https://www.14ers.com/route.php?route=elbe3",
+    "https://en.wikipedia.org/wiki/Mount_Elbert"
+   ],
+   "note": "14ers.com name: Southeast Ridge (over South Elbert)."
+  }
+ },
+ {
+  "id": "co_mount_ida_from_poudre_lake",
+  "area_id": "co_mount_ida",
+  "state": "Colorado",
+  "peak": "Mount Ida",
+  "route": "from Poudre Lake",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 40.3717,
+   "lng": -105.7792,
+   "elevation_ft": 12874
+  },
+  "stored": {
+   "gain_ft": 2465,
+   "dist_km": 7.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Ida via Poudre Lake / Continental Divide",
+   "grade": "Class 1-2 (last 1.2 mi off-trail)",
+   "trailhead": "Poudre Lake / Milner Pass",
+   "sources": [
+    "https://www.rockymountainhikingtrails.com/mount-ida.htm",
+    "https://www.earthtrekkers.com/continental-divide-mt-ida-hike",
+    "https://en.wikipedia.org/wiki/Mount_Ida_(Colorado)"
+   ],
+   "note": "Gain reported 2465-3060 ft; no class published."
+  }
+ },
+ {
+  "id": "co_mount_of_the_holy_cross_north_ridge",
+  "area_id": "co_mount_of_the_holy_cross",
+  "state": "Colorado",
+  "peak": "Mount of the Holy Cross",
+  "route": "North Ridge",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 39.4669,
+   "lng": -106.4817,
+   "elevation_ft": 14005
+  },
+  "stored": {
+   "gain_ft": 5600,
+   "dist_km": 9.1
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "North Ridge",
+   "grade": "Class 2",
+   "trailhead": "Half Moon Pass / Tigiwon Road",
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/mt-of-the-holy-cross",
+    "https://en.wikipedia.org/wiki/Mount_of_the_Holy_Cross",
+    "https://www.14ers.com/route.php?route=holy3"
+   ],
+   "note": "Standard route; catalog peak holds only the ice North Face."
+  }
+ },
+ {
+  "id": "co_mount_of_the_holy_cross_halo_ridge",
+  "area_id": "co_mount_of_the_holy_cross",
+  "state": "Colorado",
+  "peak": "Mount of the Holy Cross",
+  "route": "Halo Ridge",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 39.4669,
+   "lng": -106.4817,
+   "elevation_ft": 14005
+  },
+  "stored": {
+   "gain_ft": 5210,
+   "dist_km": 12.1
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Halo Ridge",
+   "grade": "Class 2+ (Difficult Class 2)",
+   "trailhead": "Half Moon Pass / Tigiwon Road",
+   "sources": [
+    "https://www.14ers.com/route.php?route=holy3",
+    "https://www.cmc.org/education-adventure/trips/routes-places/mt-of-the-holy-cross"
+   ],
+   "note": "Via Notch Mountain shelter; 14ers.com lists 15 mi (13 mi if descending North Ridge)."
+  }
+ }
+]

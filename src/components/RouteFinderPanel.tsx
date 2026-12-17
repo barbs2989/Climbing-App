@@ -30,7 +30,7 @@ type RouteFinderPanelGrade = [string, number, number];
 /** One grade range per scale, by label: { yds: ["5.7", "5.9"], snow: ["", "Easy Snow"] }. "" is an open end. */
 export type RouteFinderPanelGradeRanges = Record<string, [string, string]>;
 /** One filter state: the sheet's draft (`df`) and the applied filters (`af`) share this shape. */
-export type RouteFinderPanelFilters = { discs: string[]; sortBy: string; minStars: number; minPitches: number; len: string; gSys: string; gLo: string; gHi: string; gr?: RouteFinderPanelGradeRanges; gain: string; trip: string; elev: string; prom: string } & Record<string, unknown>;
+export type RouteFinderPanelFilters = { discs: string[]; sortBy: string; minStars: number; minPitches: number; maxPitches: number; len: string; gSys: string; gLo: string; gHi: string; gr?: RouteFinderPanelGradeRanges; gain: string; trip: string; elev: string; prom: string } & Record<string, unknown>;
 type RouteFinderPanelRow = RouteRowRoute & { id: string | number; name: string; area_id: string };
 type RouteFinderPanelSaveFor = RouteFinderPanelRow & { wall?: string | null };
 type RouteFinderPanelAreaHit = { id: string; name: string; area_type: keyof typeof ATYPE; parent_name?: string | null; route_count: number };
@@ -261,7 +261,7 @@ export const finderArgs = (q: string, f: RouteFinderPanelFilters, metric: boolea
   const g = findB(GAIN_BUCKETS, f.gain), t = findB(TRIP_BUCKETS, f.trip), e = findB(PEAK_ELEV_MINS, f.elev), p = findB(PROM_MINS, f.prom);
   const gr = g && g[1] ? (metric ? g[2].map(v => v == null ? null : Math.round(v * FT_PER_M)) : g[1]) : [null, null];
   const tr = t && t[1] ? (metric ? t[2] : t[1].map(v => v == null ? null : v * KM_PER_MI)) : [null, null];
-  return { q, disc: f.discs.join(","), gradeRanges: gradeRangesArg(f), minStars: f.minStars || null, minPitches: f.minPitches || null, minLengthM: len[3], maxLengthM: len[4], sortBy: sortFor(f.discs, f.sortBy),
+  return { q, disc: f.discs.join(","), gradeRanges: gradeRangesArg(f), minStars: f.minStars || null, minPitches: f.minPitches || null, maxPitches: f.maxPitches || null, minLengthM: len[3], maxLengthM: len[4], sortBy: sortFor(f.discs, f.sortBy),
     minGainFt: gr[0], maxGainFt: gr[1], minTripKm: tr[0], maxTripKm: tr[1],
     minElevFt: e && e[1] ? (metric ? Math.round(e[2] * FT_PER_M) : e[1]) : null, minPromFt: p && p[1] ? (metric ? Math.round(p[2] * FT_PER_M) : p[1]) : null };
 };
@@ -280,22 +280,24 @@ const NO_LENGTH: Record<string, true> = { bouldering: true, mountaineering: true
 const FILTER_DISCS: Record<string, (d: string) => boolean> = {
   // Pitches: none on a boulder, a walk-up or a scramble, and a top rope is one pitch by definition. Length: a boulder
   // has a height, not a route length, and on a mountain day the round trip is the distance that matters.
-  minPitches: d => !NO_PITCHES[d], len: d => !NO_LENGTH[d],
+  minPitches: d => !NO_PITCHES[d], maxPitches: d => !NO_PITCHES[d], len: d => !NO_LENGTH[d],
   gain: d => !!MOUNTAIN_DISCS[d], trip: d => !!MOUNTAIN_DISCS[d], elev: d => !!MOUNTAIN_DISCS[d], prom: d => !!MOUNTAIN_DISCS[d],
 };
 const fitsDiscs = (discs: string[], k: string) => !discs.length || discs.some(FILTER_DISCS[k]);
 // A value left on a filter that is no longer shown would narrow the list unseen, so it is cleared.
 export const dropUnfit = (f: RouteFinderPanelFilters): RouteFinderPanelFilters => {
-  const out = { ...f, minPitches: fitsDiscs(f.discs, "minPitches") ? f.minPitches : 0, len: fitsDiscs(f.discs, "len") ? f.len : "any" };
+  const out = { ...f, minPitches: fitsDiscs(f.discs, "minPitches") ? f.minPitches : 0, maxPitches: fitsDiscs(f.discs, "maxPitches") ? f.maxPitches : 0, len: fitsDiscs(f.discs, "len") ? f.len : "any" };
   for (const k of ["gain", "trip", "elev", "prom"] as const) if (!fitsDiscs(f.discs, k)) out[k] = "any";
   return out;
 };
+/** "3+ pitches", "Up to 5 pitches", "3–5 pitches", "4 pitches". 0 means no bound on that side. */
+export const pitchRangeLabel = (lo: number, hi: number) => { const n = (k: number) => k + (k === 1 ? " pitch" : " pitches"); return lo && hi ? (lo === hi ? n(lo) : lo + "–" + hi + " pitches") : hi ? "Up to " + n(hi) : lo + "+ pitches"; };
 const narrowsAreas = (f: RouteFinderPanelFilters) => !!((f.elev && f.elev !== "any") || (f.prom && f.prom !== "any"));
 /** The empty filter state, shared by the Route finder and the area page's climb list. */
-export const FINDER_DEF: RouteFinderPanelFilters = { discs: [], sortBy: "lr", minStars: 0, minPitches: 0, len: "any", gSys: "", gLo: "", gHi: "", gain: "any", trip: "any", elev: "any", prom: "any" };
+export const FINDER_DEF: RouteFinderPanelFilters = { discs: [], sortBy: "lr", minStars: 0, minPitches: 0, maxPitches: 0, len: "any", gSys: "", gLo: "", gHi: "", gain: "any", trip: "any", elev: "any", prom: "any" };
 export const isFinderMetric = isMetric;
 /** How many filters are set (the order is not one). */
-export const finderFilterCount = (af: RouteFinderPanelFilters) => af.discs.length + Object.keys(gradeRangesOf(af)).length + (af.minStars ? 1 : 0) + (af.minPitches ? 1 : 0) + (af.len !== "any" ? 1 : 0) + ["gain", "trip", "elev", "prom"].filter(k => af[k] && af[k] !== "any").length;
+export const finderFilterCount = (af: RouteFinderPanelFilters) => af.discs.length + Object.keys(gradeRangesOf(af)).length + (af.minStars ? 1 : 0) + (af.minPitches ? 1 : 0) + (af.maxPitches ? 1 : 0) + (af.len !== "any" ? 1 : 0) + ["gain", "trip", "elev", "prom"].filter(k => af[k] && af[k] !== "any").length;
 /** One removable chip per applied filter. The applied-filter chip is a second label site, so length goes through
     lenLabel like the sheet's own chips, or the two disagree about units. Removing a discipline keeps the grade range
     only while the disciplines left share its scale. Shared by the Route finder and the area page's list. */
@@ -307,7 +309,7 @@ export function finderChips(af: RouteFinderPanelFilters, setAf: (fn: (a: RouteFi
   // One chip per scale's range, so "5.7–5.9" and "Up to Easy Snow" each come off on their own.
   Object.keys(ranges).forEach(s => out.push({ k: "g-" + s, label: gradeRangeLabel(ranges[s][0], ranges[s][1]), clear: () => setAf(a => { return withRanges(a, Object.fromEntries(Object.entries(gradeRangesOf(a)).filter(e => e[0] !== s))); }) }));
   if (af.minStars) out.push({ k: "s", label: af.minStars + "★+", clear: () => setAf(a => ({ ...a, minStars: 0 })) });
-  if (af.minPitches) out.push({ k: "p", label: af.minPitches + "+ pitches", clear: () => setAf(a => ({ ...a, minPitches: 0 })) });
+  if (af.minPitches || af.maxPitches) out.push({ k: "p", label: pitchRangeLabel(af.minPitches, af.maxPitches), clear: () => setAf(a => ({ ...a, minPitches: 0, maxPitches: 0 })) });
   if (af.len !== "any") out.push({ k: "len", label: lenLabel(LEN_BUCKETS.find(l => l[0] === af.len) || LEN_BUCKETS[0], uElevN, uElevUnit), clear: () => setAf(a => ({ ...a, len: "any" })) });
   if (af.gain && af.gain !== "any") out.push({ k: "gain", label: rangeLabel(findB(GAIN_BUCKETS, af.gain), metric, eU) + " gain", clear: () => setAf(a => ({ ...a, gain: "any" })) });
   if (af.trip && af.trip !== "any") out.push({ k: "trip", label: rangeLabel(findB(TRIP_BUCKETS, af.trip), metric, dU) + " round trip", clear: () => setAf(a => ({ ...a, trip: "any" })) });
@@ -701,7 +703,10 @@ export function FinderFilterSheet({ title, df, setDf, onClose, onApply, showLabe
             <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>Unrated climbs still show.</div>
             {fitsDiscs(df.discs, "minPitches") ? <>
             {lab("Pitches")}
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{([[0, "Any"], [1, "1+ (single)"], [2, "2+ (multi-pitch)"], [3, "3+"], [5, "5+"], [10, "10+"]] as [number, string][]).map(o => chip(o[1], df.minPitches === o[0], () => setDf(d => ({ ...d, minPitches: o[0] }))))}</div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{([[0, "Any"], [1, "1+ (single)"], [2, "2+ (multi-pitch)"], [3, "3+"], [5, "5+"], [10, "10+"]] as [number, string][]).map(o => chip(o[1], df.minPitches === o[0], () => setDf(d => ({ ...d, minPitches: o[0], maxPitches: o[0] && d.maxPitches && d.maxPitches < o[0] ? 0 : d.maxPitches }))))}</div>
+            {/* A pitch RANGE (owner note): the row above is the least, this one the most. A "most" below the least is cleared. */}
+            <div style={{ fontSize: 11.5, color: C.textMuted, margin: "10px 0 6px" }}>Up to</div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{([[0, "Any"], [1, "1 (single)"], [2, "2"], [3, "3"], [5, "5"], [10, "10"]] as [number, string][]).filter(o => !o[0] || !df.minPitches || o[0] >= df.minPitches).map(o => chip(o[1], df.maxPitches === o[0], () => setDf(d => ({ ...d, maxPitches: o[0] }))))}</div>
             </> : null}
             {fitsDiscs(df.discs, "len") ? <>
             {lab("Length")}

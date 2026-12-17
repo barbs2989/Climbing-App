@@ -1,0 +1,450 @@
+[
+ {
+  "id": "ab_mt_bourgeau_from_bourgeau_lake",
+  "area_id": "ab_mt_bourgeau",
+  "state": "Alberta",
+  "peak": "Mount Bourgeau",
+  "route": "from Bourgeau Lake",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 51.1319,
+   "lng": -115.7753,
+   "elevation_ft": 9616
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Standard Route from Bourgeau Lake",
+   "grade": "Class 2",
+   "trailhead": "Bourgeau Lake trailhead, Trans-Canada Hwy",
+   "sources": [
+    "https://www.summitpost.org/mount-bourgeau/154196",
+    "https://en.wikipedia.org/wiki/Mount_Bourgeau"
+   ],
+   "note": "Easy but long dog-leg scramble from the west (SummitPost); easy scramble on the western slopes (Wikipedia). Gain and distance not stated on either page; other sites say about 1,500 m and 24 km RT. Candidate coordinates were off."
+  }
+ },
+ {
+  "id": "ab_mount_brazeau_south_glacier",
+  "area_id": "ab_mount_brazeau",
+  "state": "Alberta",
+  "peak": "Mount Brazeau",
+  "route": "South Glacier",
+  "grade": null,
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 52.5507,
+   "lng": -117.3551,
+   "elevation_ft": 11380
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "South Glacier",
+   "grade": "Alpine I-II glacier (rock/snow), 2-day from icefield camp",
+   "trailhead": "Brazeau Icefield, Jasper NP (long backcountry approach via Brazeau River)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Brazeau",
+    "https://www.summitpost.org/south-glacier-of-mt-brazeau-alpine-ii/738118",
+    "https://summitpost.org/mountain/738000"
+   ],
+   "note": "Correction: the standard route is the South Glacier (SummitPost route page; the search blurb called it Alpine I, the page title says II). Reached from a high camp on the Brazeau Icefield; crevasses and whiteouts; mid-June to September. SummitPost coordinates used (the old candidate was wrong). Height 11,380 ft Wikipedia vs 11,483 SummitPost. Remote; trailhead mileage not read."
+  }
+ },
+ {
+  "id": "ab_mount_columbia_east_face",
+  "area_id": "ab_mount_columbia",
+  "state": "Alberta",
+  "peak": "Mount Columbia",
+  "route": "East Face",
+  "grade": null,
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 52.1472,
+   "lng": -117.4417,
+   "elevation_ft": 12293
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "East Face (summer), via Athabasca or Saskatchewan Glacier",
+   "grade": "PD glacier",
+   "trailhead": "Icefields Parkway, up the Athabasca Glacier (about 19 km approach; ~8 km if camped at King's Trench)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Columbia_(Canada)",
+    "https://summitpost.org/east-face-in-summer/1047281"
+   ],
+   "note": "SummitPost East Face in Summer: grade PD, two approaches (Athabasca Glacier toe with tourist trail, or Saskatchewan Glacier from a lot at the Big Bend); track 12.8 mi one way, +7,387 ft. Wikipedia: ~19 km approach, or ~8 km from King's Trench camp. Summit 12,293 ft."
+  }
+ },
+ {
+  "id": "ab_mount_edith_normal_route",
+  "area_id": "ab_mount_edith",
+  "state": "Alberta",
+  "peak": "Mount Edith",
+  "route": "Normal Route",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 51.2069,
+   "lng": -115.6681,
+   "elevation_ft": 8379
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Normal Route",
+   "grade": "Class 3",
+   "trailhead": "Fireside picnic area, Bow Valley Parkway (SummitPost); not Mt Norquay",
+   "sources": [
+    "https://summitpost.org/mount-edith/154164",
+    "https://en.wikipedia.org/wiki/Mount_Edith"
+   ],
+   "note": "North Peak scramble or a three-peak traverse; Wikipedia: moderate/difficult scrambling. No class or gain on either page, so Class 3 is a guess. Candidate longitude was wrong by 0.2 deg."
+  }
+ },
+ {
+  "id": "ab_mount_edith_cavell_west_ridge",
+  "area_id": "ab_mount_edith_cavell",
+  "state": "Alberta",
+  "peak": "Mount Edith Cavell",
+  "route": "West Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 52.6683,
+   "lng": -118.0567,
+   "elevation_ft": 11033
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "West Ridge",
+   "grade": "YDS II, moderate scramble (class 3)",
+   "trailhead": "Cavell Meadows / Mount Edith Cavell Road",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Edith_Cavell",
+    "https://giantsgate.com/destinations/mount_edith_cavell/"
+   ],
+   "note": "Wikipedia: West Ridge is the normal route, YDS II. Giant's Gate report calls the west ridge a moderately difficult scramble, mostly used to descend after the 5.3 East Ridge; full traverse ~21.6 km, 2,097 m accumulated gain. The SummitPost 'West Ridge' pages found for this name are Washington routes, not this peak. Cavell road may be closed; check Parks Canada."
+  }
+ },
+ {
+  "id": "ab_mount_fairview_fairview_mountain_trail",
+  "area_id": "ab_mount_fairview",
+  "state": "Alberta",
+  "peak": "Mount Fairview",
+  "route": "Fairview Mountain Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 51.3994,
+   "lng": -116.2233,
+   "elevation_ft": 9003
+  },
+  "stored": {
+   "gain_ft": 3510,
+   "dist_km": 5.1
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Fairview Mountain Trail",
+   "grade": "Class 1-2",
+   "trailhead": "Lake Louise boathouse, via the Saddleback trail",
+   "sources": [
+    "https://www.bobspirko.ca/LakeLouise/MtFairview/MtFairview.htm",
+    "https://en.wikipedia.org/wiki/Fairview_Mountain_(Alberta)"
+   ],
+   "note": "Trail all the way to the summit via Saddleback Pass; Wikipedia calls it an easy scramble."
+  }
+ },
+ {
+  "id": "ab_mount_indefatigable_south_peak",
+  "area_id": "ab_mount_indefatigable",
+  "state": "Alberta",
+  "peak": "Mount Indefatigable",
+  "route": "South Peak",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 50.6533,
+   "lng": -115.1719,
+   "elevation_ft": 8760
+  },
+  "stored": {
+   "gain_ft": 3117,
+   "dist_km": 3.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Indefatigable South Peak (decommissioned trail scramble)",
+   "grade": "Class 2-3",
+   "trailhead": "North Interlakes Day Use, Kananaskis Lakes Trail (Hwy 40), Kananaskis",
+   "sources": [
+    "https://bobspirko.ca/Kananaskis/MtIndefatigable/IndefatigableSouth.htm",
+    "https://summitpost.org/mount-indefatigable/154593",
+    "https://en.wikipedia.org/wiki/Mount_Indefatigable"
+   ],
+   "note": "Correction: the commonly climbed objective is the South Peak, not the north peak. Bob Spirko: 7.6 km RT, ~950 m gain on the unmaintained trail decommissioned in 2005; SummitPost says it has been closed repeatedly for grizzly activity and asks for bear spray. North peak traverse is exposed. Check closures first."
+  }
+ },
+ {
+  "id": "ab_mount_kidd_standard_route",
+  "area_id": "ab_mount_kidd",
+  "state": "Alberta",
+  "peak": "Mount Kidd",
+  "route": "Standard Route",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 50.8944,
+   "lng": -115.1875,
+   "elevation_ft": 9705
+  },
+  "stored": {
+   "gain_ft": 5043,
+   "dist_km": 5.2
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Mount Kidd Scramble",
+   "grade": "Class 2-3",
+   "trailhead": "Galatea Creek Day Use, Hwy 40 (SummitPost); not the RV park",
+   "sources": [
+    "https://summitpost.org/mount-kidd/150889",
+    "https://bobspirko.ca/Elbow/MtKidd/MtKidd.html",
+    "https://en.wikipedia.org/wiki/Mount_Kidd"
+   ],
+   "note": "Bob Spirko page for Kidd: 10.5 km, +1,537 m from Galatea Creek lot, up a waterfall bowl, scree and slabs to the summit ridge; steep slog, no grade stated. SummitPost: summit 9,705 ft, north peak true summit, both peaks have moderate scramble routes. Other trip logs show Kidd South at ~1,290-1,420 m gain, so treat figures as approximate."
+  }
+ },
+ {
+  "id": "ab_lady_macdonald_lady_macdonald_trail",
+  "area_id": "ab_lady_macdonald",
+  "state": "Alberta",
+  "peak": "Mount Lady Macdonald",
+  "route": "Lady Macdonald Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 51.1214,
+   "lng": -115.3178,
+   "elevation_ft": 8550
+  },
+  "stored": {
+   "gain_ft": 3885,
+   "dist_km": 5.3
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Lady Macdonald Trail (Tea House route)",
+   "grade": "Class 2-3",
+   "trailhead": "Cougar Creek trail, Canmore",
+   "sources": [
+    "https://www.travelalberta.com/listings/lady-macdonald-trail-28423",
+    "https://bobspirko.ca/Canmore/MtLadyMacdonald/LadyMacdonald.html",
+    "https://en.wikipedia.org/wiki/Mount_Lady_Macdonald"
+   ],
+   "note": "Steep trail to the old tea house site, then an exposed ridge to the summit (Wikipedia: difficult scramble; Travel Alberta: summit route unmaintained and dangerous). Candidate coordinates were off."
+  }
+ },
+ {
+  "id": "ab_mt_rundle_summit_west_flank",
+  "area_id": "ab_mt_rundle_summit",
+  "state": "Alberta",
+  "peak": "Mount Rundle",
+  "route": "West Flank",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 51.1478,
+   "lng": -115.4944,
+   "elevation_ft": 9675
+  },
+  "stored": {
+   "gain_ft": 5175,
+   "dist_km": 5.5
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "West Flank (Standard)",
+   "grade": "Class 2",
+   "trailhead": "Spray River East trail, near Bow Falls (Banff side), not Spray Lakes Rd",
+   "sources": [
+    "https://parks.canada.ca/pn-np/ab/banff/activ/escalade-scrambling/rundle",
+    "https://en.wikipedia.org/wiki/Mount_Rundle"
+   ],
+   "note": "The standard route is the Banff-side route up the right-hand profile (Dragon's Back), 11 km RT, 1,577 m. The candidate's name and Canmore trailhead are wrong. Candidate coordinates were also wrong."
+  }
+ },
+ {
+  "id": "ab_mount_sir_douglas_west_ridge",
+  "area_id": "ab_mount_sir_douglas",
+  "state": "Alberta",
+  "peak": "Mount Sir Douglas",
+  "route": "West Ridge",
+  "grade": "5.5",
+  "discipline": "alpine",
+  "summit": {
+   "lat": 50.7225,
+   "lng": -115.3389,
+   "elevation_ft": 11174
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "West Ridge via the northwest glacier (Northwest Face on Wikipedia)",
+   "grade": "Grade III, 5.5",
+   "trailhead": "Burstall Pass trailhead, Spray Lakes Road (42 km south of Canmore Nordic Centre), bivy west of the peak",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Sir_Douglas",
+    "https://summitpost.org/mount-sir-douglas/150941"
+   ],
+   "note": "SummitPost lists West Ridge as Alpine III, 5.5, a 'straight forward' line up the small northwest glacier; Wikipedia says Northwest Face III is the easiest route. Candidate trailhead (Palliser/Haig) is not supported; approach is via Burstall Pass. Rock and ice fall on the face reported."
+  }
+ },
+ {
+  "id": "ab_mount_sparrowhawk_standard_route",
+  "area_id": "ab_mount_sparrowhawk",
+  "state": "Alberta",
+  "peak": "Mount Sparrowhawk",
+  "route": "Standard Route",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 50.9406,
+   "lng": -115.2658,
+   "elevation_ft": 10240
+  },
+  "stored": {
+   "gain_ft": 4429,
+   "dist_km": 6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Sparrowhawk Scramble",
+   "grade": "Class 2",
+   "trailhead": "Sparrowhawk day use, Smith-Dorrien Trail (shared approach with Read's Ridge)",
+   "sources": [
+    "https://www.bobspirko.ca/SmithDorrien/MtSparrowhawk/Sparrowhawk.html",
+    "https://en.wikipedia.org/wiki/Mount_Sparrowhawk"
+   ],
+   "note": "Straightforward scree ascent of the back side. Candidate height 10,500 was wrong (10,240)."
+  }
+ }
+]

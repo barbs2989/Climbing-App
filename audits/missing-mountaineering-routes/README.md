@@ -94,3 +94,32 @@ These need a decision rather than more research:
 - McDonald Peak (MT) is on the Flathead Reservation and closed July 15 to September 30.
 - `ca_thompson_peak` sits under Susanville and is a different peak from the Trinity Alps Thompson Peak added here.
 - The Reynolds Mountain talus route is present but filed as trad 5.9+.
+
+## Pages filled (2026-12-17)
+
+The 231 routes were written as facts only. A second pass filled the pages of 230 of them (the Timpanogos
+glacier row was left out, see below).
+
+- `research-data/new-mountaineering-pages-2026-12-17/`: `BRIEF.md` (the two-step method), `ctx/` (the worklists),
+  `facts/` (cited facts per route, no prose), `batch/` (the writer's drafts, written from the facts alone),
+  `assembled/` (what `enrich:apply` wrote), `fixlist-*.json` (strings the copy check flagged and the rewords).
+- `scripts/oneoff/assemble-new-mountaineering-pages.mjs` builds the apply batches. Area comes from the worklist, a
+  gain or distance is written only where the stored value was empty and only with a ledger entry, and a figure
+  whose own fact names a partial leg (a lake, a col, a loop) is skipped.
+- Written: 230 routes, every one read back (`verified on re-read`), 0 refused. Rollback: the 20 files
+  `audits/route-breakdown/rollback-17974918*.json` to `rollback-17974924*.json`.
+- Seasons were written only where a page gave a month window (about a third of the routes).
+
+Needs an owner call:
+- `ut_mt_timpanogos_timpanogos_glacier`: the glacier is a feature parties descend, not a route; no page gives a line.
+  Not filled.
+- Names the research says are wrong: `ab_cascade_mountain_summit_stewart_canyon_route` (the pages describe the
+  Norquay / Cascade Amphitheatre route), `nv_ruby_dome_from_lamoille_canyon` (the trailhead is Griswold, not Lamoille),
+  `nm_pecos_baldy_pecos_baldy_lake_trail` (the lake trail is only the approach), `nm_truchas_peaks_summit_via_trampas_lakes`
+  (the pages describe the Jacks Creek approach to South Truchas), `ut_signal_peak_pine_valley_route` (Oak Grove Trail
+  from the south), `ut_lone_peak_cirque_summit_bells_canyon` (no page describes a class 3 line from Bells Canyon).
+- Stored figures the pages contradict (left as stored): `co_mt_evans_summit_west_ridge_from_summit_lake` (2.2 km, 1,783 ft
+  vs about 5.5 mi round trip and 2,000 ft), `or_strawberry_mountain` gain, `bc_the_lions` gain, `ut_ibapah_peak` gain and distance,
+  `ut_manns_peak` gain and distance, `ut_north_peak` distance.
+- Closures and fees were left out everywhere unless a page dated them; the Edith Cavell road-closure note was
+  left to the access fields.
