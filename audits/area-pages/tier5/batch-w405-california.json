@@ -1,0 +1,36 @@
+{
+  "ca_hunk_rock_west_face": {
+    "_expect": {
+      "name": "Hunk Rock - West Face",
+      "region": "California"
+    },
+    "blurb": "The West Face is one side of Hunk Rock, a squat formation on a small rise above the Barker Dam parking lot in Joshua Tree National Park. It has five trad routes, running from easy ground up to the 5.10 range, with most of them around 5.8 and below. The face includes a bolted arete line on rock of mixed quality, plus a crack on a separate small dome at one end that is reached by boulder-hopping and a short scramble. The stone is monzogranite.",
+    "review": {
+      "sources": [
+        "https://summitpost.org/hunk-rock-5-4-5-10d/1017190",
+        "https://www.mountainproject.com/area/105721355/hunk-rock"
+      ]
+    }
+  },
+  "ca_cry_baby_boulder": {
+    "_expect": {
+      "name": "Cry Baby Boulder",
+      "region": "California"
+    },
+    "blurb": "Cry Baby Boulder is a large block in the Slight Inducement area of the Happy Boulders, in the Volcanic Tablelands outside Bishop, at about 4,500 feet. It sits a short walk uphill and to the right of Slight Inducement Boulder. Five problems are here, mostly easy ones around V0 to V2, with a single harder line at V4. Sun reaches the boulder for most of the day. Most landings are good, though one block needs a pad or two to level the ground, and some of the textured rock is questionable.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111480966/cry-baby-boulder",
+        "https://www.mountainproject.com/area/106331221/slight-inducement-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "ca_hobbit_dome": "only one fetched page (Mountain Project crag page); second candidate (rockclimbing.com) timed out on repeated fetch, Shuteye Ridge and Aerie Dome pages do not mention it, adventure-collective page excluded",
+    "ca_green_rock": "closed to climbing per its own page and parent page (closed to the public, military land); also no usable page beyond Mountain Project",
+    "ca_holcomb_creek_tower": "no page about the tower itself found; only a route page (Rainbow) and the parent Holcomb Creek Crags page, which has no tower details",
+    "ca_honeycomb_wall_2": "only the Big Chief parent page fetched for this wall; the rockclimbing.com crag page timed out on repeated fetch; the other Mountain Project result was a different Honeycomb Wall in Washington",
+    "ca_hump_boulder": "no page about Hump Boulder itself found; The Ghetto parent page lists it (5 problems) and Riding Dirty Boulder page only uses it as a landmark",
+    "ca_indirect_crag": "no page about the crag itself found; only a route page (72 Hour Hold) and the Box Canyon East parent list"
+  }
+}

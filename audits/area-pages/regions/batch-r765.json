@@ -1,0 +1,34 @@
+{
+ "nc_sitting_bear": {
+  "_expect": {
+   "name": "Sitting Bear",
+   "region": "North Carolina"
+  },
+  "blurb": "Sitting Bear is a 4,000-foot summit on the eastern side of Linville Gorge, in Burke County, North Carolina. Several rock formations stand along the Jonas Ridge Trail close to the top. The climbing is mostly traditional, with a handful of sport routes. The Flackamite/Pirate wall holds the most climbs, and Sitting Bear Spire, a free-standing pillar near the summit, holds the rest. The spire catches sun through the whole day. Spring, summer and fall are the main seasons.",
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/sitting-bear-mountain/343764",
+    "https://www.mountainproject.com/area/106984281/sitting-bear-spire"
+   ]
+  }
+ },
+ "or_a_mt_hood": {
+  "_expect": {
+   "name": "Mt. Hood",
+   "region": "Oregon"
+  },
+  "blurb": "Mt. Hood is the tallest peak in Oregon, standing in the Cascade Range with glaciers on every side. The climbing is almost entirely snow, ice and alpine routes, with a few mixed lines. The routes are divided among the South Side, North Side, West Side and East Side, and the South Side holds the most climbs. May through mid-July is the main season, once avalanche danger has eased and before crevasses and rockfall become a larger problem. The rock on the mountain is loose.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105789896/mt-hood",
+    "https://www.summitpost.org/mount-hood/150189"
+   ]
+  }
+ },
+ "_skipped": {
+  "nl_stephenville": "Only one fetched page (Mountain Project Gull Pond) describes the place; the CBC page returned 403, the Alpine Club page covers a different town (Flatrock), and the forum thread is a secondhand comment.",
+  "oh_3_lunch_boulders_aka_lunch_box": "Fetched Mountain Project page covers only the parent Flat Rocks and does not describe Lunch Boulders; the other candidate page returned 403, so no second page.",
+  "ok_forgot_to_pull_out": "Fetched pages cover Mount Scott / the refuge generally (parent) and do not mention these boulders; no page about the region itself.",
+  "on_tv_tower": "Only one substantive fetched page (Mountain Project); the Ontario alliance page is thin, rockclimbing.com timed out, theCrag returned 403."
+ }
+}

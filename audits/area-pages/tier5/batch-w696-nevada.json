@@ -1,0 +1,39 @@
+{
+  "nv_roadside_rock": {
+    "_expect": {
+      "name": "Roadside Rock",
+      "region": "Nevada"
+    },
+    "blurb": "Roadside Rock is a south-facing granite crag in the Toano Range, near Wendover. It has eight roped routes, graded from 5.9 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/200249058/roadside-rock",
+        "https://www.mountainproject.com/area/127292020/toano-range"
+      ]
+    }
+  },
+  "nv_meister_s_edge": {
+    "_expect": {
+      "name": "Meister's Edge",
+      "region": "Nevada"
+    },
+    "blurb": "Meister's Edge is a northeast-facing sandstone crag at Red Rocks, near Las Vegas. Its roped routes are graded from 5.7 to 5.13, and the walk in takes under five minutes.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105820512/meisters-edge",
+        "https://thetopo.com/crags/red-rocks-middle-second-pullout/routelist/meister-s-edge-area"
+      ]
+    }
+  },
+  "_skipped": {
+    "nv_venom_boulder": "Kraft Boulders (West Cluster) - parent BLM closure alert unsettled",
+    "nv_lava_boulder": "Kraft Boulders (Cube Area) - parent BLM closure alert unsettled",
+    "nv_the_wave_boulder": "Kraft Boulders - parent BLM closure alert unsettled",
+    "nv_chess_boulder": "Kraft Boulders - parent BLM closure alert unsettled",
+    "nv_warm_up_boulder_2": "no fetched page about this crag; not listed on Red Spring Boulders page (Warm-up boulders found only under Kraft Boulders)",
+    "nv_the_dog_park": "no page found for The Dog Park or Red Tail Ridge on Mountain Project or elsewhere after several searches"
+  },
+  "_conflicts": {
+    "nv_meister_s_edge": "route count: page lists 4 routes vs input 8; no count written"
+  }
+}

@@ -6,8 +6,8 @@ export interface IceFormationLineProps {
   activity: IceFormationReport[];
   /** The reports could not be read: say so, never "no recent report". */
   reportsUnavailable: boolean;
-  /** Opens the Conditions tab (the forecast and the flags). */
-  onSeeConditions: () => void;
+  /** Opens the Reports tab, where the reports this line reads are listed. */
+  onSeeReports: () => void;
 }
 
 /* The tags that answer "is it in?", as a climber picks them on a report (ClimbMatchCore.jsx, the condition groups):
@@ -34,13 +34,13 @@ export function latestFormation(activity: IceFormationReport[]): { date: string;
 }
 
 /* IS IT IN? (owner, 2026-12-02): the first question about any ice or mixed climb. ONE line on Overview, the newest report
-   that says how formed it is and when, linking to the Conditions tab. A value that links to its section, as the Season
+   that says how formed it is and when, linking to the Reports tab. A value that links to its section, as the Season
    fact does. No stored formation field: a frozen flow changes week to week, so only a dated report can say it.
    COLOUR: red when the report says the ice is detached or dangerous, amber when it is not in or only thin, green only
    when it is formed and nothing in the same report says otherwise. A report older than RECENT_DAYS keeps its words and
    age but loses the colour, and says it may have changed: a green "Touching down · 2y ago" read as in condition. A
    DANGER report keeps its red however old: a warning must not fade into the page. */
-export default function IceFormationLine({ activity, reportsUnavailable, onSeeConditions }: IceFormationLineProps) {
+export default function IceFormationLine({ activity, reportsUnavailable, onSeeReports }: IceFormationLineProps) {
   const f = reportsUnavailable ? null : latestFormation(activity);
   const fresh = !!f && isRecent(f.date);
   const danger = !!f && f.tags.some((t) => DANGER.has(t));
@@ -54,6 +54,6 @@ export default function IceFormationLine({ activity, reportsUnavailable, onSeeCo
       <div style={{ ...SUB_LABEL, marginBottom: 2 }}>Is it in?</div>
       <div style={{ fontSize: 13, fontWeight: f && fresh ? 700 : 400, color: col, lineHeight: 1.45 }}>{text}</div>
     </div>
-    <button type="button" onClick={onSeeConditions} aria-label="Open the Conditions tab" style={{ minHeight: 44, background: "transparent", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", padding: "0 2px", fontFamily: "inherit", whiteSpace: "nowrap" }}>Conditions →</button>
+    <button type="button" onClick={onSeeReports} aria-label="Open the Reports tab" style={{ minHeight: 44, background: "transparent", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", padding: "0 2px", fontFamily: "inherit", whiteSpace: "nowrap" }}>Reports →</button>
   </div>;
 }

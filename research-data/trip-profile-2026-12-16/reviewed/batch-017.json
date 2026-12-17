@@ -1,0 +1,312 @@
+[
+ {
+  "id": "wa_big_snow_mountain_sasquatch_s_breath",
+  "from": "wa_big_snow_mountain_east_buttress",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Dingford Creek Trailhead",
+    "distMi": 0,
+    "elev": 1400,
+    "sources": []
+   },
+   {
+    "type": "waypoint",
+    "name": "Hardscrabble Lakes",
+    "distMi": 8.5,
+    "elev": 4590,
+    "sources": [
+     "https://summitpost.org/east-ridge/216545",
+     "https://www.mountaineers.org/activities/routes-places/big-snow-mountain"
+    ]
+   }
+  ],
+  "why": "approach goes by lower Hardscrabble Lake to the east buttress, as sibling",
+  "unresolved": ""
+ },
+ {
+  "id": "wa_bonanza_peak_cascadian_route",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_bonanza_peak_oregonian_route",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_chair_peak_south_ridge",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_chair_peak_southeast_face",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_chimney_rock_north_ridge",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_chimney_rock_northeast_ridge",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_chimney_rock_northwest_ridge",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_chimney_rock_southeast_ridge",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_chimney_rock_southeast_shoulder",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_colchuck_balanced_rock_east_route",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_colchuck_balanced_rock_south_route",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_colchuck_balanced_rock_the_foot_of_faith_west_face_p3_variation",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_colchuck_balanced_rock_west_face_p3_1984_variation",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_cutthroat_peak_a_virtuous_circle",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_cutthroat_the_swarm",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_dragontail_peak_a_kidney_for_a_friend",
+  "from": "wa_dragontail_peak_dragon_s_jaw",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Colchuck Lake trail junction",
+    "distMi": 2.5,
+    "elev": 4600,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   }
+  ],
+  "why": "all start at Stuart Lake Trailhead on the Colchuck Lake trail; copied through the trail junction only",
+  "unresolved": ""
+ },
+ {
+  "id": "wa_dragontail_peak_boving_route",
+  "from": "wa_dragontail_peak_dragon_s_jaw",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Colchuck Lake trail junction",
+    "distMi": 2.5,
+    "elev": 4600,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   }
+  ],
+  "why": "all start at Stuart Lake Trailhead on the Colchuck Lake trail; copied through the trail junction only",
+  "unresolved": ""
+ },
+ {
+  "id": "wa_dragontail_peak_colchuck_col_buttress",
+  "from": "wa_dragontail_peak_dragon_s_jaw",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Colchuck Lake trail junction",
+    "distMi": 2.5,
+    "elev": 4600,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   }
+  ],
+  "why": "all start at Stuart Lake Trailhead on the Colchuck Lake trail; copied through the trail junction only",
+  "unresolved": ""
+ },
+ {
+  "id": "wa_dragontail_peak_complete_northeast_buttress",
+  "from": "wa_dragontail_peak_dragon_s_jaw",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Colchuck Lake trail junction",
+    "distMi": 2.5,
+    "elev": 4600,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   }
+  ],
+  "why": "all start at Stuart Lake Trailhead on the Colchuck Lake trail; copied through the trail junction only",
+  "unresolved": ""
+ },
+ {
+  "id": "wa_dragontail_peak_dragonfruit",
+  "from": "wa_dragontail_peak_dragon_s_jaw",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Colchuck Lake trail junction",
+    "distMi": 2.5,
+    "elev": 4600,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   }
+  ],
+  "why": "all start at Stuart Lake Trailhead on the Colchuck Lake trail; copied through the trail junction only",
+  "unresolved": ""
+ },
+ {
+  "id": "wa_dragontail_peak_dragons_of_eden",
+  "from": "wa_dragontail_peak_dragon_s_jaw",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Colchuck Lake trail junction",
+    "distMi": 2.5,
+    "elev": 4600,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   }
+  ],
+  "why": "all start at Stuart Lake Trailhead on the Colchuck Lake trail; copied through the trail junction only",
+  "unresolved": ""
+ },
+ {
+  "id": "wa_dragontail_peak_new_dark_ages",
+  "from": "wa_dragontail_peak_dragon_s_jaw",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Colchuck Lake trail junction",
+    "distMi": 2.5,
+    "elev": 4600,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   }
+  ],
+  "why": "all start at Stuart Lake Trailhead on the Colchuck Lake trail; copied through the trail junction only",
+  "unresolved": ""
+ },
+ {
+  "id": "wa_dragontail_peak_northwest_face",
+  "from": "wa_dragontail_peak_dragon_s_jaw",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Stuart Lake Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   },
+   {
+    "type": "Junction",
+    "name": "Colchuck Lake trail junction",
+    "distMi": 2.5,
+    "elev": 4600,
+    "sources": [
+     "https://www.summitpost.org/route/155700/north-ridge.html"
+    ]
+   }
+  ],
+  "why": "all start at Stuart Lake Trailhead on the Colchuck Lake trail; copied through the trail junction only",
+  "unresolved": ""
+ },
+ {
+  "id": "wa_golden_horn_east_face",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ },
+ {
+  "id": "wa_golden_horn_northeast_arete",
+  "waypoints": [],
+  "unresolved": "no stated shared approach with a usable sibling (other side/trailhead, no text, or sibling points uncited)"
+ }
+]

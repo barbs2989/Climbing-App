@@ -1,0 +1,547 @@
+{
+ "skip_reasons": {
+  "vt_mount_pisgah_extensive_homology": "no per-pitch text beyond two sentences",
+  "vt_mount_pisgah_float_like_a_butterfly_land_like_a_tomato": "no per-pitch text; only a vague 2-pitch split",
+  "vt_mount_pisgah_glass_menagerie": "no per-pitch text",
+  "vt_mount_pisgah_the_promenade": "no per-pitch breakdown, only a crux description",
+  "vt_mount_pisgah_twenty_below_zero_gully": "no per-pitch text"
+ },
+ "vt_airavata": {
+  "area": "vt_elephant_s_head_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11b",
+    "anchor": "bolts",
+    "notes": "Pull through an overhang, trending right and back left, to a bolt anchor on a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10d",
+    "notes": "Up and left to the arete, then bolts to a smaller ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11c",
+    "notes": "More technical arete climbing to a big grassy ledge under the overhanging crux pitch."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.12a",
+    "crux": true,
+    "notes": "Overhanging and wild, heading up and to the left to a lower-off. After clipping it, lower to the belay; someone must throw a loop of rope, or you pull yourself in while being lowered."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114499058"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114499058": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_airavata.txt"
+   },
+   "changed": "4 pitches with grades; no lengths stated; descent is lowering and two rappels, no table.",
+   "pitch_count_found": 4,
+   "other_findings": "Overall 5.12- matches the 5.12a final pitch."
+  }
+ },
+ "vt_bidin_time": {
+  "area": "vt_ben_worthy_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Borrowed from a neighbouring route: its crack pitch ends at a grubby top-out beside a big oak. You may skip it by walking around to the left. Either way, shuffle 50 ft right along the tree ledge to a dark slab with an hourglass flake."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 30,
+    "anchor": "bolts",
+    "notes": "Pass bolts off the ledge to the flake's top, then head straight up the slab, where the moves grow increasingly desperate, to meet the neighbouring route. Trend up-right to a left-facing flake, finishing at a bolt anchor on a huge flake plastered to the slab."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10c",
+    "lengthM": 21,
+    "anchor": "bolts",
+    "notes": "Gentle crack leads to an overhung headwall: gear, then undercling leftward to a blocky corner. Strenuous bolt-protected corner moves, then ultra-thin slab across a faint dike; easier slab bears up and right to a bolt belay behind a hemlock."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10c",
+    "lengthM": 30,
+    "anchor": "tree",
+    "notes": "Leave the belay leftward to a flake that leans left; power up to a stance. A series of puzzling, intricate headwall moves reaches a no-hands rest, and a last steep headwall gives a mantle onto the flat summit. A belay tree stands roughly 50 ft back from the lip."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121104654"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121104654": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_bidin_time.txt"
+   },
+   "changed": "4 pitches with grades and lengths in feet; the first pitch is a neighbouring route that can be bypassed; rappels not stationed.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "vt_easy_gully_buttress_the_brazilian": {
+  "area": "vt_easy_gully_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+ PG13",
+    "lengthM": 24,
+    "anchor": "ring bolt",
+    "crux": true,
+    "notes": "Slab moves leftward into the dihedral system, past a low bolt. In the corner, tricky gear goes in a finger seam, and a committing pull over a steep bulge is the crux with marginal protection. Easier ground continues, drifting right for a few moves then back to the corner for a steep finish and burly moves onto the belay ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 24,
+    "anchor": "ring bolt",
+    "notes": "Left over the belay ledge through blocky ground to a right-facing dihedral; follow its crack, through a small bush, over a roof split by a handcrack, and mantle onto a grassy ledge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122983273"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122983273": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_easy_gully_buttress_the_brazilian.txt"
+   },
+   "changed": "2 pitches with grades and lengths in feet.",
+   "pitch_count_found": 2,
+   "other_findings": "Descent: rappel the route with one 70 m rope."
+  }
+ },
+ "vt_elephants_head_crack": {
+  "area": "vt_elephant_s_head_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "anchor": "2 bolts",
+    "notes": "Crack from a small grassy ledge beside an eroded gully to a two-bolt anchor on a small ledge left of the crack. A two-bolt anchor on the starting ledge guards against a fall into the gully."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "anchor": "2 bolts",
+    "notes": "Continue up the crack to an overhanging offwidth with a fist crack in its back; use good right-hand feet, then carefully over a loose block to the big grassy ledge. Belay at the two-bolt anchor of a neighbouring route at the ledge's left end."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Once unprotected, now with some bolts added over time. A hard mantle gains the summit; follow the line of bolts roughly 10 ft to the right of the neighbouring anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112129089"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112129089": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_elephants_head_crack.txt"
+   },
+   "changed": "3 pitches with grades; no lengths; rappel route not a station table.",
+   "pitch_count_found": 3,
+   "other_findings": "The crux reportedly protects with a #1 cam."
+  }
+ },
+ "vt_family_picnic": {
+  "area": "vt_b_middle_cliff_routes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Tricky pitch with balance and faith needed at the crux. Starts on the left side of a pillar with bolts marking the way; ends on a ledge with a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Steep rock past an insecure block (step around it gently), then delicate moves to a ledge with a two-bolt anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107302807"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107302807": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_family_picnic.txt"
+   },
+   "changed": "2 pitches; no grades or lengths per pitch in the text; descent rap not a table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_flight_of_the_manatee": {
+  "area": "vt_quartz_crack_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "anchor": "ring bolt",
+    "notes": "No gear for the first 30 ft or so of easy slab to a grassy ledge. Then a step left onto quartz brings you to a bolt and good edges. Beneath the small roof, traverse right and up, make a wild left move over the void to a stance under the second roof, grab the edge beneath it and traverse right again, clipping one last bolt up to a ring-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b/c",
+    "anchor": "ring bolt",
+    "crux": true,
+    "notes": "Clip a bolt, rock up and right onto the slab, work up to a steep face with great jugs, then two cruxy sequences with a shake between to a ring-bolt anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112898699"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112898699": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_flight_of_the_manatee.txt"
+   },
+   "changed": "2 pitches with grades; no lengths; P2 grade is revised in the text and shown as given.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_lichenology": {
+  "area": "vt_7_neighborhood_ledge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 15,
+    "anchor": "anchor",
+    "notes": "Steep, with good holds, to a small ledge below a tricky crux; mantle onto it to reach an anchor at the Upper Dome ledge's left end. Sport."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 27,
+    "anchor": "anchor on a ledge",
+    "notes": "Begin up a neighbouring route for a few bolts, then move hard left and up the face to an anchor on a small ledge. Stay on mechanical bolts; glue-in bolts mean you have drifted onto a 5.12."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 21,
+    "notes": "Traverse the ledge around the corner to join the top of another route. Needs a standard trad rack; great position."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116687476"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116687476": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_lichenology.txt"
+   },
+   "changed": "3 pitches with grades and lengths; P3 is trad and optional (the text says most parties rap from P2); stored count is 2.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "vt_main_cliff_4_lord_frothington": {
+  "area": "vt_main_cliff_4",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 27,
+    "anchor": "2 bolts",
+    "notes": "Slab with bolts and a piton, passing a ledge with small trees and a brief three-bolt face; ends on a comfortable ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 17,
+    "bolts": 6,
+    "anchor": "tree",
+    "notes": "Low-angle face past 6 bolts to a comfortable ledge with a large oak; belay from the tree."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 17,
+    "bolts": 6,
+    "notes": "Six glue-in bolts to a wide part of the ledge system joining the High Grade ledge. Short with fun, interesting moves."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "lengthM": 21,
+    "bolts": 8,
+    "anchor": "2 bolts",
+    "notes": "Straight up past 8 glue-in bolts with good holds and exposure to a stance with a two-bolt anchor. An optional extension of about 60 ft at 5.6 with gear continues to the tree line."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/126848176"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126848176": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_main_cliff_4_lord_frothington.txt"
+   },
+   "changed": "4 pitches with grades, lengths in feet and bolt counts where stated; the optional extension is not counted.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "vt_main_face_rain_delay": {
+  "area": "vt_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 23,
+    "anchor": "ring bolt",
+    "notes": "Gentle climbing, drifting slightly right, to a ring-bolt anchor. About 75 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "lengthM": 29,
+    "anchor": "2 ring bolts",
+    "crux": true,
+    "notes": "From the belay, go directly up and over a small roof, the crux, then more climbing to a two-ring-bolt anchor on a slight arete. About 95 ft."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 12,
+    "anchor": "2 ring bolts",
+    "notes": "Over the belay, across a vegetated ledge to a short final wall, ending at a two-ring-bolt anchor behind a big red pine. About 40 ft."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201715586"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201715586": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_main_face_rain_delay.txt"
+   },
+   "changed": "3 pitches with grades and approximate lengths in feet; three-rappel descent given but not stationed.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "vt_main_face_self_incrimination": {
+  "area": "vt_main_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 24,
+    "notes": "Initial bulge, then a slab to steeper face climbing and a belay ledge. About 80 ft."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9-",
+    "lengthM": 27,
+    "notes": "Directly above the belay, over a small roof and a few thin moves, after which the climbing eases to the top. About 90 ft."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126785107"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126785107": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_main_face_self_incrimination.txt"
+   },
+   "changed": "2 pitches with grades and approximate lengths; short text.",
+   "pitch_count_found": 2,
+   "other_findings": "Descent: two raps with a single 60 m rope, or one with a second rope."
+  }
+ },
+ "vt_mount_crushmore": {
+  "area": "vt_6_the_pirate_s_cove",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 30,
+    "bolts": 11,
+    "anchor": "2 bolts",
+    "notes": "Scramble past a high first bolt left of the corner dividing the Cove, a few punchy moves under the roof, then work out left along a crack leaning leftward to leave the Cove. Crimps on the slab above lead up and right to a comfortable ledge. 11 bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 24,
+    "bolts": 10,
+    "anchor": "lower-off",
+    "crux": true,
+    "notes": "Step right off the belay and stem a ramp to a high first bolt. Holds shrink as the face gets harder. 10 bolts end at a lower-off beneath the headwall."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117011199"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117011199": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_mount_crushmore.txt"
+   },
+   "changed": "2 pitches with grades, bolt counts and lengths; optional extension excluded.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_mount_pisgah_called_on_account_of_rains": {
+  "area": "vt_pisgah_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI4 R to WI5",
+    "lengthM": 60,
+    "crux": true,
+    "notes": "Thin ice early; the crux pitch. Belay in a cave."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4-",
+    "lengthM": 30,
+    "notes": "Ends at a roomy ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI5",
+    "lengthM": 30,
+    "notes": "Roomy ledge belay; can be linked with pitch 2."
+   },
+   {
+    "pitch": "4",
+    "grade": "WI5",
+    "lengthM": 30,
+    "notes": "Often very wet. Belay at a tree on the left. Can be linked with pitch 3; often seen as the end of the route."
+   },
+   {
+    "pitch": "5",
+    "grade": "WI4+",
+    "notes": "Bonus pitch in the trees, set back from the main line and often skipped. Topping out beyond it is long, with mixed moss and brush, so rappelling is more convenient."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106523206"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106523206": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_mount_pisgah_called_on_account_of_rains.txt"
+   },
+   "changed": "5 pitches (P5 an optional bonus) with ice grades and lengths in metres; the text notes it only fully describes the upper part.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "vt_mount_pisgah_last_gentleman": {
+  "area": "vt_pisgah_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Cross the ramp leaning left, past a bolt, to the ledge at the base of a vertical flow, where screws and v-threads make the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI5",
+    "crux": true,
+    "notes": "Climb the vertical section until a belay can be built on gentler ice."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI3",
+    "notes": "Fun bulges to the foot of the final vertical flow."
+   },
+   {
+    "pitch": "4",
+    "grade": "WI4-5",
+    "notes": "The steep flow, grade depending on conditions; anchors from slings around trees."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106098949"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106098949": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_mount_pisgah_last_gentleman.txt"
+   },
+   "changed": "4 pitches as the text describes them in order; the writer says the split is approximate and varies with the ice. Descent is v-thread rappels, no stations.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "vt_mount_pisgah_who_s_who_in_outer_space": {
+  "area": "vt_pisgah_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 60,
+    "notes": "Very thin ice for the first 30 m, followed by 30 m of better ice to a good stance, about 60 m in all."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4",
+    "lengthM": 60,
+    "notes": "Easier ice for 60 m leading to the final pitch."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 60,
+    "notes": "A sustained curtain, then off-angle climbing to the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106112722"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106112722": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_mount_pisgah_who_s_who_in_outer_space.txt"
+   },
+   "changed": "3 pitches with lengths in metres from the text; P1 and P3 not graded.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "vt_nichols_ledge_imposter_syndrome": {
+  "area": "vt_nichols_ledge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 24,
+    "anchor": "anchor",
+    "notes": "Grey-hanger bolts through a chain of shallow corners, finishing with a tough mantle to the anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "anchor",
+    "notes": "Step right of the anchor to a bolt, then back left above the belay past another bolt to a sidepull jug and a stance. A tricky ramp heads up and right; bolts under a roof, pull over it onto a ledge, then follow the prow's right side to an anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201466574"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201466574": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_nichols_ledge_imposter_syndrome.txt"
+   },
+   "changed": "2 pitches; P1 length given; no per-pitch grades; short text.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ }
+}

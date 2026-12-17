@@ -1,0 +1,46 @@
+{
+ "me_great_head": {
+  "_expect": {
+   "name": "Great Head",
+   "region": "Maine"
+  },
+  "blurb": "Great Head is a sea cliff climbing area in Acadia National Park, with its cliffs on the ocean side of the road. The climbing is mostly trad, with a smaller number of sport routes and top-ropes. Grades start around 5.7 and centre on 5.10 and 5.11, with a few climbs at 5.13. Access to the walls is by rappel, and tides and surf matter, because climbing here gets harder and riskier at high tide or in heavy swell. The Left wall holds the most climbs, with The Cavern and Morning Glory Alcove sharing the rest. Most cliffs in the park are coarse pink granite.",
+  "review": {
+   "sources": [
+    "https://home.nps.gov/acad/planyourvisit/climbing.htm",
+    "https://www.mountainproject.com/area/105949209/great-head"
+   ]
+  }
+ },
+ "ma_charlemont": {
+  "_expect": {
+   "name": "Charlemont",
+   "region": "Massachusetts"
+  },
+  "blurb": "Charlemont is a bouldering area in western Massachusetts where development began fairly recently. The rock is a mix of gneiss and schist with distinctive features and textures. All 33 problems are boulders, with problems at every grade from V2 up to V10. Upper Field holds the most, a group of boulders on a wooded hillside, followed by Big 45 and The Riverblock, while The Bends Boulder and Negus are smaller.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108565955/charlemont",
+    "https://mountainproject.com/area/111798717/upper-field"
+   ]
+  }
+ },
+ "ma_pinnacle_area": {
+  "_expect": {
+   "name": "Pinnacle Area",
+   "region": "Massachusetts"
+  },
+  "blurb": "The Pinnacle Area is a small group of short crags and boulders in the woods at Hammond Pond, in eastern Massachusetts. Most of the rock is 15 to 25 feet tall, and the crags around Hammond Pond are puddingstone, a dark conglomerate. Bouldering and top-roping make up nearly all of the climbing. Boulder problems run from V0 to V3 or so, and the top-rope routes are mostly easy, around 5.3 to 5.7, with a few at 5.10. Pinnacle Wall and Shipwreck Crag hold the most climbs, followed by Eliminator Boulder and Pinnacle Boulder.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105908277/pinnacle-area",
+    "https://mountainproject.com/area/105908246/hammond-pond"
+   ]
+  }
+ },
+ "_skipped": {
+  "ia_ropes_2": "Wrapper region that holds only one other input region (Prairie Wall, 33 of its 33 climbs).",
+  "ky_19th_hole": "Only the area's own page is usable; the second page is about its parent preserve and says it was not yet open to the general public.",
+  "ky_water_sector": "Only pages about its parent (Biosphere) and grandparent (Foxtown Boulders) exist; none is about Water Sector itself."
+ }
+}

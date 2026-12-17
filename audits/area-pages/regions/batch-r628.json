@@ -1,0 +1,34 @@
+{
+ "ca_a_ribbon_falls_area": {
+  "_expect": {
+   "name": "Ribbon Falls Area",
+   "region": "California"
+  },
+  "blurb": "The Ribbon Falls Area sits on the north side of Yosemite Valley in Yosemite National Park, around Ribbon Falls, which drops about 1,600 feet in one free fall. The climbing is almost all traditional, with a few aid lines, and grades run from the 5.7s to the 5.12s, with 5.10 the most common. The routes range from short pitches to big walls, and several shorter crags sit close by. Ribbon Falls Amphitheater holds the most climbs, followed by the Little Wing Area and Last Resort Cliff. The amphitheater also has long multi-pitch routes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105875227/ribbon-falls-area",
+    "https://www.mountainproject.com/area/106131082/ribbon-falls-amphitheater"
+   ]
+  }
+ },
+ "ca_fossil_falls": {
+  "_expect": {
+   "name": "Fossil Falls",
+   "region": "California"
+  },
+  "blurb": "Fossil Falls is a small basalt climbing area in the Coso Range of Inyo County, beside US Highway 395 between Ridgecrest and Lone Pine. Glacial meltwater and the Owens River polished the basalt smooth, and the rock holds cracks, pockets, roofs and bulges. Most of the climbing is trad or top-rope, with a couple of boulder problems and a single sport route. Grades run from about 5.5 to 5.11, with the bulk of them between 5.9 and 5.11. Upper Falls has the most climbs, split roughly evenly between trad and top-rope, and Lower Falls adds another ten. Pit Stop is a small bouldering spot.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109857674/fossil-falls",
+    "https://www.mountainproject.com/area/110896363/upper-falls"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_chocolate_boulders": "Only a Mountain Project classics list (problem names and grades) was readable; no fetched page describes the boulders, their rock or the area as a whole.",
+  "ca_forever_young": "The only fetched pages cover a single boulder (Forever Young Boulder) rather than the region, and none gives rock, seasons or character.",
+  "ca_jesus_chrysler_area": "Pages found are about the parent Happy Boulders and one cave inside it; no two fetched pages describe this region itself.",
+  "ca_lee_vining_bouldering": "Only one fetched page describes it; the second is a single boulder page and the third (a crag listing) holds no description, and the parent Lee Vining Canyon page does not cover it specifically."
+ }
+}

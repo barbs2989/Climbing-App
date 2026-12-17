@@ -1,0 +1,662 @@
+{
+ "skip_reasons": {
+  "co_englishman_s_route": "text covers only the upper half (pitches from the white band to the top), so its P1-P3 are not the route's own first three pitches; no trustworthy numbering",
+  "co_manifest_destiny": "variation text; P3 is only a pointer to other routes and P4 an addendum, not described per pitch",
+  "co_mchenry_s_peak_lv_426": "stored 7-pitch table already matches the text as well as it allows; text has no lengths or anchors to add",
+  "co_crystal_catch": "only P1 described; P2 is a quoted line from another guide, so too thin"
+ },
+ "co_corinthian_column": {
+  "area": "co_bookend_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 37,
+    "notes": "Begin in either of two flared cracks beside the Sicilian Defense chimney, work up to a second flared crack (again two choices; the right-hand one protects better), and follow its hand-width section, keeping stoppers for the upper part. Where it finishes, shift left to a big chimney whose floor makes a good belay; hand and fist cams are useful."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the chimney and crack above. It goes easier than it appears. Belay on the large ledge at the chimney top, where big pieces make a comfortable anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "notes": "Shift the belay 20 to 30 feet over to a stance in the Pinch chimney, because belaying at the P2 top would drag the rope badly. This variation climbs the chimney itself, roughly 140 ft to a good ledge. Keep a few hand-size and larger pieces for the belay."
+   },
+   {
+    "pitch": "4",
+    "notes": "Rise slightly and walk the large ledge rightward to a hand crack starting roughly five feet off it. It quickly lays back and carries you to the formation top, where you are back on the standard line."
+   },
+   {
+    "pitch": "5",
+    "lengthM": 46,
+    "notes": "Walk across to the main wall, which is obvious on site, and jump or climb to the last section of the Bookend. Roughly 150 feet of low fifth-class rock leads to the summit."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105750556"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105750556": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_corinthian_column.txt"
+   },
+   "changed": "Wrote the five pitches the text numbers (stored count is 4). Pitch 2 has no grade or length stated; pitch 3 length stated only as roughly 140 ft so kept in notes; last pitch is a walk plus low fifth-class ground, no grade given.",
+   "pitch_count_found": 5,
+   "other_findings": "Text numbers 5 pitches; stored count is 4."
+  }
+ },
+ "co_crack_of_dawn": {
+  "area": "co_main_wall_3",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 27,
+    "bolts": 2,
+    "anchor": "2 bolts with rings",
+    "crux": true,
+    "notes": "The line begins from ledge 2, in the crack system just left of Mystic Mile (marked by a two-bolt anchor above the ledge). After a couple of crack moves, step left to the face to dodge the overhang, then mix crack and slab up to a left-facing corner. Crux: the wide crack, using concealed footholds to get hand jams, then the roof, where a bucket lies beyond a bolt; often wet. High-step onto the arete, return into the crack and stem to a ledge. The wide crack higher up is far easier than it looks, with a second bolt and then the ring anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 21,
+    "bolts": 5,
+    "anchor": "2 bolts with rings",
+    "notes": "A low-angle dished pitch reported as 5.9 in the published topo but looking easier. It is protected as sport, so leave the trad rack at the belay."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105762879"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105762879": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_crack_of_dawn.txt"
+   },
+   "changed": "Wrote both pitches. P2 was not climbed by the reporter; its grade, length and bolts come from the stated figures and protection note. P1 grade 5.10b as the text states for the pitch (route is stored 5.10c).",
+   "pitch_count_found": 2,
+   "other_findings": "Text grades P1 as 5.10b while the route is stored 5.10c."
+  }
+ },
+ "co_dialogue_on_zen": {
+  "area": "co_west_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A four-inch crack opens the pitch but soon gives way to flakes and shallow dihedrals. Roughly 180 feet of this takes you to a stance looking into the trough on your right."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb a shallow right-facing dihedral on the left side of the trough. Belay at a small stance where the dihedral grows and steepens toward vertical. Under 100 feet."
+   },
+   {
+    "pitch": "3",
+    "notes": "Cross right into the right side of the trough, climb a short way, then cross to the left-facing dihedral on the other side. A hand and fist crack with many face holds goes up about 60 feet, then traverse left on face holds and go through flakes and shallow dihedrals to a belay on a small grassy ledge below a large right-facing dihedral."
+   },
+   {
+    "pitch": "4",
+    "notes": "Around 40 feet of vertical rock, after which the slope relents into blocky, scrambling ground that still has some fifth-class moves. The lead stretches the rope to nearly 200 feet and stops a few feet shy of Keyhole Ridge, from which an easy scramble reaches the summit."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107781626"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107781626": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_dialogue_on_zen.txt"
+   },
+   "changed": "Wrote the four pitches in the climbers own order; the text says the line followed may not be the standard one and gives no pitch grades or firm lengths, so none were written.",
+   "pitch_count_found": 4,
+   "other_findings": "Climbers were unsure they were on the exact route; overall feel stated as 5.7."
+  }
+ },
+ "co_direct_second_buttress": {
+  "area": "co_hallett_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "Scramble to a steep slope left of the first corner and set the belay at the top of the third-class ground. Climb up and right into the corner, then swing into a second corner on the right (5.8) as soon as it is possible, and continue over vague terrain to the ledge holding fixed slings, or just short of it. This is a full rope or slightly more."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Strongly worth relocating the belay to the foot of the crux corner, beyond the slings. The lead goes up a shallow, arching corner, crosses right beside a pin (above a hollow flake) into a second vague corner, and ends on a big sloping ledge. Anchors there are poor: with a 60 m rope link into the next pitch, or hang the belay under the ledge where the crack gives out."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "notes": "Vague and slightly insecure corners lead up and a little right to the next ledge. Follow the ledge rightward for a long stretch to a belay about 100 feet from the huge wide-cracked corner that bounds the Jackson-Johnson pillar."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.5",
+    "notes": "Angle up into a corner that faces right and leans left, and follow it to a belay close to its top. A hollow flake sits on the right below, and the Jackson-Johnson pillar is still above-left. Also a long lead."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Traverse right across somewhat loose ground to a roof, then follow the juggy weakness through it to a belay ledge."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "notes": "Straight-up climbing on good holds until the crack system jogs well right, ending at a large sloping ledge. Very exposed throughout."
+   },
+   {
+    "pitch": "7",
+    "notes": "Stay with the system that leans right; difficulty is 5.7 or 5.8 but not continuous. It is a long lead ending in broken ground on the very margin of the Second Buttress."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.6",
+    "notes": "Return hard left over easy, loose terrain and top out via the larger left-hand of two notches. Anchor to boulders along the summit ridge."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105761817"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105761817": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_direct_second_buttress.txt"
+   },
+   "changed": "Wrote all eight pitches. The crux pitch (P2) has no pitch grade given; the text says others rate it 5.9 at most, so no grade written.",
+   "pitch_count_found": 8,
+   "other_findings": "Reporter finds the crux about 5.9 versus the 5.10a route grade."
+  }
+ },
+ "co_directagonal": {
+  "area": "co_lower_east_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "anchor": "2 old bolts",
+    "notes": "From the bottom of the diagonal crack, a brief, chilly 15 feet of hard moves reach the upper of two small ledges at left, where two aging bolts (due for replacement) form the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "crux": true,
+    "notes": "Return rightward into the crack system and scrape upward, normally over damp rock, through a hard section that takes adequate gear. Easier ground follows to an alcove beneath large overhangs."
+   },
+   {
+    "pitch": "3",
+    "notes": "Pull through the overhang at about 5.9+, then after 30 feet hand-traverse right along a fun flake system to a cramped belay at a right-facing corner system."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "notes": "Probably the routefinding crux. Climb straight over the belay, in and right of the corner, briefly; then trend up and right to a traverse under a bulge. That traverse protects badly and tends to be damp. A crack system then gives access to a good stance, where the original first-ascent rappel ended. Long."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10d",
+    "bolts": 1,
+    "crux": true,
+    "notes": "Pull a short step to a lone bolt, go right into a tight left-facing corner (the named crux; good gear, often wet), then onto the permanently seeping corner above that takes cams around hand width. Belay from a small stance on the left. Keep trailing ropes clear of a loose flake about 30 feet below."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "notes": "Tackle the old-style corner and flakes overhead, then move right at the top and belay on the Broadway slope."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105749542"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105749542": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_directagonal.txt"
+   },
+   "changed": "Wrote all six pitches. Left out the long exit and rappel discussion; no rappel station list given. Pitch 3 grade is hedged in the text so kept in notes.",
+   "pitch_count_found": 6,
+   "other_findings": ""
+  }
+ },
+ "co_east_gully": {
+  "area": "co_sharkstooth",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "easy 5th class",
+    "notes": "Easy scrambling at the base of the gully, then a belay set at the right end of the headwall."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.4",
+    "lengthM": 56,
+    "notes": "Make a climbing traverse leftward across the headwall, continue up, and stop above a 25-foot dihedral that faces right."
+   },
+   {
+    "pitch": "3",
+    "grade": "easy 5th class",
+    "lengthM": 30,
+    "notes": "Lower-angle scrambling to the right side of the second headwall, where you anchor."
+   },
+   {
+    "pitch": "4",
+    "notes": "Angle left through the headwall to the prow, then straight up the arete on steep face and crack climbing with a few fixed pitons and big exposure. The best pitch of the route."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105750994"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105750994": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_east_gully.txt"
+   },
+   "changed": "Wrote four pitches. Descent text gives only a count of rappels, not stations, so no rappel table.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "co_eumenides": {
+  "area": "co_sundance_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "notes": "Begin with third-class scrambling for as long as you like before setting a belay. Enter the giant dihedral and go up it, passing a filthy wide stretch, then cross a slab leftward to the stance. Pitch length is 160 to 210 feet depending on where you start."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 37,
+    "notes": "Go up some distance, then right, linking discontinuous features to a belay back near the main dihedral."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 46,
+    "notes": "Head for the shallow dihedral facing right rather than the bigger, obvious crack beside it. Short cracks lead leftward over a steep, airy wall, trending more strongly left near the 100-foot mark. A tiny, exposed ledge under a rightward-slanting crack holds the belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "lengthM": 37,
+    "notes": "Take the crack on the right, then return left along a ramp to the next belay."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "lengthM": 46,
+    "notes": "A big corner facing left. A roof interrupts it, and either side goes at 5.8; continue to a ledge."
+   },
+   {
+    "pitch": "6",
+    "lengthM": 12,
+    "notes": "A short 40 feet to the top. Scramble east a good way to find the descent."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105749062"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105749062": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_eumenides.txt"
+   },
+   "changed": "Wrote six pitches (stored count 5). P1 length stated as 160 to 210 ft so kept in notes only.",
+   "pitch_count_found": 6,
+   "other_findings": "Text numbers 6 pitches; stored is 5."
+  }
+ },
+ "co_fat_bottomed_groove": {
+  "area": "co_pear_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "The route begins in a groove facing left, beneath the right end of a roof and some way right of Slippage. Grovel up the unattractive groove, then shuffle left along the plain, juggy flake, which takes gear well; double ropes reduce drag. Hauling into the belay niche above is the crux."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Different in character: a delicate slab up a whitish dike, above and a little right. Connect footholds and sidepulls. Poorly protected and runout, but the angle and difficulty ease higher up, to a big belay ledge."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105755059"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105755059": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_fat_bottomed_groove.txt"
+   },
+   "changed": "Wrote both pitches; P1 grade not stated beyond being the crux, P2 stated 5.9.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_good_timing": {
+  "area": "co_pear_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 58,
+    "anchor": "2 bolts",
+    "notes": "Step onto the blocks roughly a hundred feet east of the Batrachian Dihedral. A slab with mediocre protection leads to a roof band; get over it close to, but not within, a break at right (a small cam fits above). Then shuffle some 20 feet left to a two-bolt anchor. The follower may find this scary unless gear is arranged above the roof."
+   },
+   {
+    "pitch": "2",
+    "bolts": 3,
+    "notes": "Good slab climbing up and slightly right past three bolts, then into an easier crack. Belay on a ledge, or continue to a tree."
+   },
+   {
+    "pitch": "3",
+    "notes": "Easy ground trending right and gaining height reaches the descent: walk off, or make a short rap down the east side of the cliff."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105749152"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105749152": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_good_timing.txt"
+   },
+   "changed": "Wrote three pitches.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_handbook": {
+  "area": "co_bookend_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 21,
+    "notes": "Climb the wide crack from the ledge to a stance at 70 feet."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 37,
+    "notes": "The somewhat flared crack with left-leaning moves; body scums help as well as jams."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "notes": "Drift right onto the arete and face shared with Climb of the Ancient Mariner (face moves, rather runout), then take the Sorcerer line up. Come down to the northeast."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105749974"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105749974": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_handbook.txt"
+   },
+   "changed": "Wrote three pitches; the grade is stated only for the third.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "co_jackson_johnson": {
+  "area": "co_hallett_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 43,
+    "notes": "Pale rock leads into a conspicuous dihedral that faces right and leans left. About 30 feet up, shift right, take a brief crack, and anchor on a ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 37,
+    "notes": "Past rappel slings, up a crack over a roof, then right across a slab to a belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "low 5th class",
+    "notes": "Easy rock round the corner to the right, an easy groove, and then a full rope to an alcove."
+   },
+   {
+    "pitch": "4",
+    "notes": "Broken ground heading up and rightward to the base of a huge flake or pillar that looks yellowish from below."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6",
+    "lengthM": 61,
+    "notes": "The corner on the left side of the pillar, either one long 200-foot lead or two short ones."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.6",
+    "lengthM": 49,
+    "notes": "Above the pillar, turn hard left and go up a system of corners, with a confusing section of downclimbing partway. A good ledge ends it. Splitting the pitch avoids drag."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "lengthM": 40,
+    "crux": true,
+    "notes": "A fine corner rises from the ledge. Old pitons and bolts of dubious value are fixed in it, so rely on your own gear. A ledge at the top serves for the belay."
+   },
+   {
+    "pitch": "8",
+    "lengthM": 15,
+    "notes": "A short meandering 50 feet to the top of the wall."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105748996"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105748996": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_jackson_johnson.txt"
+   },
+   "changed": "Wrote all eight pitches. Pitch 5 may be split in two; written as one as the text counts it.",
+   "pitch_count_found": 8,
+   "other_findings": ""
+  }
+ },
+ "co_jet_stream_2": {
+  "area": "co_sundance_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 46,
+    "notes": "Begin fifty feet right of The Nose, beyond a smooth slab, on a very thin crack next to a gully; protection is poor, and the gully lets you skip it. Then angle left up a hand and finger crack with parallel sides, step onto the face to the right, return left to a small ledge. About 150 feet."
+   },
+   {
+    "pitch": "2",
+    "notes": "Blocky cracks up to the next ledge, then easy but exposed steps leftward around the arete to join the Dalke/Covington route for about 70 feet."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 30,
+    "notes": "A steep, clean, juggy finger and hand crack on the red wall to the right, reaching the arete. Pass where Covert Action joins and finish atop the Dalke/Covington flake. About 100 feet. Grade given as 5.8 or 5.9."
+   },
+   {
+    "pitch": "4",
+    "notes": "Continue on the Dalke/Covington route, or walk down a third-class grassy ramp to tree-slung anchors and make a 120-foot rappel to the walk-off gully."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105763962"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105763962": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_jet_stream_2.txt"
+   },
+   "changed": "Wrote four pitches. P1 grade is the stated crux-ish face move; the original 5.10 start is skipped via the gully. Only a single rappel is mentioned, so no rappel table.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "co_kor_route": {
+  "area": "co_saber_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "crux": true,
+    "notes": "From the ledge, belay at the foot of a left-facing dihedral. Climb it to where it fades, pull left at a small roof into another left-facing dihedral, and reach a good ledge. Thin parallel crack from the belay ledge takes small cams only for the anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Edge up and rightward along the face into an easy dihedral that ends on a lengthy grassy ledge. Relocate the belay along the ledge to the foot of a big dihedral facing left."
+   },
+   {
+    "pitch": "3",
+    "notes": "The steep dihedral leads to a stance tucked behind a pinnacle, which you can anchor to with a cordelette."
+   },
+   {
+    "pitch": "4",
+    "notes": "Another dihedral, then a crack system, ends on the second of the grassy ledges."
+   },
+   {
+    "pitch": "5",
+    "notes": "Up and right through nebulous terrain with possibly loose flakes, steep throughout. Aim for the ledge with rappel slings, which is not easy to spot."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105754492"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105754492": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_kor_route.txt"
+   },
+   "changed": "Wrote P1-P5 as described. P6 was not climbed by the reporter and the three lead-in pitches are not individually described, so those are left out; no grades beyond P1 stated.",
+   "pitch_count_found": 5,
+   "other_findings": "Reporter says nearly every pitch felt harder than its rating."
+  }
+ },
+ "co_la_chaim": {
+  "area": "co_pear_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 46,
+    "notes": "An easy right-facing corner on a small rock leaning against the Pear gets you started, roughly 150 feet from the Batrachian Dihedral. Reach a tree, move up beside a dike, sling a small tree, and cross an unprotected slab to a small ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "notes": "Locate the slender finger crack a little above and right of the belay (do not confuse it with the dihedral further right) and follow it to the walk-off ledge. Scramble down, or keep going on the neighboring route."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105749146"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105749146": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_la_chaim.txt"
+   },
+   "changed": "Wrote both pitches.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "co_love_route": {
+  "area": "co_hallett_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 49,
+    "notes": "A grassy right-facing dihedral, the next main feature left of Culp-Bossier, leads to the base of a low-angle loose gully on the right side of the triangular buttress."
+   },
+   {
+    "pitch": "2-3",
+    "grade": "4th class",
+    "notes": "Pick up the gully of junky fourth-class for about 300 feet."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "lengthM": 49,
+    "notes": "Belay at the top and climb up through the white band."
+   },
+   {
+    "pitch": "5",
+    "notes": "Start traversing right along features to a sloping ramp. 5.6 to 5.7."
+   },
+   {
+    "pitch": "6",
+    "lengthM": 15,
+    "notes": "Move the belay to the top of the ramp and go up and right for about 50 feet, then traverse right below a big roof."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "crux": true,
+    "notes": "Follow the steep line of fixed pins to big jugs over the top of the roof."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.6",
+    "lengthM": 46,
+    "notes": "Top out over another easy roof to the sloping summit ridge. Bring longer slings."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105754810"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105754810": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_love_route.txt"
+   },
+   "changed": "Wrote the text numbering: P2 and P3 are one linked gully section. P5 grade stated as a range, kept in notes. Crux flagged on P7 (5.9, the top grade).",
+   "pitch_count_found": 7,
+   "other_findings": ""
+  }
+ },
+ "co_magical_chrome_plated_semi_automatic_enema_syringe": {
+  "area": "co_pear_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A 40-foot buttress sits left of the huge left-facing dihedral at the bottom of the left side of the Pear; begin on it. A hand crack goes about 50 feet, then move left to a right-facing dihedral and belay wherever suits."
+   },
+   {
+    "pitch": "2",
+    "notes": "Up the dihedral then arc left, belaying about 100 feet higher, roughly 30 feet right of a huge tree. A walk-off goes left from here."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "notes": "The left-facing dihedral and slanting ramp continues for about 120 feet. Belay at a v-slot heading up and slightly right; several options here."
+   },
+   {
+    "pitch": "4",
+    "notes": "Follow the v-slot about 100 feet, mostly easy, to below the main north-facing headwall. Large ledge area, comfy belay."
+   },
+   {
+    "pitch": "5",
+    "notes": "Four options: wander right and up a small right-facing corner, exiting around the right corner at 5.7; a right-leaning dihedral then a wide briefly overhanging crack at 5.9; or zig-zag left to the arete. A 60 m rope just reaches the top on option 1."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105751876"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105751876": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_magical_chrome_plated_semi_automatic_enema_syringe.txt"
+   },
+   "changed": "Wrote five pitches. Lengths stated as approximate so kept in notes; P5 offers four options, none given a single grade.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ }
+}

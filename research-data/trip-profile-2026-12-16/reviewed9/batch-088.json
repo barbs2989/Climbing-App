@@ -1,0 +1,318 @@
+[
+ {
+  "id": "ca_the_gargoyle_route",
+  "trailhead": "Paradise Ridge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Paradise Ridge Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm",
+     "https://www.mountainproject.com/area/107877345"
+    ],
+    "note": "NPS lists Paradise Ridge trail from Atwell Mill Campground; MP names the trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Paradise Ridge",
+    "distMi": 3,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm"
+    ],
+    "note": "NPS first campsite on Paradise Ridge, 3 miles; MP also says ridge is 3 mi up the trail"
+   }
+  ],
+  "unresolved": "Only the Paradise Ridge leg has a plainly stated distance; the cross-country leg to the base is only 'roughly 2.5 mi' (MP), not used. Base/summit distance for this route not published."
+ },
+ {
+  "id": "ca_the_fortress_2_the_sage",
+  "trailhead": "Paradise Ridge Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Paradise Ridge Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm",
+     "https://www.mountainproject.com/area/107877345"
+    ],
+    "note": "NPS lists Paradise Ridge trail from Atwell Mill Campground; MP names the trailhead"
+   },
+   {
+    "type": "Junction",
+    "name": "Paradise Ridge",
+    "distMi": 3,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm"
+    ],
+    "note": "NPS first campsite on Paradise Ridge, 3 miles; MP also says ridge is 3 mi up the trail"
+   }
+  ],
+  "unresolved": "Only the Paradise Ridge leg has a plainly stated distance; the cross-country leg to the base is only 'roughly 2.5 mi' (MP), not used."
+ },
+ {
+  "id": "ca_tres_frijoles",
+  "waypoints": [],
+  "unresolved": "Pinto Lake distance from a trailhead not published for this wall; MP gives only 90 min from Pinto Lake."
+ },
+ {
+  "id": "ca_kennedy_mountain_standard_route",
+  "trailhead": "Lewis Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lewis Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm",
+     "https://www.nps.gov/places/000/lewis-creek-trailhead.htm"
+    ],
+    "note": "NPS trailhead name"
+   },
+   {
+    "type": "Campsite",
+    "name": "Frypan Meadow",
+    "distMi": 5.5,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm"
+    ],
+    "note": "NPS first campsite 5.5 mi; SummitPost shows 6.5 (>10% apart), agency figure used"
+   }
+  ],
+  "unresolved": "No published distance from Frypan Meadow to Kennedy Pass or the summit."
+ },
+ {
+  "id": "ca_tenderfoot_peak_tendernob",
+  "trailhead": "Lewis Creek Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Lewis Creek Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm",
+     "https://www.nps.gov/places/000/lewis-creek-trailhead.htm"
+    ],
+    "note": "NPS trailhead name"
+   },
+   {
+    "type": "Campsite",
+    "name": "Frypan Meadow",
+    "distMi": 5.5,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm"
+    ],
+    "note": "NPS first campsite 5.5 mi; SummitPost shows 6.5 (>10% apart), agency figure used"
+   }
+  ],
+  "unresolved": "No published distance beyond Frypan Meadow (Grizzly Lake, Harrington Pass, lake below the face). Route text also allows Deer Cove trail."
+ },
+ {
+  "id": "ca_lippincott_mountain_standard_route",
+  "trailhead": "Sawtooth Parking Lot",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Sawtooth Parking Lot",
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm"
+    ],
+    "note": "NPS trailhead name"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Monarch Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm"
+    ],
+    "note": "NPS first campsite 4.2 mi on Sawtooth Pass trail"
+   }
+  ],
+  "unresolved": "No published distance for Glacier Pass, Black Rock Pass, Little Five Lakes or the lakes below the east face."
+ },
+ {
+  "id": "ca_mount_eisen_southeast_ridge_from_black_rock_pass",
+  "trailhead": "Sawtooth Parking Lot",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Sawtooth Parking Lot",
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm"
+    ],
+    "note": "NPS trailhead name"
+   },
+   {
+    "type": "Water",
+    "name": "Lower Monarch Lake",
+    "distMi": 4.2,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm"
+    ],
+    "note": "NPS first campsite 4.2 mi on Sawtooth Pass trail"
+   }
+  ],
+  "unresolved": "No published distance for Glacier Pass, Black Rock Pass or the summit ridge from this trailhead."
+ },
+ {
+  "id": "ca_wild_west_crack",
+  "waypoints": [],
+  "unresolved": "Approach is cross-country from Upper Hamilton Lake; no published distance."
+ },
+ {
+  "id": "ca_spanish_mountain_north_ridge",
+  "waypoints": [],
+  "unresolved": "No published distance found; SummitPost conflicts and refuses automated reads."
+ },
+ {
+  "id": "ca_alta_peak_alta_trail",
+  "trailhead": "Wolverton Picnic Area Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Wolverton Picnic Area Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm",
+     "https://www.nps.gov/places/000/wolverton-picnic-area-trailhead-and-snowplay-area.htm"
+    ],
+    "note": "NPS: Alta Trail starts at Wolverton"
+   },
+   {
+    "type": "Junction",
+    "name": "Panther Gap",
+    "distMi": 3,
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm"
+    ],
+    "note": "NPS first campsite on Alta Trail, 3 miles"
+   }
+  ],
+  "unresolved": "Summit distance not settled: NPS gives 12.8 mi without saying one way; logs say 7 to 8 mi one way."
+ },
+ {
+  "id": "ca_lion_rock_standard_route",
+  "waypoints": [],
+  "unresolved": "Rowell Meadow to Glacier Lake / Lion Lakes: no published distance found."
+ },
+ {
+  "id": "ca_mount_stewart_standard_route_standard_route",
+  "waypoints": [],
+  "unresolved": "Tamarack Lake distance from a trailhead not found."
+ },
+ {
+  "id": "ca_west_pillar_left_side",
+  "waypoints": [],
+  "unresolved": "Only walk from Tamarack Lake (about an hour, no figure); trailhead distance not found."
+ },
+ {
+  "id": "ca_stonehenge",
+  "waypoints": [],
+  "unresolved": "Only a 1,500 ft approach from Tamarack Lake; no mileage."
+ },
+ {
+  "id": "ca_triple_divide_peak_standard_route",
+  "waypoints": [],
+  "unresolved": "Rowell Meadow to Glacier Lake: no published distance found."
+ },
+ {
+  "id": "ca_fred_flintstone",
+  "waypoints": [],
+  "unresolved": "Only a 2 hr time (MP); no distance."
+ },
+ {
+  "id": "ca_fault_line",
+  "waypoints": [],
+  "unresolved": "Only a time (1:45); no distance."
+ },
+ {
+  "id": "ca_stormy_petrel",
+  "waypoints": [],
+  "unresolved": "No distance (MP prose only)."
+ },
+ {
+  "id": "ca_bush_the_imbecile_tranquility_wall",
+  "waypoints": [],
+  "unresolved": "Only a time (1.5 hr); no distance."
+ },
+ {
+  "id": "ca_saint_s_way_aka_y_couloir",
+  "waypoints": [],
+  "unresolved": "Rush Creek / Fern Creek distances for this couloir not published."
+ },
+ {
+  "id": "ca_left_scramble",
+  "waypoints": [],
+  "unresolved": "No source found."
+ },
+ {
+  "id": "ca_koip_peak_via_parker_pass_and_koip_peak_pass",
+  "waypoints": [],
+  "unresolved": "Mono Pass to Parker Pass and Koip Peak Pass figures conflict (5.2 vs 6 vs 6.1); left out."
+ },
+ {
+  "id": "ca_mount_dana_2_standard_route",
+  "waypoints": [],
+  "unresolved": "Dana summit distance 2.9 (Wikipedia, Komoot) vs 2.5 (SummitPost); left out. Trailhead not named by an agency source."
+ },
+ {
+  "id": "ca_mount_gibbs_standard_route",
+  "trailhead": "Mono Pass Trailhead",
+  "waypoints": [
+   {
+    "type": "Trailhead",
+    "name": "Mono Pass Trailhead",
+    "distMi": 0,
+    "sources": [
+     "https://www.nps.gov/places/000/mono-pass-trailhead.htm"
+    ],
+    "note": "NPS trailhead page"
+   },
+   {
+    "type": "Junction",
+    "name": "Mono Pass",
+    "distMi": 4,
+    "sources": [
+     "https://www.nps.gov/places/000/mono-pass-trailhead.htm"
+    ],
+    "note": "NPS 8 mi round trip halved; trail sites say 3.7 mi (within 10%)",
+    "elev": 10600
+   }
+  ],
+  "unresolved": "No published distance from Mono Pass to the Gibbs summit (off-trail)."
+ },
+ {
+  "id": "ca_scottish_gully",
+  "waypoints": [],
+  "unresolved": "No source found."
+ },
+ {
+  "id": "ca_tahoe_connection",
+  "waypoints": [],
+  "unresolved": "Only a 40-minute approach; no distance."
+ },
+ {
+  "id": "ca_fishstick_buttress",
+  "waypoints": [],
+  "unresolved": "MP says 'just short of 3 miles' on Cottonwood Lakes Trail; no plain figure. FS sheet gives 3.5 mi to New Army Pass junction only."
+ },
+ {
+  "id": "ca_tycho",
+  "waypoints": [],
+  "unresolved": "Only a 75-minute approach; no distance."
+ },
+ {
+  "id": "ca_stego_spine",
+  "waypoints": [],
+  "unresolved": "Black Pyramid sits above Sky Meadows from Coldwater Creek wilderness trailhead; sources for the distance conflict."
+ },
+ {
+  "id": "ca_why_ya_sufferin",
+  "waypoints": [],
+  "unresolved": "MP says 'roughly two miles' to the base; Emerald Lake / Sky Meadows figures conflict; left out."
+ }
+]

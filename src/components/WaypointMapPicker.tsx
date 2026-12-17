@@ -11,8 +11,10 @@ export interface WaypointMapPickerProps {
   /** Which waypoint a tap places; its pin draws larger and blue. */
   activeIdx?: number | null;
   onPick?: (lat: number, lng: number) => void;
-  /** The peak's own coordinate: the dashed orange ring, and the view when no waypoint has one yet. */
+  /** The place's own coordinate: a pin of `peakType`, and the view when no waypoint has one yet. */
   peakCoord?: Coord | null;
+  /** What that coordinate is, as a waypoint type: "Summit" (the default) or "Crag". */
+  peakType?: "Summit" | "Crag";
   /** The caption over the map; the waypoint editor's "Tap the map to place Waypoint N" when absent. */
   tapHint?: string;
 }
@@ -21,7 +23,7 @@ export interface WaypointMapPickerProps {
  *  controls (owner, 2026-12-02: "one map kit everywhere"): the shared Street / Satellite / Topo row, the "Me" button,
  *  and a ⤢ that opens the same picker full screen, where a pin can be put down at the zoom it deserves. Leaflet is
  *  CDN-loaded (`loadLeaflet`), so the map may fail and say so. */
-export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,tapHint}: WaypointMapPickerProps){
+export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,peakType="Summit",tapHint}: WaypointMapPickerProps){
   const mapDiv=useRef<HTMLDivElement | null>(null),mapRef=useRef<LeafletAny>(null),markersRef=useRef<LeafletAny[]>([]),tileRef=useRef<LeafletAny>(null);
   const dialogRef=useRef<HTMLDivElement | null>(null),expandBtn=useRef<HTMLButtonElement | null>(null);
   const [mapObj,setMapObj]=useState<LeafletAny>(null),[mapFail,setMapFail]=useState(false);
@@ -69,8 +71,9 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
     const L=window.L,map=mapObj;
     markersRef.current.forEach(function(m){try{map.removeLayer(m);}catch{/* the map is already gone */}});markersRef.current=[];
     if(peakCoord&&peakCoord.lat!=null){
-      const pk=L.circleMarker([peakCoord.lat,peakCoord.lng],{radius:5,color:C.orange,weight:2,fillColor:C.orange,fillOpacity:0.15,dashArray:"2,2"});
-      pk.bindTooltip(peakCoord.name||"Peak location",{direction:"top"});pk.addTo(map);markersRef.current.push(pk);
+      /* The place itself is the route map's own pin of that type (one look per type, wpDivIcon), not a bare dashed ring:
+         a colour-only mark is what the legend cannot explain. Not interactive, so a tap on it still places the pin. */
+      const pk=L.marker([peakCoord.lat,peakCoord.lng],{icon:wpDivIcon(L,peakType),keyboard:false,interactive:false});pk.addTo(map);markersRef.current.push(pk);
     }
     (waypoints||[]).forEach(function(w,i){
       if(!w||w.lat==null||w.lng==null||isNaN(w.lat)||isNaN(w.lng))return;
@@ -78,7 +81,7 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
       const mk=L.marker([w.lat,w.lng],{icon:wpDivIcon(L,wpType(w),isActive?28:20,isActive?C.blue:null),keyboard:false});
       mk.bindTooltip((w.type||"")+(w.name?": "+w.name:""),{direction:"top"});mk.addTo(map);markersRef.current.push(mk);
     });
-  },[mapObj,waypoints,activeIdx,peakCoord]);
+  },[mapObj,waypoints,activeIdx,peakCoord,peakType]);
   /* Full screen takes focus, so Escape and a screen reader start inside it; leaving hands it back to the ⤢. */
   useEffect(function(){if(fullscreen){try{dialogRef.current?.focus({preventScroll:true});}catch{/* not focusable yet */}}},[fullscreen]);
   const exitFullscreen=function(){setFullscreen(false);setTimeout(function(){try{expandBtn.current?.focus({preventScroll:true});}catch{/* the sheet moved on */}},0);};

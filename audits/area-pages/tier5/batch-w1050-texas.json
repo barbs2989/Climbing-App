@@ -1,0 +1,17 @@
+{
+ "tx_warm_up_wall_3": {
+  "_expect": {"name": "Warm Up Wall", "region": "Texas"},
+  "blurb": "Warm Up Wall is a limestone bouldering spot near Crawford. It has nine problems graded from V0 to V2.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112192052/warm-up-wall", "https://www.mountainproject.com/area/106992314/tonkawa-falls"]}
+ },
+ "_skipped": {
+  "tx_lost_cause_boulder": "inside Hueco Tanks (state park; guide/reservation rules)",
+  "tx_nautilus_cave": "page list contains a V-easy placeholder entry and page count (7) differs from input (9)",
+  "tx_cab_boulder": "inside a state park (Eisenhower SP)",
+  "tx_lower_falls": "inside McKinney Falls State Park",
+  "tx_north_dragon_s_den": "inside Hueco Tanks (state park; guide/reservation rules)",
+  "tx_southwest_face": "inside Enchanted Rock State Natural Area (day-use reservations); also mixes boulder and trad",
+  "tx_reveille_peak_crag": "Reveille Peak Ranch (private ranch, pay-to-climb)"
+ },
+ "_conflicts": {}
+}

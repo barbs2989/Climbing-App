@@ -1,0 +1,35 @@
+{
+ "ca_pine_canyon": {
+  "_expect": {
+   "name": "Pine Canyon",
+   "region": "California"
+  },
+  "blurb": "Pine Canyon is a set of small crags on Mount Diablo, in the East Bay. Sport routes make up most of the climbing, alongside trad lines and a good number of top ropes. Most grades fall between 5.10 and 5.11, with some 5.12s and a few easier climbs. The rock is mostly sandstone, and loose rock is common. Castle Rock holds the most climbs and is mainly top-rope terrain, with long climbs on its south side where the rock is loose. Deliverance Rock faces north and is partly shaded, with a slightly overhanging north face on solid rock. Flintstone Rock has an overhang that gives shelter from the sun, and Mammoth Rock is another of the larger crags.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105734096/pine-canyon",
+    "https://www.mountainproject.com/area/107982591/deliverance-rock",
+    "https://www.mountainproject.com/area/107988847/castle-rock"
+   ]
+  }
+ },
+ "ca_temecula_area": {
+  "_expect": {
+   "name": "Temecula Area",
+   "region": "California"
+  },
+  "blurb": "Temecula Area is a collection of boulder spots around the city of Temecula, in the Inland Empire. Almost everything here is a boulder problem, with a single top rope. Most problems fall between V0 and V3, and a couple are far harder, reaching V10. Many problems are cracks, from easy ones to hard lines. Murrieta Stonehenge holds the most climbs, a hilltop cluster of boulders with cracks, slabs and faces. Waishal Trail has the next most, followed by Temecula Bouldering and Bloodline boulder.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/120299430/temecula-area",
+    "https://mountainproject.com/area/121344973/murrieta-stonehenge"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_northern_area_bouldering": "Fetched pages (CVPC, Culp Valley) are about its parent and grandparent; no page about the Northern Area itself loaded.",
+  "ca_sandbag_deluxe_circuit": "Only its own Mountain Project page is about it; the others are the parent valley and a single boulder.",
+  "ca_western_carousel": "Only its own Mountain Project page is about it; the other pages are the parent New Jack City and a single three-climb formation.",
+  "ca_purple_stones": "Second source is a personal blog; only one real page."
+ }
+}

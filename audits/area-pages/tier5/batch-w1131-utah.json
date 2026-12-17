@@ -1,0 +1,73 @@
+{
+ "ut_climber_s_choice_wall": {
+  "_expect": {
+   "name": "Climber's Choice Wall",
+   "region": "Utah"
+  },
+  "blurb": "Climber's Choice Wall is a crag near Cottonwood Heights. Its roped routes are graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106519130/climbers-choice-wall",
+    "https://www.mountainproject.com/area/106518988/geezer-wall"
+   ]
+  }
+ },
+ "ut_balcony_the_2": {
+  "_expect": {
+   "name": "Balcony, The",
+   "region": "Utah"
+  },
+  "blurb": "The Balcony is a crag near Provo. It has five roped routes graded from 5.9 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106161373/the-balcony",
+    "https://www.mountainproject.com/area/105739292/rock-canyon"
+   ]
+  }
+ },
+ "ut_cragtastic": {
+  "_expect": {
+   "name": "Cragtastic",
+   "region": "Utah"
+  },
+  "blurb": "Cragtastic is a crag near Provo. It has five roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201104128/cragtastic",
+    "https://www.mountainproject.com/area/105739292/rock-canyon"
+   ]
+  }
+ },
+ "ut_scenic_turnout": {
+  "_expect": {
+   "name": "Scenic Turnout",
+   "region": "Utah"
+  },
+  "blurb": "Scenic Turnout is a crag near Provo. It has five roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105993225/scenic-turnout",
+    "https://www.mountainproject.com/area/105739292/rock-canyon"
+   ]
+  }
+ },
+ "ut_tap_wall": {
+  "_expect": {
+   "name": "Tap Wall",
+   "region": "Utah"
+  },
+  "blurb": "Tap Wall is a south-facing limestone crag near Provo. It has five roped routes graded from 5.10 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105802571/tap-wall",
+    "https://www.mountainproject.com/area/105739292/rock-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_so_so_slab": "Little Cottonwood: access rests on a recreational lease with a landowner (Gate Buttress Area lease; parts stay closed), a withdrawable private agreement",
+  "ut_moon_rock": "Little Cottonwood boulders: same landowner lease access issue on parent page; Moon Rock's own page not found by search",
+  "ut_picnic_table": "list holds a V-easy placeholder entry and a 5.12a traverse mixed in with boulder problems; city park land"
+ },
+ "_conflicts": {}
+}

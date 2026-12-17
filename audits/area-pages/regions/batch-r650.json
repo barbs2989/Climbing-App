@@ -1,0 +1,23 @@
+{
+ "nh_western_nh": {
+  "_expect": {
+   "name": "Western NH",
+   "region": "New Hampshire"
+  },
+  "blurb": "Western New Hampshire's climbing is a winter affair of ice and mixed routes, with ice making up most of the climbs. Ice grades run mostly from WI3 to WI5. Slander Crag holds the most climbs: a schist cliff with a cave-like overhang above Lower Baker Pond, hung with free-standing pillars, with mixed routes up into the M9 range, and it tends to come into shape toward February. Holts Ledge, in Lyme, is an open cliff of closely spaced ice and mixed lines that catches winter sun for most of the day and carries mostly water ice. Enfield Quarry is an old quarry with four steep ice flows between WI3 and WI5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107897140/holts-ledge",
+    "https://www.mountainproject.com/area/106525527/lower-baker-pond-ice-arena-slander-crag",
+    "https://www.mountainproject.com/area/120392690/enfield-quarry"
+   ]
+  }
+ },
+ "_skipped": {
+  "nh_sentinel_mountain": "No page about its boulders was found.",
+  "nj_south_mountain_reservation": "The fetched page says climbing and bouldering are prohibited there.",
+  "ny_first_set": "Both fetched pages describe the wider McKenzie Pond boulders (the parent) and do not describe the First Set itself.",
+  "oh_zephyr_road_boulders": "No page about the Zephyr Road boulders as a place; only the parent park and single-boulder pages.",
+  "ok_desperate_reality_cliff_bouldering": "The fetched page lists no boulder problems (roped routes only), contradicting the input, and no second page was fetched."
+ }
+}

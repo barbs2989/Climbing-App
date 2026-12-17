@@ -15,7 +15,7 @@
 // own colour, icon, climb count and an Open button.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { C, WP_COLORS, WP_STYLE, wpType } from "../ClimbMatchCore.jsx";
+import { C, WP_COLORS, WP_STYLE, wpType, wpIconHtml, wpInk } from "../ClimbMatchCore.jsx";
 import { MAP_TILE_URLS, TILE_CREDIT } from "./mapKit";
 import { POP_CLOSE } from "./popupChrome.js";
 
@@ -110,15 +110,28 @@ export default function Route3DView({ line, waypoints, tracks, title, view, kind
           map.addLayer({ id: id + "-casing", type: "line", source: id, paint: { "line-color": "#000", "line-width": 5, "line-opacity": 0.4 }, layout: { "line-join": "round", "line-cap": "round" } });
           map.addLayer({ id, type: "line", source: id, paint: { "line-color": t.color, "line-width": 3 }, layout: { "line-join": "round", "line-cap": "round" } });
         });
-        const markers = [];
-        (waypoints || []).forEach((w) => {
+        const markers = [], labels = [];
+        (waypoints || []).forEach((w, wi) => {
           const ty = w.color && !w.type ? null : wpType(w), st = ty ? WP_STYLE[ty] : null, col = w.color || (ty && WP_COLORS[ty]) || (st && st.color) || C.blue;
           const el = document.createElement("button");
           el.type = "button";
           el.setAttribute("aria-label", (w.name || ty || "Waypoint") + (ty && w.name ? ", " + ty : ""));
           el.style.cssText = "width:24px;height:24px;border-radius:12px;border:2px solid #fff;background:" + col + ";color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,0.6)";
           // iconHtml is the app's own static SVG (discIconMarkup), never text from the data.
-          if (w.iconHtml) el.innerHTML = w.iconHtml; else el.textContent = st ? st.glyph : "•";
+          // A typed pin draws its type's own icon (wpIconHtml, the app's static SVG), the crag one its `disc`, in the ink that reads on its fill.
+          if (w.iconHtml) el.innerHTML = w.iconHtml; else if (st) { el.innerHTML = wpIconHtml(ty, 14, wpInk(col), w.disc); } else el.textContent = "•";
+          // The pin's NAME is written beside it (owner, 2026-12: "add names to the 3d areas page"), so the map reads without
+          // tapping each pin. Text only, set with textContent. The list comes busiest-first, so a crowded map names its
+          // busiest pins first and names the rest as the climber zooms in (see showLabels below).
+          if (w.name) {
+            const lb = document.createElement("span");
+            lb.setAttribute("aria-hidden", "true");
+            lb.textContent = w.name.length > 26 ? w.name.slice(0, 25) + "…" : w.name;
+            lb.style.cssText = "position:absolute;top:26px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;font-size:11px;font-weight:700;line-height:1.2;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000";
+            el.style.position = "relative";
+            el.appendChild(lb);
+            labels.push({ lb, idx: wi });
+          }
           const pop = new ml.Popup({ offset: 14, closeButton: false, maxWidth: "240px" });
           const card = document.createElement("div");
           card.style.cssText = "font-size:13px;line-height:1.4;color:#111";
@@ -141,6 +154,12 @@ export default function Route3DView({ line, waypoints, tracks, title, view, kind
         // A pin is placed at the height of the ground under it, and it is placed before the terrain tiles arrive, so on a
         // slope it sat below its own line until the map next moved. Each time the map settles, seat the pins again.
         map.on("idle", () => { markers.forEach((m) => m.setLngLat(m.getLngLat())); });
+        // Names: every pin when there are few, else the busiest 15 out, 60 from zoom 11, all from zoom 12.
+        const showLabels = () => {
+          const z = map.getZoom(), cap = labels.length <= 40 || z >= 12 ? Infinity : z >= 11 ? 60 : 15;
+          labels.forEach((l) => { l.lb.style.display = l.idx < cap ? "" : "none"; });
+        };
+        showLabels(); map.on("zoomend", showLabels);
         // The area map opens on the box the flat map showed; the route map on everything it draws.
         const b = view ? new ml.LngLatBounds([view.minLng, view.minLat], [view.maxLng, view.maxLat]) : all.reduce((bb, c) => bb.extend(c), new ml.LngLatBounds(all[0], all[0]));
         map.fitBounds(b, { padding: view ? 20 : 60, pitch: 62, bearing: -20, maxZoom, duration: 0 });

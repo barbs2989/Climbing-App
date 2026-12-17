@@ -1,0 +1,34 @@
+{
+ "ut_fin_the": {
+  "_expect": {
+   "name": "Fin, The",
+   "region": "Utah"
+  },
+  "blurb": "The Fin is a granite crag in Little Cottonwood Canyon, in Utah's central Wasatch. Traditional routes make up the large majority, following arêtes, slabs and corners, with a handful of sport routes in East Fin Gully. Most routes fall between 5.10 and 5.11, with a few at 5.12. Upper Fin holds the most climbs, followed by Lower Fin, while East Fin Gully and Fin Descent Gully are smaller sections of the crag.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105739587/the-fin",
+    "https://rakkup.com/guidebook/little-cottonwood-rock-climbing/the-fin---south/s13589"
+   ]
+  }
+ },
+ "ut_junk_yard": {
+  "_expect": {
+   "name": "Junk Yard",
+   "region": "Utah"
+  },
+  "blurb": "Junk Yard is a small bouldering area within Garth Rocks, near Saint George in southwest Utah. It is made up of eight boulders and is still being developed. Problems mix friction, power, low-ball and highball climbing, and most fall between V1 and V3, with a few harder ones up to V5. Olympus Boulder holds the most climbs, followed by Dynasty Boulder, Generation Boulder, Rascal Boulder and Splinter Boulder. The boulders of Garth Rocks as a whole are sandstone.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/110178858/junk-yard",
+    "https://www.mountainproject.com/area/107238496/garth-rocks"
+   ]
+  }
+ },
+ "_skipped": {
+  "tx_grapevine_hills_bouldering": "wrapper region that holds only one other input region (Grapevine North); its other two sub-areas are empty",
+  "tx_grapevine_north": "only one page covers the bouldering (Mountain Project, filed under the parent); the park page says nothing about bouldering",
+  "tx_reveille_peak_ranch": "a page says the climbing there is currently not open to the public",
+  "ut_bald_mountain": "Second source is a news story; only one real page."
+ }
+}

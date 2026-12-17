@@ -1,0 +1,28 @@
+{
+ "ut_genesis_boulders": {
+  "_expect": {"name": "Genesis Boulders", "region": "Utah"},
+  "blurb": "Genesis Boulders is a bouldering spot near Brighton. It has seven problems graded from V2 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122835126/genesis-boulders", "https://www.mountainproject.com/area/113695625/brighton-boulders"]}
+ },
+ "ut_pied_piper_wall": {
+  "_expect": {"name": "Pied Piper Wall", "region": "Utah"},
+  "blurb": "Pied Piper Wall is a conglomerate crag near Fountain Green. It has seven roped routes graded from 5.5 to 5.8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112804401/pied-piper-wall", "https://www.mountainproject.com/area/105739748/maple-corridor", "https://www.mountainproject.com/area/105739298/maple-canyon"]}
+ },
+ "ut_punisher_boulder_the": {
+  "_expect": {"name": "Punisher Boulder, The", "region": "Utah"},
+  "blurb": "The Punisher Boulder is a sandstone bouldering spot near Moab. It has seven problems graded from V1 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106631261/the-punisher-boulder", "https://www.mountainproject.com/area/105716862/big-bend-bouldering-area"]}
+ },
+ "ut_offwidth_boulder": {
+  "_expect": {"name": "Offwidth Boulder", "region": "Utah"},
+  "blurb": "Offwidth Boulder is a quartzite bouldering spot near Holladay. It has seven problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105835461/offwidth-boulder", "https://www.mountainproject.com/area/105835420/city-rock-area", "https://www.mountainproject.com/area/105835402/petes-rock-area"]}
+ },
+ "_skipped": {
+  "ut_ledge_c_boulders": "page lists 'Unknown' placeholder problems (Unknown Arete, Unknown Face, Unknown Layback, Unkown 1); count and range would rest on placeholders",
+  "ut_monroe_canyon_north_side": "page lists several 'Unknown' placeholder routes, and its text says a dozen or so climbs against seven stored; count unsafe",
+  "ut_neighbor_of_putterman": "list mixes aid (C1/C2) routes with free routes; also remote Tusher Canyon with no incorporated town verified within 20 km",
+  "ut_picturesque_wall": "stored list mixes a boulder problem with roped routes; remote Uinta crag (nearest incorporated town Kamas is far beyond 20 km); place unsure"
+ }
+}

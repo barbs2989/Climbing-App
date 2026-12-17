@@ -1,0 +1,13 @@
+{
+ "sd_land_slide_wall": {"_expect": {"name": "Land Slide Wall", "region": "South Dakota"}, "blurb": "Land Slide Wall is a limestone crag near Lead. It has five roped routes graded from 5.11 to 5.13.", "review": {"sources": ["https://www.mountainproject.com/area/112003428/land-slide-wall", "https://www.mountainproject.com/area/107298605/shadowlands"]}},
+ "sd_word_up_wall": {"_expect": {"name": "Word Up Wall", "region": "South Dakota"}, "blurb": "Word Up Wall is a limestone crag near Lead. It has five roped routes graded from 5.10 to 5.12.", "review": {"sources": ["https://www.mountainproject.com/area/107135492/word-up-wall", "https://www.mountainproject.com/area/105864643/big-picture-gully"]}},
+ "sd_warm_up_wall": {"_expect": {"name": "Warm Up Wall", "region": "South Dakota"}, "blurb": "Warm Up Wall is a crag near Lead. It has five roped routes graded from 5.9 to 5.13.", "review": {"sources": ["https://www.mountainproject.com/area/107229293/warm-up-wall", "https://www.mountainproject.com/area/107229283/the-dark-side"]}},
+ "sd_party_wall": {"_expect": {"name": "Party Wall", "region": "South Dakota"}, "blurb": "Party Wall is a limestone crag near Lead. It has five roped routes graded from 5.10 to 5.12.", "review": {"sources": ["https://www.mountainproject.com/area/117135910/party-wall", "https://www.mountainproject.com/area/107559658/the-danks"]}},
+ "sd_breakfast_wall": {"_expect": {"name": "Breakfast Wall", "region": "South Dakota"}, "blurb": "Breakfast Wall is a limestone crag near Lead. It has five roped routes graded from 5.8 to 5.11.", "review": {"sources": ["https://www.mountainproject.com/area/105867307/breakfast-wall", "https://www.mountainproject.com/area/105864643/big-picture-gully"]}},
+ "sd_fat_grandma": {"_expect": {"name": "Fat Grandma", "region": "South Dakota"}, "blurb": "Fat Grandma is a limestone crag near Lead. It has five roped routes graded from 5.10 to 5.11.", "review": {"sources": ["https://www.mountainproject.com/area/106292490/fat-grandma", "https://www.mountainproject.com/area/105864643/big-picture-gully"]}},
+ "_skipped": {
+  "sd_east_gruesome": "own page is a stub (description only 'This is East Gruesome'); also sits under Custer SP",
+  "sd_hangover_wall": "list mixes a boulder problem (V1) with roped routes, so a count would mislead"
+ },
+ "_conflicts": {}
+}

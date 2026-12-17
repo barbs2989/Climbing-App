@@ -1,0 +1,77 @@
+[
+ {"route_id":"co_jones_mountain_northeast_ridge","link_up_id":"co_lu_jones_american_niagara","variant":{
+  "name":"Over American Peak (link-up)",
+  "notes":"Start from Burns Gulch and climb the loose slope to the saddle between American and Jones. Take American first, then come back down to the saddle.\n\nFrom the saddle, climb the high point of the shared ridge to reach Jones. Overall the line is class 2+, so it adds no technical gear beyond what the direct approach needs.\n\nThe plan differs from the direct approach in what follows the summit: continue along the ridge toward Niagara, then drop from the Jones–Niagara saddle on a marked trail through the basin and down the creek to the road, rather than retracing your steps.",
+  "hazards":["Loose slope up to the American–Jones saddle","Regaining the saddle after American","Ford and rough road at the start may add walking"],
+  "whyThisWay":"Take it when you want American and Niagara on the same half-day push, ending on the faster marked descent."}},
+ {"route_id":"co_challenger_point_north_slope","link_up_id":"co_lu_kit_carson_challenger_columbia","variant":{
+  "name":"Over Kit Carson and Columbia Point (link-up)",
+  "notes":"Start from Willow Lake and climb Kit Carson by its north ridge, a steep class 3 stretch with a little class 4. Then go down to the Kit Carson–Columbia saddle and out to Columbia Point, which has a short gully, a class 4 downclimb and a jump-down move, and return to the saddle.\n\nFrom Kit Carson, downclimb to reach the Avenue, follow it across, and climb up to Challenger.\n\nCompared with the direct approach, you reach Challenger last and come down its scree field toward Willow Lake and the lake trail, which many find the slowest part of the day.",
+  "hazards":["Class 4 downclimb and jump-down move on Columbia Point","Steep class 3 north ridge of Kit Carson","Slow, loose scree on the way down","Afternoon storms on the exposed ridge"],
+  "whyThisWay":"Take it when you want Kit Carson and Columbia Point as well, finishing on Challenger in one long day."}},
+ {"route_id":"co_little_bear_blanca_traverse","skip":"This route is itself the Little Bear to Blanca ridge traverse, so the link-up is already the route and a separate variant would repeat it."},
+ {"route_id":"co_mount_toll_south_face","link_up_id":"co_lu_pawnee_toll","variant":{
+  "name":"Over Pawnee Peak (link-up)",
+  "notes":"Start in the Brainard Lake area and climb the Pawnee ridge. It is class 3 with a few short class 4 moves if you also take Little Pawnee first.\n\nFrom Pawnee, drop to the Toll–Pawnee saddle by an easy descent and walk up the class 2 south slope to Toll.\n\nCompared with the direct approach, you leave Toll by its southeast slopes to Blue Lake (snow early in the season) and walk the lake trail out, or return to Pawnee Pass, making a loop instead of an out-and-back.",
+  "hazards":["Class 3 with short class 4 moves on the Pawnee ridge","Early-season snow on the Blue Lake descent","Timed-entry or day-use fee at the Brainard Lake area"],
+  "whyThisWay":"Take it when you want Pawnee as well and prefer a loop over retracing the Toll approach."}},
+ {"route_id":"co_sunshine_peak_via_redcloud_peak","skip":"The route is already the way over Redcloud, so an existing approach covers this link-up."},
+ {"route_id":"co_tabeguache_peak_via_mount_shavano","skip":"The route is already the shared trail over Shavano, so an existing approach covers this link-up."},
+ {"route_id":"co_uncompahgre_peak_south_ridge","link_up_id":"co_lu_wetterhorn_uncompahgre","variant":{
+  "name":"From Wetterhorn Peak (link-up)",
+  "notes":"Start at the Matterhorn Creek trailhead and climb Wetterhorn by its southeast ridge, which has the harder class 3 headwall and ledges, so it is done first.\n\nFrom Wetterhorn, descend its trail to the boulder field and cross the stream on a faint stock trail. Follow the stock driveway toward the Matterhorn saddle, cross the Cimarron headwaters, and join the Uncompahgre trail. The finish is class 2 ridge scrambling with a few false summits.\n\nCompared with the direct approach, you skip the Nellie Creek road and return by the high stock trail to the Matterhorn saddle and the trailhead. There is no loop.",
+  "season":"Jul-Sep",
+  "distMi":9,
+  "hazards":["Long cross-country stretch between the summits","Faint stock trail and easy-to-miss line at the boulder field","False summits on the final ridge","Afternoon storms"],
+  "whyThisWay":"Take it when you want both peaks from one trailhead and can manage a very long day."}},
+ {"route_id":"ny_south_dix_dix_range_herd_path","skip":"The route is already the range herd path that begins with the Macomb slide, so an existing approach covers this link-up."},
+ {"route_id":"ny_grace_peak_dix_range_herd_path","skip":"The route is already the range herd path over Macomb and South Dix, so an existing approach covers this link-up."},
+ {"route_id":"ny_hough_peak_dix_range_herd_path","skip":"The route is already the range herd path along the crest, so an existing approach covers this link-up."},
+ {"route_id":"ny_armstrong_mountain_great_range_trail_from_the_lake_road","link_up_id":"ny_lu_gothics_armstrong_upper_wolfjaw","variant":{
+  "name":"Over Gothics (link-up)",
+  "notes":"Start from the valley parking lot and climb Gothics by the Orebed Brook Trail to the Range Trail, including the steep cabled face. This is among the steepest trail in the region, with slabs and ladders.\n\nFrom Gothics, follow the ridge down and then up again to Armstrong. An escape route drops from the Gothics–Armstrong col if the day turns out too much.\n\nThe order puts the cabled face on the way up. After Upper Wolfjaw you come down a long, gentle descent to the valley road, usually by a different trail from the one you climbed.",
+  "hazards":["Steep slabs, ladders and cables on Gothics","Wrong turn onto Pyramid Peak near the Gothics junction","Long, demanding day with a single escape point"],
+  "whyThisWay":"Take it when you want Gothics and Upper Wolfjaw in the same loop, climbing the cabled face instead of descending it."}},
+ {"route_id":"ny_upper_wolfjaw_mountain_wedge_brook_trail","link_up_id":"ny_lu_gothics_armstrong_upper_wolfjaw","variant":{
+  "name":"Over Gothics and Armstrong (link-up)",
+  "notes":"Start from the valley parking lot and climb Gothics by the Orebed Brook Trail to the Range Trail, using the steep cabled section on the way up.\n\nFrom Gothics, follow the ridge over Armstrong, going down and up again, then continue along the ridge to Upper Wolfjaw.\n\nCompared with the direct approach, you descend after Upper Wolfjaw by a long but not steep route to the valley road, usually a different trail from the one used for the climb, which makes this a loop.",
+  "hazards":["Steep slabs, ladders and cables on Gothics","Wrong turn onto Pyramid Peak near the Gothics junction","Long day with ups and downs along the ridge"],
+  "whyThisWay":"Take it when you want the three-summit loop instead of going straight up Upper Wolfjaw from the valley."}},
+ {"route_id":"ny_lower_wolfjaw_wedge_brook_and_range_trail_from_st_huberts","link_up_id":"ny_lu_great_range_traverse","variant":{
+  "name":"Along the ridge from Hedgehog (link-up)",
+  "notes":"The traverse starts from the Rooster Comb trailhead on the Keene Valley side, and the Range Trail leads over Hedgehog first. Rooster Comb is only a short optional spur.\n\nFrom Hedgehog, follow the ridge trail over steep ups and downs to Lower Wolfjaw. Expect steep, slow trail with some scrambling and few places to filter water.\n\nCompared with the direct approach, this is a point-to-point day: you do not come back to this trailhead and arrange a second car or ride at the far end.",
+  "hazards":["Steep ups and downs between summits","Little water to filter along the ridge","Slow pace and false summits"],
+  "whyThisWay":"Take it when Lower Wolfjaw is one stop on the full ridge walk rather than a valley out-and-back."}},
+ {"route_id":"ny_upper_wolfjaw_mountain_wedge_brook_trail","link_up_id":"ny_lu_great_range_traverse","variant":{
+  "name":"Along the ridge from Lower Wolfjaw (link-up)",
+  "notes":"The traverse starts at the Rooster Comb trailhead and follows the Range Trail over Hedgehog and Lower Wolfjaw before this peak.\n\nFrom Lower Wolfjaw, continue along the ridge to Upper Wolfjaw, crossing a narrow, knife-like section between the two summits. Expect steep, slow trail with scrambling.\n\nCompared with the direct approach, the day is point-to-point and ends over Marcy with a long valley trail of about nine miles to the far trailhead, so you need a second car or ride.",
+  "hazards":["Narrow, knife-like section between the two Wolfjaws","Steep trail with scrambling","Few places to filter water"],
+  "whyThisWay":"Take it when Upper Wolfjaw is one stop on the full ridge walk rather than a valley out-and-back."}},
+ {"route_id":"ny_armstrong_mountain_great_range_trail_from_the_lake_road","link_up_id":"ny_lu_great_range_traverse","variant":{
+  "name":"Along the ridge from Upper Wolfjaw (link-up)",
+  "notes":"The traverse starts at the Rooster Comb trailhead and follows the Range Trail over Hedgehog, Lower Wolfjaw and Upper Wolfjaw.\n\nFrom Upper Wolfjaw, carry on along the ridge to Armstrong, watching for confusing junctions in the notch.\n\nCompared with the direct approach, you do not return to the Lake Road: the ridge continues on to Gothics and beyond, ending at Marcy with a long valley trail of about nine miles to the far trailhead.",
+  "hazards":["Confusing junctions in the notch","Steep, slow trail with scrambling","Few places to filter water"],
+  "whyThisWay":"Take it when Armstrong is a stop on the full ridge walk rather than a side trip from the Lake Road."}},
+ {"route_id":"ny_gothics_beaver_meadow_falls_trail_to_the_range_trail","link_up_id":"ny_lu_great_range_traverse","variant":{
+  "name":"Along the ridge from Armstrong (link-up)",
+  "notes":"The traverse starts at the Rooster Comb trailhead and follows the Range Trail over Hedgehog, both Wolfjaws and Armstrong.\n\nFrom Armstrong, the Range Trail climbs the steep, exposed southeast face of Gothics, which has a cabled section. Expect slabs and exposure.\n\nCompared with the direct approach, you come to Gothics from the ridge and keep going toward Saddleback, Basin, Haystack and Marcy, ending with a long valley trail of about nine miles instead of a return down the approach.",
+  "hazards":["Steep, exposed cabled face","Slabs that are slow in wet weather","Few places to filter water"],
+  "whyThisWay":"Take it when Gothics is one summit of the full ridge walk rather than the end of a valley climb."}},
+ {"route_id":"ny_mount_haystack_phelps_trail_from_the_garden","link_up_id":"ny_lu_great_range_traverse","variant":{
+  "name":"Along the ridge from Basin (link-up)",
+  "notes":"The traverse starts at the Rooster Comb trailhead and follows the Range Trail over Hedgehog, both Wolfjaws, Armstrong, Gothics, Saddleback and Basin.\n\nFrom Basin, continue along the crest past Little Haystack, then take the side trail to the second highest peak, Haystack. After that the route joins the main trail to Marcy.\n\nCompared with the direct approach, you do not use the Phelps Trail from The Garden; the ridge ends on Marcy and a long valley trail of about nine miles to the far trailhead, with a second car or ride.",
+  "hazards":["Endless cols and false summits","Bare, steep rock between Saddleback and Basin","Few places to filter water","Long day with exposed slabs"],
+  "whyThisWay":"Take it when Haystack is one stop near the end of the full ridge walk rather than a Phelps Trail day."}},
+ {"route_id":"ny_algonquin_van_hoevenberg_and_macintyre_range_trails","link_up_id":"ny_lu_macintyre_wright_algonquin_iroquois","variant":{
+  "name":"Over Wright Peak (link-up)",
+  "notes":"Start from the trailhead and follow the main Algonquin trail to the short spur for Wright Peak, a very steep slab marked with paint and cairns. Most parties take this spur first.\n\nFrom Wright, drop back down the spur to the junction, then climb the steep upper trail to Algonquin, the second highest peak in the state. It is steep hiking with scrambling, not roped climbing.\n\nCompared with the direct approach, you can then continue along the ridge to Iroquois and return over Algonquin, or drop through the pass to the lake basin and out the valley for a loop.",
+  "hazards":["Very steep slab on the Wright spur","More than a mile above treeline in wind and storms","Muddy stretches on the ridge"],
+  "whyThisWay":"Take it when you want Wright (and perhaps Iroquois) on the same day as Algonquin, starting early before the ridge storms."}},
+ {"route_id":"ny_iroquois_peak_via_algonquin_peak","skip":"The route is already the way over Algonquin, so an existing approach covers this link-up."},
+ {"route_id":"ny_couchsachraga_peak_via_santanoni_ridge","skip":"The route is already the way over Santanoni along the ridge, so an existing approach covers this link-up."},
+ {"route_id":"ny_panther_peak_panther_brook_herd_path","link_up_id":"ny_lu_santanoni_range","variant":{
+  "name":"Over Santanoni and Couchsachraga (link-up)",
+  "notes":"Start at the Upper Works parking area and walk the old road, then the foot trail toward Bradley Pond. The Santanoni Express herd path leaves the trail near a brook with cascades and leads to Santanoni's summit.\n\nFrom Santanoni, Couchsachraga is an out-and-back on the herd path from the Times Square col. Return along the ridge to the col, then go down to a wet saddle and up again, which is the hardest part. Then continue to the next ridge junction and the short spur to Panther.\n\nCompared with the direct approach, you descend Panther steeply over boulders to Bradley Pond and walk out, making a loop.",
+  "hazards":["Unmarked herd paths needing map, compass and cairns","Wet saddle and a hard return climb from Couchsachraga","Steep loose rock and boulders on the Panther descent"],
+  "whyThisWay":"Take it when you want all three Santanoni Range peaks in one long day or overnight, ending with a loop."}}
+]

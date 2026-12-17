@@ -1,0 +1,33 @@
+{
+ "nm_the_point": {
+  "_expect": {"name": "The Point", "region": "New Mexico"},
+  "blurb": "The Point is a crag near Roy. It has five roped routes graded from 5.10 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/127211690/the-point", "https://www.mountainproject.com/area/127211593/lower-mills-canyon"]}
+ },
+ "nm_sugarloaf_east_wall": {
+  "_expect": {"name": "Sugarloaf East Wall", "region": "New Mexico"},
+  "blurb": "Sugarloaf East Wall is a crag near Las Cruces. It has five roped routes graded from 5.9 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/113658517/sugarloaf-east-wall", "https://www.mountainproject.com/area/108254627/sugarloaf-area"]}
+ },
+ "nm_tree_boulder": {
+  "_expect": {"name": "Tree Boulder", "region": "New Mexico"},
+  "blurb": "Tree Boulder is a bouldering spot near Socorro. It has five problems graded from V0 to V4.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114237517/tree-boulder", "https://www.mountainproject.com/area/107116187/waterfall-area-bouldering"]}
+ },
+ "nm_try_angular_area": {
+  "_expect": {"name": "Try Angular Area", "region": "New Mexico"},
+  "blurb": "Try Angular Area is a bouldering spot near Roy. It has five problems graded from V1 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/118686470/try-angular-area", "https://www.mountainproject.com/area/117878671/the-jumbles"]}
+ },
+ "nm_waterfall_wall_underhang": {
+  "_expect": {"name": "Waterfall Wall/Underhang", "region": "New Mexico"},
+  "blurb": "Waterfall Wall/Underhang is a bouldering spot near Socorro. It has five problems graded from V1 to V3.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107116196/waterfall-wallunderhang", "https://www.mountainproject.com/area/107116187/waterfall-area-bouldering"]}
+ },
+ "_skipped": {
+  "nm_ta_48": "Los Alamos National Laboratory technical area (DOE land)",
+  "nm_tree_slab": "under The Pond (excluded parent)",
+  "nm_torture_chamber_the": "page lists only two real problems (other two are open projects) against input count of five; count would mislead"
+ },
+ "_conflicts": {}
+}

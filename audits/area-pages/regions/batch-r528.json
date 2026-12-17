@@ -1,0 +1,36 @@
+{
+ "wy_periodic_table": {
+  "_expect": {
+   "name": "Periodic Table",
+   "region": "Wyoming"
+  },
+  "blurb": "The Periodic Table is a limestone fin in Swift Creek Canyon, just east of Afton, Wyoming. Sport climbing dominates, with a few trad lines, and most routes sit between 5.11 and 5.12, with some 5.13 and a handful of easier lines. The stone is clean and the climbing is steep, from vertical to slightly overhanging, with pockets, crimps and thin sections. Most of the climbing faces west, so mornings are shaded and the sun arrives after about 1:30 in the afternoon, while The Dark Room stays in shade all day. Precious Metals Wall holds the most climbs, followed by H2O Wall, Helium Wall and Free Radicals. Helium Wall is where the hardest lines are, and Free Radicals has pitches longer than 30 meters.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123669033/periodic-table",
+    "https://www.mountainproject.com/area/124679782/precious-metals-wall",
+    "https://www.mountainproject.com/area/106000057/swift-creek-canyon"
+   ]
+  }
+ },
+ "az_east_twin_butte": {
+  "_expect": {
+   "name": "East Twin Butte",
+   "region": "Arizona"
+  },
+  "blurb": "East Twin Butte is part of the Twin Butte formation near Sedona, Arizona, and has spires and buttresses. Trad climbing dominates, with only a few sport routes, and many of the lines are multi-pitch. Routes run from about 5.8 to 5.12, with the bulk in the 5.10 and 5.11 range. Church Spires Area holds the most climbs, and its Church Wall faces due south, so it is sunny. Vatican and Trundler’s Buttress are smaller trad areas.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112517393/east-twin-butte",
+    "https://www.mountainproject.com/area/105808350/church-spires-area",
+    "https://www.mountainproject.com/area/105814703"
+   ]
+  }
+ },
+ "_skipped": {
+  "yt_golden_canyon": "only one fetched page about Golden Canyon itself; the second fetched page was about the whole territory, and the others were refused or never mentioned it",
+  "al_tourist_wall": "no fetched page describes a Tourist Wall in Little River Canyon; the pages fetched for that canyon never mention it and the Tourist Wall page found is in British Columbia",
+  "az_navajolands": "pages say climbing is not permitted on Navajo Nation land",
+  "wy_jackson_hole_mountain_resort": "Second source is a local news story about a guidebook; only one real page."
+ }
+}

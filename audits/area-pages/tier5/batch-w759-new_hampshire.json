@@ -1,0 +1,18 @@
+{
+ "nh_the_nook": {"_expect": {"name": "The Nook", "region": "New Hampshire"},
+  "blurb": "The Nook is a crag near Woodstock. It has five roped routes graded from 5.7 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120838020/the-nook", "https://www.mountainproject.com/area/120706547/russell-crags-in-merriam-woods"]}},
+ "nh_g_spot_lower_wall": {"_expect": {"name": "G-spot- Lower Wall", "region": "New Hampshire"},
+  "blurb": "G-spot- Lower Wall is a crag near Rumney. It has five roped routes graded from 5.5 to 5.9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122601263/g-spot-lower-wall", "https://www.mountainproject.com/area/106441295/the-g-spot"]}},
+ "nh_06_diesel_boulder": {"_expect": {"name": "Diesel Boulder", "region": "New Hampshire"},
+  "blurb": "Diesel Boulder is a bouldering spot near North Conway. It has five problems graded from V7 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/126197499/diesel-boulder", "https://www.mountainproject.com/area/126197256/diesel-group-of-bldrs"]}},
+ "_skipped": {
+  "nh_main_area": "Mt. Avalon Main Area: page location (Avalon, 44.20,-71.42) is far from input coords (44.04,-71.12), and the approach starts along the railroad station/Willard Trail near the tracks",
+  "nh_04_east_face_lower": "Mt. Willard East Face Lower: parent page says the railroad tracks approach is no longer allowed (No Trespassing); railroad access",
+  "nh_trollville_duckshead_ice": "Trollville (Duckshead): access box says park carefully and quietly (neighbour/low-profile note); unsure",
+  "nh_main_cliff_the_roofs": "under Dumplingtown Hill (skip list)",
+  "nh_big_boulder_the": "under Dumplingtown Hill area (skip list)"
+ }
+}

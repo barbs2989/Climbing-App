@@ -1,0 +1,58 @@
+{
+ "nh_main_cliff_area": {
+  "_expect": {
+   "name": "Main Cliff Area",
+   "region": "New Hampshire"
+  },
+  "blurb": "Main Cliff Area is a sport cliff in Merriam Woods, near Woodstock and Lincoln in New Hampshire's White Mountains. Every climb is sport, bolted with stainless glue-ins, and grades run from 5.7 to 5.13, with most in the 5.11 and 5.12 range. Ledges and terraces cut across the cliff, so routes vary in length and character. Jeremy's Wall - Main Cliff upper right holds the most climbs; its routes are mostly around 100 feet and sit side by side, mixing steep climbing with lower-angle footwork beneath a large roof over the central section. Meat Alcove is a smaller section.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120947498/main-cliff-area",
+    "https://www.mountainproject.com/area/120762322/jeremys-wall-main-cliff-upper-right"
+   ]
+  }
+ },
+ "nh_mount_forist": {
+  "_expect": {
+   "name": "Mount Forist",
+   "region": "New Hampshire"
+  },
+  "blurb": "Mount Forist is a large slab behind downtown Berlin, in New Hampshire's Great North Woods region. Climbing is a mix of trad and sport, with grades from 5.6 to 5.9 and the 5.7s the most common. Most routes take some gear but carry bolts where they are needed, and about a quarter are sport-bolted; a few fully bolted routes have spacing too wide to count as sport. Middle Forist Area holds the most climbs, mostly in the 5.7 to 5.8+ range and mostly one pitch, with a few that run two to five pitches. Madigan Area and South End come next.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111983873/mount-forist",
+    "https://www.mountainproject.com/area/112027465/middle-forist-area"
+   ]
+  }
+ },
+ "nh_sweet_trail_boulders": {
+  "_expect": {
+   "name": "Sweet Trail Boulders",
+   "region": "New Hampshire"
+  },
+  "blurb": "Sweet Trail Boulders are strung along a 4.3-mile hiking trail in the Newmarket and Durham area of New Hampshire's Seacoast, which leads from Durham down to Great Bay at Newmarket. The trail passes wetlands, forest of varying density and small hills, with ledges and boulders along several stretches. Dame Road divides it into Sweet Trail North, which holds the most problems, and Sweet Trail South. In the south half, boulders and ledges are scattered the whole way, with the most near the Dame Road end. It is all bouldering, mostly V0 to V2 with a few V4s.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121803560/sweet-trail-boulders",
+    "https://www.mountainproject.com/area/121802953/sweet-trail-south-dame-to-bay"
+   ]
+  }
+ },
+ "nh_welch_and_dickie_boulders": {
+  "_expect": {
+   "name": "Welch and Dickie Boulders",
+   "region": "New Hampshire"
+  },
+  "blurb": "Welch and Dickie Boulders is a bouldering-only area in Waterville Valley, New Hampshire, arranged in three bowls on the hillside. The rock is granite that runs from grainy to perfect, and the boulders are well featured, from big blocks to small sit-start-only problems. Lower Bowl is the main area and holds the most problems, Upper Bowl comes next, and Mid Bowl has fewer, with boulders that are more spread out and partly hidden in the trees. Boulders continue uphill for almost a quarter mile toward the summit cliffs. Grades run from V1 to V7, with V3 the most common.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108437094/welch-and-dickie-boulders",
+    "https://www.mountainproject.com/area/108617234/mid-bowl"
+   ]
+  }
+ },
+ "_skipped": {
+  "nh_woodchuck_bouldering": "Could not find two fetchable pages about this boulder area; only a single-boulder page and parent-cliff pages turned up.",
+  "nj_mountainside_park": "No page about Mountainside Park itself; the only fetched page (the North Central NJ bouldering parent) says little and states climbing is not generally permitted on some county parks, ownership of this one unstated."
+ }
+}

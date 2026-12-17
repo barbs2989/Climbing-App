@@ -1,0 +1,47 @@
+{
+ "wy_downtown": {
+  "_expect": {
+   "name": "Downtown",
+   "region": "Wyoming"
+  },
+  "blurb": "Downtown is a sport climbing cliff in the upper part of Ten Sleep Canyon in Wyoming, on the north side of the road near the Switchback. Every climb here is sport, and the grades run from 5.10 to 5.13, spread fairly evenly with the most at 5.12. The rock is pocketed, and The Nugget is steep. The cliff catches sun in the morning and falls into shade through the afternoon. The cliff splits into five sectors. John Henry Grotto holds the most climbs and sits toward the left end, followed by Coolsville, The Cigar and Vulvus Godzilicus, with The Nugget the smallest of them.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107059743/downtown",
+    "https://thetopo.com/crags/ten-sleep-downtown"
+   ]
+  }
+ },
+ "yt_roadside_crags": {
+  "_expect": {
+   "name": "Roadside Crags",
+   "region": "Yukon"
+  },
+  "blurb": "Roadside Crags is a group of sunny limestone sport crags near Mount White off the Alaska Highway in the Yukon. The stone is sharp and solid, and every route here is bolted sport. Most of the climbs fall at 5.10 and 5.11, with a smaller set of easier lines starting around 5.6 and a couple of 5.12s. Three crags make up the area. 3 Bolt Wonderland holds the most climbs, followed by Naked Grotto and Pika Palace. Pika Palace is a small crag right beside 3 Bolt Wonderland, and its routes climb a detached giant flake.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109430729/mount-white",
+    "https://www.mountainproject.com/v/pika-palace/109430893"
+   ]
+  }
+ },
+ "ab_emerald_lake": {
+  "_expect": {
+   "name": "Emerald Lake",
+   "region": "Alberta"
+  },
+  "blurb": "Emerald Lake is a limestone cliff area near Crowsnest Lake, in the Crowsnest Pass of Alberta. The cliff faces northeast. Almost all of the climbing is bolted sport, split between single-pitch routes and multipitch lines, with a few trad routes and one aid line as well. Grades are concentrated at 5.10, with easier and harder routes on either side. The Single Pitch (ground level) section holds the most climbs, followed by Multipitch (ground level). The single-pitch crag is mostly in shade and can be windy at times.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123578954/emerald-lake",
+    "https://www.mountainproject.com/area/122941922/single-pitch-ground-level",
+    "https://www.mountainproject.com/area/119507729/emerald-lake"
+   ]
+  }
+ },
+ "_skipped": {
+  "wy_rock_shop_the": "only the Mountain Project page describes The Rock Shop itself; the other page found does not clearly cover it and no second page loaded",
+  "yt_eagle_s_nest": "no fetchable page mentioning Eagle's Nest or its Crevice sectors near Whitehorse; only search snippets and parent-level pages",
+  "al_steele": "Too thin: one cliff page plus a club project page; blurb under the word minimum after cuts."
+ }
+}

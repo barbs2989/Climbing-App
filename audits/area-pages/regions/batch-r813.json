@@ -1,0 +1,34 @@
+{
+ "wy_highway_16_granite": {
+  "_expect": {
+   "name": "Highway 16 granite",
+   "region": "Wyoming"
+  },
+  "blurb": "Highway 16 granite is a scattering of small outcrops in the Eastern Big Horns of Wyoming, along the road outside Buffalo. The 23 climbs mix sport, trad, bouldering and a couple of top ropes, with most routes between 5.9 and 5.11, a few easier lines and some V3 problems. The Enormodome holds the most climbs, and Crazy Woman Canyon has a few more. Powder River Pass sits at the highest point of the highway and has easy trad lines with no fixed anchors.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112173187/highway-16-granite",
+    "https://mountainproject.com/area/124587506/powder-river-pass"
+   ]
+  }
+ },
+ "wy_sugar_loaf": {
+  "_expect": {
+   "name": "Sugar Loaf",
+   "region": "Wyoming"
+  },
+  "blurb": "Sugar Loaf is a sweeping white dome in the Laramie Range of southeastern Wyoming. Its 23 routes split between sport and trad, running from 5.6 to 5.11, with the bulk of them between 5.8 and 5.10. South Face Base holds the most climbs and is the steepest part of the slab, where thin, crimpy face climbs share the wall with lines that follow cracks, corners and bulges. Northeast Shoulder and Sugar Cube each have a few trad routes, and South East Corner has a single trad line.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107472208/sugar-loaf",
+    "https://www.mountainproject.com/area/108918266/south-face-base"
+   ]
+  }
+ },
+ "_skipped": {
+  "yt_mcintyre_creek_fish_lake_rd": "No fetchable page found that describes McIntyre Bluffs or the area's climbing (thecrag returned 403, Mountain Project area pages not located); only search snippets and government planning pages that never mention climbing.",
+  "ak_byron_glacier_bouldering": "Only one fetched page (a single-sub-area Mountain Project page for The Trolls) mentions bouldering; the Forest Service trail page never mentions climbing.",
+  "ak_long_lake_revised": "Only one fetched page (Lower Long Lake Boulders, a single sub-area); the second candidate redirected away and no other page could be fetched.",
+  "ak_fairangel_gap_and_valley": "No page about the region itself; both sources are single sub-area pages."
+ }
+}

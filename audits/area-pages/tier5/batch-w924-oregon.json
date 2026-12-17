@@ -1,0 +1,21 @@
+{
+ "or_stevens_cave": {
+  "_expect": {"name": "Stevens Cave", "region": "Oregon"},
+  "blurb": "Stevens Cave is a bouldering spot near Bend. It has seven problems graded from V4 to V9.",
+  "review": {"sources": ["https://www.mountainproject.com/area/116352619/stevens-cave", "https://www.mountainproject.com/area/114430274/bend-area"]}
+ },
+ "or_overhang_boulder": {
+  "_expect": {"name": "Overhang Boulder", "region": "Oregon"},
+  "blurb": "Overhang Boulder is a bouldering spot near Bend. It has seven problems graded from V0 to V7.",
+  "review": {"sources": ["https://www.mountainproject.com/area/122462888/overhang-boulder", "https://www.mountainproject.com/area/114529132/mile-marker-5"]}
+ },
+ "_skipped": {
+  "or_inca_rock": "access: parent page The Callahans says drive-in and walk-in permits are required",
+  "or_boombox_juniper_slab_the": "list rests on placeholder entries (several 'V-easy' problems)",
+  "or_dig_dug_boulder": "private land: parent Clear Cut Boulders page says the boulders are on the same private property as the main garden area, with a limited-parking access note",
+  "or_treehouse_boulder": "place unsure: Quartzville corridor, no incorporated town within about 20 km (Detroit about 22 km); page also names a former miners camp",
+  "or_rift_left_amnesiac": "own page lists only two climbs against an input count of seven; stored grades do not match the page",
+  "or_west_climbs": "identity unsure and mixed: no matching page found; nearest match (Cline Falls West) is a bouldering sub-area of a crag that mixes boulders and roped routes, input says sport and trad"
+ },
+ "_conflicts": {}
+}

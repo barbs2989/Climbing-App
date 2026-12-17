@@ -1,0 +1,680 @@
+{
+ "skip_reasons": {
+  "qc_1_gauche_homofun": "text uses two numbering schemes (original P1-P3 and a reorganised P1-P2) so it cannot be mapped to the stored count without relabelling",
+  "qc_15_droite_aragog": "terse: one grade per pitch and a single sentence each; too thin to trust",
+  "qc_3_droite_glissade_d_ulysse": "text numbering is inconsistent (no P6, P7 appears twice); would need relabelling to match nine pitches"
+ },
+ "qc_1_amphitheatre_faucon_rouge_directe": {
+  "area": "qc_1_amphitheatre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "gear anchor",
+    "notes": "Reach the first belay of the Amphitheatre route by whatever line you like."
+   },
+   {
+    "pitch": "2",
+    "anchor": "gear anchor",
+    "notes": "Directly left of the first belay, cross a large ramp for about 10-15 metres. The next anchor is built on a small platform where the ramp ends, and it is slightly tricky to set up."
+   },
+   {
+    "pitch": "3",
+    "anchor": "tree",
+    "notes": "Straight up to an old bird nest, then commit to the crack above the small overhang. Very atmospheric."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117956581"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117956581": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_1_amphitheatre_faucon_rouge_directe.txt"
+   },
+   "changed": "Three pitches written. No grades, lengths or bolt counts are given. Pitch 1 only says to reach the first belay of a neighbouring route by any line.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "qc_1_gauche_contr_le_parental": {
+  "area": "qc_1_gauche",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 40,
+    "notes": "Start in a small vertical 5.9+ crack and take a more or less direct line up to the ledge beneath the big wall. Go left to a diagonal crack system shared with a neighbouring route, then below a small roof-dihedral go right and follow the dihedral to the belay ledge right of the smooth wall. An odd 5.9+ crux gets you onto the ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 40,
+    "notes": "Straight up the small vertical dihedral (5.10b, 2 bolts), slightly left over an overhanging wall (3 bolts, 5.9), then a vertical wall with small airy holds to an alcove. Continue a little right and mostly straight past two more bolts to a roof, pass it on the left, and reach the third anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11a",
+    "lengthM": 15,
+    "bolts": 1,
+    "crux": true,
+    "notes": "Follow the crack to a small dihedral that has a roof to its left (one bolt). Over the roof is the crux; then a horizontal crack to the left and straight to the anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119286912"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119286912": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_1_gauche_contr_le_parental.txt"
+   },
+   "changed": "Three pitches written with grades and lengths as stated.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "qc_1_gauche_de_toute_beaut_aka_la_toute_bolt_e": {
+  "area": "qc_1_gauche",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "anchor": "2 glue-ins",
+    "notes": "Rated PG. Start on large, not obvious textures to a ledge 15 m up. Climb onto the ramp above and use it to cross left, gaining a bit of height to spot the next glue-in. Two glue-ins at the base of a long arete make up the anchor. Careful on the leftward ramp traverse."
+   },
+   {
+    "pitch": "2-3",
+    "grade": "5.10a",
+    "lengthM": 55,
+    "notes": "Two options from the anchor: harder on the left, easier by the ramp on the right. They meet on the arete, and the next 25 m go straight up. Where the arete ends, get past the roof over the rappel station, angle up and left to a ledge, then go straight up to a second ledge and the anchor."
+   },
+   {
+    "pitch": "4-5",
+    "grade": "5.8",
+    "lengthM": 50,
+    "notes": "Cross left to the large chimney, a nice technical passage that opens at the foot of a last big face. A long stretch of climbing brings you to the summit ledge beside the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109293106"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109293106": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_1_gauche_de_toute_beaut_aka_la_toute_bolt_e.txt"
+   },
+   "changed": "Three entries written following the text grouping (1, 2-3, 4-5). Rappel table skipped: intermediate rappel anchors are mentioned without a station list.",
+   "pitch_count_found": 3,
+   "other_findings": "Text groups pitches 2-3 and 4-5 as single entries; stored count is 5."
+  }
+ },
+ "qc_1_gauche_grimpe_dans_le_piton": {
+  "area": "qc_1_gauche",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7+",
+    "lengthM": 20,
+    "notes": "Climb the cracked face (step right after the start) to the trees, then follow the path left for about 20 m to the start of pitch 2."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "lengthM": 30,
+    "anchor": "gear anchor on the big ledge",
+    "notes": "Rated PG. A dihedral broken by small ledges leads to trees and a short bolted vertical wall (a belay is possible there, but pushing on is better). Continue to the broad ledge beneath the main wall and make a gear anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9+",
+    "lengthM": 30,
+    "notes": "Begin in a dihedral that faces right, then pull onto a narrow shelf after a few metres. The bolt in front marks the first pitch of the neighbouring route; this route instead traverses level to the right onto an easy ramp ending at a small roof. A big bucket on the left gives access to the anchor of the large smooth dihedral. A real route-finding problem."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9+",
+    "lengthM": 30,
+    "bolts": 2,
+    "notes": "A leftward traverse pitch. Step from the anchor back onto the ramp on the left (2 bolts) and follow it until a large corner forces a downward bypass. After it, climb a slab with no obvious protection, then keep left on the rising ramp to bridge the traverse over the gap with small cams."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Follow the long crack straight toward the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119286846"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119286846": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_1_gauche_grimpe_dans_le_piton.txt"
+   },
+   "changed": "Five pitches written with grades and lengths as stated. Bolt counts only where given.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "qc_1_gauche_la_l_gende_personelle": {
+  "area": "qc_1_gauche",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 35,
+    "anchor": "bolts",
+    "notes": "The start is marked by two horizontal cracks crossed by a diagonal one; climb that crack system. Leave it for two slab steps and reach a wide crack that ends at a vegetated island."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 20,
+    "anchor": "bolted anchor",
+    "notes": "Take the crack that leans left to reach a long horizontal one, then make the big traverse to a ledge equipped with a bolted anchor. Protect the second carefully on the traverse."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 30,
+    "notes": "A short crack to a stance, where a 120 cm sling is crucial before the first bolt. Traverse to large flakes and follow them with some zigzags to a belay atop a horn. Use alpine draws to limit drag."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 40,
+    "anchor": "bolted anchor",
+    "notes": "Up the dihedral, then take the first obvious crack breaking left, a splitter hand crack in an exposed position. The last 15 m trace a big Z, so manage drag. A little further on, a chain anchor on a tree, reached by a brief scramble, gives access to the summit plateau."
+   }
+  ],
+  "rappel_detail": [
+   {
+    "n": 1,
+    "lengthM": 60,
+    "station": "Summit",
+    "notes": "Rappel to the pitch 2 anchor on the wooded ledge."
+   },
+   {
+    "n": 2,
+    "lengthM": 50,
+    "station": "Top of pitch 2",
+    "notes": "Rappel to the ground."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201282264"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201282264": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_1_gauche_la_l_gende_personelle.txt"
+   },
+   "changed": "Four pitches written with lengths as stated; no per-pitch grades are given. Rappel table from the stated two-stage descent.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "qc_1_gauche_purgatoire": {
+  "area": "qc_1_gauche",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a/b",
+    "lengthM": 30,
+    "bolts": 1,
+    "notes": "From the foot of the main wall go straight into the right-facing dihedral, clip a bolt to a large block, then climb diagonally right to the anchor inside the big smooth dihedral."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c/d",
+    "lengthM": 25,
+    "crux": true,
+    "notes": "Re-establish on the left-hand ramp as for the neighbouring route, but continue straight up the vertical dihedral on bolts. After the third bolt, move right to a crack leading to the anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a/b",
+    "lengthM": 20,
+    "notes": "The main dihedral, slightly overhanging, with loose blocks now removed so it is stable."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119286872"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119286872": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_1_gauche_purgatoire.txt"
+   },
+   "changed": "Three pitches written with grades and lengths as stated.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "qc_1_gauche_th_orie_des_cordes_aka_bicurieux": {
+  "area": "qc_1_gauche",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10+",
+    "lengthM": 40,
+    "anchor": "bolted anchor",
+    "notes": "Start on broken rock to a vegetated ledge, take the ramp to an obvious corner (some chimney moves are possible), then delicately traverse right under the roof. The anchor was moved two metres higher in 2018, so the pitch is full length without a hanging belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b/c",
+    "lengthM": 25,
+    "crux": true,
+    "anchor": "bolted anchor on a small ledge",
+    "notes": "Make a few moves up the corner over the anchor, then go right toward the orange arch. The technical crux is over the roof, followed by a long finger and layback crack. Bypass a second roof on the right."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10+",
+    "lengthM": 30,
+    "anchor": "bolted anchor",
+    "notes": "Climb the corner to a cavity, reach for a hold midway across the face and mantle up three good shelves. Complete the corner and ease off on slab to the anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/115364911"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115364911": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_1_gauche_th_orie_des_cordes_aka_bicurieux.txt"
+   },
+   "changed": "Three pitches written with grades and lengths as stated. No rappel table: three rappels with a single 60 m rope are mentioned without stations.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "qc_1_gauche_tr_sor_cache": {
+  "area": "qc_1_gauche",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "bolts": 3,
+    "anchor": "gear belay after the off-width",
+    "notes": "Rated 5.10 or 5.10+. Take the ramp onto the ridge, then shift across, keeping low, toward a fine crack far to the right. Belay on gear after the off-width section."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 30,
+    "bolts": 1,
+    "anchor": "2 glue-ins",
+    "notes": "Enjoy a great 5.8 crack, take a breath, pull the roof, and stroll to the belay. The rappel station is right, in the trees."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109225790"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109225790": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_1_gauche_tr_sor_cache.txt"
+   },
+   "changed": "Two pitches written. Pitch 1 grade is given as a pair in the text, so no single grade is written. No rappel table: only the rappel route is described.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "qc_1_gauche_transcanadienne": {
+  "area": "qc_1_gauche",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 40,
+    "bolts": 8,
+    "notes": "Slab climbing on bolts. The line is obvious, though the moves are not always."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "lengthM": 30,
+    "notes": "A big flake and diagonal crack (easy) to a large ledge, then the face (harder) to a ramp, up the ramp, and another face diagonally to the anchor. Use long slings. Six or seven bolts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10-",
+    "lengthM": 35,
+    "bolts": 7,
+    "anchor": "tree",
+    "notes": "Up a tiny dihedral and face to a small ramp, follow it left, then a succession of little dihedrals, grooves and ridges. The final anchor is a tree next to the trail."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109293095"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109293095": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_1_gauche_transcanadienne.txt"
+   },
+   "changed": "Three pitches written with grades, lengths and bolt counts as stated.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "qc_1_gauche_vol_de_nuit": {
+  "area": "qc_1_gauche",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 40,
+    "notes": "A brief 5.9 section reaches a dihedral interrupted by a fist crack. Get onto a solid flake and cross left along a wide, sloping ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "lengthM": 50,
+    "crux": true,
+    "notes": "It begins with a slim, athletic section on bolts and then small and medium cams. Natural-gear anchor possible after 20 m. Aim for the roof, with #1 and #2 Camalots, on the main line or an easier crack to the right."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 20,
+    "bolts": 1,
+    "anchor": "2 bolts",
+    "notes": "A nice dihedral, too short. At the bolt escape left into the forest to a wall with a two-bolt anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119286760"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119286760": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_1_gauche_vol_de_nuit.txt"
+   },
+   "changed": "Three pitches written with grades and lengths as stated.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "qc_11_a_ro_tango_a_ro_tango": {
+  "area": "qc_11_a_ro_tango",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+",
+    "lengthM": 20,
+    "anchor": "bolted belay",
+    "notes": "Start in the beautiful hand crack at the back of the right-facing corner, up to the bolted belay on the ledge under the big roof."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 20,
+    "notes": "Pass the big roof on its left, then follow the broad diagonal crack to the upper right, on buckets."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109007909"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109007909": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_11_a_ro_tango_a_ro_tango.txt"
+   },
+   "changed": "Both pitches written. No rappel table: the text only gives a 30 m rappel to the ground.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "qc_15_droite_prisonnier_d_azkaban": {
+  "area": "qc_15_droite",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 20,
+    "anchor": "glue-in anchor",
+    "notes": "Follow the crack in the small dihedral; when it ends, climb the ramp to the anchor."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 33,
+    "notes": "Follow a superb crack to the top. To rappel with a 60 m rope, move right."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121456273"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121456273": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_15_droite_prisonnier_d_azkaban.txt"
+   },
+   "changed": "Two pitches written. No per-pitch grades. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "qc_2_centre_crissagus_monumentalum": {
+  "area": "qc_2_centre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c/d",
+    "lengthM": 40,
+    "anchor": "2 bolts with rappel, far left of the big ledge",
+    "notes": "Half cleaned. Climb the overhanging dihedral following a nice crack on the right face to a large overhanging crack; escape right as soon as possible to a ledge, and belay on gear to reduce drag. A fist crack a few metres higher leads to the big ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 25,
+    "anchor": "natural gear behind a huge block",
+    "notes": "From the belay cross the ledge, climb a small crack and traverse right to a slab and a right-facing dihedral. Follow it for about ten metres, watching for a hand crack splitting the wall on the left, to a nice ledge. Triple up on #1 and #2 if 5.9+ climbing is not comfortable."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "lengthM": 25,
+    "anchor": "2 bolts with rappel",
+    "notes": "Rated PG13 and only partly cleaned. A slightly overhanging crack from a small right-facing dihedral, a small ledge, then up while traversing left to a second ledge. A delicate move onto the slab (PG) takes you left of the huge block to the last anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119287287"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119287287": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_2_centre_crissagus_monumentalum.txt"
+   },
+   "changed": "Three pitches written with grades and lengths as stated.",
+   "pitch_count_found": 3,
+   "other_findings": "Text calls pitch 1 5.10c/d and \"half cleaned\"; stored route grade is 5.10b/c."
+  }
+ },
+ "qc_2_centre_en_perdre_son_latin": {
+  "area": "qc_2_centre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11++",
+    "lengthM": 40,
+    "crux": true,
+    "anchor": "2 bolts with rappel",
+    "notes": "The parallel crack on the left, then switch onto the face behind you to get to a small ledge beneath an overhanging dihedral. A technical dihedral and a horrible chimney squeeze (bring a #6) lead to the first anchor, following the crack on the right. Avoid getting the rope stuck in the crack when rappelling."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 25,
+    "anchor": "2 bolts",
+    "notes": "Start as for the second pitch of the neighbouring route, then traverse left to the main crack, keep left along an easier left-facing dihedral to the next ledge. Two old carabiners serve as rappel anchors; leave them in place."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Just a few steps to the left, a parallel crack runs up a dihedral facing left. Keep one or two #2 Camalots for the last crack. Bolts allow a 30 or 60 m rappel."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119287105"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119287105": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_2_centre_en_perdre_son_latin.txt"
+   },
+   "changed": "Three pitches written with grades and lengths as stated. Rappel table skipped: three rappels are mentioned without a station list. Pitch 1 is written as 5.11++ in the text.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "qc_2_centre_l_examen_final": {
+  "area": "qc_2_centre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 21,
+    "notes": "Up a ramp, then a flared finger crack. Short but intense."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "lengthM": 30,
+    "notes": "Up the corner, which can be wet, to a roof, then a strong layback reaches a belay ledge. It is a pumpy one."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "notes": "Finger crack and layback to a big chockstone, then pass it past a tree to reach the belay ledge under the huge corner."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.12a",
+    "crux": true,
+    "notes": "The big dihedral: stem up a corner to a bolt, continue to another bolt to the right where you traverse, then set a crucial blue TCU and go up to the anchor beneath the arch. Only one carabiner on the anchor."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10+",
+    "lengthM": 46,
+    "notes": "Crack climbing straight up to a big left-angling off-width arch. A long pitch."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113622150"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113622150": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_2_centre_l_examen_final.txt"
+   },
+   "changed": "Five pitches written. Lengths only where stated (feet to metres).",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "qc_2_centre_la_correction": {
+  "area": "qc_2_centre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 32,
+    "anchor": "gear anchor",
+    "notes": "Rated PG. From the top of the fixed ropes find a partly revegetated slab left of the wet corner. Climb left of the first cedar to a ledge, take the cleanest shallow corner to a leftward ramp, pass another cedar (consider slinging it), then step left to a ledge with a perfect crack for the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 32,
+    "anchor": "bolts on a ledge with trees",
+    "notes": "About 32 m or more. Step right along the horizontal crack, dodge the roof to the right, walk back left, and follow excellent fist-and-larger cracks. Very airy and not easy for the grade."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Left across an unprotected slab (5.7 R), then a wide crack to a 5.9 squeeze. A #6 protects the squeeze base. Build your anchor on a comfortable stance after the squeeze but before the strenuous fist pull into the alcove."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9+",
+    "anchor": "bolts",
+    "notes": "Pull the fist crack into the alcove, exit through a fun roof, and more V-shaped chimneys. A #6 is again useful."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109414562"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109414562": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_2_centre_la_correction.txt"
+   },
+   "changed": "Four pitches written. No lengths for pitches 3 and 4. No rappel table: only two 60 m rappels are mentioned.",
+   "pitch_count_found": 4,
+   "other_findings": "Text says four pitches; stored count is 5."
+  }
+ },
+ "qc_3_droite_bruns": {
+  "area": "qc_3_droite",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 58,
+    "anchor": "glue-in anchor",
+    "notes": "At the far left of the sector. A mini slab dihedral to two birches, with a possible intermediate gear belay. Climb the dihedral then the crack left of it; when it ends a diagonal crack leads right to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 40,
+    "bolts": 6,
+    "anchor": "glue-in anchor",
+    "notes": "Diagonal left along the line of bolts on the slab to a ledge; walk along it to the anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 25,
+    "crux": true,
+    "notes": "Rated PG. Start in the small finger crack; very small, delicate gear (max .75). Bring many nuts and micro-cams. Two bolts protect the crux, where the crack is too shallow. Belay on a small ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 35,
+    "notes": "One bolt protects the start, then the crack protects fully but with spaced gear. Easier than the previous pitch; the two can be combined with many micros."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "notes": "Traverse left under the small step (skip the bolt line, a 5.10 variation), then slab above the step with a bolt, into a crack system to a small ledge with excellent jams. Up the dihedral; when it closes, three bolts to the blocks, then a big ledge. A 60 m rope is flush."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "lengthM": 40,
+    "bolts": 7,
+    "anchor": "glue-in anchor",
+    "notes": "Crack above the belay leaning left, then right into a nearly horizontal crack. When it ends, slab on seven bolts, finishing in the forest to an anchor below the huge roof of the headwall."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123369065"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123369065": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_3_droite_bruns.txt"
+   },
+   "changed": "Six pitches written. Pitch 5 length is given as 60+ m so none is written. No rappel table.",
+   "pitch_count_found": 6,
+   "other_findings": ""
+  }
+ }
+}

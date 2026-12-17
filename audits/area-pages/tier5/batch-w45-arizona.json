@@ -1,0 +1,51 @@
+{
+  "az_torch_the_2": {
+    "_expect": {
+      "name": "Torch, The",
+      "region": "Arizona"
+    },
+    "blurb": "A small cluster of nine routes wrapped around a prominent rock feature in the Refuge, a valley of Hackberry Creek within Queen Creek Canyon in central Arizona, at roughly 4,000 feet. Eight lines are traditional and one is bolted. Difficulty starts around 5.7 and tops out in the low 5.11s, with a handful of 5.10s forming the core. Short, cairned trails lead to the base. Loose holds can linger even after cleaning.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/v/107382045",
+        "https://www.mountainproject.com/area/107380532/the-refuge"
+      ]
+    }
+  },
+  "az_cow_town_buttress": {
+    "_expect": {
+      "name": "Cow Town Buttress",
+      "region": "Arizona"
+    },
+    "blurb": "A sport sector at the Homestead, near 3,450 feet in central Arizona, tucked at the far end of the Rough Rider zone just before the cliff turns toward the North Buttress. Nine bolted routes, all between 5.10 and 5.11, with five of them in the 5.11 range. The face is less steep than its neighbors, so the climbing is sustained and technical instead of burly, and some lines are long. It catches sun sooner than the main wall. Breezes are stronger here than at nearby sectors.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/121150570/cow-town-buttress",
+        "https://www.mountainproject.com/area/105952411/rough-rider-zone"
+      ]
+    }
+  },
+  "az_gate_s_pass_climbs": {
+    "_expect": {
+      "name": "Gate's Pass Bouldering",
+      "region": "Arizona"
+    },
+    "blurb": "Desert bouldering in the Tucson Mountains, about a quarter hour's drive west of downtown, among Sonoran saguaro stands. It has nine problems, running from V1 to V7 with a cluster of easier ones and a few much harder lines. Boulders sit on the slope beside the road and are reached on established trails heading uphill. There are jumping cholla and rattlesnakes.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/105738028/gates-pass",
+        "https://www.mountainproject.com/area/106824861/tucson-area-bouldering"
+      ]
+    }
+  },
+  "_skipped": {
+    "az_thor_s_chasm": "no fetched page about the chasm itself: Thor's Wall page does not mention it, the openbeta pages 404, only a route page (Black Magic) names it",
+    "az_new_outfromunder_boulders": "no fetched page about a New Outfromunder Boulder: the Upper Outfromunder and Outfrumunders pages do not mention it",
+    "az_left_side": "no fetched page about Left Side itself; only the parent Insomnia East and Insomnia Canyon pages, which list it as a sub-area",
+    "az_late_boulder": "no fetched page about Late Boulder itself; Gates Pass and Tucson area pages only list it among sub-areas",
+    "az_mecca_area_northeast_face": "access sweep: Thumb Butte: all climbing closed Feb 1-Jul 15 for peregrine nesting"
+  },
+  "_conflicts": {
+    "az_mecca_area_northeast_face": "stored rock granodiorite, but https://mountainproject.com/area/105944337/thumb-butte describes Thumb Butte as a basalt butte (the Northeast Face page https://www.mountainproject.com/area/105967290/northeast-face gives no rock type); blurb names no rock and stored value left unchanged"
+  }
+}

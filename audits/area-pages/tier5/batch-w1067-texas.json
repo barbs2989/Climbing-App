@@ -1,0 +1,20 @@
+{
+ "tx_lone_wall": {
+  "_expect": {"name": "Lone Wall", "region": "Texas"},
+  "blurb": "Lone Wall is a northeast-facing bouldering spot near Crawford. It has five problems graded from V1 to V10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/107018028/lone-wall", "https://www.mountainproject.com/area/106992314/tonkawa-falls"]}
+ },
+ "tx_med_school_right": {
+  "_expect": {"name": "Med School Right", "region": "Texas"},
+  "blurb": "Med School Right is a limestone crag near San Antonio. It has five roped routes graded from 5.6 to 5.10.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120774556/med-school-right", "https://www.mountainproject.com/area/107143945/medicine-wall"]}
+ },
+ "_skipped": {
+  "tx_lizardhead_boulders": "inside a state natural area (Enchanted Rock, Little Dome)",
+  "tx_injury_wall": "inside a state natural area (Enchanted Rock, Kingdom of Zilch)",
+  "tx_burb_s_ii_boulders": "inside a state natural area (Enchanted Rock, Little Dome)",
+  "tx_bushwhack_boulders": "private land (Devil's Hollow)",
+  "tx_hueco_wall": "deep-water-solo wall (Lake Whitney)",
+  "tx_dad_boulder": "page access box says surrounded by private land; list also mixes boulder and roped grades"
+}
+}

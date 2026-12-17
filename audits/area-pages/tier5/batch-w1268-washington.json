@@ -1,0 +1,73 @@
+{
+ "wa_bikini_bottom_boulder": {
+  "_expect": {
+   "name": "Bikini Bottom Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Bikini Bottom Boulder is a bouldering spot near North Bend. It has five problems graded from V1 to V3.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/203521775/bikini-bottom-boulder",
+    "https://www.mountainproject.com/area/203500294/the-boulder-garden"
+   ]
+  }
+ },
+ "wa_britches_full_of_stitches_boulder": {
+  "_expect": {
+   "name": "Britches Full of Stitches Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Britches Full of Stitches Boulder is a bouldering spot near Skykomish. It has five problems graded from V3 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202944867/britches-full-of-stitches-boulder",
+    "https://www.mountainproject.com/area/202944793/fantasia-boulders"
+   ]
+  }
+ },
+ "wa_buzzbomb_area": {
+  "_expect": {
+   "name": "Buzzbomb Area",
+   "region": "Washington"
+  },
+  "blurb": "Buzzbomb Area is a south-facing crag near Leavenworth. It has five roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/110576869/buzzbomb-area",
+    "https://www.mountainproject.com/area/200696484/eight-mile-buttress-upper"
+   ]
+  }
+ },
+ "wa_c_east_quartz_camp": {
+  "_expect": {
+   "name": "East Quartz Camp",
+   "region": "Washington"
+  },
+  "blurb": "East Quartz Camp is a crag near North Bend. It has five roped routes graded from 5.7 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125032497/east-quartz-camp",
+    "https://www.mountainproject.com/area/124773979/quartz-camp"
+   ]
+  }
+ },
+ "wa_cereal_boulder": {
+  "_expect": {
+   "name": "Cereal Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Cereal Boulder is a granodiorite bouldering spot near Gold Bar. It has five problems graded from V2 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106558221/cereal-boulder",
+    "https://www.mountainproject.com/area/106558211/lower-gold-bar-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_c_covidian_corridor": "Skipped by place: sits under Exit 38 (Olallie), reached via the Iron Horse trail",
+  "wa_catt_crag": "Within 1.6 km (about 1.1 km) of the Bridge Creek Wall point; raptor closure buffer",
+  "wa_cave_wall": "Access Issue on its page and parent: Weyerhaeuser property permit required (Fossil Rock)"
+ },
+ "_conflicts": {}
+}

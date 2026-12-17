@@ -1,0 +1,51 @@
+{
+  "ma_ocean_cliff": {
+    "_expect": {
+      "name": "Ocean Cliff",
+      "region": "Massachusetts"
+    },
+    "blurb": "Ocean Cliff is a small granite bouldering spot on the rocky shoreline at Gloucester, on Cape Ann. It has five problems, graded between V0 and V1. The walk in is short: from the picnic tables, go down onto the shore and bear left over the rocks until the cliff comes into view.",
+    "rock": "granite",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114240863",
+        "https://www.mountainproject.com/area/105908115"
+      ]
+    }
+  },
+  "ma_high_rock": {
+    "_expect": {
+      "name": "High Rock",
+      "region": "Massachusetts"
+    },
+    "blurb": "High Rock is a granite bouldering spot in Rockport South Woods, on Cape Ann, north of Boston. It has five problems, graded V0 to V4. Parking is on Frank Street at the circle, and from the trailhead there is a short walk of a few minutes along a well-used trail.",
+    "rock": "granite",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120024897",
+        "https://www.mountainproject.com/area/113871969"
+      ]
+    }
+  },
+  "ma_nuclear_boulder": {
+    "_expect": {
+      "name": "Nuclear Boulder",
+      "region": "Massachusetts"
+    },
+    "blurb": "Nuclear Boulder is a single granite block on Cape Ann, in the Rockport and Gloucester woods off Thatcher Road. It has five problems, graded V4 to V5.",
+    "rock": "granite",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119833919",
+        "https://www.mountainproject.com/area/119833888"
+      ]
+    }
+  },
+  "_skipped": {
+    "ma_aviary_the": "Sits under Skyport > Neverland > Montague Wildlife Management Area, whose page says its land is interspersed with private property.",
+    "ma_magic_bean_boulder": "Under The Happy Valley > Montague Wildlife Management Area (private land interspersed); input coordinates also point to Ontario, not Massachusetts.",
+    "ma_irish_pride_rock": "Parent Manomet Point Bouldering page says the beaches are private and access requires contacting the poster.",
+    "ma_brewster_beachside_boulder": "Own page carries an Access Issue: private museum property with restricted free-access hours.",
+    "ma_northern_band": "Page says the road beyond the gate turns into a private drive; unclear access near residences."
+  }
+}

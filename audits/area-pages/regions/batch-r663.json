@@ -1,0 +1,46 @@
+{
+ "ny_second_set": {
+  "_expect": {
+   "name": "Second Set",
+   "region": "New York"
+  },
+  "blurb": "Second Set is one of the four boulder zones at McKenzie Pond in the Adirondacks of New York, reached by a trail from the First Set. Everything here is bouldering, with problems from V0 to V6 and most of them at V4 or easier. Second Set Boulder holds the most climbs, with Swamp 2, Swamp 1 and Second Satellite making up the other main groups. Across McKenzie Pond the rock is sharp and clean, many problems are taller than is typical elsewhere, and some landings are poor.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107414199/second-set",
+    "https://www.mountainproject.com/area/107414193/mckenzie-pond-boulders"
+   ]
+  }
+ },
+ "nc_upper_dixon": {
+  "_expect": {
+   "name": "Upper Dixon",
+   "region": "North Carolina"
+  },
+  "blurb": "Upper Dixon is the upper part of the boulder field at Dixon School Boulders on Crowders Mountain, in North Carolina's Piedmont. It covers the boulders along the main boulder trail northeast of Boulders Overlook. Everything here is bouldering, with problems from V0 to V10 and the largest group at V1. At Dixon School Boulders the rock is a metaconglomerate that carries white quartz pebbles, and the holds come mostly from weathering along cracks, seams and foliation. The area divides into Pride Lands, which holds the most climbs, and Gus’s Old School Jams.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201168558/upper-dixon",
+    "https://www.carolinaclimbers.org/climbing-areas/dixonschool.html"
+   ]
+  }
+ },
+ "pa_45_area": {
+  "_expect": {
+   "name": "45 Area",
+   "region": "Pennsylvania"
+  },
+  "blurb": "The 45 Area is a bouldering zone in Governor Dick Park, also known as Mount Gretna, in south central Pennsylvania. The boulders in the park are diabase, scattered through dense forest. The 45 Area sits in a central spot among the park's areas. Problems run from V0 to V8, with many at V0 to V2 and a few hard ones at the top end. Scarlet Lady Boulders holds the most climbs, followed by The Adjustor Boulder, Great White and Savage Boulders. Across the park, fall and spring are the main seasons, while summer brings humidity, ticks and flies.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106761332/45-area",
+    "https://www.mountainproject.com/v/mount-gretna/106746577"
+   ]
+  }
+ },
+ "_skipped": {
+  "ny_wildwood_state_park": "Only one climbing page (Mountain Project area page) could be fetched; the park-agency page never mentions climbing, and the other Bluff Boulder page fetched describes a different Long Island spot.",
+  "ok_00_entrance_boulders": "Every page found for Entrance Boulders is a different place (Arizona); no fetchable page about this Oklahoma area (theCrag blocked).",
+  "pa_hay_creek_boulders": "Only one substantive fetched page (Mountain Project); the second candidate (theCrag) returned 403 and the parent page has just a mention."
+ }
+}

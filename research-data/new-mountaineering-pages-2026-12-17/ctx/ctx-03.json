@@ -1,0 +1,448 @@
+[
+ {
+  "id": "ab_mount_temple_southwest_ridge",
+  "area_id": "ab_mount_temple",
+  "state": "Alberta",
+  "peak": "Mount Temple",
+  "route": "Southwest Ridge",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 51.3506,
+   "lng": -116.2067,
+   "elevation_ft": 11627
+  },
+  "stored": {
+   "gain_ft": 5543,
+   "dist_km": 8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Southwest Ridge (Normal Route)",
+   "grade": "Class 3",
+   "trailhead": "Moraine Lake",
+   "sources": [
+    "https://www.parks.canada.ca/pn-np/ab/banff/activ/escalade-scrambling/temple",
+    "https://www.summitpost.org/mount-temple/150408",
+    "https://en.wikipedia.org/wiki/Mount_Temple_(Alberta)"
+   ],
+   "note": "Moraine Lake, Larch Valley, Sentinel Pass, then the ridge through rock bands. Parks Canada: 16 km RT, 1,690 m, not for a first scramble. Candidate latitude was off (51.3589 vs 51.3506)."
+  }
+ },
+ {
+  "id": "ab_mount_victoria_southeast_ridge",
+  "area_id": "ab_mount_victoria",
+  "state": "Alberta",
+  "peak": "Mount Victoria",
+  "route": "Southeast Ridge",
+  "grade": null,
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 51.3769,
+   "lng": -116.3067,
+   "elevation_ft": 11365
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Southeast Ridge from Abbot Hut",
+   "grade": "Grade II (snow and rock ridge, crampons)",
+   "trailhead": "Lake Louise, Abbot Pass Hut",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Victoria_(Canada)",
+    "https://summitpost.org/south-east-ridge/210293"
+   ],
+   "note": "SummitPost South-East Ridge: starts behind Abbot Pass Hut, crampons on the ridge, 3.5-6 h from the hut, summit about an hour past the Sickle; page states no grade. Wikipedia lists South-East Ridge II as easiest. Catalog area is the north summit only; this route reaches the south (highest) summit. Backcountry permit needed."
+  }
+ },
+ {
+  "id": "ab_pilot_mountain_standard_route",
+  "area_id": "ab_pilot_mountain",
+  "state": "Alberta",
+  "peak": "Pilot Mountain",
+  "route": "Standard Route",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 51.1878,
+   "lng": -115.825,
+   "elevation_ft": 9629
+  },
+  "stored": {
+   "gain_ft": 5807,
+   "dist_km": 8.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Pilot Mountain Scramble",
+   "grade": "Class 3",
+   "trailhead": "Redearth Creek trailhead, Trans-Canada Hwy ~30 km west of Banff",
+   "sources": [
+    "https://www.summitpost.org/pilot-mountain/154549",
+    "https://bobspirko.ca/Banff/Pilot/Pilot.html",
+    "https://en.wikipedia.org/wiki/Pilot_Mountain_(Alberta)"
+   ],
+   "note": "Bob Spirko: 17.5 km RT, +1,770 m cumulative, bike up the Redearth trail then a second drainage, ledges, cairned slope; no grade stated. SummitPost: same trailhead, summit 9,629 ft, combined Pilot+Brett day ~8,400 ft. Wikipedia: difficult scramble, NW face, routefinding needed. Grade kept at Class 3 as a guess."
+  }
+ },
+ {
+  "id": "az_brown_s_peak_browns_peak_trail",
+  "area_id": "az_brown_s_peak",
+  "state": "Arizona",
+  "peak": "Browns Peak",
+  "route": "Brown's Peak Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 33.6844,
+   "lng": -111.3257,
+   "elevation_ft": 7659
+  },
+  "stored": {
+   "gain_ft": 1900,
+   "dist_km": 4.2
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Brown's Peak Trail",
+   "grade": "Class 3",
+   "trailhead": "Brown's Trail #133 trailhead, Four Peaks Wilderness",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Four_Peaks",
+    "https://summitpost.org/browns-trail-the-scree-chute/157892",
+    "https://www.hikingproject.com/trail/7079760/browns-peak"
+   ],
+   "note": "SummitPost: Brown's Trail #133 to Amethyst Trail #253 and Browns Saddle, 2.5 mi of trail, then the scree chute (class 2-4); gain just over 1,900 ft. Wikipedia: easiest route exposed class 3. Hiking Project warns the chute is not for beginners and mentions a long rough dirt road in; round-trip distance varies (about 5-5.5 mi)."
+  }
+ },
+ {
+  "id": "az_flatiron_siphon_draw_trail",
+  "area_id": "az_flatiron",
+  "state": "Arizona",
+  "peak": "Flatiron",
+  "route": "Siphon Draw Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 33.4328,
+   "lng": -111.4456,
+   "elevation_ft": 4860
+  },
+  "stored": {
+   "gain_ft": 2800,
+   "dist_km": 4.8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Siphon Draw Trail",
+   "grade": "Class 3",
+   "trailhead": "Siphon Draw Trailhead, Lost Dutchman State Park",
+   "sources": [
+    "https://summitpost.org/siphon-draw/156670",
+    "https://www.theoutbound.com/arizona/hiking/hike-siphon-draw-to-flatiron-summit"
+   ],
+   "note": "SummitPost class 3 hike/scramble, ~5-6 mi RT, ~2,800 ft; Outbound 5.6 mi, +3,415 ft with a 12-ft vertical step. Flatiron summit elevation 4,860 (SummitPost) vs 5,057 (Outbound)."
+  }
+ },
+ {
+  "id": "az_mt_humphreys_weatherford_trail",
+  "area_id": "az_mt_humphreys",
+  "state": "Arizona",
+  "peak": "Humphreys Peak",
+  "route": "Weatherford Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 35.3464,
+   "lng": -111.6778,
+   "elevation_ft": 12633
+  },
+  "stored": {
+   "gain_ft": 4609,
+   "dist_km": 17.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Weatherford Trail",
+   "grade": "Class 1",
+   "trailhead": "Schultz Tank (Schultz Pass Rd / FR 420)",
+   "sources": [
+    "https://summitpost.org/weatherford-trail/155544",
+    "https://wildpathsaz.com/weatherford-trail/"
+   ],
+   "note": "Long walk-up: about 8.7 mi to the Humphreys Trail junction, then ~0.5 mi to the summit. Round trip 18-23 mi depending on source. Distinct from the catalog's Humphreys Peak Trail."
+  }
+ },
+ {
+  "id": "az_miller_peak_miller_peak_trail",
+  "area_id": "az_miller_peak",
+  "state": "Arizona",
+  "peak": "Miller Peak",
+  "route": "Miller Peak Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 31.3929,
+   "lng": -110.2929,
+   "elevation_ft": 9470
+  },
+  "stored": {
+   "gain_ft": 3500,
+   "dist_km": 8
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Miller Peak Trail",
+   "grade": "Class 1",
+   "trailhead": "Miller Canyon Road, near Hereford (also Montezuma Pass / Carr Peak TH)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Miller_Peak_(Arizona)",
+    "https://themtsarecalling.com/find-a-trip-report/azalpine/"
+   ],
+   "note": "Wikipedia: several trails, 9-11 mi RT, ~3,500 ft; trip-report table: class 1, 12.2 mi, 4,050 ft. Figures vary by trailhead."
+  }
+ },
+ {
+  "id": "az_mount_wrightson_old_baldy_trail",
+  "area_id": "az_mount_wrightson",
+  "state": "Arizona",
+  "peak": "Mount Wrightson",
+  "route": "Old Baldy Trail",
+  "grade": "Class 1",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 31.696,
+   "lng": -110.8482,
+   "elevation_ft": 9456
+  },
+  "stored": {
+   "gain_ft": 4575,
+   "dist_km": 9.7
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Crest Trail / Old Baldy Trail",
+   "grade": "Class 1",
+   "trailhead": "Madera Canyon",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Wrightson",
+    "https://themtsarecalling.com/find-a-trip-report/azalpine/"
+   ],
+   "note": "Old Baldy Trail is the shortest (~5.4 mi one way, 4,000+ ft); Super Trail is longer (8.1 mi). Wikipedia does not mention a 'Crest Trail' — the commonly used name is Old Baldy Trail. Candidate coordinates were off; these are from Wikipedia."
+  }
+ },
+ {
+  "id": "az_picacho_peak_hunter_trail",
+  "area_id": "az_picacho_peak",
+  "state": "Arizona",
+  "peak": "Picacho Peak",
+  "route": "Hunter Trail",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 32.97136,
+   "lng": -114.6661,
+   "elevation_ft": 3374
+  },
+  "stored": {
+   "gain_ft": 2000,
+   "dist_km": 2.6
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics"
+  ],
+  "earlier_research": {
+   "route": "Hunter Trail",
+   "grade": "Class 2-3 (cables)",
+   "trailhead": "Hunter Trailhead, Barrett Loop, Picacho Peak State Park",
+   "sources": [
+    "https://azstateparks.com/picacho/things-to-do/trails",
+    "https://www.theoutbound.com/arizona/hiking/hike-picacho-peak-s-hunter-trail"
+   ],
+   "note": "State park: 1.6 mi one way, steel cables in exposed sections, gloves advised. Outbound: 2.8-4 mi RT, +1,841 ft. Elevation 3,374 is from a search snippet, coordinates not read."
+  }
+ },
+ {
+  "id": "bc_golden_ears_provincial_park_summit_golden_ears_trail",
+  "area_id": "bc_golden_ears_provincial_park_summit",
+  "state": "British Columbia",
+  "peak": "Golden Ears",
+  "route": "Golden Ears Trail",
+  "grade": "Class 2",
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 49.36278,
+   "lng": -122.5075,
+   "elevation_ft": null
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Golden Ears Trail via West Canyon Trail",
+   "grade": "Class 2 (short summit scramble, snowfield early season)",
+   "trailhead": "West Canyon parking lot, Golden Ears Provincial Park",
+   "sources": [
+    "https://besthikesbc.ca/hiking-golden-ears-peak-in-golden-ears-provincial-park/",
+    "https://www.outdoorvancouver.ca/golden-ears-summit-hike",
+    "https://summitpost.org/golden-ears-trail/158640"
+   ],
+   "note": "West Canyon Trail joins Golden Ears Trail at Alder Flats, then Panorama Ridge and summit scramble. Sources say Class 2; one says last 250 m sustained scrambling. A June 2026 report mentions a washout closure at the Evans Creek crossing. Catalog area is the park; only Pacemaker is there."
+  }
+ },
+ {
+  "id": "bc_mt_arrowsmith_judges_route",
+  "area_id": "bc_mt_arrowsmith",
+  "state": "British Columbia",
+  "peak": "Mount Arrowsmith",
+  "route": "Judges Route",
+  "grade": "Class 3",
+  "discipline": "scrambling",
+  "summit": {
+   "lat": 49.23549,
+   "lng": -124.59595,
+   "elevation_ft": null
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Judges Route",
+   "grade": "Class 3 (some say 2+)",
+   "trailhead": "Pass Main logging spur, off Cameron Main near Cameron Lake",
+   "sources": [
+    "https://www.summitpost.org/route/189481/Mt-Arrowsmith-The-Judges-Route.html",
+    "https://stevensong.com/mount-arrowsmith/",
+    "https://www.10adventures.com/hikes/port-alberni/mount-arrowsmith-via-judges-route"
+   ],
+   "note": "Easiest summit route, snow-free July to September. Catalog has only ice/mixed routes on this peak."
+  }
+ },
+ {
+  "id": "bc_mount_assiniboine_3_618m_southwest_face",
+  "area_id": "bc_mount_assiniboine_3_618m",
+  "state": "British Columbia",
+  "peak": "Mount Assiniboine",
+  "route": "Southwest Face",
+  "grade": null,
+  "discipline": "mountaineering",
+  "summit": {
+   "lat": 50.8697,
+   "lng": -115.6505,
+   "elevation_ft": 11870
+  },
+  "stored": {
+   "gain_ft": null,
+   "dist_km": null
+  },
+  "fill": [
+   "overview",
+   "approach",
+   "descent_text",
+   "season",
+   "hazards",
+   "approach_logistics",
+   "gain_ft",
+   "dist_km"
+  ],
+  "earlier_research": {
+   "route": "Southwest Face (Normal Route)",
+   "grade": "Grade III snow/rock (Class 3-4 scrambling in places); not rated Class 3 by any source",
+   "trailhead": "Lake Magog / Assiniboine Lodge (or Marvel Pass trailhead, ~40 km gravel)",
+   "sources": [
+    "https://www.mountainproject.com/route/107303835/southwest-face",
+    "https://summitpost.org/south-west-face-of-lunette-peak-alpine-ii/820816",
+    "https://summitpost.org/mountain/150390"
+   ],
+   "note": "SW Face is the easiest line, but the North Ridge (already in catalog, 5.4-5.5) is the most-climbed. Mountain Project says Grade III; SummitPost commentary says Alpine II. Elevation taken from the catalog area's own 3,618 m label."
+  }
+ }
+]

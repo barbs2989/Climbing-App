@@ -1,0 +1,25 @@
+{
+ "sd_obelisk": {
+  "_expect": {"name": "Obelisk", "region": "South Dakota"},
+  "blurb": "Obelisk is a crag near Hill City. It has five roped routes graded from 5.7 to 5.12.",
+  "review": {"sources": ["https://www.mountainproject.com/area/111805526/obelisk", "https://www.mountainproject.com/area/105714246/cathedral-spires"]}
+ },
+ "sd_stonehenge": {
+  "_expect": {"name": "Stonehenge", "region": "South Dakota"},
+  "blurb": "Stonehenge is a north-facing granite crag near Hill City. It has five roped routes graded from 5.7 to 5.13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105946201/stonehenge", "https://www.mountainproject.com/area/105714243/outlets"]}
+ },
+ "sd_biblical_boulder_the": {
+  "_expect": {"name": "Biblical Boulder, The", "region": "South Dakota"},
+  "blurb": "The Biblical Boulder is a bouldering spot near Garretson. It has five problems graded from V1 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/114552419/the-biblical-boulder", "https://www.mountainproject.com/area/114552416/the-mwc-minne-wakan-cove-bouldering"]}
+ },
+ "_skipped": {
+  "sd_the_devi_ation_boulder": "within about 3 km of Mount Rushmore (0.4 km computed)",
+  "sd_loosening_the_lid_boulder": "within about 3 km of Mount Rushmore (1.2 km computed)",
+  "sd_sultans_tower": "within about 3 km of Mount Rushmore (2.4 km computed)",
+  "sd_a_tribe_called_quest_boulder": "within about 3 km of Mount Rushmore (1.1 km computed)",
+  "sd_breezy_point_main_wall": "within about 3 km of Mount Rushmore (1.9 km computed)"
+ },
+ "_conflicts": {}
+}

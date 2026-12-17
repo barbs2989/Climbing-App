@@ -1,0 +1,58 @@
+{
+ "or_south_comb": {
+  "_expect": {
+   "name": "South Comb",
+   "region": "Oregon"
+  },
+  "blurb": "South Comb is a sport-climbing section of the Honeycombs, a group of small walls and pinnacles on a ridge above Honey Creek in Southwest Oregon, about 45 minutes from the town of Glide. Sport routes make up nearly all of its 37 climbs, with a few top-rope lines and one trad route. Grades run from 5.6 to 5.11, with 5.10 the most common. Fire Dome holds the most climbs, followed by Clock Tower, Secret Cleft and The Prow. Clock Tower is a pinnacle on the comb's eastern flank, and the foot of its east face stays cool in hot weather. Across the Honeycombs, the climbing is mostly single-pitch sport, with a few multi-pitch routes that top out on summits.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/113319888/the-honeycombs",
+    "https://www.mountainproject.com/area/114432247/clock-tower"
+   ]
+  }
+ },
+ "qc_la_montagne_coton": {
+  "_expect": {
+   "name": "La montagne à Coton",
+   "region": "Quebec"
+  },
+  "blurb": "La montagne à Coton is a sport crag near Kamouraska, in the Bas-Saint-Laurent region of Quebec. The cliff faces south and gets very hot in summer. Most of its 37 climbs are sport, with a few trad lines and two boulder problems. Grades run from 5.8 into 5.13, with the bulk between 5.10 and 5.12. Face Sud holds the most climbs, followed by Le fils à Coton and Secteur des toits.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120556454/la-montagne-a-coton",
+    "https://www.mountainproject.com/area/107849015/face-sud"
+   ]
+  }
+ },
+ "qc_pont_rouge": {
+  "_expect": {
+   "name": "Pont-Rouge",
+   "region": "Quebec"
+  },
+  "blurb": "Pont-Rouge is a winter climbing area in the Portneuf region of Quebec, in a steep canyon along the Jacques Cartier River near Quebec City. The cliffs are soft shale undercut by the river, so the walls are not tall but are steep, and routes can change as holds break off. Mixed climbing makes up the larger share, with lines from M6 to M8, alongside ice from WI4 to WI6 that includes free-hanging pillars. Secteur de Valentin and Souvenirs d'enfance hold the most climbs, and a third sector has a few more. Climbing happens when the river freezes.",
+  "review": {
+   "sources": [
+    "https://gripped.com/profiles/pont-rouge-is-quebecs-mixed-and-ice-climbing-hub/",
+    "https://www.mountainproject.com/area/classics/108634735/pont-rouge"
+   ]
+  }
+ },
+ "tn_little_brushy": {
+  "_expect": {
+   "name": "Little Brushy",
+   "region": "Tennessee"
+  },
+  "blurb": "Little Brushy is a sport crag in the Sequatchie Valley near Dunlap, Tennessee, on the Cumberland Plateau about 40 minutes from Chattanooga. The cliff line faces north and stays shady. Every one of its 37 climbs is a sport route, with grades starting at 5.11 and running into 5.13, most of them at 5.12 and 5.13. Dojo Right holds the most climbs, followed by Left Buttress, Black Buttress and Dojo Burrito. Dojo Right is a tall part of the cliff, and it is the first buttress you come to where the approach trail tops out.",
+  "review": {
+   "sources": [
+    "https://www.seclimbers.org/project/littlebrushy/",
+    "https://www.mountainproject.com/area/202122099/dojo-right"
+   ]
+  }
+ },
+ "_skipped": {
+  "or_southeast_oregon": "Wrapper for three unrelated desert sub-areas (Hart Mountain, Leslie Gulch, Steens); no fetched page describes the grouping as a whole.",
+  "pa_pike_run": "Only one fetched page about Pike Run; no second page found."
+ }
+}

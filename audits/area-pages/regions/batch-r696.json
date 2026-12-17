@@ -1,0 +1,22 @@
+{
+ "ut_meadows_the": {
+  "_expect": {
+   "name": "Meadows, The",
+   "region": "Utah"
+  },
+  "blurb": "The Meadows is a bouldering area within Bunker Creek, on the Markagunt Plateau near Brian Head in southwest Utah. Every climb here is a boulder problem, mostly between V0 and V6, with some harder problems reaching into the double digits. Bunker Creek as a whole is built on welded tuff of uneven quality, and its summer bouldering is workable at roughly 9,000 feet, with late spring and early fall the main seasons. The Meadows holds more problems than any other part of Bunker Creek. Main has the most climbs, followed by Monochromatic, and Hagrid's Beard is a small third.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/115178229/the-meadows",
+    "https://www.mountainproject.com/area/115178215/bunker-creek"
+   ]
+  }
+ },
+ "_skipped": {
+  "tx_lake_whitney_dws": "only one page about the region itself; the second is a one-climb sub-area page that supports a single minor fact",
+  "ut_island_the": "second page (Wikipedia on Stansbury Island) never mentions climbing; no other fetched page about the area",
+  "ut_upper_dakota_crag": "pages are mostly access and closure warnings and give no rock type; second page is a sub-area page with only approach facts",
+  "ut_wash_the_2": "only one fetchable page about the area; the other source was a 404",
+  "vt_beaver_brook": "only the parent's page describes it; the other page fetched was about a different Beaver Brook in New Hampshire"
+ }
+}

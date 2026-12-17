@@ -1,0 +1,34 @@
+{
+ "or_pete_s_pile": {
+  "_expect": {
+   "name": "Pete's Pile",
+   "region": "Oregon"
+  },
+  "blurb": "Pete's Pile is a trad crag along Highway 35 on the east side of Mount Hood, in Hood River County. Nearly all of the climbing is traditional, on cracks. Most routes fall between 5.8 and 5.10, with a few easier lines and a couple at 5.11. Schoolroom Cracks holds the most climbs, followed by Quirky Combat Wall and The Playground, while 3rd & 4th Landings and Lost Dog Wall are smaller sections of the same cliff. There is also a single top-rope line.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105884106/petes-pile",
+    "https://www.fs.usda.gov/r06/mthood/recreation/opportunities/climbing-and-caving"
+   ]
+  }
+ },
+ "pa_whiskey_springs": {
+  "_expect": {
+   "name": "Whiskey Springs",
+   "region": "Pennsylvania"
+  },
+  "blurb": "Whiskey Springs is a small bouldering area on a narrow ridge near Carlisle in south-central Pennsylvania, with the Appalachian Trail passing right through the boulders. The rock is rough, solid quartzite, and the climbing involves sharp crimps, jugs, slopers and the occasional pocket, on both overhangs and slabs. The main concentration of boulders stretches about an eighth of a mile along the ridge. Entrance Area, Cranking Area and Vulture View Area hold the most climbs. At Cranking Area, a huge overhanging prow is the focus of the hardest problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106295267/whiskey-springs?print=1",
+    "https://www.mountainproject.com/area/106295288"
+   ]
+  }
+ },
+ "_skipped": {
+  "or_cougar_buttress": "only one real page (Mountain Project); the second page found was a personal trip report on a single climb",
+  "pa_lrc_roped_routes": "searches returned only retreat-center listings; no climbing page about the place could be found or fetched",
+  "pa_pennypack_park": "only one page about the park itself; the other page is about the parent Philly area",
+  "pa_teddy_bear_area": "second page (sector topo) gives no rock, setting or style, and a fetched page has too few facts for a supported blurb"
+ }
+}
