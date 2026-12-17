@@ -15,7 +15,7 @@ Checks, each a refusal:
   - a number (high_point_ft, gain_ft, pitches, length_m as m or ft, a waypoint's distMi / elev) must appear in a cited
     paragraph (a distance may also be half a stated figure or a sum of stated ones), and not right after
     about / approximately / roughly / nearly / some / ~;
-  - a mileage resting only on books older than 1995 is refused (trails get rerouted);
+  - a mileage or a gain resting only on books older than 1995 is refused (trails get rerouted);
   - prose may not share a 6-word run with any paragraph of its place, name a book, author or guide, or carry
     access facts (permit, gate, fee, closure, parking rules);
   - shapes: aspect one of 8 points; season a month window whose months the cited paragraph spells out; hazards a list of strings; approach/descent <= 600 chars;
@@ -89,7 +89,7 @@ def stated(val, texts, kind):
         return False
     return any(abs(v - val) < 0.5 for v in nums) and not (val in hedged and val not in nums)
 
-route_area, book_year = {}, {}
+route_area, book_year, route_pin = {}, {}, {}
 src_re = re.compile(r'archive\.org/details/([^/]+)/page/n?(\d+)')
 kept_f, kept_w, dropped = [], [], []
 stat = collections.Counter()
@@ -108,6 +108,7 @@ for f in sorted(glob.glob(os.path.join(ARCH, 'results', 'batch-*.json'))):
             for t in ts: sh |= shingles(t)
         for r in p['routes']:
             route_place[r['id']] = (paras, sh); blank[r['id']] = set(r['blank']); route_area[r['id']] = p['area_id']
+            route_pin[r['id']] = next((w.get('elev') for w in r.get('waypoints') or [] if w.get('type') == 'Summit' and w.get('elev')), None)
             pname[r['id']] = [n for n in (norm(re.sub(r'\(.*?\)', '', p['where'].split(' > ')[-1])), norm(r['name'])) if len(n) >= 5]
     for e in res:
         rid = e.get('id')
@@ -146,7 +147,11 @@ for f in sorted(glob.glob(os.path.join(ARCH, 'results', 'batch-*.json'))):
                 else: ok = stated(v, texts, 'int')
                 if field == 'high_point_ft' and not (1000 <= v <= 23000): ok = False
                 if field == 'pitches' and not (1 <= v <= 60): ok = False
+                if field == 'high_point_ft' and route_pin.get(rid) and abs(route_pin[rid] - v) > 25:
+                    drop(field, 'height disagrees with the route\'s own summit pin', v); continue
                 if not ok: drop(field, 'number not stated in the cited paragraph', v); continue
+                if field == 'gain_ft' and all(0 < books.get(c[0], 0) < 1995 for c in cs):
+                    drop(field, 'gain only from a pre-1995 book', v); continue
             elif field == 'aspect':
                 if v not in ASPECTS: drop(field, 'aspect shape', v); continue
             elif field == 'season':
@@ -192,7 +197,7 @@ for f in sorted(glob.glob(os.path.join(ARCH, 'results', 'batch-*.json'))):
                 stat['kept waypoint lists'] += 1
 
 # HIGH POINT: one place, one height. Keep a filled high_point_ft only when every figure for the place agrees within
-# 1%: the area's stored height, its other routes' stored high_point_ft, and the other fills; a height resting only
+# 1% (10 ft against a STORED figure): the area's stored height, its other routes' stored high_point_ft, and the other fills; a height resting only
 # on books older than 1995 needs one of those to confirm it (older surveys). A route that tops out below the summit
 # (Cassin Ridge at Kahiltna Horn, 20,100 ft) disagrees with the summit and is dropped, as the app's high point is the top.
 el, sib = pickle.load(open(HEIGHTS, 'rb')) if HEIGHTS else ({}, {})
@@ -202,7 +207,9 @@ for x in kept_f:
 for aid, xs in hp.items():
     known = [v for v in ((el.get(aid) or (None,))[0],) if v] + sorted(sib.get(aid, ()))
     vals = [x['to'] for x in xs] + known
-    agree = max(vals) <= min(vals) * 1.01
+    # fills among themselves may differ by 1% (an older survey); a STORED height must be matched within 10 ft, or
+    # the page shows two heights for one summit (Sherpa Peak: 8,605 filled beside 8,630 stored)
+    agree = max(vals) <= min(vals) * 1.01 and all(abs(k - x['to']) <= 10 for k in known for x in xs)
     for x in xs:
         old = all(0 < book_year.get(b, 0) < 1995 for b in re.findall(r'details/([^/]+)/', x['why']))
         confirmed = any(abs(k - x['to']) <= x['to'] * 0.01 for k in known) or len({y['to'] for y in xs}) == 1 and len({b for y in xs for b in re.findall(r'details/([^/]+)/', y['why'])}) > 1
