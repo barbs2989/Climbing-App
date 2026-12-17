@@ -24,7 +24,9 @@ async function getJSON(url, init) {
 const FIELDS = new Set(["overview", "name", "grade", "rock_grade", "ice_grade", "alpine_grade", "aid_grade", "commitment", "pitches", "length_m", "fa", "aspect", "face", "gain_ft",
   "descent", "gear", "detailed_rack", "stars", "prot_rating", "season", "rock", "start_type", "landing", "pads", "crux", "max_angle", "rope_length_m",
   "bolts", "guide_stars", "alt_names", "variations", "ffa", "fwa", "anchor", "features", "location",
-  "rack_items", "sun", "wet", "rock_quality", "fixed_gear", "beta"]);
+  "rack_items", "sun", "wet", "rock_quality", "fixed_gear", "beta",
+  // 2026-12-17 mountain-route fill: blanks only (`from: null`), researched-data/guidebook-fill-2026-12-17
+  "approach", "descent_text", "high_point_ft", "best_season", "hazards"]);
 // A grade proposed with a protection suffix ("5.10a R") is split: the grade keeps the difficulty, prot_rating takes the suffix.
 const PROT = /^(.*\S)\s+(PG-?13|R|X)$/i;
 const [file, flag] = process.argv.slice(2);
@@ -80,6 +82,7 @@ for (const [id, fs_] of byId) {
     if (bad) { rollback.pop(); fs.writeFileSync(rbFile, JSON.stringify(rollback, null, 1)); console.log(`REFUSED ${id}: ${String(bad).slice(0, 160)}`); refused++; continue; }
     const back = (await getJSON(`${SUPABASE_URL}/rest/v1/routes?id=eq.${encodeURIComponent(id)}&select=${Object.keys(body).join(",")}`, { headers: headers(key) }))[0];
     for (const [k, v] of Object.entries(body)) if (!same(back[k], v)) throw new Error(`${id}.${k}: re-read ${JSON.stringify(back[k])} is not ${JSON.stringify(v)}`);
+    await new Promise((z) => setTimeout(z, 400)); // bulk writes to prod are paced (bulk-writes-must-be-throttled)
   }
   ok++;
 }

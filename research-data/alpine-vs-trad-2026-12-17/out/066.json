@@ -1,0 +1,252 @@
+[
+ {
+  "area_id": "bc_mt_combatant",
+  "area_character": "mountain",
+  "approach": "helicopter or ski-plane drop onto Tiedemann Glacier / Waddington-Combatant col, then glacier travel",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "bc_mt_combatant_kshatrya",
+    "verdict": "alpine",
+    "reason": "Long buttress on a remote Coast Range peak reached by heli drop and glacier travel."
+   },
+   {
+    "id": "bc_mt_combatant_skywalk",
+    "verdict": "alpine",
+    "reason": "Buttress of a glaciated Coast Range summit with only helicopter/glacier access."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123233297/mt-combatant"
+  ]
+ },
+ {
+  "area_id": "wa_mt_si_haystack",
+  "area_character": "crag",
+  "approach": "hike the Mt Si trail (a few miles, ~1.5-2 h) to the Haystack, a short outcrop on a popular trail",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_mt_si_haystack_east_face",
+    "verdict": "trad",
+    "reason": "A 2-pitch, 76 m face on a well-used hiking-trail outcrop; no glacier or camp, party walks back down the trail."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/124749227/mt-si-haystack"
+  ]
+ },
+ {
+  "area_id": "nu_mt_tyr",
+  "area_character": "mountain",
+  "approach": "approach via Cariboo Glacier in Auyuittuq National Park (remote Arctic)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nu_mt_tyr_broken_triad",
+    "verdict": "alpine",
+    "reason": "14-pitch route with easy snow on a remote Baffin peak reached over a glacier."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/201489310/mt-tyr"
+  ]
+ },
+ {
+  "area_id": "ab_mt_deltaform",
+  "area_character": "mountain",
+  "approach": "Moraine Lake up the Wenkchemna Pass trail, then ridge over Neptuak to Deltaform; one to two days",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ab_mt_deltaform_north_west_ridge",
+    "verdict": "alpine",
+    "reason": "Long ridge over Neptuak to the Deltaform summit with a rappel descent, often bivouacked."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/route/656205/northwest-ridge-ii-5-5.html"
+  ]
+ },
+ {
+  "area_id": "ak_mt_dickey",
+  "area_character": "mountain",
+  "approach": "ski-plane to Ruth Glacier, then ski/climb directly from the glacier",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_mt_dickey_alpine_start",
+    "verdict": "alpine",
+    "reason": "Route on a glaciated Alaska Range peak reached by ski-plane landing on the glacier."
+   },
+   {
+    "id": "ak_mt_dickey_crime_of_the_century",
+    "verdict": "alpine",
+    "reason": "27-pitch steep-snow/aid pillar on Dickey's east face in the Ruth Gorge."
+   }
+  ],
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/mt-dickey-south-face-the-great-wall/"
+  ]
+ },
+ {
+  "area_id": "bc_mt_habrich",
+  "area_character": "mountain",
+  "approach": "Sea to Sky Gondola then ~2 h on Sky Pilot Valley trail; Life in Space adds a 45-60 min 4WD-road hike",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mt_habrich_blood_moon",
+    "verdict": "alpine",
+    "reason": "North-face line above a roughly two-hour gondola-plus-trail approach, with 180 m more easy terrain to the top."
+   },
+   {
+    "id": "bc_mt_habrich_earthshine",
+    "verdict": "alpine",
+    "reason": "Ten-pitch south-face route on a Squamish alpine peak reached from the gondola and a long trail, descended by rappel or the NW face."
+   },
+   {
+    "id": "bc_mt_habrich_escape_velocity",
+    "verdict": "alpine",
+    "reason": "Multi-pitch line on the same peak and same long approach; no page opened details it, so judged by the area."
+   },
+   {
+    "id": "bc_mt_habrich_life_in_space",
+    "verdict": "alpine",
+    "reason": "27-pitch route that finishes on Habrich's summit via the northeast ridge."
+   },
+   {
+    "id": "bc_mt_habrich_life_on_earth",
+    "verdict": "alpine",
+    "reason": "Five-pitch line on the same peak and approach; judged by the area, not its own page."
+   }
+  ],
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/mt-habrich-new-routes/",
+   "https://gripped.com/news/new-squamish-alpine-5-10-rock-climb/"
+  ]
+ },
+ {
+  "area_id": "bc_mt_joffre",
+  "area_character": "mountain",
+  "approach": "trail from Cerise Creek parking toward the Flavelle hut, then glacier travel to the bench",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mt_joffre_east_ridge",
+    "verdict": "alpine",
+    "reason": "Ridge on a glaciated peak needing glacier travel and easy snow to reach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106018842/mt-joffre"
+  ]
+ },
+ {
+  "area_id": "nu_mt_loki",
+  "area_character": "mountain",
+  "approach": "remote Auyuittuq National Park; crevassed glacier below the peak",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nu_mt_loki_fenrir",
+    "verdict": "alpine",
+    "reason": "East wall plus about 3,000 ft of ridge to Loki's summit with 13-rappel descent in an Arctic park."
+   },
+   {
+    "id": "nu_mt_loki_south_buttress",
+    "verdict": "alpine",
+    "reason": "Long buttress with easy snow on a remote Baffin peak, 14 pitches."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/126782593/fenrir"
+  ]
+ },
+ {
+  "area_id": "bc_mt_maclean",
+  "area_character": "mixed",
+  "approach": "about 3 h muddy trail from Telegraph Point rest area on the highway",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_mt_maclean_andy_s_marmots",
+    "verdict": "alpine",
+    "reason": "Two-pitch route on high-elevation rock reached by a roughly three-hour backcountry hike."
+   },
+   {
+    "id": "bc_mt_maclean_chaconne",
+    "verdict": "alpine",
+    "reason": "Short route reached by the same three-hour hike on an alpine wall."
+   },
+   {
+    "id": "bc_mt_maclean_shitty_sugarpants",
+    "verdict": "alpine",
+    "reason": "Short route on the same wall with a three-hour approach, one bolted anchor mentioned."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123293873/mt-maclean"
+  ]
+ },
+ {
+  "area_id": "bc_mt_robie_reid",
+  "area_character": "mountain",
+  "approach": "Florence Creek forest road then a steep, technical approach trail into Golden Ears Park",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_mt_robie_reid_pacemaker",
+    "verdict": "alpine",
+    "reason": "Very long ridge-length route on a 2,000 m peak with a demanding backcountry approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119334776/mt-robie-reid"
+  ]
+ },
+ {
+  "area_id": "ca_mt_san_bernardino_crag",
+  "area_character": "crag",
+  "approach": "short walk from Highway 38 (no specific page found)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_mt_san_bernardino_crag_where_s_mr_s_b",
+    "verdict": "trad",
+    "reason": "Three-pitch route at a highway-side crag; no source states bolts, so left as trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109292743/highway-38-crags"
+  ]
+ },
+ {
+  "area_id": "wy_mt_warren",
+  "area_character": "mountain",
+  "approach": "Dinwoody Cirque, crossing Dinwoody Glacier with crevasses and a bergschrund",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wy_mt_warren_north_west_col_approach_to_mt_warren",
+    "verdict": "alpine",
+    "reason": "Glacier crossing, bergschrund and snow to the summit ridge of a Wind River peak."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/route/122335234/north-west-col-approach-to-mt-warren"
+  ]
+ }
+]

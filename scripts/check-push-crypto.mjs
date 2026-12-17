@@ -13,7 +13,9 @@
 //   4. The endpoint allow-list: the push services pass, anything else (another host, http, a port,
 //      credentials, a look-alike host) is refused.
 // No network, no database.
-import { encryptPushPayload, decryptPushPayload, vapidAuthorization, allowedPushEndpoint, b64u, unb64u, isYoungAndUnproven, YOUNG_DEVICE_MS } from "../supabase/functions/_shared/webpush.ts";
+import { importTs } from "./lib/import-ts.mjs";
+// Through importTs, not a static import: Node before 22.18 cannot load a .ts file and failed the guard at link time.
+const { encryptPushPayload, decryptPushPayload, vapidAuthorization, allowedPushEndpoint, b64u, unb64u, isYoungAndUnproven, YOUNG_DEVICE_MS } = await importTs(new URL("../supabase/functions/_shared/webpush.ts", import.meta.url));
 
 let failed = 0;
 const ok = (cond, msg) => { if (cond) console.log("  ok  " + msg); else { failed++; console.log("  FAIL " + msg); } };

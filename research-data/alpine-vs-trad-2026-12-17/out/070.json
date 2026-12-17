@@ -1,0 +1,270 @@
+[
+ {
+  "area_id": "wa_peak_7663",
+  "area_character": "mountain",
+  "approach": "unknown (Glacier Peak Wilderness has no roads; no page for this peak found)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_peak_7663_lower_sw_ridge",
+    "verdict": "alpine",
+    "reason": "The grade itself carries a snow rating and the peak sits in a roadless wilderness, but I found no page on this route so this is weakly supported."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/120288416/glacier-peak-wilderness"
+  ]
+ },
+ {
+  "area_id": "ca_peeler_pillar",
+  "area_character": "mountain",
+  "approach": "~9 mi / ~4 hr from Twin Lakes via Blarney and Peeler Lakes",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_peeler_pillar_abdication",
+    "verdict": "alpine",
+    "reason": "A 4-hour backcountry approach to a buttress whose top leads by fourth-class ridge onto Crown Point makes this a mountain day."
+   },
+   {
+    "id": "ca_peeler_pillar_standard_route",
+    "verdict": "alpine",
+    "reason": "Same four-hour backpack to the buttress base, so it is a mountain outing rather than a crag day."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/121561451/peeler-pillar"
+  ]
+ },
+ {
+  "area_id": "ca_peeler_puddle_wall",
+  "area_character": "mountain",
+  "approach": "Backpack to Peeler Lake (~9 mi / ~4 hr from Twin Lakes), then short walk up a drainage",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_peeler_puddle_wall_bold_deceiver",
+    "verdict": "alpine",
+    "reason": "Short walk-off wall, but it is reached only after a multi-hour backcountry trek to a high lake camp."
+   },
+   {
+    "id": "ca_peeler_puddle_wall_money_don_t_grow_on_trees",
+    "verdict": "alpine",
+    "reason": "Short walk-off wall, but it is reached only after a multi-hour backcountry trek to a high lake camp."
+   },
+   {
+    "id": "ca_peeler_puddle_wall_no_bed_of_roses",
+    "verdict": "alpine",
+    "reason": "Short walk-off wall, but it is reached only after a multi-hour backcountry trek to a high lake camp."
+   },
+   {
+    "id": "ca_peeler_puddle_wall_rosie_sweet_rosie",
+    "verdict": "alpine",
+    "reason": "Short walk-off wall, but it is reached only after a multi-hour backcountry trek to a high lake camp."
+   },
+   {
+    "id": "ca_peeler_puddle_wall_stand_and_deceiver",
+    "verdict": "alpine",
+    "reason": "Short walk-off wall, but it is reached only after a multi-hour backcountry trek to a high lake camp."
+   },
+   {
+    "id": "ca_peeler_puddle_wall_stand_and_deliver",
+    "verdict": "alpine",
+    "reason": "Short walk-off wall, but it is reached only after a multi-hour backcountry trek to a high lake camp."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/121561451/peeler-pillar"
+  ]
+ },
+ {
+  "area_id": "bc_peregrine_peak",
+  "area_character": "mountain",
+  "approach": "Phelix Creek trail to Brian Waddington hut, then up upper lake and boulder field (multi-hour backcountry)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_peregrine_peak_hobbit_pipe_weed",
+    "verdict": "alpine",
+    "reason": "Reached from a backcountry hut over a boulder field in the Tolkien Range, though it tops out on a cliff rim rather than the summit."
+   }
+  ],
+  "sources": [
+   "https://besthikesbc.ca/hiking-peregrine-peak-and-frodo-peak-near-birkenhead-lake/"
+  ]
+ },
+ {
+  "area_id": "co_pericle",
+  "area_character": "mixed",
+  "approach": "unknown (area page has no getting-there text; formation is near the top of Pikes Peak, ~11,600 ft)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_pericle_arching_jams",
+    "verdict": "unsure",
+    "reason": "Four pitches of gear climbing with a walk-off to packs, but I could not learn the approach or whether a road reaches it."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/124805388/pericle",
+   "https://www.mountainproject.com/route/122759264/arching-jams"
+  ]
+ },
+ {
+  "area_id": "bc_petite_dione",
+  "area_character": "mountain",
+  "approach": "~10 min from Tantalus hut, itself a steep ~1200 m climb plus a river crossing from sea level",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_petite_dione_aspirant_arete",
+    "verdict": "alpine",
+    "reason": "Short walk from the Tantalus hut, but the hut needs a river crossing and a big climb, making this a backcountry mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/112248085/petite-dione",
+   "https://www.mountainproject.com/area/112247622/dione"
+  ]
+ },
+ {
+  "area_id": "ab_peyto_tower",
+  "area_character": "mountain",
+  "approach": "Gravel pit at Saskatchewan Crossing, creek crossing, steep bushy drainage then ledge traverse to base (hours, no trail)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_peyto_tower_the_prow",
+    "verdict": "alpine",
+    "reason": "Trailless bushwhack approach, gear-protected, and the route ends with a scramble to the summit register."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/119306179/the-prow"
+  ]
+ },
+ {
+  "area_id": "bc_phyllis_engine",
+  "area_character": "mountain",
+  "approach": "From the Sphinx (Burton) Hut on the Garibaldi side, up to a spire group on the Carr to Castle Towers crest",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_phyllis_engine_back_stack",
+    "verdict": "alpine",
+    "reason": "Granite spires on a high ridge crest in Garibaldi Park, reached from a backcountry hut."
+   },
+   {
+    "id": "bc_phyllis_engine_laminar_smoke",
+    "verdict": "alpine",
+    "reason": "Granite spires on a high ridge crest in Garibaldi Park, reached from a backcountry hut."
+   },
+   {
+    "id": "bc_phyllis_engine_south_west_face",
+    "verdict": "alpine",
+    "reason": "Granite spires on a high ridge crest in Garibaldi Park, reached from a backcountry hut."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/118735443/phyllis-engine",
+   "https://www.mountainproject.com/route/201625920/back-stack"
+  ]
+ },
+ {
+  "area_id": "bc_pigeon_feathers",
+  "area_character": "mountain",
+  "approach": "From Kain Hut (4.6 km, ~2260 ft trail) then glacier/col travel to East Creek basin",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_pigeon_feathers_electric_funeral",
+    "verdict": "alpine",
+    "reason": "Multi-pitch tower route in the Bugaboos above a hut and glacier terrain, finishing on a spire top with rappel descent."
+   },
+   {
+    "id": "bc_pigeon_feathers_gravy_train",
+    "verdict": "alpine",
+    "reason": "Multi-pitch tower route in the Bugaboos above a hut and glacier terrain, finishing on a spire top with rappel descent."
+   },
+   {
+    "id": "bc_pigeon_feathers_solitary_confinement",
+    "verdict": "alpine",
+    "reason": "Multi-pitch tower route in the Bugaboos above a hut and glacier terrain, finishing on a spire top with rappel descent."
+   },
+   {
+    "id": "bc_pigeon_feathers_wild_fire",
+    "verdict": "alpine",
+    "reason": "Multi-pitch tower route in the Bugaboos above a hut and glacier terrain, finishing on a spire top with rappel descent."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/pigeon-spire/229109"
+  ]
+ },
+ {
+  "area_id": "bc_pigeon_spire",
+  "area_character": "mountain",
+  "approach": "Kain Hut trail (4.6 km, ~2260 ft) then glacier and col approach, ~3200 ft day from hut",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_pigeon_spire_cleopatra_s_alley",
+    "verdict": "alpine",
+    "reason": "Eleven-pitch line on a glaciated Bugaboos spire reached over glacier travel."
+   },
+   {
+    "id": "bc_pigeon_spire_southeast_buttress",
+    "verdict": "alpine",
+    "reason": "Fifteen-pitch buttress on the spire itself, approached via hut and glacier."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/pigeon-spire/229109"
+  ]
+ },
+ {
+  "area_id": "id_pillar_pandemicas",
+  "area_character": "crag",
+  "approach": "~1 mile / ~700 ft up a dry wash from Hwy 75, then talus (about an hour)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_pillar_pandemicas_pillar_pandemicas",
+    "verdict": "trad",
+    "reason": "Short roadside hike to a small pillar, gear plus a few bolts, descended by rappel to the base, not a mountain summit."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/120421549/pillar-pandemicas"
+  ]
+ },
+ {
+  "area_id": "bc_pinder_peak",
+  "area_character": "mountain",
+  "approach": "Logging road walk plus ~3-3.5 hr trailless bushwhack to the summit bowl",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_pinder_peak_solution_groove",
+    "verdict": "alpine",
+    "reason": "Thirteen-pitch face on the highest peak of its range, after a long trailless approach on logging roads and bush."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/mountain/rock/338468/Pinder-Peak.html",
+   "https://www.mountainproject.com/route/201478025/solution-groove"
+  ]
+ }
+]

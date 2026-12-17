@@ -1,0 +1,522 @@
+{
+ "skip_reasons": {
+  "vt_marshfield_ledge_2_wankers_in_the_kingdom": "Terse one-line pitch listing under thin-ice conditions; too thin to trust.",
+  "vt_nebraska_notch_the_itsy_bitsy_spider": "Not described pitch by pitch.",
+  "wa_36_volts_to_anywhere": "Pitch text is about linking; no per-pitch description."
+ },
+ "vt_main_slab_lily": {
+  "area": "vt_main_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 37,
+    "anchor": "2 bolts",
+    "notes": "Bolted slab with some tricky gear heading left to a big left-facing corner; stem and layback it to its top, then step right onto a ledge above the lake with a two-bolt belay. The approach scramble ends on a ledge with a natural cam anchor, 40 ft up on an overhang lip."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "lengthM": 52,
+    "crux": true,
+    "anchor": "bolt anchor",
+    "notes": "Up and right off the ledge to a pin and some bolts below the water groove, which is the crux and delicate. Rest, then much easier but sparsely bolted ground to the top anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202000731"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202000731": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_main_slab_lily.txt"
+   },
+   "changed": "Two pitches. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_marshfield_ledge_2_homecoming_dance": {
+  "area": "vt_marshfield_ledge_climbs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI4",
+    "lengthM": 55,
+    "notes": "Messy start, reaching the main slab by a right-then-left traverse or directly up ice. The thin slab takes stubbies; watch for delamination. Belay at trees."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI4",
+    "lengthM": 18,
+    "notes": "Ice-choked corner with good rock protection for the first half, then iced bushes, turf and hangers. Continue up the corner or bust out onto a short hanger."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123771121"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123771121": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_marshfield_ledge_2_homecoming_dance.txt"
+   },
+   "changed": "Two pitches. No rappel table: a single rappel from a tree.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_mount_hor_moody_aunt_ruby": {
+  "area": "vt_mount_hor",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 60,
+    "notes": "Steep columns; the crux when the ice is thin. Belay at 60 m."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 50,
+    "anchor": "trees",
+    "notes": "Mushroomed, blobby ice up a last steep column to a tree belay."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116371699"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116371699": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_mount_hor_moody_aunt_ruby.txt"
+   },
+   "changed": "Two pitches, no pitch grades stated. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_mount_pisgah_aurora": {
+  "area": "vt_pisgah_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 70,
+    "notes": "Start on one of two thin low-angle runnels on the left side of a buttress, topping onto a snowfield. A short steep curtain (WI4+) leads to another snowfield, which runs up and right to a belay under a roof. Can be split."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI5+",
+    "lengthM": 60,
+    "crux": true,
+    "notes": "Step onto a steep curtain just down and left of the belay, to a second overhanging curtain. Put in a screw or two, then pull the crux curtain; 30 to 40 m more of steep ice reaches a big ledge under the last pillar."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI4",
+    "lengthM": 70,
+    "notes": "One of the longest pillars at the lake, a full 70 m to its top, or on to the trees. Can be split."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116582402"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116582402": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_mount_pisgah_aurora.txt"
+   },
+   "changed": "Three pitches, in full-ice conditions only. No rappel table: three long 70 m rappels with no stations named.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "vt_mount_pisgah_call_of_the_wild": {
+  "area": "vt_pisgah_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI4+/5",
+    "notes": "Steep, bulgy ice to a belay cave that stays dry in rain. The two pitches can be linked with a 70 m rope."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI5-6",
+    "notes": "Back out onto the column and up to the free-hanging curtain by whatever route; the grade depends on how the last curtain forms."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116512668"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116512668": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_mount_pisgah_call_of_the_wild.txt"
+   },
+   "changed": "Two pitches, lengths not stated. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_mount_pisgah_five_musketeers": {
+  "area": "vt_pisgah_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Short right-leaning corner to a ledge with a big cedar."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Steep left-leaning corner (the crux), then left under a roof to a ledge belay."
+   },
+   {
+    "pitch": "3",
+    "notes": "Head up and then right onto an airy pillar and the face over it, finishing on a ledge roughly 20 ft under the trees. Rappel from there, or climb the last pillar and walk off through the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200410599"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200410599": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_mount_pisgah_five_musketeers.txt"
+   },
+   "changed": "Three pitches, no per-pitch grades or lengths; variations not tabulated. No rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "vt_mount_pisgah_tiny_dancer": {
+  "area": "vt_pisgah_crag",
+  "pitch_detail": [
+   {
+    "pitch": "0",
+    "notes": "Optional easy ice below the start, soloed or pitched, belaying right of the first steep ice."
+   },
+   {
+    "pitch": "1",
+    "grade": "M7",
+    "lengthM": 30,
+    "notes": "Up and right across ice blobs toward the first dry rock below a short hanging dagger. Clip a bolt where the cauliflower ice ends, drytool right-facing flakes past two more bolts, pull onto the dagger and go up and left to an ice-cave belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "M8 WI5+",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Short traverse right, then drytool up and right along flakes and cracks with several bolts to a shallow right-facing corner; straight up past a fixed pin and a bolt to behind the upper curtain. Two bolted wild moves set you on the dagger; it leads to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125657745"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125657745": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_mount_pisgah_tiny_dancer.txt"
+   },
+   "changed": "Three entries in the text's own numbering (0, 1, 2). No rappel table: a single 60 m rap.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "vt_nichols_ledge_bird_lawyer": {
+  "area": "vt_nichols_ledge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11",
+    "anchor": "anchors on ledge",
+    "notes": "Bolts straight through a two-tier roof, trend left at the second overlap into bouldery moves, to lower-angle face and a ledge with anchors."
+   },
+   {
+    "pitch": "2",
+    "notes": "Bear a little right from the belay, short slab to an undercling beneath broken roofs, layback a rectangular flake, over another overlap into a right-facing corner, exit left onto a slab and a few moves to an anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201466959"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201466959": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_nichols_ledge_bird_lawyer.txt"
+   },
+   "changed": "Two pitches. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_nichols_ledge_space_invader": {
+  "area": "vt_nichols_ledge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Grey face up and right on bolts; extend the 4th, go right about 10 ft to the 5th for committing moves, then straight up to a large sloping ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Start 5 ft right of the belay with steep, loose-ish cruxy moves to a stance, then sustained 5.7 on featured rock to an anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201466752"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201466752": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_nichols_ledge_space_invader.txt"
+   },
+   "changed": "Two pitches. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_solstice_slab_center_route": {
+  "area": "vt_solstice_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Snow slab to a short solid column, then easier ground. Getting onto the column may need easy rock moves. Belay at the halfway ledge; a bolted anchor may be there depending on ice."
+   },
+   {
+    "pitch": "2",
+    "notes": "Snow-covered ledges to a fat ice section at the top, with several exits to the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116549324"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116549324": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_solstice_slab_center_route.txt"
+   },
+   "changed": "Two pitches. No rappel table: tree rappel to a mid anchor or one double-rope rappel.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_solstice_slab_hollow_tears": {
+  "area": "vt_solstice_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 27,
+    "notes": "Thin hollow column for 20 ft until a screw will take, mantle to easy WI2+ and either belay under the first curtain or climb the next section at about WI4-."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 27,
+    "notes": "Short steep step at about WI3+/4- with good stemming, then bulgy WI2+ to the trees."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116545425"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116545425": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_solstice_slab_hollow_tears.txt"
+   },
+   "changed": "Two pitches. No rappel table: one 60 m rap or a rap to mid anchors.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "vt_steep_jugs": {
+  "area": "vt_bat_cave_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7+",
+    "anchor": "2 bolts",
+    "notes": "Easy slab following bolts leftward, then steep exposed ground to a big party ledge; right under the overhang to a two-bolt belay (no rings)."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "anchor": "ring bolts",
+    "notes": "Step right, clip a high bolt, one or two cruxy moves on jugs to a mantle, then a low fifth-class arete with bolts to a ring-bolt anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121152253"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121152253": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/vt_steep_jugs.txt"
+   },
+   "changed": "Two pitches. No rappel table: one 70 m rappel to the ground.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "wa_a_headlight_point_ruby_s_ridge": {
+  "area": "wa_headlight_point",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 15,
+    "anchor": "anchors",
+    "notes": "Starts on Midnight Scrambler to anchors left of a prominent horn."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 25,
+    "anchor": "anchor",
+    "notes": "Step onto the ledge above the anchor, left past a small tree (sling it if nervous), then follow bolts up the face, walk the ridge crest to an anchor, with an old development anchor off to the right."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.4",
+    "lengthM": 15,
+    "anchor": "2 bolts",
+    "notes": "Low-angle rock, a small bulge with a chalkstone, across to the base of the Insomniac arete; two bolts at its base are the belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 20,
+    "notes": "The Insomniac arete. The first anchor allows a rappel to the base; or go on to the summit anchors."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122433496"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122433496": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_a_headlight_point_ruby_s_ridge.txt"
+   },
+   "changed": "Four pitches as numbered. No rappel table: options stated but no station list.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "wa_a_headlight_point_ruby_s_ridge_alternate_start": {
+  "area": "wa_headlight_point",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 8,
+    "anchor": "chains",
+    "crux": true,
+    "notes": "Eight bolts to a chain anchor. Engaging first two bolts, a short easy slab, then the crux on the steeper section. A hueco by the anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "At least three bolts to the second-pitch anchor of the main route. Can be linked with pitch 1."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125722313"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125722313": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_a_headlight_point_ruby_s_ridge_alternate_start.txt"
+   },
+   "changed": "Two pitches, no grades or lengths. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "wa_a_oz_lions_tigers_and_bears": {
+  "area": "wa_oz",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Thin cracks up and right into a flared corner chimney (a few knifeblades or bugaboos), steep and usually dry, then the chimney, likely wet, to easier rock and a good belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Face crack on steepening rock to the second belay ledge of the neighbouring route. Clean aid. A loose block was there at the first ascent."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119110425"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119110425": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_a_oz_lions_tigers_and_bears.txt"
+   },
+   "changed": "Two pitches, no pitch grades or lengths. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "wa_a_oz_wilman_s_walkabout": {
+  "area": "wa_oz",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11+",
+    "bolts": 3,
+    "anchor": "chains",
+    "notes": "Large left-facing corner with three bolts, then a strong crux on good gear; mantle to a ledge, then past vegetation and a knobby corner to a last 10 ft of open book that is harder than it looks. Chain anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "anchor": "chains",
+    "notes": "Free variation: a bolt up the clean face back to the corner, mantle onto a small perch, another bolt, match a big sloper and pull left into a small corner, to Sky Lounge Ledge. The original stays in the corner at about 5.10+, with sketchy gear and dirt."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12",
+    "crux": true,
+    "anchor": "chains",
+    "notes": "Aesthetic corner; feels harder for short climbers. Ends with a backward-facing chimney."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108056912"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108056912": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_a_oz_wilman_s_walkabout.txt"
+   },
+   "changed": "Three pitches. No rappel table: 'rappel the route', 60 m rope.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "wa_a_quarry_coach_s_fables": {
+  "area": "wa_a_quarry",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From mid-way up pitch 3 of the parent route, traverse right to the left side of the overhang of the right-hand pair of eyes on the headwall."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11d",
+    "crux": true,
+    "notes": "Leave a flare for thin face, using bolts and two pins set in a broken crack, to the belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10a",
+    "notes": "Overhanging knobby block with a bolt, then simpler gear-protected ground via ledges and roofs to the finish."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108133850"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108133850": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wa_a_quarry_coach_s_fables.txt"
+   },
+   "changed": "Three pitches. No rappel table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ }
+}

@@ -1,0 +1,292 @@
+[
+ {
+  "area_id": "wy_last_call_wall",
+  "area_character": "crag",
+  "approach": "~30 min via Bridger Gondola and Cirque Trail to the Happy Hour Wall",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_plausible_deniability",
+    "verdict": "sport",
+    "reason": "Both routes are listed as bolted sport lines with fixed lowering anchors at a lift-served resort crag."
+   },
+   {
+    "id": "wy_unnamed",
+    "verdict": "sport",
+    "reason": "Both routes are listed as bolted sport lines with fixed lowering anchors at a lift-served resort crag."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119265474/happy-hour-wall",
+   "https://climbingwyoming.com/free-guides/jackson-wy/happy-hour-wall"
+  ]
+ },
+ {
+  "area_id": "co_left_side_the_2",
+  "area_character": "crag",
+  "approach": "~1.5 h off-trail hike from Timberline Lake to treeline meadow below Tiger Cliff",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_blue_bells",
+    "verdict": "trad",
+    "reason": "A roughly 30 m single-pitch granite wall reached by a long-ish hike, with no summit or glacier travel, is a crag day; most lines are gear-protected."
+   },
+   {
+    "id": "co_columbine_calling",
+    "verdict": "trad",
+    "reason": "A roughly 30 m single-pitch granite wall reached by a long-ish hike, with no summit or glacier travel, is a crag day; most lines are gear-protected."
+   },
+   {
+    "id": "co_currant_ar_te",
+    "verdict": "sport",
+    "reason": "Mountain Project lists this one as a sport route on the otherwise trad Left Side wall."
+   },
+   {
+    "id": "co_paintbrush",
+    "verdict": "trad",
+    "reason": "A roughly 30 m single-pitch granite wall reached by a long-ish hike, with no summit or glacier travel, is a crag day; most lines are gear-protected."
+   },
+   {
+    "id": "co_psychedelic_bowling",
+    "verdict": "trad",
+    "reason": "A roughly 30 m single-pitch granite wall reached by a long-ish hike, with no summit or glacier travel, is a crag day; most lines are gear-protected."
+   },
+   {
+    "id": "co_thistle_crack",
+    "verdict": "trad",
+    "reason": "A roughly 30 m single-pitch granite wall reached by a long-ish hike, with no summit or glacier travel, is a crag day; most lines are gear-protected."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109504523/the-left-side",
+   "https://www.mountainproject.com/area/109504411/tiger-cliff"
+  ]
+ },
+ {
+  "area_id": "wa_lichen_rock",
+  "area_character": "crag",
+  "approach": "unknown (Minnehaha, urban Spokane crag)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_lichen_rock_east_face",
+    "verdict": "trad",
+    "reason": "Lichen Rock sits inside Spokane's Minnehaha crag area, so these are short rock-crag lines, not mountain routes."
+   },
+   {
+    "id": "wa_lichen_rock_northeast_rib",
+    "verdict": "trad",
+    "reason": "Lichen Rock sits inside Spokane's Minnehaha crag area, so these are short rock-crag lines, not mountain routes."
+   },
+   {
+    "id": "wa_lichen_rock_south_face",
+    "verdict": "trad",
+    "reason": "Lichen Rock sits inside Spokane's Minnehaha crag area, so these are short rock-crag lines, not mountain routes."
+   },
+   {
+    "id": "wa_lichen_rock_southeast_rib",
+    "verdict": "trad",
+    "reason": "Lichen Rock sits inside Spokane's Minnehaha crag area, so these are short rock-crag lines, not mountain routes."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109486859/lichen-rock",
+   "https://www.mountainproject.com/area/105933411/minnehaha"
+  ]
+ },
+ {
+  "area_id": "nv_lichen_this_rock",
+  "area_character": "crag",
+  "approach": "short scramble behind the Key Hole Boulders, Washoe Boulders",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nv_green_lichen_means_go",
+    "verdict": "toprope",
+    "reason": "The page tags both routes as top rope on a 30 ft volcanic block with anchor bolts at the top."
+   },
+   {
+    "id": "nv_orange_you_lichen_this_route",
+    "verdict": "toprope",
+    "reason": "The page tags both routes as top rope on a 30 ft volcanic block with anchor bolts at the top."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/114429013/lichen-this-rock",
+   "https://open-tacos-gjspagjud-openbeta-dev.vercel.app/area/e671bb3b-e74e-51b8-88e0-1d6fbe0ea08e/lichen-this-rock"
+  ]
+ },
+ {
+  "area_id": "or_lily_lake",
+  "area_character": "mountain",
+  "approach": "unknown; Lakes Basin is a multi-mile wilderness hike in the Eagle Cap Wilderness",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "or_the_lichenator",
+    "verdict": "alpine",
+    "reason": "A 5.7 trad route up a spire in the Wallowa wilderness lake basin, reached by a long backcountry hike, tops out on the spire."
+   }
+  ],
+  "sources": [
+   "https://open-tacos-4mlzexxoa-openbeta-dev.vercel.app/climb/bcaa5287-daee-5fbf-a40c-11295af12f30/the-lichenator",
+   "https://www.mountainproject.com/v/106748998"
+  ]
+ },
+ {
+  "area_id": "id_lion_s_creek",
+  "area_character": "crag",
+  "approach": "under 1 mile from the Water Slides parking area (cairned talus)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_the_hansen_project",
+    "verdict": "trad",
+    "reason": "The Lion Creek domes are granite slabs under a mile from the car with a quick bail to the vehicle; I found nothing on this project itself."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/110407948/lion-creek-drainage?print=1",
+   "https://open-tacos-1zbxrwffm-openbeta-dev.vercel.app/climb/bfd33fda-9cb3-5c1e-a27a-0a70fb7f8bd7/the-hansen-project"
+  ]
+ },
+ {
+  "area_id": "co_little_possibility_wall",
+  "area_character": "mixed",
+  "approach": "~20-30 min from the Mt. Blue Sky/Evans road",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_batshit_crazy",
+    "verdict": "trad",
+    "reason": "A short walk from the road below a roadside formation high on a mountain makes these two-pitch gear routes crag days."
+   },
+   {
+    "id": "co_s_crack",
+    "verdict": "trad",
+    "reason": "A short walk from the road below a roadside formation high on a mountain makes these two-pitch gear routes crag days."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117652256/little-possibility-wall",
+   "https://app.advcollective.com/climbing/batshit-crazy-little-possibility-wall-trad-climb"
+  ]
+ },
+ {
+  "area_id": "wy_little_seneca_lake",
+  "area_character": "mountain",
+  "approach": "long backcountry walk from Elkhart Park trailhead via Pole Creek trail (many miles)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_gymnast_in_my_duffle_bag",
+    "verdict": "alpine",
+    "reason": "These are tiny 9-14 m routes, but the lake lies deep in the Wind Rivers on the trail to Island Lake and Gannett, so the day is a backcountry trip."
+   },
+   {
+    "id": "wy_jealous_of_gentry",
+    "verdict": "alpine",
+    "reason": "These are tiny 9-14 m routes, but the lake lies deep in the Wind Rivers on the trail to Island Lake and Gannett, so the day is a backcountry trip."
+   },
+   {
+    "id": "wy_little_seneca_lake_jealous_of_jentry",
+    "verdict": "alpine",
+    "reason": "These are tiny 9-14 m routes, but the lake lies deep in the Wind Rivers on the trail to Island Lake and Gannett, so the day is a backcountry trip."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/gymnast-in-my-duffle-bag/108406948",
+   "https://www.mountainproject.com/area/105868483/south-end"
+  ]
+ },
+ {
+  "area_id": "id_lookout_dome",
+  "area_character": "mountain",
+  "approach": "unknown; Selkirk Crest approaches are described as steep, brushy and often long",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_nw_dihedral",
+    "verdict": "unsure",
+    "reason": "I could not find any page on Lookout Dome itself, so its approach and top-out are unknown."
+   },
+   {
+    "id": "id_se_slab",
+    "verdict": "unsure",
+    "reason": "I could not find any page on Lookout Dome itself, so its approach and top-out are unknown."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/110398161/the-selkirk-crest",
+   "https://www.summitpost.org/lookout-mountain-priest-lake/426505"
+  ]
+ },
+ {
+  "area_id": "ak_lookout_rock",
+  "area_character": "crag",
+  "approach": "short hike from Valdez Glacier campground area, ~600 ft above the airport",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ak_leaf_blowers",
+    "verdict": "sport",
+    "reason": "Mountain Project's classics list tags Leaf Blowers as a sport route on a small crag above the Valdez airport."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108603938/lookout-rock",
+   "https://www.mountainproject.com/area/107034714/valdez"
+  ]
+ },
+ {
+  "area_id": "wy_lost_immigrant_spire",
+  "area_character": "crag",
+  "approach": "drive a BLM two-track ~3 mi past West Oregon Butte, then short walk",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_lightner_lilygren",
+    "verdict": "trad",
+    "reason": "A short desert spire beside a two-track in the Red Desert is a tower/crag-type outing with gear-protected routes."
+   },
+   {
+    "id": "wy_lilygren_lightner",
+    "verdict": "trad",
+    "reason": "A short desert spire beside a two-track in the Red Desert is a tower/crag-type outing with gear-protected routes."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117065910/lost-immigrant-spire",
+   "https://www.mountainproject.com/route/117066010/lilygren-lightner"
+  ]
+ },
+ {
+  "area_id": "ca_love_supreme_boulder",
+  "area_character": "crag",
+  "approach": "short uphill bushwhack from Laser Blade Block, Tuolumne roadside",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_love_supreme",
+    "verdict": "trad",
+    "reason": "A 5.13b gear route on a boulder-sized block in the Arena near Tuolumne's road, with no mountain travel."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/120808861/love-supreme-boulder?print=1"
+  ]
+ }
+]

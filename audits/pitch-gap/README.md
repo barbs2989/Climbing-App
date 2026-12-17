@@ -98,3 +98,15 @@ disagreements stay in `review.other_findings`.
 
 To resume: rerun `node audits/pitch-gap/census.mjs` and `build-worklist.mjs` (already-filled routes drop out), write new
 lists from the first batch number not in `applied.txt`'s successor, and continue as in section 3.
+
+### Round 2 end state (2026-12-17, paused by the owner)
+
+Batches b050-b448 are applied and re-read live (about 6,700 routes got a pitch table; rappel tables only where the text
+listed every station in order, about 60). Batches b449-b454 are drafted, validated and sit in `batches/` but are NOT
+applied (b449 may have been cut off mid-write when the run was paused; re-applying it is safe: `apply.sh` sets
+`replace_pitch_detail` and checks `stored-diff.mjs` first). Unapplied first drafts that failed the quality rules are in
+`rejected/` (b230, b231, b241, b285; b285 was redone and applied). The database gate (`dbslot.mjs check`) tripped about
+a dozen times under other sessions' load; each time the run released the slot, waited 10 minutes and re-acquired.
+
+To finish: acquire the slot, then `apply.sh b449 b450 b451 b452 b453 b454` (the helper scripts live in the job's tmp dir;
+the steps are in section 3: scan-sources, validate, `enrich-approach-rappel-bivy.mjs --from batches/bNNN.json --pace 1000`).

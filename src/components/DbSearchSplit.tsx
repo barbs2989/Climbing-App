@@ -5,6 +5,7 @@ import { useAreaSearch, useSubtreeRoutes, useAreaNamesByIds, useAreaTrailsByIds,
 import { clickable } from "../../lib/clickable";
 import LoadingRows from "./LoadingRows.tsx";
 import EmptyState from "./EmptyState.tsx";
+import EmptyDrawing from "./EmptyDrawing.tsx";
 import { ATYPE, areaWhere } from "../../lib/areaBrowserShared.js";
 import type { CSSProperties, RefObject } from "react";
 import { hlMatch } from "../../ClimbMatchCore.jsx";
@@ -89,7 +90,7 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
           {mode === "areas" ? (
             la ? <LoadingRows C={C} label="Loading…" style={{padding: "16px 4px"}}/>
             : ea ? <div style={{ fontSize: 13, color: C.red, padding: "16px 4px", textAlign: "center" }}>Couldn't search areas.</div>
-            : !areaHits || !areaHits.length ? <EmptyState C={C} icon="search" action={<RoutesInsteadHint C={C} onSearchRoutes={() => setMode("routes")} />}>No areas match.</EmptyState>
+            : !areaHits || !areaHits.length ? <EmptyState C={C} icon="search" art={<EmptyDrawing kind="cairn" />} action={<RoutesInsteadHint C={C} onSearchRoutes={() => setMode("routes")} />}>No areas match.</EmptyState>
             : <>
               {areaHits.map((a: DbSearchSplitArea) => (
                 <div key={a.id} {...clickable(() => onJumpToArea(a))} style={row}>
@@ -108,7 +109,7 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
             {!ea && !la ? <SearchModeHint C={C} q={qq} areas={areaHits} total={areaHits ? areaSearchTotal(areaHits) : 0} onSearchAreas={() => setMode("areas")} /> : null}
             {lr ? <LoadingRows C={C} label="Loading…" style={{padding: "16px 4px"}}/>
             : er ? <div style={{ fontSize: 13, color: C.red, padding: "16px 4px", textAlign: "center" }}>Couldn't search routes.</div>
-            : !routeHits || !routeHits.length ? <EmptyState C={C} icon="search" action={areaHits && areaHits.length ? undefined : <AreasInsteadHint C={C} onSearchAreas={() => setMode("areas")} />}>No routes match.</EmptyState>
+            : !routeHits || !routeHits.length ? <EmptyState C={C} icon="search" art={<EmptyDrawing kind="cairn" />} action={areaHits && areaHits.length ? undefined : <AreasInsteadHint C={C} onSearchAreas={() => setMode("areas")} />}>No routes match.</EmptyState>
             // The same row every other route list draws (discipline glyph, Classic, your Done/Saved, grade),
             // with the hit's crag as its place and the typed text in bold, as the seed search showed it.
             : routeHits.map((r: DbSearchSplitRoute) => (

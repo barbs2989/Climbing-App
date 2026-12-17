@@ -1,0 +1,905 @@
+[
+ {
+  "area_id": "co_three_streaks_the",
+  "area": "Three Streaks, The",
+  "area_type": "crag",
+  "path": "Three Streaks, The < Clam Shell < Grand Turk < San Juans < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_left_middle_right",
+    "name": "Left, Middle, Right",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ak_tiekle_wall",
+  "area": "Tiekle Wall",
+  "area_type": "crag",
+  "path": "Tiekle Wall < Valdez Area Rock < Anchorage & South Central Alaska < Alaska < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ak_feeding_the_rat",
+    "name": "Feeding The Rat",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 2,
+    "length_m": 69,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Rappel using a single 60 m (200 ft) rope."
+   }
+  ]
+ },
+ {
+  "area_id": "ca_tiger_cage",
+  "area": "Tiger Cage",
+  "area_type": "crag",
+  "path": "Tiger Cage < Courtright Reservoir < Western Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_bonsai_crack",
+    "name": "Bonsai Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_eye_of_the_tiger",
+    "name": "Eye Of The Tiger",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope"
+    ],
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_flintstone_feet",
+    "name": "Flintstone Feet",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope"
+    ],
+    "grade": "5.8+",
+    "pitches": 0,
+    "length_m": 23,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_give_that_cat_a_comb",
+    "name": "Give That Cat a Comb",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope"
+    ],
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 23,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_jigsaw",
+    "name": "Jigsaw",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_new_jersey_attitude",
+    "name": "New Jersey Attitude",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope"
+    ],
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_talitha_kumi",
+    "name": "Talitha kumi",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_the_offwidth",
+    "name": "The Offwidth",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope"
+    ],
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_this_pussy_eats_you",
+    "name": "This Pussy Eats You",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": 27,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_this_is_hard",
+    "name": "This is Hard",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_tiger_cage_crack",
+    "name": "Tiger Cage Crack",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope"
+    ],
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 23,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_tiger_cage_tiger_paws",
+    "name": "Tiger Paws",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope"
+    ],
+    "grade": "5.10a",
+    "pitches": 1,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_tiger_tiers",
+    "name": "Tiger Tiers",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "sport",
+     "toprope"
+    ],
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_tiger_was_a_little_dog",
+    "name": "Tiger Was a Little Dog",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope"
+    ],
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_unknown_5_6_hand_crack",
+    "name": "Unknown 5.6 Hand Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_tiger_cage_year_of_the_cat",
+    "name": "Year Of The Cat",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope"
+    ],
+    "grade": "5.9",
+    "pitches": 1,
+    "length_m": 23,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_tiger_cage_upper_tier",
+  "area": "Tiger Cage, Upper Tier",
+  "area_type": "crag",
+  "path": "Tiger Cage, Upper Tier < Courtright Reservoir < Western Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_frisky_bits",
+    "name": "Frisky Bits",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": 17,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_tiger_cage_upper_tier_frosted_flakes",
+    "name": "Frosted Flakes",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope"
+    ],
+    "grade": "5.12a",
+    "pitches": 1,
+    "length_m": 9,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_mouse_hole_corner",
+    "name": "Mouse Hole Corner",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope"
+    ],
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_unknown_5_10a",
+    "name": "Unknown 5.10a",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_unknown_5_10c",
+    "name": "Unknown 5.10c",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_unknown_5_7",
+    "name": "Unknown 5.7",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_unknown_5_8_3",
+    "name": "Unknown 5.8",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_tiger_wall",
+  "area": "Tiger Wall",
+  "area_type": "crag",
+  "path": "Tiger Wall < Courtright Reservoir < Western Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ca_bearded_tiger",
+    "name": "Bearded Tiger",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 14,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_hungry_tiger",
+    "name": "Hungry Tiger",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "toprope"
+    ],
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_puss_n_boots",
+    "name": "Puss N Boots",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.11b",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_thundercat",
+    "name": "Thundercat",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.12b",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_tiger_by_the_tail",
+    "name": "Tiger by the Tail",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_unknown_41",
+    "name": "Unknown",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12+",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_tool_wall_tool_tower",
+  "area": "Tool Wall / Tool Tower",
+  "area_type": "crag",
+  "path": "Tool Wall / Tool Tower < Buena Vista < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_a_boy_s_tool_is_never_dull",
+    "name": "A Boy's Tool is Never Dull",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_donkey_s_tool",
+    "name": "Donkey's Tool",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_hand_tools",
+    "name": "Hand Tools",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_torrey_s_peak",
+  "area": "Torrey's Peak",
+  "area_type": "crag",
+  "path": "Torrey's Peak < Front Range < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_kelso_ridge",
+    "name": "Kelso Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": 3100,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "wy_trail_lake_pinnacle",
+  "area": "Trail Lake Pinnacle",
+  "area_type": "crag",
+  "path": "Trail Lake Pinnacle < Far Northern Winds < Wind River Range < Wyoming < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "wy_behemoth",
+    "name": "Behemoth",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8-",
+    "pitches": 0,
+    "length_m": 9,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_clean_cut",
+    "name": "Clean Cut",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_larsen_aid_route",
+    "name": "Larsen Aid Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_micro_moses",
+    "name": "Micro Moses",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_mountaineer_s_route",
+    "name": "Mountaineer's Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_pleasant_surprise",
+    "name": "Pleasant Surprise",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_shadow_dihedral",
+    "name": "Shadow Dihedral",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_spring_fever",
+    "name": "Spring Fever",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 9,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_technicality",
+    "name": "Technicality",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 0,
+    "length_m": 9,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_the_wide_one",
+    "name": "The Wide One",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 9,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "wy_ytp_crack",
+    "name": "YTP Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 9,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_traverses_at_x_y_z_area",
+  "area": "Traverses at X, Y, Z Area",
+  "area_type": "crag",
+  "path": "Traverses at X, Y, Z Area < Peaks X, Y, and Z < Gore Mountain Range < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_x_y_z_traverse",
+    "name": "X, Y, Z Traverse",
+    "disc": "alpine",
+    "list": null,
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "mt_tree_house_the",
+  "area": "Tree House, The",
+  "area_type": "crag",
+  "path": "Tree House, The < Wolverine Bowl < Bridger Range < Southwest Region < Montana < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "mt_ancient_psychic_tandem_war_elephant",
+    "name": "Ancient Psychic Tandem War Elephant",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12a/b",
+    "pitches": 0,
+    "length_m": 27,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_bmo",
+    "name": "Bmo",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11+",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_marceline",
+    "name": "Marceline",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12-",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_trinity_tower_the",
+  "area": "Trinity Tower, The",
+  "area_type": "crag",
+  "path": "Trinity Tower, The < Pyramids of Pleiades, The < Tahquitz & Suicide Rocks < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_traitor_horn_squared_aka_double_traitor_horn",
+    "name": "Traitor Horn Squared, aka. Double Traitor Horn.",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "Walk off."
+   }
+  ]
+ },
+ {
+  "area_id": "wy_triple_traverse_the",
+  "area": "Triple Traverse, The",
+  "area_type": "crag",
+  "path": "Triple Traverse, The < Dinwoody Glacier Area. < Wind River Range < Wyoming < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "wy_the_triple_traverse",
+    "name": "The Triple Traverse",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8-",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ }
+]

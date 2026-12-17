@@ -1,0 +1,596 @@
+{
+ "qc_i_s_l_ne_sorcellerie": {
+  "area": "qc_i_s_l_ne",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 2,
+    "notes": "Two bolts protect the lead, and there is one short, technical crux move."
+   },
+   {
+    "pitch": "2",
+    "bolts": 5,
+    "notes": "The better of the two pitches. Five glued-in bolts protect it."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123382079"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123382079": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_i_s_l_ne_sorcellerie.txt"
+   },
+   "changed": "Two pitches with bolt counts only; no grades, lengths or anchors stated so none written.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "qc_j_le_grand_di_dre_directissime": {
+  "area": "qc_j_le_grand_di_dre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "notes": "Begin by climbing the first pitch of Classique (5.4). Then take the upper half of Classique's second pitch, but head straight up the face on easy, runout ground. A piton near the big belay ledge helps. Grade carries the PG13 tag."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "notes": "Horizontal cracks on the left side of Direct-Direct give easy climbing and one exposed bit. Traverse right at the end to the shard where both routes belay."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "notes": "Finishes up the last pitch of Direct-Direct."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124913731"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124913731": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_j_le_grand_di_dre_directissime.txt"
+   },
+   "changed": "Text numbers P1-P3 after a Classique starter pitch; wrote the text's own P1-P3 and did not add the starter as a pitch.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored 3 pitches; text has a Classique P1 start plus three own pitches."
+  }
+ },
+ "qc_la_cour_bois_pic_bois": {
+  "area": "qc_la_cour_bois",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI4-5",
+    "lengthM": 30,
+    "notes": "Ice for about 100 ft up to an iced-over cave on the left, which holds an old pin."
+   },
+   {
+    "pitch": "2",
+    "grade": "M3-4",
+    "lengthM": 20,
+    "notes": "Thin ice leads into a right-facing dihedral with good gear. Follow it to a small cedar at the top, which is the belay and rappel anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116246198"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116246198": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_la_cour_bois_pic_bois.txt"
+   },
+   "changed": "Two pitches; the single tree rappel is not a station list so no rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "qc_lac_moulineau_bain_de_soleil": {
+  "area": "qc_lac_moulineau",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted rap anchor",
+    "notes": "Steep hand crack to a stance, one bolt, then left and up the crack system. Anchor: no-hands ledge 15-18 m up."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted rap anchor",
+    "notes": "Follows the obvious crack to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120629415"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120629415": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_lac_moulineau_bain_de_soleil.txt"
+   },
+   "changed": "Two pitches, no grades given per pitch. Linking both is possible for about 40 m with heavy gear.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "qc_lac_moulineau_vinyasa": {
+  "area": "qc_lac_moulineau",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted rap anchor",
+    "notes": "A hard, obvious finger crack starts it. After a no-hands stance, go up and traverse left with an awkward move."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted rap anchor",
+    "notes": "Head toward the cave and roof, then follow the clear crack above."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120629475"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120629475": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_lac_moulineau_vinyasa.txt"
+   },
+   "changed": "Two pitches, no per-pitch grades stated.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "qc_le_gros_bras_bras_canadien": {
+  "area": "qc_le_gros_bras",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Same as the first pitch of Lido."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10c",
+    "lengthM": 25,
+    "notes": "Follow Lido past its first vertical section, then leave the dihedral system leftward onto the face, following bolts toward the arete. Exposed."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12a",
+    "lengthM": 35,
+    "crux": true,
+    "bolts": 5,
+    "anchor": "bolts with rap rings",
+    "notes": "Face climbing close to the arete; five bolts cover the crux."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126913125"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126913125": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_gros_bras_bras_canadien.txt"
+   },
+   "changed": "Three pitches; first defers to Lido so carries no detail.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored 2 pitches; text has 3."
+  }
+ },
+ "qc_le_gros_bras_harmonie_int_rieure": {
+  "area": "qc_le_gros_bras",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "Common start with Lido and All Fine. Past the white rock drift right; this route stays in the dihedral. Belay above the first black wall."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Straight up the dihedral. A 5.9 section is often wet for a couple of days after rain but is still doable. A Camalot #5 can be used there but is optional. Can link with pitch 1 on a 70 m rope."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "crux": true,
+    "notes": "Continue up the dihedral into the chimney. It can stay wet for days, which makes it miserable with wet, mossy gear placements; if wet, switch to All Fine on the right. Belay is on a treed ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10b",
+    "notes": "A few metres past the treed ledge, leave the main dihedral left into a small dihedral with little roofs."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108265374"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108265374": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_gros_bras_harmonie_int_rieure.txt"
+   },
+   "changed": "Four pitches; descent options listed but no per-station rappel list, so no table.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "qc_le_gros_bras_m_chant_boris": {
+  "area": "qc_le_gros_bras",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 55,
+    "notes": "Starts like Chinook but goes straight up the dark, exposed dihedral. Belay under a shelter of large blocks. Rated PG."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12",
+    "lengthM": 20,
+    "notes": "Double crack in a big white, granular dihedral. Easily linked with pitch 3 for 55 m."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10",
+    "lengthM": 35,
+    "notes": "Great atmosphere; belay beneath a small roof."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11d",
+    "lengthM": 45,
+    "notes": "A mix of chimney and hand cracks; taping up is wise."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8+",
+    "lengthM": 50,
+    "notes": "Ends as Chinook does; the alternative is rappelling the second mossy gully over to the finish of Lido."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108265358"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108265358": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_gros_bras_m_chant_boris.txt"
+   },
+   "changed": "Five pitches as numbered; rappels not given station by station.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "qc_le_gros_bras_miroir_du_nord": {
+  "area": "qc_le_gros_bras",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "lengthM": 55,
+    "notes": "Identical to the first pitch of Lido."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10+",
+    "lengthM": 25,
+    "notes": "Shares the start with Lido's second pitch: an unprotected slab, then an awkward move onto the small vertical wall. Exit, head for the left-hand right-facing dihedral (an old piton covers an easy but precarious move), then leave Lido leftward up a small dihedral on the big face past two bolts to a bolted anchor with rap rings."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11d",
+    "lengthM": 35,
+    "anchor": "bolted",
+    "notes": "One bolt, then a vertical crack with good cams, then bolts (far apart but well placed) with occasional cams up the middle of the face. Single rack to #1."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124997740"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124997740": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_gros_bras_miroir_du_nord.txt"
+   },
+   "changed": "Three pitches; descent is two 60 m rappels, not a station list.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "qc_le_gros_bras_narine": {
+  "area": "qc_le_gros_bras",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "notes": "Pure trad. A wide-open dihedral beside a black face, through a roof at its centre, then stacked dihedrals to the gap between two triangular roofs. Belay on the treed ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 30,
+    "notes": "Pass a roof on the left, then up a big crack with abundant holds to a sandy ledge below a black dihedral."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 55,
+    "notes": "Take the steep black dihedral on the left, then flakes and dihedrals, finishing on slab. Traverse left 8-10 m to the bolted belay on top of Sinus. Finish by the Sinus ramp or another variant from the big vegetated ledge."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121240635"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121240635": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_gros_bras_narine.txt"
+   },
+   "changed": "Three pitches with grades and lengths.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "qc_le_gros_bras_pilote_de_brousse": {
+  "area": "qc_le_gros_bras",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10-",
+    "notes": "A few easy but dirty, loose metres lead to a chimney with two small roofs and solid gear. Belay after the mantle."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Corner-chimney climbing, ending at a solid ledge with small trees."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "A rightward traverse along one of two horizontal cracks; the upper is usual. Watch loose blocks and rope drag, and protect the second. Ends at a bolt anchor."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "notes": "Enjoyable pitch; belay on the ledge at its end."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126784628"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126784628": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_gros_bras_pilote_de_brousse.txt"
+   },
+   "changed": "Four described pitches; P5 is left to the climber's choice in the text, so omitted.",
+   "pitch_count_found": 4,
+   "other_findings": "Stored 6 pitches; text describes 4 plus an open finish."
+  }
+ },
+ "qc_le_gros_bras_tangente": {
+  "area": "qc_le_gros_bras",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8/5.9",
+    "lengthM": 30,
+    "notes": "Easiest line up to a 5 m crack, which gives onto a roomy ledge below the dihedrals."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 50,
+    "notes": "Step left into the central dihedral, pass a rappel station, then easy slabs and steps to a bolted anchor at the foot of a cracked face."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 40,
+    "notes": "Traverse right a few metres, then a hand/fist crack, then a delicate move through loose blocks to an anchor under a left-arching overhanging dihedral."
+   },
+   {
+    "pitch": "4-5",
+    "grade": "5.5",
+    "lengthM": 70,
+    "notes": "Go to the dihedral's foot and avoid it by traversing right on a lichen slab under an overhang, then easy ledges to the top. Length is the combined total for both pitches."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119394992"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119394992": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_gros_bras_tangente.txt"
+   },
+   "changed": "Text gives P1-P3 and one combined P4-P5 entry.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "qc_le_gros_bras_tressaillements_externes": {
+  "area": "qc_le_gros_bras",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10d",
+    "notes": "Climb Lido for about 50 m (5.10c), then go straight up about 5 m (5.10d) to a separate bolted belay instead of traversing left. Can be split in two to cut drag."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11d",
+    "lengthM": 35,
+    "crux": true,
+    "anchor": "bolted",
+    "notes": "The standout pitch: a very exposed bolted arete. Only a Camalot #1 and #2/#3 are needed."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9+",
+    "anchor": "bolted",
+    "notes": "Stay on the arete past 2 bolts, then on the face left of the Harmonie Interieure chimney via a finger crack, to the last bolted belay."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120932820"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120932820": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_gros_bras_tressaillements_externes.txt"
+   },
+   "changed": "Three pitches; descent is multi-rope options, not a station list.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "qc_le_mur_du_bras_du_nord_closed_le_couloir_enchant": {
+  "area": "qc_le_mur_du_bras_du_nord_closed",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "anchor": "tree",
+    "notes": "An ice wall with a small ledge midway; the left side is easier, the right quite vertical. Belay on a tree in the snow gully above."
+   },
+   {
+    "pitch": "2",
+    "grade": "WI2+",
+    "anchor": "tree",
+    "notes": "An ice gully beneath a huge overhanging rock wall on the right. Belay again on a tree."
+   },
+   {
+    "pitch": "3",
+    "grade": "WI3-4",
+    "anchor": "tree",
+    "notes": "Options: an ice tongue (WI3) right of the belay, a left exit a bit farther (WI4), or the snow gully straight out. All belays and rappels are from trees."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120319832"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120319832": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_mur_du_bras_du_nord_closed_le_couloir_enchant.txt"
+   },
+   "changed": "Three pitches. The route is marked closed in the text.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "qc_le_mur_du_bras_du_nord_closed_sucre_d_orge": {
+  "area": "qc_le_mur_du_bras_du_nord_closed",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 60,
+    "notes": "Two steps of good ice. Belay either on a tree that takes you left out of the route or on ice screws."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 50,
+    "notes": "A compact rock slab where ice alternates with delicate slab moves; it is rarely fully iced. Belay on the tree at the right end. Because the line is diagonal, descend to the right past a small overhanging cliff to a ledge with trees, then one last rappel to the ground."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120348580"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120348580": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_mur_du_bras_du_nord_closed_sucre_d_orge.txt"
+   },
+   "changed": "Two pitches. The route is marked closed in the text.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "qc_le_mur_du_bras_du_nord_closed_supercouloir": {
+  "area": "qc_le_mur_du_bras_du_nord_closed",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "trees",
+    "notes": "A few easy steps lead into the gully between the cliffs."
+   },
+   {
+    "pitch": "2",
+    "anchor": "boulder and old slings in ice",
+    "notes": "Walk the snow to a steeper step; above, the gully narrows. The belay is a rock block plus old slings frozen in the ice."
+   },
+   {
+    "pitch": "3",
+    "anchor": "tree",
+    "notes": "Climbs the left wall near the belay. Alternatively a cave entrance on the right wall hides over 20 m of WI3 ice leading out."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120319789"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120319789": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_mur_du_bras_du_nord_closed_supercouloir.txt"
+   },
+   "changed": "Three pitches, no per-pitch grades stated. The route is marked closed in the text.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "qc_le_mur_du_fer_a_cheval_retour_de_france": {
+  "area": "qc_le_mur_du_fer_a_cheval",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 25,
+    "anchor": "tree",
+    "notes": "Keep going up to a tree belay."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 30,
+    "anchor": "tree",
+    "notes": "Tree belay."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 45,
+    "anchor": "gear",
+    "notes": "A nice diagonal; splitting it into two pitches reduces rope drag. The gear belay is at a good ledge."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 33,
+    "anchor": "tree or gear in a dirty crack",
+    "notes": "Take the first crack on the left, go up 3 m to see it continue."
+   },
+   {
+    "pitch": "5",
+    "lengthM": 30,
+    "anchor": "tree",
+    "notes": "Move slightly right, then straight up to a tree at the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121447446"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121447446": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_mur_du_fer_a_cheval_retour_de_france.txt"
+   },
+   "changed": "Five pitches; no grades given.",
+   "pitch_count_found": 5,
+   "other_findings": ""
+  }
+ },
+ "skip_reasons": {
+  "qc_i_s_l_ne_apollo": "no per-pitch grades or details; vague",
+  "qc_k_swamps_rescue_bulge": "terse grade listing only",
+  "qc_le_fou_hivernal_la_randonn_e": "no per-pitch text"
+ }
+}

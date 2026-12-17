@@ -174,6 +174,8 @@ export const MOVED = {
     "src/components/ReportStats.tsx",
     "src/components/ItineraryEditor.tsx",
     "src/components/RealClimberRow.tsx",
+    // The match braid (2026-12-16): drawn by RealClimberRow and FullProfile, and as a mark on the Find page.
+    "src/components/MatchBraid.tsx",
     "src/components/CommentMenu.tsx",
     "src/components/DbAreaLevel.tsx",
     "src/components/DbCountryAreaHits.tsx",
@@ -198,6 +200,7 @@ export const MOVED = {
     "src/components/Contributions.tsx",
     "src/components/DbAreaPicker.tsx",
     "src/components/AscentPyramid.tsx",
+    "src/components/SendsCairn.tsx",
     "src/components/DbClimbPicker.tsx",
     "src/components/LoginScreen.tsx",
     "src/components/FloatPlan.tsx",
@@ -210,6 +213,13 @@ export const MOVED = {
     "src/components/RankAreaPicker.tsx",
     // Messages' Coming up day tag, out of lib/Inbox.jsx (itself moved from core).
     "src/components/DayTag.tsx",
+    // Not moved out of core either: born SHARED (2026-12-16, the empty-list drawings). Ranks, the logbook,
+    // Find, the Climbs search, Messages and Crews all draw it, so it is registered ONCE, under core, beside
+    // the other presentational pieces those parents import; a guard reading core through the stitch sees it.
+    "src/components/EmptyDrawing.tsx",
+    "src/components/GradeFeelLadder.tsx",
+    // The ridge above the Ranks table (2026-12-16): new, but it is Leaderboards' drawing, so its guards read it.
+    "src/components/RankRidge.tsx",
   ],
   "lib/AlpineConditionsCard.jsx": [
     "src/components/AirSection.tsx",
@@ -258,6 +268,8 @@ export const MOVED = {
     "src/components/CrewRequestsView.tsx",
     "src/components/CrewFriendsView.tsx",
     "src/components/CrewListView.tsx",
+    "src/components/PastMonthHead.tsx",
+    "src/components/PastDateTile.tsx",
     "src/components/DirectChatScreen.tsx",
     "src/components/CrewChatScreen.tsx",
     "src/components/TodayTab.tsx",
@@ -265,6 +277,7 @@ export const MOVED = {
     "src/components/DiscoverTab.tsx",
     "src/components/GroupsTab.tsx",
     "src/components/LogbookTab.tsx",
+    "src/components/LogMonthStrip.tsx",
     "src/components/MeTab.tsx",
     "src/components/GroupDiscussionTab.tsx",
     "src/components/GroupAboutTab.tsx",
