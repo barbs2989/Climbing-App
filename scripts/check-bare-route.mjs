@@ -70,7 +70,7 @@ const bare = (discipline, grade) => ({
 // that they fell into the alpine layout and a bare one printed "Season TBD" under its name.
 const CRAG = ["trad", "sport", "toprope", "aid", "bouldering"];
 const ALPINE = ["alpine", "mountaineering", "ice", "mixed"];
-const TABS = ["overview", "forecast", "photos", "partners", "planner", "safety"];
+const TABS = ["overview", "forecast", "conditions", "photos", "partners", "planner", "safety"];
 const GREEN_BG = "#1c2717"; // C.greenBg — the "you're fine" affirmation
 
 const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, " ")
@@ -234,6 +234,8 @@ for (const d of [...CRAG, "alpine"]) {
   else ok("nearby fire: not left behind on Overview");
   if (hits(located("alpine"), "forecast")) fail("nearby fire: duplicated onto the Conditions tab");
   else ok("nearby fire: not on Conditions");
+  if (hits(located("alpine"), "conditions")) fail("nearby fire: duplicated onto the Reports tab");
+  else ok("nearby fire: not on Reports");
   // The bare crag route is the case the whole design turns on — it is 99.5% of the catalog, and
   // it is the one that had nowhere to put a wildfire while the Safety tab was gated on content.
   for (const d of CRAG) {
@@ -368,7 +370,7 @@ for (const d of [...CRAG, "alpine"]) {
   const segs = (h) => h.replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, "\n").split("\n").map((x) => x.trim()).filter(Boolean);
   // ROCK, the old CONDITIONS section (Wet, Rock quality) sits on the CONDITIONS TAB on a discipline that has one
   // (owner, 2026-11-14: "remove the CONDITIONS section, we already have a conditions subtab"). Every route has
-  // a Conditions tab since Reports merged into it (owner, 2026-12-02), aid included, so aid's ROCK left Overview too.
+  // a Conditions tab since 2026-12-02 (owner), aid included, so aid's ROCK left Overview too.
   const COND_TAB = ["sport", "trad", "toprope", "bouldering", "aid"];
   // Aspect, Sun and Season left it on 2026-11-25 (owner note: "season is redundant in some sections on conditions tab?
   // Same with sun aspect? Can we combine"): ASPECT & SUN and the one SEASON section state them, so a facts row would
@@ -414,12 +416,20 @@ for (const d of [...CRAG, "alpine"]) {
       fail(`bare ${d} route: a fact renders outside its section (Location under WHERE IT STARTS, Anchor under GEAR & SAFETY, Rock quality under ROCK)`);
     else ok(`bare ${d} route: every ${d} fact is a "+ <Fact>" on its section's one Not-on-file-yet line, and nothing else`);
     if (onTab) {
+      // Since 2026-12-16 the ROCK facts sit INSIDE the score card's ROCK & DRYING (owner: "Rock needs to be near rock
+      // and drying ... it seems redundant"). The card writes its headings in sentence case (CSS uppercases them), and a
+      // server render never has a forecast, so here they sit under the card's fallback "Rock" heading, the one it
+      // draws while the forecast loads or when it fails. Either heading counts; a SECOND one (the old standalone ROCK
+      // section coming back beside the card's) is a duplicate.
       const cg = segs(cache.get(d + "/forecast") || render(bare(d, "5.9"), "forecast"));
-      const h = cg.indexOf(COND_HEAD);
+      const ROCK_HEADS = ["Rock", "Rock &amp; drying", COND_HEAD];
+      const hs = cg.map((x, i) => (ROCK_HEADS.includes(x) && cg[i + 1] !== "Not on file yet" ? i : -1)).filter((i) => i >= 0 && !(cg[i] === "Rock" && i > 0 && ROCK_HEADS.includes(cg[i - 1])));
+      const h = hs.length ? hs[0] : -1;
       const off = COND_FACTS.filter((l) => cg.indexOf("+ " + l) < 0 || cg.indexOf("+ " + l) < h);
-      if (h < 0) fail(`ANCHOR LOST: bare ${d} route's Conditions tab has no ROCK section heading`);
-      else if (off.length) fail(`bare ${d} route: the Conditions tab's ROCK section lacks a "+ <Fact>" for ${off.join(", ")}`);
-      else ok(`bare ${d} route: ROCK (${COND_FACTS.join(", ")}) is on the Conditions tab, not Overview`);
+      if (h < 0) fail(`ANCHOR LOST: bare ${d} route's Conditions tab has no ROCK & DRYING (or ROCK) section heading`);
+      else if (cg.filter((x) => x === COND_HEAD).length) fail(`bare ${d} route: the Conditions tab still draws the standalone ROCK section beside the score card's — its facts belong in ROCK & DRYING`);
+      else if (off.length) fail(`bare ${d} route: the Conditions tab's rock section lacks a "+ <Fact>" for ${off.join(", ")}`);
+      else ok(`bare ${d} route: ROCK (${COND_FACTS.join(", ")}) is in the Conditions tab's rock section, not Overview, and drawn once`);
     }
     if (t.includes("Season TBD")) fail(`bare ${d} route: header strap says "Season TBD" — a crag route states a season only when it has one`);
   }
@@ -510,7 +520,7 @@ for (const d of [...CRAG, "alpine"]) {
       if (onCond !== 1 || elsewhere !== 0) fail(`${d}: CLIMATE & SEASON x${onCond} on Conditions, x${elsewhere} on ${tabs.join(" + ")} — it belongs once, on Conditions`);
       else ok(`${d}: climate (in SEASON) renders once, on the Conditions tab`);
     }
-    // AID gained a Conditions tab when Reports merged into it (owner, 2026-12-02): its SEASON (and climate) moved
+    // AID gained a Conditions tab on 2026-12-02 (owner): its SEASON (and climate) moved
     // there from Overview, once, and must not be left behind on Overview as well.
     {
       const rr = { ...bare("aid", "C2"), climate: { typical: "ZZCLIMATEZZ dry summers." } };

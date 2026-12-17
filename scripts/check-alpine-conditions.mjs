@@ -362,7 +362,7 @@ eq("...each passed the one shared nav, so every section moves the SAME day", (ca
 /* Owner, 2026-10-24: "we have hour by hour, but not day to day ... change the day above each section". The flags
    card and Sun and shade step the day from their own heading too, and DAY BY DAY lists all seven days. */
 eq("the flags card and Sun and shade carry the ‹ › day step in their own heading", /<DayHead title=\{"CONDITIONS · "[^\n]*nav=\{nav\} \/>/.test(cardSrc) && /<DayHead title="SUN AND SHADE" dayLabel=\{dayLabel\} nav=\{nav\} \/>/.test(cardSrc) && /<SunShadeSection [^\n]*nav=\{nav\} \/>/.test(cardSrc), true);
-eq("DAY BY DAY renders every forecast day, each a button that opens it in every section", /<DayByDay days=\{days\} di=\{di\} pick=\{setDayI\}/.test(cardSrc) && /function DayByDay(?:<[^>]*>)?\([\s\S]{0,1400}DAY BY DAY[\s\S]{0,200}days\.map\([\s\S]{0,2000}onClick=\{function \(\) \{ pick\(i\); \}\} aria-pressed=\{on\}/.test(cardSrc), true);
+eq("DAY BY DAY renders every forecast day, each a button that opens it in every section", /<DayByDay days=\{days\} di=\{di\} pick=\{setDayI\}/.test(cardSrc) && /function DayByDay(?:<[^>]*>)?\([\s\S]{0,1400}DAY BY DAY[\s\S]{0,300}days\.map\([\s\S]{0,2000}onClick=\{function \(\) \{ pick\(i\); \}\} aria-pressed=\{on\}/.test(cardSrc), true);
 eq("...and its start is the start box's own: none on a minimum estimate or past a one-day push", /startOn && !legs\.floor && d\.start && d\.daysEarly < 2/.test(cardSrc), true);
 eq("...and a missing neighbour day is a DISABLED button with a name, never a gap", /disabled=\{!n\} aria-label=\{n \? dir \+ " day: " \+ n\.name : "No "/.test(cardSrc), true);
 /* WHERE THE SNOW IS ASSUMED TO START (2026-11-23). The stored gain is the whole outing's climbing, so half
@@ -623,7 +623,7 @@ const safetyHike = A.render(Object.assign({}, BASE, { discipline: "hiking" }), "
 /* 2026-11-11 the owner took the forecast back OFF Safety where the Conditions tab already carries it
    ("Forecast at key points should be removed from safety tab since it's already on the conditions tab.
    Same with WEATHER & MOUNTAIN FORECASTS"), superseding 2026-10-24's "at the top of safety tab". A route
-   with no Conditions tab kept it on Safety until 2026-12-02, when Reports merged into Conditions and EVERY route
+   with no Conditions tab kept it on Safety until 2026-12-02, when EVERY route
    got the tab (owner): weather now lives once, on Conditions, for a hike or an aid line as well. */
 eq("the weather panel stays off Safety on an alpine route (its Conditions tab carries it)", [/Weather &amp; mountain forecasts/.test(safetyAlp), /Forecast at key points/.test(safetyAlp)], [false, false]);
 eq("...and off Safety on a hike too, which has a Conditions tab since the merge", /Weather &amp; mountain forecasts/.test(safetyHike), false);
