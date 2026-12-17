@@ -1,0 +1,437 @@
+[
+ {
+  "area_id": "ca_east_face_3",
+  "area": "East Face",
+  "area_type": "crag",
+  "path": "East Face < Dike Wall < Lake George < Mammoth Lakes Area < Sierra Eastside < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_black_dihedral",
+    "name": "Black Dihedral",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "The bolted anchor serves for rappel."
+   },
+   {
+    "id": "ca_black_lassie",
+    "name": "Black Lassie",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c/d",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_cromagnon",
+    "name": "Cromagnon",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "id_east_face_of_gunsight_peak",
+  "area": "East Face of Gunsight Peak",
+  "area_type": "crag",
+  "path": "East Face of Gunsight Peak < Gunsight Peak < Selkirk Crest, The < North Idaho < Idaho < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-lists-alpine"
+  ],
+  "routes": [
+   {
+    "id": "id_shadow_of_the_marmot",
+    "name": "Shadow of the Marmot",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 2,
+    "length_m": 64,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "id_east_face_of_gunsight_peak_winchester",
+    "name": "Winchester",
+    "disc": "trad",
+    "list": [
+     "trad",
+     "alpine"
+    ],
+    "grade": "5.8+",
+    "pitches": 3,
+    "length_m": 152,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "id_east_gully",
+  "area": "East Gully",
+  "area_type": "crag",
+  "path": "East Gully < North Side < Garden Creek Gap < East Idaho < Idaho < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "id_open_book_2",
+    "name": "Open Book",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "id_unnamed_sport_climb_1",
+    "name": "Unnamed Sport Climb #1",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 27,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "id_vidalia",
+    "name": "Vidalia",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11b",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "wy_east_horn",
+  "area": "East Horn",
+  "area_type": "crag",
+  "path": "East Horn < Grand Teton National Park < Wyoming < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "wy_east_face_2",
+    "name": "East Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ut_echo_lake_comeposer_wall",
+  "area": "Echo Lake – Comeposer Wall",
+  "area_type": "crag",
+  "path": "Echo Lake – Comeposer Wall < Murdock Basin < Uinta Mountains < Northeast Utah < Utah < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ut_dead_tree_dance",
+    "name": "Dead Tree Dance",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_harmony",
+    "name": "Harmony",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": 40,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_low_route",
+    "name": "Low Route",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 18,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_echo_peaks",
+  "area": "Echo Peaks",
+  "area_type": "crag",
+  "path": "Echo Peaks < Cathedral Range < Tuolumne Meadows < Yosemite National Park < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_southwest_ridge_5",
+    "name": "Southwest Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_the_echo_ridge",
+    "name": "The Echo Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nm_el_bandarillo",
+  "area": "El Bandarillo",
+  "area_type": "crag",
+  "path": "El Bandarillo < Jawbone < Pino Wall & Jawbone < Sandia Mountains < Albuquerque Area < New Mexico < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "nm_evitaci_n",
+    "name": "Evitación",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 66,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_el_diente_peak_mount_wilson",
+  "area": "El Diente Peak",
+  "area_type": "crag",
+  "path": "El Diente Peak < Northern San Juans < San Juans < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_north_buttress_el_diente_peak",
+    "name": "North Buttress - El Diente Peak",
+    "disc": "alpine",
+    "list": null,
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": 5000,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_eldora_wall",
+  "area": "Eldora Wall",
+  "area_type": "crag",
+  "path": "Eldora Wall < Eldora < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_the_black_corner",
+    "name": "The Black Corner",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 2,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nm_elevenses_crag",
+  "area": "Elevenses Crag",
+  "area_type": "crag",
+  "path": "Elevenses Crag < Porvenir Canyon < Las Vegas / El Porvenir < New Mexico, other Northern Areas < New Mexico < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "nm_the_maze",
+    "name": "The Maze",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 2,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_elk_tooth",
+  "area": "Elk Tooth",
+  "area_type": "crag",
+  "path": "Elk Tooth < Indian Peaks < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_east_ridge_3",
+    "name": "East Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_evolution_wall_the",
+  "area": "Evolution Wall, The",
+  "area_type": "crag",
+  "path": "Evolution Wall, The < Hallway of the Gods < Pillars of Creation, The < Tahquitz & Suicide Rocks < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_darwin_crack",
+    "name": "Darwin Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8+",
+    "pitches": 2,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ }
+]
