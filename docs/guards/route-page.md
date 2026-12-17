@@ -1259,6 +1259,16 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     filing non-rack gear — 136 through `detailed_rack` (CA 41, CO 32, WY 23, BC 13, AK 12, UT 10, AB 5)
     and 7 `rack` entries — and the same rewrite ran over them (fourth pass). The audit now reads the whole
     catalog by default and `--state wa` narrows it.
+  - **The way down is not rack (2026-12-17).** `isRackEntry` accepts any sentence naming a rope, so
+    *"Descent raps are reached with a single 60m rope."* sat on the RACK card. Measured over the whole
+    catalog: 1,576 `detailed_rack` sentences and 47 `pro_needs`/`rack` entries were descent or route
+    description. Rule the pass used: a rope length needed only to reach the ground is DESCENT; gear to
+    carry for a rappel anchor ("bring webbing") and a rope that also serves the climb stay in rack;
+    mixed sentences were split. Sonnet classified each sentence (no regex decided a rewrite); rewrites
+    live in `scripts/oneoff/rack-rewrites-descent.json` and `rack-rewrites-descent-other.json`. The
+    audit's new section lists remaining sentences that talk about the way down and name no gear —
+    informational, since the test is a heuristic. Not done: the reader (`lib/rack.js`) does NOT hide
+    such a sentence, because a wrong hide would drop real rack.
   - **What it cannot see.** It reads `detailed_rack`, `pro_needs` and `rack`; **`gear` is not a
     finding** — it is the whole gear list by name and the reader splits it. The classifier is two
     regexes: a sentence naming gear it does not know ("portaledge" was added when met) is reported
