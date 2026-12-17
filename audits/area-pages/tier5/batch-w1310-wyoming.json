@@ -1,0 +1,51 @@
+{
+  "wy_china_wall": {
+    "_expect": {
+      "name": "China Wall",
+      "region": "Wyoming"
+    },
+    "blurb": "China Wall is a crag near Ten Sleep. It has nine roped routes graded from 5.8 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/114454516/china-wall",
+        "https://www.mountainproject.com/area/105819641/ten-sleep-canyon"
+      ]
+    }
+  },
+  "wy_cornflakes_boulder": {
+    "_expect": {
+      "name": "Cornflakes Boulder",
+      "region": "Wyoming"
+    },
+    "blurb": "Cornflakes Boulder is a bouldering spot near Cody. It has nine problems graded from V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109499530/cornflakes-boulder",
+        "https://www.mountainproject.com/area/109488767/highway-boulders",
+        "https://www.mountainproject.com/area/106160486/cedar-mountain"
+      ]
+    }
+  },
+  "wy_hall_of_hidden_kings_the": {
+    "_expect": {
+      "name": "Hall of Hidden Kings, The",
+      "region": "Wyoming"
+    },
+    "blurb": "The Hall of Hidden Kings is a limestone crag near Afton. It has nine roped routes graded from 5.8 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/120827187/the-hall-of-hidden-kings",
+        "https://www.mountainproject.com/area/124847137/n-fork",
+        "https://www.mountainproject.com/area/106000057/swift-creek-canyon"
+      ]
+    }
+  },
+  "_skipped": {
+    "wy_cigar_the": "place unsure: nearest incorporated town Ten Sleep is 20.1 km from input coordinates (over the 20.0 km limit)",
+    "wy_dragons_den_the": "page list includes a project entry (Saphira Project 5.14+); placeholder entry",
+    "wy_excalibur": "place unsure: nearest incorporated town Lander is 26.2 km away (Hudson 36.4 km)",
+    "wy_grouse_boulders_the": "page list includes a placeholder entry (Warm UP/Traverse boulder, V-easy)",
+    "wy_lower_tier": "Vedauwoo (Plumb Line Crag): page says GPS inaccurate, approach crosses a locked gate and ranch cattle land; place unsure (41.156,-105.326 is about 40 km from Laramie)"
+  },
+  "_conflicts": {}
+}

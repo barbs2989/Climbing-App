@@ -1,0 +1,39 @@
+{
+ "wy_horse_creek_slabs": {
+  "_expect": {
+   "name": "Horse Creek Slabs",
+   "region": "Wyoming"
+  },
+  "blurb": "Horse Creek Slabs is a crag near Dubois. It has seven roped routes graded from 5.7 to 5.10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106022084/horse-creek-slabs",
+    "https://www.mountainproject.com/area/107717786/absaroka-range"
+   ]
+  }
+ },
+ "wy_rawlins_uplift_underworld": {
+  "_expect": {
+   "name": "Rawlins Uplift: Underworld",
+   "region": "Wyoming"
+  },
+  "blurb": "Rawlins Uplift: Underworld is a quartzite crag near Rawlins. It has seven roped routes graded from 5.9 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109053581/rawlins-uplift-underworld",
+    "https://www.mountainproject.com/area/114944963/rawlins-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "wy_7_deer_creek": "place unsure: nearest incorporated town Cody is about 60 km away (limit 20 km); all-ice crag",
+  "wy_5_dental_floss_tryptich_pillars": "place unsure: nearest incorporated town Cody is about 58 km away (limit 20 km); all-ice crag",
+  "wy_politically_correct_wall": "Sinks Canyon State Park side: its own directions start at the main lot for the Killer Cave and Scud Wall (Lander about 13 km)",
+  "wy_jungle_gym": "page location (44.09826,-107.27089) is about 5 km from the input coordinates",
+  "wy_east_corner": "place unsure: nearest incorporated town Laramie is about 21.6 km away (over the 20 km limit)",
+  "wy_01_dv_wall": "list includes an area-named entry ('01. DV Wall | 2363') that looks like a placeholder, so the count is unreliable and page text (4 short routes plus 2) disagrees with the list of 7"
+ },
+ "_conflicts": {
+  "wy_horse_creek_slabs": "stored rock sandstone; page description says limestone slab, so no rock named (https://www.mountainproject.com/area/106022084/horse-creek-slabs)"
+ }
+}

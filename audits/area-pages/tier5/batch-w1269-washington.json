@@ -1,0 +1,49 @@
+{
+ "wa_center_stage_boulder": {
+  "_expect": {
+   "name": "Center Stage Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Center Stage Boulder is a bouldering spot near Skykomish. It has five problems graded from V0 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115383243/center-stage-boulder",
+    "https://www.mountainproject.com/area/115383226/prospect-boulders"
+   ]
+  }
+ },
+ "wa_dog_beach_boulder": {
+  "_expect": {
+   "name": "Dog Beach Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Dog Beach Boulder is a bouldering spot near Leavenworth. It has five problems graded from V1 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123061970/dog-beach-boulder",
+    "https://www.mountainproject.com/area/115388419/the-beach-parking-boulders"
+   ]
+  }
+ },
+ "wa_d_love_shack": {
+  "_expect": {
+   "name": "Love Shack",
+   "region": "Washington"
+  },
+  "blurb": "Love Shack is a crag near North Bend. It has five roped routes graded from 5.10 to 5.12.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202648305/love-shack",
+    "https://www.mountainproject.com/area/123607839/canopy-crag-group"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_central_pinnacle": "Chimney Rocks parent Access Issue: Weyerhaeuser closure, permit required for access road",
+  "wa_coal_mountain_boulders": "placeholder entry (Cold Sore V-easy) in list",
+  "wa_cotton_pony_the": "Straightaway Boulders parent states Cotton Pony boulder is on private land; page lists 6 vs 5 stored",
+  "wa_diamond_the": "page lists only 4 climbs (two open projects) vs 5 stored",
+  "wa_e_secret_wall": "under Mt Erie (Anacortes Community Forest Lands); mixes boulder problem with roped TR/lead routes"
+ },
+ "_conflicts": {}
+}

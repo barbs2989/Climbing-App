@@ -1,0 +1,17 @@
+{
+ "ut_cul_de_sac_boulder": {
+  "_expect": {"name": "Cul-de-sac Boulder", "region": "Utah"},
+  "blurb": "Cul-de-sac Boulder is a bouldering spot near North Ogden. It has five problems graded from V2 to V6.",
+  "review": {"sources": ["https://www.mountainproject.com/area/120234464/cul-de-sac-boulder", "https://www.mountainproject.com/area/117101808/north-ogden-bouldering"]}
+ },
+ "_skipped": {
+  "ut_miscellaneous_scattered_routes": "catch-all page, mixed lowest bucket 5.3, under Tank Canyon",
+  "ut_birch_creek_boys": "place unsure: no incorporated town within 20 km of Central Utah coordinates supported by a page",
+  "ut_snowshoe_hill_boulder_catherine_pass": "Gate Buttress / LDS Church lease access box",
+  "ut_hummingbird_wall": "parent is Grey Cliffs (Private...), private land",
+  "ut_hell_s_kitchen_cove": "approach through residential subdivision and private access trail",
+  "ut_hellgate_condos": "Gate Buttress / LDS Church lease access box",
+  "ut_solar_cave": "under Logan Canyon"
+ },
+ "_conflicts": {}
+}

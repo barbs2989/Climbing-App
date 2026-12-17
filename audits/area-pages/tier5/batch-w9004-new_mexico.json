@@ -1,0 +1,57 @@
+{
+ "nm_slot_the": {
+  "_expect": {
+   "name": "Slot, The",
+   "region": "New Mexico"
+  },
+  "blurb": "The Slot is a crag in La Cueva Canyon, near Bernalillo. Its roped routes are graded from 5.10 to 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106520023/the-slot",
+    "https://www.mountainproject.com/area/105789241/la-cueva-canyon-upper"
+   ]
+  }
+ },
+ "nm_tridents": {
+  "_expect": {
+   "name": "Tridents",
+   "region": "New Mexico"
+  },
+  "blurb": "Tridents is a crag in La Cueva Canyon, near Bernalillo. Its roped routes are graded from 5.6 to 5.8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107717605/tridents",
+    "https://www.mountainproject.com/area/105789241/la-cueva-canyon-upper"
+   ]
+  }
+ },
+ "nm_gemstone_east": {
+  "_expect": {
+   "name": "Gemstone East",
+   "region": "New Mexico"
+  },
+  "blurb": "Gemstone East is a north-facing crag in La Cueva Canyon, near Bernalillo. Its roped routes are graded from 5.7 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105957913/gemstone-east",
+    "https://www.mountainproject.com/area/105933793/la-cueva-canyon-lower"
+   ]
+  }
+ },
+ "_skipped": {
+  "nm_windward_wall": "crest access: page's approach/exit runs via Nova Canyon from the crest and back to the La Luz/Crest Spur Trail",
+  "nm_pino_wall": "crest access: rappel-in from the crest via the upper tram terminal and Crest trail; multi-pitch",
+  "nm_hidden_wall": "crest access: approach measured from the crest (35-45 min to saddle)",
+  "nm_watchtower": "crest access: Pinnacle Valley / North Crest Trail approach (page not usable as own source; no verified own page)",
+  "nm_mixed_arete_area": "page lists only two problems (V5, V11) against input 7: count would mislead",
+  "nm_southern_end": "crest access: approach via Nova Canyon / The Final Frontier from the Crest Spur; page lists 3 vs input 7",
+  "nm_andy_boy_wall": "crest access: page directs access from the Crest Spur Trail; page lists 4 vs input 7",
+  "nm_sentinel_the": "crest access: page says park in upper Sandia Crest lot",
+  "nm_tv_station_the": "crest access: approach from pull-out before Crest lot onto Crest Trail; bouldering",
+  "nm_santa_maria": "crest access: uses Tombstone access trail in Pinnacle Valley from the crest; multi-pitch pinnacle",
+  "nm_estrellita": "crest access: page starts at La Luz trailhead at the Sandia Crest parking area / Crest Spur Trail",
+  "nm_techweeny_buttress": "crest access: page starts from the crest parking lot; page lists 2 vs input 5",
+  "nm_el_tecolote": "crest access via Muralla Grande from crest; page lists 1 route vs input 5; page approach truncated"
+ },
+ "_conflicts": {}
+}

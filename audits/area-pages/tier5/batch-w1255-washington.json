@@ -1,0 +1,25 @@
+{
+ "wa_split_atom_boulder": {
+  "_expect": {
+   "name": "Split Atom Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Split Atom Boulder is a granodiorite bouldering spot near Skykomish. It has six problems graded from V0 to V6.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118779336/split-atom-boulder",
+    "https://www.mountainproject.com/area/108277292/lower-devils-club-forest"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_red_planet": "place: Northrup Canyon is inside a Washington state park (Steamboat Rock); approach via Northrup parking area",
+  "wa_river_boulder_the": "page lists 3 climbs vs 6 stored (two or more below)",
+  "wa_scarecrow_boulder": "placeholder 'Silly with an S' graded V-easy",
+  "wa_shield_the": "approach crosses a fence/gate; also nearest incorporated town Republic 18.3 km, Curlew is unincorporated",
+  "wa_south_buttress_3": "under Minnehaha (Spokane city park land); approach via Camp Sekani bike trails",
+  "wa_south_buttress_2": "McLoughlin Canyon parent says much of the canyon is private with unmarked boundaries (mixed ownership)",
+  "wa_spouse_wall": "nearest incorporated town North Bend is 20.5 km away (over 20 km limit)"
+ },
+ "_conflicts": {}
+}

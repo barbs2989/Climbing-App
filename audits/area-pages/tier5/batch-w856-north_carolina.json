@@ -1,0 +1,16 @@
+{
+ "nc_cluster_the": {
+  "_expect": {"name": "Cluster, The", "region": "North Carolina"},
+  "blurb": "The Cluster is a bouldering spot near Lake Lure. It has six problems graded from V2 to V5.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106923989/the-cluster", "https://www.mountainproject.com/area/106286581/west-side-boulders"]}
+ },
+ "_skipped": {
+  "nc_01_pool_hall": "parent is Pilot Mountain (state park; climbers must register)",
+  "nc_03_david_s_castle_backside": "in Crowders Mountain (state park; registration)",
+  "nc_camel_the": "page says closed seasonally Jan 15-Aug 15 for nesting peregrines",
+  "nc_led_zeppelin": "in Crowders Mountain (state park; registration); page lists 7 vs input 6",
+  "nc_east_face_guides_wall_right_side": "page says location is a best guess; list includes an 'Unknown' grade entry",
+  "nc_giant_slab_boulder": "page says overgrown, undeveloped, projects in list; grade range would rest on projects",
+  "nc_main_north_face": "Whiteside raptor closure covers routes on this wall; page says location is a best guess; pass system"
+ }
+}

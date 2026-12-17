@@ -1,0 +1,24 @@
+{
+  "pa_m_reservoir_wall": {
+    "_expect": {"name": "Reservoir Wall", "region": "Pennsylvania"},
+    "blurb": "Reservoir Wall is a diabase crag near Birdsboro. It has nine roped routes graded from 5.8 to 5.11.",
+    "review": {"sources": ["https://www.mountainproject.com/area/107259408/reservoir-wall", "https://www.mountainproject.com/area/106214658/birdsboro-quarry"]}
+  },
+  "pa_lower_rock": {
+    "_expect": {"name": "Lower Rock", "region": "Pennsylvania"},
+    "blurb": "Lower Rock is a bouldering spot near Philadelphia. Its problems are graded from V0 to V9.",
+    "review": {"sources": ["https://www.mountainproject.com/area/117118019/lower-rock", "https://www.mountainproject.com/area/106922693/livezey-rock"]}
+  },
+  "pa_shelmire_road_hillside": {
+    "_expect": {"name": "Shelmire Road Hillside", "region": "Pennsylvania"},
+    "blurb": "Shelmire Road Hillside is a bouldering spot near Downingtown. It has nine problems graded from V0 to V4.",
+    "review": {"sources": ["https://www.mountainproject.com/area/116092754/shelmire-road-hillside", "https://www.mountainproject.com/area/116523450/east-branch-brandywine-creek"]}
+  },
+  "_skipped": {
+    "pa_3_35_gold_line_corners": "Safe Harbor North: page under construction, lists 8 against input 9, reached along the Enola Low Grade rail trail (railroad bed); parent carries an access-restriction note",
+    "pa_gorgas_creek_cave": "mixes boulder problems with a roped 5.9 tree-solo route, so a count would mislead",
+    "pa_herr_brothers": "page Access Issue: private property, climbing lease subject to change",
+    "pa_river_s_end": "approach is the Great Allegheny Passage bike path, a converted railroad bed",
+    "pa_body_snap": "own page is a one-line stub and its list holds a project entry (15 Project)"
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "ut_bumper_wall": {
+  "_expect": {"name": "Bumper Wall", "region": "Utah"},
+  "blurb": "Bumper Wall is a north-facing conglomerate crag near Fountain Green. It has six roped routes graded from 5.10 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/112882552/bumper-wall", "https://www.mountainproject.com/area/106479926/maple-canyon-road", "https://www.mountainproject.com/area/105739298/maple-canyon"]}
+ },
+ "ut_anti_gravity_rock": {
+  "_expect": {"name": "Anti-Gravity Rock", "region": "Utah"},
+  "blurb": "Anti-Gravity Rock is a conglomerate crag near Fountain Green. It has six roped routes graded from 5.8 to 5.11.",
+  "review": {"sources": ["https://www.mountainproject.com/area/106058648/anti-gravity-rock", "https://www.mountainproject.com/area/106479926/maple-canyon-road", "https://www.mountainproject.com/area/105739298/maple-canyon"]}
+ },
+ "_skipped": {
+  "ut_green_monster_slab": "page lists a Green Monster Aid Crack (aid) among its routes and only five distinct climbs against six stored; mixed",
+  "ut_practice_cliffs": "page carries a seasonal raptor closure notice; also route list has unknown/placeholder entries",
+  "ut_sentinel": "stored mix includes an aid route with free routes; Zion raptor closure notice on parent; no own page confirmed",
+  "ut_bakery": "page lists only three or four climbs against six stored (mixed with boulder problems); parent raptor closure notice",
+  "ut_pritchett_canyon": "route list includes an A2+ aid route (The Pawn) mixed with free routes",
+  "ut_physics_department": "page list mixes boulder problems with trad routes"
+ },
+ "_conflicts": {}
+}

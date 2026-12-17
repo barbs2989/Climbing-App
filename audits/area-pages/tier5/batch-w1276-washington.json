@@ -1,0 +1,61 @@
+{
+ "wa_range_the": {
+  "_expect": {
+   "name": "Range, The",
+   "region": "Washington"
+  },
+  "blurb": "The Range is a bouldering spot near Leavenworth. It has five problems graded from V2 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116834622/the-range",
+    "https://www.mountainproject.com/area/106811855/bouldering-in-tumwater-canyon"
+   ]
+  }
+ },
+ "wa_rapanui_boulder": {
+  "_expect": {
+   "name": "Rapanui Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Rapanui Boulder is a bouldering spot near Tonasket. It has five problems graded from V0 to V1.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114408447/rapanui-boulder",
+    "https://www.mountainproject.com/area/114408419/fireside-boulders"
+   ]
+  }
+ },
+ "wa_rolling_stones": {
+  "_expect": {
+   "name": "Rolling Stones",
+   "region": "Washington"
+  },
+  "blurb": "Rolling Stones is a crag near Leavenworth. Its roped routes are graded from 5.7 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119214256/rolling-stones",
+    "https://www.mountainproject.com/area/106255416/lower-icicle-canyon"
+   ]
+  }
+ },
+ "wa_rubik_s_cube_group": {
+  "_expect": {
+   "name": "Rubik's Cube Group",
+   "region": "Washington"
+  },
+  "blurb": "Rubik's Cube Group is a bouldering spot near Index. It has five problems graded from V0 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/112936839/rubiks-cube-group",
+    "https://www.mountainproject.com/area/112936602/clearcut"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_red_flag_boulder": "nearest incorporated town (Winthrop) is 26.2 km away, over the 20 km limit",
+  "wa_rhino_chin_boulder": "under Exit 38 (Olallie state park) and its page is a stub",
+  "wa_ride_or_die_boulder": "about 0.8 km from Bridge Creek Wall (inside the 1.6 km raptor margin); its page lists 1 climb against 5 stored",
+  "wa_sands_of_time_rock": "Cape Disappointment state park; page lists 2 climbs against 5 stored"
+ },
+ "_conflicts": {}
+}

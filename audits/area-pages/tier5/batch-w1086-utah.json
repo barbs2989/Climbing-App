@@ -1,0 +1,21 @@
+{
+ "ut_no_substance": {
+  "_expect": {"name": "No Substance", "region": "Utah"},
+  "blurb": "No Substance is a sandstone bouldering spot near Orangeville. It has eight problems graded from V0 to V13.",
+  "review": {"sources": ["https://www.mountainproject.com/area/105880448/no-substance", "https://www.mountainproject.com/area/105880394/right-fork"]}
+ },
+ "ut_outer_limits": {
+  "_expect": {"name": "Outer Limits", "region": "Utah"},
+  "blurb": "Outer Limits is a sandstone bouldering spot near Orangeville. It has eight problems graded from V3 to V8.",
+  "review": {"sources": ["https://www.mountainproject.com/area/117826983/outer-limits", "https://www.mountainproject.com/area/105880394/right-fork"]}
+ },
+ "_skipped": {
+  "ut_north_damascus_gate": "page calls its map location a best guess; also open project and Unknown-grade entries",
+  "ut_nest_egg": "single boulder; parent pages carry the Gate Buttress recreational lease note",
+  "ut_represstional_the": "nearest incorporated town (Grantsville) is 20.7 km away, place unsure; stored rock quartzite vs page yellow quartz",
+  "ut_sail_the": "Little Cottonwood Gate Buttress area recreational lease note on page",
+  "ut_sandwalker_buttress": "Cottonwood Wash near Bluff: Bluff is unincorporated, Blanding about 35 km; place unsure",
+  "ut_shadow_buttress": "Ibex remote desert, no incorporated town within 20 km; place unsure"
+ },
+ "_conflicts": {}
+}

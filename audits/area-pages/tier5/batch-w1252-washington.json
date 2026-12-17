@@ -1,0 +1,49 @@
+{
+ "wa_jenny_craig": {
+  "_expect": {
+   "name": "Jenny Craig",
+   "region": "Washington"
+  },
+  "blurb": "Jenny Craig is a bouldering spot near Leavenworth. It has six problems graded from V2 to V10.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125343407/jenny-craig",
+    "https://www.mountainproject.com/area/106811855/bouldering-in-tumwater-canyon"
+   ]
+  }
+ },
+ "wa_king_of_the_hill_boulder": {
+  "_expect": {
+   "name": "King of the Hill Boulder",
+   "region": "Washington"
+  },
+  "blurb": "King of the Hill Boulder is a bouldering spot near Skykomish. It has six problems graded from V1 to V8.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115383192/king-of-the-hill-boulder",
+    "https://www.mountainproject.com/area/115383019/paradise-boulders"
+   ]
+  }
+ },
+ "wa_landj_ger_boulder": {
+  "_expect": {
+   "name": "Landjäger Boulder",
+   "region": "Washington"
+  },
+  "blurb": "Landjäger Boulder is a granodiorite bouldering spot near Skykomish. It has six problems graded from V0 to V9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/117277731/landjager-boulder",
+    "https://www.mountainproject.com/area/108277270/approach-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_la_petite_mort_wall": "mixed list: boulder problems and sport routes together, V-easy placeholder entries",
+  "wa_lewis_and_clark_rock": "Cape Disappointment is a Washington state park (skip by place)",
+  "wa_litter_box_boulder": "own page lists 1 climb against stored 6, and ancestors under Icicle bouldering; list far below stored count",
+  "wa_little_pine_rock": "parent Burge Mountain approach crosses a fence at a stile; page says 5 bolted routes vs 6 listed",
+  "wa_lock_and_pop_boulder": "stub page (one hedged sentence, placeholder directions) and page lists 7 climbs vs stored 6"
+ },
+ "_conflicts": {}
+}

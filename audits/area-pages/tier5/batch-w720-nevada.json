@@ -1,0 +1,85 @@
+{
+  "nv_jack_of_all_trades_boulder": {
+    "_expect": {
+      "name": "Jack of all Trades Boulder",
+      "region": "Nevada"
+    },
+    "blurb": "Jack of all Trades Boulder is a sandstone bouldering spot at Red Rocks, near Las Vegas. It has five problems graded from V2 to V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/107385840/jack-of-all-trades-boulder",
+        "https://www.mountainproject.com/area/107385792/gateway-canyon"
+      ]
+    }
+  },
+  "nv_heavy_metal_wall": {
+    "_expect": {
+      "name": "Heavy Metal Wall",
+      "region": "Nevada"
+    },
+    "blurb": "Heavy Metal Wall is an andesite crag on the east shore of Lake Tahoe. It has five roped routes graded from 5.10 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106917567/heavy-metal-wall",
+        "https://www.mountainproject.com/area/106917563/shakespeare-rock"
+      ]
+    }
+  },
+  "nv_enclaves_and_white_rock_springs_north_the": {
+    "_expect": {
+      "name": "Enclaves and White Rock Springs North, The",
+      "region": "Nevada"
+    },
+    "blurb": "The Enclaves is a sandstone crag at Red Rocks, near Las Vegas. It has five roped routes graded from 5.11 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/109488351/the-enclaves",
+        "https://www.mountainproject.com/area/105731983/white-rock-spring"
+      ]
+    }
+  },
+  "nv_viagra_tower": {
+    "_expect": {
+      "name": "Viagra Tower",
+      "region": "Nevada"
+    },
+    "blurb": "Viagra Tower is a sandstone crag at Red Rocks, near Las Vegas. It has five roped routes graded from 5.6 to 5.8.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106416524/viagra-towers",
+        "https://www.mountainproject.com/area/127166253/classic-rock-left-ne"
+      ]
+    }
+  },
+  "nv_alcohol_wall_aka_mysterious_amphitheater": {
+    "_expect": {
+      "name": "Alcohol Wall aka Mysterious Amphitheater",
+      "region": "Nevada"
+    },
+    "blurb": "Alcohol Wall is a sandstone crag in First Creek Canyon at Red Rocks, near Las Vegas. It has five roped routes graded from 5.9 to 5.11.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/105732126/alcohol-wall",
+        "https://www.mountainproject.com/area/105731971/first-creek-canyon"
+      ]
+    }
+  },
+  "nv_swingers_boulder": {
+    "_expect": {
+      "name": "Swingers Boulder",
+      "region": "Nevada"
+    },
+    "blurb": "Swingers Boulder is a sandstone bouldering spot at Red Rocks, near Las Vegas. Its problems are graded from V4 to V13.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108541427/swingers-boulder",
+        "https://www.mountainproject.com/area/200291782/hillside-boulders"
+      ]
+    }
+  },
+  "_skipped": {
+    "nv_trench_town": "Trench Town and Box Canyon pages carry an Access Issue: illegal access/trespassing, lawful approach only by significant hiking",
+    "nv_locals_only_boulder": "Big Sandy (Lake Mead area): no Mountain Project page found for it, only a Colorado namesake"
+  },
+  "_conflicts": {}
+}

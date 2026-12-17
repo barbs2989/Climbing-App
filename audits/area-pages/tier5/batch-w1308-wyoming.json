@@ -1,0 +1,25 @@
+{
+  "wy_shooting_gallery": {
+    "_expect": {
+      "name": "Shooting Gallery",
+      "region": "Wyoming"
+    },
+    "blurb": "Shooting Gallery is a crag near Ten Sleep. Its roped routes are graded from 5.10 to 5.12.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/119230512/shooting-gallery",
+        "https://www.mountainproject.com/area/117332547/old-road-crags"
+      ]
+    }
+  },
+  "_skipped": {
+    "wy_rendezvous_mountain_north_face": "place: ski-resort alpine face (Jackson Hole Mountain Resort, Teton Village; nearest town Jackson 15.5 km); mixed list of alpine and a mixed M route with roped routes; not fetched",
+    "wy_chinatown": "place unsure: nearest incorporated town Laramie is 24.4 km, over the 20 km limit",
+    "wy_walt_s_rib": "place unsure: nearest incorporated town Laramie is 22.7 km (over 20 km); also boulder problems mixed with a top-rope route",
+    "wy_master_blaster": "place unsure: nearest incorporated town Laramie is 22.7 km, over the 20 km limit; lowest bucket 5.6",
+    "wy_acres_the": "place unsure: nearest incorporated town Laramie is 27.1 km (Cheyenne 43.6 km), over the 20 km limit",
+    "wy_4_majo_ranch_n_facing": "place unsure: no incorporated Wyoming town within 20 km (nearest candidates all over 60 km); also a ranch, likely private land",
+    "wy_rock_ranch_wall": "private land: crag is across the road from a private campground/ranch, access is via the ranch's campsite or bathhouse parking (Ten Sleep 8.9 km)"
+  },
+  "_conflicts": {}
+}

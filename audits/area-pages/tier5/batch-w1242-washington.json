@@ -1,0 +1,37 @@
+{
+ "wa_thermopylae_wall": {
+  "_expect": {
+   "name": "Thermopylae Wall",
+   "region": "Washington"
+  },
+  "blurb": "Thermopylae Wall is a bouldering spot near Index. It has seven problems graded from V1 to V5.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115561729/thermopylae-wall",
+    "https://www.mountainproject.com/area/118251721/east-forest"
+   ]
+  }
+ },
+ "wa_whutza_point": {
+  "_expect": {
+   "name": "Whutza Point",
+   "region": "Washington"
+  },
+  "blurb": "Whutza Point is a crag near Leavenworth. It has seven roped routes graded from 5.4 to 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108829639/whutza-point",
+    "https://www.mountainproject.com/area/123375693/playground-point-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_toon_town": "within 1.5 km of Bridge Creek Wall raptor closure point (about 1.0 km)",
+  "wa_via_ferrata_wall": "routes depart from Frying Pan Ledge reached by a rebar ladder (ledge partway up a wall, not a standalone crag)",
+  "wa_viking_boulder": "list has V-easy placeholder entries and an ungraded problem",
+  "wa_write_off_rock": "under Exit 38 (Olallie state park) - skip by place",
+  "wa_maroon_wall": "parent page says the cliff borders a wildlife refuge with mixed BLM/refuge land - unclear ownership",
+  "wa_w_lower_world_wall_2": "page list has an 'Unknown' placeholder and four ungraded entries; rope swing/ladder items; page count/grades unreliable"
+ },
+ "_conflicts": {}
+}

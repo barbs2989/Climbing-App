@@ -1,0 +1,47 @@
+{
+ "ca_big_face": {
+  "_expect": { "name": "Big Face", "region": "California" },
+  "blurb": "Big Face is a trad cliff on Forest Service land beside Sonora Pass Highway, part of the LTA group of cliffs at roughly 7,800 feet. There are five routes, running from about 5.5 up to 5.10. At least one line is around 140 feet to its anchor. Anchors are a mix of natural placements and bolts. Parts of the face are weathered, with moss patches and signs of recent exfoliation.",
+  "review": { "sources": ["https://www.mountainproject.com/area/112231039/big-face", "https://www.mountainproject.com/route/112231068/fontaines-face"] }
+ },
+ "ca_hawk_rocks": {
+  "_expect": { "name": "Hawk Rocks", "region": "California" },
+  "blurb": "Hawk Rocks is a small gully crag in the June Lake area of the Eastern Sierra, set between Mammoth Lakes and June Lake at about 7,900 feet. Its centrepiece is Hawk Block, a formation 50 to 55 feet tall. There are five routes: three bolted sport lines and two top-ropes. Four fall in the 5.10 range and one is around 5.12. Anchors on top of the block allow top-roping its lines, and the gully also holds some easy boulder problems. Development here is recent, dating to the summer of 2025.",
+  "review": { "sources": ["https://www.mountainproject.com/area/202515431/hawk-rocks", "https://www.mountainproject.com/area/106064816/june-lake-area"] }
+ },
+ "ca_5_high_caliber_corridor": {
+  "_expect": { "name": "High Caliber Corridor", "region": "California" },
+  "blurb": "High Caliber Corridor is the fifth numbered sub-area of The Fortress, the large outcrop on the north side of Woodfords Canyon along Highway 88 near Lake Tahoe, at about 6,800 feet. It is a short alcove with five routes: four trad lines and one bolted sport line. Grades run from 5.9 to 5.12, with two at 5.9, one at 5.11 and two at 5.12. The canyon's hardest routes are gathered here, and one climb mixes bolts with gear.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106363192/5-high-caliber-corridor", "https://www.mountainproject.com/area/106395438/the-fortress"] }
+ },
+ "ca_mount_baldy_hillside_boulders": {
+  "_expect": { "name": "Mount Baldy Hillside Boulders", "region": "California" },
+  "blurb": "Mount Baldy Hillside Boulders is a small bouldering spot on the west side of Mount Baldy Road, on the hillside above the elementary school in Angeles National Forest, at about 4,100 feet. There are five climbs: four boulder problems ranging from V1 through V3 and V4 up to a single V8, plus one top-rope at 5.6. The boulders sit close to the road and the base is reached by a short trail.",
+  "review": { "sources": ["https://www.mountainproject.com/area/111510177/mount-baldy-hillside-boulders", "https://www.mountainproject.com/area/115148797/mount-baldy-road"] }
+ },
+ "ca_monker_a": {
+  "_expect": { "name": "Monker A", "region": "California" },
+  "blurb": "Monker A is the larger of the two Monker boulders, about a third of a mile up Rockbound Canyon from Highway 39 in Angeles National Forest, at roughly 4,200 feet. It is the southern one, partly covered by a big tree, with top-outs of about 10 to 20 feet. Five problems cover V0, V2, V4, V5 and V6. Four bolts placed on top in 2021 can anchor a top-rope for cleaning or working a line.",
+  "review": { "sources": ["https://www.mountainproject.com/area/121801578/monker-a", "https://www.mountainproject.com/area/121801490/monker-boulders"] }
+ },
+ "ca_monker_b": {
+  "_expect": { "name": "Monker B", "region": "California" },
+  "blurb": "Monker B is the smaller, northern boulder of the Monker pair, roughly a third of a mile up Rockbound Canyon from Highway 39 in Angeles National Forest, near 4,200 feet. It is about half the size of its neighbour, with top-outs of around 10 to 18 feet. There are five problems: a downclimb at the easy end, a V0, two V1s and a single V4 as the hardest line.",
+  "review": { "sources": ["https://www.mountainproject.com/area/121801583/monker-b", "https://www.mountainproject.com/area/121801490/monker-boulders"] }
+ },
+ "ca_ak_wildcat_falls_above_the_cookie": {
+  "_expect": { "name": "Ak. Wildcat Falls & Above the Cookie", "region": "California" },
+  "blurb": "Wildcat Falls and Above the Cookie is a set of small crags in the Lower Merced River Canyon of Yosemite National Park, downstream from the Valley and above Highway 140, at about 4,000 feet. It holds five trad routes, all of them crack climbs and mostly hard: one 5.9, one 5.10, one 5.11 and two at 5.12. The rock is granite, and the cliffs are scattered rather than gathered in one wall.",
+  "review": { "sources": ["https://www.mountainproject.com/area/105874587/ak-wildcat-falls-above-the-cookie", "https://mountainproject.com/area/110464982/lower-merced-river-canyon"] }
+ },
+ "_skipped": {
+  "ca_out_of_pocket_boulder": "No page about this boulder found after several searches (MP Emperor Road Area search returned only unrelated Bay Area and other boulders); could not fetch two pages."
+ },
+ "_conflicts": {
+  "ca_big_face": "Stored rock granodiorite; https://www.mountainproject.com/area/112231039/big-face says predominately basalt.",
+  "ca_hawk_rocks": "Stored rhyolite; https://www.mountainproject.com/area/106064816/june-lake-area says most June Lake climbs are on volcanic tuff (Hawk Rocks page names no rock).",
+  "ca_mount_baldy_hillside_boulders": "Stored limestone; https://www.mountainproject.com/area/111510177/mount-baldy-hillside-boulders says granite.",
+  "ca_monker_a": "Stored diorite; https://www.mountainproject.com/area/121801490/monker-boulders says granite.",
+  "ca_monker_b": "Stored diorite; https://www.mountainproject.com/area/121801490/monker-boulders says granite."
+ }
+}

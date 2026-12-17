@@ -1,0 +1,103 @@
+{
+  "me_tufulio_s_boulders": {
+    "_expect": {
+      "name": "Tufulio's Boulders",
+      "region": "Maine"
+    },
+    "blurb": "Tufulio's Boulders is a small cluster of glacial erratics in the woods of Carrabassett Valley, in the Sugarloaf region of Maine's Western Mountains. The boulders sit on the opposite side of Route 27 from the Tufulio's parking lot, uphill from a snowmobile trail. There are five problems, graded V0 to V2, mostly on vertical faces with rails, flakes and face holds. The largest boulder is about the size of a house.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106900770/tufulios-boulders",
+        "https://www.mountainproject.com/area/106900755/carrabassett-valley-boulders"
+      ]
+    }
+  },
+  "me_rhino_boulder": {
+    "_expect": {
+      "name": "Rhino Boulder",
+      "region": "Maine"
+    },
+    "blurb": "The Rhino Boulder is a big block standing a little downhill from the right-hand end of the main wall at Shagg Crag, in Maine's Western Mountains. It holds five lines: three sport routes, one trad route and one boulder problem. The sport routes run from 5.8 up to 5.11, the trad line is 5.7, and the boulder problem is V0. It is reached by walking along the base of the main face to its far right end.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/201425835/the-rhino-boulder",
+        "https://www.mountainproject.com/area/105964909/shagg-crag",
+        "https://mountainproject.com/route/107111843/rough-rhino?print=1"
+      ]
+    }
+  },
+  "me_hueco_boulder_the": {
+    "_expect": {
+      "name": "Hueco Boulder, The",
+      "region": "Maine"
+    },
+    "blurb": "The Hueco Boulder is a shoreline boulder near Nubble Lighthouse, close to York Beach on Maine's Southern Coast. Its main feature is a roof with roughly ten feet of horizontal climbing, where tidal erosion has carved large hueco-like pockets into the underside. There are five problems, graded from V2 up to V7. The boulder lies north along the shore from the neighbouring Power Boulder.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/106664035/the-hueco-boulder",
+        "https://www.mountainproject.com/area/105949057/nubble-lighthouse"
+      ]
+    }
+  },
+  "me_welcome_boulder": {
+    "_expect": {
+      "name": "Welcome Boulder",
+      "region": "Maine"
+    },
+    "blurb": "The Welcome Boulder is the first rock met on entering the Big Bump section of the Orris Falls preserve on Maine's Southern Coast. The Big Bump trail leaves the main Orris Falls trail at the old homestead ruins, about 1.2 miles from the trailhead on Emerys Bridge Road, and the boulder is visible beside that trail. It has five problems, graded V0 to V4.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/203117132/welcome-boulder",
+        "https://www.mountainproject.com/area/203117112/big-bump"
+      ]
+    }
+  },
+  "me_balancing_rock": {
+    "_expect": {
+      "name": "Balancing Rock",
+      "region": "Maine"
+    },
+    "blurb": "Balancing Rock is a large glacial erratic left perched in the forest of the Orris Falls conservation area, near South Berwick on Maine's Southern Coast. A spur trail with a bench leads to it from the main trail, about a quarter mile north along it. There are five boulder problems on the rock, graded V5 to V7, including a line named Penumbra at V7.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/125943952/balancing-rock",
+        "https://www.seacoastnh.com/orris-falls-and-balancing-rock/",
+        "https://www.mountainproject.com/area/203117112/big-bump"
+      ]
+    }
+  },
+  "me_talus_boulders_2": {
+    "_expect": {
+      "name": "Talus Boulders",
+      "region": "Maine"
+    },
+    "blurb": "Talus Boulders is a group of five problems in the talus field beneath the cliff at Square Dock Mountain (also written Squaredock), in Maine's Western Mountains. A social trail leads to the cliff, and the boulders are found keeping low below it, about midway along the wall and a little toward its left end. The problems are graded V3 to V4.",
+    "review": {
+      "sources": [
+        "https://mountainproject.com/area/124117736/talus-boulders",
+        "https://www.mountainproject.com/area/124090561/square-dock-bouldering",
+        "https://mountainproject.com/area/124085448/square-dock-squaredock-mountain"
+      ]
+    }
+  },
+  "me_powerline_ledge": {
+    "_expect": {
+      "name": "Powerline Ledge",
+      "region": "Maine"
+    },
+    "blurb": "Powerline Ledge is a granite ledge studded with quartz knobs at Whiskeag Crag in Bath, on Maine's Midcoast. It lies along the Whiskeag Trail in a strip cleared for power lines, about a minute before the main crag; from the bench overlooking the creek, the ledge is directly behind. There are five problems from VB to V1: several along the middle of the ledge and one boulder off to the far left in the woods.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/124155694/powerline-ledge",
+        "https://www.mountainproject.com/area/118782769/whiskeag-crag"
+      ]
+    }
+  },
+  "_skipped": {
+    "me_oak_boulder": "Could not locate any page about Oak Boulder under Western Area (not in the Maine area trees fetched); no two pages fetched, search budget ran out."
+  },
+  "_conflicts": {
+    "me_talus_boulders_2": "Stored rock is tonalite, but https://www.mountainproject.com/area/124090561/square-dock-bouldering describes the boulders as schist. Left unchanged; rock not named in blurb.",
+    "me_rhino_boulder": "Fetched Rhino Boulder page (https://www.mountainproject.com/area/201425835/the-rhino-boulder) lists 3 routes while input has 5. A search snippet (not confirmed on any fetched page) claimed a peregrine nesting closure on the Rhino Boulder; the Bates page (https://www.bates.edu/outing-club/2017/03/23/shagg-crag) mentions a nest only at the Bird's Perch ledge."
+  }
+}

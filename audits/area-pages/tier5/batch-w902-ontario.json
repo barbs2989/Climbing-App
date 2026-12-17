@@ -1,0 +1,60 @@
+{
+  "on_fancy_footing_wall": {
+    "_expect": {
+      "name": "Fancy Footing Wall",
+      "region": "Ontario"
+    },
+    "blurb": "Fancy Footing Wall is a crag near Thunder Bay. It has eight roped routes graded from 5.5 to 5.9.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/126817268/fancy-footing-wall",
+        "https://www.mountainproject.com/area/113416889/the-bluffs"
+      ]
+    }
+  },
+  "on_1_south_end_parallax_mellow_yellow_area": {
+    "_expect": {
+      "name": "South End, Parallax - Mellow Yellow Area",
+      "region": "Ontario"
+    },
+    "blurb": "South End, Parallax - Mellow Yellow Area is a crag near Nipigon. It has eight ice routes graded from WI2 to WI5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111852611/south-end-parallax-mellow-yellow-area",
+        "https://www.mountainproject.com/area/106521904/orient-bay-ice-and-mixed"
+      ]
+    }
+  },
+  "on_6_north_end_compulsion_andromeda_weeps_area": {
+    "_expect": {
+      "name": "North End, Compulsion-Andromeda Weeps Area",
+      "region": "Ontario"
+    },
+    "blurb": "North End, Compulsion-Andromeda Weeps Area is a crag near Nipigon. Its ice routes are graded from WI2 to WI5.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108043538/north-end-compulsion-andromeda-weeps-area",
+        "https://www.mountainproject.com/area/106521904/orient-bay-ice-and-mixed"
+      ]
+    }
+  },
+  "on_gully_area": {
+    "_expect": {
+      "name": "Gully Area",
+      "region": "Ontario"
+    },
+    "blurb": "Gully Area is a crag near Collingwood. Its roped routes are graded from 5.4 to 5.10.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/112392731/gully-area",
+        "https://www.mountainproject.com/area/109509888/metcalfe-rock"
+      ]
+    }
+  },
+  "_skipped": {
+    "on_9e_cumulus_wall": "under Lion's Head: tolerated access, low-profile note on page",
+    "on_mile_38_road": "page mixes ice routes with a 5.9 sport route; count would mislead",
+    "on_4_reflection_wall_amy_r_area": "list includes a placeholder entry (Reflection Lake Cabin, V-easy / 3rd class) and mixes ice with M routes",
+    "on_waterworld": "Niagara Glen: bouldering needs a park-issued permit"
+  }
+}
