@@ -15,7 +15,7 @@ interface TpTotal { km: number; timeH: number | null; gainFt?: number | null; dr
 /** What tripProfile() returns: no legs (and a reason) or the legs with their totals. */
 type TripProfile =
   | { legs: null; totals: null; climbBy: null; measuredBy: null; offTrack: number; unplaced: number; wholeDayH: null; reason: string }
-  | { legs: { up: TpLeg[]; down: TpLeg[] }; totals: { up: TpTotal; down: TpTotal }; climbBy: string | null; measuredBy: string; offTrack: number; unplaced: number; wholeDayH: number | null; reason: null; partial?: { end: TpPin | null } };
+  | { legs: { up: TpLeg[]; down: TpLeg[] }; totals: { up: TpTotal; down: TpTotal }; climbBy: string | null; measuredBy: string; offTrack: number; unplaced: number; wholeDayH: number | null; reason: null; partial?: { end: TpPin | null }; oneWay?: boolean };
 export interface TripProfileCardProps {
   route: Parameters<typeof tripLegGeometry>[0];
   /** The Full trip time settings (pace, pack, party, departure). */
@@ -40,7 +40,6 @@ export function tripProfilePertinent(route: Parameters<typeof catOf>[0]): boolea
 /** WHY A ROUTE HAS NO PROFILE, in a climber's words, and what would give it one (tripProfile()'s `reason`). */
 export function tripProfileEmptyCopy(reason: string): { why: string; cta: string; fix: "waypoints" | "timing" } {
   if (reason === "car to car") return { why: "This route's time is known only as one car-to-car figure, so there is nothing to split between legs. A time up and a time down would let each leg carry its share.", cta: "Add the time up and down", fix: "timing" };
-  if (reason === "not an out and back") return { why: "This route does not come back the way it goes, so the legs up and the legs down are different walks, and the profile splits only a route walked back the way it came.", cta: "Edit the waypoints", fix: "waypoints" };
   /* Name the missing piece when it is one waypoint (walk-through, 2026-11-26: American Border Peak has six of its seven
      distances and read the same generic advice as a route with none). */
   if (/no summit (pin|waypoint)/.test(reason) && !/no waypoints/.test(reason)) return { why: "The summit waypoint has no distance from the trailhead, so the legs have nowhere to end. Add the summit's distance, and that of any camp, pass or junction on the way that has none.", cta: "Add the missing distances", fix: "waypoints" };
@@ -89,19 +88,21 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
         <div style={{display:"flex",flexWrap:"wrap",gap:"4px 18px"}}>{r.items}</div>
       </div>;})}
       <div style={{padding:"8px 0",borderTop:"1px solid "+C.border}}>
-        <div style={{fontSize:12.5,fontWeight:700,color:C.text,marginBottom:4}}>{partEnd!=null?(heading==="UP"?"Walk to "+partEnd:"Walk back from "+partEnd):heading==="UP"?"Whole approach and climb":"Whole descent"}</div>
+        <div style={{fontSize:12.5,fontWeight:700,color:C.text,marginBottom:4}}>{partEnd!=null?(heading==="UP"?"Walk to "+partEnd:"Walk back from "+partEnd):tp.oneWay?"Whole way up":heading==="UP"?"Whole approach and climb":"Whole descent"}</div>
         <div style={{display:"flex",flexWrap:"wrap",gap:"4px 18px"}}>{totItems}</div>
       </div>
     </div>;
   };
   const upHas=tp.climbBy!=null&&tp.totals.up.gainFt!=null, dnHas=tp.climbBy!=null&&tp.totals.down.dropFt!=null;
   const upLegs=section("UP",tp.legs.up,tp.totals.up,function(l: TpLeg){return l.gainFt;},"Gain",upHas,tp.totals.up.floor);
-  const dnLegs=section("DOWN",tp.legs.down,tp.totals.down,function(l: TpLeg){return l.dropFt;},"Drop",dnHas,tp.totals.down.floor);
+  /* A loop or a point to point comes down another way: no legs down (tripProfile: oneWay). */
+  const dnLegs=tp.oneWay||!tp.legs.down.length?null:section("DOWN",tp.legs.down,tp.totals.down,function(l: TpLeg){return l.dropFt;},"Drop",dnHas,tp.totals.down.floor);
   return <div>
     <SL action={onEditWaypoints?<EditIconButton onClick={onEditWaypoints} title="Edit the waypoints that set the legs"/>:null}>{"TRIP PROFILE"}</SL>
     {shapeRow}
     <div style={{background:C.surface,borderRadius:12,padding:"4px 12px 12px",border:"1px solid "+C.border,marginBottom:12}}>
       {upLegs}{dnLegs}
+      {tp.oneWay?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{"This route comes down a different way than it goes up, so only the way up is split into legs; the way down is in DESCENT. Each leg's time is the walk on its own distance and climb, at your pace and pack; any roped climbing is in Full trip time."}</div>:null}
       {partEnd!=null?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{"No distance from "+partEnd+" to the summit is on file, so the legs stop there. Their times are the walk alone, at your pace and pack; the climb is in Full trip time."}</div>:null}
       {tp.unplaced?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{tp.unplaced+(tp.unplaced===1?" waypoint has":" waypoints have")+" no distance from the trailhead, so "+(tp.unplaced===1?"it has":"they have")+" no leg of "+(tp.unplaced===1?"its":"their")+" own."}</div>:null}
       {tp.wholeDayH!=null?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{"This route's time is known only for the whole day"+(tp.wholeDayH>0?", about "+tp.wholeDayH.toFixed(1)+" hr car to car":"")+", so no leg has a time of its own."}</div>:null}
