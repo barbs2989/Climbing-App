@@ -98,5 +98,22 @@ for (const x of findings.slice(0, LIST)) { console.log(`\n${x.id}  (${x.discipli
 if (findings.length > LIST) console.log(`\n… ${findings.length - LIST} more (--list N)`);
 console.log(`\n${neither.length} routes carry a rack entry that names neither rack nor gear (left on the card; fix the row):`);
 for (const x of neither.slice(0, LIST)) { console.log(`${x.id}  (${x.discipline})  ${x.name}`); for (const [c, s] of x.f) console.log(`   ${c}: ${s.length > 180 ? s.slice(0, 177) + "..." : s}`); }
+// THE WAY DOWN IS NOT RACK (2026-12-17 pass: 1,576 sentences + 47 pro_needs/rack entries moved to descent_text/beta;
+// "Descent raps are reached with a single 60m rope." printed under RACK because it says "rope"). A sentence
+// that talks about the descent (rappel, walk-off, downclimb, a rope length that reaches the ground) and names
+// no hardware to carry is the way down; this lists what is left. Informational (exit code unchanged): the
+// test is a heuristic, a mixed sentence that is mainly gear ("Bring webbing for the rappel anchor") passes it.
+const DOWN = /\b(descen[dt]\w*|rappel\w*|raps?|abseil\w*|walk(?:ing)?[- ]?off|walkoff|hike off|downclimb\w*)\b/i;
+const CARRY = /\b(cams?|camalots?|nuts?|stoppers?|hexes|wires?|tricams?|slings?|runners?|draws?|quickdraws?|carabiners?|pickets?|screws?|pitons?|cord(?:elette)?|webbing|tat|bolts?|bolted|rack|pro|protection|gear|bring|carry|take|pack)\b|#\d/i;
+const down = [];
+for (const r of routes) {
+  const items = [];
+  if (r.detailed_rack && String(r.detailed_rack).trim()) for (const s of rackFromText(r.detailed_rack)) items.push(["detailed_rack", s]);
+  else if (r.pro_needs && String(r.pro_needs).trim()) items.push(["pro_needs", r.pro_needs]);
+  if (Array.isArray(r.rack)) for (const e of r.rack) if (typeof e === "string") items.push(["rack", e]);
+  for (const [c, s] of items) if (DOWN.test(s) && !CARRY.test(s) && !REVIEWED.has(r.id + "\u0000" + s)) down.push({ id: r.id, c, s });
+}
+console.log(`\n${down.length} rack sentences describe the way DOWN and name no gear to carry (move to descent_text):`);
+for (const x of down.slice(0, LIST)) console.log(`${x.id}  ${x.c}: ${x.s.length > 160 ? x.s.slice(0, 157) + "..." : x.s}`);
 if (JSON_OUT) { fs.writeFileSync(String(JSON_OUT), JSON.stringify({ findings, neither }, null, 1)); console.log(`wrote ${JSON_OUT}`); }
 process.exit(findings.length ? 1 : 0);

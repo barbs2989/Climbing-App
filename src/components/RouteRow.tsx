@@ -38,6 +38,8 @@ export interface RouteRowProps {
   dense?: boolean;
   /** Off where the list already says it: the finder's rows carry their own ★ save button, the objectives panel IS the saved list. */
   savedMark?: boolean;
+  /** A hairline-separated row with no card around it (Mountain Project's list; the Route finder). */
+  flat?: boolean;
   /** Off in a list of classics, where every row would carry the chip. */
   classicMark?: boolean;
   /** A search's text: the matching part of the name is drawn bold (hlMatch, as the seed search did). */
@@ -48,7 +50,7 @@ export interface RouteRowProps {
    glyph, a classic marker, and whether YOU have done or saved the climb. Done and saved come from
    ClimberCtx, which DbAreaBrowser already provides around every list that draws these rows (area page,
    finder, suggestions, objectives); outside it the defaults are empty and no marker shows. */
-export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = true, classicMark = true, highlight }: RouteRowProps) {
+export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = true, classicMark = true, highlight, flat }: RouteRowProps) {
   const { completedIds, wishlist } = useContext(ClimberCtx);
   const name = highlight ? hlMatch(r.name || "", highlight) : r.name;
   const stars = r.stars ? Math.round(r.stars) : 0;
@@ -88,12 +90,13 @@ export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = tr
     </div>
   );
   return (
-    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 12px", marginBottom: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12, cursor: "pointer", flex: 1, minWidth: 0 }}>
+    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer", flex: 1, minWidth: 0, ...(flat ? { padding: "10px 2px", borderBottom: "1px solid " + C.border } : { padding: "12px 12px", marginBottom: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12 }) }}>
       {icon}
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", minWidth: 0 }}>
-          <span style={{ fontSize: 13.5, fontWeight: 700, color: C.text, overflowWrap: "anywhere", minWidth: 0 }}>{name}</span>
-          {marks}
+        {/* The marks FOLLOW the name as inline text, so a long name wraps with its Classic chip at its end instead of the chip dropping to a line of its own. */}
+        <div style={{ minWidth: 0, lineHeight: 1.35 }}>
+          <span style={{ fontSize: 13.5, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{name}</span>
+          {classicMark && r.classic || done || saved ? <span style={{ display: "inline-flex", gap: 4, marginLeft: 6, verticalAlign: "1px" }}>{marks}</span> : null}
         </div>
         <div style={{ fontSize: 11, color: C.textMuted, display: "flex", alignItems: "center", gap: 4 }}>
           {stars ? <span style={{ color: C.amber, fontWeight: 700, flexShrink: 0 }}>{"★".repeat(stars)}</span> : null}

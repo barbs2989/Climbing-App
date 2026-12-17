@@ -1,0 +1,268 @@
+[
+ {
+  "area_id": "ca_the_sphinx",
+  "area_character": "mountain",
+  "approach": "~6 mi and ~4,700 ft of gain from Roads End via Bubbs/Sphinx Creek trails, then cross-country",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_the_sphinx_cotton_mouth_khafra",
+    "verdict": "alpine",
+    "reason": "A 1,800 ft east-face line on a 9,100 ft Sierra peak reached by a long backcountry approach that finishes along the ridge to the summit."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/the-sphinx/154841",
+   "https://vividrea1ity.blogspot.com/2014/08"
+  ]
+ },
+ {
+  "area_id": "co_the_stargate",
+  "area_character": "mountain",
+  "approach": "unknown; far-off buttress deep in the remote Gore Range, no trail access",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_the_stargate_the_eye_of_ra",
+    "verdict": "alpine",
+    "reason": "A remote buttress in the roadless Gore Range with an avalanche-chute descent, reached by a long off-trail approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106753366/gore-mountain-range"
+  ]
+ },
+ {
+  "area_id": "ca_the_super_happy_fun_crag",
+  "area_character": "mountain",
+  "approach": "long cross-country trip from May Lake or Polly Dome area into a glaciated bowl",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_the_super_happy_fun_crag_fun",
+    "verdict": "alpine",
+    "reason": "Short pitches, but the buttress sits in a high bowl under Tuolumne Peak and is reached by a long off-trail trek."
+   },
+   {
+    "id": "ca_the_super_happy_fun_crag_happy",
+    "verdict": "alpine",
+    "reason": "Short pitches, but the buttress sits in a high bowl under Tuolumne Peak and is reached by a long off-trail trek."
+   },
+   {
+    "id": "ca_the_super_happy_fun_crag_sadness",
+    "verdict": "alpine",
+    "reason": "Short pitches, but the buttress sits in a high bowl under Tuolumne Peak and is reached by a long off-trail trek."
+   },
+   {
+    "id": "ca_the_super_happy_fun_crag_super",
+    "verdict": "alpine",
+    "reason": "Short pitches, but the buttress sits in a high bowl under Tuolumne Peak and is reached by a long off-trail trek."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/121109860/happy"
+  ]
+ },
+ {
+  "area_id": "co_the_thumb",
+  "area_character": "mountain",
+  "approach": "unknown; via Blaine Basin and the Sneffels north-face approach, then up a buttress to the pinnacles",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_the_thumb_southeast_face",
+    "verdict": "alpine",
+    "reason": "A 13,000 ft pinnacle summit in the Sneffels group reached by backcountry basin travel and a rappel descent."
+   }
+  ],
+  "sources": [
+   "https://www.14ers.com/php14ers/tripreport.php?trip=22873"
+  ]
+ },
+ {
+  "area_id": "co_the_wall",
+  "area_character": "crag",
+  "approach": "short hike from the mile-16 lot on Pikes Peak Highway; described as a quick approach",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_the_wall_the_wakizashi_cracks",
+    "verdict": "trad",
+    "reason": "A roadside formation high on a mountain with a short walk and a rappel back to the base, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/201168847/the-wall",
+   "https://www.mountainproject.com/route/201168895/katana-ridge"
+  ]
+ },
+ {
+  "area_id": "co_the_west_side",
+  "area_character": "crag",
+  "approach": "climber's trail from the pullout on Poudre Canyon road around the base of the wall",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_the_west_side_fool_s_gold",
+    "verdict": "trad",
+    "reason": "A canyon-side wall with trail access and rappel descent; no page says this line is bolted."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/200751070/washout-gulch"
+  ]
+ },
+ {
+  "area_id": "wy_the_old_log_dam",
+  "area_character": "crag",
+  "approach": "trail from parking lot beside the creek to the first wall in Warm Spring Canyon",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wy_the_old_log_dam_hippie",
+    "verdict": "trad",
+    "reason": "First wall up a canyon from a trailhead lot with a short walk; no mountain travel stated."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/121752440/natural-bridge"
+  ]
+ },
+ {
+  "area_id": "nu_thor_shelter_crag",
+  "area_character": "mountain",
+  "approach": "unknown; far up the Weasel River valley in Auyuittuq National Park, reached by boat or long trek",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nu_thor_shelter_crag_aalaapi",
+    "verdict": "alpine",
+    "reason": "A cliff deep in a remote Arctic valley where reaching it is expedition travel, whatever the pitch length."
+   },
+   {
+    "id": "nu_thor_shelter_crag_birthday_crack",
+    "verdict": "alpine",
+    "reason": "A cliff deep in a remote Arctic valley where reaching it is expedition travel, whatever the pitch length."
+   },
+   {
+    "id": "nu_thor_shelter_crag_no_name_yet",
+    "verdict": "alpine",
+    "reason": "A cliff deep in a remote Arctic valley where reaching it is expedition travel, whatever the pitch length."
+   },
+   {
+    "id": "nu_thor_shelter_crag_o_sont_pass_s_les_tuyaux",
+    "verdict": "alpine",
+    "reason": "A cliff deep in a remote Arctic valley where reaching it is expedition travel, whatever the pitch length."
+   },
+   {
+    "id": "nu_thor_shelter_crag_pang_ten",
+    "verdict": "alpine",
+    "reason": "A cliff deep in a remote Arctic valley where reaching it is expedition travel, whatever the pitch length."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ca_thunderbird_wall",
+  "area_character": "crag",
+  "approach": "brief trail and scrambling from the base of Claim Jumper Wall",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_thunderbird_wall_sugarloaf",
+    "verdict": "trad",
+    "reason": "A short crag route at Holcomb Valley Pinnacles listed as trad, near the road."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105837586/thunderbird-wall",
+   "https://summitpost.org/claim-jumper-wall/166730"
+  ]
+ },
+ {
+  "area_id": "co_thunderdome_buttress",
+  "area_character": "crag",
+  "approach": "~5 min straight up the scree from the road at the Stairway to Heaven lot",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_thunderdome_buttress_bartertown",
+    "verdict": "trad",
+    "reason": "A roadside buttress high on Red Mountain Pass listed as mixed-protection trad with a five-minute walk."
+   },
+   {
+    "id": "co_thunderdome_buttress_pursuit_special",
+    "verdict": "trad",
+    "reason": "A roadside buttress high on Red Mountain Pass listed as mixed-protection trad with a five-minute walk."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/126296518/thunderdome-buttress"
+  ]
+ },
+ {
+  "area_id": "id_toe_2",
+  "area_character": "mountain",
+  "approach": "boat or hike around Redfish Lake (~5 mi) then ~3 mi steep trail to the Perch basin and further up",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_toe_2_crystal_toe_ring_direct",
+    "verdict": "alpine",
+    "reason": "A rock tower in the Elephant's Perch backcountry, a multi-hour approach past a boat ride, topping a formation with a scramble descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105905689/the-elephants-perch",
+   "https://www.idahoaclimbingguide.com/sawtooth-rock-climbs-2/"
+  ]
+ },
+ {
+  "area_id": "ut_top_notch_buttress",
+  "area_character": "mixed",
+  "approach": "Bald Mountain trailhead up the Notch Mountain trail to Notch Lake, then off-trail northwest, perhaps 1.5-2 hr",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_top_notch_buttress_40_lb_mustache",
+    "verdict": "unsure",
+    "reason": "Borderline approach to a high Uinta buttress with rappel descent; no page I opened describes it."
+   },
+   {
+    "id": "ut_top_notch_buttress_caveman_tactics",
+    "verdict": "unsure",
+    "reason": "Borderline approach to a high Uinta buttress with rappel descent; no page I opened describes it."
+   },
+   {
+    "id": "ut_top_notch_buttress_hall_of_the_mountain_king",
+    "verdict": "unsure",
+    "reason": "Borderline approach to a high Uinta buttress with rappel descent; no page I opened describes it."
+   },
+   {
+    "id": "ut_top_notch_buttress_the_debacle",
+    "verdict": "unsure",
+    "reason": "Borderline approach to a high Uinta buttress with rappel descent; no page I opened describes it."
+   },
+   {
+    "id": "ut_top_notch_buttress_the_jester",
+    "verdict": "unsure",
+    "reason": "Borderline approach to a high Uinta buttress with rappel descent; no page I opened describes it."
+   }
+  ],
+  "sources": [
+   "https://summitpost.org/notch-mountain/151806"
+  ]
+ }
+]

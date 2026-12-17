@@ -1,0 +1,608 @@
+[
+ {
+  "area_id": "ak_troublemint_peak",
+  "area_character": "mountain",
+  "approach": "~8 mi Gold Mint Trail to Mint Glacier Hut, then moraine/glacier",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_troublemint_peak_bullet_to_the_leg_couloir",
+    "verdict": "alpine",
+    "reason": "A 6,634 ft peak with a summit boulder reached by a long trail plus glacier or moraine travel."
+   },
+   {
+    "id": "ak_southeast_ridge",
+    "verdict": "alpine",
+    "reason": "A 6,634 ft peak with a summit boulder reached by a long trail plus glacier or moraine travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/118611883/troublemint-peak"
+  ]
+ },
+ {
+  "area_id": "id_tusk_the",
+  "area_character": "mountain",
+  "approach": "same as the Elephant's Perch approach in the Sawtooth backcountry (time not stated on the page I opened)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_tusk_the_circus_peanuts",
+    "verdict": "alpine",
+    "reason": "A spire at 8,700 ft in the Sawtooths sharing the Perch's backcountry approach, with a gulley descent toward the lakes."
+   },
+   {
+    "id": "id_ivory_coast",
+    "verdict": "alpine",
+    "reason": "A spire at 8,700 ft in the Sawtooths sharing the Perch's backcountry approach, with a gulley descent toward the lakes."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/117836194/the-tusk"
+  ]
+ },
+ {
+  "area_id": "ca_tuttle_slab",
+  "area_character": "mountain",
+  "approach": "unknown, in the Whitney zone (Lone Pine Creek / Tuttle Creek backcountry)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_bioluminescence",
+    "verdict": "alpine",
+    "reason": "Multi-pitch lines that end at a summit-ridge notch and descend by rappel, in a restricted high Sierra zone."
+   },
+   {
+    "id": "ca_firecracker_2",
+    "verdict": "alpine",
+    "reason": "Multi-pitch lines that end at a summit-ridge notch and descend by rappel, in a restricted high Sierra zone."
+   },
+   {
+    "id": "ca_tuttle_slab_jim_s_buttress",
+    "verdict": "alpine",
+    "reason": "Multi-pitch lines that end at a summit-ridge notch and descend by rappel, in a restricted high Sierra zone."
+   },
+   {
+    "id": "ca_professor_handsome",
+    "verdict": "alpine",
+    "reason": "Multi-pitch lines that end at a summit-ridge notch and descend by rappel, in a restricted high Sierra zone."
+   },
+   {
+    "id": "ca_solstice_buttress",
+    "verdict": "alpine",
+    "reason": "Multi-pitch lines that end at a summit-ridge notch and descend by rappel, in a restricted high Sierra zone."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/116588490/professor-handsome"
+  ]
+ },
+ {
+  "area_id": "nh_04_upper_face_upper_tier",
+  "area_character": "crag",
+  "approach": "~25-30 min from the Route 302 pullout",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nh_another_fork_in_eden",
+    "verdict": "trad",
+    "reason": "Short pitches on a cliff reached in about half an hour from the road, near the trail, so a crag day."
+   },
+   {
+    "id": "nh_ground_control",
+    "verdict": "trad",
+    "reason": "Short pitches on a cliff reached in about half an hour from the road, near the trail, so a crag day."
+   },
+   {
+    "id": "nh_salespitch",
+    "verdict": "trad",
+    "reason": "Short pitches on a cliff reached in about half an hour from the road, near the trail, so a crag day."
+   },
+   {
+    "id": "nh_the_christening",
+    "verdict": "trad",
+    "reason": "Short pitches on a cliff reached in about half an hour from the road, near the trail, so a crag day."
+   },
+   {
+    "id": "nh_04_upper_face_upper_tier_thor",
+    "verdict": "trad",
+    "reason": "Short pitches on a cliff reached in about half an hour from the road, near the trail, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/area/106006303/mt-willard"
+  ]
+ },
+ {
+  "area_id": "wa_vasiliki_tower",
+  "area_character": "mountain",
+  "approach": "~3 h (under 5 mi, 3,500 ft) from Hwy 20 to Burgundy Col, then around the tower",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wa_south_face",
+    "verdict": "alpine",
+    "reason": "A tower on a ridge beyond Burgundy Col, reached by a 3-hour steep trail and col traverse."
+   },
+   {
+    "id": "wa_south_face_direct",
+    "verdict": "alpine",
+    "reason": "A tower on a ridge beyond Burgundy Col, reached by a 3-hour steep trail and col traverse."
+   }
+  ],
+  "sources": [
+   "https://stephabegg.com/?p=8704",
+   "https://www.mountainproject.com/area/106255328/silver-star-and-wine-spires"
+  ]
+ },
+ {
+  "area_id": "wy_warbonnet_peak",
+  "area_character": "mountain",
+  "approach": "long hike in over Jackass Pass from Big Sandy trailhead, then cirque snow/scree to the notch",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wy_black_elk",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_blue_bonnet",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_brown_cow",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_col_du_ane",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_drop_of_a_hat",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_golden_eagle_feathers",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_northeast_face_left",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_roof_of_tears",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_the_plume_broken_arrow_ne_face",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_warbonnet_peak_the_plume_even_pigs_like_beak_n_the_white_crack",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_weather_or_not",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_who_s_on_first",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_feather_buttress",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   },
+   {
+    "id": "wy_our_route",
+    "verdict": "alpine",
+    "reason": "A 12,369 ft spire deep in the Cirque of the Towers, reached by an arduous pass hike."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105879406/warbonnet-peak",
+   "https://www.summitpost.org/route/161798/northeast-face-left.html"
+  ]
+ },
+ {
+  "area_id": "wy_warrior_1",
+  "area_character": "mountain",
+  "approach": "long hike in over Jackass Pass from Big Sandy trailhead into the Cirque of the Towers",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_warrior_1_east_face_left",
+    "verdict": "alpine",
+    "reason": "A peak in the remote Cirque of the Towers, a superb alpine area reached by pass hiking."
+   },
+   {
+    "id": "wy_northeast_face_of_warrior_i",
+    "verdict": "alpine",
+    "reason": "A peak in the remote Cirque of the Towers, a superb alpine area reached by pass hiking."
+   },
+   {
+    "id": "wy_the_candy_shop",
+    "verdict": "alpine",
+    "reason": "A peak in the remote Cirque of the Towers, a superb alpine area reached by pass hiking."
+   },
+   {
+    "id": "wy_warrior_1_1",
+    "verdict": "alpine",
+    "reason": "A peak in the remote Cirque of the Towers, a superb alpine area reached by pass hiking."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105826735/cirque-of-the-towers"
+  ]
+ },
+ {
+  "area_id": "ca_west_face_4",
+  "area_character": "crag",
+  "approach": "~5-15 min from the dam pullout via ledges, or a rappel in; no hike",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_c_c_a",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_a_little_nukey",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_west_face_4_aplodontia",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_castle_bravo",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_esto_power",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_go_runout_and_pray",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_helm_s_deep",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_ohm_sweet_ohm",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_powerline",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_smegmathon",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_sushi_dreams",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_the_paraclete",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_tic_tac_toe",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_trivial_pursuit_2",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_welcome_to_courtright",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   },
+   {
+    "id": "ca_wichita_lineman",
+    "verdict": "trad",
+    "reason": "A 700 ft slab wall beside the road at a reservoir, mostly trad with runouts and rappel descents, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/114793284/west-face"
+  ]
+ },
+ {
+  "area_id": "wy_a_west_sector",
+  "area_character": "crag",
+  "approach": "~45 min from the road/tram, Rock Springs Canyon",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_big_five_nine_open_book",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_blimpie",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_box_car_arete",
+    "verdict": "sport",
+    "reason": "The search result for this sector lists it as a bolted arete; keep as sport."
+   },
+   {
+    "id": "wy_chocolate_corner",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_coombs_crossover",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_exit_tolle",
+    "verdict": "trad",
+    "reason": "It is a Tolle Route variation on trad dihedrals."
+   },
+   {
+    "id": "wy_generation_why",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_going_ghandi",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_hargis_dyer_ar_te",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_hobo_rat_race",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_lefty_leany",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_monkey_flower",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_naranja_aplastada",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_no_logo",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_orange_member",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_a_west_sector_right_dihedrals_aka_tolle_route",
+    "verdict": "trad",
+    "reason": "The area page lists the Tolle Route as a trad multi-pitch."
+   },
+   {
+    "id": "wy_sip_on_this",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_sole_super_power",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_trash_culture",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_triple_roofs",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_waste_products",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_weight_weighed_2nd_pitch_variation_to_ganger_munger",
+    "verdict": "unsure",
+    "reason": "A crag with a short approach, but no page I opened says whether this particular route is bolted."
+   },
+   {
+    "id": "wy_zion_stormtrooper",
+    "verdict": "sport",
+    "reason": "The area page lists it as a sport route."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/114587597/west-sector"
+  ]
+ },
+ {
+  "area_id": "mt_white_wall_the",
+  "area_character": "crag",
+  "approach": "~45-60 min from the car up Mill Creek to the wall base",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "mt_white_wall_the_kids_with_guns",
+    "verdict": "trad",
+    "reason": "A cliff reached in under an hour with trad gear and a walk-off or retreat toward the canyon, so a crag day."
+   },
+   {
+    "id": "mt_the_czp",
+    "verdict": "trad",
+    "reason": "A cliff reached in under an hour with trad gear and a walk-off or retreat toward the canyon, so a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111623165/the-white-wall"
+  ]
+ },
+ {
+  "area_id": "nh_whitney_gilman_area",
+  "area_character": "crag",
+  "approach": "~10-20 min from the parking lot through woods and talus",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "nh_ambrosia",
+    "verdict": "trad",
+    "reason": "A 600 ft ridge on a cliff beside the road with a quick approach and a rim top-out."
+   },
+   {
+    "id": "nh_cannonade",
+    "verdict": "trad",
+    "reason": "A 600 ft ridge on a cliff beside the road with a quick approach and a rim top-out."
+   },
+   {
+    "id": "nh_meatgrinder",
+    "verdict": "trad",
+    "reason": "A 600 ft ridge on a cliff beside the road with a quick approach and a rim top-out."
+   },
+   {
+    "id": "nh_muir",
+    "verdict": "trad",
+    "reason": "A 600 ft ridge on a cliff beside the road with a quick approach and a rim top-out."
+   },
+   {
+    "id": "nh_whitney_gilman_area_north_wall_start_of_w_g",
+    "verdict": "trad",
+    "reason": "A 600 ft ridge on a cliff beside the road with a quick approach and a rim top-out."
+   },
+   {
+    "id": "nh_whitney_gilman_ridge",
+    "verdict": "trad",
+    "reason": "A 600 ft ridge on a cliff beside the road with a quick approach and a rim top-out."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107340303/whitney-gilman-area"
+  ]
+ },
+ {
+  "area_id": "wy_wolfs_head",
+  "area_character": "mountain",
+  "approach": "hike in over Jackass Pass from Big Sandy trailhead; ridge access via 4th/5th scramble or rappels",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "wy_brass_monkey",
+    "verdict": "alpine",
+    "reason": "A summit tower in the remote Cirque of the Towers with ridge and face routes finishing at the top."
+   },
+   {
+    "id": "wy_direct_south_face",
+    "verdict": "alpine",
+    "reason": "A summit tower in the remote Cirque of the Towers with ridge and face routes finishing at the top."
+   },
+   {
+    "id": "wy_driese_kehoe",
+    "verdict": "alpine",
+    "reason": "A summit tower in the remote Cirque of the Towers with ridge and face routes finishing at the top."
+   },
+   {
+    "id": "wy_east_ridge_9",
+    "verdict": "alpine",
+    "reason": "A summit tower in the remote Cirque of the Towers with ridge and face routes finishing at the top."
+   },
+   {
+    "id": "wy_wolfs_head_fred_beckey_s_route",
+    "verdict": "alpine",
+    "reason": "A summit tower in the remote Cirque of the Towers with ridge and face routes finishing at the top."
+   },
+   {
+    "id": "wy_green_dragon",
+    "verdict": "alpine",
+    "reason": "A summit tower in the remote Cirque of the Towers with ridge and face routes finishing at the top."
+   },
+   {
+    "id": "wy_red_cloud",
+    "verdict": "alpine",
+    "reason": "A summit tower in the remote Cirque of the Towers with ridge and face routes finishing at the top."
+   },
+   {
+    "id": "wy_south_face_right",
+    "verdict": "alpine",
+    "reason": "A summit tower in the remote Cirque of the Towers with ridge and face routes finishing at the top."
+   },
+   {
+    "id": "wy_south_face_left",
+    "verdict": "alpine",
+    "reason": "A summit tower in the remote Cirque of the Towers with ridge and face routes finishing at the top."
+   },
+   {
+    "id": "wy_white_buffalo",
+    "verdict": "alpine",
+    "reason": "A summit tower in the remote Cirque of the Towers with ridge and face routes finishing at the top."
+   },
+   {
+    "id": "wy_wind_walker_traverse",
+    "verdict": "alpine",
+    "reason": "A summit tower in the remote Cirque of the Towers with ridge and face routes finishing at the top."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105826735/cirque-of-the-towers"
+  ]
+ }
+]

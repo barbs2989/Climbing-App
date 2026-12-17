@@ -1,0 +1,812 @@
+[
+ {
+  "area_id": "co_citadel_the",
+  "area": "Citadel, The",
+  "area_type": "crag",
+  "path": "Citadel, The < Front Range < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_east_ridge_the_citadel_clear_creek_co",
+    "name": "East Ridge - The Citadel (Clear Creek, CO)",
+    "disc": "alpine",
+    "list": null,
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "co_north_ridge_4",
+    "name": "North Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.4",
+    "pitches": 0,
+    "length_m": 76,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "wy_clarks_fork_canyon_climbs",
+  "area": "Clarks Fork Canyon Routes",
+  "area_type": "crag",
+  "path": "Clarks Fork Canyon Routes < Clarks Fork Canyon < Absaroka Range < Wyoming < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "wy_valley_boys",
+    "name": "Valley Boys",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "wy_cleaver_peak",
+  "area": "Cleaver Peak",
+  "area_type": "crag",
+  "path": "Cleaver Peak < Grand Teton National Park < Wyoming < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "wy_north_summit_west_face",
+    "name": "North Summit, West Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 2,
+    "length_m": 107,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": "A single rope will do even for the rappels, but existing anchors cannot be assumed."
+   },
+   {
+    "id": "wy_cleaver_peak_the_butcher_shop",
+    "name": "The Butcher Shop",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.11",
+    "pitches": 3,
+    "length_m": 107,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_cloudripper",
+  "area": "Cloudripper",
+  "area_type": "crag",
+  "path": "Cloudripper < Bishop Pass & Evolution < High Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_east_ridge_3",
+    "name": "East Ridge",
+    "disc": "alpine",
+    "list": null,
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_inconsolable_traverse",
+    "name": "Inconsolable Traverse",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 2134,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_north_slope_2",
+    "name": "North Slope",
+    "disc": "alpine",
+    "list": null,
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_west_chute",
+    "name": "West Chute",
+    "disc": "alpine",
+    "list": null,
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ut_cobrazone",
+  "area": "Cobrazone",
+  "area_type": "crag",
+  "path": "Cobrazone < Bald Mountain < Uinta Mountains < Northeast Utah < Utah < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal",
+   "trad-beside-alpine"
+  ],
+  "routes": [
+   {
+    "id": "ut_authenticity",
+    "name": "Authenticity",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_blake_effect",
+    "name": "Blake Effect",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.10",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_caging_the_cobra",
+    "name": "Caging the Cobra",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 2,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_charming_the_choss",
+    "name": "Charming the Choss",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 2,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_dead_chickens_for_komodos",
+    "name": "Dead Chickens for Komodos",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9+",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_hemotoxin",
+    "name": "Hemotoxin",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_komodo_corner",
+    "name": "Komodo Corner",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_nag",
+    "name": "Nag",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9-",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ut_open_hood",
+    "name": "Open Hood",
+    "disc": "trad",
+    "list": [
+     "trad"
+    ],
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_cockscomb",
+  "area": "Cockscomb",
+  "area_type": "crag",
+  "path": "Cockscomb < Cathedral Range < Tuolumne Meadows < Yosemite National Park < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_compromise",
+    "name": "Compromise",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_east_face_22",
+    "name": "East Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 49,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_east_face_of_south_tower",
+    "name": "East Face of South Tower",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 2,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_least_resistance",
+    "name": "Least Resistance",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 30,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_spiral_staircase_2",
+    "name": "Spiral Staircase",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.0",
+    "pitches": 0,
+    "length_m": 55,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_west_face_18",
+    "name": "West Face",
+    "disc": "alpine",
+    "list": null,
+    "grade": "4th",
+    "pitches": 2,
+    "length_m": 61,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_compensation_crag",
+  "area": "Compensation Crag",
+  "area_type": "crag",
+  "path": "Compensation Crag < Empire < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_no_compensation",
+    "name": "No Compensation",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11c",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "mt_cooler_the",
+  "area": "Cooler, The",
+  "area_type": "crag",
+  "path": "Cooler, The < Ainger Lake < Bridger Range < Southwest Region < Montana < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "mt_on_the_rocks",
+    "name": "On the Rocks",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10b",
+    "pitches": 0,
+    "length_m": 12,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "mt_whiskey_on_ice",
+    "name": "Whiskey on Ice",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.11a",
+    "pitches": 0,
+    "length_m": 21,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "co_corner_buttress",
+  "area": "Corner Buttress",
+  "area_type": "crag",
+  "path": "Corner Buttress < Mount Evans Side < Abyss Lake Basin < Mt. Blue Sky (formerly Mt. Evans) < Colorado < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "co_sizzler_arete",
+    "name": "Sizzler Arete",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.12",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ak_crack_garden_the_2",
+  "area": "Crack Garden, The",
+  "area_type": "crag",
+  "path": "Crack Garden, The < Crack Garden, The < Reed Lakes Bouldering and Climbing < Hatcher Pass < Anchorage & South Central Alaska < Alaska < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ak_accidental_corking",
+    "name": "Accidental Corking",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_caustic_community_crack",
+    "name": "Caustic Community Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_chickenheads_on_a_chopping_board",
+    "name": "Chickenheads on a Chopping Board",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": null,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_gateway_variation",
+    "name": "Gateway Variation",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 32,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_smoked_bluffs",
+    "name": "Smoked Bluffs",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_the_apology_foot_rub",
+    "name": "The Apology Foot Rub",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 35,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_the_vertical_gardener",
+    "name": "The Vertical Gardener",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 35,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_tritonian_yeti_physics",
+    "name": "Tritonian Yeti Physics",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 32,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ak_turf_war",
+    "name": "Turf War",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10-",
+    "pitches": 0,
+    "length_m": 34,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "ca_cracks_at_the_dam_wall",
+  "area": "Cracks At The Dam Wall",
+  "area_type": "crag",
+  "path": "Cracks At The Dam Wall < Courtright Reservoir < Western Sierra < California < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "ca_bear_3",
+    "name": "Bear",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10d",
+    "pitches": 0,
+    "length_m": 14,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_big",
+    "name": "Big",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 14,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_gentle",
+    "name": "Gentle",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.9",
+    "pitches": 0,
+    "length_m": 14,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_jeff",
+    "name": "Jeff",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": 14,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "ca_schroeder",
+    "name": "Schroeder",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10c",
+    "pitches": 0,
+    "length_m": 14,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ },
+ {
+  "area_id": "nv_crenellation_crag",
+  "area": "Crenellation Crag",
+  "area_type": "crag",
+  "path": "Crenellation Crag < Western Fringe < Keyhole Canyon < Southern Nevada < Nevada < United States",
+  "elevation_ft": null,
+  "approach_min": null,
+  "area_approach": "",
+  "why": [
+   "alpine-no-mountain-signal"
+  ],
+  "routes": [
+   {
+    "id": "nv_biggie_smalls",
+    "name": "Biggie Smalls",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nv_crenellation_crack",
+    "name": "Crenellation Crack",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nv_fatboy_slim",
+    "name": "Fatboy Slim",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.10a",
+    "pitches": 0,
+    "length_m": 15,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nv_garbage_pail",
+    "name": "Garbage Pail",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": 6,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nv_mastercard",
+    "name": "Mastercard",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   },
+   {
+    "id": "nv_sandbag_libations",
+    "name": "Sandbag Libations",
+    "disc": "alpine",
+    "list": null,
+    "grade": "5.8",
+    "pitches": 0,
+    "length_m": 24,
+    "gain_ft": null,
+    "high_pt_ft": null,
+    "approach": "",
+    "descent": ""
+   }
+  ]
+ }
+]

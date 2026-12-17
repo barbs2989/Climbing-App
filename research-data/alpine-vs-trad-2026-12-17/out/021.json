@@ -1,0 +1,260 @@
+[
+ {
+  "area_id": "co_peak_11_777",
+  "area_character": "mountain",
+  "approach": "unknown; backcountry, due east of Mica Lake off the Gilpin Creek/Mica Basin trail in Mt. Zirkel Wilderness",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_cosmic_chimney_right",
+    "verdict": "unsure",
+    "reason": "Only a bare 30 m trad listing on a scattered wilderness crag with no approach time or summit info, so I cannot place it."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113319289/peak-11777",
+   "https://app.advcollective.com/climbing/cosmic-chimney-right-at-mt-zirkel-wilderness"
+  ]
+ },
+ {
+  "area_id": "ca_peak_11_874",
+  "area_character": "mountain",
+  "approach": "~3.5 mi trail to Blue Lake from Lake Sabrina, then ~2-2.5 h with light packs to the peak",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_south_ridge_4",
+    "verdict": "alpine",
+    "reason": "A ridge route on a 11,874 ft High Sierra peak reached by a multi-hour backcountry approach past Blue Lake."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108319735/peak-11874",
+   "https://www.mountainproject.com/area/110819748/08-bishop-pass-evolution"
+  ]
+ },
+ {
+  "area_id": "ca_peak_12_192",
+  "area_character": "mountain",
+  "approach": "Bishop Pass trail from South Lake then Treasure Lakes camp (backpack, multi-hour)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_northeast_ridge_traverse_from_hurd_peak",
+    "verdict": "alpine",
+    "reason": "A ridge traverse between two High Sierra summits, reached by a backpacking approach."
+   },
+   {
+    "id": "ca_northwest_ridge_5",
+    "verdict": "alpine",
+    "reason": "A third-class ridge to the summit of a 12,192 ft peak best approached from a Treasure Lakes camp."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/110945475/peak-12192",
+   "https://www.mountainproject.com/area/110819748/08-bishop-pass-evolution"
+  ]
+ },
+ {
+  "area_id": "ca_peak_12_486",
+  "area_character": "mountain",
+  "approach": "Lake Sabrina trail to Blue Lake, faint trail on past Donkey Lake toward Baboon Lakes (multi-hour)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_north_ridge_9",
+    "verdict": "alpine",
+    "reason": "A long third-class ridge scramble to a 12,486 ft High Sierra summit via a backcountry approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111007737/peak-12486",
+   "https://www.mountainproject.com/area/110819748/08-bishop-pass-evolution"
+  ]
+ },
+ {
+  "area_id": "co_peak_12_878",
+  "area_character": "mountain",
+  "approach": "From Pawnee Pass area, traverse south around the peak to the notch toward Shoshoni Peak (long backcountry hike)",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_unknown_pinnacle",
+    "verdict": "alpine",
+    "reason": "A tiny pinnacle on a west ridge of a 12,878 ft Indian Peaks summit reached by a long off-trail traverse; appears to be a duplicate of Unnamed Pinnacle."
+   },
+   {
+    "id": "co_unnamed_pinnacle",
+    "verdict": "alpine",
+    "reason": "A roughly 30 ft pinnacle on a summit ridge above Pawnee Pass, an alpine ridge setting far from any road."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/111176704",
+   "https://www.mountainproject.com/route/111174151/unnamed-pinnacle"
+  ]
+ },
+ {
+  "area_id": "ca_peak_13_360",
+  "area_character": "mountain",
+  "approach": "~10 mi from North Lake over Lamarck Col (12,960 ft) to Darwin Benches",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_w_ridge",
+    "verdict": "alpine",
+    "reason": "A third-class ridge to the summit of Mt Gould after a roughly 10-mile pass-crossing approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106883859/peak-13360",
+   "https://www.mountainproject.com/area/110819748/08-bishop-pass-evolution"
+  ]
+ },
+ {
+  "area_id": "ca_peanut_gallery",
+  "area_character": "crag",
+  "approach": "short walk-up from a roadside pullout (~2.7 mi west of Tuolumne store) with a class 2-3 scramble to the wall",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_neurosis",
+    "verdict": "trad",
+    "reason": "A short route on a roadside Tuolumne dome crag; I found no page stating it is bolted so I did not call it sport."
+   },
+   {
+    "id": "ca_one_armed_bandit_3",
+    "verdict": "trad",
+    "reason": "A 15 m route on a short-approach Tuolumne dome wall; no source I opened says bolts."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/114774626/east-cottage-dome-aka-erratic-dome",
+   "https://www.mountainproject.com/area/105865949/cottage-domes"
+  ]
+ },
+ {
+  "area_id": "ak_peanut_gullery",
+  "area_character": "mountain",
+  "approach": "unknown (area sits on Woznesensky Glacier; no page found)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ak_butterfly",
+    "verdict": "unsure",
+    "reason": "I found no page for this glacier-side crag, so approach and protection are unknown."
+   },
+   {
+    "id": "ak_garden_of_eden",
+    "verdict": "unsure",
+    "reason": "I found no page for this glacier-side crag, so approach and protection are unknown."
+   },
+   {
+    "id": "ak_schmear_campaign",
+    "verdict": "unsure",
+    "reason": "I found no page for this glacier-side crag, so approach and protection are unknown."
+   },
+   {
+    "id": "ak_sloppy_peaches",
+    "verdict": "unsure",
+    "reason": "I found no page for this glacier-side crag, so approach and protection are unknown."
+   },
+   {
+    "id": "ak_the_monster",
+    "verdict": "unsure",
+    "reason": "I found no page for this glacier-side crag, so approach and protection are unknown."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105909311/alaska"
+  ]
+ },
+ {
+  "area_id": "co_penknife_the",
+  "area_character": "mountain",
+  "approach": "~4 mi from Glacier Gorge trailhead to Sky Pond, then talus scramble to the spires",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_southeast_face",
+    "verdict": "alpine",
+    "reason": "A spire in an RMNP alpine cirque reached by a roughly 4-mile approach with early-season snow, tagged trad/alpine."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105837076/the-penknife",
+   "https://www.mountainproject.com/v/southeast-face/105837079"
+  ]
+ },
+ {
+  "area_id": "co_perry_mansfield_peak_10_790",
+  "area_character": "crag",
+  "approach": "Gilpin Creek trail (off Mica Basin trail, wilderness), cross creek then ~1,200 ft up to base; total time not stated",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_posel_wachtel_route",
+    "verdict": "unsure",
+    "reason": "A 150-250 ft crack route on solid rock in the wilderness, but no approach time or summit information to judge it."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113287451/perry-mansfield-peak-10790"
+  ]
+ },
+ {
+  "area_id": "co_pike_s_peak_2",
+  "area_character": "mixed",
+  "approach": "unknown; area page gives only the summit-road drive",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_walk_on_the_wild_side_3",
+    "verdict": "unsure",
+    "reason": "Listed as a 4-pitch trad/alpine route at Bigger Bagger Pinnacle but I could not learn its approach or whether it reaches the summit."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106201866/pikes-peak"
+  ]
+ },
+ {
+  "area_id": "ca_pinnacle_ridge",
+  "area_character": "mountain",
+  "approach": "Whitney Portal up North Fork Lone Pine Creek past Boy Scout Lakes (class 3 climbers' route), or Trail Camp and off-trail to the west end; camp-level permit zone",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_pinnacle_pass_north_side",
+    "verdict": "alpine",
+    "reason": "A climb at 12,000+ ft above Boy Scout Lake needing talus travel and possibly axe and crampons."
+   },
+   {
+    "id": "ca_pinnacle_pass_south_side",
+    "verdict": "alpine",
+    "reason": "A third-class pass crossing on a high Whitney-zone ridge reached by backcountry travel."
+   },
+   {
+    "id": "ca_traverse_of_pinnacle_ridge",
+    "verdict": "alpine",
+    "reason": "A long high-altitude ridge traverse reached from Trail Camp, a navigational mountain day."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/route/113464878/traverse-of-pinnacle-ridge",
+   "https://mountainproject.com/route/109355974/pinnacle-pass-north-side"
+  ]
+ }
+]
