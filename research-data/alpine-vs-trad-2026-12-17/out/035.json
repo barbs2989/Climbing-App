@@ -1,0 +1,749 @@
+[
+ {
+  "area_id": "wy_c_east_sector",
+  "area_character": "crag",
+  "approach": "Tram ride then ~45-50 min down from the top of the Jackson Hole tram, along the base past the Central Sector",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_albatross_roof",
+    "verdict": "trad",
+    "reason": "Resort-side buttress reached by a short tram descent, gear routes return to the base."
+   },
+   {
+    "id": "wy_bacon_strip",
+    "verdict": "trad",
+    "reason": "Resort-side buttress reached by a short tram descent, gear routes return to the base."
+   },
+   {
+    "id": "wy_birthday_suit",
+    "verdict": "trad",
+    "reason": "Resort-side buttress reached by a short tram descent, gear routes return to the base."
+   },
+   {
+    "id": "wy_c_east_sector_for_pete_s_sake",
+    "verdict": "trad",
+    "reason": "Resort-side buttress reached by a short tram descent, gear routes return to the base."
+   },
+   {
+    "id": "wy_ire_tower",
+    "verdict": "trad",
+    "reason": "Resort-side buttress reached by a short tram descent, gear routes return to the base."
+   },
+   {
+    "id": "wy_knockin_on_the_sky",
+    "verdict": "trad",
+    "reason": "Resort-side buttress reached by a short tram descent, gear routes return to the base."
+   },
+   {
+    "id": "wy_live_to_ski",
+    "verdict": "sport",
+    "reason": "Mountain Project tags this one sport."
+   },
+   {
+    "id": "wy_mule_skinner",
+    "verdict": "sport",
+    "reason": "Mountain Project tags this one sport."
+   },
+   {
+    "id": "wy_pork_slab",
+    "verdict": "sport",
+    "reason": "Mountain Project tags this one sport."
+   },
+   {
+    "id": "wy_rasberry_arete",
+    "verdict": "sport",
+    "reason": "Mountain Project tags this one sport."
+   },
+   {
+    "id": "wy_swordfish_lipstick",
+    "verdict": "sport",
+    "reason": "Mountain Project tags this one sport."
+   },
+   {
+    "id": "wy_whistle_pigs",
+    "verdict": "sport",
+    "reason": "Mountain Project tags this one sport."
+   },
+   {
+    "id": "wy_y_not_wall_amada_s_route",
+    "verdict": "sport",
+    "reason": "Mountain Project tags this one sport."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/114587646/east-sector",
+   "https://www.mountainproject.com/area/105833991/rock-springs-buttress"
+  ]
+ },
+ {
+  "area_id": "nm_el_tecolote",
+  "area_character": "crag",
+  "approach": "~35 min from the Sandia Crest parking down to the Tecolote/Castle saddle (proxy from a neighbouring page)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "nm_el_tecolote_crystal_corner",
+    "verdict": "trad",
+    "reason": "Few-pitch pinnacle routes a short walk below the crest road with a descent gully back to the base."
+   },
+   {
+    "id": "nm_quack",
+    "verdict": "trad",
+    "reason": "Few-pitch pinnacle routes a short walk below the crest road with a descent gully back to the base."
+   },
+   {
+    "id": "nm_sand_in_my_sombrero",
+    "verdict": "trad",
+    "reason": "Few-pitch pinnacle routes a short walk below the crest road with a descent gully back to the base."
+   },
+   {
+    "id": "nm_el_tecolote_sinnid_delight",
+    "verdict": "trad",
+    "reason": "Few-pitch pinnacle routes a short walk below the crest road with a descent gully back to the base."
+   },
+   {
+    "id": "nm_tecolote_sin_nombre",
+    "verdict": "trad",
+    "reason": "Few-pitch pinnacle routes a short walk below the crest road with a descent gully back to the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105789228/chimney-canyon",
+   "https://summitpost.org/the-chimney/795490"
+  ]
+ },
+ {
+  "area_id": "id_elephant_s_perch_the",
+  "area_character": "mountain",
+  "approach": "Boat across Redfish Lake then ~3 steep miles to a camp below the Perch (2-3 h from the marina)",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "id_astro_elephant",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_boomers_story",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_chasing_the_dragon",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_direct_beckey",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_divine_guidance",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_e_p_arete",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_elephant_s_perch_the_fish_ladder",
+    "verdict": "unsure",
+    "reason": "Single-pitch line whose protection and setting I could not confirm on the pages I opened."
+   },
+   {
+    "id": "id_elephant_s_perch_the_fish_scales",
+    "verdict": "unsure",
+    "reason": "Single-pitch line whose protection and setting I could not confirm on the pages I opened."
+   },
+   {
+    "id": "id_elephant_s_perch_the_fountain_of_youth",
+    "verdict": "unsure",
+    "reason": "Single-pitch line whose protection and setting I could not confirm on the pages I opened."
+   },
+   {
+    "id": "id_mojo",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_mountaineer_s_route",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_myopia",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_original_beckey",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_elephant_s_perch_the_pandemonium_palace",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_sideline",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_elephant_s_perch_the_slipstream_first_pitch",
+    "verdict": "unsure",
+    "reason": "Single-pitch line whose protection and setting I could not confirm on the pages I opened."
+   },
+   {
+    "id": "id_splittgerber_march_direct",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_sunrise_book",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_the_fine_line",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_the_thorn_bush",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_trunkline",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_unknown",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   },
+   {
+    "id": "id_wendy",
+    "verdict": "alpine",
+    "reason": "Up-to-1,200 ft granite peak face reached by a boat plus steep backcountry hike and camp, routes top out on the Perch."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105905689/the-elephants-perch",
+   "https://summitpost.org/elephants-perch/152795"
+  ]
+ },
+ {
+  "area_id": "ut_estwing_crag_the",
+  "area_character": "crag",
+  "approach": "~1 h from the Highline Trailhead at Hayden Pass off Utah 150",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_route_to_nowhere",
+    "verdict": "trad",
+    "reason": "Cliff about an hour from a pass-top road trailhead, only one source opened, climbed and returned from as a crag day."
+   },
+   {
+    "id": "ut_the_estwing_arete",
+    "verdict": "trad",
+    "reason": "Cliff about an hour from a pass-top road trailhead, only one source opened, climbed and returned from as a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106872502/hayden-peak"
+  ]
+ },
+ {
+  "area_id": "co_7_f_y_forever_young_wall",
+  "area_character": "crag",
+  "approach": "Virtually none; Monitor Rock is on the Independence Pass road",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_after_the_gold_rush_2",
+    "verdict": "trad",
+    "reason": "Roadside wall on Independence Pass with essentially no walk-in, listed trad."
+   },
+   {
+    "id": "co_comes_a_time_2",
+    "verdict": "trad",
+    "reason": "Roadside wall on Independence Pass with essentially no walk-in, listed trad."
+   },
+   {
+    "id": "co_everybody_knows_this_is_nowhere",
+    "verdict": "trad",
+    "reason": "Roadside wall on Independence Pass with essentially no walk-in, listed trad."
+   },
+   {
+    "id": "co_four_strong_winds",
+    "verdict": "trad",
+    "reason": "Roadside wall on Independence Pass with essentially no walk-in, listed trad."
+   },
+   {
+    "id": "co_journey_through_the_past",
+    "verdict": "trad",
+    "reason": "Roadside wall on Independence Pass with essentially no walk-in, listed trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105745633/monitor-rock"
+  ]
+ },
+ {
+  "area_id": "ca_flatiron_butte_shangri_la",
+  "area_character": "mountain",
+  "approach": "Backcountry hike from Little Walker/Burt Canyon to a meadow camp then talus to the butte; descent 3rd class around the west side",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_brutus_of_wyde_memorial_route",
+    "verdict": "alpine",
+    "reason": "Granite butte of up to 12 pitches in the Hoover Wilderness reached from a camp, with a loose 3rd-class descent."
+   },
+   {
+    "id": "ca_flatiron_butte_shangri_la_endemic_species",
+    "verdict": "alpine",
+    "reason": "Granite butte of up to 12 pitches in the Hoover Wilderness reached from a camp, with a loose 3rd-class descent."
+   },
+   {
+    "id": "ca_golden_triangle",
+    "verdict": "alpine",
+    "reason": "Granite butte of up to 12 pitches in the Hoover Wilderness reached from a camp, with a loose 3rd-class descent."
+   },
+   {
+    "id": "ca_northeast_buttress",
+    "verdict": "alpine",
+    "reason": "Granite butte of up to 12 pitches in the Hoover Wilderness reached from a camp, with a loose 3rd-class descent."
+   },
+   {
+    "id": "ca_flatiron_butte_shangri_la_phase_change",
+    "verdict": "alpine",
+    "reason": "Granite butte of up to 12 pitches in the Hoover Wilderness reached from a camp, with a loose 3rd-class descent."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/112056203",
+   "https://app.advcollective.com/climbing/flatiron-butte-shangri-la-climbing-guide-high-sierra-granite-adventure"
+  ]
+ },
+ {
+  "area_id": "wy_garnet_canyon_meadows",
+  "area_character": "mixed",
+  "approach": "~4.7 mi and ~2,400 ft up the Garnet Canyon trail from Lupine Meadows to the Meadows camp",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "wy_garnet_canyon_meadows_friction_pitch_boulder",
+    "verdict": "unsure",
+    "reason": "Short backcountry-camp route whose protection and length I could not confirm on the pages I opened."
+   },
+   {
+    "id": "wy_lunch_rocks_roof",
+    "verdict": "unsure",
+    "reason": "Short backcountry-camp route whose protection and length I could not confirm on the pages I opened."
+   },
+   {
+    "id": "wy_garnet_canyon_meadows_meadows_marquee",
+    "verdict": "unsure",
+    "reason": "Short backcountry-camp route whose protection and length I could not confirm on the pages I opened."
+   },
+   {
+    "id": "wy_middle_teton_cave_route",
+    "verdict": "alpine",
+    "reason": "Listed as trad, snow and alpine on a Middle Teton approach well up Garnet Canyon."
+   },
+   {
+    "id": "wy_opp_vansciver",
+    "verdict": "unsure",
+    "reason": "Short backcountry-camp route whose protection and length I could not confirm on the pages I opened."
+   },
+   {
+    "id": "wy_subalpinist",
+    "verdict": "alpine",
+    "reason": "Multipitch route on the walls above the Meadows camp, a backcountry mountain day."
+   },
+   {
+    "id": "wy_y_slab",
+    "verdict": "alpine",
+    "reason": "Slab climb in a high canyon camp zone nearly five miles from the road."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107688636/garnet-canyon-rock-climbs-not-disappointment-peak",
+   "https://www.mountainproject.com/v/105803123"
+  ]
+ },
+ {
+  "area_id": "ca_grey_towers",
+  "area_character": "mountain",
+  "approach": "Long sandy Wheeler Crest approach, 3+ h reported for Super Grey Pinnacle, no trail",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_grey_towers_blackout_zebra_slab",
+    "verdict": "alpine",
+    "reason": "Tower reached by a multi-hour untrailed sand and scree slog above Mayfield Canyon, rappelling and downclimbing a gully to return."
+   },
+   {
+    "id": "ca_east_buttress_super_grey_pinnacle",
+    "verdict": "alpine",
+    "reason": "Tower reached by a multi-hour untrailed sand and scree slog above Mayfield Canyon, rappelling and downclimbing a gully to return."
+   },
+   {
+    "id": "ca_for_shits_and_giggles_mog_tower",
+    "verdict": "alpine",
+    "reason": "Tower reached by a multi-hour untrailed sand and scree slog above Mayfield Canyon, rappelling and downclimbing a gully to return."
+   },
+   {
+    "id": "ca_the_weary_leader",
+    "verdict": "alpine",
+    "reason": "Tower reached by a multi-hour untrailed sand and scree slog above Mayfield Canyon, rappelling and downclimbing a gully to return."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/107136003/wheeler-crest",
+   "https://www.mountainproject.com/v/111185450"
+  ]
+ },
+ {
+  "area_id": "ca_grouse_tor",
+  "area_character": "crag",
+  "approach": "Easy walk from parking near Grouse Ridge campground (~0.25 mi from alternate parking)",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_cherry_pie",
+    "verdict": "trad",
+    "reason": "North-face routes a short walk from a dirt road below a rounded summit, listed trad, one source only."
+   },
+   {
+    "id": "ca_grouse_tor_cherry_pie_extension",
+    "verdict": "trad",
+    "reason": "North-face routes a short walk from a dirt road below a rounded summit, listed trad, one source only."
+   },
+   {
+    "id": "ca_corn_silk",
+    "verdict": "trad",
+    "reason": "North-face routes a short walk from a dirt road below a rounded summit, listed trad, one source only."
+   },
+   {
+    "id": "ca_donut_panic",
+    "verdict": "trad",
+    "reason": "North-face routes a short walk from a dirt road below a rounded summit, listed trad, one source only."
+   },
+   {
+    "id": "ca_nurdwand_nerd_wall",
+    "verdict": "trad",
+    "reason": "North-face routes a short walk from a dirt road below a rounded summit, listed trad, one source only."
+   },
+   {
+    "id": "ca_grouse_tor_wasted_at_ikea",
+    "verdict": "trad",
+    "reason": "North-face routes a short walk from a dirt road below a rounded summit, listed trad, one source only."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/119871246/grouse-tor"
+  ]
+ },
+ {
+  "area_id": "nh_02_gulley_no_1_buttress",
+  "area_character": "crag",
+  "approach": "~25 min from Route 302 via Hattie Garden path and the tracks",
+  "tops_out_on_summit": false,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "nh_cody_s_lament",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_coin_de_la_souris",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_first_shot",
+    "verdict": "sport",
+    "reason": "Mountain Project tags this route sport."
+   },
+   {
+    "id": "nh_ground_zero",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_hattie_s_garden_the_climb",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_invasion_of_the_booty_snatchers",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_land_ahoy",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_lead_poisoning",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_life_by_the_tracks",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_mice_men",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_mouseketeers",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_part_the_sea",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_rodent_arete",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_the_superior_races",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   },
+   {
+    "id": "nh_the_ten_comandments_mid_cliff_start",
+    "verdict": "trad",
+    "reason": "Short moderate roadside cliff in Crawford Notch about 25 minutes from the highway."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109317681/gulley-no1-buttress",
+   "https://mountainproject.com/area/106006303/mt-willard"
+  ]
+ },
+ {
+  "area_id": "nm_hail_peak",
+  "area_character": "mountain",
+  "approach": "~2 h 40 min via Echo Canyon from the Sandia Crest, off trail, with a 3rd-class scramble",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "nm_hail_peak_chockstone_chimney",
+    "verdict": "alpine",
+    "reason": "Ridge and face routes up a Sandia peak reached by a multi-hour off-trail approach with a descent via the north ramp."
+   },
+   {
+    "id": "nm_north_ramp",
+    "verdict": "alpine",
+    "reason": "Ridge and face routes up a Sandia peak reached by a multi-hour off-trail approach with a descent via the north ramp."
+   },
+   {
+    "id": "nm_poker",
+    "verdict": "alpine",
+    "reason": "Ridge and face routes up a Sandia peak reached by a multi-hour off-trail approach with a descent via the north ramp."
+   },
+   {
+    "id": "nm_hail_peak_sun_dog",
+    "verdict": "alpine",
+    "reason": "Ridge and face routes up a Sandia peak reached by a multi-hour off-trail approach with a descent via the north ramp."
+   },
+   {
+    "id": "nm_west_face_direct",
+    "verdict": "alpine",
+    "reason": "Ridge and face routes up a Sandia peak reached by a multi-hour off-trail approach with a descent via the north ramp."
+   },
+   {
+    "id": "nm_windy_ridge",
+    "verdict": "alpine",
+    "reason": "Ridge and face routes up a Sandia peak reached by a multi-hour off-trail approach with a descent via the north ramp."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/mountain/792185",
+   "https://www.mountainproject.com/area/105788177/sandia-mountains"
+  ]
+ },
+ {
+  "area_id": "co_hallett_peak",
+  "area_character": "mountain",
+  "approach": "~1.5 mi to Emerald Lake from Bear Lake then ~1,600 ft scramble to a 1,000 ft north wall",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_anderson_magill",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_better_than_love",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_block_party",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_bold_is_love",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_center_route",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_collins_donn",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_culp_bossier",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_day_trippin",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_direct_second_buttress",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_englishman_s_route",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_finch_route",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_great_dihedral",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_hesse_ferguson",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_in_between_aka_right_dihedral",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_jackin_the_johnson",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_jackson_johnson",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_kor_van_tongeren",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_love_route",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_love_at_first_sight",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_hallett_peak_magistrate",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_northcutt_carter",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_hallett_peak_orange_beyond",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_hallett_peak_owlbear",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_point_five_buttress",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_hallett_peak_roomates_suck",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_second_buttress_tour",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_standard_route_aka_1st_buttress_route",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   },
+   {
+    "id": "co_storm_riders",
+    "verdict": "alpine",
+    "reason": "Roughly 1,000 ft northeast-facing wall on a 12,700 ft peak with runouts and weather, routes finishing on the ridge above."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105744829/hallett-peak"
+  ]
+ }
+]

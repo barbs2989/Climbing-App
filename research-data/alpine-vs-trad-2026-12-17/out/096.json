@@ -1,0 +1,365 @@
+[
+ {
+  "area_id": "ca_n_mount_watkins",
+  "area_character": "mountain",
+  "approach": "2.5-5 hr off-trail from Mirror Lake via Snow Creek, most parties camp at the base",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_n_mount_watkins_golden_dawn",
+    "verdict": "alpine",
+    "reason": "Long multi-hour off-trail approach with a base camp, and the lines finish on the Mount Watkins summit area."
+   },
+   {
+    "id": "ca_south_face_21",
+    "verdict": "alpine",
+    "reason": "Long multi-hour off-trail approach with a base camp, and the lines finish on the Mount Watkins summit area."
+   },
+   {
+    "id": "ca_teabag_wisdom",
+    "verdict": "alpine",
+    "reason": "Long multi-hour off-trail approach with a base camp, and the lines finish on the Mount Watkins summit area."
+   },
+   {
+    "id": "ca_the_twisted_road",
+    "verdict": "alpine",
+    "reason": "Long multi-hour off-trail approach with a base camp, and the lines finish on the Mount Watkins summit area."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/110179330/mount-watkins",
+   "https://summitpost.org/mount-watkins/601943"
+  ]
+ },
+ {
+  "area_id": "ut_mountain_of_the_sun",
+  "area_character": "mountain",
+  "approach": "long (8-11 hr round trip for the summit hike) via Lodge Canyon; a trip report claims ~30 min to this west face",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_eye_shadow",
+    "verdict": "alpine",
+    "reason": "Eye Shadow climbs a big desert peak to its summit and descends by rappel, with a backcountry approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106144331/mountain-of-the-sun",
+   "https://www.citrusmilo.com/zionguide/mountainofthesun.php",
+   "https://americanalpineclub.org/publications/aaj/north-america-united-states-utah-zion-national-park-mountain-of-the-sun-eye-shadow/"
+  ]
+ },
+ {
+  "area_id": "ny_mt_colden",
+  "area_character": "mountain",
+  "approach": "several miles of High Peaks trail to Lake Colden/Trap Dike; no stated time",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ny_california_flake",
+    "verdict": "alpine",
+    "reason": "Colden is reached only by a long Adirondack backcountry trip via Avalanche Lake and the Trap Dike, so it is a mountain day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/v/mt-colden/106066089"
+  ]
+ },
+ {
+  "area_id": "ut_mt_kinesava",
+  "area_character": "mountain",
+  "approach": "long off-trail walk from Rockville (Chinle trail, ~4 hr to summit meadow by easiest line)",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_arrakis",
+    "verdict": "alpine",
+    "reason": "Big south-ridge and face routes on a desert peak with a long approach, bivy ledges and a summit-plateau finish."
+   },
+   {
+    "id": "ut_cowboy_ridge",
+    "verdict": "alpine",
+    "reason": "Big south-ridge and face routes on a desert peak with a long approach, bivy ledges and a summit-plateau finish."
+   },
+   {
+    "id": "ut_sw_face_aka_the_51st",
+    "verdict": "alpine",
+    "reason": "Big south-ridge and face routes on a desert peak with a long approach, bivy ledges and a summit-plateau finish."
+   },
+   {
+    "id": "ut_tatooine",
+    "verdict": "alpine",
+    "reason": "Big south-ridge and face routes on a desert peak with a long approach, bivy ledges and a summit-plateau finish."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106601187/mt-kinesava",
+   "https://www.summitpost.org/cowboy-ridge-iii-5-7/283560",
+   "https://americanalpineclub.org/publications/aaj/mt-kinesava-tatooine/"
+  ]
+ },
+ {
+  "area_id": "ut_mt_moroni",
+  "area_character": "crag",
+  "approach": "~10 min from Zion Lodge on Sand Bench trail then a climbers path",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_crack_in_the_cosmic_egg",
+    "verdict": "trad",
+    "reason": "A canyon-wall big wall a few minutes from the lodge, so it is a Zion valley-wall crag day."
+   },
+   {
+    "id": "ut_mt_moroni_crack_in_the_cosmic_egg_free",
+    "verdict": "trad",
+    "reason": "A canyon-wall big wall a few minutes from the lodge, so it is a Zion valley-wall crag day."
+   },
+   {
+    "id": "ut_plan_b_2",
+    "verdict": "trad",
+    "reason": "A canyon-wall big wall a few minutes from the lodge, so it is a Zion valley-wall crag day."
+   },
+   {
+    "id": "ut_voice_from_the_dust",
+    "verdict": "trad",
+    "reason": "A canyon-wall big wall a few minutes from the lodge, so it is a Zion valley-wall crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105928528/mt-moroni"
+  ]
+ },
+ {
+  "area_id": "ut_mt_ogden_2",
+  "area_character": "mixed",
+  "approach": "~20-30 min walk from the top of the Needles gondola at Snowbasin",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_battle_rattle",
+    "verdict": "alpine",
+    "reason": "Mountain Project tags these alpine and the party summits Mt Ogden, even though the gondola shortens the walk."
+   },
+   {
+    "id": "ut_the_gray_slabs_2",
+    "verdict": "alpine",
+    "reason": "Mountain Project tags these alpine and the party summits Mt Ogden, even though the gondola shortens the walk."
+   },
+   {
+    "id": "ut_wishful_thinking",
+    "verdict": "alpine",
+    "reason": "Mountain Project tags these alpine and the party summits Mt Ogden, even though the gondola shortens the walk."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108257470/mt-ogden",
+   "https://www.wasatchmountainclub.org/view-trip-report/2026/June/28/rock-climb-alpine-shakedown-on-the-gray-slabs"
+  ]
+ },
+ {
+  "area_id": "ut_mt_spry",
+  "area_character": "crag",
+  "approach": "unknown; face looks onto the tunnel road, short slickrock walk implied",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ut_hintersands",
+    "verdict": "trad",
+    "reason": "A Zion canyon wall close to the road with no evidence of a mountain-style approach."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106496560/mt-spry"
+  ]
+ },
+ {
+  "area_id": "mt_nez_perce_spire",
+  "area_character": "mountain",
+  "approach": "~2 mi trail up Blodgett Canyon then talus and game trail to the base; bivy ledge available",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "mt_a_modern_home_environment",
+    "verdict": "alpine",
+    "reason": "An alpine needle spire reached by a canyon hike and talus, with a bivy ledge and a summit finish."
+   },
+   {
+    "id": "mt_south_west_buttress",
+    "verdict": "alpine",
+    "reason": "An alpine needle spire reached by a canyon hike and talus, with a bivy ledge and a summit finish."
+   },
+   {
+    "id": "mt_nez_perce_spire_walking_the_dog",
+    "verdict": "alpine",
+    "reason": "An alpine needle spire reached by a canyon hike and talus, with a bivy ledge and a summit finish."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108372213/nez-perce-spire",
+   "https://www.mountainproject.com/route/108372227/south-west-buttress"
+  ]
+ },
+ {
+  "area_id": "ca_north_dome",
+  "area_character": "crag",
+  "approach": "up to 45 min from road's end at Cedar Grove (Zumwalt Meadow)",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_north_dome_a_tall_cool_one",
+    "verdict": "trad",
+    "reason": "A canyon wall with an approach under an hour from the road, so it is a valley crag day."
+   },
+   {
+    "id": "ca_north_dome_dolphin_dreams",
+    "verdict": "trad",
+    "reason": "A canyon wall with an approach under an hour from the road, so it is a valley crag day."
+   },
+   {
+    "id": "ca_north_dome_freakshow",
+    "verdict": "trad",
+    "reason": "A canyon wall with an approach under an hour from the road, so it is a valley crag day."
+   },
+   {
+    "id": "ca_north_dome_lucid_dream",
+    "verdict": "trad",
+    "reason": "A canyon wall with an approach under an hour from the road, so it is a valley crag day."
+   },
+   {
+    "id": "ca_north_dome_my_own_private_idaho",
+    "verdict": "trad",
+    "reason": "A canyon wall with an approach under an hour from the road, so it is a valley crag day."
+   },
+   {
+    "id": "ca_north_of_eden",
+    "verdict": "trad",
+    "reason": "A canyon wall with an approach under an hour from the road, so it is a valley crag day."
+   },
+   {
+    "id": "ca_north_dome_north_to_the_bone",
+    "verdict": "trad",
+    "reason": "A canyon wall with an approach under an hour from the road, so it is a valley crag day."
+   },
+   {
+    "id": "ca_north_dome_roman_arch",
+    "verdict": "trad",
+    "reason": "A canyon wall with an approach under an hour from the road, so it is a valley crag day."
+   },
+   {
+    "id": "ca_north_dome_the_great_white_north",
+    "verdict": "trad",
+    "reason": "A canyon wall with an approach under an hour from the road, so it is a valley crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/108174464/north-dome",
+   "https://summitpost.org/north-dome-kings-canyon/151254"
+  ]
+ },
+ {
+  "area_id": "ca_j_north_dome",
+  "area_character": "mixed",
+  "approach": "long: ~5 mi from Porcupine Creek trailhead then slabs, or climb Royal Arches first",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_crest_jewel_and_crest_jewel_direct",
+    "verdict": "alpine",
+    "reason": "These climb to the summit of North Dome with a long approach and a separate slab walk-off far from the base."
+   },
+   {
+    "id": "ca_south_face_route",
+    "verdict": "alpine",
+    "reason": "These climb to the summit of North Dome with a long approach and a separate slab walk-off far from the base."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105862885/north-dome"
+  ]
+ },
+ {
+  "area_id": "ca_north_face_right",
+  "area_character": "crag",
+  "approach": "~35 min steep trail from the Gray Eagle trailhead",
+  "tops_out_on_summit": null,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_north_face_right_escher_s_way",
+    "verdict": "trad",
+    "reason": "A dome wall about 35 minutes from a 4WD trailhead, short enough for a crag day."
+   },
+   {
+    "id": "ca_north_face_right_rainbow_connection",
+    "verdict": "trad",
+    "reason": "A dome wall about 35 minutes from a 4WD trailhead, short enough for a crag day."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/109474399"
+  ]
+ },
+ {
+  "area_id": "ca_north_face_14",
+  "area_character": "crag",
+  "approach": "~15-20 min from roadside pullout on Hwy 120",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "ca_captain_fairview",
+    "verdict": "trad",
+    "reason": "A roadside Tuolumne dome with a short approach and a walk-off descent."
+   },
+   {
+    "id": "ca_fairest_of_all",
+    "verdict": "trad",
+    "reason": "A roadside Tuolumne dome with a short approach and a walk-off descent."
+   },
+   {
+    "id": "ca_fairview_heights",
+    "verdict": "trad",
+    "reason": "A roadside Tuolumne dome with a short approach and a walk-off descent."
+   },
+   {
+    "id": "ca_inverted_staircase",
+    "verdict": "trad",
+    "reason": "A roadside Tuolumne dome with a short approach and a walk-off descent."
+   },
+   {
+    "id": "ca_lyme_line",
+    "verdict": "trad",
+    "reason": "A roadside Tuolumne dome with a short approach and a walk-off descent."
+   },
+   {
+    "id": "ca_regular_route_29",
+    "verdict": "trad",
+    "reason": "A roadside Tuolumne dome with a short approach and a walk-off descent."
+   },
+   {
+    "id": "ca_rumor_has_it",
+    "verdict": "trad",
+    "reason": "A roadside Tuolumne dome with a short approach and a walk-off descent."
+   },
+   {
+    "id": "ca_the_arsonist",
+    "verdict": "trad",
+    "reason": "A roadside Tuolumne dome with a short approach and a walk-off descent."
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/route/157600/regular-route.html",
+   "https://www.mountainproject.com/area/105840682/fairview-dome"
+  ]
+ }
+]

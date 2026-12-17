@@ -1,5 +1,5 @@
 import { useReliabilityOf } from "../../lib/db.js";
-import { C, DB_UID, DLOCALE, ME, availOf, profileDiscGrades, compat, compatSummary, compatUnknown, localYmd, pubNameRow, uApproxDist, uRate, availSlotLabels } from "../../ClimbMatchCore.jsx";
+import { C, DB_UID, DLOCALE, ME, availOf, profileDiscGrades, compat, compatSummary, compatUnknown, compatWhy, localYmd, pubNameRow, uApproxDist, uRate, availSlotLabels } from "../../ClimbMatchCore.jsx";
 import { clickable } from "../../lib/clickable";
 import { liveWindow } from "../../lib/listingWindow.js";
 import { discLabel } from "../../lib/discLabels.js";
@@ -7,6 +7,7 @@ import { tx } from "../../lib/tapWords.js";
 import type { ReactNode } from "react";
 import Av from "./Av.tsx";
 import ActionIcon from "./ActionIcon.tsx";
+import MatchBraid from "./MatchBraid.tsx";
 import DiscBadge from "./DiscBadge.tsx";
 
 /** A `profiles` row as PARTNER_COLS returns it (snake_case), plus the `listed_*`/`dist_mi`/`free_until` columns a near or area search adds. */
@@ -203,7 +204,7 @@ export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified
         {_free?<div style={{fontSize:11.5,fontWeight:800,color:C.green,marginBottom:3}}>{"● Free this weekend"}</div>:null}
         {/* A route listing that found them is said first, with its dates; their area listings follow. Without one, the tag stands in only when they list no area (as before). */(_tagLine&&(p.listed||!_lstLine))?<div data-listing-line="" style={{fontSize:11.5,fontWeight:700,color:C.blue,overflowWrap:"anywhere"}}>{_tagLine}</div>:null}{_lstLine?<div data-listing-line="" style={{fontSize:11.5,color:C.blue,fontWeight:700,overflowWrap:"anywhere"}}>{_lstLine}</div>:null}{_lstNote?<div data-listing-note="" style={{fontSize:12,color:C.textSub,fontStyle:"italic",marginTop:2,overflowWrap:"anywhere"}}>{"“"+_lstNote+"”"}</div>:null}
       </div>
-      {!_objReady?<div style={{flexShrink:0,maxWidth:96,textAlign:"center",fontSize:11,color:objErr?C.amber:C.textSub,lineHeight:1.35}}>{objErr?"Couldn’t load their objectives to score a match":"Scoring match…"}</div>:_unk>=3?<div style={{flexShrink:0,maxWidth:96,textAlign:"center",fontSize:11,color:C.textSub,lineHeight:1.35}}>Not enough shared info to score a match</div>:<div title={"Match % blends where you climb (shared objectives or listed areas), grade range, disciplines, availability overlap, reliability and whether each of you is verified"+(_unk?" · based on limited info":"")} style={{flexShrink:0,textAlign:"center",background:_band.bg,borderRadius:12,padding:"8px 12px",border:"1px solid "+_band.bd,minWidth:52}}><div style={{fontSize:18,fontWeight:800,color:_band.fg,lineHeight:1}}>{_sc}%</div><div style={{fontSize:10.5,color:_band.fg,marginTop:3,textTransform:"uppercase",letterSpacing:0.6}}>match</div></div>}
+      {!_objReady?<div style={{flexShrink:0,maxWidth:96,textAlign:"center",fontSize:11,color:objErr?C.amber:C.textSub,lineHeight:1.35}}>{objErr?"Couldn’t load their objectives to score a match":"Scoring match…"}</div>:_unk>=3?<div style={{flexShrink:0,maxWidth:96,textAlign:"center",fontSize:11,color:C.textSub,lineHeight:1.35}}>Not enough shared info to score a match</div>:<div title={"Match % blends where you climb (shared objectives or listed areas), grade range, disciplines, availability overlap, reliability and whether each of you is verified"+(_unk?" · based on limited info":"")} style={{flexShrink:0,textAlign:"center",background:_band.bg,borderRadius:12,padding:"8px 12px",border:"1px solid "+_band.bd,minWidth:52}}><div style={{fontSize:18,fontWeight:800,color:_band.fg,lineHeight:1}}>{_sc}%</div><div style={{fontSize:10.5,color:_band.fg,marginTop:3,textTransform:"uppercase",letterSpacing:0.6}}>match</div>{/* THE BRAID (owner 2026-12-16): the same terms the % blends, drawn; hidden from a screen reader, and only where the % itself shows. */}<div style={{display:"flex",justifyContent:"center",marginTop:6}}><MatchBraid you={C.brand} them={C.text} rows={compatWhy(_me,_c)} width={44} height={11}/></div></div>}
     </div>
     {_sum?<div data-match-summary="" style={{fontSize:12.5,color:C.text,lineHeight:1.45,marginBottom:7,overflowWrap:"anywhere"}}>{_sum}</div>:null}
     {/* One line, facts split by " · " (polish 2026-11-18: two facts side by side read as one). */(p.location||_where.length)?<div style={{fontSize:12,color:C.text,marginBottom:6,overflowWrap:"anywhere"}}>{[p.location||null].concat(_where).filter(Boolean).join(" · ")}</div>:null}

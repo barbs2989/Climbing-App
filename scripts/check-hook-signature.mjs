@@ -11,7 +11,9 @@
 import { createHmac } from "node:crypto";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { hookSignature, checkHook, MAX_AGE_SEC, MAX_SKEW_SEC } from "../supabase/functions/_shared/hooksig.ts";
+import { importTs } from "./lib/import-ts.mjs";
+// Through importTs, not a static import: Node before 22.18 cannot load a .ts file and failed the guard at link time.
+const { hookSignature, checkHook, MAX_AGE_SEC, MAX_SKEW_SEC } = await importTs(new URL("../supabase/functions/_shared/hooksig.ts", import.meta.url));
 
 let failed = 0;
 const ok = (cond, msg) => { console.log((cond ? "ok   " : "FAIL ") + msg); if (!cond) failed++; };

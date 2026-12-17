@@ -363,6 +363,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   A second pass (0418) read all 78,452 trad routes for approach and descent signals (camp, bivy, glacier, a
   multi-hour or multi-mile walk) and moved 84 more (`pass2-decisions.json` beside it); only ~1% of trad routes
   carry approach text, so a backcountry route with none is still not caught.
+  A third pass (2026-12-17, `audits/alpine-vs-trad/README.md`) researched 1,269 areas in BOTH directions (the alpine side had never been judged) and re-filed 703 routes, 379 of them alpine to trad; rows the research could not settle keep their label.
   Discipline is locked against climber edits (0406), so a re-filing is an owner migration.
 - **The flag sheet** (`lib/FlagRouteInfo.jsx`, `FlagRouteSheet`, mounted by App beside the appeal
   sheet): a note of 5–1000 characters on one field or the whole route → `fileRouteFlag`; refusals show

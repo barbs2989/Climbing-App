@@ -1,5 +1,4 @@
-import { useContext, useState, useEffect, useMemo, Fragment } from "react";
-import { ClimberCtx } from "../../lib/climberCtx.js";
+import { useState, useEffect, useMemo, Fragment } from "react";
 import { usePinnedBar } from "../../lib/usePinnedBar.js";
 import { useSubtreeRoutes, useSubtreeRouteCount, useAreaChildren, useAreaNamesByIds, useAreaTrailsByIds, useAreaPeakElevationsByIds, useAreaSearch, areaSearchTotal } from "../../lib/db";
 import { discLabel } from "../../lib/areaDiscLabel.js";
@@ -30,12 +29,10 @@ type RouteFinderPanelGrade = [string, number, number];
 /** One grade range per scale, by label: { yds: ["5.7", "5.9"], snow: ["", "Easy Snow"] }. "" is an open end. */
 export type RouteFinderPanelGradeRanges = Record<string, [string, string]>;
 /** One filter state: the sheet's draft (`df`) and the applied filters (`af`) share this shape. */
-export type RouteFinderPanelFilters = { discs: string[]; sortBy: string; minStars: number; minPitches: number; maxPitches: number; len: string; gSys: string; gLo: string; gHi: string; gr?: RouteFinderPanelGradeRanges; gain: string; trip: string; elev: string; prom: string } & Record<string, unknown>;
+export type RouteFinderPanelFilters = { discs: string[]; sortBy: string; minStars: number; minPitches: number; maxPitches: number; len: string; gSys: string; gLo: string; gHi: string; gr?: RouteFinderPanelGradeRanges; gain: string; trip: string; elev: string; elevMax?: string; prom: string } & Record<string, unknown>;
 type RouteFinderPanelRow = RouteRowRoute & { id: string | number; name: string; area_id: string };
-type RouteFinderPanelSaveFor = RouteFinderPanelRow & { wall?: string | null };
 type RouteFinderPanelAreaHit = { id: string; name: string; area_type: keyof typeof ATYPE; parent_name?: string | null; route_count: number };
 export type RouteFinderPanelChip = { k: string; label: string; clear: () => void };
-type RouteFinderPanelList = { id: string; name: string; routeIds?: Array<string | number> };
 type RouteFinderPanelJump = { id: string; name: string };
 export interface RouteFinderPanelProps {
   /** The area the finder was opened from; the panel is keyed by its id. */
@@ -50,11 +47,6 @@ export interface RouteFinderPanelProps {
   presetDisc?: string | null;
   bookmarks?: Array<string | number> | null;
   onToggleBookmark?: ((areaId: string) => void) | null;
-  onToggleWish?: ((routeId: string | number) => void) | null;
-  userLists?: RouteFinderPanelList[] | null;
-  onToggleListRoute?: ((listId: string, routeId: string | number) => void) | null;
-  /** Makes a new custom list holding this one climb (App's createListWithRoute). */
-  onCreateListWith?: ((name: string, routeId: string | number) => void) | null;
   onAddClimb?: AddHereFooterProps["onAddClimb"];
   onAddArea?: AddHereFooterProps["onAddArea"];
   /** Words and filters to open with (the website header's typed search). */
@@ -119,6 +111,7 @@ const GAIN_BUCKETS: RouteFinderPanelRange[] = [["any"], ["g1", [null, 1000], [nu
 const TRIP_BUCKETS: RouteFinderPanelRange[] = [["any"], ["t1", [null, 5], [null, 8]], ["t2", [5, 10], [8, 16]], ["t3", [10, 15], [16, 25]], ["t4", [15, null], [25, null]]];
 const PEAK_ELEV_MINS: RouteFinderPanelMin[] = [["any"], ["e1", 5000, 1500], ["e2", 8000, 2500], ["e3", 10000, 3000], ["e4", 12000, 3500], ["e5", 14000, 4000]];
 const PROM_MINS: RouteFinderPanelMin[] = [["any"], ["p1", 1000, 300], ["p2", 2000, 600], ["p3", 3000, 1000], ["p4", 5000, 1500]];
+const peakStop = (k: string | undefined) => { const o = findB(PEAK_ELEV_MINS, k); return o && o[0] !== "any" ? o[1] : 0; };
 const isMetric = (uElevUnit: () => string) => uElevUnit() === "m";
 const fmtN = (n: number) => n.toLocaleString("en-US");
 const rangeLabel = (o: RouteFinderPanelRange | null, metric: boolean, unit: string) => {
@@ -126,6 +119,8 @@ const rangeLabel = (o: RouteFinderPanelRange | null, metric: boolean, unit: stri
   const [lo, hi] = metric ? o[2] : o[1];
   return lo == null ? "< " + fmtN(hi) + " " + unit : hi == null ? fmtN(lo) + "+ " + unit : fmtN(lo) + "–" + fmtN(hi) + " " + unit;
 };
+const maxLabel = (o: RouteFinderPanelMin | null, metric: boolean, unit: string) => !o || o[0] === "any" ? "Any" : "Up to " + fmtN(metric ? o[2] : o[1]) + " " + unit;
+const peakElevLabel = (lo: RouteFinderPanelMin | null, hi: RouteFinderPanelMin | null, metric: boolean, unit: string) => { const l = lo && lo[0] !== "any" ? fmtN(metric ? lo[2] : lo[1]) : null, h = hi && hi[0] !== "any" ? fmtN(metric ? hi[2] : hi[1]) : null; return l && h ? l + "–" + h + " " + unit : l ? l + "+ " + unit : h ? "up to " + h + " " + unit : ""; };
 const minLabel = (o: RouteFinderPanelMin | null, metric: boolean, unit: string) => !o || o[0] === "any" ? "Any" : fmtN(metric ? o[2] : o[1]) + "+ " + unit;
 const findB = <T extends [string, ...unknown[]]>(list: T[], k: string | undefined) => list.find(o => o[0] === k) || null;
 /* The grade options a range can be set from, per grading system, on the SAME number line as
@@ -258,12 +253,12 @@ const gradeRangeLabel = (lo: string | null | undefined, hi: string | null | unde
 // `metric` decides which of a bucket's two bound sets is meant; the RPC always takes feet and km.
 export const finderArgs = (q: string, f: RouteFinderPanelFilters, metric: boolean) => {
   const len = LEN_BUCKETS.find(l => l[0] === f.len) || LEN_BUCKETS[0];
-  const g = findB(GAIN_BUCKETS, f.gain), t = findB(TRIP_BUCKETS, f.trip), e = findB(PEAK_ELEV_MINS, f.elev), p = findB(PROM_MINS, f.prom);
+  const g = findB(GAIN_BUCKETS, f.gain), t = findB(TRIP_BUCKETS, f.trip), e = findB(PEAK_ELEV_MINS, f.elev), eMax = findB(PEAK_ELEV_MINS, f.elevMax), p = findB(PROM_MINS, f.prom);
   const gr = g && g[1] ? (metric ? g[2].map(v => v == null ? null : Math.round(v * FT_PER_M)) : g[1]) : [null, null];
   const tr = t && t[1] ? (metric ? t[2] : t[1].map(v => v == null ? null : v * KM_PER_MI)) : [null, null];
   return { q, disc: f.discs.join(","), gradeRanges: gradeRangesArg(f), minStars: f.minStars || null, minPitches: f.minPitches || null, maxPitches: f.maxPitches || null, minLengthM: len[3], maxLengthM: len[4], sortBy: sortFor(f.discs, f.sortBy),
     minGainFt: gr[0], maxGainFt: gr[1], minTripKm: tr[0], maxTripKm: tr[1],
-    minElevFt: e && e[1] ? (metric ? Math.round(e[2] * FT_PER_M) : e[1]) : null, minPromFt: p && p[1] ? (metric ? Math.round(p[2] * FT_PER_M) : p[1]) : null };
+    minElevFt: e && e[1] ? (metric ? Math.round(e[2] * FT_PER_M) : e[1]) : null, maxElevFt: eMax && eMax[1] ? (metric ? Math.round(eMax[2] * FT_PER_M) : eMax[1]) : null, minPromFt: p && p[1] ? (metric ? Math.round(p[2] * FT_PER_M) : p[1]) : null };
 };
 // Filters that narrow the AREAS before any climb is read (0369) make a whole state cheap to search,
 // so they lift FINDER_NEEDS_AREA. Gain and round trip are read climb by climb and do not: alone
@@ -281,23 +276,26 @@ const FILTER_DISCS: Record<string, (d: string) => boolean> = {
   // Pitches: none on a boulder, a walk-up or a scramble, and a top rope is one pitch by definition. Length: a boulder
   // has a height, not a route length, and on a mountain day the round trip is the distance that matters.
   minPitches: d => !NO_PITCHES[d], maxPitches: d => !NO_PITCHES[d], len: d => !NO_LENGTH[d],
-  gain: d => !!MOUNTAIN_DISCS[d], trip: d => !!MOUNTAIN_DISCS[d], elev: d => !!MOUNTAIN_DISCS[d], prom: d => !!MOUNTAIN_DISCS[d],
+  gain: d => !!MOUNTAIN_DISCS[d], trip: d => !!MOUNTAIN_DISCS[d], elev: d => !!MOUNTAIN_DISCS[d], elevMax: d => !!MOUNTAIN_DISCS[d], prom: d => !!MOUNTAIN_DISCS[d],
 };
-const fitsDiscs = (discs: string[], k: string) => !discs.length || discs.some(FILTER_DISCS[k]);
+// PEAK ELEVATION asks for a mountain discipline to be ticked (owner note, 2026-12-17: "only show peak elevation ... after they select
+// alpine, mountaineering and scrambling"); the others above show with none ticked, as before.
+const PEAK_ONLY = (k: string) => k === "elev" || k === "elevMax";
+const fitsDiscs = (discs: string[], k: string) => PEAK_ONLY(k) ? discs.some(d => !!MOUNTAIN_DISCS[d]) : !discs.length || discs.some(FILTER_DISCS[k]);
 // A value left on a filter that is no longer shown would narrow the list unseen, so it is cleared.
 export const dropUnfit = (f: RouteFinderPanelFilters): RouteFinderPanelFilters => {
   const out = { ...f, minPitches: fitsDiscs(f.discs, "minPitches") ? f.minPitches : 0, maxPitches: fitsDiscs(f.discs, "maxPitches") ? f.maxPitches : 0, len: fitsDiscs(f.discs, "len") ? f.len : "any" };
-  for (const k of ["gain", "trip", "elev", "prom"] as const) if (!fitsDiscs(f.discs, k)) out[k] = "any";
+  for (const k of ["gain", "trip", "elev", "elevMax", "prom"] as const) if (!fitsDiscs(f.discs, k)) out[k] = "any";
   return out;
 };
 /** "3+ pitches", "Up to 5 pitches", "3–5 pitches", "4 pitches". 0 means no bound on that side. */
 export const pitchRangeLabel = (lo: number, hi: number) => { const n = (k: number) => k + (k === 1 ? " pitch" : " pitches"); return lo && hi ? (lo === hi ? n(lo) : lo + "–" + hi + " pitches") : hi ? "Up to " + n(hi) : lo + "+ pitches"; };
-const narrowsAreas = (f: RouteFinderPanelFilters) => !!((f.elev && f.elev !== "any") || (f.prom && f.prom !== "any"));
+const narrowsAreas = (f: RouteFinderPanelFilters) => !!((f.elev && f.elev !== "any") || (f.elevMax && f.elevMax !== "any") || (f.prom && f.prom !== "any"));
 /** The empty filter state, shared by the Route finder and the area page's climb list. */
 export const FINDER_DEF: RouteFinderPanelFilters = { discs: [], sortBy: "lr", minStars: 0, minPitches: 0, maxPitches: 0, len: "any", gSys: "", gLo: "", gHi: "", gain: "any", trip: "any", elev: "any", prom: "any" };
 export const isFinderMetric = isMetric;
 /** How many filters are set (the order is not one). */
-export const finderFilterCount = (af: RouteFinderPanelFilters) => af.discs.length + Object.keys(gradeRangesOf(af)).length + (af.minStars ? 1 : 0) + (af.minPitches ? 1 : 0) + (af.maxPitches ? 1 : 0) + (af.len !== "any" ? 1 : 0) + ["gain", "trip", "elev", "prom"].filter(k => af[k] && af[k] !== "any").length;
+export const finderFilterCount = (af: RouteFinderPanelFilters) => af.discs.length + Object.keys(gradeRangesOf(af)).length + (af.minStars ? 1 : 0) + (af.minPitches ? 1 : 0) + (af.maxPitches ? 1 : 0) + (af.len !== "any" ? 1 : 0) + ["gain", "trip", "elev", "elevMax", "prom"].filter(k => af[k] && af[k] !== "any").length;
 /** One removable chip per applied filter. The applied-filter chip is a second label site, so length goes through
     lenLabel like the sheet's own chips, or the two disagree about units. Removing a discipline keeps the grade range
     only while the disciplines left share its scale. Shared by the Route finder and the area page's list. */
@@ -313,7 +311,7 @@ export function finderChips(af: RouteFinderPanelFilters, setAf: (fn: (a: RouteFi
   if (af.len !== "any") out.push({ k: "len", label: lenLabel(LEN_BUCKETS.find(l => l[0] === af.len) || LEN_BUCKETS[0], uElevN, uElevUnit), clear: () => setAf(a => ({ ...a, len: "any" })) });
   if (af.gain && af.gain !== "any") out.push({ k: "gain", label: rangeLabel(findB(GAIN_BUCKETS, af.gain), metric, eU) + " gain", clear: () => setAf(a => ({ ...a, gain: "any" })) });
   if (af.trip && af.trip !== "any") out.push({ k: "trip", label: rangeLabel(findB(TRIP_BUCKETS, af.trip), metric, dU) + " round trip", clear: () => setAf(a => ({ ...a, trip: "any" })) });
-  if (af.elev && af.elev !== "any") out.push({ k: "elev", label: "Peak " + minLabel(findB(PEAK_ELEV_MINS, af.elev), metric, eU), clear: () => setAf(a => ({ ...a, elev: "any" })) });
+  if ((af.elev && af.elev !== "any") || (af.elevMax && af.elevMax !== "any")) out.push({ k: "elev", label: "Peak " + peakElevLabel(findB(PEAK_ELEV_MINS, af.elev), findB(PEAK_ELEV_MINS, af.elevMax), metric, eU), clear: () => setAf(a => ({ ...a, elev: "any", elevMax: "any" })) });
   if (af.prom && af.prom !== "any") out.push({ k: "prom", label: minLabel(findB(PROM_MINS, af.prom), metric, eU) + " prominence", clear: () => setAf(a => ({ ...a, prom: "any" })) });
   return out;
 }
@@ -328,8 +326,7 @@ export function FinderChipLine({ chips, onClearAll, C }: { chips: RouteFinderPan
     <button onClick={onClearAll} style={{ ...BTN_LINK(C), flexShrink: 0, whiteSpace: "nowrap", padding: "8px 8px", color: C.textMuted, textDecoration: "underline" }}>Clear all</button>
   </div>;
 }
-export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElevN, uElevUnit, presetDisc, bookmarks, onToggleBookmark, onToggleWish, userLists, onToggleListRoute, onCreateListWith, onAddClimb, onAddArea, initial }: RouteFinderPanelProps) {
-  const { wishlist } = useContext(ClimberCtx);
+export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElevN, uElevUnit, presetDisc, bookmarks, onToggleBookmark, onAddClimb, onAddArea, initial }: RouteFinderPanelProps) {
   const DEF = FINDER_DEF;
   const metric = isMetric(uElevUnit);
   // A chart bar on the area page opens the finder already narrowed to its discipline.
@@ -345,17 +342,13 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   const [qD, setQD] = useState(initial ? initial.q || "" : "");
   useEffect(() => { const t = setTimeout(() => setQD(q), 250); return () => clearTimeout(t); }, [q]);
   const needsAreaFor = (f: RouteFinderPanelFilters) => !!FINDER_NEEDS_AREA[loc.area_type] && !qD.trim() && !narrowsAreas(f);
-  const [saveFor, setSaveFor] = useState<RouteFinderPanelSaveFor | null>(null);
-  // A NEW LIST from the save sheet: null while the "+ New list" row is closed, else the name being typed.
-  const [newList, setNewList] = useState<string | null>(null);
-  const openSave = (r: RouteFinderPanelSaveFor | null) => { setNewList(null); setSaveFor(r); };
   const { wrapRef: barWrap, barRef, pin: pinRaw } = usePinnedBar();
     // Routes | Areas. One text box serves both, so switching carries what you typed across.
   const [mode, setMode] = useState("routes");
   const AF0 = initial && initial.filters ? { ...DEF, ...initial.filters } : DEF0;
   const [af, setAf] = useState<RouteFinderPanelFilters>(AF0);
   const [df, setDf] = useState<RouteFinderPanelFilters>(AF0);
-  useEffect(() => { setDf(d => { const n = dropUnfit(d); return (["minPitches", "len", "gain", "trip", "elev", "prom"] as const).some(k => n[k] !== d[k]) ? n : d; }); }, [df.discs]);
+  useEffect(() => { setDf(d => { const n = dropUnfit(d); return (["minPitches", "len", "gain", "trip", "elev", "elevMax", "prom"] as const).some(k => n[k] !== d[k]) ? n : d; }); }, [df.discs]);
   const needsArea = needsAreaFor(af);
   const [sheet, setSheet] = useState(false);
   const [page, setPage] = useState(0);
@@ -416,15 +409,12 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   const pin = nF ? null : pinRaw;
   const afChips = finderChips(af, setAf, uElevN, uElevUnit);
   // The order is not a filter: it has its own Sort menu on the count line, so it neither counts on Filters (N) nor wears a chip.
-  const inList = (l: RouteFinderPanelList, id: string | number) => (l.routeIds || []).includes(id);
-  const customLists = (userLists || []).filter(l => l.id !== "ul_obj");
-  const isSaved = (id: string | number) => (wishlist || []).includes(id) || customLists.some(l => inList(l, id));
 
   // FILTERS beside the search box, not a full-width row of its own (owner, 2026-11-14: "on my phone, the filters
   // button takes a lot of screen space"). Still 44px tall to tap.
   const rowBtn = (on: unknown) => ({ ...BTN_LG, flexShrink: 0, minHeight: 44, padding: "0 13px", display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13.5, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.text });
 
-  const savePill = (on: boolean) => ({ ...CHIP, flexShrink: 0, padding: "5px 12px", fontSize: 12, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub });
+  const savePill = (on: boolean) => ({ ...CHIP, flexShrink: 0, padding: "2px 8px", minHeight: 28, fontSize: 11, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub });
   const nRes = total != null ? total : all.length;
 
   return (
@@ -444,29 +434,28 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
           app's top bar (usePinnedBar) while the results scroll under them. */}
       <div ref={barWrap} style={{ margin: "0 -16px", height: pin ? pin.height : undefined }}>
       <div ref={barRef} style={{ ...(pin ? { position: "fixed", top: pin.top, left: pin.left, width: pin.width, zIndex: 25, boxShadow: "0 6px 12px rgba(0,0,0,0.25)" } : {}), boxSizing: "border-box", background: C.bg, padding: "8px 16px 2px", borderBottom: "1px solid " + C.borderLight }}>
-      {/* THE BOX HAS THE WHOLE WIDTH, and Filters sits under it BESIDE SORT (owner note, 2026-11-25: "the filter needs to be
-          below the search box so that the search box fills the screen more ... put the filter button right next to the sort
-          button ... remove the sorting options on the filter page"). The pair is the phone shop's Filter | Sort bar (Amazon,
-          Zillow, Airbnb): Sort is the phone's own picker, applied at once, and the Filters sheet no longer repeats it. */}
-      <input aria-label={mode === "areas" ? "Search areas, crags, peaks" : "Search routes"} value={q} onChange={e => setQ(e.target.value)} placeholder={mode === "areas" ? AREAS_PLACEHOLDER : ROUTES_PLACEHOLDER} style={{ display: "block", width: "100%", minWidth: 0, padding: "12px 13px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 14, boxSizing: "border-box", outline: "none", marginBottom: 8 }} />
+      {/* THE BOX AND FILTERS SHARE ONE ROW, and Sort rides the count line under it (owner note, 2026-12-17: "put the search bar
+          right next the filter button like Mountain Project does so it doesn't fill too much of the screen ... put sort all in
+          one line"): the pinned bar is two lines tall, not three. Sort is the phone's own picker, applied at once. */}
+      <div style={{ display: "flex", gap: 8, marginBottom: 6, alignItems: "stretch" }}>
+        <input aria-label={mode === "areas" ? "Search areas, crags, peaks" : "Search routes"} value={q} onChange={e => setQ(e.target.value)} placeholder={mode === "areas" ? AREAS_PLACEHOLDER : ROUTES_PLACEHOLDER} style={{ display: "block", flex: 1, width: "100%", minWidth: 0, padding: "12px 13px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 14, boxSizing: "border-box", outline: "none", height: 44 }} />
+        {mode === "routes" ? <button onClick={() => { setDf(af); setSheet(true); }} style={{ ...rowBtn(nF), justifyContent: "center" }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M4 6h16M7 12h10M10 18h4" /></svg>{"Filters" + (nF ? " (" + nF + ")" : "")}</button> : null}
+      </div>
       {mode === "routes" ? <>
-      <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
-        <button onClick={() => { setDf(af); setSheet(true); }} style={{ ...rowBtn(nF), flex: 1, minWidth: 0, justifyContent: "center" }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M4 6h16M7 12h10M10 18h4" /></svg>{"Filters" + (nF ? " (" + nF + ")" : "")}</button>
-        {/* The select COVERS the box, so a tap anywhere on "Sort: Left → right" opens the phone's picker; the words under it
-            say what the order is (the bare select read "Left → right" with nothing naming what it orders). */}
-        <span style={{ ...rowBtn(false), flex: 1, minWidth: 0, position: "relative", justifyContent: "center" }}>
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4" /></svg>
+      <FinderChipLine chips={afChips} onClearAll={() => setAf(a => ({ ...DEF, sortBy: a.sortBy }))} C={C} />
+      {/* No count after a failed read: "0 routes" above "Couldn't search routes" reads as an empty area. */}
+      {/* ONE SENTENCE OF WHAT IS FILTERED (batch B, item 11): the count and the active filters' own chip labels, "42 climbs ·
+          Sport · 5.8–5.10 · 2+ pitches". The order is on the Sort button above it. */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 4, padding: "0 2px" }}>
+        {!needsArea && !(error && total == null && !all.length) ? <div style={{ fontSize: 11.5, color: C.textMuted, minWidth: 0, overflowWrap: "anywhere" }}>{nRes.toLocaleString() + finderNoun(af.discs, nRes) + (wide && afChips.length ? " · " + afChips.map(c => c.label).join(" · ") : "")}</div> : <span />}
+        <span style={{ position: "relative", flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, minHeight: 32, padding: "0 4px", fontSize: 12.5, fontWeight: 700, color: C.text }}>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4" /></svg>
           <span aria-hidden="true" style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{"Sort: " + ((sortChoices(af.discs).find(o => o[0] === sortFor(af.discs, af.sortBy)) || ["", ""])[1])}</span>
           <select aria-label="Sort routes" value={sortFor(af.discs, af.sortBy)} onChange={e => { const v = e.target.value; setAf(a => ({ ...a, sortBy: v })); }} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0, cursor: "pointer", fontSize: 16, border: "none", margin: 0 }}>
             {sortChoices(af.discs).map(o => <option key={o[0]} value={o[0]}>{o[1]}</option>)}
           </select>
         </span>
       </div>
-      <FinderChipLine chips={afChips} onClearAll={() => setAf(a => ({ ...DEF, sortBy: a.sortBy }))} C={C} />
-      {/* No count after a failed read: "0 routes" above "Couldn't search routes" reads as an empty area. */}
-      {/* ONE SENTENCE OF WHAT IS FILTERED (batch B, item 11): the count and the active filters' own chip labels, "42 climbs ·
-          Sport · 5.8–5.10 · 2+ pitches". The order is on the Sort button above it. */}
-      {!needsArea && !(error && total == null && !all.length) ? <div style={{ fontSize: 11.5, color: C.textMuted, marginBottom: 6, padding: "0 2px", overflowWrap: "anywhere" }}>{nRes.toLocaleString() + finderNoun(af.discs, nRes) + (wide && afChips.length ? " · " + afChips.map(c => c.label).join(" · ") : "")}</div> : null}
       </> : null}
       </div>
       </div>
@@ -505,7 +494,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
           picked; typing a climb's name searches the whole state straight away. */}
       {needsArea ? <>
         <SL C={C}>{"Pick an area in " + loc.name}</SL>
-        <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginBottom: 10 }}>{"Choose where to look and the finder lists its climbs with your filters — or type a climb's name above, or set Peak elevation or Prominence under Filters, to search all of " + loc.name + "."}</div>
+        <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginBottom: 10 }}>{"Choose where to look and the finder lists its climbs with your filters — or type a climb's name above, or pick Alpine, Mountaineering or Scrambling and set a Peak elevation or Prominence under Filters, to search all of " + loc.name + "."}</div>
         {lk ? <LoadingRows C={C} label="Loading…"/> : null}
         {ek && !(locKids && locKids.length) ? <div style={{ color: C.red, fontSize: 12.5 }}>{"Couldn't load the areas in " + loc.name + " — check your connection and try again."}</div> : null}
         {(locKids || []).filter(a => a.route_count > 0).map(a => (
@@ -525,18 +514,14 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
         const wall = areaNames && areaNames[r.area_id];
         const head = GROUPED_SORTS[af.sortBy] && (i === 0 || all[i - 1].area_id !== r.area_id);
         const booked = (bookmarks || []).includes(r.area_id);
-        const saved = isSaved(r.id);
         return <Fragment key={r.id}>
           {head ? (
             <div style={{ display: "flex", alignItems: "center", gap: 10, margin: i ? "16px 0 8px" : "10px 0 8px", padding: "8px 10px 8px 12px", background: C.surface, border: "1px solid " + C.border, borderRadius: 10 }}>
               <button onClick={() => onJumpToArea({ id: r.area_id, name: wall || "" })} style={{ ...BTN_LINK(C), flex: 1, minWidth: 0, textAlign: "left", padding: "2px 0", fontSize: 14, fontWeight: 800, color: C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{shownTrailOf(r.area_id).length ? <span style={{ display: "block", fontSize: 11.5, fontWeight: 600, color: C.textMuted, lineHeight: 1.35, marginBottom: 2 }}>{shownTrailOf(r.area_id).map(c => c.name).join(" › ")}</span> : null}{wall || "This wall"}{peakElev && peakElev[r.area_id] ? <span style={{ fontSize: 12, fontWeight: 600, color: C.textSub }}>{" · " + (uElevN(peakElev[r.area_id]) ?? 0).toLocaleString() + " " + uElevUnit()}</span> : null}{" ›"}</button>
-              {onToggleBookmark ? <button onClick={() => onToggleBookmark(r.area_id)} aria-label={booked ? "Remove " + (wall || "this wall") + " from Saved" : "Save " + (wall || "this wall")} style={{ ...savePill(booked), alignSelf: "center" }}>{booked ? "★ Saved" : "☆ Save area"}</button> : null}
+              {onToggleBookmark ? <button onClick={() => onToggleBookmark(r.area_id)} aria-label={booked ? "Remove " + (wall || "this wall") + " from Saved" : "Save " + (wall || "this wall")} style={{ ...savePill(booked), alignSelf: "center" }}>{booked ? "★ Saved" : "☆ Save"}</button> : null}
             </div>
           ) : null}
-          <div style={{ display: "flex", gap: 8, alignItems: "stretch" }}>
-            <RouteRow r={r} onOpen={onOpen} C={C} areaName={GROUPED_SORTS[af.sortBy] ? null : [...shownTrailOf(r.area_id).map(c => c.name), wall].filter(Boolean).join(" › ") || null} savedMark={!onToggleWish} dense={wide && compact} />
-            {onToggleWish ? <button onClick={() => openSave({ ...r, wall })} aria-haspopup="dialog" aria-label={"Save " + r.name + (saved ? ", saved" : "")} style={{ ...CHIP, flexShrink: 0, width: 44, marginBottom: 8, padding: 0, fontSize: 17, cursor: "pointer", border: "1px solid " + (saved ? C.blue : C.border), background: saved ? C.blueBg : C.card, color: saved ? C.onSolid : C.textSub }}><span aria-hidden="true">{saved ? "★" : "☆"}</span></button> : null}
-          </div>
+          <RouteRow r={r} onOpen={onOpen} C={C} flat areaName={GROUPED_SORTS[af.sortBy] ? null : [...shownTrailOf(r.area_id).map(c => c.name), wall].filter(Boolean).join(" › ") || null} dense={wide && compact} />
         </Fragment>;
       })}
       {isLoading && <LoadingRows C={C} label="Loading…"/>}
@@ -553,55 +538,6 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
           exactly when a climber adds it. Files into the area the finder is looking in. */}
       {!isLoading && !la ? <AddHereFooter area={loc} onAddClimb={onAddClimb} onAddArea={onAddArea} C={C} /> : null}
 
-      {/* SAVE FROM THE LIST (owner, 2026-10-21: "a quick option ... to add the climb to list of
-          objectives, saved climbs, areas"): the same three things the route and area pages save —
-          My Objectives, your own lists, and the climb's wall — without opening the climb.
-          Portalled for the same #appscroll stacking reason as the Filters sheet below. */}
-      {saveFor ? createPortal(
-        <div role="dialog" aria-modal="true" aria-label={"Save " + saveFor.name} style={{ position: "fixed", inset: 0, background:C.scrim, zIndex: 300, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
-          {/* The backdrop is a real button under the sheet, so a tap outside closes it without a
-              mouse-only div; the ✕ and Done are the keyboard's way out. */}
-          <button onClick={() => openSave(null)} aria-label="Close" tabIndex={-1} style={{ position: "absolute", inset: 0, background: "transparent", border: "none", padding: 0, cursor: "default" }} />
-          <div style={{ position: "relative", background: C.bg, width: "100%", maxWidth: 440, borderRadius: "16px 16px 0 0", maxHeight: "80vh", display: "flex", flexDirection: "column" }}>
-            <div style={{ borderBottom: "1px solid " + C.border, flexShrink: 0, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px 12px" }}>
-              <div style={{ fontSize: 16, fontWeight: 700, minWidth: 0, overflowWrap: "anywhere" }}>{"Save " + saveFor.name}</div>
-              <button onClick={() => openSave(null)} aria-label="Close" style={POP_CLOSE}>✕</button>
-            </div>
-            <div style={{ padding: "8px 16px 18px", overflowY: "auto", overscrollBehavior: "contain", flex: 1, minHeight: 0 }}>
-              {(() => {
-                const row = (key: string, label: string, sub: string | null, on: boolean, fn: () => void) => (
-                  <button key={key} onClick={fn} aria-pressed={on} style={{ ...BTN_LG, width: "100%", display: "flex", alignItems: "center", gap: 12, textAlign: "left", marginTop: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: C.text }}>
-                    <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 14, fontWeight: 700 }}>{label}</span>{sub ? <span style={{ display: "block", fontSize: 11.5, color: C.textMuted, fontWeight: 500, marginTop: 2, lineHeight: 1.4 }}>{sub}</span> : null}</span>
-                    <span aria-hidden="true" style={{ flexShrink: 0, fontSize: 12.5, fontWeight: 700, color: on ? C.green : C.textSub }}>{on ? "✓ Saved" : "+ Add"}</span>
-                  </button>
-                );
-                return <>
-                  {row("obj", "My Objectives", "Climbs you want to do. Partners who want the same climb can find you.", (wishlist || []).includes(saveFor.id), () => (onToggleWish as (routeId: string | number) => void)(saveFor.id))}
-                  {onToggleListRoute ? customLists.map(l => row("l-" + l.id, l.name, null, inList(l, saveFor.id), () => onToggleListRoute(l.id, saveFor.id))) : null}
-                  {onToggleBookmark && saveFor.area_id ? row("area", "Save the area: " + (saveFor.wall || "this wall"), "Saved areas are listed under Logbook → Saved.", (bookmarks || []).includes(saveFor.area_id), () => onToggleBookmark(saveFor.area_id)) : null}
-                  {/* MAKE A LIST RIGHT HERE (owner's note, 2026-11-25: "give them an option to create a custom list right there
-                      as well. We only allow them to add to custom lists that were already created"). Google Maps' Save sheet,
-                      AllTrails' Save to list and Mountain Project's To-Do each end their list of lists in "New list", which names
-                      the list and saves the item into it in one step; so does this. A name you already have adds to that list. */}
-                  {onCreateListWith ? (newList == null
-                    ? <button onClick={() => setNewList("")} style={{ ...BTN_LG, width: "100%", display: "flex", alignItems: "center", gap: 12, textAlign: "left", marginTop: 8, border: "1px dashed " + C.border, background: "transparent", color: C.blue, fontSize: 14, fontWeight: 700 }}>+ New list</button>
-                    : (() => {
-                      const nm = newList.trim();
-                      const make = () => { if (!nm) return; const same = customLists.find(l => (l.name || "").trim().toLowerCase() === nm.toLowerCase()); if (same && onToggleListRoute) { if (!inList(same, saveFor.id)) onToggleListRoute(same.id, saveFor.id); } else onCreateListWith(nm, saveFor.id); setNewList(null); };
-                      return <div style={{ marginTop: 8, border: "1px solid " + C.blue, borderRadius: 12, padding: 12, background: C.surface }}>
-                        <input autoFocus aria-label="New list name" value={newList} maxLength={60} onChange={e => setNewList(e.target.value)} onKeyDown={e => { if (e.key === "Enter") make(); }} placeholder="Name the list, e.g. Summer trad" style={{ width: "100%", padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.bg, color: C.text, fontSize: 14, boxSizing: "border-box", outline: "none" }} />
-                        <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
-                          <button onClick={() => setNewList(null)} style={{ ...BTN_SECONDARY(C), flex: 1, minHeight: 44 }}>Cancel</button>
-                          <button onClick={make} disabled={!nm} style={{ ...BTN_LG, flex: 2, minHeight: 44, border: "none", ...SOLID_FILL(C), color: C.onSolid, opacity: nm ? 1 : 0.5, cursor: nm ? "pointer" : "default" }}>Create and add</button>
-                        </div>
-                      </div>;
-                    })()) : null}
-                </>;
-              })()}
-              <button onClick={() => openSave(null)} style={{ ...BTN_LG, width: "100%", marginTop: 16, border: "none", ...SOLID_FILL(C), color:C.onSolid }}>Done</button>
-            </div>
-          </div>
-        </div>, document.body) : null}
 
       {/* THE FILTERS SHEET is FinderFilterSheet (below), shared with the area page's own climb list. */}
       {sheet ? <FinderFilterSheet title="Filter routes" df={df} setDf={setDf} onClose={() => setSheet(false)} onApply={() => { setAf(dropUnfit(df)); setSheet(false); }} showLabel={draftTotal == null || draftCounting ? "Show" + finderNoun(df.discs, 2) : "Show " + draftTotal.toLocaleString() + finderNoun(df.discs, draftTotal)} uElevN={uElevN} uElevUnit={uElevUnit} C={C} /> : null}
@@ -729,12 +665,17 @@ export function FinderFilterSheet({ title, df, setDf, onClose, onApply, showLabe
             {/* Not on an area page's own list (onePlace): every climb there stands on the one peak or crag, so a peak
                 elevation or prominence minimum would keep all of them or none. */}
             {!onePlace ? <>
+            {fitsDiscs(df.discs, "elev") ? <>
             {lab("Peak elevation")}
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{PEAK_ELEV_MINS.map(o => chip(minLabel(o, metric, eU), df.elev === o[0], () => setDf(d => ({ ...d, elev: o[0] }))))}</div>
+            {/* A RANGE (owner note, 2026-12-17): the row is the least, the one under it the most; a "most" below the least is hidden, and picking one under it clears the least. */}
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{PEAK_ELEV_MINS.map(o => chip(minLabel(o, metric, eU), (df.elev || "any") === o[0], () => setDf(d => ({ ...d, elev: o[0], elevMax: o[0] !== "any" && peakStop(d.elevMax) <= peakStop(o[0]) ? "any" : d.elevMax }))))}</div>
+            <div style={{ fontSize: 11.5, color: C.textMuted, margin: "10px 0 6px" }}>Up to</div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{PEAK_ELEV_MINS.filter(o => o[0] === "any" || peakStop(o[0]) > peakStop(df.elev)).map(o => chip(o[0] === "any" ? "Any" : maxLabel(o, metric, eU), (df.elevMax || "any") === o[0], () => setDf(d => ({ ...d, elevMax: o[0] }))))}</div>
+            </> : null}
             {lab("Prominence")}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{PROM_MINS.map(o => chip(minLabel(o, metric, eU), df.prom === o[0], () => setDf(d => ({ ...d, prom: o[0] }))))}</div>
             </> : null}
-            {[df.gain, df.trip, df.elev, df.prom].some(v => v && v !== "any") ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>Climbs missing this figure are hidden.</div> : null}
+            {[df.gain, df.trip, df.elev, df.elevMax, df.prom].some(v => v && v !== "any") ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>Climbs missing this figure are hidden.</div> : null}
             </> : null}
             </div>
             <div style={{ flexShrink: 0, display: "flex", gap: 8, padding: "12px 16px calc(env(safe-area-inset-bottom) + 12px)", borderTop: "1px solid " + C.border, background: C.bg }}>

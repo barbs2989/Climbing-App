@@ -1,0 +1,264 @@
+[
+ {
+  "area_id": "az_diagonal_crack_boulders",
+  "area_character": "crag",
+  "approach": "short hike on the 50 Year Trail to the Gem Trail",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "az_diagonal_crack_boulders_diagonal_crack",
+    "verdict": "trad",
+    "reason": "A 30 ft jam crack on a desert boulder reached by a short trail, with gear and bolted top anchors, so not alpine and not top-rope-only."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/200374839/diagonal-crack"
+  ]
+ },
+ {
+  "area_id": "bc_disillusion_peak",
+  "area_character": "mountain",
+  "approach": "Centre Creek FSR end, ~1.5 km bushwhack and creek crossing, then ~1,200 m of gain over Guardian Peak (six low-5th pitches) to the ridge",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "bc_disillusion_peak_east_ridge_ignoramus_ridge",
+    "verdict": "alpine",
+    "reason": "A long ridge climb to the summit of a Chilliwack-range peak after a bushwhack and a tall approach peak, graded a mountaineering D5."
+   }
+  ],
+  "sources": [
+   "https://bcmc.ca/events/1687453582"
+  ]
+ },
+ {
+  "area_id": "ut_dog_lake",
+  "area_character": "crag",
+  "approach": "15-20 min trail from Brighton Lodge",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_dog_lake_best_in_show",
+    "verdict": "trad",
+    "reason": "Short slab routes about 15 minutes from the lodge, protected with a light rack and descended by rappelling from chains."
+   },
+   {
+    "id": "ut_dog_lake_the_pug",
+    "verdict": "trad",
+    "reason": "Short slab routes about 15 minutes from the lodge, protected with a light rack and descended by rappelling from chains."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/122926540/dog-lake"
+  ]
+ },
+ {
+  "area_id": "ca_down_under_dome_2",
+  "area_character": "crag",
+  "approach": "about 4 miles on the Glen Aulin trail (or river walk from Pothole Dome) to the Twin Bridges domes",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_down_under_dome_2_ciao_buddy",
+    "verdict": "unsure",
+    "reason": "The domes are a trail walk (not alpine) and the area is mostly bolted units, but no page I opened states how these two routes are protected."
+   },
+   {
+    "id": "ca_down_under_dome_2_g_day_mate",
+    "verdict": "unsure",
+    "reason": "The domes are a trail walk (not alpine) and the area is mostly bolted units, but no page I opened states how these two routes are protected."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/105902996/twin-bridges"
+  ]
+ },
+ {
+  "area_id": "ca_e_down_and_around_pinnacle",
+  "area_character": "crag",
+  "approach": "roadside, short walk from Forest Road 2N13",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_e_down_and_around_pinnacle_lunch_with_pancho_villa",
+    "verdict": "trad",
+    "reason": "A 12 m pinnacle climb near the forest road; I found no page for this pinnacle itself and nothing saying it is bolted."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/113585797/green-valley-lake-pinnacles"
+  ]
+ },
+ {
+  "area_id": "ca_dragonlance_wall_left_side",
+  "area_character": "crag",
+  "approach": "about 10 min trail from the hairpin-turn parking at The Coven",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_dragonlance_wall_left_side_dobby_s_dungeon",
+    "verdict": "trad",
+    "reason": "A 5.8 gear route on a forest-ridge crag that is a ten-minute walk from the road, listed as trad while neighbouring routes are bolted."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/120716801/dragonlance-wall-left-side"
+  ]
+ },
+ {
+  "area_id": "bc_drinnan_slabs",
+  "area_character": "mixed",
+  "approach": "Drinnan Pass trail across a talus field below the slab; time not found",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_drinnan_slabs_dino_s_gneiss_ride",
+    "verdict": "unsure",
+    "reason": "I could not find any page about this slab beyond the stored text, which describes a trail approach and an easy walk-off, so I cannot judge the setting."
+   },
+   {
+    "id": "bc_drinnan_slabs_slabadabadoo",
+    "verdict": "unsure",
+    "reason": "I could not find any page about this slab beyond the stored text, which describes a trail approach and an easy walk-off, so I cannot judge the setting."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ca_eagle_peak_4",
+  "area_character": "unknown",
+  "approach": "unknown",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_eagle_peak_4_hanging_rock_5_10_ao",
+    "verdict": "unsure",
+    "reason": "I could not identify this route or its approach on any page I opened."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "ut_eardley_canyon",
+  "area_character": "crag",
+  "approach": "dirt road to the Swell, then about half a mile up a wash to the tower",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ut_eardley_canyon_another_birthday_butt_crack",
+    "verdict": "trad",
+    "reason": "Desert sandstone towers with a short wash approach and rappel descents, which the rule treats as a crag day despite the remote drive."
+   },
+   {
+    "id": "ut_eardley_canyon_back_door_crack",
+    "verdict": "trad",
+    "reason": "Desert sandstone towers with a short wash approach and rappel descents, which the rule treats as a crag day despite the remote drive."
+   },
+   {
+    "id": "ut_eardley_canyon_dyslexic_swell_stone",
+    "verdict": "trad",
+    "reason": "Desert sandstone towers with a short wash approach and rappel descents, which the rule treats as a crag day despite the remote drive."
+   },
+   {
+    "id": "ut_eardley_canyon_hanging_with_hadden",
+    "verdict": "trad",
+    "reason": "Desert sandstone towers with a short wash approach and rappel descents, which the rule treats as a crag day despite the remote drive."
+   },
+   {
+    "id": "ut_eardley_canyon_huntsman_tower",
+    "verdict": "trad",
+    "reason": "Desert sandstone towers with a short wash approach and rappel descents, which the rule treats as a crag day despite the remote drive."
+   },
+   {
+    "id": "ut_eardley_canyon_irv_s_crack",
+    "verdict": "trad",
+    "reason": "Desert sandstone towers with a short wash approach and rappel descents, which the rule treats as a crag day despite the remote drive."
+   },
+   {
+    "id": "ut_eardley_canyon_jared_has_9_lives",
+    "verdict": "trad",
+    "reason": "Desert sandstone towers with a short wash approach and rappel descents, which the rule treats as a crag day despite the remote drive."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/route/122729686/huntsman-tower"
+  ]
+ },
+ {
+  "area_id": "id_east_face",
+  "area_character": "mountain",
+  "approach": "Horton Ridge trail about 2 miles to a notch, then cross-country along the cirque to the east face",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "id_east_face_kaniksu_jiu_jitsu",
+    "verdict": "alpine",
+    "reason": "A 450 ft face on a cirque below Mount Roothaan that tops out on the cirque crest and needs a trail-plus-cross-country walk of a couple of hours."
+   },
+   {
+    "id": "id_east_face_the_royal_wilder",
+    "verdict": "alpine",
+    "reason": "A 450 ft face on a cirque below Mount Roothaan that tops out on the cirque crest and needs a trail-plus-cross-country walk of a couple of hours."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/approach-trail/119562065/approach-to-chimney-rock",
+   "https://www.summitpost.org/mountain/rock/154503/mount-roothaan.html"
+  ]
+ },
+ {
+  "area_id": "co_east_face_6",
+  "area_character": "mountain",
+  "approach": "hike from Glacier Gorge trailhead to Shelf Lake, then stepped cliffs and talus to the summit",
+  "tops_out_on_summit": true,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "co_east_face_6_east_ridge",
+    "verdict": "alpine",
+    "reason": "A scramble-grade ridge to the summit of Thatchtop reached by a long hike and off-trail cliffs and talus."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/110949921/thatchtop-mountain",
+   "https://www.cs.utexas.edu/~novak/rmnp/reports/thatch.html"
+  ]
+ },
+ {
+  "area_id": "wy_east_face",
+  "area_character": "crag",
+  "approach": "10-15 min drive from Highway 16 to a roadside granite outcrop on a rocky forest road, short walk",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wy_east_face_on_the_fence",
+    "verdict": "trad",
+    "reason": "Twelve to fourteen metre granite routes lowered from clip anchors on a roadside outcrop; no page I opened says they are bolted."
+   },
+   {
+    "id": "wy_east_face_rockdust_torture",
+    "verdict": "trad",
+    "reason": "Twelve to fourteen metre granite routes lowered from clip anchors on a roadside outcrop; no page I opened says they are bolted."
+   },
+   {
+    "id": "wy_east_face_task_force_master",
+    "verdict": "trad",
+    "reason": "Twelve to fourteen metre granite routes lowered from clip anchors on a roadside outcrop; no page I opened says they are bolted."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/112173187/highway-16-granite"
+  ]
+ }
+]

@@ -1,0 +1,434 @@
+{
+ "wv_south_end_og_39_skyline_traverse": {
+  "area": "wv_south_end",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Lower Skyline Direct. Easy ramp and rock, then a choice: traverse a ledge right to the start of the next pitch, go up a dark orange left-facing corner, or take the chimney on the left (considered less fun)."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted",
+    "notes": "First pitch of Skyline Traverse."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.3",
+    "anchor": "good stance",
+    "notes": "Traverse left from the belay and climb the second pitch of Skyline to a good stance, or link on into its third."
+   },
+   {
+    "pitch": "4",
+    "notes": "Skyline's third pitch to the top, at the far left end below Lower Broadway. Easy fourth class with maybe a few fifth-class moves follows to the far end of Luncheon Ledge."
+   },
+   {
+    "pitch": "5",
+    "anchor": "narrow ledge",
+    "notes": "Cockscomb Pine Tree: from Old Ladies head up left into the large chimney splitting the south face and the Cockscomb, over a big chockstone, exiting up and left."
+   },
+   {
+    "pitch": "6",
+    "anchor": "good stance below the big corner",
+    "notes": "Delicate easy traverse left into Windy Corner."
+   },
+   {
+    "pitch": "7",
+    "anchor": "summit ledge",
+    "notes": "Windy Corner, via a blocky overhang, reaches the summit ledge. Scramble on to the top."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203363964"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203363964": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_south_end_og_39_skyline_traverse.txt"
+   },
+   "changed": "Seven pitches written as the text numbers them; the third-class/easy fourth scramble between pitches 4 and 5 is in notes. Most pitches have no grade stated.",
+   "pitch_count_found": 7,
+   "other_findings": ""
+  }
+ },
+ "wv_thais": {
+  "area": "wv_south_peak_west_face_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 24,
+    "notes": "Up the middle of the face with no set line, aiming for the base of an obvious chimney."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 24,
+    "anchor": "alcove",
+    "notes": "Enjoyable chimney. At its pinch-out, shift left onto the same crack line and carry on to the alcove."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.6",
+    "lengthM": 15,
+    "crux": true,
+    "notes": "The hard part: traverse left across a steep face to the big corner, up to a belay above the difficulties. Plenty of protection, but gripping to place. Go straight left from the fixed pin over the belay rather than going up early."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.4",
+    "lengthM": 30,
+    "notes": "Follow an evident weakness, go left on the ledge, and finish through a tree."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106000377"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106000377": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_thais.txt"
+   },
+   "changed": "Four pitches written; the text describes four, stored count is five.",
+   "pitch_count_found": 4,
+   "other_findings": ""
+  }
+ },
+ "wv_west_pole": {
+  "area": "wv_south_peak_west_face_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "rappel rings or gear",
+    "notes": "Easy ledges to a pine tree. Rings are not ideal on a busy day."
+   },
+   {
+    "pitch": "2",
+    "anchor": "rap rings",
+    "crux": true,
+    "notes": "Broken crack system to a corner under the first roof, straight through it and the second, then a left-facing corner to a crack. Can be led together with the first in one pitch on a 60 m rope."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 12,
+    "anchor": "top of a fin",
+    "notes": "Step left a few feet from the bolted anchors and take the wide crack for about 40 ft. Short and less good than the pitch below."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105868530"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105868530": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_west_pole.txt"
+   },
+   "changed": "Three pitches written; third is described as seldom climbed.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "wy_3_oblivion_roof_road_to_oblivion_oblivion": {
+  "area": "wy_oblivion_roof",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "anchor": "Mussy hooks",
+    "notes": "Pockets with a few cruxy edge sections, around eight bolts, to the anchors."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12b",
+    "anchor": "chains",
+    "crux": true,
+    "notes": "A steepening headwall to a crux on two-finger pockets, then jugs to the chains. A bolt early on can be skipped; two hidden permanent bolts guard the crux and one more sits below the chains."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201502734"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201502734": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_3_oblivion_roof_road_to_oblivion_oblivion.txt"
+   },
+   "changed": "Two pitches written.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "wy_4_far_right_warmup_area_cups_first": {
+  "area": "wy_4_far_right_warmup_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4 R",
+    "anchor": "2 bolt anchors, use the right-most",
+    "notes": "Up to the tree ledge right of the neighbouring route. Protect with cams (#2, .75, .4)."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "notes": "Up from the ledge past three bolts."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Straight up past five bolts to the exit crux, with excellent rock."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124636846"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124636846": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_4_far_right_warmup_area_cups_first.txt"
+   },
+   "changed": "Three pitches written; descent is 'rap the route' only so no table.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "wy_a_road_to_nowhere": {
+  "area": "wy_haystack_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 58,
+    "notes": "Slab to a ledgy left-facing corner, then slabby right-facing corners past a bouldery overlap to a big grassy ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 46,
+    "notes": "Moderate corner system to a huge grassy ledge at the base of a wide crack."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 64,
+    "anchor": "below the roof",
+    "notes": "Slab to a small overlap, then easy ground and a right-facing corner to a big sloping ledge below a roof with a fixed pin."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10",
+    "lengthM": 61,
+    "notes": "Straight up to the roof lip, clip the pin, reach over to a slab, then trend up and right on good cracks to where they turn vertical."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "lengthM": 61,
+    "anchor": "top of the shoulder",
+    "notes": "Splitter crack to a left-facing dihedral to the top of the shoulder. Parties may leave the route here."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9",
+    "lengthM": 67,
+    "anchor": "stance in the big corner",
+    "notes": "Traverse up and right to a chickenhead, then unprotectable 5.6 slab to a ledge system, along it right to the big left-facing corner via a protectable hand traverse."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "lengthM": 15,
+    "anchor": "stance below the main corner",
+    "notes": "Dihedral on flaring jams, step right onto a ledge and featured face. Could be linked into the next with enough gear."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.11",
+    "lengthM": 21,
+    "anchor": "vertical crack below a roof",
+    "crux": true,
+    "notes": "Left-facing corner taking every size from fingers to hands; lichen on the face."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.10",
+    "lengthM": 24,
+    "anchor": "ledge below an arching corner",
+    "notes": "Traverse far left on a finger rail under the roof, turn it at the first break on finger and hand jams, then back right."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.10+",
+    "lengthM": 27,
+    "anchor": "on a pinnacle",
+    "crux": true,
+    "notes": "Arching right-facing corner into a roof; undercling right on small smears (crux), turn the corner into a vertical crack and up to a featured pinnacle."
+   },
+   {
+    "pitch": "11",
+    "grade": "5.9",
+    "lengthM": 43,
+    "anchor": "boulders at the ridge top",
+    "notes": "Hard-to-protect moves up and right off the belay, then right to a vertical crack, up it to a Y split and layback up and right to the ridge top. Runout in places."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114942849"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114942849": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_a_road_to_nowhere.txt"
+   },
+   "changed": "Eleven pitches written in the text's own numbering, with the P7&8 section split into 7 and 8 because the text belays between them.",
+   "pitch_count_found": 11,
+   "other_findings": ""
+  }
+ },
+ "wy_air_raid": {
+  "area": "wy_b_central_sector",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11+",
+    "anchor": "belay to the right at top",
+    "notes": "Thin crack to a bolted bulge then more gear, cams to #2 and small stoppers, an extra .5 helps."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 35,
+    "notes": "Mostly bolts after one or two cams at the start; stemming, a foot traverse right and a double-overlap roof to a red face. Lower back to the first belay."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113641457"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113641457": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_air_raid.txt"
+   },
+   "changed": "Two pitches written; second pitch grade not stated.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "wy_albatross_roof": {
+  "area": "wy_c_east_sector",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "gear belay under the roof",
+    "notes": "Wander up the face, passing several fixed pins, to the huge roof."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11+/5.12-",
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Work under, then out through the middle of the roof; easier for the tall. Save micro cams."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.12a",
+    "anchor": "gear",
+    "notes": "Finger crack until it ends, airy traverse left to the first bolt over a bulge, then bolts and gear to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113680885"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113680885": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_albatross_roof.txt"
+   },
+   "changed": "Three pitches written; stored count is four.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "wy_all_grown_ups_are_pirates": {
+  "area": "wy_mount_hooker",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 23,
+    "anchor": "ledge",
+    "notes": "Lay back from the ground until the crack widens, then stems, jams, palms and layback up 75 ft of splitter."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "anchor": "tat anchor with piton and stopper",
+    "notes": "Face up a shallow flaring crack, cut left into a tight dihedral, then easy 5.6 crack to the anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119192233"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119192233": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_all_grown_ups_are_pirates.txt"
+   },
+   "changed": "Two pitches written; single rope rappel noted only, no table.",
+   "pitch_count_found": 2,
+   "other_findings": ""
+  }
+ },
+ "wy_annals_of_time": {
+  "area": "wy_omega_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7 R",
+    "lengthM": 61,
+    "anchor": "large ledge with a big tree",
+    "notes": "Slab with minimal gear trending left to a talus-covered ledge. An easy crack to the right avoids the runout part."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "anchor": "below the headwall crack",
+    "notes": "About 180 ft. Locate the finger-to-hand crack up a rounded rib near the left side of the ledge; it ends at a grassy ledge; easy ground then leads below the splitter in the upper headwall."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 37,
+    "crux": true,
+    "notes": "Finger-hand crack with a few jugs through three mini roofs."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105809481"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105809481": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_annals_of_time.txt"
+   },
+   "changed": "Three pitches written; stored count is four.",
+   "pitch_count_found": 3,
+   "other_findings": ""
+  }
+ },
+ "skip_reasons": {
+  "wv_south_peak_west_face_main_area_horrendous_traverse": "Too thin; pitch 2 is only 'around to another route'.",
+  "wv_superstition_2": "Pitch 2 is only 'goes to the top'; too thin.",
+  "wy_2_schoolhouse_creek_illogicicle_the_schoolhouse_route": "No per-pitch description.",
+  "wy_3_flying_h_ranch_shank_stew": "Stored pitch_detail already covers what the text says.",
+  "wy_4_legg_creek_ovisight": "Stored pitch_detail already as complete as the text.",
+  "wy_4_majo_ranch_n_facing_sticky_plum_juice_on_your_fingers": "Stored pitch_detail already as complete as the text.",
+  "wy_6_broken_hearts_drainage_broken_hearts": "Stored pitch_detail already as complete as the text.",
+  "wy_7_deer_creek_too_cold_to_fire": "Pitch split unclear and confused; too thin to trust.",
+  "wy_7_deer_creek_transient_alterations": "Stored pitch_detail already as complete as the text.",
+  "wy_abiathar_peak_ice_marlboro_madness": "Stored pitch_detail already as complete as the text."
+ }
+}

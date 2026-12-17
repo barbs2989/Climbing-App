@@ -35,7 +35,7 @@ const here = path.dirname(fileURLToPath(new URL(import.meta.url)));
 /* rack-rewrites.json: non-rack GEAR filed as rack (2026-10-15 onward). rack-rewrites-neither.json: the
    2026-11-26 pass over sentences that are neither rack nor gear (rock quality, the descent, the landing),
    each read and sent to `beta` (toBeta), the DESCENT section (toDescent) or dropped (an empty fragment). */
-const REWRITES = ["rack-rewrites.json", "rack-rewrites-neither.json"].flatMap(f => fs.existsSync(path.join(here, f)) ? JSON.parse(fs.readFileSync(path.join(here, f), "utf8")) : []);
+const REWRITES = ["rack-rewrites.json", "rack-rewrites-neither.json", "rack-rewrites-descent.json"].flatMap(f => fs.existsSync(path.join(here, f)) ? JSON.parse(fs.readFileSync(path.join(here, f), "utf8")) : []);
 
 /* pro_needs is a protection STATEMENT; the clause advising non-rack kit moves out of it. */
 const PRO_NEEDS = {

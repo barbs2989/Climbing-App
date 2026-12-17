@@ -1,0 +1,250 @@
+[
+ {
+  "area_id": "bc_asgard_peak",
+  "area_character": "mountain",
+  "approach": "backcountry Valhalla peak reached via cols and glacier, no road access; routes start at ridge cols",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "bc_asgard_peak_etoile_filante",
+    "verdict": "alpine",
+    "reason": "Remote granite pyramid whose ridge and south-face routes reach the summit or its upper ridge, with glacier travel nearby."
+   },
+   {
+    "id": "bc_asgard_peak_southeast_spur_bissonette_bastion",
+    "verdict": "alpine",
+    "reason": "Remote granite pyramid whose ridge and south-face routes reach the summit or its upper ridge, with glacier travel nearby."
+   },
+   {
+    "id": "bc_asgard_peak_southwest_ridge",
+    "verdict": "alpine",
+    "reason": "Remote granite pyramid whose ridge and south-face routes reach the summit or its upper ridge, with glacier travel nearby."
+   }
+  ],
+  "sources": [
+   "https://ronperrier.net/2017/10/08/asgard-peak-mulvey-cone"
+  ]
+ },
+ {
+  "area_id": "ab_aspen_beauty",
+  "area_character": "crag",
+  "approach": "~20-25 min trail from the Highway 93A pullout",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ab_aspen_beauty_hillbillies_gone_straight",
+    "verdict": "trad",
+    "reason": "Thirty-foot single-pitch quartzite crag by the highway; the sport/trad mix is mostly gear with the odd bolt."
+   },
+   {
+    "id": "ab_aspen_beauty_baby_feet",
+    "verdict": "trad",
+    "reason": "Short moderate crack line described as primarily gear with a single bolt, so still trad."
+   }
+  ],
+  "sources": [
+   "https://app.advcollective.com/climbing/aspen-beauty-climbing-jasper-national-parks-inviting-crag"
+  ]
+ },
+ {
+  "area_id": "wa_athena_s_owl",
+  "area_character": "mountain",
+  "approach": "long Olympic backcountry approach, glacier terrain at the head of the Hoh Glacier",
+  "tops_out_on_summit": true,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "wa_athena_s_owl_south_ear",
+    "verdict": "alpine",
+    "reason": "Subpeak at the head of the Hoh Glacier in the remote Olympics, reached by long forest and glacier travel."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Athena_(Olympic_Mountains)",
+   "https://www.nps.gov/olym/planyourvisit/wilderness-climbing.htm?fullweb=1"
+  ]
+ },
+ {
+  "area_id": "yt_badilia",
+  "area_character": "mountain",
+  "approach": "unknown (remote Tombstone Mountains, no road)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "yt_badilia_east_ridge",
+    "verdict": "alpine",
+    "reason": "Ten-pitch ridge on a peak in the remote Tombstone Mountains; little found beyond one north-side attempt report, so low confidence."
+   }
+  ],
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/north-america-canada-yukon-territory-tombstone-mountains/"
+  ]
+ },
+ {
+  "area_id": "ca_bat_rock",
+  "area_character": "crag",
+  "approach": "steep hike from a pullout on Hwy 155 (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_bat_rock_ix",
+    "verdict": "trad",
+    "reason": "Small crag a few miles off a highway reached by a steep short hike, listed as gear-protected."
+   },
+   {
+    "id": "ca_bat_rock_death_march",
+    "verdict": "trad",
+    "reason": "Small crag a few miles off a highway reached by a steep short hike, listed as gear-protected."
+   },
+   {
+    "id": "ca_bat_rock_the_original_route",
+    "verdict": "trad",
+    "reason": "Small crag a few miles off a highway reached by a steep short hike, listed as gear-protected."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/123437601/bat-rock"
+  ]
+ },
+ {
+  "area_id": "ak_bear_spray_wall",
+  "area_character": "crag",
+  "approach": "~15 min from the car on a flagged trail",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ak_bear_spray_wall_spray_some_on_your_friends",
+    "verdict": "trad",
+    "reason": "Single-pitch wall fifteen minutes from the road, listed as trad."
+   },
+   {
+    "id": "ak_bear_spray_wall_spray_some_on_yourself",
+    "verdict": "trad",
+    "reason": "Single-pitch wall fifteen minutes from the road, listed as trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/125323694/bear-spray-wall"
+  ]
+ },
+ {
+  "area_id": "ca_bear_s_behind",
+  "area_character": "crag",
+  "approach": "short easy hike from the road",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "ca_bear_s_behind_hairy_bear",
+    "verdict": "trad",
+    "reason": "Single-pitch south-facing wall near town on the hillside, listed as trad."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/127098204/bears-behind"
+  ]
+ },
+ {
+  "area_id": "ca_bearpaw_dome",
+  "area_character": "mixed",
+  "approach": "unknown (Bearpaw area is ~11.5 mi from the nearest trailhead if this is the High Sierra Trail dome)",
+  "tops_out_on_summit": null,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "ca_bearpaw_dome_long_distance_runner",
+    "verdict": "unsure",
+    "reason": "Could not find any page for this dome or its routes."
+   },
+   {
+    "id": "ca_bearpaw_dome_the_umoc_connection",
+    "verdict": "unsure",
+    "reason": "Could not find any page for this dome or its routes."
+   }
+  ],
+  "sources": []
+ },
+ {
+  "area_id": "id_beehive_lake_area",
+  "area_character": "mountain",
+  "approach": "Pack River trail up to Beehive Lake (long 4WD road plus hike), then cirque; ice axe advised early season",
+  "tops_out_on_summit": false,
+  "confidence": "medium",
+  "routes": [
+   {
+    "id": "id_beehive_lake_area_the_dodgy_selkirk_boys",
+    "verdict": "alpine",
+    "reason": "Selkirk Crest cirque routes reached by a long backcountry hike, with snow possible early and rappel descents."
+   },
+   {
+    "id": "id_beehive_lake_area_the_xanthic_corner",
+    "verdict": "alpine",
+    "reason": "Single pitch in the same alpine cirque as the other route, reached only by the long lake hike."
+   }
+  ],
+  "sources": [
+   "https://mountainproject.com/route/126597975/the-dodgy-selkirk-boys"
+  ]
+ },
+ {
+  "area_id": "nu_belly_tower",
+  "area_character": "mountain",
+  "approach": "expedition: fly to Clyde River, then ~70 km snowmobile to Perfection Valley and a base camp",
+  "tops_out_on_summit": true,
+  "confidence": "high",
+  "routes": [
+   {
+    "id": "nu_belly_tower_the_door",
+    "verdict": "alpine",
+    "reason": "Arctic big wall reached by an expedition, with a 16-pitch route to the summit."
+   }
+  ],
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/perfection-valley-belly-tower-east-face-the-door-white-wall-east-face-mt-cook-northeast-pillar-levi-is-coming/"
+  ]
+ },
+ {
+  "area_id": "bc_bhima_buttress",
+  "area_character": "mountain",
+  "approach": "fly-in to the Arjuna Glacier, then ~15 min across the glacier to the wall",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "bc_bhima_buttress_bhima_corner",
+    "verdict": "alpine",
+    "reason": "Short wall on a glacier in the Coast Mountains, reached only by a fly-in and glacier travel."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/124720105/mount-arjuna"
+  ]
+ },
+ {
+  "area_id": "co_big_buttress",
+  "area_character": "crag",
+  "approach": "short walk across a boulderfield from a highway pullout (time not stated)",
+  "tops_out_on_summit": false,
+  "confidence": "low",
+  "routes": [
+   {
+    "id": "co_big_buttress_don_t_follow_the_goats",
+    "verdict": "trad",
+    "reason": "Short routes off a roadside pullout on Pikes Peak Highway, which is a roadside formation high on a mountain."
+   },
+   {
+    "id": "co_big_buttress_walking_pneumonia",
+    "verdict": "trad",
+    "reason": "Short routes off a roadside pullout on Pikes Peak Highway, which is a roadside formation high on a mountain."
+   }
+  ],
+  "sources": [
+   "https://www.mountainproject.com/area/106201866/pikes-peak"
+  ]
+ }
+]

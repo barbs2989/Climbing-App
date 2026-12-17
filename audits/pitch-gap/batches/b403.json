@@ -1,0 +1,344 @@
+{
+ "skip_reasons": {
+  "qc_couloir_le_ma_tre": "terse grade/bolt listing only; too thin",
+  "qc_cran_carr_gravit_invers_e": "lengths only, no per-pitch content",
+  "qc_d_en_vin_la_voie_des_lames": "only the last pitch is described",
+  "qc_d_gendarmes_la_fissure_du_yiable": "only one pitch described; second is a project",
+  "qc_d_grande_muraille_comme_au_chalet": "too thin, grade fragment unclear",
+  "qc_e_adagio_rabaska_renversee": "no per-pitch grades or detail; too thin",
+  "qc_d_en_vin_agent_orange": "text too thin to trust (low confidence)",
+  "qc_d_en_vin_en_vin": "text too thin to trust (low confidence)",
+  "qc_d_grande_muraille_labyrinthe": "text too thin to trust (low confidence)",
+  "qc_d_grande_muraille_mentoring": "text too thin to trust (low confidence)",
+  "qc_d_grande_muraille_twister_et_cha_cha": "text too thin to trust (low confidence)"
+ },
+ "qc_cap_trinit_les_topologues": {
+  "area": "qc_cap_trinit",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Aid grade C1 or C2, or 5.9 free. Broken cracks lead up and left into a finger crack in a right-facing dihedral, ending at a hanging belay on two bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "C3",
+    "notes": "Hook right to a horizontal cam slot, then commit up a very thin, incipient crack with many bodyweight-only placements to a mid-way bolt. Continue as it improves, past hollow flakes on the right. A small cam high in arching rock allows a pendulum right to a crack system below a large open book, and a belay on glue-ins with a small foot edge."
+   },
+   {
+    "pitch": "3",
+    "notes": "Aid C1 or free 5.11. Wide finger crack to a roof, exit right, and follow the crack until it dead-ends in a big horizontal one. Traverse right to a ledge with a small tree and a two-bolt belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "C2+",
+    "notes": "Back left a couple of metres to a thin crack in an open book, with small to medium nuts, some very small. Reach left to clip a bolt under the roof, and a long reach for a bolt over it (a tiny nut or hook helps if short). Then a crack, then right into a chimney system to a splitter hand crack that is likely wet, passing from a right-facing dihedral to a left-facing one. Belay on glue-ins."
+   },
+   {
+    "pitch": "5",
+    "notes": "Aid 5.8 C2 or free 5.10. Left-facing dihedral that steepens; two-thirds up the crack fades and the rock worsens, passing an old aluminium-hanger bolt on the right. An arching right-facing dihedral then goes free over slabby ground to a belay on glue-ins set high for a portaledge."
+   },
+   {
+    "pitch": "6",
+    "grade": "C3",
+    "crux": true,
+    "notes": "La Dia. Leave the belay to the right and climb a vertical hand crack that soon turns shallow and fills with rotten rock; placements range from solid to bodyweight only. A bolt sits on the right midway. The crack passes a v-notch to a two-bolt belay on the right."
+   },
+   {
+    "pitch": "7",
+    "grade": "C2",
+    "crux": true,
+    "notes": "Still La Dia: a right-facing dihedral under a roof, past it and a few metres further to a comfortable ledge on the left. Old bolts and two threaded studs from an earlier event lie on this ledge; mind your rope."
+   },
+   {
+    "pitch": "8",
+    "notes": "5.5 C3 or A2. Left-facing dihedral, with a nice crack that soon becomes loose, crumbly scrambling. Mantle to a position under a big roof with a splitter, exit right and up to a bulge, hook past it to a bolt, thin moves to a small pedestal. Glue-in belay. Pitons (a Knifeblade and Lost Arrow) were used here only."
+   },
+   {
+    "pitch": "9",
+    "grade": "C1",
+    "notes": "Up and left to leave the headwall in a thin crack with finger-size pods, past a roof, with the angle easing. Past a small overhang on the left to a ledge with a tree and a two-bolt belay."
+   },
+   {
+    "pitch": "10",
+    "grade": "C1",
+    "notes": "Crack to the top; the parallel crack on the right is an option but has loose flakes. Near the top, step right onto a sloping ledge, traverse right around boulders and up to a big tree for belay. Rappel glue-ins on the face to the right."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Ten pitches, aid grades with free options in notes. No rappel table: text gives pitch-top destinations only.",
+   "pitch_count_found": 10,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/202199521"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202199521": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cap_trinit_les_topologues.txt"
+   }
+  }
+ },
+ "qc_cap_trinit_mar_e_haute": {
+  "area": "qc_cap_trinit",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12a",
+    "lengthM": 30,
+    "notes": "Bolt, then face climbing to a small roof, which you get over. Above, either the crack just left (overgrown, wet, soft) or a hard bolt-protected face to the right; both reach the base of a finger crack under an offwidth. Fight up the offwidth until it eases to hands, to an exposed ledge anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12b",
+    "lengthM": 15,
+    "crux": true,
+    "notes": "Orange right-facing corner to the roof, harder as it goes, using a thin, sometimes flaring crack on the right. Rotten rock higher up. Clip a poor piton below the roof, move left to a worse one, then over the roof and up a loose overhanging block to a two-bolt anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11d",
+    "lengthM": 15,
+    "notes": "Steepening left-facing corner and a flaring chimney with a finger crack inside; a piton sits just above. Then get under the roof to a stance; loads of rotten rock. A chimney/offwidth through the roof leads to a two-bolt anchor."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Three pitches written; P4 and P5 not described (writer had not climbed them). No rappel table: text says rappel with two 50 m ropes, no stations. Lengths converted from feet.",
+   "pitch_count_found": 3,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/113713729"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113713729": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cap_trinit_mar_e_haute.txt"
+   }
+  }
+ },
+ "qc_cap_trinit_phoque": {
+  "area": "qc_cap_trinit",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "A3",
+    "notes": "Small crack to a bolt, then left to a crack and a dihedral, to a vegetated ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "A1",
+    "notes": "Left to the wall, then the thin crack in the middle. Belay on an inclined ledge with old bolts; back them up."
+   },
+   {
+    "pitch": "3",
+    "grade": "A1",
+    "notes": "Left again and up obvious cracks toward the ridge. Belay on two old bolts, to be backed up."
+   },
+   {
+    "pitch": "4",
+    "grade": "A3+",
+    "crux": true,
+    "notes": "Left, use a tree to reach a ledge, pendulum right to a splitter. Continue onto the neighbouring route, or descend from here as the first ascent did."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Four aid pitches.",
+   "pitch_count_found": 4,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/125003097"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125003097": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cap_trinit_phoque.txt"
+   }
+  }
+ },
+ "qc_cran_carr_temp_te_de_sable": {
+  "area": "qc_cran_carr",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10+",
+    "lengthM": 55,
+    "notes": "From the ledge, protect leftward to the crack's start. Climb it, and where it fades move to another crack on the left. Continue toward the roof to a small ledge with a big pine."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Rated R. Go around the roof on the left, follow the crack system to below a runout but easy-looking slab. Protect its base well, or sidestep right onto grassy ground."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.4",
+    "lengthM": 25,
+    "notes": "Easy wide crack to the top."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "Three pitches. No rappel table: only the first two rappel destinations are given.",
+   "pitch_count_found": 3,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/201449856"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201449856": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cran_carr_temp_te_de_sable.txt"
+   }
+  }
+ },
+ "qc_d_le_grand_mur_r_f_rendum": {
+  "area": "qc_d_le_grand_mur",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10c",
+    "notes": "Begin on BMW and traverse the slab left to a large hanging flake; the pitch ends on top of it."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "crux": true,
+    "notes": "Bolts all the way out over the top of the crag. Rappel off trees or walk off."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Two pitches.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/111706993"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111706993": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_d_le_grand_mur_r_f_rendum.txt"
+   }
+  }
+ },
+ "qc_e_adagio_la_fronti_re_du_vent": {
+  "area": "qc_e_adagio",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12d",
+    "bolts": 12,
+    "notes": "Starts on loose rock that improves fast. A small roof gives powerful moves to a full rest. Getting onto the arete is the hard part; then a few metres of composure to the anchor shared with La Voie du Centenaire."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12d",
+    "bolts": 5,
+    "notes": "Joins a crack system worth protecting before committing, with small gear to 0.75. Then a sporty, very exposed arete to the top anchor."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "Two pitches.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/119841711"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119841711": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_e_adagio_la_fronti_re_du_vent.txt"
+   }
+  }
+ },
+ "qc_e_adagio_la_rabout_e": {
+  "area": "qc_e_adagio",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 20,
+    "notes": "Obvious dihedral of the sector. Go straight on (a mossy 5.10c line needing a #6) or right to Centenaire and the big boulder or flake for the belay. The original 5.11b start is hard to protect and now dirty."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Length is 10-15 m. A hand crack with an engaging start. Belay wherever suits."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10c",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Up the crack to the roof, then through two roofs. Anchor above the roofs would cut drag, but the crack wants #2-3 cams you have probably left behind, so continue to the top tree."
+   },
+   {
+    "pitch": "4",
+    "lengthM": 15,
+    "notes": "Either 5.4 or 5.9, the latter slightly right of the obvious dihedral. Can be linked with the third pitch, with severe drag."
+   }
+  ],
+  "review": {
+   "confidence": "medium",
+   "changed": "Four pitches. No rappel table.",
+   "pitch_count_found": 4,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/122449143"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122449143": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_e_adagio_la_rabout_e.txt"
+   }
+  }
+ },
+ "qc_e_la_grande_face_l_arete_des_comiques": {
+  "area": "qc_e_la_grande_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10+",
+    "lengthM": 30,
+    "notes": "Start in La Piquette's overhanging dihedral, or directly on the arete two metres right (possibly R, ground-fall potential, so spot gear first). About 5 m up the arete joins the dihedral. Climb a bit, then leave it left onto the slick face. At the face's end pass a microwave-size solid block and continue on the exposed, overhanging-feeling arete with some bolts to a ledge with a right-facing dihedral and a gear anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "lengthM": 30,
+    "notes": "Traverse right to a very exposed move back to the arete, clip the bolt and tackle the pumpy arete. Clip Papillon's chain anchor but continue straight up the face (easy runout), clip a bolt near the end, make a last slab move and traverse left to the anchor. One 60 m rope pair reaches the ground in a single rappel."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "Two pitches. No rappel table.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/125067372"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125067372": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_e_la_grande_face_l_arete_des_comiques.txt"
+   }
+  }
+ },
+ "qc_e_la_grande_face_mamie_gaia": {
+  "area": "qc_e_la_grande_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "lengthM": 20,
+    "notes": "Easy slab for a few metres, then a series of left-facing open-book dihedrals to a cedar. Pass it on the right to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 10,
+    "notes": "A boulder problem with three bolts, then up and left (easy 5.7 runout) to a big ledge anchor. Linking both pitches makes the crux much harder because of drag."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "changed": "Two pitches.",
+   "pitch_count_found": 2,
+   "other_findings": "none",
+   "sources": [
+    "https://www.mountainproject.com/route/125069242"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125069242": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_e_la_grande_face_mamie_gaia.txt"
+   }
+  }
+ }
+}
