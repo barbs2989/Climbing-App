@@ -42920,3 +42920,69 @@ internally consistent, no bounding-box problem.
 could not be checked this run either. WebSearch only this run; no WebFetch attempted.
 
 Next batch continues id-ascending from `wa_south_early_winters_spire_south_east_mank`.
+
+## Batch 629 — 2026-12-17 (pass 9)
+
+Eight routes id-ascending from `wa_south_early_winters_spire_the_rubbernecker` through
+`wa_south_face_8` — The Rubbernecker on South Early Winters Spire, plus South Face routes on
+Cathedral Peak, Argonaut Peak, Pernod Spire, Concord Tower, Kangaroo Temple, Inspiration Peak, and
+Lundin Peak. Skipped — area_type `crag`, not `peak`: `wa_south_face` (Vasiliki Tower),
+`wa_south_face_of_the_mole` (Hook Creek Drainage), `wa_south_peak_dike_chimney_and_east_ridge` /
+`northeast_face` / `south_arete` / `southeast_face` / `southwest_face` / `wa_south_ridge` (all five
+filed under area `wa_south_peak`, which is tagged `crag` despite the name), and `wa_south_ridge_6`
+(Aiguille de l'M).
+
+No confirmed errors this batch.
+
+**Clean (6):**
+- `wa_south_early_winters_spire_the_rubbernecker.grade` (5.14-) looked implausibly hard for an
+  alpine route at first glance, but is independently confirmed: Climbing.com's own headline reads
+  "Nathan Hadley Establishes 'The Rubbernecker': Steep 5.14- in Washington Alpine," and the row's
+  own pitch-by-pitch `overview` (P3 at 5.14- as the crux, flanked by 5.11–5.13 pitches) is
+  internally consistent with that grade and clearly distinct from Hadley's nearby, easier Backseat
+  Driver (5.8-ish, 580 ft / 7 pitches) on the same wall.
+- `wa_south_face_10.high_point_ft` (8606, Cathedral Peak) matches Wikipedia's NAVD88 figure
+  exactly; SummitPost/Mazamas' 8601 is the same peak under an older datum, ordinary source spread.
+  Its `fa` (Beckey, Wagner, Brottem, Leen, September 1968) already carries a 2026-08-01 correction
+  note citing the AAC first-ascent account.
+- `wa_south_face_2.fa` (Peter Jewitt, Cliff Leight, Dan Waters, July 10 1988) matches OpenBeta's
+  South Face listing for Pernod Spire exactly. Its `high_point_ft` (8507) has no direct
+  peak-database hit but sits plausibly among the neighboring Wine Spires (Burgundy 8400, Chablis
+  8350, Chianti 8400).
+- `wa_south_face_3.fa` (Cramer, Anderson, Schuler, Stanley, 1965) initially looked like a North
+  Face/South Face mix-up against a SummitPost snippet naming only 3 of the 4 climbers on a "South
+  Face, East Side" sub-route — but the row's own `corrections` note already cites Mountain
+  Project's dedicated South Face page as the primary source for the full 4-name party. SummitPost's
+  shorter list doesn't contradict that, it just omits a name.
+- `wa_south_face_4.fa` (Bill Marts, Steve Marts, Don McPherson, 1965) and `.high_point_ft` (7572)
+  both match Mountain Project and Yellowleaf exactly.
+- `wa_south_face_5.fa` (Bill Sumner and Mike Heath, "probably 1969") is already the product of a
+  careful 2026-07-09 research pass (documented in `data_quality.gaps`) that found Heath's own AAJ
+  account confirms the date "June 18" but not the year. This run found a SummitPost page giving
+  "1969" independently — suggestive, but as a search-snippet summary rather than a primary account,
+  it doesn't clear the bar that pass already set for full corroboration, so `fa` was left unchanged.
+- `wa_south_face_8.fa` (Jim Crooks & Ed Kennedy, 1941) and `.high_point_ft` (6057) both match
+  Mountain Project, OpenBeta, WTA, and Wikipedia/Peakbagger exactly.
+
+**Flagged for human review (2):**
+- `wa_south_face_12.fa` ("Ron Niccoli and Ed Cooper, 1958," Argonaut Peak) is already self-flagged
+  in this row's own `data_quality.gaps` as "no confirmed first-ascent record." This run turned up a
+  tantalizing but inconclusive lead: a 1959 AAJ account by Ed Cooper describes himself, Niccoli,
+  Fred Beckey, and Tony Hovey climbing Argonaut Peak's *north* face on August 17, 1958, then
+  descending about 500 ft down the south side hunting for an easier way off — not an ascent of a
+  South Face route. Worth a guidebook check (Beckey's Cascade Alpine Guide) to see whether the
+  on-file `fa` conflates that descent with a separate first ascent, or whether a real South Face FA
+  by the same two climbers exists.
+- `wa_south_face_4.pitches` (7, Kangaroo Temple) matches its own 7-entry `pitch_detail` and a
+  2026-08-05 correction that reconciled the `overview` text to it — but a Mountain Project
+  search-snippet result seen this run describes the same South Face route (same FA party/year,
+  same grade) as 8 pitches / 800 ft. Mountain Project itself could not be fetched directly this run
+  (`www.mountainproject.com` is not reachable from this session), so the snippet could not be
+  checked against the actual page. Worth a direct MP check before touching the already-reconciled
+  `pitches` field.
+
+WebSearch only this run; `www.mountainproject.com` and `summitpost.org` both refused direct
+WebFetch (host not resolvable from this session's network allowlist) — worth asking the user to
+allow them if a future run needs primary-page detail rather than search snippets.
+
+Next batch continues id-ascending from `wa_south_face_8`.
