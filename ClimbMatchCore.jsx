@@ -103,6 +103,11 @@ const enrichRoute = (route) => {
 // GREY chip with coloured text beside properly tinted siblings - 178 routes reach one of
 // those two. The tints follow the family: same hue, S ~60-65%, L ~11%, and darker than the
 // matching *Dim, which is a border colour rather than a fill.
+//
+// SECTION: THE PALETTE AND DISCIPLINE LABELS.
+// `C` is the one colour palette the whole app draws with (all styling is inline, there are no CSS files).
+// `DISC` / `CAT` give each climbing discipline its label and colours.
+//
 const C={bg:"#12110f",surface:"#1a1916",card:"#221f1b",rowAlt:"#332f29",border:"#514a41",borderHi:"#635b50",borderLight:"#433e37",field:"#776e62",text:"#f1ede6",textSub:"#c9c1b5",textMuted:"#a69d90",label:"#ff8a3d",brand:"#ff8a3d",blue:"#62aee8",actionSolid:"#b45309",bubbleMine:"#2a74de",actionEdge:"#7a3606",blueChip:"#22343f",greenChip:"#27401d",redSolid:"#c8452f",blueDim:"#3d5a6b",blueBg:"#18262e",green:"#84b972",greenBg:"#1c2717",greenDim:"#3a5a2a",amber:"#d9b44a",amberBg:"#2b2410",red:"#e8605c",redBg:"#2e1713",teal:"#2cc9b8",tealDim:"#0c3b35",tealBg:"#0b2d29",orange:"#f0883e",orangeBg:"#2e190a",pink:"#ff77c8",yellow:"#f2d669",lime:"#8fd14f",cyan:"#22c1e0",indigo:"#7d7cf5",magenta:"#e05fd8",brown:"#b5794a",onSolid:"#fff",onBright:"#04110a",scrim:"rgba(0,0,0,0.6)",scrimStrong:"rgba(0,0,0,0.88)"};
 /** @type {import("react").CSSProperties} */
 const SZ2={fontSize:14,fontWeight:700,overflowWrap:"anywhere"};
@@ -205,6 +210,11 @@ export function vouchRowsFrom(rows,authors){
        setting real; this surface was missed. The missing-author fallback is unchanged. */return {id:row.id,fromId:row.from_id,hidden:row.hidden===true,from:a?pubNameRow(a):"A ClimbMatch member",avatar:a&&a.avatar,/* THE CLIMB THE VOUCH RESTS ON (0640), from the database: the log or crew trip the two share, never the name the voucher once typed. Its month, not its day -- a vouch can rest on a log its reader cannot open. */route:row.climb_name||"",routeId:typeof row.climb_route_id==="string"&&row.climb_route_id?row.climb_route_id:undefined,climbMonth:typeof row.climb_month==="string"&&/^\d{4}-\d{2}/.test(row.climb_month)?row.climb_month.slice(0,7):undefined,/* the day it was given WHERE THE READER IS: the first ten characters of created_at are the UTC day, which is tomorrow for a vouch given on a North American evening */date:row.created_at?localYmd(new Date(row.created_at)):"",ratings:parsed.ratings||{},skills:liveSkills(parsed.skills),text:parsed.text||"",practicedOn:typeof parsed.practicedOn==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(parsed.practicedOn)?parsed.practicedOn:undefined,wouldClimbAgain:parsed.wouldClimbAgain===true/* only an explicit YES: a one-tap vouch never asks, and `!==false` printed "Would climb again" under every one of them */};
   });
 }
+//
+// SECTION: UNIT FORMATTERS.
+// Everything shown to a climber goes through these (feet or metres, F or C, miles or km) so one Settings
+// choice changes every screen. `uImp()` asks whether the climber reads imperial.
+//
 const uImp=()=>UNITS!=="metric";
 const uRateN=v=>uImp()?Math.round(v):Math.round(v/3.28084);
 const uRateUnit=()=>uImp()?"ft/hr":"m/hr";
@@ -353,6 +363,11 @@ const CRAG_CATS=["trad","sport","toprope","aid","bouldering"];/* BASE OF THE CLI
 /* Two listed-area paths overlap when one is the other or sits inside it — the client-side form of the
    ltree `<@`/`@>` reach partners_in_area uses (0300). Paths are dotted ltree text ("usa.utah.ut_wasatch_range"). */
 function areaPathsOverlap(ps,qs){if(!Array.isArray(ps)||!Array.isArray(qs))return false;for(var i=0;i<ps.length;i++){var p=ps[i];if(!p)continue;for(var j=0;j<qs.length;j++){var q=qs[j];if(!q)continue;if(p===q||p.indexOf(q+".")===0||q.indexOf(p+".")===0)return true;}}return false;}
+//
+// SECTION: DISCIPLINE CATEGORIES.
+// `catOf` turns a route into its category (sport, trad, alpine...) and `tripOf` into the trip kind used by
+// the planner, so the rest of the app never re-derives either.
+//
 function catOf(r){const d=r.discipline==="rock"?(r.style||"Trad").toLowerCase():r.discipline;return d==="trad"&&climbsAPeak(r)?"alpine":(d==="mountaineering"||d==="scrambling")&&hasFifthClassGrade(r)?"alpine":d;}/* "Mountaineering is ONLY a walk-up" — a user rule (2026-10-08): a peak route whose own grade carries a YDS 5.x has rock-climbing pitches and is ALPINE, whatever the row says. The same holds for SCRAMBLING (2026-10-24): Monte Cristo's 5.6 chimney is a roped pitch, and The Mountaineers list it as a Basic Alpine Climb, not a scramble. The 5.x must sit in a grade field (distances such as "5.2 miles" are not grades); prose is NOT read here, only researched rows are relabelled for that. */function hasFifthClassGrade(r){if(!r)return false;return [r.grade,r.rockGrade,r.alpineGrade].some(function(g){return typeof g==="string"&&/(?<![\d.])5\.\d{1,2}[abcd]?[+-]?(?![\d])(?!\s*(?:mi\b|miles?\b|km\b|hrs?\b|hours?\b))/i.test(g);});}function climbsAPeak(route){if(!route)return false;const seed=(typeof MOUNTAINS!=="undefined"&&Array.isArray(MOUNTAINS))?MOUNTAINS.find(function(m){return m&&m.id===route.mountainId;}):null;const a=seed||route._dbArea||{};return String(a.areaType||"").toLowerCase()==="peak";}
 /* THE ROUTE PAGE LAYOUT: does this route take the CRAG page (Overview is what the climb IS; its Plan tab walks the way in, in PLAN_ORDER.crag, since 2026-12-02)? The crag disciplines, plus waterfall ice and crag mixed (lib/iceKind.js, the same test the Conditions tab reads; owner, 2026-12-02). Alpine ice and alpine mixed keep the alpine page. */function cragShaped(r){const c=catOf(r);return CRAG_CATS.includes(c)||iceCragShaped(r,c);}
 /* The route's disciplines, its PRIMARY (catOf) always first. The list used to win outright, so a row whose primary had been corrected kept its stale list: Monte Cristo, re-filed alpine, still showed only "Scrambling". A 5.x route is never also a scramble; "scramble" is an old spelling of the chip key. */function rDiscs(r){const c=catOf(r),five=hasFifthClassGrade(r);return [c].concat((r.disciplines||[]).map(function(d){return d==="scramble"?"scrambling":d;})).filter(function(d,i,a){return a.indexOf(d)===i&&!(five&&(d==="scrambling"||d==="mountaineering"));});}
@@ -376,6 +391,11 @@ function gradeLabel(r){return displayGrade(r);}
    only when the text is written in this discipline's own system: an "AI3" is not a "Class 3". */
 var _GV_NUMS={};
 var _GV_RX={yds:/5\.\d/,v:/\bV\s*-?\s*(\d|B|easy)/i,wi:/\bWI\s*\d/i,m:/\bM\s*\d/i,aid:/\b[AC]\d/i,"class":/\bclass\s*\d/i};
+//
+// SECTION: GRADE MATH AND CLIMB SUGGESTIONS.
+// Places a grade on its discipline's ladder, then builds a profile from what a climber has logged
+// (recent climbs count more) and uses it to rank "more like this" climbs for the suggestion rows.
+//
 function _gradeIdx(gl,g,d){var i=gl.indexOf(g);if(i>=0)return i;var rx=_GV_RX[gradeSystemForDiscipline(d)||"yds"];if(!g||!rx||!rx.test(g))return -1;var n=gradeNumFor(g,d);if(n==null)return -1;var nums=_GV_NUMS[d]||(_GV_NUMS[d]=gl.map(function(x){return rx.test(x)?gradeNumFor(x,d):null;}));var best=-1,bd=Infinity;for(var k=0;k<nums.length;k++){if(nums[k]==null)continue;var dd=Math.abs(nums[k]-n);if(dd<bd){bd=dd;best=k;}}return bd<=1?best:-1;}
 function routeGradeVal(r){var d=catOf(r);var gl=ADDR_GRADES[d]||ADDR_YDS;var i=_gradeIdx(gl,splitProtection(gradeLabel(r)).grade,d);return i<0?-1:i/gl.length;}
 function suggGainFt(r){return r.gainFt!=null?r.gainFt:(r.gain_ft!=null?r.gain_ft:null);}
@@ -488,6 +508,11 @@ function suggestTooBold(r){return /X/.test(suggestProt(r));}
 function rankSimilarRoutes(candidates,profile,opts){if(!profile)return [];var limit=(opts&&opts.limit)||5;var w=suggestWindow(profile.disc);return candidates.filter(function(r){return catOf(r)===profile.disc&&!suggestTooBold(r);}).map(function(r){var gv=routeGradeVal(r);var known=profile.gradeVal!=null&&gv>=0;var delta=known?gv-profile.gradeVal:0;var gd=known?Math.abs(delta):0.5;var af=suggGainFt(r);var ad=(profile.avgGainFt!=null&&af)?Math.min(1,Math.abs(af-profile.avgGainFt)/Math.max(profile.avgGainFt,500)):0.5;/* A climb whose grade is not on this scale (an AI3 couloir, to a climber whose alpine logs are 5.6 rock) is not "near your grade": with a centre to measure from, it is left out, not kept as filler. */return {r:r,out:profile.gradeVal!=null&&(gv<0||delta>w.up+1e-9||delta<-w.down-1e-9),score:gd*0.65+ad*0.35-_suggQuality(r)+(suggestProt(r)==="R"?0.03:0)};}).filter(function(x){return !x.out;}).sort(function(x,y){return x.score-y.score;}).slice(0,limit).map(function(x){return x.r;});}
 
 
+//
+// SECTION: TRIP KINDS, VOUCHES, SKILLS AND TRIP-REPORT TAGS.
+// The per-discipline trip defaults, the wording for vouches and skill levels, and the condition and
+// hazard tag lists a trip report can carry.
+//
 const TRIP={
  bouldering:{tier:"Session",accent:"#d9b38c",modules:["meet"],why:"Short problems, no rope — spotters and crash pads. Just get everyone there."},
  sport:{tier:"Roped climb",accent:"#39d353",modules:["meet"],why:"Pre-bolted and roped. The trust that matters here is the belay, not a gear list."},
@@ -637,6 +662,11 @@ const isRoadTag=t=>Object.prototype.hasOwnProperty.call(ROAD_LABEL,t);
 /* What one report says about the road, or null when it says nothing. `tone` colours the status. */
 function roadReportOf(a){if(!a)return null;const tags=a.condTags||[];const first=list=>list.find(p=>tags.indexOf(p[0])>=0)||null;const st=first(ROAD_STATUS);const _vs=ROAD_VEHICLE.filter(p=>tags.indexOf(p[0])>=0);const veh=_vs.length?[ROAD_VEHICLE[0][0],_vs.map(p=>p[1]).join(" and ")]:first(ROAD_LEGACY);const issues=ROAD_ISSUES.filter(p=>tags.indexOf(p[0])>=0).map(p=>p[1]);const note=a.roadNote?String(a.roadNote).trim():"";if(!st&&!veh&&!issues.length&&!note)return null;return {status:st?st[1]:null,tone:st?(st[0]===ROAD_STATUS[0][0]?"open":st[0]===ROAD_STATUS[1][0]?"gated":"closed"):null,vehicle:veh?veh[1]:null,issues,note};}
 
+//
+// SECTION: CONDITION TAGS AND SMALL TEXT HELPERS.
+// How recent a report must be to count, the tag groups each discipline offers, `ago()` ("3 days ago"),
+// and the helpers that list which facts a route is still missing.
+//
 const RECENT_DAYS=45;
 function ago(d){if(!d)return "";const t=new Date(d).getTime();if(isNaN(t))return "";const days=Math.floor((Date.now()-t)/86400000);if(days<=0)return "today";if(days===1)return "1d ago";if(days<7)return days+"d ago";if(days<30)return Math.floor(days/7)+"w ago";if(days<365)return Math.floor(days/30)+"mo ago";return Math.floor(days/365)+"y ago";}
 /* Whole LOCAL calendar days (audit of #4344): a date-only "2026-10-25" parsed as UTC midnight, so a report from exactly RECENT_DAYS days ago — or, on a US evening, one a day younger — fell outside the window the screen calls "the last 45 days". */function isRecent(d){if(!d)return false;const s=String(d);const t=/^\d{4}-\d{2}-\d{2}$/.test(s)?new Date(s+"T12:00:00"):new Date(s);if(isNaN(t.getTime()))return false;const day=new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime(),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();return Math.round((today-day)/86400000)<=RECENT_DAYS;}
@@ -675,6 +705,11 @@ function condMetricsFor(route){var c=catOf(route);/* WET ROCK IS ASKED ON EVERY 
 /* A fact counts as present whether it arrived as an array, a prose string, or an object. The DB has no `rack` column at all, so DB-backed routes always had an empty r.rack and every one of them advertised "Missing gear/rack" — even with a full gear list and detailed_rack written. */
 function _hasAny(v){if(!v)return false;if(Array.isArray(v))return v.length>0;if(typeof v==="string")return v.trim().length>0;return true;}
 function missingFacts(r){if(!r)return [];var m=[];if(!r.grade&&!r.commitment&&!r.alpineGrade&&!r.iceGrade)m.push("grade");/* A walk-up or Class 1-3 route has no rack (check:no-rack-class-1-3), and a mountaineering or hiking route has no climb length tile (TECHNICAL STATS): the prompt asks for what the page can hold (owner grilling 2026-12-02). */var _noRack=isNoRackClass(r),_cat=catOf(r),_walk=_cat==="mountaineering"||_cat==="hiking";/* catOf, not r.discipline: TECHNICAL STATS picks its tiles by catOf, and a mountaineering row with a 5.x grade reads as alpine there and DOES offer + Climb length. */if(!_hasAny(r.rack)&&!_hasAny(r.gear)&&!_hasAny(r.detailedRack)&&!_hasAny(r.proNeeds))m.push(_noRack?"gear":"gear/rack");if(!_walk&&!r.routeFt&&!r.pitches)m.push("length");if(!r.approach)m.push("approach");if(!r.descent&&!r.descentText)m.push("descent");if(!_hasAny(r.hazards)&&!_hasAny(r.objHaz))m.push("hazards");return m;}
+//
+// SECTION: PROSE AND MARKDOWN.
+// Route and profile text is stored as light markdown. `renderMD` turns it into React elements and
+// `mdToEditorHtml` / the editor helpers turn it back for editing.
+//
 function renderMD(text,tight){
   if(!text)return null;
   const lines=String(text).split("\n");
@@ -796,6 +831,11 @@ function caretToEnd(el){try{el.focus({preventScroll:true});var r=document.create
 /* THE CAVEAT MUST SURVIVE THE DOWNLOAD. Split out of gpxDownload so the FILE can be asserted on:
    the download half calls Blob and document inside a try/catch, so a probe that called it got the
    exception swallowed and could never read what was written. check:gpx-caveats renders this. */
+//
+// SECTION: GPX EXPORT AND WAYPOINTS.
+// Builds the downloadable GPX file and defines the waypoint types, their colours and icons, the
+// spellings they are matched under, and the checks that decide whether a pin can be drawn.
+//
 function buildGpx(r,overridePts,overrideName){/* The file carries a RECORDED track or none: a stored line that is only the pins joined up is left out, so the download is pins only (owner, 2026-10-25). */const pts=(overridePts&&overridePts.length)?overridePts:(recordedTrackPts(r&&r.gpxPts,r&&r.waypoints)||[]);/* "Download GPX (waypoints only)" is offered for a route with placed pins and no track, and used to download NOTHING: an empty track returned "" here. A pins-only file is a valid GPX — it just has no <trk>. */if(!pts.length&&!((r&&r.waypoints)||[]).some(wpPlaced))return "";
   /* `<desc>` may not strip its own punctuation the way a name can -- these are sentences, so & < >
      are ESCAPED rather than deleted. */
@@ -1103,6 +1143,11 @@ function trailheadPoint(route){
 function guessWpType(name){const n=(name||"").toLowerCase();if(/trail\s*head|\bth\b|parking|gate/.test(n))return "Trailhead";if(/camp|bivy/.test(n))return "Campsite";if(/summit|peak|\btop\b/.test(n))return "Summit";if(/water|creek|spring|stream|lake/.test(n))return "Water";if(/junction|fork|split|trail/.test(n))return "Junction";if(/hazard|danger|crevasse|rockfall/.test(n))return "Hazard";if(/topout|top-out/.test(n))return "Topout";return "Junction";}
 function parseGpxText(text){try{const doc=new DOMParser().parseFromString(text,"application/xml");if(doc.getElementsByTagName("parsererror").length)return null;const num=function(v){const n=parseFloat(v);return isNaN(n)?null:n;};const wpts=Array.from(doc.getElementsByTagName("wpt")).map(function(el){const lat=num(el.getAttribute("lat")),lon=num(el.getAttribute("lon"));if(lat==null||lon==null)return null;const nameEl=el.getElementsByTagName("name")[0];const eleEl=el.getElementsByTagName("ele")[0];const nm=nameEl?nameEl.textContent.trim():"";const elev=eleEl?num(eleEl.textContent):null;return {lat:lat,lng:lon,name:nm,elev:elev!=null?Math.round(elev*3.28084):null,type:guessWpType(nm)};}).filter(Boolean);const trkpts=Array.from(doc.getElementsByTagName("trkpt")).map(function(el){const lat=num(el.getAttribute("lat")),lon=num(el.getAttribute("lon"));if(lat==null||lon==null)return null;const eleEl=el.getElementsByTagName("ele")[0];const elev=eleEl?num(eleEl.textContent):null;return [lat,lon,elev!=null?Math.round(elev*3.28084):null];}).filter(Boolean);if(!wpts.length&&!trkpts.length)return null;const _t0=(function(){const el=doc.getElementsByTagName("trkpt")[0];const te=el&&el.getElementsByTagName("time")[0];const v=te&&te.textContent?te.textContent.trim():"";return v&&!isNaN(Date.parse(v))?v:null;})();const _times=Array.from(doc.getElementsByTagName("trkpt")).filter(function(el){return num(el.getAttribute("lat"))!=null&&num(el.getAttribute("lon"))!=null;}).map(function(el){const te=el.getElementsByTagName("time")[0];const v=te&&te.textContent?Date.parse(te.textContent.trim()):NaN;return isNaN(v)?null:v;});return {waypoints:wpts,track:trkpts,startedAt:_t0,times:_times.length===trkpts.length?_times:null};}catch(e){return null;}}
 const _ASPECT_TOK={N:"N",S:"S",E:"E",W:"W",NE:"NE",NW:"NW",SE:"SE",SW:"SW",NNE:"NE",ENE:"NE",ESE:"SE",SSE:"SE",SSW:"SW",WSW:"SW",WNW:"NW",NNW:"NW",NORTH:"N",SOUTH:"S",EAST:"E",WEST:"W",NORTHEAST:"NE",NORTHWEST:"NW",SOUTHEAST:"SE",SOUTHWEST:"SW",NORTHEASTERLY:"NE",NORTHWESTERLY:"NW",SOUTHEASTERLY:"SE",SOUTHWESTERLY:"SW",NORTHERLY:"N",SOUTHERLY:"S",EASTERLY:"E",WESTERLY:"W",NORTHERN:"N",SOUTHERN:"S",EASTERN:"E",WESTERN:"W"};
+//
+// SECTION: SUN, ASPECT AND ROUTE FILTERS.
+// Which way a wall faces, whether it has sun right now, and `passesFilters`, the one test the Climbs
+// filter sheet applies to a route. Followed by small shared lists (levels, months, pronouns).
+//
 function aspectDirs(str){const d=new Set();((str||"").toUpperCase().replace(/[\s-]+/g," ").match(/[A-Z]+/g)||[]).forEach(function(tok){const hit=_ASPECT_TOK[tok];if(hit)hit.split("").forEach(function(x){d.add(x);});});return d;}
 function sunReadout(aspect,disc){var _open=["scrambling","mountaineering","alpine"].indexOf(disc)>=0;if(_open){var _snowy=disc==="mountaineering"||disc==="alpine";var _dh=(function(){var n=new Date();return n.getHours()+n.getMinutes()/60;})();var _day=_dh>=6&&_dh<20.5;if(!_day)return {sunNow:false,line:(_snowy?"Open snow and glacier with no shade once the sun is up — direct sun for most of the daylight hours. The snow throws back intense UV and glare and softens by midday, so climb on a hard overnight freeze and be off the upper slopes early.":"Open terrain with little natural shade — direct sun for most of the daylight hours. Carry sun protection and water, and start early to stay ahead of the afternoon heat.")};return {sunNow:true,line:_snowy?"Where the line crosses snow or glacier, expect direct sun for most of the day. The snow throws back intense UV and glare and softens by midday, so climb on a hard overnight freeze and be off the upper slopes early.":"Open terrain with little natural shade — in direct sun for most of the day. Carry sun protection and water, and start early to stay ahead of the afternoon heat."};}const d=aspectDirs(aspect),now=new Date(),h=now.getHours()+now.getMinutes()/60;/* "varied"/"varies"/"Variable"/"Mixed" — 13 live rows — parse to no direction and would otherwise fall into the north-facing branch below and be told they never catch sun. Unknown is not north-facing. */if(!d.size)return {sunNow:null,line:"The aspect on file for this route isn't specific enough to work out sun and shade timing. Check the route description or a recent trip report."};const dir=d.has("S")?"S":d.has("E")?"E":d.has("W")?"W":d.has("N")?"N":"";const win={E:[6,12.5],S:[8.5,16.5],W:[12,20.5]}[dir];const fmt=t=>{const hh=Math.floor(t),mm=Math.round((t-hh)*60),ap=hh>=12?"pm":"am",h12=hh%12||12;return mm?`${h12}:${String(mm).padStart(2,"0")}${ap}`:`${h12}${ap}`;};if(!win)return {sunNow:false,line:"Shaded all day — this wall never catches direct sun, so it stays cool in summer and cold in winter."};const sunNow=h>=win[0]&&h<win[1];let line;if(sunNow)line=`Direct sun until about ${fmt(win[1])}, when it drops into shade. Want shade? Get on it before ~${fmt(win[0])}.`;else if(h<win[0])line=`Shaded now and stays shaded until about ${fmt(win[0])}, then sun until ~${fmt(win[1])} — a good morning-shade window.`;else line=`Shaded now and for the rest of the day — the sun came off it around ${fmt(win[1])}.`;return {sunNow,line};}
 function sunNow(aspect){const d=aspectDirs(aspect);const dir=d.has("S")?"S":d.has("E")?"E":d.has("W")?"W":d.has("N")?"N":"";if(!dir)return null;if(dir==="N")return false;const now=new Date(),h=now.getHours()+now.getMinutes()/60,win={E:[6,12.5],S:[8.5,16.5],W:[12,20.5]}[dir];return win?(h>=win[0]&&h<=win[1]):false;}
@@ -1134,6 +1179,11 @@ const genderPronouns=(g,p)=>[genderLabel(g),pronounsLabel(p)].filter(Boolean).jo
 const FALLBACK_AV="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='100'%20height='100'%3E%3Crect%20width='100'%20height='100'%20fill='%231c2330'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='16'%20fill='%2336322c'/%3E%3Crect%20x='24'%20y='60'%20width='52'%20height='40'%20rx='16'%20fill='%2336322c'/%3E%3C/svg%3E";
 const FALLBACK_COVER="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='700'%20height='300'%3E%3Crect%20width='700'%20height='300'%20fill='%231a1916'/%3E%3Cpath%20d='M0,300%20260,110%20380,200%20520,90%20700,300%20Z'%20fill='%230d2044'/%3E%3C/svg%3E";
 const onImgErr=fb=>e=>{const orig=fromThumb(e.target.src);if(orig){e.target.src=orig;return;}e.target.onerror=null;e.target.src=fb;};/* a resized photo the renderer refused falls back to the ORIGINAL first (lib/photoThumb.js) */
+//
+// SECTION: SEED DATA (areas and routes).
+// `MOUNTAINS` is the area tree (parentId links), `ROUTES` the in-memory climbs. They are the fallback when
+// the database is off; with the database on, areas and routes come from Supabase instead.
+//
 const MOUNTAINS=[
   {id:"world",lat:20,lng:0,name:"World",region:"Global",areaType:"world",parentId:null,blurb:"The full climbing index — drill down by country, then region, to a crag or peak."},
   {id:"usa",lat:39.83,lng:-98.58,name:"United States",region:"North America",areaType:"country",parentId:"world",blurb:"Climbing across the United States, organized by state."},
@@ -1328,6 +1378,11 @@ ROUTES.forEach(r=>{if(!ids.has(r.mountainId))out.push('route "'+r.id+'" -> unkno
 if(out.length)console.warn("[area-tree] "+out.length+" MP-hierarchy issue(s):\n  "+out.join("\n  "));return out;}
 try{if(import.meta&&import.meta.env&&import.meta.env.DEV)auditAreaData();}catch(e){}
 /* SEED_CLIMBERS is a GUARD FIXTURE (check:match-percent scores compat() over it); the app reads only CLIMBERS, which is empty. */
+//
+// SECTION: CLIMBERS AND THE SIGNED-IN USER.
+// `CLIMBERS` is other people, `ME` is the current user (App copies its state back onto `ME` each render;
+// do not write to `ME` directly). `RISK_LEVELS` is the appetite for risk a climber can pick.
+//
 const SEED_CLIMBERS=[
   {id:1,online:true,name:"Alex Torres",username:"alextorres",instagram:"alex.sends",showName:true,age:28,location:"Salt Lake City, UT",lat:40.760,lng:-111.891,avatar:"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=300&fit=crop&crop=face",level:"Advanced",years:6,disciplines:["sport","trad","alpine","scrambling","ice"],sportGrade:"5.12b",tradGrade:"5.10d",boulderGrade:"V6",iceGrade:"WI4",bio:"Weekend warrior who lives for the Wasatch. Safety-first mindset — I never rush a climb.",philosophy:"Slow is smooth, smooth is fast.",verified:true,objectiveIds:["olympus_wf","kings_hf","octopussy"],hikingSpeedFtHr:1400,technicalSpeedFtHr:380,vehicle:"4WD Truck",gear:["60m dry rope","Full trad rack .1–4","Grigri","12 quickdraws","Helmet","Ice axes"],cams:[".1",".2",".3",".4",".5",".75","1","2","3","4"],certifications:["Wilderness First Responder","AMGA Top Rope","CPR/AED"],belayDevices:{grigri:"Expert",atc:"Expert"},communityVouches:12,routesLogged:89,vertYr:68000,daysYr:58,stats:{peaks:{life:24,yr:5},sends:{rock:{life:240,yr:34},sport:{life:170,yr:25},trad:{life:70,yr:9},alpine:{life:16,yr:4},ice:{life:22,yr:5},scrambling:{life:30,yr:6}},onsights:{rock:{life:54,yr:9},sport:{life:42,yr:7},trad:{life:12,yr:2}}},floatPlanEnabled:true,emergencyContact:"Maria Torres · (801) 555-0101",photos:["https://images.unsplash.com/photo-1551632811-561732d1e306?w=400&h=280&fit=crop","https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&h=280&fit=crop","https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=280&fit=crop"],riskTolerance:"moderate",resumePublic:true,
    vouches:[{from:"Maya Chen",avatar:"https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=60&h=60&fit=crop&crop=face",route:"West Face, Mt Olympus",date:"2024-06-15",ratings:{belay:5,communication:5,punctuality:5,gear:5,fitness:5,safety:5},skills:["glacier","selfarrest"],text:"Alex caught a high-factor fall on P4 without flinching. Smooth, calm belay. Gear always organized. One of the safest partners I've ever had.",wouldClimbAgain:true},{from:"Jordan Park",avatar:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face",route:"Supercrack",date:"2023-10-08",ratings:{belay:5,communication:4,punctuality:5,gear:5,fitness:5,safety:5},skills:["rappel","navigation"],text:"Solid desert crack climber. Reads terrain well, communicates beta clearly. Punctual and prepared.",wouldClimbAgain:true}]},
@@ -1437,6 +1492,11 @@ const PRE_QS=[{id:"physical",category:"Fitness",question:"How do you feel about 
 // So every distance filter is gated on this: with no location the filter is not applied at
 // all, and the UI says why, rather than inventing an answer in either direction.
 const haveMyLoc=()=>ME&&ME.lat!=null&&ME.lng!=null;
+//
+// SECTION: PARTNER MATCHING AND RELIABILITY.
+// `gn` turns a grade into a number, `compatParts` scores each match term, and `compat` blends them into
+// the 20-99 match percent. `compatWhy` explains the score in words.
+//
 function distMiles(a,b){const R=3958.8,dLat=(b.lat-a.lat)*Math.PI/180,dLon=(b.lng-a.lng)*Math.PI/180;const x=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLon/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
 function rapStr(v){if(v==null)return null;if(typeof v==="object"){const n=v.count!=null?v.count:null;const len=v.lengthM!=null?v.lengthM+"m":(v.lengthFt!=null?v.lengthFt+"ft":(v.length!=null?v.length:null));if(n!=null&&len)return n+" × "+len;if(n!=null)return String(n);if(len)return len;return null;}return String(v);}
 function gn(g){if(!g)return 7.5;const m=g.match(/5\.(\d+)([a-d]?)/);if(m)return parseInt(m[1])+(m[2]?("abcd".indexOf(m[2])+1)/4:0.5);const wi=g.match(/(?:WI|AI)\s*(\d+(?:\.\d+)?)/i);if(wi)return 6+parseFloat(wi[1]);const mx=g.match(/M\s*(\d+(?:\.\d+)?)/i);if(mx)return 7+parseFloat(mx[1])*0.6;const aid=g.match(/[AC]\s*(\d)/i);if(aid)return 8+parseInt(aid[1]);return 7.5;}
@@ -1529,6 +1589,11 @@ function compatSummary(a,b,areaNames){a=a||{};b=b||{};var by={};compatParts(a,b)
 function compatUnknown(a,b){a=a||{};b=b||{};var n=0;var ad=Array.isArray(a.disciplines)?a.disciplines:[],bd=Array.isArray(b.disciplines)?b.disciplines:[];if(!ad.length||!bd.length)n++;var ao=Array.isArray(a.objectiveIds)?a.objectiveIds:[],bo=Array.isArray(b.objectiveIds)?b.objectiveIds:[];/* WHERE YOU CLIMB is one signal with two sources: mountain objectives OR listed areas (0300). A crag climber with listed areas and no alpine objective is not "unknown". */var aa=Array.isArray(a.partnerAreaPaths)?a.partnerAreaPaths:[],ba=Array.isArray(b.partnerAreaPaths)?b.partnerAreaPaths:[];/* ...but only a COMPARABLE pair counts (retest 2026-11-18): objectives against objectives, or areas against areas. One climber with only mountain objectives and one with only listed areas share nothing either term can score -- both lines read "not ... by both of you" -- and counting it known under-stated "limited info" and could show a % three unknowns deep. */if(!((ao.length&&bo.length)||(aa.length&&ba.length)))n++;/* PACE THROUGH paceOf(), as compatParts() scores it: a signed-in climber's own pace lives in MY_PACE, not on ME, so reading the field counted every signed-in viewer's pace as missing -- "based on limited info" on a card whose every line had an answer, and one unknown nearer to hiding the % (browser pass 2026-11-18). */if(!paceOf(a)||!paceOf(b))n++;if(!availOf(a).length||!availOf(b).length)n++;return n;}
 /* THE PACK SLOWS THE WALK SMOOTHLY, not in steps (owner's note, 2026-11-26: "does changing the pack weight ... affect the timing? From what I see it doesn't"). It used to be three tiers -- none up to 8 kg, 8% slower to 15 kg, 15% past it -- so every pack from 18 to 33 lb read the same time, and the one step at 15 kg jumped 8%. Load studies find speed falling about linearly with load (Mountain Tactical Institute: roughly 1% per 1% of body weight on the flat, more uphill), so the pace now falls ~0.9% per kg from an empty pack: anchored so the default 10 kg is EXACTLY the old 0.92 the route-time audits were calibrated at, 20 kg 0.85, 30 kg 0.79. Capped at 45 kg, past which no estimate is honest. */
 const PACK_SLOW_PER_KG=(1/0.92-1)/10;function packPace(packKg){const kg=Math.min(45,Math.max(0,+packKg||0));return 1/(1+PACK_SLOW_PER_KG*kg);}
+//
+// SECTION: PLANNER TIME ESTIMATES.
+// `scarfHrs` is the walking time (distance, gain, fitness, pack weight); `techHrs` is the climbing time,
+// pitch by pitch with a slowdown by grade. Together they give the planner's trip length.
+//
 function scarfHrs(distKm,gainM,lossM,fit,packKg){distKm=+distKm||0;gainM=+gainM||0;lossM=+lossM||0;const fm={beginner:{sx:3.5,sy:400,sz:600},intermediate:{sx:4.8,sy:600,sz:800},advanced:{sx:5.5,sy:750,sz:900},expert:{sx:6.5,sy:900,sz:1000}};const f=fm[fit]||fm.intermediate;const pp=packPace(packKg);return(distKm/(f.sx*pp))+(gainM/(f.sy*pp))+(lossM/(f.sz*pp));}
 /* What parties ACTUALLY took, from their own logs.
  *
@@ -1655,6 +1720,11 @@ const normTag=t=>{var s=String(t).trim();return s?s.charAt(0).toUpperCase()+s.sl
    profile has neither, and printing them yields "undefined · 0" (#715). Say what is actually
    known instead. */
 const climberLine=c=>{if(!c)return "";if(c._conn||c._real||c._profile||typeof c.id==="string")return [c.location||null,c.username?("@"+c.username):null].filter(Boolean).join(" · ")||"On ClimbMatch";return c.level||"Climber";};
+//
+// SECTION: CONDITIONS CONSENSUS.
+// Weights each trip report by its author's trust and how recent it is, then summarises the top
+// condition tags, hazards and best months for a route. Derived on the fly, never stored.
+//
 function buildConsensus(activity){if(!activity||!activity.length)return null;const wOf=it=>it.crewId?1:0.72;const byMonth={};activity.forEach(a=>{if(!a.date)return;const mo=new Date(String(a.date).slice(0,10)+"T12:00:00").getMonth();if(isNaN(mo))return;if(!byMonth[mo])byMonth[mo]={count:0,stars:0,rated:0};byMonth[mo].count++;if(a.stars>0){byMonth[mo].rated++;byMonth[mo].stars+=a.stars;}});const _rated=activity.filter(a=>a&&a.stars>0);const avgStars=_rated.length?_rated.reduce((s,a)=>s+a.stars,0)/_rated.length:0;const allTags={};/* WHO said each tag, one entry per report, so the Reports tab can say "3 of 5 reports" and open the row to its reporters. topTags' pct is a WEIGHTED share (a crew report counts for more), which read as a share of reports under a heading that counted reports. */const tagWho={};let wTot=0;activity.forEach(a=>{const w=wOf(a);wTot+=w;(a.condTags||[]).forEach(t=>{t=normTag(t);allTags[t]=(allTags[t]||0)+w;const who=tagWho[t]=tagWho[t]||[];if(who[who.length-1]!==a)who.push(a);});});const tagTally=Object.keys(tagWho).map(t=>{const rs=tagWho[t].slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));return{label:t,count:rs.length,lastDate:rs[0].date||null,reports:rs.map(a=>({user:a.user,avatar:a.avatar,date:a.date||null}))};}).sort((a,b)=>b.count-a.count||String(b.lastDate||"").localeCompare(String(a.lastDate||"")));const topTags=Object.entries(allTags).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([t,w])=>({tag:t,pct:Math.min(100,Math.round(w/wTot*100))}));const bestMonths=Object.entries(byMonth).filter(([,v])=>v.rated&&v.stars/v.rated>=4).map(([m])=>MONTHS[parseInt(m)]);const confidence=activity.length>=5?"high":activity.length>=3?"medium":"low";const recentReports=activity.filter(a=>isRecent(a.date)).sort((a,b)=>(b.date||"").localeCompare(a.date||""));const rTags={};let rTot=0;recentReports.forEach(a=>{const w=wOf(a);rTot+=w;(a.condTags||[]).forEach(t=>{t=normTag(t);rTags[t]=(rTags[t]||0)+w;});});const recentTags=rTot?Object.entries(rTags).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([t,w])=>({tag:t,pct:Math.min(100,Math.round(w/rTot*100))})):[];/* VOTES NEVER HIDE A REPORTED HAZARD (owner, 2026-12-09): the card lists every hazard a recent report tagged. "Gone now" votes used to clear tags from it and print them as "Reported cleared", and each rule for which votes answered which report hid a fresh one somewhere (code reviews of #4204, #4275, #4295). The votes are a tally beside the hazard on the Reports tab. */const hazards=recentReports.filter(a=>(a.condTags||[]).some(t=>isHazardTag(t))).map(a=>({user:a.user,avatar:a.avatar,date:a.date,tags:(a.condTags||[]).filter(t=>isHazardTag(t))})).slice(0,4);const lastDate=activity.map(a=>a.date).filter(Boolean).sort().slice(-1)[0]||null;const verifiedCount=activity.filter(a=>{const ra=realAuthor(a._authorId);if(ra)return ra.verified===true;if(a._authorId)return false;const au=seedAuthor(a.user);return au&&au.verified;}).length;const photos=(activity.flatMap(a=>(a.photos||[]).map(p=>({url:typeof p==='string'?p:p.url,user:a.user,avatar:a.avatar,date:a.date})))).slice(0,12);var _CF=["tempF","carToCar","snow","water","bugs","trail","freezingFt","freezing","snowDepth","seepage","mud","protection","crowds"];var condAgg={};_CF.forEach(function(k){var vals=activity.filter(function(a){return a.cond&&a.cond[k]!=null&&a.cond[k]!=="";}).map(function(a){return{val:a.cond[k],w:wOf(a),date:a.date,recent:isRecent(a.date)};});if(!vals.length)return;var pool=vals.filter(function(v){return v.recent;});/* stale: nothing in the last RECENT_DAYS, so the value below comes from older reports. It is still shown -- an old answer beats none -- but the panel must SAY it is old rather than file it under "now". */var stale=!pool.length;if(!pool.length)pool=vals;var _newest=pool.map(function(v){return v.date;}).filter(Boolean).sort().slice(-1)[0]||null;if(k==="tempF"||k==="freezingFt"){pool=pool.filter(function(v){return isFinite(parseFloat(v.val));});if(!pool.length)return;var ws=pool.reduce(function(s,v){return s+v.w;},0);var mean=pool.reduce(function(s,v){return s+parseFloat(v.val)*v.w;},0)/ws;/* a freezing level is an ELEVATION in feet; averaged to the nearest 100 ft, since nobody reads one closer than that */condAgg[k]={value:k==="freezingFt"?Math.round(mean/100)*100:Math.round(mean),n:pool.length,mostRecent:_newest,stale:stale};}else if(k==="carToCar"){var srt=vals.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date));});condAgg[k]={value:srt[0].val,n:vals.length,mostRecent:srt[0].date||null,stale:!isRecent(srt[0].date)};}else{var tal={};pool.forEach(function(v){tal[v.val]=(tal[v.val]||0)+v.w;});var winner=Object.entries(tal).sort(function(a,b){return b[1]-a[1];})[0][0];var agree=pool.filter(function(v){return v.val===winner;});var dates=agree.map(function(v){return v.date;}).filter(Boolean).sort();condAgg[k]={value:winner,n:agree.length,mostRecent:dates.length?dates[dates.length-1]:null,stale:stale};}});return{avgStars,ratedCount:_rated.length,topTags,tagTally,bestMonths,byMonth,confidence,reportCount:activity.length,hazards,lastDate,verifiedCount,recentTags,recentCount:recentReports.length,conditions:condAgg,photos};}
 
 
@@ -1673,6 +1743,11 @@ const DISC_GEAR={
 };
 
 
+//
+// SECTION: CREWS.
+// A crew is Ready when everyone confirmed has acked the same proposed day. `datesAgreed` and
+// `agreedDate` answer that; the helpers below cover membership, who may read the chat, and `crewStage`.
+//
 function datesAgreed(c){if(!c)return false;const ds=(c.dates&&c.dates.length)?c.dates:(c.date?[c.date]:[]);if(!ds.length)return false;const need=[...new Set([0,...(c.members||[]).filter(m=>m.status==="confirmed").map(m=>m.climberId)])];if(c.dayAcks){return ds.some(d=>{const a=c.dayAcks[d]||[];return need.every(id=>a.includes(id));});}const a=c.dateAcks||[];return need.every(id=>a.includes(id));}
 function relTime(ts){if(!ts)return "";var d=Date.now()-ts;var m=Math.floor(d/60000);if(m<1)return "now";if(m<60)return m+"m";var h=Math.floor(m/60);if(h<24)return h+"h";var dy=Math.floor(h/24);if(dy===1)return "yesterday";if(dy<7)return dy+"d";return new Date(ts).toLocaleDateString(DLOCALE,{month:"short",day:"numeric"});}
 /* THE DAY THAT WAITS ONLY ON YOU: every other confirmed member can make it and you have not answered. A climber
@@ -2098,6 +2173,11 @@ const availOf=c=>{if(c&&Array.isArray(c.availWeek)&&c.availWeek.length)return av
 const availMatch=(A,B)=>{if(!A||!A.length||!B||!B.length)return true;if(A.indexOf("flexible")>=0||B.indexOf("flexible")>=0)return true;return A.some(x=>B.indexOf(x)>=0);};
 const availLabel=k=>{const o=AVAIL_OPTS.find(x=>x[0]===k);return o?o[1]:k;};
 const DOW=[["mon","Mon","M"],["tue","Tue","T"],["wed","Wed","W"],["thu","Thu","T"],["fri","Fri","F"],["sat","Sat","S"],["sun","Sun","S"]];
+//
+// SECTION: AVAILABILITY, SAFETY ALIGNMENT AND FLOAT PLANS.
+// Which days a climber is free, whether a crew has answered its safety questions, and the plain-text
+// float plan a climber can send.
+//
 const weekOf=c=>{if(c&&Array.isArray(c.availWeek)&&c.availWeek.length)return c.availWeek;const a=availOf(c);const out=[];if(a.indexOf("flexible")>=0){DOW.forEach(d=>{out.push(d[0]+"_am");out.push(d[0]+"_pm");});return out;}if(a.indexOf("weekends")>=0)["sat","sun"].forEach(d=>{out.push(d+"_am");out.push(d+"_pm");});if(a.indexOf("weekday_am")>=0)["mon","tue","wed","thu","fri"].forEach(d=>out.push(d+"_am"));if(a.indexOf("weekday_pm")>=0)["mon","tue","wed","thu","fri"].forEach(d=>out.push(d+"_pm"));return out;};
 const hasSlot=(c,d,p)=>weekOf(c).indexOf(d+"_"+p)>=0;
 /* PARTNER SEARCH's availability chips: weekends split AM/PM like weekdays. They match the WEEK GRID (weekOf), which is
@@ -2173,6 +2253,11 @@ function floatPlanText(form,coords){var f=form||{};return "FLOAT PLAN — "+(f.r
 function parseFloatPlanText(text){var t=String(text||"").replace(/\r/g,"");var m=t.match(/^FLOAT PLAN — (.*)\n/);if(!m||!/\nHARD RETURN: /.test(t))return null;var val=function(v){v=(v||"").trim();return v==="—"?"":v;};var out={route:val(m[1])==="climb"?"":val(m[1])};var lines=t.split("\n");FP_LINES.concat([["contact","Emergency contact"]]).forEach(function(l){var hit=lines.find(function(x){return x.indexOf(l[1]+": ")===0;});out[l[0]]=hit?val(hit.slice(l[1].length+2)):"";});var c=t.match(/\nObjective coords: (-?\d+(?:\.\d+)?), (-?\d+(?:\.\d+)?)(?: \((.*)\))?\n/);out.coords=c?{lat:parseFloat(c[1]),lng:parseFloat(c[2]),name:c[3]||""}:null;var n=t.match(/\nNotes: ([\s\S]*?)\n(?=If not back by)/);out.notes=n?n[1].trim():"";return out;}
 function floatPlanState(defaults){return {form:Object.assign({route:"",partner:"",party:"",vehicle:"",lot:"",depart:"",ret:"",comms:"",contact:"",notes:""},defaults||{}),saved:false,checkedIn:false};}
 
+//
+// SECTION: AREA TREE HELPERS AND SEARCH.
+// `inArea` walks parents to test membership, `areaPathNames` builds the breadcrumb, `fuzzyMatch` is the
+// search test.
+//
 function inArea(mid,sid){if(!sid)return true;let m=MOUNTAINS.find(x=>x.id===mid),_g=0;while(m&&_g++<64){if(m.id===sid)return true;m=m.parentId?MOUNTAINS.find(x=>x.id===m.parentId):null;}return false;}
 function _lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let prev=Array.from({length:n+1},(_,i)=>i),cur=new Array(n+1);for(let i=1;i<=m;i++){cur[0]=i;for(let j=1;j<=n;j++){const cost=a[i-1]===b[j-1]?0:1;cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+cost);}const t=prev;prev=cur;cur=t;}return prev[n];}
 function _tol(w){return w.length<=4?1:w.length<=7?2:3;}
@@ -2322,6 +2407,11 @@ function _agreeSet(v){
   if(!Array.isArray(v))return _agreeJson(v);
   return "["+v.map(_agreeJson).slice().sort().join(",")+"]";
 }
+//
+// SECTION: CONTRIBUTIONS AND ITINERARIES.
+// Helpers that decide when two climbers' suggested edits agree (so they count together), and that
+// convert itineraries between what is stored and what the climber sees and shares.
+//
 function sameEditValue(k,a,b){if(k==="waypoints"){if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)return false;return a.every(function(w,i){return wpClose(w,b[i]);});}if(k==="pitchDetail"){if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)return false;/* Every key the pitch editor collects, not just three: two climbers who agree on the grade, gear and length but describe a different anchor or crux are not sending the same table (0307–0309: the owner's queue clusters on this). */return a.every(function(p,i){var q=b[i]||{};return normEditStr(p.grade||"")===normEditStr(q.grade||"")&&normEditStr(p.gear||"")===normEditStr(q.gear||"")&&numsClose(p.lengthM||0,q.lengthM||0,0.1,3)&&normEditStr(p.note||p.notes||"")===normEditStr(q.note||q.notes||"")&&normEditStr(p.anchor||"")===normEditStr(q.anchor||"")&&Number(p.bolts||0)===Number(q.bolts||0)&&!!p.crux===!!q.crux;});}if(NUM_FIELD_TOL[k])return numsClose(a,b,NUM_FIELD_TOL[k][0],NUM_FIELD_TOL[k][1]);/* NESTED numbers compare EXACTLY through _agreeJson, because JSON.stringify(4.8) and
    JSON.stringify(4.9) are different strings. NUM_FIELD_TOL only reaches top-level field keys, so
    an approach variant measured at 4.8 and 4.9 miles was two clusters for one walk — the precise
@@ -2546,6 +2636,10 @@ function challengeKeys(l,r){if(!l||l.scoutOnly||l.tickType==="Conditions")return
 /* `opts.year` counts only logs dated in that year; `opts.before` only logs dated before Jan 1 of that year (a NEW HARDEST GRADE beats that); neither, the lifetime. */
 /** @param {ReadonlyArray<object>|null|undefined} logs @param {((id: string|number) => object|null|undefined)|null|undefined} routeById @param {{year?: string|number, before?: string|number}} [opts]
     @returns {{climbs: number, pitches: number, days: number, areas: number, states: number, partners: number, routes: number, multipitch: number, by: Record<string, number>, fams: Record<string, number>, sends: Record<string, Array<{n: number, grade: string}>>, best: Record<string, {n: number, grade: string}>}} */
+//
+// SECTION: LOGBOOK STATS, TICK LISTS AND BADGES.
+// Turns a climber's logs into challenge progress, curated tick lists and earned badges.
+//
 function challengeStats(logs,routeById,opts){var o=opts||{},yr=o.year!=null?String(o.year):null,bf=o.before!=null?String(o.before):null;var rOf=function(id){return routeById?routeById(id):ROUTES.find(function(x){return x.id===id;});};var ls=(logs||[]).filter(function(l){if(!l||l.scoutOnly||l.tickType==="Conditions")return false;var y=(_logDay(l)||"").slice(0,4);if(yr&&y!==yr)return false;if(bf&&!(y&&y<bf))return false;return true;});var S={days:{},areas:{},states:{},partners:{},routes:{},multi:{},by:{},fams:{},grades:{}};ls.forEach(function(l){var k=challengeKeys(l,rOf(l.routeId));if(!k)return;if(k.day)S.days[k.day]=1;k.partners.forEach(function(p){S.partners[p]=1;});if(k.area)S.areas[k.area]=1;if(k.state)S.states[k.state]=1;if(k.fam)S.fams[k.fam]=1;if(k.pitched)S.fams.multipitch=1;if(!k.route)return;S.routes[k.route]=1;if(k.fam)(S.by[k.fam]=S.by[k.fam]||{})[k.route]=1;if(k.multi)S.multi[k.multi]=1;if(k.grade){var g=(S.grades[k.grade.disc]=S.grades[k.grade.disc]||{});if(!g[k.route]||g[k.route].n<k.grade.n)g[k.route]={n:k.grade.n,grade:k.grade.grade};}});var cnt=function(m){return Object.keys(m).length;};var by={};Object.keys(S.by).forEach(function(f){by[f]=cnt(S.by[f]);});var sends={},best={};Object.keys(S.grades).forEach(function(d){var arr=Object.keys(S.grades[d]).map(function(id){return S.grades[d][id];});sends[d]=arr;arr.forEach(function(x){if(!best[d]||x.n>best[d].n)best[d]=x;});});return {climbs:ls.length,pitches:pitchesClimbed(ls,routeById),days:cnt(S.days),areas:cnt(S.areas),states:cnt(S.states),partners:cnt(S.partners),routes:cnt(S.routes),multipitch:cnt(S.multi),by:by,fams:S.fams,sends:sends,best:best};}
 function AreaView({area,onOpenArea,countIn,booked,onBook,onMap,onFinder,onObjectives,onAllAreas,onQuickMatch}){
   const children=areaSort(MOUNTAINS.filter(m=>m.parentId===area.id),countIn);
@@ -2594,6 +2688,11 @@ const placeMatchesLog=(p,log,o)=>{if(!p||!log)return false;if(p.kind==="route")r
 
 const _discIconCache={};
 function getDiscIconMarkup(d,sz){const key=d+":"+sz;if(!_discIconCache[key])_discIconCache[key]=renderToStaticMarkup(<DiscIcon d={d} size={sz} color="#fff"/>);return _discIconCache[key];}
+//
+// SECTION: PRESENTATIONAL COMPONENTS.
+// The larger panels still defined here (the area map, badge watcher, quick match, classic climbs,
+// getting-there card). Smaller ones live in src/components/.
+//
 function OverviewMap({onOpenClimb,onOpenArea,disc,filters,wishlist,scope}){useEffect(function(){locate();},[]); // eslint-disable-line react-hooks/exhaustive-deps -- ask for the position once on mount, not whenever the follow-me hook rebuilds locate
   const [sel,setSel]=useState(null);const [selCrag,setSelCrag]=useState(null);
   const [mq,setMq]=useState("");
@@ -2992,6 +3091,10 @@ var _cbBatch=[],_cbTimer=null,_toastT=null,_celebTimer=null;
    A pure function so check:outage-copy can execute all three branches without rendering App. */
 export function stateCatalogLine(cnt,name,unavailable,suffix,loading){if(cnt)return cnt.toLocaleString()+(cnt===1?" climb":" climbs")+" in the catalog"+(suffix||"");if(loading)return "Loading the catalog…";if(unavailable)return "Couldn’t load the catalog list — this is not a claim that "+name+" has no climbs. Check your connection and try again.";return "No climbs in the catalog";}
 
+//
+// SECTION: SETTERS FOR MODULE GLOBALS.
+// ES module imports are read-only, so App changes `UNITS`, `DLOCALE` and the timers through these.
+//
 export function __set_UNITS(v){UNITS=v;}
 export function __set_DB_UID(v){DB_UID=v;}
 /* Whether the seed ROUTES demo set may be offered as climbs. DEMO_FILLERS is on for every account until launch and the
