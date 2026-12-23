@@ -43557,3 +43557,46 @@ Wall/Little Liberty Bell), `wa_zool_patch` (Juno Tower).
 
 No SQL file this batch (no confirmed fixes). Next batch continues id-ascending from
 `wa_zool_patch`.
+
+## 2026-12-23 — Batch 642 (pass 10 begins)
+
+Pass 9 finished completely (confirmed: no WA alpine/mountaineering peak routes remain past
+`wa_zool_patch` — the next id after it is Wyoming's `wy_01_diffs_and_biffs`). Pass 10 starts
+over from the top: seven routes audited, id-ascending from `wa_a_servant_to_liberty` through
+`wa_agnes_mountain_south_ridge`. All seven are area_type=peak; none skipped this batch.
+
+**One confirmed fix:** `wa_abernathy_peak_south_ridge` was stored as Class 2, but every source
+found — SummitPost, a Lemke Climbs trip report titled literally "Abernathy Peak - 8321' - South
+ridge class 3," and the route's own `watch_out` text ("The gendarme band on the upper south
+ridge involves real class 3 exposure, not just a walk-up") — agrees it's Class 3. Fixed grade
+and grade_num. See `audits/sql/2026-12-23-batch-642.sql`.
+
+Checked, left unchanged:
+
+- Abernathy's 8,321 ft summit elevation: confirmed exact (multiple sources agree).
+- Abercrombie Mountain: 7,310 ft elevation and 2,350 ft gain both match Wikipedia/WTA exactly.
+- Accendo Lunae (Colchuck Balanced Rock): FA party (Herrington/Bennett/Zimmerman, 2012), grade
+  (5.12-), pitch count (10) and length (1200 ft / 366 m) all confirmed via AAC and Mountain
+  Project.
+- Action Potential (Burgundy Spire): FA (Allen/Layton, July 18-20 2004), grade 5.10c, 8
+  pitches, ~800 ft all confirmed via Mountain Project and OpenBeta.
+- A Servant To Liberty (Liberty Bell): FA (Schaefer, with Lee belaying, Aug 6 2016), 11
+  pitches, 5.13- all confirmed via AAC/Mountain Project. The stored 450 m length vs. Mountain
+  Project's 424 m (1,400 ft) is a minor source-to-source spread, not a clear error — left
+  unchanged.
+- Accidental Discharge (South Peak, Gunsight Range): the approach via Chickamin Glacier paired
+  with a descent onto "the Blue Glacier" looked like it might name two unrelated glaciers, but
+  checks out — the Gunsight Range massif is literally "ringed by the Chickamin and Blue
+  glaciers." An independent trip report confirms the route name, II 5.10 grade, 3 pitches, and
+  a free-hanging rappel over a moat onto the Blue Glacier, matching the stored descent text
+  closely.
+
+Flagged for human verification (not fixed — couldn't confirm either way):
+
+- `wa_agnes_mountain_south_ridge`: stored grade is 5.8. A Wikipedia summary mentioned 5.6 for
+  what may be the same NE-Ridge-of-Asa-Peak/South-Ridge-of-Agnes combination, but it wasn't
+  clear that's the same route, and I couldn't reach Beckey's guide text directly to settle it.
+  The route's FA (1936, Frazier/O'Brien, via the West Fork of Agnes Creek — not this ridge) and
+  second ascent (1969) are both confirmed exactly.
+
+Next batch continues id-ascending from `wa_agnes_mountain_south_ridge`.
