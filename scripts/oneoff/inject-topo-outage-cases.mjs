@@ -27,7 +27,7 @@ const sum = (s) => crypto.createHash("sha1").update(s).digest("hex").slice(0, 12
 
 const ORIGINALS = new Map([COPY, SECTION].map((p) => [p, fs.readFileSync(p, "utf8")]));
 
-const INVITE = 'Got a clear shot? Post a photo of the peak, face or wall, then draw the "+n+"’s line on it with your finger and mark the belays, crux and rappels, so the next party can follow it.';
+const INVITE = 'Got a clear shot? Add it and draw on it, so the next party can follow the "+n+"’s line.';
 const BROKEN_BODY = 'A topo may already be on file for this "+n+" — this one list just didn’t load, so this is not a claim that there is none. Check your connection and try again.';
 
 const CASES = [
