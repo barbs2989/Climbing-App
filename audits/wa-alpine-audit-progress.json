@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 9,
-  "last_processed_id": "wa_winchester_mountain_south_trail",
+  "last_processed_id": "wa_zool_patch",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "Seven routes id-ascending from wa_west_face through wa_winchester_mountain_south_trail (West Face on South Peak and on North Peak, Gunsight Range; South Route on West Twin Needle; North Ridge on Whistler Mountain; White Mountain Scramble; Northwest Shoulder on Whitehorse Mountain; South Trail/Lookout Route on Winchester Mountain). Skipped (area_type crag, not peak) in this id range: wa_west_peak_southwest_ridge_mongo_ridge (West Peak, Mt. Fury), wa_west_ridge_2 (Paisano Pinnacle), wa_western_dihedral (South Face, Squire Creek Walls), wa_white_chuck_mountain_high_meadow_slab and wa_white_chuck_mountain_southwest_face (White Chuck Mountain filed as crag), wa_woden_immigrant_song (Woden), wa_wright_pond (Cutthroat Creek Wall), wa_zool_patch (Juno Tower). One confirmed fix, a self-contradiction inside the row itself: wa_whistler_mountain_north_ridge's high_point_ft was 7792 even though its own summit waypoint, its parent area, and Wikipedia all already agree on 7790 -- fixed to 7790. Checked, left unchanged (5): wa_whitehorse_mountain_nw_shoulder's 6852 vs. area's 6851 is inside the known LiDAR(6852)/map(6850) spread documented on ListsOfJohn, not an internal error. wa_west_face and wa_west_face_2 (Gunsight Range South/North Peak) elevations could not be independently confirmed this run -- left unverified rather than guessed. wa_west_twin_needle_south_route's FA line is already worded at the level Wikipedia supports (confirms the 1932 trio/date for Twin Needles but not which needle). wa_white_mountain_olympics_scramble and wa_winchester_mountain_south_trail both check out clean against their parent areas and prior corrections. The Suiattle River Road milepost-12 closure both West Face routes describe matches a real ongoing USFS washout closure (exact November 5, 2026 start date not independently pinned down, but the closure itself is real) -- not flagged. Next batch continues id-ascending from wa_winchester_mountain_south_trail (the four Witches Tower routes, then Wolframite Mountain's scramble, are next).",
+  "pass_note": "Five peak-scoped routes id-ascending from wa_witches_tower_northwest_buttress through wa_wolframite_mountain_scramble: all four Witches Tower routes (Northwest Buttress, South Face/Standard Route, Southwest Corner, West Buttress) and Wolframite Mountain's Standard Scramble. Skipped (area_type crag, not peak) in this id range: wa_woden_immigrant_song (Woden), wa_wright_pond (Cutthroat Creek Wall/Little Liberty Bell), wa_zool_patch (Juno Tower). No confirmed errors. Witches Tower's 8,566 ft elevation matches Wikipedia/ListsOfJohn LiDAR and is internally consistent across the peak's area row and all four route rows, even though SummitPost/Mountaineers (8,520 ft) and Mountain Project (8,514 ft) give lower figures -- a genuine multi-source spread, not an internal error, so left unchanged. Southwest Corner's 5.5 and West Buttress's 5.4 grades both independently confirmed. Northwest Buttress's and West Buttress's FA credits could not be confirmed or contradicted this run -- left unverified rather than guessed. Wolframite's 8,136 ft vs. the more common 8,137 ft is 1 ft of normal survey noise. Wolframite's approach (Chewuch Trail #510, Tungsten Creek Trail #534, Boundary Trail #533, junction mileages and elevations) matches WTA's own description closely. Next batch continues id-ascending from wa_zool_patch.",
   "batches": [
     {
       "batch_number": 1,
@@ -12768,6 +12768,37 @@
         "wa_winchester_mountain_south_trail"
       ],
       "sql_file": "audits/sql/2026-12-23-batch-640.sql"
+    },
+    {
+      "date": "2026-12-23",
+      "pass": 9,
+      "batch_number": 641,
+      "id_range": [
+        "wa_witches_tower_northwest_buttress",
+        "wa_zool_patch"
+      ],
+      "routes_audited": [
+        "wa_witches_tower_northwest_buttress",
+        "wa_witches_tower_south_face",
+        "wa_witches_tower_southwest_corner",
+        "wa_witches_tower_west_buttress",
+        "wa_wolframite_mountain_scramble"
+      ],
+      "skipped_crag_not_peak": [
+        "wa_woden_immigrant_song",
+        "wa_wright_pond",
+        "wa_zool_patch"
+      ],
+      "fixes": [],
+      "flagged_for_human": [],
+      "clean_or_unverifiable": [
+        "wa_witches_tower_northwest_buttress",
+        "wa_witches_tower_south_face",
+        "wa_witches_tower_southwest_corner",
+        "wa_witches_tower_west_buttress",
+        "wa_wolframite_mountain_scramble"
+      ],
+      "sql_file": null
     }
   ],
   "outage_runs": [

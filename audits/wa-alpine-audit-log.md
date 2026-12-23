@@ -43516,3 +43516,44 @@ Lookout Route on Winchester Mountain. Skipped (area_type crag, not peak) in this
 
 Next batch continues id-ascending from `wa_winchester_mountain_south_trail` (the four
 Witches Tower routes on Witches Tower, and Wolframite Mountain's scramble, are next).
+
+## 2026-12-23 — Batch 641 (pass 9)
+
+Five peak-scoped alpine/mountaineering routes audited, id-ascending from
+`wa_witches_tower_northwest_buttress` through `wa_wolframite_mountain_scramble`: all four
+Witches Tower routes (Northwest Buttress, South Face/Standard Route, Southwest Corner, West
+Buttress) and Wolframite Mountain's Standard Scramble. Skipped (area_type crag, not peak) in
+this id range: `wa_woden_immigrant_song` (Woden), `wa_wright_pond` (Cutthroat Creek
+Wall/Little Liberty Bell), `wa_zool_patch` (Juno Tower).
+
+**No confirmed errors this batch.** Checked, left unchanged:
+
+- Witches Tower's stored elevation (8,566 ft) matches Wikipedia/ListsOfJohn's LiDAR figure
+  and is used consistently across the peak's own area row and all four route rows — even
+  though SummitPost and the Mountaineers' route pages actually give 8,520 ft and Mountain
+  Project gives 8,514 ft. A genuine multi-source spread, not an internal contradiction, so
+  left as-is (same pattern as Whitehorse Mountain, logged earlier this pass). Side note: the
+  South Face row's own `corrections` field — non-rendered bookkeeping, per `RouteDetail.jsx` —
+  says the 8,566 figure was "cross-confirmed via SummitPost," which this run's sources don't
+  actually support. Not flagged for a fix: it never reaches a screen, and a single WebSearch
+  snippet (SummitPost itself was unreachable this run) isn't solid enough ground to rewrite it.
+- Southwest Corner's grade (5.5) and West Buttress's grade (5.4) both independently confirmed
+  (the Mountaineers' Southwest Corner page states a 5.5 step; SummitPost gives the West
+  Buttress as two pitches up to 5.4).
+- Northwest Buttress's and West Buttress's first-ascent credits (Givler/Barnard/McCarthy/Firey,
+  June 1975; Sink/Gerber, July 4 1971) could not be independently confirmed or contradicted
+  this run — left unverified rather than guessed. (SummitPost does give the Northwest Buttress
+  a 5.7 grade that our row doesn't store, but that's a gap, not a wrong fact, and outside this
+  audit's scope.)
+- Wolframite Mountain's elevation (8,136 ft) vs. the more commonly cited 8,137 ft is a 1 ft
+  spread inside normal survey noise — not flagged.
+- Wolframite's approach description (Thirtymile TH → Chewuch Trail #510, 8.8 mi → Tungsten
+  Creek Trail #534, 6.2 mi → Boundary Trail #533 junction at Tungsten Mine Camp ~6,750 ft →
+  1 mi west, then off-trail NE to the summit) matches WTA's own trail-by-trail account almost
+  exactly, including junction elevations and mileages.
+- The Tungsten Mine's stated operating dates (1908–1918) fall within the range of genuinely
+  conflicting sources (1906/1908/1916 start, 1918/1942 end per different references) and match
+  at least one authoritative account — left unchanged.
+
+No SQL file this batch (no confirmed fixes). Next batch continues id-ascending from
+`wa_zool_patch`.
