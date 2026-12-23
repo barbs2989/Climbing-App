@@ -41,6 +41,21 @@ update public.routes set commitment = null
 where commitment is not null
   and commitment !~ '^(VII|VI|IV|V|III|II|I)[+-]?([-/](VII|VI|IV|V|III|II|I)[+-]?)?$';
 
+-- The research ledger follows the value: 12 rows had verified a Roman numeral as `alpine_grade`. Two had no
+-- `commitment` entry beside it, so their evidence moves there; the other ten already did. An alpine_grade entry
+-- for a column that is now blank would refuse every later French grade.
+insert into public.route_field_evidence (route_id, field, value, method, level, evidence, expires_at, history, batch, set_at)
+select e.route_id, 'commitment', to_jsonb(r.commitment), e.method, e.level, e.evidence, e.expires_at, e.history, e.batch, e.set_at
+from public.route_field_evidence e join public.routes r on r.id = e.route_id
+where e.field = 'alpine_grade' and r.alpine_grade is null and r.commitment is not null
+  and regexp_replace(e.value #>> '{}', '^Grade\s+', '', 'i') = r.commitment
+on conflict (route_id, field) do nothing;
+delete from public.route_field_confidence c using public.route_field_evidence e, public.routes r
+where e.field = 'alpine_grade' and e.route_id = c.route_id and r.id = e.route_id and r.alpine_grade is null
+  and c.field = 'alpineGrade' and c.set_by is null;
+delete from public.route_field_evidence e using public.routes r
+where r.id = e.route_id and e.field = 'alpine_grade' and r.alpine_grade is null;
+
 -- Seven stored grades that two independent published sources contradict (read 2026-12-23).
 update public.routes set commitment = v.now
 from (values
