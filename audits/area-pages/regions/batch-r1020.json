@@ -1,0 +1,51 @@
+{
+ "nh_parker_mountain": {
+  "_expect": {
+   "name": "Parker Mountain",
+   "region": "New Hampshire"
+  },
+  "blurb": "Parker Mountain is a local hiking mountain in Strafford, in New Hampshire's Lakes Region, with bouldering scattered across its slopes. The problems run from V0 to V4. Expect uneven quality: good lines sit alongside some loose ones, and the clusters are spread apart and can take some hunting. Much of the development is uphill of the main hiking trail, while Lower Parker gathers the cliff sections and lone boulders underneath it. The Corridor, a short walk in, is a passage with schist on either side, and its left wall has most of the climbing. It stays fairly shady, though it is still climbable on cold days. Fractured Rock and Main Cliff are the other sectors.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111556331/parker-mountain",
+    "https://www.mountainproject.com/area/112235138/lower-parker",
+    "https://www.mountainproject.com/area/111615513/the-corridor"
+   ]
+  }
+ },
+ "nh_pinkney_hill_south": {
+  "_expect": {
+   "name": "Pinkney Hill South",
+   "region": "New Hampshire"
+  },
+  "blurb": "Pinkney Hill South is the chief bouldering zone of Pinkney Hill Preserve, a forested tract in Allenstown, New Hampshire, next to Bear Brook State Park. It takes in one hill and the ground around it, with problems from V0 to V5. The preserve's boulders are very fine-grained granite in shades of light gray to blue-gray. Face climbing there leans technical, often following thin seams, and an arete may be polished on one side yet grippy on the other. Hillside Boulders, spread around the southern flank of the hill, holds the most climbs. Uncanny Valley, on the northeast side, has the largest boulder in this zone, and Welcome Boulders is a handy landmark for finding the rest. Summer brings thick mosquitoes, black flies and ticks across the preserve.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/126293697/pinkney-hill-south",
+    "https://www.mountainproject.com/area/126294042/uncanny-valley",
+    "https://www.mountainproject.com/area/126294534/hillside-boulders",
+    "https://www.mountainproject.com/area/126293612/pinkney-hill-preserve"
+   ]
+  }
+ },
+ "nh_webster_slabs": {
+  "_expect": {
+   "name": "Webster Slabs",
+   "region": "New Hampshire"
+  },
+  "blurb": "Webster Slabs is a set of big rock slabs on Mount Webster in Crawford Notch, New Hampshire, rising above Route 302 and the Saco River. The climbing is all trad, from 5.5 to 5.8. Main Slab, broad and open at the head of a gully, sees far more traffic than its neighbors and holds the most climbs. Lines there tend to wander into one another, so parties often mix pitches from different routes.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111064193/webster-slabs",
+    "https://www.mountainproject.com/area/111065739/main-slab",
+    "https://www.mountainproject.com/area/111065746/2-far-left-slab-aka-chinos-slab",
+    "https://www.mountainproject.com/area/106477733/wm-crawford-notch"
+   ]
+  }
+ },
+ "_skipped": {
+  "nh_pinkney_hill_preserve": "Wrapper region that holds only one other input region (Pinkney Hill South), which has its own text.",
+  "nh_the_roadside_distractions": "Only one substantive page about the region itself; the other material is the parent Beast Area page and single-boulder pages.",
+  "nh_whitehorse_ledge_boulders": "Both sources are sub-area pages; no page about the region itself."
+ }
+}

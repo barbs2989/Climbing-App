@@ -3,7 +3,7 @@ const fs = require("fs");
 const load = n => JSON.parse(fs.readFileSync(`batch-r${n}.json`, "utf8"));
 const save = (n, b) => fs.writeFileSync(`batch-r${n}.json`, JSON.stringify(b, null, 1) + "\n");
 const fixes = {
-  1000: { wi_blue_hills: [["The Blue Hills are in northwest Wisconsin, east of Rice Lake, north of Weyerhaeuser and southeast of Birchwood.", "The Blue Hills rise in northwest Wisconsin, in the country between Rice Lake and Birchwood."]] },
+  1000: { wi_blue_hills: [["The Blue Hills are in northwest Wisconsin, east of Rice Lake, north of Weyerhaeuser and southeast of Birchwood.", "The Blue Hills are in northwest Wisconsin, in the country between Rice Lake, Weyerhaeuser and Birchwood."]] },
 };
 const skips = {
   1000: { wy_resurrection_rocks: "Sources unreadable for the copy check." },
