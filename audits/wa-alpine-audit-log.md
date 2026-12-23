@@ -43654,3 +43654,86 @@ Flagged for human verification (not fixed):
   than an audit patch.
 
 Next batch continues id-ascending from `wa_amphitheater_mountain_north_ridge`.
+
+## 2026-12-23 — Batch 644
+
+Seven routes audited, id-ascending from `wa_amphitheater_mountain_pilgrimage_to_mecca`
+through `wa_around_the_cave_we_go`. All seven are area_type=peak; none skipped.
+
+**Five confirmed fixes**, see `audits/sql/2026-12-23-batch-644.sql`:
+
+- `wa_amphitheater_mountain_west_route`: `gain_ft` said 3,000 ft but contradicted the
+  route's own itinerary (day 1 gain 4,800 ft for the identical Andrews Creek approach),
+  the sibling route Pilgrimage to Mecca (same approach, already 4,800 ft), and SummitPost's
+  published ~4,800 ft figure for that approach — corrected to 4,800, along with the same
+  wrong number repeated in `partner_requirements.fitnessSpec.hiking`.
+- `wa_andersons_thumb_standard`: `rock` said "siltstone" while the row's own overview,
+  beta, approach, descent_text and approach_variants text all independently say
+  "sandstone" (six mentions) — an internal contradiction, not a sourcing dispute; fixed to
+  sandstone.
+- `wa_argonaut_peak_east_ridge`: `high_point_ft` and its own summit waypoint both gave
+  8,453 ft, disagreeing with the sibling Northeast Couloir route on the same peak, the
+  parent area row, and Wikipedia's infobox (NAVD88), all of which give 8,457 ft — the
+  8,453 ft figure only survives in the Wikipedia article's older body text. Fixed to 8,457
+  ft in both the column and the waypoint.
+- `wa_around_the_cave_we_go`: `high_point_ft` said 7,569 ft, contradicting its own
+  "Concord Tower summit" waypoint and the parent area row (both 7,611 ft). Fixed to 7,611 —
+  this only resolves the route's internal self-contradiction; see below for an unresolved
+  external elevation dispute.
+
+Checked, left unchanged:
+
+- Pilgrimage to Mecca: FA (Darin Berdinka/Owen Lunz, 2004), grade/length/pitches (5.9,
+  4 pitches, ~450 ft/137 m) and rock type (quartz monzonite, matching USGS mapping of the
+  Cathedral pluton) all confirmed via Mountain Project/OpenBeta and USGS.
+  West Route's approach stats (17 mi, 7,200 ft boot-path junction, 8,000 ft basin,
+  Class 3) and the $5 Andrews Creek trailhead fee confirmed via SummitPost/Mazamas/USFS.
+- Anderson's Thumb: the Dosewallips Road washout (closed to vehicles since Jan 2002, no
+  reopening found through 2026) and the ~6.5-mile road-walk distance match NPS's own trail
+  page; Olympic NP wilderness permit fees ($8/night + $6 reservation, $45 annual pass)
+  match the current NPS fee schedule. No published route description, grade or FA exists
+  anywhere for the Thumb itself — this just reconfirms the row's own pre-existing
+  disclaimer, no new beta invented.
+- Apex Buttress: grade (5.9), 7 pitches, and the route description ("buttress on the left
+  of Tungsten Lake") match Mountain Project's listing exactly; location matches SummitPost.
+- Northeast Couloir (Argonaut Peak) audited clean — nothing to fix or flag.
+- Around the Cave We Go: FA (Kyle Bodamer, 2022), length (24 m/80 ft, 1 pitch, Grade II),
+  and beta all match Mountain Project's listing for this specific Cave-Route variation on
+  Concord Tower, correctly distinct from neighboring Liberty Bell/Lexington Tower. Both
+  Argonaut routes' Enchantment Permit Area calls are correct (Teanaway/Beverly Creek side
+  outside the lottery boundary, Stuart Lake side inside it) — exactly the kind of mix-up
+  the catalog has gotten wrong elsewhere, right here.
+
+Flagged for human verification (not fixed):
+
+- Pilgrimage to Mecca: `what_to_bring` cites a "~20-mile backpack in" that doesn't match
+  the route's own 17-mile approach data; unclear if a loose round-trip estimate or a stray
+  reference to an unlisted Chewuch River alternative.
+- West Route: `loss_ft` is null; mirroring the sibling route's 4,800 ft would be inferring
+  a convention (the itinerary's own hike-out day loses 4,350 ft, not 4,800), not confirming
+  a fact.
+- Anderson's Thumb: `high_point_ft` (6,785, matching the parent area) disagrees by 85 ft
+  with the route's own summit waypoint (6,700). No authoritative elevation exists anywhere
+  for this unofficially-named feature to adjudicate between them.
+- Apex Buttress: `fa` ("July 1975") could not be corroborated in any reachable source
+  (Mountain Project's own history section is outside this session's allowed network hosts);
+  `permit`/`access` are both entirely null, a real data gap rather than a wrong value.
+- Argonaut Peak Southeast Ridge (`wa_argonaut_peak_east_ridge`, id slug now stale after a
+  2026-07-15 rename to "Southeast Ridge" — name field is already correct): `fa` ("Loomis,
+  Parks, Schnell and Seman, May 30 1977") could not be corroborated or contradicted by
+  SummitPost or Mountain Project. More pressing: its `access`/`road` fields claim a Labor
+  Mountain Fire closure of the Beverly Creek corridor "effective May 20 through December
+  31, 2026" — the actual 2025 Labor Mountain Fire closure order found only ran through
+  Dec 31, 2025, with 2026 repair work reported running May 5–June 1 and the closure
+  expected to be reduced or lifted after, not extended through year-end. Today is
+  2026-12-23, inside the row's claimed window — this is time-sensitive and needs a live
+  check against the current Okanogan-Wenatchee NF alerts page before it's corrected or
+  cleared, not a guess from search snippets.
+- Around the Cave We Go: Concord Tower's summit elevation is itself in dispute — this
+  catalog uses 7,611 ft (area row, and the waypoint the fix above now matches), but
+  Mountain Project's own page lists 7,560 ft, a ~50 ft gap with no LiDAR/USGS source found
+  to settle it. Separately, its beta text is a close paraphrase of Mountain Project's own
+  description of this variation — a prose-voice concern for whoever owns route-prose
+  compliance, not a database value to fix.
+
+Next batch continues id-ascending from `wa_around_the_cave_we_go`.
