@@ -138,7 +138,8 @@ function useSnowPasses(at, active) {
 // of ground and every slope reads gentler than it is. Above 15 (the deepest the tiles go) Leaflet
 // magnifies the zoom-15 picture.
 const TERRAIN_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/";
-export const SLOPE_MIN_ZOOM = 11;
+const OVERLAY_MIN_ZOOM = 11; // Slope's and Relief's
+const OVERLAY_ROW_MIN = 460; // px: Street · Satellite · Topo · Snow · 3D is ~310, the two switches ~130 more
 // [from degrees, colour, legend label]. Under 27 is left clear: that is ground that rarely slides.
 export const SLOPE_BANDS = [
   [27, "#f2d43a", "27"],
@@ -154,7 +155,7 @@ function slopeBand(deg) {
   return -1;
 }
 let _SlopeLayer = null;
-export function slopeLayer(L) {
+function slopeLayer(L) {
   if (!_SlopeLayer) {
     _SlopeLayer = L.GridLayer.extend({
       createTile(coords, done) {
@@ -199,35 +200,35 @@ export function slopeLayer(L) {
     });
   }
   // Above every base layer (they sit at the default zIndex 1), so swapping Street/Satellite/Topo keeps it on top.
-  return new _SlopeLayer({ minZoom: SLOPE_MIN_ZOOM, maxNativeZoom: 15, maxZoom: DEEPEST_ZOOM, opacity: 0.55, zIndex: 5, attribution: SLOPE_CREDIT });
+  return new _SlopeLayer({ minZoom: OVERLAY_MIN_ZOOM, maxNativeZoom: 15, maxZoom: DEEPEST_ZOOM, opacity: 0.55, zIndex: 5, attribution: SLOPE_CREDIT });
 }
 
-// LIDAR RELIEF (owner note 2026-12: "our maps aren't detailed enough ... it gets blurry when you try and zoom in too
+// RELIEF (owner note 2026-12: "our maps aren't detailed enough ... it gets blurry when you try and zoom in too
 // much"; steep3d.com and alphd.fr both lean on lidar terrain models). A hillshade of the USGS 3D Elevation Program,
 // whose ground model is built from airborne lidar -- 1 m where a lidar survey exists, 10 m elsewhere -- drawn over
 // whichever base layer is showing, multiplied into it so every rib, gully, boulder field and cliff band the
 // satellite picture has blurred reads crisply, and stays sharp where the satellite pixels have run out. The
 // National Map's image service renders it on demand for any 256 px tile's Web Mercator box (keyless, answers
 // access-control-allow-origin: *), so there is no tile set to build or host. USGS data is public domain, so no
-// credit is owed. Outside the US the service returns blank tiles and the map is left as it was.
-const LIDAR_URL = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage";
-export const LIDAR_MIN_ZOOM = 11;
-let _LidarLayer = null;
-export function lidarLayer(L) {
-  if (!_LidarLayer) {
-    _LidarLayer = L.TileLayer.extend({
+// credit is owed. Outside the US it answers with a coarse model near the border and blank tiles beyond. The button was
+// *Lidar* until 2026-12-23; the ground is lidar only where it was flown, so it is *Relief* and its key says which.
+const RELIEF_SERVICE = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer";
+let _ReliefLayer = null;
+function reliefLayer(L) {
+  if (!_ReliefLayer) {
+    _ReliefLayer = L.TileLayer.extend({
       // Multiply is set on the layer's CONTAINER, which is a sibling of the base layer's: on the tile images it would
       // blend only inside this layer and the picture underneath would never be shaded.
       onAdd(map) { L.TileLayer.prototype.onAdd.call(this, map); const c = this.getContainer(); if (c) c.style.mixBlendMode = "multiply"; },
       getTileUrl(coords) {
         const n = Math.pow(2, coords.z), W = 40075016.6855784, size = W / n, x0 = -W / 2 + coords.x * size, y1 = W / 2 - coords.y * size;
         const box = [x0, y1 - size, x0 + size, y1].map((v) => v.toFixed(2)).join(",");
-        return LIDAR_URL + "?bbox=" + box + "&bboxSR=3857&imageSR=3857&size=256,256&format=png&f=image&renderingRule=" + encodeURIComponent('{"rasterFunction":"Hillshade Gray"}');
+        return RELIEF_SERVICE + "/exportImage?bbox=" + box + "&bboxSR=3857&imageSR=3857&size=256,256&format=png&f=image&renderingRule=" + encodeURIComponent('{"rasterFunction":"Hillshade Gray"}');
       },
     });
   }
   // zIndex 4: above the base layers, under the Slope overlay (5), so a slope band stays readable on top of it.
-  return new _LidarLayer("", { minZoom: LIDAR_MIN_ZOOM, maxNativeZoom: 17, maxZoom: DEEPEST_ZOOM, opacity: 0.6, zIndex: 4, crossOrigin: true });
+  return new _ReliefLayer("", { minZoom: OVERLAY_MIN_ZOOM, maxNativeZoom: 17, maxZoom: DEEPEST_ZOOM, opacity: 0.6, zIndex: 4, crossOrigin: true });
 }
 
 // The one place a base tile layer is built, so a map that swaps layers in place and one that
@@ -411,13 +412,33 @@ export function applyBaseLayer(map, tileRef, baseLayer) {
 // ({lat,lng}) is the point whose satellite passes it lists. Its stepper sits top-right under
 // the full-screen button (44px from top:10), so a map that puts its own controls there
 // (FireMap's zoom) leaves it off.
-// `slope` opts a map into the Slope toggle; `slopeOn`/`setSlopeOn` are the map's own state, because the
-// overlay is added to and removed from the map by the map (see GPXMap).
+// `overlays` (what useOverlays returns) opts a map into the two switches drawn OVER a base layer, Slope and Relief.
+// WHERE THEY SIT (owner note 2026-12-23: "find a better placement for it on the maps. Especially for desktop"): they
+// were two buttons stacked down the right edge, each pushing its key further down the map, a monitor's width away from
+// the layer buttons. Where the row has room (OVERLAY_ROW_MIN: a website map, a tablet) they now end that row, after a
+// gap, because they answer the same question; on a phone, whose row is full, they sit side by side under ⤢. The key
+// is one box at the map's bottom left, where CalTopo draws its own. `keyBottom` lifts it over, and `keyLeft` moves it past,
+// a control already in that corner.
 // `on3d` puts a 3D button at the END of the same row, next to the layers, where a climber looks for
 // another way to see the map (owner, 2026-11-14: "move it higher with the rest of the views near
 // satellite"). It opens a view rather than picking a layer, so it is never marked current.
-/** @param {{baseLayer: string, setBaseLayer: (k: string) => void, C: Record<string, string>, snow?: boolean, snowAt?: {lat?: number|null, lng?: number|null}|null, slope?: boolean, slopeOn?: boolean, setSlopeOn?: (on: boolean) => void, lidarOn?: boolean, setLidarOn?: (on: boolean) => void, on3d?: () => void}} props */
-export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, slope, slopeOn, setSlopeOn, lidarOn, setLidarOn, on3d }) {
+/** @param {{baseLayer: string, setBaseLayer: (k: string) => void, C: Record<string, string>, snow?: boolean, snowAt?: {lat?: number|null, lng?: number|null}|null, overlays?: MapOverlays|null, keyBottom?: number, keyLeft?: number, on3d?: () => void}} props */
+export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, overlays, keyBottom, keyLeft, on3d }) {
+  const rowRef = useRef(null);
+  const [roomy, setRoomy] = useState(false);
+  const hasOverlays = !!overlays;
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!hasOverlays || !el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(() => setRoomy(el.clientWidth >= OVERLAY_ROW_MIN));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [hasOverlays]);
+  const sw = (label, title, on, set) => <button key={label} type="button" className="cm-lyr-btn" title={title} onClick={() => set(!on)} aria-pressed={on} style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto" }}>{label}</button>;
+  const switches = overlays ? [
+    sw("Slope", "Shade steep ground by its angle", overlays.slopeOn, overlays.setSlopeOn),
+    sw("Relief", "Shade the shape of the ground, from lidar where it has been surveyed", overlays.reliefOn, overlays.setReliefOn),
+  ] : null;
   const pick = snow ? snowPick(baseLayer) : null;
   const passes = useSnowPasses(snowAt, !!pick);
   const list = passes ? passes.list : null;
@@ -444,33 +465,18 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, slop
           rail's 276px map the four buttons ran under it and "Snow" could not be pressed (owner's audit,
           2026-11-04). It is a CONTAINER, so when what is left is narrow, index.html's @container rule
           shortens "Satellite" to "Sat" rather than letting a button disappear. */}
-      <div style={{ position: "absolute", top: 10, left: 10, right: 66, zIndex: 1000, display: "flex", gap: 4, containerType: "inline-size", pointerEvents: "none" }}>
+      <div ref={rowRef} style={{ position: "absolute", top: 10, left: 10, right: 66, zIndex: 1000, display: "flex", gap: 4, containerType: "inline-size", pointerEvents: "none" }}>
         {opts.map(([k, lbl]) => {
           const on = k === "snow" ? pick != null : baseLayer === k;
           return <button key={k} className="cm-lyr-btn" onClick={() => { if (!(k === "snow" && on)) setBaseLayer(k); }} aria-current={on ? "true" : undefined} style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto" }}>{k === "sat" ? <><span className="cm-lyr-long">{lbl}</span><span className="cm-lyr-short">Sat</span></> : lbl}</button>;
         })}
         {on3d ? <button type="button" className="cm-lyr-btn cm-lyr-3d" onClick={on3d} aria-label="View in 3D" style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto", flexShrink: 0 }}>3D</button> : null}
+        {roomy && switches ? <div style={{ display: "flex", gap: 4, marginLeft: 12 }}>{switches}</div> : null}
       </div>
-      {/* The right-hand column under ⤢ Full screen: the Slope toggle and its key, then the Snow stepper. One
-          column, so the two can never draw over each other. */}
-      {slope || pick || setLidarOn ? <div style={{ position: "absolute", top: 62, right: 10, zIndex: 1000, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, pointerEvents: "none" }}>
-      {setLidarOn ? (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4, pointerEvents: "auto" }}>
-          <button type="button" className="cm-lyr-btn" onClick={() => setLidarOn(!lidarOn)} aria-pressed={!!lidarOn} style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + (lidarOn ? C.blue : C.border), background: lidarOn ? C.blueBg : C.surface, color: lidarOn ? "#fff" : C.textSub, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>Lidar</button>
-          {lidarOn ? <div style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "6px 8px", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", fontSize: 9.5, color: C.textMuted }}>Zoom in to see it · US only</div> : null}
-        </div>
-      ) : null}
-      {slope ? (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4, pointerEvents: "auto" }}>
-          <button type="button" className="cm-lyr-btn" onClick={() => setSlopeOn(!slopeOn)} aria-pressed={!!slopeOn} style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + (slopeOn ? C.blue : C.border), background: slopeOn ? C.blueBg : C.surface, color: slopeOn ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>Slope</button>
-          {slopeOn ? (
-            <div role="img" aria-label="Slope shading: yellow from 27 degrees, orange from 30, red from 35, purple from 45, near-black from 60" style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 8px 4px", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>
-              <div style={{ display: "flex" }}>{SLOPE_BANDS.map(([, hex, lbl]) => <div key={lbl} style={{ width: 26 }}><div style={{ height: 8, background: hex, opacity: 0.85 }} /><div style={{ fontSize: 9.5, color: C.textSub, marginTop: 2 }}>{lbl}</div></div>)}</div>
-              <div style={{ fontSize: 9.5, color: C.textMuted, marginTop: 2 }}>Zoom in to see it</div>
-            </div>
-          ) : null}
-        </div>
-      ) : null}
+      {/* The right-hand column under ⤢ Full screen: the overlay switches where the row had no room for them, then
+          the Snow stepper. One column, so the two can never draw over each other. */}
+      {pick || (switches && !roomy) ? <div style={{ position: "absolute", top: 62, right: 10, zIndex: 1000, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, pointerEvents: "none" }}>
+      {switches && !roomy ? <div style={{ display: "flex", gap: 4 }}>{switches}</div> : null}
       {pick ? (
         <div style={{ pointerEvents: "auto", background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: 8, boxShadow: "0 2px 8px rgba(0,0,0,0.4)", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, maxWidth: 150 }}>
           {pick.p ? (
@@ -491,6 +497,7 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, slop
         </div>
       ) : null}
       </div> : null}
+      {overlays ? <OverlayKey overlays={overlays} C={C} bottom={keyBottom} left={keyLeft} /> : null}
     </>
   );
 }
@@ -756,24 +763,91 @@ export function LocateButton({ me, C, bottom = 26, onClick }) {
   return <button ref={ref} type="button" onClick={onClick || me.locate} disabled={me.locating} aria-label={locateLabel(me, "Me") + ". Show my location on the map"} style={{ position: "absolute", bottom: Math.max(bottom, lift), right: 10, zIndex: 1000, ...SOLID_FILL(C), color: C.onSolid, border: "none", borderRadius: 9, padding: "9px 12px", fontSize: 12.5, fontWeight: 700, cursor: me.locating ? "default" : "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><ActionIcon name="pin" size={14} color="currentColor" />{locateLabel(me, "Me")}</span></button>;
 }
 
-// The Slope overlay on a map, for BaseLayerToggle's `slope` button: added while `on`, removed when not. `map` is the
-// Leaflet map itself (state, not a ref), so a map REBUILT (full screen does that) gets the overlay again rather than
-// the old map keeping it.
-export function useSlopeOverlay(map, on) {
+// The overlays a map can draw over its base layer, and their on/off state: pass the result to BaseLayerToggle's
+// `overlays`. `map` is the Leaflet map itself (state, not a ref), so a map REBUILT (full screen does that) gets its
+// overlays again rather than the old map keeping them.
+/** @typedef {{ map: any, slopeOn: boolean, setSlopeOn: (on: boolean) => void, reliefOn: boolean, setReliefOn: (on: boolean) => void }} MapOverlays */
+/** @param {any} map @returns {MapOverlays} */
+export function useOverlays(map) {
+  const [slopeOn, setSlopeOn] = useState(false);
+  const [reliefOn, setReliefOn] = useState(false);
+  useOverlayLayer(map, slopeOn, slopeLayer);
+  useOverlayLayer(map, reliefOn, reliefLayer);
+  return { map, slopeOn, setSlopeOn, reliefOn, setReliefOn };
+}
+function useOverlayLayer(map, on, make) {
   useEffect(() => {
     if (!map || !on || !window.L) return undefined;
-    const layer = slopeLayer(window.L).addTo(map);
+    const layer = make(window.L).addTo(map);
     return () => { try { map.removeLayer(layer); } catch (e) { /* the map was removed first */ } };
-  }, [map, on]);
+  }, [map, on, make]);
 }
 
-// The Lidar relief overlay on a map, for BaseLayerToggle's `lidar` button; the same contract as useSlopeOverlay.
-export function useLidarOverlay(map, on) {
+// IS IT REALLY LIDAR? (owner note, 2026-12-23.) Only where USGS has flown it, so the key says which it is at the middle
+// of the map instead of the button claiming it everywhere. The image service answers for a point with the surveys
+// under it. Its 1 m models are made only from lidar (USGS's own product description) and Alaska's 5 m only from radar;
+// the older 3 m ones do not say, so they are never called lidar. Checked 2026-12-23: 1 m at Index, Colchuck,
+// Forbidden, El Cap, Red Rock, the Grand Teton and Longs; 3 m on Rainier; radar on Denali; 30 m just over the
+// Canadian border. Resolves to "lidar" | "fine" | "radar" | "none"; rejects when the service does not answer.
+export function reliefKind(features) {
+  const at = (features || []).map((f) => (f && f.attributes) || {});
+  if (at.some((a) => a.LowPS > 0 && a.LowPS < 1.5)) return "lidar";
+  if (at.some((a) => a.LowPS >= 1.5 && a.LowPS < 4)) return "fine";
+  return at.some((a) => /ifsar/i.test(a.title || "")) ? "radar" : "none";
+}
+const _reliefAt = new Map();
+function fetchReliefKind(lat, lng) {
+  const k = lat.toFixed(2) + "," + lng.toFixed(2);
+  if (!_reliefAt.has(k)) {
+    const q = new URLSearchParams({ geometry: JSON.stringify({ x: +lng.toFixed(4), y: +lat.toFixed(4), spatialReference: { wkid: 4326 } }), geometryType: "esriGeometryPoint", spatialRel: "esriSpatialRelIntersects", where: "Category=1 AND LowPS<9", outFields: "LowPS,title", returnGeometry: "false", f: "json" });
+    const p = fetch(RELIEF_SERVICE + "/query?" + q, { priority: "high" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error("relief " + r.status)))).then((d) => (d && Array.isArray(d.features) ? reliefKind(d.features) : Promise.reject(new Error("relief"))));
+    p.catch(() => _reliefAt.delete(k)); // a failed read is asked again, never remembered as an answer
+    _reliefAt.set(k, p);
+  }
+  return _reliefAt.get(k);
+}
+export function reliefWords(kind) {
+  const d = (m, ft) => (loadUnits() === "metric" ? m + " m" : ft + " ft") + " detail";
+  return kind === "lidar" ? "Relief: lidar here, " + d(1, 3)
+    : kind === "fine" ? "Relief: older survey here, " + d(3, 10)
+    : kind === "radar" ? "Relief: radar here, not lidar, " + d(5, 16)
+    : kind === "none" ? "Relief: no lidar here, coarse ground"
+    : "Relief: lidar where surveyed, US only";
+}
+// The key of whichever overlay is on: one box, bottom left, clear of the tile credit.
+function OverlayKey({ overlays, C, bottom = 26, left = 10 }) {
+  const { map, slopeOn, reliefOn } = overlays;
+  const ref = useRef(null);
+  const any = slopeOn || reliefOn;
+  const lift = useCreditLift(() => ref.current && ref.current.parentElement, any);
+  const [far, setFar] = useState(false);
+  const [kind, setKind] = useState(null);
   useEffect(() => {
-    if (!map || !on || !window.L) return undefined;
-    const layer = lidarLayer(window.L).addTo(map);
-    return () => { try { map.removeLayer(layer); } catch (e) { /* the map was removed first */ } };
-  }, [map, on]);
+    if (!map || !any) return undefined;
+    let live = true, t = 0;
+    const read = () => {
+      const out = map.getZoom() < OVERLAY_MIN_ZOOM;
+      setFar(out);
+      clearTimeout(t);
+      if (!reliefOn || out) return;
+      const c = map.getCenter().wrap();
+      t = setTimeout(() => fetchReliefKind(c.lat, c.lng).then((k) => { if (live) setKind(k); }, () => { if (live) setKind(null); }), 400);
+    };
+    // The old answer is about the old place: it goes as soon as the map moves.
+    const moved = () => { setKind(null); read(); };
+    try { read(); } catch (e) { /* a map with no view yet reads on its first moveend */ }
+    map.on("moveend", moved);
+    return () => { live = false; clearTimeout(t); map.off("moveend", moved); };
+  }, [map, any, reliefOn]);
+  if (!any) return null;
+  return (
+    <div ref={ref} style={{ position: "absolute", left, bottom: Math.max(bottom, lift), zIndex: 1000, maxWidth: `calc(100% - ${left + 100}px)`, boxSizing: "border-box", background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 8px 6px", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", fontSize: 10.5, lineHeight: 1.35, color: C.textSub, pointerEvents: "none" }}>
+      {far ? <div>Zoom in to see {slopeOn && reliefOn ? "slope and relief" : slopeOn ? "slope" : "relief"}</div> : <>
+        {slopeOn ? <div role="img" aria-label="Slope shading: yellow from 27 degrees, orange from 30, red from 35, purple from 45, near-black from 60" style={{ display: "flex" }}>{SLOPE_BANDS.map(([, hex, lbl]) => <div key={lbl} style={{ width: 26 }}><div style={{ height: 8, background: hex, opacity: 0.85 }} /><div style={{ marginTop: 2 }}>{lbl}</div></div>)}</div> : null}
+        {reliefOn ? <div aria-live="polite" style={{ marginTop: slopeOn ? 4 : 0 }}>{reliefWords(kind)}</div> : null}
+      </>}
+    </div>
+  );
 }
 
 // "Where is Moab?" -- a town, county, city, zip or Canadian postal code typed into a map, answered by
