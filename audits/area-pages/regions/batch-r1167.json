@@ -1,0 +1,36 @@
+{
+ "va_rhododendron_gap_bouldering": {
+  "_expect": {
+   "name": "Rhododendron Gap Bouldering",
+   "region": "Virginia"
+  },
+  "blurb": "Rhododendron Gap is a broad, rocky expanse in the Mount Rogers National Recreation Area, next door to Grayson Highlands State Park in southwest Virginia. The climbing is bouldering, with graded problems from V3 to V5. You will find highballs as well as steep faces, vertical walls and slabs. The rock gathers in three clusters. Rhododendron Peak, in the middle and the tallest, is a big, complex formation, while Feral Peak is a smaller crest with a handful of fun problems. Paradise Peak, the third cluster, holds the most climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120437958/rhododendron-gap-bouldering",
+    "https://www.mountainproject.com/area/107656194/rhododendron-peak",
+    "https://www.mountainproject.com/area/106483761/mrnra"
+   ]
+  }
+ },
+ "va_ridgeline_boulders": {
+  "_expect": {
+   "name": "Ridgeline Boulders",
+   "region": "Virginia"
+  },
+  "blurb": "Ridgeline Boulders is a secluded bouldering sector of Patricia Ann Byrom Forest Preserve Park, in Albemarle County near Charlottesville. Each cluster has only a modest number of boulders, though the blocks themselves are large and varied. Across the park the stone is a rough igneous mix with plenty of friction. Problems at Ridgeline run from V0 to V3, and V2 is the most common grade. Seasonal Creek Boulders, down by a creek bed, holds the most climbs and has big slabs to climb along with some roofs to work on.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107270905/ridgeline-boulders",
+    "https://www.mountainproject.com/area/107271019/seasonal-creek-boulders",
+    "https://www.mountainproject.com/area/107267371/a-byrom-park"
+   ]
+  }
+ },
+ "_skipped": {
+  "va_mendota_boulders": "only one fetched page about the Mendota boulders; no second page found",
+  "va_top_gun_area": "the only substantive page is about the parent Cliff Mountain Boulders; the sub-areas are single blocks",
+  "wa_beach_the_2": "one page about The Beach itself; the other usable text is the parent Beach and Forest Area page, and a regional blog fetched did not mention it",
+  "wa_box_of_chocolates_boulders": "only one fetched page about the boulders; the rest are a single-boulder page or the parent Stehekin area"
+ }
+}
