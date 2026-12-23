@@ -43418,3 +43418,52 @@ stored trailhead and approach distance/gain, so not flagged on that alone.
 `wa_union_peak_se_route`'s elevation (5,696 ft) matches WTA and SummitPost exactly.
 
 Next batch continues id-ascending from `wa_union_peak_se_route`.
+
+---
+
+## 2026-12-23 — Pass 9, Batch 639
+
+Eight routes id-ascending from `wa_up_in_arms` through `wa_west_craggy_peak_standard_route`
+(Concord Tower's Up In Arms; Mount Stuart's Upper North Ridge w/Great Gendarme; Ares Tower's
+Standard Route on Vasiliki Ridge; Vesper Peak's North Face; Wallaby Peak's Standard Route;
+Warrior Peak's Southeast Peak Standard; the Washington-Ellinor Traverse; West Craggy Peak's
+Standard Route). Skipped (area_type crag, not peak) in this id range: `wa_vanishing_point`
+(Dolomite Tower) and `wa_waterfall_buttress` (Waterfall Basin).
+
+**Two confirmed fixes, both self-contradictions inside the row itself:**
+- `wa_vasiliki_ridge_standard`'s `high_point_ft` was 8190, but its own `corrections` field
+  narrates that "the more precise 8,203 ft figure is used here as highPointFt" — it wasn't.
+  The row's own "Ares Tower summit" waypoint already carries `elev: 8203`, and the parent
+  area already carries `elevation_ft: 8203`. The top-level column alone was never updated to
+  match the row's own documented decision. Fixed to 8203.
+- `wa_vesper_peak_north_face`'s `high_point_ft` was null, but its own itinerary names "the
+  6,214 ft summit" twice, and the parent area already carries `elevation_ft: 6214`. Filled
+  from the row's own internal data (same pattern as batch 6's Kimchi Suicide Volcano grade
+  fill), not an external guess.
+
+**Flagged for human review (2):**
+- `wa_upper_north_ridge_w_great_gendarme` (Mount Stuart): the 1956 bypass-route FA partner is
+  disputed between sources even on the outside — the LA Mountaineers route listing credits
+  D. Claunch, an Alpine Institute article credits Don Gordon (matching our stored "Rupley &
+  Gordon") — and the 1964 Wickwire/Stanley date for the direct-over-the-Gendarme ascent could
+  not be independently confirmed this run (the climbers' names match a route-database entry
+  for this exact named route, but it carries no year). Left unchanged.
+- `wa_up_in_arms` (Concord Tower): Mountain Project and The Mountaineers both independently
+  list the tower's summit at 7,560 ft, while our area row carries 7,611 ft and the route's own
+  `high_point_ft` carries 7,569 ft — neither matches the two external listings, and they don't
+  match each other either. Not auto-fixed: both outside sources may ultimately derive from one
+  underlying measurement rather than two independent ones, so this needed a human call, not a
+  guess.
+
+**Clean (4):** `wa_wallaby_peak_standard`'s FA (Fred Beckey, Helmy Beckey, Walt Varney, June
+17 1942) and elevation (7,995 ft) both match Wikipedia and SummitPost exactly.
+`wa_warrior_peak_standard`'s elevation (7,320 ft) sits inside the ~7,300-7,340 ft spread
+reported across Wikipedia, ListsOfJohn and The Mountaineers, and its 32.99 km (20.5 mi)
+round-trip distance and 4,800 ft gain are consistent with Mountaineers/SummitPost approach
+accounts (9-10 mi one-way via Home Lake). `wa_washington_ellinor_traverse_ridge`'s elevation
+(6,260 ft) matches Wikipedia's infobox exactly, which cites the NGS data sheet.
+`wa_west_craggy_peak_standard_route`'s 8,366 ft vs 8,372 ft split was already correctly
+documented as an unresolved source conflict in a prior batch (SummitPost/WTA use 8,366;
+Wikipedia uses 8,372) — reconfirmed this run, no new information, left as is.
+
+Next batch continues id-ascending from `wa_west_craggy_peak_standard_route`.
