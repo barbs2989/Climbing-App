@@ -2,7 +2,7 @@ import { uImp, wpPlaced, wpType, C, ROUTE_GAP, renderProse, proseHasMarkup } fro
 import { _shortDist } from "../../lib/shortDist.js";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { USE_DB } from "../../lib/supabase";
-import { pendingBaseCheckins, savePendingBaseCheckins, acquireBaseFix, distM, baseCheckinMessage, headingFromOrientation, smoothHeading, baseGuide, relativeBearing, bearingDeg, BASE_CONFIRM_MIN, turnWord } from "../../lib/baseCheckin";
+import { pendingBaseCheckins, savePendingBaseCheckins, acquireBaseFix, distM, baseCheckinMessage, headingFromOrientation, smoothHeading, baseGuide, relativeBearing, bearingDeg, BASE_CONFIRM_MIN, BASE_CHECKIN_POINTS, turnWord } from "../../lib/baseCheckin";
 import { checkInAtRouteBase, withdrawBaseCheckin } from "../../lib/db";
 import { EMPTY_ARR } from "../../lib/emptyArr.js";
 import { declinationDeg } from "../../lib/declination";
@@ -111,8 +111,8 @@ export default function BaseCheckinPanel({route,who,spots,q,onLogClimb,logged}: 
   const withdraw=function(){if(!who)return;setSt({phase:"withdrawing"});withdrawBaseCheckin(who,route.id).then(function(){setSt({phase:"idle"});if(refetch)refetch();}).catch(function(){setSt({phase:"error",withdraw:true});});};
   const busy=st.phase==="locating"||st.phase==="sending"||st.phase==="withdrawing";
   const top=clusters[0];const confirmed=!!(top&&top.confirmed);
-  /* Held (0363): a confirmed spot more than 200 m from the recorded pin is a different place, not a correction, so the pin waits for a review. */
-  const pinGap=confirmed&&baseWp?distM(top,{lat:+baseWp.lat,lng:+baseWp.lng}):null;const held=pinGap!=null&&pinGap>200;
+  /* Held: a confirmed spot more than 200 m from the recorded pin is a different place, not a correction (0363), and on a route whose pins are locked anything past 25 m is the owner's call (0671). A confirmed spot that was NOT held has already moved the pin onto itself, so any gap past 25 m means held. */
+  const pinGap=confirmed&&baseWp?distM(top,{lat:+baseWp.lat,lng:+baseWp.lng}):null;const held=pinGap!=null&&pinGap>25;
   const target=confirmed?{lat:top.lat,lng:top.lng,what:"the spot "+top.n+" climbers confirmed on-site"}:baseWp?{lat:+baseWp.lat,lng:+baseWp.lng,what:"the start this route records"}:top?{lat:top.lat,lng:top.lng,what:"the spot "+(top.n===1?"one climber":top.n+" climbers")+" checked in at — not confirmed yet"}
     /* Last, a CRAG's own coordinate: a base pin on a crag sits 0–1 m from it (measured for 0188), so it
        gets a climber to the wall. Never a PEAK's — that is the summit, kilometres from any start. An area with NO type counts as a
@@ -143,7 +143,7 @@ export default function BaseCheckinPanel({route,who,spots,q,onLogClimb,logged}: 
     :top?<div style={{marginBottom:9}}>
       <div style={{fontSize:13,color:C.text,fontWeight:600,marginBottom:3}}>{top.lat.toFixed(5)+", "+top.lng.toFixed(5)}</div>
       <div style={{fontSize:12,color:confirmed?C.green:C.textSub,fontWeight:confirmed?600:400,marginBottom:3}}>{(confirmed?"✓ Confirmed on-site by ":"Checked in on-site by ")+top.n+" climber"+(top.n!==1?"s":"")+(top.mine?", including you":"")+(clusters.length>1?" · "+(clusters.length-1)+" other spot"+(clusters.length-1!==1?"s":"")+" reported":"")}</div>
-      <div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginBottom:5}}>{confirmed?(held?"That is "+_baseDist(Math.round(pinGap))+" from the start this route records, so ClimbMatch checks it before the Base pin moves.":"The route’s Base pin on the map follows this spot."):(baseWp?"The Base pin on the map is still the start this route records. ":"")+"A spot becomes this route’s Base pin once "+BASE_CONFIRM_MIN+" climbers check in within 25 m of the same spot and are most of those who checked in."}</div>
+      <div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginBottom:5}}>{confirmed?(held?"That is "+_baseDist(Math.round(pinGap))+" from the start this route records, so the Base pin does not move on its own: ClimbMatch checks it first.":"The route’s Base pin on the map follows this spot."):(baseWp?"The Base pin on the map is still the start this route records. ":"")+"A spot becomes this route’s Base pin once "+BASE_CONFIRM_MIN+" climbers check in within 25 m of the same spot and are most of those who checked in."}</div>
       <a href={safeHref("https://www.google.com/maps/search/?api=1&query="+top.lat.toFixed(6)+","+top.lng.toFixed(6))} target="_blank" rel="noopener noreferrer" style={{fontSize:12.5,color:C.blue,fontWeight:600,textDecoration:"none"}}>Open the base in maps ›</a>
     </div>
     :q.isPending?<LoadingRows C={C} label="Loading check-ins…" style={{marginBottom:8}}/>
@@ -167,7 +167,7 @@ export default function BaseCheckinPanel({route,who,spots,q,onLogClimb,logged}: 
         <button onClick={function(){stopGuide();setGuide(null);stopCompass();setCompass(null);}} style={{marginTop:7,padding:0,background:"none",border:"none",color:C.blue,fontSize:12.5,fontWeight:600,cursor:"pointer"}}>Stop</button>
       </div>}
     </div>:null}
-    {st.phase==="done"?<div role="status" style={{fontSize:12.5,color:C.green,fontWeight:600,marginBottom:8}}>{st.late?"✓ Your saved check-in was sent and accepted — thanks for marking the start.":"✓ You’re checked in at the base."}</div>
+    {st.phase==="done"?<div role="status" style={{fontSize:12.5,color:C.green,fontWeight:600,marginBottom:8}}>{st.late?"✓ Your saved check-in was sent and accepted — thanks for marking the start.":"✓ You’re checked in at the base."}{held?null:<span style={{display:"block",fontWeight:400,color:C.textSub,marginTop:2}}>{confirmed&&top.mine?"Climbers agree on your spot, so it earns you "+BASE_CHECKIN_POINTS+" contribution points.":"It earns you "+BASE_CHECKIN_POINTS+" contribution points once "+BASE_CONFIRM_MIN+" climbers agree on the spot."}</span>}</div>
     :st.phase==="refused"?<div role="status" style={{fontSize:12.5,color:C.amber,lineHeight:1.45,marginBottom:8}}>{baseCheckinMessage(st.res,_baseDist)}</div>
     :st.phase==="queued"?<div role="status" style={{fontSize:12.5,color:C.textSub,lineHeight:1.45,marginBottom:8}}>No signal here. Your GPS reading is saved on this phone and will be sent, and checked, the next time you open this climb with a connection.</div>
     :st.phase==="error"?<div role="status" style={{fontSize:12.5,color:C.red,marginBottom:8}}>{st.withdraw?"Couldn’t remove your check-in — try again.":"Couldn’t check you in — try again."}</div>

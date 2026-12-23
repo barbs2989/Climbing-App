@@ -73,7 +73,8 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
       (two admin functions write them directly), and DROPS any signed-in non-owner's write to the waypoints of a
       route whose waypoints are locked. That closes the base check-in (0547): three climbers checking in at one
       spot moved a locked Base pin through `apply_route_base_consensus`, and by repeating it walked the pin
-      900 m. The check-in itself still lands; its log line may still say "moved" for a pin that stayed.
+      900 m. The check-in itself still lands, and since 0671 a confirmed spot more than 25 m from a locked pin is
+      HELD for the owner on the desk's *Base check-ins* section instead of being dropped.
     - *Identity, and the owner's standing approval.* A non-owner never takes back an approved name, discipline or
       rock style, nor any approval on a field where an approval of the owner's still stands.
     - *When it was sent.* `created_at` is the database's for a climber's row; the replace rule and the daily cap
