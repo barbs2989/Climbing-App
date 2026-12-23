@@ -1,0 +1,330 @@
+{
+ "wa_three_fingers_r1": {
+  "cal": "Best attempted in late summer (Aug-Sep) once the glacier crossing between Tin Can Gap and the Middle/North col is more consolidated and less crevassed; carry a rope, rack, and glacier gear in addition to standard scrambling kit.",
+  "days": [
+   {
+    "n": 1,
+    "note": "Walk or bike the 8 closed miles of FR 41 from the Canyon Creek bridge to Tupso Pass first. Same approach as the standard South Peak trip: Saddle Lake Trailhead through old-growth forest and Saddle Lake up to the meadows at Goat Flats. Carry the technical rack and glacier gear in addition to overnight kit since North Peak's harder climbing is ahead.",
+    "hours": 6.5,
+    "miles": 12.5,
+    "title": "Hike in to Goat Flats camp",
+    "gainFt": 4400,
+    "lossFt": 100,
+    "packLb": 35,
+    "schedule": [],
+    "objective": "Reach Goat Flats camp"
+   },
+   {
+    "n": 2,
+    "note": "From camp, cross Tin Can Gap and drop roughly 400 ft onto the Queest-Alb Glacier before climbing back up about 1,000 ft to the col between Middle and North Peak. Rope up for sustained class 4 climbing with one low-5th-class (5.1) move in a summit chimney; exposure is constant.",
+    "hours": 11.5,
+    "miles": 5.5,
+    "title": "Technical summit day: North Peak",
+    "gainFt": 2400,
+    "lossFt": 2400,
+    "packLb": 15,
+    "schedule": [
+     {
+      "time": "4:30 AM",
+      "label": "Leave Goat Flats camp",
+      "detail": "Alpine start to cross the glacier while snow is firm."
+     },
+     {
+      "time": "6:00 AM",
+      "label": "Reach Tin Can Gap, descend to the glacier",
+      "detail": "Steep snow down to the Queest-Alb Glacier."
+     },
+     {
+      "time": "7:30 AM",
+      "label": "Cross glacier, climb to the Middle/North col",
+      "detail": "~1,000 ft regain; watch for crevasses late season."
+     },
+     {
+      "time": "9:00 AM",
+      "label": "Rope up for the rock",
+      "detail": "Class 4 to low 5th class (5.1), one exposed chimney move."
+     },
+     {
+      "time": "10:30 AM",
+      "label": "Summit North Peak",
+      "detail": "6,870 ft, highest of the three fingers."
+     },
+     {
+      "time": "4:00 PM",
+      "label": "Back at Goat Flats camp",
+      "detail": ""
+     }
+    ],
+    "objective": "Climb North Peak via the Queest-Alb Glacier and the Middle/North col"
+   },
+   {
+    "n": 3,
+    "note": "Break camp at Goat Flats and retrace the trail down through Saddle Lake to the trailhead.",
+    "hours": 5,
+    "miles": 12.5,
+    "title": "Hike out",
+    "gainFt": 0,
+    "lossFt": 3000,
+    "packLb": 32,
+    "schedule": [],
+    "objective": "Return to trailhead"
+   }
+  ],
+  "totalNote": "A 3-day, 2-night trip: hike in to Goat Flats, a long technical day crossing the Queest-Alb Glacier and climbing class 4 to low-5th-class (5.1) rock to North Peak, then hike out; roughly 14.5 mi and 5,400 ft of cumulative gain overall."
+ },
+ "wa_three_fingers_r2": {
+  "cal": "Beta is thin for this specific summit -- confirm current glacier/snow conditions on the Queest-Alb crossing before committing, and plan for a rope and light rack even though the South Face itself is mostly 3rd/4th class.",
+  "days": [
+   {
+    "n": 1,
+    "note": "Walk or bike the 8 closed miles of FR 41 from the Canyon Creek bridge to Tupso Pass first. Same shared approach as the other Three Fingers summits: Saddle Lake Trailhead up through old-growth forest and Saddle Lake to the meadows at Goat Flats.",
+    "hours": 6.5,
+    "miles": 12.5,
+    "title": "Hike in to Goat Flats camp",
+    "gainFt": 4400,
+    "lossFt": 100,
+    "packLb": 35,
+    "schedule": [],
+    "objective": "Reach Goat Flats camp"
+   },
+   {
+    "n": 2,
+    "note": "From camp, cross from Tin Can Gap onto the glacier to the foot of Middle Peak, then climb Middle Peak's South Face -- steep snow/scree giving way to class 3-4 rock, with a rope useful for the short exposed moves near the summit ridge.",
+    "hours": 9,
+    "miles": 5.5,
+    "title": "Technical summit day: Middle Peak South Face",
+    "gainFt": 2100,
+    "lossFt": 2100,
+    "packLb": 15,
+    "schedule": [
+     {
+      "time": "5:00 AM",
+      "label": "Leave Goat Flats camp",
+      "detail": ""
+     },
+     {
+      "time": "6:30 AM",
+      "label": "Reach Tin Can Gap",
+      "detail": "Drop onto the glacier and cross toward Middle Peak."
+     },
+     {
+      "time": "8:00 AM",
+      "label": "Start South Face scramble",
+      "detail": "Steep snow/scree into class 3-4 rock."
+     },
+     {
+      "time": "9:30 AM",
+      "label": "Summit Middle Peak",
+      "detail": "6,797 ft."
+     },
+     {
+      "time": "2:30 PM",
+      "label": "Back at Goat Flats camp",
+      "detail": ""
+     }
+    ],
+    "objective": "Climb Middle Peak via the South Face"
+   },
+   {
+    "n": 3,
+    "note": "Break camp at Goat Flats and retrace the trail down through Saddle Lake to the trailhead.",
+    "hours": 5.5,
+    "miles": 12.5,
+    "title": "Hike out",
+    "gainFt": 0,
+    "lossFt": 3000,
+    "packLb": 32,
+    "schedule": [],
+    "objective": "Return to trailhead"
+   }
+  ],
+  "totalNote": "A 3-day, 2-night trip shaped like the North Peak itinerary: hike in to Goat Flats, a technical South Face summit day, then hike out; roughly 14.5 mi and an estimated 5,100 ft of cumulative gain overall."
+ },
+ "wa_three_fingers_south_peak_lookout": {
+  "cal": "Late Aug-Oct gives the driest trail and least snow on the summit slope.",
+  "days": [
+   {
+    "n": 1,
+    "note": "Walk or bike the 8 closed miles of FR 41 from the Canyon Creek bridge to Tupso Pass first. From the Saddle Lake Trailhead, climb through old-growth forest past Saddle Lake and up into the alpine meadows of Goat Flats, the standard camp for a Three Fingers trip. Bears frequent the area, so hang or canister your food.",
+    "hours": 4.5,
+    "miles": 12.5,
+    "title": "Hike in to Goat Flats camp",
+    "gainFt": 4400,
+    "lossFt": 100,
+    "packLb": 32,
+    "schedule": [],
+    "objective": "Reach Goat Flats camp"
+   },
+   {
+    "n": 2,
+    "note": "Leave camp early for the push over Tin Can Gap and across the glacier to Camp Saddle: a steep snow slope (ice axe, crampons advisable even late season) followed by a rock scramble and a short rebarred ladder up to the 1930s fire lookout cabin. After the summit, break camp and hike the ~4.5 miles back out.",
+    "hours": 9,
+    "miles": 15.7,
+    "title": "Summit push and hike out",
+    "gainFt": 1200,
+    "lossFt": 4200,
+    "packLb": 20,
+    "schedule": [
+     {
+      "time": "5:30 AM",
+      "label": "Leave Goat Flats camp",
+      "detail": "Light packs for the summit push; leave the rest of camp set up."
+     },
+     {
+      "time": "6:30 AM",
+      "label": "Reach Tin Can Gap",
+      "detail": "Start of the steep snow slope; axe and crampons on if icy."
+     },
+     {
+      "time": "8:00 AM",
+      "label": "Ladder pitch to the lookout",
+      "detail": "Exposed final scramble up rebarred ladders; sure footing required."
+     },
+     {
+      "time": "8:30 AM",
+      "label": "Summit",
+      "detail": "1930s lookout cabin, 6,854 ft."
+     },
+     {
+      "time": "10:30 AM",
+      "label": "Back at camp, break down tents",
+      "detail": "Full packs on for the hike out."
+     },
+     {
+      "time": "2:30 PM",
+      "label": "Arrive trailhead",
+      "detail": ""
+     }
+    ],
+    "objective": "Tag the South Peak lookout, then pack out to the trailhead"
+   }
+  ],
+  "totalNote": "A 2-day, 1-night trip: ~4.5 mi and 3,000 ft up to Goat Flats camp on day one, then a long summit-and-hike-out day (~7.7 mi) with the final snow slope, rock scramble, and rebarred ladder to the historic lookout."
+ },
+ "wa_prusik_peak_alpine_craggers_delight": {
+  "cal": "July through September, once Aasgard Pass sheds most of its snow. Overnight stays in the Enchantments need an advance lottery/permit (May 15 - Oct 15), so most parties plan three days around their permit dates.",
+  "days": [
+   {
+    "n": 1,
+    "note": "From the Stuart Lake trailhead go to Colchuck Lake (about 4 mi, 2,300 ft), then grind up Aasgard Pass (about 2,200 ft in under a mile) to 7,800 ft and cross the Core past Isolation and Tranquil lakes to Gnome Tarn. Total is roughly 8 mi and about 4,500 ft of gain to the pass, then a short drop to the tarn.",
+    "hours": 6.5,
+    "miles": 8,
+    "title": "Hike over Aasgard Pass to Gnome Tarn",
+    "gainFt": 4500,
+    "lossFt": 500,
+    "packLb": 40,
+    "schedule": [],
+    "objective": "Reach the Gnome Tarn bivy below the south face"
+   },
+   {
+    "n": 2,
+    "note": "The 80 ft 5.10+ finger crack starts about 20 ft left of the normal Stanley-Burgner start and tops out at the same belay, so most parties link it into Stanley-Burgner P2 and continue to the summit. One party climbed Stanley-Burgner in 4.5 hours base to summit and took about an hour to rappel the north side and walk back to the base.",
+    "hours": 5.75,
+    "miles": 1,
+    "title": "Climb the finger crack and Stanley-Burgner",
+    "gainFt": 900,
+    "lossFt": 900,
+    "packLb": 15,
+    "schedule": [],
+    "objective": "Climb the pitch, link into Stanley-Burgner and summit"
+   },
+   {
+    "n": 3,
+    "note": "The Snow Lakes trail is about 10 mi from the Prusik area and loses more than a mile of elevation; reports run from about 4 hours (light) to about 6 hours (loaded) from the base of Prusik to the car. This needs a car or shuttle at the Snow Lakes trailhead; reversing Aasgard Pass is the alternative.",
+    "hours": 5.5,
+    "miles": 10,
+    "title": "Hike out via the Snow Lakes",
+    "gainFt": 300,
+    "lossFt": 5800,
+    "packLb": 38,
+    "schedule": [],
+    "objective": "Descend past Viviane, Snow and Nada lakes"
+   }
+  ],
+  "totalNote": "A three-day Enchantments trip: over Aasgard Pass to Gnome Tarn, the one-pitch finger crack linked into Stanley-Burgner to the summit, and out the Snow Lakes trail."
+ },
+ "wa_prusik_peak_sail_away": {
+  "cal": "July through September, once Aasgard Pass sheds most of its snow. Overnight stays in the Enchantments need an advance lottery/permit (May 15 - Oct 15), so most parties plan three days around their permit dates.",
+  "days": [
+   {
+    "n": 1,
+    "note": "From the Stuart Lake trailhead go to Colchuck Lake (about 4 mi, 2,300 ft), then grind up Aasgard Pass (about 2,200 ft in under a mile) to 7,800 ft and cross the Core past Isolation and Tranquil lakes to Gnome Tarn. Total is roughly 8 mi and about 4,500 ft of gain to the pass, then a short drop to the tarn.",
+    "hours": 7,
+    "miles": 8,
+    "title": "Hike over Aasgard Pass to Gnome Tarn",
+    "gainFt": 4500,
+    "lossFt": 500,
+    "packLb": 40,
+    "schedule": [],
+    "objective": "Reach the Gnome Tarn bivy below the south face"
+   },
+   {
+    "n": 2,
+    "note": "From Gnome Tarn walk about 20 minutes to the south face and find the large dihedral that faces right, about 20 yards to the left of Solid Gold. The first-ascent party took about 8 hours unhurried for six pitches (403 ft) of 5.5 to 5.11 cracks, finishing on the off-width-widening Sail headwall; descend with two rappels from the Solid Gold anchors and walk off the back side.",
+    "hours": 9.5,
+    "miles": 1,
+    "title": "Climb Sail Away",
+    "gainFt": 700,
+    "lossFt": 700,
+    "packLb": 15,
+    "schedule": [],
+    "objective": "Climb six pitches to the Sail headwall and rappel"
+   },
+   {
+    "n": 3,
+    "note": "The Snow Lakes trail is about 10 mi from the Prusik area and loses more than a mile of elevation; one party took just under 6 hours from the base of Prusik to the car. This needs a car or shuttle at the Snow Lakes trailhead; reversing Aasgard Pass is the alternative.",
+    "hours": 6,
+    "miles": 10,
+    "title": "Hike out via the Snow Lakes",
+    "gainFt": 300,
+    "lossFt": 5800,
+    "packLb": 38,
+    "schedule": [],
+    "objective": "Descend past Viviane, Snow and Nada lakes"
+   }
+  ],
+  "totalNote": "A three-day Enchantments trip: over Aasgard Pass to Gnome Tarn, an 8-9 hour day on the six-pitch Sail Away, and out the Snow Lakes trail."
+ },
+ "wa_prusik_peak_taylor_wood_route": {
+  "cal": "July through September, once Aasgard Pass sheds most of its snow. Overnight stays in the Enchantments need an advance lottery/permit (May 15 - Oct 15), so most parties plan three days around their permit dates.",
+  "days": [
+   {
+    "n": 1,
+    "note": "From the Stuart Lake trailhead go to Colchuck Lake (about 4 mi, 2,300 ft), then grind up Aasgard Pass (about 2,200 ft in under a mile) to 7,800 ft and cross the Core past Isolation and Tranquil lakes to Gnome Tarn. Total is roughly 8 mi and about 4,500 ft of gain to the pass, then a short drop to the tarn.",
+    "hours": 8,
+    "miles": 8,
+    "title": "Hike over Aasgard Pass to Gnome Tarn",
+    "gainFt": 4500,
+    "lossFt": 500,
+    "packLb": 40,
+    "schedule": [],
+    "objective": "Reach the Gnome Tarn bivy below the south face"
+   },
+   {
+    "n": 2,
+    "note": "Walk 20 minutes from Gnome Tarn to the south face, pass the Beckey-Davis start and continue right past the big tilted slab. The first-ascent party took about 10 hours for roughly 670 ft of 5.9+; descend by five rappels down the couloir to the right with easy scrambling to the base, or by the Stanley-Burgner north-side rappels (a single 60 m rope works).",
+    "hours": 11,
+    "miles": 1,
+    "title": "Climb the Taylor-Wood Route",
+    "gainFt": 900,
+    "lossFt": 900,
+    "packLb": 15,
+    "schedule": [],
+    "objective": "Climb 8-10 pitches to the east summit and rappel"
+   },
+   {
+    "n": 3,
+    "note": "The Snow Lakes trail is about 10 mi from the Prusik area and loses more than a mile of elevation; one party took just under 6 hours from the base of Prusik to the car. This needs a car or shuttle at the Snow Lakes trailhead; reversing Aasgard Pass is the alternative.",
+    "hours": 6,
+    "miles": 10,
+    "title": "Hike out via the Snow Lakes",
+    "gainFt": 300,
+    "lossFt": 5800,
+    "packLb": 38,
+    "schedule": [],
+    "objective": "Descend past Viviane, Snow and Nada lakes"
+   }
+  ],
+  "totalNote": "A three-day Enchantments trip: over Aasgard Pass to Gnome Tarn, a long day on the 8-10 pitch Taylor-Wood (about 10 hours for the first ascent), and out the Snow Lakes trail."
+ }
+}
