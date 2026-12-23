@@ -1,0 +1,22 @@
+{
+ "co_rib_rock": {
+  "_expect": { "name": "Rib Rock", "region": "Colorado" },
+  "blurb": "Rib Rock is an east-west rib of rock in The Crags, a cluster of cliffs in the Estes Park Valley close to Rocky Mountain National Park. Most of the climbing here is sport, with a handful of trad lines, and the grades run from 5.10 to 5.12 with the heaviest weight at 5.12. Rib Rock North, Lower (Rib Cage) holds the most climbs: a steep, north-facing sport wall split by a cave, shaded for most of the day. Rib Rock North, Upper Face mixes trad and sport, and Rib Rock South/West Face adds two sport lines. The wider Crags area is rough granite and gneiss, with an alpine feel.",
+  "review": { "sources": ["https://www.mountainproject.com/area/106865408/rib-rock", "https://www.mountainproject.com/area/121309005/rib-rock-north-lower-rib-cage"] }
+ },
+ "co_otis_peak": {
+  "_expect": { "name": "Otis Peak", "region": "Colorado" },
+  "blurb": "Otis Peak is a long alpine ridge in Rocky Mountain National Park, north of Loch Vale and climbing to the Continental Divide. Everything here is alpine, almost all of it trad, with grades spread across 5.8, 5.9 and 5.10. Zowie holds the most climbs: a fin-shaped pinnacle with routes of roughly four to seven pitches. Otis Flower Tower, Fire Tower and The Solar Wall add a few more lines each. The walk in is long, so allow well over an hour before the climbing starts.",
+  "review": { "sources": ["https://mountainproject.com/area/106876239/otis-peak", "https://www.mountainproject.com/area/105745459/zowie?print=1"] }
+ },
+ "co_shoshone_power_plant_area": {
+  "_expect": { "name": "Shoshone Power Plant Area", "region": "Colorado" },
+  "blurb": "Shoshone Power Plant Area is in Glenwood Canyon, close to Glenwood Springs, on granite near the Colorado River. This is mainly a bouldering area, with a single sport route at Shoshone Slab. The Shoshone Stones hold nearly all the problems, laid out in two clusters, Upstream and Downstream, in a large bend of the river. Grades run from V0 to V5 with a fair spread through the middle. Landings are rocky, and how much of the Stones is usable depends on the river's level through the year.",
+  "review": { "sources": ["https://mountainproject.com/area/106432570/shoshone-power-plant-area", "https://www.mountainproject.com/area/111687442/the-shoshone-stones"] }
+ },
+ "_skipped": {
+  "co_north_crestone_creek_boulders": "Only fetched page was Crestone Roped Routes (a different small crag, no boulders); no second page about these boulders.",
+  "co_paonia_reservoir_golf_course": "No fetched page found about this area; the only boulder page found was a different place (Gross Reservoir).",
+  "co_rattler_cliff": "Only one substantive page (Mountain Project); the second (thetopo) gave only sport/trad and grade range."
+ }
+}

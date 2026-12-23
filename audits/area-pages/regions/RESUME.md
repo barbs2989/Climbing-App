@@ -47,6 +47,12 @@ strip are formation-only, so a region needs only `blurb`.
   routes ..."); apply never overwrites, so ours were kept out. Re-apply those batches with --overwrite only if the owner wants
   the researched text instead (ids: job tmp verify-t20.txt).
 
+## Tier 10-19 climbs (started 2026-12-23, branch `area-pages-regions-tier10`)
+- Snapshot REFRESHED 2026-12-23 (tools/snap, generatedAt 1797522547110) so regions other sessions filled since 12-09 drop out.
+- Inputs: `node tools/build-regions.cjs 10 19 t10.json` = 1,986 regions, split 6 per batch = r888-r1218 (job 5a7dd218 tmp `inr/`,
+  split + prompts by job tmp `split.cjs`; prompts `prompts/pNNN.txt` = the p885 prompt with paths swapped; agents are told to read them).
+- Research: Sonnet agents, 3 batches each, 8 at a time. Same review, lint, precheck, apply, verify steps as tier 20-49.
+
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
 - Tier >=100 climbs: 1,494 regions = r001–r249 (inputs rebuilt by `tools/build-regions.cjs 100 1000000000`,
