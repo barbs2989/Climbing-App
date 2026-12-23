@@ -115,7 +115,7 @@ export const supabase = { rpc: (fn, args) => { const p = window.__rpc(fn, args |
 import React from "react"; import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import RouteDetail from ${J("RouteDetail.jsx")}; import TopContributors from ${J("src/components/TopContributors.tsx")};
-import { BasePinsSection } from ${J("review/DeskSections.jsx")}; import { setQueryClient } from ${J("lib/queryClientRef.js")};
+import { BasePinsSection } from ${J("review/DeskSections.jsx")}; import { C } from ${J("ClimbMatchCore.jsx")}; window.__C = C; import { setQueryClient } from ${J("lib/queryClientRef.js")};
 const noop = () => {}; let root = null;
 window.__show = (what, who, route) => { if (root) root.unmount();
   const qc = new QueryClient({ defaultOptions: { queries: { networkMode: "always", retry: false, staleTime: 60000 } } }); setQueryClient(qc);
@@ -139,7 +139,7 @@ window.__show = (what, who, route) => { if (root) root.unmount();
   await page.exposeFunction("__from", (json) => { const s = JSON.parse(json);
     if (!["route_base_pin_changes", "routes", "profiles", "route_base_checkins"].includes(s.table) || s.unknown) return { data: [], error: null, count: 0 };
     const p = []; const w = s.f.map(([c, o, v]) => { if (o === "null") return ident(c) + " is null"; p.push(v); return o === "=" ? `${ident(c)}::text = $${p.length}` : `${ident(c)}::text = any($${p.length}::text[])`; }).join(" and ");
-    const cols = s.table === "profiles" ? "id, name, username, avatar, show_name" : "*";
+    const cols = s.table === "profiles" ? "id, public_name as name, username, avatar, show_name" /* the twins lib/profileCols.js reads */ : "*";
     return rows(asUser, s.op === "delete" ? `delete from ${ident(s.table)} where ${w || "false"} returning id` : `select ${cols} from ${ident(s.table)}${w ? " where " + w : ""}${s.order ? " order by " + ident(s.order[0]) + (s.order[1] ? "" : " desc") : ""}${s.limit ? " limit " + (+s.limit) : ""}`, p); });
   await page.setContent(`<!doctype html><meta name="viewport" content="width=device-width"><style>body{margin:0;background:#12110f;color:#f1ede6;font-family:-apple-system,sans-serif}</style><div id="root"></div><script>
     window.__at = null; Object.defineProperty(navigator, "geolocation", { value: { clearWatch: clearInterval, getCurrentPosition() {}, watchPosition: (cb) => { let i = 0; return setInterval(() => { i++; cb({ coords: { latitude: window.__at.lat + (i % 3) * 5e-6, longitude: window.__at.lng, accuracy: 6 + i % 3, speed: 0 }, timestamp: Date.now() }); }, 1600); } } });
@@ -151,7 +151,8 @@ const openRoute = async (k, id) => { asUser = U[k]; const wps = (await db.query(
   await page.evaluate((a) => window.__show("route", ...a), [U[k], { id, name: ROUTES[id][0], grade: "5.9", gradeSystem: "yds", discipline: "sport", pitches: 1, mountainId: "t_crag", waypoints: wps, _dbArea: { id: "t_crag", name: "Test Crag", areaType: "crag", ...CRAG } }]);
   await card().waitFor(); await card().getByText(/^(Checked in|✓ Confirmed)/).first().waitFor(); };
 const tapCheckIn = async (m) => { await page.evaluate((p) => { window.__at = p; }, north(m)); await card().getByRole("button", { name: /^I’m at the base/ }).click(); };
-const desk = async (k) => { asUser = U[k]; await page.setViewportSize({ width: 860, height: 900 }); await page.evaluate(() => window.__show("desk")); await page.waitForFunction(() => document.body.innerText.includes("Every climb checked in at") && !document.body.innerText.includes("Loading…") && document.body.innerText.includes("Far Corner")); };
+const desk = async (k) => { asUser = U[k]; await page.setViewportSize({ width: 860, height: 900 }); const css = (/const CSS = `([\s\S]*?)`;/.exec(fs.readFileSync(path.join(ROOT, "review/ReviewDesk.jsx"), "utf8")) || [])[1] || "";
+  await page.evaluate((t) => { const e = document.createElement("style"); e.textContent = t.replace(/\$\{C\.(\w+)\}/g, (_, k) => window.__C[k]); document.head.append(e); window.__show("desk"); }, css); await page.waitForFunction(() => document.body.innerText.includes("Every climb checked in at") && !document.body.innerText.includes("Loading…") && document.body.innerText.includes("Far Corner")); };
 
 try {
   console.log("\n1. a climb with no start on file: three climbers check in");
