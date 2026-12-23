@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 103 tables, 1007 columns, 566 keyed/checked constraints (183 foreign keys), 276 RLS policies.
+-- Counts: 103 tables, 1007 columns, 568 keyed/checked constraints (183 foreign keys), 277 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -2303,10 +2303,12 @@ CREATE TABLE public.routes (
   snow_free_from text,
   rock_grade_num numeric,
   CONSTRAINT routes_pkey PRIMARY KEY (id),
+  CONSTRAINT routes_alpine_grade_is_french CHECK ((alpine_grade ~ '^((F|PD|AD|D|TD|ED)[+-]?|ED[1-9])$'::text)),
   CONSTRAINT routes_anchor_len CHECK (((anchor IS NULL) OR ((char_length(anchor) >= 1) AND (char_length(anchor) <= 80)))),
   CONSTRAINT routes_approach_loss_ft_range CHECK (((approach_loss_ft IS NULL) OR ((approach_loss_ft >= 0) AND (approach_loss_ft <= 20000)))),
   CONSTRAINT routes_bolts_nonnegative CHECK (((bolts IS NULL) OR ((bolts >= 0) AND (bolts <= 500)))),
   CONSTRAINT routes_classic_score_check CHECK (((classic_score IS NULL) OR ((classic_score >= (0)::numeric) AND (classic_score <= (4)::numeric)))),
+  CONSTRAINT routes_commitment_is_nccs CHECK ((commitment ~ '^(VII|VI|IV|V|III|II|I)[+-]?([-/](VII|VI|IV|V|III|II|I)[+-]?)?$'::text)),
   CONSTRAINT routes_extra_facts_shape CHECK (extra_facts_ok(extra_facts)),
   CONSTRAINT routes_fixed_gear_len CHECK (((fixed_gear IS NULL) OR ((char_length(fixed_gear) >= 1) AND (char_length(fixed_gear) <= 160)))),
   CONSTRAINT routes_glacier_travel_yn CHECK (((glacier_travel IS NULL) OR (glacier_travel = ANY (ARRAY['yes'::text, 'no'::text])))),
@@ -2550,6 +2552,7 @@ CREATE POLICY "delete own vouches" ON public.vouches AS PERMISSIVE FOR DELETE TO
 CREATE POLICY "edit own vouches" ON public.vouches AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = from_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = from_id));
 CREATE POLICY "give vouches" ON public.vouches AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = from_id));
 CREATE POLICY "read own vouches" ON public.vouches AS PERMISSIVE FOR SELECT TO authenticated USING (((from_id = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
+CREATE POLICY "view vouches" ON public.vouches AS PERMISSIVE FOR SELECT TO public USING (((auth.uid() IS NULL) OR (auth.uid() = from_id) OR (auth.uid() = to_id) OR ((NOT profile_owner_blocked_me(from_id)) AND (NOT profile_owner_blocked_me(to_id)))));
 
 CREATE TABLE public.zip_centroids (
   zip text NOT NULL,
