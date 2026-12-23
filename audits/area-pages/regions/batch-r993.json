@@ -1,0 +1,22 @@
+{
+ "tn_look_rock": {
+  "_expect": {
+   "name": "Look Rock",
+   "region": "Tennessee"
+  },
+  "blurb": "Look Rock is a small climbing area in the Tennessee mountains along the Foothills Parkway. The rock is sandstone, and the climbing is mainly bouldering, with a few top-rope lines. The graded problems sit at the easy end, from V0 to V3. Fire Tower Area holds the most climbs, split between boulder problems and top-ropes. Happy Valley Boulder Field is shady and overgrown, with plenty of boulders nobody has developed yet, and Dirty Dan and Highball Corridor add a few more problems. Development is light and some of the rock is loose. Thanks to the altitude and airflow, the stone dries quickly after rain.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/118745698/look-rock",
+    "https://www.mountainproject.com/area/118745722/happy-valley-boulder-field"
+   ]
+  }
+ },
+ "_skipped": {
+  "sd_oltons_shoulder_roadside_drainage": "searched; no fetched page found about this boulder group or its places, only listings for the wider Needles of Rushmore",
+  "sd_sentinel_rock": "searched; only snippets and a parent-area page (Needles of Custer State Park) turned up, no fetched page about Sentinel Rock itself",
+  "tn_laurel_falls": "the pages found describe the Laurel Falls sport cliff and the Dayton Pocket boulders, which do not match this boulder-only Trail Split catalog entry (and no page mentions its Jenga Area)",
+  "tn_no_business_creek": "only a Big South Fork parent page and a single-butte page were fetchable; the park service page timed out, so no two pages about the creek area",
+  "tx_urban_assault_bouldering": "only one page about the boulders themselves; the second was a whole-Greenbelt page that mentions Urban Assault in one line"
+ }
+}
