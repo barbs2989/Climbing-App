@@ -67,6 +67,7 @@
     "audit:trailhead-road": "node scripts/audit-trailhead-road-agreement.mjs",
     "enrich:next-batch": "node scripts/next-climbing-route-batch.mjs",
     "enrich:apply": "node scripts/enrich-approach-rappel-bivy.mjs",
+    "scrape": "node scripts/scrape.mjs",
     "check:research-locks": "node scripts/check-research-locks.mjs",
     "check:enrichment-traceable": "node scripts/check-enrichment-traceable.mjs",
     "audit:waypoints": "node scripts/audit-waypoints.mjs",

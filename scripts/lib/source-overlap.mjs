@@ -13,13 +13,15 @@
 // the length plagiarism checkers commonly treat as a copied phrase, and on that wave it singled out
 // only the sentences that read as lifted.
 //
-// What it cannot see: a source that would not load (SummitPost and theCrag refuse scripted fetches),
+// What it cannot see: a source that would not load (SummitPost and theCrag refuse scripted fetches;
+// with FIRECRAWL_API_KEY set, such a page is read through Firecrawl instead — scripts/lib/firecrawl.mjs),
 // a close paraphrase that changes one word in every seven, and a copy from a page the batch did not
 // list. Unreadable sources are REPORTED, never counted as clean. A page a researcher read in a real
 // browser can be checked anyway: `review.source_texts` maps its URL to a saved copy of the page text
 // (a path from the repo root), and that copy is used instead of a scripted fetch.
 
 import fs from "fs";
+import { firecrawlAvailable, firecrawlScrape, markdownToText } from "./firecrawl.mjs";
 
 export const MIN_RUN = 8;
 
@@ -77,7 +79,10 @@ export async function fetchSourceText(url) {
   try {
     const res = await fetch(url, { headers: { "User-Agent": UA }, redirect: "follow", signal: AbortSignal.timeout(20000) });
     if (res.ok) { const t = htmlToText(await res.text()); if (words(t).length > 150) text = t; }
-  } catch { /* unreadable — reported by the caller */ }
+  } catch { /* unreadable directly — Firecrawl is tried next */ }
+  // A page that drew its text with JavaScript, or refused a script, is read through Firecrawl
+  // (scripts/lib/firecrawl.mjs) when a key is set; otherwise it stays unread and the caller says so.
+  if (!text && firecrawlAvailable()) { const t = markdownToText(await firecrawlScrape(url)); if (words(t).length > 150) text = t; }
   cache.set(url, text);
   return text;
 }
