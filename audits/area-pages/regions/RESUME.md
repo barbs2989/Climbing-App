@@ -52,6 +52,16 @@ strip are formation-only, so a region needs only `blurb`.
 - Inputs: `node tools/build-regions.cjs 10 19 t10.json` = 1,986 regions, split 6 per batch = r888-r1218 (job 5a7dd218 tmp `inr/`,
   split + prompts by job tmp `split.cjs`; prompts `prompts/pNNN.txt` = the p885 prompt with paths swapped; agents are told to read them).
 - Research: Sonnet agents, 3 batches each, 8 at a time. Same review, lint, precheck, apply, verify steps as tier 20-49.
+- Research + review COMPLETE 2026-12-23: all 331 batches r888-r1218 = 711 written, 1,275 skipped (yield ~36%). Full lint clean,
+  every batch prechecked to 0 hits. Reviewer cuts are recorded in `tools/fix-tier10-w*.cjs` (w1-w67; never re-run one).
+  Extra skip rules used this tier: a seasonal closure covering half the year or more; private land "tolerated"/permission/waiver;
+  a source whose coordinates disagree with ours; a name that is an initialism (TMI, TWA, OSHA: the SHOUTS check refuses it);
+  blurbs that fall under 60 words once approach/gear advice is cut.
+- DB write STARTED 2026-12-23 14:17: `DONE=$JOB/tmp/tier10.done LOG=$JOB/tmp/tier10-apply.log bash tools/apply-regions.sh $(seq 888 1218)`
+  (job 5a7dd218). RESTART with the same command (the done file skips finished batches), then grep the log for ✗ and
+  `node tools/verify-regions.mjs 888 1218`. Known refusal: ny_wawarsing_parking_lot_boulders (sources unreadable at apply).
+- Owner decisions (both DONE by the peer session, commit 75f4143fd, which reports the owner's yes came to it directly):
+  48 AZ stat blurbs overwritten, 13 "Online access check" paragraphs removed.
 
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
