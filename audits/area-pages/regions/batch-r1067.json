@@ -1,0 +1,48 @@
+{
+ "ca_monastery_south": {
+  "_expect": {
+   "name": "Monastery South",
+   "region": "California"
+  },
+  "blurb": "Monastery South is a set of desert walls and rock formations north of the town of Lucerne Valley, just west of Highway 247 and south of the Vietnamese Catholic Monastery. It is mainly sport climbing, with a trad line and a toprope, and grades from 5.7 to 5.10, with 5.9 the most common. The climbing is on Thanksgiving Cliff. Its main face looks northeast, catching sun in the morning and shade in the afternoon, and is usually well sheltered from wind. Routes there run about 70 to 90 feet. A few shorter routes on the right side face northwest and pick up some late-day sun.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/116123694/monastery-south",
+    "https://www.mountainproject.com/area/116123764/thanksgiving-cliff",
+    "https://www.mountainproject.com/area/116123656/monastery-crags"
+   ]
+  }
+ },
+ "ca_ordinance_crags": {
+  "_expect": {
+   "name": "Ordinance Crags",
+   "region": "California"
+  },
+  "blurb": "Ordinance Crags is a group of formations in the Pipeline Pass part of New Jack City, in the high desert of the Barstow area. Nearly everything is sport, with grades from 5.5 to 5.10. Quasi Cliff is a mound of rock with climbing on all sides and two tiers facing east, the upper one easier. Its south-facing routes are harder and on poorer rock. Monster Mass faces south but sits largely hidden below higher formations, so in late autumn it sees only partial sun around the middle of the day, with much more in spring. The rock at Monster Mass is only fair, with crumbly, sandy edges.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121654201/ordinance-crags",
+    "https://www.mountainproject.com/area/121654218/quasi-cliff",
+    "https://www.mountainproject.com/area/123450170/monster-mass"
+   ]
+  }
+ },
+ "ca_outhouse_rock": {
+  "_expect": {
+   "name": "Outhouse Rock",
+   "region": "California"
+  },
+  "blurb": "Outhouse Rock is a formation about 70 feet high on the edge of Hidden Valley Campground in Joshua Tree National Park, standing between The Blob and Rock Hudson, just past The Wall. It is a trad crag with a couple of toprope lines, and grades spread from 5.4 to 5.11, with easy chimney climbing as well as harder routes. Climbs are split between Outhouse Rock - East Face and Outhouse Rock - West Face. The strongest climbing is in the cracks on the steep north side, which stays shaded and cool. Despite being so close to the campground, it sees surprisingly little traffic.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105721226/outhouse-rock",
+    "https://summitpost.org/outhouse-rock/594645"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_marmot_rock_campground_bouldering": "Only the area page qualifies; other pages are about the parent Courtright area and never mention this bouldering, or concern a different Marmot Rocks.",
+  "ca_monastery_crags": "Wrapper region that holds only one other input region (Monastery South).",
+  "ca_nra": "Only the NRA page qualifies; other pages are single boulders or the parent Black Mountain."
+ }
+}
