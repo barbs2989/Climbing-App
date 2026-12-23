@@ -4,6 +4,9 @@ Owner note, 2026-11-25: *"Audit maintenance of the app where we have confusing a
 difficult to maintain when things go wrong."* This file is the audit's measurement, its decisions, and the
 runbook it produced. Re-measure before trusting a number here: main moves every few minutes.
 
+The whole-codebase review of 2026-12-23 built on this audit. Its ordered clean-up list, with what is not worth
+cleaning up, is in `docs/codebase/cleanup-priorities.md`; read it before starting a refactor.
+
 ## When something breaks: where to look first
 
 | Symptom | First move |

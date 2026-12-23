@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { C, WpIcon, wpColor, wpDivIcon, wpInk } from "../ClimbMatchCore.jsx";
-import { loadLeaflet, applyBaseLayer, BaseLayerToggle, LocateButton, useFollowMe, useSlopeOverlay, useLidarOverlay } from "./mapKit";
+import { loadLeaflet, applyBaseLayer, BaseLayerToggle, LocateButton, useFollowMe, useOverlays } from "./mapKit";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
 
 // A small map of a crag's walk in (0397): the line over the parking pin and the crag pin, on Topo, which draws the mapped footpaths. Used on the crag's own page (Getting there) and in
@@ -31,15 +31,11 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
   const [fullscreen, setFullscreen] = useState(false);
   const [baseLayer, setBaseLayer] = useState("topo");
   // ONE MAP KIT (owner, 2026-12-02): the expandable map is one a climber stands on (the parking, the walk in), so it
-  // carries the route map's "Me" button; and in full screen, where it can be zoomed in far enough for the shading
-  // to mean something (it draws from zoom 11), the route map's Slope. Inline, at 180-200px, the slope key would
-  // cover the Me button. `mapObj` is the built map as state, so the overlay follows a rebuild into full screen.
-  const [slopeOn, setSlopeOn] = useState(false);
-  const [lidarOn, setLidarOn] = useState(false);
+  // carries the route map's "Me" button and its Slope and Relief switches, inline too since their key moved to the
+  // bottom left (2026-12-23; on the right it covered Me at 180-200px). `mapObj` is the built map as state, so the overlay follows a rebuild into full screen.
   const [mapObj, setMapObj] = useState(null);
   const me = useFollowMe(mapRef, { C, zoom: 16 });
-  useSlopeOverlay(mapObj, slopeOn && fullscreen);
-  useLidarOverlay(mapObj, lidarOn && fullscreen);
+  const overlays = useOverlays(mapObj);
   // Each build reads these; the map is rebuilt only when it moves into or out of full screen (its box changes).
   const init = useRef({ pts, park, crag, center, zoom, destType, disc });
   const layerNow = useRef(baseLayer);
@@ -83,7 +79,7 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
   const exitFullscreen = () => { setFullscreen(false); setTimeout(() => { try { expandBtn.current && expandBtn.current.focus({ preventScroll: true }); } catch (e) { /* the page moved on */ } }, 0); };
   const name = label || "Map of the walk in from the parking to the " + (summit ? "summit" : "crag");
   const mapDiv = <div ref={div} role="img" aria-label={name} style={fullscreen ? { flex: "1 1 auto", minHeight: 160, borderRadius: 9, border: "1px solid " + C.border, overflow: "hidden", background: C.surface } : { height, borderRadius: 9, border: "1px solid " + C.border, overflow: "hidden", background: C.surface }} />;
-  const layers = expandable && !fail ? <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} on3d={on3d} slope={fullscreen} slopeOn={slopeOn} setSlopeOn={setSlopeOn} lidarOn={lidarOn} setLidarOn={fullscreen ? setLidarOn : undefined} /> : null;
+  const layers = expandable && !fail ? <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} on3d={on3d} overlays={overlays} /> : null;
   const locateBtn = expandable && !fail ? <LocateButton me={me} C={C} /> : null;
   const geoErr = expandable && me.err ? <div style={{ fontSize: 11.5, color: me.asking ? C.textSub : C.amber, marginTop: 6 }}>{me.err}</div> : null;
   const failEl = fail ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: C.textMuted }}>The map couldn't load.</div> : null;
