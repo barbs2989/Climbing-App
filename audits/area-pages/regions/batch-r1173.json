@@ -1,0 +1,35 @@
+{
+ "bc_cathedral_provincial_park": {
+  "_expect": {
+   "name": "Cathedral Provincial Park",
+   "region": "British Columbia"
+  },
+  "blurb": "Cathedral Provincial Park lies southwest of Keremeos, with the Cascades on one side and the Okanagan Valley on the other, and reaches south to the Washington border. This is mountain climbing: the routes are mainly alpine with a little trad, split between moderates at 5.7 and 5.8 and harder lines at 5.10 and 5.11. Grimface is one of its climbing peaks. Its southwest faces give clean but friable, sharp rock, and the cleft on that side has short routes and scrambling. The north face of Grimface is solid, though more lichen-covered, and carries longer established climbs. The Goat Lake Area and The Deacon are the other sectors.",
+  "review": {
+   "sources": [
+    "https://bcparks.ca/cathedral-park/",
+    "https://www.mountainproject.com/area/119338596/grimface"
+   ]
+  }
+ },
+ "bc_phelix_creek": {
+  "_expect": {
+   "name": "Phelix Creek",
+   "region": "British Columbia"
+  },
+  "blurb": "Phelix Creek drains a group of alpine peaks in the Cadwallader Range, north of Pemberton and near Birkenhead Lake. Climbing is mostly trad, with a few other lines in aid, mixed and bouldering styles, and the rope grades run from 5.9 to 5.11. Mount Shadowfax holds the most climbs and rises steeply, more than 800 metres above the creek. Mount Gandalf is a granite peak topped by a spire, with a large granite face on the east side of its summit ridge and a second climbed face farther east. Peregrine Peak and Dimrill Dale add a little more. July through September usually brings the best weather for Gandalf and Shadowfax, while winters dump heavy snow.",
+  "review": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mount_Gandalf",
+    "https://en.wikipedia.org/wiki/Mount_Shadowfax",
+    "https://mountainproject.com/area/123052186/mount-gandalf"
+   ]
+  }
+ },
+ "_skipped": {
+  "bc_lower_blanket_canyon": "Only substantive page is the parent Blanket Canyon; the Lower Blanket Canyon and Shampoo Wall pages hold almost no description, the other lower-canyon page is a single climb, and theCrag refused the fetch.",
+  "bc_bear_mountain_crag": "Second source is an aggregator; no page about the region itself.",
+  "bc_slocan_lake_bluffs_upper": "Second source is a news article.",
+  "bc_whytecliff_park": "Other sources are a club event page and an aggregator."
+ }
+}
