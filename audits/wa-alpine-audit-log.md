@@ -43600,3 +43600,57 @@ Flagged for human verification (not fixed — couldn't confirm either way):
   second ascent (1969) are both confirmed exactly.
 
 Next batch continues id-ascending from `wa_agnes_mountain_south_ridge`.
+
+## 2026-12-23 — Batch 643
+
+Seven routes audited, id-ascending from `wa_alpine_lookout_round_mountain_trail` through
+`wa_amphitheater_mountain_north_ridge`. All seven are area_type=peak; none skipped.
+
+**Two confirmed fixes**, both in the `fa` field, see `audits/sql/2026-12-23-batch-643.sql`:
+
+- `wa_american_border_peak_northeast_face` had a null `fa`. SummitPost's American Border
+  Peak page credits the Northeast Face's first ascent to Dwight Baker, Fred Beckey and John
+  Dudra on Sept 21, 1952, citing contemporary journal accounts (Mountaineer 1952, A.A.J.
+  1953); the row's own waypoints and overview (glacier approach, ~45-degree snow gully,
+  mixed class 3-4 to the summit) match that page's route description, so the citation and
+  the row are describing the same line.
+- `wa_amphitheater_mountain_finger_of_fatwa` gave 2012 for the Bennett/Herrington first
+  ascent. Two independent sources — the route's own OpenBeta guide listing and an
+  independent 2018 cascadeclimbers.com trip report — agree it was 2011.
+
+Checked, left unchanged:
+
+- Alpine Lookout (Round Mountain Trail): 6,237 ft summit and ~2,600 ft gain both confirmed
+  against SummitPost, Seattle Met and Wenatchee Outdoors (one source gives 6,235 ft — a 2 ft
+  spread, not flagged). The approach's Forest Road 6910 / Butcher Creek Road detail matches.
+- American Border Peak Southeast Face/South Ridge: gain (2,800 ft) confirmed exactly via The
+  Mountaineers. Elevation (7,998 ft, from Wikipedia) vs. SummitPost/Mountaineers' 7,994 ft is
+  a 4 ft spread inside normal survey noise — not flagged. The stored `fa` already hedges
+  itself as "(peak's first ascent)" rather than claiming it is this specific route's FA,
+  which is the right call: sources conflict on who first climbed this exact
+  southeast-side line (one SummitPost page attributes a "Southeast Route" to Serl/Jones/
+  Griffiths/Nichol, May 23 1982, but it isn't clear that page describes the same line as
+  this row) — left as already-appropriately-caveated, not re-flagged.
+- Amphitheater Mountain North Ridge: FA (Aug 29, 1973), grade (5.5) and pitch count (6, within
+  the sourced 5-7 range) all confirmed via an OpenBeta guide listing.
+- Amphitheater Mountain Middle Finger Buttress — Right Side: the stored "5.9 (with a short C1
+  aid section historically)" is corroborated by a 1987 American Alpine Club report noting the
+  author's party freed the buttress, implying an earlier aid ascent existed to free. FA date
+  (July 15, 1973) could not be independently confirmed or contradicted — left unverified
+  rather than guessed.
+- Amphitheater Mountain Middle Finger Buttress — Left Side: pitch count (4) and grade (5.10b)
+  match a Mountain Project listing. FA date (August 1971) could not be independently confirmed
+  or contradicted — left unverified rather than guessed.
+
+Flagged for human verification (not fixed):
+
+- `wa_american_border_peak_northeast_face`: `approach` and `descent_text` are generic,
+  non-route-specific placeholder sentences ("Use established local access…", "Use established
+  anchors or descent paths…") that don't match the row's own detailed, sourced overview text.
+  SummitPost has some real approach fragments for this line (via the standard route's high
+  pass, or via Canadian Border Peak's approach, onto the glacier below the face) but not
+  enough detail here for a confident full rewrite — needs a human with fuller SummitPost/
+  Beckey access to write real approach/descent prose through the route-prose process, rather
+  than an audit patch.
+
+Next batch continues id-ascending from `wa_amphitheater_mountain_north_ridge`.
