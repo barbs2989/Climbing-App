@@ -351,22 +351,21 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
    (the credit control, once per map; `applyBaseLayer` calls it, and so does `GPXMap` when it builds its first layer itself -- until
    2026-11-11 the route map showed no tile credit at all until a layer button was pressed),
    `fitZoomToLayer`/`layerSharpZoom` (zoom limits per layer), `pinHtml` (bubble markup).
-   **Lidar relief** (owner note 2026-12: "our maps aren't detailed enough ... it gets blurry when you zoom in"; steep3d.com / alphd.fr): `lidarLayer(L)` in `lib/mapKit.jsx` is a second overlay, a hillshade of the USGS 3D Elevation Program (airborne-lidar ground model, 1 m where surveyed) fetched tile by tile from The National Map's `3DEPElevation` image service (`exportImage`, Web Mercator box per tile, keyless, CORS `*`, no credit owed), multiplied into the base picture (`mix-blend-mode` on the layer container), from zoom 11 and sharp to 17, over Satellite, Topo or Street. `BaseLayerToggle` takes `lidarOn`/`setLidarOn`: a *Lidar* button (`aria-pressed`) above Slope; on the route map (`GPXMap`) it is always offered, on the area map and the walk-in map in full screen only (`useLidarOverlay(map, on)`). US only: outside it the service answers blank tiles. The 3D view (`Route3DView`) also carries a MapLibre `hillshade` layer from its terrain tiles. Drawing a route line on the terrain is the existing trail drawer (`TrailDrawMap`, "suggest a trail") and the GPS submission sheet; a lidar tile *set* (own hosting) was not built.
+   **Where Slope and Relief sit** (owner, 2026-12-23): `useOverlays(map)` holds both switches' state and adds and removes the layers; its result is `BaseLayerToggle`'s `overlays`. On a map whose layer row is 460px or wider (the website, a tablet) the switches end that row after a gap; on a phone they sit side by side under Full screen. The key is one box at the bottom left (`OverlayKey`; `keyBottom` / `keyLeft` clear *Reset view* and the area map's zoom buttons), as on CalTopo, and below zoom 11 it says to zoom in. The route map, the area map and Getting there all offer both, inline as well as full screen.
+   **Relief** (the button read *Lidar* until 2026-12-23; owner note 2026-12: "our maps aren't detailed enough ... it gets blurry when you zoom in"; steep3d.com / alphd.fr): `reliefLayer(L)` in `lib/mapKit.jsx` is a second overlay, a hillshade of the USGS 3D Elevation Program (airborne-lidar ground model, 1 m where surveyed) fetched tile by tile from The National Map's `3DEPElevation` image service (`exportImage`, Web Mercator box per tile, keyless, CORS `*`, no credit owed), multiplied into the base picture (`mix-blend-mode` on the layer container), from zoom 11 and sharp to 17, over Satellite, Topo or Street. **Is it lidar?** Only where USGS has flown it, so the key says what is under the middle of the map: `fetchReliefKind` asks the same service which surveys cover the point and `reliefKind` sorts them: a 1 m model is lidar, a 3 m one is an older survey whose sensor is not stated, Alaska's 5 m is radar (IfSAR), and anything else is coarse ground with no lidar. Until it answers, or if it fails, the key says *lidar where surveyed, US only*. Just over the Canadian border the picture is a 30 m model; farther out the tiles are blank. The 3D view (`Route3DView`) also carries a MapLibre `hillshade` layer from its terrain tiles. Drawing a route line on the terrain is the existing trail drawer (`TrailDrawMap`, "suggest a trail") and the GPS submission sheet; a lidar tile *set* (own hosting) was not built.
    **Slope angle** (competitor review item 23, 2026-11-11): `slopeLayer(L)` is an overlay, not a base layer, drawn in the browser from the
    public AWS Terrain Tiles (terrarium PNGs, no tile set of our own to build or host). Each pixel's slope comes from its neighbours and
    is shaded in `SLOPE_BANDS` (27 / 30 / 35 / 45 / 60 degrees; under 27 stays clear) at 55% over whichever base layer is showing. It
-   draws from `SLOPE_MIN_ZOOM` (11; coarser pixels read every slope gentler than it is) and magnifies the zoom-15 picture beyond 15.
+   draws from `OVERLAY_MIN_ZOOM` (11; coarser pixels read every slope gentler than it is) and magnifies the zoom-15 picture beyond 15.
    It carries `SLOPE_CREDIT` while it is on: Canada's and Mexico's elevation licences make a credit a condition of use (the
-   credit-only-where-required rule). `BaseLayerToggle` takes `slope`/`slopeOn`/`setSlopeOn`: a *Slope* button (`aria-pressed`) under
-   Full screen, with a colour key under it when on, stacked in one column with the Snow stepper. Only the route map (`GPXMap`) opts in. `on3d` ends the row with a **3D** button (route map and area map); a five-button row says "Sat" below a 285px row and tightens its padding below 215px (`index.html`, `.cm-lyr-3d`).
+   credit-only-where-required rule). `on3d` ends the row with a **3D** button (route map and area map); a five-button row says "Sat" below a 285px row and tightens its padding below 215px (`index.html`, `.cm-lyr-3d`).
    **One map kit** (owner, 2026-12-02): what each map carries, and why. Layer row (`BaseLayerToggle`): every interactive map.
    *Me* (`LocateButton`, the one location button; it reads `useFollowMe` and stands above `.leaflet-control-attribution`
    however tall the credit wraps, through `useCreditLift`, which the route map's *Reset view* and its dot-in-sight
    padding read too): every map a climber stands on (route, area, Fire, Getting there, waypoint picker, trail drawer,
    and the seed path's `OverviewMap`), but not the Shade map, which is sun geometry. A map kept mounted out of sight
-   stops its watch with `useFollowMe`'s `halt` (the trail drawer behind the GPS sheet's other tabs). Slope (`useSlopeOverlay(map, on)` adds and removes the overlay
-   on the map held as state): where its key has room, meaning the route map (300px) and, in full screen only, Getting
-   there and the area map (inline at 180-260px the key ran onto *Me*). 3D: the route map, the area map and Getting
+   stops its watch with `useFollowMe`'s `halt` (the trail drawer behind the GPS sheet's other tabs). Slope and Relief (`useOverlays(map)`, the map
+   held as state): the route map, Getting there and the area map. 3D: the route map, the area map and Getting
    there. Full screen: every map larger than a thumbnail; the waypoint picker's full screen (z 100001, over the
    100000 edit sheets) lets one finger pan. Thumbnails and the Fire preview card stay pictures with no controls. A
    caption or status line goes UNDER the map, never over its foot, where it would cover the credit.
@@ -416,7 +415,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `lib/areaWarnings.js` | `AREA_WARNING_KINDS`, `areaWarningLabel`, `addDaysYmd`, `activeAreaWarnings` |
 | `lib/nearbyPeaks.js` | `nearbyPeaksBounds`, `nearbyPeaksRows`, `nearbyPeaksLive` |
 | `lib/areaBrowserShared.js` | `rowGrade`, `placeOf`, `haversineMi`, `ATYPE`, `DISCIPLINES` (shared by the area browser's components) |
-| `lib/mapKit.jsx` | `MAP_TILE_URLS`, `TILE_CREDIT`, `loadLeaflet`, `baseTileLayer`, `applyBaseLayer`, `BaseLayerToggle`, `ViewToggle`, `pinHtml`, `useFollowMe`, `LocateButton`, `useCreditLift`, `useSlopeOverlay`, `acceptFix`, `searchPlaces` |
+| `lib/mapKit.jsx` | `MAP_TILE_URLS`, `TILE_CREDIT`, `loadLeaflet`, `baseTileLayer`, `applyBaseLayer`, `BaseLayerToggle`, `ViewToggle`, `pinHtml`, `useFollowMe`, `LocateButton`, `useCreditLift`, `useOverlays`, `acceptFix`, `searchPlaces` |
 | `lib/AreaPageSections.jsx` | `AboutCard`, `AreaFactsCard`, `ClimbsChart`, `GradeSpread`, `GradeSpreadDisclosure`, `gradeFinderFilters`, `areaSheet`, `MonthStrip`, `PendingAreaEdits`, `bucketLabel` |
 | `src/components/ManageAreasSheet.tsx` | `ManageAreasSheet`, Manage areas (pin and download a state; lifted from App, PR62). No intro paragraph for a signed-in climber (owner 2026-11-25); a guest sees one line on what a download saves and that signing in pins it |
 | `src/components/RoutesTab.tsx` | `RoutesTab`, the Climbs tab body (the live `DbAreaBrowser` and the seed-path browser), lifted from App in PR61 |
@@ -470,7 +469,7 @@ A place filed twice is refused at insert by `refuse_duplicate_area` (0216/0218, 
 Notes: `docs/guards/README.md`.
 
 ## 7. Last significant change
-One map kit on every map (owner, 2026-12-02): the shared layer row, the one `LocateButton` and Slope (where its key has room) now cover the waypoint picker, the trail drawer, Getting there and the area map as well, and the picker gains a full-screen view. See *One map kit* under section 2, item 6.
+One map kit on every map (owner, 2026-12-02): the shared layer row, the one `LocateButton` and Slope now cover the waypoint picker, the trail drawer, Getting there and the area map as well, and the picker gains a full-screen view. See *One map kit* under section 2, item 6.
 
 Before it — Which search box finds what (owner note 2026-11-26): the Areas | Routes boxes say what each finds, a peak's words typed in Routes name the matching areas one tap away (`SearchModeHint`), and each empty list points at the other tab.
 
