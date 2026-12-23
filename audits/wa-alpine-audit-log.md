@@ -43467,3 +43467,52 @@ documented as an unresolved source conflict in a prior batch (SummitPost/WTA use
 Wikipedia uses 8,372) — reconfirmed this run, no new information, left as is.
 
 Next batch continues id-ascending from `wa_west_craggy_peak_standard_route`.
+
+## 2026-12-23 — Pass 9, batch 640
+
+Seven routes id-ascending from `wa_west_face` through `wa_winchester_mountain_south_trail`:
+West Face on South Peak (Gunsight Range); West Face on North Peak (Gunsight Range); South
+Route on West Twin Needle (Southern Pickets); North Ridge on Whistler Mountain; White
+Mountain Scramble (Olympics); Northwest Shoulder on Whitehorse Mountain; South Trail /
+Lookout Route on Winchester Mountain. Skipped (area_type crag, not peak) in this id range:
+`wa_west_peak_southwest_ridge_mongo_ridge` (area West Peak, Mt. Fury), `wa_west_ridge_2`
+(Paisano Pinnacle), `wa_western_dihedral` (South Face, Squire Creek Walls),
+`wa_white_chuck_mountain_high_meadow_slab` and `wa_white_chuck_mountain_southwest_face`
+(area White Chuck Mountain is filed as a crag, not a peak), `wa_woden_immigrant_song`
+(Woden), `wa_wright_pond` (Cutthroat Creek Wall), `wa_zool_patch` (Juno Tower).
+
+**One confirmed fix, a self-contradiction inside the row itself:**
+- `wa_whistler_mountain_north_ridge`'s `high_point_ft` was 7792, but the route's own
+  "Whistler Mountain summit" waypoint already carries `elev: 7790`, the parent area
+  (`wa_whistler_mountain_okanogan`) already carries `elevation_ft: 7790`, and Wikipedia's
+  infobox independently agrees on 7790 ft. Fixed to 7790.
+
+**Checked, left unchanged:**
+- `wa_whitehorse_mountain_nw_shoulder`: `high_point_ft` 6852 vs. the parent area's 6851 — a
+  1 ft gap inside noise. Older sources (Wikipedia, SummitPost, TopoQuest, Mountain Forecast)
+  cluster around 6,840 ft (NGVD29), while ListsOfJohn gives 6,852 ft from LiDAR and 6,850 ft
+  from the map — a known datum/survey-method spread, not an internal error. Our two figures
+  sit inside the LiDAR/map spread; no confident single fix.
+- `wa_west_face` (South Peak) and `wa_west_face_2` (North Peak), Gunsight Range: stored
+  elevations (8,100 ft / 8,160 ft, matching the parent areas) could not be independently
+  confirmed this run — Mountain Project's North Peak/South Peak area pages carry no
+  elevation in what WebSearch surfaced, and no other source distinguishes these two
+  summits from the range's other named points. Left unverified rather than guessed.
+- `wa_west_twin_needle_south_route`'s FA line ("William Degenhardt, James Martin, and Herb
+  Strandberg, August 17, 1932 (first ascent of Twin Needles)") is already worded at the
+  level the sources support — Wikipedia confirms that trio and date for the Twin Needles
+  first ascent but does not say which of the two needles they reached, and our row doesn't
+  claim more than that either. Clean.
+- `wa_white_mountain_olympics_scramble`'s elevation (6,378 ft) and its 0.95 mi relation to
+  Mount La Crosse (6,417 ft) are internally consistent with the area row; no external
+  contradiction found.
+- `wa_winchester_mountain_south_trail`'s elevation (6,521 ft) matches the parent area and
+  the prior batch's correction of the area-level 1988 meters-into-feet entry error; still
+  correct, nothing new.
+- The Suiattle River Road (FR 26) closure both West Face routes describe (closed at
+  milepost 12) matches a real, ongoing USFS washout closure for that road, though the exact
+  November 5, 2026 start date could not be independently pinned down from what WebSearch
+  returned. Not flagged — the underlying closure is real.
+
+Next batch continues id-ascending from `wa_winchester_mountain_south_trail` (the four
+Witches Tower routes on Witches Tower, and Wolframite Mountain's scramble, are next).
