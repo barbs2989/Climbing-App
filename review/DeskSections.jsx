@@ -7,7 +7,7 @@
 //   AppealsSection  — appeals against a contributing restriction or ban (decide_appeal)
 //   LocksSection    — the hand-set confidence levels, with Unlock (back to the computed level)
 //   WorklistSection — the data audits' findings (review_worklist, filled by scripts/review-worklist-load.mjs)
-//   BasePinsSection — base-of-the-climb check-ins: spots held for the owner (0547), pins moved on their own, every climb checked in at (0671)
+//   BasePinsSection — base-of-the-climb check-ins: spots held for the owner (0547), pins moved on their own, every climb checked in at (0672)
 //   WordDiff        — a word-level diff of the page's text against the climber's
 // Every write is an is_admin() / can_review() RPC in lib/db.js (0530). Nothing here writes a table directly.
 import { useMemo, useState } from "react";

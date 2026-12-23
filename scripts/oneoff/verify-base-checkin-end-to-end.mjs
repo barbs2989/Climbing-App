@@ -121,7 +121,7 @@ window.__show = (what, who, route) => { if (root) root.unmount();
   const qc = new QueryClient({ defaultOptions: { queries: { networkMode: "always", retry: false, staleTime: 60000 } } }); setQueryClient(qc);
   const h = React.createElement; root = createRoot(document.getElementById("root"));
   root.render(h(QueryClientProvider, { client: qc }, what === "desk" ? h(BasePinsSection, {}) : h("div", { style: { maxWidth: 520 } },
-    h(RouteDetail, { route, who, initialSubTab: "overview", onBack: noop, onSubTab: noop, onLogClimb: noop, contribs: [], myReports: [], connections: [], comments: {}, hzVotes: {}, sunReports: {}, gearEdits: {}, diffRatings: {}, crewsForRoute: [], myStars: {}, presence: null }),
+    h(RouteDetail, { route, who, initialSubTab: "planner", onBack: noop, onSubTab: noop, onLogClimb: noop, contribs: [], myReports: [], connections: [], comments: {}, hzVotes: {}, sunReports: {}, gearEdits: {}, diffRatings: {}, crewsForRoute: [], myStars: {}, presence: null }),
     h("div", { id: "top", style: { padding: 16 } }, h(TopContributors, { areaId: "t_crag", compact: true }))))); };`;
   const out = path.join(tmp, "bundle.js");
   await build({ stdin: { contents: ENTRY, resolveDir: ROOT, loader: "js" }, bundle: true, format: "iife", platform: "browser", outfile: out, logLevel: "error", jsx: "automatic",

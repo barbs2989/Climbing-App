@@ -1,4 +1,4 @@
--- 0671: a base-of-the-climb check-in reaches the Review desk, and earns points once it sets the pin.
+-- 0672: a base-of-the-climb check-in reaches the Review desk, and earns points once it sets the pin.
 --
 -- Owner note 2026-12-23: "Show me what it would look like and how it would work if someone checked in at the
 -- base of the climb? Does it get fed to my admin page and go through a real test case. Does the person get
@@ -57,7 +57,7 @@ begin
     d := base_checkin_dist_m(top.lat, top.lng, (old->>'lat')::double precision, (old->>'lng')::double precision);
   end if;
 
-  -- 0671: the owner locked these pins, so a check-in never moves them (0641); a different spot is the owner's call.
+  -- 0672: the owner locked these pins, so a check-in never moves them (0641); a different spot is the owner's call.
   locked := route_field_level(p_route_id, 'waypoints') = 'high';
   if locked and d is not null and d <= 25 then return 'agrees'; end if;
 
@@ -134,7 +134,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
             or cardinality(coalesce(cl.cond_tags, '{}')) > 0
             or btrim(coalesce(cl.beta, '')) <> '')
     union all
-    -- a base check-in, once it is part of the confirmed spot the route's Base pin sits on (0671)
+    -- a base check-in, once it is part of the confirmed spot the route's Base pin sits on (0672)
     select bc.user_id::text, r.area_id, 'base|' || bc.route_id, 2
       from (select route_id from route_base_checkins group by route_id having count(*) >= 3) g
       join routes r on r.id = g.route_id
@@ -169,7 +169,7 @@ $$;
 revoke all on function admin_base_checkins() from public, anon;
 grant execute on function admin_base_checkins() to authenticated;
 comment on function admin_base_checkins() is
-  'Admin-only (0671). Routes with base check-ins, newest first (200): the best-supported spot, how many climbers '
+  'Admin-only (0672). Routes with base check-ins, newest first (200): the best-supported spot, how many climbers '
   'stood there, how many checked in, and whether it is confirmed. Never who.';
 
 commit;

@@ -173,7 +173,7 @@ export default function ReviewDesk() {
 // with them here that section, its full-screen sheet and the Menu button's count are gone (owner 2026-11-25: "Is the
 // review section on menu only for me as the owner of the app? If so, remove since we created the admin page").
 // review.html#placements and review.html#feedback open them; Feedback counts open notes, as the Menu tile did.
-// BASE CHECK-INS (0547, 0671, review.html#basepins): spots held for the owner (the tab's count), pins check-ins moved on their own, and every climb checked in at.
+// BASE CHECK-INS (0547, 0672, review.html#basepins): spots held for the owner (the tab's count), pins check-ins moved on their own, and every climb checked in at.
 // AREA WARNINGS (0662, review.html#warnings): climbers' access and hazard warnings, LIVE at once; Keep or Take down. Admin only (resolve_area_warning).
 // SAFETY (2026-11-26, review.html#safety): reports about climbers and content, reported photos and appeals; admin only.
 const SECTIONS = [["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Base check-ins"], ["access", "Accessibility reports"],
