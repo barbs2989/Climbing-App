@@ -133,8 +133,8 @@ try {
 
   // 5. a second photo, cancelled: it comes down
   await hideNotice(); await shot("4b-strip");
-  const tile = page.locator("div[role='button']").filter({ hasText: /^\+\s*Add photo$/ }).first();
-  console.log("  strip tiles found:", await page.locator("div[role='button']").filter({ hasText: /^\+\s*Add photo$/ }).count());
+  const tile = page.locator("div[role='button']").filter({ hasText: /^\+\s*Add photo/ }).first();
+  console.log("  strip tiles found:", await page.locator("div[role='button']").filter({ hasText: /^\+\s*Add photo/ }).count());
   const [fc2] = await Promise.all([page.waitForEvent("filechooser"), tile.click()]);
   await fc2.setFiles({ name: "IMG_2041.png", mimeType: "image/png", buffer: PHOTO });
   const dlg2 = page.getByRole("dialog", { name: /Draw this/ }); await dlg2.waitFor({ timeout: 30000 });
@@ -149,7 +149,7 @@ try {
   // ...and somebody else's topo arrives with the next read, for the Report controls below
   topos = [...topos, { id: "dddddddd-0000-4000-8000-000000000001", area_id: "x", route_id: ROUTE, storage_path: OTHER + "/theirs.jpg", alt: "Their photo", caption: "Theirs", created_by: OTHER, created_at: "2026-01-02T00:00:00Z", moderation: "visible",
     topo_lines: [{ id: "eeeeeeee-0000-4000-8000-000000000001", topo_id: "dddddddd-0000-4000-8000-000000000001", route_id: ROUTE, points: [{ x: 20, y: 80 }, { x: 60, y: 20 }], pins: [], variants: [], variant_labels: [], label: "Their line", created_by: OTHER, created_at: "2026-01-02T00:00:00Z", moderation: "visible" }] }];
-  const tile2 = page.locator("div[role='button']").filter({ hasText: /^\+\s*Add photo$/ }).first();
+  const tile2 = page.locator("div[role='button']").filter({ hasText: /^\+\s*Add photo/ }).first();
   const [fc3] = await Promise.all([page.waitForEvent("filechooser"), tile2.click()]);
   await fc3.setFiles({ name: "scanned-topo.png", mimeType: "image/png", buffer: PHOTO });
   const dlg3 = page.getByRole("dialog", { name: /Draw this/ }); await dlg3.waitFor({ timeout: 30000 });
