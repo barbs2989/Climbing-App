@@ -83,7 +83,7 @@ const as = (uid, fn) => (chain = chain.then(async () => {
     await db.query("select set_config('request.jwt.claim.sub', $1, true)", [uid || ""]);
     await db.exec("set local role " + (uid ? "authenticated" : "anon"));
     const r = await fn(); await db.exec("commit"); return { data: r };
-  } catch (e) { await db.exec("rollback"); return { error: { message: e.message, code: e.code } }; }
+  } catch (e) { await db.exec("rollback"); if (process.argv.includes("--debug")) console.log("  debug " + e.message); return { error: { message: e.message, code: e.code } }; }
 }));
 const rows = (uid, sql, p) => as(uid, async () => (await db.query(sql, p)).rows);
 const checkIn = async (k, route, m, acc = 8) => { const r = await rows(U[k], "select check_in_at_route_base($1, $2, $3, $4, 5, now()) r", [route, north(m).lat, CRAG.lng, acc]); return r.data ? r.data[0].r : r; };
@@ -166,7 +166,7 @@ try {
     ok(!/You’re checked in/.test(await card().innerText()), "tapping the button 2 km away is refused on screen");
     await tapCheckIn(3); await card().getByText(/You’re checked in/).waitFor(); await card().getByText(/Confirmed on-site by 3 climbers/).waitFor(); await shot(card(), "3-checked-in");
     ok(/earns you 2 contribution points/.test(await card().innerText()), "tapping it at the base checks them in and names the points", await card().innerText());
-    await openRoute("ines", "r_new"); await page.locator("#top").getByText("Ines Test").waitFor(); await shot(page.locator("#top"), "4-top-contributors");
+    await openRoute("ines", "r_new"); await page.locator("#top").getByText("2 pts").first().waitFor(); await page.locator("#top").getByText(/ines/i).first().waitFor().catch(async () => ok(false, "the board names the climber", await page.locator("#top").innerText())); await shot(page.locator("#top"), "4-top-contributors");
     ok((await page.locator("#top").innerText()).split("2 pts").length === 4, "TOP CONTRIBUTORS lists all three with 2 pts", await page.locator("#top").innerText());
   } else await checkIn("ines", "r_new", 3);
   const b1 = await board();
