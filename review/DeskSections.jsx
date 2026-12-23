@@ -7,7 +7,7 @@
 //   AppealsSection  — appeals against a contributing restriction or ban (decide_appeal)
 //   LocksSection    — the hand-set confidence levels, with Unlock (back to the computed level)
 //   WorklistSection — the data audits' findings (review_worklist, filled by scripts/review-worklist-load.mjs)
-//   BasePinsSection — base-of-the-climb check-ins: spots held for the owner (0547), pins moved on their own, every climb checked in at (0672)
+//   BasePinsSection — base-of-the-climb check-ins: spots held for the owner (0547), pins check-ins moved, every climb checked in at (0672)
 //   WordDiff        — a word-level diff of the page's text against the climber's
 // Every write is an is_admin() / can_review() RPC in lib/db.js (0530). Nothing here writes a table directly.
 import { useMemo, useState } from "react";
@@ -307,8 +307,8 @@ export function BasePinsSection({ notify }) {
             <button className="rd-btn rd-ok" disabled={!!busy} onClick={() => decide(r, true)}>{busy === r.id ? "Working…" : "Move the pin here"}</button>
             <button className="rd-btn" disabled={!!busy} onClick={() => decide(r, false)}>Keep the pin on file</button></div></td></tr>;
       })}</tbody></table>}
-    <H3>Moved on their own</H3>
-    <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>The last 50 Base pins check-ins set or moved. Nothing to do unless one looks wrong.</p>
+    <H3>Pins moved by check-ins</H3>
+    <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>The last 50 Base pins set or moved, on their own or by your decision above. Nothing to do unless one looks wrong.</p>
     <Err e={movesQ.error} what="moved base pins" />
     {movesQ.isLoading ? <p style={{ color: C.textMuted }}>Loading…</p> : movesQ.error ? null : !moves.length ? <p style={{ color: C.textMuted }}>No check-in has moved a pin yet.</p>
       : <table className="rd-table"><thead><tr><th>WHEN</th><th>CLIMB</th><th>PIN NOW</th><th>PIN BEFORE</th></tr></thead><tbody>{moves.map((r) => {

@@ -58,7 +58,7 @@ const U = {}; ["owner", "maya", "theo", "ines", "sam"].forEach((k, i) => { U[k] 
 const NAMES = { owner: "Owner", maya: "Maya Test", theo: "Theo Test", ines: "Ines Test", sam: "Sam Test" };
 for (const [k, id] of Object.entries(U)) {
   await db.query("insert into auth.users (id, email) values ($1, $2)", [id, k + "@example.invalid"]);
-  await db.query("insert into public.profiles (id, name) values ($1, $2) on conflict (id) do nothing", [id, NAMES[k]]);
+  await db.query("insert into public.profiles (id, name) values ($1, $2) on conflict (id) do update set name = excluded.name /* the sign-up trigger already made a nameless row */", [id, NAMES[k]]);
 }
 // The fixtures: one made-up crag and five climbs on it.
 const CRAG = { lat: 47.5, lng: -121.5 };
@@ -193,8 +193,8 @@ try {
   const held = async (r) => (await db.query("select id from route_base_pin_changes where route_id = $1 and action = 'held'", [r])).rows[0].id;
   if (UI) {
     await desk("owner"); await shot(page.locator("#root"), "5-desk"); const t = await page.evaluate(() => document.body.innerText);
-    ok(["Far Corner", "Old Pin Crack", "Locked Arete"].every((n) => t.split("Moved on their own")[0].includes(n)), "three climbs wait for a decision");
-    ok(/Second Coffee/.test(t.split("Moved on their own")[1].split("Every climb checked in at")[0]), "the automatic move is listed");
+    ok(["Far Corner", "Old Pin Crack", "Locked Arete"].every((n) => t.split("Pins moved by check-ins")[0].includes(n)), "three climbs wait for a decision");
+    ok(/Second Coffee/.test(t.split("Pins moved by check-ins")[1].split("Every climb checked in at")[0]), "the automatic move is listed");
     const waiting = page.locator("table", { hasText: "Locked Arete" }).first();
     const row = (n) => waiting.locator("tr", { hasText: n });
     await row("Far Corner").getByRole("button", { name: "Move the pin here" }).click(); await page.getByText("Moved the Base pin to the spot").waitFor(); await row("Far Corner").waitFor({ state: "detached" });
