@@ -449,6 +449,20 @@ for (const d of [...CRAG, "alpine"]) {
       else if (off.length) fail(`bare ${d} route: the Conditions tab's rock section lacks a "+ <Fact>" for ${off.join(", ")}`);
       else ok(`bare ${d} route: ROCK (${COND_FACTS.join(", ")}) is in the Conditions tab's rock section, not Overview, and drawn once`);
     }
+    // THE PROTECTION RATING IS NOT RACK (owner note, 2026-12-23): it grades the lead, so it sits in ROUTE FACTS on
+    // Overview, filled or as its Add, and never on the Plan tab where RACK is. A rating stored on the grade
+    // ("5.9 R") counts as on file.
+    if (WANT.includes("Protection")) {
+      const at = (r, tab) => segs(render(r, tab));
+      const none = bare(d, "5.9"), own = { ...bare(d, "5.9"), protRating: "PG-13" }, welded = bare(d, "5.9 R");
+      const has = (s) => s.includes("Protection"), adds = (s) => s.includes("+ Protection");
+      const plan = [none, own, welded].map((r) => at(r, "planner"));
+      if (!plan.every((s) => s.includes("RACK"))) fail(`ANCHOR LOST: ${d} Plan tab draws no RACK card — the protection-rating check read nothing`);
+      else if (plan.some((s) => has(s) || adds(s))) fail(`${d} route: the protection rating is on the Plan tab (RACK) — it belongs in ROUTE FACTS`);
+      else if (!adds(at(none, "overview"))) fail(`bare ${d} route: ROUTE FACTS has no "+ Protection"`);
+      else if ([own, welded].some((r) => !has(at(r, "overview")) || adds(at(r, "overview")))) fail(`${d} route: a stated protection rating (own field, or on the grade) is missing from ROUTE FACTS or still offered as "+ Protection"`);
+      else ok(`${d} route: the protection rating is in ROUTE FACTS, not RACK, and one on the grade counts as on file`);
+    }
     if (t.includes("Season TBD")) fail(`bare ${d} route: header strap says "Season TBD" — a crag route states a season only when it has one`);
   }
   // CRAG-WIDE FACTS (owner, 2026-11-13: consolidate to the crag, sub-area or peak). A route with no season of its

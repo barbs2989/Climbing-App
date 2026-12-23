@@ -108,13 +108,14 @@ export interface TechStatsProps {
 
 /* The NCCS grade times the TECHNICAL climbing, not the outing (owner grilling 2026-12-02): "II · Half a day" read as a contradiction beside a Trip length of 2 days on Cockscomb Ridge. commitmentLine() says so, but ONLY on a route with technical terrain: a walk-up or Class 1-3 route has no technical climbing to time, and saying it had would claim what is not there (review of #4167). */
 const COMMITMENT_EXPLAINERS={I:"A few hours — backing off is quick and low-consequence.",II:"Half a day — retreat is straightforward.",III:"Most of a day — retreat takes real time and planning.",IV:"A full day or more — committing. Retreat is difficult once you're in it.",V:"Multi-day — big commitment. Retreat can mean an overnight out.",VI:"Multi-day, remote, or high-altitude — retreat is a serious undertaking on its own."};
-/* "rack" has no heading of its own: its rows (the bolt count and the G/PG-13/R/X protection rating) open the
-   RACK card, so a crag route states its protection in ONE place (owner note: "remove protection and just move
-   that info to the rack section. Consolidate and remove duplicates"), as Mountain Project's one Protection box does.
+/* "rack" has no heading of its own: its row (the bolt count, which says how many draws to bring) opens the RACK card.
+   The G/PG-13/R/X PROTECTION RATING is not there (owner note, 2026-12-23: "Protection rating should not be on the rack
+   section right?"): it grades how serious the lead is, not gear to carry, so it is a tile in ROUTE FACTS under the
+   grade, as on alpine, ice and mixed, and as Mountain Project prints it beside the grade.
    "Pitches link" and "Simul-climbing" are ropework prose, often a paragraph long, so they sit in GEAR & SAFETY beside
    the rope, not in the top card, which keeps to grade, pitches, length and rock (owner, 2026-11-11: the top card was
    too long; the description goes right under grade and rock type). */
-const CRAG_FACT_SECTIONS: [string,string,string[]][]=[["location","WHERE IT STARTS",["Location","Start"]],["rack","RACK",["Bolts","Protection"]],["gear","GEAR & SAFETY",["Anchor","Rope","Rope notes","Pitches link","Simul-climbing","Fixed gear","Landing","Crash pads","Descent"]],["cond","ROCK",["Wet","Rock quality"]]];
+const CRAG_FACT_SECTIONS: [string,string,string[]][]=[["location","WHERE IT STARTS",["Location","Start"]],["rack","RACK",["Bolts"]],["gear","GEAR & SAFETY",["Anchor","Rope","Rope notes","Pitches link","Simul-climbing","Fixed gear","Landing","Crash pads","Descent"]],["cond","ROCK",["Wet","Rock quality"]]];
 /* Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
 export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: TechStatsProps){
   const _scales=useGradeScales();
@@ -241,7 +242,9 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
     const _it=route.itinerary;const _dn=_it&&Array.isArray(_it.days)?_it.days.length:0;
     if(_dn>0)stats.push(["Trip length",_dn===1?"1 day":_dn+" days",C.blue]);
   }
-  if(route.protRating)stats.push(["Protection",route.protRating,(/^(R|X)$/i.test(String(route.protRating).trim())?C.red:/PG/i.test(String(route.protRating))?C.amber:C.green)]);
+  /* Most routes store the rating on the grade ("5.8 PG13"); read there too, or the card said Protection was "Not on file yet" under a grade that states it. */
+  const _prot=route.protRating||splitProtection(displayGrade(route)).prot;
+  if(_prot)stats.push(["Protection",_prot,(/^(R|X)$/i.test(String(_prot).trim())?C.red:/PG/i.test(String(_prot))?C.amber:C.green)]);
   if(route.startType)stats.push(["Start",route.startType,C.blue]);
   if(route.landing)stats.push(["Landing",route.landing,(/bad|danger/i.test(String(route.landing))?C.red:/slop/i.test(String(route.landing))?C.amber:C.green)]);
   if(route.pads!=null&&route.pads!=="")stats.push(["Crash pads",String(route.pads),C.teal]);
