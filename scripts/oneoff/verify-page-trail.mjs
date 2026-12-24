@@ -7,7 +7,7 @@ import { chromium } from "playwright-core";
 import base from "../../vite.config.js";
 
 const ANCHOR = "  const prevUidRef=useRef(uid);";
-const EXPOSE = "if(typeof window!=='undefined')window.__t={tab,CLIMBERS,ROUTES,GROUPS,goTab,openRoute,openDm,goSpecial:function(n){return goSpecial(n);},setTab,setMeTab,setGivenVouches,setCreatedGroups,setOpenGroupId,setProfileModal,setMutualModal,setReport,setNotifOpen,setPastExpand,setFriendsOpen,setGiveVouchWith,setConnectModal,setReportUser,setAboutOpen,setFeedbackOpen};";
+const EXPOSE = "if(typeof window!=='undefined')window.__t={tab,CLIMBERS,ROUTES,goTab:function(x){goTab(x);},openRoute:function(x){openRoute(x);},openDm:function(x){openDm(x);},goSpecial:function(n){return goSpecial(n);},setTab,setMeTab,setGivenVouches,setCreatedGroups,setOpenGroupId,setProfileModal,setMutualModal,setReport,setNotifOpen,setPastExpand,setFriendsOpen,setGiveVouchWith,setConnectModal,setReportUser,setAboutOpen,setFeedbackOpen};";
 const shots = process.argv[2] || null;
 const server = await createServer({
   ...base, configFile: false, logLevel: "error", define: { ...(base.define || {}), "import.meta.env.VITE_USE_DB": '"false"', "import.meta.env.VITE_DEMO_AUTOLOGIN": '"true"' },
@@ -38,7 +38,8 @@ const run = (f, a) => page.evaluate(f, a);
 const close = (label, name = /^(close|back)/i) => page.getByRole("dialog", { name: label }).last().getByRole("button", { name }).first().click();
 const fresh = async () => {
   await page.goto("http://127.0.0.1:5391/Climbing-App/", { waitUntil: "domcontentloaded", timeout: 60000 });
-  await page.waitForFunction(() => window.__t && document.querySelector("#appscroll"), null, { timeout: 60000 });
+  await page.waitForFunction(() => { if (/This screen hit a bug/.test(document.body.innerText)) throw new Error(document.body.innerText); return true; });
+  await page.waitForFunction(() => window.__t && document.querySelector("#appscroll"), null, { timeout: 25000 });
   await page.waitForTimeout(1200);
 };
 const step = async (name, f) => { console.log(name); try { await fresh(); await f(); } catch (e) { bad++; console.log("  FAIL  " + String(e.message).split("\n")[0]); if (shots) await page.screenshot({ path: shots + "/error-" + name.replace(/\W+/g, "-").slice(0, 50) + ".png" }); } };

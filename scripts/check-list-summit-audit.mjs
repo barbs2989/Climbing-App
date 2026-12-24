@@ -50,6 +50,16 @@ if (un.length) fail.push(`${un.length} peak-list area(s) were never audited for 
 if (!unauditedAreas({ ...PEAK_ROSTERS, zz_new: [{ id: "zz_unaudited_peak" }] }, audit.reviewedAreas || []).some(s => s.includes("zz_unaudited_peak")))
   fail.push("self-test: an unaudited peak was not reported — check 1 cannot fail.");
 
+// 1b. ONE HEIGHT PER PEAK: a peak on two lists showed two heights (Whitney 14,505 and 14,491), depending on the list opened.
+export function splitHeights(rosters) {
+  const seen = {};
+  for (const [list, peaks] of Object.entries(rosters)) for (const p of peaks) if (p.ft != null) (seen[p.id] ??= []).push([p.ft, list]);
+  return Object.entries(seen).filter(([, v]) => new Set(v.map((x) => x[0])).size > 1).map(([id, v]) => `${id}: ${v.map(([ft, l]) => `${ft} (${l})`).join(", ")}`);
+}
+const split = splitHeights(PEAK_ROSTERS);
+if (split.length) fail.push(`${split.length} peak(s) show a different height on different lists:\n    ${split.join("\n    ")}`);
+if (splitHeights({ a: [{ id: "p", ft: 1 }], b: [{ id: "p", ft: 2 }] }).length !== 1) fail.push("self-test: a split height was not reported — check 1b cannot fail.");
+
 // 2. Dropped areas stay dropped.
 const attached = new Set();
 for (const peaks of Object.values(PEAK_ROSTERS)) for (const p of peaks) for (const a of p.also || []) attached.add(a);

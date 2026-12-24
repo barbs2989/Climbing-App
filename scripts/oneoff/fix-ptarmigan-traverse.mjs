@@ -14,7 +14,7 @@ const H = headers(requireServiceKey());
 const [row] = await (await fetch(`${SUPABASE_URL}/rest/v1/routes?select=waypoints,pitch_detail,itinerary,beta,loss_ft&id=eq.${ID}`, { headers: H })).json();
 fs.writeFileSync(`scripts/rollback-ptarmigan-${Date.now()}.json`, JSON.stringify({ id: ID, ...row }, null, 1));
 
-const by = (n) => { const w = row.waypoints.find((x) => x.name.startsWith(n)); if (!w) throw new Error("missing waypoint " + n); return w; };
+const by = (n) => { const w = row.waypoints.find((x) => x.name === n) || row.waypoints.find((x) => x.name.startsWith(n)); /* exact name first: "Cascade Pass" once matched its trailhead and the pass was lost */ if (!w) throw new Error("missing waypoint " + n); return w; };
 const wp = (name, lat, lng, elev, type, note) => ({ name, lat, lng, elev, type, note });
 const dome = { ...by("Dome Peak"), type: "Summit", note: "The highest ground near the traverse, climbed as an optional extra day from the Itswoot Ridge camp; the traverse itself does not cross it." };
 const waypoints = [

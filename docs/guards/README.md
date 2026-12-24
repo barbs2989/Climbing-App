@@ -2,13 +2,13 @@
 
 The per-guard design notes: why each `check:` / `audit:` script exists, what it structurally
 cannot see, the measured non-findings not to re-derive, and the traps met while building it. They
-are deliberately NOT loaded into every session — `CLAUDE.md` keeps only the one-line command index,
+are deliberately NOT loaded into every session — [COMMANDS.md](COMMANDS.md) holds the one-line command index,
 grouped under the same headings as the files below.
 
 **Before changing, removing, or reasoning about a guard — or before building a new one — read its
 entry.** The fastest route is `grep -rn "check:NAME" docs/guards/`; the table below says which file
 each command belongs to. **New entries go in the matching file here**, and a new command goes under
-the matching heading in `CLAUDE.md`'s index (`check:guard-wiring` fails if a guard on disk is
+the matching heading in `COMMANDS.md` (`check:guard-wiring` fails if a guard on disk is
 missing from it). A genuinely new area gets its own file, a heading in the index, and a row below.
 
 `check:doc-paths` and section 5 of `check:guard-wiring` read every file here, discovered through
@@ -20,7 +20,7 @@ missing from it). A genuinely new area gets its own file, a heading in the index
 | [static-code.md](static-code.md) | Build-chain guards that read source with Babel or a directory walk: bindings, hooks, props, duplicate attributes, screen lists, NUL bytes, script roots, doc paths, injection anchors, clickables, fixed panels, overlay widths, icons, toasts. |
 | [browser-walks.md](browser-walks.md) | Guards that drive the real app in Chrome: the screen walks (ui, zero, signed-in), the two-account guards, overlay discovery and scrolling, accessibility names and selected state, overflow, anniversary. |
 | [outage-and-read-failures.md](outage-and-read-failures.md) | A failed read must never read as an empty account: `check:outage`, the outage-copy guards, `check:read-failures`, outage flag reach, overlay absence, and the reads that gate a write. |
-| [honesty-claims.md](honesty-claims.md) | Guards that hold copy to what the app can actually do: legal surfaces, the profile and résumé, offline promises, preview-only controls, the match %, the trust score and its factors, rendered sources. |
+| [honesty-claims.md](honesty-claims.md) | Guards that hold copy to what the app can actually do: legal surfaces, the profile and résumé, offline promises, preview-only controls, the match %, rendered sources. |
 | [settings-and-persistence.md](settings-and-persistence.md) | A control that claims to remember something must store it: float plans and planner forms, profile drafts, visibility and notification switches, counts against their lists, onboarding, photo removal. |
 | [units-and-formatting.md](units-and-formatting.md) | `check:units`, and the neighbouring display-format defects: dates against the climber's preference, machine tokens on screen, singular/plural stat chips. |
 | [seed-and-identity.md](seed-and-identity.md) | Seed history must never be attributed to a real account, and seed-only surfaces must be declared: seed-history, crew-member-readers, real-profile-rows, dead-flag-gates, sample-content-removable, seed-only-surfaces, DEMO_FILLERS. |

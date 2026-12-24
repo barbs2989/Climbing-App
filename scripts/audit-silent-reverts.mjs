@@ -120,6 +120,12 @@ const GATE = [];
    escape above fires by itself, with no bookkeeping at all. */
 const REVIEWED_SEEN = new Set();
 const REVIEWED = new Map([
+  ["d4f0938d9fadaf4a6e1a707dd79fd1641c57a807",
+    "#4632 renamed the Lidar map overlay to Relief (owner note, 2026-12-23: the ground is lidar only where it " +
+    "was flown). Its message says so but does not name the three exports it replaced, lidarLayer, " +
+    "useLidarOverlay and LIDAR_MIN_ZOOM. Deliberate: lib/mapKit.jsx draws the same 3DEP hillshade through " +
+    "reliefLayer, useOverlays and OVERLAY_MIN_ZOOM, and all three maps use it. Verified 2026-12-24; nothing " +
+    "in the tree references the old names."],
   ["965febda30bd60db81e63591a325bc104d7f433e",
     "#4289 (calendar review rounds 2-5) replaced #4258's three target-day write helpers, beginTargetWrite, " +
     "isLatestTargetWrite and endTargetWrite, with one queued writer in the same module. Its message names " +
