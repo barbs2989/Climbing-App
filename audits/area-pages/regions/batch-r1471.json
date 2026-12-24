@@ -1,0 +1,22 @@
+{
+ "sd_raspberry_boulders": {
+  "_expect": { "name": "Raspberry Boulders", "region": "South Dakota" },
+  "blurb": "Raspberry Boulders is the bouldering at Raspberry Rocks, by Iron Mountain in the Black Hills of South Dakota. Raspberry Rocks is cut by roughly five gullies that trend north and south. Those on the east are the shorter ones, and they gain length toward the west, where the biggest boulder fields sit. The stone is of high quality, with both crack and face problems, and grades include V0. Split Pea Boulder is the standout for cracks: it is a huge block split by a chimney that narrows on the far side into a wide roof crack. East Side, Edge of Reason Boulder and Veda Boulder hold further problems.",
+  "review": { "sources": ["https://www.mountainproject.com/area/122835524/raspberry-boulders", "https://www.mountainproject.com/area/122835584/split-pea-boulder", "https://www.mountainproject.com/area/125421481/east-side"] }
+ },
+ "sd_the_pharcyde": {
+  "_expect": { "name": "The Pharcyde", "region": "South Dakota" },
+  "blurb": "The Pharcyde is a bouldering area off Stagg Road near Custer, in the southern Black Hills of South Dakota. It is a row of steep panels, generally overhanging between 35 and 60 degrees, with unusual rails, scoops and other holds. Much of the rock along Stagg Road is bullet-hard granite. The climbing is mostly difficult, and V8 is the most common grade. Bizarre Wall holds the most climbs. It is an orange panel of about 55 degrees that juts from the hillside, with good holds, a good landing and a range of lines. Lab Cabin Wall is a sweeping panel visible from the road, and its single problem is a compression line.",
+  "review": { "sources": ["https://www.mountainproject.com/area/202843468/the-pharcyde", "https://www.mountainproject.com/area/202843483/bizarre-wall", "https://www.mountainproject.com/area/202843480/lab-cabin-wall", "https://www.mountainproject.com/area/202843447/stagg-road"] }
+ },
+ "sd_westfold_boulders": {
+  "_expect": { "name": "Westfold Boulders", "region": "South Dakota" },
+  "blurb": "Westfold Boulders is a small cluster of bouldering near the start of Iron Mountain Road, on the Keystone side, in the Black Hills of South Dakota. The problems sit along a broken, rocky ridge on a hillside. Solid granite outcrops are plentiful, and schist becomes more common higher on the slope. V4 is the grade that comes up most. The Mark is the lower of the two spots, with excellent rock close to the road, and it works well as a warmup. The Deep Area holds the most climbs, with a few good boulders grouped closely near a minor summit higher up the ridge. It gets sun all day during winter.",
+  "review": { "sources": ["https://www.mountainproject.com/area/120190921/westfold-boulders", "https://www.mountainproject.com/area/120190984/the-deep-area", "https://www.mountainproject.com/area/120190930/the-mark"] }
+ },
+ "_skipped": {
+  "sd_northeast_gully_boulders": "Pages on the area and its boulders give little beyond the walk in and the gully layout; cannot reach 60 words without approach text.",
+  "sd_stable_walls": "Only sub-area page (Center Stable Wall) supports a single minor fact; the other page is the parent's (Mustang Ranch).",
+  "sd_stagg_road": "Wrapper region holding only one other input region (The Pharcyde)."
+ }
+}
