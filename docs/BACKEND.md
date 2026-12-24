@@ -154,7 +154,7 @@ lists, and per-partner/conditions panels.
 ```
 users(id, username, name, avatar_url, location, lat, lng, level,
       disciplines text[], sport_grade, trad_grade, boulder_grade, bio,
-      trust_score, verified, hiking_speed, risk_tolerance, …)
+      verified, hiking_speed, risk_tolerance, …)
 
 objectives(user_id, route_id)                       -- the wishlist
 ticks(id, user_id, route_id, date, tick_type, stars, partner_ids uuid[], photo_urls text[])

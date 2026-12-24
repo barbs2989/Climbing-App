@@ -125,8 +125,8 @@ Three details worth knowing:
 
 The main areas a climber sees: **Home** (today), **Climbs** (browse areas and routes, then the
 route page), **Find partners / crews / guides**, **Crews & messages**, **Groups**, **Logbook**
-(your ticks and trip reports), and **Me** (profile, trust, verification). Safety is a theme
-throughout: trust scores, vouches, float plans, and hazard and conditions summaries.
+(your ticks and trip reports), and **Me** (profile, vouches, verification). Safety is a theme
+throughout: vouches, verified emails, float plans, and hazard and conditions summaries.
 
 ## 7. How a change reaches users
 
