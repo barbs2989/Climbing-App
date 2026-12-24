@@ -173,11 +173,11 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
   };
 
   /* REPORT AND APPEAL (topo audit, 2026-11-23). report_content has taken 'topo' since 0263 and nothing in the app
-     opened the sheet for one; a line's words became reportable with 0492. The sheets live in App under the
-     viewer (z-index), so the viewer closes first. Offered only where App registered the opener: a signed-out
+     opened the sheet for one; a line's words became reportable with 0492. The sheets open over
+     the viewer, so closing one returns to the photo. Offered only where App registered the opener: a signed-out
      or seed session shows no control rather than one that fails. */
-  const report=(USE_DB&&canReportContent())?function(kind: "topo"|"topo_line",id: string|number,label: string){setViewerIdx(null);openContentReport({kind:kind,id:String(id),label:label});}:undefined;
-  const appeal=(USE_DB&&canAppeal())?function(kind: "topo"|"topo_line",id: string|number,label: string){setViewerIdx(null);openAppeal({kind:kind,id:String(id),label:label});}:undefined;
+  const report=(USE_DB&&canReportContent())?function(kind: "topo"|"topo_line",id: string|number,label: string){openContentReport({kind:kind,id:String(id),label:label});}:undefined;
+  const appeal=(USE_DB&&canAppeal())?function(kind: "topo"|"topo_line",id: string|number,label: string){openAppeal({kind:kind,id:String(id),label:label});}:undefined;
   const saveCaption=function(p: TopoModalPhoto,t: string){return updateTopoCaption(p.id,t).then(function(){return dbTopos.refetch();});};
   /* YOUR OWN TOPO CAN BE FIXED OR TAKEN DOWN (topo audit, 2026-10-24). updateTopoLine, deleteTopoLine
      and deleteTopoPhoto were written with their RLS (0026: own update / own delete) and never called, so
@@ -199,7 +199,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
     setErr(null);deleteTopoPhoto(d.id,d.storagePath).then(function(){return dbTopos.refetch();}).catch(function(e){setErr((e&&e.message)||"Couldn't remove that photo.");});
   };
   const closeDraw=function(){/* Mid-save, closing would take a new photo down while its line is being stored. */if(saving)return;const fresh=!!(drawFor&&drawFor.fresh&&drawFor.db);if(!drawDirty.current&&!fresh)return dropDraw();askConfirm(fresh?freshAsk:{title:"Discard this drawing?",body:"The points and markers you placed are not saved.",confirmLabel:"Discard"}).then(function(ok){if(ok)dropDraw();});};
-  const editLine=function(p: TopoModalPhoto,l: TopoModalLine){setViewerIdx(null);setDrawFor(Object.assign({},p,{editLine:l}) as TopoSectionPhoto);};
+  const editLine=function(p: TopoModalPhoto,l: TopoModalLine){setDrawFor(Object.assign({},p,{editLine:l}) as TopoSectionPhoto);};
   const removeLine=function(p: TopoModalPhoto,l: TopoModalLine){
     return askConfirm({title:"Delete your line?",body:"Your line and its markers come off this photo for everyone. The photo stays.",confirmLabel:"Delete line"}).then(function(ok){
       if(!ok)return false;setErr(null);

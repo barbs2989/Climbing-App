@@ -1418,3 +1418,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   straight from a `db-*.js` file. Why at the data layer: ~100 call sites, most already hold a `busy` flag, but a flag set after
   an `await` or an Enter-plus-tap still slipped two writes through. It cannot see a NEW insert function: add it to the list in
   the script and to the wrapper block at the bottom of `lib/db.js`.
+
+- **`check:page-trail`** (in build) — closing a popup returns to the page it was opened from (owner note, 2026-12-23: ✕ on
+  the vouch sheet landed on the Profile tab). Popups that could not be stacked closed themselves before opening the next,
+  and nothing remembered them. It walks `stepTrail()` in `lib/pageTrail.js` through 12 sequences (a swap, a chain, a cover
+  handing its way back on, a move elsewhere, a blocked climber, an edited report) and reads the wiring: every page still in
+  App's `usePageTrail` call, `openRoute`/`openDm` snapshots and their Back, and no handler closing a page under a sheet
+  that draws over it. It cannot see a popup held in a component's own state. The screens themselves are driven by
+  `scripts/oneoff/verify-page-trail.mjs` (hand-run, Chrome; it builds first, since the unbundled dev server loads too slowly).
