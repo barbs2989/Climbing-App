@@ -8,9 +8,7 @@
 // name are the same feature, a large distance is a CONTRADICTION — the two records disagree
 // about one point. If the pin names something else, the distance is expected and is context.
 // Same shape as audit:aspect-name's ridge/face split.
-import { SUPABASE_URL, anonKey } from "./lib/supabase-env.mjs";
-const URL_ = SUPABASE_URL, KEY = anonKey();
-const H = { apikey: KEY, Authorization: "Bearer " + KEY };
+import { selectAll, selectAllIn } from "./lib/supabase-env.mjs";
 const WP_TYPE_MAP = { trailhead:"Trailhead","trailhead/pass":"Trailhead",summit:"Summit",topout:"Topout",junction:"Junction",
   camp:"Campsite",campsite:"Campsite","pass/camp":"Campsite","base/bivy":"Campsite",bivy:"Campsite",
   water:"Water",lake:"Water","lake/basin":"Water",hazard:"Hazard",base:"Base","route base":"Base",crag_base:"Base",
@@ -31,16 +29,10 @@ const norm = s => String(s || "").toLowerCase()
   .replace(/\b(summit|true summit|highpoint|high point|top|topout)\b/g, " ")
   .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 
-async function get(p, tries = 5) {
-  for (let a = 0; a < tries; a++) {
-    try { const r = await fetch(`${URL_}/rest/v1/${p}`, { headers: H }); if (r.ok) return r.json();
-      if (a === tries-1) return { __err: `${r.status}` }; } catch (e) { if (a === tries-1) return { __err: e.message }; }
-    await new Promise(s => setTimeout(s, 500 * 2 ** a));
-  }
-}
-
-const rows = await get(`routes?select=id,name,discipline,waypoints,area_id,areas(id,name,area_type,lat,lng,elevation_ft)&discipline=in.(alpine,mountaineering,scrambling)&waypoints=not.is.null&limit=3000`);
-if (rows.__err || !rows.length) { console.error("READ FAILED / EMPTY — failing closed", rows.__err || ""); process.exit(1); }
+// selectAll reads to the END: this asked once for 3,000 rows and got the server's cap of 1,000, half the catalog.
+const rows = await selectAll("routes", "id,name,discipline,waypoints,area_id,areas(id,name,area_type,lat,lng,elevation_ft)",
+  "discipline=in.(alpine,mountaineering,scrambling)&waypoints=not.is.null", { pageSize: 200 });
+if (!rows.length) { console.error("READ EMPTY — failing closed"); process.exit(1); }
 
 const ELEV_TOL = 12;   // feet. Two records naming one summit should agree on its height.
 const DIST_TOL = 300;  // metres. Below this the pin is on the summit for any practical purpose.
@@ -122,7 +114,7 @@ console.log(`justified where it says so.\n`);
 const { trackIsJustTheWaypoints } = await import("../lib/track.js");
 const ids = missing.map(f => f.id);
 const tracks = ids.length
-  ? await get(`routes?id=in.(${ids.join(",")})&select=id,gpx,waypoints,areas(lat,lng)`)
+  ? await selectAllIn("routes", "id,gpx,waypoints,areas(lat,lng)", "id", ids, { pageSize: 80 }).catch(e => ({ __err: e.message }))
   : [];
 const tById = Object.fromEntries((tracks.__err ? [] : tracks).map(t => [t.id, t]));
 if (tracks.__err) console.log(`  (could not read tracks: ${tracks.__err} — evidence column omitted)\n`);

@@ -20,9 +20,9 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
 
 1. Fifteen small bugs a climber can hit today. One is six days old: a job script removed the Cascade Pass
    pin from the Ptarmigan Traverse.
-2. Three audits quietly check half, or a quarter, of the data they report on.
-3. Two small switches would stop old mistakes repeating: the one-write-a-second limit can be bypassed, and the
-   crash that blanked Home for signed-in climbers in November is one check away from impossible.
+2. Done 2026-12-24 (the audits read every row).
+3. Done 2026-12-24 (writes keep to one a second whatever a script does, and the names guard sees a value read too
+   early inside a callback that runs during the render).
 4. Done 2026-12-24 (the instructions every session starts from).
 5. About twenty retired scripts can still overwrite live climbs if run by mistake, and one leftover file
    generates a "wipe the catalog" script.
@@ -70,53 +70,6 @@ exists. Row e is exactly the "a failed read must not read as empty" class, and t
 **Size:** small each. **Risk:** low. **Can start now.**
 **Note item:** Fix the bugs in the table under item 1 of `docs/codebase/cleanup-priorities.md`, one small
 pull request each, starting with the Ptarmigan Traverse pin (restore it from the saved before-values).
-
-### 2. Three audits report on only part of the data
-
-The database hands back at most 1,000 rows per request, whatever the request asks for. Measured live on
-2026-12-17: asking for 2,000 returned exactly 1,000.
-
-- `scripts/audit-summit-pins.mjs` and `scripts/audit-waypoint-elevations.mjs` each ask once for 3,000 rows and
-  get 1,000 of the 1,971 climbs they mean to check (51%).
-- `scripts/audit-list-coverage.mjs` asks for 2,000 and gets 1,000 of 3,894 (26%), so its "how full is each
-  list" figures are understated.
-- `scripts/audit-camp-pins.mjs` is whole today (803 rows) and will go wrong silently once past 1,000.
-- Four more audits read 80 areas per request the same way. For Washington they are whole today (the largest
-  request holds 523 climbs); they would be cut short in a denser state or with `--state all`.
-
-None of them warns: each checks for an empty answer but not a cut-off one, and prints its result as if whole.
-The repo already knows this trap (the fix is written up inside `scripts/audit-synthetic-waypoints.mjs`).
-
-**Why it matters:** you decide what to work on from these numbers. **Done looks like:** each reads through
-the shared paged reader, `selectAll()` in `scripts/lib/supabase-env.mjs`, which also paces itself as your
-throttling rule requires. **Size:** small. **Risk:** low. **Can start now.**
-**Note item:** Make `audit:summit-pins`, `audit:waypoint-elevations`, `audit:list-coverage` and
-`audit:camp-pins` read every row through `selectAll()` instead of one request capped at 1,000 rows, and do
-the same for the four audits that read 80 areas per request.
-
-### 3. Two small switches that stop old mistakes repeating
-
-**The one-write-a-second limit can be bypassed.** Your rule is at least one second between writes to the
-live database. The shared helper every job script uses (`scripts/lib/supabase-env.mjs`) promises exactly that
-"across the whole process". But it reads the time of the last write, waits, and only then records its own,
-so writes that start together all wait the same moment and go at once. One script does this today, five rows
-at a time. The fix is two lines: record the slot before waiting.
-
-**A crash that has blanked a screen twice for climbers is one check away from impossible.** Inside a long
-component it is easy to read a value above the line that creates it; the app then stops with "cannot access
-before initialization". It reached climbers twice: the group screen (found 2026-08-08) and Home, for every
-signed-in account whose crew had a recent join (2026-11-18). It was made and caught before merging at least
-twice more. After August the names guard, `check:refs`, was taught the plain form. The November crash was the
-other form: the value was read inside a `useMemo`, which React runs during the render, and `check:refs` skips
-that on purpose. I wrote the missing check as a 60-line trial: on today's code it reports nothing in any app
-file, and on the code as it stood the day before the November fix it reports exactly that one line
-(`crewMemberById`, read 77,000 characters above its declaration).
-
-**Size:** small. **Risk:** low. **Can start now.**
-**Note item:** In `scripts/lib/supabase-env.mjs` make `patchRow` reserve its write slot before it waits, so
-parallel callers cannot write faster than one a second; and teach `check:refs` one more case: a value read
-inside a callback React runs during render (`useMemo`, a `useState` starting value, an immediately-run
-function) that the same component declares further down.
 
 ### 5. Delete the leftovers, and disarm the old scripts that can still write
 
@@ -278,7 +231,7 @@ different step wrong:
 - The same switch means opposite things: in 191 of them a bare run only previews and `--apply` writes; in 94
   a bare run writes and `--dry` previews; 113 have no switch at all.
 - A few save the undo file only after writing, or report success when the re-read after writing failed.
-- One writes five rows at a time through the one-a-second limit (item 3).
+- One writes five rows at a time at once; the shared helper now queues them one a second.
 - Item 1a happened this way: a 55-line script with its own lookup rule, and nothing that compared the pin
   list before and after.
 - Whole families are near-copies of one script: 108 `fix-…` review scripts for area pages, about 40 "apply"
@@ -481,7 +434,7 @@ and the offline store only when a screen first needs them, and report the before
 wiring.
 Screens receive what they need one value at a time: the crews list takes 103 values, Home 102. Every change
 to any of the 310 pieces of state runs the whole function again. Because everything is declared in one long
-function, order matters: the blank-screen crashes in item 3 came from reading something above the line that
+function, order matters: two blank-screen crashes came from reading something above the line that
 creates it (in November, 77,000 characters above), and the commit history shows at least eight more changes
 written around that trap. It also keeps growing: 625 KB when the component extraction finished in October, 781 KB now.
 
@@ -561,7 +514,7 @@ one of them is the subject of real work.
   reads). Climb names and stored pins were checked against the public nightly snapshot (2026-12-22 and
   2026-12-23), which needs no database access. Build times come from the last 60 runs of the build on GitHub.
 - **Experiments.** ESLint was fed planted mistakes to see what it reports (item 5); a trial check was run on
-  today's code and on the code from the day before a known crash (item 3); the alpine conditions function was
+  today's code and on the code from the day before a known crash (item 3, done); the alpine conditions function was
   run on a made-up forecast (item 1b); two old measuring scripts were run as they are (item 12). Nothing was
   written into the repository for them.
 - **Limits.** In long data files (lists of several thousand rows inside one statement) readers read every

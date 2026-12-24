@@ -54,7 +54,7 @@
 // when the route's own area is an `area_type='peak'`, where a named summit does exist.
 
 import fs from "node:fs";
-import { selectAll, SUPABASE_URL, anonKey, headers } from "./lib/supabase-env.mjs";
+import { selectAll, selectAllIn } from "./lib/supabase-env.mjs";
 import { trackIsJustTheWaypoints } from "../lib/track.js";
 import { readCoreSource } from "./lib/guard-sources.mjs";
 
@@ -192,13 +192,7 @@ console.log(`Reading routes across ${areas.length} areas…`);
 const COLS = "id,area_id,name,waypoints,gpx";
 const routes = [];
 const ids = areas.map(a => a.id);
-for (let i = 0; i < ids.length; i += 80) {
-  const chunk = ids.slice(i, i + 80).map(x => `"${x}"`).join(",");
-  const url = `${SUPABASE_URL}/rest/v1/routes?select=${COLS}&area_id=in.(${encodeURIComponent(chunk)})&limit=2000`;
-  const res = await fetch(url, { headers: headers(anonKey()) });
-  if (!res.ok) throw new Error(`GET routes chunk ${i} -> ${res.status} ${(await res.text()).slice(0, 200)}`);
-  routes.push(...await res.json());
-}
+routes.push(...await selectAllIn("routes", COLS, "area_id", ids, { pageSize: 200 }));
 
 // Fails closed. Zero rows makes every check vacuously pass, which is this guard's
 // realistic failure mode — same reasoning as check:counts refusing an empty read.
