@@ -43981,3 +43981,17 @@ Also checked in passing: wa_blue_s_buttress's FA (Goldie/Bradley) confirmed via 
 - wa_blizzard_peak_standard — stored elevation 7622 ft is unconfirmed anywhere found. TopoZone and TopoQuest (both reading the USGS Castle Peak quad) independently agree closely at ~7601-7602, with no source supporting 7622 and no LiDAR/Peakbagger figure reachable to settle it.
 
 SQL: `audits/sql/2026-12-24-batch-649.sql` (1 statement, passed `check-sql-targets.mjs --table areas`).
+
+## Batch 650 — 2026-12-24 (pass 10)
+
+Routes: wa_bonanza_peak_northeast_buttress, wa_bonanza_peak_oregonian_route, wa_booker_mountain_northeast_face, wa_boston_peak_southeast_face, wa_boving_christensen, wa_boving_roofs, wa_buckner_mountain_north_face
+
+**Fixed (1):** wa_boston_peak_southeast_face's `fa` column was NULL even though its own `overview` text confidently states the first ascent ("First climbed in 1938 by Calder Bressler, Ray Clough, Bill Cox, and Tom Myers") — confirmed via Wikipedia's Boston Peak article (same four names, same year) and filled in.
+
+**Clean (4):** wa_bonanza_peak_oregonian_route (FA Keena/Bonnett, early Sept 2013 / dated 9/4/2013, V 5.9+, 2,200 ft to the 9,320 ft SW summit — all confirmed exactly via its own AAC Publications report plus a Cascade Climbers FA trip report); wa_booker_mountain_northeast_face (FA Dan Davis/John Holland, Aug 22 1964, and elevation 8,284 both confirmed exactly via Wikipedia); wa_boving_roofs (FA Paul Boving/Steve Pollock, grade 5.10b, 3 pitches all confirmed via its own Mountain Project route page — a separate MP area-overview page lists 5.11a instead, but that's an inconsistency inside MP itself, not evidence against our route-page-sourced figure); wa_buckner_mountain_north_face (`fa` correctly left null — no source found names a first-ascent party for this line, matching the row's own `data_quality` gap note; elevation 9,114 matches the area row and the commonly-cited Mount Buckner figure).
+
+**Flagged for human review (2):**
+- wa_bonanza_peak_northeast_buttress — the stored FA (2004, Buchwald/Avolio/Volken — already hedged in the row's own `corrections` field as "earliest documented use of this line" rather than an unqualified FA) couldn't be independently corroborated this run. Mountain Project separately lists a longer "Complete Northeast Buttress" (2,000 ft, Grade IV) plus a Beckey-guide "1984 Variation" on what looks like the same buttress — unclear whether those are the same line under other names, an earlier FA our row omits, or a genuinely different route. Needs a guidebook check, not a guess.
+- wa_boving_christensen — grade/pitches/length (5.10, 4 pitches, ~450 ft) match an independent trip report exactly, but the stored 1977 FA year couldn't be independently confirmed, and a Cascade Climbers forum thread (discussing the neighboring Solid Gold route) suggests this stretch of Prusik's south face may be "a combination of two routes done previously" — unclear whether that applies to this route specifically. Needs a guidebook check.
+
+SQL: `audits/sql/2026-12-24-batch-650.sql` (1 statement, passed `check-sql-targets.mjs --table routes`).
