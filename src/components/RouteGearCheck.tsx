@@ -9,6 +9,8 @@ import RouteRackBox from "./RouteRackBox.tsx";
 import type { GearRoute, RouteRackBoxProps } from "./RouteRackBox.tsx";
 import RouteGearEssentialsBox from "./RouteGearEssentialsBox.tsx";
 import type { GearEssentialsRoute } from "./RouteGearEssentialsBox.tsx";
+import GearSafetyCard from "./GearSafetyCard.tsx";
+import { fitsPackingList } from "../../lib/gearFit";
 import { rackLeftovers, isNoRackClass, rackForNoRackClass, isNoRopeClass } from "../../lib/rack";
 
 /** The route fields the ropework card reads (ropeworkFacts reads the rest). */
@@ -94,10 +96,13 @@ function RopeworkBox({route,onEdit}: {route: RopeworkRoute; onEdit?: (() => void
   /* No ROPEWORK card on a Class 1-3 route that crosses no glacier (lib/rack.js isNoRopeClass): no rope
      placeholder, no rope length. A glacier walk keeps it, because it is crossed as a rope team. */
   const noRope=isNoRopeClass(route);
+  /* The route's own packing entries, less the ones that say nothing here ("Route-appropriate protection", a crash pad
+     off a boulder). */
+  const own=(essentials||[]).concat(rackLeftovers(route)).concat(ownRack).filter(function(x: string){return fitsPackingList(x,String(route.discipline||""));});
   /* RACK ONLY on a sport or trad route (owner, 2026-12-02): no GEAR & ESSENTIALS card and no stock kit. What the
      route's OWN record names beyond the rack (its essentials, and the non-rack gear filed in a rack column) prints
      at the foot of the RACK card, so nothing the route states is dropped. ROPEWORK stays only when it has a fact
      to show: three rows quoted from the route, never an empty prompt. */
-  if(rackOnly){const own=(essentials||[]).concat(rackLeftovers(route)).concat(ownRack);const rf=ropeworkFacts(route);return <>{noRack&&!own.length?null:<RouteRackBox route={route} activity={activity} onEditRack={onEditRack} rack={rack} onSeeReports={onSeeReports} rackGeneric={false} alsoBring={own} ownOnly={true}/>}{noRope||!(rf.length||rf.link||rf.simul)?null:<RopeworkBox route={route} onEdit={onEditRopeNote}/>}</>;}
-  return <><SL>GEAR</SL>{noRack?null:<RouteRackBox route={route} activity={activity} onEditRack={onEditRack} rack={rack} onSeeReports={onSeeReports} rackGeneric={rackGeneric}/>}{noRope?null:<RopeworkBox route={route} onEdit={onEditRopeNote}/>}<RouteGearEssentialsBox route={route} essentials={(essentials||[]).concat(rackLeftovers(route)).concat(ownRack)} onEdit={onEditEssentials}/></>;
+  if(rackOnly){const rf=ropeworkFacts(route);return <>{noRack&&!own.length?null:<RouteRackBox route={route} activity={activity} onEditRack={onEditRack} rack={rack} onSeeReports={onSeeReports} rackGeneric={false} alsoBring={own} ownOnly={true}/>}<GearSafetyCard route={route}/>{noRope||!(rf.length||rf.link||rf.simul)?null:<RopeworkBox route={route} onEdit={onEditRopeNote}/>}</>;}
+  return <><SL>GEAR</SL>{noRack?null:<RouteRackBox route={route} activity={activity} onEditRack={onEditRack} rack={rack} onSeeReports={onSeeReports} rackGeneric={rackGeneric}/>}<GearSafetyCard route={route}/>{noRope?null:<RopeworkBox route={route} onEdit={onEditRopeNote}/>}<RouteGearEssentialsBox route={route} essentials={own} onEdit={onEditEssentials}/></>;
 }

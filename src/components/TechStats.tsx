@@ -4,7 +4,8 @@ import { uLen } from "../../lib/uLen.js";
 import { cruxGrade, displayGrade, gradeConversions, gradeDetail, gradeRangeNote, headlineChip, singleGrade, splitProtection, withProtection } from "../../lib/grade";
 import { routeRock } from "../../lib/rockType";
 import { pitchAnchorSummary } from "../../lib/pitchAnchors.js";
-import { fmtRopeLen, _ropeEdited, isNoRackClass, isNoRopeClass, rackRows, rackItemLine, routeRackFor } from "../../lib/rack";
+import { fmtRopeLen, _ropeEdited, isNoRackClass, isNoRopeClass, rackRows, rackItemLine, routeRackFor, gearSafetyFacts } from "../../lib/rack";
+import { gearFact } from "../../lib/gearFit";
 import { breakdownRows } from "../../lib/breakdownRows.js";
 import { BTN } from "../../lib/buttonStyles.js";
 import type { ReactNode } from "react";
@@ -96,7 +97,7 @@ export interface TechStatsProps {
   route: TechStatsRoute;
   /** Opens the editor, at a field when one is given; without it there are no edit controls. */
   onEdit?: ((field?: string) => void) | null;
-  /** "rack" or another crag fact section: draw only that section's rows (the page places them in other cards) instead of the whole card.
+  /** A crag fact section ("location", "gear", "cond"): draw only that section's rows (the page places them in other cards) instead of the whole card.
       "cond-rows" / "cond-pencil": the ROCK facts' rows and their pencil alone, for the Conditions card's ROCK & DRYING. */
   part?: string | null;
   /** Opens the route's AREA editor (wall, crag or peak) at an areas column; only where that area takes edits. */
@@ -107,14 +108,15 @@ export interface TechStatsProps {
 
 /* The NCCS grade times the TECHNICAL climbing, not the outing (owner grilling 2026-12-02): "II · Half a day" read as a contradiction beside a Trip length of 2 days on Cockscomb Ridge. commitmentLine() says so, but ONLY on a route with technical terrain: a walk-up or Class 1-3 route has no technical climbing to time, and saying it had would claim what is not there (review of #4167). */
 const COMMITMENT_EXPLAINERS={I:"A few hours — backing off is quick and low-consequence.",II:"Half a day — retreat is straightforward.",III:"Most of a day — retreat takes real time and planning.",IV:"A full day or more — committing. Retreat is difficult once you're in it.",V:"Multi-day — big commitment. Retreat can mean an overnight out.",VI:"Multi-day, remote, or high-altitude — retreat is a serious undertaking on its own."};
-/* "rack" has no heading of its own: its row (the bolt count, which says how many draws to bring) opens the RACK card.
+/* The bolt count is a GEAR & SAFETY row, not a RACK one (owner, 2026-12-24: "bolt count shouldn't go in rack section"):
+   it is on the wall, not in the pack. The RACK card says the draws those bolts ask for instead (lib/rack.js drawsFromBolts).
    The G/PG-13/R/X PROTECTION RATING is not there (owner note, 2026-12-23: "Protection rating should not be on the rack
    section right?"): it grades how serious the lead is, not gear to carry, so it is a tile in ROUTE FACTS under the
    grade, as on alpine, ice and mixed, and as Mountain Project prints it beside the grade.
    "Pitches link" and "Simul-climbing" are ropework prose, often a paragraph long, so they sit in GEAR & SAFETY beside
    the rope, not in the top card, which keeps to grade, pitches, length and rock (owner, 2026-11-11: the top card was
    too long; the description goes right under grade and rock type). */
-const CRAG_FACT_SECTIONS: [string,string,string[]][]=[["location","WHERE IT STARTS",["Location","Start"]],["rack","RACK",["Bolts"]],["gear","GEAR & SAFETY",["Anchor","Rope","Rope notes","Pitches link","Simul-climbing","Fixed gear","Landing","Crash pads","Descent"]],["cond","ROCK",["Wet","Rock quality"]]];
+const CRAG_FACT_SECTIONS: [string,string,string[]][]=[["location","WHERE IT STARTS",["Location","Start"]],["gear","GEAR & SAFETY",["Bolts","Anchor","Rope","Rope notes","Pitches link","Simul-climbing","Fixed gear","Protection notes","Landing","Crash pads","Descent"]],["cond","ROCK",["Wet","Rock quality"]]];
 /* Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
 export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: TechStatsProps){
   const _scales=useGradeScales();
@@ -245,8 +247,10 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
   const _prot=route.protRating||splitProtection(displayGrade(route)).prot;
   if(_prot)stats.push(["Protection",_prot,(/^(R|X)$/i.test(String(_prot).trim())?C.red:/PG/i.test(String(_prot))?C.amber:C.green)]);
   if(route.startType)stats.push(["Start",route.startType,C.blue]);
-  if(route.landing)stats.push(["Landing",route.landing,(/bad|danger/i.test(String(route.landing))?C.red:/slop/i.test(String(route.landing))?C.amber:C.green)]);
-  if(route.pads!=null&&route.pads!=="")stats.push(["Crash pads",String(route.pads),C.teal]);
+  /* A landing "says nothing" when it only names itself ("Bouldering landing"); a pad count is a boulder's. */
+  const _land=gearFact("landing",route.landing);
+  if(_land)stats.push(["Landing",_land,(/bad|danger/i.test(String(route.landing))?C.red:/slop/i.test(String(route.landing))?C.amber:C.green)]);
+  if(disc==="bouldering"&&route.pads!=null&&route.pads!==""&&!(+route.pads>20))stats.push(["Crash pads",String(route.pads),C.teal]);
   /* 0131 gave `rock` and `crux` columns. They join the tiles rather than getting a section of
      their own, because both are a short noun or phrase — a rock type and "what the hard bit
      is" — and a column that lands somewhere nothing reads is the failure this block was
@@ -280,7 +284,12 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
   if(crag){
     /* The route's own area (a wall, crag or peak): crag-wide facts are read from it and, with onEditArea, added to it. */
     const _ar=route._dbArea||null;const _arNoun=_ar&&["crag","wall","peak"].includes(String(_ar.areaType))?String(_ar.areaType):"area";
-    if(disc!=="bouldering"&&+(route.bolts as number|string)>0)stats.push(["Bolts",String(Math.round(+(route.bolts as number|string))),C.blue]);
+    /* Everything already on the climb, for this discipline: a stored value that says nothing ("Verify anchor on site")
+       reads as missing, and what a rack column said about bolts, anchors or runouts is filed here (lib/rack.js). */
+    const _gs=gearSafetyFacts(route);
+    /* A top-rope's one or two bolts are its anchor, not lead bolts. */
+    if(disc!=="bouldering"&&_gs.bolts&&!(disc==="toprope"&&_gs.bolts<3))stats.push(["Bolts",String(_gs.bolts),C.blue]);
+    if(_gs.notes)facts.push(["Protection notes",_gs.notes]);
     /* ANCHOR is `anchor` (0242): a short value ("2-bolt chains", "tree, walk off"), the route's TOP
        anchor — a pitch's own anchor stays on its ROUTE BREAKDOWN row. Style is NOT here: `features`
        already draws as the tag chips (RouteTagRow), and a row would print it twice. */
@@ -290,7 +299,7 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
        there. Capped, a long stated value was counted as on file (no "Not on file yet") and drawn nowhere, so a
        climber could neither read it nor see that it existed (owner, 2026-11-18). */
     const _factSec=CRAG_CATS.includes(disc);
-    const _anc=String(route.anchor||"").trim();const _pAnc=disc!=="bouldering"?pitchAnchorSummary(route):null;const _ancOk=!!_anc&&(_factSec||_anc.length<=80);if(disc!=="bouldering"&&(_ancOk||_pAnc))facts.push(["Anchor",_pAnc?((_ancOk?_anc+" at the top · ":"")+"by pitch: "+pitchAnchorText(_pAnc)):_anc]);const _longOnFile: string[]=[];if(!_factSec&&_anc.length>80)_longOnFile.push("Anchor");
+    const _anc=_gs.anchor;const _pAnc=disc!=="bouldering"?pitchAnchorSummary(route):null;const _ancOk=!!_anc&&(_factSec||_anc.length<=80);if(disc!=="bouldering"&&(_ancOk||_pAnc))facts.push(["Anchor",_pAnc?((_ancOk?_anc+" at the top · ":"")+"by pitch: "+pitchAnchorText(_pAnc)):_anc]);const _longOnFile: string[]=[];if(!_factSec&&_anc.length>80)_longOnFile.push("Anchor");
     /* LOCATION is `location` (0243): where the line starts on its wall, which is how a climber finds it
        at the base. First among the facts, because it is the first thing needed at the crag. */
     const _loc=String(route.location||"").trim();const _locAll=CRAG_CATS.includes(disc);/* on a crag it has a section of its own, so it is never too long to show */if(_loc&&(_locAll||_loc.length<=160))facts.unshift(["Location",proseHasMarkup(_loc)?renderProse(_loc,{}):_loc]);if(!_locAll&&_loc.length>160)_longOnFile.push("Location");
@@ -302,7 +311,7 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
        stated `sun` hours once, with its own pencil and Add. */
     /* WET, ROCK QUALITY and FIXED GEAR (0247): seepage after rain, loose or polished rock, and the
        pitons/bolt ladders already in place. Short stated values, so each is a facts row, not a tile. */
-    [["Wet",route.wet],["Rock quality",route.rockQuality],["Fixed gear",route.fixedGear]].forEach(function(f){const v=String(f[1]||"").trim();if(v&&(_factSec||v.length<=160))facts.push([f[0] as string,v]);else if(v)_longOnFile.push(f[0] as string);});
+    [["Wet",route.wet],["Rock quality",route.rockQuality],["Fixed gear",_gs.fixed]].forEach(function(f){const v=String(f[1]||"").trim();if(v&&(_factSec||v.length<=160))facts.push([f[0] as string,v]);else if(v)_longOnFile.push(f[0] as string);});
     /* SEASON is not a facts row any more (owner note 2026-11-25, "season is redundant in some sections on conditions
        tab"): the one SEASON section (src/components/SeasonalGuidancePanel.tsx) states the route's season, else its crag's
        or peak's up to four ancestors, with the month calendar and the climate. */
@@ -310,7 +319,7 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
        which mount OFF the crag disciplines, so on a trad, sport or aid route all three reached no screen
        (122 crag routes carry one) and the editor's rope length had nowhere to show. Same precedence as
        the RACK box: an agreed correction wins, else the enrichment number. */
-    if(disc!=="bouldering"&&disc!=="toprope"){const _rc=route.ropeLen?fmtRopeLen(route.ropeLen):"";const _rl=(_ropeEdited(route)&&_rc)?_rc:(route.ropeLengthM?(route.ropeLengthM+"m"):_rc);const _rope=[route.ropeType,_rl].filter(Boolean).join(" ").trim();if(_rope)facts.push(["Rope",_rope]);const _rf=ropeworkFacts(route);if(_rf.link)facts.push(["Pitches link",_rf.link]);if(_rf.simul)facts.push(["Simul-climbing",_rf.simul]);}
+    if(disc!=="bouldering"&&disc!=="toprope"){const _rc=route.ropeLen?fmtRopeLen(route.ropeLen):"";const _rl=(_ropeEdited(route)&&_rc)?_rc:(route.ropeLengthM?(route.ropeLengthM+"m"):_rc);const _rope=[gearFact("ropeType",route.ropeType),_rl].filter(Boolean).join(" ").trim();if(_rope)facts.push(["Rope",_rope]);const _rf=ropeworkFacts(route);if(_rf.link)facts.push(["Pitches link",_rf.link]);if(_rf.simul)facts.push(["Simul-climbing",_rf.simul]);}
     /* EMPTY IS A PLACEHOLDER (owner, 2026-10-07): every fact THIS DISCIPLINE has is listed whether or
        not the route states it, so a climber sees what is missing and can add it. Only facts that
        pertain to the discipline — no bolts on a boulder, no landing on a sport line. A missing fact
@@ -329,7 +338,7 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
     _want.forEach(function(k){if(_have.has(k))return;facts.push([k,<span style={{color:C.textMuted,fontStyle:"italic"}}>Not on file yet</span>,onEditArea&&(AREA_FACT_FIELD as Record<string,string>)[k]?_arNoun:true]);});
     const _secL=new Set(CRAG_FACT_SECTIONS.flatMap(function(s){return s[2];}));
     for(let i=stats.length-1;i>=0;i--){if(_secL.has(stats[i][0])){facts.push([stats[i][0],<span style={{color:stats[i][2],fontWeight:700}}>{stats[i][1]}</span>]);stats.splice(i,1);}}
-    if(part){/* "cond-rows" and "cond-pencil" are the ROCK section in pieces: the Conditions card draws its rows inside ROCK & DRYING and its pencil on that heading (owner, 2026-12-16: "Rock needs to be near rock and drying… it seems redundant"). */const _pc=part==="cond-rows"||part==="cond-pencil"?"cond":part;const sec=CRAG_FACT_SECTIONS.find(function(s){return s[0]===_pc;});const rows=sec?sec[2].map(function(l){return facts.find(function(f){return f[0]===l;});}).filter(Boolean) as CragFact[]:[];return !rows.length?null:part==="cond-rows"?<CragFactRows cond rows={rows} onEdit={onEdit} onEditArea={onEditArea}/>:part==="cond-pencil"?<CragFactPencil title="Rock & drying" rows={rows} onEdit={onEdit}/>:part==="rack"?<div style={{marginTop:-6,marginBottom:6,borderBottom:"1px solid "+C.border}}><CragFactRows rows={rows} onEdit={onEdit} onEditArea={onEditArea}/></div>:<CragFactSection title={(sec as [string,string,string[]])[1]} rows={rows} onEdit={onEdit} onEditArea={onEditArea}/>;}
+    if(part){/* "cond-rows" and "cond-pencil" are the ROCK section in pieces: the Conditions card draws its rows inside ROCK & DRYING and its pencil on that heading (owner, 2026-12-16: "Rock needs to be near rock and drying… it seems redundant"). */const _pc=part==="cond-rows"||part==="cond-pencil"?"cond":part;const sec=CRAG_FACT_SECTIONS.find(function(s){return s[0]===_pc;});const rows=sec?sec[2].map(function(l){return facts.find(function(f){return f[0]===l;});}).filter(Boolean) as CragFact[]:[];return !rows.length?null:part==="cond-rows"?<CragFactRows cond rows={rows} onEdit={onEdit} onEditArea={onEditArea}/>:part==="cond-pencil"?<CragFactPencil title="Rock & drying" rows={rows} onEdit={onEdit}/>:<CragFactSection title={(sec as [string,string,string[]])[1]} rows={rows} onEdit={onEdit} onEditArea={onEditArea}/>;}
     facts.splice(0,facts.length,...facts.filter(function(f){return !_secL.has(f[0]);}));
     /* The card's own missing facts (Pitches, Route length) leave the rows and go on ONE line under them. */
     _missRows=facts.filter(function(f){return f[2];});facts.splice(0,facts.length,...facts.filter(function(f){return !f[2];}));
