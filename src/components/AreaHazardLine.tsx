@@ -24,7 +24,7 @@ export default function AreaHazardLine({ area, onJump, C }: AreaHazardLineProps)
     <button onClick={onJump} style={{ width: "100%", minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 8, marginBottom: 12, padding: "8px 12px", borderRadius: 12, border: "1px solid " + C.red + "55", background: C.redBg, color: C.text, fontSize: 13, fontWeight: 700, textAlign: "left", cursor: "pointer" }}>
       <span aria-hidden="true" style={{ display: "flex", flexShrink: 0, color: C.red }}><ActionIcon name="alert" size={15} color="currentColor" /></span>
       <span style={{ flex: 1, minWidth: 0 }}>{n + " hazard report" + (n !== 1 ? "s" : "") + " in the last " + RECENT_DAYS + " days"}</span>
-      <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron open size={16} color="currentColor" /></span>
+      <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron size={16} color="currentColor" /></span>
     </button>
   );
 }
