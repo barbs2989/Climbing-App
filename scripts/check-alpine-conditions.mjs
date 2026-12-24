@@ -388,6 +388,9 @@ const dryCape = run(forecast((d, h) => (d === T && h === 13 ? { cape: 600 } : {}
 eq("...and CAPE alone, with nothing falling, is no thunder flag", has(dryCape, "thunder"), false);
 const verg = run(forecast((d, h) => (d === T - 1 && h === 15 ? { p: 0.1, fl: 6000 } : { fl: 6000 })), { kind: "scramble", terrain: { snow: "no" }, highFt: 8000, legs: LEGS });
 eq("wet yesterday and below freezing on the route overnight is VERGLAS (warn)", keys(verg).includes("verglas:warn"), true);
+const noFl = forecast((d, h) => (d === T - 1 && h === 15 ? { p: 0.1 } : {}));
+noFl.hourly.freezing_level_height = noFl.hourly.freezing_level_height.map(() => null);
+eq("wet yesterday with NO freezing-level reading raises no verglas flag (null < 8000 is true in JS)", keys(run(noFl, { kind: "scramble", terrain: { snow: "no" }, highFt: 8000, legs: LEGS })).some((k) => k.startsWith("verglas")), false);
 const warmScr = run(forecast(() => ({ fl: 12000 })), { kind: "scramble", terrain: { snow: "no" }, highFt: 8000, snowFt: 6000, legs: LEGS });
 eq("a snow-free scramble gets NO refreeze or softening flag, however warm the night", [has(warmScr, "no-refreeze"), warmScr.softAt], [false, null]);
 const wet = run(forecast((d, h) => (d === T - 1 && h === 12 ? { rain: 0.3, fl: 12000 } : { fl: 12000 })), { kind: "scramble", terrain: { snow: "no" }, highFt: 8000, legs: LEGS });
