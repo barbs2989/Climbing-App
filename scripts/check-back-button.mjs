@@ -18,6 +18,16 @@ ok(/useBackButton\(\{enabled:!wide,isHome:tab==="today",goHome:function\(\)\{goT
 ok(/export function findBackControl\(\)/.test(read("lib/dialogA11y.js")), "lib/dialogA11y.js exports findBackControl, which Back taps through");
 ok(/pushState\(\{ \[MARK\]: 1 \}, "", window\.location\.href\)/.test(read("lib/backButton.js")), "Back's history entry keeps the same URL (no new navigation for a reload or the service worker)");
 
+// ---- 1b. Objectives, the Route finder and Map have a Back on a phone ------------------------
+// The phone's top bar draws no Back of its own: usePageBack finds the screen's, hides it and taps it. #4594
+// (2026-12-17) rendered the Climbs path bar's Back for the website only, so a phone had no way back from an
+// area's Objectives, Route finder or Map (owner note, 2026-12-24).
+const bar = read("lib/DbAreaBrowser.jsx");
+const subBack = bar.match(/^\s*(.*)<button data-cm-step-back="true" onClick=\{\(\) => \{ if \(screen !== "areas"\) setScreen\("areas"\); else back\(\); \}\}/m);
+ok(!!subBack, "the Climbs path bar draws a Back marked data-cm-step-back (Objectives, Route finder, Map)");
+ok(!subBack || subBack[1] === "", "the Climbs path bar's Back is drawn at every width: the phone's top bar can only tap a Back that is on the page");
+ok(!/useWideScreen/.test(bar), "lib/DbAreaBrowser.jsx does not vary its bar by screen width (a Back drawn for the website only leaves a phone with none)");
+
 // ---- 2. no page swipe -----------------------------------------------------------------------
 ok(!existsSync(new URL("../lib/pageSwipe.js", import.meta.url)), "lib/pageSwipe.js stays removed (owner, 2026-11-18)");
 const files = ["ClimbMatch.jsx", "ClimbMatchCore.jsx", "RouteDetail.jsx", "EnrichmentPanels.jsx", "main.jsx"];
