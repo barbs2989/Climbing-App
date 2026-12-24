@@ -196,7 +196,7 @@ const camel = (s) => s.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
 // Blank `//` and `/* */` comments from JS, preserving offsets. Quote state is tracked so a
 // `//` inside a URL string survives, and quote tracking is SUSPENDED inside a comment so an
 // apostrophe in prose ("climber's") cannot flip it — the desynchronisation that
-// check:dead-flag-gates records eating real code.
+// the retired check:dead-flag-gates records eating real code.
 function stripJsComments(src) {
   let out = "", q = null;
   for (let i = 0; i < src.length; i++) {

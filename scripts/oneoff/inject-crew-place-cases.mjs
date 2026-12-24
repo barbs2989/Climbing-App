@@ -3,14 +3,14 @@
 import fs from "fs";
 import { execSync } from "child_process";
 
-const F = { app: "ClimbMatch.jsx", sheet: "src/components/ClimberProfileSheet.tsx", core: "ClimbMatchCore.jsx", card: "lib/CrewCard.jsx", finder: "lib/CrewFinder.jsx", inbox: "lib/Inbox.jsx", guard: "scripts/check-crew-place.mjs" };
+const F = { app: "ClimbMatch.jsx", logbook: "src/components/LogbookTab.tsx", core: "ClimbMatchCore.jsx", card: "lib/CrewCard.jsx", finder: "lib/CrewFinder.jsx", inbox: "lib/Inbox.jsx", guard: "scripts/check-crew-place.mjs" };
 const orig = Object.fromEntries(Object.entries(F).map(([k, f]) => [k, fs.readFileSync(f, "utf8")]));
 
 const CASES = [
   { name: "1. a Home row goes back to routeById(c.routeId)", file: "app", expect: "hand-resolves a crew's route",
     edit: (s) => s.replace("unreadCrews.forEach(function(c){var rt=placeOf(c);", "unreadCrews.forEach(function(c){var rt=routeById(c.routeId);") },
   { name: "2. the Inbox thread resolves by hand again", file: "inbox", expect: "lib/Inbox.jsx does not resolve crews",
-    edit: (s) => s.replace("const r=(placeOf?placeOf(cr):crewPlace(cr,{}))||{};", "const r={};") },
+    edit: (s) => s.replace(/\bplaceOf\(/g, "noPlace(").replace(/\bcrewPlace\(/g, "noPlace(") },
   { name: "3. the my-crews hydration drops discipline", file: "app", expect: "my-crews hydration carries areaId + discipline",
     edit: (s) => s.replace("areaId:row.area_id||null,discipline:row.discipline||null,meetTime:row.meet_time", "areaId:row.area_id||null,meetTime:row.meet_time") },
   { name: "4. the refetch merge stops comparing areaId", file: "app", expect: "the refetch merge compares and copies",
@@ -21,8 +21,8 @@ const CASES = [
     edit: (s) => s.replace("filter(oc=>!oc._routeMissing&&!oc._areaMissing)", "filter(oc=>!oc._routeMissing)") },
   { name: "7. crewPlace stops answering null while an area card loads", file: "core", expect: "crewPlace resolves BOTH shapes",
     edit: (s) => s.replace("if(a===undefined)return crew._areaMissing?{kind:\"missing\"}:null;", "if(a===undefined)return {kind:\"missing\"};") },
-  { name: "8. a stale allowlist entry (its text gone)", file: "sheet", expect: "stale bookkeeping",
-    edit: (s) => s.replace('routeName:(routeById(ci.routeId)||{}).name||"their crew"', 'routeName:(routeById(ci.routeId)||{}).name||"their crews"') },
+  { name: "8. a stale allowlist entry (its text gone)", file: "logbook", expect: "stale bookkeeping",
+    edit: (s) => s.replace("setLogModal(routeById(cr.routeId))", "setLogModal(routeById( cr.routeId))") },
 ];
 
 let pass = 0;

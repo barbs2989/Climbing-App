@@ -7,7 +7,7 @@ import { clickable } from "./clickable";
 import { useState } from "react";
 import { useWideScreen } from "./wideLayout.js";
 import { useLeaderboard, useTopClimbs, useAreaPath, dbRouteToCamel, useVerifiedUsers, useCragRegular, useMyZip, usePartnerRowsByIds, useMatchObjectivesOfUsers, usePartnerAreasOfUsers, useReliabilityOf } from "./db";
-import { C, CAT, summitedLog, CLIMBERS, DEMO_FILLERS, FILLER_CLIMBERS, ME, MOUNTAINS, NONCOMPLETION_TICKS, ROUTES, catOf, distMiles, haveMyLoc, inArea, lbRowName, pubName, routeAscentFt, seedHistoryFor, uDistMi, uDistMiUnitLong, uElev } from "../ClimbMatchCore.jsx";
+import { C, CAT, summitedLog, ME, MOUNTAINS, NONCOMPLETION_TICKS, ROUTES, catOf, distMiles, haveMyLoc, inArea, lbRowName, pubName, routeAscentFt, seedHistoryFor, uDistMi, uDistMiUnitLong, uElev } from "../ClimbMatchCore.jsx";
 import Av from "../src/components/Av.tsx";
 import ActionIcon from "../src/components/ActionIcon.tsx";
 import EmptyDrawing from "../src/components/EmptyDrawing.tsx";
@@ -99,7 +99,7 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   const noOrigin=real&&scope==="near"&&lbRows.some(x=>x.no_origin);
   const rowToPP=row=>{const s=(row.stats&&row.stats.all)||{};const base=row.is_me?{...(meLive||ME),id:0}:{id:row.user_id,name:row.name||"",username:row.username||"",showName:!!row.show_name,avatar:row.avatar||"",disciplines:Array.isArray(row.disciplines)?row.disciplines:[]};
     return {...base,_real:!row.is_me,...(row.is_me?{}:{verified:!!(lbVerQ.data&&lbVerQ.data.has(row.user_id))}),_uid:row.user_id,location:row.dist_mi!=null?(uDistMi(row.dist_mi)+" away"):(row.is_me?(base.location||row.location||""):(row.location||"")),_home:row.location||"",routesLogged:s.logged||0,vertYr:s.vertYr||0,daysYr:s.daysYr||0,classics:s.classics||0,stats:{sends:s.sends||{},peaks:s.peaks||{life:0,yr:0},onsights:s.onsights||{}},_by:s.by||{},_mo:{daysMo:s.daysMo||0,vertMo:s.vertMo||0,sendsMo:s.sendsMo||0},_pts:s.points||{},_osPts:s.onsightPts||{},_vouches:row.vouches||0,_contribs:row.contribs||0};};
-  const ALL=real?lbRows.map(rowToPP).filter(pp=>(pp.id!==0||showOnRanks)&&!(blocked&&blocked.some(b=>b.id===pp._uid))):[...CLIMBERS,...(showOnRanks?[me]:[]),...(DEMO_FILLERS?FILLER_CLIMBERS:[])].filter(pp=>!(blocked&&blocked.some(b=>b.id===pp.id)));
+  const ALL=real?lbRows.map(rowToPP).filter(pp=>(pp.id!==0||showOnRanks)&&!(blocked&&blocked.some(b=>b.id===pp._uid))):(showOnRanks?[me]:[]);
   const acount=id=>ROUTES.filter(r=>inArea(r.mountainId,id)).length;const aCur=real?((areaPathQ.data||[]).slice(-1)[0]||{}):(MOUNTAINS.find(m=>m.id===areaId)||{});const aChain=real?(areaPathQ.data||[]):(()=>{const out=[];let cur=MOUNTAINS.find(m=>m.id===areaId);let g=0;while(cur&&g++<10){out.unshift(cur);if(cur.id==="usa"||!cur.parentId||cur.parentId==="world")break;cur=MOUNTAINS.find(m=>m.id===cur.parentId);}return out;})();/* The names above the ranked area, the country left off, as the search’s hits print it. */const aTrail=aChain.slice(1,-1).map(a=>a.name);
   const personInArea=(pp,aid)=>!!(pp.objectiveIds&&pp.objectiveIds.some(id=>{const r=ROUTES.find(x=>x.id===id);return r&&inArea(r.mountainId,aid);}));
   const friendIdSet=new Set([0,...(connections||[]).map(c=>c.id)]);

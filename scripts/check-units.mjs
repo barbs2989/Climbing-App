@@ -46,6 +46,7 @@
 // BANNER AND CAN NEVER READ AS A PASS -- the contract check:a11y-badges' `--only=route` already
 // sets, because a flag that let a partial run look complete would be the false pass this whole
 // file is built to refuse.
+import { SEED_ME } from "./lib/seed-climbers.mjs";
 import { build } from "esbuild";
 import { createRequire } from "module";
 import fs from "node:fs";
@@ -193,7 +194,7 @@ import ReactDOM from "react-dom";
 import RouteDetail from ${JSON.stringify(RD_PATH)};
 import ItineraryEditor from ${JSON.stringify(IE_PATH)};
 import FullProfile from ${JSON.stringify(path.join(ROOT, "src/components/FullProfile.tsx"))};
-export { distMiles, ME, SEED_ME } from ${JSON.stringify(CORE_PATH)};
+export { distMiles, ME } from ${JSON.stringify(CORE_PATH)};
 export {
   uTemp, uTempN, uTempDelta, uWind, uWindN, uPrecip, uSnowfall,
   uTempU, uTempIn, buildConsensus,
@@ -1396,8 +1397,8 @@ async function runProfile() {
     disciplines: ["sport"], vouches: [], photos: [], objectiveIds: [],
   };
   // The app's ME has no location since the examples were removed (2026-11-26); the profile measures
-  // from ME, so place it where the demo climber was (SEED_ME, a fixture copy) for this render.
-  Object.assign(M.ME, { lat: M.SEED_ME.lat, lng: M.SEED_ME.lng });
+  // from ME, so place it where the demo climber was (SEED_ME, scripts/lib/seed-climbers.mjs) for this render.
+  Object.assign(M.ME, { lat: SEED_ME.lat, lng: SEED_ME.lng });
   const D = M.distMiles(M.ME, CLIMBER);
   if (!isFinite(D) || D <= 0) dead(`the profile fixture produced no distance (${D}) -- the render assertions would be vacuous`);
   ok(`the profile fixture is ${D.toFixed(1)} mi from ME, so the distance line is reachable at all`);

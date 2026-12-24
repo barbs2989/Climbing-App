@@ -86,7 +86,7 @@ raw[DATA] = raw[DATA] + "\n" + raw[CORE];
 
 // Blank comments and string/template CONTENTS in one stateful pass, offsets preserved,
 // so line numbers stay true and prose that merely mentions a pattern cannot trip a
-// code assertion. Deliberately not a regex — check:dead-flag-gates records that
+// code assertion. Deliberately not a regex — the retired check:dead-flag-gates records that
 // stripping comments by regex ate real code.
 function blank(src) {
   const out = src.split("");

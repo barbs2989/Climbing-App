@@ -7,7 +7,7 @@
 // the Inbox thread, the float-plan label, four Home rows, the profile modal, the past-crew list, the
 // invite modal, the email invite. Every one of them would have printed "undefined" for an area crew —
 // or, in CrewCard's case, declared the crew "no longer available" — and each would have been found by
-// walking one more screen, which is how check:crew-member-readers' seven rounds (#569…#826) went.
+// walking one more screen, which is how the retired check:crew-member-readers' seven rounds (#569…#826) went.
 // crewPlace() is the one resolver (ClimbMatchCore.jsx); this guard holds every reader on it.
 //
 // Rules, each a real failure mode:
@@ -84,9 +84,6 @@ for (const [f, src] of Object.entries(libs)) {
 const ALLOW = {
   "ClimbMatch.jsx": [
     ["setLogModal(routeById(cr.routeId))", "log THIS CREW'S CLIMB from the crew tab and the recap — a route-only action; an area crew logs its climbs from the Logbook (CrewCard hides its log button)"],
-    ["const r=routeById(ci.routeId)||{}", "a seed crew INVITE (crewReqIn), which is a route invite by shape"],
-    ["const acceptCrewInvite=(ci)=>{const r=routeById(ci.routeId)", "accepting a seed crew INVITE (crewReqIn) builds a route crew from it — the seed shape has no area"],
-    ["routeName:(routeById(ci.routeId)||{}).name||\"their crew\"", "the profile modal's seed crew INVITE (crewReqIn) — route by shape"],
   ],
   "lib/CrewFinder.jsx": [], "lib/CrewCard.jsx": [], "lib/Inbox.jsx": [], "lib/FloatPlans.jsx": [], "lib/PartnerSearch.jsx": [],
 };

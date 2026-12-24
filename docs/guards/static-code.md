@@ -67,7 +67,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     commit and every one of those guards was written long afterwards, so none of them ever lost the
     tab — they never had it. `check:outage` had the identical hole and it was fixed **by hand** (its
     own header records walking *"five tabs and a duplicate"*); nothing carried that across, and
-    nothing could. Same argument for a script over a note as `check:crew-member-readers`.
+    nothing could. Same argument for a script over a note as the retired `check:crew-member-readers`.
   - **The Leaderboards screen was not empty, which is the point.** Its `YOU` badge is a separate
     `<span>` held off the climber's name by `marginLeft`, and the row is a `clickable()` control, so
     Chrome announced **`"@nathanclimbsYOU"`** — precisely the #740 defect `check:a11y-badges` exists
@@ -1092,7 +1092,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     and the toast still could not render); the guide application's **submit failure and only the
     failure** (its success path calls `onClose()` so its toast appears, the `catch` does not);
     and **"Join a group to create events"**, which is the *default* outcome of the Calendar's
-    "+ Create an event" button — `GROUPS` was empty behind `DEMO_FILLERS` **and that flag is TRUE
+    "+ Create an event" button — `GROUPS` was empty behind the old sample-content switch **and that flag is TRUE
     since #1566**, so today it is `joinedGroups` starting empty that produces this, and the early
     `return` skips `setCalOpen(false)`. Still the **zero state**, not an edge case; the toast
     fix is unaffected either way.
