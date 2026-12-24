@@ -1,0 +1,18 @@
+{
+ "on_mount_mcrae_ice_and_mixed_mishipeshu": {
+  "why": "Text is self-inconsistent: a 60 m rope 'only just reaches' on rappel, but pitch 2 is listed at 60 m (pitch 1 45 m, route length 30 m). Worth a second look.",
+  "fix": "Rappel from the top. The route notes say a 60 m rope only just reaches, yet pitch 2 is listed at 60 m; check the length before committing."
+ },
+ "or_alpen_symphony": {
+  "why": "Garbled: reads as rappelling into the gully and then two more rappels to the gully.",
+  "fix": "Walk toward a cairn and rappel east into the gully: two single-rope rappels to the gully, then one more to the ground."
+ },
+ "or_trezlar": {
+  "why": "Text contradicts itself: descent field says walk down easy ledges, but pitch 2 says rappel from its top with double ropes; line picks one side.",
+  "fix": "Walk down easy ledges to the left; a single rope does not reach on the rappel from the top of pitch 2."
+ },
+ "or_barred_reality": {
+  "why": "Hides a stated danger: do NOT rappel from the 1st or 2nd belay stations, the ropes will get stuck.",
+  "fix": "A single rope does not reach the rappel stations. Do not rappel from the 1st or 2nd belay stations: the rope will get stuck."
+ }
+}
