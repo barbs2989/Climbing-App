@@ -217,7 +217,7 @@ export function WideSearch({ onOpenRoute, onOpenArea, onOpenFinder, width, left,
   /* Placed by `left`, not transform:translateX(-50%) — a transform can land the box on a half pixel,
      and text there renders soft on a Windows screen. Inline, it is a block in the page's flow. */
   const w = width || "460px";
-  /* LEFT (App passes the geometry's searchL, lined up with the nav strip's tabs) wins; without it the
+  /* LEFT (App passes the geometry's searchL, lined up with the page column) wins; without it the
      box is centred on the window as before. */
   const wrap = { position: "absolute", top: 12, left: left || "calc(50vw - (" + w + ") / 2)", width: w };
   /* THE AREAS LIST IS WIDER THAN ITS BOX (walkthrough 2026-11-18): each place row carried a "View area"
