@@ -61,9 +61,22 @@ strip are formation-only, so a region needs only `blurb`.
   while queued at r1179, then resumed from its done file). VERIFIED: 711 of 711 match live, 0 differ.
   Two refusals (ca_d_half_dome, wa_monte_cristo_group) were a temporary Wikipedia fetch failure and went in on a retry. SummitPost
   answers this machine 403, so those two were copy-checked against their Wikipedia pages only.
-- Tier 5-9 climbs (r1219-r1487) is being done by another session in worktree area-pages-regions-tier5.
+- Tier 5-9 climbs (r1219-r1487): see its own section below.
 - Owner decisions (both DONE by the peer session, commit 75f4143fd, which reports the owner's yes came to it directly):
   48 AZ stat blurbs overwritten, 13 "Online access check" paragraphs removed.
+
+## Tier 5-9 climbs (2026-12-23..24, branch `area-pages-regions-tier5`)
+- Inputs: `node tools/build-regions.cjs 5 9` = 1,609 regions, 6 per batch = r1219-r1487 (job 701ea9cb tmp `inr/`, prompts `prompts/`).
+- Research + review COMPLETE 2026-12-24: all 269 batches = 360 written, 1,249 skipped (yield ~22%). Full lint clean, every batch
+  prechecked to 0 hits. Reviewer cuts are in `tools/fix-tier5-w*.cjs` (w1-w38; never re-run one). Same skip rules as tier 10-19,
+  plus: climbing banned or permission revoked (or_crater_lake_bouldering, wi_gibraltar_rock, tx_fortress_cliff_area, Wilkeson);
+  a KAYA-only source (wa_lower_gold_bar_boulders).
+- DB write ALL DONE 2026-12-24 14:10 (one run, slot area-pages-regions-t5, started after tier 10-19 logged ALL DONE): 360 written,
+  0 refused. VERIFIED: 360 of 360 match live, 0 differ.
+- Flags for the owner (not acted on): ut_red_butte_canyon may be a closed research area; coordinates look wrong for
+  va_jaybird_spur, co_watson_park_creek, ca_old_county, tn_trash_garden_area; ca_lonely_stones may merge two clusters;
+  wy_loop_road_granite and wy_louis_lake_loop_granite look like duplicates; nc_hanging_rock_state_park's blurb is short.
+- Next tier: regions under 5 climbs, untouched; start only on the owner's word.
 
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
