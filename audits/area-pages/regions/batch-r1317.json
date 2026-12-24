@@ -1,0 +1,37 @@
+{
+ "bc_garibaldi_park": {
+  "_expect": {
+   "name": "Garibaldi Park",
+   "region": "British Columbia"
+  },
+  "blurb": "Garibaldi is rugged Coast Mountains country north of Vancouver, taking in most of the Garibaldi Range, with more than 150 glaciers, broad icefields and alpine lakes shaped by both ice and volcanoes. Mount Garibaldi, a 2,678 metre stratovolcano, is its centrepiece. Rock climbers find granite alpine walls in several places, and the climbs span trad, alpine, mountaineering and scrambling, with rock grades of 5.9 and 5.10. Phyllis' Engine holds the most climbs, mainly trad, while The Sphinx has an alpine objective. The Black Tusk, a stratovolcano, has loose and unstable rock. Avalanche and glacier hazards persist all year, and snow can fall in any month.",
+  "review": {
+   "sources": [
+    "https://bcparks.ca/garibaldi-park/",
+    "https://en.wikipedia.org/wiki/Garibaldi_Provincial_Park",
+    "https://www.mountainproject.com/area/118735438/garibaldi-park"
+   ]
+  }
+ },
+ "bc_main_walls": {
+  "_expect": {
+   "name": "Main Walls",
+   "region": "British Columbia"
+  },
+  "blurb": "Main Walls is a group of small cliffs on Mt Wells, near Victoria on Vancouver Island. It mixes trad and sport climbing, mostly at 5.10. Pancake Corner is a small crag where sport and trad routes sit alongside aid lines. Wells Main Wall has tall routes that finish on ledges, with the option of adding further pitches above. Many of its lines are former aid climbs, and it has some of the finest sustained moderates on the mountain. That wall catches sun from late morning to evening. Left Walls holds sport routes. Rock across Mt Wells is generally solid, though rockfall does happen regularly.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114978470/main-walls",
+    "https://www.mountainproject.com/area/125187411/wells-main-wall",
+    "https://www.mountainproject.com/area/114978475/pancake-corner",
+    "https://www.mountainproject.com/area/108286494/mt-wells"
+   ]
+  }
+ },
+ "_skipped": {
+  "bc_perching_wall": "Only one page describes Perching Wall; the news article covers Copper Mountain and mentions the wall once, and theCrag refused the fetch.",
+  "bc_raine_creek_boulders": "Two searches found no page about these boulders; the Stewart page does not describe them.",
+  "bc_right_fork": "Fetched pages cover a single boulder or the parent Sasquatch Boulders; nothing describes Right Fork as an area.",
+  "bc_scorched_earth_sector": "The only page about the sector has an empty description and nothing else substantive was found."
+ }
+}
