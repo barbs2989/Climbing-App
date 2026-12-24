@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// RETIRED 2026-12-24. Kept as the record of a finished job; run again it would put old text back over later corrections.
+console.error("retired: this finished job writes to the live database with no dry run and no undo file"); process.exit(1);
 // Usage: SUPABASE_SERVICE_KEY="<service_role key>" node fix-schurman-waypoints.mjs
 // Fixes Camp Schurman's coordinates on the Rainier Emmons-Winthrop route — the stored
 // value (46.8721,-121.7099) was ~3mi off the real saddle below Steamboat Prow, verified

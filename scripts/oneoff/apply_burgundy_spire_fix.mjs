@@ -1,3 +1,5 @@
+// RETIRED 2026-12-24. Kept as the record of a finished job; run again it would put old text back over later corrections.
+console.error("retired: this finished job writes to the live database with no dry run and no undo file"); process.exit(1);
 import "../lib/load-env.mjs";
 import { createClient } from "@supabase/supabase-js";
 import ws from "ws";

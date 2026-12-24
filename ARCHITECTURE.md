@@ -97,7 +97,7 @@ A new value for those panels goes into `ClimberCtx`; a new comment action goes i
   relies on.
 - **The UI state has one reader each.** A store saves nothing for state read in one place.
 - **The cost is the whole app.** Migrating 248 hooks rewrites most of `App`'s render tree, and
-  the guards that parse `App`'s source (`check:hooks`, `check:dead-props`, `check:refs`, and
+  the guards that parse `App`'s source (`npm run lint`, `check:dead-props`, `check:refs`, and
   others) along with it. Nobody using the app would see a difference.
 - **A context re-renders every consumer on every change of its value.** Today an `App` render
   already re-renders its subtree, so a store would not make anything faster.

@@ -1,29 +1,18 @@
 # Supabase — schema + seed history
 
-The schema for the geographic tree (`areas`/`routes`), with Mountain-Project hierarchy
-rules enforced in the database. Started as a small seed ported 1:1 from the in-memory
-`MOUNTAINS`/`ROUTES` in `ClimbMatch.jsx`; the schema has since grown across 14 migrations
-(composite grades, multi-discipline, alpine-specific fields, auth profiles, contributions,
-route lists — see `migrations/` for the current authoritative shape) and the DB now holds
-Washington's full alpine + rock catalog (thousands of routes), loaded separately via
-`import-alpine.mjs` / `load-wa-rock-safe.mjs` at the repo root — **not** through
-`gen-seed.cjs`/`seed.sql` below, which only cover the original small Utah/LCC seed.
+The database: its migrations, a small seed for local work, and the edge functions. The schema began as a port of the
+in-memory `MOUNTAINS`/`ROUTES` in `ClimbMatch.jsx` and the catalog was then loaded state by state with
+`scripts/pipeline/`.
 
 The app reads from this DB today behind the `USE_DB` flag (see `lib/supabase.js`) — this
 is not just a staging area anymore.
 
 ## Files
-- `migrations/0001_areas_routes.sql` … `migrations/0014_partner_and_conditions_panels.sql`
-  — `areas` + `routes` tables, the 3 hierarchy triggers (path, leaf-only routes,
-  leaf-XOR-parent), route-count aggregation, indexes, RLS public-read policies, and all
-  schema growth since (auth profiles, contributions, alpine fields, route lists, etc.).
-  Apply in order; this is the authoritative schema reference.
-- `gen-seed.cjs` / `gen-seed-utah.cjs` / `gen-seed-lcc.cjs` — regenerate the small demo
-  seeds from `ClimbMatch.jsx`'s in-memory data. Only relevant for the original toy seed,
-  not the WA catalog.
-- `seed.sql` / `seed-lcc.sql` — generated INSERTs for that small demo seed (originally 24
-  areas, 14 routes), topologically ordered so the path trigger always finds the parent
-  first.
+- `migrations/` — every schema change, applied in filename order. Read
+  [README-numbering.md](migrations/README-numbering.md) before adding one: a merge to `main` applies it to production.
+- What the live schema looks like NOW is `SUPABASE_SCHEMA.sql` at the repo root (`npm run gen:schema`), not any one migration.
+- `seed.sql` — 24 areas and 14 routes for a local or preview database; the migration replay loads it. It was generated
+  once from the in-memory data and is edited by hand if it ever must change.
 
 ## Apply it
 ```bash
@@ -43,12 +32,12 @@ psql "$DATABASE_URL" -f supabase/seed.sql
 ## Deploy edge functions
 CI does **not** deploy `functions/` — merging only changes the repo. Deploy by hand:
 ```bash
-npm run deploy:functions          # all 8, to production
+npm run deploy:functions          # all of them, to production
 ```
 Use the script, not a bare `supabase functions deploy`. There is no `config.toml`, so each
 function's `verify_jwt` lives only on the server, and a bare deploy resets it to `true`.
 `screen-content` and `notify-accessibility-report` run with `verify_jwt=false`
-(`deploy:functions:public`); the other six keep `true` (`deploy:functions:jwt`). A new
+(`deploy:functions:public`); the rest keep `true` (`deploy:functions:jwt`). A new
 function goes into one of those two scripts. Check what is live with
 `supabase functions list --remote=ofuofhojhbcrcahuotya`.
 

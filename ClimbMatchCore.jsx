@@ -2158,10 +2158,6 @@ const BADWORDS=["fuck","shit","bitch","cunt","asshole","nigger","faggot","whore"
 function hasVulgarity(str){const t=(str||"").toLowerCase().replace(/[^a-z0-9]/g,"");return !!t&&BADWORDS.some(w=>t.indexOf(w)>=0);}
 
 
-/* sunTimes() used to live here: solar noon ± half the day length, with no longitude, equation of
-   time or DST, printed as clock times — an hour early in Washington (measured). The Calendar now
-   reads sunRiseSet() from lib/conditionsScore.js, next to the solar position it is built on. */
-
 
 
 
