@@ -1,0 +1,22 @@
+{
+ "mt_beaver_creek": {
+  "_expect": {
+   "name": "Beaver Creek",
+   "region": "Montana"
+  },
+  "blurb": "Beaver Creek is a canyon in the Big Belt Mountains of west-central Montana, in the Helena area. The climbing here is all sport, mostly 5.10 with a few 5.9s and a smaller number of 5.11s and 5.12s. The creek runs past many limestone outcrops, and the rock ranges from the loose kind common in the Big Belts to some of the best limestone around. Pike Creek, a side canyon, holds the most climbs. Its crags have moderate single-pitch bolted lines on solid gray limestone, higher slabs carry moderate multipitch routes, and the walls get shade in the morning and sun in the afternoon. Lower Beaver Creek Crags and Refrigerator Canyon, a slot canyon with newer routes, are other sub-areas, and Eye of the Needle has multipitch lines.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/112907944/beaver-creek",
+    "https://mountainproject.com/area/119692230/pike-creek"
+   ]
+  }
+ },
+ "_skipped": {
+  "mo_em_boogaboo_bouldering": "only one fetchable page (a single listing); no second page about the area itself",
+  "mo_fox_hollow_trail": "pages found describe the parent Swope Park bouldering or the hiking trail, not this region",
+  "mo_river_right": "the fetched River Right page is a different place (Amidon, bouldering only); no second page about the Silver Mines River Right",
+  "mt_14_bat_buttresses": "no fetchable page about Bat Buttresses or its parent beyond search listings",
+  "mt_mile_13_boulders": "only page with detail is about the parent Yankee Jim; no second page"
+ }
+}

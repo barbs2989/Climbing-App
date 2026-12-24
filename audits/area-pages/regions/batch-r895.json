@@ -1,0 +1,14 @@
+{
+ "ca_upstream_2": {
+  "_expect": { "name": "Upstream", "region": "California" },
+  "blurb": "Upstream is a bouldering area along Lewis Creek on the western slope of the southern Sierra Nevada, and the boulders along the creek as a whole are granite. All of the climbing is bouldering, with problems from V0 to V6 and the largest share between V0 and V2. The Hollow holds the most problems and is one of the quicker parts of the creek to reach. Its boulders are varied, with easy warm-ups, good landings for beginners and a few harder sit starts. The Motherload is a smaller group that includes an overhung boulder. Face climbing and slopey holds are typical here.",
+  "review": { "sources": ["https://www.mountainproject.com/area/114014747/upstream", "https://www.mountainproject.com/area/114014755", "https://www.mountainproject.com/area/113640910/lewis-creek"] }
+ },
+ "_skipped": {
+  "ca_stumps_the": "Only fetched page covers one cliff (Holy Buttress Cliff) and does not name the rock; the tuff claim came only from an auto-generated site",
+  "ca_tombstone_boulders": "No page found for this boulder group; only pages about the parent Wagon Wheel",
+  "ca_windy_boulders_north": "No page of its own fetched; only the parent Windy Boulders page",
+  "co_alpine_lite_cliffs_the": "Only search snippets of one Mountain Project page and an auto-generated site; no two fetched pages",
+  "co_buoux_block_area": "Searches returned only snippets and guidebook-site pages not fetched; no two fetched pages about the region"
+ }
+}

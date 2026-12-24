@@ -1,0 +1,36 @@
+{
+ "id_moscow_mountain": {
+  "_expect": {
+   "name": "Moscow Mountain",
+   "region": "Idaho"
+  },
+  "blurb": "Moscow Mountain is the highest summit in the Palouse Range, north of the town of Moscow in northern Idaho. It is a small climbing area that pairs bouldering with a little roped climbing. Problems run from V0 to V2, and many are still somewhat loose. Upper Rocks is the bouldering sector. Nemesis Cliff, also known as Granite Point, is mainly a traditional crag, and its roped climbs call for your own gear. The cliff's climbing is easy. New lines there need a lot of cleaning first.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/112299431/moscow-mountain",
+    "https://mountainproject.com/area/125993288/moscow-mountain-bouldering",
+    "https://idahoaclimbingguide.com/bookupdates/moscow-mountain"
+   ]
+  }
+ },
+ "ia_devil_s_backbone": {
+  "_expect": {
+   "name": "Devil's Backbone",
+   "region": "Iowa"
+  },
+  "blurb": "Devil's Backbone is a thin fin of dolomite limestone in the middle of Backbone State Park, south of Strawberry Point in Iowa. A bend of the Maquoketa River carved it, and oak and maple forest covers the surrounding country, part of the unglaciated Driftless Area. The crest narrows to around 15 feet. Cliffs on the west reach about 80 feet, and those on the east about 50. Climbing here is traditional and toprope, with grades from 5.5 to 5.10. Backbone East holds the most climbs, with a few more at Backbone West. A hiking path also runs along the crest.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106956352/devils-backbone",
+    "https://en.wikipedia.org/wiki/Backbone_State_Park",
+    "https://iowadnr.gov/places-to-go/state-parks/iowa-state-parks/backbone-state-park"
+   ]
+  }
+ },
+ "_skipped": {
+  "il_d_valhalla": "Only one page covers Valhalla; the second is about the parent Fountain Bluff and its rock description conflicts with our researched rock.",
+  "il_one_horse_gap": "Only one page covering its climbing could be fetched; the other page about the gap never mentions climbing.",
+  "ia_pedestrian_traffic_only": "The only second page is a near-empty East Side stub that supports just a minor point about shade.",
+  "ky_river_bouldering": "No fetched page describes this area or The Nest."
+ }
+}

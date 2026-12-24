@@ -1,0 +1,46 @@
+{
+ "ut_hermit_canyon": {
+  "_expect": {
+   "name": "Hermit Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Hermit Canyon is a side canyon on the north side of Marjum Canyon, in the House Range of Utah's West Desert. The rock is limestone, and all of the climbing is sport, from 5.7 to 5.11 with 5.10 the most common grade. Campsite East holds the most climbs, followed by Campsite West, Hermit Shack Wall and Second Tier. The routes around Campsite East and Campsite West run about fifty feet, and many are easy to top-rope. Campsite East has a run of easy to moderate lines, a short walk in, and shade.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106760589/hermit-canyon",
+    "https://www.mountainproject.com/area/111799724/campsite-east"
+   ]
+  }
+ },
+ "ut_lockhart_basin": {
+  "_expect": {
+   "name": "Lockhart Basin",
+   "region": "Utah"
+  },
+  "blurb": "Lockhart Basin is a remote, thinly developed stretch of desert east of the Colorado River, not far from Moab, lying below the Wingate cliffs. The climbing is on Wingate sandstone, on towers, buttes and hoodoos scattered across the basin, including Solstice Tower, Amazon Tower and Carousel Butte. Most routes are trad, from 5.8 to 5.11 with 5.10 the most common, and a few are aid lines. Few parties climb here, and reaching the towers means long walks across talus. Solstice Tower stands on a steep talus ridge that it shares with Carousel Butte, has four summits, and has adventurous climbing.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105716817/lockhart-basin",
+    "https://mountainproject.com/area/106713491/solstice-tower"
+   ]
+  }
+ },
+ "ut_north_fork": {
+  "_expect": {
+   "name": "North Fork",
+   "region": "Utah"
+  },
+  "blurb": "North Fork is a sport and trad crag in the La Sal Mountains east of Moab, at about 7,000 feet. It faces south and soaks up the sun, which makes it a good cold-weather choice. The pitches are long and sustained on featured sandstone, and small edges can be fragile. Gauntlet Wall holds the most climbs, mostly long sport lines, followed by Job Board and then Dihedrals, where the trad climbing is. Grades run from 5.9 to 5.12, with most routes at 5.10 and 5.11.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107927991/north-fork",
+    "https://www.mountainproject.com/area/107928064/gauntlet-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_chinese_boulders": "only a parent-area (White Pine North) page and a canyon-wide article; no fetched page about the Chinese Boulders themselves",
+  "ut_culvert_canyon": "only one fetched page about the canyon; the other results were snippets or the parent Potash Road",
+  "ut_sangre_area": "searched; only pages about the parent Big Water Boulders and The Moon, nothing about Sangre Area itself"
+ }
+}

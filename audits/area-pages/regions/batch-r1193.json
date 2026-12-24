@@ -1,0 +1,35 @@
+{
+ "me_talus_boulders": {
+  "_expect": {
+   "name": "Talus Boulders",
+   "region": "Maine"
+  },
+  "blurb": "Talus Boulders is a group of tall blocks at Eagle Bluff in Clifton, Maine. Nearly all of the climbing is bouldering, much of it at V0, and there are also short sport routes. Big Boulder holds the most climbs. Downfall Boulder is another tall block with several good lines, and Eaglet Boulder adds a little more bouldering to the group.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125579149/talus-boulders",
+    "https://www.mountainproject.com/area/125802990/downfall-boulder"
+   ]
+  }
+ },
+ "md_bear_rocks": {
+  "_expect": {
+   "name": "Bear Rocks",
+   "region": "Maryland"
+  },
+  "blurb": "Bear Rocks lies deep in the Thurmont Watershed near Thurmont, Maryland, on the north side of Bobs Hill. It is a scattering of small walls, pillars and very large boulders that mostly face north, with top-roping, bouldering and a little trad. The roped climbs include 5.7 and 5.8, and Full Value Boulder holds the most bouldering. Across the watershed the rock is generally solid but offers little protection, so most roped climbing is done on a top rope. This is the most remote of the watershed's outcrops. Summer growth in the watershed can be thick.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120079739/bear-rocks",
+    "https://potomacmountainclub.org/climbing-crags-beta/maryland-crags/thurmont-watershed-rocktrboulder/",
+    "https://www.mountainproject.com/area/120062956/thurmont-watershed-area"
+   ]
+  }
+ },
+ "_skipped": {
+  "me_center_sprague": "only one climbing page, about its single sub-area Brightwater Rock",
+  "me_green_lake_bouldering": "a fetched page for Green Lake boulder fields says they are on private property and climbing there is trespassing",
+  "me_sprague_pond_boulders": "wrapper holding only the input region Center Sprague",
+  "me_the_cliffs": "only one page of its own; the other material is parent Bald Bluff pages"
+ }
+}

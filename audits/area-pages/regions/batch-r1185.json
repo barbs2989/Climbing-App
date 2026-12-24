@@ -1,0 +1,36 @@
+{
+ "ca_whitney_cave": {
+  "_expect": {
+   "name": "Whitney Cave",
+   "region": "California"
+  },
+  "blurb": "Whitney Cave is a cluster of granite formations in the Alabama Hills near Lone Pine, in the Sierra Nevada. Roughly six very large boulders and a number of smaller ones make it up. Where the big blocks lean on one another they leave hollows that pass for caves, although none is a true cave. It ranks among the more remote climbing spots in these hills, and plenty of its rock is still undeveloped. The climbing is bolted sport, with 5.10 the most common grade. The Capricorn Wall is an orange face with good features. Pu Pu Platter has a south-facing wall.",
+  "review": {
+   "sources": [
+    "https://summitpost.org/whitney-cave/613766",
+    "https://www.summitpost.org/route/608616/Capricorn-Wall-10a-11a.html",
+    "https://www.mountainproject.com/area/112864653/pu-pu-platter"
+   ]
+  }
+ },
+ "co_alamo_ridge": {
+  "_expect": {
+   "name": "Alamo Ridge",
+   "region": "Colorado"
+  },
+  "blurb": "Alamo Ridge is a bouldering spot on Flagstaff Mountain, west of Boulder. It is a broken spine of rock that runs roughly north to south toward Gregory Canyon, mostly small boulders plus a handful of taller spires, Alamo Rock among them. V1 is the most common grade, and there are harder problems up to V6. The lower half of the ridge is known for highballs with easy or reasonable topouts, generally at easier to moderate grades. Its clusters include the Erasable Boulder Complex and The Pyramid, a small group with problems on its west and south faces.",
+  "review": {
+   "sources": [
+    "https://flagstaffmountainbouldering.blogspot.com/2010/02/lower-alamo-rock-ridge-miniguide.html?m=0",
+    "https://www.mountainproject.com/area/110479243/alamo-ridge",
+    "https://www.mountainproject.com/area/110479261/the-pyramid"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_warming_boulder": "a single boulder with no fetched page of its own; searches only reach the parent Keller Peak area",
+  "co_abyss_lake_basin": "wrapper region that holds only one other input region (Mount Evans Side)",
+  "co_big_reds": "only the parent Oil Well Flats page was found, which names Big Reds in a list with no description",
+  "ca_wanna_get_away_crag": "Seasonal closure covers half the year; sub-area pages are very thin."
+ }
+}

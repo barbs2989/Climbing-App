@@ -1,0 +1,34 @@
+{
+ "ab_mt_cory": {
+  "_expect": {
+   "name": "Mt. Cory",
+   "region": "Alberta"
+  },
+  "blurb": "Mt. Cory rises from the Bow River Valley in the southeast corner of Banff National Park, just north of the town of Banff. The rock is limestone, with water-polished slabs and a sharp, textured surface that climbs sticky, and the focus is on multipitch routes. Sport and trad both appear, along with some ice and mixed lines, and the roped grades mostly run from 5.8 to 5.10. Take it for Granite holds the most climbs, followed by Bear Spirit, where the mixed and ice routes are, and Guide's Rock. Not every trail connects the sectors, so each one has its own approach.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/107321847/mt-cory",
+    "https://en.wikipedia.org/wiki/Mount_Cory_(Alberta)"
+   ]
+  }
+ },
+ "ab_white_buddha": {
+  "_expect": {
+   "name": "White Buddha",
+   "region": "Alberta"
+  },
+  "blurb": "White Buddha is a limestone cliff band in Kananaskis, Alberta, in the Rockies near Calgary. The stone is pocketed, with slab, overhangs and roofs. It is a sun trap, and it can be climbed through much of the year, including winter days when it is sunny and above freezing; the roofs help keep some of it dry. Mello Jello holds the most climbs, followed by Gravity Boy, with smaller sectors in Pampanga and Weenie Wall.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114250731/white-buddha",
+    "https://calgaryclimbing.com/?p=4091"
+   ]
+  }
+ },
+ "_skipped": {
+  "ar_pilots_knob": "the only substantive page says the area is closed to climbing until further notice",
+  "ar_valley_floor": "only one fetched page describes it (Mountain Project) and it names no rock; no second page about Horseshoe Canyon Ranch's valley could be fetched",
+  "bc_boundary_range": "wrapper region that holds only Stewart, B.C., which is in another batch",
+  "ar_south_side": "Second source is the parent Lake Lincoln page only."
+ }
+}

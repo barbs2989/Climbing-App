@@ -1,0 +1,36 @@
+{
+ "qc_la_pocatiere": {
+  "_expect": {
+   "name": "La Pocatiere",
+   "region": "Quebec"
+  },
+  "blurb": "La Pocatière, a town in Bas-Saint-Laurent east of Quebec City, has its climbing on the Montagne du Collège. This hill of hard quartzite rises in the middle of town, next to the college, and Prémutation is the sector here. Expect short climbs, most of them clipped on bolts or set up as top ropes, with a few lines that take natural gear. Sport climbing makes up nearly all of it, alongside a couple of trad routes. Grades run from 5.8 to 5.11, and the bulk of the climbing sits at 5.9 and 5.10.",
+  "review": {
+   "sources": [
+    "https://api.mobile.fqme.qc.ca/wp-content/uploads/2024/10/topo-lapocatiere.pdf",
+    "https://baliseqc.ca/3S/explorer/bas-saint-laurent/la-montagne-du-college-de-sainte-anne-de-la-pocatiere-LR0566",
+    "https://leplacoteux.com/developpement-du-secteur-ouest-de-la-montagne-du-college/"
+   ]
+  }
+ },
+ "sd_isolated_spires": {
+  "_expect": {
+   "name": "Isolated Spires",
+   "region": "South Dakota"
+  },
+  "blurb": "The Isolated Spires are a scattering of small, separate rock formations near Sylvan Lake in South Dakota's Custer State Park. Prodigal Son holds the most climbs and is an easy spire to pick out from Highway 87. Blade, another of the formations, is one of a group of three sharp pinnacles. The climbing mixes trad with sport, leaning a little toward trad. Grades run from 5.6 to 5.10, with most of the routes at 5.8 and 5.9.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107786233/isolated-spires",
+    "https://www.mountainproject.com/area/107787423/prodigal-son",
+    "https://www.mountainproject.com/area/107786254/blade"
+   ]
+  }
+ },
+ "_skipped": {
+  "qc_champ_de_blocs_secteur_du_bas": "Only pages found are about the parent Guidou cliff, which mention the boulder field in passing; the 'Secteur du bas' boulder page found belongs to a different area (Cotemis).",
+  "ri_back_woods_boulders": "Only pages within the region are two single-boulder pages (Back Woods Bloc and Back Woods Slab); the rest is about the parent Northeast Area or Lincoln Woods.",
+  "sd_quarterways_the": "Only one page about the QuarterWays as a whole; the others are single-boulder pages or about the parent area.",
+  "sd_trash_can_boulders_the": "Only one substantive page about these boulders; the second topo page has no description and the rest are single boulders or a classics list."
+ }
+}
