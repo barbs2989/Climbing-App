@@ -78,7 +78,7 @@ serve(async (req) => {
         (rep.assistive ? "Assistive technology: " + rep.assistive + "\n" : "") +
         (rep.contact_email ? "Reply to: " + rep.contact_email + "\n" : "Reply to: the email on their account (shown in the app's queue)\n") +
         "\nOpen accessibility reports right now: " + (openCount ?? "?") + ".\n" +
-        "Review it in ClimbMatch: Menu → You → Review → Accessibility reports. The statement promises a reply within 5 business days.\n",
+        "Review it on the Review desk: https://barbs2989.github.io/Climbing-App/review.html#access. The statement promises a reply within 5 business days.\n",
     }, supabase);
     return json({ sent: res.sent, reason: res.sent ? undefined : res.reason });
   } catch (err) {
