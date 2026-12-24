@@ -42,6 +42,8 @@ import { CRAG_SCORE_DISCIPLINES } from "../../lib/conditionsScore.js";
 import WallOrderSuggest from "./WallOrderSuggest.tsx";
 import DbSuggestedClimbs from "./DbSuggestedClimbs.tsx";
 import AreaLatestReports from "./AreaLatestReports.tsx";
+import AreaHazardLine from "./AreaHazardLine.tsx";
+import { scrollBelowPinned } from "../../lib/pinnedTop.js";
 import { showsLatestReports } from "../../lib/areaScope.js";
 import NearbyPeaks from "./NearbyPeaks.tsx";
 import type { ComponentType, ReactNode } from "react";
@@ -219,6 +221,8 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // ORDER WRONG? (0485): the sheet where a climber puts this wall's climbs in left-to-right order. A suggestion only.
   const [orderOpen, setOrderOpen] = useState(false);
   const listEndRef = useRef(null);
+  /** Latest from this area, where the hazard line near the top jumps to. */
+  const latestRef = useRef<HTMLDivElement>(null);
   const [listSort, setListSort] = useState("lr");
   // Filters on a WALL's own climb list: since the owner's note of 2026-11-25 ("the filters button isn't showing all the
   // filters like we have on the route finder ... If so add it") the SAME sheet and the same test as the Route finder —
@@ -476,6 +480,11 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           : !error ? <EmptyState C={C} icon="mountain" action={onAddClimb ? <button onClick={() => onAddClimb(area)} style={{ ...HEAD_BTN, background: C.blueBg, border: "1px solid " + C.blue, color: C.text }}>Add a climb</button> : null}>{onAddClimb ? "No climbs here yet. Know one? Add it so the next climber finds it." : "No climbs here yet."}</EmptyState> : null
       )}
   </>);
+  // Latest from this area is for a PLACE: not the world, a country, a state or a filing grouping such as Washington's
+  // Northwest Region (owner, 2026-12-02; lib/areaScope.js).
+  const latestEl = showsLatestReports(area) ? <AreaLatestReports area={area} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} C={C} /> : null;
+  // Focus goes with the jump, so a keyboard or screen reader carries on from the card and not from the line up top.
+  const jumpToLatest = () => { const el = latestRef.current; if (!el) return; el.focus({ preventScroll: true }); scrollBelowPinned(el); };
   const main = (
     <div style={{ minWidth: 0 }}>
       {/* The area's box IS the Climbs tab's header once you are in an area: App's generic "Climbs"
@@ -559,6 +568,8 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       {/* AREA WARNINGS (0662): what climbers reported here or on any area above, while it runs, directly under the hero
           so it is read before the climbs. Its entry ("Raise a warning") sits in the foot beside "Wrong place?". */}
       <AreaWarningsBanner areaId={area.id} pageAreaId={area.id} C={C} mb={12} />
+      {/* One red line when climbers reported hazards here lately; it jumps to Latest from this area (owner, 2026-12-24). */}
+      {latestEl ? <AreaHazardLine area={area} onJump={jumpToLatest} C={C} /> : null}
 
       {formation && areaEdits.data && areaEdits.data.length ? <PendingAreaEdits rows={areaEdits.data} C={C} myId={myId} /> : null}
 
@@ -635,6 +646,11 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       </div> : <>
         <AddHereFooter area={area} onAddClimb={onAddClimb} onAddArea={onAddArea} C={C} />
 
+        {/* LATEST FROM THIS AREA directly under "Don't see a climb or area here?" (owner, 2026-12-24), not after the
+            edit, wrong place and warning buttons. The website's prompts are one row, so there it follows the row.
+            With no reports the card is null and this empty box's margin collapses into the one above. */}
+        <div ref={latestRef} tabIndex={-1} style={{ marginBottom: 14, outline: "none" }}>{latestEl}</div>
+
         {editOn ? (
           <button onClick={() => editOn(null)} style={{ ...BTN_LG, width: "100%", border: "1px dashed " + C.border, background: C.surface, color: C.blue, marginBottom: 14, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
             {"Know " + area.name + "? Suggest an edit"}<span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={14} color={"currentColor"}/></span>
@@ -662,9 +678,8 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       {/* Tail order is the owner's (2026-10-15): nearby peaks, then Top contributors LAST (Suggested climbs sat
           here until 2026-11-19; it is under Classic climbs now, suggestedEl) —
           App mounts the area Discussion directly after this component, so Discussion ends the page.
-          Latest from this area is for a PLACE: not the world, a country, a state or a filing grouping such as
-          Washington's Northwest Region (owner, 2026-12-02; lib/areaScope.js). */}
-      {showsLatestReports(area) ? <AreaLatestReports area={area} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} C={C} /> : null}
+          Latest from this area comes right before them on the website; the phone draws it higher (latestEl). */}
+      {wide ? <div ref={latestRef} tabIndex={-1} style={{ outline: "none" }}>{latestEl}</div> : null}
 
       <NearbyPeaks area={area} onJumpToArea={onJumpToArea} C={C} uDistMi={uDistMi} />
 
