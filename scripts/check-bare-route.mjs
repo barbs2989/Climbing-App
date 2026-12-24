@@ -302,7 +302,7 @@ for (const d of [...CRAG, "alpine"]) {
   for (const d of ["sport", "trad", "bouldering"]) {
     const base = d === "sport" ? sportBase : bare(d, d === "bouldering" ? "V4" : "5.9");
     const withItems = text(render({ ...base, rackItems: d === "bouldering" ? null : items, pads: d === "bouldering" ? 3 : undefined }, "planner")); // the RACK card is on the crag Plan tab since 2026-12-02
-    if (!/RACK/.test(withItems)) fail(`ANCHOR LOST: a ${d} route with a stated rack no longer renders the RACK card — this guard checked nothing`);
+    if (!(d === "bouldering" ? /PADS/ : /RACK/).test(withItems)) fail(`ANCHOR LOST: a ${d} route with a stated rack no longer renders the RACK card — this guard checked nothing`);
     else if (d !== "bouldering" && !(withItems.includes("quickdraws") && withItems.includes("\u00d712"))) fail(`rack: a ${d} route's rack items lose their quantity`);
     else if (d === "bouldering" && !(withItems.includes("crash pads") && withItems.includes("\u00d73"))) fail("rack: a boulder route's pads do not reach the RACK card");
     else ok(`rack: a ${d} route's own rack reaches the screen with its quantities`);
