@@ -185,9 +185,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       `startsWith`, not `===`, or the whole sentinel class could report a defect and still exit
       0. Injection-tested: deleting the `Crux` tile from `RouteDetail` fails naming `crux` and
       printing the injected patch, and restoring it goes green.
-    - **ROUTE FACTS (2026-10-01) added six sentinels**: `bolts` (0240), and `guide_stars`,
-      `alt_names`, `variations`, `ffa`, `fwa`. `bolts` and `guide_stars` are `numeric:true` WITH an
-      `anchor` (`Bolts`, `★★★☆`), and a numeric sentinel that has an anchor must now show it as
+    - **ROUTE FACTS (2026-10-01) added six sentinels**: `bolts` (0240), and `guide_stars`
+      (gone with its Reputation tile, 2026-12-24; `check:bare` now fails if the tile returns),
+      `alt_names`, `variations`, `ffa`, `fwa`. `bolts` is `numeric:true` WITH an
+      `anchor` (`Bolts`), and a numeric sentinel that has an anchor must now show it as
       well as change the page — "the page changed" alone passes on any side effect of the patch.
       `fwa` is probed on the ALPINE base on purpose: a first winter ascent is mostly an alpine fact.
       `anchor` (0242, 2026-10-02) is the seventh: the route's TOP anchor as a short value, an
