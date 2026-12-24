@@ -1424,5 +1424,5 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   and nothing remembered them. It walks `stepTrail()` in `lib/pageTrail.js` through 12 sequences (a swap, a chain, a cover
   handing its way back on, a move elsewhere, a blocked climber, an edited report) and reads the wiring: every page still in
   App's `usePageTrail` call, `openRoute`/`openDm` snapshots and their Back, and no handler closing a page under a sheet
-  that draws over it. It cannot see a popup held in a component's own state. The screens themselves are driven by
+  that draws over it, and that Menu › *Invite a climber* (which only shares a link) leaves the Menu open (2026-12-24). It cannot see a popup held in a component's own state. The screens themselves are driven by
   `scripts/oneoff/verify-page-trail.mjs` (hand-run, Chrome; it builds first, since the unbundled dev server loads too slowly).
