@@ -105,12 +105,12 @@ try {
   const first = rpcs("discover_groups");
   ok(first.length >= 1, `Discover asked the database: ${first.length} discover_groups call(s)`);
   ok(first.some((r) => r.body && r.body.p_limit === 20 && r.body.p_offset === 0), "…for a page of 20, from the start");
-  ok(rpcs("discover_group_facets").length >= 1, "the chip counts came from discover_group_facets");
+  ok(rpcs("discover_group_facets").length >= 1, "the chip and state counts came from discover_group_facets");
   ok(/Wasatch Alpine Start/.test(t) && /Bellingham Alpine/.test(t), "both real public groups the account is not in are listed");
   ok(!/Seattle Ice/.test(t), "a private group it is not in is not listed");
   ok(!new RegExp(fixture.group && fixture.group.name ? fixture.group.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : "\\u0000").test(t.split("Groups to join")[1] || ""), "the group it owns is not under Groups to join");
   ok(/Wasatch Trad Collective/.test(t), "the example groups are still listed for a signed-in climber");
-  ok(/explore by state/i.test(t) && /Washington\s*·\s*\d+/.test(t) && /Every state · \d+ groups/.test(t), "the state chips and the State list carry counts");
+  ok(/explore by state/i.test(t) && /Washington\s*·\s*\d+/.test(t) && /Every state · \d+ groups/.test(t), "the State list carries counts");
   // The whole table is never read: every `groups` read names its ids.
   const groupReads = reqs.filter((r) => r.method === "GET" && /^groups\?/.test(r.url));
   const unfiltered = groupReads.filter((r) => !/[?&]id=in\.\(/.test(r.url) && !/[?&]id=eq\./.test(r.url));
