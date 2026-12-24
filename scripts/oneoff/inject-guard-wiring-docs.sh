@@ -1,5 +1,5 @@
 set -u
-MD=CLAUDE.md; GW=scripts/check-guard-wiring.mjs
+MD=docs/guards/COMMANDS.md; GW=scripts/check-guard-wiring.mjs
 cp $MD /tmp/md.bak; cp $GW /tmp/gw.bak
 restore(){ cp /tmp/md.bak $MD; cp /tmp/gw.bak $GW; }
 run(){ npm run check:guard-wiring 2>&1; }
