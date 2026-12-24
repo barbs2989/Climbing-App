@@ -44,6 +44,7 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
   **No preview card** (owner, 2026-12-02): the *How climbers will see you* card at the foot of the editor (2026-11-23) is gone — your Profile tab is the page others see; a second hand-built rendering had already drifted once.
   **Years climbing on the profile header** (2026-11-23): `FullProfile`'s header line reads *home · Nyr exp · gender ·
   distance*, from `climbing_since` (`yearsSince`), as the Profile tab's own header, the résumé and the partner card do.
+  It is a full-width row UNDER the photo, from the left edge (`data-profile-where`, owner 2026-12-24): beside the photo there was no room and the years fell to a second line.
   Gender and pronouns on that line come from `FullProfile`'s own `useFullProfile` read, not the call site's copy (2026-12-02): the near-me search (`partners_near`) returns neither, so a profile opened from it used to print no gender.
   - **Home city is PICKED from a town catalog (0544), and is still a LABEL, never geocoded.** `src/components/HomeTownField.tsx`
     lists matching towns as you type (`useHomeTowns` → the `places_search` RPC over `places`: ~199k rows — every US
