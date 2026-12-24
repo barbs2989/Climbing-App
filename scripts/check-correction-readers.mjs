@@ -195,7 +195,7 @@ const RIVALRIES = [
     rival: "ropeLengthM",
     guard: "_ropeEdited",
     everyReaderGates: false,
-    precedence: "RouteRackBox",
+    precedence: "rackCardLines",
     // checkRename is FALSE and the reason is measured, not inherited. `M` does not rename
     // ropeLen at all, so `dest === key` and there is no rename to get the wrong way round; the
     // rivalry is between the contributed spelling and a separate ENRICHMENT column. The derived
