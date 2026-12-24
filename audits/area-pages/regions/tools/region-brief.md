@@ -67,3 +67,13 @@ route_count, `stats` (our own climb counts by discipline and grade over the whol
 - Never expand an initialism you only saw abbreviated (PSOM, AFPA, SEKI): use the name a page spells out, or leave the item out.
   An all-caps token the apply script does not know is refused as shouting.
 - Most refusals were 8-word runs kept from a page's location or "what it holds" sentence. Write every sentence from notes, not from the page.
+
+## Lessons from tier 10-19 (skip rules)
+- Skip a region a page gives a seasonal closure covering half the year or more.
+- Skip a region on private land that a page calls "tolerated", or that needs permission or a waiver.
+- Skip a region when a source puts it somewhere its coordinates disagree with ours.
+- Skip a region whose name is an initialism (all caps, e.g. TMI): the shouting check refuses it.
+- Skip a region whose blurb falls under 60 words once approach and gear advice are cut.
+- Skip when the only second page is the parent's, when both pages are about sub-areas only, when the
+  second page is news, tourism, a blog or a statewide guide, or when it only lists names.
+- A page you could not read in full (rakkup and other login pages) does not count as a source.
