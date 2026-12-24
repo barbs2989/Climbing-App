@@ -1,0 +1,35 @@
+{
+ "ut_lone_rock": {
+  "_expect": {
+   "name": "Lone Rock",
+   "region": "Utah"
+  },
+  "blurb": "Lone Rock is a limestone formation in the Stansbury Mountains, part of Utah's West Desert. Climbing here divides between the North Face and a small cluster of boulders at the northern tip of the rock, close to the road. Sport routes make up the biggest share, alongside some bouldering and a little top roping. Several of the roped lines come in at 5.10, and V1 turns up among the boulder problems. The North Face holds the most climbs, stays in shade for much of the time and has good quality stone.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107864633/lone-rock",
+    "https://www.mountainproject.com/area/107864713/north-face",
+    "https://www.mountainproject.com/area/107864648/lone-rock-boulders"
+   ]
+  }
+ },
+ "ut_narrows_the": {
+  "_expect": {
+   "name": "Narrows, The",
+   "region": "Utah"
+  },
+  "blurb": "The Narrows is a crag area just east of the town of Monroe, near Richfield in central Utah. Monroe Creek has sliced a tight gorge through andesite, a volcanic rock, leaving steep walls above the water on each flank. Nearly all of the climbing is sport, with a top rope line as well. Grades center on 5.10, with some 5.9. Monroe Canyon: North Side holds the most climbs. Monroe Canyon: South Side has the bigger and better looking cliffs, which rise on the opposite bank of the creek from the road.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115341590/the-narrows",
+    "https://www.mountainproject.com/area/119688102/monroe-canyon-south-side"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_high_life_area": "Only one page about the area itself; the rest cover the parent sector or single boulders.",
+  "ut_hurricane_gorge": "Only pages about individual Swimming Hole sub-areas; no page about the gorge as a whole.",
+  "ut_monroe_canyon": "Wrapper region holding only The Narrows, which is another region in this batch.",
+  "ut_monument_basin": "Reaching the basin by road needs a day or camping permit, and the second page covers the parent district's towers without naming the basin."
+ }
+}

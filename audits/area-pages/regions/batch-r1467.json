@@ -1,0 +1,47 @@
+{
+ "or_new_wave": {
+  "_expect": {
+   "name": "New Wave",
+   "region": "Oregon"
+  },
+  "blurb": "New Wave is a bouldering area on Marys Peak in Oregon's Willamette Valley. About five worthwhile boulders are scattered around. The Dirties holds the most climbs and consists of two boulders propped against one another. Pockets and unusual features make the movement there fun, and there are some entertaining eliminate variations as well. Moby Gripped and The Wave are the other named parts of the area.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122904187/new-wave",
+    "https://www.mountainproject.com/area/122904196/the-dirties"
+   ]
+  }
+ },
+ "or_old_climbers_camp_boulders": {
+  "_expect": {
+   "name": "Old Climbers Camp Boulders",
+   "region": "Oregon"
+  },
+  "blurb": "Old Climbers Camp Boulders is a bouldering spot at Smith Rock in central Oregon, set on the Crooked River at its northernmost bend. There are quite a few blocks here, and some have seen little development. The stone is of fairly high quality, and the area is shaded for the most part. Fireplace Boulder holds the most climbs, including several problems at V0, and there is room for more lines to be established.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120404195/old-climbers-camp-boulders",
+    "https://www.mountainproject.com/area/120404207/fireplace-boulder"
+   ]
+  }
+ },
+ "or_tie_trail_cliffs": {
+  "_expect": {
+   "name": "Tie Trail Cliffs",
+   "region": "Oregon"
+  },
+  "blurb": "Tie Trail Cliffs are a band of rock beside the Tie Trail on Marys Peak, in Oregon's Willamette Valley, and they stay shaded all day. Climbing is a mix of trad and sport, with grades that include 5.9 and 5.11, and much is still unclimbed, boulder problems and highballs among it. Coyote Wall is a vertical, well-bolted face about 25 to 35 feet high with good intermediate routes and some moss. Crack Corner has splitter cracks and a corner with a layback crack. Arthropod Alley is the third named wall.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122852676/tie-trail-cliffs",
+    "https://www.mountainproject.com/area/122852700/coyote-wall",
+    "https://www.mountainproject.com/area/122852724/crack-corner"
+   ]
+  }
+ },
+ "_skipped": {
+  "or_sitkum_boulders": "Wrapper: all of its climbs sit in The Clearcut, the one other input region it holds (its other sub-area has no climbs).",
+  "pa_alligator_rock": "Too little fact for 60 words once approach text is cut; pages give no usable detail beyond one wall's traverses, and the rock type is not agreed.",
+  "pa_bulge_area": "The sub-area pages carry no description and the only substantive second page is the parent's."
+ }
+}

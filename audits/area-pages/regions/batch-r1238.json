@@ -1,0 +1,22 @@
+{
+ "ma_pond_meadow_park": {
+  "_expect": {
+   "name": "Pond Meadow Park",
+   "region": "Massachusetts"
+  },
+  "blurb": "Pond Meadow Park lies between Braintree and Weymouth in Massachusetts, a multi-use green space with a pond, a dam and hiking trails that draw plenty of dog walkers. The climbing is bouldering on rocks and short walls suited to beginners, and the grades stay at the very bottom of the scale, V0 and easier. Sunflower Slabs is a slab wall facing the pond, with easy traverses as well as lines going up. It and Lord of the Flies hold the most climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/124008031/pond-meadow-park",
+    "https://www.mountainproject.com/area/124008054/sunflower-slabs"
+   ]
+  }
+ },
+ "_skipped": {
+  "ma_middle_road_boulders": "Region page and Scrappy Bs page give too little about the area (no rock or setting); blurb would fall under 60 words once approach is cut.",
+  "ma_wachusett_mountain_area": "Only the region page counts; the second page (Playground Boulder) is about a single boulder.",
+  "ma_zink_northwoods_in_bolton": "Effectively a single boulder; the other page (town trails site) never mentions climbing.",
+  "mn_26th_st_boulders": "Only sub-pages found (White Sun Boulder, SID Wall) are each about a single boulder; the other page is the parent Beach Bouldering.",
+  "mn_beach_bouldering": "Wrapper region that holds only one other input region (26th St. Boulders)."
+ }
+}

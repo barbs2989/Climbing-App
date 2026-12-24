@@ -1,0 +1,36 @@
+{
+ "wa_orchard_rock": {
+  "_expect": {
+   "name": "Orchard Rock",
+   "region": "Washington"
+  },
+  "blurb": "Orchard Rock is a small formation at Peshastin Pinnacles, near the park's entrance. Its climbs are divided between two faces, with the West Side holding the most and the rest on the East Side. Trad climbing makes up nearly all of it, alongside a single sport line, and 5.10 is a common grade. Across Peshastin as a whole, many walls face southwest, and spring and fall are the most comfortable seasons.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/105874333/orchard-rock",
+    "https://wenatcheeoutdoors.org/?p=1541",
+    "https://www.mountainproject.com/area/105875418/east-side"
+   ]
+  }
+ },
+ "wa_pride_boulders": {
+  "_expect": {
+   "name": "Pride Boulders",
+   "region": "Washington"
+  },
+  "blurb": "Pride Boulders is a compact bouldering area in the Skykomish Valley, out toward the far end of the Index-Galena road. It is still a little rough around the edges, and new development is coming slowly. Pride of the Mountains is the main attraction and holds the most climbs. It is a set of large boulders that includes Cosmic Boulder and Judgement Boulder. Pride of the Woods is a small collection where Beauty of Man Boulder is found. V3 is among the grades.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201137866/pride-boulders",
+    "https://www.mountainproject.com/area/201137922/pride-of-the-mountains",
+    "https://www.mountainproject.com/area/201137891/pride-of-the-woods"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_middle_crag": "Wrapper region whose climbs all sit in one other input region (Turret, The, in batch r1482).",
+  "wa_middle_east_s_lower_cliffs": "The area's own page carries a May 2026 warning that most areas are effectively closed because of a problem with the main road in.",
+  "wa_pint_rock": "Its pages give only a small rock near Zeus with sit starts; not enough supported text for 60 words.",
+  "wa_san_juan_island": "A sub-area page says Brown Island is private and that permission is advised, and the other pages are bare listings or about one boulder."
+ }
+}

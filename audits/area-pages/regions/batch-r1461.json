@@ -1,0 +1,35 @@
+{
+ "nm_rib_cage": {
+  "_expect": {
+   "name": "Rib Cage",
+   "region": "New Mexico"
+  },
+  "blurb": "The Rib Cage is a set of four rocky spines on the southwest flank of the Rabbit Ears Massif, in New Mexico's Organ Mountains, at about 7,000 feet. Climbing is traditional, with grades of 5.7 and 5.9. The granite climbs well, though some of it is loose. Long Rib holds the most climbs, and following its full length to the summit of the massif is thought to run to roughly 12 to 15 pitches. Broken Rib and Knife Rib flank it on either side. Walls that face south are attractive for winter climbing.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111538465/rib-cage",
+    "https://www.mountainproject.com/area/111539730/long-rib"
+   ]
+  }
+ },
+ "nm_whitewash_area_bouldering": {
+  "_expect": {
+   "name": "Whitewash Area Bouldering",
+   "region": "New Mexico"
+  },
+  "blurb": "Whitewash Area Bouldering sits in the Sandia Foothills at Albuquerque, gathered around the granite face called Whitewash. The main boulder stands at the top of that face, and other chalked blocks nearby hint at more to explore. Tidy Cats Boulder holds the most climbs; it sits in shade through the morning, then takes direct sun for the afternoon until around sunset. The Butterfly and the Bee Boulders are a pair facing the Whitewash wall, one offering a technical seam with a slabby finish and the other a compression problem.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123977896/whitewash-area-bouldering",
+    "https://www.mountainproject.com/area/200464754/the-butterfly-and-the-bee-boulders",
+    "https://www.mountainproject.com/area/123977917/tidy-cats-boulder"
+   ]
+  }
+ },
+ "_skipped": {
+  "nm_casa_bonita": "Only one area page besides a single-boulder page, and the two disagree on which boulder is the main one.",
+  "nm_juan_tabo_pg": "Only the region's own page plus single-boulder pages; the Forest Service page would not load.",
+  "nm_tico_time_boulders": "Only one page about the area (the rest are single-boulder or single-climb pages), and the boulders sit by a private resort and campground.",
+  "ny_chimney_mountain": "A trail page says the trailhead is closed with no public access to the hiking trail."
+ }
+}
