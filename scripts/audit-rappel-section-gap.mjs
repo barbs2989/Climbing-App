@@ -20,6 +20,7 @@
 // hit and left those blank on purpose, so a non-zero count is not a defect by itself.
 //
 //   node scripts/audit-rappel-section-gap.mjs [--state Washington] [--list 30] [--json] [--selftest]
+import fs from "fs";
 import zlib from "zlib";
 import { RAP_WORD_RE } from "../lib/rappelText.js";
 
@@ -28,6 +29,17 @@ const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? (argv[i + 1] 
 const SITE = String(arg("--site", "https://barbs2989.github.io/Climbing-App")).replace(/\/$/, "");
 const CRAG = ["sport", "trad", "toprope", "bouldering"];
 const txt = (v) => (v == null ? "" : typeof v === "string" ? v : JSON.stringify(v));
+
+/* Stock advice an importer put on hundreds of rows ("verify hardware and rope length before lowering or
+   rappelling"). It describes no descent: 330-odd of the 2026-12-24 pass's hits were this sentence alone. */
+const STOCK_ADVICE = /\b(?:verify|check)\b[^.;]*\bbefore lowering or rappell?ing\b|\bestablished anchors for lowering or rappell?ing\b/gi;
+
+/** Routes a reader already opened and left blank on purpose (audits/rappel-section-gap/skips-NNN.json). */
+export function readAndSkipped(dir = new URL("../audits/rappel-section-gap/", import.meta.url)) {
+  const out = new Set();
+  for (const f of fs.readdirSync(dir)) if (/^skips-\d+\.json$/.test(f)) for (const id of Object.keys(JSON.parse(fs.readFileSync(new URL(f, dir), "utf8")))) out.add(id);
+  return out;
+}
 
 /** null, or { where: "descent" | "other", fields: [...] } for a route row (snake_case, as stored). */
 export function rappelSectionGap(r) {
@@ -38,7 +50,7 @@ export function rappelSectionGap(r) {
   const multi = +r.pitches > 1 || +r.length_m > 60;
   if (CRAG.includes(String(r.discipline)) && !multi) return null;
   const fields = ["descent_text", "descent", "overview", "description", "beta", "approach", "gear", "pitch_detail", "climbing_route", "approach_variants"]
-    .filter((k) => RAP_WORD_RE.test(txt(r[k])));
+    .filter((k) => RAP_WORD_RE.test(txt(r[k]).replace(STOCK_ADVICE, "")));
   if (!fields.length) return null;
   return { where: fields.some((k) => k === "descent_text" || k === "descent") ? "descent" : "other", fields };
 }
@@ -56,6 +68,9 @@ function selftest() {
   t("boulder problem: out of scope", w({ discipline: "bouldering", descent: "rappel" }), null);
   t("no rappel word anywhere", w({ discipline: "alpine", descent_text: "Walk off the back." }), null);
   t("'wrap' and 'trap' are not rappels", w({ discipline: "alpine", descent_text: "Wrap a sling; avoid the terrain trap." }), null);
+  t("stock advice is not a descent", w({ discipline: "alpine", descent_text: "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling." }), null);
+  t("stock advice beside a real rappel still counts", w({ discipline: "alpine", descent_text: "Verify rope length before lowering or rappelling. Rappel the route." }), "descent");
+  t("the skip files are found", readAndSkipped().size > 0, true);
   t("abseil counts", w({ discipline: "ice", descent: "Abseil from threads." }), "descent");
   console.log(fail ? `audit:rappel-section-gap selftest: ${fail} FAILURE(S)` : "audit:rappel-section-gap selftest: ok");
   process.exit(fail ? 1 : 0);
@@ -68,18 +83,19 @@ else {
   const get = async (u) => { const res = await fetch(u); if (!res.ok) throw new Error(`GET ${u} -> ${res.status}`); return Buffer.from(await res.arrayBuffer()); };
   const idx = JSON.parse((await get(`${SITE}/states/index.json`)).toString("utf8"));
   const STATE = arg("--state", null), LIST = +arg("--list", 20);
-  const hits = []; let routes = 0;
+  const hits = [], done = readAndSkipped(); let routes = 0;
   for (const [state, v] of Object.entries(idx.states)) {
     if (STATE && state.toLowerCase() !== String(STATE).toLowerCase()) continue;
     for (const p of v.parts) {
       const j = JSON.parse(zlib.gunzipSync(await get(`${SITE}/states/${p.file}`)).toString("utf8"));
-      for (const r of j.routes) { routes++; const g = rappelSectionGap(r); if (g) hits.push({ id: r.id, state, name: r.name, discipline: r.discipline, ...g }); }
+      for (const r of j.routes) { routes++; const g = rappelSectionGap(r); if (g) hits.push({ id: r.id, state, name: r.name, discipline: r.discipline, read: done.has(r.id), ...g }); }
     }
   }
   if (!routes) { console.error("audit:rappel-section-gap: read ZERO routes from the snapshot — refusing to call that clean"); process.exit(1); }
   if (argv.includes("--json")) { console.log(JSON.stringify(hits, null, 1)); process.exit(0); }
-  const inDescent = hits.filter((h) => h.where === "descent");
+  const fresh = hits.filter((h) => !h.read), inDescent = fresh.filter((h) => h.where === "descent");
   for (const h of inDescent.slice(0, LIST)) console.log(`${h.id} (${h.name}, ${h.discipline}, ${h.state}): ${h.fields.join(", ")}`);
   console.log(`\naudit:rappel-section-gap: snapshot of ${new Date(idx.generatedAt).toISOString().slice(0, 10)}, ${routes} routes; ` +
-    `${hits.length} mention rappelling with nothing in RAPPELS (${inDescent.length} in the descent notes, ${hits.length - inDescent.length} only elsewhere). Report-only: read each before writing.`);
+    `${hits.length} mention rappelling with nothing in RAPPELS. ${hits.length - fresh.length} were already read and left blank on purpose; ` +
+    `${fresh.length} never read (${inDescent.length} in the descent notes, ${fresh.length - inDescent.length} only elsewhere). Report-only: read each before writing.`);
 }
