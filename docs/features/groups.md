@@ -111,21 +111,21 @@ for a member, About · Discussion · Events · Members for anyone else. There is
   Signed in, the match runs in the database against `groups.search_text` (0487), which holds those fields in
   `search_norm`'s spelling-forgiving form, so "mount baker" finds "Mt Baker Alpine Club"; a guest's list of example
   groups is matched in the browser by the same rule (`searchMatches`, `lib/search.js`).
-- **Discover — explore by state** (reworked 2026-11-13 for scale). Under *Explore by discipline*, at most six state
-  chips (`STATE_CHIPS`): your **home** state, then the states of the areas you listed yourself at for partners
-  (`partner_areas`, 0300) — marked *You climb here* — then **every state you downloaded**, marked *Downloaded*, each
-  with its count even at 0 (owner 2026-11-26: "it only shows Utah for me … I also have Colorado and Idaho downloaded";
-  your own states are never cut by the six), then the states with the most groups. A chip filters the list to
-  that whole state and combines with the search box. The list below (*Every state* or one state, alphabetical, with
-  counts) holds every state with a group **and every state you downloaded**, then, in its own *Every other state* section, **every other US state** at 0 (`US_STATES`; owner 2026-11-23, to find groups outside your home state) (`groupMyStates`: the account's pins AND
-  this device's downloads, both; owner 2026-11-23, widened 2026-11-26 — signed in it read the pins alone, so a state
-  downloaded on the phone but never pinned to the account was missing), a downloaded state with no group yet listed with a 0. It shows whenever
-  it has two or more states; before, it was built only from states that already had a group and hidden when the chips
-  covered them, so a climber whose only groups were at home could pick nothing but home. It no longer offers each typed town, which ran to hundreds of spellings. A town is found
-  by the search box and a distance by *Near a place*. Results show 20 at a time with *Show more groups*, reset
-  whenever a filter changes. Signed in, each 20 is its own read (`discover_groups`, 0487) and the heading's count is
-  the database's total; the chip counts come from `discover_group_facets`. *Other* lists the groups that picked no
-  catalog area and whose typed place names no state (since 0516 the form no longer saves a group that way).
+- **Discover — explore by state.** One dropdown under *Explore by discipline*, nothing else: the scrolling row of state
+  chips above it was removed on 2026-12-24 (owner: it "shows random states … we don't need that since we have a dropdown
+  below"). Do not bring the row back. The dropdown reads *Every state*, then three sections, each state with its count:
+  - *Your states*: your **home** state, then the states of the areas you listed yourself at for partners
+    (`partner_areas`, 0300), then **every state you downloaded** (`groupMyStates`: the account's pins AND this device's
+    downloads), listed even at 0 groups (owner 2026-11-23 and 2026-11-26).
+  - *Other states with groups*, alphabetical. *Other* at its end lists the groups that picked no catalog area and whose
+    typed place names no state (since 0516 the form no longer saves a group that way).
+  - *Every other state*: **every other US state** at 0 (`US_STATES`; owner 2026-11-23, to find groups outside your home
+    state).
+
+  A pick filters the list to that whole state and combines with the search box. A town is found by the search box and a
+  distance by *Near a place*. Results show 20 at a time with *Show more groups*, reset whenever a filter changes. Signed
+  in, each 20 is its own read (`discover_groups`, 0487) and the heading's count is the database's total; the state
+  counts come from `discover_group_facets`.
 - **Discover — explore by discipline.** One chip per discipline, whatever capitals a group typed it with ("alpine"
   and "Alpine" are one chip, named as most groups spell it; `useDiscoverGroupFacets`). A chip fills the search box.
 - **Discover — sorts.** *Recommended* (or *Nearest* with a place picked), *Most active* (the most recent post that
@@ -184,7 +184,7 @@ for a member, About · Discussion · Events · Members for anyone else. There is
   About with *Join … to see this event and RSVP* for anyone else. A private group's events offer + Invite only.
 - **Discover — near a place** (0396). *Near a place* searches every crag, peak and area in the catalog (`GroupPlaceSearch`),
   then lists the groups whose home area lies within 25, 50, 100 or 250 mi of it (shown in the climber's units), nearest
-  first; each card says how far it is. It combines with the search box and the state chip. A crag or region page's
+  first; each card says how far it is. It combines with the search box and the state dropdown. A crag or region page's
   partners card links to *Climbing groups near <area>*, which opens Discover already set to that area. This is
   Meetup's model (search any location, then a distance around it), on the places the app already knows, for the
   climber planning a trip somewhere they do not live.
