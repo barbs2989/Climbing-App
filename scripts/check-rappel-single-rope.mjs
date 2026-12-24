@@ -8,7 +8,15 @@
    a wrong number here is printed as the headline. So the extractor is pinned by cases, and
    the negatives are as important as the positives: a LENGTH must never become a count.
 
+   It also renders RappelTable once, to hold every row closed at the start (owner, 2026-12-24).
+
    Static, no DB, no browser. */
+import { build } from "esbuild";
+import { createRequire } from "module";
+import fs from "fs";
+import os from "os";
+import path from "path";
+import { fileURLToPath } from "url";
 import { rappelSingleRope, rappelHeaderLabel, rappelNumbersIn, rappelRopeNeed, rappelSingleRopeWarning } from "../lib/rappels.js";
 
 let fail = 0;
@@ -115,6 +123,31 @@ eq("measured rows keep their distance in the warning", /\(55 m\)|55 m,/.test(rap
 
 console.log("\nrappelNumbersIn still bounded");
 eq("a year is not a rappel count", rappelNumbersIn("bolted in 2023, 4 rappels").join(","), "4");
+
+/* EVERY RAPPEL STARTS CLOSED (owner, 2026-12-24: "have rappels start as not opened"); R1 used to open on its own.
+   The closed row must still say it has hazards and be a control, or the detail is hidden behind no door. */
+console.log("\nevery rappel starts closed");
+{
+  const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cm-rappel-"));
+  const outfile = path.join(dir, "bundle.cjs");
+  await build({
+    stdin: { contents: `import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import RappelTable from "./src/components/RappelTable.tsx";
+export const render = (route) => renderToStaticMarkup(React.createElement(RappelTable, { route }));`, resolveDir: ROOT, loader: "js" },
+    bundle: true, format: "cjs", platform: "node", jsx: "automatic",
+    loader: { ".jsx": "jsx" }, define: { "import.meta.env": "{}" }, outfile, logLevel: "error",
+  });
+  const { render } = createRequire(import.meta.url)(outfile);
+  const html = render({ rappelDetail: [1, 2].map(n => ({ n, lengthM: 25, anchor: "ANCHOR_" + n, station: "STATION_" + n, hazards: ["HAZARD_" + n], pull: "PULL_" + n, notes: "NOTES_" + n })) });
+  eq("both rows are closed controls", (html.match(/aria-expanded="false"/g) || []).length, 2);
+  eq("no row is open", /aria-expanded="true"/.test(html), false);
+  eq("no detail shows before a tap", (html.match(/(STATION|HAZARD|PULL|NOTES)_\d/g) || []).join(","), "");
+  eq("a closed row still counts its hazards", (html.match(/>1 hazard</g) || []).length, 2);
+  eq("...and names its anchor", />ANCHOR_1</.test(html) && />ANCHOR_2</.test(html), true);
+  fs.rmSync(dir, { recursive: true, force: true });
+}
 
 console.log(fail ? `\ncheck:rappel-single-rope: ${fail} FAILURE(S)` : "\ncheck:rappel-single-rope: ok — the headline count cannot come from a length or an unstated rope setup.");
 process.exit(fail ? 1 : 0);

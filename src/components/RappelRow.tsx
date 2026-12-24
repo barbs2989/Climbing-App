@@ -19,18 +19,16 @@ export interface RappelStation {
 }
 export interface RappelRowProps {
   r: RappelStation;
-  /** The first row opens expanded. */
-  first?: boolean;
 }
 
 /* ONE RAPPEL, a dropdown like a CampSite (owner, 2026-10-24: "to reduce screen space"). The row
    always shows what a party scans the list FOR — which rap, how long, off what — and the prose
-   (finding the station, hazards, the pull, notes) is one tap away. The first opens expanded, as
-   the first camp does, so the section proves its rows hold detail. A collapsed row still SAYS it
+   (finding the station, hazards, the pull, notes) is one tap away. EVERY row starts
+   closed, the first included (owner, 2026-12-24), as camps and pitches do. A collapsed row still SAYS it
    has hazards, in red with a count: a station's danger must not hide behind a tap unannounced. */
 /* Moved verbatim from RouteDetail.jsx (PR57); only the types were added. */
-export default function RappelRow({r,first}: RappelRowProps){
-  const [open,setOpen]=useState(!!first);
+export default function RappelRow({r}: RappelRowProps){
+  const [open,setOpen]=useState(false);
   const _haz=Array.isArray(r.hazards)?r.hazards.filter(Boolean):(r.hazards?[r.hazards]:[]);
   const more=!!(r.station||_haz.length||r.pull||r.notes);
   const len=r.lengthM!=null?uLen(r.lengthM):"—";

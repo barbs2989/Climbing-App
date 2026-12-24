@@ -890,6 +890,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     say the figures *assume near-full-length double-rope rappels*, i.e. the lengths are derived from
     the two-rope conclusion rather than evidence for it — and each note renders directly beneath the
     warning, so the screen self-corrects. Do not "fix" these by dropping the number.
+  - **It also renders `RappelTable` and holds every row CLOSED at the start** (owner, 2026-12-24; R1 used
+    to open on its own): two `aria-expanded="false"` rows, none open, no station, hazard, pull or note text
+    before a tap, and the hazard count and anchor still on the closed row. Markup only: it cannot tap a row.
 - **`rappels` DENIED PER-STATION LENGTHS ITS OWN ROW STATED FIVE WAYS, on one panel.** The Plan
   tab's RAPPELS section read, in this order: *"4 stations · two ropes (longest 50 m) · 558 ft
   total"*, then *"the published descent is roughly 50 m, 50 m, 50 m and a short 20 m"*, then the
