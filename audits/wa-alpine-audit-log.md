@@ -43737,3 +43737,73 @@ Flagged for human verification (not fixed):
   compliance, not a database value to fix.
 
 Next batch continues id-ascending from `wa_around_the_cave_we_go`.
+
+## 2026-12-24 — Batch 645
+
+Seven routes audited, id-ascending from `wa_arrowhead_mountain_south_route` through
+`wa_baring_mountain_oatmeal_man`. All seven are area_type=peak; none skipped.
+
+**One confirmed fix**, see `audits/sql/2026-12-24-batch-645.sql`:
+
+- `wa_bacon_peak` (area row): `elevation_ft` gave 7,067 ft, a figure no external source
+  matches. The route under this area (Diobsud Creek Glacier) already stores
+  `high_point_ft` = 7,070, agreeing with Wikipedia's NAVD88 figure (7,070 ft) and
+  ListsOfJohn's LiDAR figure (~7,069 ft); SummitPost's older 7,061 ft map-based figure is
+  the outlier. Updated the area row to 7,070 to match its own route and the two
+  independent modern sources.
+
+Checked, left unchanged:
+
+- Arrowhead Mountain: elevation (6,030 ft), coordinates, and the South Route's Class 3
+  rating, roadside-pullout access (no official trailhead, Northwest Forest Pass at
+  developed lots) and winter/summer season window all confirmed via SummitPost,
+  ListsOfJohn and the Mountaineers.org route page.
+- Austera Peak and its Southwest Ridge / McAllister Glacier route: peak elevation
+  (8,339 ft) matches Wikipedia's NAVD88 figure; the FA (Joe & Joan Firey, John & Irene
+  Meulemans, Anthony Hovey, September 16, 1965) matches SummitPost exactly. North
+  Cascades NP backcountry permit fees ($10/person + $6 reservation) and the 2026
+  early-access lottery window (March 2-13) both confirmed against the current NPS fee
+  and reservations pages.
+- Baldy Standard Route: the Olympic NF / Buckhorn Wilderness permit, group-size and
+  Northwest Forest Pass fields, and the FR 2870 / Maynard Burn access road description,
+  all check out against SummitPost and the Olympic National Forest.
+- Bacon Peak Diobsud Creek Glacier: the headline FR-1107 (Anderson-Watson Road) washout
+  closure at milepost 3.8 is still posted, with no end date, on the Mt. Baker-Snoqualmie
+  NF's own alerts page — confirmed current, not stale.
+
+Flagged for human verification (not fixed):
+
+- Baldy: the area row's `elevation_ft` (6,808) and the Standard Route's own
+  `high_point_ft` (6,827) disagree by 19 ft, and neither is a clear outlier — SummitPost
+  independently gives 6,808 ft while WTA and PeakVisor independently give 6,827 ft, and
+  Mountaineers.org gives a third figure, 6,797 ft. No Peakbagger or LiDAR/USGS figure was
+  reachable to settle a three-way split; left both fields as stored rather than picking a
+  side.
+- `wa_baring_mountain_east_face` ("East Face", 5.10d) and `wa_baring_mountain_oatmeal_man`
+  ("Oatmeal Man", 5.11c, 14 pitches): neither route's existence, FA (Peter Doorish with
+  Laura Woods, October 1992; Peter Doorish with Paul Woodrum, September 1992), grade or
+  pitch count could be corroborated anywhere searched. More pointedly, Mountain Project's
+  own "Main Peak" area page for this exact summit lists only two routes total — Vanishing
+  Point (20 pitches) and South Scramble — neither matching these names, and our catalog
+  holds neither of those. This is a stronger signal than a normal sourcing gap: it needs a
+  human check against a guidebook (Beckey's Cascade Alpine Guide or Nelson/Potterfield)
+  before anything is corrected, since neither fixing nor removing these rows without a
+  source would be anything but a guess.
+- `wa_baring_mountain_r1` ("North Face"): `fa` reads "Don Gordon (Claunch) and Ed Cooper,
+  July 9-13, 1960," but the one account found of the actual successful ascent (SummitPost)
+  dates it July 13, 1961, by Gordon and Cooper alone; separately, AAJ-era sources describe
+  an unsuccessful summer-1960 attempt on this face by Beckey, Claunch and Cooper. The
+  stored text looks like it may conflate that 1960 attempt's roster with the 1961
+  completion date, but a user-generated SummitPost page is not strong enough to overwrite
+  a specific guidebook-sourced date on its own — needs a Beckey's Cascade Alpine Guide
+  check, not a guess between 1960 and 1961.
+- Bacon Peak Diobsud Creek Glacier: the route's `road` field also cites a separate
+  Electric Fire closure order (06-05-26-19) for FR-1060/NF-1064, stated as running
+  "September 2 through October 31, 2026." That window ended almost two months before
+  today (2026-12-24), so the text now reads as describing a live closure that has, by its
+  own stated dates, already expired — whether the road reopened, got re-closed, or is
+  under some other active order is unconfirmed; needs a live Mt. Baker-Snoqualmie NF
+  alerts check before the text is updated, the same treatment the Beverly Creek closure
+  got in batch 644.
+
+Next batch continues id-ascending from `wa_baring_mountain_oatmeal_man`.
