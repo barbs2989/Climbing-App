@@ -43807,3 +43807,59 @@ Flagged for human verification (not fixed):
   got in batch 644.
 
 Next batch continues id-ascending from `wa_baring_mountain_oatmeal_man`.
+
+## 2026-12-24 — Batch 646
+
+Seven routes audited, id-ascending from `wa_baring_mountain_r1` through
+`wa_beckey_tate`. All seven are area_type=peak; none skipped.
+
+**No confirmed fixes this batch** — nothing turned up that a source could settle either
+way; `sql_file` is null.
+
+Checked, left unchanged (clean):
+
+- Bear Mountain (Chilliwack Range) North Buttress: FA (Fred Beckey & Mark Fielding,
+  July 14-15, 1967) matches the AAJ 1968 account exactly, and the area's `elevation_ft`
+  (7,931) matches Wikipedia's figure, itself cited to Peakbagger. The stored `pitches`
+  (7) first looked like it might be wrong against Mountain Project's 21-pitch listing
+  for the same wall, but stephabegg.com's own route page grades it "(IV, 5.10, 7p of
+  class 5, 2200′)" — our field counts technical 5th-class pitches only, which matches;
+  Mountain Project's 21 counts every pitch including the lower-angle glacier/scramble
+  sections. Not an error, just two different pitch-counting conventions.
+- Prusik Peak Beckey-Davis: FA (Fred Beckey and Dan Davis, 1962) matches SummitPost's
+  more precise June 29, 1962 date exactly — ours is just less specific, not wrong. The
+  area's `elevation_ft` (8,008) matches, and the stored grade (5.9) matches Mountain
+  Project.
+- Big Kangaroo Beckey-Tate: FA (Fred Beckey and Dan Tate, May 29, 1967) matches
+  stephabegg.com and Mountain Project's classics page exactly, down to the date. The
+  area's `elevation_ft` (8,326) matches, and the stored grade (5.9+) is within normal
+  guidebook-vs-MP variance of MP's 5.9.
+- Bears Breast Mountain Southwest Face: the area's `elevation_ft` (7,197) matches
+  Wikipedia and PeakVisor (TopoZone's 7,178 ft is the lone outlier). The FA credit
+  (Beckey, Barto, Swift, August 8, 1939, stated as the peak's own FA) is only half
+  corroborated — a 1939 Mountaineer annual does carry an article titled exactly "First
+  Ascent of Bear's Breast Mountain," consistent with the claim that this was the peak's
+  FA, but no source turned up naming Barto or Swift, or confirming Beckey specifically.
+  Left as an unverified gap, not a flag — nothing contradicts it, there's just nothing
+  independent to confirm the three names with.
+
+Flagged for human verification (not fixed):
+
+- `wa_baring_mountain_r1` (North Face): the FA date conflict already documented across
+  the last two passes (text reads "Don Gordon (Claunch) and Ed Cooper, July 9-13, 1960,"
+  vs. SummitPost's 1961 completion date for the actual ascent) carries forward unresolved
+  this batch — no new source changed the picture, so it still needs the Beckey's Cascade
+  Alpine Guide check already called for, not a fresh guess.
+- `wa_bears_breast_mountain_infinite_beauty` and `wa_bears_breast_mountain_timeless_treasure`
+  (same Salmon La Sac trailhead, so they share the identical `access.closures` string):
+  both cite Three Queens Fire closure order 06-17-03-2026-44, "effective 18 Sep 2026
+  through 31 Oct 2026," closing the Salmon La Sac Trailhead and Campground. Search results
+  show that order has since been superseded — first by a reduced order (-45) that appears
+  to exempt Salmon La Sac Campground/Trailhead specifically, then by a winter order (-47,
+  Nov 1 2026-Apr 30 2027) covering a still-different, reduced area. Whether the trailhead
+  is open, closed under the winter order, or something else as of today (2026-12-24)
+  couldn't be pinned down from search snippets alone — needs a live check of the
+  Okanogan-Wenatchee NF alerts page before the text is touched, the same treatment the
+  Bacon Peak and Beverly Creek closures got in the last two batches.
+
+Next batch continues id-ascending from `wa_beckey_tate`.
