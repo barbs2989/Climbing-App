@@ -2,13 +2,13 @@
 
 The per-guard design notes: why each `check:` / `audit:` script exists, what it structurally
 cannot see, the measured non-findings not to re-derive, and the traps met while building it. They
-are deliberately NOT loaded into every session — `CLAUDE.md` keeps only the one-line command index,
+are deliberately NOT loaded into every session — [COMMANDS.md](COMMANDS.md) holds the one-line command index,
 grouped under the same headings as the files below.
 
 **Before changing, removing, or reasoning about a guard — or before building a new one — read its
 entry.** The fastest route is `grep -rn "check:NAME" docs/guards/`; the table below says which file
 each command belongs to. **New entries go in the matching file here**, and a new command goes under
-the matching heading in `CLAUDE.md`'s index (`check:guard-wiring` fails if a guard on disk is
+the matching heading in `COMMANDS.md` (`check:guard-wiring` fails if a guard on disk is
 missing from it). A genuinely new area gets its own file, a heading in the index, and a row below.
 
 `check:doc-paths` and section 5 of `check:guard-wiring` read every file here, discovered through
