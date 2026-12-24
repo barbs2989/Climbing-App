@@ -290,6 +290,10 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   **⤢** gives a map-only view (the list steps aside; ✕ returns to it). **📍 Me** is the area map's button. The banner's **Full text →**
   opens `FireAlertSheet` (`lib/FireAlertSheet.jsx`, shared with the route's fire panel), which reads the product's own words from api.weather.gov (`useFireAlert`; an expired product says so) and
   links to weather.gov's page for the zone (`nwsPointPage`) — the old link opened api.weather.gov's raw JSON (2026-10-23).
+- **Objectives, the Route finder and Map each have a Back to the area page**, on every width. `DbAreaBrowser`'s path
+  bar always renders it; on a phone the top bar hides that copy and draws the arrow at the top left
+  (`data-cm-step-back`, `usePageBack`). Never render it for the website only: from 2026-12-17 to 2026-12-24 it was, and
+  a phone had no Back on any of the three (`check:back-button`).
 - **Objectives panel** (`ObjectivesPanel`): wishlisted routes under the current area. Each row names
   WHERE the climb is before its type (`placeOf`: the peak or crag, then the place holding it —
   "Bear Mountain · Chilliwack Range · Alpine · 7 pitches"), as the Logbook's objectives rows do; a list
