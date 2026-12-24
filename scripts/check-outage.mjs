@@ -508,12 +508,19 @@ async function walk(browser, base, session, fail) {
   await settle(page);
   const areas = page.locator(`text="Saved"`).last();
   if (await areas.count()) await areas.click({ timeout: 5000 }).catch(() => {});
-  const areasText = await waitOutFetch(page, fail);
+  // Saved shows ONE kind at a time (no "All" chip since 2026-12-24), so every chip is opened and the four
+  // captures joined; reading only the first would leave Peaks, Itineraries and Offline unwatched.
+  let areasText = await waitOutFetch(page, fail);
+  for (const kind of ["Peaks", "Itineraries", "Offline"]) {
+    const chip = page.locator(`text="${kind}"`).last();
+    if (await chip.count()) await chip.click({ timeout: 5000 }).catch(() => {});
+    areasText += "\n" + await waitOutFetch(page, fail);
+  }
   // Landmarks from the view's own CARDS, never from the copy under test: a stop asserting on an
   // empty state would pass or fail for the same reason the VERDICT does, and one that cannot tell
-  // "did not land" from "landed and said nothing" is worse than none. Both survivors are headings
-  // rendered UNCONDITIONALLY inside the logbookTab==="lists" region, so neither moves with the
-  // data or with the outage.
+  // "did not land" from "landed and said nothing" is worse than none. The survivor is a heading
+  // rendered UNCONDITIONALLY on Saved's Itineraries chip, so it does not move with the data or
+  // with the outage.
   //
   // "saved areas" AND "offline library" CAME OUT, and the first is why this stop was VACUOUS.
   // The Logbook's own header prose reads "Your objectives, completed climbs, challenges and saved
