@@ -63,6 +63,21 @@ step("the reported case: Vouches you've given, Edit, x", async ({ page, is, run,
   await close(/Edit your vouch/); await is("x returns to the list", /Vouches you.ve given/);
   await close(/Vouches you.ve given/); await is("Back returns to Profile", /^tab:me/);
 });
+for (const how of ["copied", "share sheet"]) step("Menu, Invite a climber, " + how, async ({ page, is, run, close }) => {
+  await run((how) => {
+    window.__sent = [];
+    Object.defineProperty(navigator, "share", { configurable: true, value: how === "copied" ? undefined : (d) => { window.__sent.push(d.text); return Promise.resolve(); } });
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: (t) => { window.__sent.push(t); return Promise.resolve(); } } });
+    window.__t.goTab("me");
+  }, how);
+  await page.locator('button[aria-label^="Menu"]').first().click(); await is("the Menu opens over Profile, " + how, /^Menu$/);
+  await page.getByRole("button", { name: "Invite a climber" }).click(); await page.waitForTimeout(600);
+  await is("Invite keeps the Menu, " + how, /^Menu$/);
+  await is("the link went out once, " + how + (await run(() => window.__sent.length === 1 && /https?:/.test(window.__sent[0])) ? "" : " NOT SENT"), /^Menu$/);
+  if (!(await run(() => window.__sent.length === 1))) throw new Error("invite link not sent exactly once");
+  if (how === "copied" && !(await page.getByText(/^Copied/).first().isVisible())) throw new Error("no Copied message over the Menu");
+  await page.getByRole("button", { name: "Groups", exact: true }).last().click(); await is("another sign still closes the Menu, " + how, /^tab:groups/);
+});
 step("the same list from an alert on Home", async ({ page, is, run, close, vouched }) => {
   await vouched(); await run(() => window.__t.goSpecial({ vouchfix: true })); await is("the list opens", /Vouches you.ve given/);
   await page.getByRole("button", { name: /^Edit your vouch/ }).click(); await close(/Edit your vouch/); await is("x returns to the list again", /Vouches you.ve given/);
