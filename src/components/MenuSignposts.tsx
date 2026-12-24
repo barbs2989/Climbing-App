@@ -3,13 +3,13 @@ import { C } from "../../ClimbMatchCore.jsx";
 import { FONT_MONO } from "../../lib/fonts.js";
 import ActionIcon from "./ActionIcon.tsx";
 
-/** One sign: [icon, label, what it opens, how many wait on you (Requests only)]. */
-export type MenuSign = [string, string, () => void, number?];
+/** One sign: [icon, label, what it does, how many wait on you (Requests only), true when it opens no page of ours so the Menu stays open under it (Invite a climber)]. */
+export type MenuSign = [string, string, () => void, number?, boolean?];
 /** One group of signs under a heading: [heading, signs]. */
 export type MenuSignGroup = [string, MenuSign[]];
 export interface MenuSignpostsProps {
   groups: MenuSignGroup[];
-  /** Wraps a sign's action so the Menu closes first (App's `go`). */
+  /** Wraps a sign's action so the Menu closes first (App's `go`); a sign that stays is not wrapped. */
   go: (f: () => void) => () => void;
   /** The section heading style the Menu's other sections use. */
   headStyle: CSSProperties;
@@ -30,7 +30,7 @@ export default function MenuSignposts({ groups, go, headStyle }: MenuSignpostsPr
       {g[1].map((t, i) => {
         const left = i % 2 === 0, clip = left ? POINT_LEFT : POINT_RIGHT, on = pressed === g[0] + t[1];
         const release = () => setPressed(null);
-        return <button key={t[1]} type="button" onClick={go(t[2])} onPointerDown={() => setPressed(g[0] + t[1])} onPointerUp={release} onPointerLeave={release} onPointerCancel={release} aria-label={t[3] ? t[1] + ", " + t[3] + " waiting" : undefined} style={{ position: "relative", minHeight: 52, padding: left ? "6px 6px 6px 19px" : "6px 19px 6px 10px", background: "transparent", border: "none", borderRadius: 4, cursor: "pointer", color: C.text, textAlign: "left", display: "flex", alignItems: "center", gap: 7, transform: on && !still ? "translateX(" + (left ? -5 : 5) + "px)" : "none", transition: still ? "none" : "transform .12s ease-out" }}>
+        return <button key={t[1]} type="button" onClick={t[4] ? t[2] : go(t[2])} onPointerDown={() => setPressed(g[0] + t[1])} onPointerUp={release} onPointerLeave={release} onPointerCancel={release} aria-label={t[3] ? t[1] + ", " + t[3] + " waiting" : undefined} style={{ position: "relative", minHeight: 52, padding: left ? "6px 6px 6px 19px" : "6px 19px 6px 10px", background: "transparent", border: "none", borderRadius: 4, cursor: "pointer", color: C.text, textAlign: "left", display: "flex", alignItems: "center", gap: 7, transform: on && !still ? "translateX(" + (left ? -5 : 5) + "px)" : "none", transition: still ? "none" : "transform .12s ease-out" }}>
           <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: C.borderHi, clipPath: clip }} />
           <span aria-hidden="true" style={{ position: "absolute", inset: 1, background: on ? C.surface : C.card, clipPath: clip }} />
           <span style={{ position: "relative", display: "flex", flexShrink: 0 }}><ActionIcon name={t[0]} size={18} color={C.textSub} /></span>

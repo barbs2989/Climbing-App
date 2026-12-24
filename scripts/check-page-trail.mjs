@@ -10,6 +10,8 @@
 // 2. Reads the wiring: App hands the hook its popups, a climb's and a chat's Back reopen what they were
 //    opened from, and no handler has gone back to closing the page under a sheet that opens OVER it.
 //
+// 3. Menu > Invite a climber only shares a link, so the Menu stays open under it (owner note, 2026-12-24).
+//
 // CANNOT SEE: a popup held in a component's own state (App's list is all the hook knows), or whether the
 // reopened page is scrolled where it was (it opens at its top).
 
@@ -76,6 +78,10 @@ for (const [f, re] of [
   ["src/components/TopoSection.tsx", /setViewerIdx\(null\);(?:openContentReport|openAppeal|setDrawFor)\(/],
   ["src/components/GroupMembersTab.tsx", /setOpenGroupId\(null\)/],
 ]) if (re.test(read(f))) fail.push(`${f} closes the page before opening a sheet that draws over it, so ✕ on the sheet does not return to it`);
+
+// A Menu sign closes the Menu before it acts; one that opens no page must not, or you land on the tab underneath.
+need(A, /"Invite a climber",\(\)=>shareOrCopy\([^\]]*?,showToast\),0,true\]/, "Menu > Invite a climber no longer keeps the Menu open, so it lands on the tab underneath");
+need(read("src/components/MenuSignposts.tsx"), /onClick=\{t\[4\] \? t\[2\] : go\(t\[2\]\)\}/, "MenuSignposts no longer leaves the Menu open for a sign marked to stay");
 
 if (fail.length) { console.error("check:page-trail FAILED:\n" + fail.map((f) => "  - " + f).join("\n")); process.exit(1); }
 console.log("check:page-trail OK — 12 sequences return to the page they started from; a climb's and a chat's Back reopen it too");
