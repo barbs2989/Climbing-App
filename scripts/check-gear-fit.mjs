@@ -37,6 +37,9 @@ eq("a landing that names itself", gearFact("landing", "Boulder landing; pads rec
 // Packing list.
 eq("packing list", ["Ice axe", "Route-appropriate protection", "Crash pads"].filter((x) => fitsPackingList(x, "alpine")), ["Ice axe"]);
 eq("no-rack class packs no 'none needed'", rackForNoRackClass(r("scrambling", "No technical rack needed. Bring a 30m rope.")), ["Bring a 30m rope."]);
+// Climbers type this text, so a long run of joining words must not hang the page (CodeQL, #4693: exponential backtracking).
+const t0 = Date.now(); rack("trad", "Cams " + "and ".repeat(5000) + "x sizes not recorded");
+eq("a long run of 'and' sorts quickly", Date.now() - t0 < 2000, true);
 // The cards.
 const src = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
 eq("RouteRackBox prints no bolt count", /route\.bolts/.test(src("src/components/RouteRackBox.tsx").replace(/bolts: number \| string;/, "")), false);
