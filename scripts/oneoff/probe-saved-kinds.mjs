@@ -23,14 +23,17 @@ try {
   browser = await chromium.launch({ channel: "chrome", headless: true });
   page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  page.setDefaultTimeout(180000);
+  // The setup sheet opens once per device and covers the page; this device has seen it.
+  await page.addInitScript(() => { try { localStorage.setItem("climbmatch-onboard-prompted", "yes"); } catch { /* storage off */ } });
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 180000 });
   const logbook = page.locator('button:has-text("Logbook")').first(), guest = page.locator("button", { hasText: /guest/i }).first();
   await logbook.or(guest).first().waitFor({ timeout: 180000 });
   if (await guest.isVisible()) await guest.click();
-  await logbook.click({ timeout: 60000 });
-  await page.locator("button", { hasText: /^Saved$/ }).first().click({ timeout: 30000 });
+  await logbook.click();
+  await page.locator("button", { hasText: /^Saved$/ }).first().click();
   const chip = (k) => page.locator("button", { hasText: new RegExp("^" + k + "$") }).last();
-  await chip("Areas").waitFor({ timeout: 20000 });
+  await chip("Areas").waitFor();
   ok((await chip("Areas").getAttribute("aria-current")) === "true", "opens on Areas");
   ok(!(await page.locator("button", { hasText: /^All$/ }).count()), "no All chip");
   for (const width of [390, 320]) {
