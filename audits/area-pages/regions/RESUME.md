@@ -57,11 +57,11 @@ strip are formation-only, so a region needs only `blurb`.
   Extra skip rules used this tier: a seasonal closure covering half the year or more; private land "tolerated"/permission/waiver;
   a source whose coordinates disagree with ours; a name that is an initialism (TMI, TWA, OSHA: the SHOUTS check refuses it);
   blurbs that fall under 60 words once approach/gear advice is cut.
-- DB write: the 2026-12-23 14:17 run died almost at once (job 5a7dd218 and its done file/log are gone; only two rollback files).
-  RESTARTED from r888 on 2026-12-24 09:05 (safe: apply only fills empty columns):
-  `J=~/.claude/jobs/98f51c95/tmp; DONE=$J/tier10.done LOG=$J/tier10-apply.log bash audits/area-pages/regions/tools/apply-regions.sh $(seq 888 1218)`
-  When it logs ALL DONE: grep the log for ✗, reword, re-apply, then `node tools/verify-regions.mjs 888 1218` through dbslot.
-  Known refusal: ny_wawarsing_parking_lot_boulders (sources unreadable at apply).
+- DB write ALL DONE 2026-12-24 13:44 (331 batches; the 12-23 run died almost at once, and the 12-24 one was killed for low memory
+  while queued at r1179, then resumed from its done file). VERIFIED: 711 of 711 match live, 0 differ.
+  Two refusals (ca_d_half_dome, wa_monte_cristo_group) were a temporary Wikipedia fetch failure and went in on a retry. SummitPost
+  answers this machine 403, so those two were copy-checked against their Wikipedia pages only.
+- Tier 5-9 climbs (r1219-r1487) is being done by another session in worktree area-pages-regions-tier5.
 - Owner decisions (both DONE by the peer session, commit 75f4143fd, which reports the owner's yes came to it directly):
   48 AZ stat blurbs overwritten, 13 "Online access check" paragraphs removed.
 
