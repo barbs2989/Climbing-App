@@ -7,9 +7,11 @@
 // or a real catch would be worse than the hole it closes. A probe for a new constraint has to
 // prove the constraint is narrow, not just that it fires.
 import { SUPABASE_URL, anonKey, requireServiceKey } from "../lib/supabase-env.mjs";
+import { randomBytes } from "node:crypto";
 
 const ANON = anonKey(), SVC = requireServiceKey();
 const tag = `sc${Date.now().toString(36)}`;
+const PASSWORD = `Qa!${randomBytes(18).toString("base64url")}Aa1`; // a new one each run: these are real accounts on the live project
 const users = [];
 let fail = 0;
 const ok  = (m) => console.log(`ok   ${m}`);
@@ -19,9 +21,11 @@ async function j(r) { const t = await r.text(); try { return t ? JSON.parse(t) :
 async function signup(email) {
   const r = await fetch(`${SUPABASE_URL}/auth/v1/signup`, { method: "POST",
     headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password: "Probe-passw0rd!", data: { name: email.split("@")[0] } }) });
+    body: JSON.stringify({ email, password: PASSWORD, data: { name: email.split("@")[0] } }) });
   const b = await j(r);
-  return { id: b?.id || b?.user?.id, token: b?.access_token };
+  const id = b?.id || b?.user?.id;
+  if (id) users.push(id); // at once, so a failure on the next account still removes this one
+  return { id, token: b?.access_token };
 }
 async function rest(path, { token, method = "GET", body } = {}) {
   const r = await fetch(`${SUPABASE_URL}/rest/v1${path}`, { method,
@@ -41,8 +45,7 @@ const landed = async (table, col, val) =>
 try {
   const A = await signup(`${tag}-a@climbmatch.invalid`);
   const B = await signup(`${tag}-b@climbmatch.invalid`);
-  for (const u of [A, B]) if (u.id) users.push(u.id);
-  if (!A.token || !B.token) { console.error("FAIL: no session for one of the accounts"); process.exit(1); }
+  if (!A.token || !B.token) throw new Error("FAIL: no session for one of the accounts"); /* not process.exit: that skips the clean-up below */
   console.log(`A=${A.id.slice(0, 8)} B=${B.id.slice(0, 8)}\n`);
 
   // ── the legitimate cases must keep working ────────────────────────────────
