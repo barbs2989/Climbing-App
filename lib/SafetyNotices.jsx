@@ -9,6 +9,7 @@
 // The reason shown is the one the reviewer typed into set_account_standing(); the climber can read
 // only their own row (RLS), so nothing here can show anybody else's standing.
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { SOLID_LEDGE } from "./buttonStyles.js";
 import { C, DLOCALE } from "../ClimbMatchCore.jsx";
 import { useSession } from "../src/AuthContext.tsx";
@@ -75,7 +76,9 @@ export function AppealSheet({ target, busy, onClose, onSubmit }) {
   const [text, setText] = useState("");
   const isAccount = target && target.kind === "account";
   const what = isAccount ? "your account’s suspension" : (target && target.label) || "this removal";
-  return <div onClick={busy ? undefined : onClose} tabIndex={-1} onKeyDown={e => { if (e.key === "Escape" && !busy) onClose(); }} role="dialog" aria-label={"Appeal " + what} aria-modal="true" style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 1150, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "16px 12px", overflowY: "auto", overscrollBehavior: "contain" }}>
+  // Portalled, and over every page it opens from: at 1150 it drew UNDER a trip report (9900), a profile (9800)
+  // and the topo viewer (9400), so Report there seemed to do nothing until that page was closed.
+  return createPortal(<div onClick={busy ? undefined : onClose} tabIndex={-1} onKeyDown={e => { if (e.key === "Escape" && !busy) onClose(); }} role="dialog" aria-label={"Appeal " + what} aria-modal="true" style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 100002, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "16px 12px", overflowY: "auto", overscrollBehavior: "contain" }}>
     <div onClick={e => e.stopPropagation()} style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 420, border: "1px solid " + C.border, overflow: "hidden" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border }}>
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -90,5 +93,5 @@ export function AppealSheet({ target, busy, onClose, onSubmit }) {
       </div>
       <div style={{ padding: "12px 16px", borderTop: "1px solid " + C.border }}><button disabled={!text.trim() || busy} onClick={() => onSubmit(text.trim())} style={{ width: "100%", padding: 12, background: text.trim() && !busy ? C.actionSolid : C.border,boxShadow:(text.trim() && !busy)?SOLID_LEDGE(C):"none", color: text.trim() && !busy ? C.onSolid : C.textSub, border: "none", borderRadius: 8, fontSize: 15, cursor: text.trim() && !busy ? "pointer" : "default", fontWeight: 700 }}>{busy ? "Sending…" : "Send appeal"}</button></div>
     </div>
-  </div>;
+  </div>, document.body);
 }
