@@ -9,7 +9,7 @@ const cuts = [
 ];
 for (const [k, o] of cuts) { if (!b[k] || !b[k].blurb.includes(o)) throw new Error("missing " + k + ": " + o); }
 const news = "https://alpinist.com/newswire/new-ice-routes-in-montanas-cabinet-mountains/";
-if (!b.mt_a_peak.review.sources.includes(news)) throw new Error("missing news src");
+if (!b.mt_a_peak.review.sources.some(s => s === news)) throw new Error("missing news src");
 for (const [k, o, r] of cuts) b[k].blurb = b[k].blurb.replace(o, r);
 b.mt_a_peak.review.sources = b.mt_a_peak.review.sources.filter(s => s !== news);
 save(1454, b);
