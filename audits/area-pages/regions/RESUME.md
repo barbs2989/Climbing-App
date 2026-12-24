@@ -57,9 +57,11 @@ strip are formation-only, so a region needs only `blurb`.
   Extra skip rules used this tier: a seasonal closure covering half the year or more; private land "tolerated"/permission/waiver;
   a source whose coordinates disagree with ours; a name that is an initialism (TMI, TWA, OSHA: the SHOUTS check refuses it);
   blurbs that fall under 60 words once approach/gear advice is cut.
-- DB write STARTED 2026-12-23 14:17: `DONE=$JOB/tmp/tier10.done LOG=$JOB/tmp/tier10-apply.log bash tools/apply-regions.sh $(seq 888 1218)`
-  (job 5a7dd218). RESTART with the same command (the done file skips finished batches), then grep the log for ✗ and
-  `node tools/verify-regions.mjs 888 1218`. Known refusal: ny_wawarsing_parking_lot_boulders (sources unreadable at apply).
+- DB write: the 2026-12-23 14:17 run died almost at once (job 5a7dd218 and its done file/log are gone; only two rollback files).
+  RESTARTED from r888 on 2026-12-24 09:05 (safe: apply only fills empty columns):
+  `J=~/.claude/jobs/98f51c95/tmp; DONE=$J/tier10.done LOG=$J/tier10-apply.log bash audits/area-pages/regions/tools/apply-regions.sh $(seq 888 1218)`
+  When it logs ALL DONE: grep the log for ✗, reword, re-apply, then `node tools/verify-regions.mjs 888 1218` through dbslot.
+  Known refusal: ny_wawarsing_parking_lot_boulders (sources unreadable at apply).
 - Owner decisions (both DONE by the peer session, commit 75f4143fd, which reports the owner's yes came to it directly):
   48 AZ stat blurbs overwritten, 13 "Online access check" paragraphs removed.
 
