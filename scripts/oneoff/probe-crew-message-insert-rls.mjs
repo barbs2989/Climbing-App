@@ -15,9 +15,11 @@
 //   C  is in NO crew                                 -> the control: C must still be refused
 // If C were also allowed, the policy would simply be absent and the story above would be wrong.
 import { SUPABASE_URL, anonKey, requireServiceKey } from "../lib/supabase-env.mjs";
+import { randomBytes } from "node:crypto";
 
 const ANON = anonKey(), SVC = requireServiceKey();
 const tag = `cm${Date.now().toString(36)}`;
+const PASSWORD = `Qa!${randomBytes(18).toString("base64url")}Aa1`; // a new one each run: these are real accounts on the live project
 const users = [], crews = [];
 let fail = 0;
 const ok  = (m) => console.log(`ok   ${m}`);
@@ -27,9 +29,11 @@ async function j(r) { const t = await r.text(); try { return t ? JSON.parse(t) :
 async function signup(email) {
   const r = await fetch(`${SUPABASE_URL}/auth/v1/signup`, { method: "POST",
     headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password: "Probe-passw0rd!", data: { name: email.split("@")[0] } }) });
+    body: JSON.stringify({ email, password: PASSWORD, data: { name: email.split("@")[0] } }) });
   const b = await j(r);
-  return { id: b?.id || b?.user?.id, token: b?.access_token };
+  const id = b?.id || b?.user?.id;
+  if (id) users.push(id); // at once, so a failure on the next account still removes this one
+  return { id, token: b?.access_token };
 }
 async function rest(path, { token, method = "GET", body, prefer } = {}) {
   const h = { apikey: ANON, "Content-Type": "application/json", Authorization: `Bearer ${token || ANON}` };
@@ -52,11 +56,10 @@ try {
   const A = await signup(`${tag}-a@climbmatch.invalid`);
   const B = await signup(`${tag}-b@climbmatch.invalid`);
   const C = await signup(`${tag}-c@climbmatch.invalid`);
-  for (const u of [A, B, C]) if (u.id) users.push(u.id);
-  if (!A.token || !B.token || !C.token) { console.error("FAIL: no session for one of the three accounts"); process.exit(1); }
+  if (!A.token || !B.token || !C.token) throw new Error("FAIL: no session for one of the three accounts"); /* not process.exit: that skips the clean-up below */
 
   const routeId = await anyRouteId();
-  if (!routeId) { console.error("FAIL: could not read a route id — cannot satisfy crews.route_id"); process.exit(1); }
+  if (!routeId) throw new Error("FAIL: could not read a route id — cannot satisfy crews.route_id"); /* not process.exit: that skips the clean-up below */
 
   // Each of A and B owns a crew and is a CONFIRMED member of their own.
   const mk = async (u) => {
@@ -68,7 +71,7 @@ try {
     return id;
   };
   const crewA = await mk(A), crewB = await mk(B);
-  if (!crewA || !crewB) { console.error("FAIL: could not create both crews"); process.exit(1); }
+  if (!crewA || !crewB) throw new Error("FAIL: could not create both crews"); /* not process.exit: that skips the clean-up below */
   console.log(`A owns crew ${crewA.slice(0, 8)} · B owns crew ${crewB.slice(0, 8)} · C is in no crew\n`);
 
   // Baseline — the legitimate case must work, or everything below is meaningless.
