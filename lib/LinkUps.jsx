@@ -57,9 +57,10 @@ function LinkUpCard({ lu, routeId, byId, onOpenRoute }) {
 }
 
 export default function LinkUps({ route, onOpenRoute }) {
-  const q = useRouteLinkUps(USE_DB && route ? route.id : null);
+  const rid = route ? route.id : null;
+  const q = useRouteLinkUps(USE_DB ? rid : null);
   const rows = useMemo(function () { return q.data || []; }, [q.data]);
-  const otherIds = useMemo(function () { const out = []; rows.forEach(function (lu) { (lu.route_ids || []).forEach(function (id) { if (id !== route.id && out.indexOf(id) < 0) out.push(id); }); }); return out; }, [rows, route.id]);
+  const otherIds = useMemo(function () { const out = []; rows.forEach(function (lu) { (lu.route_ids || []).forEach(function (id) { if (id !== rid && out.indexOf(id) < 0) out.push(id); }); }); return out; }, [rows, rid]);
   const othersQ = useRoutesByIds(otherIds);
   const byId = useMemo(function () { const m = {}; (othersQ.data || []).forEach(function (r) { m[r.id] = dbRouteToCamel(r); }); return m; }, [othersQ.data]);
   if (!USE_DB || !route) return null;
