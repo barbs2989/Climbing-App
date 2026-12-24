@@ -1,0 +1,21 @@
+{
+ "wa_sherpa_peak_west_ridge": {
+  "area": "wa_sherpa_peak",
+  "set": { "gain_ft": 5900, "approach_loss_ft": 1600, "return_gain_ft": 1600 },
+  "ledger": [
+   { "field": "gain_ft", "value": 5900, "method": "agree-2", "level": "unconfirmed",
+     "evidence": [
+      { "url": "https://www.summitpost.org/sherpa-peak/152244", "publisher": "SummitPost", "fact": "Esmeralda trailhead c. 4,300 ft; Longs Pass 6,400 ft; Ingalls Creek crossing c. 4,800 ft; summit 8,605 ft", "retrieved_at": "2026-12-23" },
+      { "url": "http://www.alpinedave.com/sherpa/sherpa.htm", "publisher": "alpinedave.com", "fact": "about 4,700 ft car to the 7,400 ft camp over Longs Pass and down to Ingalls Creek", "retrieved_at": "2026-12-23" },
+      { "measurement": "trailhead 4,300 to Longs Pass 6,400 (+2,100), Ingalls Creek 4,800 to the summit 8,605 (+3,805)", "fact": "5,905 ft trailhead to summit", "retrieved_at": "2026-12-23" } ] },
+   { "field": "approach_loss_ft", "value": 1600, "method": "agree-2", "level": "unconfirmed",
+     "evidence": [
+      { "url": "https://www.summitpost.org/sherpa-peak/152244", "publisher": "SummitPost", "fact": "Longs Pass 6,400 ft; Ingalls Creek crossing c. 4,800 ft", "retrieved_at": "2026-12-23" },
+      { "url": "https://wenatcheeoutdoors.org/2016/06/06/sherpa-peak-west-ridge/", "publisher": "Wenatchee Outdoors", "fact": "over Longs Pass and down the switchbacks to camps near Ingalls Creek, 4.5 mi", "retrieved_at": "2026-12-23" } ] },
+   { "field": "return_gain_ft", "value": 1600, "method": "agree-2", "level": "unconfirmed",
+     "evidence": [
+      { "url": "https://www.summitpost.org/sherpa-peak/152244", "publisher": "SummitPost", "fact": "Ingalls Creek c. 4,800 ft back up to Longs Pass 6,400 ft", "retrieved_at": "2026-12-23" },
+      { "url": "http://www.alpinedave.com/sherpa/sherpa.htm", "publisher": "alpinedave.com", "fact": "return over Longs Pass to the cars, 3.5 h from camp", "retrieved_at": "2026-12-23" } ] }
+  ]
+ }
+}
