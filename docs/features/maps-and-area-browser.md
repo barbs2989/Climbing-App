@@ -404,6 +404,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `src/components/DbSuggestedClimbs.tsx` | `DbSuggestedClimbs`, More climbs in this area |
 | `ClimbMatchCore.jsx` | `suggestionProfile`, `suggestDiscSlots`, `suggestSlotQuery`, `suggestWindow`, `rankSimilarRoutes` |
 | `src/components/AreaLatestReports.tsx` | `AreaLatestReports`, Latest from this area: sort, filter, See more, open the report or the route page |
+| `src/components/AreaHazardLine.tsx` | `AreaHazardLine`, the red *N hazard reports in the last 45 days* line near the top of an area page (owner, 2026-12-24): under the area warnings, only where Latest from this area shows and only with a recent hazard; a tap jumps to that card. It shares the card's own read |
 | `lib/areaScope.js` | `showsLatestReports`, which area pages carry Latest from this area: not the world, a country, a state or an `is_grouping` area (0569) |
 | `ClimbMatchCore.jsx` | `suggestionProfile`, `suggestDiscSlots`, `suggestSlotQuery`, `suggestWindow`, `rankSimilarRoutes`, `suggestLogWeight`, `suggestTooBold` |
 | `src/components/SummitBriefing.tsx` | `SummitBriefing`, the peak summary above an area's route list |
