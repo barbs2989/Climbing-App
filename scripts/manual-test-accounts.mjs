@@ -27,7 +27,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SUPABASE_URL, requireServiceKey, anonKey, headers } from "./lib/supabase-env.mjs";
 import { POLICY_VERSION } from "../lib/policy.js";
-import { randomUUID } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 
 const DOMAIN = "climbmatch-manual.invalid";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -117,11 +117,11 @@ async function patch(table, filter, body) {
 function password() {
   const a = "abcdefghjkmnpqrstuvwxyz", d = "23456789";
   let s = "";
-  for (let i = 0; i < 4; i++) s += a[Math.floor(Math.random() * a.length)];
+  for (let i = 0; i < 4; i++) s += a[randomInt(a.length)];
   s += "-";
-  for (let i = 0; i < 4; i++) s += d[Math.floor(Math.random() * d.length)];
+  for (let i = 0; i < 4; i++) s += d[randomInt(d.length)];
   s += "-";
-  for (let i = 0; i < 4; i++) s += a[Math.floor(Math.random() * a.length)].toUpperCase();
+  for (let i = 0; i < 4; i++) s += a[randomInt(a.length)].toUpperCase();
   return s;
 }
 async function createUser(tag, name) {
