@@ -135,6 +135,7 @@ export const MOVED = {
     // reads "core" (overlay discovery, absence copy, real-profile rows, popup chrome) sees them.
     "lib/MyPartnerAreas.jsx", "lib/StartCrewSheet.jsx",
     "src/components/RiskBadge.tsx",
+    "src/components/FindJumpBar.tsx",
     "src/components/DiscBadge.tsx",
     "src/components/DiscBadges.tsx",
     "src/components/Lbl.tsx",
