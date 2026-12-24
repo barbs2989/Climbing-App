@@ -44083,3 +44083,18 @@ wa_chimney_rock_east_face_direct's FA ("Cornelius Molenaar, Elvis R. Johnson, 19
 SQL: `audits/sql/2026-12-24-batch-655.sql` (3 statements, passed `check:sql`).
 
 Next batch continues id-ascending from `wa_chimney_rock_east_face_direct`.
+
+## Batch 656 — 2026-12-24 (pass 10)
+
+Routes: wa_chimney_rock_north_ridge, wa_chimney_rock_northeast_ridge, wa_chimney_rock_northwest_ridge, wa_chimney_rock_southeast_ridge, wa_chimney_rock_southeast_shoulder, wa_chimney_rock_west_face, wa_chiwawa_mountain_southwest.
+
+**Clean (2):** wa_chiwawa_mountain_southwest's FA (Lorenz A. Nelson and a Mountaineers party, 1921) is the most widely repeated credit — SummitPost, Wikipedia-derived pages, and a 1921 Mountaineers annual confirming Nelson led a club outing into the Chiwawa valley that year — though sources flag the ascent as not fully certain, the same soft historical hedge common to many early-Mountaineers climbs rather than a conflicting named party. Its elevation (8,459 ft), Glacier Peak Wilderness placement, the Trinity Trailhead approach via the Chiwawa River/Buck Creek Trails to the Fortress-Chiwawa col, and the Class 2-3 southwest-slopes grade all match trip reports and SummitPost; coordinates (48.1634, -120.9076) check out too. wa_chimney_rock_west_face ("South Peak via East Gully") confirmed clean beyond its own existing flag: its 7,440 ft south-peak elevation sits within the normal map-vs-LiDAR spread (7,440-7,480 ft across PeakVisor/SummitPost/listsofjohn), and the central/north/south elevation split in its own overview text (7,727/7,634/7,440) matches PeakVisor exactly. Its `corrections` field already flags that no source distinguishes a "West Face"/"South Summit" line from the documented East Face routes — nothing found here resolves that, so left as already-hedged.
+
+**Flagged for human review (1, grouped):**
+- wa_chimney_rock_north_ridge (5.7), wa_chimney_rock_northeast_ridge (Class 2), wa_chimney_rock_northwest_ridge (ungraded), wa_chimney_rock_southeast_ridge (Class 2) and wa_chimney_rock_southeast_shoulder (Class 3) are five near-empty stub rows on Chimney Rock — grade and a shared Pete Lake Trailhead waypoint pair only, every other field generic "not recorded"/"verify conditions" placeholder text. Mountain Project's Chimney Rock area page (read via search-result summary; direct fetch DNS-blocked) names East Face, East Face Direct and a 5-pitch "Chimney Route" (NW-face ramp) as its documented lines, plus only an unspecific mention of a North Face and "other exposed class 4 and 5 routes ... on the lower North Peak" — no source found names a North Ridge, Northeast Ridge, Northwest Ridge, Southeast Ridge or Southeast Shoulder by those exact names. Could be genuine obscure/unnamed variations the Mountain Project summary is gesturing at, or could be a mis-split/placeholder set, same shape as the Chair Peak South Ridge/Southeast Face pair flagged in batch 654. Left alone per the audit's rule against guessing from absence of a source; needs a human with guidebook access (Beckey's Cascade Alpine Guide) to settle whether these five are real, distinct lines.
+
+Network notes: mountainproject.com was unreachable by direct fetch from this session (DNS resolution blocked); corroboration above came from web search result snippets rather than reading the page directly.
+
+No DB fixes this batch (0 statements) — see `wa-alpine-audit-progress.json` batch 656 for the full route list.
+
+Next batch continues id-ascending from `wa_chiwawa_mountain_southwest`.
