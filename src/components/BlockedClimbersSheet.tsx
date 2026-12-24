@@ -14,7 +14,7 @@ export interface BlockedClimbersSheetProps {
   blocked: BlockedClimbersSheetRow[];
   /** The block list could not be read, so an empty list is not "nobody". */
   blockedUnavailable: boolean;
-  myBlockQ: { refetch?: () => Promise<{ isError: boolean; data?: { _dbId: string | number; blockedId: string | number }[] }> };
+  myBlockQ: { refetch?: () => Promise<{ data?: { _dbId: string | number; blockedId: string | number }[] }> };
   setBlocked: Dispatch<SetStateAction<BlockedClimbersSheetRow[]>>;
   setBlockedOpen: Dispatch<SetStateAction<boolean>>;
   showToast: (t: string, d?: number) => void;
@@ -25,12 +25,11 @@ export interface BlockedClimbersSheetProps {
    every binding it read from App is a prop of the same name. */
 export default function BlockedClimbersSheet({_blockRow,blocked,blockedUnavailable,myBlockQ,setBlocked,setBlockedOpen,showToast,uid}: BlockedClimbersSheetProps){
   /* The stored block row's id: from the row itself, the list already read, or a fresh read. Someone blocked a moment ago has no id
-     here yet, and a list that never loaded has none at all; without it nothing was sent and the sheet still said "unblocked". */
+     here yet, and a list that never loaded has none at all; without it nothing was sent and the sheet still said "unblocked". A re-read that fails finds no id, which is "couldn't unblock". */
   const findRowId=async (b: BlockedClimbersSheetRow)=>{
     const known=b._dbId||_blockRow(b.id)?._dbId;
     if(known||!myBlockQ.refetch)return known||null;
     const fresh=await myBlockQ.refetch();
-    if(fresh.isError)throw new Error("block list unavailable");
     return (fresh.data||[]).find(r=>r.blockedId===b.id)?._dbId||null;
   };
   const unblock=async (b: BlockedClimbersSheetRow)=>{
