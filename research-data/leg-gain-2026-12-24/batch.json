@@ -1,0 +1,90 @@
+{
+ "wa_granite_mountain_standard_scramble_route": {
+  "area": "wa_granite_mountain",
+  "set": {
+   "gain_ft": 3800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3800,
+    "method": "agree-2",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.wta.org/go-hiking/hikes/granite-mountain",
+      "publisher": "WTA",
+      "fact": "3,800 ft gain, high point 5,629 ft, 8.6 mi round trip",
+      "retrieved_at": "2026-12-24"
+     },
+     {
+      "url": "https://www.summitpost.org/granite-mountain-snoqualmie/150562",
+      "publisher": "SummitPost",
+      "fact": "trailhead 1,800 ft, gain 3,800 ft",
+      "retrieved_at": "2026-12-24"
+     }
+    ]
+   }
+  ],
+  "overturn": {
+   "gain_ft": [
+    {
+     "url": "https://www.wta.org/go-hiking/hikes/granite-mountain",
+     "publisher": "WTA",
+     "fact": "3,800 ft gain, high point 5,629 ft, 8.6 mi round trip",
+     "retrieved_at": "2026-12-24"
+    },
+    {
+     "url": "https://www.summitpost.org/granite-mountain-snoqualmie/150562",
+     "publisher": "SummitPost",
+     "fact": "trailhead 1,800 ft, gain 3,800 ft",
+     "retrieved_at": "2026-12-24"
+    }
+   ]
+  }
+ },
+ "or_west_ridge_2": {
+  "area": "or_mt_thielsen",
+  "set": {
+   "gain_ft": 3780
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3780,
+    "method": "agree-2",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.oregonhikers.org/field_guide/Mount_Thielsen_Hike",
+      "publisher": "Oregon Hikers",
+      "fact": "3,780 ft gain, high point 9,182 ft, 9.4 mi round trip",
+      "retrieved_at": "2026-12-24"
+     },
+     {
+      "url": "https://www.summitpost.org/mount-thielsen/150419",
+      "publisher": "SummitPost",
+      "fact": "roughly 3,800 ft of elevation gain by either approach to the West Ridge",
+      "retrieved_at": "2026-12-24"
+     }
+    ]
+   }
+  ],
+  "overturn": {
+   "gain_ft": [
+    {
+     "url": "https://www.oregonhikers.org/field_guide/Mount_Thielsen_Hike",
+     "publisher": "Oregon Hikers",
+     "fact": "3,780 ft gain, high point 9,182 ft, 9.4 mi round trip",
+     "retrieved_at": "2026-12-24"
+    },
+    {
+     "url": "https://www.summitpost.org/mount-thielsen/150419",
+     "publisher": "SummitPost",
+     "fact": "roughly 3,800 ft of elevation gain by either approach to the West Ridge",
+     "retrieved_at": "2026-12-24"
+    }
+   ]
+  }
+ }
+}

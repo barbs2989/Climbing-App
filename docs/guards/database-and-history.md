@@ -373,7 +373,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     hiding in a build log.
   - Injection-tested; the four cases are named at the bottom of the script and are driven by
     `--inject=`, since the fault lives on GitHub and the checker cannot open pull requests.
-- **`check:rls`** guards seven database-security invariants that were each broken in production,
+- **`check:rls`** guards eight database-security invariants that were each broken in production,
   and which **58 existing guards could not see** — not one of them was about RLS. All six defects
   the 2026-08-19/20 audit found were on tables holding **zero rows**: a policy that has never been
   asked to refuse anything has never been tested, and 21 of the 32 tables `lib/db.js` writes were
@@ -402,6 +402,12 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     not judged: taking your own thing down stays open. It reads `create policy` text only, so an `alter policy` is
     not seen. Write the edit rule as `using (true) with check (...)`: a refused edit is then an error the app shows,
     where a failing `using` matches no row and answers success.
+  - **Rule 8 — the same for functions (`0676`).** A SECURITY DEFINER function writes past every policy, so each one a
+    climber can call that inserts or updates asks `is_active_user(auth.uid())` itself, or is named in
+    `RESTRICTED_FN_EXEMPT` with its reason (reports, feedback, handing over, taking back). **Ask only about the CALLER
+    with `public.is_active_user()`**: since `0441` it answers null about anybody else, and `not null` refuses nobody.
+    `crew_hand_over` tested the new organizer that way and let everyone through; `private.is_active_user()` is the one
+    that answers about another climber. Bodies are read as text, so a write inside a helper is not seen.
   - **End-state REPLAY, never a syntax lint.** Most `create function ... security definer` in these
     files set no `search_path`, because `0171` pinned them with `ALTER` afterwards — a rule
     demanding the setting inside each `CREATE` would fail ~17 correct historical migrations, the
