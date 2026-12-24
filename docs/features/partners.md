@@ -104,6 +104,11 @@
   `lib/disciplineSkills.js`. They come from one read for the cards on screen (`usePartnerSkills`), made only once a discipline is
   picked; unread draws nothing and a failed read says so, never *None listed yet*. It filters and scores nothing. A climber the search
   found who does not list the discipline and has none of its skills gets no block.
+- **On a route's Find tab, the skills THAT route asks for** (owner, 2026-12-24): the same block reads *Skills for this route*, from the
+  route's Partner requirements (`requiredSkillKeys` in `lib/requiredSkills.js`), shown without picking anything. A route that names
+  fewer than two the app can read uses its discipline's list, and a different Discipline picked in the filters uses that one's.
+  `skillNeedFor` in `lib/disciplineSkills.js` decides. A crag route's search is its crag, so `RoutePartnersTab` hands the route along
+  as `place.skillRoute`; the *Also climbing on* cards under it follow the same rule.
 - **Free this weekend, in Find partners** (owner, Gora audit 2026-10-28): your own *I'm free this weekend* switch sits in the You card (`freeWknd` / `onToggleFreeWknd` from App; `profiles.free_until`; the only place to set it since the Menu card's switch came out 2026-11-25), and climbers who switched it on lead the real list in their existing order, under a line saying how many (`data-free-weekend-count`). Chosen instead of an expiring "climbing today" post.
 - **The two halves are told apart** (owner 2026-12-16, mock-up approved: "a better distinction and separation between where
   the find a crew section is and where find a partner section is"). In the Crews tab's Find view a two-button **jump bar**

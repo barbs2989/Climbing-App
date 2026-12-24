@@ -1,12 +1,13 @@
 import { tx } from "../../lib/tapWords.js";
-import { C, FALLBACK_AV, pubName, DLOCALE, CAT, RSL as SL, catOf, agreedDate } from "../../ClimbMatchCore.jsx";
+import { C, FALLBACK_AV, pubName, DLOCALE, CAT, RSL as SL, catOf, agreedDate, enrichRoute } from "../../ClimbMatchCore.jsx";
 import CardHead from "./CardHead.tsx";
 import ListPage from "./ListPage.tsx";
 import { useState } from "react";
 import Av from "./Av.tsx";
 import { USE_DB } from "../../lib/supabase";
 import { BTN, BTN_SECONDARY, SOLID_FILL } from "../../lib/buttonStyles.js";
-import { useReliabilityOf, usePartnerSignals, usePartnerCounts, usePartnerClimbGrades, useVerifiedUsers, usePartnerAreasOfUsers, usePartnerFreeUntil } from "../../lib/db.js";
+import { useReliabilityOf, usePartnerSignals, usePartnerCounts, usePartnerClimbGrades, useVerifiedUsers, usePartnerAreasOfUsers, usePartnerFreeUntil, usePartnerSkills } from "../../lib/db.js";
+import { skillNeedFor } from "../../lib/disciplineSkills.js";
 import RealClimberRow from "./RealClimberRow.tsx";
 import EmptyState from "./EmptyState.tsx";
 import EmptyDrawing from "./EmptyDrawing.tsx";
@@ -107,6 +108,7 @@ export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_r
   /* Level and years (partner_signals) and public climbs / vouches (partner_counts, 0460/0463) for this tab's real cards, one read each. Unknown leaves the line or chip out. */
   const [crewOrder,setCrewOrder]=useState("soon");
   /* One id once: a climber can be in both lists. */const _ids=Array.from(new Set((USE_DB&&who&&findKit&&!(cragOnly&&mtn._unnamed)?[]:(realPartners||[]))/* under PlaceFind these cards are its own (audit 4) */.concat(areaPartners||[]).map(function(p){return p.id;})));
+  /* The skills this route asks for, on every climber's card in the tab (owner, 2026-12-24). enrichRoute, as the Partner requirements panel reads it. */const _skillRoute=enrichRoute(route);const _skillNeed=skillNeedFor(null,_skillRoute);const _skQ=usePartnerSkills(_ids,USE_DB&&!!who&&!!_skillNeed);const skillsUnavailable=_skQ.isError;
   const _sigQ=usePartnerSignals(_ids,USE_DB&&!!who),_ctQ=usePartnerCounts(_ids,USE_DB&&!!who),/* 0519: their reliability, half of each card’s reliability term */_relQ=useReliabilityOf(_ids,USE_DB&&!!who);/* A row waits only while ITS record is unread. */const _relUnavailable=_relQ.isError;const _relAsked=new Set([...new Set((_ids||[]).filter(Boolean))].sort().slice(0,200));const _relPending=function(id: string){return !!(USE_DB&&who)&&!_relUnavailable&&_relQ.isFetching&&_relAsked.has(id)&&!(_relQ.data&&(_relQ.data as Record<string, ReliabilityRecord>)[id]);};
   /* ONE MATCH % FROM EVERY DOOR (owner check 2026-11-18): the same card in Partners showed Avery at 70% and "Ice WI3", and here
      64% and "Ice". The partner RPCs return no climb_grades and no verification, and Partners reads both for its rows (withCg,
@@ -116,7 +118,7 @@ export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_r
   const _arQ=usePartnerAreasOfUsers(USE_DB&&who?_ids:[]),_frQ=usePartnerFreeUntil(_ids,USE_DB&&!!who);
   const _listing=function(p: PartnerRow){return _arQ.data?((_arQ.data as Record<string,RealClimberRowProps["listing"]>)[p.id]||undefined):undefined;};
   const _withCg=function(p: PartnerRow): PartnerRow{const cg=_cgQ.data?(_cgQ.data as Record<string,unknown>)[p.id]:undefined;const fr=_frQ.data?(_frQ.data as Record<string,string|null>)[p.id]:undefined;let q=p;if(!p.climb_grades&&cg)q=Object.assign({},q,{climb_grades:cg}) as PartnerRow;if(p.free_until===undefined&&fr!==undefined)q=Object.assign({},q,{free_until:fr}) as PartnerRow;return q;};
-  const _cardExtra=function(p: PartnerRow){const sg=((_sigQ.data||{}) as Record<string,{level?:string|null;since?:number|null}>)[p.id]||{};const ct=_ctQ.data?(_ctQ.data as Record<string,{climbs:number;vouches:number}>)[p.id]:undefined;const yr=sg.since?new Date().getFullYear()-sg.since:null;return {level:sg.level||null,years:yr&&yr>0?yr:null,climbs:ct?ct.climbs:undefined,vouches:ct?ct.vouches:undefined,climbsPrivate:!p.resume_public,/* The climbs chip opens their résumé here too (polish 2026-11-18), gated on resume_public like Partners. */onClimbs:(p.resume_public&&onResume)?function(x: unknown){onResume(x);}:null,onVouches:function(x: unknown){(onViewProfile as (c: unknown, tab?: string) => void)(x,"vouches");}};};
+  const _cardExtra=function(p: PartnerRow){const sg=((_sigQ.data||{}) as Record<string,{level?:string|null;since?:number|null}>)[p.id]||{};const ct=_ctQ.data?(_ctQ.data as Record<string,{climbs:number;vouches:number}>)[p.id]:undefined;const yr=sg.since?new Date().getFullYear()-sg.since:null;return {skillNeed:_skillNeed,skills:_skQ.data?_skQ.data[p.id]:undefined,skillsFailed:skillsUnavailable,level:sg.level||null,years:yr&&yr>0?yr:null,climbs:ct?ct.climbs:undefined,vouches:ct?ct.vouches:undefined,climbsPrivate:!p.resume_public,/* The climbs chip opens their résumé here too (polish 2026-11-18), gated on resume_public like Partners. */onClimbs:(p.resume_public&&onResume)?function(x: unknown){onResume(x);}:null,onVouches:function(x: unknown){(onViewProfile as (c: unknown, tab?: string) => void)(x,"vouches");}};};
   /* SIGNED IN, THE TAB IS REAL CLIMBERS AND REAL CREWS ONLY (owner's standing rule, applied here 2026-11-23): the example
      crews and example climber cards rendered beside a real account's own data. A guest and the no-database demo keep them. */
   const signedIn=!!(USE_DB&&who);
@@ -149,7 +151,7 @@ export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_r
   const mineRow=function(c: PartnersTabMyCrew){const when=(agreedDate as (x: unknown) => string | null | undefined)(c)||(c.dates||[])[0]||"";return <div key={"mine-"+c.id} style={crewRowBox}><div style={{flex:1,minWidth:0}}><div style={{fontSize:12.5,fontWeight:700,color:C.text}}>{c.areaId?"Your "+((CAT[c.discipline||""]||{}).label||"crag")+" session at "+_an:"Your crew for this "+noun}</div><div style={{fontSize:12,color:C.textMuted}}>{when?day(when):"No day picked yet"}</div></div>{onOpenCrew?<button type="button" onClick={function(){onOpenCrew(c.id);}} style={{flexShrink:0,minHeight:40,padding:"8px 12px",borderRadius:8,border:"1px solid "+C.border,background:C.surface,color:C.text,fontSize:12,fontWeight:700,cursor:"pointer"}}>Open crew</button>:null}</div>;};
   /* CREWS › FIND, SET TO THIS CLIMB (owner 2026-12-02, PR 3 of the Crews redesign): signed in, the tab draws the Crews tab's own search locked here -- open crews, then climbers, then Start a crew here, the same cards and filters -- in place of its Current crews box and its climber lists. A crag route's search is its crag (crag partners are found by area, 0300); a crag with no name has no place to search and keeps the old lists. Your own crews here stay on top; the peak or area backup stays under it. */
   const _aTypeR=(route._dbArea||{}).areaType||null;
-  const _pfEl=_pf&&findKit?<PlaceFind kit={findKit} place={cragOnly?{mode:"area",area:{id:String(route.mountainId||""),name:mtn.name||"",areaType:_aTypeR}}:{mode:"route",route:route}} onStartHere={startCrew?function(){startCrew();}:null} onSeeMore={cragOnly?(onFindPartnersInArea?function(){onFindPartnersInArea({id:route.mountainId,name:mtn.name||"",areaType:_aTypeR||undefined});}:null):(onFindPartners||null)}/>:null;
+  const _pfEl=_pf&&findKit?<PlaceFind kit={findKit} place={cragOnly?{mode:"area",area:{id:String(route.mountainId||""),name:mtn.name||"",areaType:_aTypeR},skillRoute:_skillRoute}:{mode:"route",route:route,skillRoute:_skillRoute}} onStartHere={startCrew?function(){startCrew();}:null} onSeeMore={cragOnly?(onFindPartnersInArea?function(){onFindPartnersInArea({id:route.mountainId,name:mtn.name||"",areaType:_aTypeR||undefined});}:null):(onFindPartners||null)}/>:null;
   const listedHere=(myRouteListings||[]).some(function(l){return l.routeId===route.id;});
   return <div>
         {_pf?(mine.length?<div role="region" aria-label="Your crews here" style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:12}}><CardHead style={{marginBottom:8}}>Your crews here</CardHead>{mine.map(mineRow)}</div>:null):<div role="region" aria-label="Current crews" style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:12}}>

@@ -10,6 +10,7 @@ import ActionIcon from "./ActionIcon.tsx";
 import MatchBraid from "./MatchBraid.tsx";
 import DiscBadge from "./DiscBadge.tsx";
 import DisciplineSkills from "./DisciplineSkills.tsx";
+import type { SkillNeed } from "../../lib/disciplineSkills.js";
 
 /** A `profiles` row as PARTNER_COLS returns it (snake_case), plus the `listed_*`/`dist_mi`/`free_until` columns a near or area search adds. */
 export interface PartnerRow {
@@ -126,8 +127,8 @@ export interface RealClimberRowProps {
   climbsPrivate?: boolean;
   onClimbs?: ((c: RealClimberCand) => void) | null;
   onVouches?: ((c: RealClimberCand) => void) | null;
-  /** The discipline Find is searching: the card then shows their skills for it (DisciplineSkills). None = no skills block. */
-  skillDisc?: string | null;
+  /** The skills to look for (skillNeedFor): the searched discipline's or the route's own. None = no skills block. */
+  skillNeed?: SkillNeed | null;
   /** Their saved skills from the list's one read (usePartnerSkills); undefined = not read. */
   skills?: string[] | null;
   skillsFailed?: boolean;
@@ -161,7 +162,7 @@ export function realMatchPct(p: PartnerRow, objIds: string[] | null | undefined,
    profile carries no level, catches or pace, so this renders only what the
    row actually has and says so when there is too little to score a match — reusing the
    seed climber card here is what produced the "undefined · 0" bug fixed in #715. */
-export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified,reliability,relLoading,listing,action,friendState,onConnect,cand,online,level,years,climbs,vouches,climbsPrivate,onClimbs,onVouches,extras,tag,skillDisc,skills,skillsFailed}: RealClimberRowProps){/* MY reliability, for my side of the match (0519): one query key for every row, so the list reads it once. */const _myRelQ=useReliabilityOf(DB_UID?[DB_UID]:[]);/* THE SCORE IS FED REAL SIGNALS NOW (0209). Until then `_cand` carried one of the four signals
+export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified,reliability,relLoading,listing,action,friendState,onConnect,cand,online,level,years,climbs,vouches,climbsPrivate,onClimbs,onVouches,extras,tag,skillNeed,skills,skillsFailed}: RealClimberRowProps){/* MY reliability, for my side of the match (0519): one query key for every row, so the list reads it once. */const _myRelQ=useReliabilityOf(DB_UID?[DB_UID]:[]);/* THE SCORE IS FED REAL SIGNALS NOW (0209). Until then `_cand` carried one of the four signals
      compatUnknown counts -- it hardcoded `objectiveIds:[]`, and `profiles` had no availability or
      pace column -- so `_unk` was >= 3 for every real climber and the score never rendered. The row
      now gets availability, the week grid and pace from its own columns, and objectives from ONE
@@ -215,7 +216,7 @@ export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified
     {_sum?<div data-match-summary="" style={{fontSize:12.5,color:C.text,lineHeight:1.45,marginBottom:7,overflowWrap:"anywhere"}}>{_sum}</div>:null}
     {/* One line, facts split by " · " (polish 2026-11-18: two facts side by side read as one). */(p.location||_where.length)?<div style={{fontSize:12,color:C.text,marginBottom:6,overflowWrap:"anywhere"}}>{[p.location||null].concat(_where).filter(Boolean).join(" · ")}</div>:null}
     {(_gs.length||_rest.length)?<div style={{display:"flex",gap:4,flexWrap:"wrap",marginBottom:6}}>{_gs.map(function(g){return <DiscBadge key={g[0]} id={g[0]} grade={g[1]} sm/>;})}{_rest.map(function(d){return <DiscBadge key={d} id={d} sm/>;})}</div>:null}
-    {skillDisc?<DisciplineSkills disc={skillDisc} skills={skills} failed={skillsFailed} listsDisc={(_c.disciplines||[]).indexOf(skillDisc)>=0}/>:null}
+    {skillNeed?<DisciplineSkills need={skillNeed} skills={skills} failed={skillsFailed} listsDisc={(_c.disciplines||[]).indexOf(skillNeed.disc)>=0}/>:null}
     {(_overlap||_av.length)?<div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap",marginBottom:7}}>{_overlap?<span style={{fontSize:12,fontWeight:700,color:C.onSolid,background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:8,padding:"2px 8px"}}>✓ Overlaps yours</span>:null}{_av.length?<span style={{fontSize:11.5,color:C.text}}>{"Usually free: "+_av.join(" · ")}</span>:null}</div>:null}
     {p.bio?<p style={{fontSize:13,color:C.text,lineHeight:1.55,margin:"0 0 14px",overflowWrap:"anywhere"}}>{p.bio}</p>:null}
     {extras||null}
