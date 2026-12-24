@@ -42,7 +42,7 @@ import { CRAG_SCORE_DISCIPLINES } from "../../lib/conditionsScore.js";
 import WallOrderSuggest from "./WallOrderSuggest.tsx";
 import DbSuggestedClimbs from "./DbSuggestedClimbs.tsx";
 import AreaLatestReports from "./AreaLatestReports.tsx";
-import AreaHazardLine from "./AreaHazardLine.tsx";
+import AreaReportsLine from "./AreaReportsLine.tsx";
 import { scrollBelowPinned } from "../../lib/pinnedTop.js";
 import { showsLatestReports } from "../../lib/areaScope.js";
 import NearbyPeaks from "./NearbyPeaks.tsx";
@@ -221,8 +221,10 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // ORDER WRONG? (0485): the sheet where a climber puts this wall's climbs in left-to-right order. A suggestion only.
   const [orderOpen, setOrderOpen] = useState(false);
   const listEndRef = useRef(null);
-  /** Latest from this area, where the hazard line near the top jumps to. */
+  /** Latest from this area, where the reports line near the top jumps to. */
   const latestRef = useRef<HTMLDivElement>(null);
+  /** Goes up by one each time the reports line near the top is tapped: the card opens its whole list. */
+  const [allReportsReq, setAllReportsReq] = useState(0);
   const [listSort, setListSort] = useState("lr");
   // Filters on a WALL's own climb list: since the owner's note of 2026-11-25 ("the filters button isn't showing all the
   // filters like we have on the route finder ... If so add it") the SAME sheet and the same test as the Route finder —
@@ -482,9 +484,9 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   </>);
   // Latest from this area is for a PLACE: not the world, a country, a state or a filing grouping such as Washington's
   // Northwest Region (owner, 2026-12-02; lib/areaScope.js).
-  const latestEl = showsLatestReports(area) ? <AreaLatestReports area={area} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} C={C} /> : null;
+  const latestEl = showsLatestReports(area) ? <AreaLatestReports area={area} openAllReq={allReportsReq} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} C={C} /> : null;
   // Focus goes with the jump, so a keyboard or screen reader carries on from the card and not from the line up top.
-  const jumpToLatest = () => { const el = latestRef.current; if (!el) return; el.focus({ preventScroll: true }); scrollBelowPinned(el); };
+  const jumpToLatest = () => { setAllReportsReq(n => n + 1); const el = latestRef.current; if (!el) return; el.focus({ preventScroll: true }); scrollBelowPinned(el); };
   const main = (
     <div style={{ minWidth: 0 }}>
       {/* The area's box IS the Climbs tab's header once you are in an area: App's generic "Climbs"
@@ -568,8 +570,9 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       {/* AREA WARNINGS (0662): what climbers reported here or on any area above, while it runs, directly under the hero
           so it is read before the climbs. Its entry ("Raise a warning") sits in the foot beside "Wrong place?". */}
       <AreaWarningsBanner areaId={area.id} pageAreaId={area.id} C={C} mb={12} />
-      {/* One red line when climbers reported hazards here lately; it jumps to Latest from this area (owner, 2026-12-24). */}
-      {latestEl ? <AreaHazardLine area={area} onJump={jumpToLatest} C={C} /> : null}
+      {/* Every report from this area, one tap from the top; red when climbers reported hazards lately. It opens the whole
+          list in Latest from this area (owner, 2026-12-24). */}
+      {latestEl ? <AreaReportsLine area={area} onJump={jumpToLatest} C={C} /> : null}
 
       {formation && areaEdits.data && areaEdits.data.length ? <PendingAreaEdits rows={areaEdits.data} C={C} myId={myId} /> : null}
 
