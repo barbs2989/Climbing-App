@@ -213,7 +213,7 @@ for (const [name, body] of Object.entries(npmScripts)) {
     fail(`npm script "${name}" runs scripts/${m[1]}, which does not exist on disk.`);
 }
 
-// 4. Every guard must be NAMED in CLAUDE.md's command block.
+// 4. Every guard must be NAMED in the command index (docs/guards/COMMANDS.md; CLAUDE.md until 2026-12-24).
 //
 //    Sections 1-3 ask whether a guard runs. This asks whether anyone can find out that it
 //    exists, which is a different hole and was the larger one: measured on 2026-08-13,
@@ -234,17 +234,19 @@ for (const [name, body] of Object.entries(npmScripts)) {
 //    passing all the time — check:schema is named only inside check:ci-cancel's paragraph,
 //    which tells a reader nothing about how to run it or what it covers. An "appears
 //    anywhere" test passes on those and would have reported 5 of these 11 as documented.
-const mdPath = path.join(ROOT, "CLAUDE.md");
-if (!fs.existsSync(mdPath)) dead("CLAUDE.md does not exist — the guard index could not be read");
+// The index moved out of CLAUDE.md on 2026-12-24 (it was over half of a file every session loads).
+const INDEX = "docs/guards/COMMANDS.md";
+const mdPath = path.join(ROOT, INDEX);
+if (!fs.existsSync(mdPath)) dead(`${INDEX} does not exist — the guard index could not be read`);
 const mdBlock = /```bash\n([\s\S]*?)```/.exec(fs.readFileSync(mdPath, "utf8"));
-if (!mdBlock) dead("CLAUDE.md has no ```bash command block — the guard index could not be found");
+if (!mdBlock) dead(INDEX + " has no ```bash command block — the guard index could not be found");
 const indexed = new Set([...mdBlock[1].matchAll(/npm run ([A-Za-z0-9:_-]+)/g)].map((m) => m[1]));
 // Fail closed. An index that stopped parsing would otherwise report every guard as
 // undocumented, which is loud, OR — if the regex matched nothing at all — the emptiness
 // would make `indexed` empty and every guard fail. Both are noisy rather than silent, but a
 // block that parsed to a HANDFUL is the dangerous middle: it reads as a real index and is
 // not one. 20 is well below the ~45 entries present and well above any partial parse.
-if (indexed.size < 20) dead(`CLAUDE.md's command block parsed to only ${indexed.size} entries — the index could not be read`);
+if (indexed.size < 20) dead(`${INDEX}'s command block parsed to only ${indexed.size} entries — the index could not be read`);
 
 // Declared exemptions, same rule as EXCLUDED: a name here must be a real file, and must
 // genuinely be absent from the index. Empty today, and it should stay that way — every
@@ -267,10 +269,10 @@ const undocumented = onDisk.filter((f) => !aliasesOf(f).some((a) => indexed.has(
 const undocUndeclared = undocumented.filter((f) => !UNDOCUMENTED[f]);
 if (undocUndeclared.length) {
   for (const f of undocUndeclared)
-    fail(`scripts/${f} (npm run ${aliasesOf(f)[0]}) is not named in CLAUDE.md's command ` +
+    fail(`scripts/${f} (npm run ${aliasesOf(f)[0]}) is not named in ${INDEX}'s command ` +
          `block, so nothing tells the next session it exists. Add one line there — a name ` +
          `and what it asks — or declare it in UNDOCUMENTED in this file WITH A REASON.`);
-} else ok(`all ${onDisk.length} guards are named in CLAUDE.md's command block`);
+} else ok(`all ${onDisk.length} guards are named in ${INDEX}'s command block`);
 
 for (const name of Object.keys(UNDOCUMENTED)) {
   if (!onDisk.includes(name))
