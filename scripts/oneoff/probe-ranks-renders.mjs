@@ -211,7 +211,7 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   const pts = sheet("points", { all: { points: { total: 107, vis: 79.35, priv: true } } });
   /Climbs they keep private add the rest/.test(pts) && /27\.7 pts/.test(pts) && /Total\s*107 pts/.test(pts) ? ok("Send points: private line = the server's total minus what the visible lines add (107 - 79.35 = 27.65, shown 27.7), Total 107") : fail("the points sheet does not take its Total and private line from the summary");
   /Total\s*100 pts/.test(pts) ? fail("the Total came from the tap's (stale) number, not the summary") : ok("a stale number from the tap (100) is not the Total; the summary's 107 is");
-  const days = sheet("days", { all: { days: { total: 5, vis: 2, priv: true } } }, { fmt: "5 days out", suffix: "days out" });
+  const days = sheet("days", { all: { days: { total: 5, vis: 2, priv: true } } }, { fmt: "5 days · 12mo", suffix: "days · 12mo" });
   /3 more days they keep private/.test(days) ? ok("Days: 3 more days they keep private (summary 5, 2 visible)") : fail("Days' private line is not the summary's total minus vis");
   const none = sheet("points", { all: { points: { total: 79, vis: 79.35, priv: false } } });
   !/keep private/.test(none) ? ok("when the server says private logs add nothing, there is no private line (the board's rounding is not one)") : fail("a private line shows where the server says nothing is private");
@@ -223,5 +223,11 @@ const demoOptions = render({ ...base, rankBoard: "days", uid: null, useDb: false
   !/keep private/.test(old) && /Total\s*79 pts/.test(old) ? ok("without a summary (a server before 0601) the sheet draws no private line and keeps the tap's Total") : fail("the sheet guesses a private line with no summary");
 }
 
+// A peak on the ridge says the total days and nothing else (owner 2026-12-24: "just say total days, not out of").
+{
+  const h = render({ ...base, rankBoard: "days", uid: "11111111-1111-1111-1111-111111111111", useDb: true }, seed);
+  const ridge = (h.split("data-cm-rank-ridge")[1] || "").split(">Climber<")[0];
+  />3 days</.test(ridge) && !/days out|12mo/.test(ridge) ? ok("a ridge peak reads '3 days', no 'out' and no period") : fail("a ridge peak does not read '3 days' alone");
+}
 console.log(failures ? `\nFAIL: ${failures}` : "\nok — Ranks renders in both populations");
 process.exit(failures ? 1 : 0);

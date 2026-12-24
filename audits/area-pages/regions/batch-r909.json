@@ -1,0 +1,35 @@
+{
+ "ut_maple_corridor": {
+  "_expect": {
+   "name": "Maple Corridor",
+   "region": "Utah"
+  },
+  "blurb": "Maple Corridor is a narrow side canyon off Maple Canyon in central Utah, and its walls stay shady and cool. Every climb here is sport, and the routes are short. Grades run from the easier end up to 5.11, with the largest share of climbs at 5.11 and a fair number in the lower and middle grades. The canyon as a whole is known for conglomerate rock. Two walls make up the corridor: the West Wall holds the most climbs, while Pied Piper Wall is the smaller one, with mostly easier routes between 5.5 and 5.8 that make it the gentler of the two.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105739748/maple-corridor",
+    "https://www.mountainproject.com/area/112804401/pied-piper-wall",
+    "https://www.mountainproject.com/area/105739298/maple-canyon"
+   ]
+  }
+ },
+ "va_burkes_garden": {
+  "_expect": {
+   "name": "Burkes Garden",
+   "region": "Virginia"
+  },
+  "blurb": "Burkes Garden is a high valley in Southwest Virginia that is ringed by Clinch Mountain, whose exposed sandstone rim rock forms large cliff bands around it. Most of the climbing here is bouldering, with a handful of trad lines, and the problems run from V1 to V4. The North Ridge holds the great majority of the climbs: its boulders are sandstone with steep faces, big roofs and a few highballs alongside medium and low problems, and boulders are scattered along the trail near it. The South Ridge, at Walker Gap, is a cliff band with just a few climbs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107039725/burkes-garden",
+    "https://www.mountainproject.com/area/108090362/north-ridge"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_lake_mountains_eagle_mountain": "no fetched page about climbing in the Lake Mountains could be found",
+  "va_bridge_climbing_three_amigos": "only the parent Spooky Rocks page describes the area; no second page about this region",
+  "va_campground_boulders": "both fetched pages describe parent areas (Campground Area, Grayson Highlands park); none about the region itself",
+  "ut_notch_peak": "Sources unreadable for the copy check."
+ }
+}

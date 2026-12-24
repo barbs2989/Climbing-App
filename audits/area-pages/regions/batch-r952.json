@@ -1,0 +1,34 @@
+{
+ "co_lake_city_ice_park_2": {
+  "_expect": {
+   "name": "Lake City Ice Park",
+   "region": "Colorado"
+  },
+  "blurb": "Lake City Ice Park is a water-ice area along Henson Creek at the edge of Lake City, reached by short walk-up paths. All seventeen climbs are ice, graded from WI3 to WI5, split evenly between WI3 and WI4 with a couple at WI5. Dynamite Shack holds the most climbs and the tallest ice, with some lines running past 200 feet. Beer Garden and Devil's Kitchen have a few climbs each, and Pumphouse Park and Sherwin Groceries have one apiece. Most routes are taller than 80 feet, and there is no pre-placed protection, so lines are climbed on ice and mixed ground with trees as the anchors above.",
+  "review": {
+   "sources": [
+    "https://www.townoflakecityco.gov/about-the-lake-city-ice-park",
+    "https://www.mountainproject.com/area/105807280/lake-city-ice-park"
+   ]
+  }
+ },
+ "co_lilliput": {
+  "_expect": {
+   "name": "Lilliput",
+   "region": "Colorado"
+  },
+  "blurb": "Lilliput is a small collection of crags east of Buena Vista, beyond Trout Creek Pass at roughly 9,200 feet, and the crags face west. Development is still going on. Trad and top-rope routes predominate, with a few sport lines mixed in, and the grades run from 5.3 to 5.10, with the greatest number at 5.7. Obscura holds the most climbs and is a short uphill walk from the road. Small Wall and Small Packages are smaller, with Small Packages holding a single top-rope.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119099195/lilliput",
+    "https://www.mountainproject.com/area/119099238/obscura"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_jellystone_park": "Only Mountain Project pages (the area and its Endless Wall sub-area) were found; neither names the rock or the seasons, and both are dominated by seasonal nesting closures, so no second independent page about the place supports a blurb.",
+  "co_jungle_wall_2": "Only one page describes Jungle Wall itself; the other fetched page is about its parent, Poudre Falls, and the Jungle Wall page contradicts our data (it mixes in sport routes).",
+  "co_k9_area_bouldering": "The only fetched page naming K9 Area is its parent Maxwell Falls; the K9 Boulder page found is in Ontario, Canada, a different place.",
+  "co_java_dome": "Second source is the parent Deckers page only."
+ }
+}

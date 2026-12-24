@@ -1,0 +1,10 @@
+{
+ "_skipped": {
+  "pa_main_area_2": "only fetched page is the Rock Run parent; nothing separate describes this Main Area of boulders",
+  "qc_belle_neige_station_de_ski": "only one fetched page (Main cliff on Mountain Project); the theCrag page returned 403 and no other page describes the station",
+  "qc_martine_boulders": "only one fetched page (Mountain Project's own Martine boulders page); the second fetch attempts failed (timeout, 403)",
+  "sc_persimmon_ridge_bouldering_area": "no page about it was fetched; searches returned only snippets and unrelated South Carolina areas",
+  "sd_land_of_the_frontier_bouldering": "fetched pages cover the Wild West parent and a single boulder (Big Chief Boulder), and they disagree on sun; no page about the region itself",
+  "qc_mont_eudore_fortin": "Both sources are sub-area pages; no page about the region itself."
+ }
+}
