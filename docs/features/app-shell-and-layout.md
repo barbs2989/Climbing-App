@@ -47,6 +47,17 @@ room for side-panel ads later. The phone app keeps its own look.
     `<body>` (it rendered inside `#appscroll`, under the app header, which hid its ✕). Hidden file
     inputs (`.cm-file-input`) are `position:fixed`, so they no longer stretch a popup's backdrop into a
     second scroller that carried Log a climb off the screen. `check:pinned-dismiss` walks every popup.
+  - **Closing a popup returns to the page you were on** (owner 2026-12-23). `usePageTrail` in `lib/pageTrail.js`
+    watches App's popup flags: when one closes in the same render as another opens, the first is remembered and
+    reopens when the second is closed. It covers the pages listed in its call in `ClimbMatch.jsx` (group, members,
+    event, calendar, friends, past crews, shared list, contributions, manage areas, listed areas, conditions, about,
+    vouches given, notifications on a phone, profile, résumé, mutual friends, trip report); forms and pickers are
+    never reopened. Going anywhere else (a tab, a climb, a chat, a crew, another account) forgets it, a climber you
+    just blocked is not reopened, nor a trip report whose log you just edited. `openRoute` and `openDm` keep a
+    snapshot, so a climb's or a chat's ← Back brings back the popup it was opened from. Sheets that draw over their
+    page (a vouch, a content report, an appeal, editing your topo line, a profile over a group or event) leave it
+    open, which also keeps its scroll; a page that has to reopen opens at its top. Not covered: an area page opened
+    from an event's place, and lists held in a component's own state (a photo viewer's *Open climb*).
   - **On a route page the phone's top bar names the climb** (owner 2026-12-16: "add the name of the climb and
     specific last area tree name ... at the top of every tab on the route as you scroll down ... squeeze the top
     right buttons further right"). `_rtHead` in `ClimbMatch.jsx` (phone, `tab==="routes"`, a `selRoute`): beside
