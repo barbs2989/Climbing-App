@@ -2,7 +2,7 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 10,
-  "last_processed_id": "wa_chair_peak_west_ridge",
+  "last_processed_id": "wa_chimney_rock_east_face_direct",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
   "pass_note": "wa_chair_peak_east_face's fa (\"Don Blair and Art Winder, Sept 30 1933\") was cross-route contamination from Chimney Rock's real 1930 East Face FA (Forest Farr/Art Winder/Laurence Byington) -- nulled since OpenBeta itself lists this route's FA as unknown and no source ties Don Blair to Chair Peak. wa_chair_peak_south_ridge and wa_chair_peak_southeast_face flagged together: both near-empty rows (Class 2 / Steep Snow) where every reachable source describes Chair Peak's standard scramble as ONE route (SummitPost's 'Southeast Face', class 3-4 / Mountaineers' 'South Shoulder', Technical 5) -- unclear whether ours are genuine distinct variations or a mis-split/mis-graded version of the one documented line; needs guidebook access, not a guess.",
@@ -13071,6 +13071,25 @@
       "clean": 4,
       "sql_file": "audits/sql/2026-12-24-batch-654.sql",
       "note": "wa_chair_peak_east_face's fa (\"Don Blair and Art Winder, Sept 30 1933\") was cross-route contamination from Chimney Rock's real 1930 East Face FA (Forest Farr/Art Winder/Laurence Byington) -- nulled since OpenBeta itself lists this route's FA as unknown and no source ties Don Blair to Chair Peak. wa_chair_peak_south_ridge and wa_chair_peak_southeast_face flagged together: both near-empty rows (Class 2 / Steep Snow) where every reachable source describes Chair Peak's standard scramble as ONE route (SummitPost's 'Southeast Face', class 3-4 / Mountaineers' 'South Shoulder', Technical 5) -- unclear whether ours are genuine distinct variations or a mis-split/mis-graded version of the one documented line; needs guidebook access, not a guess."
+    },
+    {
+      "batch_number": 655,
+      "date": "2026-12-24",
+      "pass": 10,
+      "route_ids": [
+        "wa_chalangin_peak_little_giant_pass_luahna_col",
+        "wa_chelan_butte_chelan_butte_trail",
+        "wa_chianti_spire_east_face",
+        "wa_chianti_spire_lichen_bouquet",
+        "wa_chianti_spire_north_face",
+        "wa_chimney_peak_the_chimney",
+        "wa_chimney_rock_east_face_direct"
+      ],
+      "confirmed_errors_fixed": 3,
+      "flagged_for_human_review": 1,
+      "clean": 3,
+      "sql_file": "audits/sql/2026-12-24-batch-655.sql",
+      "note": "wa_chianti_spire_east_face, wa_chianti_spire_lichen_bouquet and wa_chianti_spire_north_face all stored highPointFt=8459, but the area row itself (wa_chianti_spire) already has elevationFt=8400, and two independent outside sources (SummitPost, Mountain Project) both give 8,400 ft; no source found gives 8,459 -- fixed all three to 8400. wa_chianti_spire_north_face's own fa (Hieb/Maki, Sept 1952) and grade (II 5.6) independently confirmed via a 1953 AAC report and SummitPost, so only its highPointFt needed the fix. wa_chianti_spire_lichen_bouquet also carries an unresolved question alongside its fix: SummitPost credits the FA to 'A. Kearney and M. Houston' (1989), while our fa field reads 'Alan Kearney, John Culberson, and Shaun Kelley' -- date and grade (5.9) agree, but the second/third climber names conflict with the one source found; left as stored rather than guessing. wa_chimney_peak_the_chimney confirmed clean: fa (Mike Banner and Vern Johnson, 1970) and grade 5.3 match Wikipedia's Chimney Peak article exactly, and the peak's 6917 ft elevation matches too. wa_chalangin_peak_little_giant_pass_luahna_col confirmed clean: 8371 ft elevation matches a CountryHighPoints LiDAR/dGPS survey (8370.7 ft) almost exactly; noted but not fixed -- a WTA page reports the Chiwawa River Road (FR 6200) approach closed for the Little Giant Fire as of mid-2026, a transient access condition rather than a stored-data error. wa_chelan_butte_chelan_butte_trail confirmed clean: already carries its own hedged corrections note on the elevation/gain spread, which matches what outside sources show; nothing to add. Flagged (1): wa_chimney_rock_east_face_direct's stored pitches=9 conflicts with Mountain Project's area listing of 7 pitches for this same route (Mountaineers.org and SummitPost don't give a total count) -- needs a guidebook (Beckey's Cascade Alpine Guide) or AAJ check to settle, not a guess."
     }
   ],
   "outage_runs": [

@@ -44065,3 +44065,21 @@ Network notes: mountainproject.com and open-tacos (OpenBeta's own site) were unr
 SQL: `audits/sql/2026-12-24-batch-654.sql` (1 statement, passed `check:sql -- --table routes`).
 
 Next batch continues id-ascending from `wa_chair_peak_west_ridge`.
+
+## Batch 655 — 2026-12-24 (pass 10)
+
+Routes: wa_chalangin_peak_little_giant_pass_luahna_col, wa_chelan_butte_chelan_butte_trail, wa_chianti_spire_east_face, wa_chianti_spire_lichen_bouquet, wa_chianti_spire_north_face, wa_chimney_peak_the_chimney, wa_chimney_rock_east_face_direct.
+
+**Fixed (3):** wa_chianti_spire_east_face, wa_chianti_spire_lichen_bouquet and wa_chianti_spire_north_face all stored `high_point_ft = 8459`, but the area row itself (wa_chianti_spire) already stores `elevation_ft = 8400`, and two independent outside sources — SummitPost's Chianti Spire page and Mountain Project — both give 8,400 ft (USGS-map resolution); no source found gives 8,459 ft for this peak. Updated all three routes to 8400 to match the area and both outside sources.
+
+**Clean (3):** wa_chianti_spire_north_face's `fa` (Joe Hieb and Art Maki, September 1952) and grade (II 5.6) both confirmed via a 1953 American Alpine Club report and SummitPost (SummitPost calls it the easiest reported line Beckey documented). wa_chimney_peak_the_chimney's `fa` (Mike Banner and Vern Johnson, 1970) and grade (5.3) match Wikipedia's Chimney Peak article exactly, and the peak's 6,917 ft elevation matches too. wa_chalangin_peak_little_giant_pass_luahna_col's 8,371 ft elevation matches a CountryHighPoints LiDAR/dGPS survey (8,370.7 ft) almost exactly; noted in passing but not treated as a data error — a WTA page reports the Chiwawa River Road (FR 6200) approach closed since mid-2026 for the Little Giant Fire, which is a transient access condition, not a stored fact to fix. wa_chelan_butte_chelan_butte_trail is already correctly hedged: its own `corrections` field already explains the elevation/gain spread across sources, and nothing found here changes that.
+
+**Flagged for human review (1):**
+- wa_chimney_rock_east_face_direct's stored `pitches = 9` conflicts with Mountain Project's area listing of 7 pitches for this same route (Mountaineers.org describes only the final 3 pitches from Key Ledge to the summit and gives no total; SummitPost gives no pitch count either). Left as stored rather than guessing which is right — needs a guidebook (Beckey's Cascade Alpine Guide) or AAJ check.
+- Also noted but not separately counted: wa_chianti_spire_lichen_bouquet's `fa` ("Alan Kearney, John Culberson, and Shaun Kelley") conflicts with the one source found that names a party for this specific route — SummitPost credits "A. Kearney and M. Houston" (1989). Date (1989) and grade (5.9) agree across both; only the second/third climber names differ. Left as stored.
+
+wa_chimney_rock_east_face_direct's FA ("Cornelius Molenaar, Elvis R. Johnson, 1954") could not be confirmed OR contradicted by any source found (Mountain Project, Mountaineers.org and SummitPost all describe the route without naming its first-ascent party) — left alone per the audit's own rule against flagging what can't be checked either way.
+
+SQL: `audits/sql/2026-12-24-batch-655.sql` (3 statements, passed `check:sql`).
+
+Next batch continues id-ascending from `wa_chimney_rock_east_face_direct`.
