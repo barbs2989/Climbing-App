@@ -381,7 +381,8 @@ for (const d of [...CRAG, "alpine"]) {
 //    as "Not on file yet" with an "Add what you know" link — a placeholder for climbers to fill, never
 //    an "unknown" that reads as a fact, and never a value the route does not have. Facts the
 //    discipline does not have (bolts on a boulder, landing on a sport line) and facts that are not
-//    a discipline question (Reputation, Also called, Variations, FFA/FWA, Sun, Descent) stay absent.
+//    a discipline question (Also called, Variations, FFA/FWA, Sun, Descent) stay absent.
+//    REPUTATION (guide_stars) is on no route at all since 2026-12-24 (owner): the enriched case fails if it returns.
 //    Still: no "Season TBD", and a crag route's breakdown/climate render on Overview.
 {
   const FACT_LABELS = ["Reputation", "Bolts", "Descent", "Aspect", "Season", "Also called", "Variations", "First Free Ascent", "First Winter Ascent", "Sun", "Wet", "Rock quality", "Fixed gear"];
@@ -502,12 +503,13 @@ for (const d of [...CRAG, "alpine"]) {
       altNames: ["ZZALTNAMEZZ"], variations: ["ZZVARIATIONZZ 5.11a"], fa: "A. Climber 1970", ffa: "B. Free 1980", fwa: "C. Winter 1990" };
     const html = factsHtml(r, d);
     const t = text(html), sg = segs(html);
-    const want = ["Reputation", "Bolts", "Descent", "Also called", "Variations", "First Free Ascent", "First Winter Ascent"].filter((l) => !sg.includes(l));
+    const want = ["Bolts", "Descent", "Also called", "Variations", "First Free Ascent", "First Winter Ascent"].filter((l) => !sg.includes(l));
     // Aspect and Season are NOT facts rows (2026-11-25): ASPECT & SUN and SEASON state them, once.
     const dupRows = ["Aspect", "Season", "Sun"].filter((l) => sg.includes(l));
     if (want.length) fail(`enriched ${d} route: ROUTE FACTS is missing ${want.join(", ")}`);
     else if (dupRows.length) fail(`enriched ${d} route: ${dupRows.join(", ")} is a facts row again — ASPECT & SUN / SEASON state it`);
-    else if (!t.includes("★★★☆") || !t.includes("ZZALTNAMEZZ") || !t.includes("ZZVARIATIONZZ 5.11a") || !t.includes("B. Free 1980") || !t.includes("C. Winter 1990"))
+    else if (sg.includes("Reputation") || t.includes("★★★☆")) fail(`enriched ${d} route: the guidebook stars are drawn again — the owner removed Reputation (2026-12-24)`);
+    else if (!t.includes("ZZALTNAMEZZ") || !t.includes("ZZVARIATIONZZ 5.11a") || !t.includes("B. Free 1980") || !t.includes("C. Winter 1990"))
       fail(`enriched ${d} route: a ROUTE FACTS label rendered without its value`);
     else ok(`enriched ${d} route: every ROUTE FACTS row renders with its value`);
     // Aid's SEASON moved to its Conditions tab with the merge (owner, 2026-12-02); it used to sit on Overview.
