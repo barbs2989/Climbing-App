@@ -1,0 +1,36 @@
+{
+ "vt_creature_rock_boulders": {
+  "_expect": {
+   "name": "Creature Rock Boulders",
+   "region": "Vermont"
+  },
+  "blurb": "Creature Rock Boulders is a compact bouldering area in southern Vermont, named for Creature Rock, the main cluster of massive blocks and a notable geological anomaly. Elsewhere the boulders run from small to medium, and there are plenty of those, though the area as a whole is not large. The rock is of high quality. Every climb is a boulder problem, with V6 and V7 making up much of what is here.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111156275/creature-rock-boulders",
+    "https://www.mountainproject.com/area/119511114/creature-rock"
+   ]
+  }
+ },
+ "vt_rivendell": {
+  "_expect": {
+   "name": "Rivendell",
+   "region": "Vermont"
+  },
+  "blurb": "Rivendell is a small bouldering area on the river at Bartlett Falls, near Bristol in central Vermont, with boulders on both banks. The rock is quartzite, and it is very slick. The Trolls Boulder holds the most climbs. Breakfast Boulder presents an overhanging prow close to the water, while The Gollum Boulder is a short block only about four feet high, and Hobbit Wall adds one more line.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123088712/rivendell",
+    "https://www.mountainproject.com/area/123088733/breakfast-boulder",
+    "https://www.mountainproject.com/area/124330168/the-gollum-boulder",
+    "https://www.mountainproject.com/area/117758479/bartlett-falls"
+   ]
+  }
+ },
+ "_skipped": {
+  "vt_debris_field_right": "the region page and a sub-boulder page support only size and position of the boulders, too little for 60 words",
+  "vt_lily_slabs": "no two readable pages about it; the other material is a login guide page and a machine-generated page",
+  "vt_mt_hor_slabs": "wrapper region that holds only Lily Slabs, another input region",
+  "vt_warm_up_boulders": "the sub-boulder page adds one minor fact and the area page alone gives too little for 60 words"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "ca_calico_mountains": {
+  "_expect": { "name": "Calico Mountains", "region": "California" },
+  "blurb": "The Calico Mountains rise near Barstow in California's High Desert. Climbers have explored little of this colorful range, and only a scattering of its features lend themselves to climbing. Most of the routes are top-ropes, joined by a little traditional climbing, with rated lines around 5.10. Family Feud holds the most climbs. It is a short bluff, roughly 15 meters high, set low in the hills on the western side of Calico Mountain. Its rock is very hard and heavily fractured, with good room for fingertips, and differs from much of the rest of the range. Because it faces west, the bluff can be climbed for nearly the whole year, ideally early in the day during summer and around noon in winter. Monolith is another proposition altogether. This bold buttress sticks out from a nameless rim on the north side of the peak, and its cliff, about 400 feet tall, remains mostly untouched.",
+  "review": { "sources": ["https://www.mountainproject.com/area/117363954/calico-mountains", "https://www.mountainproject.com/area/119951738/family-feud"] }
+ },
+ "_skipped": {
+  "ca_calabasas_peak": "only one fetched page covers climbing there; the trail and summit pages found never mention climbing",
+  "ca_campfire_boulders": "the only page fetched under this name is an Oregon area; no pages for the Catacombs boulders of this name",
+  "ca_campsite_2_gully": "only one page about the gully; other results cover the campground, not climbing there",
+  "ca_casa_diablo_bouldering": "only a one-line area page; other pages are about the parent mountain or unrelated boulders",
+  "ca_castle_lake": "only one fetched area page; other pages are about a single boulder or Castle Crags, and the land agency page refused the fetch"
+ }
+}

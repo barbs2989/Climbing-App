@@ -1,0 +1,35 @@
+{
+ "ut_gold_bar_canyon": {
+  "_expect": {
+   "name": "Gold Bar Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Gold Bar Canyon opens off Potash Road near Moab. Climbing is split among three formations: the towers Sandy's Toe (Tower) and Mr. Potato Head (tower), and a wall called Flintstone Rock. All of it is trad, and half of the climbs are rated 5.11. Sandy's Toe (Tower) is a small spire with enjoyable climbing and holds the most climbs of the three. At Flintstone Rock the stone is Navajo sandstone that runs somewhat soft but remains serviceable.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108042330/gold-bar-canyon",
+    "https://www.mountainproject.com/area/108095477/flintstone-rock",
+    "https://www.mountainproject.com/area/108042408/sandys-toe-tower"
+   ]
+  }
+ },
+ "ut_hunter_canyon": {
+  "_expect": {
+   "name": "Hunter Canyon",
+   "region": "Utah"
+  },
+  "blurb": "Hunter Canyon is a side canyon in the Kane Springs Canyon area near Moab. The chief draw is a group of three towers farther up the canyon, and there are also some routes down at its mouth. Most of the climbing is trad, with one sport route and a little bouldering mixed in, and half of the climbs are rated 5.10. The towers have a varied mix of climbing that includes a moderate trad line. The Campground Area and Three towers hold three climbs each.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111932581/hunter-canyon",
+    "https://www.mountainproject.com/area/111933398/three-towers"
+   ]
+  }
+ },
+ "_skipped": {
+  "ut_farmington_canyon_boulders": "Wrapper region that holds only one other input region (Playground Boulder).",
+  "ut_foothill_area": "Its only sub-area is an H-Rock boulder, and the city has restricted climbing on H-Rock until restoration is finished.",
+  "ut_high_creek_canyon": "No page found about climbing in High Creek Canyon as a whole; only single-boulder or single-peak pages and valley-wide pages.",
+  "ut_hueco_wall_area": "Only the parent Haven page and pages about single sub-area walls or boulders; no two pages about this area."
+ }
+}
