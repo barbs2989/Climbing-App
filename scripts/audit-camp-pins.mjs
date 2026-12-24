@@ -37,7 +37,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 import { fileURLToPath } from "url";
-import { SUPABASE_URL, anonKey, headers } from "./lib/supabase-env.mjs";
+import { SUPABASE_URL, anonKey, headers, selectAll } from "./lib/supabase-env.mjs";
 import { recordedTrackPts, pointOf } from "../lib/track.js";
 import { unresolvable } from "./lib/camp-names.mjs";
 import { distanceToTrackM, trackLine } from "./lib/track-geometry.mjs";
@@ -60,7 +60,7 @@ const { campSites, samePlaceCamp } = createRequire(import.meta.url)(out);
 
 const H = headers(anonKey());
 let scanFailed = false;
-async function q(p, opts) {
+async function q(p) {
   for (let t = 0; t < 4; t++) {
     try {
       const r = await fetch(`${SUPABASE_URL}/rest/v1/${p}`, { headers: H, signal: AbortSignal.timeout(60000) });
@@ -68,7 +68,6 @@ async function q(p, opts) {
     } catch { /* backed off below */ }
     await new Promise((res) => setTimeout(res, 15000 * (t + 1)));
   }
-  if (opts && opts.soft) { scanFailed = true; return null; }
   console.log(`FAIL: read failed (${p.slice(0, 80)}) — this is NOT "every camp is pinned".`);
   process.exit(1);
 }
@@ -81,10 +80,9 @@ async function q(p, opts) {
 // the set of camp-bearing routes changes only when camps are added, and every row is still read live.
 const IDS_CACHE = (() => { const i = argv.indexOf("--ids-cache"); return i >= 0 ? argv[i + 1] : null; })();
 async function scanIds() {
-  return [...new Set([
-    ...(await q(`routes?select=id&bivy=not.is.null&limit=5000`, { soft: true }) || []).map((r) => r.id),
-    ...(await q(`routes?select=id&waypoints=cs.${encodeURIComponent('[{"type":"Campsite"}]')}&limit=5000`, { soft: true }) || []).map((r) => r.id),
-  ])];
+  const scan = (filter) => selectAll("routes", "id", filter, { pageSize: 1000 }).catch(() => { scanFailed = true; return []; }); // to the END, not the first 1,000
+  const rows = [...await scan("bivy=not.is.null"), ...await scan(`waypoints=cs.${encodeURIComponent('[{"type":"Campsite"}]')}`)];
+  return [...new Set(rows.map((r) => r.id))];
 }
 let ids = await scanIds();
 if (scanFailed) {

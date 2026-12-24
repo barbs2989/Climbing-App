@@ -13,6 +13,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     runs, so never a ReferenceError; `check:types` answers whether it resolves. An identifier inside
     `x as T`, `x!` or `x satisfies T` is still checked: those wrap a value, and a bare unbound name
     there is a real runtime read.
+  - **A value read before its `const` (the dead zone), also inside a callback that runs during the render (2026-12-24).**
+    The plain form was covered since #1206. Home then went blank for every account whose crew had a recent join, on a
+    read inside a `useMemo`, which the guard skipped as "runs later". It now looks through functions that run where they
+    are written: `useMemo`, the starting value of `useState` / `useReducer`, an immediately-run function, and array-method
+    callbacks (that read sat in a `forEach` inside the `useMemo`; without them the guard still missed it). Proof: on the
+    code before that fix it reports exactly `crewMemberById`, and on today's nothing. It cannot see a value read by a
+    named function that is then called too early.
 - **`check:boot`** compares the inline boot placeholder in `index.html` (the app
   shell painted while the bundle loads) against the real `NAV` array. It is a
   hand-copy, so a renamed or reordered tab would otherwise flicker stale chrome

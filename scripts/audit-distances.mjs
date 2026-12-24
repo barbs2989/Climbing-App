@@ -28,7 +28,7 @@
 // column and dies on the anon role's 3s statement_timeout with a 57014.
 
 import fs from "node:fs";
-import { selectAll, SUPABASE_URL, anonKey, headers } from "./lib/supabase-env.mjs";
+import { selectAll, selectAllIn } from "./lib/supabase-env.mjs";
 
 const KM_PER_MI = 1.60934;
 
@@ -70,13 +70,7 @@ const areaById = new Map(areas.map(a => [a.id, a]));
 const COLS = "id,name,area_id,dist_km,gain_ft,discipline";
 const routes = [];
 const ids = areas.map(a => a.id);
-for (let i = 0; i < ids.length; i += 80) {
-  const chunk = ids.slice(i, i + 80).map(x => `"${x}"`).join(",");
-  const url = `${SUPABASE_URL}/rest/v1/routes?select=${COLS}&area_id=in.(${encodeURIComponent(chunk)})&limit=2000`;
-  const res = await fetch(url, { headers: headers(anonKey()) });
-  if (!res.ok) throw new Error(`GET routes chunk ${i} -> ${res.status} ${(await res.text()).slice(0, 200)}`);
-  routes.push(...await res.json());
-}
+routes.push(...await selectAllIn("routes", COLS, "area_id", ids));
 
 const withDist = routes.filter(r => r.dist_km != null && Number(r.dist_km) > 0);
 const peakOf = r => areaById.get(r.area_id)?.name || r.area_id;

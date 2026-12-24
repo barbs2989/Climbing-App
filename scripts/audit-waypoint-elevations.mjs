@@ -1,4 +1,3 @@
-import { fileURLToPath } from "node:url";
 // Does each waypoint sit at the height it says it does?
 //
 // THE THREE EXISTING WAYPOINT AUDITS ARE ALL TRACK-RELATIVE. `audit:waypoints` and
@@ -64,18 +63,10 @@ import { fileURLToPath } from "node:url";
 //   npm run audit:waypoint-elevations -- --sample 400 # a random subset, to see the distribution
 //   npm run audit:waypoint-elevations -- --type Trailhead
 //   npm run audit:waypoint-elevations -- --ground     # terrain sets the tolerance, not a constant
-import { readFileSync } from "node:fs";
+import { selectAll } from "./lib/supabase-env.mjs";
 import { elevationAt, selfTest } from "./lib/terrain.mjs";
 import { boxGrid } from "./lib/ground-box.mjs";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
-const env = {};
-for (const f of [".env.local", ".env"]) {
-  try { for (const l of readFileSync(root + f, "utf8").split("\n")) {
-    const m = l.match(/^([A-Z_]+)=(.*)$/); if (m && !(m[1] in env)) env[m[1]] = m[2].trim(); } } catch {}
-}
-const URL_ = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_ANON_KEY;
-if (!URL_ || !KEY) { console.error("no Supabase url/anon key — failing closed"); process.exit(1); }
 
 const argv = process.argv.slice(2);
 const arg = n => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null; };
@@ -112,17 +103,10 @@ function boxVerdict(elevRaw, samples) {
 /** The 9 points bounding what rounding and placement slop together could explain. */
 const boxOf = (lat, lng, type) => boxGrid(lat, lng, SLOP_M(type));
 
-async function get(p, tries = 5) {
-  for (let a = 0; a < tries; a++) {
-    try { const r = await fetch(`${URL_}/rest/v1/${p}`, { headers: { apikey: KEY, Authorization: "Bearer " + KEY } });
-      if (r.ok) return r.json(); if (a === tries - 1) return { __err: String(r.status) }; }
-    catch (e) { if (a === tries - 1) return { __err: e.message }; }
-    await new Promise(s => setTimeout(s, 500 * 2 ** a));
-  }
-}
-
-const rows = await get(`routes?select=id,discipline,waypoints&discipline=in.(alpine,mountaineering,scrambling)&waypoints=not.is.null&limit=3000`);
-if (rows.__err || !rows.length) { console.error("READ FAILED / EMPTY — failing closed", rows.__err || ""); process.exit(1); }
+// selectAll reads to the END: this asked once for 3,000 rows and got the server's cap of 1,000, half the catalog.
+const rows = await selectAll("routes", "id,discipline,waypoints",
+  "discipline=in.(alpine,mountaineering,scrambling)&waypoints=not.is.null", { pageSize: 200 });
+if (!rows.length) { console.error("READ EMPTY — failing closed"); process.exit(1); }
 
 let pins = [];
 for (const r of rows) for (const w of (Array.isArray(r.waypoints) ? r.waypoints : []))

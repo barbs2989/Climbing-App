@@ -20,7 +20,7 @@
 // often differ because one figure is one-way and the other round trip — which is a data bug
 // worth fixing, but on its own it doesn't prove the rows are duplicates.
 
-import { selectAll, SUPABASE_URL, anonKey, headers } from "./lib/supabase-env.mjs";
+import { selectAll, selectAllIn } from "./lib/supabase-env.mjs";
 
 const STOP = new Set(["the","a","of","route","climb","via","and"]);
 
@@ -82,14 +82,7 @@ console.log(`${waPeaks.length} WA peak areas\n`);
 // their area rather than their own prefix.
 const all = [];
 const peakIds = waPeaks.map(a => a.id);
-for (let i = 0; i < peakIds.length; i += 80) {
-  const chunk = peakIds.slice(i, i + 80).map(x => `"${x}"`).join(",");
-  const url = `${SUPABASE_URL}/rest/v1/routes?select=${encodeURIComponent(`id,name,area_id,${FIELDS.join(",")}`)}` +
-    `&area_id=in.(${encodeURIComponent(chunk)})&limit=2000`;
-  const res = await fetch(url, { headers: headers(anonKey()) });
-  if (!res.ok) throw new Error(`GET routes chunk ${i} -> ${res.status} ${(await res.text()).slice(0, 200)}`);
-  all.push(...await res.json());
-}
+all.push(...await selectAllIn("routes", encodeURIComponent(`id,name,area_id,${FIELDS.join(",")}`), "area_id", peakIds));
 
 const byArea = {};
 for (const r of all) {
