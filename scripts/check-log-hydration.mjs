@@ -229,7 +229,6 @@ if (rdRead.size < 10) fail(`RouteDetail's hydration parsed to only ${rdRead.size
 //                 2026-10-15 TripReport drew the ROUTE's line under a GPS TRACK heading
 //                 instead, which read as the reporter's own recording.)
 const ROUTE_THIN = new Map([
-  ["trip_report_visibility", "RLS (0081) decides which rows come back; the page never re-filters"],
   ["crew_id", "the log<->crew link is never set on save, and a report card is not crew-scoped"],
   ["grade_vote", "a grade vote is COUNTED, never attributed (0661): route_stats returns counts per grade with no names, and a report card under the reporter's name would attribute it; the route page reads votes only through route_stats' grade_votes (lib/RouteStats.jsx)"],
 ]);

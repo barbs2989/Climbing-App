@@ -8,9 +8,10 @@ type PartnerSearchProps = ComponentProps<typeof PartnerSearch>;
 /** Everything Crews › Find hands its search that does not depend on the place: the crews, the climber cards' actions, your listings. App builds it once (`findKit`) and the route and area pages pass it down unchanged. */
 export type PlaceFindKit = Omit<PartnerSearchProps, "place" | "onStartHere">;
 /** The one place this search is set to: a climb (peak and alpine routes), or an area (a crag, wall, range…; a crag route's own crag). */
-export type PlaceFindPlace =
+/** `skillRoute`: the route whose page this is, so the cards show the skills it asks for. Set for a crag route too, whose search is its crag. */
+export type PlaceFindPlace = { skillRoute?: { discipline?: string | null; partnerRequirements?: unknown } | null } & (
   | { mode: "route"; route: { id: string; name: string; [k: string]: unknown }; limit?: number }
-  | { mode: "area"; area: { id: string; name: string; areaType?: string | null }; limit?: number };
+  | { mode: "area"; area: { id: string; name: string; areaType?: string | null }; limit?: number });
 /** What Start a crew here hands back: the climb or the area, as Crews › Find hands it to App. */
 export type PlaceFindStart = { kind: "route"; route: { id: string; name: string } } | { kind: "area"; area: { id: string; name: string; areaType?: string | null } } | null;
 

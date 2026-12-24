@@ -24,14 +24,8 @@ export interface TrailheadCardProps {
   onEdit?: (() => void) | null;
 }
 
-/* Moved verbatim from RouteDetail.jsx; only the types were added.
-   The trailhead was one line of text — `Trailhead: Killen Creek Trailhead (Trail #113,
-   FR-2329)` — followed by prose. Everything else the row already knew was somewhere else or
-   nowhere: the coordinates (650 routes carry trailheadLat/Lng and none of them rendered as a
-   number you could read out or paste into a GPS). The card is the trailhead's name, its driving
-   directions, and one compact row: Google Maps and Apple Maps (the same destination) + the copyable coordinates. Elevation and
-   approach figures live in TECH STATS and are not repeated here. */
-export default function TrailheadCard({route,onEdit}: TrailheadCardProps){
+/** What the trailhead card says, worked out once: the card draws it and the printed route sheet (lib/routeSheet.js) prints it. */
+export function trailheadInfo(route: TrailheadCardProps["route"]){
   const al=route.approachLogistics||{};
   const wp=(route.waypoints||[]).find(w=>wpIs(w,"Trailhead"))||null;
   /* THE DESTINATION COMES FROM trailheadPoint(), THE SAME FUNCTION THE MAP AND BOTH "Directions
@@ -95,6 +89,17 @@ export default function TrailheadCard({route,onEdit}: TrailheadCardProps){
      A blank fact is simply left out; nothing is guessed. ACCESS & REGULATIONS keeps the pass's full
      terms (prices, what it covers); this row is its name, where the climber parks. */
   const facts=([["Parking pass",al.trailheadPass],["Parking",al.trailheadParking],["Toilet and water",al.trailheadFacilities]] as [string,string|null|undefined][]).map(function(f): [string,string]{return [f[0],typeof f[1]==="string"?f[1].trim():""];}).filter(function(f){return !!f[1];});
+  return {al,name,dir,dup,dirIsOther:_dirIsOther,facts,lat,lng,hasCoord};
+}
+/* Moved verbatim from RouteDetail.jsx; only the types were added.
+   The trailhead was one line of text — `Trailhead: Killen Creek Trailhead (Trail #113,
+   FR-2329)` — followed by prose. Everything else the row already knew was somewhere else or
+   nowhere: the coordinates (650 routes carry trailheadLat/Lng and none of them rendered as a
+   number you could read out or paste into a GPS). The card is the trailhead's name, its driving
+   directions, and one compact row: Google Maps and Apple Maps (the same destination) + the copyable coordinates. Elevation and
+   approach figures live in TECH STATS and are not repeated here. */
+export default function TrailheadCard({route,onEdit}: TrailheadCardProps){
+  const {al,name,dir,dup,dirIsOther:_dirIsOther,facts,lat,lng,hasCoord}=trailheadInfo(route);
   const thLink: CSSProperties={flex:"1 1 0",display:"flex",alignItems:"center",justifyContent:"center",boxSizing:"border-box",minHeight:44,padding:"8px 12px",borderRadius:8,border:"1px solid "+C.greenDim,background:C.greenBg,color:C.green,fontSize:12.5,fontWeight:700,textDecoration:"none",whiteSpace:"nowrap"};
   return <div style={{background:C.surface,borderRadius:12,padding:"12px 16px",border:"1px solid "+C.border,marginTop:12,marginBottom:12}}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8,marginBottom:10}}>

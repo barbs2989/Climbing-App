@@ -21,8 +21,8 @@ export interface PartnerRequirementsPanelProps {
 /* A stored FIELD NAME is not words (owner check 2026-11-18): Baker's North Ridge printed "packWeight: 35-45 lb" in Fitness specs.
    A spec stored as fields gets one line per field under a readable label (packWeight -> Pack weight, hiking -> Hiking), and a
    camelCase label written inside a plain-text spec is turned into words the same way. */
-function fieldLabel(k: string): string { const w = String(k).replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").trim().toLowerCase(); return w ? w.charAt(0).toUpperCase() + w.slice(1) : k; }
-function fitnessText(t: string): string { return String(t).replace(/\b([a-z]+[A-Z][A-Za-z]*):/g, function (_m: string, k: string) { return fieldLabel(k) + ":"; }); }
+export function fieldLabel(k: string): string { const w = String(k).replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").trim().toLowerCase(); return w ? w.charAt(0).toUpperCase() + w.slice(1) : k; }
+export function fitnessText(t: string): string { return String(t).replace(/\b([a-z]+[A-Z][A-Za-z]*):/g, function (_m: string, k: string) { return fieldLabel(k) + ":"; }); }
 
 export default function PartnerRequirementsPanel({route, C, ActionIcon, mySkills, onEdit, title}: PartnerRequirementsPanelProps) {
   const LBL={fontSize:10,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.6}; /* = core's SUB_LABEL, from this panel's own C prop */

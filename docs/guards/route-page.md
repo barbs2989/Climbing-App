@@ -1423,6 +1423,20 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **Trap met (the merge tool):** `supabase db query` prints the SQL error on STDOUT and only "Initialising
     login role..." on stderr; reading stderr turned a refused pair into an unexplained stop.
 
+- **`check:route-sheet`** (owner's note, 2026-12-24: the PDF "needs to share all the details it only shows a little bit
+  now") guards *Save as PDF* on a climb. It bundles `lib/routeSheet.js` with esbuild and prints a synthetic mountain route
+  whose every field holds its own token, a crag route and a bare one: each token must reach the page, a heading never
+  stands over nothing, nothing prints undefined/null/NaN, stored text is escaped, lengths follow the units, a failed read
+  is SAID, and the window opens before the first await. PRIVACY: the page leaves the app, so no reporter is named and only
+  a report marked public prints its words (`_vis` from `tripRowToActivity`, `visibility` on your own); a stored report
+  that does not say is treated as not public.
+  - **A field added to the route page is NOT added here by itself.** Add it to `routeSheet.js` and give it a token in the
+    guard's `peak` or `crag`. Rows a card works out come from the card's own exported function (`accessRows`,
+    `summitLegs`, `trailheadInfo`, `rackCardLines`, `gearEssentials`, `emergencyFacts`), so those cannot drift.
+  - **What it cannot see.** Whether the PDF LOOKS clean. Print one: Playwright's `page.pdf()` over the bundled sheet with
+    `preferCSSPageSize` gives the real pages. Look for a last page holding only the footer, a heading repeated by its
+    first row, and long text squeezed into a narrow column: all three were there on the first draft.
+
 - **`check:crag-guide`** (2026-12-09, theCrag audit item 3) guards the area page's **Print guide** on a crag or
   wall: `fetchCragGuide` (lib/db-catalog-more.js) reads the areas under it a level at a time and their climbs, and
   `cragGuideHtml` (lib/cragGuide.js) turns them into one printSheet page. The guard bundles cragGuide.js with esbuild
