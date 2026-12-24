@@ -102,7 +102,7 @@ const before = fails;
 const mounts = browser.match(/<AreaLatestReports /g) || [];
 if (mounts.length !== 1) fail(`<AreaLatestReports is mounted ${mounts.length} times on the area page — expected ONE, gated by showsLatestReports`);
 else if (!/showsLatestReports\(area\) \? <AreaLatestReports /.test(browser)) fail("<AreaLatestReports is mounted without the showsLatestReports(area) gate — it would render on a state and on a filing grouping again");
-if (!/\{latestEl \? <AreaHazardLine /.test(browser)) fail("<AreaHazardLine is not mounted behind latestEl — the hazard line would jump to a card that is not on the page, or is gone");
+if (!/\{latestEl \? <AreaReportsLine /.test(browser)) fail("<AreaReportsLine is not mounted behind latestEl — the reports line would jump to a card that is not on the page, or is gone");
 const { showsLatestReports } = await import(pathToFileURL(path.join(ROOT, "lib/areaScope.js")).href);
 for (const [a, want, what] of [
   [{ area_type: "state" }, false, "a state"], [{ area_type: "country" }, false, "a country"], [{ area_type: "world" }, false, "the world"],

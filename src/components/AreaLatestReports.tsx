@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useAreaLatestReports, useAreaLatestReportRows, useProfilesByIds, useRoutesByIds } from "../../lib/db";
 import { tripRowToActivity } from "../../lib/tripReportRow.js";
 import { isHazardTag, RECENT_DAYS, DLOCALE } from "../../ClimbMatchCore.jsx";
+import { areaHazards } from "../../lib/areaHazards.js";
 import { CardHead } from "../../lib/areaBrowserParts.jsx";
 import { clickable } from "../../lib/clickable";
 import { BTN, BTN_SM } from "../../lib/buttonStyles.js";
@@ -19,6 +20,8 @@ export interface AreaLatestReportsProps {
   onOpenRoute: (r: RouteRowRoute) => void;
   /** Opens the trip report or logged climb itself, over this page. Absent: a row offers only its climb. */
   onOpenReport?: (ascent: Record<string, unknown>, route: RouteRowRoute) => void;
+  /** Each new value opens the whole list, unfiltered (AreaReportsLine, near the top of the page). */
+  openAllReq?: number;
   C: typeof Palette;
 }
 
@@ -65,7 +68,7 @@ function ReportNote({ text, C }: { text: string; C: typeof Palette }) {
    over the whole area, and a "See N more" dropdown under the fourth row that opens the rest STEP at a
    time. A row no longer just opens its climb: it opens the trip report or logged climb itself, and
    carries two buttons, one for that and one for the route page. */
-export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, C }: AreaLatestReportsProps) {
+export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, openAllReq = 0, C }: AreaLatestReportsProps) {
   const [sort, setSort] = useState("newest");
   const [disc, setDisc] = useState("");
   const [when, setWhen] = useState("");
@@ -73,6 +76,9 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, C }
   const [kind, setKind] = useState("");
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(FIRST + STEP);
+  // Asked from the top of the page to show every report: open the list and drop the filters, which would hide some.
+  const [seenReq, setSeenReq] = useState(openAllReq);
+  if (openAllReq !== seenReq) { setSeenReq(openAllReq); setDisc(""); setWhen(""); setSince(""); setKind(""); setOpen(true); }
   const filtered = !!(disc || when || kind);
   const q = useAreaLatestReports(area.id, open ? shown : FIRST, { disc, since, sort, kind });
   // The report rows, and (from 0428's `refs`) the climbs and authors, are read together once the ids
@@ -89,12 +95,9 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, C }
   const routesQ = useRoutesByIds(routeIds);
   const profById = useMemo(() => { const m: Record<string, unknown> = {}; ((profQ.data || []) as { id: string }[]).forEach(p => { m[p.id] = p; }); return m; }, [profQ.data]);
   const routeById = useMemo(() => { const m: Record<string, LatestRoute> = {}; ((routesQ.data || []) as LatestRoute[]).forEach(r => { m[r.id] = r; }); return m; }, [routesQ.data]);
-  // Tested as stored, not re-cased: normTag turned the app's "Avy: Low" chip into "Avy: low", which missed
-  // NOT_HAZARD_TAGS and matched the keyword net, so a LOW avalanche rating raised the red badge (audit 2026-11-26).
-  const hazardCount = recentTags.filter(tags => tags.some(t => isHazardTag(String(t)))).length;
-  // WHICH hazards, so the badge can be acted on: each hazard tag and how many recent logs carry it. These are the
-  // anonymous recent_tags (private logs included), so they name no climber and no climb.
-  const hazardTags = useMemo(() => { const m = new Map<string, number>(); recentTags.forEach(tags => { new Set(tags.map(String).filter(t => isHazardTag(t))).forEach(t => m.set(t, (m.get(t) || 0) + 1)); }); return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); }, [recentTags]);
+  // How many recent logs carry a hazard, and WHICH, so the badge can be acted on. Anonymous (private logs included), so
+  // they name no climber and no climb. The reports line near the top of the page counts them the same way.
+  const { count: hazardCount, tags: hazardTags } = useMemo(() => areaHazards(recentTags), [recentTags]);
   const total = (q.data && q.data.total) || 0;
   const totalAll = (q.data && q.data.totalAll) || 0;
   const discCounts = ((q.data && q.data.discs) || {}) as Record<string, number>;
