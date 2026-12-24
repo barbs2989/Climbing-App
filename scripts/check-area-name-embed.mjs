@@ -84,7 +84,7 @@ const EXEMPT = new Map([]);
 
 // Comments stripped first: lib/db.js discusses `areas(...)` in prose and RouteDetail.jsx now
 // explains this very defect in a comment naming `areas(path)`. A scan that read comments would
-// report a phantom — the trap check:ci-cancel and check:crew-member-readers both record.
+// report a phantom — the trap check:ci-cancel and the retired check:crew-member-readers both record.
 // `(^|[^:])` and not `([^:])`: the `[^:]` is there so a URL's `https://` is not treated as a
 // comment, but on its own it CANNOT MATCH AT POSITION 0, so a comment starting a line survived
 // the strip. Injection case 3 caught it — the guard failed on its own documentation.

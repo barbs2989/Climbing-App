@@ -24,7 +24,7 @@
 //
 //   EditProfileScreen  "No certifications added yet" / "No skills added yet" describe `editDraft`,
 //                      a useState(null) seeded when the climber taps Edit. No read to fail.
-//   Calendar           "No events yet" reads `events`, a useState seeded from DEMO_FILLERS.
+//   Calendar           "No events yet" reads `events`, a useState seeded from the old sample-content switch.
 //   AreaTree           "No areas match <query>" is FILTER copy — true of whatever loaded, the same
 //                      reason FriendsList's "No friends match" is deliberately ungated — and it
 //                      reads the seed MOUNTAINS array, which is dead in production anyway.

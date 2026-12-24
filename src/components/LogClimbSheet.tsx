@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import OverlaySkeleton from "./OverlaySkeleton.tsx";
-import { C, MOUNTAINS, cById, pubFirst, ME } from "../../ClimbMatchCore.jsx";
+import { C, MOUNTAINS, pubFirst, ME } from "../../ClimbMatchCore.jsx";
 import { LogAscent } from "../../lib/lazyScreens.js";
 import { deleteLogEntry } from "../../lib/deleteLogEntry.js";
 import { giveVouch, updateVouch, deleteClimbLog } from "../../lib/db";
@@ -87,7 +87,7 @@ export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withd
     const bringBack=function(me: string){stale.forEach(function(old: LogClimbSheetVouch){saved.then(function(logId){if(!logId)throw new Error("the climb did not save");return updateVouch(me,old._targetId,JSON.stringify({ratings:old.ratings,skills:old.skills,text:old.text,wouldClimbAgain:true,practicedOn:old.practicedOn}),{kind:"log",logId:logId}).then(function(){return logId;});}).then(function(lid){setGivenVouches(function(pp2){return pp2.map(function(x: LogClimbSheetVouch){return x===old?Object.assign({},x,{needsClimb:false,wouldClimbAgain:true,route:routeName,climb:{kind:"log",logId:lid,crewId:null,date:date,routeId:null,areaId:null,place:routeName}}):x;});});setTimeout(function(){showToast("Your vouch for "+(old.targetName||"them")+" is showing again, with this climb");},600);}).catch(function(){setTimeout(function(){showToast("Couldn’t bring that vouch back — it still isn’t showing. Open their profile to pick a climb for it.");},700);});});};
     const staleIds=stale.map(function(v: LogClimbSheetVouch){return String(v._targetId);});
     const made: Array<{ id: string | number; first: string; v: LogClimbSheetVouch }>=[];
-    ids.forEach(function(cid){const cl=cById(cid)||(connections||[]).find(function(c){return c.id===cid;});if(!cl)return;const k=String(cl.id);if(live.indexOf(k)>=0||staleIds.indexOf(k)>=0||made.some(function(m){return String(m.id)===k;}))return;made.push({id:cl.id,first:pubFirst(cl),v:{_targetId:cl.id,targetName:cl.name||null,targetAvatar:cl.avatar||null,from:ME.name,avatar:ME.avatar,route:routeName,date:date,ratings:{},skills:[],text:"",wouldClimbAgain:true}});});
+    ids.forEach(function(cid){const cl=(connections||[]).find(function(c){return c.id===cid;});if(!cl)return;const k=String(cl.id);if(live.indexOf(k)>=0||staleIds.indexOf(k)>=0||made.some(function(m){return String(m.id)===k;}))return;made.push({id:cl.id,first:pubFirst(cl),v:{_targetId:cl.id,targetName:cl.name||null,targetAvatar:cl.avatar||null,from:ME.name,avatar:ME.avatar,route:routeName,date:date,ratings:{},skills:[],text:"",wouldClimbAgain:true}});});
     if(!made.length&&!stale.length)return;
     if(made.length)setGivenVouches(function(pp){return made.map(function(m){return m.v;}).concat(pp.map(function(x: LogClimbSheetVouch){return x;}));});
     if(!uid){if(made.length)setTimeout(function(){showToast("Vouch saved on this device — sign in to add it to their record");},600);return;}

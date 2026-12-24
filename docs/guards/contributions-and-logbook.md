@@ -496,7 +496,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `CLIMBERS.find(c=>c.name===nm&&ascent.partnerIds.includes(c.id))` against seed **integer**
     ids, so feeding it uuids takes that branch and returns `null` for **every** partner —
     strictly worse than the name fallback it uses today. The class
-    `check:crew-member-readers` exists for.
+    the retired `check:crew-member-readers` exists for.
   - Scope trap worth knowing: `written` comes from the depth-1 keys of the payload **literal**,
     so the three columns `syncLogToDb` appends conditionally afterwards (`partners`,
     `belayed_by`, `gpx_track`) are not in it. They are tracked by `UNWRITTEN_OK` instead.

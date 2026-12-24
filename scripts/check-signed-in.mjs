@@ -741,7 +741,7 @@ try {
       // is set synchronously by the effect, but the opener itself fires on a 1200ms timer,
       // so reading straight after waitForFunction sees the state before any payload has been
       // evaluated. That reported eventInvite (whose payload is empty here, because `events`
-      // is not DB-backed and sits behind DEMO_FILLERS) as a modal that mounted nothing.
+      // is not DB-backed and sits behind the old sample-content switch) as a modal that mounted nothing.
       // check:zero and check:overlay-scroll settle 3400ms and 2200ms first, which is why
       // only this guard tripped on it.
       const d = await page.evaluate((n) => ({

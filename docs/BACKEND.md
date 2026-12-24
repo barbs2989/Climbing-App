@@ -237,8 +237,8 @@ everything the DB path doesn't cover yet, gated by the `USE_DB` flag (`lib/supab
   `submitContribution`, `dbRouteToCamel`), `lib/DbAreaBrowser.jsx` (area browsing wired into
   the Climbs tab), `lib/auth.js` + `lib/AuthModal.jsx` (real session, real login UI).
 - **Migrated since this list was written**: crews, messages, connections, vouches, the
-  belay-catch ledger and groups are all DB-backed. What still lives in React state is the
-  *seed* data behind `DEMO_FILLERS` and per-session UI state, not the feature.
+  belay-catch ledger and groups are all DB-backed. What still lives in React state is
+  per-session UI state, not the feature.
 - **Realtime**: **started.** `lib/db.js` opens `crews-messages:<crewId>` and
   `messages:<uid>:<partnerId>` channels, and `lib/presence.js` runs `route-presence:<routeId>`.
 - **Storage**: **partly started** — `guide-documents` and `topo-photos` buckets are live in

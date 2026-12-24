@@ -7,7 +7,7 @@ import { BTN_LG, SOLID_FILL } from "./buttonStyles.js";
 import { createPortal } from "react-dom";
 import { useState } from "react";
 import { useLogTrack, useProfilesByIds } from "./db";
-import { appLink, DB_UID, C, CAT, CLIMBERS, FALLBACK_COVER, renderMD, catOf, summitedLog, condGroupsFor, condMetricsFor, fmtDurMin, isHazardTag, isRoadTag, rapSummary, campSummary, campLabel, roadReportOf, climberLine, onImgErr, pubName, realAuthor, seedAuthor, shortDate, useRealAuthors, uDistMi, uElev, uMass, uTempU } from "../ClimbMatchCore.jsx";
+import { appLink, DB_UID, C, CAT, FALLBACK_COVER, renderMD, catOf, summitedLog, condGroupsFor, condMetricsFor, fmtDurMin, isHazardTag, isRoadTag, rapSummary, campSummary, campLabel, roadReportOf, climberLine, onImgErr, pubName, realAuthor, seedAuthor, shortDate, useRealAuthors, uDistMi, uElev, uMass, uTempU } from "../ClimbMatchCore.jsx";
 import PhotoStrip from "../src/components/PhotoStrip.tsx";
 import Stars from "../src/components/Stars.tsx";
 import GPXMap from "../src/components/GPXMap.tsx";
@@ -40,7 +40,7 @@ export default function TripReport({blockedIds,onBlock,ascent,onClose,onViewClim
   const _realPartners=((partnerQ&&partnerQ.data)||[]).filter(p=>(ascent.partnerUids||[]).includes(p.id)&&p.id!==ascent._authorId).map(p=>({id:p.id,name:p.name||"Climber",avatar:p.avatar||"",username:p.username||"",showName:!!p.showName,_real:true}));
   const _realByName={};_realPartners.forEach(p=>{_realByName[pubName(p)]=p;});
   const partners=(ascent.partners||[]).map(pn=>typeof pn==="string"?pn:(pn&&pn.name)||"").filter(Boolean).concat(_realPartners.map(p=>pubName(p)));
-  const matchClimber=nm=>{if(_realByName[nm])return _realByName[nm];if(ascent.partnerIds!=null)return CLIMBERS.find(c=>c.name===nm&&ascent.partnerIds.includes(c.id))||null;const parts=String(nm||"").replace(/\./g,"").trim().split(/\s+/);const f=(parts[0]||"").toLowerCase();const li=(parts[1]||"").charAt(0).toLowerCase();if(!f)return null;return CLIMBERS.find(c=>{const cp=c.name.split(/\s+/);return cp[0].toLowerCase()===f&&(!li||(cp[1]||"").charAt(0).toLowerCase()===li);})||null;};
+  const matchClimber=nm=>_realByName[nm]||null;
   // A partner is a person, not a field of this report: their own showName decides
   // whether their full name is publishable. Free text we cannot resolve to an account
   // carries no preference at all, so it degrades to a first name.

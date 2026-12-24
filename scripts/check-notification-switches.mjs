@@ -16,7 +16,7 @@
 // NOTHING ELSE COULD SEE IT, and the near misses are the point. `check:dead-props` asks about
 // props, and this is a local. `check:visibility-switches` asks whether a switch that governs what
 // OTHERS see persists — these govern only what this browser shows its owner, so that guard
-// declares them out of scope by name. `check:dead-flag-gates` asks whether a constant a false
+// declares them out of scope by name. the retired `check:dead-flag-gates` asks whether a constant a false
 // flag empties feeds some UI; `notifPrefs` is neither. And the settings-persistence census could
 // not see this control group at all: it keys on a string-literal `aria-label`, and these four are
 // rendered from a `.map` with a computed one, so it reported "0 volatile" with four volatile

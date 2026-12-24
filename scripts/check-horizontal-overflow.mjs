@@ -29,7 +29,7 @@ import { NPX, NPX_PRE } from "./lib/npx.mjs";
 //
 // WHY THE SELF-TEST IS NOT OPTIONAL, and why it runs before anything else. The expected
 // result of this check is "no findings" — which is also precisely what a broken detector
-// prints. This repo has that failure on record more than once (`check:dead-flag-gates`
+// prints. This repo has that failure on record more than once (the retired `check:dead-flag-gates`
 // printing ok having loaded no files; `check:overlay-scroll` exiting 0 over a blank app).
 // So the run starts by injecting three shapes into a real page: a plain over-wide box, one
 // pushed out by a fixed `minWidth`, and one inside an `overflow-x:auto` parent. The first

@@ -459,7 +459,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `check:dead-props` asks about props and this is a local. `check:visibility-switches` asks
     whether a switch governing what **others** see persists — and these govern only what this
     browser shows its owner, so that guard excludes them **by name** in `NOT_VISIBILITY`, with a
-    reason that says outright they do not persist either. `check:dead-flag-gates` asks whether a
+    reason that says outright they do not persist either. the retired `check:dead-flag-gates` asks whether a
     constant a false flag empties feeds some UI; `notifPrefs` is neither. And `check:preview-claims`
     asks whether a control **claims a real outcome** — this one claims nothing in words, it just
     silently fails to act.
