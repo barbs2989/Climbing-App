@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Profile › Objectives: tap a climb to open its page** (owner note, 2026-12-24), and *Edit or add objectives* opens your list in the Logbook. The empty space above the Skills and Objectives headings is gone. `src/components/FullProfile.tsx`; see [profile-and-settings](docs/features/profile-and-settings.md).
 - **Profile: home town and years climbing are on one line** (owner note, 2026-12-24): *Salt Lake City, UT · 3yr exp* moved out from beside the photo to its own row under it, starting at the left edge. `src/components/FullProfile.tsx`; see [profile-and-settings](docs/features/profile-and-settings.md).
 - **Ranks: a peak on the ridge says just the total, *9 days*** (owner note, 2026-12-24: "too much info just say total days, not out of"): *days out* and the *12mo* beside it are off the peaks, and the table's heading reads *days · 12mo*. The ridge shows the top three, plus your own place when you are lower. `lib/Leaderboards.jsx`; see [ranks.md](docs/features/ranks.md).
 - **The Edit button is slightly smaller, everywhere it appears** (owner note, 2026-12-24: "make the edit button slightly smaller", on ACCESS & REGULATIONS): 28px tall instead of 32, with a smaller pencil and word; a touch just off it still counts. `lib/areaChrome.jsx`; see [app-shell-and-layout.md](docs/features/app-shell-and-layout.md).
