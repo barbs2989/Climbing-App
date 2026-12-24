@@ -23,7 +23,7 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
 2. Three audits quietly check half, or a quarter, of the data they report on.
 3. Two small switches would stop old mistakes repeating: the one-write-a-second limit can be bypassed, and the
    crash that blanked Home for signed-in climbers in November is one check away from impossible.
-4. The instructions every session starts from describe the app as it was months ago.
+4. Done 2026-12-24 (the instructions every session starts from).
 5. About twenty retired scripts can still overwrite live climbs if run by mistake, and one leftover file
    generates a "wipe the catalog" script.
 
@@ -117,33 +117,6 @@ file, and on the code as it stood the day before the November fix it reports exa
 parallel callers cannot write faster than one a second; and teach `check:refs` one more case: a value read
 inside a callback React runs during render (`useMemo`, a `useState` starting value, an immediately-run
 function) that the same component declares further down.
-
-### 4. The instructions every session starts from are out of date
-
-`CLAUDE.md` is loaded into every session. Parts of it describe the app as it was months ago:
-
-- It says most of the app "still runs on in-memory seed data", that crews, messages, logs and trip reports
-  "live only in React state", and that a new feature should "add seed data" and treat saving as "updating
-  React state". All of that has been untrue since the database work, and it is the opposite of your standing
-  rule of 2026-10-15 that everything must work for real climbers.
-- Its line numbers point at places that no longer exist ("~line 2212" in a file of 1,975 lines; `compat` at
-  "~L1414" is at line 1551 of another file). It says `App` holds "~250" pieces of state (it holds 310), lists a
-  `TrustBadge` component that is gone, and says conditions are weighted by a trust score that no longer exists.
-- It says the tables hold "Washington's full alpine + rock catalog (thousands of routes)"; the catalog is
-  317,182 climbs across 61 states and provinces.
-
-`CURRENT_STATE.md`, which the same file tells every session to read first, is 747 KB. Its own rule says to
-keep about 15 recent changes; it holds about 1,400. The useful index at the top is under 3 KB.
-
-**Why it matters:** every session, including the ones that will do the clean-ups below, starts here. A wrong
-instruction costs more than a wrong line of code because it is repeated in every job.
-**Done looks like:** the Architecture and "Working in this codebase" sections of `CLAUDE.md` rewritten to match
-the code; `CURRENT_STATE.md` cut back to its index plus the latest 15 entries, the rest moved to an archive
-file. **Size:** small to medium. **Risk:** low, but two guards read specific lines of `CLAUDE.md`, so run
-`check:guard-wiring` and `check:screen-lists`. **Can start now.**
-**Note item:** Rewrite the Architecture and "Working in this codebase" sections of `CLAUDE.md` so they match
-the code today (no seed-data instructions, no stale line numbers), and cut `CURRENT_STATE.md` back to its
-index plus the latest 15 changes, moving the rest to an archive file.
 
 ### 5. Delete the leftovers, and disarm the old scripts that can still write
 

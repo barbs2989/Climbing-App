@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-It is loaded into every session, so it holds only what nearly every task needs: the command index,
+It is loaded into every session, so it holds only what nearly every task needs: the everyday commands,
 the architecture, and the working rules. The detail lives in `docs/`:
 
 | Read this | Before you… |
@@ -68,20 +68,20 @@ the maskable icon is a separate, full-bleed file — so read
 
 ## Architecture
 
-This is **ClimbMatch**, a mobile-first social app for finding climbing partners, planning objectives, and sharing route conditions. Nearly all of it lives in three dense JSX files — `ClimbMatch.jsx` (the `App` component), `ClimbMatchCore.jsx` (constants, helpers, presentational components) and `RouteDetail.jsx` (the route page) — plus `EnrichmentPanels.jsx` and the DB-backed modules in `lib/`.
+This is **ClimbMatch**, a mobile-first social app for finding climbing partners, planning objectives, and sharing route conditions. The code is in three places: three dense JSX files at the root — `ClimbMatch.jsx` (the `App` component), `ClimbMatchCore.jsx` (constants, helpers, the larger panels) and `RouteDetail.jsx` (the route page); `src/components/`, where the screens, sheets and smaller pieces now live (about 310 files); and `lib/`, which holds the database layer, the maps and the calculations.
 
 - `index.html` → loads `main.jsx` → renders `<App/>` from `ClimbMatch.jsx`.
-- **`ClimbMatch.jsx` + `ClimbMatchCore.jsx` are essentially the whole app.** `ClimbMatchCore.jsx` holds bands 1-2 (constants, seed data, pure helpers, presentational components — everything that used to sit above `App`); `ClimbMatch.jsx` holds the `App` component and imports the rest from core. Module globals that `App` reassigns (`UNITS`, `DLOCALE`, `RESPONSE_RATES`, toast/celebration timers) are written through `__set_*` shims exported by core, because ESM import bindings are read-only. Both files keep the deliberately dense, single-line-per-declaration style (many `const`s and components packed onto one physical line). Expect very long lines; use `grep -n` with the symbol name rather than scrolling.
+- **`ClimbMatch.jsx` holds the `App` component**: all the shared state, and the switch that picks a screen. It imports bands 1-2 (constants, pure helpers, the larger panels) from `ClimbMatchCore.jsx`. Module globals that `App` reassigns (`UNITS`, `DLOCALE`, `RESPONSE_RATES`, toast/celebration timers) are written through `__set_*` shims exported by core, because ESM import bindings are read-only. Both files keep the deliberately dense, single-line-per-declaration style (many `const`s and components packed onto one physical line). Expect very long lines; use `grep -n` with the symbol name rather than scrolling.
 
 ### A real Supabase backend exists, and nearly everything goes through it
 
-A `USE_DB` flag (`lib/supabase.js`, on when `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY`/`VITE_USE_DB=true` are all set) gates a real DB path: `lib/db.js` (the one import path; its code is split by domain into `lib/db-*.js` since 2026-11-25 — `grep -n "function NAME" lib/db-*.js`) (`useAreaRoutes`, `submitContribution`, `dbRouteToCamel`) and `lib/DbAreaBrowser.jsx` back the Climbs tab's area browser + route list from Supabase's `areas`/`routes` tables, which hold Washington's full alpine + rock catalog (thousands of routes — see `docs/BACKEND.md` for the schema and pipeline). `lib/auth.js`/`lib/AuthModal.jsx` provide real login. See `docs/BACKEND.md` for the schema and the pipeline — but note that its "still simulated" lists were **over a month stale** when corrected on 2026-09-02, so re-derive what is DB-backed from `lib/db.js` rather than reading it off that page.
+A `USE_DB` flag (`lib/supabase.js`, on when `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY`/`VITE_USE_DB=true` are all set) gates a real DB path: `lib/db.js` (the one import path; its code is split by domain into `lib/db-*.js` since 2026-11-25 — `grep -n "function NAME" lib/db-*.js`) (`useAreaRoutes`, `submitContribution`, `dbRouteToCamel`) and `lib/DbAreaBrowser.jsx` back the Climbs tab's area browser + route list from Supabase's `areas`/`routes` tables, which hold about 317,000 climbs across 61 US states and Canadian provinces (2026-12). `lib/auth.js`/`lib/AuthModal.jsx` provide real login. See `docs/BACKEND.md` for the schema and the pipeline — but note that its "still simulated" lists were **over a month stale** when corrected on 2026-09-02, so re-derive what is DB-backed from `lib/db.js` rather than reading it off that page.
 
 Crews, messages, connections, vouches, climb logs and profiles are DB-backed too, through `lib/db-*.js`. The module-level seed arrays in `ClimbMatchCore.jsx` (`ROUTES`, `MOUNTAINS`, `CLIMBERS`) are only the fallback for a build with no database, and `DEMO_FILLERS` is `false`: a feature that works only on seed data is a bug.
 
-`ME`, and the globals `UNITS` and `DLOCALE`, are **mutated directly** (not via `setState`) inside `App` — e.g. `ME.objectiveIds = wishlist` near the top of the component. Be aware that some state lives on these mutable module globals rather than purely in hooks.
+`ME`, and the globals `UNITS` and `DLOCALE`, are **mutated directly** (not via `setState`) inside `App` — e.g. `ME.objectiveIds = liveWishlist` near the top of the component. Be aware that some state lives on these mutable module globals rather than purely in hooks.
 
-> **Do not write to `ME` directly.** Profile/user state is owned by React hooks (`wishlist`, `myAvail`, `profile`, and the `editDraft`/`saveEdit` flow) — always update it through those setters (`setWishlist`, `setProfile`, etc.). The existing `ME.* = ...` assignments there are a legacy sync hack that copies state back onto the global each render so the rest of the code can read `ME`; they are not a pattern to extend. Mutating `ME` directly is invisible to React, won't trigger a re-render, and creates a second source of truth that silently drifts from the hooks.
+> **Do not write to `ME` directly.** Profile/user state is owned by React hooks (`myAvail`, `profile`, and the `editDraft`/`saveEdit` flow) — always update it through those setters (`setMyAvail`, `setProfile`, etc.). `wishlist` has no setter: it is worked out from the Objectives list in `userLists`, and `toggleWish` changes it. The existing `ME.* = ...` assignments there are a legacy sync hack that copies state back onto the global each render so the rest of the code can read `ME`; they are not a pattern to extend. Mutating `ME` directly is invisible to React, won't trigger a re-render, and creates a second source of truth that silently drifts from the hooks.
 
 ### The single `App` component
 
@@ -101,24 +101,24 @@ Crews, messages, connections, vouches, climb logs and profiles are DB-backed too
 - `crew` — the Crews tab's MINE view: your crews and direct/crew messaging (`crewView`); a line under the switch says how many requests wait on you and opens Requests. Friends and Requests are `crewView`s opened from the Menu's tiles; the tab's own view is crews only.
 - `groups` — the Groups screen: Your groups · Events · Discover (`groupsTab`; three since the 2026-12-02 redesign, Your posts and Saved posts open from Your groups). **Not on the bottom bar**: NAV marks it `bar:false`, and it opens from the Menu's Groups tile. A group opens as the `openGroupId` overlay over it.
 - `logbook` — your objectives, completed climbs, trip reports.
-- `me` — profile, verification, trust score. The bottom bar's **right-most tab** (back since 2026-10-24; it left the bar in #2074), and the **Menu** (the three-line button at the top right, `menuOpen`) still leads here too, from its "You" card. The Menu also holds what used to be the footer strip (How ClimbMatch works, Feedback, Rate app, Settings, Privacy, About us), shortcut tiles and sign in/out. Browser walks reach Profile and Menu rows through `scripts/lib/menu-screens.mjs`.
+- `me` — profile, verification, vouches. The bottom bar's **right-most tab** (back since 2026-10-24; it left the bar in #2074), and the **Menu** (the three-line button at the top right, `menuOpen`) still leads here too, from its "You" card. The Menu also holds what used to be the footer strip (How ClimbMatch works, Feedback, Rate app, Settings, Privacy, About us), shortcut tiles and sign in/out. Browser walks reach Profile and Menu rows through `scripts/lib/menu-screens.mjs`.
 
 `openRoute(x)` is the standard way to navigate into a route (sets `routeFrom`, `selRoute`, and `tab="routes"`).
 
-### File layout across the two app files
+### File layout
 
-Read it in three bands:
+Read it in four bands:
 
-1. **`ClimbMatchCore.jsx`, top: constants + pure helpers.** The `C` object is the shared dark-theme color palette used everywhere via inline styles (there are no CSS files or Tailwind). Domain helpers live here: `catOf`/`tripOf` (discipline categorization), `compat` (partner compatibility scoring), `scarfHrs`/`techHrs` (time estimates), `sunReadout`/`aspectDirs` (sun/shade by wall aspect and time of day), `buildConsensus` (aggregates trip reports into conditions consensus weighted by `trustScore`), `gpxDownload`, `passesFilters`, `distMiles`, `fuzzyMatch`.
+1. **`ClimbMatchCore.jsx`, top: constants + pure helpers.** The `C` object is the shared dark-theme color palette used everywhere via inline styles (there are no CSS files or Tailwind). Domain helpers live here: `catOf`/`tripOf` (discipline categorization), `compat` (partner compatibility scoring), `scarfHrs`/`techHrs` (time estimates), `sunReadout`/`aspectDirs` (sun/shade by wall aspect and time of day), `buildConsensus` (aggregates trip reports into a conditions consensus), `gpxDownload`, `passesFilters`, `distMiles`, `fuzzyMatch`.
 2. **`ClimbMatchCore.jsx`, bottom: presentational components** — `OverviewMap` and the other larger panels. Most of the small ones and the route map (`GPXMap`) have moved to band 4; `ls src/components` lists them.
 3. **`ClimbMatch.jsx`: `App`** — all stateful screen logic (state, data reads, handlers) and the render switch, gated by `tab===...` and `selRoute`. Since PR61–63 each screen and overlay body is its own component in `src/components/` (`TodayTab`, `CrewListView`, `SettingsPrivacySheet`…), handed App's values as props of the same name.
 4. **`src/components/<Name>.tsx`: single-job components being extracted from the three files above** (since 2026-10; first: `RiskBadge`). Strict TypeScript, one `export default function` each, props declared as an `interface`. The guards still see each one as its parent file's code — every move is registered in `MOVED` in `scripts/lib/guard-sources.mjs`, or the text-reading guards go blind to it. Conventions and the per-PR procedure: [docs/refactor-progress.md](docs/refactor-progress.md). A JS function's destructured params are inferred as REQUIRED props; type the seam with a JSDoc `@param` on the JS side (as `Pill` has), not with casts in the component.
 
 ### Domain concepts to know
 
-- **Trust & safety** is a first-class theme: vouches, `VERIF` verification states, `RISK_LEVELS`, `SAFETY_ESSENTIALS`/`WATCH` (per-discipline safety advice), and float plans on crews.
+- **Trust & safety** is a first-class theme: vouches, the ✓ (a verified email), `RISK_LEVELS`, and float plans on crews. **There is NO trust score** — removed 2026-10-21 (owner); never show, compute, sort or weight by one.
 - **Crews** are trip parties around a `routeId` with members, proposed `dates`/`dayAcks`, and a "Ready" state computed by `datesAgreed`/`agreedDate` (everyone confirmed + a day everyone acked).
-- **Conditions consensus** is derived, not stored: `buildConsensus(route.activity)` weights reports by reporter trust and recency (`RECENT_DAYS`, `isRecent`) and extracts top condition tags, hazards (`HAZARD_TAGS`), and best months.
+- **Conditions consensus** is derived, not stored: `buildConsensus(route.activity)` counts a crew's report as 1 and any other as 0.72, keeps recent reports (`RECENT_DAYS`, `isRecent`) apart from all-time ones, and extracts top condition tags, hazards (`HAZARD_TAGS`), and best months.
 
 ### Key algorithms (the computational core)
 
@@ -127,7 +127,7 @@ Four functions do the real work; everything else is UI around them. The code is 
 - `compat(a, b)` — partner compatibility score (20–99) from shared disciplines, grade closeness (every profile ladder: sport, trad, alpine, ice, mixed, aid, boulder), where you climb (shared objectives OR listed areas, one term), verification of BOTH sides, pace (`hikingSpeedFtHr`), and availability overlap. Every term is BOUNDED and the total is RESCALED onto that range; it does not clamp. It is SYMMETRIC (`compat(a,b) === compat(b,a)`), and a term either side left blank scores half (2026-11-23 audit).
   Its design history — why the terms are bounded and rescaled rather than clamped, and how the
   design was measured — is in [docs/codebase/algorithms.md](docs/codebase/algorithms.md).
-- `buildConsensus(activity)` — distills a route's trip reports into a conditions summary, weighting each report by the author's `trustScore` and recency; separates all-time vs recent tags and surfaces hazards.
+- `buildConsensus(activity)` — distills a route's trip reports into a conditions summary: a crew's report weighs 1 and any other 0.72, whoever wrote it. It separates all-time from recent tags, and surfaces hazards from recent reports.
 - `datesAgreed(c)` / `agreedDate(c)` — a crew reaches "Ready" only when every confirmed member (including ME = id `0`) has acked the same proposed day (`dayAcks`).
 - `scarfHrs(...)` + `techHrs(...)` — planner time estimates: Naismith-style approach time (fitness tier + pack weight) plus pitch-by-pitch climbing time (exponential slowdown by grade).
 
