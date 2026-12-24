@@ -84,6 +84,12 @@ room for side-panel ads later. The phone app keeps its own look.
     are hidden and the bar taps the innermost, so it closes the questionnaire first. A step Back that can sit below the top
     of the column is marked `data-cm-step-back` (`STEP_BACK_ATTR`, on `SafetyTab`'s) and taken over wherever it is; a
     wizard's Back beside Next at the foot of a step (`Questionnaire`) is not marked and stays on the page.
+  - **The website's Back is in the tab strip, left of Home** (owner 2026-12-24: "back button needs a better placement on
+    desktop and app, i don't want it in the route header as it moves the text too low"): `usePageBack` now runs at every
+    width, so the page's own Back is hidden on the website too and the fixed strip draws the one arrow (`wideStripBack`
+    in `lib/wideLayout.js`, `data-cm-strip-back`). It stays in reach as the page scrolls, and steps out while a popup page,
+    which has its own Back, is open. A website page (Help, Edit profile, Calendar) keeps its own Back.
+    `check:back-button` holds this.
   - **Back at the far left as an arrow alone, the ☰ at the far right, smaller squares** (owner 2026-11-25: "make back
     button top left and remove the back text, just have an arrow. This is for phone only. Menu on top right? Make those
     buttons boxes smaller at the very very top smaller too"). The phone bar reads ← · · · ★ bell calendar messages ☰: the
