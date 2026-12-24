@@ -2119,14 +2119,14 @@ const REACTIONS=[{k:"psych",e:"🤩",l:"Psych"},{k:"fire",e:"🔥",l:"Fire"},{k:
 function reactionCounts(reactions){var o={};Object.keys(reactions||{}).forEach(function(cid){var k=reactions[cid];o[k]=(o[k]||0)+1;});return Object.keys(o).map(function(k){return {k:k,n:o[k]};}).sort(function(a,b){return b.n-a.n;});}
 /* The name a mention is offered, matched and written under. A REAL climber is offered by their PUBLIC name -- the candidates are often `connections`, whose `name` is the raw profile name, so the picker chip showed a hidden real name and inserted it into a comment everyone reads. Seed climbers keep their own name. */
 function mentionName(c){return c&&realProfileId(c.id)?pubName(c):((c&&c.name)||"");}
-function groupMentionMatch(text,members){var m=/@([A-Za-z][A-Za-z '-]*)$/.exec(text||"");if(!m)return null;var q=m[1].toLowerCase();var matches=(members||[]).filter(function(c){return mentionName(c).toLowerCase().replace(/^@/,"").indexOf(q)>=0;}).slice(0,5);return matches.length?{frag:m[0],matches:matches}:null;}
+function groupMentionMatch(text,members){/* any letter, accents included, then letters, digits, _ . ' - and spaces: usernames hold digits and underscores (lib/username.js) */var m=/@([\p{L}\p{N}_][\p{L}\p{M}\p{N}_ .'’-]*)$/u.exec(text||"");if(!m)return null;var q=m[1].toLowerCase();var matches=(members||[]).filter(function(c){return mentionName(c).toLowerCase().replace(/^@/,"").indexOf(q)>=0;}).slice(0,5);return matches.length?{frag:m[0],matches:matches}:null;}
 /* The text a mention is written as, for ONE person. `name` may now be a handle (`@robinb`)
    rather than a first name, and both the inserter and the extractor used its first token
    raw — which produced "@@robinb" on one side and a regex nothing could match on the other.
    Sharing this helper is what stops them drifting; a mention that inserts fine and resolves
    to nobody is invisible until somebody wonders why they were never notified. */
 function mentionToken(c){return ((mentionName(c)).split(" ")[0]||"").replace(/^@/,"");}
-function extractMentionIds(text,members){var out=[];(members||[]).forEach(function(c){var fn=mentionToken(c).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");if(fn&&new RegExp("@"+fn+"\\b").test(text||""))out.push(c.id);});return out;}
+function extractMentionIds(text,members){var out=[];(members||[]).forEach(function(c){var fn=mentionToken(c).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");if(fn&&new RegExp("@"+fn+"(?![\\p{L}\\p{N}_])","u").test(text||""))out.push(c.id);});return out;}
 /* MUTUAL FRIENDS. The second argument used to be "my friend ids" and is now the RESOLVED
    mutual friends per climber -- {climberId: [friendObject, ...]} -- built by App from the
    0182 RPC joined against the connections it already holds. `mutualIds` returned a literal
