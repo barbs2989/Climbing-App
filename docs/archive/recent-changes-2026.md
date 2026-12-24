@@ -2,6 +2,7 @@
 
 Moved out of [CURRENT_STATE.md](../../CURRENT_STATE.md), newest first. A record of what each PR said at the time, not of what the app does now.
 
+- **Guidebook fill, round 2, batches 049-072** (2026-12-17): 66 more blank rock, crux, face, hazard and loss fields on 56 mountain routes, from 1970-or-later books only. Rollback file in `research-data/guidebook-fill-2026-12-17/`.
 - 2026-12-17: double-tap protection at the data layer — `lib/inflight.js` `once()` wraps the 25 non-idempotent inserts in `lib/db.js` (comments, crews, groups, messages, vouches, reports, logs) so two identical in-flight calls write once; `check:double-submit` guards it.
 - **Guidebook fill, round 2 continues** (2026-12-17): 116 more blank face, crux, rock, max angle, hazard and commitment fields on 91 mountain routes, from 1970-or-later books only; faces that only repeat the route name were dropped. Rollback file in `research-data/guidebook-fill-2026-12-17/`.
 - **Crew Day step: a tally per day** (2026-12-16): each proposed day draws one segment per member it needs, filled for each who can make it, yours in orange, all green once everyone can; the count and the denominator are the card's own *N of M can make it*. `DayTally` in `src/components/DayTally.tsx`, drawn by `lib/CrewCard.jsx`. See [logbook-crews-home](../features/logbook-crews-home.md).
