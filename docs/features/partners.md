@@ -101,7 +101,9 @@
 - **Free this weekend, in Find partners** (owner, Gora audit 2026-10-28): your own *I'm free this weekend* switch sits in the You card (`freeWknd` / `onToggleFreeWknd` from App; `profiles.free_until`; the only place to set it since the Menu card's switch came out 2026-11-25), and climbers who switched it on lead the real list in their existing order, under a line saying how many (`data-free-weekend-count`). Chosen instead of an expiring "climbing today" post.
 - **The two halves are told apart** (owner 2026-12-16, mock-up approved: "a better distinction and separation between where
   the find a crew section is and where find a partner section is"). In the Crews tab's Find view a two-button **jump bar**
-  (*Open crews* with how many this search found, and *Climbers*) scrolls to each half; the open crews sit in a **tinted band
+  (`src/components/FindJumpBar.tsx`: *Open crews* with how many this search found, and *Climbers*) scrolls to each half and
+  **says which half you are in** (owner 2026-12-24): blue with a bar under it, on the one you tapped, then on whichever
+  list is under the bar as you scroll. It pins under the app's top bar (`lib/usePinnedBar.js`), so the choice stays in sight; the open crews sit in a **tinted band
   the width of the screen** under a display-face heading with the crews mark; the climbers follow under their own
   display-face heading with a braid mark (`data-cm-climbers`). The bar is two buttons, not headings; it stands down wherever
   the crew list does (invite mode, By Area before a place, By Route or By Peak before a pick) and on a page set to one place
