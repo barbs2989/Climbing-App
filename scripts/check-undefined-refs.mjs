@@ -70,6 +70,30 @@ function ownerOf(nodePath) {
   return fn.node.id?.name || fn.parentPath?.node?.id?.name || fn.parentPath?.node?.key?.name || "(anonymous)";
 }
 
+// Does this function run WHERE IT IS WRITTEN, rather than later? A useMemo callback, the starting-value
+// function of useState / useReducer (its third argument), an immediately-run function, and the callback
+// of an array method (the 2026-11 read sat in a forEach inside the useMemo) all do.
+const ARRAY_NOW = new Set(["forEach","map","filter","some","every","find","findIndex","findLast","findLastIndex","reduce","reduceRight","flatMap","sort"]);
+function runsInPlace(fnPath) {
+  const call = fnPath.parentPath;
+  if (!call || !(call.isCallExpression() || call.isOptionalCallExpression())) return false;
+  if (fnPath.node.async || fnPath.node.generator) return false;
+  if (fnPath.key === "callee") return true;
+  const c = call.node.callee;
+  const hook = c.type.endsWith("MemberExpression") ? c.property?.name : c.name;
+  if (fnPath.listKey !== "arguments") return false;
+  return (hook === "useMemo" && fnPath.key === 0) || (hook === "useState" && fnPath.key === 0) || (hook === "useReducer" && fnPath.key === 2) ||
+    (c.type.endsWith("MemberExpression") && fnPath.key === 0 && ARRAY_NOW.has(hook));
+}
+// The function whose body a read really executes in: out through every function that runs in place.
+// Stops at the function that DECLARES the name, or a read below its declaration inside the same
+// useMemo would be compared against the component.
+function renderFunctionParent(p, declFn) {
+  let fn = p.getFunctionParent();
+  while (fn && fn !== declFn && runsInPlace(fn)) fn = fn.getFunctionParent();
+  return fn;
+}
+
 function scan() {
   const found = new Map(); // key -> {file, name, owner, line}
   for (const rel of FILES) {
@@ -117,12 +141,15 @@ function scan() {
           //
           // Only a reference in the SAME function as the declaration can be a dead-zone read. One
           // inside a nested function — a callback, a handler, a `useEffect` — runs later and is the
-          // normal, correct shape; flagging those would report most of this file.
+          // normal, correct shape; flagging those would report most of this file. The exception is a
+          // function that RUNS DURING THE RENDER (renderFunctionParent): Home went blank in 2026-11 for
+          // every account whose crew had a recent join, on a value read inside a useMemo 77,000
+          // characters above its declaration.
           const b = p.scope.getBinding(name);
           if (b && (b.kind === "const" || b.kind === "let") &&
               typeof p.node.start === "number" && typeof b.path.node.start === "number" &&
               p.node.start < b.path.node.start &&
-              p.getFunctionParent() === b.path.getFunctionParent()) {
+              renderFunctionParent(p, b.path.getFunctionParent()) === b.path.getFunctionParent()) {
             const owner = ownerOf(p);
             const key = `${rel} :: TDZ:${name} :: ${owner}`;
             if (!tdz.has(key)) tdz.set(key, { file: rel, name, owner, line: p.node.loc?.start.line, declLine: b.path.node.loc?.start.line });

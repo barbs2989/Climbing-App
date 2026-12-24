@@ -20,7 +20,7 @@
 // Hence the guard at the bottom: reporting "clean" is only allowed after something was
 // actually measured.
 
-import { selectAll, SUPABASE_URL, anonKey, headers } from "./lib/supabase-env.mjs";
+import { selectAll, selectAllIn } from "./lib/supabase-env.mjs";
 
 const args = process.argv.slice(2);
 function flagValue(name, fallback) {
@@ -48,13 +48,7 @@ const areaById = new Map(areas.map(a => [a.id, a]));
 
 const routes = [];
 const ids = areas.map(a => a.id);
-for (let i = 0; i < ids.length; i += 80) {
-  const chunk = ids.slice(i, i + 80).map(x => `"${x}"`).join(",");
-  const url = `${SUPABASE_URL}/rest/v1/routes?select=id,name,area_id,discipline,gain_ft,high_point_ft&area_id=in.(${encodeURIComponent(chunk)})&limit=2000`;
-  const res = await fetch(url, { headers: headers(anonKey()) });
-  if (!res.ok) throw new Error(`GET routes chunk ${i} -> ${res.status} ${(await res.text()).slice(0, 200)}`);
-  routes.push(...await res.json());
-}
+routes.push(...await selectAllIn("routes", "id,name,area_id,discipline,gain_ft,high_point_ft", "area_id", ids));
 
 const alpine = routes.filter(r => ALPINE.has(String(r.discipline || "").toLowerCase()));
 const withBoth = alpine.filter(r => Number(r.gain_ft) > 0 && Number(r.high_point_ft) > 0);

@@ -13,6 +13,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     runs, so never a ReferenceError; `check:types` answers whether it resolves. An identifier inside
     `x as T`, `x!` or `x satisfies T` is still checked: those wrap a value, and a bare unbound name
     there is a real runtime read.
+  - **A value read before its `const` (the dead zone), also inside a callback that runs during the render (2026-12-24).**
+    The plain form was covered since #1206. Home then went blank for every account whose crew had a recent join, on a
+    read inside a `useMemo`, which the guard skipped as "runs later". It now looks through functions that run where they
+    are written: `useMemo`, the starting value of `useState` / `useReducer`, an immediately-run function, and array-method
+    callbacks (that read sat in a `forEach` inside the `useMemo`; without them the guard still missed it). Proof: on the
+    code before that fix it reports exactly `crewMemberById`, and on today's nothing. It cannot see a value read by a
+    named function that is then called too early.
 - **`check:boot`** compares the inline boot placeholder in `index.html` (the app
   shell painted while the bundle loads) against the real `NAV` array. It is a
   hand-copy, so a renamed or reordered tab would otherwise flicker stale chrome
@@ -348,8 +355,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     its edit landed **by checksum** and restoring the file byte-identically. **Case 2 must PASS** —
     `\x00` written as an escape is the prescribed repair, so a guard flagging it would forbid its own
     fix.
-- **`check:hooks`** catches hooks called outside a component body — the #377 bug
-  (an invalid hook call inside a click handler). Also gated by `npm run build`.
+- **Rules of hooks** are ESLint's (`react-hooks/rules-of-hooks`, in `npm run lint`, run by the build). `check:hooks` did the
+  same job until 2026-12-24 and was removed once ESLint was shown to report the four mistakes it existed for, the #377
+  hook-in-a-click-handler included.
 - **`check:dead-props`** asks two questions of every component: does it destructure a prop
   it never references, and does a call site pass a prop it never destructures? The second
   is the runtime bug — `<Foo onSave={…}/>` where `Foo` reads `onSubmit` looks correct at

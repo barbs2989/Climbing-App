@@ -17,7 +17,7 @@
 // from the wrong end reports confidently about the wrong set — the same shape as
 // check:overlay-discovery finding 22 modals no guard could open.
 import fs from "node:fs";
-import { SUPABASE_URL, headers, anonKey, requireServiceKey } from "./lib/supabase-env.mjs";
+import { anonKey, requireServiceKey, selectAll, selectAllIn } from "./lib/supabase-env.mjs";
 import { LIST_ALIASES, routeInList, listPeaks, FIFTY_CLASSICS } from "../lib/lists.js";
 
 // ---- Parse the cards the screen actually renders ------------------------------------------
@@ -77,9 +77,8 @@ if (cards.length < 8) { console.error(`FAIL: parsed only ${cards.length} cards �
 
 // ---- Read the catalog ---------------------------------------------------------------------
 const key = (() => { try { return requireServiceKey(); } catch { return anonKey(); } })();
-const res = await fetch(`${SUPABASE_URL}/rest/v1/routes?select=id,name,lists,classic&lists=not.is.null&limit=2000`, { headers: headers(key) });
-if (!res.ok) { console.error(`FAIL: ${res.status} ${(await res.text()).slice(0, 160)}`); process.exit(1); }
-const rows = JSON.parse(await res.text());
+const readKey = { key, pageSize: 1000 };
+const rows = await selectAll("routes", "id,name,lists,classic", "lists=not.is.null", readKey); // to the END: one request stops at 1,000 rows
 // Fails closed: an empty read would make every list look equally (and falsely) empty.
 if (!rows.length) { console.error("FAIL: no routes carry a lists value — refusing to report 0 for everything."); process.exit(1); }
 
@@ -89,22 +88,13 @@ if (!rows.length) { console.error("FAIL: no routes carry a lists value — refus
 // 2026-10-22). An entry nobody can log is an objective the card cannot fill, whatever the roster says.
 const rosterIds = new Set();
 for (const c of cards) for (const p of (c.roster ? listPeaks(c.k) || [] : [])) { rosterIds.add(p.id); for (const a of p.also || []) rosterIds.add(a); }
-async function readIn(table, col, ids) {
-  const out = [];
-  const all = [...ids];
-  for (let i = 0; i < all.length; i += 80) {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=${col}&${col}=in.(${all.slice(i, i + 80).join(",")})`, { headers: headers(key) });
-    if (!r.ok) { console.error(`FAIL: ${table} read ${r.status} ${(await r.text()).slice(0, 160)}`); process.exit(1); }
-    out.push(...JSON.parse(await r.text()).map(x => x[col]));
-  }
-  return new Set(out);
-}
+const readIn = async (table, col, ids) => new Set((await selectAllIn(table, col === "id" ? "id" : `id,${col}`, col, ids, readKey)).map(x => x[col]));
 const areaExists = await readIn("areas", "id", rosterIds);
 const holdsRoute = await readIn("routes", "area_id", rosterIds);
 // Fails closed: an empty read would report every roster as unfillable.
 if (rosterIds.size && !areaExists.size) { console.error("FAIL: none of the roster areas came back — refusing to report."); process.exit(1); }
 // The Fifty Classics card draws its rows from FIFTY_CLASSICS by route id (ClimbMatchCore fiftyRoutes),
-// not from tags. Counting tags here read "33 of 49" (2026-11-26) because the tag read above stops at
+// not from tags. Counting tags here read "33 of 49" (2026-11-26) because the tag read then stopped at
 // PostgREST's 1,000-row cap; the screen showed 49. Count what the screen counts: roster ids that exist.
 const fiftyLive = FIFTY_CLASSICS.filter(e => e.id && !e.closed);
 const fiftyHave = await readIn("routes", "id", new Set(fiftyLive.map(e => e.id)));

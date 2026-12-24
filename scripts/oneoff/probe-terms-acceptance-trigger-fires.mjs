@@ -7,9 +7,11 @@
 // WITHOUT the metadata must leave the column NULL rather than stamping now(). If both stamp, the
 // column records nothing.
 import { SUPABASE_URL, anonKey, requireServiceKey } from "../lib/supabase-env.mjs";
+import { randomBytes } from "node:crypto";
 
 const ANON = anonKey(), SVC = requireServiceKey();
 const tag = `probe${Date.now().toString(36)}`;
+const PASSWORD = `Qa!${randomBytes(18).toString("base64url")}Aa1`; // a new one each run: these are real accounts on the live project
 const made = [];
 
 async function signup(email, password, meta) {
@@ -19,6 +21,8 @@ async function signup(email, password, meta) {
     body: JSON.stringify({ email, password, data: meta }),
   });
   const b = await r.json().catch(() => ({}));
+  const id = b?.id || b?.user?.id;
+  if (id) made.push(id); // at once, so a failure on the next account still removes this one
   return { status: r.status, body: b };
 }
 async function svc(path, opts = {}) {
@@ -31,16 +35,14 @@ const VERSION = "2026-08-13";
 let fail = 0;
 try {
   // A: the app's real shape — name + terms_version
-  const a = await signup(`${tag}-a@climbmatch.invalid`, "Probe-passw0rd!", { name: "Probe With Terms", terms_version: VERSION });
+  const a = await signup(`${tag}-a@climbmatch.invalid`, PASSWORD, { name: "Probe With Terms", terms_version: VERSION });
   console.log(`A signup (with terms_version): ${a.status}`);
-  if (a.body?.id) made.push(a.body.id); else if (a.body?.user?.id) made.push(a.body.user.id);
 
   // B: negative control — no terms_version at all
-  const b = await signup(`${tag}-b@climbmatch.invalid`, "Probe-passw0rd!", { name: "Probe No Terms" });
+  const b = await signup(`${tag}-b@climbmatch.invalid`, PASSWORD, { name: "Probe No Terms" });
   console.log(`B signup (no terms_version):   ${b.status}`);
-  if (b.body?.id) made.push(b.body.id); else if (b.body?.user?.id) made.push(b.body.user.id);
 
-  if (made.length !== 2) { console.error(`FAIL: expected 2 users, got ${made.length}`, JSON.stringify(a.body).slice(0,300), JSON.stringify(b.body).slice(0,300)); process.exit(1); }
+  if (made.length !== 2) throw new Error(`FAIL: expected 2 users, got ${made.length} ${JSON.stringify(a.body).slice(0,300)} ${JSON.stringify(b.body).slice(0,300)}`); /* not process.exit: that skips the clean-up below */
 
   await new Promise(r => setTimeout(r, 1200)); // the trigger is AFTER INSERT on auth.users
 

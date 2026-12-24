@@ -278,7 +278,7 @@ serve(async (req) => {
         quality_score: validation.score,
         // Always pending. This endpoint is unauthenticated, so it must never
         // be able to mark a submission approved -- approval is the admin-only
-        // job of approve-gps-submission, which is what merges GPX into the
+        // job of the app (approveGpsSubmission, 0397), which is what merges GPX into the
         // route. A high score only *recommends* approval (see `recommendation`).
         status: "pending",
         issues: validation.issues
