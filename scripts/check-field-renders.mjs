@@ -106,12 +106,13 @@ const FIELDS = [
   // the owner asked for in the same pass; their migration was NOT applied with this change (see
   // the PR), and a sentinel needs no column, so the READER is proven either way. All six are
   // judged through SENTINELS — every one starts with zero populated rows.
-  ["bolts", "bolts"], ["guide_stars", "guideStars"], ["alt_names", "altNames"],
+  ["bolts", "bolts"], ["alt_names", "altNames"],
   ["variations", "variations"], ["ffa", "ffa"], ["fwa", "fwa"],
   // 0242: the route TOP anchor, judged by sentinel like the six above.
   ["anchor", "anchor"],
   // 0243: where the route starts on its wall.
   ["location", "location"],
+  // guide_stars left this list 2026-12-24: the owner removed its Reputation tile; it only helps pick the area pages' classics.
 ];
 
 // The route screen is NOT just <RouteDetail/>. ClimbMatch.jsx mounts sibling panels next to
@@ -365,11 +366,9 @@ const SENTINELS = {
   pads: { base: BOULDER, patch: { pads: 7 }, numeric: true },
   // ROUTE FACTS. `bolts` renders through <CountUp/> like `pads`, so its NUMBER is unassertable
   // under SSR; the "Bolts" label is the anchor, and it must be absent without the field.
-  // `guide_stars` renders as a star string (not a number), so its anchor is the stars themselves.
   // The dbRouteToCamel spread delivers these under their snake_case names too; the readers take
   // either, and the patch mimics the camelCase the page reads first.
   bolts: { base: BASES.crag, patch: { bolts: 9 }, numeric: true, anchor: "Bolts" },
-  guide_stars: { base: BASES.crag, patch: { guideStars: 3 }, numeric: true, anchor: "★★★☆" },
   alt_names: { base: BASES.crag, patch: { altNames: ["ZZALTNAMEZZ"] } },
   variations: { base: BASES.crag, patch: { variations: ["ZZVARIATIONZZ"] } },
   ffa: { base: BASES.crag, patch: { ffa: "ZZFFAZZ" } },
