@@ -1,3 +1,5 @@
+// RETIRED 2026-12-24. Kept as the record of a finished job; run again it would put old text back over later corrections.
+console.error("retired: this finished job writes to the live database with no dry run and no undo file"); process.exit(1);
 // Usage: SUPABASE_SERVICE_KEY="<service_role key>" node apply_coord_fixes.mjs [corrections.json]
 // Patches areas.lat / areas.lng for a small list of verified coordinate corrections.
 // These are factual/verified fields — always overrides the existing value (unlike the

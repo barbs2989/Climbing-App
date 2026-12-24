@@ -77,7 +77,13 @@ minute after a page slower than 10 s; both time a request out at 30 s and, on a 
 back off a minute and retry ONCE, then throw "STOPPED … the database is not answering". Do not
 catch that and loop: it is the owner's stop-when-reads-slow rule. Overrides
 (`SUPABASE_WRITE_PACE_MS`, `SUPABASE_PAGE_PACE_MS`) are for a measured reason on a quiet database
-only. Added after a one-row read took 105 s while several sessions audited at once.
+only. `SUPABASE_WRITE_PACE_MS` can only slow writes down: 1,000 ms is the floor, and a write reserves its
+slot before it waits, so parallel callers queue one a second instead of going together (2026-12-24). Added after a one-row read took 105 s while several sessions audited at once.
+
+**One request returns at most 1,000 rows, whatever `limit` asks for, and says nothing about the rest.** Four audits
+reported on half or a quarter of their data that way (fixed 2026-12-24). Read a table with `selectAll()`, and "rows whose
+column is one of these" with `selectAllIn()`. On a wide column (waypoints, gpx) pass `pageSize: 200`: a 1,000-row page
+runs past the public key's 3-second limit.
 
 Import `scripts/lib/supabase-env.mjs` — do not hand-roll env loading. The
 credentials are split across two gitignored files (`SUPABASE_SERVICE_KEY` in

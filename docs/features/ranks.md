@@ -19,7 +19,9 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   (`cm-fadein`, off under reduced motion) and never moves by itself. No knot when you are hidden from leaderboards,
   unranked, or already on a summit (that summit's ring is orange and reads *You*). It restates the table and adds no
   number of its own, so it is `aria-hidden`; it is not drawn on Top climbs (its rows are routes), while the board loads,
-  or when the board could not be read.
+  or when the board could not be read. A summit's label wraps and is never cut (mobile audit, 2026-12-24: a long name ended in "…"
+  on a phone), and its second line is the number and its unit alone (*3 days out*, *1 day out*); the period is in the
+  table's heading right under the ridge.
 - **By area is chosen the way a climb is found** (`RankAreaPicker`, owner 2026-11-18: "ranks by area on phone needs
   a better ui like how we would find a climb"). Over the board, a *Ranking in* card names the area (plain text with
   `aria-current`, its trail without the country under it) beside a 44px **Change** button. Change opens the

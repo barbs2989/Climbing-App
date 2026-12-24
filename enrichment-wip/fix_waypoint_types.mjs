@@ -1,3 +1,5 @@
+// RETIRED 2026-12-24. Kept as the record of a finished job; run again it would put old text back over later corrections.
+console.error("retired: this finished job writes to the live database with no dry run and no undo file"); process.exit(1);
 // Usage: SUPABASE_SERVICE_KEY="<service_role key>" node fix_waypoint_types.mjs <route_ids.json>
 //
 // Corrective pass for a bug in apply_enrich_merge_waypoints.mjs: the wa-enrich-batch research

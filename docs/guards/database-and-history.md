@@ -373,7 +373,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     hiding in a build log.
   - Injection-tested; the four cases are named at the bottom of the script and are driven by
     `--inject=`, since the fault lives on GitHub and the checker cannot open pull requests.
-- **`check:rls`** guards five database-security invariants that were each broken in production,
+- **`check:rls`** guards seven database-security invariants that were each broken in production,
   and which **58 existing guards could not see** — not one of them was about RLS. All six defects
   the 2026-08-19/20 audit found were on tables holding **zero rows**: a policy that has never been
   asked to refuse anything has never been tested, and 21 of the 32 tables `lib/db.js` writes were
@@ -395,6 +395,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **Rule 3 — a table that never enables RLS.** No defect found (all 39 were enabled), but the
     anon key ships in the bundle, so a table without RLS is world-readable. Cheap to assert,
     unrecoverable to miss.
+  - **Rule 7 — a restricted account writes nothing another climber sees (`0264`, `0675`).** Every table a climber
+    can insert into or update carries a RESTRICTIVE policy on `is_active_user()` for that command, or is named in
+    `RESTRICTED_EXEMPT` with its reason (private settings, reports, blocks, safety answers, read marks). A NEW table
+    fails the build until it has one or the other, and an exemption that no longer applies fails as stale. DELETE is
+    not judged: taking your own thing down stays open. It reads `create policy` text only, so an `alter policy` is
+    not seen. Write the edit rule as `using (true) with check (...)`: a refused edit is then an error the app shows,
+    where a failing `using` matches no row and answers success.
   - **End-state REPLAY, never a syntax lint.** Most `create function ... security definer` in these
     files set no `search_path`, because `0171` pinned them with `ALTER` afterwards — a rule
     demanding the setting inside each `CREATE` would fail ~17 correct historical migrations, the

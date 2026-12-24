@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# RETIRED 2026-12-24. Kept as the record of a finished job; run again it would put old text back over later corrections.
+import sys as _sys; _sys.exit("retired: this finished job writes to the live database with no dry run and no undo file")
 """
 Apply enhanced approach descriptions + approach_logistics to Supabase.
 Reads workflow results JSON and PATCHes to live database.

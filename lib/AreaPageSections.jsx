@@ -114,7 +114,8 @@ function MissingFactTile({ label, field, onEdit, C }) {
   const [icon] = FACT_LOOK[label] || ["info"];
   const inner = <>
     <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: C.card, border: "1px dashed " + C.border }}><ActionIcon name={icon} size={17} color={C.textMuted} /></span>
-    <div style={{ minWidth: 0, flex: 1, textAlign: "left" }}><div style={factLbl(C)}>{label}</div><div style={{ fontSize: 13, fontStyle: "italic", color: C.textMuted, lineHeight: 1.3 }}>Not on file yet</div></div>
+    {/* The label is one word and stays on one line: in a half-width tile "WALK-IN" broke at its hyphen into "WALK-" over "IN" (mobile audit, 2026-12-24). */}
+    <div style={{ minWidth: 0, flex: 1, textAlign: "left" }}><div style={{ ...factLbl(C), whiteSpace: "nowrap" }}>{label}</div><div style={{ fontSize: 13, fontStyle: "italic", color: C.textMuted, lineHeight: 1.3 }}>Not on file yet</div></div>
     {onEdit ? <span aria-hidden="true" style={{ flexShrink: 0, fontSize: 12.5, fontWeight: 700, color: C.blue }}>+ Add</span> : null}
   </>;
   const st = { display: "flex", alignItems: "center", gap: 12, minWidth: 0, minHeight: 52, padding: "9px 12px", borderRadius: 12, background: C.surface, border: "1px dashed " + C.border, width: "100%", font: "inherit" };
@@ -177,7 +178,7 @@ export function ClimbsChart({ stats, loading, error, C, discOptions, onDisc, chi
         <span aria-hidden="true" style={{ flex: 1, minWidth: 0, height: 12, display: "flex", alignItems: "center" }}><span style={{ width: pct + "%", height: 12, borderRadius: "0 4px 4px 0", background: col }} /></span>
         <span style={{ width: 54, flexShrink: 0, fontSize: 12.5, fontWeight: 700, color: C.textSub, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{n.toLocaleString()}</span>
       </>;
-      const st = { display: "flex", alignItems: "center", gap: 8, width: "100%", minHeight: 30, padding: "2px 0", background: "none", border: "none", cursor: can(d.disc) ? "pointer" : "default", textAlign: "left" };
+      const st = { display: "flex", alignItems: "center", gap: 8, width: "100%", minHeight: 36, padding: "2px 0", background: "none", border: "none", cursor: can(d.disc) ? "pointer" : "default", textAlign: "left" };
       return can(d.disc)
         ? <button key={d.disc} onClick={() => onDisc(d.disc)} aria-label={label + " — " + n.toLocaleString() + " climb" + (n !== 1 ? "s" : "") + ", open in Route finder"} style={st}>{inner}</button>
         : <div key={d.disc} role="img" aria-label={label + " — " + n.toLocaleString() + " climb" + (n !== 1 ? "s" : "")} style={st}>{inner}</div>;
@@ -286,7 +287,8 @@ export function GradeSpread({ stats, C, standalone, bare, onGrade }) {
   const named = discs.some(k => k);
   // UNDERLINED TEXT, NOT OUTLINED PILLS (owner, 2026-12-02 restyle): the picked one is the text colour over an orange rule, the
   // look of the Climbs list's sort control. Still buttons that say aria-pressed, still one scrolling row.
-  const chip = on => ({ boxSizing: "border-box", flexShrink: 0, minHeight: 40, padding: "8px 2px", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, background: "none", color: on ? C.text : C.textMuted, fontSize: 13, fontWeight: 700, lineHeight: 1.25, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" });
+  const chip = on => ({ boxSizing: "border-box", flexShrink: 0, minHeight: 44, padding: "8px 10px", margin: "0 -8px", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, background: "none", color: on ? C.text : C.textMuted, fontSize: 13, fontWeight: 700, lineHeight: 1.25, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" });
+  /* The words stay 16px apart, and each tab reaches 8px into that space on both sides (its padding, handed back as margin), so two tabs meet and "Ice" and "Aid" are 42px targets, not 22px (mobile audit, 2026-12-23). */
   const chipRow = { display: "flex", gap: 16, overflowX: "auto", marginBottom: 8, borderBottom: "1px solid " + C.borderLight };
   const pick = { flex: "0 1 auto", minWidth: 150, maxWidth: "100%", minHeight: 44, boxSizing: "border-box", padding: "10px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 14, fontWeight: 700, cursor: "pointer" };
   return <div style={bare ? null : standalone ? card(C) : { marginTop: 12, paddingTop: 12, borderTop: "1px solid " + C.border }}>
@@ -310,8 +312,12 @@ export function GradeSpread({ stats, C, standalone, bare, onGrade }) {
       {axis.map(t => t ? <line key={"t" + t} x1={0} x2={W} y1={H - t / top * H} y2={H - t / top * H} stroke={C.border} strokeWidth={1} vectorEffect="non-scaling-stroke" /> : null)}
       {full.map((c, i) => { const h = Math.max(c.n ? 1.5 : 0, c.n / top * H); return <rect key={c.b} x={i * (bw + gap)} y={H - h} width={bw} height={h} rx={0} fill={C.actionSolid} />; })}
     </svg>
-    {onGrade && gradeFinderRange(sys, lo) ? <div style={{ position: "absolute", inset: 0, display: "flex", gap: gap + "px" }}>
-      {full.map(c => c.n ? <button key={c.b} onClick={() => onGrade(sys, c.b, disc)} aria-label={label(c) + ": " + c.n.toLocaleString() + " climb" + (c.n !== 1 ? "s" : "") + ", open in Route finder"} style={{ flex: 1, minWidth: 0, background: "transparent", border: "none", padding: 0, cursor: "pointer" }} /> : <span key={c.b} aria-hidden="true" style={{ flex: 1, minWidth: 0 }} />)}
+    {/* THE TAP COLUMNS SIT ON THE BARS AND TOUCH EACH OTHER (mobile audit, 2026-12-23). They were spaced 2px apart while the
+        bars are spaced 2% apart, so the last column sat about 6px off its bar, and the 2px strip between two columns
+        reached neither: a thumb landing there opened nothing (measured: 17px of reach on a 17px column). The row now
+        uses the bars' own 2% gap and every column reaches half of it on each side. */}
+    {onGrade && gradeFinderRange(sys, lo) ? <div style={{ position: "absolute", inset: 0, display: "flex", gap: gap + "%" }}>
+      {full.map(c => c.n ? <button key={c.b} onClick={() => onGrade(sys, c.b, disc)} aria-label={label(c) + ": " + c.n.toLocaleString() + " climb" + (c.n !== 1 ? "s" : "") + ", open in Route finder"} style={{ flex: 1, minWidth: 0, margin: "0 -" + gap / 2 + "%", background: "transparent", border: "none", padding: 0, cursor: "pointer" }} /> : <span key={c.b} aria-hidden="true" style={{ flex: 1, minWidth: 0, margin: "0 -" + gap / 2 + "%" }} />)}
     </div> : null}
     </div>
     </div>

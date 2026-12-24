@@ -447,7 +447,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
                       order stored, where it asks for one. Never on a peak (its routes are not a line along a wall), and
                       a boulder problem is never part of it. The sheet holds every roped climb, whatever the filters hide: the placed ones in line, the rest waiting to be placed. */}
                   {area.area_type !== "peak" && (!placed || key === "lr" || key === "rl") && routes.filter(r => r.discipline !== "bouldering").length > 1 ? <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 6 }}>
-                    <button onClick={() => setOrderOpen(true)} style={{ ...BTN, border: "none", background: "transparent", color: C.blue, padding: "2px 0", fontSize: 12, fontWeight: 600 }}>{placed ? "Suggest a different order" : "Add the wall order"}</button>
+                    <button onClick={() => setOrderOpen(true)} style={{ ...BTN, border: "none", background: "transparent", color: C.blue, padding: "10px 6px", margin: "-6px -6px -4px", fontSize: 12, fontWeight: 600 }}>{/* A 35px touch box on a 15px line of text (mobile audit, 2026-12-24: it was 19px tall, between the sort chips and the first climb). */}{placed ? "Suggest a different order" : "Add the wall order"}</button>
                   </div> : null}
                   {shownAll.length ? (() => {
                     // By discipline: one heading per run of the same discipline, rows under it in name order.

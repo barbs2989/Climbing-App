@@ -1,4 +1,3 @@
-import { fileURLToPath } from "node:url";
 // Does every peak's stored coordinate sit at the height that peak claims to be?
 //
 // `audit:summit-pins` can only see a peak where TWO records disagree. A peak whose
@@ -20,17 +19,9 @@ import { fileURLToPath } from "node:url";
 //   npm run audit:peak-coords                 # WA (default)
 //   npm run audit:peak-coords -- --state co
 //   npm run audit:peak-coords -- --verify     # ring-test the flagged ones too
-import { readFileSync } from "node:fs";
+import { selectAll, stateIdFilter } from "./lib/supabase-env.mjs";
 import { elevationAt, summitProbe, selfTest } from "./lib/terrain.mjs";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
-const env = {};
-for (const f of [".env.local", ".env"]) {
-  try { for (const l of readFileSync(root + f, "utf8").split("\n")) {
-    const m = l.match(/^([A-Z_]+)=(.*)$/); if (m && !(m[1] in env)) env[m[1]] = m[2].trim(); } } catch {}
-}
-const URL_ = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_ANON_KEY;
-if (!URL_ || !KEY) { console.error("no Supabase url/anon key — failing closed"); process.exit(1); }
 
 const argv = process.argv.slice(2);
 const arg = n => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null; };
@@ -38,18 +29,8 @@ const STATE = (arg("--state") || "wa").toLowerCase();
 const VERIFY = argv.includes("--verify");
 const CONC = 5;                       // polite to a public federal service
 
-async function get(p, tries = 5) {
-  for (let a = 0; a < tries; a++) {
-    try { const r = await fetch(`${URL_}/rest/v1/${p}`, { headers: { apikey: KEY, Authorization: "Bearer " + KEY } });
-      if (r.ok) return r.json(); if (a === tries - 1) return { __err: String(r.status) }; }
-    catch (e) { if (a === tries - 1) return { __err: e.message }; }
-    await new Promise(s => setTimeout(s, 500 * 2 ** a));
-  }
-}
-
-const peaks = await get(`areas?select=id,name,lat,lng,elevation_ft,route_count&area_type=eq.peak` +
-  `&id=like.${STATE}_*&lat=not.is.null&elevation_ft=not.is.null&limit=5000`);
-if (peaks.__err) { console.error("READ FAILED — failing closed:", peaks.__err); process.exit(1); }
+const peaks = await selectAll("areas", "id,name,lat,lng,elevation_ft,route_count",
+  `area_type=eq.peak&${stateIdFilter(STATE)}&lat=not.is.null&elevation_ft=not.is.null`, { pageSize: 1000 });
 if (!peaks.length) { console.error(`no ${STATE.toUpperCase()} peaks with a coordinate AND an elevation — failing closed`); process.exit(1); }
 
 console.log(`terrain probe calibration — the expected result below is "no findings", which is also`);
@@ -60,8 +41,8 @@ catch (e) { console.error("\n" + e.message); process.exit(1); }
 // A peak with NO coordinate is worse than one with a wrong coordinate, and every screen here
 // filters `lat=not.is.null` first — so they are excluded by construction and no run mentions
 // them. Ask separately, or the emptiest rows are the ones nothing reports.
-const blind = await get(`areas?select=id,name,elevation_ft,route_count&area_type=eq.peak` +
-  `&id=like.${STATE}_*&lat=is.null&limit=1000`);
+const blind = await selectAll("areas", "id,name,elevation_ft,route_count",
+  `area_type=eq.peak&${stateIdFilter(STATE)}&lat=is.null`, { pageSize: 1000 }).catch((e) => ({ __err: e.message }));
 const noCoord = blind.__err ? [] : blind;
 
 console.log(`\n${peaks.length} ${STATE.toUpperCase()} peaks carry both a coordinate and an elevation.`);
