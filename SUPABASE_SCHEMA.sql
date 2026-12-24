@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 103 tables, 1007 columns, 568 keyed/checked constraints (183 foreign keys), 277 RLS policies.
+-- Counts: 103 tables, 1007 columns, 568 keyed/checked constraints (183 foreign keys), 320 RLS policies.
 -- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
@@ -511,6 +511,7 @@ CREATE TABLE public.climb_logs (
 ALTER TABLE public.climb_logs ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "manage own logs" ON public.climb_logs AS PERMISSIVE FOR ALL TO public USING ((user_id = ( SELECT auth.uid() AS uid)));
 CREATE POLICY "moderation hides taken-down content" ON public.climb_logs AS RESTRICTIVE FOR SELECT TO public USING (((moderation = 'visible'::text) OR (user_id = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
+CREATE POLICY "restricted accounts cannot edit" ON public.climb_logs AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.climb_logs AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 CREATE POLICY "view crew logs" ON public.climb_logs AS PERMISSIVE FOR SELECT TO public USING (((trip_report_visibility = 'public'::text) OR ((trip_report_visibility = 'crew'::text) AND (crew_id IN ( SELECT crew_members.crew_id
    FROM crew_members
@@ -534,6 +535,8 @@ CREATE TABLE public.climber_resumes (
   CONSTRAINT climber_resumes_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 );
 ALTER TABLE public.climber_resumes ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "restricted accounts cannot edit" ON public.climber_resumes AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot post" ON public.climber_resumes AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "resume owner delete" ON public.climber_resumes AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "resume owner insert" ON public.climber_resumes AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "resume owner or public read" ON public.climber_resumes AS PERMISSIVE FOR SELECT TO public USING (((( SELECT auth.uid() AS uid) = user_id) OR (EXISTS ( SELECT 1
@@ -578,6 +581,8 @@ CREATE POLICY "comment reactions read where the comment is" ON public.comment_re
    FROM comments c
   WHERE (c.id = comment_reactions.comment_id))));
 CREATE POLICY "comment reactions update own" ON public.comment_reactions AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND (reaction ~ '^[a-z0-9]{1,24}$'::text)));
+CREATE POLICY "restricted accounts cannot edit" ON public.comment_reactions AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot post" ON public.comment_reactions AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.comments (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -603,6 +608,7 @@ CREATE POLICY "comments read where the target is readable" ON public.comments AS
 CREATE POLICY "delete own comment" ON public.comments AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "edit own comment" ON public.comments AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "moderation hides taken-down content" ON public.comments AS RESTRICTIVE FOR SELECT TO public USING (((moderation = 'visible'::text) OR (user_id = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
+CREATE POLICY "restricted accounts cannot edit" ON public.comments AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.comments AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.connection_events (
@@ -638,6 +644,7 @@ CREATE POLICY "connections read own" ON public.connections AS PERMISSIVE FOR SEL
 CREATE POLICY "connections remove either side" ON public.connections AS PERMISSIVE FOR DELETE TO public USING (((( SELECT auth.uid() AS uid) = requester) OR (( SELECT auth.uid() AS uid) = addressee)));
 CREATE POLICY "connections request own" ON public.connections AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = requester) AND (status = 'pending'::text)));
 CREATE POLICY "connections respond as addressee" ON public.connections AS PERMISSIVE FOR UPDATE TO public USING (((( SELECT auth.uid() AS uid) = addressee) AND (status = 'pending'::text))) WITH CHECK ((status = ANY (ARRAY['accepted'::text, 'declined'::text])));
+CREATE POLICY "restricted accounts cannot edit" ON public.connections AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.connections AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.content_reports (
@@ -789,6 +796,7 @@ CREATE POLICY "members ack their own day" ON public.crew_day_acks AS PERMISSIVE 
    FROM crew_members m
   WHERE ((m.crew_id = crew_day_acks.crew_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'confirmed'::text))))));
 CREATE POLICY "members un-ack their own day" ON public.crew_day_acks AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id));
+CREATE POLICY "restricted accounts cannot post" ON public.crew_day_acks AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.crew_departures (
   crew_id uuid NOT NULL,
@@ -827,6 +835,7 @@ CREATE POLICY "inviter or organizer can withdraw" ON public.crew_email_invites A
 CREATE POLICY "organizer can invite by email" ON public.crew_email_invites AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = ( SELECT crews.created_by
    FROM crews
   WHERE (crews.id = crew_email_invites.crew_id))));
+CREATE POLICY "restricted accounts cannot post" ON public.crew_email_invites AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.crew_float_filings (
   crew_id uuid NOT NULL,
@@ -849,6 +858,7 @@ CREATE POLICY "own float filing insert" ON public.crew_float_filings AS PERMISSI
 CREATE POLICY "own float filing update" ON public.crew_float_filings AS PERMISSIVE FOR UPDATE TO public USING ((auth.uid() = user_id)) WITH CHECK (((auth.uid() = user_id) AND (EXISTS ( SELECT 1
    FROM crew_members m
   WHERE ((m.crew_id = crew_float_filings.crew_id) AND (m.user_id = auth.uid()) AND (m.status = 'confirmed'::text))))));
+CREATE POLICY "restricted accounts cannot edit" ON public.crew_float_filings AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.crew_float_filings AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.crew_members (
@@ -881,6 +891,7 @@ CREATE POLICY "organizer updates membership" ON public.crew_members AS PERMISSIV
   WHERE (crews.id = crew_members.crew_id)))) WITH CHECK ((( SELECT auth.uid() AS uid) = ( SELECT crews.created_by
    FROM crews
   WHERE (crews.id = crew_members.crew_id))));
+CREATE POLICY "restricted accounts cannot edit" ON public.crew_members AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.crew_members AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 CREATE POLICY "self, or organizer for an unanswered invite or request" ON public.crew_members AS PERMISSIVE FOR DELETE TO public USING (((( SELECT auth.uid() AS uid) = user_id) OR ((status = ANY (ARRAY['invited'::text, 'pending'::text])) AND (( SELECT auth.uid() AS uid) = ( SELECT c.created_by
    FROM crews c
@@ -955,6 +966,7 @@ CREATE POLICY "own crew ride insert" ON public.crew_rides AS PERMISSIVE FOR INSE
 CREATE POLICY "own crew ride update" ON public.crew_rides AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND (EXISTS ( SELECT 1
    FROM crew_members m
   WHERE ((m.crew_id = crew_rides.crew_id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'confirmed'::text))))));
+CREATE POLICY "restricted accounts cannot edit" ON public.crew_rides AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.crew_rides AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.crew_safety_answers (
@@ -1061,6 +1073,7 @@ CREATE POLICY "crew members can read" ON public.crews AS PERMISSIVE FOR SELECT T
   WHERE ((m.crew_id = crews.id) AND (m.user_id = ( SELECT auth.uid() AS uid)) AND (m.status <> 'pending'::text))))));
 CREATE POLICY "organizer can delete own crew" ON public.crews AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = created_by));
 CREATE POLICY "organizer can update own crew" ON public.crews AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = created_by));
+CREATE POLICY "restricted accounts cannot edit" ON public.crews AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.crews AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.crews_messages (
@@ -1205,6 +1218,7 @@ ALTER TABLE public.group_event_invites ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "event invites read by members or the invitee" ON public.group_event_invites AS PERMISSIVE FOR SELECT TO public USING (((( SELECT auth.uid() AS uid) = invitee) OR can_read_group_event(event_id)));
 CREATE POLICY "event invites sent by members as themselves" ON public.group_event_invites AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = invited_by) AND can_invite_to_group_event(event_id, invitee)));
 CREATE POLICY "event invites withdrawn by the sender or declined by the invite" ON public.group_event_invites AS PERMISSIVE FOR DELETE TO public USING (((( SELECT auth.uid() AS uid) = invited_by) OR (( SELECT auth.uid() AS uid) = invitee)));
+CREATE POLICY "restricted accounts cannot post" ON public.group_event_invites AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.group_event_rsvps (
   event_id uuid NOT NULL,
@@ -1218,6 +1232,7 @@ CREATE TABLE public.group_event_rsvps (
   CONSTRAINT group_event_rsvps_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 );
 ALTER TABLE public.group_event_rsvps ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "restricted accounts cannot post" ON public.group_event_rsvps AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "rsvp as yourself" ON public.group_event_rsvps AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND can_read_group_event(event_id)));
 CREATE POLICY "rsvps read by whoever can read the event" ON public.group_event_rsvps AS PERMISSIVE FOR SELECT TO public USING (can_read_group_event(event_id));
 CREATE POLICY "withdraw your own rsvp" ON public.group_event_rsvps AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id));
@@ -1257,6 +1272,7 @@ CREATE POLICY "group events created per the group's event policy" ON public.grou
 CREATE POLICY "group events edited by the host" ON public.group_events AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = host)) WITH CHECK ((( SELECT auth.uid() AS uid) = host));
 CREATE POLICY "group events read by members or invitees" ON public.group_events AS PERMISSIVE FOR SELECT TO public USING ((is_group_member(group_id) OR is_invited_to_group_event(id)));
 CREATE POLICY "moderation hides taken-down content" ON public.group_events AS RESTRICTIVE FOR SELECT TO public USING (((moderation = 'visible'::text) OR (host = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
+CREATE POLICY "restricted accounts cannot edit" ON public.group_events AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.group_events AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.group_join_answers (
@@ -1332,6 +1348,7 @@ CREATE POLICY "group_members leave or be removed" ON public.group_members AS PER
 CREATE POLICY "group_members promote by owner" ON public.group_members AS PERMISSIVE FOR UPDATE TO public USING ((is_group_owner(group_id) AND (role <> 'owner'::text) AND (status = 'active'::text))) WITH CHECK ((is_group_owner(group_id) AND (role = ANY (ARRAY['member'::text, 'moderator'::text])) AND (status = 'active'::text)));
 CREATE POLICY "group_members read own" ON public.group_members AS PERMISSIVE FOR SELECT TO public USING (((( SELECT auth.uid() AS uid) = user_id) OR (( SELECT auth.uid() AS uid) = invited_by)));
 CREATE POLICY "group_members read visible" ON public.group_members AS PERMISSIVE FOR SELECT TO public USING ((((status = 'active'::text) AND is_group_member(group_id)) OR is_group_manager(group_id)));
+CREATE POLICY "restricted accounts cannot edit" ON public.group_members AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.group_members AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.group_post_reactions (
@@ -1352,6 +1369,8 @@ CREATE POLICY "post reactions read by members" ON public.group_post_reactions AS
 CREATE POLICY "post reactions set by members as themselves" ON public.group_post_reactions AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND (EXISTS ( SELECT 1
    FROM group_posts p
   WHERE ((p.id = group_post_reactions.post_id) AND is_group_member(p.group_id))))));
+CREATE POLICY "restricted accounts cannot edit" ON public.group_post_reactions AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot post" ON public.group_post_reactions AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.group_post_saves (
   post_id uuid NOT NULL,
@@ -1396,6 +1415,7 @@ CREATE POLICY "group posts edited by author or pinned by a manager" ON public.gr
 CREATE POLICY "group posts read by members" ON public.group_posts AS PERMISSIVE FOR SELECT TO public USING (is_group_member(group_id));
 CREATE POLICY "group posts written by members as themselves" ON public.group_posts AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = author) AND is_group_member(group_id)));
 CREATE POLICY "moderation hides taken-down content" ON public.group_posts AS RESTRICTIVE FOR SELECT TO public USING (((moderation = 'visible'::text) OR (author = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
+CREATE POLICY "restricted accounts cannot edit" ON public.group_posts AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.group_posts AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.group_reports (
@@ -1482,6 +1502,7 @@ CREATE POLICY "groups insert own" ON public.groups AS PERMISSIVE FOR INSERT TO p
 CREATE POLICY "groups read public or member" ON public.groups AS PERMISSIVE FOR SELECT TO public USING (((visibility = 'public'::text) OR is_group_member(id) OR is_group_invited(id)));
 CREATE POLICY "groups update by manager" ON public.groups AS PERMISSIVE FOR UPDATE TO public USING (is_group_manager(id)) WITH CHECK (is_group_manager(id));
 CREATE POLICY "moderation hides taken-down content" ON public.groups AS RESTRICTIVE FOR SELECT TO public USING (((moderation = 'visible'::text) OR (created_by = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
+CREATE POLICY "restricted accounts cannot edit" ON public.groups AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.groups AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.hazard_votes (
@@ -1501,6 +1522,8 @@ CREATE POLICY "hazard votes delete own" ON public.hazard_votes AS PERMISSIVE FOR
 CREATE POLICY "hazard votes insert own" ON public.hazard_votes AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND (vote = ANY (ARRAY['still'::text, 'gone'::text]))));
 CREATE POLICY "hazard votes public read" ON public.hazard_votes AS PERMISSIVE FOR SELECT TO public USING (true);
 CREATE POLICY "hazard votes update own" ON public.hazard_votes AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND (vote = ANY (ARRAY['still'::text, 'gone'::text]))));
+CREATE POLICY "restricted accounts cannot edit" ON public.hazard_votes AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot post" ON public.hazard_votes AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.kudos (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -1523,6 +1546,7 @@ CREATE POLICY "kudos give as yourself" ON public.kudos AS PERMISSIVE FOR INSERT 
   WHERE ((l.id = kudos.climb_log_id) AND (l.user_id = kudos.receiver))))));
 CREATE POLICY "kudos read by giver or receiver" ON public.kudos AS PERMISSIVE FOR SELECT TO public USING (((( SELECT auth.uid() AS uid) = giver) OR (( SELECT auth.uid() AS uid) = receiver)));
 CREATE POLICY "kudos take back your own" ON public.kudos AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = giver));
+CREATE POLICY "restricted accounts cannot post" ON public.kudos AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.messages (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
@@ -1631,6 +1655,8 @@ CREATE TABLE public.objectives (
   CONSTRAINT objectives_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 );
 ALTER TABLE public.objectives ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "restricted accounts cannot edit" ON public.objectives AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot post" ON public.objectives AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "users manage own objectives" ON public.objectives AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 
 CREATE TABLE public.partner_areas (
@@ -1656,6 +1682,8 @@ CREATE POLICY "owner lists own partner areas" ON public.partner_areas AS PERMISS
 CREATE POLICY "owner reads own partner areas" ON public.partner_areas AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "owner removes own partner areas" ON public.partner_areas AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "owner updates own partner areas" ON public.partner_areas AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
+CREATE POLICY "restricted accounts cannot edit" ON public.partner_areas AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot post" ON public.partner_areas AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.places (
   id text NOT NULL,
@@ -1819,6 +1847,7 @@ ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "edit own profile" ON public.profiles AS PERMISSIVE FOR ALL TO public USING ((( SELECT auth.uid() AS uid) = id)) WITH CHECK ((( SELECT auth.uid() AS uid) = id));
 CREATE POLICY "profiles public read" ON public.profiles AS PERMISSIVE FOR SELECT TO public USING (((( SELECT auth.uid() AS uid) IS NULL) OR (( SELECT auth.uid() AS uid) = id) OR (NOT profile_owner_blocked_me(id))));
 CREATE POLICY "restricted accounts cannot edit their profile" ON public.profiles AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK ((is_active_user(( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
+CREATE POLICY "restricted accounts cannot post" ON public.profiles AS RESTRICTIVE FOR INSERT TO public WITH CHECK ((is_active_user(auth.uid()) OR is_admin(auth.uid())));
 
 CREATE TABLE public.push_comment_pending (
   comment_id uuid NOT NULL,
@@ -2034,6 +2063,8 @@ CREATE POLICY "difficulty ratings delete own" ON public.route_difficulty_ratings
 CREATE POLICY "difficulty ratings insert own" ON public.route_difficulty_ratings AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND ((rating >= 1) AND (rating <= 5)) AND (axis = ANY (ARRAY['physical'::text, 'technical'::text, 'exposure'::text, 'commitment'::text, 'routefinding'::text, 'power'::text, 'endurance'::text, 'fingery'::text, 'mental'::text, 'protection'::text, 'sustained'::text, 'strenuous'::text, 'height'::text, 'landing'::text]))));
 CREATE POLICY "difficulty ratings public read" ON public.route_difficulty_ratings AS PERMISSIVE FOR SELECT TO public USING (true);
 CREATE POLICY "difficulty ratings update own" ON public.route_difficulty_ratings AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND ((rating >= 1) AND (rating <= 5)) AND (axis = ANY (ARRAY['physical'::text, 'technical'::text, 'exposure'::text, 'commitment'::text, 'routefinding'::text, 'power'::text, 'endurance'::text, 'fingery'::text, 'mental'::text, 'protection'::text, 'sustained'::text, 'strenuous'::text, 'height'::text, 'landing'::text]))));
+CREATE POLICY "restricted accounts cannot edit" ON public.route_difficulty_ratings AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot post" ON public.route_difficulty_ratings AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.route_field_confidence (
   route_id text NOT NULL,
@@ -2153,6 +2184,8 @@ CREATE POLICY "owner adds own route listings" ON public.route_partner_listings A
 CREATE POLICY "owner reads own route listings" ON public.route_partner_listings AS PERMISSIVE FOR SELECT TO public USING ((auth.uid() = user_id));
 CREATE POLICY "owner removes own route listings" ON public.route_partner_listings AS PERMISSIVE FOR DELETE TO public USING ((auth.uid() = user_id));
 CREATE POLICY "owner updates own route listings" ON public.route_partner_listings AS PERMISSIVE FOR UPDATE TO public USING ((auth.uid() = user_id)) WITH CHECK ((auth.uid() = user_id));
+CREATE POLICY "restricted accounts cannot edit" ON public.route_partner_listings AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot post" ON public.route_partner_listings AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 
 CREATE TABLE public.route_ratings (
   route_id text NOT NULL,
@@ -2166,6 +2199,8 @@ CREATE TABLE public.route_ratings (
   CONSTRAINT route_ratings_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 );
 ALTER TABLE public.route_ratings ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "restricted accounts cannot edit" ON public.route_ratings AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot post" ON public.route_ratings AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "route ratings delete own" ON public.route_ratings AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "route ratings insert own" ON public.route_ratings AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND ((stars >= 1) AND (stars <= 5))));
 CREATE POLICY "route ratings read own" ON public.route_ratings AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id));
@@ -2372,6 +2407,8 @@ CREATE TABLE public.topo_lines (
 );
 ALTER TABLE public.topo_lines ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "moderation hides taken-down content" ON public.topo_lines AS RESTRICTIVE FOR SELECT TO public USING (((moderation = 'visible'::text) OR (created_by = auth.uid()) OR is_admin(auth.uid())));
+CREATE POLICY "restricted accounts cannot edit" ON public.topo_lines AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot post" ON public.topo_lines AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "topo_lines authed insert" ON public.topo_lines AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) IS NOT NULL) AND (( SELECT auth.uid() AS uid) = created_by)));
 CREATE POLICY "topo_lines own delete" ON public.topo_lines AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = created_by));
 CREATE POLICY "topo_lines own update" ON public.topo_lines AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = created_by)) WITH CHECK ((( SELECT auth.uid() AS uid) = created_by));
@@ -2400,6 +2437,7 @@ CREATE TABLE public.topos (
 );
 ALTER TABLE public.topos ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "moderation hides taken-down content" ON public.topos AS RESTRICTIVE FOR SELECT TO public USING (((moderation = 'visible'::text) OR (created_by = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
+CREATE POLICY "restricted accounts cannot edit" ON public.topos AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.topos AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 CREATE POLICY "topos authed insert" ON public.topos AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) IS NOT NULL) AND (( SELECT auth.uid() AS uid) = created_by) AND ((route_id IS NOT NULL) OR (area_photo AND area_takes_photos(area_id)))));
 CREATE POLICY "topos own delete" ON public.topos AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = created_by));
@@ -2439,6 +2477,7 @@ CREATE TABLE public.user_lists (
 );
 ALTER TABLE public.user_lists ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "moderation hides taken-down content" ON public.user_lists AS RESTRICTIVE FOR SELECT TO public USING (((moderation = 'visible'::text) OR (user_id = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
+CREATE POLICY "restricted accounts cannot edit" ON public.user_lists AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.user_lists AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 CREATE POLICY "user_lists insert own" ON public.user_lists AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "user_lists read own or shared" ON public.user_lists AS PERMISSIVE FOR SELECT TO public USING (((( SELECT auth.uid() AS uid) = user_id) OR (shared = true)));
@@ -2508,6 +2547,8 @@ CREATE TABLE public.verification_records (
 );
 ALTER TABLE public.verification_records ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "add own verification pending" ON public.verification_records AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND (status = 'pending'::text) AND (verified_at IS NULL)));
+CREATE POLICY "restricted accounts cannot edit" ON public.verification_records AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot post" ON public.verification_records AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "update own verification unverified" ON public.verification_records AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND (status <> 'verified'::text) AND (verified_at IS NULL)));
 CREATE POLICY "view own verification" ON public.verification_records AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 
@@ -2552,6 +2593,8 @@ CREATE POLICY "delete own vouches" ON public.vouches AS PERMISSIVE FOR DELETE TO
 CREATE POLICY "edit own vouches" ON public.vouches AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = from_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = from_id));
 CREATE POLICY "give vouches" ON public.vouches AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = from_id));
 CREATE POLICY "read own vouches" ON public.vouches AS PERMISSIVE FOR SELECT TO authenticated USING (((from_id = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
+CREATE POLICY "restricted accounts cannot edit" ON public.vouches AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
+CREATE POLICY "restricted accounts cannot post" ON public.vouches AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "view vouches" ON public.vouches AS PERMISSIVE FOR SELECT TO public USING (((auth.uid() IS NULL) OR (auth.uid() = from_id) OR (auth.uid() = to_id) OR ((NOT profile_owner_blocked_me(from_id)) AND (NOT profile_owner_blocked_me(to_id)))));
 
 CREATE TABLE public.zip_centroids (
