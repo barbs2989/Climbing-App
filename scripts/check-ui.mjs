@@ -118,8 +118,8 @@ const LANDMARKS = {
   // ASPECT & SUN and SEASON (one section since 2026-11-25) moved from Plan to the Conditions tab (owner, 2026-10-23).
   "route:Conditions": ["ASPECT & SUN", "SEASON"],
   // The Year in Climbing banner is the ONLY opener of that modal, and until #713 it was
-  // gated on MY_CLIMBS.length — a constant DEMO_FILLERS empties — so the whole modal was
-  // unreachable and nothing said so. check:dead-flag-gates catches a re-gating onto a dead
+  // gated on MY_CLIMBS.length — a sample list that was always empty — so the whole modal was
+  // unreachable and nothing said so. the retired check:dead-flag-gates catches a re-gating onto a dead
   // constant; this catches the banner simply disappearing. Any year: the banner names the
   // latest year with a climb in it (YearInClimbing.tsx recapYear), which in January is last year.
   // The Profile screen's Overview no longer carries an Activity tab (profile redesign 2026-12-02). Its
@@ -133,9 +133,9 @@ const LANDMARKS = {
   // The Crew sub-views, unreachable to this check until #740/#755 named their buttons.
   //
   // "PEOPLE YOU'VE CLIMBED WITH" is the surface #713 revived: it used to map over
-  // MY_CLIMBS, a constant that DEMO_FILLERS empties, so it could never render and nobody
+  // MY_CLIMBS, a sample list that was always empty, so it could never render and nobody
   // noticed. It now derives from the user's real `logs`, and until now NOTHING rendered it
-  // in a guard -- check:dead-flag-gates proves the constant is not dead, which is a
+  // in a guard -- the retired check:dead-flag-gates proves the constant is not dead, which is a
   // different question from whether the section reaches a screen. Uppercase and with a
   // curly apostrophe because innerText returns the CSS-transformed text, not the source
   // string.

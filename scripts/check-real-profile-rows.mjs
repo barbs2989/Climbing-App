@@ -50,7 +50,7 @@ for (const f of FILES) {
 // rendered "Location · undefined" to every brand-new account until #1031 found it by RENDERING
 // the screen instead. Measured: 20 concatenation sites in the app, 19 visible before, 20 now.
 //
-// Same family as the `//`-in-a-URL trap check:dead-flag-gates records ("a regex strip ate real
+// Same family as the `//`-in-a-URL trap the retired check:dead-flag-gates records ("a regex strip ate real
 // code there"), but a different mechanism — `/*` inside a string, not `//`. Both fail the same
 // way: the guard reports a clean sweep over source it never read.
 const COMMENT_POS = new Set(["\n", " ", "\t", ";", "{", "}", "(", ")", ",", "="]);
@@ -111,7 +111,7 @@ const ALLOW = [
   // false for a group join request: the Approve handler branches on `rq._db`, so `rq.climberId`
   // can be a uuid. The site was safe from a REAL profile only because `cById` resolves against
   // seed CLIMBERS by integer id, so a uuid made `who` null and the `who?` ternary collapsed to
-  // "". An ACCIDENT -- and `check:crew-member-readers` exists to push exactly such cById lookups
+  // "". An ACCIDENT -- and the retired `check:crew-member-readers` exists to push exactly such cById lookups
   // toward resolving real profiles, which would have turned this card into "undefined · 0" while
   // this exemption sat here pointing a reader at the wrong card entirely.
   //

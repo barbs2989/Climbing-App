@@ -1,7 +1,7 @@
 // Create ONE example group so the Groups tab can be seen working.
 //
 // The Groups tab is empty for every real account today: `GROUPS` in ClimbMatchCore.jsx is
-// `DEMO_FILLERS ? [...] : []` and DEMO_FILLERS is an unconditional false (that gate is a
+// `the old sample-content switch ? [...] : []` and the old sample-content switch is an unconditional false (that gate is a
 // recorded decision — demo groups are cosmetic-only and must stay off), and the live table
 // holds two rows, both CI fixtures, both `visibility:'private'`. So there was nothing to look
 // at and no way to see how the screen behaves.

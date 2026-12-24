@@ -487,7 +487,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   0519 reliability: `crew_trip_reports`, `crew_trip_replies`, `crew_departures` — no client grant at all; every read and write is a function (`submit_trip_report`, `withdraw_trip_report`, `reply_to_trip_report`, `crew_recap`, `my_trip_reports_about_me`, `reliability_of_users`). Hooks: `useCrewRecap`, `useTripReportsAboutMe`, `useReliabilityOf`.
   0566 `search_my_messages` (SECURITY INVOKER; your readable direct + crew messages by their words, minus what you deleted) and trigram indexes on both message bodies.
 - **Device-only**: offline downloads (browser storage via `lib/offline.js`).
-- **Seed**: OFF (2026-11-26). `DEMO_FILLERS` is false, so every sample crew, log, message, notification and request starts empty for guests too; seed `ROUTES` exist only in a no-backend build (`(DEMO_FILLERS||!USE_DB)`), and `CLIMBERS` is empty. With `USE_DB` on, the lists above come only from Supabase.
+- **No sample data**: every crew, log, message, notification and request comes from Supabase and starts empty, for guests too (the examples left 2026-11-26, their code 2026-12-24; `check:no-sample-content`). The built-in `ROUTES` exist only in a build with no database.
 
 ## 5. Connections
 - Route page (`RouteDetail.jsx`): saving an objective, logging a climb, opening a crew's route via `openRoute`; Planner reads logged times (`check:logged-times`).
@@ -497,9 +497,9 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
 - Offline: pinned states and route packs (`packRouteOffline`) are what Home's pinned card lists.
 
 ## 6. Guards
-All verified present in `package.json`: `check:crew`, `check:crew-member-readers`, `check:log`, `check:logged-times`, `check:challenge-rows`,
+All verified present in `package.json`: `check:crew`, `check:no-sample-content`, `check:log`, `check:logged-times`, `check:challenge-rows`,
 `check:count-matches-its-list`, `check:claims`, `check:writes`, `check:write-readers`, `check:offline-claims`, `check:float-plan-persistence`,
-`check:read-failures`, `check:outage-flag-reach`, `check:seed-only-surfaces`, `check:dead-flag-gates`, `check:schema`, `check:rls`, `check:toast-reachable`,
+`check:read-failures`, `check:outage-flag-reach`, `check:seed-only-surfaces`, `check:schema`, `check:rls`, `check:toast-reachable`,
 `check:trip-reports` (0519's rules, hand-run).
 Notes: `docs/guards/social-and-crews.md`, `contributions-and-logbook.md`, `honesty-claims.md`, `outage-and-read-failures.md`.
 (Matched by name; not re-run.)

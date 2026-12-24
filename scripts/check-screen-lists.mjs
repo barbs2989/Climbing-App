@@ -14,7 +14,7 @@
 //
 // check:outage had this exact hole and it was fixed by hand (its own header records walking
 // "five tabs and a duplicate"). Nothing carried the fix across, and nothing could -- which is
-// the argument for a script over a note, the same one check:crew-member-readers makes.
+// the argument for a script over a note, the same one the retired check:crew-member-readers makes.
 //
 // It also caught a foreign entry the other way round: check:token-boxes walked a ROUTE sub-tab
 // called "ranks", which does not exist (the bar is overview/planner/conditions/safety/partners/

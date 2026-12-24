@@ -62,7 +62,7 @@ export interface TopContributorsProps {
 
    The row opens a profile only when there IS one to open. It used to carry cursor:pointer
    and an onClick unconditionally, and the DB path names contributors by auth uid, so a real
-   contributor never matched the seed CLIMBERS array and the click did nothing at all — the
+   contributor never matched the old sample climber list and the click did nothing at all — the
    dead-interaction shape. Resolution goes through seedAuthor rather than a bare
    `ME.name===c.name?ME`, so a real account that happens to share a seed climber's display
    name does not open its own profile from someone else's row. */

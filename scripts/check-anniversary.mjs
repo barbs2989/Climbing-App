@@ -2,7 +2,7 @@
 import { NPX, NPX_PRE } from "./lib/npx.mjs";
 // check:anniversary — the climb-anniversary notification still reaches a screen.
 //
-// #713 revived this feature. It used to map over MY_CLIMBS, a constant DEMO_FILLERS empties,
+// #713 revived this feature. It used to map over MY_CLIMBS, a sample list that was always empty,
 // so `_anniv` produced [] and no anniversary could EVER fire; being spread into mergedNotifs
 // beside four live sources hid it completely, because the notification list worked. It now
 // derives from the user's real `logs`.
@@ -266,7 +266,7 @@ path climb_logs -> \`logs\` -> \`_anniv\` -> \`mergedNotifs\` -> the screen is s
 which is what #713 fixed and this exists to hold.
 
 Check that the climb_logs hydration still fills \`logs\`, that \`_anniv\` still maps over
-\`logs\` (not a DEMO_FILLERS constant), and that its result is still spread into
+\`logs\` (not a sample list), and that its result is still spread into
 \`mergedNotifs\` for a signed-in account. This needs a USE_DB build (VITE_SUPABASE_URL,
 VITE_SUPABASE_ANON_KEY, VITE_USE_DB=true): without a backend there is no account to sign in.
 `);

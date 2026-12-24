@@ -128,10 +128,8 @@ npm run check:date-locale # every date or time on screen is formatted through th
 
 # ── Seed data and identity — notes: docs/guards/seed-and-identity.md ──
 npm run check:seed-history # seed climbs must never be attributed to a real account (in build)
-npm run check:dead-flag-gates # UI fed only by a constant a false flag empties (in build)
-npm run check:sample-content-removable # the sample content really does come out with the flag (in build)
+npm run check:no-sample-content # no sample climber, crew or message in the app, and App state starts empty (in build)
 npm run check:seed-only-surfaces # a component reachable ONLY on the seed path renders for nobody (in build)
-npm run check:crew-member-readers # no crew member id resolved against seed CLIMBERS (in build)
 npm run check:real-profile-rows # no row prints a level/trust a real profile lacks (in build)
 
 # ── Social, crews and groups — notes: docs/guards/social-and-crews.md ──
