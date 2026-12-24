@@ -44046,3 +44046,22 @@ No SQL this batch — the findings above are either confirmed-clean or unresolve
 Network notes: mountainproject.com, cascadeclimbers.com, blakeclimbs.blogspot.com, and publications.americanalpineclub.org were all unreachable by direct fetch from this session (DNS resolution blocked); corroboration above came from web search result snippets rather than reading those pages directly.
 
 Next batch continues id-ascending from `wa_cathedral_rock_southeast_face_chimney`.
+
+## Batch 654 — 2026-12-24 (pass 10)
+
+Routes: wa_chair_bryant_traverse, wa_chair_peak_east_face, wa_chair_peak_north_face, wa_chair_peak_northwest_ridge, wa_chair_peak_south_ridge, wa_chair_peak_southeast_face, wa_chair_peak_west_ridge (all 7 of Chair Peak's alpine/mountaineering-tagged routes; its 8th and 9th routes, Northeast Buttress and The Upper West Side, are discipline `mixed`/`ice` and stay out of this audit's scope per `scope_definition`).
+
+**Fixed (1):** wa_chair_peak_east_face's `fa` ("Don Blair and Art Winder, September 30, 1933") doesn't belong to this route. OpenBeta's own East Face entry for Chair Peak gives the FA as unknown, and nothing found ties a "Don Blair" to Chair Peak. The only matching "Art Winder" East Face FA anywhere is Mountain Project's Chimney Rock East Face (Forest Farr, Art Winder, Laurence Byington, 1930) — a different peak, party and year. Reads as cross-route contamination, same pattern as earlier batches' copy-paste fixes; nulled rather than guessed at.
+
+**Clean (4):** wa_chair_peak_north_face's FA (Kit Lewis, Charlie Hampson, Rob Harris, Greg Jacobson, Jan 1975) matches Mountain Project exactly, with an AAC journal piece independently naming Harris/Lewis for a related 1975 winter first on the same peak. wa_chair_peak_northwest_ridge's FA (Roger Jackson, Bonnie Krook, July 3 1965) matches SummitPost (single source, no contradiction). wa_chair_peak_west_ridge's FA (Martin Volken and party, reported July 25 2007) matches Volken's own Cascade Climbers trip report from that date. wa_chair_bryant_traverse is already correctly hedged — its own `corrections` field explains why no canonical source names a route by this exact name and leaves grade/pitch/FA fields null rather than borrowing from the similarly-named but distinct Tooth-Chair Traverse; nothing to add.
+
+**Flagged for human review (2):**
+- wa_chair_peak_south_ridge (grade "Class 2") and wa_chair_peak_southeast_face (grade "Steep Snow"), flagged together — both are otherwise near-empty rows. Every reachable source (SummitPost, Mountaineers.org trip reports) describes Chair Peak's standard scramble as ONE route — "Southeast Face" (SummitPost: class 3-4 from the Source Lake basin) / "South Shoulder" (Mountaineers: Technical 5, Strenuous 3) — not two routes at a Class 2 and a "Steep Snow" grade. Couldn't tell from here whether our two rows are genuinely distinct named variations (e.g. a summer scramble vs. a snow-climbing line) or a split/mis-graded version of the one documented route. Needs a human with guidebook access (Beckey's Cascade Alpine Guide has "several variations" per SummitPost) to settle it — not fixed since there's no source to pick a replacement grade from.
+
+Chair Peak's own elevation (6,238 ft) and prominence (878 ft) both confirmed via Wikipedia/listsofjohn.com, matching every route's `high_point_ft` in this batch; coordinates (47.4596, -121.4669) check out against independent sources. 1913 FA (Hec Abel, L.F. Curtis) on the area blurb also confirmed (SummitPost, Wikipedia) — not re-flagged, just checked in passing.
+
+Network notes: mountainproject.com and open-tacos (OpenBeta's own site) were unreachable by direct fetch from this session (DNS resolution blocked for both hosts); corroboration above came from web search result snippets rather than reading those pages directly.
+
+SQL: `audits/sql/2026-12-24-batch-654.sql` (1 statement, passed `check:sql -- --table routes`).
+
+Next batch continues id-ascending from `wa_chair_peak_west_ridge`.

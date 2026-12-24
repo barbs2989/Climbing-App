@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 10,
-  "last_processed_id": "wa_cathedral_rock_southeast_face_chimney",
+  "last_processed_id": "wa_chair_peak_west_ridge",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "wa_castle_peak_tatoosh_la_villa and wa_castle_peak_tatoosh_southeast_face clean: The Castle's stored elevation (6440/6460 ft) matches an independent peak-list source (\"20. Castle, The, 6440'\") exactly, distinct from neighboring Pinnacle Peak's 6562 ft; a Mountain Project area page shows exactly 2 total climbs at The Castle, agreeing with our catalog's 2 routes there, though the page couldn't be fetched directly to confirm the \"La Villa\" name itself. wa_cathedral_peak_last_rites clean: grade 5.11+ and length 300m both confirmed exactly via the AAC's 2012 \"Three New Routes\" journal report, despite Blake Herrington's own blog spelling it \"Last Rights\" (AAC's spelling matches ours); FA Bennett/Herrington Aug 2011 consistent with all evidence found. Flagged (4): wa_cathedral_peak_pasayten_se_buttress's fa (\"unrecorded\", est. July 1973) conflicts with one secondary search snippet crediting Doorish/Wilson, while Wikipedia/Mountain Project/AAJ give no FA credit at all for this specific route -- left as unrecorded rather than guessing. wa_cathedral_rock_northeast_buttress: FA party (Bellamy/Speer) and grade III 5.7 confirmed via the AAC's own 1985 report, elevation 6724 ft confirmed by two sources, but the stored date (Sept 17, 1984) may be off by a day vs. a search-engine paraphrase of the AAC text giving Sept 16 -- needs a human to read the AAJ 1985 entry directly (host blocked this session). wa_cathedral_rock_northeast_ridge_2003_variation: a Cascade Climbers post by user \"mpreiss\" partially corroborates Mike Preiss's 2003 NE buttress climb starting at the 1984 route's belay tree, but \"Mark Bunker\" and the exact date remain unconfirmed. wa_cathedral_rock_southeast_face_chimney's FA (Holt/Johnson/Van Hollebeke, July 1973) has zero search footprint anywhere -- left as an unverified gap. Network notes: mountainproject.com, cascadeclimbers.com, blakeclimbs.blogspot.com and publications.americanalpineclub.org were all unreachable by direct fetch this session (DNS blocked); corroboration came from web search snippets, not primary-source text.",
+  "pass_note": "wa_chair_peak_east_face's fa (\"Don Blair and Art Winder, Sept 30 1933\") was cross-route contamination from Chimney Rock's real 1930 East Face FA (Forest Farr/Art Winder/Laurence Byington) -- nulled since OpenBeta itself lists this route's FA as unknown and no source ties Don Blair to Chair Peak. wa_chair_peak_south_ridge and wa_chair_peak_southeast_face flagged together: both near-empty rows (Class 2 / Steep Snow) where every reachable source describes Chair Peak's standard scramble as ONE route (SummitPost's 'Southeast Face', class 3-4 / Mountaineers' 'South Shoulder', Technical 5) -- unclear whether ours are genuine distinct variations or a mis-split/mis-graded version of the one documented line; needs guidebook access, not a guess.",
   "batches": [
     {
       "batch_number": 1,
@@ -13052,6 +13052,25 @@
       "clean": 3,
       "sql_file": null,
       "note": "wa_castle_peak_tatoosh_la_villa and wa_castle_peak_tatoosh_southeast_face clean: The Castle's stored elevation (6440/6460 ft) matches an independent peak-list source (\"20. Castle, The, 6440'\") exactly, distinct from neighboring Pinnacle Peak's 6562 ft; a Mountain Project area page shows exactly 2 total climbs at The Castle, agreeing with our catalog's 2 routes there, though the page couldn't be fetched directly to confirm the \"La Villa\" name itself. wa_cathedral_peak_last_rites clean: grade 5.11+ and length 300m both confirmed exactly via the AAC's 2012 \"Three New Routes\" journal report, despite Blake Herrington's own blog spelling it \"Last Rights\" (AAC's spelling matches ours); FA Bennett/Herrington Aug 2011 consistent with all evidence found. Flagged (4): wa_cathedral_peak_pasayten_se_buttress's fa (\"unrecorded\", est. July 1973) conflicts with one secondary search snippet crediting Doorish/Wilson, while Wikipedia/Mountain Project/AAJ give no FA credit at all for this specific route -- left as unrecorded rather than guessing. wa_cathedral_rock_northeast_buttress: FA party (Bellamy/Speer) and grade III 5.7 confirmed via the AAC's own 1985 report, elevation 6724 ft confirmed by two sources, but the stored date (Sept 17, 1984) may be off by a day vs. a search-engine paraphrase of the AAC text giving Sept 16 -- needs a human to read the AAJ 1985 entry directly (host blocked this session). wa_cathedral_rock_northeast_ridge_2003_variation: a Cascade Climbers post by user \"mpreiss\" partially corroborates Mike Preiss's 2003 NE buttress climb starting at the 1984 route's belay tree, but \"Mark Bunker\" and the exact date remain unconfirmed. wa_cathedral_rock_southeast_face_chimney's FA (Holt/Johnson/Van Hollebeke, July 1973) has zero search footprint anywhere -- left as an unverified gap. Network notes: mountainproject.com, cascadeclimbers.com, blakeclimbs.blogspot.com and publications.americanalpineclub.org were all unreachable by direct fetch this session (DNS blocked); corroboration came from web search snippets, not primary-source text."
+    },
+    {
+      "batch_number": 654,
+      "date": "2026-12-24",
+      "pass": 10,
+      "route_ids": [
+        "wa_chair_bryant_traverse",
+        "wa_chair_peak_east_face",
+        "wa_chair_peak_north_face",
+        "wa_chair_peak_northwest_ridge",
+        "wa_chair_peak_south_ridge",
+        "wa_chair_peak_southeast_face",
+        "wa_chair_peak_west_ridge"
+      ],
+      "confirmed_errors_fixed": 1,
+      "flagged_for_human_review": 2,
+      "clean": 4,
+      "sql_file": "audits/sql/2026-12-24-batch-654.sql",
+      "note": "wa_chair_peak_east_face's fa (\"Don Blair and Art Winder, Sept 30 1933\") was cross-route contamination from Chimney Rock's real 1930 East Face FA (Forest Farr/Art Winder/Laurence Byington) -- nulled since OpenBeta itself lists this route's FA as unknown and no source ties Don Blair to Chair Peak. wa_chair_peak_south_ridge and wa_chair_peak_southeast_face flagged together: both near-empty rows (Class 2 / Steep Snow) where every reachable source describes Chair Peak's standard scramble as ONE route (SummitPost's 'Southeast Face', class 3-4 / Mountaineers' 'South Shoulder', Technical 5) -- unclear whether ours are genuine distinct variations or a mis-split/mis-graded version of the one documented line; needs guidebook access, not a guess."
     }
   ],
   "outage_runs": [
