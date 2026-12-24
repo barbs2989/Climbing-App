@@ -11,8 +11,6 @@ export default function ShareCard({climber,selfUid,onClose,logsUnavailable}){
   const [copied,setCopied]=useState("");
   /* Shared OUTSIDE the app, so a signed-in climber is named the way they chose (pubName): their real name only
      if they turned it on, else their handle. */const _nm=selfUid?pubName(climber):(climber.name||"");
-  const slug=_nm.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
-  const link="climbmatch.app/climber/"+slug;
   /* Every grade on the profile, ice, mixed and aid included (they live in climbGrades, not a column of their own). */const grades=profileGradeRows(climber).filter(g=>g.grade).map(g=>g.label+" "+g.grade).join(" · ");
   const hl=(climber.highlights||[]).slice(0,3).map(h=>"• "+h).join("\n");
   /* Every field below is blank on a profile nobody has filled in yet, and this text is
@@ -22,7 +20,7 @@ export default function ShareCard({climber,selfUid,onClose,logsUnavailable}){
   const expLine=[climber.years?climber.years+" yrs climbing":"",grades].filter(Boolean).join(" · ");
   const _slLogged=climber.routesLogged||0;
   const _slParts=[];if(!logsUnavailable)_slParts.push(_slLogged+" climb"+(_slLogged===1?"":"s")+" logged");const statLine=_slParts.filter(Boolean).join(" · ");
-  const summary=[_nm+(idLine?" — "+idLine:""),expLine,statLine].filter(Boolean).join("\n")+(hl?"\n\n"+hl:"")+"\n\nMy ClimbMatch profile → https://"+link;
+  const summary=[_nm+(idLine?" — "+idLine:""),expLine,statLine].filter(Boolean).join("\n")+(hl?"\n\n"+hl:"");
   const copy=async(text,what)=>{try{await navigator.clipboard.writeText(text);setCopied(what);}catch(e){setCopied("fail:"+what);}setTimeout(()=>setCopied(""),2400);};
   const mailto="mailto:?subject="+encodeURIComponent(_nm+" — ClimbMatch profile")+"&body="+encodeURIComponent(summary);
   const sms="sms:?&body="+encodeURIComponent(summary);
@@ -36,8 +34,6 @@ export default function ShareCard({climber,selfUid,onClose,logsUnavailable}){
           {grades?<div style={{fontSize:13,color:C.textSub,marginBottom:10}}>{grades}</div>:null}
           <div style={{display:"flex",gap:8}}>{[["Years",climber.years||"—"],["Logged",logsUnavailable?"—":climber.routesLogged]].map(x=><div key={x[0]} style={{flex:1,background:"rgba(255,255,255,0.06)",borderRadius:8,padding:"8px 4px",textAlign:"center"}}><div style={{fontSize:16,fontWeight:700,color:C.blue}}>{x[1]}</div><div style={{fontSize:12,color:C.textMuted}}>{x[0]}</div></div>)}</div>
         </div>
-        <div style={{fontSize:12,color:C.label,fontWeight:700,marginBottom:5,letterSpacing:0.4}}>PUBLIC LINK</div>
-        <div style={{display:"flex",gap:8,marginBottom:14}}><div style={{flex:1,background:C.card,border:`1px solid ${C.border}`,borderRadius:8,padding:"8px 12px",fontSize:13,color:C.blue,overflowWrap:"anywhere"}}>{link}</div><button onClick={()=>copy("https://"+link,"link")} style={{padding:"9px 16px",background:C.blueChip,color:C.onSolid,border:"none",borderRadius:8,fontSize:13,cursor:"pointer",fontWeight:700,whiteSpace:"nowrap"}}>{copied==="link"?"✓ Copied":copied==="fail:link"?"Couldn’t copy":"Copy"}</button></div>
         <div style={{fontSize:12,color:C.label,fontWeight:700,marginBottom:5,letterSpacing:0.4}}>SHARE VIA</div>
         <div style={{display:"flex",gap:8,marginBottom:14}}>
           <a href={safeHref(mailto)} style={{flex:1,textDecoration:"none",textAlign:"center",padding:"12px 8px",background:C.card,border:`1px solid ${C.border}`,borderRadius:8,fontSize:13,color:C.text}}>Email</a>
@@ -47,7 +43,6 @@ export default function ShareCard({climber,selfUid,onClose,logsUnavailable}){
         <div style={{fontSize:12,color:C.label,fontWeight:700,marginBottom:5,letterSpacing:0.4}}>COPY SUMMARY</div>
         <textarea aria-label="Copy summary" readOnly value={summary} onFocus={e=>e.target.select()} style={{width:"100%",height:124,overscrollBehavior:"contain",background:C.card,border:`1px solid ${C.field}`,borderRadius:8,padding:"8px 12px",fontSize:12,color:C.textSub,boxSizing:"border-box",resize:"none",outline:"none",lineHeight:1.5,fontFamily:"inherit"}}/>
         <button onClick={()=>copy(summary,"summary")} style={{width:"100%",marginTop:8,padding:12,...SOLID_FILL(C),color:C.onSolid,border:"1px solid rgba(0,0,0,0.22)",boxSizing:"border-box",borderRadius:11,fontSize:14,cursor:"pointer",fontWeight:700}}>{copied==="summary"?"✓ Copied to clipboard":copied==="fail:summary"?"Couldn’t copy — your browser blocked it":"Copy summary"}</button>
-        <div style={{fontSize:12,color:C.textMuted,textAlign:"center",marginTop:11,lineHeight:1.5,fontStyle:"italic"}}>The public link doesn’t open a profile page — copy the summary above to share your climbing history.</div>
       </div>
     </div>
   </div>;
