@@ -453,7 +453,7 @@ if (!openDefiner) ok(`all ${callableDefiner} client-callable SECURITY DEFINER fu
 // into or update therefore carries it for THAT command, or is listed here with the reason it does not.
 // DELETE is not judged: it only takes away. Admin-only and service-role policies are not a climber's.
 // A name here that no climber can write any more, or that now carries the rule, FAILS as stale.
-// This judges RLS policies; functions are rule 6's subject.
+// This judges RLS policies; functions are rule 8's subject.
 const RESTRICTED_EXEMPT = {
   // a key is a table (both commands) or "table.update" / "table.insert" (that one only)
   // ── how a restricted climber gets help, or tells us something is wrong ──
@@ -520,6 +520,46 @@ for (const [n, why] of Object.entries(RESTRICTED_EXEMPT)) {
 if (canWrite.size < 60) dead(`only ${canWrite.size} client-writable table command(s) found — the policy parse broke`);
 if (!unruled) ok(`all ${canWrite.size} insert/update grants to climbers refuse a restricted account (${hasRule.size} by rule) or say why not`);
 
+// ── rule 8: a definer FUNCTION a climber can call holds to rule 7 too ─────────
+// A SECURITY DEFINER function writes past the policies rule 7 judges, so one that inserts or updates must ask for
+// itself (0676): is_active_user() about the CALLER, can_review() (which includes it), or a refusal of non-admins.
+// Asking about somebody ELSE does not count: that is how crew_hand_over looked covered. Otherwise it is listed here.
+// A function that only deletes is not judged. Bodies are read as text: a write inside a helper it calls is not seen.
+const RESTRICTED_FN_EXEMPT = {
+  report_content: "reporting somebody else must stay open to everyone, a restricted account included",
+  file_accessibility_report: "telling us the app cannot be used is open to anyone, signed in or not",
+  file_app_error: "a crash report from the app itself, read by the team only",
+  file_app_feedback: "feedback to the team, never in front of another climber",
+  record_route_view: "an anonymous view count",
+  push_subscribe: "their own phone's notifications, which is also how a notice about their account reaches them",
+  verify_my_email: "proving their own email address: account security, not a post",
+  crew_hand_over: "how a crew gets an organizer who can act; the RECEIVER must be in good standing",
+  transfer_group_ownership: "how a group gets an owner who can act; the RECEIVER must be in good standing",
+  crew_unpropose_day: "taking a proposed day back only takes away",
+  remove_crew_gear_item: "taking back an item they added only takes away",
+  remove_group_comment: "takes a comment down; adds nothing",
+};
+const CALLER_CHECK = /\bis_active_user\s*\(\s*(?:\(\s*select\s+)?(?:auth\.uid\(\)|v_uid|uid|me)\s*\)|\bcan_review\s*\(|\bif\s+(?:(?:auth\.uid\(\)|uid)\s+is\s+null\s+or\s+)?not\s+(?:coalesce\s*\(\s*)?(?:public\.)?is_(?:admin|owner)\s*\(/i;
+const asksStanding = (f) => CALLER_CHECK.test(f.body.replace(/--[^\n]*/g, ""));
+const writesRows = (f) => /\binsert\s+into\b|\bupdate\s+(?:public\.)?[a-z_]+(?:\s+(?:as\s+)?[a-z_]+)?\s+set\b/i.test(f.body.replace(/--[^\n]*/g, ""));
+let fnWriters = 0, fnOpen = 0;
+for (const [name, f] of functions) {
+  if (!f.definer || f.dropped || f.trigger || !clientCallable(name).includes("authenticated") || !writesRows(f)) continue;
+  fnWriters++;
+  if (asksStanding(f) || name in RESTRICTED_FN_EXEMPT) continue;
+  fnOpen++;
+  fail(`${f.file}: ${name}() writes past RLS and a restricted account can still call it.`);
+  fail(`        Refuse when not is_active_user(auth.uid()), as 0676 does, or list it in RESTRICTED_FN_EXEMPT with the reason.`);
+}
+for (const [n, why] of Object.entries(RESTRICTED_FN_EXEMPT)) {
+  const f = functions.get(n);
+  if (!why || why.length < 20) fail(`RESTRICTED_FN_EXEMPT.${n} has no real reason.`);
+  if (!f || f.dropped || !f.definer || !clientCallable(n).includes("authenticated") || !writesRows(f)) fail(`RESTRICTED_FN_EXEMPT names ${n}, which is not a function a climber can write through — stale bookkeeping.`);
+  else if (asksStanding(f)) fail(`RESTRICTED_FN_EXEMPT names ${n}, which now asks for itself — stale bookkeeping.`);
+}
+if (fnWriters < 30) dead(`only ${fnWriters} writing function(s) found — the body parse broke`);
+if (!fnOpen) ok(`all ${fnWriters} writing functions climbers can call refuse a restricted account or say why not`);
+
 if (failures) {
   console.error(`\ncheck:rls FAILED — ${failures} problem(s).`);
   process.exit(1);
@@ -549,3 +589,4 @@ console.log("\ncheck:rls: ok — policies bind the right column, definer functio
 //  14. New migration: a table with RLS and an own-row insert policy, no rule
 //                                                               -> rule 7 names it; the rule or an exemption clears it.
 //  15. Give an exempt table the rule                           -> RESTRICTED_EXEMPT stale-bookkeeping failure.
+//  16. Delete 0676                                             -> rule 8 names the eighteen that insert or update.

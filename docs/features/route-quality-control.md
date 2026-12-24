@@ -275,7 +275,8 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   Buttons: `moderateContent` (remove / hide / keep), `reviewUserReport`, `setAccountStanding` (suspend 1-365 days / ban,
   optionally removing everything they posted / reinstate), `takeDownReportedPhoto`, `dismissPhotoReport`, `decideAppeal`.
   A suspended or banned account can add nothing new and edit nothing that other climbers see (0264, 0675); it can still
-  read, report, delete its own things and keep its private settings. `check:rls` holds every table to that.
+  read, report, delete its own things, hand over a crew or group and keep its private settings. The functions the app
+  calls refuse it too (0676). `check:rls` holds every table and function to that.
   `useAdminQueueCounts` counts them as `safety` (+ `safetyOldestAt`). **0551** puts a `safety_report` notice in every
   admin's bell for each new report, reported photo or appeal; its link `{desk}` opens `review.html#<desk>` (`goSpecial`).
   The audit and store checklist: [docs/APP-STORE-READINESS-AUDIT.md](../APP-STORE-READINESS-AUDIT.md).
