@@ -89,13 +89,13 @@ concurrency:
   # Cost: main pushes now run in parallel rather than serially. That is the price of
   # actually checking each merge, and it is the right trade — a check that is skipped is
   # worth less than a runner minute.
-  group: render-guards-${{ github.head_ref || github.sha }}
-  # Cancel superseded PR runs; never cancel a main run. #616 is the reason: with
+  group: render-guards-${{ github.sha }}
+  # Never cancel a run. #616 is the reason: with
   # cancel-in-progress on, merges killed each other's deploys and production sat eight
   # commits behind for five hours. Cancelling here would be quieter and worse — a
   # cancelled run reports no failure, so the merge that was never checked would look
   # checked.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -396,11 +396,10 @@ jobs:
   selected-state:
     name: A selected control says it is selected
     runs-on: ubuntu-latest
-    # ON PUSH TO MAIN walks 58 screens: 6 tabs, every overlay the app declares (discovered, not
+    # Walks 58 screens: 6 tabs, every overlay the app declares (discovered, not
     # listed) and the route detail page (Overview and Plan), clicking one representative per
     # control group and reloading only when a click actually disturbed the page.
-    # ON A PULL REQUEST it walks the fast screens only — see the step's own note for why and for
-    # the measurement. The timeout below is sized for the main run; a PR run is ~5 minutes.
+    # The timeout below is sized for the whole walk.
     #
     # 75 minutes is derived from a MEASURED 58-screen run, and the first derivation was wrong
     # in a way worth recording. It extrapolated from the 8-screen version (3m27s in CI, ~30s of
@@ -431,26 +430,11 @@ jobs:
           fi
           google-chrome --version
 
-      # SPLIT BY EVENT, because 42 minutes on every pull request buys nothing a merge-time run
-      # does not. Measured on main: 3m43s at 8 screens (19:02 run) against 42m33s at 58 (21:41
-      # run) — an 11.4x rise from #1233's expansion, invisible because a slower guard still goes
-      # green. NOTHING STOPS BEING CHECKED: a mute control introduced inside an overlay is caught
-      # by the scheduled main walk (every 4 h) instead of while it is in review, the same trade check:ui's
-      # live-site walk already makes by running on a schedule.
-      #
-      # `--overlays=` is an EXPLICIT empty list, which the guard obeys. Discovery finding almost
-      # nothing is fatal instead — see the fail-closed note on OVERLAYS. That asymmetry is what
-      # makes this split safe: the PR run is deliberately narrow, and a BROKEN main run cannot
-      # masquerade as one.
+      # Every overlay is walked, about 42 minutes. `--overlays=` (an explicit empty list) is for a quick hand run;
+      # discovery finding almost nothing is fatal, so a broken scan cannot pass as one.
       - name: Selection is announced, not just coloured
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            echo "pull request — walking the fast screens (tabs, onboarding, route detail + Plan)."
-            echo "The 50-overlay sweep runs on the scheduled main walk; see the note above."
-            node scripts/ci-db-inconclusive.mjs npm run check:selected-state -- --overlays=
-          else
-            node scripts/ci-db-inconclusive.mjs npm run check:selected-state
-          fi
+          node scripts/ci-db-inconclusive.mjs npm run check:selected-state
         env:
           # Same reasoning as the jobs above: without these USE_DB is off and the app under
           # test is not the one that ships.

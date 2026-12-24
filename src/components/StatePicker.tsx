@@ -96,6 +96,14 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
     ))}</div>;
   };
   const here = (countries || []).find(c => c.id === country);
+  const countryHint = lc ? "Loading countries…" : (countries && countries.length) ? "Select a country…" : ec ? "Couldn’t load countries" : "No countries found";
+  const stateHint = !country && !noCountryStep ? "Choose a country first" : isLoading ? `Loading ${noun}s…` : inCountry.length ? `Select a ${noun}…` : error ? `Couldn’t load ${noun}s` : `No ${noun}s found`;
+  /* THE TWO DROPDOWNS SIT SIDE BY SIDE ONLY WHEN BOTH CAN SHOW THEIR TEXT WHOLE (mobile audit, 2026-12-23). They were
+     always two equal columns, so on a 360px phone the box read "Select a state.." and on a 320px one "United Sta..";
+     "Select a province…" or "Choose a country first" was cut on every phone. A dropdown never grows for its chosen
+     option, so the column's floor is the longer of the two texts (about 8.2px a character at the 16px these are
+     drawn in, plus the 12px + 34px the box keeps for its edge and chevron); below that the pair stacks. */
+  const pairMin = Math.round(Math.max((here ? here.name : countryHint).length, stateHint.length) * 8.2) + 50;
   const sortRow = <div role="group" aria-label="Sort" style={{ display: "flex", gap: 18, marginTop: 6 }}>
     <button onClick={() => setSort("az")} aria-pressed={sort === "az"} style={sortBtn(sort === "az")}>A to Z</button>
     <button onClick={() => setSort("most")} aria-pressed={sort === "most"} style={sortBtn(sort === "most")}>Most climbs</button>
@@ -104,12 +112,12 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
     <div style={{ marginBottom: 14 }}>
       <div role="heading" aria-level={2} style={head}>{here ? here.name : `Pick a ${noun}`}</div>
       {here && here.route_count != null ? <div style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textMuted, marginTop: 3 }}><span style={{ color: C.brand, fontWeight: 600 }}>{here.route_count.toLocaleString()}</span>{(here.route_count === 1 ? " climb" : " climbs") + (inCountry.length ? " in " + inCountry.length + " " + noun + (inCountry.length === 1 ? "" : "s") : "")}</div> : null}
-      <div style={{ display: "grid", gridTemplateColumns: only ? "minmax(0,1fr)" : "repeat(2, minmax(0, 1fr))", gap: 8, marginTop: 10 }}>
+      <div style={{ display: "grid", gridTemplateColumns: only ? "minmax(0,1fr)" : `repeat(auto-fit, minmax(min(100%, ${pairMin}px), 1fr))`, gap: 8, marginTop: 10 }}>
         {only ? null : (
           <select aria-label="Select a country" value={country} disabled={lc || !countries}
             onChange={e => setCountryId(e.target.value)}
             style={{ ...selStyle, cursor: lc || !countries ? "default" : "pointer" }}>
-            <option value="">{lc ? "Loading countries…" : (countries && countries.length) ? "Select a country…" : ec ? "Couldn’t load countries" : "No countries found"}</option>
+            <option value="">{countryHint}</option>
             {(countries || []).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         )}
@@ -119,7 +127,7 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
             error: a failed REFETCH leaves the previous list intact, so only claim failure when
             there is nothing to show. Offline that is the common case, not a rare one. */}
         <select aria-label={`Select a ${noun}`} value="" disabled={isLoading || !states || (!country && !noCountryStep)} onChange={e => { const s = (states || []).find((x: StatePickerState) => x.id === e.target.value); if (s) onPick(s); }} style={{ ...selStyle, opacity: (country || noCountryStep) ? 1 : 0.55, cursor: isLoading || !states || (!country && !noCountryStep) ? "default" : "pointer" }}>
-          <option value="">{!country && !noCountryStep ? "Choose a country first" : isLoading ? `Loading ${noun}s…` : inCountry.length ? `Select a ${noun}…` : error ? `Couldn’t load ${noun}s` : `No ${noun}s found`}</option>
+          <option value="">{stateHint}</option>
           {inCountry.map((s: StatePickerState) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
       </div>

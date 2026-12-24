@@ -1837,6 +1837,34 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - It waits on `window.__routeOpen` **as well as** on the text settling. Tying the two
       together is what the first CI run got wrong: `load()` returns on `__overlaysReady`,
       which says nothing about whether the navigation has happened yet.
+- **`scripts/oneoff/probe-mobile-fit.mjs`** (hand-run, not a guard; owner note 2026-12-17, the phone-fit audit) measures
+  what `check:overflow` and `check:axe` cannot. `check:overflow` asks whether anything widens the PAGE; axe's
+  `target-size` asks WCAG's 24px floor. Neither sees text cut off inside its own box, text drawn over other text, a
+  control a thumb reaches over less than 44px, or uneven insets and gaps. It walks the eight NAV screens, the
+  segmented sub-views at the top of each, a state, two area pages, the route page's seven tabs, Friends, Requests and
+  the Menu at 390, 360 and 320px, screenshots each page by page (390 and 360), and writes `mobile-fit.json`.
+  `--fixture` signs in as a populated account: the standing CI pair when their secrets are set
+  (`scripts/lib/durable-fixture.mjs`), else a pair made and removed with the service key (`scripts/lib/ui-fixture.mjs`).
+  - **Walk a POPULATED account.** The first pass ran as the auto-login account, whose every list is empty, and found
+    almost nothing: a crew card, a friend row, a ranked board and a trip report only draw once there is one.
+  - **The five kinds, and what each is blind to.** CUT: an ellipsis or `overflow:hidden` box narrower than its text,
+    text past a clipping ancestor, past the screen, or a dropdown whose chosen option is wider than its box (a
+    dropdown never grows for its option; the width is measured on a canvas in the box's own font). OVERLAP: the
+    glyph boxes of two different text nodes intersect, after clipping each to its overflow ancestors (a folded
+    section still reports the glyph boxes it hides, which was the first run's false alarm). TAP: the reach walk of
+    `scripts/oneoff/probe-tap-targets.mjs`, 1px steps, counting `lib/tapSlop.js`; 42px counts as 44 because the walk
+    rounds. INSET and GAPS are hints for the eye, not verdicts: most of what they report is a deliberate full-bleed
+    header or a heading with more air above it, so read them against the screenshots.
+  - **Three false alarms it had to learn**: a screen-reader-only heading is a 1px clipped box, not cut text;
+    `aria-hidden` hides a thing from a screen reader and not from the eye, so drawn text is measured either way (the
+    Ranks ridge is `aria-hidden` and its labels were cut) while the tap walk does skip it; a control behind an open
+    dialog or a sticky bar is not reachable (`elementFromPoint` at its centre must return it).
+  - **Designed, so not findings**: a *Show more* fold and a two-line excerpt followed by *Read the full trip report*
+    report as text past a clipping ancestor; the route tab bar's scroll arrows sit over the next tab's label by a few
+    pixels; a row of scrolling chips runs past the card's edge.
+  - **Run it on a quiet machine or a runner.** It calls `assertQuietBox` unless `CI` is set; the audit's own runs were
+    pushed to a throwaway branch with a one-job workflow, because this Mac sat at 5 to 15 times its cores. A full walk
+    is about 120 screens and 25 minutes, and with the DB env it reads production: take a database slot first.
 - **`check:anniversary`** asserts the climb-anniversary notification still reaches a screen.
   #713 revived it — it used to map over `MY_CLIMBS`, a constant `DEMO_FILLERS` emptied **while
   that flag was false**, so `_anniv` produced `[]` and no anniversary could **ever** fire. Being spread into

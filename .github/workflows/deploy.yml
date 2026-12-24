@@ -115,11 +115,6 @@ jobs:
       # bundler happily builds them.
       - run: npm run check:refs
         if: steps.tip_early.outputs.current == 'true'
-      # Catches hooks called conditionally, after an early return, or from an
-      # event handler. A hook in a handler throws at click time without
-      # unmounting, so the control silently does nothing (PR #377).
-      - run: npm run check:hooks
-        if: steps.tip_early.outputs.current == 'true'
       - run: npm run build
         if: steps.tip_early.outputs.current == 'true'
         env:

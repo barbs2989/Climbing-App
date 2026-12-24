@@ -1,3 +1,5 @@
+// RETIRED 2026-12-24. Kept as the record of what it proved.
+console.error("retired: this probe changes account rights on the live project; use a PGlite replay instead (see scripts/oneoff/verify-0530-route-edits-pglite.mjs)"); process.exit(1);
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 // Does 0263 do what it says, against the LIVE database, with real accounts?
 //
