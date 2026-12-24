@@ -263,5 +263,10 @@ for (const name of ["match_objectives_of_users", "partners_by_objective"]) {
   (/note: r\.note \|\| null \}\); \}\);/.test(db) ? ok : fail)("usePartnerAreasOfUsers carries the note onto each listing");
 }
 
+{
+  const rd = readAppFile(path.join(ROOT, "RouteDetail.jsx"));
+  (/const _isCragR=cragOnly;/.test(rd) ? ok : fail)("the route page asks ONE question for its layout and its partner search: _isCragR is cragOnly (waterfall ice and crag mixed were laid out as crags and searched as peaks)");
+}
+
 console.log(`\ncheck:partner-areas: ${bad ?"FAILED — " + bad + " of " + ran : "ok — " + ran + " assertion(s)"}`);
 process.exit(bad ? 1 : 0);
