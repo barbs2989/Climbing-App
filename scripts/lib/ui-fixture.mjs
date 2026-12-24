@@ -31,6 +31,7 @@
 // The service key BYPASSES RLS, which is fine for SETUP but means nothing here proves a
 // policy allows anything -- see scripts/lib/ notes and the real-JWT probes for that.
 
+import { randomBytes } from "node:crypto";
 import { SUPABASE_URL, requireServiceKey, anonKey, headers } from "./supabase-env.mjs";
 import { POLICY_VERSION } from "../../lib/policy.js";
 
@@ -133,7 +134,7 @@ async function createUser(tag, name) {
   // sessions) from colliding on the unique email index.
   const stamp = `${process.pid.toString(36)}${Math.random().toString(36).slice(2, 8)}`;
   const email = `ui-${tag}-${stamp}@${DOMAIN}`;
-  const password = `Qa!${Math.random().toString(36).slice(2, 12)}Aa1`;
+  const password = `Qa!${randomBytes(9).toString("hex")}Aa1`;
   // `terms_version` rides along exactly as lib/auth.js sends it on a real signup, so 0145's
   // handle_new_user() trigger stamps profiles.terms_accepted_version.
   //
