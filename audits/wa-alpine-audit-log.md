@@ -43863,3 +43863,58 @@ Flagged for human verification (not fixed):
   Bacon Peak and Beverly Creek closures got in the last two batches.
 
 Next batch continues id-ascending from `wa_beckey_tate`.
+
+## 2026-12-24 — Batch 647
+
+Seven routes audited, id-ascending from `wa_beyond_redlining` through
+`wa_big_kangaroo_kearney_thomas`. All seven are area_type=peak; none skipped.
+
+**No confirmed fixes this batch** — nothing turned up that a source could settle either
+way; `sql_file` is null.
+
+Checked, left unchanged (clean):
+
+- Beyond Redlining (Morning Star Peak, climbing Eros Tower aka "Vega North Tower"):
+  Mountain Project's own route and area pages confirm the FA (Rad Roberts and Kurt Hicks,
+  July 2020), the grade/length (5.10+, 11 pitches, Grade IV, 1,200 ft ≈ our stored 366 m),
+  and the area filing — MP groups this same tower under its Morning Star Peak area, same
+  as our catalog.
+- Big Craggy Peak Standard Scramble: the stored `elevation_ft` (8,478) is the *current*
+  LiDAR figure per listsofjohn.com and current Wikipedia, superseding the older 8,470 ft
+  USGS map figure that SummitPost/Mountaineers/WTA still repeat — not a stale value, the
+  newest one.
+- Big Four Mountain Northwest Ridge: the FA (Forest Farr and Art Winder, July 19, 1931 —
+  the mountain's own first ascent) matches Wikipedia exactly. The area's `elevation_ft`
+  (6,170) sits inside the normal 6,160-6,180 ft spread across Wikipedia/TopoZone/SummitPost/
+  Peakbagger — not an outlier, no single source to prefer.
+- Big Four Mountain Spindrift Couloir: FA (Bart Paull and Doug Littauer, March 1996)
+  matches the American Alpine Club's 1997 journal entry, and the stored ice grade/angle
+  (WI5, ~95°) matches the AAC's own "5.9 95°" rating for the line.
+
+Flagged for human verification (not fixed):
+
+- `wa_big_four_mountain_tower_route`: the stored FA ("Ben Guydelkon and Ron Miller, July 25,
+  1972") could not be corroborated anywhere searched — AAC, Mountain Project and SummitPost
+  all return *other* documented Big Four lines (the 1974 North Face by Carlstad/Folsom, a
+  1982 Central Rib, the Dry Creek route) but nothing matching this route name, these
+  climbers, or this date. Needs a Beckey's Cascade Alpine Guide check, not a guess.
+- `wa_big_kangaroo_going_down_under` (and its referenced variation "Skinny Start"): neither
+  name appears on Mountain Project's own Big Kangaroo area page, which lists only
+  Beckey-Tate, Kearney-Thomas and West Face. This looked like the same strong signal as the
+  Baring Mountain routes flagged in the last two batches, but it's weaker here: an AAC
+  journal article independently documents "Walkabout," another south-face Big Kangaroo
+  testpiece also absent from MP's area page, meaning MP's crowd-sourced index is simply
+  incomplete for this face's harder lines rather than contradicting ours. Existence is
+  plausible; the stored FA (Dave Elder, Mike Pond and Matt VanBein, 2012) is still
+  unconfirmed either way and needs a guidebook or AAC-database check.
+- `wa_big_kangaroo_kearney_thomas`: MP's own Big Kangaroo area table lists this route at
+  5.11a (matching ours), but its pitch count read as 8 against our stored 7 — flagged
+  rather than fixed because the scraped table itself came back garbled/hard to parse and
+  is not a confident enough source to change a stored number on.
+
+Also confirmed independently (bears on the above, no action): Big Kangaroo's own
+`elevation_ft` (8,326) is the better-supported current figure — a 2023 theodolite survey
+(countryhighpoints.com) and current Wikipedia both give 8,326 ft, against an older,
+"conservative" 8,280 ft figure some sources still carry.
+
+Next batch continues id-ascending from `wa_big_kangaroo_kearney_thomas`.
