@@ -134,7 +134,8 @@ room for side-panel ads later. The phone app keeps its own look.
   - The **nav strip** (48px), the header's second row (owner 2026-11-11: "move home, climbs, partners,
     crews, groups, logbook and ranks above the screen and sticky below what is already at the top like a
     real website would"; `wideNavStrip`): Home · Climbs · Crews · Groups · Logbook · Ranks in a
-    row, each an icon and its label, starting at the page column's left edge. The active tab is underlined
+    row, each an icon and its label, centred between the page column's two edge lines (owner 2026-12-24; they
+    started at its left edge before), with the Back arrow just left of Home. The active tab is underlined
     in blue. It carries **no count badges** (owner 2026-11-11: they overlapped the labels): crew chat unread
     shows on the Messages icon, unfinished climbs inside Logbook. It keeps the name *Primary*. It replaced the
     fixed left sidebar, which held the tabs, then *Your crews* and *Your groups* (they moved to the rail, and left it 2026-11-18).
