@@ -1,0 +1,48 @@
+{
+ "wa_fantasy_boulders": {
+  "_expect": {
+   "name": "Fantasy Boulders",
+   "region": "Washington"
+  },
+  "blurb": "Fantasy Boulders is a small bouldering spot at Smithbrook, perched high in the 2nd Talus. The boulders sit higher than the tall Behemoth Boulder, with a huge prow jutting out overhead. The High Seat Boulder holds the most climbs. Several of its problems come with good landings, while one very fine line has a very poor one. The Dwarf Boulder is tucked into an alcove under the prow and has a good overhang that finishes onto a very large slab. V4 is among the grades.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/121374318/fantasy-boulders",
+    "https://www.mountainproject.com/area/121374330/the-high-seat-boulder",
+    "https://www.mountainproject.com/area/121374416/the-dwarf-boulder"
+   ]
+  }
+ },
+ "wa_fireside_boulders": {
+  "_expect": {
+   "name": "Fireside Boulders",
+   "region": "Washington"
+  },
+  "blurb": "Fireside Boulders is a bouldering area in the Sinlahekin Valley, south of Loomis. Its small granite boulders are dotted about the hills along the western side of the valley. Summers here are hot, and the best conditions come in early spring and late fall. Rapanui Boulder, an easily noticed block across from Conners Lake, holds the climbing, with problems spread around its sides. The grades are gentle, running from V0 to V1.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114408419/fireside-boulders",
+    "https://www.mountainproject.com/area/114408447/rapanui-boulder"
+   ]
+  }
+ },
+ "wa_givler_s_magic_domes": {
+  "_expect": {
+   "name": "Givler's & Magic Domes",
+   "region": "Washington"
+  },
+  "blurb": "Givler's and Magic Domes are a pair of rounded crags near Leavenworth. Both face south from the northern slope of the Icicle Creek canyon. Magic Dome is a sunny granite mound that stands a few hundred feet to the left of Givler's Dome. Its climbing mixes sport and trad, mostly at 5.7 and 5.8, and the easier lines are toward its left end. Givler's Dome has crack climbing as well as bolted slab, and some of those slabs are run out.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105793210/givlers-magic-domes",
+    "https://www.mountainproject.com/area/124315831/magic-dome",
+    "https://wenatcheeoutdoors.org/?p=1518"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_lion_s_gulch": "Two searches plus a restricted search found no page about Lion's Gulch or its sub-areas.",
+  "wa_main_wall_middle_tier_north_end": "Wrapper region that holds only one other input region (Sunnyside, in batch r1482).",
+  "wa_lower_gold_bar_boulders": "reviewer: rests on a KAYA app page; under 60 words without it"
+ }
+}
