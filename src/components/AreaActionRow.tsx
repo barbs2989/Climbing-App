@@ -18,7 +18,8 @@ export interface AreaActionRowProps {
   /** How many of the climber's objectives are inside this area; null while unknown or signed out. */
   objectivesHere: number | null;
   onObjectives: () => void;
-  onNear: () => void;
+  /** Opens the area map. Absent on a peak (owner, 2026-12-24): no Map button, and the others share the row. */
+  onNear?: () => void;
   /** Phone only: section padding/rule come from the sheet; first = no top rule. */
   first?: boolean;
 }
@@ -50,7 +51,7 @@ export default function AreaActionRow({ C, routeCount, onFinder, inlineDiscs, my
         <span>{"Objectives"}</span>
         {objectivesHere ? <span aria-hidden="true" style={{ position: "absolute", top: -7, right: -5, boxSizing: "border-box", minWidth: 20, padding: "1px 8px", borderRadius: 12, background: C.amber, color: "#1a1200", border: "2px solid " + C.surface, fontSize: 11, fontWeight: 800, lineHeight: "16px", textAlign: "center" }}>{objectivesHere}</span> : null}
       </button>
-      <button onClick={onNear} style={chip}>{"Map"}</button>
+      {onNear ? <button onClick={onNear} style={chip}>{"Map"}</button> : null}
     </div>
     {inline && inlineOpen && inlineDiscs && onFindInline ? <div style={{ marginTop: 10 }}><RouteFinderInline discs={inlineDiscs} myGrades={myGrades ?? null} onFind={onFindInline} C={C} /></div> : null}
   </div>;

@@ -4,7 +4,7 @@ import { tx } from "./tapWords.js";
 import { clickable } from "./clickable";
 import { useEffect, useState } from "react";
 import { useProfilesByIds } from "./db";
-import { C, CLIMBERS, SL, notifTarget, pubName } from "../ClimbMatchCore.jsx";
+import { C, SL, notifTarget, pubName } from "../ClimbMatchCore.jsx";
 import SwipeRow from "../src/components/SwipeRow.tsx";
 import Av from "../src/components/Av.tsx";
 import ActionIcon from "../src/components/ActionIcon.tsx";
@@ -24,10 +24,10 @@ const CLAMP2={display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical"
 const ELL={whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"};
 
 export default function NotifPanel({news,requests,requestsUnavailable,discussionUnavailable,notifs,onAccept,onDecline,onOpenProfile,onGo,onClose,onArchive,onDelete,onClearAll,archived,onRestore,page,showToast}){const [archOpen,setArchOpen]=useState(false);const [archQ,setArchQ]=useState("");/* The page closes with its last row: left set, the next Archive reopened it by itself (found driving it, 2026-11-23). */const _archN=(archived||[]).length;useEffect(function(){if(!_archN)setArchOpen(false);},[_archN]);const [menuFor,setMenuFor]=useState(null);const [archOpenFor,setArchOpenFor]=useState(null);
-  /* WHO a notification is about. CLIMBERS alone gave a REAL climber's notification (a friend accept, kudos) no
+  /* WHO a notification is about. The sample climbers alone gave a REAL climber's notification (a friend accept, kudos) no
      avatar, and tapping it opened nothing. Real ids resolve through one profiles read for the whole panel. */
   const _uids=Array.from(new Set(notifs.concat(archived||[]).map(n=>n.climberId).filter(id=>typeof id==="string")));const profQ=useProfilesByIds(_uids);
-  const who=id=>{if(typeof id==="string"){const p=(profQ.data||[]).find(x=>x.id===id);return p?{id:p.id,name:p.name||"Climber",avatar:p.avatar||"",username:p.username||"",showName:!!p.showName}:null;}return CLIMBERS.find(x=>x.id===id)||null;};
+  const who=id=>{if(typeof id==="string"){const p=(profQ.data||[]).find(x=>x.id===id);return p?{id:p.id,name:p.name||"Climber",avatar:p.avatar||"",username:p.username||"",showName:!!p.showName}:null;}return null;};
   const av=id=>{const c=who(id);return c&&c.avatar?c.avatar:null;};
   const empty=!requests.length&&!notifs.length;
   /* REQUESTS FIRST, TOGETHER (owner, 2026-10-22: "does the top notification page show items like this?"). Crew invites, climbers asking onto your crew,

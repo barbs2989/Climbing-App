@@ -17,7 +17,7 @@
 //     toast appears; the catch does not, so the one message that matters is the one that
 //     cannot render.
 //   * "Join a group to create events" — the DEFAULT outcome of the Calendar's "+ Create an
-//     event" button. `GROUPS` is empty behind DEMO_FILLERS and `joinedGroups` starts empty,
+//     event" button. `GROUPS` is empty behind the old sample-content switch and `joinedGroups` starts empty,
 //     and the early `return` skips setCalOpen(false). Not an edge case; it is the zero state.
 //
 // NO EXISTING GUARD COVERS THIS, and the near-misses are instructive: `check:zindex` enforces

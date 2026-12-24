@@ -193,7 +193,7 @@
    Its "where you climb" signal is known only when it is COMPARABLE: both saved mountain objectives, or both listed areas (retest 2026-11-18). One side with only objectives and the other with only areas shows "?" on both lines, and now counts as unknown too. Re-run the whole check over the live accounts with `node scripts/oneoff/audit-compat-accounts.mjs` (service key; take a dbslot).
    `RealClimberRow` feeds it real signals (0209): availability, `avail_week`, `hiking_speed_ft_hr`, match objectives, listed-area paths (`partnerAreaPaths`, `areaPathsOverlap`), verified.
    The viewer's side is `ME.matchObjectiveIds` (the wishlist minus crag-family routes, `CRAG_CATS` + `catOf`) plus `ME.partnerAreaPaths`.
-7. Example list: `ALL_CLIMBERS.filter(...)` then sort by `compat`/`distMiles`/`vScore`. Availability helpers (`AVAIL_FILTER_OPTS`, `weekOf`, `availFits`, `availMatch`, `availOf`, `availLabel`) live in core;
+7. Availability helpers (`AVAIL_FILTER_OPTS`, `weekOf`, `availFits`, `availMatch`, `availOf`, `availLabel`) live in core;
    the week grid `weekOf(c)` falls back to coarse `availability` tags (flexible = every slot) when `availWeek` is absent.
 
 ## 3. Files
@@ -207,7 +207,7 @@
 | `ClimbMatch.jsx` | `partnersMode` state, mounts `MyPartnerAreas`; `myAreasOpen`, `openMyAreas`, `onFindPartnersInArea`, `ME.matchObjectiveIds` |
 | `src/components/MatchBraid.tsx` | `MatchBraid` (two strands drawn from `compatWhy()` rows; also the Climbers mark on Find) |
 | `src/components/DiscoverTab.tsx` | `DiscoverTab`, the tab body (lifted from App, PR61): the mode switch, hero/help copy, mounts `PartnerSearch`, `CrewFinder` |
-| `ClimbMatchCore.jsx` | `compat`, `compatParts`, `compatWhy`, `compatSummary`, `CMAX_*`/`COMPAT_*`, `areaPathsOverlap`, `CRAG_CATS`, `AVAIL_OPTS`, `AVAIL_FILTER_OPTS`, `weekOf`, `availFits`, `availMatch`, `availOf`, `ALL_CLIMBERS`/`CLIMBERS`, `ME`, `distMiles`, `paceOf`, `PARTNER_NUMBERS` (also read by `lib/Help.jsx`) |
+| `ClimbMatchCore.jsx` | `compat`, `compatParts`, `compatWhy`, `compatSummary`, `CMAX_*`/`COMPAT_*`, `areaPathsOverlap`, `CRAG_CATS`, `AVAIL_OPTS`, `AVAIL_FILTER_OPTS`, `weekOf`, `availFits`, `availMatch`, `availOf`, `ME`, `distMiles`, `paceOf`, `PARTNER_NUMBERS` (also read by `lib/Help.jsx`) |
 | `src/components/RealClimberRow.tsx` | `RealClimberRow` — THE partner card, for every climber (real, or an example one passed as `cand`): match % or its refusal, ✓ Verified, level/years, the listed-areas line, pace and discipline chips, bio, `extras`, climbs/vouches chips, `action`, + Add friend and Full profile |
 | `src/components/RoutePartnersTab.tsx` | The route page's *Find* sub-tab (id `partners`; labelled Partners until 2026-11-23). **Signed in, it is Crews › Find set to this climb** (owner 2026-12-02, PR 3 of the Crews redesign): your own crews here on top (*Your crews here*), then the partner heading (*Find a partner for this route*, or on a crag route *Climbers at <crag>*) with PARTNER REQUIREMENTS right under it (owner, 2026-12-16), the List me control (*List me for this route*, or on a crag route *List me at <crag>*), then `PlaceFind` — the same search as the Crews tab, locked (its `place` prop): **open crews**, then **climbers**, then *Start a crew here* (hidden when you already have a crew on this climb), with the same cards and the Discipline, Distance and Filters controls, and **See more in Crews** (Crews › Find on this climb, or on a crag route its crag). A crag route's search is its crag (By Area). The *Also climbing on <peak>* backup stays under it. A guest, and a crag route filed under no named crag, keep the older layout: *Current crews*, then the climber lists, then *Explore all partners in the finder*. |
 | `src/components/ListMeOnRouteBox.tsx` | `ListMeOnRouteBox` — the Find sub-tab's *List me for this route* box on every route that is not a crag route (optimistic `saveRouteListing` / `removeRouteListing`; once listed, optional free dates and a note; says so when *List me in partner browse* is off, and when its own read failed) |
@@ -229,12 +229,11 @@
   `partners_in_area`, `partners_for_my_areas`, `partner_area_counts`, `partner_areas_of_users`, `match_objectives_of_users` (0300; same visibility rule as `partners_near`; reach is `path <@ T or (path @> T and the listing is below the state)` since 0311 — a state listing answers a search at the state only).
   `objective_counts` (0615) backs the *N want this* figure (`useObjectiveCounts`): numbers only, since the `objectives` table is readable by its owner alone.
   Since 0644 `partners_by_objective`, `match_objectives_of_users` and `objective_counts` count only objectives still LIVE (`private.objective_live()`: no completed climb logged since the save or the last *Still want it*), so a climber is not offered as wanting a route they finished. See `docs/features/logbook-crews-home.md`.
-- **No example profiles** since 2026-11-26: `ALL_CLIMBERS` is empty (`DEMO_FILLERS` false), and the seed `OPEN_CREWS` are gated on it too; mode, filters, radius and origin are component state (not persisted).
-  Production has `FILLER_CLIMBERS` off, so real climbers are the only people there.
+- **No example profiles** since 2026-11-26: the list of climbers and crews is only what the database holds (the example lists and their cards were deleted 2026-12-24); mode, filters, radius and origin are component state (not persisted).
 
 ## 5. Connections
 - **Profile**: `onViewProfile` opens a climber's profile/résumé; the zip is edited in `EditProfileScreen`; `discoverable` is a Settings privacy control.
-- **Crews / Planner**: `onPlan(c,route)` starts a plan with that partner; `onInvite` invites to a crew; `crews` prop drives suggested crews on example cards and By Route picks; `objDates` drives the date-fit badge.
+- **Crews / Planner**: `onPlan(c,route)` starts a plan with that partner; `onInvite` invites to a crew; `crews` prop drives suggested crews on By Route picks; `objDates` drives the date-fit badge.
 - **Social**: `friendState`/`onConnect` (connections), `mutuals`/`onShowMutuals`, `onAskMutuals`, `blocked` (block list), message button. **`onAskMutuals` reports the real cards on screen (`_cardIds`) to App's `askMutualsFor`**, which adds them to the mutual-friends ask set: the map only holds climbers somebody asked about, so without it a stranger's card never showed *N mutual friends* (fixed 2026-11-25).
   The card's friend button has one look per state: **+ Add friend** filled blue, **✓ Accept friend** filled green, **Requested · tap to undo** amber outline (tapping it again withdraws, after a confirm), **✓ Friends** quiet green outline. A sent request also lists under Crew › Requests › Waiting on others with Withdraw.
 - **Route page**: `initialClimb` + `onConsumeInitial` open By Route preselected; under an alpine route’s results, *Also see climbers on <peak>* switches to A peak on its peak (or Pick an area on the area it is filed under, when that is not a peak); `useRecentRouteIds` supplies recent picks. `initialArea` + `onConsumeInitialArea`
@@ -245,8 +244,8 @@
 
 ## 6. Guards
 `check:partner-areas` (two-way reach in every listing reader, rule 6: the listing's types, dates and note reach the search and the card (`lib/listingWindow.js`), the match rule in both search functions, one crag list, owner-only table + definer readers, no raw objectives hook),
-`check:match-percent` (blend copy matches `compat()`), `check:real-profile-rows`, `check:mutual-friends`, `check:crew-member-readers`, `check:seed-only-surfaces`,
-`check:dead-flag-gates`, `check:visibility-switches`, `check:schema` (db.js columns exist), `check:rls`, `check:read-failures` / `check:outage-flag-reach`, `check:screen-lists`, `check:clickable`,
+`check:match-percent` (blend copy matches `compat()`), `check:real-profile-rows`, `check:mutual-friends`, `check:no-sample-content`, `check:seed-only-surfaces`,
+`check:visibility-switches`, `check:schema` (db.js columns exist), `check:rls`, `check:read-failures` / `check:outage-flag-reach`, `check:screen-lists`, `check:clickable`,
 `check:units`. Notes in `docs/guards/honesty-claims.md`, `seed-and-identity.md`, `social-and-crews.md`, `outage-and-read-failures.md`.
 (Matched by grep of `docs/guards/` for PartnerSearch/partners_near/match-percent; not individually re-run.)
 

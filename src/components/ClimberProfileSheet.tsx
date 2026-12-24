@@ -1,6 +1,5 @@
 import FullProfile from "./FullProfile.tsx";
 import { ME, crewSize, crewIsFull, isReady, localYmd } from "../../ClimbMatchCore.jsx";
-import type { Dispatch, SetStateAction } from "react";
 import type { ProfileClimber, ProfileRoute } from "./FullProfile.tsx";
 
 type ClimberProfileSheetId = string | number;
@@ -16,8 +15,6 @@ interface ClimberProfileSheetCrew {
 }
 /** Someone's ask to join one of my crews. */
 interface ClimberProfileSheetJoinAsk { id: ClimberProfileSheetId; climberId: ClimberProfileSheetId; crewId: ClimberProfileSheetId }
-/** A crew invite sent to me. */
-interface ClimberProfileSheetInvite { id: ClimberProfileSheetId; climberId: ClimberProfileSheetId; routeId: ClimberProfileSheetId }
 /** What a crew is on: a route or an area; `kind` "missing" marks one that no longer resolves. */
 interface ClimberProfileSheetPlace { name?: string; kind?: string }
 
@@ -26,14 +23,12 @@ export interface ClimberProfileSheetProps {
   _isUid: (v: unknown) => boolean;
   /** The climber the sheet shows, with whatever App hydrated for them. */
   _viewedClimber: ProfileClimber;
-  acceptCrewInvite: (invite: ClimberProfileSheetInvite) => void;
   /** false when it refused (the crew is full, or the request is gone). */
   acceptJoin: (id: ClimberProfileSheetId) => boolean;
   allJoinIn: ReadonlyArray<ClimberProfileSheetJoinAsk>;
   blockClimber: (c: ProfileClimber) => void;
   connect: (c: ProfileClimber) => void;
   crewMsgs: Record<string, unknown[] | undefined>;
-  crewReqIn: ReadonlyArray<ClimberProfileSheetInvite>;
   crews: ReadonlyArray<ClimberProfileSheetCrew>;
   declineJoin: (id: ClimberProfileSheetId) => void;
   /** The viewer's friendship with that climber: "friends", "out", "in", or none. */
@@ -51,9 +46,7 @@ export interface ClimberProfileSheetProps {
   reqJoin: (crewId: ClimberProfileSheetId, placeName: string) => void;
   /** String ids of the profiles the climber restricted. */
   restrictedIds: ReadonlySet<string>;
-  routeById: (id: ClimberProfileSheetId) => { name?: string } | undefined;
   setCrewInvite: (invite: { crewId: ClimberProfileSheetId; climber: ProfileClimber }) => void;
-  setCrewReqIn: Dispatch<SetStateAction<ClimberProfileSheetInvite[]>>;
   setGiveVouchWith: (c: ProfileClimber) => void;
   setInvitePrompt: (p: { climber: ProfileClimber; route: ProfileRoute }) => void;
   setMutualModal: (c: ProfileClimber) => void;
@@ -70,6 +63,6 @@ export interface ClimberProfileSheetProps {
 
 /* profileModal&& — the body of that branch of App, lifted verbatim by extract-from-parent.mjs (branch mode);
    every binding it read from App is a prop of the same name. */
-export default function ClimberProfileSheet({_isUid,_viewedClimber,acceptCrewInvite,acceptJoin,allJoinIn,blockClimber,connect,crewMsgs,crewReqIn,crews,declineJoin,friendState,givenVouches,mutuals,mySpeedFtHr,openDm,openRoute,placeOf,profRouteById,profileModal,reqJoin,restrictedIds,routeById,setCrewInvite,setCrewReqIn,setGiveVouchWith,setInvitePrompt,setMutualModal,setProfileModal,setReport,setReportUser,setResumeFor,sharedRoute,showToast,toggleRestrict,uid,unvouch}: ClimberProfileSheetProps){
-  return <FullProfile notify={showToast} restricted={!!(profileModal&&restrictedIds.has(String(profileModal.id)))} onRestrict={uid&&profileModal&&_isUid(profileModal.id)?toggleRestrict:undefined} routeById={profRouteById} mySpeedFtHr={mySpeedFtHr} onUnvouch={unvouch} vouched={!!givenVouches.some(v=>v._targetId===profileModal.id)} mutuals={mutuals} onShowMutuals={c=>setMutualModal(c)} onOpenRoute={function(r){setProfileModal(null);openRoute(r);}} onViewCrewMember={function(m,oc){setProfileModal(Object.assign({},m,{_joinCrew:oc}) as unknown as NonNullable<typeof profileModal>);}} onJoinCrew={function(oc){if(!oc)return;const _pp=placeOf(oc);reqJoin(oc.id,_pp&&_pp.name?_pp.name:"the");setProfileModal(null);}} climber={_viewedClimber} onVouch={c=>setGiveVouchWith(c)} joinReq={(()=>{const jr=allJoinIn.find(j=>j.climberId===profileModal.id);if(!jr)return null;const cr=crews.find(c=>c.id===jr.crewId);return Object.assign({},jr,{routeName:((cr&&placeOf(cr))||{}).name||"your crew"});})()} onAcceptJoin={(rid)=>{if(acceptJoin(rid)!==false)setProfileModal(null);}} onDeclineJoin={(rid)=>{declineJoin(rid);setProfileModal(null);}} crewInv={(()=>{const ci=crewReqIn.find(x=>x.climberId===profileModal.id);if(!ci)return null;return Object.assign({},ci,{routeName:(routeById(ci.routeId)||{}).name||"their crew"});})()} onAcceptInv={(cid)=>{const ci=crewReqIn.find(x=>x.id===cid);setProfileModal(null);if(ci)acceptCrewInvite(ci);}} onDeclineInv={(cid)=>{showToast("Invite declined");setCrewReqIn(pp=>pp.filter(x=>x.id!==cid));setProfileModal(null);}} onBlock={blockClimber} onReport={c=>{setProfileModal(null);setReportUser(c);}} onClose={()=>setProfileModal(null)} onConnect={c=>{setProfileModal(null);connect(c);}} fstate={friendState(profileModal.id)} sharedRoute={sharedRoute} onResume={c=>setResumeFor(c)} onFormCrew={(route)=>{setProfileModal(null);setInvitePrompt({climber:profileModal,route});}} onMessage={c=>openDm(c)} onOpenReport={a=>setReport(a)} myCrews={(()=>{const cl=profileModal;if(!cl)return [];return crews.filter(cr=>{const _p=placeOf(cr);if(!_p||_p.kind==="missing")return false;/* A crew whose day has passed is not one to invite into. */if(cr.date&&cr.date<localYmd())return false;const iAmIn=(cr.members||[]).some(m=>m.climberId===0);if(!(iAmIn||ME.objectiveIds.includes(cr.routeId)))return false;if((cr.members||[]).some(m=>m.climberId===cl.id))return false;return true;}).map(cr=>{const _p=placeOf(cr)||{};return {id:cr.id,name:_p.name||"Crew",count:crewSize(cr),max:cr.cap||0,full:crewIsFull(cr),ready:isReady(cr,(crewMsgs[cr.id]||[]).length>0)};});})()} onInviteToCrew={(cid)=>{setCrewInvite({crewId:cid,climber:profileModal});setProfileModal(null);}}/>;
+export default function ClimberProfileSheet({_isUid,_viewedClimber,acceptJoin,allJoinIn,blockClimber,connect,crewMsgs,crews,declineJoin,friendState,givenVouches,mutuals,mySpeedFtHr,openDm,openRoute,placeOf,profRouteById,profileModal,reqJoin,restrictedIds,setCrewInvite,setGiveVouchWith,setInvitePrompt,setMutualModal,setProfileModal,setReport,setReportUser,setResumeFor,sharedRoute,showToast,toggleRestrict,uid,unvouch}: ClimberProfileSheetProps){
+  return <FullProfile notify={showToast} restricted={!!(profileModal&&restrictedIds.has(String(profileModal.id)))} onRestrict={uid&&profileModal&&_isUid(profileModal.id)?toggleRestrict:undefined} routeById={profRouteById} mySpeedFtHr={mySpeedFtHr} onUnvouch={unvouch} vouched={!!givenVouches.some(v=>v._targetId===profileModal.id)} mutuals={mutuals} onShowMutuals={c=>setMutualModal(c)} onOpenRoute={function(r){setProfileModal(null);openRoute(r);}} onViewCrewMember={function(m,oc){setProfileModal(Object.assign({},m,{_joinCrew:oc}) as unknown as NonNullable<typeof profileModal>);}} onJoinCrew={function(oc){if(!oc)return;const _pp=placeOf(oc);reqJoin(oc.id,_pp&&_pp.name?_pp.name:"the");setProfileModal(null);}} climber={_viewedClimber} onVouch={c=>setGiveVouchWith(c)} joinReq={(()=>{const jr=allJoinIn.find(j=>j.climberId===profileModal.id);if(!jr)return null;const cr=crews.find(c=>c.id===jr.crewId);return Object.assign({},jr,{routeName:((cr&&placeOf(cr))||{}).name||"your crew"});})()} onAcceptJoin={(rid)=>{if(acceptJoin(rid)!==false)setProfileModal(null);}} onDeclineJoin={(rid)=>{declineJoin(rid);setProfileModal(null);}} onBlock={blockClimber} onReport={c=>{setProfileModal(null);setReportUser(c);}} onClose={()=>setProfileModal(null)} onConnect={c=>{setProfileModal(null);connect(c);}} fstate={friendState(profileModal.id)} sharedRoute={sharedRoute} onResume={c=>setResumeFor(c)} onFormCrew={(route)=>{setProfileModal(null);setInvitePrompt({climber:profileModal,route});}} onMessage={c=>openDm(c)} onOpenReport={a=>setReport(a)} myCrews={(()=>{const cl=profileModal;if(!cl)return [];return crews.filter(cr=>{const _p=placeOf(cr);if(!_p||_p.kind==="missing")return false;/* A crew whose day has passed is not one to invite into. */if(cr.date&&cr.date<localYmd())return false;const iAmIn=(cr.members||[]).some(m=>m.climberId===0);if(!(iAmIn||ME.objectiveIds.includes(cr.routeId)))return false;if((cr.members||[]).some(m=>m.climberId===cl.id))return false;return true;}).map(cr=>{const _p=placeOf(cr)||{};return {id:cr.id,name:_p.name||"Crew",count:crewSize(cr),max:cr.cap||0,full:crewIsFull(cr),ready:isReady(cr,(crewMsgs[cr.id]||[]).length>0)};});})()} onInviteToCrew={(cid)=>{setCrewInvite({crewId:cid,climber:profileModal});setProfileModal(null);}}/>;
 }

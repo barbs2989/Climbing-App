@@ -5,7 +5,7 @@ import { clickable } from "./clickable";
 import { searchMatches } from "./search";
 import { useProfilesByIds, useMessageSearch } from "./db";
 import { useEffect, useRef, useState } from "react";
-import { C, CLIMBERS, DLOCALE, FALLBACK_AV, ME, ROUTES, SZ5, crewPlace, crewSize, localYmd, onImgErr, pubFirst, pubName } from "../ClimbMatchCore.jsx";
+import { C, DLOCALE, FALLBACK_AV, ME, ROUTES, SZ5, crewPlace, crewSize, localYmd, onImgErr, pubFirst, pubName } from "../ClimbMatchCore.jsx";
 import { photoThumb } from "./photoThumb";
 import { orderInbox, crewStepLine, sharedRouteOf, dmClimbOf, dmClimbLine } from "./inboxOrder.js";
 import SwipeRow from "../src/components/SwipeRow.tsx";
@@ -87,7 +87,7 @@ export default function Inbox({restrictedIds,dmUnavailable,crewUnavailable,dmLoa
      loading, and a failed names read is a failed read, not an empty inbox. */
   const _dmUnnamed=_realDmIds.some(id=>!(dmProfilesQ.data||[]).some(p=>p.id===id));
   const dmNamesLoading=_dmUnnamed&&dmProfilesQ.isLoading;const dmNamesUnavailable=_dmUnnamed&&dmProfilesQ.isError;
-  const dmThreads=dmIds.map(id=>{const c=/^\d+$/.test(id)?(+id===0?ME:CLIMBERS.find(x=>x.id===+id)):((dmProfilesQ.data||[]).find(p=>p.id===id));const arr=msgs[id]||[];return c?{c:c,last:arr[arr.length-1]}:null;}).filter(Boolean).sort((a,b)=>((b.last&&b.last.ts)||0)-((a.last&&a.last.ts)||0));  const crewThreads=(crews||[]).map(cr=>{/* ONE place, a route or an area (0302): the thread is named for either. */const r=(placeOf?placeOf(cr):crewPlace(cr,{}))||{};const arr=(crewMsgs&&crewMsgs[cr.id])||[];const st=stageOf?stageOf(cr):null;return {cr:cr,r:r,last:arr.length?arr[arr.length-1]:null,count:arr.length,un:(crewUnread&&crewUnread[cr.id])||0,active:_activeSet.has(cr),st:st,date:(st&&st.agreed)||null};}).filter(t=>t.count||t.un||(t.active&&!(t.date&&t.date<today))).sort((a,b)=>(b.un-a.un)||(((b.last&&b.last.ts)||0)-((a.last&&a.last.ts)||0)));
+  const dmThreads=dmIds.map(id=>{const c=/^\d+$/.test(id)?(+id===0?ME:null):((dmProfilesQ.data||[]).find(p=>p.id===id));const arr=msgs[id]||[];return c?{c:c,last:arr[arr.length-1]}:null;}).filter(Boolean).sort((a,b)=>((b.last&&b.last.ts)||0)-((a.last&&a.last.ts)||0));  const crewThreads=(crews||[]).map(cr=>{/* ONE place, a route or an area (0302): the thread is named for either. */const r=(placeOf?placeOf(cr):crewPlace(cr,{}))||{};const arr=(crewMsgs&&crewMsgs[cr.id])||[];const st=stageOf?stageOf(cr):null;return {cr:cr,r:r,last:arr.length?arr[arr.length-1]:null,count:arr.length,un:(crewUnread&&crewUnread[cr.id])||0,active:_activeSet.has(cr),st:st,date:(st&&st.agreed)||null};}).filter(t=>t.count||t.un||(t.active&&!(t.date&&t.date<today))).sort((a,b)=>(b.un-a.un)||(((b.last&&b.last.ts)||0)-((a.last&&a.last.ts)||0)));
   /* What onAct needs to know about a thread: which one (key), whose (name, c / dbId) and its newest message's
      time — Delete hides up to exactly that message, Archive lasts until a newer one. */
   /* COMING UP: a crew still ahead -- not past its day, not filed away (activeCrews). */

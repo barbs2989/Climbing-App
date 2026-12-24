@@ -51,7 +51,7 @@ const core = readCoreSource();
 
 // Blank comments and string/template contents in ONE stateful pass, preserving offsets, so
 // line numbers stay true and prose that merely MENTIONS a pattern cannot trip the scan.
-// Deliberately not a regex: check:dead-flag-gates records that stripping comments by regex
+// Deliberately not a regex: the retired check:dead-flag-gates records that stripping comments by regex
 // ate real code, because seed prose contains "//".
 function blank(src) {
   const out = src.split("");

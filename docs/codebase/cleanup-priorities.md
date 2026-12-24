@@ -24,34 +24,10 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
    early inside a callback that runs during the render).
 4. Done 2026-12-24 (the instructions every session starts from).
 5. Done 2026-12-24 (the retired scripts that could still write stop at their first line; the listed leftovers are gone).
+6. Done 2026-12-24 (the sample climbers, crews and groups are out of the code, with the switch that turned them on).
 
-After those come the projects: one way to save, one home for each rule, one tool for deleting or merging a
+What is left is the projects: one way to save, one home for each rule, one tool for deleting or merging a
 place, one skeleton for a data job. The largest job, breaking up `App`, is last and needs your decision.
-
----
-
-## Group 1: do first. Small and safe, one pull request each
-
-### 6. Finish removing the sample content
-
-On 2026-11-26 you had the sample climbers, crews and groups removed for everyone, and the switch for them
-(`DEMO_FILLERS`) has been fixed at "off" since. The code is still there:
-
-- 55 mentions of the switch in 6 app files, with 25 either-or branches in `ClimbMatch.jsx` whose sample side
-  can never run.
-- The sample climber list (10 KB of invented names and photo links) still ships in the live download.
-- Six guards, 85 KB of code, exist to police a switch that can no longer be turned on.
-- Live screens still carry sample-only branches that look like real code. One reviewer reported a
-  "sort by grade" bug that turned out to live in such a branch; a careful reader cannot tell them apart.
-
-**Decision I made:** this item removes only what hangs off that one switch. The separate "no database"
-developer mode (the built-in sample climbs and area tree, and the 13 components that only draw in it) was
-deliberately kept on 2026-10-29; removing it would reverse that decision and needs your yes.
-**Done looks like:** the switch and everything only it feeds are gone; the six guards shrink to whatever
-still protects the no-database mode. **Size:** medium. **Risk:** low to medium (many guards name these
-constants). **Can start now.**
-**Note item:** Remove the `DEMO_FILLERS` switch and every branch, list and guard that exists only for the
-sample content it used to turn on; keep the no-database developer mode.
 
 ---
 
