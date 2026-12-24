@@ -1,0 +1,48 @@
+{
+ "or_french_gulch_buttress": {
+  "_expect": {
+   "name": "French Gulch Buttress",
+   "region": "Oregon"
+  },
+  "blurb": "French Gulch Buttress is a big, complex formation running east to west, high above the lower end of French Gulch in Burnt River Canyon, northeast Oregon. The canyon around it is steep and dry, with grassland, scattered juniper and some Douglas fir. Climbing here is all sport and leans hard, mostly 5.11 and up, with some 5.10 and many 5.13 lines. The North Face, Mike's Wall and Pig Face sit on the northern side. On the North Face the ground at the foot of the wall drops away steeply, with a few platforms built at key places, and the wall is a shady one that sees little if any sun.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122380753/french-gulch-buttress",
+    "https://www.mountainproject.com/area/122433521/north-face"
+   ]
+  }
+ },
+ "or_rewilding_boulders": {
+  "_expect": {
+   "name": "Rewilding Boulders",
+   "region": "Oregon"
+  },
+  "blurb": "The Rewilding Boulders are part of the Lost Lake Boulders in Mt. Hood National Forest, Oregon. Dozens of boulders have been developed, from many medium-sized ones to a few giants roughly 20 to 40 feet tall, offering roofs, overhangs, slabs and crimpy vertical faces. Grades of V0, V2 and V4 are all represented. Koda's Cave, on the southeast side, is a shaded pocket you drop down into, big enough for a few climbers. The Pit is a large hollow under a cliff band where the problems stay out of rain and sun and feel committing. Across Lost Lake as a whole, winter and spring are often wet or snowy, so summer and fall are the better times.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109104303/rewilding-boulders",
+    "https://www.mountainproject.com/area/109204302/kodas-cave",
+    "https://www.mountainproject.com/area/109312162/the-pit",
+    "https://www.mountainproject.com/area/109103886/lost-lake-boulders"
+   ]
+  }
+ },
+ "qc_l_extension": {
+  "_expect": {
+   "name": "L'Extension",
+   "region": "Quebec"
+  },
+  "blurb": "L'Extension is a modest cliff in the Sérénité climbing site at Sainte-Émélie-de-l'Énergie, in the Lanaudière region of Quebec. It is smaller and easier than the main Sérénité wall. Slab is the main style, and a majority of the lines begin on an inclined slab. The face looks south to southwest. Climbing is almost entirely sport with a single trad line, spread across 5.7, 5.9 and 5.10. Rampe and Rez-de-chaussée hold the most climbs, and Off-Width has a couple more.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119300829/lextension",
+    "https://fqme.qc.ca/site_escalade/serenite/"
+   ]
+  }
+ },
+ "_skipped": {
+  "on_pearl": "Only one fetched page about Pearl itself; the other candidate site refused fetches and the rest cover Thunder Bay as a whole.",
+  "on_shelf_beach": "Only one usable page about Shelf Beach; the climbers' guide file was too large to fetch, another site errored, and the rest are the parent area, a lodging business page or single boulders.",
+  "pa_harrison_hills_park": "No two pages about climbing at Harrison Hills Park; only single boulder pages and park pages that do not mention climbing."
+ }
+}

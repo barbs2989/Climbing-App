@@ -1,0 +1,61 @@
+{
+ "wy_north_fork": {
+  "_expect": {
+   "name": "North Fork",
+   "region": "Wyoming"
+  },
+  "blurb": "North Fork is a sport climbing spot up a side drainage of Swift Creek Canyon, just east of Afton. Its climbs are on Queen’s Gambit, a slab of good limestone that faces west. Grades run from 5.9 into the 5.11 range, with 5.10 the most common. Bolt spacing on Queen’s Gambit is friendly, and the wall gets steeper and less featured as you move from its right side toward its left. The slab is shaded in the morning and gets sun in the afternoon, with shade returning late in the day. Snow hangs on longer here than in nearby drainages, and the season opens around mid to late May.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/124847137/north-fork",
+    "https://www.mountainproject.com/area/124948210/queens-gambit",
+    "https://www.mountainproject.com/area/106000057/swift-creek-canyon"
+   ]
+  }
+ },
+ "wy_papa_s_pinnacle_aka_the_horny_toad": {
+  "_expect": {
+   "name": "Papa's Pinnacle (aka the Horny Toad)",
+   "region": "Wyoming"
+  },
+  "blurb": "Papa's Pinnacle, also called the Horny Toad, is a high sport cliff in Sinks Canyon near Lander. At roughly 8,000 feet and shaded for much of the day, it is a place for summer climbing. The routes are mostly 5.11, with a couple of 5.10s. Coyote Leg Wall holds the most climbs: it stands about 40 to 70 feet tall, stays in shade until around noon, and works well for warming up. Crystal Palace (aka the Portal Wall) is taller, with long routes that include steep sections, and in summer the sun does not reach it until mid afternoon.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202968240/papas-pinnacle-aka-the-horny-toad",
+    "https://www.mountainproject.com/area/202968278/coyote-leg-wall",
+    "https://www.mountainproject.com/area/202968311/crystal-palace-aka-the-portal-wall"
+   ]
+  }
+ },
+ "yt_cutoff_to_carmacks": {
+  "_expect": {
+   "name": "Cutoff to Carmacks",
+   "region": "Yukon"
+  },
+  "blurb": "Cutoff to Carmacks covers climbing reached from the North Klondike Highway, north of Whitehorse. Sport climbing makes up most of it, along with a little trad and top-roping, and grades span 5.7 to 5.10. Crag Ex holds the most climbs. It lies on the road toward Dawson, faces south, and has short routes that get a gentle sun among thin trees. Turtle Mountain, near Lake Laberge, is a different kind of objective, with a long and sunny multi-pitch climb in a remote setting.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/111809320/crag-ex",
+    "https://www.mountainproject.com/v/turtle-mountain/109242177",
+    "https://www.mountainproject.com/area/123063647/north-klondike-highway"
+   ]
+  }
+ },
+ "yt_keno_hills": {
+  "_expect": {
+   "name": "Keno Hills",
+   "region": "Yukon"
+  },
+  "blurb": "Keno Hills is a small climbing area around the old mining community of Keno City in the Yukon interior, along the Silver Trail. Exposed rock is scarce here, and the climbing is on greenstone, a metamorphic rock with smooth flat faces, joints and angular holds. There is a mix of sport, trad and top-rope climbs from 5.7 to 5.10, with 5.10 the most common grade. Silver Trail Crag holds the most climbs and is mainly sport. Signpost is an alpine cliff band high on Keno Hill, where frost has broken much of the stone into talus and only a few intact sections are climbed. Routes there mostly face north and have no bolts. Snow can linger on the talus at Signpost well into August.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114582584/keno-hills",
+    "https://www.mountainproject.com/area/116188053/signpost"
+   ]
+  }
+ },
+ "_skipped": {
+  "yt_keno_city": "wrapper region whose only child is another input region (Keno Hills)",
+  "yt_north_klondike_highway": "wrapper region whose only child is another input region (Cutoff to Carmacks)"
+ }
+}

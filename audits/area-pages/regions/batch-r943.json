@@ -1,0 +1,22 @@
+{
+ "ca_carmel_bay": {
+  "_expect": {
+   "name": "Carmel Bay",
+   "region": "California"
+  },
+  "blurb": "Carmel Bay is a coastal bouldering region on California's Central Coast, south of Carmel-by-the-Sea. Every climb here is a boulder problem, mostly easy to moderate, running from the lowest grades up to V4, with a few harder problems at V6. Garrapata State Beach holds the most climbs. At Garrapata the rock quality swings from crumbly, sandy choss to excellent sandstone, most problems follow a large rock wall between the beach and the land rather than separate boulders, the landings are flat sand, and high tide can wet the holds. Neptune's Landing and King Otter's Castle are smaller spots, and The Fin and Gamewize Boulder each have a single problem.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/107798290/carmel-bay-and-surrounding-areas",
+    "https://www.mountainproject.com/area/119949395/garrapata-state-beach"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_blair_valley_campground_area": "only the Blair Valley parent page and general desert pages; no second page about the boulders themselves, and the parent page flags sensitive access",
+  "ca_campground_cliffs": "only a sparse Cold Stream listing (the parent) and a snippet; no two fetched pages about the place",
+  "ca_cliff_house_boulders": "only one climbing page (a listing that gives no rock); the second candidate is a travel-board page",
+  "ca_cracker_boy_area": "only pages about the parent Black Mountain boulder area; none about Cracker Boy Area itself",
+  "ca_black_bluff_north_face": "Sources are the parent Black Bluff page and one sub-area page; no page about the face itself."
+ }
+}

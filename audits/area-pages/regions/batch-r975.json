@@ -1,0 +1,18 @@
+{
+ "wy_laramie_river_canyon_rocks": {
+  "_expect": { "name": "Laramie River Canyon Rocks", "region": "Wyoming" },
+  "blurb": "Laramie River Canyon Rocks is a canyon-wall climbing area in the Laramie Range of southeastern Wyoming, on the Laramie River just beneath the Tunnel Road bridge. The rock is strong granite gneiss. Nearly all of the climbing is bolted sport, with a single trad line, and the grades run from 5.9 to 5.12, with most of the climbs in the 5.10 range. Gneiss Canyon holds every climb here. Its walls are steep-sided and run east to west, the stone is split mostly by crack systems with the odd face feature, and large boulders fill parts of the canyon floor.",
+  "review": { "sources": ["https://www.mountainproject.com/v/107469160", "https://www.mountainproject.com/area/108707933/gneiss-canyon"] }
+ },
+ "ab_morro": {
+  "_expect": { "name": "Morro", "region": "Alberta" },
+  "blurb": "Morro is a limestone climbing area in Jasper National Park, Alberta, split into three sectors: Morro Slabs, Morro Bluffs and Morro Peak. Most of the climbing is bolted sport, with a little trad and one top-rope line, and the grades stay at 5.9 and below, with the bulk of the climbs between 5.7 and 5.9. Morro Bluffs holds the most climbs. At Morro Slabs the climbing is on gentle slabs right beside the Athabasca River, and some routes there finish with a rappel to the river. Morro Peak is a rounded limestone hump that carries the multi-pitch routes. The area tends to be dry, with some wind.",
+  "review": { "sources": ["https://mountainproject.com/area/107210004/morro", "https://www.mountainproject.com/area/117005734/morro-slabs"] }
+ },
+ "_skipped": {
+  "ak_thompson_pass": "Only Valdez-parent and Keystone Canyon pages found; no fetched page about Thompson Pass itself or its sub-areas.",
+  "bc_blanket_canyon": "Region page is good but the only other fetched pages (Lower and Upper Blanket Canyon) support minor facts only; tourism page 404.",
+  "bc_campbell_river": "Single boulder (Big Rock) holds all climbs; no two pages about a region.",
+  "bc_exstew": "Only one usable fetched page (Mountain Project); theCrag returned 403 and the other hits are machine-generated."
+ }
+}

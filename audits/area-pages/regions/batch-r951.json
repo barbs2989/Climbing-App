@@ -1,0 +1,34 @@
+{
+ "co_cement_creek": {
+  "_expect": {
+   "name": "Cement Creek",
+   "region": "Colorado"
+  },
+  "blurb": "Cement Creek is a canyon south of Crested Butte, entered by turning east off Highway 135 near Gunnison, and it holds a small cluster of crags. Nearly all of its seventeen climbs are bolted sport routes, with only a couple of trad lines, and the grades run from 5.9 to 5.12, centred on 5.10 and 5.11. Upper Caves holds the most climbs, while Disco Inferno Wall, Lower Caves and Anarchy Wall have a few each. The rock at the caves is limestone, and the climbing there is single pitch on sharp rock that can be loose in places. Many of the crags in the canyon face south, which suits cooler weather.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106609233/cement-creek",
+    "https://www.mountainproject.com/area/106609239/upper-caves"
+   ]
+  }
+ },
+ "co_deer_mountain": {
+  "_expect": {
+   "name": "Deer Mountain",
+   "region": "Colorado"
+  },
+  "blurb": "Deer Mountain rises on the east side of Rocky Mountain National Park above the Estes Park Valley. The climbing here is almost entirely traditional, on routes that carry hardly any bolts, with a spread of moderate lines and a good number around 5.10. Two crags make up the area. Deer Ridge Buttress holds the most climbs: a north-facing granite cliff roughly 600 feet tall with multipitch routes. North-facing crags like the buttress stay mostly shady. Deer Mountain South Side has fewer climbs, and the south-facing crags on the mountain are warmer, lower angle and see fewer visitors.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115314668/deer-mountain",
+    "https://www.mountainproject.com/area/105744841/deer-ridge-buttress"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_cunningham_gulch": "Only one page (a Mountain Project listing) describes the gulch; the second fetched page (a guidebook-publisher sector list) and the topo-site page carry no description, only sector names.",
+  "co_front_range": "Catalog grouping of unrelated peaks and ice (Torreys, Bierstadt, Silverheels, Edwards, a crag) with no region or coordinates; no fetched page describes it as a whole and the sub-areas share no common place.",
+  "co_east_side_5": "Second source is the parent No Name Canyon page only.",
+  "co_falls_area": "Second source is the parent state park page only."
+ }
+}

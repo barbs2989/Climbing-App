@@ -54,7 +54,7 @@ async function q(p) {
   process.exit(1);
 }
 // A filtered scan of 316k rows times out on a busy database (2026-10-28), so: every id by primary
-// key, then which of each 2,000-id window carry waypoints, then the columns 30 rows at a time.
+// key, then which of each 1,000-id window carry waypoints, then the columns 30 rows at a time.
 async function readLive() {
   const all = [];
   for (let last = ""; ;) {
@@ -63,8 +63,8 @@ async function readLive() {
     all.push(...rows.map((r) => r.id)); last = rows[rows.length - 1].id;
   }
   const ids = [];
-  for (let i = 0; i < all.length; i += 2000) {
-    const lo = all[i], hi = all[Math.min(i + 2000, all.length) - 1];
+  for (let i = 0; i < all.length; i += 1000) { // 1,000 is the most one answer can hold
+    const lo = all[i], hi = all[Math.min(i + 1000, all.length) - 1];
     ids.push(...(await q(`routes?select=id&waypoints=not.is.null&id=gte.${encodeURIComponent(lo)}&id=lte.${encodeURIComponent(hi)}`)).map((r) => r.id));
   }
   const out = [];

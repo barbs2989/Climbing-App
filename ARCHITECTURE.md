@@ -33,9 +33,9 @@ group it belongs to, as a `useState` in `App`, per CLAUDE.md's "add a `useState`
 - **Route-page local copies of contributions** — `localComments`, `hzVotes`, `diffRatings`, `myStars`, `routeRev`, `contribs`, `routeEdits`, `startLocEdits`, `waypointEdits`, `topoAnnotations`, `sunReports`, `condReports`, `cmLikes`, `cmReacts`
 - **The climber** — `profile`, `editDraft`, `myAvail`, `mySpeedFtHr`, `verified`, `profileLoaded`, `profileReadFailed`, `profilePhotos`, `profilePhotoAlts`, `onboarded`, `authed`
 - **The climber's climbs** — `logs`, `myItineraries`, `userLists`, `objDates`, `catches`, `givenVouches`, `kudosGiven`, `relLedger`
-- **Social** — `connections`, `blocked`, `friendReqIn`, `friendReqOut`, `crewReqIn`, `notifs`, `notifSeen`, `dismissedNotifs`
+- **Social** — `connections`, `blocked`, `friendReqIn`, `friendReqOut`, `notifs`, `notifSeen`, `dismissedNotifs`
 - **Crews and messages** — `crews`, `openCrewId`, `crewMsgs`, `crewUnread`, `dmUnread`, `msgs`, `chatWith`, `chatCrew`, `crewJoinReqs`, `crewTyping`, `safetyCrew`, `floatFocus`, `msgPaging`, `crewMsgMore`, `dmMore`
-- **Groups and events** — `joinedGroups`, `createdGroups`, `openGroupId`, `groupPosts`, `groupMembers`, `groupMods`, `groupReqs`, `events`, `openEvent`, and their `group*` / `event*` drafts
+- **Groups and events** — `joinedGroups`, `createdGroups`, `openGroupId`, `groupPosts`, `groupMembers`, `groupMods`, `events`, `openEvent`, and their `group*` / `event*` drafts
 - **Settings and privacy** — `units`, `dateFmt`, `notifPrefs`, `profileVis`, `showOnRanks`, `showRealName`, `showOnline`, `locPrecise`, `mutualsVisible`, `visibleWhileBrowsing`, `msgFrom`, `crewInviteFrom`, `resumePublic`
 - **Offline packs** — `offline`, `downloadedStates`, `pinnedStates`, `pinsFor`, `dlLoaded`, `dlBusy`, `dlTimes`, `packBusy`, `packProg`
 - **Overlays** (≈80 booleans and targets) — every `…Open`, `…Modal`, `…For`, `…Target`, `…Busy` flag: `menuOpen`, `settingsOpen`, `logModal`, `contribOpen`, `addRouteOpen`, `reportUser`, `appealTarget`, …
@@ -97,7 +97,7 @@ A new value for those panels goes into `ClimberCtx`; a new comment action goes i
   relies on.
 - **The UI state has one reader each.** A store saves nothing for state read in one place.
 - **The cost is the whole app.** Migrating 248 hooks rewrites most of `App`'s render tree, and
-  the guards that parse `App`'s source (`check:hooks`, `check:dead-props`, `check:refs`, and
+  the guards that parse `App`'s source (`npm run lint`, `check:dead-props`, `check:refs`, and
   others) along with it. Nobody using the app would see a difference.
 - **A context re-renders every consumer on every change of its value.** Today an `App` render
   already re-renders its subtree, so a store would not make anything faster.

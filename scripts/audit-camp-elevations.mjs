@@ -26,7 +26,7 @@
 // that answers nothing — each of which otherwise prints as a clean catalog.
 import dns from "node:dns";
 dns.setDefaultResultOrder("ipv4first"); // AAAA records on these hosts are unroutable here.
-import { SUPABASE_URL, anonKey, headers } from "./lib/supabase-env.mjs";
+import { SUPABASE_URL, anonKey, headers, selectAll } from "./lib/supabase-env.mjs";
 import { elevationAt } from "./lib/terrain.mjs";
 import { norm, ident, placeOf, searchCandidates, unresolvable, LINEAR, SUBFEATURE } from "./lib/camp-names.mjs";
 
@@ -41,7 +41,7 @@ const q = async (p) => {
   if (!r.ok) { console.log(`FAIL: read failed (${r.status}) — this is NOT "every elevation is right".`); process.exit(1); }
   return r.json();
 };
-const rows = await q("routes?select=id,area_id,high_point_ft,bivy&bivy=not.is.null&limit=1000");
+const rows = await selectAll("routes", "id,area_id,high_point_ft,bivy", "bivy=not.is.null", { pageSize: 200 });
 if (!rows.length) { console.log("FAIL: read no routes carrying bivy — an empty audit proves nothing"); process.exit(1); }
 const areaIds = [...new Set(rows.map((x) => x.area_id).filter(Boolean))];
 const areaOf = new Map();

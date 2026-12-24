@@ -533,7 +533,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **THE EARLY-RETURN CLASS IS NOW CLOSED, 2 defects in 9.** `App` returns early for nine screens
     and both defects were the guide pair above. The other seven are non-findings with reasons, so
     nobody re-derives them: **Calendar**'s *"No events yet"* reads `events`, a `useState` seeded
-    from `DEMO_FILLERS` — client state, no read to fail; **EditProfileScreen**'s *"No certifications
+    from the old sample-content switch — client state, no read to fail; **EditProfileScreen**'s *"No certifications
     added yet"* / *"No skills added yet"* describe `editDraft`, a `useState(null)` seeded when the
     climber taps Edit; **LegalView** asserts no absence at all; **AuthModal**'s *"no account to
     federate yet"* is explanatory OAuth copy, not a claim about stored data; and **Inbox** was
@@ -622,7 +622,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
 **A failed READ must not read as an empty one — and `check:read-failures` now enforces it.**
 That rule sat here as prose for exactly one commit, which is one longer than it should have:
 a semantic invariant in a comment rots, and this file records that lesson twice over
-(`check:correction-readers`, `check:crew-member-readers`). The script is the enforcement.
+(`check:correction-readers`, the retired `check:crew-member-readers`). The script is the enforcement.
   - It fails on any exported function in `lib/db.js` that answers a PostgREST `error` with an
     **empty** value — `[]`, `{}`, `""`, `0`, `false`, or a bare `return` — unless the function is
     in `DECLARED` **with a reason**. A **stale** declaration fails too, so the list cannot rot

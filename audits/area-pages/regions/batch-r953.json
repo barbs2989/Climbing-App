@@ -1,0 +1,22 @@
+{
+ "co_rabbit_mountain": {
+  "_expect": {
+   "name": "Rabbit Mountain",
+   "region": "Colorado"
+  },
+  "blurb": "Rabbit Mountain is a bouldering area near Lyons, Colorado, on sandstone. Long cliff bands about 25 feet tall hold highball problems, and separate blocks add overhanging and slabby lines. The walls face south, which makes it mainly a winter destination, though it can be climbed all year. Army of Darkness Roof holds the most climbs: a roof starting from the back of a cave, with sustained lines. Ol' Zone has a few more. The grades run from V1 to V10, with most between V5 and V7 and a handful at V10.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/105744463/rabbit-mountain",
+    "https://www.mountainproject.com/area/120775575/army-of-darkness-roof"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_long_draw_road": "Only the Box Canyon Crags page describes anything under it; the other fetched page is the parent West of Rustic, which has no description of Long Draw Road.",
+  "co_moraine_park_boulders_aka_fern_lake_trail_the_pool_arch": "Only one page (a Mountain Project listing) describes it; the NPS bouldering page does not mention Moraine Park or the Fern Lake Trail.",
+  "co_other_side_the": "The fetched page places The Other Side at Hartman Rocks near Gunnison, not on Rampart Range Road, so it describes a different place from the input.",
+  "co_purgatory": "The Mountain Project Purgatory page fetched is in Kentucky; the only Durango page is the parent listing, which has no description of Purgatory.",
+  "co_lower_tier_3": "Second source is a news article."
+ }
+}

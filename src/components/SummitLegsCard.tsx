@@ -13,20 +13,8 @@ export interface SummitLegsCardProps {
   calc: Parameters<typeof planTimes>[1];
 }
 
-/** TRAILHEAD TO SUMMIT · SUMMIT TO TRAILHEAD (owner, 2026-10-21): the two legs a party plans the day by, under
-   the trailhead card, so the drive, the coordinates and how long it is from the car to the top and back sit
-   together. Laid out the way The Mountaineers' route pages print their trip profile — one row per leg, each
-   with its time, gain and distance. The times come from planTimes() at the pace, pack, party and departure
-   the climber set in Full trip time (passed in as `calc`), so this card, the Descent section and Full trip
-   time are one estimate and cannot disagree. A stored leg wins there and here alike. It sits OUTSIDE
-   TrailheadCard on purpose: that card carries no stat tiles (check:trailhead-directions section 7).
-   GAIN only where the stored gain is the whole climb to the top — the rule TECH STATS labels it by — and
-   DISTANCE per leg only on a route that comes back the way it went; a loop or point-to-point gives the
-   whole outing once instead of inventing a split.
- *
- * Reads `C` at render time. Moved verbatim from RouteDetail.jsx; only the types were added.
- */
-export default function SummitLegsCard({route,calc}: SummitLegsCardProps){
+/** The legs and the note under them, as the card prints them and as the printed route sheet does (lib/routeSheet.js), so the two cannot differ. */
+export function summitLegs(route: SummitLegsCardProps["route"],calc: SummitLegsCardProps["calc"]): {shown: [string, LegStat[]][]; note: string} {
   const pt=planTimes(route,calc);const g=tripLegGeometry(route);
   const {disc,gainFt,dropFt,km,hasKm,whole,outBack,legKm}=g;
   const top=climbsAPeak(route)||disc==="alpine"||disc==="mountaineering"||disc==="hiking"||disc==="scrambling"?"summit":"top of the climb";
@@ -50,12 +38,29 @@ export default function SummitLegsCard({route,calc}: SummitLegsCardProps){
     :[[(pt.upFromCamp?"CAMP":"TRAILHEAD")+" TO "+top.toUpperCase(),pt.upFromCamp?[upTimed?["Time",fmtLegHrs(pt.totalH,upFloor)]:null]:[legGainFt?["Gain","↑ "+uElev(legGainFt)]:null,upLoss,legKm?["Distance","~"+fmtLegKm(legKm)]:null,upTimed?["Time",fmtLegHrs(pt.totalH,upFloor)]:null]],
       [top.toUpperCase()+(pt.downToCamp?" TO CAMP":" TO TRAILHEAD"),pt.downToCamp?[pt.descentTimed?["Time",fmtLegHrs(pt.downH,downFloor)]:null]:[legKm?["Distance","~"+fmtLegKm(legKm)]:null,legKm&&dropFt?["Drop","↓ "+uElev(dropFt)]:null,downGain,pt.descentTimed?["Time",fmtLegHrs(pt.downH,downFloor)]:null]]];
   const shown=legs.map(function(l): [string, LegStat[]] {return [l[0],l[1].filter(function(s): s is LegStat {return s!==null;})];}).filter(function(l){return l[1].length;});
-  if(!shown.length)return null;
   const days=itinDayCount(route);
   const note=(""
     +(whole&&gainFt&&!pt.publishedIsWholeDay?" The whole outing gains "+uElev(gainFt)+".":"")
     +(!pt.publishedIsWholeDay&&hasKm&&!legKm?" This route does not come back the way it goes: "+fmtLegKm(km)+" for the whole outing.":"")
     +(days>1?" Usually done over "+days+" days — the Trip plan below splits it by day.":"")).trim();
+  return {shown,note};
+}
+/** TRAILHEAD TO SUMMIT · SUMMIT TO TRAILHEAD (owner, 2026-10-21): the two legs a party plans the day by, under
+   the trailhead card, so the drive, the coordinates and how long it is from the car to the top and back sit
+   together. Laid out the way The Mountaineers' route pages print their trip profile — one row per leg, each
+   with its time, gain and distance. The times come from planTimes() at the pace, pack, party and departure
+   the climber set in Full trip time (passed in as `calc`), so this card, the Descent section and Full trip
+   time are one estimate and cannot disagree. A stored leg wins there and here alike. It sits OUTSIDE
+   TrailheadCard on purpose: that card carries no stat tiles (check:trailhead-directions section 7).
+   GAIN only where the stored gain is the whole climb to the top — the rule TECH STATS labels it by — and
+   DISTANCE per leg only on a route that comes back the way it went; a loop or point-to-point gives the
+   whole outing once instead of inventing a split.
+ *
+ * Reads `C` at render time. Moved verbatim from RouteDetail.jsx; only the types were added.
+ */
+export default function SummitLegsCard({route,calc}: SummitLegsCardProps){
+  const {shown,note}=summitLegs(route,calc);
+  if(!shown.length)return null;
   return <div style={{background:C.surface,borderRadius:12,padding:"4px 12px 12px",border:"1px solid "+C.border,marginBottom:12}}>
     {shown.map(function(l,i){return <div key={l[0]} style={{padding:"8px 0",borderTop:i===0?"none":"1px solid "+C.borderLight}}>
       <div style={{...SUB_LABEL,marginBottom:5}}>{l[0]}</div>

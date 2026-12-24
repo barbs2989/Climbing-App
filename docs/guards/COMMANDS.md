@@ -43,8 +43,8 @@ npm run check:dup-attrs # a declaration written TWICE: the later wins, the earli
 npm run check:field-outline # every text field (input, textarea, select) is outlined in C.field, never C.border — its outline is what shows where it is, so it needs 3:1 (in build)
 npm run check:no-module-scope-core-reads # a component core imports BACK must not read core at module scope — the bundle throws before React mounts (in build)
 npm run check:bottom-panels # a fixed panel at the bottom must RESERVE the space it covers (in build)
-npm run check:hooks# React hooks-rules violations (runs in build + CI)
 npm run check:back-button # the phone's Back button steps back inside the app (lib/backButton.js), and NO sideways swipe changes the page — removed 2026-11-18 (in build)
+npm run check:page-trail # closing a popup returns to the page it was opened from, never the tab underneath — lib/pageTrail.js (in build)
 npm run check:fix-filter # the "you are here" dot on every map (lib/fixFilter.js): which readings count, the dot smooths jitter standing still but keeps up walking, a coarse first fix frames its ring instead of zooming in (in build)
 npm run check:dead-props # props passed or declared but never read (runs in build + CI)
 npm run check:boot # index.html's boot placeholder AND the Help tour still match the real nav
@@ -128,10 +128,8 @@ npm run check:date-locale # every date or time on screen is formatted through th
 
 # ── Seed data and identity — notes: docs/guards/seed-and-identity.md ──
 npm run check:seed-history # seed climbs must never be attributed to a real account (in build)
-npm run check:dead-flag-gates # UI fed only by a constant a false flag empties (in build)
-npm run check:sample-content-removable # the sample content really does come out with the flag (in build)
+npm run check:no-sample-content # no sample climber, crew or message in the app, and App state starts empty (in build)
 npm run check:seed-only-surfaces # a component reachable ONLY on the seed path renders for nobody (in build)
-npm run check:crew-member-readers # no crew member id resolved against seed CLIMBERS (in build)
 npm run check:real-profile-rows # no row prints a level/trust a real profile lacks (in build)
 
 # ── Social, crews and groups — notes: docs/guards/social-and-crews.md ──
@@ -145,6 +143,8 @@ npm run check:rank-breakdown # the climbs behind a Ranks number ADD UP to it: le
 # ── The route page — notes: docs/guards/route-page.md ──
 npm run check:bare # renders a route with NO enrichment — the shape 99.5% of them have
 npm run check:access-checked-line # the road/access CHECKED DATE reaches a screen (in build)
+npm run check:gear-fit # RACK is what you CARRY for this discipline; bolts, anchors and how it protects are GEAR & SAFETY; text that says nothing is not printed (in build)
+npm run audit:gear-fit # how many stored rack lines per discipline are wall facts, notes or filler (nightly snapshot: network only, no DB; report-only)
 npm run check:no-rack-class-1-3 # RULE: a Class 1-3 route (headline grade, any discipline) or a hike has NO RACK card; its own rack items go to GEAR & ESSENTIALS; and NO ROPE (ROPEWORK, harness, rope fields) unless it crosses a glacier (in build)
 npm run check:trailhead-directions # ONE way to drive there, coordinates with it, labels that match (in build)
 npm run check:trailhead-direction-shape # ...and those directions END AT THE TRAILHEAD, not a hike narrative (in build; --live daily)
@@ -154,6 +154,7 @@ npm run check:area-surfaces # a climber can DISCUSS an area and NAVIGATE to a cr
 npm run check:area-edit-fields # the seven editable AREA fields are ONE list — constraint, applier, editor and page agree (in build)
 npm run check:area-page-honest # the area page prints only STORED facts, its chart headline is the sum of its bars, and it drives there ONCE (in build)
 npm run check:crag-guide # PRINT GUIDE on a crag or wall: stored facts only, walls A to Z and climbs left to right, in your units, escaped; a failed tick read or a cut guide is SAID; the window opens before the reads (in build)
+npm run check:route-sheet # SAVE AS PDF on a climb: every section of the route page reaches the sheet, escaped, in your units; no reporter named, only PUBLIC reports printed; a failed read is SAID; the window opens before the reads (in build)
 npm run check:photo-contract # route photos keep their ordering, refusal and gating promises (in build)
 npm run check:fire # the wildfire surfaces cannot claim what they don't know (in build)
 npm run check:field-renders # every enriched route column actually reaches a screen
@@ -180,7 +181,6 @@ npm run check:pitch-discount # the climbing-time discount is bounded, and the pl
 npm run check:rappel-single-rope # the headline rappel count is the single-rope one (in build)
 npm run check:gain-floor-stated # a gain the route's own PINS contradict is stated (in build)
 npm run check:impossible-leg # ...and no leg prints a distance its own two pins make impossible (in build)
-npm run check:sun-times # sunRiseSet()'s sunrise and sunset match an ephemeris to the minute — longitude, equation of time and DST included (in build)
 npm run check:itinerary-shape # a trip plan is day by day or NOTHING, never prose (lib/itineraryShape.js), and every pipeline loader and trip-plan apply script still refuses prose (in build)
 npm run audit:itinerary-shape # does every LIVE trip plan follow that rule? fails on prose; reports gap days (service key)
 npm run audit:itinerary-gain-loss # do a trip plan's per-DAY gain and loss close (out-and-back climbs what it drops), keep a sane pace, and agree with the route? read-only, service key
@@ -309,7 +309,7 @@ npm run check:profile-privacy # PGlite replay, then profiles read as anon/authen
 npm run check:trip-reports # PGlite replay, then RELIABILITY (0519) driven as each climber: one report counts, hidden until the climber files or 7 days pass, "I was there" takes it out, called off marks nobody, leaving stays reportable (hand-run)
 npm run check:vouch-rules # PGlite replay, then VOUCHES (0640) driven as each climber: a vouch rests on a shared climb (your log naming them, or a crew trip you were both on), says at least one thing, can be hidden by its receiver, is silenced by a block or a ban, is read signed-in only, and the counts count only what shows (hand-run)
 npm run check:crew-trip-day # PGlite replay, then crews driven through ticks, orders, picks and locks: the STORED day (what trip reports read) is the day the card says is Locked in, after every write (hand-run, 0560)
-npm run check:rls   # policies bind the right column; definer fns pin pg_temp; every table has RLS; every write policy asks WHO is calling; every view is read-only to the app's keys (in build)
+npm run check:rls   # policies bind the right column; definer fns pin pg_temp; every table has RLS; every write policy asks WHO is calling; every view is read-only to the app's keys; a restricted account can write nothing another climber sees, through a table or a function, unless it is listed with a reason (in build)
 npm run check:hook-signature # does the screen-content hook signature (0429) agree between pgcrypto in the trigger and the edge function, and refuse stale/forged calls? (in build)
 npm run check:push-rules # PGlite replay, then PHONE NOTIFICATIONS (0562) driven as each climber: every event pushes whom it should, a block either way, a muted switch and the allow-list each silence it, a crew chat buzzes once until opened, no climber can read the queue or push anyone (CI on a PR touching a migration)
 npm run check:push-crypto # the push sender encrypts to RFC 8291's own example byte for byte, round-trips, signs a valid VAPID JWT, and refuses any address that is not a push service (in build)

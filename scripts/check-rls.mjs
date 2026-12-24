@@ -446,11 +446,125 @@ for (const [n, why] of Object.entries(PUBLIC_DEFINER)) {
 if (execGrants.size < 50) dead(`only ${execGrants.size} function grant state(s) tracked — the grant replay broke`);
 if (!openDefiner) ok(`all ${callableDefiner} client-callable SECURITY DEFINER function(s) ask who is calling or are listed as public`);
 
+// ── rule 7: a RESTRICTED account can write nothing another climber sees ───────
+// A suspended or banned account may read, and may take its own things down; it may not post or edit
+// (0264, extended to edits and to every table others see by 0675). Permissive policies OR together, so
+// the rule is a RESTRICTIVE policy on is_active_user() per command. Every table a climber can insert
+// into or update therefore carries it for THAT command, or is listed here with the reason it does not.
+// DELETE is not judged: it only takes away. Admin-only and service-role policies are not a climber's.
+// A name here that no climber can write any more, or that now carries the rule, FAILS as stale.
+// This judges RLS policies; functions are rule 8's subject.
+const RESTRICTED_EXEMPT = {
+  // a key is a table (both commands) or "table.update" / "table.insert" (that one only)
+  // ── how a restricted climber gets help, or tells us something is wrong ──
+  user_reports: "reporting somebody else must stay open to everyone, a restricted account included",
+  content_reports: "reporting content must stay open to everyone, a restricted account included",
+  group_reports: "reporting inside a group must stay open; only the group's managers and the reporter read it",
+  data_requests: "a request to export or delete their own data is a legal right, not a post",
+  // ── their own safety and the lists that protect them ──
+  blocked_users: "who they block: private, and it protects them",
+  restricted_users: "whose messages they mute: private, nobody else can tell",
+  profile_emergency_contacts: "their own emergency contact, read by them alone",
+  crew_safety_answers: "their own answers to a trip's safety questions, owner-only to read: safety information is never refused",
+  // ── private settings, notes and read marks: owner-only to read, never in front of anyone else ──
+  climb_log_partner_names: "names typed on their own log, owner-only to read; the log itself carries the rule",
+  conversation_state: "their own archive and read marks on a chat",
+  crew_past_state: "how they filed a finished trip in their own list",
+  crew_reads: "their own read marks in a crew chat",
+  group_member_prefs: "their own mute and favourite settings for a group",
+  group_post_saves: "posts they saved for themselves",
+  notification_state: "their own read and dismissed notifications",
+  objective_target_days: "their own target day for a climb, owner-only to read",
+  profile_condition_prefs: "what they count as good climbing weather",
+  profile_tracked_lists: "which tick lists they follow on their own Home",
+  profile_zips: "their own zip code, owner-only to read",
+  saved_areas: "areas they saved for themselves",
+  user_itineraries: "their own trip plan for a climb, owner-only to read; sharing it with a crew writes elsewhere",
+  user_notices: "marking a notice from us as read, which is how they are told why they are restricted",
+  // ── one command only ──
+  "messages.update": "only a received message's read mark can change (the update policy is the recipient's); new messages carry the rule",
+};
+const CLIENT_CMDS = ["insert", "update"];
+const ADMIN_ONLY = /^[\s()]*(?:select\s+)?(?:public\.)?is_(?:admin|owner)\s*\([\s()]*\)(?:\s+as\s+\w+)?[\s()]*$/i;
+const clausesOf = (flat) => flat.split(/\b(?:using|with\s+check)\b/i).slice(1)
+  .map((c) => c.replace(/\(?\s*select\s+auth\.uid\(\)(?:\s+as\s+\w+)?\s*\)?|auth\.uid\(\)/gi, "").trim());
+const canWrite = new Map(), hasRule = new Map(); // "table.cmd" -> policy file
+for (const p of policies.values()) {
+  const flat = p.body.replace(/\s+/g, " ");
+  const cmd = (flat.match(/\bfor\s+(select|insert|update|delete|all)\b/i) || [, "all"])[1].toLowerCase();
+  const cmds = cmd === "all" ? CLIENT_CMDS : CLIENT_CMDS.filter((c) => c === cmd);
+  if (!cmds.length || /\bto\s+service_role\b/i.test(flat)) continue;
+  if (/\bas\s+restrictive\b/i.test(flat)) {
+    if (/\bis_active_user\s*\(/i.test(flat)) for (const c of cmds) hasRule.set(`${p.table}.${c}`, p.file);
+    continue;
+  }
+  const clauses = clausesOf(flat);
+  if (clauses.length && clauses.every((c) => ADMIN_ONLY.test(c) || /^[\s()]*false[\s()]*$/i.test(c))) continue;
+  if (/service_role/.test(flat)) continue;
+  for (const c of cmds) canWrite.set(`${p.table}.${c}`, p.file);
+}
+let unruled = 0;
+for (const [k, file] of canWrite) {
+  const dot = k.lastIndexOf("."), t = k.slice(0, dot), cmd = k.slice(dot + 1); // a table can be "storage.objects"
+  if (hasRule.has(k) || t in RESTRICTED_EXEMPT || k in RESTRICTED_EXEMPT) continue;
+  unruled++;
+  fail(`${file}: a restricted account can still ${cmd} ${t}.`);
+  fail(`        Add a restrictive policy on is_active_user(auth.uid()) as 0675 does, or list it in RESTRICTED_EXEMPT with the reason.`);
+}
+for (const [n, why] of Object.entries(RESTRICTED_EXEMPT)) {
+  const keys = /\.(insert|update)$/.test(n) ? [n] : CLIENT_CMDS.map((c) => `${n}.${c}`);
+  if (!why || why.length < 20) fail(`RESTRICTED_EXEMPT.${n} has no real reason — say why a restricted account may write it.`);
+  if (!keys.some((k) => canWrite.has(k))) fail(`RESTRICTED_EXEMPT names ${n}, which no climber can write — stale bookkeeping.`);
+  else if (keys.some((k) => hasRule.has(k))) fail(`RESTRICTED_EXEMPT names ${n}, which now carries the rule — stale bookkeeping.`);
+}
+if (canWrite.size < 60) dead(`only ${canWrite.size} client-writable table command(s) found — the policy parse broke`);
+if (!unruled) ok(`all ${canWrite.size} insert/update grants to climbers refuse a restricted account (${hasRule.size} by rule) or say why not`);
+
+// ── rule 8: a definer FUNCTION a climber can call holds to rule 7 too ─────────
+// A SECURITY DEFINER function writes past the policies rule 7 judges, so one that inserts or updates must ask for
+// itself (0676): is_active_user() about the CALLER, can_review() (which includes it), or a refusal of non-admins.
+// Asking about somebody ELSE does not count: that is how crew_hand_over looked covered. Otherwise it is listed here.
+// A function that only deletes is not judged. Bodies are read as text: a write inside a helper it calls is not seen.
+const RESTRICTED_FN_EXEMPT = {
+  report_content: "reporting somebody else must stay open to everyone, a restricted account included",
+  file_accessibility_report: "telling us the app cannot be used is open to anyone, signed in or not",
+  file_app_error: "a crash report from the app itself, read by the team only",
+  file_app_feedback: "feedback to the team, never in front of another climber",
+  record_route_view: "an anonymous view count",
+  push_subscribe: "their own phone's notifications, which is also how a notice about their account reaches them",
+  verify_my_email: "proving their own email address: account security, not a post",
+  crew_hand_over: "how a crew gets an organizer who can act; the RECEIVER must be in good standing",
+  transfer_group_ownership: "how a group gets an owner who can act; the RECEIVER must be in good standing",
+  crew_unpropose_day: "taking a proposed day back only takes away",
+  remove_crew_gear_item: "taking back an item they added only takes away",
+  remove_group_comment: "takes a comment down; adds nothing",
+};
+const CALLER_CHECK = /\bis_active_user\s*\(\s*(?:\(\s*select\s+)?(?:auth\.uid\(\)|v_uid|uid|me)\s*\)|\bcan_review\s*\(|\bif\s+(?:(?:auth\.uid\(\)|uid)\s+is\s+null\s+or\s+)?not\s+(?:coalesce\s*\(\s*)?(?:public\.)?is_(?:admin|owner)\s*\(/i;
+const asksStanding = (f) => CALLER_CHECK.test(f.body.replace(/--[^\n]*/g, ""));
+const writesRows = (f) => /\binsert\s+into\b|\bupdate\s+(?:public\.)?[a-z_]+(?:\s+(?:as\s+)?[a-z_]+)?\s+set\b/i.test(f.body.replace(/--[^\n]*/g, ""));
+let fnWriters = 0, fnOpen = 0;
+for (const [name, f] of functions) {
+  if (!f.definer || f.dropped || f.trigger || !clientCallable(name).includes("authenticated") || !writesRows(f)) continue;
+  fnWriters++;
+  if (asksStanding(f) || name in RESTRICTED_FN_EXEMPT) continue;
+  fnOpen++;
+  fail(`${f.file}: ${name}() writes past RLS and a restricted account can still call it.`);
+  fail(`        Refuse when not is_active_user(auth.uid()), as 0676 does, or list it in RESTRICTED_FN_EXEMPT with the reason.`);
+}
+for (const [n, why] of Object.entries(RESTRICTED_FN_EXEMPT)) {
+  const f = functions.get(n);
+  if (!why || why.length < 20) fail(`RESTRICTED_FN_EXEMPT.${n} has no real reason.`);
+  if (!f || f.dropped || !f.definer || !clientCallable(n).includes("authenticated") || !writesRows(f)) fail(`RESTRICTED_FN_EXEMPT names ${n}, which is not a function a climber can write through — stale bookkeeping.`);
+  else if (asksStanding(f)) fail(`RESTRICTED_FN_EXEMPT names ${n}, which now asks for itself — stale bookkeeping.`);
+}
+if (fnWriters < 30) dead(`only ${fnWriters} writing function(s) found — the body parse broke`);
+if (!fnOpen) ok(`all ${fnWriters} writing functions climbers can call refuse a restricted account or say why not`);
+
 if (failures) {
   console.error(`\ncheck:rls FAILED — ${failures} problem(s).`);
   process.exit(1);
 }
-console.log("\ncheck:rls: ok — policies bind the right column, definer functions pin pg_temp, every table has RLS, every write asks who is calling, every view is read-only, every callable definer function asks who is calling or is listed public.\n");
+console.log("\ncheck:rls: ok — policies bind the right column, definer functions pin pg_temp, every table has RLS, every write asks who is calling, every view is read-only, every callable definer function asks who is calling or is listed public, a restricted account can write nothing others see.\n");
 
 // Injection tests (run by hand after any change to the parsing; each must FAIL the run):
 //   1. Reinstate 0042's `m.crew_id = crew_id` by deleting 0163  -> rule 1 names the policy.
@@ -471,3 +585,8 @@ console.log("\ncheck:rls: ok — policies bind the right column, definer functio
 //  11. Same file plus `revoke all on function leak_logs(uuid) from public, anon, authenticated;`
 //                                                               -> rule 6 passes again.
 //  12. Drop route_stats in a new migration                      -> PUBLIC_DEFINER stale-bookkeeping failure.
+//  13. Delete 0675                                             -> rule 7 names the edits and the tables it added.
+//  14. New migration: a table with RLS and an own-row insert policy, no rule
+//                                                               -> rule 7 names it; the rule or an exemption clears it.
+//  15. Give an exempt table the rule                           -> RESTRICTED_EXEMPT stale-bookkeeping failure.
+//  16. Delete 0676                                             -> rule 8 names the eighteen that insert or update.

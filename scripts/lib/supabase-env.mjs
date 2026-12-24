@@ -71,13 +71,23 @@ export function headers(key, extra) {
 // between writes across the whole process; a short pause between scan pages, and a minute's
 // back-off after a page that took longer than SLOW_PAGE_MS. Env overrides exist for a measured
 // reason only (a guard on a quiet database), never to go faster during an incident.
-const WRITE_PACE_MS = Number(process.env.SUPABASE_WRITE_PACE_MS || 1000);
+const WRITE_PACE_MS = Math.max(1000, Number(process.env.SUPABASE_WRITE_PACE_MS) || 1000); // the owner's floor: an override can only slow it down
 const PAGE_PACE_MS = Number(process.env.SUPABASE_PAGE_PACE_MS || 200);
 const SLOW_PAGE_MS = 10000, BACKOFF_MS = 60000, REQUEST_TIMEOUT_MS = 30000;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-let lastWriteAt = 0;
-async function gatedFetch(url, init, what) {
+let nextWriteAt = 0;
+// Reserve the slot BEFORE waiting for it. It used to read the last write, wait, and only then record
+// its own, so writes started together all waited for the same moment and went at once.
+async function writeSlot() {
+  const at = Math.max(Date.now(), nextWriteAt);
+  nextWriteAt = at + WRITE_PACE_MS;
+  const wait = at - Date.now();
+  if (wait > 0) await sleep(wait);
+}
+// `beforeAttempt` runs before the retry too: a retried write takes a slot like any other.
+async function gatedFetch(url, init, what, beforeAttempt) {
   for (let attempt = 0; attempt < 2; attempt++) {
+    if (beforeAttempt) await beforeAttempt();
     let res = null, err = null;
     try { res = await fetch(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) }); }
     catch (e) { err = e; }
@@ -95,14 +105,11 @@ export async function patchRow(table, id, body, opts) {
   const key = requireServiceKey();
   const extraFilter = (opts && opts.filter) ? `&${opts.filter}` : "";
   const url = `${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}${extraFilter}`;
-  const wait = lastWriteAt + WRITE_PACE_MS - Date.now();
-  if (wait > 0) await sleep(wait);
-  lastWriteAt = Date.now();
   const res = await gatedFetch(url, {
     method: "PATCH",
     headers: headers(key, { "Content-Type": "application/json", Prefer: "return=representation" }),
     body: JSON.stringify(body),
-  }, `PATCH ${table} ${id}`);
+  }, `PATCH ${table} ${id}`, writeSlot);
   const text = await res.text();
   if (!res.ok) throw new Error(`PATCH ${table} ${id} -> ${res.status} ${text.slice(0, 200)}`);
   let rows;
@@ -156,6 +163,19 @@ export async function selectAll(table, select, filter, opts) {
     out.push(...rows);
     last = rows[rows.length - 1].id;
     if (rows.length < pageSize) break;
+  }
+  return out;
+}
+
+// Every row whose `column` is one of `values`, 80 values to a request and each request read to its
+// END. PostgREST stops at 1,000 rows whatever `limit` asks for, and says nothing, so a hand-rolled
+// `in.(…)&limit=2000` is whole only until 80 areas hold more than 1,000 climbs. `select` needs `id`.
+export async function selectAllIn(table, select, column, values, opts) {
+  const list = [...values], out = [];
+  for (let i = 0; i < list.length; i += 80) {
+    const chunk = list.slice(i, i + 80).map((v) => `"${v}"`).join(",");
+    if (i) await sleep(PAGE_PACE_MS);
+    out.push(...await selectAll(table, select, `${column}=in.(${encodeURIComponent(chunk)})`, { pageSize: 1000, ...opts }));
   }
   return out;
 }

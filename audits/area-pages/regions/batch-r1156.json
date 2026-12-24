@@ -1,0 +1,22 @@
+{
+ "nh_campground": {
+  "_expect": {
+   "name": "Campground",
+   "region": "New Hampshire"
+  },
+  "blurb": "Campground is a bouldering zone at Pawtuckaway in New Hampshire, with good rock and a reputation as a fine choice for winter. It splits into separate clusters, chiefly the Sauce Boulders and the Squall Boulders. Several problems come in around V4, and there are a couple at V9. The Sauce Boulders hold the most climbs. They sit in a sunny, secluded spot, and they draw the most people in winter, when the water is low. The Squall Boulders are more obscure and harder to track down, but they have many strong problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/122010248/campground",
+    "https://www.mountainproject.com/area/122010293/sauce-boulders"
+   ]
+  }
+ },
+ "_skipped": {
+  "nv_upper_pig_rock": "Only one page about the region; others are single boulders or the sibling Pig Rock area.",
+  "nh_06_the_big_boulder_area": "Only one page about the region; others are a single boulder or the parent Dumplingtown Hill.",
+  "nh_developer_boulders": "Only one page about the region; others are the parent Russell Forest.",
+  "nh_ethan_abel_slabs": "Second page (one slab) supports only a minor location and naming fact.",
+  "nh_lower_bowl": "No page about Lower Bowl itself; only the parent Welch and Dickie boulders page."
+ }
+}

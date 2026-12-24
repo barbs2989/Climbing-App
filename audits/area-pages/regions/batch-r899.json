@@ -1,0 +1,22 @@
+{
+ "me_bear_mountain_cliff": {
+  "_expect": {
+   "name": "Bear Mountain Cliff",
+   "region": "Maine"
+  },
+  "blurb": "Bear Mountain Cliff is in western Maine, just south of Waterford, and combines bouldering, a little sport and trad, and some ice. The cliff faces southwest and rises above a talus slope. Bouldering dominates: the Boulder Field is a large boulder-covered slope running from the road up to the base of the cliff, with several big boulders and problems mostly from V2 to V6. A pair of boulders sits by the roadside, and the cliff has one sport and one trad route.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108429794/bear-mountain-cliff-boulders",
+    "https://www.mountainproject.com/area/108429809/boulder-field"
+   ]
+  }
+ },
+ "_skipped": {
+  "id_salmon_idaho_bouldering": "Only one fetched page (Mountain Project); the Forest Service page returned 403.",
+  "il_boneyard_bridge": "Buildering on a brick bridge, not a rock climbing area.",
+  "ia_wickiup_hill_outdoor_learning_center": "No fetched page about climbing there; results were only nature-center pages.",
+  "ky_darkness_sector": "Fetched pages (Biosphere, Foxtown Boulders) are about its parents, not Darkness Sector itself.",
+  "ky_nolin_river_dam": "Both sources are sub-area pages; no page about the region itself."
+ }
+}

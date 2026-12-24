@@ -1,0 +1,12 @@
+{
+ "ca_far_east_2": { "_expect": { "name": "Far East", "region": "California" },
+  "blurb": "Far East is a remote corner of the Wonderland section of Joshua Tree National Park. Reaching most of its crags takes roughly 35 to 60 minutes or more, threading through canyons choked with boulders where finding the way can be tricky. The climbing is mostly trad, with a couple of sport lines, and grades run from 5.9 to 5.11 with 5.10 the most common. Bighorn Dome, The Cornerstone and Wavecrest Rock are among its formations. Bighorn Dome is granite and faces north, though the base of its routes still gets sun in May.",
+  "review": { "sources": ["https://www.mountainproject.com/area/110464526/far-east", "https://summitpost.org/bighorn-dome-5-10a-5-11b/1037475"] } },
+ "_skipped": {
+  "ca_dry_lagoon": "only one sub-area page (Cormorant Rock and Awkward Turtle) was fetched; no second page about the place could be loaded",
+  "ca_eagle_lakes_road_indian_springs": "no page about the place was fetched; only search snippets",
+  "ca_hwy_140": "only one fetched page; the second candidate timed out",
+  "ca_jupiter_boulders": "only one fetched page; the second candidate returned 404 and the other candidate is a machine-generated data site",
+  "ca_lehi_s_wilderness": "the only substantive pages fetched are about the parent Indian Cove area"
+ }
+}

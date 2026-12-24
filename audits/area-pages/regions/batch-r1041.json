@@ -1,0 +1,48 @@
+{
+ "ct_mulberry_boulders": {
+  "_expect": {
+   "name": "Mulberry Boulders",
+   "region": "Connecticut"
+  },
+  "blurb": "Mulberry Boulders is a bouldering spot in Coney Rock Preserve, in the eastern highlands of Connecticut, where blocks lie scattered up the hillside near Mulberry Road. Everything here is bouldering, with problems running from V3 to V7. Roadside Area holds the most climbs and is only a very short uphill walk in; it has a few easy warm-ups as well as room for harder lines. Sternin' Boulder, a couple of minutes higher up the hill, is one of the bigger blocks in the area and carries mid-range problems. It is simple to pick out in fall but easier to walk past once the summer leaves are out.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/127313457/mulberry-boulders",
+    "https://www.mountainproject.com/area/127313463/roadside-area",
+    "https://www.mountainproject.com/area/127313504/sternin-boulder"
+   ]
+  }
+ },
+ "ct_webb_mountain_park": {
+  "_expect": {
+   "name": "Webb Mountain Park",
+   "region": "Connecticut"
+  },
+  "blurb": "Webb Mountain Park is a town park in Monroe, Connecticut, beside the Housatonic River near Stevenson Dam and Lake Zoar. The rock is a gray, silvery schist banded with amphibolite and gneiss. Trad and top-rope lines make up most of the climbing, with grades of 5.7 and 5.8 and a couple of boulder problems besides. Blue Trail Section holds the most climbs: a cliff about 50 feet high that stands clear enough of the trees to catch plenty of sun, leans out slightly and has small, sharp crimps along its grooves. The trail up to it is steep. Old Fish House Road Section is a more broken cliff of roughly 60 feet with hard bouldering, and dense tree cover keeps it shaded for most of the day.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109256371/webb-mountain-park",
+    "https://en.wikipedia.org/wiki/Webb_Mountain_Park"
+   ]
+  }
+ },
+ "id_palisades_creek": {
+  "_expect": {
+   "name": "Palisades Creek",
+   "region": "Idaho"
+  },
+  "blurb": "Palisades Creek is a secluded limestone sport area in East Idaho, about two miles up the creek trail. The climbing is split between two sectors about 200 yards apart. Weeping Cave holds the most climbs and is plain to spot from the trail. The Pines lies a little way down the canyon on a fainter side path; its routes are shorter than those at the cave, include a few tufas, and follow stone that is broken in places but well textured and less sharp than much of southern Idaho's limestone. Grades across the two run from 5.9 to 5.13, weighted toward the harder end.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107755051/palisades-creek",
+    "https://www.mountainproject.com/area/115191052/the-pines",
+    "https://www.mountainproject.com/area/115191055/weeping-cave"
+   ]
+  }
+ },
+ "_skipped": {
+  "il_pomona_bottoms_potential": "No fetched page about Pomona Bottoms or its sub-areas; searches only return the Holy Boulders, a different named area.",
+  "ky_knobs_forest_knobs": "Wrapper region holding only one other input region (Knobs Playground); a forum post also says climbing may not be allowed there.",
+  "ky_knobs_playground": "No two usable pages about it (only the parent page), and a forum post quoting a state hunting guide says climbing may not be allowed (disputed in the thread)."
+ }
+}

@@ -262,7 +262,7 @@ for (const name of overlays) {
   for (const t of TABS) {
     await load(`?zt=${t}&z=${name}`, 2200);
     // A payload that resolved empty in the seeded demo (no groups or events — both sit
-    // behind DEMO_FILLERS, which is permanently false) mounts nothing, and would otherwise
+    // behind the old sample-content switch, which is permanently false) mounts nothing, and would otherwise
     // be counted against the opener as if the scaffold were broken.
     const d = await page.evaluate((n) => (window.__overlayNoPayload || {})[n], name);
     if (d) { empty = d; break; }

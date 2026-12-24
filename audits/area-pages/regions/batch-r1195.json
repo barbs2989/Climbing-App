@@ -1,0 +1,50 @@
+{
+ "mi_harlow_lake_road_top_of_the_world": {
+  "_expect": {
+   "name": "Harlow Lake Road (Top of the World)",
+   "region": "Michigan"
+  },
+  "blurb": "Harlow Lake Road is a small roped climbing area in the Marquette part of Michigan's Upper Peninsula, beyond Sugarloaf Mountain. The climbs split evenly between trad and sport, with grades from 5.6 to 5.9. Top of the world holds the most climbs. That crag pairs a couple of classic cracks with a handful of sport lines and has good bouldering too. West Harlow Peak, a little farther along, is a small knob with plenty of low fifth-class climbing.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106419639/top-of-the-world",
+    "https://www.mountainproject.com/area/106721529/west-harlow-peak",
+    "https://www.mountainproject.com/area/118208520/harlow-lake-road-top-of-the-world"
+   ]
+  }
+ },
+ "mi_hogback_bouldering": {
+  "_expect": {
+   "name": "Hogback",
+   "region": "Michigan"
+  },
+  "blurb": "Hogback is on Hogback Mountain near Marquette, a summit that draws many hikers and shows a great deal of bare rock. Climbers come mostly for winter ice, in the WI3 to WI4 range, alongside a little mixed climbing and bouldering. Only around five ice lines are usual, though additional ones appear in some years. Hogback Ice Climbs holds the most climbs. The Grotto is another ice venue, close enough to downtown Marquette to work as a short day out. Compeau Creek Bouldering adds a couple of boulder problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107020309/hogback",
+    "https://www.travelmarquette.com/outdoor-adventure/climbing/ice-climbing/",
+    "https://mountainproject.com/area/106421827/hogback-mountain",
+    "https://www.mountainproject.com/area/120752643/hogback-bouldering"
+   ]
+  }
+ },
+ "mn_north_shore_rock": {
+  "_expect": {
+   "name": "North Shore Rock",
+   "region": "Minnesota"
+  },
+  "blurb": "North Shore Rock gathers scattered climbing between Duluth and the Canadian border, close to the Lake Superior shore of Minnesota. Bouldering makes up most of it, largely V0 to V2, with a sport climb and a mountaineering objective on Eagle Mountain besides. At Grand Marais Harbor, the rocky shore on the east side of the harbor has a few small problems and sees a steady stream of people from town. Tombolo Rock is a little island crowned with trees, just off the Superior Hiking Trail. Its rock can be climbed after rain, but winter and days of high waves are poor times to go.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202186751/north-shore-rock",
+    "https://mountainproject.com/area/126676092/grand-marais-harbor",
+    "https://www.mountainproject.com/area/124331255/tombolo-rock"
+   ]
+  }
+ },
+ "_skipped": {
+  "ma_the_monoliths": "Wrapper region that holds only one other input region, Monoliths Bouldering (batch r1194).",
+  "ma_tower_boulders": "The area page says most of these boulders are on private property with unclear access, so climbing may not be allowed.",
+  "mn_free_standing_creek_boulders": "Too thin once approach text was cut."
+ }
+}

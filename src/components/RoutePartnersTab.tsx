@@ -1,13 +1,13 @@
-import { foldKeepingPlace } from "../../lib/keepPlace.js";
 import { tx } from "../../lib/tapWords.js";
-import { OPEN_CREWS, C, CLIMBERS, FALLBACK_AV, pubName, DLOCALE, CAT, RSL as SL, catOf, agreedDate } from "../../ClimbMatchCore.jsx";
+import { C, FALLBACK_AV, pubName, DLOCALE, CAT, RSL as SL, catOf, agreedDate, enrichRoute } from "../../ClimbMatchCore.jsx";
 import CardHead from "./CardHead.tsx";
 import ListPage from "./ListPage.tsx";
 import { useState } from "react";
 import Av from "./Av.tsx";
 import { USE_DB } from "../../lib/supabase";
 import { BTN, BTN_SECONDARY, SOLID_FILL } from "../../lib/buttonStyles.js";
-import { useReliabilityOf, usePartnerSignals, usePartnerCounts, usePartnerClimbGrades, useVerifiedUsers, usePartnerAreasOfUsers, usePartnerFreeUntil } from "../../lib/db.js";
+import { useReliabilityOf, usePartnerSignals, usePartnerCounts, usePartnerClimbGrades, useVerifiedUsers, usePartnerAreasOfUsers, usePartnerFreeUntil, usePartnerSkills } from "../../lib/db.js";
+import { skillNeedFor } from "../../lib/disciplineSkills.js";
 import RealClimberRow from "./RealClimberRow.tsx";
 import EmptyState from "./EmptyState.tsx";
 import EmptyDrawing from "./EmptyDrawing.tsx";
@@ -20,8 +20,6 @@ import type { PlaceFindKit } from "./PlaceFind.tsx";
 
 /** Anyone the buttons act on: an example climber or a real profile projected to the same shape. */
 interface PartnersTabPerson { id: string | number }
-/** An example climber, as the match cards read one. */
-type PartnersTabSeed = (typeof CLIMBERS)[number];
 /** A live read, as the hooks hand it back; only the flags and rows this tab reads. */
 interface PartnersTabQuery<T> { data?: T | null; isLoading?: boolean; isError?: boolean; error?: unknown }
 /** An open crew, from the demo list or the database. */
@@ -68,8 +66,6 @@ export interface RoutePartnersTabProps {
   onRequestJoin?: ((crewId: string | number, name: string) => void) | null;
   onViewProfile: RealClimberRowProps["onOpen"] & ((c: PartnersTabPerson) => void);
   /** Example climbers who marked this route as an objective. */
-  partners: ReadonlyArray<PartnersTabSeed>;
-  partnersExpand: boolean;
   realPartners: PartnerRow[];
   /** Ids of the crews the climber has asked to join. */
   requested?: ReadonlyArray<string | number> | null;
@@ -77,7 +73,6 @@ export interface RoutePartnersTabProps {
   /** The sentence about how many listed climbers are saved offline, or "". */
   savedNote: (listed: number) => string;
   setCrewsExpand: Dispatch<SetStateAction<boolean>>;
-  setPartnersExpand: Dispatch<SetStateAction<boolean>>;
   who?: string | number | null;
   /** "route", "climb", "hike": the page's noun for this route. */
   noun: string;
@@ -109,10 +104,11 @@ export interface RoutePartnersTabProps {
    offered "2 spots open · Sep 12" on Baker's North Ridge in November (partner walk, 2026-11-18). An undated crew stays. */
 function upcoming(oc: { date?: string | null }): boolean { if (!oc.date) return true; const t0 = new Date(); t0.setHours(0, 0, 0, 0); return new Date(oc.date + "T12:00:00") >= t0; }
 
-export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_rpRes,areaPartners,cragOnly,crewsExpand,dbCrews,friendState,mtn,onConnect,onFindPartners,onFindPartnersInArea,onListMe,onPlan,onRequestJoin,onResume,onViewProfile,partners,partnersExpand,realPartners,requested,route,savedNote,setCrewsExpand,setPartnersExpand,who,noun,crewsUnavailable,myCrewsHere,onOpenCrew,onStartCrew,onStartSession,myRouteListings,routeListingsError,routeListingsLoading,discoverable,onOpenPrivacy,notify,requirements,findKit}: RoutePartnersTabProps){
+export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_rpRes,areaPartners,cragOnly,crewsExpand,dbCrews,friendState,mtn,onConnect,onFindPartners,onFindPartnersInArea,onListMe,onPlan,onRequestJoin,onResume,onViewProfile,realPartners,requested,route,savedNote,setCrewsExpand,who,noun,crewsUnavailable,myCrewsHere,onOpenCrew,onStartCrew,onStartSession,myRouteListings,routeListingsError,routeListingsLoading,discoverable,onOpenPrivacy,notify,requirements,findKit}: RoutePartnersTabProps){
   /* Level and years (partner_signals) and public climbs / vouches (partner_counts, 0460/0463) for this tab's real cards, one read each. Unknown leaves the line or chip out. */
   const [crewOrder,setCrewOrder]=useState("soon");
   /* One id once: a climber can be in both lists. */const _ids=Array.from(new Set((USE_DB&&who&&findKit&&!(cragOnly&&mtn._unnamed)?[]:(realPartners||[]))/* under PlaceFind these cards are its own (audit 4) */.concat(areaPartners||[]).map(function(p){return p.id;})));
+  /* The skills this route asks for, on every climber's card in the tab (owner, 2026-12-24). enrichRoute, as the Partner requirements panel reads it. */const _skillRoute=enrichRoute(route);const _skillNeed=skillNeedFor(null,_skillRoute);const _skQ=usePartnerSkills(_ids,USE_DB&&!!who&&!!_skillNeed);const skillsUnavailable=_skQ.isError;
   const _sigQ=usePartnerSignals(_ids,USE_DB&&!!who),_ctQ=usePartnerCounts(_ids,USE_DB&&!!who),/* 0519: their reliability, half of each card’s reliability term */_relQ=useReliabilityOf(_ids,USE_DB&&!!who);/* A row waits only while ITS record is unread. */const _relUnavailable=_relQ.isError;const _relAsked=new Set([...new Set((_ids||[]).filter(Boolean))].sort().slice(0,200));const _relPending=function(id: string){return !!(USE_DB&&who)&&!_relUnavailable&&_relQ.isFetching&&_relAsked.has(id)&&!(_relQ.data&&(_relQ.data as Record<string, ReliabilityRecord>)[id]);};
   /* ONE MATCH % FROM EVERY DOOR (owner check 2026-11-18): the same card in Partners showed Avery at 70% and "Ice WI3", and here
      64% and "Ice". The partner RPCs return no climb_grades and no verification, and Partners reads both for its rows (withCg,
@@ -122,7 +118,7 @@ export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_r
   const _arQ=usePartnerAreasOfUsers(USE_DB&&who?_ids:[]),_frQ=usePartnerFreeUntil(_ids,USE_DB&&!!who);
   const _listing=function(p: PartnerRow){return _arQ.data?((_arQ.data as Record<string,RealClimberRowProps["listing"]>)[p.id]||undefined):undefined;};
   const _withCg=function(p: PartnerRow): PartnerRow{const cg=_cgQ.data?(_cgQ.data as Record<string,unknown>)[p.id]:undefined;const fr=_frQ.data?(_frQ.data as Record<string,string|null>)[p.id]:undefined;let q=p;if(!p.climb_grades&&cg)q=Object.assign({},q,{climb_grades:cg}) as PartnerRow;if(p.free_until===undefined&&fr!==undefined)q=Object.assign({},q,{free_until:fr}) as PartnerRow;return q;};
-  const _cardExtra=function(p: PartnerRow){const sg=((_sigQ.data||{}) as Record<string,{level?:string|null;since?:number|null}>)[p.id]||{};const ct=_ctQ.data?(_ctQ.data as Record<string,{climbs:number;vouches:number}>)[p.id]:undefined;const yr=sg.since?new Date().getFullYear()-sg.since:null;return {level:sg.level||null,years:yr&&yr>0?yr:null,climbs:ct?ct.climbs:undefined,vouches:ct?ct.vouches:undefined,climbsPrivate:!p.resume_public,/* The climbs chip opens their résumé here too (polish 2026-11-18), gated on resume_public like Partners. */onClimbs:(p.resume_public&&onResume)?function(x: unknown){onResume(x);}:null,onVouches:function(x: unknown){(onViewProfile as (c: unknown, tab?: string) => void)(x,"vouches");}};};
+  const _cardExtra=function(p: PartnerRow){const sg=((_sigQ.data||{}) as Record<string,{level?:string|null;since?:number|null}>)[p.id]||{};const ct=_ctQ.data?(_ctQ.data as Record<string,{climbs:number;vouches:number}>)[p.id]:undefined;const yr=sg.since?new Date().getFullYear()-sg.since:null;return {skillNeed:_skillNeed,skills:_skQ.data?_skQ.data[p.id]:undefined,skillsFailed:skillsUnavailable,level:sg.level||null,years:yr&&yr>0?yr:null,climbs:ct?ct.climbs:undefined,vouches:ct?ct.vouches:undefined,climbsPrivate:!p.resume_public,/* The climbs chip opens their résumé here too (polish 2026-11-18), gated on resume_public like Partners. */onClimbs:(p.resume_public&&onResume)?function(x: unknown){onResume(x);}:null,onVouches:function(x: unknown){(onViewProfile as (c: unknown, tab?: string) => void)(x,"vouches");}};};
   /* SIGNED IN, THE TAB IS REAL CLIMBERS AND REAL CREWS ONLY (owner's standing rule, applied here 2026-11-23): the example
      crews and example climber cards rendered beside a real account's own data. A guest and the no-database demo keep them. */
   const signedIn=!!(USE_DB&&who);
@@ -132,9 +128,9 @@ export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_r
   /* CURRENT CREWS (owner, 2026-11-23): ONE section, always drawn, in place of "Crews on this climb" and "Sessions at <crag>",
      which appeared only when a crew existed and left your own crews out. Yours first, then every open crew on this route and,
      on a crag route, every session at its crag. A crew whose day has passed is not forming (the `upcoming` test above). */
-  const openHere=[...(signedIn?[]:(OPEN_CREWS as PartnersTabCrew[])),...(dbCrews||[])].filter(function(oc){return (oc.routeId===route.id||(!!cragOnly&&!!oc.areaId&&oc.areaId===route.mountainId))&&oc.spots>0&&upcoming(oc);});
+  const openHere=(dbCrews||[]).filter(function(oc){return (oc.routeId===route.id||(!!cragOnly&&!!oc.areaId&&oc.areaId===route.mountainId))&&oc.spots>0&&upcoming(oc);});
   const mine=(myCrewsHere||[]).slice();
-  const openRow=function(oc: PartnersTabCrew){const org=oc._org||CLIMBERS.find(function(c){return c.id===oc.organizer;})||{name:"Climber",avatar:FALLBACK_AV};const req=(requested||[]).includes(oc.id);const sp=oc.spots;const who1=oc._org?pubName(org):String(org.name||"Climber").split(" ")[0];return <div key={oc.id} style={crewRowBox}><Av src={org.avatar||FALLBACK_AV} size={32}/><div style={{flex:1,minWidth:0}}><div style={{fontSize:12.5,fontWeight:700,color:C.text}}>{oc.areaId?who1+"’s "+((CAT[oc.discipline]||{}).label||oc.discipline||"crag")+" session":who1+"’s crew"}</div><div style={{fontSize:12,color:C.textMuted}}>{sp+" spot"+(sp!==1?"s":"")+" open"+(oc.date?" · "+day(oc.date):"")}</div></div><button aria-pressed={req} title={req?tx("Tap to withdraw your request"):undefined} onClick={()=>onRequestJoin&&onRequestJoin(oc.id,oc.areaId?_an:route.name)} style={{flexShrink:0,minHeight:40,padding:"8px 12px",borderRadius:8,border:"1px solid "+(req?C.border:C.blueDim),background:req?C.surface:C.blueBg,color:req?C.textMuted:"#fff",fontSize:12,fontWeight:700,cursor:"pointer"}}>{req?"✓ Requested · undo":"Request join"}</button></div>;};
+  const openRow=function(oc: PartnersTabCrew){const org=oc._org||{name:"Climber",avatar:FALLBACK_AV};const req=(requested||[]).includes(oc.id);const sp=oc.spots;const who1=oc._org?pubName(org):String(org.name||"Climber").split(" ")[0];return <div key={oc.id} style={crewRowBox}><Av src={org.avatar||FALLBACK_AV} size={32}/><div style={{flex:1,minWidth:0}}><div style={{fontSize:12.5,fontWeight:700,color:C.text}}>{oc.areaId?who1+"’s "+((CAT[oc.discipline]||{}).label||oc.discipline||"crag")+" session":who1+"’s crew"}</div><div style={{fontSize:12,color:C.textMuted}}>{sp+" spot"+(sp!==1?"s":"")+" open"+(oc.date?" · "+day(oc.date):"")}</div></div><button aria-pressed={req} title={req?tx("Tap to withdraw your request"):undefined} onClick={()=>onRequestJoin&&onRequestJoin(oc.id,oc.areaId?_an:route.name)} style={{flexShrink:0,minHeight:40,padding:"8px 12px",borderRadius:8,border:"1px solid "+(req?C.border:C.blueDim),background:req?C.surface:C.blueBg,color:req?C.textMuted:"#fff",fontSize:12,fontWeight:700,cursor:"pointer"}}>{req?"✓ Requested · undo":"Request join"}</button></div>;};
   const crewRowBox={display:"flex",alignItems:"center",gap:12,background:C.surface,border:"1px solid "+C.borderHi,borderRadius:12,padding:"9px 11px",marginBottom:9};
   /* NO SECOND "START A CREW" FOR A CLIMB YOU ALREADY HAVE A CREW ON (review, 2026-11-23): the sheet it opens offers that one climb, greyed "Crew formed", so the button led nowhere. Your crew is the row above, with Open crew. A session at a crag can always be started. */
   /* An unnamed crag has no place to hold a session (sixth review): a crew for this route instead. */const _sessionOk=!!onStartSession&&!mtn._unnamed;
@@ -151,12 +147,11 @@ export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_r
   /* Under the locked search (_pf) the list above is ITS list, after its own filters, so nobody is dropped as "shown above" (review of #4265). */const backupRows=_pf?areaPartners:areaPartners.filter(function(p){return !realPartners.some(function(r){return String(r.id)===String(p.id);});});
   /* Judged on the RAW page: a blocked climber dropped from a full page must not make it read as complete (third review). */const areaPageFull=((_raRes.data)||[]).length>=areaLimit;
   const seeAllBackup=function(){if(onFindPartnersInArea)onFindPartnersInArea({id:route.mountainId,name:_pn,areaType:_aType||undefined,asPeak:_aType==="peak"});};
-  const seedCards=signedIn?[]:partners;
   const savedShown=realPartners.filter(function(p){return p.saved!==false;}).length;
   const mineRow=function(c: PartnersTabMyCrew){const when=(agreedDate as (x: unknown) => string | null | undefined)(c)||(c.dates||[])[0]||"";return <div key={"mine-"+c.id} style={crewRowBox}><div style={{flex:1,minWidth:0}}><div style={{fontSize:12.5,fontWeight:700,color:C.text}}>{c.areaId?"Your "+((CAT[c.discipline||""]||{}).label||"crag")+" session at "+_an:"Your crew for this "+noun}</div><div style={{fontSize:12,color:C.textMuted}}>{when?day(when):"No day picked yet"}</div></div>{onOpenCrew?<button type="button" onClick={function(){onOpenCrew(c.id);}} style={{flexShrink:0,minHeight:40,padding:"8px 12px",borderRadius:8,border:"1px solid "+C.border,background:C.surface,color:C.text,fontSize:12,fontWeight:700,cursor:"pointer"}}>Open crew</button>:null}</div>;};
   /* CREWS › FIND, SET TO THIS CLIMB (owner 2026-12-02, PR 3 of the Crews redesign): signed in, the tab draws the Crews tab's own search locked here -- open crews, then climbers, then Start a crew here, the same cards and filters -- in place of its Current crews box and its climber lists. A crag route's search is its crag (crag partners are found by area, 0300); a crag with no name has no place to search and keeps the old lists. Your own crews here stay on top; the peak or area backup stays under it. */
   const _aTypeR=(route._dbArea||{}).areaType||null;
-  const _pfEl=_pf&&findKit?<PlaceFind kit={findKit} place={cragOnly?{mode:"area",area:{id:String(route.mountainId||""),name:mtn.name||"",areaType:_aTypeR}}:{mode:"route",route:route}} onStartHere={startCrew?function(){startCrew();}:null} onSeeMore={cragOnly?(onFindPartnersInArea?function(){onFindPartnersInArea({id:route.mountainId,name:mtn.name||"",areaType:_aTypeR||undefined});}:null):(onFindPartners||null)}/>:null;
+  const _pfEl=_pf&&findKit?<PlaceFind kit={findKit} place={cragOnly?{mode:"area",area:{id:String(route.mountainId||""),name:mtn.name||"",areaType:_aTypeR},skillRoute:_skillRoute}:{mode:"route",route:route,skillRoute:_skillRoute}} onStartHere={startCrew?function(){startCrew();}:null} onSeeMore={cragOnly?(onFindPartnersInArea?function(){onFindPartnersInArea({id:route.mountainId,name:mtn.name||"",areaType:_aTypeR||undefined});}:null):(onFindPartners||null)}/>:null;
   const listedHere=(myRouteListings||[]).some(function(l){return l.routeId===route.id;});
   return <div>
         {_pf?(mine.length?<div role="region" aria-label="Your crews here" style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:12}}><CardHead style={{marginBottom:8}}>Your crews here</CardHead>{mine.map(mineRow)}</div>:null):<div role="region" aria-label="Current crews" style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:12}}>
@@ -190,8 +185,7 @@ export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_r
           {/* The read stops at areaLimit climbers; the finder holds everyone (review 2026-11-23). *//* Only when there is someone to see: beside "Everyone … is already shown above" it offered nobody new (third review). */!_raRes.isLoading&&!_rpRes.isLoading&&/* A peak search adds climbers who saved OTHER routes on it, so a peak always offers it, even with nobody listed (fifth review) or a failed listing read (sixth); a wider area only repeats this list unless the page was cut (fourth review). */(_aType==="peak"||(!_raRes.error&&areaPageFull))&&onFindPartnersInArea?<button type="button" onClick={seeAllBackup} style={{...BTN,width:"100%",marginTop:8,background:C.surface,color:C.textSub,border:"1px solid "+C.border}}>{"See everyone "+_prep+" "+_pn}</button>:null}
         </div>:null}
         {(USE_DB&&!who&&!cragOnly)?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,padding:"8px 2px",marginBottom:12}}>{"Sign in to see the climbers looking for a partner on this "+noun+", and to list yourself."}</div>:null}
-        {seedCards.length===0?((USE_DB||cragOnly)?null:<EmptyState C={C} icon="partners" art={<EmptyDrawing kind="rope"/>}>No partners listed yet for this route.</EmptyState>):(partnersExpand?seedCards:seedCards.slice(0,4)).map(c=>{/* Example climbers on the ONE partner card too (owner 2026-11-18), as on Partners. */const _cc=c as unknown as Record<string, unknown> & {id:string|number;name?:string;username?:string;showName?:boolean;avatar?:string;bio?:string;location?:string;objectiveIds?:string[];verified?:boolean;online?:boolean;level?:string;years?:number;communityVouches?:number};return <RealClimberRow key={String(c.id)} cand={_cc} p={{id:String(c.id),name:_cc.name,username:_cc.username,show_name:!!_cc.showName,avatar:_cc.avatar,bio:_cc.bio,location:_cc.location}} objIds={_cc.objectiveIds||[]} verified={!!_cc.verified} listing={null} online={_cc.online} level={_cc.level||null} years={_cc.years||null} vouches={_cc.communityVouches==null?null:_cc.communityVouches} onVouches={function(){(onViewProfile as (x: unknown, tab?: string) => void)(c,"vouches");}} onOpen={function(){onViewProfile(c);}} friendState={function(id){return friendState(id)||"none";}} onConnect={function(){onConnect(c);}} action={<button type="button" onClick={()=>onPlan(c)} style={crewBtn}>Form crew</button>}/>;})}
-        {seedCards.length>4?<button onClick={e=>foldKeepingPlace(e,()=>setPartnersExpand(v=>!v),partnersExpand)} style={{...BTN,width:"100%",border:"1px solid "+C.border,background:C.surface,color:C.blue}}>{partnersExpand?"Show fewer":"See "+(seedCards.length-4)+" more partner"+(seedCards.length-4!==1?"s":"")}</button>:null}
+        {(USE_DB||cragOnly)?null:<EmptyState C={C} icon="partners" art={<EmptyDrawing kind="rope"/>}>No partners listed yet for this route.</EmptyState>}
         {/* On a crag route a signed-in climber already has "See all at <crag>"; this one opened the finder on the climb, which offers only a button to that same search. *//* Under the locked search its See more in Crews is this link. */!_pf&&onFindPartners&&!(cragOnly&&USE_DB&&who)?<button onClick={onFindPartners} style={{...BTN,width:"100%",marginTop:8,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid}}>{"Explore all partners in the finder ›"}</button>:null}
       </div>;
 }

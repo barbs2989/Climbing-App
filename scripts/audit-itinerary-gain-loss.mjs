@@ -22,6 +22,16 @@ const num = (v) => (v == null || v === "" || !Number.isFinite(+v) ? null : +v);
 const hoursHi = (h) => { if (h == null || h === "") return null; if (typeof h === "number") return h; const m = String(h).match(/(\d+(?:\.\d)?)\s*(?:[-–]\s*(\d+(?:\.\d)?))?/); return m ? +(m[2] || m[1]) : null; };
 const ONE_WAY = /traverse|loop|\bto\b|via .* to |point.to.point|descent|ski.?out|\bthru\b|link.?up|north.*to.*south|from .* to /i;
 
+// Findings read by hand and found not to be defects, so they are not re-reported (2026-12-23). Barnes, Old Guard and
+// Rimrock were judged from the plan's own day titles and notes; only Johannesburg was matched to published figures. The
+// other kinds are still reported. It is keyed on the route, not its figures: if one of these plans changes, re-read it.
+export const CHECKED = {
+  wa_mount_barnes_scramble: { kinds: ["closure", "summit", "whole"], why: "one-way: in from Sol Duc, out at Whiskey Bend on the Elwha" },
+  wa_old_guard_peak_southwest_route: { kinds: ["closure"], why: "one-way: in at Cascade Pass, out by Bachelor and Downey Creeks" },
+  wa_rimrock_ridge_scramble: { kinds: ["closure"], why: "the plan stops at the Le Conte-Sentinel col on purpose; no schedule beyond it is published" },
+  wa_johannesburg_mountain_northeast_rib_1951_route: { kinds: ["pace"], why: "3,500 ft in about a mile to the 7,100 ft bivy is the published figure" },
+};
+
 /** Every way one plan's gain/loss figures contradict themselves or the route; [] when they hold. */
 export function gainLossFindings(route, it) {
   const out = [];
@@ -69,21 +79,23 @@ if (process.argv.includes("--selftest")) {
 const key = requireServiceKey();
 const ids = (await selectAll("routes", "id", "itinerary=not.is.null", { pageSize: 1000, key })).map((r) => r.id);
 if (!ids.length) { console.error("audit:itinerary-gain-loss FAILED — read zero plans; a short read would report a clean catalog."); process.exit(1); }
-const found = []; let checked = 0, figured = 0;
+const found = []; let checked = 0, figured = 0, setAside = 0;
 for (let i = 0; i < ids.length; i += 100) {
   const q = SUPABASE_URL + "/rest/v1/routes?select=id,name,discipline,gain_ft,loss_ft,high_point_ft,itinerary&id=in.(" + ids.slice(i, i + 100).map(encodeURIComponent).join(",") + ")";
   const r = await fetch(q, { headers: headers(key), signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error("STOPPED at chunk " + i + ": " + r.status + " - the database is not answering; do not retry fast");
   for (const row of await r.json()) {
     checked++;
-    const f = gainLossFindings(row, row.itinerary);
+    const ck = CHECKED[row.id];
+    const f = gainLossFindings(row, row.itinerary).filter((x) => !(ck && ck.kinds.includes(x.kind)));
+    if (ck) setAside++;
     if (row.itinerary && (row.itinerary.days || []).some((d) => d.gainFt != null || d.lossFt != null)) figured++;
     if (f.length) found.push({ id: row.id, name: row.name, discipline: row.discipline, findings: f, days: row.itinerary.days.map((d) => [d.gainFt, d.lossFt, d.hours, d.miles]), gain_ft: row.gain_ft, loss_ft: row.loss_ft, high_point_ft: row.high_point_ft });
   }
   await new Promise((s) => setTimeout(s, 250));
 }
 const by = {}; for (const x of found) for (const f of x.findings) by[f.kind] = (by[f.kind] || 0) + 1;
-console.log("audit:itinerary-gain-loss — " + checked + " plans read, " + figured + " carry gain or loss figures, " + found.length + " route(s) flagged " + JSON.stringify(by));
+console.log("audit:itinerary-gain-loss — " + checked + " plans read, " + figured + " carry gain or loss figures, " + found.length + " route(s) flagged " + JSON.stringify(by) + "; " + setAside + " checked by hand (CHECKED)");
 for (const x of found.slice(0, 60)) console.log("  " + x.id + ": " + x.findings.map((f) => f.kind + " — " + f.msg).join(" | "));
 const outArg = process.argv.find((a) => a.startsWith("--out="));
 if (outArg) fs.writeFileSync(outArg.slice(6), JSON.stringify(found, null, 1));

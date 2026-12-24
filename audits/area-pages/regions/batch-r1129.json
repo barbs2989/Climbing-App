@@ -1,0 +1,82 @@
+{
+ "ut_the_wobbleverse": {
+  "_expect": {
+   "name": "The Wobbleverse",
+   "region": "Utah"
+  },
+  "blurb": "The Wobbleverse is the northern group of the Interdimensional Boulders in Tenmile Wash, Grand County. Sandstone blocks are piled up a hillside here, forming a maze of little canyons, hallways and nooks. It is all bouldering at V2 and V3. Mommy & Daddy Boulder, a large block on the south side of the pile, holds the most climbs, mostly moderates along with a few longer lines. In The Slorp Zone the climbing is in the west hallway of the biggest boulder, and Katies Swamp is a shady corridor farther into the northwest part of the boulder field.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/202375899/the-wobbleverse",
+    "https://www.mountainproject.com/area/202375990/mommy-daddy-boulder",
+    "https://www.mountainproject.com/area/202376130/the-slorp-zone",
+    "https://www.mountainproject.com/area/202376056/katies-swamp",
+    "https://www.mountainproject.com/area/202169882/interdimensional-boulders"
+   ]
+  }
+ },
+ "vt_butchers_crag": {
+  "_expect": {
+   "name": "Butchers Crag",
+   "region": "Vermont"
+  },
+  "blurb": "Butchers Crag is a small, secluded cliff area in the Lamoille River valley of northern Vermont, reached by a walk of roughly 15 to 20 minutes. The climbs are short and mostly sport, joined by a single trad line and some winter ice, with rock grades that include 5.8 and 5.10. Butchers Crag East is shady and secluded, while Butcher's west is a very sunny, overhanging wall facing south. The ice climbing is at Butcher's Ice Slab. The area as a whole tends to be shaded and buggy.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/114502742/butchers-crag",
+    "https://www.mountainproject.com/area/114502751/butchers-crag-east",
+    "https://www.mountainproject.com/area/115156349/butchers-west",
+    "https://rakkup.com/guidebook/vermont-rock-climbing/the-butchers%E2%80%99-crags/s16371"
+   ]
+  }
+ },
+ "vt_main_third_talus": {
+  "_expect": {
+   "name": "Main (Third) Talus",
+   "region": "Vermont"
+  },
+  "blurb": "Main (Third) Talus is the biggest of the three talus fields at the Ice Beds in Wallingford, Vermont, and has the most climbing there. It is a jumble of quartzite blocks that takes some care to navigate. Plenty of the rocks are too small to matter, but the tall ones have excellent stone and wide views, often above uneven landings. The bouldering runs from V1 to V5. Lower North is one of the quicker sectors to reach, about 15 to 20 minutes on foot. North Shoulder, around 45 minutes in over steep and awkward talus, packs in tiered boulders with some of the finest problems, including highballs.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/201704448/main-third-talus",
+    "https://www.mountainproject.com/area/201704532/north-shoulder",
+    "https://www.mountainproject.com/area/201796088/lower-north"
+   ]
+  }
+ },
+ "vt_waterfall_boulders": {
+  "_expect": {
+   "name": "Waterfall Boulders",
+   "region": "Vermont"
+  },
+  "blurb": "Waterfall Boulders is a shaded, tucked-away part of Abbey Pond Bouldering near Middlebury, Vermont, with some of the finest problems at Abbey Pond. A mossy cliff about 40 feet high marks the spot, and the climbing is just to its right on stepped outcrops 10 to 15 feet tall, after a walk of fifteen minutes or so through the woods. Problems are mostly moderate to mid-hard, clustered around V4 and V5, with a few tougher projects. Lower Tier gathers warm-ups at the foot of the outcrop, and Middle Tier has some of the best rock in the area. Fall is the main season, ahead of spring or summer.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119194445/waterfall-boulders",
+    "https://www.mountainproject.com/area/119288958/lower-tier",
+    "https://www.mountainproject.com/area/119288946/middle-tier",
+    "https://www.mountainproject.com/area/111456867/abbey-pond-bouldering"
+   ]
+  }
+ },
+ "va_deer_stand_boulders": {
+  "_expect": {
+   "name": "Deer Stand Boulders",
+   "region": "Virginia"
+  },
+  "blurb": "Deer Stand Boulders is a remote, rugged bouldering cluster in P.A. Byrom Park, in the Charlottesville area of Virginia. The blocks gather near an old hunting stand in a tree, amid thick mountain laurel, and getting to them is a hike of about an hour and a half. Trails in the park are steep and tiring, and its rock is a rough, high-friction igneous mix that is hard on skin. Problems run from V0 to V2. Moby Dick Boulder sits just below D.S.B. 1, Last Stop Boulder is farther along the same row, and The Attic Boulder, up the slope between them, is a pleasant warm-up.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107267390/deer-stand-boulders",
+    "https://www.mountainproject.com/area/107293913/sb-1",
+    "https://www.mountainproject.com/area/107319244/the-attic-boulder",
+    "https://www.mountainproject.com/area/107293918/moby-dick-boulder",
+    "https://www.mountainproject.com/area/107293922/last-stop-boulder",
+    "https://www.mountainproject.com/area/107267371/a-byrom-park"
+   ]
+  }
+ },
+ "_skipped": {
+  "vt_ice_beds": "Wrapper holding only Main (Third) Talus, which is written in this batch."
+ }
+}

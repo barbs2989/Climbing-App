@@ -38,7 +38,7 @@ function EventDate({ e, date }) {
 }
 
 export default function Calendar({ items, unavailable, targetsUnavailable, loading, onClose, onOpenCrew, onOpenEvent, onOpenRoute, memberName }) {
-  /* A real crew member's id is a uuid, which the seed CLIMBERS never match -- so this read "You, Climber". App resolves members (crewMemberById) and passes the name in; nobody is named when it cannot. */
+  /* A real crew member's id is a uuid, which the old sample climbers never matched -- so this read "You, Climber". App resolves members (crewMemberById) and passes the name in; nobody is named when it cannot. */
   const nm = (id) => id === 0 ? "You" : ((memberName && memberName(id)) || null);
   const wide = useWideScreen();
   const [day, setDay] = useState(null);

@@ -434,7 +434,10 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, over
     ro.observe(el);
     return () => ro.disconnect();
   }, [hasOverlays]);
-  const sw = (label, title, on, set) => <button key={label} type="button" className="cm-lyr-btn" title={title} onClick={() => set(!on)} aria-pressed={on} style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto" }}>{label}</button>;
+  // EVERY BUTTON ON THE MAP'S LAYER ROW IS 36px TALL (mobile audit, 2026-12-24; they were 32px): lib/tapSlop.js never acts
+  // inside a map, so a layer button is reached only where it is drawn. 36px is the height of ⤢ Full screen beside them and
+  // of the fire map's layer chips.
+  const sw = (label, title, on, set) => <button key={label} type="button" className="cm-lyr-btn" title={title} onClick={() => set(!on)} aria-pressed={on} style={{ padding: "11px 12px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto" }}>{label}</button>;
   const switches = overlays ? [
     sw("Slope", "Shade steep ground by its angle", overlays.slopeOn, overlays.setSlopeOn),
     sw("Relief", "Shade the shape of the ground, from lidar where it has been surveyed", overlays.reliefOn, overlays.setReliefOn),
@@ -468,9 +471,9 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, over
       <div ref={rowRef} style={{ position: "absolute", top: 10, left: 10, right: 66, zIndex: 1000, display: "flex", gap: 4, containerType: "inline-size", pointerEvents: "none" }}>
         {opts.map(([k, lbl]) => {
           const on = k === "snow" ? pick != null : baseLayer === k;
-          return <button key={k} className="cm-lyr-btn" onClick={() => { if (!(k === "snow" && on)) setBaseLayer(k); }} aria-current={on ? "true" : undefined} style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto" }}>{k === "sat" ? <><span className="cm-lyr-long">{lbl}</span><span className="cm-lyr-short">Sat</span></> : lbl}</button>;
+          return <button key={k} className="cm-lyr-btn" onClick={() => { if (!(k === "snow" && on)) setBaseLayer(k); }} aria-current={on ? "true" : undefined} style={{ padding: "11px 12px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto" }}>{k === "sat" ? <><span className="cm-lyr-long">{lbl}</span><span className="cm-lyr-short">Sat</span></> : lbl}</button>;
         })}
-        {on3d ? <button type="button" className="cm-lyr-btn cm-lyr-3d" onClick={on3d} aria-label="View in 3D" style={{ padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto", flexShrink: 0 }}>3D</button> : null}
+        {on3d ? <button type="button" className="cm-lyr-btn cm-lyr-3d" onClick={on3d} aria-label="View in 3D" style={{ padding: "11px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto", flexShrink: 0 }}>3D</button> : null}
         {roomy && switches ? <div style={{ display: "flex", gap: 4, marginLeft: 12 }}>{switches}</div> : null}
       </div>
       {/* The right-hand column under ⤢ Full screen: the overlay switches where the row had no room for them, then

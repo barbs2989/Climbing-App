@@ -285,17 +285,20 @@ const fitsDiscs = (discs: string[], k: string) => PEAK_ONLY(k) ? discs.some(d =>
 // A value left on a filter that is no longer shown would narrow the list unseen, so it is cleared.
 export const dropUnfit = (f: RouteFinderPanelFilters): RouteFinderPanelFilters => {
   const out = { ...f, minPitches: fitsDiscs(f.discs, "minPitches") ? f.minPitches : 0, maxPitches: fitsDiscs(f.discs, "maxPitches") ? f.maxPitches : 0, len: fitsDiscs(f.discs, "len") ? f.len : "any" };
-  for (const k of ["gain", "trip", "elev", "elevMax", "prom"] as const) if (!fitsDiscs(f.discs, k)) out[k] = "any";
+  for (const k of FIGURE_KEYS) if (!fitsDiscs(f.discs, k)) out[k] = "any";
   return out;
 };
 /** "3+ pitches", "Up to 5 pitches", "3–5 pitches", "4 pitches". 0 means no bound on that side. */
 export const pitchRangeLabel = (lo: number, hi: number) => { const n = (k: number) => k + (k === 1 ? " pitch" : " pitches"); return lo && hi ? (lo === hi ? n(lo) : lo + "–" + hi + " pitches") : hi ? "Up to " + n(hi) : lo + "+ pitches"; };
+/** The finder's figure filters, in ONE list: a climb with no such figure is hidden while one is set. */
+const FIGURE_KEYS = ["gain", "trip", "elev", "elevMax", "prom"] as const;
+const figureSet = (f: RouteFinderPanelFilters) => FIGURE_KEYS.some(k => f[k] && f[k] !== "any");
 const narrowsAreas = (f: RouteFinderPanelFilters) => !!((f.elev && f.elev !== "any") || (f.elevMax && f.elevMax !== "any") || (f.prom && f.prom !== "any"));
 /** The empty filter state, shared by the Route finder and the area page's climb list. */
 export const FINDER_DEF: RouteFinderPanelFilters = { discs: [], sortBy: "lr", minStars: 0, minPitches: 0, maxPitches: 0, len: "any", gSys: "", gLo: "", gHi: "", gain: "any", trip: "any", elev: "any", prom: "any" };
 export const isFinderMetric = isMetric;
 /** How many filters are set (the order is not one). */
-export const finderFilterCount = (af: RouteFinderPanelFilters) => af.discs.length + Object.keys(gradeRangesOf(af)).length + (af.minStars ? 1 : 0) + (af.minPitches ? 1 : 0) + (af.maxPitches ? 1 : 0) + (af.len !== "any" ? 1 : 0) + ["gain", "trip", "elev", "elevMax", "prom"].filter(k => af[k] && af[k] !== "any").length;
+export const finderFilterCount = (af: RouteFinderPanelFilters) => af.discs.length + Object.keys(gradeRangesOf(af)).length + (af.minStars ? 1 : 0) + (af.minPitches ? 1 : 0) + (af.maxPitches ? 1 : 0) + (af.len !== "any" ? 1 : 0) + FIGURE_KEYS.filter(k => af[k] && af[k] !== "any").length;
 /** One removable chip per applied filter. The applied-filter chip is a second label site, so length goes through
     lenLabel like the sheet's own chips, or the two disagree about units. Removing a discipline keeps the grade range
     only while the disciplines left share its scale. Shared by the Route finder and the area page's list. */
@@ -348,7 +351,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   const AF0 = initial && initial.filters ? { ...DEF, ...initial.filters } : DEF0;
   const [af, setAf] = useState<RouteFinderPanelFilters>(AF0);
   const [df, setDf] = useState<RouteFinderPanelFilters>(AF0);
-  useEffect(() => { setDf(d => { const n = dropUnfit(d); return (["minPitches", "len", "gain", "trip", "elev", "elevMax", "prom"] as const).some(k => n[k] !== d[k]) ? n : d; }); }, [df.discs]);
+  useEffect(() => { setDf(d => { const n = dropUnfit(d); return (["minPitches", "len", ...FIGURE_KEYS] as const).some(k => n[k] !== d[k]) ? n : d; }); }, [df.discs]);
   const needsArea = needsAreaFor(af);
   const [sheet, setSheet] = useState(false);
   const [page, setPage] = useState(0);
@@ -530,7 +533,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
       )}
       {/* A star minimum no longer empties a search (0334: unrated climbs stay in), so the
           explanation left is the grade range's: a route with no readable grade fails it. */}
-      {!isLoading && !error && !all.length && <div style={{ fontSize: 13, color: C.textMuted, textAlign: "center", padding: "26px 12px", lineHeight: 1.5 }}>{gradeOn ? "No routes match these filters. A climb must fit every grade range set, and one with no grade on the scales you picked is hidden — try widening a range or setting it back to Any." : ["gain", "trip", "elev", "prom"].some(k => af[k] && af[k] !== "any") ? "No routes match these filters. Climbs missing the figure are hidden." : "No routes match these filters."}</div>}
+      {!isLoading && !error && !all.length && <div style={{ fontSize: 13, color: C.textMuted, textAlign: "center", padding: "26px 12px", lineHeight: 1.5 }}>{gradeOn ? "No routes match these filters. A climb must fit every grade range set, and one with no grade on the scales you picked is hidden — try widening a range or setting it back to Any." : figureSet(af) ? "No routes match these filters. Climbs missing the figure are hidden." : "No routes match these filters."}</div>}
       </>}
       </>}
 
@@ -675,7 +678,7 @@ export function FinderFilterSheet({ title, df, setDf, onClose, onApply, showLabe
             {lab("Prominence")}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{PROM_MINS.map(o => chip(minLabel(o, metric, eU), df.prom === o[0], () => setDf(d => ({ ...d, prom: o[0] }))))}</div>
             </> : null}
-            {[df.gain, df.trip, df.elev, df.elevMax, df.prom].some(v => v && v !== "any") ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>Climbs missing this figure are hidden.</div> : null}
+            {figureSet(df) ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>Climbs missing this figure are hidden.</div> : null}
             </> : null}
             </div>
             <div style={{ flexShrink: 0, display: "flex", gap: 8, padding: "12px 16px calc(env(safe-area-inset-bottom) + 12px)", borderTop: "1px solid " + C.border, background: C.bg }}>

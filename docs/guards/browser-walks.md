@@ -41,7 +41,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     (a dialog until 2026-11-05) put `role="dialog"` **24,227 characters in, behind 107 open tags**. Counting that would
     classify every screen large enough to contain a modal as a modal.
   - Brace-matching runs over **raw source**, deliberately *not* the comment/string blanker
-    that `check:seed-history` and `check:dead-flag-gates` use. That blanker treats every
+    that `check:seed-history` and the retired `check:dead-flag-gates` use. That blanker treats every
     quote as a string delimiter and JSX body text is full of apostrophes (`don't`), so it
     desynchronises and swallows braces — it is safe for *does this pattern appear*, and not
     for balancing. Blanking here returned **0 overlays** where raw returns 22.
@@ -57,7 +57,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     the name says nothing. That is the point of discovering these by behaviour.
   - Whether the payload can actually resolve is **measured at runtime, not declared**,
     because the answer differs per guard: `check:zero` has nothing, `check:overlay-scroll`
-    has the seeded demo (a crew — `events` and the club `GROUPS` sit behind `DEMO_FILLERS`,
+    has the seeded demo (a crew — `events` and the club `GROUPS` sit behind the old sample-content switch,
     which was permanently FALSE when this was written and is **TRUE since #1566**, so those
     payloads resolve now where they used to be skipped), and `check:signed-in` has a real
     account owning a crew and a DB group. The opener records `window.__overlayNoPayload` and the guards report
@@ -323,7 +323,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     matches each line with a trailing " · N" removed. That is additive: replayed over CI's own
     `ui-screens.json`, it moved those 5 to found and left the other 10 landmarks found.
     `Crew:Friends` landmarks **`PEOPLE YOU’VE CLIMBED WITH`** — the surface #713 revived onto
-    real `logs`, which until now nothing rendered in any guard (`check:dead-flag-gates` proves
+    real `logs`, which until now nothing rendered in any guard (the retired `check:dead-flag-gates` proves
     the constant feeding it is not dead, a different question from whether it reaches a
     screen). Uppercase with a curly apostrophe because `innerText` returns the CSS-transformed
     text, not the source string. `Crew:Groups` got a 300-char floor (at 353 it was the app's
@@ -1837,8 +1837,36 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - It waits on `window.__routeOpen` **as well as** on the text settling. Tying the two
       together is what the first CI run got wrong: `load()` returns on `__overlaysReady`,
       which says nothing about whether the navigation has happened yet.
+- **`scripts/oneoff/probe-mobile-fit.mjs`** (hand-run, not a guard; owner note 2026-12-17, the phone-fit audit) measures
+  what `check:overflow` and `check:axe` cannot. `check:overflow` asks whether anything widens the PAGE; axe's
+  `target-size` asks WCAG's 24px floor. Neither sees text cut off inside its own box, text drawn over other text, a
+  control a thumb reaches over less than 44px, or uneven insets and gaps. It walks the eight NAV screens, the
+  segmented sub-views at the top of each, a state, two area pages, the route page's seven tabs, Friends, Requests and
+  the Menu at 390, 360 and 320px, screenshots each page by page (390 and 360), and writes `mobile-fit.json`.
+  `--fixture` signs in as a populated account: the standing CI pair when their secrets are set
+  (`scripts/lib/durable-fixture.mjs`), else a pair made and removed with the service key (`scripts/lib/ui-fixture.mjs`).
+  - **Walk a POPULATED account.** The first pass ran as the auto-login account, whose every list is empty, and found
+    almost nothing: a crew card, a friend row, a ranked board and a trip report only draw once there is one.
+  - **The five kinds, and what each is blind to.** CUT: an ellipsis or `overflow:hidden` box narrower than its text,
+    text past a clipping ancestor, past the screen, or a dropdown whose chosen option is wider than its box (a
+    dropdown never grows for its option; the width is measured on a canvas in the box's own font). OVERLAP: the
+    glyph boxes of two different text nodes intersect, after clipping each to its overflow ancestors (a folded
+    section still reports the glyph boxes it hides, which was the first run's false alarm). TAP: the reach walk of
+    `scripts/oneoff/probe-tap-targets.mjs`, 1px steps, counting `lib/tapSlop.js`; 42px counts as 44 because the walk
+    rounds. INSET and GAPS are hints for the eye, not verdicts: most of what they report is a deliberate full-bleed
+    header or a heading with more air above it, so read them against the screenshots.
+  - **Three false alarms it had to learn**: a screen-reader-only heading is a 1px clipped box, not cut text;
+    `aria-hidden` hides a thing from a screen reader and not from the eye, so drawn text is measured either way (the
+    Ranks ridge is `aria-hidden` and its labels were cut) while the tap walk does skip it; a control behind an open
+    dialog or a sticky bar is not reachable (`elementFromPoint` at its centre must return it).
+  - **Designed, so not findings**: a *Show more* fold and a two-line excerpt followed by *Read the full trip report*
+    report as text past a clipping ancestor; the route tab bar's scroll arrows sit over the next tab's label by a few
+    pixels; a row of scrolling chips runs past the card's edge.
+  - **Run it on a quiet machine or a runner.** It calls `assertQuietBox` unless `CI` is set; the audit's own runs were
+    pushed to a throwaway branch with a one-job workflow, because this Mac sat at 5 to 15 times its cores. A full walk
+    is about 120 screens and 25 minutes, and with the DB env it reads production: take a database slot first.
 - **`check:anniversary`** asserts the climb-anniversary notification still reaches a screen.
-  #713 revived it — it used to map over `MY_CLIMBS`, a constant `DEMO_FILLERS` emptied **while
+  #713 revived it — it used to map over `MY_CLIMBS`, a constant the old sample-content switch emptied **while
   that flag was false**, so `_anniv` produced `[]` and no anniversary could **ever** fire. Being spread into
   `mergedNotifs` beside four live sources hid that completely: the notification list worked,
   so nothing looked wrong. It now derives from the user's real `logs`.

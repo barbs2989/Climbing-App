@@ -1,0 +1,18 @@
+{
+ "ca_mt_morrison": {
+  "_expect": { "name": "Mt. Morrison", "region": "California" },
+  "blurb": "Mt. Morrison is a peak of over 12,000 feet in the Sherwin Range of the Sierra Nevada, rising south of Convict Lake near Mammoth Lakes. Its rock is metamorphic and steeply tilted, loose rather than the clean granite typical of the High Sierra, and protection can be hard to find. The North Face is nearly 2,000 feet tall, split by a long buttress, and is nicknamed the Eiger of the Sierra. It is also known for winter climbing, with mixed and snow routes and an ice couloir that forms only occasionally. The easiest way up the mountain is a Class 2 scramble.",
+  "review": { "sources": ["https://en.wikipedia.org/wiki/Mount_Morrison_(California)", "https://www.mountainproject.com/area/108421851/north-face"] }
+ },
+ "ca_penstemon_dome": {
+  "_expect": { "name": "Penstemon Dome", "region": "California" },
+  "blurb": "Penstemon Dome is a clean-rock dome near Courtright Reservoir on the western slope of the southern Sierra Nevada. The walk to its base takes roughly 20 to 30 minutes. Both bolted and traditionally protected routes are found here. The West Face is where most of the climbing is: 13 routes that mix trad and sport, including multi-pitch lines of up to six pitches. The East Face is smaller, with four sport routes.",
+  "review": { "sources": ["https://www.mountainproject.com/area/107390357/penstemon-dome", "https://www.mountainproject.com/area/119377869/penstemon-dome-west-face"] }
+ },
+ "_skipped": {
+  "ca_north_parking_lot_boulders": "Only one fetched page about this area; the other candidate is its parent Holcomb Valley Bouldering.",
+  "ca_outer_rim_the": "Only fetched page is for one sub-area (The Phantom Cart), which says nothing about The Outer Rim itself.",
+  "ca_poison_domes": "Only fetched page is about one sub-area (Upper Poison Dome); no second page about the region.",
+  "ca_saddle_rocks_pommel": "Only one fetched page about the Pommel; other pages are about the parent Saddle Rocks or Sheep Pass."
+ }
+}
