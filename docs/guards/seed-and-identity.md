@@ -1,9 +1,24 @@
 # Seed data and identity
 
-Seed history must never be attributed to a real account, and seed-only surfaces must be declared: seed-history, crew-member-readers, real-profile-rows, dead-flag-gates, sample-content-removable, seed-only-surfaces, DEMO_FILLERS.
+Seed history must never be attributed to a real account, and seed-only surfaces must be declared: no-sample-content, seed-history, real-profile-rows, seed-only-surfaces.
 
 Part of the guard notes — see [README.md](README.md) for the full index.
 
+- **`check:no-sample-content`** holds that nobody is shown a made-up climber, crew, group, message or log.
+  The examples were removed on 2026-11-26 (owner: *"Remove examples seeded everything from the app. Only keep
+  database stuff now"*) and their code, switch and lists on 2026-12-24. Three checks went with them:
+  `dead-flag-gates`, `sample-content-removable` and `crew-member-readers`; each only policed the switch or the
+  lists. This one fails when a removed name comes back into app code (`CLIMBERS`, `cById`, …), when an app file
+  imports `scripts/lib/seed-climbers.mjs`, when a `useState` in `App` starts populated, or when `ROUTES` /
+  `ROUTE_EXTRAS` lose their `!USE_DB` test. Every run first puts each rule through a case that must fail.
+  - **Why it matters that the lookup is gone:** a real crewmate's id is a uuid and the example list held integers,
+    so looking one up there drew "Climber" or dropped the person. That shipped seven times (#569, #680, #715,
+    #734, #756, #778, #826), once on the float plan. Resolve a person through `crewMemberById` or a profiles query.
+  - **Populated state is worse than it looks:** the sign-in reset never runs for a guest, so every visitor sees it.
+  - It reads the syntax tree, so a comment about the past is not a finding.
+  - **Test-only people:** `SEED_CLIMBERS` and `SEED_ME` live in `scripts/lib/seed-climbers.mjs`, for
+    `check:match-percent` and `check:units`.
+  - `MOUNTAINS` stays ungated: it is the no-database place tree and a lookup table.
 - **THE SEED-IDENTITY DEFECT CAME BACK IN `FriendsList`, AND `check:seed-history` IS BLIND TO A
   THIRD OF THE APP — the second half is the serious one.** The friends overlay's FRIENDS' RECENT
   ACTIVITY section does exactly what #735 fixed on Home, both halves:
@@ -43,7 +58,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     here: `scripts/oneoff/probe-friendslist-activity-is-seed-gated.mjs` asserts both gated forms and
     that the two UNGATED strings are absent, plus a non-vacuity check that the 43 seed activity
     authors still exist. Nothing it reads is blanked, so nothing can be silently skipped.
-  - **THE BLANKER IS NOT REWRITTEN HERE, deliberately.** It is shared with `check:dead-flag-gates`,
+  - **THE BLANKER IS NOT REWRITTEN HERE, deliberately.** It is shared with the retired `check:dead-flag-gates`,
     whose own entry records that a regex strip *"ate real code"* there, so a careless fix is worse
     than the hole. It needs a JSX-aware pass and its own injection suite — and until it has one,
     treat this gate's verdict as partial.
@@ -79,7 +94,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     call sites, while the real regression is a twelfth `ticksFor(x.name)` added next month. So
     it fails if `ticksFor` has any caller other than `seedHistoryFor`, and if any
     `===ME.name?ME` survives, naming file:line. Comments and string contents are blanked in
-    **one stateful pass** (offsets preserved) for the reason `check:dead-flag-gates` records —
+    **one stateful pass** (offsets preserved) for the reason the retired `check:dead-flag-gates` records —
     a regex strip ate real code there — so prose that merely *mentions* the pattern is safe.
   - **A THIRD SHAPE SHIPPED ON HOME, and both tests above are blind to it BY CONSTRUCTION.**
     `_friendFeed` matched connections to seed activity by display name —
@@ -182,22 +197,6 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     that shaped it: gating on `!c.id` looks equivalent and silently empties every seed
     climber, so the seed-climber assertion is **comparative** (against a name with no seed
     activity) rather than a length threshold that a résumé shell would satisfy anyway.
-- **`DEMO_FILLERS` IS `true`, AND FOUR ENTRIES IN THIS FILE STILL SAID IT WAS AN UNCONDITIONAL
-  `false`.** #1566 (*"Sample content ON: every empty surface now shows one example, behind one
-  flag"*) flipped it, and nothing propagated that to the four guard entries that REASON from it —
-  `check:dead-flag-gates` (*"an unconditional `false`"*), `check:overlay-discovery` (*"`events` and
-  the club `GROUPS` … permanently false"*), `check:toast-reachable` (*"`GROUPS` is empty behind
-  `DEMO_FILLERS`"*) and `check:anniversary`. All four corrected.
-  - **IT HAD ALREADY COST SOMETHING, WHICH IS HOW IT WAS FOUND.**
-    `probe-leaderboard-example-caveat` empties `CLIMBERS` to ask whether the *"Example profiles are
-    included"* caveat goes quiet on an all-real board. With the flag on, **twelve `FILLER_CLIMBERS`
-    with numeric ids survive that**, so the caveat correctly stayed — and the probe reported the app
-    as *"unconditional, not counted"* when the app was right. It empties both pools now.
-  - **REMOVED 2026-09-25 at the user's request** ("I don't need any text like this in the app"): every note telling a climber that profiles or listings are EXAMPLES, including the caveats above. The probes that asserted them (`probe-leaderboard-example-caveat`, `probe-partner-filters-say-what-they-narrow`) are deleted. The Partners intro ("Use the filters below…" / "Climbers who share one of your saved objectives…") now renders only when no real-accounts list sits between it and the filters, so it cannot describe the wrong list. Do not re-add an example caveat.
-  - The flip also silently widened `check:overlay-discovery`'s payload coverage: `events` and
-    `GROUPS` resolve where the entry says they are skipped. **A flag flip is a change to every
-    conclusion that was reasoned from the old value**, and this file's own entries are where those
-    conclusions live.
 - **`check:real-profile-rows`** enforces one sentence: **a row must not print a level or a
   trust score for someone who has neither.** Seed climbers carry `level` and enough history
   for `vScore()` to mean something; a real profile carries neither, so the subtitle renders
@@ -229,7 +228,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     seeded"* is false for a group join request: the Approve handler branches on `rq._db`, so
     `rq.climberId` can be a uuid. The site was safe from a REAL profile only because `cById`
     resolves against seed `CLIMBERS` by integer id, so a uuid made `who` null and the `who?`
-    ternary collapsed to `""` — an **accident**, and one `check:crew-member-readers` exists to
+    ternary collapsed to `""` — an **accident**, and one the retired `check:crew-member-readers` exists to
     push authors into removing. And it was not safe from a SEED climber either: `cById` falls
     back to `FILLER_CLIMBERS`, whose 12 generated objects carry **no `level` key**, so a request
     naming one rendered `undefined`. Latent rather than live — today's seeded request names a
@@ -240,104 +239,6 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - Injection-tested 5/5. It found **9 unswept rows** when written, five reachable with a real
     profile — including `ConnectModal`'s own subtitle, which read "undefined · Bellingham, WA"
     on the sheet that asks you to connect.
-- **`check:crew-member-readers`** enforces one sentence: **a crew member's id must never be
-  resolved against the seed `CLIMBERS` array.** Seed climbers carry integer ids; a DB crew's
-  other members carry uuids, which `CLIMBERS.find` matches never. It does not throw and does
-  not blank the screen — it renders a placeholder that reads like a person, or drops them.
-  Seven rounds of this have shipped: **#569** ("You + 0 climbers"), **#680** (a DB group's own
-  owner got no controls), **#715** ("undefined · 0"), **#734** (a real invite under the words
-  "No crew invites"), **#756** (the day-agreement row said "Climber"), **#778** (the FLOAT PLAN
-  dropped real partners — the screen recording who is on the mountain listed one of two — and
-  the trip recap said "Member") and **#826** (a past crew card listed no partners, so
-  "reconnect" could never suggest whoever you actually climbed with). Each was found by walking
-  one more surface; this asks statically, across all of them at once. Gated by `npm run build`.
-  - **It scanned only `ClimbMatch.jsx` and `ClimbMatchCore.jsx` until 2026-10-01**, so
-    `lib/Calendar.jsx` named every real crew member "Climber" on the calendar card unseen (found
-    by a signed-in walk with the manual-test accounts). It now scans every `lib/*.jsx` too:
-    14 lookups across 40 files, no new finding. **Blind spot that remains:** Calendar hid the
-    lookup in a helper keyed on a plain `id` (`nm=id=>CLIMBERS.find(c=>c.id===id)`, called as
-    `nm(m.climberId)`); section 1 only tests a call whose own text names `climberId`, so that
-    shape would still pass.
-  - **Why a script and not a comment**, and this is the whole argument: #778 shipped the
-    resolver plus three fixes, and #776 then merged from a branch based on **pre-#778 main** —
-    its squash silently **reverted all of it**. Clean merge, no conflict, every check green,
-    and main went back to shipping the bugs. The only thing that would have noticed was a step
-    in a one-off nobody runs. Same reasoning as `check:correction-readers`.
-  - A site passes when the **same expression** also consults real profiles — what `CrewCard`'s
-    `mem` does (the #569 fix). That is a correct answer, not an exemption.
-  - **Comments are stripped before any test**, and it is load-bearing: two call sites explain
-    this rule in a comment that *names* `crewMemberById`, so leaving comments in would let a
-    site pass on prose about the fix rather than the fix. The false pass
-    `check:correction-readers` already records.
-  - Six exemptions, each with a **measured** reason (seed-only lists: `crewReqIn`,
-    `crewJoinIn` twice, the seed invite card, `GuideDashboard`'s inquiries, and a
-    notification whose result is guarded by `if(c)` so a miss opens nothing). A **stale**
-    exemption fails, so the list cannot rot into a description of code that is gone.
-  - Fails **closed**: zero member-id lookups means the walk broke, never that the app is clean.
-  - Injection-tested, 6 cases at the bottom of the script: reverting each of the three #778
-    fixes fails and names the file and line; deleting a live exemption reports it as a finding;
-    an exemption matching nothing reports as stale; and breaking the scan vocabulary reports
-    "found NO member-id lookups at all" rather than passing.
-- **`check:dead-flag-gates`** finds UI that can never render because the only thing feeding
-  it is a constant seeded from a permanently-false flag. `DEMO_FILLERS` was an unconditional
-  `false` when this was written — **#1566 flipped it to TRUE** ("Sample content ON"), so the
-  constants below are no longer empty and this guard's subject is now the SHAPE rather than that
-  particular flag. #704/#707 found **three** surfaces gated on such a constant with no other
-  writer: the Year in Climbing modal (its one opener read `MY_CLIMBS.length`), climb
-  anniversaries (`_anniv` mapped over `MY_CLIMBS`), and the Local Legend badge. None looked
-  like a bug — each sat beside live code that worked, so the screen was fine and the feature
-  simply never happened. Gated by `npm run build`.
-  - The distinction it encodes: five **other** constants on the same flag are healthy
-    because every consumer is **additive** — `createdGroups.concat(GROUPS)`,
-    `useState(COMMENTS)`, `CLIMBERS.concat(FILLER_CLIMBERS)`. The question is never "is this
-    constant empty?" but **"is there another writer?"**
-  - Comments and string contents are blanked in **one stateful pass**, not by regex, and
-    that is not fussiness: stripping comments first *ate real code* (seed prose contains
-    `//`, so the rest of a dense line vanished) and `MY_CLIMBS` and `GROUPS` dropped out of
-    the analysis entirely — the check then reported "every one read additively" having never
-    seen the two constants it existed for. Offsets are preserved so line numbers stay true.
-  - It fails closed when a source file cannot be read. An earlier draft printed **ok** while
-    having loaded nothing at all.
-  - Injection-tested: reverting each of the three dead gates fails the run and names the
-    line; restoring makes it green.
-- **`check:sample-content-removable`** asserts that the sample content really does come **out**
-  with the flag. `DEMO_FILLERS` was turned on temporarily and explicitly — *"I will eventually
-  remove the examples before the app goes live"* — and the flag's own comment states the removal
-  contract in one sentence: *"That is the whole switch."* Rules 1-3 check that: every promised
-  constant is initialised through a `DEMO_FILLERS` conditional whose OFF branch is **empty** (so
-  the gate is at the SOURCE and every consumer inherits it), the registry is not stale, and nothing
-  is gated that the guard does not know about. Static (Babel over the two app files), so it sits in
-  `npm run build`.
-  - **ALL THREE OF THOSE RULES KEY ON A `DEMO_FILLERS` MARKER, SO UNGATED SAMPLE CONTENT IS
-    INVISIBLE TO THEM BY CONSTRUCTION.** A constant that is ungated entirely has no marker for the
-    traversal to find, and that is not a hypothetical gap: `notifs`, `crews`, `logs`, `msgs`,
-    `friendReqIn`, `contribs` and sixteen more start populated and are gated by nothing.
-  - **They are not a defect, because there is a SECOND mechanism, and the app says so at the reset
-    itself**: *"STARTING VALUE of this app's state, gated by nothing (DEMO_FILLERS does not cover
-    them) … Keyed on the SESSION rather than on a build flag."* The flag covers a **logged-out
-    demo**; the `if(uid){…}` sign-in reset covers a **real account**. Two complementary mechanisms,
-    and only one of them was checked.
-  - **WHAT WOULD BE LIVE is a seeded `useState` that is ungated AND missing from the reset.** A
-    real signed-in climber would keep seeing it beside their own rows — every hydration path here
-    is **additive** (`concat`, `new Set([...seed, ...db])`), so no amount of real data displaces
-    it. That is the **#735** shape — seed history attributed to a real account — arriving through a
-    different door.
-  - **Section 4 ships GREEN and its whole job is the NEXT one.** Measured: **22** ungated seeded
-    declarations, **21** cleared by the sign-in reset, and **1** declared in `NOT_SEED_CONTENT`
-    (`filters` — route-search defaults, a UI starting position rather than sample data, which must
-    survive sign-in like any other preference). A stale entry there fails in both directions.
-  - **ITS OWN SUMMARY LINE FIRST CREDITED THE REGISTRY AS COVERAGE, and that is the vacuous
-    direction.** It printed *"22 cleared by the sign-in reset"* by computing `total - uncovered`,
-    which counts an **excused** declaration as a **cleared** one — so a growing exemption list
-    would have read as growing coverage. The two are counted separately now. *A count is only as
-    good as the thing it is a count OF*, applied to a guard's own output.
-  - The reset is located by **anchor**, fail-closed at three points (`setNotifs([])`, its `if(uid){`
-    head, and the brace walk closing), plus floors of 10 setters and 10 seeded declarations — with
-    a broken walk, every name reads as covered and the run prints a clean sweep.
-  - Injection-tested **2/2** (`scripts/oneoff/inject-sample-content-reset-cases.mjs`), each case
-    proving its edit landed **by checksum** and restoring `ClimbMatch.jsx` byte-identically: removing one setter from the reset fails naming the
-    declaration, and renaming the anchor fails **ANCHOR LOST** rather than passing over a reset it
-    could not read.
 - **`check:seed-only-surfaces`** asserts that every component reachable **only** through the
   `!USE_DB` branch is declared as production-dead. The Climbs tab is
   `USE_DB ? <DbAreaBrowser/> : <AreaView/>` and `deploy.yml` sets `VITE_USE_DB: "true"`, so the
@@ -447,7 +348,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
         ZERO control groups remain** — every survivor is prose, an object key, or already
         unit-aware. Read its output before treating a count here as work.
   - **THE ANSWER WAS ALREADY WRITTEN DOWN IN A SIBLING GUARD, WHICH IS THE SHARPEST FORM OF THIS
-    LESSON.** `check:crew-member-readers` carries an exemption reading, in as many words,
+    LESSON.** the retired `check:crew-member-readers` carries an exemption reading, in as many words,
     *"GuideDashboard is the SEED dashboard; DbGuideDashboard is the DB-backed one"* — so one guard
     had the fact in its own declaration list while the guard whose entire subject is that fact
     reported the component live. Nothing reconciles two guards' vocabularies, and a census is only
@@ -528,65 +429,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     intersection. That is why the stub sat there: not an oversight, a wall. `0182` supplies a
     `SECURITY DEFINER` function, the same escape `0095` took. See `check:mutual-friends`.
   - **CLOSING IT BROKE THE GUARD THAT WATCHED FOR IT, correctly, and the repair generalises.**
-    `check:crew-member-readers` anchored section 2's non-vacuity on a LIVE instance — the
+    the retired `check:crew-member-readers` anchored section 2's non-vacuity on a LIVE instance — the
     mutualIds stub was the only `.map(cById)` left — so removing it made that guard fail on a
     **clean** app. A floor whose only anchor is a live defect stops working the day the defect is
     fixed, which is the one day it must not. It exercises the pattern on **constructed samples**
     now, positive and negative, so *"the pattern broke"* and *"the class is empty"* stop being
     the same verdict. `probe-mutual-friends-is-a-stub.mjs` is deleted: it was built to fail the
     day this shipped, and it did.
-- **WITH `DEMO_FILLERS` ON, A HANDFUL OF ABSENCE CLAIMS ARE STILL ON SCREEN, AND THEY ARE THE
-  RIGHT ONES — RE-RUN THE PROBE RATHER THAN QUOTING A COUNT HERE.**
-  `scripts/oneoff/probe-surfaces-with-no-example.mjs` walks the 7 tabs and all 57 overlays and
-  reports which *"No X yet"* sentence actually renders — the question the sample-data request
-  poses, and the one to re-run when the examples come **out** before launch.
-  - **THIS HEADLINE USED TO CARRY "7 OF 60", AND THE NUMBER WENT STALE UNDER IT — which is the
-    class this file names everywhere else, committed by this entry.** A count quoted in prose is a
-    hand-copy of a measurement: the reading below was taken **2026-09-09** (64 screens walked, 0
-    unmounted), and the app has since gained `0182`'s real mutual-friends implementation, `0184`'s
-    visibility switch and #1780's privacy-flag correction — every one of which can move what an
-    empty surface says. The enumeration is the durable part; the total is not, so it is gone rather
-    than corrected to a second number that would go stale the same way.
-  - **THE PROBE REFUSES ON A LOUD BOX, BY DESIGN, and that is why this is not simply re-measured
-    here.** `quiet-box.mjs` declines above 6x oversubscribed because a browser result is evidence in
-    neither direction there — a miss reads as a live defect and a pass can be vacuous because
-    screens never settled. Forcing it with `--anyway` stamps the output NOT EVIDENCE, so it cannot
-    settle this. **Re-run it on a quiet box before writing any number back into this entry.**
-  Reading the items themselves:
-  - **Three are the Crew tab, and they are CORRECT DATA.** *"No days proposed yet"*, *"No meeting
-    spot or time set yet"*, *"No weekly slot works for the whole crew yet"* all come from
-    `crew_seed_octo` — the **only** one of the five seed crews with no `dates` and no `meetPlace`,
-    and the only one carrying an `openNote`. It is the still-recruiting crew, so a crew that has
-    proposed nothing is the state being demonstrated. Four of five crews are fully planned; having
-    both stages on screen is the better example, not a gap. **Do not "fix" this by seeding dates.**
-  - **Two are a payload artifact, not a surface.** *"No events scheduled yet"* appears only under
-    `postMenuFor`/`reactPickerFor`, whose payload injects a **synthetic** group into
-    `createdGroups`; the seeded events belong to `group_wasatch_trad`, so the synthetic group
-    correctly has none. No climber can reach that state.
-  - **One is `"No topo yet"`** — topos are DB-backed (`topos`), not seed content, so `DEMO_FILLERS`
-    cannot supply one.
-  - **One is the mutual-friends sheet — AND ITS REASON IS NOW STALE, which is the clearest evidence
-    the total above had to go.** It was listed as *"the stub above"*: `mutualIds()` returned a
-    literal `[]`, so the sheet had no reachable entry point and only the overlay walk's own `?z=`
-    opener could mount it. `0182` implements it behind a `SECURITY DEFINER` function, so it is a
-    real surface now and its empty state is an ordinary empty state — a demo account simply has no
-    mutual friends. **Whether the sentence still renders in the walk has NOT been re-measured**;
-    what is certain is that the explanation attached to it here no longer holds.
-  - A **static** version of this was written first and discarded: it tried to resolve each claim
-    back to its state variable through 400kB of single-line JSX and reported *"0 of 61 seeded"*,
-    which is plainly wrong. Whether a sentence is ON SCREEN needs no resolution at all — the
-    [[a-partial-measurement-agrees-with-what-you-expect]] shape, caught because the verdict
-    disagreed with a fact already known.
-
-- **2026-11-26 — THE EXAMPLES ARE REMOVED, AND `check:sample-content-removable` NOW HOLDS THAT.**
-  Owner note: *"Remove examples seeded everything from the app. Only keep database stuff now."*
-  `DEMO_FILLERS` is `false`, and the guard fails a committed `true`. Section 4 changed meaning: the
-  sign-in reset is no longer enough, because a GUEST has no uid and the reset never runs for them,
-  so every `useState` that starts populated must be gated on the flag at its declaration (25 are;
-  `profile` is declared not-sample-content — it copies `ME`, which the flag blanks). Its floor is
-  now "at least 10 flag-gated useStates parsed". `CLIMBERS` and `OPEN_CREWS` joined PROMISED; the
-  seed `ROUTES` are `(DEMO_FILLERS||!USE_DB)?[...]:[]` — kept only as a no-backend build's catalog,
-  because `dbRouteFull` merged a seed row into a REAL route page whenever the ids matched — and are
-  asserted by an inline needle. `DEMO_FILLERS` had to move ABOVE `ROUTES` and `CLIMBERS`: a `const`
-  read before its line is a TDZ ReferenceError at module load, which blanks the whole app.
-  `MOUNTAINS` stays: it is the no-backend place tree and a lookup table, not sample content.

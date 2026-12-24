@@ -1,7 +1,7 @@
 # Real example accounts (the database examples)
 
-The seed examples (`DEMO_FILLERS`, the seeded `useState` arrays in `App`) are **OFF since
-2026-11-26** (owner note: "Remove examples seeded everything from the app. Only keep database stuff
+The built-in examples are **gone: off since 2026-11-26, code deleted
+2026-12-24** (owner note: "Remove examples seeded everything from the app. Only keep database stuff
 now"): a guest and a signed-in account alike see only what the database holds. These real accounts
 are now the ONLY examples, and they appear only in an account they are linked into.
 

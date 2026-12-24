@@ -146,7 +146,7 @@ Part of the current-state docs. The Conditions tab has its own doc: [conditions.
 | File | What lives there |
 | `lib/areaInherit.js` | `upCragFacts`, `walkInOf`, `parkingOf`: a wall with no walk-in or parking of its own shows the nearest crag's above it |
 |---|---|
-| `RouteDetail.jsx` | The page: its state and queries, the sub-tab bar, and which sub-tab body to draw (each body is a component since PR60); `CRAG_CATS` (imported from core since 0300), `showPlan`, `cragOnly`, `photoLightbox` and `shareOpen` state, the crag Partners query (`usePartnersInArea`, `areaPartners`) |
+| `RouteDetail.jsx` | The page: its state and queries, the sub-tab bar, and which sub-tab body to draw (each body is a component since PR60); `showPlan`, `cragOnly`, `photoLightbox` and `shareOpen` state, the crag Partners query (`usePartnersInArea`, `areaPartners`) |
 | `ClimbMatch.jsx` | `openRoute`, `selRoute`, `myStars`/`myRateQ`, route memo that merges `_contribFields`/`_pendingEdits`/`_contribAgreed` |
 | `ClimbMatchCore.jsx` | `scarfHrs`, `techHrs`, `buildConsensus`, `catOf`, `wpPlaced`, `WP_STYLE` |
 | `lib/GpsSubmissionQueue.jsx` | `GpsSubmissionQueue` — the owner's queue for traced crag trails and recorded tracks (0397), a section of the Review desk (`review.html#trails`; a Menu tile until 2026-11-23) |

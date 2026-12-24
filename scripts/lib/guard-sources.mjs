@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 //
 // which preserves the exact failure it documents. A renamed or moved file does not fail
 // the guard; it silently drops out of the list and the guard reports green on whatever
-// is left. That is the same shape as check:dead-flag-gates printing ok having loaded no
+// is left. That is the same shape as the retired check:dead-flag-gates printing ok having loaded no
 // files, and check:overlay-scroll's anchor-lost case exiting 0 having verified nothing:
 // a guard you believe you have and do not.
 //

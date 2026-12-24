@@ -88,14 +88,13 @@ export const TOP_PROBES = {
 // modal. Every expression below is therefore lifted from the app's own setter call sites
 // rather than invented; the comment on each records where the shape comes from.
 //
-// `expr` is evaluated INSIDE App, at open time, so it can name App scope (ROUTES, CLIMBERS,
+// `expr` is evaluated INSIDE App, at open time, so it can name App scope (ROUTES,
 // ME, crews, …).
 //
 // `needsData` names the lookup a modal does, for the ones that resolve an id in live state.
 // Whether that lookup can succeed is NOT declared here — it is MEASURED at runtime, because
 // the answer differs per guard and a static list would be wrong for two of the three:
-// check:zero has nothing, check:overlay-scroll has the seeded demo (a crew, but `events` and
-// `GROUPS` sit behind DEMO_FILLERS, which is permanently false), and check:signed-in has a
+// check:zero has nothing, check:overlay-scroll has the seeded demo (no crew, event or group), and check:signed-in has a
 // real account that owns a crew and a DB-backed group. So the opener evaluates `expr` and,
 // when it comes out empty, records the name on `window.__overlayNoPayload` with this reason
 // instead of setting state. The guards then report it as skipped rather than as a modal that
@@ -115,7 +114,7 @@ export const OVERLAY_PAYLOADS = {
   // screen is App state the opener can set.
   //
   // `prep` runs before the payload: inject a group, give it a post, open the group. The view
-  // does createdGroups.concat(GROUPS).find(id) and returns null on a miss, so the group must
+  // does createdGroups.find(id) and returns null on a miss, so the group must
   // be in createdGroups; ownerId:0 satisfies its non-_db isCreator branch; groupPosts[id] is
   // what becomes the `posts` local. None of this is DB-backed — group posts are client state —
   // so no fixture could seed them, and this is the only way to reach these two in any walk.
@@ -125,7 +124,7 @@ export const OVERLAY_PAYLOADS = {
   // 4b's Share sheet: the same group view, the same post.
   sharePostFor: { prep: 'setCreatedGroups([{id:"__ov_group",name:"Overlay probe group",blurb:"",location:"",disciplines:["alpine"],visibility:"public",ownerId:0,memberIds:[0],moderatorIds:[]}]);setGroupPosts({__ov_group:[{id:"__ov_post",authorId:0,text:"Overlay probe post.",date:"2026-01-01"}]});setOpenGroupId("__ov_group");', expr: '"__ov_post"' },
 
-  // 0258's two group sheets. `joinAsk` resolves its group out of createdGroups.concat(GROUPS) and
+  // 0258's two group sheets. `joinAsk` resolves its group out of createdGroups and
   // renders one field per entry of `joinQuestions`, so the probe group carries one question of each
   // kind -- a written answer and a multiple choice -- and the payload is the shape groupJoinTap
   // builds. `groupReport` with no postId is the report-a-GROUP sheet; it needs only the group.
@@ -141,8 +140,8 @@ export const OVERLAY_PAYLOADS = {
   //
   // It holds {groupId, id} and resolves an event out of `events[groupId]`, then reads
   // `ev.date.split("-")`, `ev.hostId`, `ev.going` and `ev.capacity` — so an unresolvable payload
-  // does not render an empty view, it throws. `events` is client state seeded from DEMO_FILLERS
-  // (permanently false), so no fixture can seed it and a `prep` is the only way in — the same
+  // does not render an empty view, it throws. `events` is client state that
+  // starts empty, so no fixture can seed it and a `prep` is the only way in — the same
   // situation as postMenuFor above.
   openEvent: {
     prep: 'setEvents({__ov_group:[{id:"__ov_event",title:"Overlay probe event",date:"2026-01-01",hostId:0,going:[0],capacity:0}]});',
@@ -180,16 +179,17 @@ export const OVERLAY_PAYLOADS = {
   editDraft: { lift: "setEditDraft({" },
 
 
-  // A climber object. Every call site passes a CLIMBERS-shaped record (`c`, `fr`, `host`).
-  connectModal: { expr: "CLIMBERS[0]" },
-  giveVouchWith: { expr: "CLIMBERS[0]" },
-  mutualModal: { expr: "CLIMBERS[0]" },
-  profileModal: { expr: "CLIMBERS[0]" },
+  // A climber object. There is no made-up climber to open these with (the sample people left the app
+  // 2026-11-26, their code 2026-12-24), so a walk records them as having no payload.
+  connectModal: { expr: "null", needsData: "a real climber" },
+  giveVouchWith: { expr: "null", needsData: "a real climber" },
+  mutualModal: { expr: "null", needsData: "a real climber" },
+  profileModal: { expr: "null", needsData: "a real climber" },
   // The `?list=<uuid>` link viewer (0199). Its one setter passes the uuid read from the address bar.
   // No list has the nil uuid, so the walk sees the "private, or deleted" state — still the dialog,
   // its heading and its ✕, which is what the walks assert on.
   sharedListId: { expr: "'00000000-0000-0000-0000-000000000000'" },
-  reportUser: { expr: "CLIMBERS[0]" },
+  reportUser: { expr: "null", needsData: "a real climber" },
   // Resume is also opened on yourself (`setResumeFor(ME)`), and that is the branch that
   // matters — `logs={resumeFor.id===0?logs:[]}` and the seed-history gate both key on it.
   resumeFor: { expr: "ME" },
@@ -201,7 +201,7 @@ export const OVERLAY_PAYLOADS = {
   // Composites, copied from the setter call sites verbatim. Each is NULL when a part it needs is missing, as a bare
   // ROUTES[0] already is: a composite built around undefined opened the popup half-filled, and the walk then reported
   // the guard's own payload as an app crash (check:zero red on main 2026-11-29 to 2026-12-02, after #4089 emptied ROUTES/CLIMBERS).
-  invitePrompt: { expr: "(CLIMBERS[0]&&ROUTES[0]?{climber:CLIMBERS[0],route:ROUTES[0]}:null)", needsData: "a seed climber AND a seed route; both lists are empty since the examples were removed (#4089)" },
+  invitePrompt: { expr: "null", needsData: "a real climber AND a route" },
   // Share a list: ListsManager's onShareList passes the list, its [{id,r}] items and whether it is public.
   listShareFor: { expr: '(ROUTES[0]?{ul:{id:"l1",name:"Sample list",routeIds:[ROUTES[0].id]},items:[{id:ROUTES[0].id,r:ROUTES[0]}],pub:false}:null)', needsData: "a seed route; ROUTES is empty since the examples were removed (#4089)" },
   // Start a crew at an AREA (0302): the sheet renders for any payload; the lifted shape is what the area
@@ -209,7 +209,7 @@ export const OVERLAY_PAYLOADS = {
   startCrew: { expr: '{mode:"area",area:{id:"lcc_hellgate",name:"Hellgate",areaType:"crag",disciplines:["sport"]},partners:[]}' },
 
   // Blank drafts — exactly what the "create" buttons open.
-  eventForm: { expr: '{groupId:(createdGroups.concat(GROUPS)[0]||{}).id,title:"",date:"",time:"",location:"",desc:"",capacity:""}' },
+  eventForm: { expr: '{groupId:(createdGroups[0]||{}).id,title:"",date:"",time:"",location:"",desc:"",capacity:""}' },
   groupForm: { expr: '{name:"",disciplines:[],location:ME.location,blurb:"",policy:"open",eventPolicy:"anyone"}' },
 
   // A trip report. The call sites pass an activity row with `route`/`mtn` grafted on, so a
@@ -221,10 +221,9 @@ export const OVERLAY_PAYLOADS = {
 
   // ---- resolve an id in live state, so an empty fixture cannot open them at all ----
   crewInvite: {
-    // A crew AND a climber to invite. With no seed climber (#4089) the object was built around undefined and the
-    // modal printed the word, which check:signed-in reported as an app bug (2026-12-03); the app always passes a real one.
-    expr: "(crews.length&&CLIMBERS[0]?{crewId:crews[0].id,climber:CLIMBERS[0]}:null)",
-    needsData: "`crews.find(id)` must hit AND that crew's route must resolve, AND a seed climber to invite; CLIMBERS is empty since the examples were removed (#4089)",
+    // A crew AND a climber to invite; there is no made-up climber to offer.
+    expr: "null",
+    needsData: "a crew that resolves AND a real climber to invite",
   },
   // The crew with a LOCKED day first: the recap lists crewmates only for one (0519), and the signed-in fixture's
   // main crew is the one that has it. Any crew otherwise, as before.
@@ -233,8 +232,8 @@ export const OVERLAY_PAYLOADS = {
   // crew trip that a crewmate reported on can fill, so a walk opens the first one when the account has one.
   tripReplyId: { expr: "(((tripAboutQ.data)||[])[0]||{}).id", needsData: "`tripAboutQ.data.find(id)` — needs a revealed trip report about the signed-in climber (0519)" },
   groupInvite: {
-    expr: "(createdGroups.concat(GROUPS)[0]||{}).id",
-    needsData: "`createdGroups.concat(GROUPS).find(...)` — needs a group",
+    expr: "(createdGroups[0]||{}).id",
+    needsData: "`createdGroups.find(...)` — needs a group",
   },
   eventInvite: {
     expr: "(function(){var g=Object.keys(events)[0];var l=g?(events[g]||[]):[];return l.length?{groupId:g,id:l[0].id}:null;})()",
@@ -292,7 +291,7 @@ function dialogComponents(...sources) {
 }
 
 // Brace-match forward from an opening `{`. Deliberately run over RAW source, not over the
-// comment/string-blanked copy that check:seed-history and check:dead-flag-gates use: that
+// comment/string-blanked copy that check:seed-history and the retired check:dead-flag-gates use: that
 // blanker treats every quote as a string delimiter, and JSX body text is full of apostrophes
 // ("don't", "you're"), so it desynchronises and swallows braces. Blanking is safe for asking
 // "does this pattern appear"; it is not safe for balancing.
@@ -606,7 +605,7 @@ export function routeDetailTransform(code, id, label) {
 // list to the walks as `window.__WALK_SEED_ROUTES`, and leaves the app's own `ROUTES` exactly as
 // it ships: empty with a database, so no list, count or search on any screen gains a seed climb.
 // Only the scaffold's opener reads it (`__walkRoutes()` in buildOpener's inject).
-const SEED_OPEN = "const ROUTES=(DEMO_FILLERS||!USE_DB)?[";
+const SEED_OPEN = "const ROUTES=!USE_DB?[";
 const SEED_CLOSE = "\n]:[];";
 export function exposeWalkSeedRoutes(code, label) {
   const n = code.split(SEED_OPEN).length - 1;
@@ -615,7 +614,7 @@ export function exposeWalkSeedRoutes(code, label) {
   const end = code.indexOf(SEED_CLOSE, at);
   if (end < 0) throw new Error(`${label}: ANCHOR LOST in ClimbMatchCore.jsx: the seed route list no longer ends with ${JSON.stringify(SEED_CLOSE)}. Update SEED_CLOSE in scripts/lib/overlay-scaffold.mjs.`);
   return code.slice(0, at) + "const __WALK_SEED_ROUTES=[" + code.slice(at + SEED_OPEN.length, end) +
-    "\n ];if(typeof window!==\"undefined\")window.__WALK_SEED_ROUTES=__WALK_SEED_ROUTES;const ROUTES=(DEMO_FILLERS||!USE_DB)?__WALK_SEED_ROUTES:[];" +
+    "\n ];if(typeof window!==\"undefined\")window.__WALK_SEED_ROUTES=__WALK_SEED_ROUTES;const ROUTES=!USE_DB?__WALK_SEED_ROUTES:[];" +
     code.slice(end + SEED_CLOSE.length);
 }
 

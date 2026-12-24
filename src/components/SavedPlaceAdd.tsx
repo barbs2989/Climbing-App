@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { useCatalogAreaSearch, usePeakBranches } from "../../lib/db.js";
 import { USE_DB } from "../../lib/supabase";
-import { MOUNTAINS, ROUTES, inArea, seedRoutesOn } from "../../ClimbMatchCore.jsx";
+import { MOUNTAINS, ROUTES, inArea } from "../../ClimbMatchCore.jsx";
 import { placeWhere, seedTrail } from "../../lib/placeWhere.ts";
 import AreaRegionSelect, { type Place, type PickedPlace } from "./AreaRegionSelect.tsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
@@ -25,8 +25,7 @@ export interface SavedPlaceAddProps {
    toggleBookmark, so it persists and toasts the same way. The box stays open after a save so several can be added.
    OR DRILL DOWN TO IT (owner note 2026-12-24: "should also have a hierarchy search when adding along with the search bar"):
    under the search sit the dropdowns Partners and Crews already use (AreaRegionSelect), country, state, region and on down,
-   with one Save button for the place they stand on. The dropdowns step aside while a name is being typed.
-   While the demo content shows (signed out, seedRoutesOn) the demo's own places answer too, as in PeakPicker. */
+   with one Save button for the place they stand on. The dropdowns step aside while a name is being typed. */
 const LIM = 40;
 export default function SavedPlaceAdd({ C, kind, savedIds, onSave }: SavedPlaceAddProps) {
   const [open, setOpen] = useState(false);
@@ -39,7 +38,7 @@ export default function SavedPlaceAdd({ C, kind, savedIds, onSave }: SavedPlaceA
   const dbHits = rows.filter((a) => a && a.id && fits(a.area_type));
   const term = q.trim().toLowerCase();
   const qOk = term.length >= 2;
-  const seedHits: PlaceHit[] = (!USE_DB || seedRoutesOn()) && qOk ? MOUNTAINS.filter((m) => fits(m.areaType) && (m.name || "").toLowerCase().includes(term)).slice(0, 12).map((m) => ({ id: String(m.id), name: m.name, area_type: m.areaType, trail: seedTrail(m.id) })) : [];
+  const seedHits: PlaceHit[] = !USE_DB && qOk ? MOUNTAINS.filter((m) => fits(m.areaType) && (m.name || "").toLowerCase().includes(term)).slice(0, 12).map((m) => ({ id: String(m.id), name: m.name, area_type: m.areaType, trail: seedTrail(m.id) })) : [];
   const hits = seedHits.concat(dbHits.filter((d) => !seedHits.some((x) => (x.name || "").toLowerCase() === (d.name || "").toLowerCase())));
   const [country, setCountry] = useState("usa");
   const [stateId, setStateId] = useState("");

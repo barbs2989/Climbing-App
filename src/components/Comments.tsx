@@ -2,7 +2,7 @@ import { foldKeepingPlace } from "../../lib/keepPlace.js";
 import { SOLID_FILL, SOLID_LEDGE } from "../../lib/buttonStyles.js";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { useState, type CSSProperties } from "react";
-import { C, CLIMBERS, FALLBACK_COVER, ME, REACTIONS, commentWhen, groupMentionMatch, mentionName, mentionToken, onImgErr, reactionCounts, reactionEmoji, renderMD } from "../../ClimbMatchCore.jsx";
+import { C, FALLBACK_COVER, ME, REACTIONS, commentWhen, groupMentionMatch, mentionName, mentionToken, onImgErr, reactionCounts, reactionEmoji, renderMD } from "../../ClimbMatchCore.jsx";
 import { askConfirm } from "../../lib/ConfirmSheet.jsx";
 import { photoThumb } from "../../lib/photoThumb";
 import { canAppeal, canReportContent, isDbRowId, openAppeal, openContentReport } from "../../lib/reportBus";
@@ -113,7 +113,7 @@ export default function Comments({targetId,comments,onAdd,onViewProfile,onEdit,o
   const capped=!!maxShown&&!showAllTop&&list.length>maxShown;const drawn=capped&&maxShown?list.slice(0,maxShown):list;
   const submit=()=>{const v=text.trim();if(!v)return;onAdd(targetId,v);setText("");};
   const initial=(n?: string | null)=>(((n||"?").trim()[0])||"?").toUpperCase();
-  const author=(c: ThreadComment): CommentAuthor=>c.userId===0?ME:(CLIMBERS.find(x=>x.id===c.userId)||{id:c.userId,name:c.name||"Climber",avatar:c.avatar});
+  const author=(c: ThreadComment): CommentAuthor=>c.userId===0?ME:({id:c.userId,name:c.name||"Climber",avatar:c.avatar});
   const saveEdit=()=>{const v=editText.trim();if(v&&onEdit&&editId!=null)onEdit(editId,v);setEditId(null);setEditText("");};
   const CAP=420;
   const avatarEl=(p: CommentAuthor,sz: number,go: () => void)=><div {...clickable(go)} title={"View "+p.name+"'s profile"} style={{flexShrink:0,width:sz,height:sz,borderRadius:"50%",overflow:"hidden",cursor:"pointer",background:C.surface,display:"flex",alignItems:"center",justifyContent:"center",fontSize:sz>28?13:10.5,fontWeight:800,color:C.textSub,border:"1px solid "+C.border}}>{p.avatar?<img decoding="async" src={photoThumb(p.avatar,sz)} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}} onError={onImgErr(FALLBACK_COVER)}/>:initial(p.name)}</div>;

@@ -252,7 +252,7 @@ name their inputs, `assertCovered()` for the ones that walk the tree.
     **empty** set makes each one return early. Measured, not argued: with the vocabulary
     emptied it printed `ok — no write failure is swallowed` and exited **0**. Only a style
     change in `db.js` (to `export const x = async () =>`) is needed to cause that.
-  - Same family as `check:dead-flag-gates` printing **ok** having loaded no files, and
+  - Same family as the retired `check:dead-flag-gates` printing **ok** having loaded no files, and
     `check:overlay-scroll`'s anchor-lost case exiting 0 having verified nothing: a guard you
     believe you have and do not.
   - Injection-tested: adding a bogus name to `REQUIRED` fails **all nine** guards, each naming

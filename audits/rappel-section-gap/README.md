@@ -56,7 +56,8 @@ paced at 1 s each, and each batch was confirmed by reading it back.
 - DONE. Written and verified on re-read: batches 001-024, **1,987 routes** (batches 018-024 on 2026-12-17: 86 + 88 + 86 + 68 + 92 + 82 + 55; batch 021 lost one route whose area changed, so it was dropped by the live filter). Each row's prior state is in `rollback/rollback-<ms>.json`.
 
 - DONE. Second pass, batches 025-043, **811 routes**, all written and verified on re-read on 2026-12-24
-  (none dropped by the live filter). Both passes together: **2,798 routes**. Batch 031 ran in two parts
+  (none dropped by the live filter). Batch 044 added one route the 2026-12-24
+  snapshot turned up. In all: **2,799 routes**. Batch 031 ran in two parts
   (28 + 15) after a one-off HTTP 520 on a read.
 
 ## Second pass (2026-12-24): batches 025-043
