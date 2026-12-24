@@ -2,10 +2,10 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 10,
-  "last_processed_id": "wa_cardinal_peak_se_slopes",
+  "last_processed_id": "wa_castle_peak_pasayten_the_drawbridge",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
-  "pass_note": "wa_buckner_mountain_southwest_face, wa_bulls_tooth_south_ridge, wa_burgundy_spire_corkscrew_route, wa_burgundy_spire_north_face, wa_burnt_boot_peak_north_ridge, wa_cardinal_peak_nw_couloir_north_ridge and wa_cardinal_peak_se_slopes audited -- Buckner SW Face, Burgundy Spire Corkscrew Route, Burgundy Spire North Face, Burnt Boot Peak North Ridge and Cardinal Peak SE Slopes confirmed clean (FA parties, elevation, and in the SE Slopes case a specific 2023 summit-survey claim, all independently corroborated). No fixes this batch (0). Flagged (2): wa_cardinal_peak_nw_couloir_north_ridge and wa_cardinal_peak_se_slopes both carry the same stale Little Giant Fire closure text whose stated end date (Oct 31, 2026) has already passed, with a later USFS order found but not confirmed to cover the same trail segment -- needs a human to check the current Okanogan-Wenatchee NF alerts page rather than a guessed fix. Next batch continues id-ascending from wa_cardinal_peak_se_slopes.",
+  "pass_note": "wa_carne_mountain_trail_route, wa_cascade_peak_east_ridge, wa_cascade_peak_nw_chimney, wa_castle_in_the_sky, wa_castle_peak_pasayten_east_ridge, wa_castle_peak_pasayten_north_ridge and wa_castle_peak_pasayten_the_drawbridge audited -- Castle in the Sky and The Drawbridge confirmed clean in detail against primary FA trip reports; Carne Mountain Trail and Castle Peak East Ridge (Pasayten) clean (hedged, nothing to contradict). No fixes this batch (0). Flagged (3): Castle Peak North Ridge's (Pasayten) fa field is a bare truncated-looking fragment (\"John R\") with no corroboration found; and Cascade Peak's East Ridge/NW Chimney pair, where the East Ridge row's own corrections field claims the two were consolidated into one route but the separate NW Chimney row still lives in the catalog and the area's route_count still counts two -- a catalog-structure contradiction, not a source dispute, so no guess was made. Next batch continues id-ascending from wa_castle_peak_pasayten_the_drawbridge.",
   "batches": [
     {
       "batch_number": 1,
@@ -13014,6 +13014,25 @@
       "clean": 5,
       "sql_file": null,
       "note": "wa_cardinal_peak_nw_couloir_north_ridge and wa_cardinal_peak_se_slopes both flagged for the same stale Little Giant Fire closure text (stated end date Oct 31, 2026, already ~2 months past); not auto-fixed because a later USFS order was found but not confirmed to cover the same trail segment, and fs.usda.gov is not reachable from this session's network to read it in full."
+    },
+    {
+      "batch_number": 652,
+      "date": "2026-12-24",
+      "pass": 10,
+      "route_ids": [
+        "wa_carne_mountain_trail_route",
+        "wa_cascade_peak_east_ridge",
+        "wa_cascade_peak_nw_chimney",
+        "wa_castle_in_the_sky",
+        "wa_castle_peak_pasayten_east_ridge",
+        "wa_castle_peak_pasayten_north_ridge",
+        "wa_castle_peak_pasayten_the_drawbridge"
+      ],
+      "confirmed_errors_fixed": 0,
+      "flagged_for_human_review": 3,
+      "clean": 4,
+      "sql_file": null,
+      "note": "wa_castle_peak_pasayten_the_drawbridge confirmed clean in detail: FA (Morgan Zentler/Jason Schilling), grade (5.10+/A1), 10 pitches, and the distinctive \"400 ft below the summit on snow\" finish all independently match a June 2017 Cascade Climbers FA trip report. wa_castle_in_the_sky confirmed clean: FA (Sam Boyce/Lani Chapko, Aug 2022), grade 5.10b and commitment IV both match an Aug 2022 Cascade Climbers trip report whose linked theclimbingguides.com URL slug itself reads \"...-iv-5-10b-td\" (pitch count/length unconfirmed but not contradicted). wa_carne_mountain_trail_route and wa_castle_peak_pasayten_east_ridge clean (hedged rows, nothing found to contradict; Carne's 7080-7085 ft spread already named in its own data_quality gap and matches WTA/Peakbagger exactly). Flagged (3): wa_castle_peak_pasayten_north_ridge's fa field holds the bare fragment \"John R\" -- not a full name, zero search footprint, reads like a truncated or placeholder value rather than a researched credit; needs a human to check the source this came from. wa_cascade_peak_east_ridge and wa_cascade_peak_nw_chimney both flagged together: the East Ridge row's own corrections field asserts (from a 2013 trip report) that the East Ridge and NW Chimney are \"parts of the natural summit line, not separate climbing objectives\" and were consolidated into this one combined route, yet wa_cascade_peak_nw_chimney still exists as its own separate, independently-described route row, and the area's route_count (2) agrees with two separate routes rather than one -- the stored correction and the catalog structure disagree with each other. Resolving it means deciding whether to merge/retire a row, which this audit does not do. Network notes: mountainproject.com, cascadeclimbers.com and theclimbingguides.com were all unreachable directly from this session (DNS blocked) -- corroboration above came through indirect web search rather than fetching those pages."
     }
   ],
   "outage_runs": [

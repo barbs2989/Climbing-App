@@ -44008,3 +44008,21 @@ Routes: wa_buckner_mountain_southwest_face, wa_bulls_tooth_south_ridge, wa_burgu
 No SQL this batch — the one finding above is a "needs human verification" case per the audit's own guardrails, not a confirmed fix.
 
 Next batch continues id-ascending from `wa_cardinal_peak_se_slopes`.
+
+## Batch 652 — 2026-12-24 (pass 10)
+
+Routes: wa_carne_mountain_trail_route, wa_cascade_peak_east_ridge, wa_cascade_peak_nw_chimney, wa_castle_in_the_sky, wa_castle_peak_pasayten_east_ridge, wa_castle_peak_pasayten_north_ridge, wa_castle_peak_pasayten_the_drawbridge
+
+**Fixed (0):** none this batch.
+
+**Clean (4):** wa_castle_peak_pasayten_the_drawbridge (FA Morgan Zentler/Jason Schilling, grade 5.10+/A1, 10 pitches, and the distinctive "finishes on moderate snow slopes ~400 ft below the summit" detail all independently confirmed via a June 2017 Cascade Climbers FA trip report — the trip report's own date, "6-24-2017," matches our stored "June 2017"); wa_castle_in_the_sky (FA Sam Boyce/Lani Chapko, August 2022, grade 5.10b, commitment IV — confirmed via an August 2022 Cascade Climbers trip report, and the linked theclimbingguides.com write-up's own URL slug ends "...-iv-5-10b-td," independently matching both the grade and the commitment grade we store; pitch count (12) and length (610 m) couldn't be confirmed from reachable sources, but nothing found contradicts them); wa_carne_mountain_trail_route (the 7,080–7,085 ft elevation spread already named in this row's own `data_quality` gap matches WTA's 7,085 ft and Peakbagger/Wikipedia's 7,080 ft exactly — a real but already-documented source spread, not a new finding); wa_castle_peak_pasayten_east_ridge (a sparse, explicitly hedged record — its own overview says itinerary and descent "are not recorded" — with nothing found to contradict it).
+
+**Flagged for human review (3):**
+- wa_castle_peak_pasayten_north_ridge — the `fa` column holds "John R", a bare fragment rather than a full name. No search turned up any first-ascent record for a Castle Peak (Pasayten) North Ridge naming a "John R" or "John Roper." This reads like a truncated or placeholder value rather than a researched credit. Not nulled or corrected here because there's no source to confirm what, if anything, belongs there — needs a human to check where this value came from.
+- wa_cascade_peak_east_ridge and wa_cascade_peak_nw_chimney (flagged together) — wa_cascade_peak_east_ridge's own `corrections` field states that a 2013 trip report shows the East Ridge and Northwest Chimney are "parts of the natural summit line, not separate climbing objectives" and were consolidated into this one combined route ("East Ridge and NW Chimney"). But wa_cascade_peak_nw_chimney still exists in the catalog as its own separate, independently-worded route, and wa_cascade_peak's `route_count` (2) agrees with there being two separate routes, not one. The stored correction and the live catalog structure contradict each other. This isn't a source dispute to resolve with an UPDATE — it's a decision about whether to merge or retire a catalog row, which is outside this audit's guardrails (no DDL, nothing deleted). Needs a human to decide whether NW Chimney should be retired/merged into the combined route, or whether the "not separate climbing objectives" correction is itself wrong.
+
+No SQL this batch — all findings are either confirmed-clean or need a human decision this audit isn't set up to make, per its own guardrails.
+
+Network notes: mountainproject.com, cascadeclimbers.com, and theclimbingguides.com were all unreachable by direct fetch from this session (DNS resolution blocked); corroboration above came from web search result snippets rather than reading those pages directly.
+
+Next batch continues id-ascending from `wa_castle_peak_pasayten_the_drawbridge`.
