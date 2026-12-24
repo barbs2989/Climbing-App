@@ -103,7 +103,7 @@
   the find a crew section is and where find a partner section is"). In the Crews tab's Find view a two-button **jump bar**
   (`src/components/FindJumpBar.tsx`: *Open crews* with how many this search found, and *Climbers*) scrolls to each half and
   **says which half you are in** (owner 2026-12-24): blue with a bar under it, on the one you tapped, then on whichever
-  list is under the bar as you scroll. It pins under the app's top bar (`lib/usePinnedBar.js`), so the choice stays in sight; the open crews sit in a **tinted band
+  list is under the bar as you scroll. It pins under the app's top bar (`lib/usePinnedBar.js`), so the choice stays in sight; an open crew's *Who's in · tap a profile* heading and its faces wrap onto two lines when the card is narrow (mobile audit, 2026-12-24); the open crews sit in a **tinted band
   the width of the screen** under a display-face heading with the crews mark; the climbers follow under their own
   display-face heading with a braid mark (`data-cm-climbers`). The bar is two buttons, not headings; it stands down wherever
   the crew list does (invite mode, By Area before a place, By Route or By Peak before a pick) and on a page set to one place

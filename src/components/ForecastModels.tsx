@@ -115,12 +115,15 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
      own icon, word and colour: a blue drop and "rain" for what falls as rain (the model's rain + showers, `liquid`),
      a white snowflake and "snow" for the new snow. A model that does not split them says "precip". A crag card
      (showFl false) prints no snow, so its one figure stays "rain", as it always read. */
-  const wetLines = function (total: number | null | undefined, liquid: number | null | undefined, snow: number | null | undefined, out: boolean, size: number) {
+  /* `wrap`: the day table's columns are a fixed share of a phone's width (about 57px each at 390), and `0.9" snow` with
+     its flake is about 75px, so on one line it ran over the freezing level beside it ("0.3" snow6,200 ft"; mobile
+     audit, 2026-12-23). There the unit drops under its amount. The by-hour table scrolls sideways and keeps one line. */
+  const wetLines = function (total: number | null | undefined, liquid: number | null | undefined, snow: number | null | undefined, out: boolean, size: number, wrap: boolean) {
     if (total == null) return <span>{dash}</span>;
     const snowOn = showFl && snow != null && snow >= 0.05, split = !showFl || liquid != null;
     const wetAmt = !showFl ? total : liquid != null ? liquid : total, wetOn = wetAmt >= 0.01;
     const line = function (icon: string, color: string, txt: string, bold: boolean) {
-      return <div style={{ display: "flex", alignItems: "center", gap: 3, color: out ? C.textMuted : color, fontWeight: bold ? 700 : undefined, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ display: "inline-flex", flex: "none" }}><ActionIcon name={icon} size={size} color={out ? C.textMuted : color} /></span>{txt}</div>;
+      return <div style={{ display: "flex", alignItems: wrap ? "flex-start" : "center", gap: 3, color: out ? C.textMuted : color, fontWeight: bold ? 700 : undefined, whiteSpace: wrap ? "normal" : "nowrap" }}><span aria-hidden="true" style={{ display: "inline-flex", flex: "none" }}><ActionIcon name={icon} size={size} color={out ? C.textMuted : color} /></span>{txt}</div>;
     };
     if (!wetOn && !snowOn) return <span style={{ color: out ? C.textMuted : C.textSub }}>dry</span>;
     return <>
@@ -134,7 +137,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
       <th scope="row" style={{ ...td, fontWeight: bold ? 800 : 600, textAlign: "left" }}>{name}</th>
       <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("hi", m)) }}>{temp(r)}{bold && off("high") ? offLine : null}</td>
       <td style={{ ...td, fontWeight: w, color: gustColor(r.gust), ...dim(!bold && isOut("gust", m)) }}>{r.gust != null ? uWind(r.gust) : dash}{bold && off("gust") ? offLine : null}</td>
-      <td style={{ ...td, fontWeight: w }}>{wetLines(r.rain, r.liquid, r.snow, !bold && isOut("rain", m), 12)}{bold && off("rain") ? offLine : null}</td>
+      <td style={{ ...td, fontWeight: w }}>{wetLines(r.rain, r.liquid, r.snow, !bold && isOut("rain", m), 12, true)}{bold && off("rain") ? offLine : null}</td>
       {showFl ? <td style={{ ...td, fontWeight: w, ...dim(!bold && isOut("fl", m)) }}>{r.fl != null ? fl(r.fl) : dash}</td> : null}
     </tr>;
   };
@@ -163,7 +166,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
               return <td key={i} style={cellTd}>
                 <div style={{ fontWeight: 700 }}>{c.t != null ? uTemp(c.t) : dash}</div>
                 <div style={{ color: gustColor(c.gust) }}>{c.gust != null ? uWind(c.gust) : dash}</div>
-                {wetLines(c.rain, c.liquid, c.snow, false, 11)}
+                {wetLines(c.rain, c.liquid, c.snow, false, 11, false)}
               </td>;
             })}
           </tr>;
