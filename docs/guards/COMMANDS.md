@@ -143,6 +143,8 @@ npm run check:rank-breakdown # the climbs behind a Ranks number ADD UP to it: le
 # ── The route page — notes: docs/guards/route-page.md ──
 npm run check:bare # renders a route with NO enrichment — the shape 99.5% of them have
 npm run check:access-checked-line # the road/access CHECKED DATE reaches a screen (in build)
+npm run check:gear-fit # RACK is what you CARRY for this discipline; bolts, anchors and how it protects are GEAR & SAFETY; text that says nothing is not printed (in build)
+npm run audit:gear-fit # how many stored rack lines per discipline are wall facts, notes or filler (nightly snapshot: network only, no DB; report-only)
 npm run check:no-rack-class-1-3 # RULE: a Class 1-3 route (headline grade, any discipline) or a hike has NO RACK card; its own rack items go to GEAR & ESSENTIALS; and NO ROPE (ROPEWORK, harness, rope fields) unless it crosses a glacier (in build)
 npm run check:trailhead-directions # ONE way to drive there, coordinates with it, labels that match (in build)
 npm run check:trailhead-direction-shape # ...and those directions END AT THE TRAILHEAD, not a hike narrative (in build; --live daily)
