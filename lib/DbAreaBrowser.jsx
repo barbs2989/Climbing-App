@@ -224,7 +224,7 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
   // THE AREA PAGE'S HEADER CARD draws these two (AreaPage headerNav): a Back that names where it goes, and the path
   // ABOVE the area (the card's title names the area itself). The Back is marked data-cm-step-back because it sits at
   // the foot of the card, past the 140px a page Back is looked for in: the phone's top bar takes it over wherever it
-  // is (lib/pageBack.js), and the website draws it where it stands.
+  // is (lib/pageBack.js), and so does the website's tab strip (2026-12-24).
   const onAreaPage = screen === "areas" && !!stateNode && !!current && crumbs.length > 0;
   const areaNav = onAreaPage ? {
     names: crumbs.map(c => c.name),
