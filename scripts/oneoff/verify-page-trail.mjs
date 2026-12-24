@@ -30,8 +30,8 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 const errs = [];
 let bad = 0;
 // One page per scenario, three at a time (a reload races the app's own history step back).
-const jobs = [], only = process.argv[3] ? new RegExp(process.argv[3], "i") : null; // [shots-dir] [name pattern]
-const step = (name, f) => { if (!only || only.test(name)) jobs.push([name, f]); };
+const jobs = [], only = (process.argv[3] || "").toLowerCase(); // [shots-dir] [part of a name]
+const step = (name, f) => { if (name.toLowerCase().includes(only)) jobs.push([name, f]); };
 const kit = (page, say) => {
 const top = () => page.evaluate(() => {
   const el = document.elementFromPoint(195, 400), d = el && el.closest('[role="dialog"]');
