@@ -831,6 +831,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     use that sentence where the route's own text says *single rope*, *one rope* or *80 m* anywhere.
     Also check `rappels` is still empty on the LIVE row before writing (`enrich:apply` overwrites):
     `scripts/oneoff/rappel-gap-live-filter.mjs`.
+  - **Two false-hit sources are out of the count since 2026-12-24**: the stock sentence *"verify hardware
+    and rope length before lowering or rappelling"* (330-odd hits, describes no descent), and routes a
+    reader already left blank (any id in a `skips-NNN.json`, printed as its own number). The number
+    to act on is **never read**.
+  - **A vague line can hide a long drop (2026-12-24 sweep).** *"Rappel the route"* passes every check on a
+    climb with 50 m pitches. About 55 such lines were dropped: a line needs a length, a rope, or
+    pitches one rope reaches.
   - The render half is `descentMentionsRappel()` in `lib/rappelText.js`: the empty box now says the
     descent notes mention rappelling and that the breakdown is what is missing.
 - **`audit:rappel-one-rope`** — the RAPPELS section describes ONE rope only (owner note, 2026-11-26).

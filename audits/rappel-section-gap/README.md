@@ -55,6 +55,21 @@ paced at 1 s each, and each batch was confirmed by reading it back.
 
 - DONE. Written and verified on re-read: batches 001-024, **1,987 routes** (batches 018-024 on 2026-12-17: 86 + 88 + 86 + 68 + 92 + 82 + 55; batch 021 lost one route whose area changed, so it was dropped by the live filter). Each row's prior state is in `rollback/rollback-<ms>.json`.
 
+## Second pass (2026-12-24): batches 025-043
+
+Later catalog fills put rappel wording on routes the first pass never saw: the snapshot of 2026-12-23
+listed 1,852 routes in no batch and no skips file. Same method, with two changes:
+
+- Reviewers could offer a corrected line as well as a flag (`review/flags-NNN.json`, `why` and `fix`).
+  They flagged 40 of 861 lines; 34 were corrected and 6 dropped.
+- A sweep after the review dropped vague lines ("Rappel the route") where a pitch is longer than one
+  rope reaches on rappel and the text gives no drop length, plus routes whose text gives two
+  different descents.
+
+**811 lines** passed. At least 330 of the skips were one stock sentence ("verify hardware and rope length
+before lowering or rappelling"), which describes no descent; `audit:rappel-section-gap` now ignores
+it, and counts routes already listed in a `skips-NNN.json` apart from routes nobody has read.
+
 ## Files
 
 - `batch-NNN.json`: the lines as written, in the `enrich:apply --from` shape
