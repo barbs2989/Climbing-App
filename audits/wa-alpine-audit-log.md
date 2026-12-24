@@ -43965,3 +43965,19 @@ independently confirmed via Wikipedia/SummitPost.
   wrong number, but it's too unsettled to pick one without a current trip report.
 
 Next batch continues id-ascending from `wa_big_snow_mountain_north_slope_dingford_route`.
+
+## Batch 649 — 2026-12-24 (pass 10)
+
+Routes: wa_big_snow_mountain_sasquatch_s_breath, wa_big_snow_mountain_southwest_ridge, wa_black_peak_northeast_ridge, wa_blizzard_peak_standard, wa_blue_s_buttress, wa_bonanza_peak_cascadian_route, wa_bonanza_peak_mary_green_glacier
+
+**Fixed (1):** wa_poster_peak's area row had `elevation_ft` NULL. Filled with 7565, matching the AAC's 2003 Climbs & Expeditions summary ("Point 7,565'" on the Washington Pass quad) and already agreeing with its own route wa_blue_s_buttress's stored `high_point_ft`.
+
+**Clean (4):** wa_big_snow_mountain_southwest_ridge (already a hedged, low-confidence record — nothing to contradict); wa_black_peak_northeast_ridge (FA confirmed exactly: Jackson/Kennedy, 9/1/1973 via SummitPost + Mountain Project; elevation 8970 sits within the normal cross-source spread — SummitPost/MP/an older Wikipedia agree at 8970, current Wikipedia 8975, ListsOfJohn LiDAR 8990); wa_bonanza_peak_cascadian_route (FA confirmed via its own AAC journal report — Wehrly/Boyce, Aug 26 2023 — and 9320 ft sub-summit figure checks out); wa_bonanza_peak_mary_green_glacier (1937 FA party matches NPS's Bonanza Peak history almost exactly — same three Mazamas climbers — and the record's own hedge that this is "widely regarded" as the original line, not asserted outright, matches that no source ties the 1937 ascent to this specific glacier route by name).
+
+Also checked in passing: wa_blue_s_buttress's FA (Goldie/Bradley) confirmed via Mountain Project + OpenBeta; its existing `corrections` field already explains the stored 5.6 vs. the III 5.7/5.9 spread seen elsewhere, so nothing new there.
+
+**Flagged for human review (2):**
+- wa_big_snow_mountain_sasquatch_s_breath — FA "Carson Cummins, Aiden Roake, 2026" has zero footprint on Mountain Project, Mountaineers.org, SummitPost, or general search. Either an undocumented brand-new route or a fabricated/placeholder credit; cannot tell which without a primary source (e.g. a 2026 trip report or guidebook supplement).
+- wa_blizzard_peak_standard — stored elevation 7622 ft is unconfirmed anywhere found. TopoZone and TopoQuest (both reading the USGS Castle Peak quad) independently agree closely at ~7601-7602, with no source supporting 7622 and no LiDAR/Peakbagger figure reachable to settle it.
+
+SQL: `audits/sql/2026-12-24-batch-649.sql` (1 statement, passed `check-sql-targets.mjs --table areas`).
