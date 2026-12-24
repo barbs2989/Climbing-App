@@ -1,0 +1,48 @@
+{
+ "co_salt_creek_canyon_sinbad_valley": {
+  "_expect": {
+   "name": "Salt Creek Canyon/Sinbad Valley",
+   "region": "Colorado"
+  },
+  "blurb": "Salt Creek Canyon and Sinbad Valley make up a bouldering area in a side canyon that branches from Colorado Highway 141 past the town of Gateway, at about 4,800 feet. The canyon is full of boulders of mixed quality: some are good, others still need cleaning, and there is room for more development. It is remote. Problems mostly sit between V1 and V4. Cheater Block, Honeycomb Block and Nuptial Block share the lead for the most climbs. Cheater Block is a good boulder with ledges and pockets, an obvious line up its east face and a couple of harder ones on the left, standing only a few steps from the road.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108836268/salt-creek-canyonsinbad-valley",
+    "https://www.mountainproject.com/area/108836837/cheater-block"
+   ]
+  }
+ },
+ "co_tiger_cliff": {
+  "_expect": {
+   "name": "Tiger Cliff",
+   "region": "Colorado"
+  },
+  "blurb": "Tiger Cliff is an alpine crag of clean, high-quality granite above Timberline Lake, near Leadville. Climbs are single pitch, mostly on traditional gear with only a couple of fully bolted lines, and most have solid rappel anchors. Grades run from 5.9 to 5.12. The cliff faces east and south, which gives it a longer season than many alpine venues, roughly June into November, with snow sometimes cutting that short. Some cracks and dark streaks stay wet early in summer and after heavy rain. The Left Side holds the most climbs on lower-angled rock with the gentler grades, the Main Wall has the longest pitches, and the Stripes Wall is very pumpy.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/109504411/tiger-cliff",
+    "https://www.mountainproject.com/area/109504523/the-left-side"
+   ]
+  }
+ },
+ "ct_boulder_field": {
+  "_expect": {
+   "name": "Boulder Field",
+   "region": "Connecticut"
+  },
+  "blurb": "The Boulder Field is a bouldering area in a little valley east of Bald Rock in western Connecticut, at the foot of the lower cliffs. The blocks are gneiss that broke from the peak above during the last ice age, and they are noticeably sharp, studded with many small feldspar nubs. Rock quality varies from boulder to boulder, and there are unclimbed lines alongside the established ones. Most problems are V0 to V2, with a couple around V5. Arboraceous Boulder holds the most climbs. Warthog Block is one of the first boulders met on the way in, and Tomahawk Block is an upside-down wedge that leans against a tree.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107760756/boulder-field",
+    "https://www.mountainproject.com/area/107463505/bald-rock",
+    "https://www.mountainproject.com/area/107760753/warthog-block",
+    "https://www.mountainproject.com/area/107760748/tomahawk-block"
+   ]
+  }
+ },
+ "_skipped": {
+  "co_shadow_realm": "Pages warn that technical rock climbing is not allowed in Gateway Mesa Open Space, where this area sits.",
+  "co_timberline_lake_basin": "Wrapper region that holds only one other input region (Tiger Cliff).",
+  "ct_mamacoke_island": "A fetched page states that climbing is not allowed on the island."
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "ca_point_mugu": {
+  "_expect": {
+   "name": "Point Mugu",
+   "region": "California"
+  },
+  "blurb": "Point Mugu is a roadside climbing spot in the Santa Monica Mountains, where Mugu Rock stands beside Highway 1 on the ocean side. Mugu Rock holds nearly all of the climbs. Most are top-rope cracks on slightly overhanging rock, mostly between 5.8 and 5.10, with a traverse that reaches 5.11+. A handful of boulder problems sit alongside, mostly in the V0 range, and the area has one sport line and one trad line. Lower Mugu, Mugu Slab and Mugu Spire each add a single climb.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106508649/mugu-rock",
+    "https://www.summitpost.org/area/range/598088/point-mugu-state-park.html"
+   ]
+  }
+ },
+ "_skipped": {
+  "ca_pyramid_creek_horsetail_falls": "Only the area page itself (no rock, season or grades stated) plus a single-sub-area slabs page; no second page about the region.",
+  "ca_sentinel_boulders": "Could not fetch a page about the Yosemite Sentinel Boulders; the page found was the Colorado Flatirons one and the Yosemite pages were parent-level.",
+  "ca_sherwin_secrets": "Only one fetched page (a single-boulder page, Therapy Boulder); no second page about the region.",
+  "ca_snow_valley_central": "Only a parent page (Snow Valley Bouldering) fetched; it does not mention the Hobbit Boulders and gives no Central detail.",
+  "ca_punk_rock_3": "Second source is the parent Courtright page only."
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "ma_wyman_hill_aka_crooked_lane": {
+  "_expect": {
+   "name": "Wyman Hill (AKA Crooked Lane)",
+   "region": "Massachusetts"
+  },
+  "blurb": "Wyman Hill is a bouldering spot on conservation land in Manchester-by-the-Sea, on Cape Ann, where short cliffs and boulders line both the north and south flanks of the hill. The southern rock sits in the valley separating it from Great Hill. Problems run from V1 to V5, with V4 the most common grade. The Northern Band, which holds the most climbs, is an overhanging granite cliff band 10 to 15 feet high beside Crooked Lane. Its good conditions are brief, with swampy ground and bugs in summer, ice in winter and standing water in spring. Overpass Boulder and Roadside Boulder add more problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/115436694/wyman-hill-aka-crooked-lane",
+    "https://www.mountainproject.com/area/115436715/northern-band"
+   ]
+  }
+ },
+ "mi_grand_island": {
+  "_expect": {
+   "name": "Grand Island",
+   "region": "Michigan"
+  },
+  "blurb": "Grand Island lies in Lake Superior about a mile off Munising, in Michigan's Upper Peninsula, and its sandstone cliffs grow big curtains of ice in winter. All the climbing here is ice, mostly WI4, with a little WI3 and WI5. The season starts around December and depends on the cold. The West Side of Grand Island holds the most climbs. At Trout Bay, the western shore forms broad sheets of ice from 20 to 90 feet high. North Shore and East Channel have a few more lines.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/108042222/grand-island",
+    "https://www.summitpost.org/munising-falls/153819",
+    "https://www.nps.gov/places/ice-climbing-piro.htm"
+   ]
+  }
+ },
+ "mi_pine_creek_bouldering": {
+  "_expect": {
+   "name": "Pine Creek Bouldering",
+   "region": "Michigan"
+  },
+  "blurb": "Pine Creek Bouldering is a young bouldering area near Iron Mountain in Michigan's Upper Peninsula. Development is at an early stage and there is still ground to explore. Most problems run from V-easy to V3, and V1 is the most common grade. Creekside Talus holds the most climbs. It is a small field of fallen blocks beside Pine Creek, and all of the climbing is bouldering.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/119415710/pine-creek-bouldering",
+    "https://mountainproject.com/area/119415748/creekside-talus"
+   ]
+  }
+ },
+ "mn_postpartum_wall": {
+  "_expect": {
+   "name": "Postpartum Wall",
+   "region": "Minnesota"
+  },
+  "blurb": "Postpartum Wall is a small cliff band on a ridge above Skyline Drive in Duluth. It is mainly a bouldering spot, with slabs through to overhangs up to about 15 feet, very good landings and some lively top-outs, plus a couple of easy top ropes. Boulder problems mostly run from V0 to V3, with plenty at the V0 and V1 end. The Lower Wall faces the road and holds the most climbs; its best climbing is on a face roughly 50 feet long, and the rock turns loose toward the uphill end. The Upper Wall sits slightly higher, around a crumbly corner, and is not quite as good as the lower one.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106203270/postpartum-wall",
+    "https://www.mountainproject.com/area/106268119/lower-wall",
+    "https://www.mountainproject.com/area/106268277/upper-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "ma_vagabond_boulders": "The area page says most of these boulders are on private property with access problems, so climbing may not be allowed.",
+  "mi_pine_creek": "Wrapper region that holds only one other input region (Pine Creek Bouldering)."
+ }
+}

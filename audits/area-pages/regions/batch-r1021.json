@@ -1,0 +1,51 @@
+{
+ "nj_sector_2": {
+  "_expect": {
+   "name": "Sector 2",
+   "region": "New Jersey"
+  },
+  "blurb": "Sector 2 is a bouldering area in Ramapo Valley County Reservation, in northeastern New Jersey, sitting a little beyond the Yellow trail. Its problems run from V0 to V4. Quarantine is the principal band of short rock faces, visible from the road, and pairs easy slabs with more interesting featured stone. It shares the lead for most climbs with Easter Island Boulder, while Surfing Life Boulder and Emergency Medicine add a few more. The reservation's boulders sit in deep shade, and because much of the rock there has seen little traffic, some of it still needs cleaning. There is room for further lines in this sector, though some would be harder to protect.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120208539/sector-2",
+    "https://www.mountainproject.com/area/120228331/quarantine",
+    "https://www.mountainproject.com/area/120208500/ramapo-bouldering"
+   ]
+  }
+ },
+ "nm_gotham_city": {
+  "_expect": {
+   "name": "Gotham City",
+   "region": "New Mexico"
+  },
+  "blurb": "Gotham City is part of the Bat Cave Area, the chief developed climbing zone above Caballo Lake near Truth or Consequences, New Mexico. The Caballo Lake cliffs are limestone of uneven quality. Climbing here is almost entirely sport, with a single trad line, and the grades sit at 5.10 and 5.11. Main Wall, the first part to be developed, has most of the routes. It faces west-northwest, tends toward shade, stands roughly 80 to 120 feet high and stretches for a couple of hundred yards or more, with space left for new lines. The walk in takes about 15 minutes from the road end. Early Wall, reached first on the way, faces northeast. From around March it catches the early sun and then stays shaded, which helps as spring days heat up.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106627920/gotham-city",
+    "https://www.mountainproject.com/area/116146825/main-wall",
+    "https://www.mountainproject.com/area/116142900/early-wall",
+    "https://www.mountainproject.com/area/106527519/caballo-lake",
+    "https://www.mountainproject.com/area/106527523/bat-cave-area"
+   ]
+  }
+ },
+ "nm_red_river_area": {
+  "_expect": {
+   "name": "Red River Area",
+   "region": "New Mexico"
+  },
+  "blurb": "The Red River Area gathers small crags around the town of Red River in northern New Mexico, at well over 8,000 feet. It is mainly sport climbing with a couple of trad routes, ranging from 5.7 to 5.11, on rock that goes from low-angle to vertical and is generally well protected. Roadside Distraction holds slightly more climbs than Red River (Mallette Park). The Mallette Park crag rises above the tennis courts, a walk of about five minutes. It faces south, so it gets plenty of sun, and can be climbed for most of the year.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/red-river-area/105803979",
+    "https://www.mountainproject.com/area/105917993/red-river-mallette-park",
+    "https://rockaroundtheworld.co.uk/2023/10/04/taos-part-two-red-river-john-dunn-bridge-and-tres-piedras/"
+   ]
+  }
+ },
+ "_skipped": {
+  "nj_ramapo_bouldering": "Wrapper region that holds only one other input region (Sector 2), which has its own text.",
+  "nm_bouldering_cundiyo_chimayo": "Only one page about this region as a whole; the others are single-boulder pages or a different Cundiyo boulder spot by the river.",
+  "ny_boulder_road": "Only the region's own page is substantive; the rest are parent Powerlinez pages or single-boulder pages."
+ }
+}

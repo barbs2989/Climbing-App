@@ -1,0 +1,24 @@
+{
+ "nh_monsters_trailside_crag": {
+  "_expect": {
+   "name": "Monsters Trailside Crag",
+   "region": "New Hampshire"
+  },
+  "blurb": "Monsters Trailside Crag is a bouldering area at Rumney, New Hampshire, below the Monsters from the Id cliff. Many blocks stand right next to the path. Problems are mostly V3 and V6, and the rock below the cliff is sharp, with both highballs and lowballs. Under the trees it is hot and humid in summer, then cold and dry from fall into spring. Things in the Woods Area holds the most climbs, with powerful overhanging problems on square-cut blocks. Farther along the trail, Arete Area has larger boulders, marked by a tall arete just off the right side. There is space for new problems there, though most of those blocks need thorough cleaning first.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/120051112/monsters-trailside-crag",
+    "https://www.mountainproject.com/area/120022342/things-in-the-woods-area",
+    "https://www.mountainproject.com/area/120051172/arete-area",
+    "https://www.mountainproject.com/area/106672550/monsters-from-the-id-bouldering"
+   ]
+  }
+ },
+ "_skipped": {
+  "nh_main_parking_lot_meadows_bouldering": "Wrapper holding only the Right Side region, which is another input region.",
+  "nh_puckerbrush_boulders": "Only one page about Puckerbrush Boulders itself; the other is the parent Bayle Mountain page and the sub-areas are single boulders.",
+  "nh_summit_boulders": "No climbing page about the Summit Boulders or Sentinel Mountain was found, only hiking pages.",
+  "nh_wetworks_area": "Only one page about the Wetworks Area; the others are a single-boulder page and the parent Blair Woods page.",
+  "nh_right_side": "Too thin once approach text was cut (under 60 words)."
+ }
+}

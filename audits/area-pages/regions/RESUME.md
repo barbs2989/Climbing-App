@@ -47,6 +47,24 @@ strip are formation-only, so a region needs only `blurb`.
   routes ..."); apply never overwrites, so ours were kept out. Re-apply those batches with --overwrite only if the owner wants
   the researched text instead (ids: job tmp verify-t20.txt).
 
+## Tier 10-19 climbs (started 2026-12-23, branch `area-pages-regions-tier10`)
+- Snapshot REFRESHED 2026-12-23 (tools/snap, generatedAt 1797522547110) so regions other sessions filled since 12-09 drop out.
+- Inputs: `node tools/build-regions.cjs 10 19 t10.json` = 1,986 regions, split 6 per batch = r888-r1218 (job 5a7dd218 tmp `inr/`,
+  split + prompts by job tmp `split.cjs`; prompts `prompts/pNNN.txt` = the p885 prompt with paths swapped; agents are told to read them).
+- Research: Sonnet agents, 3 batches each, 8 at a time. Same review, lint, precheck, apply, verify steps as tier 20-49.
+- Research + review COMPLETE 2026-12-23: all 331 batches r888-r1218 = 711 written, 1,275 skipped (yield ~36%). Full lint clean,
+  every batch prechecked to 0 hits. Reviewer cuts are recorded in `tools/fix-tier10-w*.cjs` (w1-w67; never re-run one).
+  Extra skip rules used this tier: a seasonal closure covering half the year or more; private land "tolerated"/permission/waiver;
+  a source whose coordinates disagree with ours; a name that is an initialism (TMI, TWA, OSHA: the SHOUTS check refuses it);
+  blurbs that fall under 60 words once approach/gear advice is cut.
+- DB write ALL DONE 2026-12-24 13:44 (331 batches; the 12-23 run died almost at once, and the 12-24 one was killed for low memory
+  while queued at r1179, then resumed from its done file). VERIFIED: 711 of 711 match live, 0 differ.
+  Two refusals (ca_d_half_dome, wa_monte_cristo_group) were a temporary Wikipedia fetch failure and went in on a retry. SummitPost
+  answers this machine 403, so those two were copy-checked against their Wikipedia pages only.
+- Tier 5-9 climbs (r1219-r1487) is being done by another session in worktree area-pages-regions-tier5.
+- Owner decisions (both DONE by the peer session, commit 75f4143fd, which reports the owner's yes came to it directly):
+  48 AZ stat blurbs overwritten, 13 "Online access check" paragraphs removed.
+
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
 - Tier >=100 climbs: 1,494 regions = r001–r249 (inputs rebuilt by `tools/build-regions.cjs 100 1000000000`,

@@ -1,0 +1,22 @@
+{
+ "nh_wm_evans_notch": {
+  "_expect": {
+   "name": "Evans Notch",
+   "region": "New Hampshire"
+  },
+  "blurb": "Evans Notch is a New Hampshire climbing area northeast of North Conway. Most of the climbing is bolted sport, with a few trad lines, and grades run from 5.10 to 5.12 in roughly even shares. Many of the bolted lines are long. Wild River Crag holds the most climbs; the rock there is granite, the face looks east and catches the morning sun, and the afternoons can turn chilly. Laughing Lion adds a smaller group of routes. The area climbs in summer and fall.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105973180/wm-evans-notch",
+    "https://www.mountainproject.com/area/105973185/wild-river-crag"
+   ]
+  }
+ },
+ "_skipped": {
+  "nm_cox_canyon": "only one passing mention of Cox Canyon found (a Waterflow page comment); no fetched page describes the area, so no second page",
+  "nm_lower_juan_tabo_canyon": "wrapper region that holds only one other input region (Left Side); Left Side is written instead",
+  "nm_questa_dome": "Second source is a tourism page.",
+  "nm_lower_walls": "Sources are the parent canyon page and one wall page; no page about the region itself.",
+  "nm_left_side": "Sources are the parent canyon page and one sub-area page; no page about the region itself."
+ }
+}
