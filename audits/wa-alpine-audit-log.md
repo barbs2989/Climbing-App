@@ -43918,3 +43918,50 @@ Also confirmed independently (bears on the above, no action): Big Kangaroo's own
 "conservative" 8,280 ft figure some sources still carry.
 
 Next batch continues id-ascending from `wa_big_kangaroo_kearney_thomas`.
+
+## 2026-12-24 — Pass 10, Batch 648
+
+Seven routes across 3 peaks, continuing id-ascending from `wa_big_kangaroo_kearney_thomas`:
+Big Kangaroo (Skinny Start, Walkabout, West Face), Big Snagtooth (West Ridge), Big Snow
+Mountain (East Buttress, East Ridge/Hardscrabble, North Slope/Dingford).
+
+**Fixed (1):** `wa_big_snagtooth`'s area `elevation_ft` was stale at 8,379 ft — a 2023 ground
+survey (countryhighpoints.com, 8,374.3 ft ±0.1) and Wikipedia's Snagtooth Ridge article both
+give 8,374 ft, and our own route row (`wa_big_snagtooth_west_ridge.high_point_ft` and its
+summit waypoint's `elev` field) already carried that corrected figure — only the area row,
+plus a stale duplicate `elevFt` key inside that same waypoint object, still said 8,379.
+
+**Clean (2):** `wa_big_kangaroo_west_face`'s FA (Fred Beckey, Helmy Beckey, Walt Varney, June
+21 1942) confirmed via Mountain Project and a Beckey Waddington-trip account of the same
+week's first ascents on Kangaroo Ridge. `wa_big_snow_mountain_north_slope_dingford_route`'s
+gain_ft (5,280) matches SummitPost's figure exactly, and its dist_km (9.7, read as one-way)
+doubles to ~12 mi round trip, matching SummitPost's stated 12-13 mi RT; elevation (6,680)
+independently confirmed via Wikipedia/SummitPost.
+
+**Flagged for human review (4):**
+- `wa_big_kangaroo_walkabout`: the stored FA roster (Mark Allen, Mike Pond, Matt VanBein,
+  David Elder, Jon Schrock, Aug 2012) may conflate the AAJ report's byline with the actual
+  climbing party — the AAJ article "Big Kangaroo, south face, Walkabout" is credited to Mark
+  Allen, but describes the climbing team itself as just Pond/VanBein/Elder/Schrock (4, not
+  5). Could not fetch the full AAJ article text this run (its host isn't on this session's
+  network allowlist) to settle whether Allen climbed or only wrote it up. Everything else
+  about the route (9 pitches, 850 ft, Aug 2012 bivy, Beckey-Tate descent) matches the AAJ
+  summary exactly.
+- `wa_big_snagtooth_west_ridge`'s FA: the only primary source found (a 1948 AAJ note on the
+  Sept 29, 1946 Beckey/O'Neil/Welsh ascent) describes the line as a gully-and-rib system on
+  the peak's southwest face, not explicitly a west ridge — unclear whether that's the same
+  line as today's modern standard "West Ridge" route or a different one on the same peak;
+  needs a Beckey guidebook check, not a guess.
+- `wa_big_snow_mountain_east_buttress`'s FA (Jeff Dial, Don Williamson, May 11 1971, NCCS
+  III 5.7 A1) couldn't be corroborated anywhere searchable — consistent with the pattern on
+  other obscure 1970s Cascades first ascents in this catalog; left as an unverified gap, not
+  a contradiction.
+- `wa_big_snow_mountain_east_ridge_hardscrabble_route`'s round-trip distance disagrees across
+  three readings: Mountaineers.org's own route page states 16 mi RT; our stored dist_km
+  (20.1, read as one-way) doubles to ~25 mi, which matches our own `watch_out` text verbatim
+  ("roughly 25-mile round trip"); other sources (SummitPost, Peakery) give shorter figures
+  (8-9.7 mi) that look like a different, shorter approach variant. The spread plausibly
+  reflects the Dingford Creek gate closure adding mileage over time rather than a single
+  wrong number, but it's too unsettled to pick one without a current trip report.
+
+Next batch continues id-ascending from `wa_big_snow_mountain_north_slope_dingford_route`.

@@ -2,7 +2,7 @@
   "scope_definition": "routes.discipline IN ('alpine','mountaineering') AND routes.id LIKE 'wa_%' AND routes.area_id IN (SELECT id FROM areas WHERE area_type = 'peak'), ordered by routes.id ASC",
   "scope_note": "area_type = 'peak' excludes crags/walls (e.g. The Dikes, Summertime Crag) that carry an alpine/mountaineering discipline tag but are actually short cragging routes, not mountaineering objectives \u2014 out of scope per audit instructions.",
   "pass": 10,
-  "last_processed_id": "wa_big_kangaroo_kearney_thomas",
+  "last_processed_id": "wa_big_snow_mountain_north_slope_dingford_route",
   "total_in_scope_last_count": 749,
   "total_wa_alpine_or_mountaineering_tagged": 854,
   "pass_note": "wa_beyond_redlining, wa_big_craggy_peak_scramble, wa_big_four_mountain_northwest_ridge and wa_big_four_mountain_spindrift_couloir audited clean -- FAs confirmed exactly via Mountain Project/Wikipedia/AAC journal, elevations either the current LiDAR figure (Big Craggy, 8478) or within normal cross-source spread (Big Four, 6170 vs a 6160-6180 range). Flagged (3): wa_big_four_mountain_tower_route's FA (Guydelkon/Miller, July 25 1972) could not be corroborated anywhere -- AAC/MP/SummitPost return only other, different Big Four lines -- needs a Beckey guidebook check; wa_big_kangaroo_going_down_under (and its 'Skinny Start' variation) are absent from Mountain Project's own Big Kangaroo area page, though an AAC article independently confirms MP's index is simply incomplete for this face (it also omits the real route Walkabout), so this is a sourcing gap rather than a contradiction -- the FA (Elder/Pond/VanBein, 2012) is still unconfirmed; wa_big_kangaroo_kearney_thomas's pitch count (stored 7) didn't clearly match a garbled MP table reading of 8 -- too unreliable a source to fix on. Full detail in audits/wa-alpine-audit-log.md. Next batch continues id-ascending from wa_big_kangaroo_kearney_thomas.",
@@ -12940,6 +12940,25 @@
       "clean": 4,
       "sql_file": null,
       "note": "wa_beyond_redlining, wa_big_craggy_peak_scramble, wa_big_four_mountain_northwest_ridge and wa_big_four_mountain_spindrift_couloir audited clean -- FAs confirmed exactly via Mountain Project/Wikipedia/AAC journal, elevations either the current LiDAR figure (Big Craggy, 8478) or within normal cross-source spread (Big Four, 6170 vs a 6160-6180 range). Flagged (3): wa_big_four_mountain_tower_route's FA (Guydelkon/Miller, July 25 1972) could not be corroborated anywhere -- AAC/MP/SummitPost return only other, different Big Four lines -- needs a Beckey guidebook check; wa_big_kangaroo_going_down_under (and its 'Skinny Start' variation) are absent from Mountain Project's own Big Kangaroo area page, though an AAC article independently confirms MP's index is simply incomplete for this face (it also omits the real route Walkabout), so this is a sourcing gap rather than a contradiction -- the FA (Elder/Pond/VanBein, 2012) is still unconfirmed; wa_big_kangaroo_kearney_thomas's pitch count (stored 7) didn't clearly match a garbled MP table reading of 8 -- too unreliable a source to fix on. Full detail in audits/wa-alpine-audit-log.md. Next batch continues id-ascending from wa_big_kangaroo_kearney_thomas."
+    },
+    {
+      "batch_number": 648,
+      "date": "2026-12-24",
+      "pass": 10,
+      "route_ids": [
+        "wa_big_kangaroo_skinny_start",
+        "wa_big_kangaroo_walkabout",
+        "wa_big_kangaroo_west_face",
+        "wa_big_snagtooth_west_ridge",
+        "wa_big_snow_mountain_east_buttress",
+        "wa_big_snow_mountain_east_ridge_hardscrabble_route",
+        "wa_big_snow_mountain_north_slope_dingford_route"
+      ],
+      "confirmed_errors_fixed": 1,
+      "flagged_for_human_review": 4,
+      "clean": 2,
+      "sql_file": "audits/sql/2026-12-24-batch-648.sql",
+      "note": "Fixed: wa_big_snagtooth area elevation_ft (8379 -> 8374, matching a 2023 ground survey and Wikipedia, and already matching the route's own high_point_ft/waypoint elev) plus the same stale 8379 inside that route's waypoints JSON (elevFt key on the summit waypoint). Clean: wa_big_kangaroo_west_face (FA confirmed via MP + Beckey Waddington trip account) and wa_big_snow_mountain_north_slope_dingford_route (gain_ft and dist_km both independently check out against SummitPost). Flagged (4): wa_big_kangaroo_walkabout's FA roster may wrongly include the AAJ report's author (Mark Allen) as a 5th climber alongside the 4-person party the same article describes; wa_big_snagtooth_west_ridge's 1946 FA source describes a southwest-face gully/rib line, not explicitly a west ridge, so it is unclear whether that is the same route as today's standard line; wa_big_snow_mountain_east_buttress's 1971 FA (Dial/Williamson) is uncorroborated anywhere searchable; wa_big_snow_mountain_east_ridge_hardscrabble_route's round-trip mileage disagrees across three readings (16mi Mountaineers.org, ~25mi from our own stored dist_km doubled plus our own prose, 8-9.7mi SummitPost/Peakery for a shorter variant) -- too unsettled to pick one."
     }
   ],
   "outage_runs": [
