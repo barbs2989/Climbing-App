@@ -7,6 +7,9 @@ import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+
+assertQuietBox("probe-saved-kinds.mjs");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const OUT = process.argv[2] || ".";
