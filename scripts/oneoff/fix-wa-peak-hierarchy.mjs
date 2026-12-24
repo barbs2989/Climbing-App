@@ -1,3 +1,5 @@
+// RETIRED 2026-12-24. Kept as the record of a finished job; run again it would put old text back over later corrections.
+console.error("retired: this finished job writes to the live database with no dry run and no undo file"); process.exit(1);
 // One-off data repair executing supabase/migrations/0027_fix_wa_peak_hierarchy.sql via the
 // PostgREST REST API (no direct psql access available). See that migration for the full
 // rationale. Idempotent: re-running after a partial success just re-applies the same parent_id

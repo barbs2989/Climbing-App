@@ -18,14 +18,12 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
 
 **The short version.**
 
-1. Fifteen small bugs a climber can hit today. One is six days old: a job script removed the Cascade Pass
-   pin from the Ptarmigan Traverse.
+1. Done 2026-12-24 (the fifteen small bugs, starting with the Cascade Pass pin on the Ptarmigan Traverse).
 2. Done 2026-12-24 (the audits read every row).
 3. Done 2026-12-24 (writes keep to one a second whatever a script does, and the names guard sees a value read too
    early inside a callback that runs during the render).
 4. Done 2026-12-24 (the instructions every session starts from).
-5. About twenty retired scripts can still overwrite live climbs if run by mistake, and one leftover file
-   generates a "wipe the catalog" script.
+5. Done 2026-12-24 (the retired scripts that could still write stop at their first line; the listed leftovers are gone).
 
 After those come the projects: one way to save, one home for each rule, one tool for deleting or merging a
 place, one skeleton for a data job. The largest job, breaking up `App`, is last and needs your decision.
@@ -33,86 +31,6 @@ place, one skeleton for a data job. The largest job, breaking up `App`, is last 
 ---
 
 ## Group 1: do first. Small and safe, one pull request each
-
-### 1. Bugs a climber (or you) can hit today
-
-Found while reading; each was checked. The last column says how.
-
-| # | What a person sees | Where | Checked |
-|---|---|---|---|
-| a | **The Ptarmigan Traverse lost its Cascade Pass pin and stores its trailhead twice**, since 2026-12-17. The job script that rewrote its pins looked each one up by the start of its name, and "Cascade Pass" matched "Cascade Pass Trailhead" first. The script's saved before-values still hold the lost pin (Cascade Pass, 48.4683, -121.06). | the climb's stored pins; written by `fix-ptarmigan-traverse.mjs` | Live, in the public snapshot of 2026-12-23 |
-| b | **Alpine Conditions raises a red "verglas" warning with no freezing-level reading**, when the forecast has rain the day before but no freezing-level hours. It errs on the cautious side, but the tab's rule is to state nothing it did not read. | `lib/alpineConditions.js` (the `verglas` line in `dayFlags`) | By running the function |
-| c | **Eleven peaks show two different heights** depending on which tick list you open (Rainier 14,406 and 14,411; Whitney 14,505 and 14,491; nine more). | `lib/lists.js` | In the code |
-| d | **A star rating added by editing a log is not counted in lists, sorting or the star filter** until someone else rates the same climb. The route page itself is right. | `supabase/migrations/0294_route_star_ratings_persist.sql` (`climb_logs_refresh_stars`) | In the code; not run |
-| e | **"Your contributions" says "Nothing yet"** while your rows are still loading, and again if the read fails. | `src/components/Contributions.tsx` (the line that builds `list`) | In the code |
-| f | **"Unblocked" can be shown with nothing sent.** Unblock someone right after blocking them (or after the block list failed to refresh) and the name disappears with "unblocked", but the block is still in force and is back on the next open. | `src/components/BlockedClimbersSheet.tsx` | In the code |
-| g | **@mention suggestions in a group post disappear** as soon as you type a digit, an underscore or an accented letter, though usernames allow digits and underscores. | `ClimbMatchCore.jsx` (`groupMentionMatch`) | In the code |
-| h | **The profile share sheet offers a "public link"** to `climbmatch.app/climber/…` with a Copy button, then says below that the link does not open a profile page. | `lib/ShareCard.jsx` | In the code |
-| i | **The Near Me map drops apostrophes and "&"** from place names ("Devil's Lake" is drawn "Devils Lake"). | `src/ringLayout.ts` | In the code |
-| j | **My Lists writes dates in US order ("Jul 4, 2026") whatever date format you chose in Settings.** Six other screens use your setting; this one builds the date by hand. | `lib/ListsManager.jsx` (`fmtDay`) | In the code |
-| k | **"No routes match" leaves out one sentence** when only a maximum-elevation filter is set. The filter list is typed in four places and one copy is short. | `src/components/RouteFinderPanel.tsx` | In the code |
-| l | **Sorting by grade inside an ice, mixed, aid or snow grade search uses a different number than the filter.** The filter reads the climb's ice (or mixed, aid, snow) grade; the sort always reads its headline grade, so a climb with a rock grade and an ice grade lands out of place. | the route finder function `routes_in_subtree` (newest copy: migration 0670) | In the code |
-| m | **Waterfall ice and crag mixed climbs are laid out as crag pages but look for partners the peak way.** The route page decides "is this a crag climb?" in two places; one was updated on 2026-12-02 and the other still says "same test". | `RouteDetail.jsx` (`cragOnly` and `_isCragR`) | In the code |
-| n | **Two climbs are named with a double quote where an apostrophe belongs**: `Geller"s Spoon` (Kentucky) and `Bag of Benji"s` (Utah). | catalog data | All 317,182 climbs in the public snapshot of 2026-12-22 |
-| o | **The accessibility-report alert email tells you to open "Menu → You → Review"**, a path removed on 2026-11-23. | `supabase/functions/notify-accessibility-report/index.ts` | In the code |
-
-Row a is the only one of its kind: a scan of every climb's pins in the public snapshot (317,183 climbs,
-2,237 of them with pins) found no other climb that stores the same pin twice under the same type.
-
-Three more are one-line fixes that cannot fire today: the Add a climb sheet would say "Couldn't submit"
-after a successful submit if its follow-up step ever threw; one line in `ClimbMatch.jsx` (`_notifRequests`)
-builds a key before checking the row exists; and the link-ups panel reads `route.id` one line before its
-own "is there a route?" check.
-
-**Done looks like:** each row fixed in its own small change, and the guard for its area extended where one
-exists. Row e is exactly the "a failed read must not read as empty" class, and the guard meant to catch it
-(`scripts/check-overlay-absence.mjs`) passes that sheet on a hand-written note that is not true.
-**Size:** small each. **Risk:** low. **Can start now.**
-**Note item:** Fix the bugs in the table under item 1 of `docs/codebase/cleanup-priorities.md`, one small
-pull request each, starting with the Ptarmigan Traverse pin (restore it from the saved before-values).
-
-### 5. Delete the leftovers, and disarm the old scripts that can still write
-
-Files are named here without their folder path on purpose (see "Using this list").
-
-**Retired scripts that still write to the live database.** About twenty early job scripts (July and August)
-write on a bare run: no dry run, no undo file, and none of the checks added since (locked fields, copied
-text, trip-plan shape). They are finished. Examples: `apply_enrich.mjs` and three siblings plus
-`fix_waypoint_types.mjs` in `enrichment-wip`; `apply_regions.mjs`, `apply_burgundy_spire_fix.mjs`,
-`fix-wa-peak-hierarchy.mjs`, `fix-disappointment-cleaver-track.mjs` and the `import-phase2-…` pair among the
-one-off scripts; `apply_enrichment.py` in the July archive, whose archived runbook still gives a paste-ready
-command for one of them. Run again by mistake they would put July's text back over what has been corrected
-since. Three old probes also give a throwaway account admin rights on the live project in order to test
-an admin screen. You decided on 2026-11-26 that one-off scripts stay as the record of data work, so keep
-the files and make them unable to run: one line at the top that stops with "retired".
-
-**Leftovers nothing uses:**
-
-- **`gen-seed-utah.cjs`** (in `supabase`): generates a SQL file that begins
-  `truncate routes, areas restart identity cascade`, which would empty every climb and area. It cannot run
-  today because its input files are gone, but it has no reason to exist. `gen-seed-lcc.cjs` has the same
-  missing inputs, `seed-lcc.sql` (484 KB) is used by nothing, and `gen-seed.cjs` reads from a file that no
-  longer holds what it reads. Keep `seed.sql`: the migration replay uses it.
-- **Five scripts from the July batch work** at the top of the scripts folder (three `.py`,
-  `find_unenriched_peaks.js`, `rebuild_phase3_batch.js`); two hard-code a temporary folder from a session
-  long gone.
-- **The edge function `approve-gps-submission`**: nothing calls it since migration 0397 moved approval into
-  the app.
-- **The guard `check:hooks`** (`check-hooks-rules.mjs`): ESLint now enforces the same rule in every build. I
-  fed ESLint the four mistakes that guard exists to catch and it reported all four.
-- **The guard `check:sun-times`** and the function it tests (`sunRiseSet` in `lib/conditionsScore.js`): no
-  screen has shown those times since 2026-11-25.
-- **Old branches in `.github/workflows/render-guards.yml`** for pull requests: the workflow only runs on a
-  timer now.
-- **Stale notes:** the comment in `eslint.config.js` about a suppressions file that was removed in October;
-  `supabase/README.md`, which still calls migrations 0001 to 0014 "the authoritative schema reference".
-
-**Size:** small. **Risk:** low; `check:guard-wiring` will insist the command index is updated in the same
-change. **Can start now.**
-**Note item:** Do item 5 of `docs/codebase/cleanup-priorities.md`: put a "retired" stop at the top of the
-early job scripts that still write to the database with no dry run or undo file, and delete the listed
-leftovers (the seed generators, the five July scripts, `check:hooks`, `check:sun-times`, the unused edge
-function, the stale notes).
 
 ### 6. Finish removing the sample content
 
@@ -149,7 +67,7 @@ explanation. The copies do not agree on how a failure is detected: the pace save
 returned error but not a thrown one, while most handlers in `App` do the reverse.
 
 **Why it matters:** this is where "I saved it and it's gone" comes from. Most copies are right; the problem is
-that each new one has to be right again by hand. Rows f and e of item 1 are two that were not.
+that each new one has to be right again by hand. Two that were not were fixed on 2026-12-24.
 **Done looks like:** one small helper that every save goes through: it applies the change, sends it, undoes it
 on failure, and shows one consistent message. `lib/inflight.js` (added 2026-12-17 to stop double-taps filing
 twice) shows the shape: one wrapper at the place the write is made, used by 25 inserts.
@@ -170,14 +88,14 @@ The same rule is written out in several places, and the copies have started to d
   around, fell, hung, project) is typed in 7 places as 3 different lists: four database functions in two
   spellings, and three lists in the app, one of which lacks two entries, so the résumé and the sends chart
   added this week each put one back by hand.
-- **Peak heights:** typed once per tick list, which is how item 1c happened.
-- **Dates:** a "format this day" helper is defined in 7 files; one ignores the climber's setting (item 1j).
+- **Peak heights:** typed once per tick list, which is how eleven peaks came to show two heights (fixed 2026-12-24; `check:list-summit-audit` now holds it).
+- **Dates:** a "format this day" helper is defined in 7 files; the one that ignored the climber's setting was fixed on 2026-12-24.
   Month names are typed as a table in 13 files.
 - **"Which season is this month"** is written three times; the discipline label four times over three tables.
 - **"Who is signed in":** a helper exists and is used 7 times; the long form is written out 23 times.
 - **"Not blocked, and not me"** (a safety rule) is repeated 9 times in the partner search.
-- **"Is this a crag climb?"** is decided twice on the route page, and the two disagree (item 1m).
-- **The route finder's filter list** is typed in four places; one is short (item 1k).
+- **"Is this a crag climb?"** was decided twice on the route page, and the two disagreed (one test since 2026-12-24).
+- **The route finder's filter list** was typed in four places, one of them short (one list since 2026-12-24).
 
 **Why it matters:** two heights for one peak, or a distance that differs by screen, is what a climber sees
 when copies drift. **Done looks like:** one function or one table for each, imported everywhere; the guard for
@@ -232,7 +150,7 @@ different step wrong:
   a bare run writes and `--dry` previews; 113 have no switch at all.
 - A few save the undo file only after writing, or report success when the re-read after writing failed.
 - One writes five rows at a time at once; the shared helper now queues them one a second.
-- Item 1a happened this way: a 55-line script with its own lookup rule, and nothing that compared the pin
+- The Ptarmigan Traverse lost its Cascade Pass pin this way (put back 2026-12-24): a 55-line script with its own lookup rule, and nothing that compared the pin
   list before and after.
 - Whole families are near-copies of one script: 108 `fix-…` review scripts for area pages, about 40 "apply"
   scripts, 9 copies of the pin-repair engine, 16 copies of one research runner that differ only in the list
@@ -368,7 +286,7 @@ sample from the nightly snapshot and drop them.
 - The desktop layout finds pop-ups by matching the text of their inline styles (63 such rules in
   `lib/wideLayout.js`), so a pop-up spelled slightly differently is silently missed.
 - An on/off switch is written out in 9 files; there is no shared one.
-- "Still loading", "nothing here" and "could not load" are decided screen by screen; item 1e is what happens
+- "Still loading", "nothing here" and "could not load" are decided screen by screen; "Your contributions" (fixed 2026-12-24) is what happens
   when one screen forgets.
 
 **Done looks like:** one pop-up frame, one switch, and one small block that every list uses to say
@@ -471,19 +389,19 @@ one of them is the subject of real work.
   replayed into production on merge. The bulk also stopped growing: of the last 100 migrations, 84 change only
   structure and 1 only data.
 - **Making the guards faster.** They already run in under three minutes.
-- **Rewriting the finished one-off scripts.** They are records. Item 5 disarms the few that are dangerous and
+- **Rewriting the finished one-off scripts.** They are records. The few that were dangerous stop at their first line since 2026-12-24, and
   item 10 changes how the next one is written.
 
 ## What is good, and worth keeping as the model
 
 - **Failed reads are treated as failures.** Almost every read keeps a separate "could not load" flag, so an
-  outage does not look like an empty account. Item 1e is the exception that shows the rule.
+  outage does not look like an empty account. "Your contributions" was the exception that showed the rule, until 2026-12-24.
 - **The type checker and linter are at zero**, with no "any" anywhere and every exemption explained.
 - **Small, single-purpose modules with their own guard**, such as `lib/targetAsk.js`, `lib/fixFilter.js` and
   `lib/itineraryShape.js`.
 - **The shared database helper for scripts** (`scripts/lib/supabase-env.mjs`): paced, paged, refuses a write
   that did not change exactly one row. Nine in ten job scripts that write use it.
-- **Data jobs that save an undo file, then re-read to confirm.** It is the reason item 1a can be put right.
+- **Data jobs that save an undo file, then re-read to confirm.** It is the reason the lost Cascade Pass pin could be put back.
 - **The newest database functions** pin their search path and state who may call them, every time.
 - **Few moving parts:** 6 runtime dependencies.
 
@@ -505,7 +423,7 @@ one of them is the subject of real work.
 - **What the readers raised.** 1,840 findings (209 marked high) and 718 possible bugs. The lead reviewer went
   through every high finding and every possible bug, checked each claim that reached this page at its line of
   code, and dropped or corrected the ones that did not hold. Most possible bugs were in finished scripts or
-  superseded migrations, or were not bugs; the ones that are live are in item 1.
+  superseded migrations, or were not bugs; the ones that were live were fixed on 2026-12-24.
 - **Machine checks.** Size and shape of every app file; repeated code; unused exports and unused database
   functions; the import graph; what loads on first open; a statement-by-statement census of the migrations
   and of the 596 data-fix SQL files (20,734 statements; none updates or deletes without a condition); which
@@ -513,9 +431,9 @@ one of them is the subject of real work.
 - **Live checks.** The 1,000-row limit was measured against the production database on 2026-12-17 (five small
   reads). Climb names and stored pins were checked against the public nightly snapshot (2026-12-22 and
   2026-12-23), which needs no database access. Build times come from the last 60 runs of the build on GitHub.
-- **Experiments.** ESLint was fed planted mistakes to see what it reports (item 5); a trial check was run on
+- **Experiments.** ESLint was fed planted mistakes to see what it reports (item 5, done); a trial check was run on
   today's code and on the code from the day before a known crash (item 3, done); the alpine conditions function was
-  run on a made-up forecast (item 1b); two old measuring scripts were run as they are (item 12). Nothing was
+  run on a made-up forecast (item 1, done); two old measuring scripts were run as they are (item 12). Nothing was
   written into the repository for them.
 - **Limits.** In long data files (lists of several thousand rows inside one statement) readers read every
   statement but skimmed the row values; those were machine-checked for shape instead. Sixteen files that are

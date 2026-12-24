@@ -43,7 +43,6 @@ npm run check:dup-attrs # a declaration written TWICE: the later wins, the earli
 npm run check:field-outline # every text field (input, textarea, select) is outlined in C.field, never C.border — its outline is what shows where it is, so it needs 3:1 (in build)
 npm run check:no-module-scope-core-reads # a component core imports BACK must not read core at module scope — the bundle throws before React mounts (in build)
 npm run check:bottom-panels # a fixed panel at the bottom must RESERVE the space it covers (in build)
-npm run check:hooks# React hooks-rules violations (runs in build + CI)
 npm run check:back-button # the phone's Back button steps back inside the app (lib/backButton.js), and NO sideways swipe changes the page — removed 2026-11-18 (in build)
 npm run check:fix-filter # the "you are here" dot on every map (lib/fixFilter.js): which readings count, the dot smooths jitter standing still but keeps up walking, a coarse first fix frames its ring instead of zooming in (in build)
 npm run check:dead-props # props passed or declared but never read (runs in build + CI)
@@ -180,7 +179,6 @@ npm run check:pitch-discount # the climbing-time discount is bounded, and the pl
 npm run check:rappel-single-rope # the headline rappel count is the single-rope one (in build)
 npm run check:gain-floor-stated # a gain the route's own PINS contradict is stated (in build)
 npm run check:impossible-leg # ...and no leg prints a distance its own two pins make impossible (in build)
-npm run check:sun-times # sunRiseSet()'s sunrise and sunset match an ephemeris to the minute — longitude, equation of time and DST included (in build)
 npm run check:itinerary-shape # a trip plan is day by day or NOTHING, never prose (lib/itineraryShape.js), and every pipeline loader and trip-plan apply script still refuses prose (in build)
 npm run audit:itinerary-shape # does every LIVE trip plan follow that rule? fails on prose; reports gap days (service key)
 npm run audit:itinerary-gain-loss # do a trip plan's per-DAY gain and loss close (out-and-back climbs what it drops), keep a sane pace, and agree with the route? read-only, service key

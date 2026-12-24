@@ -7,8 +7,8 @@
 // plus two bug-shaped rules (no-restricted-syntax): a palette-function style spread uncalled (2026-11-18),
 // and the palette key C.blueSolid, renamed C.actionSolid (2026-11-24).
 // Every rule is an error. The JS app files get exactly these rules; src/ (TypeScript) also gets
-// typescript-eslint's `strict` set. Findings that predate this config are held in
-// eslint-suppressions.json — see scripts/check-lint.mjs for how that baseline only shrinks.
+// typescript-eslint's `strict` set. There is no baseline: the backlog reached zero on
+// 2026-10-28, and scripts/check-lint.mjs fails if a suppressions file comes back.
 // Everything else is left to the check:* guards, which target the failures this app actually ships.
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";

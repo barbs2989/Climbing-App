@@ -113,8 +113,6 @@ jobs:
       # idempotent, and `npm run build` below runs them again along with the rest.
       - name: Undefined references
         run: npm run check:refs
-      - name: Rules of hooks
-        run: npm run check:hooks
 
       # `npm run build`, NOT `npx vite build`. This step used to call the bundler
       # directly on the reasoning that "the two guards above already ran" — true

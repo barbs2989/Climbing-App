@@ -355,8 +355,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     its edit landed **by checksum** and restoring the file byte-identically. **Case 2 must PASS** —
     `\x00` written as an escape is the prescribed repair, so a guard flagging it would forbid its own
     fix.
-- **`check:hooks`** catches hooks called outside a component body — the #377 bug
-  (an invalid hook call inside a click handler). Also gated by `npm run build`.
+- **Rules of hooks** are ESLint's (`react-hooks/rules-of-hooks`, in `npm run lint`, run by the build). `check:hooks` did the
+  same job until 2026-12-24 and was removed once ESLint was shown to report the four mistakes it existed for, the #377
+  hook-in-a-click-handler included.
 - **`check:dead-props`** asks two questions of every component: does it destructure a prop
   it never references, and does a call site pass a prop it never destructures? The second
   is the runtime bug — `<Foo onSave={…}/>` where `Foo` reads `onSubmit` looks correct at
