@@ -98,6 +98,12 @@
   **By Route** (internal `route`; a crag route redirects to its area), **Everyone** (internal `anyone`). By Route can pick from a search, your saved objectives,
   recently opened routes (the 3 newest; up to 2 more behind a "Show N more" toggle), crew routes, or a country > state > crag drill-down.
 - **Saved vs listed, said where you tap** (owner 2026-11-14): Save area is private (`saved_areas`, owner-only): it adds the place to YOUR partner searches (*My climbs & areas*) but never lists you; a listing (`partner_areas`) is what other climbers see. The area page's Partners here card says so in one line under its *List me here* button (*Saving an area doesn’t list you — it only adds the place to your own partner searches*, owner 2026-12-17: the old *Saving the area is separate* read as if saving had nothing to do with partners), and the signed-in Save toast reads *Saved — only you see it, in Logbook › Saved* (`src/components/PartnersHereCard.tsx`, `toggleBookmark` in `ClimbMatch.jsx`).
+- **Skills for the discipline you pick** (owner, 2026-12-24, from a mockup): with a discipline chosen, each climber's card has a
+  *Trad skills · self-reported* block (`src/components/DisciplineSkills.tsx`) showing up to three of the skills saved on their
+  profile, and *+N more* opens the rest. Which skills belong to which discipline, and in what order, is `DISCIPLINE_SKILLS` in
+  `lib/disciplineSkills.js`. They come from one read for the cards on screen (`usePartnerSkills`), made only once a discipline is
+  picked; unread draws nothing and a failed read says so, never *None listed yet*. It filters and scores nothing. A climber the search
+  found who does not list the discipline and has none of its skills gets no block.
 - **Free this weekend, in Find partners** (owner, Gora audit 2026-10-28): your own *I'm free this weekend* switch sits in the You card (`freeWknd` / `onToggleFreeWknd` from App; `profiles.free_until`; the only place to set it since the Menu card's switch came out 2026-11-25), and climbers who switched it on lead the real list in their existing order, under a line saying how many (`data-free-weekend-count`). Chosen instead of an expiring "climbing today" post.
 - **The two halves are told apart** (owner 2026-12-16, mock-up approved: "a better distinction and separation between where
   the find a crew section is and where find a partner section is"). In the Crews tab's Find view a two-button **jump bar**

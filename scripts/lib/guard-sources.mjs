@@ -175,6 +175,8 @@ export const MOVED = {
     "src/components/ReportStats.tsx",
     "src/components/ItineraryEditor.tsx",
     "src/components/RealClimberRow.tsx",
+    // The searched discipline's skills on a climber's card in Find (2026-12-24).
+    "src/components/DisciplineSkills.tsx",
     // The match braid (2026-12-16): drawn by RealClimberRow and FullProfile, and as a mark on the Find page.
     "src/components/MatchBraid.tsx",
     "src/components/CommentMenu.tsx",
