@@ -1,0 +1,358 @@
+{
+ "wa_forbidden_peak_north_ridge": {
+  "cal": "Boston Basin permits are won via NPS's competitive early-access lottery; check current Boston Glacier crevasse conditions before committing to this route.",
+  "days": [
+   {
+    "n": 1,
+    "note": "Hike from the trailhead into Boston Basin and continue up to the high camps near 6,400 ft, carrying glacier and overnight gear.",
+    "hours": 4.5,
+    "miles": 3.6,
+    "title": "Approach to Boston Basin high camp",
+    "gainFt": 3000,
+    "lossFt": 0,
+    "packLb": 38,
+    "schedule": [],
+    "objective": "Reach Boston Basin high camp (~6,400 ft)"
+   },
+   {
+    "n": 2,
+    "note": "Rappel from Sharkfin Col onto the Boston Glacier, cross it roped for crevasses, then climb to a small exposed bivy notch on the ridge itself.",
+    "hours": 7,
+    "miles": 2,
+    "title": "Rappel to and cross the Boston Glacier, gain the North Ridge bivy",
+    "gainFt": 600,
+    "lossFt": 500,
+    "packLb": 32,
+    "schedule": [
+     {
+      "time": "Early AM",
+      "label": "Leave high camp"
+     },
+     {
+      "time": "~4 hrs in",
+      "label": "Reach Sharkfin Col rappel"
+     },
+     {
+      "time": "Midday",
+      "label": "Cross the Boston Glacier"
+     },
+     {
+      "time": "~6:30 PM",
+      "label": "Reach North Ridge bivy notch"
+     }
+    ],
+    "objective": "Reach the exposed bivy site low on the North Ridge"
+   },
+   {
+    "n": 3,
+    "note": "Climb the North Ridge's mixed snow, ice, and 5th-class rock to the summit pyramid, then descend the standard West Ridge notch and couloir back into Boston Basin and out to the trailhead.",
+    "hours": 13,
+    "miles": 3.4,
+    "title": "North Ridge to summit, descend West Ridge to trailhead",
+    "gainFt": 900,
+    "lossFt": 5200,
+    "packLb": 18,
+    "schedule": [
+     {
+      "time": "Early AM",
+      "label": "Break camp, start climbing"
+     },
+     {
+      "time": "~12:30 PM",
+      "label": "Summit"
+     },
+     {
+      "time": "Afternoon",
+      "label": "Descend West Ridge couloir"
+     },
+     {
+      "time": "Late afternoon/evening",
+      "label": "Hike out to trailhead"
+     }
+    ],
+    "objective": "Climb the ridge and hike out"
+   }
+  ],
+  "totalNote": "A serious 3-day route, not a simple single-camp climb: hike to a high camp, rope up to rappel and cross the remote Boston Glacier to a knife-edge bivy on the ridge, then climb to the summit and descend the standard West Ridge."
+ },
+ "wa_south_ridge_6": {
+  "cal": "Season is June to September.",
+  "days": [
+   {
+    "n": 1,
+    "note": "Hike the Boston Basin climbers' path to high camp at about 6,400 ft.",
+    "hours": 3.5,
+    "miles": null,
+    "title": "Hike in to Boston Basin high camp",
+    "gainFt": 3200,
+    "lossFt": 0,
+    "packLb": 40,
+    "schedule": [],
+    "objective": "Reach high camp at about 6,400 ft"
+   },
+   {
+    "n": 2,
+    "note": "Make an early start, approach via snowfields to the base of the South Ridge, and climb the 5 pitches to the top. Descend via the North Ridge back to camp, with one short rappel from fixed slings.",
+    "hours": 4.5,
+    "miles": null,
+    "title": "Climb the South Ridge",
+    "gainFt": 800,
+    "lossFt": 800,
+    "packLb": 16,
+    "schedule": [],
+    "objective": "Summit Aiguille de l'M and return to camp"
+   }
+  ],
+  "totalNote": "Two days: hike in to Boston Basin high camp, then climb the South Ridge and descend the North Ridge to camp."
+ },
+ "wa_south_spur": {
+  "cal": "Overnight camps (Easy Saddle, Perfect Pass, US Cabin Camp) require a North Cascades NP wilderness permit from the Marblemount Wilderness Information Center; best conditions on the south-face snowfield are typically July-August before it thins out.",
+  "days": [
+   {
+    "n": 1,
+    "note": "From the Hannegan Trailhead, cross Hannegan Pass, ford the Chilliwack River, and climb the old climbers' trail onto Easy Ridge to camp near Easy Saddle.",
+    "hours": 8.5,
+    "miles": 9,
+    "title": "Trailhead to Easy Ridge camp",
+    "gainFt": 4600,
+    "lossFt": 300,
+    "packLb": 42,
+    "schedule": [],
+    "objective": "Reach a camp near Easy Saddle on Easy Ridge"
+   },
+   {
+    "n": 2,
+    "note": "Traverse Easy Ridge, bypass the Imperfect Impasse cliff band (drop to ~4,400 ft and re-climb), and continue to Perfect Pass. From there, a long straightforward snowfield on the south face leads to the base of the south ridge, followed by an exposed but enjoyable Class 3-4 scramble along the ridge crest to the summit.",
+    "hours": 10,
+    "miles": 7,
+    "title": "Easy Ridge to Perfect Pass, climb the South Spur",
+    "gainFt": 3200,
+    "lossFt": 2600,
+    "packLb": 35,
+    "schedule": [
+     {
+      "time": "Morning",
+      "label": "Leave camp, cross Easy Peak, bypass the Imperfect Impasse",
+      "detail": ""
+     },
+     {
+      "time": "+7.75 hr total",
+      "label": "Reach Perfect Pass, drop overnight gear",
+      "detail": "Camp on the rock knoll north of the pass."
+     },
+     {
+      "time": "+0.5 hr",
+      "label": "South-face snowfield to the base of the south ridge",
+      "detail": ""
+     },
+     {
+      "time": "+1 hr",
+      "label": "Exposed Class 3-4 scramble up the south ridge crest to the summit",
+      "detail": "7,574 ft; often a foggy summit."
+     },
+     {
+      "time": "+0.75 hr",
+      "label": "Back down to the Perfect Pass camp",
+      "detail": ""
+     }
+    ],
+    "objective": "Bypass the Imperfect Impasse, reach Perfect Pass, and climb the south ridge to the summit"
+   },
+   {
+    "n": 3,
+    "note": "Descend from Perfect Pass toward Whatcom Pass (via the low east-side traverse or the Whatcom Glacier if conditions allow), then follow the Brush Creek/Chilliwack River Trail, crossing the river by cable car, to camp near US Cabin.",
+    "hours": 8.75,
+    "miles": 11,
+    "title": "Perfect Pass to US Cabin Camp",
+    "gainFt": 300,
+    "lossFt": 4400,
+    "packLb": 40,
+    "schedule": [],
+    "objective": "Descend to Whatcom Pass and out toward the Chilliwack River"
+   },
+   {
+    "n": 4,
+    "note": "Climb back up to Hannegan Pass and descend Ruth Creek to the trailhead.",
+    "hours": 5.5,
+    "miles": 9,
+    "title": "Out to the trailhead",
+    "gainFt": 2900,
+    "lossFt": 2000,
+    "packLb": 35,
+    "schedule": [],
+    "objective": "Hike out via Hannegan Pass"
+   }
+  ],
+  "totalNote": "A 4-day/3-night loop via Easy Ridge in and Whatcom Pass out — essentially the same approach as the Southwest Route, but the summit day climbs the exposed Class 3-4 south ridge crest directly rather than traversing the glacier. Roughly 37-39 mi round trip with over 10,000 ft of cumulative gain."
+ },
+ "wa_sherpa_peak_west_ridge": {
+  "cal": "Best late June through September once the Longs Pass approach and rock are snow-free.",
+  "days": [
+   {
+    "n": 1,
+    "note": "From the Longs Pass Trailhead, climb over Longs Pass (6,200 ft), drop to the Ingalls Creek basin, then climb back up talus and slab to a flat bivy spot near 'Table Rock' at treeline below Sherpa's west side. Most parties take 6-7 hours with overnight and rock gear.",
+    "hours": 6.5,
+    "miles": 7,
+    "title": "Approach to treeline bivy",
+    "gainFt": 3200,
+    "lossFt": 900,
+    "packLb": 35,
+    "schedule": [],
+    "objective": "Reach camp near 'Table Rock' (~7,400 ft) below the West Ridge"
+   },
+   {
+    "n": 2,
+    "note": "Leave camp before dawn, scramble to the base of the ridge, then climb 5-6 pitches (5.4 with a crux that feels more like 5.5) to the summit block. Reverse the ridge by rappel, then descend all the way back over Longs Pass to the trailhead — a long 12-14 hour day.",
+    "hours": 13,
+    "miles": 7.5,
+    "title": "Climb the West Ridge, descend, hike out",
+    "gainFt": 1300,
+    "lossFt": 4600,
+    "packLb": 30,
+    "schedule": [
+     {
+      "time": "4:30 AM",
+      "label": "Leave bivy",
+      "detail": "Head for the base of the West Ridge"
+     },
+     {
+      "time": "6:00 AM",
+      "label": "Rope up",
+      "detail": "Begin the 5-6 pitch ridge, mostly class 3-4 with 5.4 sections"
+     },
+     {
+      "time": "~11:00 AM",
+      "label": "Reach the crux pitch",
+      "detail": "Hand-crack/chimney pitch, feels closer to 5.5"
+     },
+     {
+      "time": "~1:00 PM",
+      "label": "Summit",
+      "detail": ""
+     },
+     {
+      "time": "4:15 PM",
+      "label": "Begin the descent",
+      "detail": "Rappel the summit block, reverse the ridge"
+     },
+     {
+      "time": "~9-10 PM",
+      "label": "Back at the car",
+      "detail": "Hike out over Longs Pass, often finishing by headlamp"
+     }
+    ],
+    "objective": "Summit via the West Ridge and return to the car"
+   }
+  ],
+  "totalNote": "A 2-day round trip: ~14.5 miles and ~4,300 ft gain total, with day 2 a long 12-14 hour push from bivy to summit and back to the car."
+ },
+ "wa_mount_meany_standard": {
+  "cal": "Olympic NP requires a wilderness camping permit (reserved in advance; Low Divide and Seattle Basin are not quota areas).",
+  "days": [
+   {
+    "n": 1,
+    "note": "An afternoon-start hike up the North Fork Quinault River trail through old-growth forest to the first night's camp. Easy grade, mostly flat river-valley walking.",
+    "hours": 4.8,
+    "miles": 4.8,
+    "title": "Hike in to Francis/Elip Creek Camp",
+    "gainFt": 800,
+    "lossFt": 0,
+    "packLb": 40,
+    "schedule": [],
+    "objective": "Reach Francis/Elip Creek Camp"
+   },
+   {
+    "n": 2,
+    "note": "The longest day of the approach: steady climbing up the North Fork Quinault valley to Low Divide, including a mandatory ford of the river. Parties note a long lunch/swim break at the ford and afternoon heat as the main slow-down factors.",
+    "hours": 9.3,
+    "miles": 10,
+    "title": "Push up-valley to Low Divide",
+    "gainFt": 2850,
+    "lossFt": 0,
+    "packLb": 40,
+    "schedule": [],
+    "objective": "Reach Low Divide Camp"
+   },
+   {
+    "n": 3,
+    "note": "A shorter, deliberately easy day to arrive at basecamp with time to rest before the summit push. Trail switchbacks into Seattle Meadows, then cross-country through heather meadows to a gravelly camp rib as high in the basin as possible.",
+    "hours": 4.8,
+    "miles": 6,
+    "title": "Climb to Seattle Basin high camp",
+    "gainFt": 1600,
+    "lossFt": 0,
+    "packLb": 40,
+    "schedule": [],
+    "objective": "Establish basecamp in Seattle Basin (~4,900 ft)"
+   },
+   {
+    "n": 4,
+    "note": "The technical crux day: an early start, a scree traverse to the Noyes-Meany col, and a short low Class 5 roped pitch with loose rock but good gear on the final push to the summit. Two rappels and a long scree/talus descent bring the party back to camp after dark.",
+    "hours": 14.5,
+    "miles": 5,
+    "title": "Summit day",
+    "gainFt": 1950,
+    "lossFt": 1950,
+    "packLb": 15,
+    "schedule": [
+     {
+      "time": "6:00 AM",
+      "label": "Leave high camp",
+      "detail": "Light alpine-start pack; rope and rack carried, camp gear cached."
+     },
+     {
+      "time": "~7:30 AM",
+      "label": "Reach the Noyes-Meany col",
+      "detail": "Ridge saddle gained via scree slopes above camp."
+     },
+     {
+      "time": "+1 hr",
+      "label": "Traverse scree to the Meany ridge",
+      "detail": "Loose, exposed cross-country traverse — the slowest non-technical section."
+     },
+     {
+      "time": "~11:00 AM",
+      "label": "Lead the roped pitch",
+      "detail": "Low Class 5.2 rock, loose but with good gear placements; one pitch."
+     },
+     {
+      "time": "12:00 PM",
+      "label": "Summit",
+      "detail": "~5.6 hrs camp-to-summit."
+     },
+     {
+      "time": "After dark",
+      "label": "Back at camp",
+      "detail": "Two rappels off the summit block plus the long scree descent make for a ~14.5-hr round trip."
+     }
+    ],
+    "objective": "Climb Mount Meany via the Noyes-Meany col and NE face, return to camp"
+   },
+   {
+    "n": 5,
+    "note": "A relaxed, later-starting day after the long summit push — sleep in, then descend back through Low Divide toward Sixteenmile Camp with leisurely stream-crossing breaks.",
+    "hours": 6.1,
+    "miles": 6,
+    "title": "Descend toward Sixteenmile Camp",
+    "gainFt": 0,
+    "lossFt": 300,
+    "packLb": 32,
+    "schedule": [],
+    "objective": "Reach Sixteenmile Camp"
+   },
+   {
+    "n": 6,
+    "note": "A long final day retracing the valley trail back to the car, often in showery weather; the biggest mileage day of the trip but on easy, well-graded tread.",
+    "hours": 7.8,
+    "miles": 12,
+    "title": "Hike out to trailhead",
+    "gainFt": 0,
+    "lossFt": 600,
+    "packLb": 30,
+    "schedule": [],
+    "objective": "Return to the North Fork Quinault trailhead"
+   }
+  ],
+  "totalNote": "A 6-day, ~42-mile round-trip backpack (roughly 9,300 ft of cumulative gain and loss) via the North Fork Quinault River and Seattle Basin, with a single long, technical summit day involving a low-5th-class pitch and two rappels."
+ }
+}
