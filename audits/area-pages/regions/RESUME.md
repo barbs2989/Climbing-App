@@ -83,7 +83,23 @@ strip are formation-only, so a region needs only `blurb`.
   Blue Hole Falls TN: 17 rows held "best guess" coordinates 70-90 km west of the falls; set to the falls (36.43362,-82.07639).
   No change needed: Jaybird Spur and Watson Park Creek (ours were right; the agents matched other places), Red Butte
   Canyon (crags are at the canyon mouth; no access text allowed anyway). Both CA/TN regions could now get a blurb.
-- Regions under 5 climbs: taken by another session 2026-12-24 (batches r1488-r1617).
+- Regions with 1-4 climbs: see below.
+
+## Tier 1-4 climbs (started 2026-12-24, branch `area-pages-regions-tier1`)
+- Census (12-23 snapshot): 1,978 regions without a blurb. SHORTLIST of 778 = real places (parks, canyons, peaks, broad regions);
+  the other 1,200 (single boulders, walls, corners of one crag, deep sub-areas, buildering) were NOT researched.
+- Batches r1488-r1523 = the first 216 of the shortlist, shallowest breadcrumb first: 41 written. Yield fell from 25% to 6%, so the
+  other 562 were cut to 115 hand-picked named ranges, parks, peaks and crags = r1524-r1543: 45 written (39%). The remaining 447 were
+  NOT researched. Totals: 331 researched, 86 written, 245 skipped. Sonnet agents, 3 batches each.
+- Reviewer cuts: `tools/fix-tier1-w*.cjs` (never re-run one). Same skip rules as 5-9, plus mostly-private land.
+- Data flags: az_tam_o_shanter pin is in Phoenix, the crags are near Kearny; al_bankhead_forest_thompson_creek_trail pin is ~80 km off
+  the Sipsey page of that name (34.33, -87.46); wy_granite_creek_towers pin (43.0046, -107.842) should be near 44.59, -107.56.
+- 2026-12-24: co_eldorado_canyon_state_park and co_beige_tube_area_the_narrows put back to our text (someone had added access text /
+  a named source; no ledger row says who). Undo file: rollbacks/rollback-two-restore-2026-12-24.json.
+- DB write DONE 2026-12-24: 86 written, VERIFIED 86 of 86 live. Three SummitPost-sourced entries were first refused as unread: SummitPost
+  refuses the checker's browser user agent but serves plain curl, so save the page (htmlToText) and pass `review.source_texts`.
+- apply-regions.sh now REQUIRES `SLOT=<own name>`: a hard-coded name made two sessions share, and release, one slot.
+- NEXT: nothing queued. Only the 447 + ~1,200 minor places are left, expected yield well under 10%.
 
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.

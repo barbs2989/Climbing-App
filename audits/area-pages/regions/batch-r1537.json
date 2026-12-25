@@ -1,0 +1,58 @@
+{
+ "mt_mt_wood": {
+  "_expect": {
+   "name": "Mt. Wood",
+   "region": "Montana"
+  },
+  "blurb": "Mt. Wood is a high Beartooth Range summit in Stillwater County, Montana, with east and west tops joined by a single ridge. Its steep north face, which carries permanent snowfields and rises about 2,000 feet above the moraine, is where the alpine climbing is, on a mix of rock, snow and ice. The south side is a long, strenuous hike and scramble with no technical climbing. The easiest window for climbing the peak runs from about mid-July to mid-September, and heavy snow can make it much harder. Late in the season, ice on the north face can be firm enough to call for ice tools and screws.",
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-wood/152108",
+    "https://mountainproject.com/area/123802402/mt-wood"
+   ]
+  }
+ },
+ "nv_cleve_creek_crag": {
+  "_expect": {
+   "name": "Cleve Creek Crag",
+   "region": "Nevada"
+  },
+  "blurb": "Cleve Creek Crag is a small cluster of white rock formations east of Ely in eastern Nevada. The climbing is top-roping at the 5.10 level, with traditional gear used to build the anchors. The rock can be sharp. Cleve Creek East is the easternmost of the formations. Most of its climbs are on the northwest face, the tops offer many options for protecting an anchor, and the walk off is easy.",
+  "review": {
+   "sources": [
+    "https://mountainproject.com/area/117595989/cleve-creek-crag",
+    "https://mountainproject.com/area/117596003/cleve-creek-east"
+   ]
+  }
+ },
+ "nv_white_mountains": {
+  "_expect": {
+   "name": "White Mountains",
+   "region": "Nevada"
+  },
+  "blurb": "The Nevada part of the White Mountains is about Boundary Peak, the highest point in the state, which stands at the northern end of the range close to the California line, in wilderness within Inyo National Forest. The climbing there is mountaineering and scrambling. The easiest way up Boundary Peak is a class 2 scramble, with a strenuous slog up scree above a high saddle and some minor scrambling near the top. The peak is made of quartz monzonite. The usual season runs from June to October, after the snow melts, while earlier in the year the ascent can become a snow climb.",
+  "review": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/Boundary_Peak_(Nevada)",
+    "https://www.summitpost.org/boundary-peak-nevada/150452"
+   ]
+  }
+ },
+ "nv_santa_rosa_range": {
+  "_expect": {
+   "name": "Santa Rosa Range",
+   "region": "Nevada"
+  },
+  "blurb": "The Santa Rosa Range lies roughly 25 miles north of Winnemucca in western Nevada and has outcrops of rhyolitic tuff, granite and basalt. Most of the established climbing in the range is on its eastern side, in Paradise Valley. Ice climbers head to Falls Canyon on the western side, where a waterfall forms the climb and the surrounding rock is a dark phyllite that looks much like shale. The canyon is a fairly popular short hike in summer and sees far fewer people in winter.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125301682/santa-rosa-range",
+    "https://www.mountainproject.com/area/125302365/falls-canyon"
+   ]
+  }
+ },
+ "_skipped": {
+  "nh_mount_major": "No usable second page: UKClimbing refused the fetch, the Mountain Project area text is one line, other pages are hiking only.",
+  "nh_mt_lowell_carrigain_notch": "Only one usable fetched area page; the rest are personal trip reports or a single-climb page."
+ }
+}
