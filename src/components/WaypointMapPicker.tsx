@@ -2,8 +2,8 @@ import { tx } from "../../lib/tapWords.js";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { C, wpDivIcon, wpPlaced, wpType } from "../../ClimbMatchCore.jsx";
-import { BaseLayerToggle, LocateButton, applyBaseLayer, layerSharpZoom, loadLeaflet, useFollowMe } from "../../lib/mapKit";
-import { POP_CLOSE, POP_CLOSE_MEDIA } from "../../lib/popupChrome.js";
+import { BaseLayerToggle, LocateButton, applyBaseLayer, layerSharpZoom, loadLeaflet, tipText, useFollowMe } from "../../lib/mapKit";
+import { FULL_PAD, POP_CLOSE, POP_CLOSE_MEDIA } from "../../lib/popupChrome.js";
 import type { Coord, Waypoint } from "./GPXMap.tsx";
 
 export interface WaypointMapPickerProps {
@@ -79,7 +79,7 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
       if(!w||w.lat==null||w.lng==null||isNaN(w.lat)||isNaN(w.lng))return;
       const isActive=i===activeIdx;
       const mk=L.marker([w.lat,w.lng],{icon:wpDivIcon(L,wpType(w),isActive?28:20,isActive?C.blue:null),keyboard:false});
-      mk.bindTooltip((w.type||"")+(w.name?": "+w.name:""),{direction:"top"});mk.addTo(map);markersRef.current.push(mk);
+      mk.bindTooltip(tipText((w.type||"")+(w.name?": "+w.name:"")),{direction:"top"});mk.addTo(map);markersRef.current.push(mk);
     });
   },[mapObj,waypoints,activeIdx,peakCoord,peakType]);
   /* Full screen takes focus, so Escape and a screen reader start inside it; leaving hands it back to the ⤢. */
@@ -99,7 +99,7 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
   const geoErr=me.err?<div style={{fontSize:11.5,color:me.asking?C.textSub:C.amber,marginTop:6}}>{me.err}</div>:null;
   if(fullscreen){
     /* Over the edit sheet it opens from (those sit at 100000), under the toast (Z_TOAST). */
-    return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Place the pin" onKeyDown={function(e){if(e.key==="Escape"){e.stopPropagation();exitFullscreen();}}} style={{position:"fixed",inset:0,zIndex:100001,background:C.bg,padding:12,display:"flex",flexDirection:"column",boxSizing:"border-box",overscrollBehavior:"contain",outline:"none"}}>
+    return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Place the pin" onKeyDown={function(e){if(e.key==="Escape"){e.stopPropagation();exitFullscreen();}}} style={{position:"fixed",inset:0,zIndex:100001,background:C.bg,padding:FULL_PAD,display:"flex",flexDirection:"column",boxSizing:"border-box",overscrollBehavior:"contain",outline:"none"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,marginBottom:9}}>
         <span style={{fontSize:14,fontWeight:700,color:C.text}}>Place the pin</span>
         <button type="button" onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>

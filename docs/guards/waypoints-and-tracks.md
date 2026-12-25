@@ -2073,3 +2073,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   and `WaypointList` draw every stored entry; the page was short because the DATA was (12 pins, 9 rows, Cub Lake
   filed second, no exit trailhead, Dome Peak typed Landmark so no summit pin). Its Dome Peak pin was RIGHT
   (8,913 ft of ground; Wikipedia's coordinate stands on 8,800).
+
+- **`check:map-kit`** (2026-12-25, the maps audit). Four faults the maps shared, each read off the source of every file that
+  loads Leaflet or MapLibre, so a new map is covered the day it is added:
+  1. **A read cached under a rounded box must ask for that box** (`snapBox`, `lib/geo.js`). `useNearbyAreas` and the four Fire map
+     reads keyed on 0.01 degrees and read the exact view. At zoom 16 a phone's view is 0.004 degrees tall, so two views side by
+     side were one key: measured on the live site at Index, zoom 16 to 17 sent no read and drew the same shared rings.
+  2. A full-screen map pads with `FULL_PAD` (or the safe-area insets), never a flat 12px, which sits under a phone's status bar.
+  3. `bindTooltip` draws HTML, so its text goes through `tipText`.
+  4. `loadLeaflet` removes a script tag that failed and tries again; it used to answer "failed" for the rest of the session.
+  **Cannot see:** whether a map renders. `scripts/oneoff/probe-maps-audit.mjs near|fail|route` walks a running app for that.
+  `useNearbyPeaks` and `useBackupPeakAreas` still key on a rounded box over an exact read, on purpose: their boxes are
+  fixed round an area and tens of miles wide, so a rounded edge changes nothing.
