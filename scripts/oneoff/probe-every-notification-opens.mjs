@@ -8,6 +8,8 @@
 //
 // Hand-run: writes fixture rows to production and deletes them. Nothing it writes is public: logs are friends-only or the
 // tapping account's own, comments sit on a friends-only report, the group is private.
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+assertQuietBox("probe-every-notification-opens");
 import { chromium } from "playwright-core";
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
