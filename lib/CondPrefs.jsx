@@ -1,3 +1,4 @@
+import { KM_PER_MI } from "./unitFactors.js";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { C, uTemp, uTempN, uTempIn, uTempDelta, uWind, uImp } from "../ClimbMatchCore.jsx";
 import { BAND_PREF, RAIN_PREF, TEMP_RANGE_PREF, WIND_RANGE_PREF, TEMP_BANDS, WIND_DEFAULT, WIND_FADE_UP, WIND_FADE_DOWN, RH_FULL_PCT, rhZero, AQ_LIMITS, resolveRange } from "./conditionsScore.js";
@@ -194,9 +195,9 @@ const SECTION = { borderTop: "1px solid " + C.border, paddingTop: 16 };
 const DOT = { display: "inline-block", width: 7, height: 7, borderRadius: "50%", background: C.green, marginRight: 6, verticalAlign: "middle" };
 // A step the climber can SEE: a whole degree C when metric, a whole degree F otherwise, and a whole km/h or mph.
 const snapTemp = function (f) { return uTempIn(uTempN(f)); };
-const snapWind = function (m) { return uImp() ? Math.round(m) : Math.round(m * 1.60934) / 1.60934; };
+const snapWind = function (m) { return uImp() ? Math.round(m) : Math.round(m * KM_PER_MI) / KM_PER_MI; };
 const stepTemp = function () { return uImp() ? 1 : 1.8; };
-const stepWind = function () { return uImp() ? 1 : 1.60934; };
+const stepWind = function () { return uImp() ? 1 : KM_PER_MI; };
 const SYNC_TEXT = {
   local: "Saved on this device. Sign in to keep it on your account.",
   loading: "Checking your account…",
