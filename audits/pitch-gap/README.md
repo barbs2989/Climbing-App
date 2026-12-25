@@ -110,3 +110,27 @@ a dozen times under other sessions' load; each time the run released the slot, w
 
 To finish: acquire the slot, then `apply.sh b449 b450 b451 b452 b453 b454` (the helper scripts live in the job's tmp dir;
 the steps are in section 3: scan-sources, validate, `enrich-approach-rappel-bivy.mjs --from batches/bNNN.json --pace 1000`).
+
+### Round 2 finished, round 3 lined up (2026-12-25)
+
+**b449-b454 are applied**: 90 routes (Wyoming and Yukon), each re-read after its write. Round 2 is complete. Before
+applying, every line was read and every stated grade, length and bolt count was checked against the saved text. Changed:
+two rappel tables removed (West Face, Lewis/Direen Variation: 38, 38 and 44 m drops, more than one rope reaches; South
+Gully: the two rappels belong to an optional continuation, the descent itself is a downclimb), South Buttress's rappel
+notes kept to one 70 m rope, one inferred crux flag removed, four notes reworded.
+`audit-multipitch-sections.mjs` still looked for a crag route's sections on Overview; crags have a Plan tab since #4238,
+so it now reads Plan for every route. All 90 show ROUTE BREAKDOWN and RAPPELS.
+
+**Round 3 is NOT started: 632 routes, `lists/b455.txt` .. `b486.txt`.** The trad crawl saved 5,656 more Mountain Project
+pages after round 2's worklist was built. 765 of them mention a second pitch; 632 of those are roped routes with two or
+more pitches, a table shorter than the count (all 632 have none), and text that names both pitch 1 and pitch 2. Mostly
+trad: UT 135, CA 98, NV 97, CO 73, AZ 35. Their context files are already in `~/dev/mp-data/_mp/_pitchtext/ctx/`, so
+there is no crawl, census or `build-worklist.mjs` to run. For each list: draft `batches/bNNN.json` with `BRIEF.md` (use
+the current checkout's path for the copy check), run `scan-sources.mjs`, `validate.mjs` and `stored-diff.mjs`, read the
+drafts, then `apply-all.sh` with the DB slot held (it applies every batch not in `applied.txt`).
+Rappel tables: one rope only, nothing over 37 m (`npm run audit:rappel-one-rope`).
+
+A drop of 31 or 32 m needs a 70 m rope, but `SINGLE_60_REACH` in `lib/rappels.js` is 32, so a table with every length
+stored prints "one 60 m rope" for it. South Buttress therefore keeps its 32 m in the notes and not in `lengthM`.
+
+The other gap routes have no pitch-by-pitch text on disk; each would need its own web research.
