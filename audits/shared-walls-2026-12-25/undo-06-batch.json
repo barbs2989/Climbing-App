@@ -1,0 +1,954 @@
+{
+ "new_areas": [
+  "tn_punk_rock",
+  "tx_war_on_rugs_wall",
+  "ut_bakery_boulders",
+  "ut_c_sharp_crags",
+  "ut_the_diamond",
+  "ut_upper",
+  "ut_lower",
+  "ut_moon_lake_boulders",
+  "ut_lower_tier_2",
+  "ut_steer_ridge",
+  "ut_swamp",
+  "ut_anti_theme_wall",
+  "va_scoop_boulder_2",
+  "wa_the_cube_2",
+  "wa_main_wall_14",
+  "wa_lower_shakespeare_wall",
+  "wa_presto_palace",
+  "wa_pac_man_boulder",
+  "wa_trailside_boulder",
+  "wv_gnome_boulder_2",
+  "wy_slug_2"
+ ],
+ "routes": [
+  {
+   "id": "tn_redneck_culture",
+   "area_id": "tn_tityos_block_area",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tn_romper_route",
+   "area_id": "tn_tityos_block_area",
+   "sort_order": 1,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tn_thrilla_gorilla",
+   "area_id": "tn_tityos_block_area",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_about_face_2",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_all_hail_broke_loose_2",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_ant_encounters",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_apprehension_2",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_die_hard_2",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_dude_where_s_my_hammer_2",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_grass_attack",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_how_to_counter_your_apprehension",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_mona_peligrosa",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_more_wasabi",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_nudity",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_pearl_2",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_peligrosa_right",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_sunday_mass_2",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_t_parties_one_removed",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_teenage_parties_2",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_war_on_rugs_2",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_war_on_rugs_wall_astroturf",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "tx_you_bet_arete",
+   "area_id": "tx_crankenstein",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_bakery_bow_boulder",
+   "area_id": "ut_bakery",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_bakery_sourdough_starter",
+   "area_id": "ut_bakery",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_c_crags_the_golden_path",
+   "area_id": "ut_c_crags",
+   "sort_order": null,
+   "overview": "Six lead bolts were placed on the route's first ascent, and they are the only ones on it. A conspicuous line that can be picked out from the roadside pull out, with steady interest and unusual geology. Golden stone fills the groove from the base of P2 up to the base of P6, which is where the route takes its name.",
+   "approach": null,
+   "location": "Cars go at the turnout near mile 2.1; the wall is in view and a 15 to 20 minute walk away. Two 70m ropes are required.",
+   "rock": null
+  },
+  {
+   "id": "ut_c_crags_small_treasures",
+   "area_id": "ut_c_crags",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_diamond_the_black_market",
+   "area_id": "ut_diamond_the",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_diamond_the_negative",
+   "area_id": "ut_diamond_the",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_diamond_the_right_arete",
+   "area_id": "ut_diamond_the",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_got_ewe",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_hey_ewe",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_screw_ewe",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_ewe_bastards",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_ewe_bonics",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_ewe_nicorns",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_ewe_phoria",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_ewe_tah",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_ewe_topia",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_listed_as_project",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_plausible_deniability",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_time_s_a_wastin",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_ewe_carist",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_ewe_people_suck",
+   "area_id": "ut_ewe_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_bow",
+   "area_id": "ut_moon_lake",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_chris_s_roof",
+   "area_id": "ut_moon_lake",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_dirty",
+   "area_id": "ut_moon_lake",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_face",
+   "area_id": "ut_moon_lake",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_port",
+   "area_id": "ut_moon_lake",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_right_arete_3",
+   "area_id": "ut_moon_lake",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_rip",
+   "area_id": "ut_moon_lake",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_short_arete",
+   "area_id": "ut_moon_lake",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_stern",
+   "area_id": "ut_moon_lake",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_tower_of_terror",
+   "area_id": "ut_moon_lake",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_another_zinger",
+   "area_id": "ut_park_avenue_climbs",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_cinnamon_rose",
+   "area_id": "ut_park_avenue_climbs",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_red_zinger",
+   "area_id": "ut_park_avenue_climbs",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_tilting_at_windmills",
+   "area_id": "ut_park_avenue_climbs",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_steer_ridge_area_deso_grey",
+   "area_id": "ut_steer_ridge_area",
+   "sort_order": 2,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_steer_ridge_area_deso_grey_low",
+   "area_id": "ut_steer_ridge_area",
+   "sort_order": 3,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_steer_ridge_area_powell_s_ladder",
+   "area_id": "ut_steer_ridge_area",
+   "sort_order": 1,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_steer_ridge_area_rickety_groover",
+   "area_id": "ut_steer_ridge_area",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": "Uphill from the campground, heading toward a large boulder.",
+   "rock": null
+  },
+  {
+   "id": "ut_swamp_boulders_crocodile_tale",
+   "area_id": "ut_swamp_boulders",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_media_squeezer",
+   "area_id": "ut_wailing_wall_the",
+   "sort_order": 30,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_panty_raether",
+   "area_id": "ut_wailing_wall_the",
+   "sort_order": 31,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_rhinopotamus",
+   "area_id": "ut_wailing_wall_the",
+   "sort_order": 27,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_solid_delicacy",
+   "area_id": "ut_wailing_wall_the",
+   "sort_order": 28,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ut_tanker_wave",
+   "area_id": "ut_wailing_wall_the",
+   "sort_order": 29,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "va_scoop_boulder_foundation",
+   "area_id": "va_scoop_boulder",
+   "sort_order": 3,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "va_scoop_boulder_lucky_duck",
+   "area_id": "va_scoop_boulder",
+   "sort_order": 1,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "va_scoop_boulder_scooped",
+   "area_id": "va_scoop_boulder",
+   "sort_order": 2,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wa_did_you_bring_the_dog_biscuits",
+   "area_id": "wa_hen_house",
+   "sort_order": 13,
+   "overview": "Route at Hen House, an undercut basalt wall in the Sunshine Lower Cliffs at Frenchman Coulee near Vantage. Grade: 5.11b.",
+   "approach": "Start from Main climbers' lot off Vantage Rd and follow established access to Hen House.",
+   "location": "Hen House, Sunshine Lower Cliffs, Echo Basin, Frenchman Coulee near Vantage; just right of the last Millennium Wall route.",
+   "rock": "Basalt"
+  },
+  {
+   "id": "wa_half_deaf",
+   "area_id": "wa_hen_house",
+   "sort_order": 16,
+   "overview": "Route at Hen House, an undercut basalt wall in the Sunshine Lower Cliffs at Frenchman Coulee near Vantage. Grade: 5.7.",
+   "approach": "Start from Main climbers' lot off Vantage Rd and follow established access to Hen House.",
+   "location": "Hen House, Sunshine Lower Cliffs, Echo Basin, Frenchman Coulee near Vantage; just right of the last Millennium Wall route.",
+   "rock": "Basalt"
+  },
+  {
+   "id": "wa_in_the_dog_house",
+   "area_id": "wa_hen_house",
+   "sort_order": 14,
+   "overview": "Route at Hen House, an undercut basalt wall in the Sunshine Lower Cliffs at Frenchman Coulee near Vantage. Grade: 5.11a.",
+   "approach": "Start from Main climbers' lot off Vantage Rd and follow established access to Hen House.",
+   "location": "Hen House, Sunshine Lower Cliffs, Echo Basin, Frenchman Coulee near Vantage; just right of the last Millennium Wall route.",
+   "rock": "Basalt"
+  },
+  {
+   "id": "wa_the_providing_tomb_of_ancients",
+   "area_id": "wa_hen_house",
+   "sort_order": 15,
+   "overview": "Route at Hen House, an undercut basalt wall in the Sunshine Lower Cliffs at Frenchman Coulee near Vantage. Grade: 5.8.",
+   "approach": "Start from Main climbers' lot off Vantage Rd and follow established access to Hen House.",
+   "location": "Hen House, Sunshine Lower Cliffs, Echo Basin, Frenchman Coulee near Vantage; just right of the last Millennium Wall route.",
+   "rock": "Basalt"
+  },
+  {
+   "id": "wa_ice_cube_cube_crack_low",
+   "area_id": "wa_ice_cube",
+   "sort_order": null,
+   "overview": "Route at Ice Cube in Twisted Tree, Washington. Route: Cube Crack (Low) (V2), approximately 7 m. Confirm the individual line, current conditions, and descent before climbing.",
+   "approach": "Start from Riverside pull-out on Icicle Road and follow established access to Ice Cube.",
+   "location": "Ice Cube, Twisted Tree, Washington",
+   "rock": "diorite"
+  },
+  {
+   "id": "wa_main_wall_7_clever_girl",
+   "area_id": "wa_main_wall_7",
+   "sort_order": null,
+   "overview": "Climb on the Main Wall at Minnehaha in John H. Shields Park, a coarse-grained granite crag with a broad mix of traditional and bolted routes. Every route can be top-roped. Listed as sport at 5.10d.",
+   "approach": "The base of the wall is only a short stroll from the park lot, a minute or two on a clear path.",
+   "location": "Main Wall, Minnehaha, John H. Shields Park, Spokane, Washington.",
+   "rock": "Granite."
+  },
+  {
+   "id": "wa_main_wall_7_do_you_think_he_saurus",
+   "area_id": "wa_main_wall_7",
+   "sort_order": null,
+   "overview": "Climb on the Main Wall at Minnehaha in John H. Shields Park, a coarse-grained granite crag with a broad mix of traditional and bolted routes. Every route can be top-roped. Listed as sport at 5.10b.",
+   "approach": "The base of the wall is only a short stroll from the park lot, a minute or two on a clear path.",
+   "location": "Main Wall, Minnehaha, John H. Shields Park, Spokane, Washington.",
+   "rock": "Granite."
+  },
+  {
+   "id": "wa_main_wall_7_hold_on_to_your_butts",
+   "area_id": "wa_main_wall_7",
+   "sort_order": null,
+   "overview": "Climb on the Main Wall at Minnehaha in John H. Shields Park, a coarse-grained granite crag with a broad mix of traditional and bolted routes. Every route can be top-roped. Listed as sport at 5.11c.",
+   "approach": "The base of the wall is only a short stroll from the park lot, a minute or two on a clear path.",
+   "location": "Main Wall, Minnehaha, John H. Shields Park, Spokane, Washington.",
+   "rock": "Granite."
+  },
+  {
+   "id": "wa_main_wall_7_life_finds_a_way",
+   "area_id": "wa_main_wall_7",
+   "sort_order": null,
+   "overview": "Climb on the Main Wall at Minnehaha in John H. Shields Park, a coarse-grained granite crag with a broad mix of traditional and bolted routes. Every route can be top-roped. Listed as sport at 5.9.",
+   "approach": "The base of the wall is only a short stroll from the park lot, a minute or two on a clear path.",
+   "location": "Main Wall, Minnehaha, John H. Shields Park, Spokane, Washington.",
+   "rock": "Granite."
+  },
+  {
+   "id": "wa_main_wall_7_see_nobody_cares",
+   "area_id": "wa_main_wall_7",
+   "sort_order": null,
+   "overview": "Climb on the Main Wall at Minnehaha in John H. Shields Park, a coarse-grained granite crag with a broad mix of traditional and bolted routes. Every route can be top-roped. Listed as sport at 5.6.",
+   "approach": "The base of the wall is only a short stroll from the park lot, a minute or two on a clear path.",
+   "location": "Main Wall, Minnehaha, John H. Shields Park, Spokane, Washington.",
+   "rock": "Granite."
+  },
+  {
+   "id": "wa_main_wall_7_welcome_to_jurassic_park",
+   "area_id": "wa_main_wall_7",
+   "sort_order": null,
+   "overview": "Climb on the Main Wall at Minnehaha in John H. Shields Park, a coarse-grained granite crag with a broad mix of traditional and bolted routes. Every route can be top-roped. Listed as sport at 5.10c.",
+   "approach": "The base of the wall is only a short stroll from the park lot, a minute or two on a clear path.",
+   "location": "Main Wall, Minnehaha, John H. Shields Park, Spokane, Washington.",
+   "rock": "Granite."
+  },
+  {
+   "id": "wa_black_power",
+   "area_id": "wa_purina_crags",
+   "sort_order": 23,
+   "overview": "Traditional crack and face climbing on the small cliffs of lower Icicle Creek canyon. Mostly single pitch, the south- and east-facing walls warm and dry early; midsummer can be hot.",
+   "approach": "Use established access trails and check current conditions before setting out.",
+   "location": "Purina Crags, Icicle Creek / Index area, Washington",
+   "rock": "Granite with cracks, faces, and knobs."
+  },
+  {
+   "id": "wa_caucasian_corner",
+   "area_id": "wa_purina_crags",
+   "sort_order": 22,
+   "overview": "Traditional crack and face climbing on the small cliffs of lower Icicle Creek canyon. Mostly single pitch, the south- and east-facing walls warm and dry early; midsummer can be hot.",
+   "approach": "Use established access trails and check current conditions before setting out.",
+   "location": "Purina Crags, Icicle Creek / Index area, Washington",
+   "rock": "Granite with cracks, faces, and knobs."
+  },
+  {
+   "id": "wa_november_sunrise",
+   "area_id": "wa_shakespeare_wall",
+   "sort_order": 5,
+   "overview": "Route at Shakespeare Wall in Deception Crags, Washington. Route: November Sunrise (5.6). Confirm the individual line, current conditions, and descent before climbing.",
+   "approach": "Start from Gravel pullouts on SE Homestead Valley Rd before Change Creek and follow established access to Shakespeare Wall.",
+   "location": "Shakespeare Wall, Deception Crags, Washington",
+   "rock": "metavolcanic rock"
+  },
+  {
+   "id": "wa_salterello_presto",
+   "area_id": "wa_slumbersome_ridge",
+   "sort_order": 8,
+   "overview": "A shady subalpine wall in Bob\u2019s Area near North Bend, mostly bolted routes with a single trad crack. The rock can be slow to dry.",
+   "approach": "Walk a few minutes beyond Peannacle Point, then climb the steep, dirty gully on the left.",
+   "location": "Slumbersome Ridge",
+   "rock": "Granite or granodiorite; inspect features and placements."
+  },
+  {
+   "id": "wa_ms_pac_man",
+   "area_id": "wa_span_man",
+   "sort_order": null,
+   "overview": "Route at Span Man in Fuzz Wall, Washington. Route: Ms. Pac-Man (V2). Confirm the individual line, current conditions, and descent before climbing.",
+   "approach": "Use established local access to Span Man; verify current trail and road conditions.",
+   "location": "Span Man, Fuzz Wall, Washington",
+   "rock": "diorite"
+  },
+  {
+   "id": "wa_pac_man",
+   "area_id": "wa_span_man",
+   "sort_order": null,
+   "overview": "Route at Span Man in Fuzz Wall, Washington. Route: Pac-Man (V3). Confirm the individual line, current conditions, and descent before climbing.",
+   "approach": "Use established local access to Span Man; verify current trail and road conditions.",
+   "location": "Span Man, Fuzz Wall, Washington",
+   "rock": "diorite"
+  },
+  {
+   "id": "wa_chair_peak_voie_de_chaise",
+   "area_id": "wa_summer_fall_rock_2",
+   "sort_order": null,
+   "overview": "A modern 8-pitch sport-oriented rock line up the right side of the East Face, established in 2022 \u2014 the longest fully-pitched rock route documented on Chair Peak, finishing with a short scramble to the summit.",
+   "approach": "From the Alpental parking lot, follow the standard summer trail toward Source Lake and the East Face approach, crossing talus fields and a snow patch, then a final stretch of loose scree to the base of the route; about 2-3 hours from the parking lot.",
+   "location": "Summer-Fall (rock), The Tooth, Washington",
+   "rock": "volcanic rock"
+  },
+  {
+   "id": "wa_positively_shocking",
+   "area_id": "wa_trailside",
+   "sort_order": null,
+   "overview": "Route at Trailside in Icicle Creek, Washington. Route: Positively Shocking (V2). Confirm the individual line, current conditions, and descent before climbing.",
+   "approach": "Start from Snow Creek trailhead parking lot on Icicle Road and follow established access to Trailside.",
+   "location": "Trailside, Icicle Creek, Washington",
+   "rock": "diorite"
+  },
+  {
+   "id": "wi_anniversary",
+   "area_id": "wi_main_cliff_west",
+   "sort_order": 8,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wi_black_hornet",
+   "area_id": "wi_main_cliff_west",
+   "sort_order": 9,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wi_chossoholic",
+   "area_id": "wi_main_cliff_west",
+   "sort_order": 12,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wi_fists_and_fury",
+   "area_id": "wi_main_cliff_west",
+   "sort_order": 11,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wi_mike_s_mix_take",
+   "area_id": "wi_main_cliff_west",
+   "sort_order": 13,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wi_slab_crack",
+   "area_id": "wi_main_cliff_west",
+   "sort_order": 10,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wi_solo_crack_2",
+   "area_id": "wi_main_cliff_west",
+   "sort_order": 7,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wv_gnome_boulder_gnome_home",
+   "area_id": "wv_gnome_boulder",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wy_slug_bibliomakya",
+   "area_id": "wy_slug",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wy_slug_the_clam",
+   "area_id": "wy_slug",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wy_slug_glass_feet",
+   "area_id": "wy_slug",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wy_slug_leeches",
+   "area_id": "wy_slug",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wy_slug_spencer",
+   "area_id": "wy_slug",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "wy_slug_through_the_glass_darkly",
+   "area_id": "wy_slug",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  }
+ ]
+}

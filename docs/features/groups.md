@@ -27,6 +27,10 @@ for a member, About · Discussion · Events · Members for anyone else. There is
   - *Last post … ago* counts in your own days, not UTC's.
   - Names of who is going stay the host's only (owner, Step 6); the line under them now says the group sees a few photos.
   - Probe: `walk-group-as-moderator-and-joiner.mjs --member`.
+- **An invited climber can accept on the group's own page** (Requests audit, 2026-12-25): its button reads *✓ Accept invite*
+  (`groupInviteFor`), and answers the invite, rules first when the group has them. It read *Invite only* on a private group,
+  and on an open one *Join* tried to write a second row beside the invite and failed. Requests answers through the same two
+  functions.
 - **A moderator can do every part of the job, and the people they act on are told** (owner note 2026-12-24; migration
   0679). From testing a group as its moderator and as somebody joining:
   - The owner and moderators can **cancel any event** that is not over, and a series' later dates, not only the host
@@ -286,7 +290,7 @@ stops that UPDATE reaching them, so a trigger broadcasts the bare id on the publ
 treats it as a DELETE. Probe: `scripts/oneoff/probe-live-takedown.mjs`.
 
 - **Reactions are emoji, in Facebook's bar (2026-11-05).** On a post, Like gives the thumbs-up; resting the mouse on it, holding it, right-clicking it, or tapping the reaction count pops a floating pill of the 21 emoji over that button (`ReactionPicker`, emoji only, your pick on a blue disc), and the count line stacks the top three emoji on small discs (`reactionEmoji`). The same bar serves every comment thread (`Comments`), whose React button shows your pick as its emoji alone beside an add-reaction face (2026-11-18). Detail in `docs/guards/social-and-crews.md`.
-- **Optimistic taps (2026-10-29).** On a real group, a post's reaction, pin and edit, an event RSVP and declining an event invite change the cached rows (`group-feed`, `group-events`, `my-event-invites`) through `patchQueries()` before the write, and the returned undo restores them if it fails. Joining a group, accepting a group invite and *Approve all* still wait for the server, because the server decides the outcome (approval needed, invite withdrawn, how many were approved).
+- **Optimistic taps (2026-10-29).** On a real group, a post's reaction, pin and edit, an event RSVP and declining an event invite change the cached rows (`group-feed`, `group-events`, `my-event-invites`) through `patchQueries()` before the write, and the returned undo restores them if it fails. Accepting or declining a group invite takes the invite off the list on the tap (`acceptInvite`, `declineGroupInvite`, 2026-12-25), but *You’re in* still waits for the server. Joining a group and *Approve all* wait for the server altogether, because the server decides the outcome (approval needed, invite withdrawn, how many were approved).
 
 ## 3. Files
 | File | Key symbols |

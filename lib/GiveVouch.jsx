@@ -48,8 +48,11 @@ export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLo
      empty for another reason), and without it the pick fell to the newest climb, so saving a reworded vouch moved it
      to a different climb; with an empty list the sheet said the climb was gone, which only needsClimb says. */
   const _own=initial&&initial.climb&&!initial.needsClimb?initial.climb:null;
-  const list=Array.isArray(climbs)?(_own&&!climbs.some(c=>climbKey(c)===climbKey(_own))?[_own].concat(climbs):climbs):[];
   const _cur=initial&&initial.climb?climbKey(initial.climb):"";
+  const _all=Array.isArray(climbs)?(_own&&!climbs.some(c=>climbKey(c)===climbKey(_own))?[_own].concat(climbs):climbs):[];
+  /* ONE ROW PER DAY OUT (walk 2026-12-25): a crew trip you logged came back twice, as your log and as the crew's trip, so the sheet
+     asked which of two identical climbs it was. The log is kept; the trip stays when it is the one this vouch already rests on. */
+  const list=_all.filter(c=>c.kind!=="trip"||climbKey(c)===_cur||!_all.some(l=>l.kind==="log"&&l.date===c.date&&(l.routeId&&c.routeId?l.routeId===c.routeId:l.place===c.place)));
   const picked=list.find(c=>climbKey(c)===pickKey)||list.find(c=>climbKey(c)===_cur)||list[0]||null;
   const ready=Array.isArray(climbs);
   /* A vouch says at least one thing (the database refuses an empty one, 0640). */
