@@ -26,6 +26,9 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
 5. Done 2026-12-24 (the retired scripts that could still write stop at their first line; the listed leftovers are gone).
 6. Done 2026-12-24 (the sample climbers, crews and groups are out of the code, with the switch that turned them on).
 
+Also done from Group 2, 2026-12-24: item 11 (`npm run gen:schema` writes every live function and trigger into
+`SUPABASE_FUNCTIONS.sql`) and item 13 (the 61 indexes were a real cost: 51 dropped, 10 kept for other audits).
+
 What is left is the projects: one way to save, one home for each rule, one tool for deleting or merging a
 place, one skeleton for a data job. The largest job, breaking up `App`, is last and needs your decision.
 
@@ -157,33 +160,6 @@ repository, which would shrink every working copy by most of its size.
 time-stamped undo file in one records folder outside `scripts`, one paced write at a time, re-read and
 compare), make `scripts/enrich/area-page-apply.mjs` save its undo files there, and stop committing log files.
 
-### 11. Database functions: show what is live, and stop re-sending whole functions
-
-To change a database function you must send the whole function again. That has been done 371 times, and 85%
-of the lines re-sent were unchanged copies. The Ranks calculation (`leaderboard`) has been re-sent 13 times;
-the latest one re-sent 231 lines to change one. Of the 45 re-sends of 100 lines or more, 31 changed ten lines
-or fewer.
-
-Checking a paste that size for its one real change is where mistakes get through. Three times a re-paste
-quietly undid an earlier fix: the search fix of migration 0190 (undone by 0196, restored by 0200), signed-out
-reads (broken by 0269, undone by 0273), and the time order of same-day group events (dropped by 0591).
-
-There is also no one place to read what is live. The generated schema file (`SUPABASE_SCHEMA.sql`) covers
-tables and access rules but, by its own header, not functions or triggers. About 425 functions are spread
-over 796 definitions in 586 files, and close to two thirds of that text is superseded history. One reviewer reported a
-"climbers can make themselves admin" hole that is not one, because the trigger that prevents it is invisible
-from there.
-
-**Done looks like:** `npm run gen:schema` also writes the live functions and triggers, one current copy each,
-so a pull request shows exactly which lines of a function changed. `check:function-drift` already knows how
-to find the newest definition, so most of the work exists. Then share the two blocks that are written out more than
-once in every migration that touches them: the route finder's filter (four times: twice in the finder,
-twice in its counter) and the counting inside the Ranks board and its breakdown.
-**Size:** small to medium for the generated file; medium for the two shared blocks. **Risk:** low for the
-file (generated, read-only); medium for the functions. **Can start now.**
-**Note item:** Make `npm run gen:schema` also write every live database function and trigger into a generated
-file, one current copy each, so a pull request that changes a function shows only the lines that changed.
-
 ### 12. The guards: shared tools, checks that can fail, and saying what was not checked
 
 The guards are this project's test suite, and they are cheap to run: the whole build, all 150 of them, takes
@@ -228,34 +204,6 @@ many-in-one guards only when one is next touched. Good models already in the rep
 back, make `check:injection-anchors` list and fail on the suites it cannot read, and fix the guard checks
 that cannot fail (named in item 12 of `docs/codebase/cleanup-priorities.md`).
 
-### 13. Find out what 61 indexes kept for one guard cost
-
-An index is a lookup list the database keeps so a search is fast; every index has to be kept up to date when
-a row changes. The climbs table carries 75 of them. Sixty-one were added on 2026-10-28
-(`supabase/migrations/0387_routes_sparse_column_partial_indexes.sql`) so that one guard, `check:field-renders`,
-can fetch 8 sample rows per column quickly. At the time that guard ran on every push; since 2026-11-14 it
-runs on a timer, about six times a day.
-
-Postgres can update a row cheaply only when the update touches no column that any index mentions, including
-a column that appears only in an index's condition. Each of the 61 names one of the detail columns that the
-fill jobs write, so every such write now has to enter the new row into every index that covers it, two of
-which are heavy text-search indexes. The migration's own note reasoned that 99% of climbs leave these columns
-empty, so writes would rarely touch them; the fill runs since have written many thousands of values into
-exactly these columns.
-
-Whether that is a real cost here has never been measured, and I did not measure it: it takes one read-only
-statistics query, and the database's health check answered slowly all afternoon on 2026-12-23.
-
-**Why it matters:** the database is the scarcest thing this app has; it has stalled under bulk work more than
-once and your throttling rule exists because of it.
-**Done looks like:** first the measurement (what share of updates to the climbs table took the cheap path;
-the size and use count of each index). If the cost is real, the guard takes its samples from the public
-nightly snapshot instead, which already carries all 61 columns, and the 61 indexes are dropped.
-**Size:** small to measure; medium to change. **Risk:** low to measure. **Can start now (the measurement).**
-**Note item:** When the database is healthy, measure what the 61 `routes_…_nn_idx` indexes cost (share of
-cheap updates on `routes`, size and scan count per index). If it is significant, make `check:field-renders`
-sample from the nightly snapshot and drop them.
-
 ### 14. Shared pop-up frame, switch and "loading / empty / failed" blocks
 
 - A full-screen pop-up layer is written by hand 115 times in 90 files, with 58 different stacking numbers.
@@ -298,6 +246,10 @@ and the offline store only when a screen first needs them, and report the before
 
 ### 17. Smaller tidy-ups, when someone is in the area
 
+- **Two blocks of database code are written out more than once** in every migration that touches them: the route
+  finder's filter (four times: twice in the finder, twice in its counter) and the counting inside the Ranks
+  board and its breakdown. Share each one the next time its function changes; read the live copy in
+  `SUPABASE_FUNCTIONS.sql` first.
 - **Catalog importers:** the function that turns a source climb into a database row is written three times in
   `scripts/pipeline` (56, 49 and 49 columns); seven columns are filled by only one of them.
 - **Two ways to load data:** 211 reads go through the shared data layer; 28 are hand-written fetches with

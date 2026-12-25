@@ -6,7 +6,7 @@ import { fileHref } from "./lib/file-href.mjs";
 // rendered on none, while the fix form invited climbers to write into it (#707). Grep does
 // not find that — every identifier is referenced. Only rendering does.
 //
-// Method. For each field, take a REAL value out of the live DB, inject it alone onto a bare
+// Method. For each field, take a REAL value out of the nightly snapshot, inject it alone onto a bare
 // route, render all six sub-tabs with react-dom/server, and look for a distinctive substring
 // of that value in the output.
 //
@@ -15,7 +15,7 @@ import { fileHref } from "./lib/file-href.mjs";
 //   Invented shapes. The predecessor (scripts/oneoff/measure-which-tab-renders-each-field.mjs)
 //   hand-wrote samples like `emergency: {rangerStation:"…"}`. If the real column is shaped
 //   `{phone, sar}` the probe renders nothing and the field looks dead when it is fine. Values
-//   come from the DB and go through dbRouteToCamel, so the shape is whatever ships.
+//   come from real rows and go through dbRouteToCamel, so the shape is whatever ships.
 //
 //   Isolation false-positives. A field may only render beside another one. So each field is
 //   measured twice — alone on a bare route, and again on the real route it came from. Only
@@ -25,19 +25,25 @@ import { fileHref } from "./lib/file-href.mjs";
 // Numeric-only fields (no string leaf to search for) cannot be proven this way and are
 // reported as UNPROVABLE rather than quietly passed.
 //
-// Read-only, anon-key-safe for reads; needs no writes. Exit 1 if any field renders nowhere.
+// It reads NO DATABASE (since 2026-12-24). The rows are the public nightly snapshot the app itself
+// downloads for offline use (scripts/build-state-snapshots.mjs): raw PostgREST rows, every column.
+// Sampling live needed 61 partial indexes on `routes` (0387) so that one query per column did not
+// walk 315k rows, and those indexes were kept up to date on every write; 0677 dropped 51 of them.
+//
+//   npm run check:field-renders
+//   npm run check:field-renders -- --snap <folder of washington-*.json.gz>   # no download
+//
+// Exit 1 if any field renders nowhere.
 import { build } from "esbuild";
 import { createRequire } from "module";
 import fs from "fs";
 import os from "os";
 import path from "path";
+import zlib from "zlib";
 
 const ROOT = process.cwd();          // never hardcode a worktree — the predecessor did, and
                                      // measured a different branch's code than the one you ran it in
 const require_ = createRequire(import.meta.url);
-const { SUPABASE_URL, headers, anonKey } = await import(fileHref(path.join(ROOT, "scripts/lib/supabase-env.mjs")));
-const { assertDbReachable } = await import(fileHref(path.join(ROOT, "scripts/lib/db-preflight.mjs")));
-const KEY = process.env.SUPABASE_SERVICE_KEY || anonKey();
 const TABS = ["overview", "forecast", "conditions", "planner", "safety", "photos", "partners"];
 
 // Column -> the camelCase field RouteDetail would read. Derived from dbRouteToCamel; a column
@@ -201,112 +207,74 @@ const probe = (hay, needle) => {
   return hay.includes(n.slice(0, 60));
 };
 
-// Every query that did not come back healthy, so a broken READ can never be reported as a
-// finding about the CODE. See the failure this exists for, directly below.
-const queryFailures = [];
-// Queries that only succeeded on a retry — reported, never swallowed.
-const retriedOk = [];
+// THE ROWS. Washington alone: it is the state with the most detail filled in, and measured
+// 2026-12-24 its files hold at least 8 rows for every column below that is not judged by a
+// sentinel. If a column ever has none there it reads NO DATA, which is printed, never passed off
+// as rendered.
+//
+// A FAILED READ IS NOT AN EMPTY COLUMN. On 2026-08-12 a dead database made every column read NO
+// DATA, and the run told its reader to delete correct entries from KNOWN. So a snapshot that does
+// not arrive whole ends the run here, before any verdict exists.
+const SNAP_URL = "https://barbs2989.github.io/Climbing-App/states/";
+const SNAP_STATE = "Washington";
+const SNAP_DIR = (() => { const i = process.argv.indexOf("--snap"); return i > 0 ? process.argv[i + 1] : null; })();
 
-// A request must be able to give up on its own. `fetch` has NO default timeout, so a
-// connection the server accepts and then never answers hangs this script forever — and in
-// CI that surfaces as an opaque job timeout with no output, which is strictly worse than
-// the false pass this change exists to remove. 12s is chosen against measured behaviour,
-// not picked round: the anon statement timeout fires at 3s and a cold connection costs
-// 3.8-6.4s, so anything still silent at 12s is hung rather than slow.
-const REQ_TIMEOUT_MS = 12000;
-// Retrying 45 columns three times is only affordable while the failures are occasional.
-// When the DB is slow ACROSS THE BOARD every column burns its full retry budget and the run
-// stops fitting any sane CI limit, so retries are abandoned once this much wall-clock has
-// gone on them; later columns then get a single attempt each and the run still finishes and
-// still fails closed. Bounding the spend, not the honesty.
-const RETRY_BUDGET_MS = 8 * 60 * 1000;
-const startedAt = Date.now();
-
-async function rowWith(col) {
-  // order=id.asc is load-bearing: PostgREST gives no ordering guarantee, so an unordered
-  // limit=8 returns a DIFFERENT eight rows run to run. That made the whole guard
-  // non-deterministic — `rappel_detail` read "renders" one run and "unprovable" the next,
-  // with no code change between them. A guard whose verdict depends on server row order
-  // cannot be trusted either way.
-  const url = `${SUPABASE_URL}/rest/v1/routes?select=*,areas(*)&${col}=not.is.null&order=id.asc&limit=8`;
-  // A FAILED QUERY IS NOT AN EMPTY COLUMN, and conflating the two is the bug this block
-  // exists for. `if (!r.ok) return []` made a dead database indistinguishable from "no route
-  // has this column populated", and the consequence was not a quiet false pass — it was
-  // WRONG ADVICE. On 2026-08-12 main went red twice with every one of the 46 columns reading
-  // NO DATA, and the only thing the run said was:
-  //
-  //     STALE allowlist entries (these now render — remove them): data_quality
-  //
-  // i.e. it told the author to delete correct bookkeeping from KNOWN because the DB was
-  // down. Following that instruction would have removed the recorded reason a column is not
-  // rendered, and the guard would then have reported that column dead forever after.
-  //
-  // Worse, that red was an ACCIDENT of KNOWN being non-empty. The stale test is the only
-  // thing on this path that exits non-zero when nothing rendered: with an empty allowlist
-  // the identical outage prints "ok — every measurable enriched column reaches a screen"
-  // and exits 0. So this guard's realistic failure mode was a false pass, exactly like
-  // check:counts over an empty read and check:migration-claims with no token. Both of those
-  // fail closed; this one did not.
-  //
-  // Retry with backoff before giving up, for the same reason #854 added a retry to check:ui:
-  // the observed failure is transient and it buys down the cost of an intermittent miss
-  // without weakening anything — a genuinely broken read fails every attempt and still fails
-  // the run.
-  //
-  // What it is retrying is MEASURED, not guessed. Caught live on 2026-08-12:
-  //
-  //   emergency: HTTP 500 {"code":"57014","message":"canceling statement due to statement timeout"}
-  //
-  // 57014 is the statement timeout on the anon role — the same 3s ceiling that made every
-  // app-side read of route_duplicate_names error while the identical query looked healthy in
-  // the SQL editor, where postgres has no timeout. This query filters an unindexed column
-  // with `not.is.null` across ~205k routes, so whether it lands under 3s depends on cache
-  // warmth, and the same column passes on one run and times out on the next. One retry was
-  // not enough (measured — a single retry still went red), hence three with a backoff.
-  let lastErr = null;
-  // FIVE attempts, with an EXPONENTIAL backoff, and both numbers come from measurement.
-  //
-  // The client timeout above is irrelevant to the failure actually being retried: the server
-  // gives up at its own 3s statement ceiling and returns a 500, so waiting longer per request
-  // buys nothing. Only a LATER attempt against a warmer cache can succeed — and it does. A run
-  // on 2026-08-13 recorded `season — succeeded on attempt 3`, so three attempts was landing
-  // right on the edge; that same run still lost 17 of 45 columns.
-  //
-  // The cost is what makes this affordable rather than a treadmill: measured on the live
-  // project minutes later, the identical query took 233-654ms for access/hazards/gear and
-  // timed out for approach/descent/road, and the slow set MOVES between runs. This is
-  // contention on an unindexed `not.is.null` scan over ~205k routes, not a broken column, so
-  // the row really is there and another attempt is a fair way to get it.
-  //
-  // Backoff grows 0.8s, 1.6s, 3.2s, 6.4s because a fixed 400ms re-asks inside the same busy
-  // moment. RETRY_BUDGET_MS still caps the whole thing, so a wholesale-slow project degrades
-  // to one attempt per column and the run still ends and still fails closed.
-  const maxAttempts = (Date.now() - startedAt) < RETRY_BUDGET_MS ? 5 : 1;
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    if (attempt > 1) await new Promise((r) => setTimeout(r, 800 * Math.pow(2, attempt - 2)));
+// `fetch` has no default timeout, so an accepted connection that never answers would hang the job
+// with no output. Three tries, because a dropped transfer is the ordinary failure here.
+async function download(file) {
+  let why = "";
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    if (attempt > 1) await new Promise((res) => setTimeout(res, 2000 * attempt));
     try {
-      const r = await fetch(url, { headers: headers(KEY), signal: AbortSignal.timeout(REQ_TIMEOUT_MS) });
-      if (!r.ok) { lastErr = `HTTP ${r.status} ${(await r.text().catch(() => "")).slice(0, 160)}`; continue; }
-      const rows = await r.json();
-      // Print a retry that WORKED. Absorbing it silently would convert a measurable flake
-      // into an invisible one, and the next person to see this go red would have no idea it
-      // had been happening at all — the rule #854 set for the same reason.
-      if (attempt > 1) retriedOk.push({ col, attempt, err: lastErr });
-      return Array.isArray(rows) ? rows : [];
-    } catch (e) {
-      // A thrown fetch (socket hangup, DNS, connection reset) never reached `!r.ok` at all —
-      // it crashed the script with an unhandled rejection, which reads as a broken guard
-      // rather than a broken database. Caught here so it lands in the same report.
-      // Name our own abort for what it is. "The operation was aborted due to timeout" on its
-      // own reads like a server message and sends the reader to the DB; this one is ours.
-      lastErr = (e && e.name === "TimeoutError")
-        ? `no response within ${REQ_TIMEOUT_MS / 1000}s (aborted by this script, not by the server)`
-        : String((e && e.message) || e);
-    }
+      const res = await fetch(SNAP_URL + file, { signal: AbortSignal.timeout(60000) });
+      if (res.ok) return Buffer.from(await res.arrayBuffer());
+      why = `HTTP ${res.status}`;
+      if (res.status === 404) break; // the file is not there: asking again cannot help
+    } catch (e) { why = String((e && e.message) || e); }
   }
-  queryFailures.push({ col, err: lastErr });
-  return [];
+  console.error(`check:field-renders FAILED — could not read the nightly snapshot (${file}: ${why}).`);
+  if (why === "HTTP 404") console.error("  The file is missing from the site: look at state-snapshots.yml and deploy.yml, which build and publish it.");
+  // ci-db-inconclusive.mjs keys on this sentence: a site that did not answer is not a red job.
+  else console.error("  this run proves NOTHING about the app. Re-run it.");
+  process.exit(1);
 }
+async function loadRows() {
+  let files, read;
+  if (SNAP_DIR) {
+    files = fs.readdirSync(SNAP_DIR).filter((f) => /^washington-\d+\.json\.gz$/.test(f));
+    read = async (f) => fs.readFileSync(path.join(SNAP_DIR, f));
+  } else {
+    const index = JSON.parse((await download("index.json")).toString("utf8"));
+    const entry = index.states && index.states[SNAP_STATE];
+    if (!entry) { console.error(`check:field-renders FAILED — the snapshot index lists no ${SNAP_STATE}; last night's build left it out.`); process.exit(1); }
+    console.log(`rows: the ${new Date(index.generatedAt).toISOString().slice(0, 10)} snapshot of ${SNAP_STATE} (${entry.routeCount} climbs)`);
+    files = entry.parts.map((x) => x.file);
+    read = download;
+  }
+  const parts = [];
+  for (const f of files) parts.push(JSON.parse(zlib.gunzipSync(await read(f)).toString("utf8")));
+  const areas = new Map(parts.flatMap((x) => x.areas || []).map((a) => [a.id, a]));
+  // Sorted by id so the sample is the same from run to run: a verdict that depends on file order cannot be trusted.
+  const routes = parts.flatMap((x) => x.routes).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  if (routes.length < 5000 || !areas.size) {
+    console.error(`check:field-renders FAILED — the snapshot holds ${routes.length} climbs and ${areas.size} areas. That is a broken file, not a small state.`);
+    process.exit(1);
+  }
+  return routes.map((x) => ({ ...x, areas: areas.get(x.area_id) || null })); // the shape `select=*,areas(*)` returns
+}
+const ROWS = await loadRows();
+
+// A name in FIELDS that is no column at all reads as unpopulated for ever (`permit_url` did, for
+// months). The generated schema says which it is; a column newer than the snapshot is only waiting.
+const schemaSql = fs.readFileSync(path.join(ROOT, "SUPABASE_SCHEMA.sql"), "utf8");
+const ROUTE_COLUMNS = new Set([...schemaSql.split("CREATE TABLE public.routes (")[1].split("\n);")[0].matchAll(/^ {2}([a-z_]+) /gm)].map((m) => m[1]));
+const notColumns = FIELDS.map(([col]) => col).filter((col) => !ROUTE_COLUMNS.has(col));
+if (notColumns.length) {
+  console.error("check:field-renders FAILED — FIELDS names no such column: " + notColumns.join(", "));
+  console.error("  Drop the entry or correct the name (or run npm run gen:schema, if the column is new). Do NOT touch KNOWN for this.");
+  process.exit(1);
+}
+const rowsWith = (col) => ROWS.filter((x) => x[col] != null).slice(0, 8);
 
 // Two bases, because whole sections are discipline-gated: RouteGearCheck (and the essentials
 // box it owns) render only when cragOnly is FALSE, CragRack only when it is true, and the Plan/Safety tabs behave differently
@@ -337,7 +305,7 @@ const BOULDER = {
 
 // SENTINEL COLUMNS — the hole the real-value method cannot see, by construction.
 //
-// Everything above pulls a REAL value from the live DB. A column with **zero populated rows**
+// Everything above pulls a REAL value from the snapshot. A column with **zero populated rows**
 // therefore has nothing to pull, reports `NO DATA`, and is never checked at all — which is
 // precisely the moment you most want to know its reader is wired, i.e. just after a migration
 // adds it and before any backfill. `0135` shipped the write for these six; #855 then had to
@@ -375,6 +343,11 @@ const SENTINELS = {
   fwa: { base: BASES.alpine, patch: { fwa: "ZZFWAZZ" } },
   anchor: { base: BASES.crag, patch: { anchor: "ZZANCHORZZ" } },
   location: { base: BASES.crag, patch: { location: "ZZLOCATIONZZ" } },
+  // A status word that DRIVES a caption ("inferred from this route's own description…") and is never
+  // printed, so no real value can be found on screen. It read UNPROVABLE while every value was short;
+  // longer notes in the column then made it NEVER RENDERS, and this job was red for days (2026-12).
+  // The caption is on RouteRackBox, which a crag climb never draws, and needs a rack of the route's own.
+  gear_confidence: { base: { ...BASES.alpine, detailedRack: "Single rack of cams 0.3-3in, small-to-mid stoppers" }, patch: { gearConfidence: "inferred" }, anchor: "inferred from this route" },
   // `difficulty` had a sentinel here, anchored on DiffRadar's "Route-finding" label, asserting
   // the seeded profile stayed wired. The owner reset the breakdown to climbers' reads only
   // (2026-09-30), so DiffRadar renders on every route and reads no column — the anchor is now
@@ -450,7 +423,7 @@ function assessRow(cand, field) {
 // fix does not cover, because no query failed.
 //
 // Defined up here with a self-test rather than beside its one use, because the self-test has
-// to run BEFORE the DB work: this guard's healthy output is "no findings", which is exactly
+// to run BEFORE the columns are walked: this guard's healthy output is "no findings", which is exactly
 // what a broken detector prints. Same reasoning as check:overflow's injected shapes.
 const RENDERED = (v) => !/^NEVER RENDERS\b|^NO DATA$|^UNPROVABLE/.test(v);
 for (const [verdict, want] of [
@@ -465,51 +438,11 @@ for (const [verdict, want] of [
   }
 }
 
-// Ask the shared preflight ONE cheap question before walking 54 columns.
-//
-// Measured on 2026-08-13: with Supabase returning 503 to everything, this guard spent
-// **6m12s** grinding through the whole list to conclude the read had failed, while
-// `check:ui` and `check:overflow` — which share `db-preflight.mjs` — said the same thing in
-// ~20s and stopped. Same answer, eighteen times the cost, and six minutes of output that has
-// to be read before the one line that matters.
-//
-// It is COMPLEMENTARY to the per-column fail-closed below, not a replacement. The preflight
-// only sees a TOTAL outage; the failure this guard hits most often is PARTIAL (2 of 54 columns
-// timing out on the slow ones while the rest answer in 200ms), and only the per-column path
-// can catch that. Keep both: the preflight makes the common catastrophic case cheap, the
-// per-column path keeps the subtle case honest.
-await assertDbReachable({
-  label: "check:field-renders",
-  why: "check:field-renders pulls a real value per column from this database. With it "
-    + "unreachable every one of the 54 queries fails in turn, which takes minutes and ends in "
-    + "the same verdict this one request already gives.",
-});
-
 const results = [];
 for (const [col, field] of FIELDS) {
-  // Stop early when the database is simply DOWN. If the first several columns each fail
-  // every attempt, the remaining forty tell you nothing you do not already know, and
-  // grinding through them turns a 3-minute answer into a quarter-hour one — against a
-  // never-responding server the full walk was measured at ~14min. This only ever short-
-  // circuits a run that is already going to fail closed. The test is that EVERY result so
-  // far is a query failure, so a single success anywhere disables it for the whole run —
-  // a sporadically flaky column can never trigger it.
-  if (queryFailures.length >= 5 && results.length === queryFailures.length) {
-    console.log(`\n(abandoning after ${queryFailures.length} consecutive failed column queries — the read is down, not the app)`);
-    break;
-  }
-  // A sentinel column is judged SYNTHETICALLY, so do not query the database for it at all.
-  //
-  // Querying was the first draft and CI found the flaw within minutes: these columns have zero
-  // populated rows BY DEFINITION, so the query can only ever come back empty — it cannot
-  // inform the verdict, but it is one more chance to trip the 3s statement timeout, and a
-  // 57014 there fails the whole run through the fail-closed path. The first CI run reported
-  // `prot_rating` and `start_type` as BOTH "renders (sentinel)" and failed queries, which is
-  // the contradiction that gives it away. Six pointless queries, six new ways to go red.
-  //
-  // Their values are short enums (`PG-13`, `sit`, `granite`), so even once backfilled the
-  // real-value method could not judge them — it needs a string leaf of >=14 chars. Sentinel is
-  // the right method for these columns permanently, not a stand-in until data arrives.
+  // A sentinel column is judged SYNTHETICALLY. These columns had no populated rows when they were
+  // added, and their values are short enums (`PG-13`, `sit`, `granite`): the real-value method
+  // needs a string leaf of >=14 chars, so the sentinel is the right method for them permanently.
   if (SENTINELS[col]) {
     const s = assessSentinel(col);
     // A numeric sentinel WITH an anchor must both change the page and show its anchor: "the page
@@ -526,7 +459,7 @@ for (const [col, field] of FIELDS) {
     });
     continue;
   }
-  const rows = await rowWith(col);
+  const rows = rowsWith(col);
   if (!rows.length) { results.push({ col, field, verdict: "NO DATA", tabs: [] }); continue; }
 
   // Rank rows by how many distinct leaf paths the value exposes — the widest test of the
@@ -631,56 +564,6 @@ const KNOWN = {
     + "average of climbers' own 1–5 reads, starting unrated, instead of a seeded enrichment "
     + "profile weighted as six votes. Do not re-wire the column as a base rating without asking.",
 };
-// FAIL CLOSED ON A BROKEN READ, and do it BEFORE any verdict is interpreted. Everything
-// below this line reasons about what rendered; none of it means anything if the rows never
-// arrived. This has to come ahead of the stale-allowlist test in particular, because that
-// test is what turned an outage into "remove these entries" — advice that was both wrong and
-// easy to follow.
-if (retriedOk.length) {
-  console.log("\nnote: " + retriedOk.length + " column quer" + (retriedOk.length === 1 ? "y" : "ies")
-    + " needed a retry (the read is flaky, the result below is still sound):");
-  for (const f of retriedOk) console.log(`  ${f.col} — succeeded on attempt ${f.attempt}, first failure: ${f.err}`);
-}
-if (queryFailures.length) {
-  // Separate the two causes, because they need OPPOSITE repairs and a run that conflates
-  // them sends the reader the wrong way — the same reasoning #854 applies to check:ui's
-  // three-way route failure. A 42703 is this guard's own bookkeeping naming a column that
-  // is not there; anything else is the database being unreachable or unhappy.
-  const schema = queryFailures.filter((f) => /42703|does not exist/i.test(f.err));
-  const transient = queryFailures.filter((f) => !/42703|does not exist/i.test(f.err));
-  if (schema.length) {
-    console.log("\nTHIS GUARD NAMES A COLUMN THAT DOES NOT EXIST — its own list is stale, the DB is fine.");
-    for (const f of schema) console.log(`  ${f.col}: ${f.err}`);
-    console.log("  Fix the FIELDS list at the top of this script: drop the entry, or correct the name");
-    console.log("  to whatever the column was renamed to. Do NOT touch the KNOWN allowlist for this.");
-  }
-  if (transient.length) {
-    console.log("\nTHE DATABASE READ FAILED — this run proves NOTHING about the app.");
-    console.log(`  ${transient.length} of ${FIELDS.length} column queries did not come back, after a retry each.`);
-    for (const f of transient.slice(0, 6)) console.log(`  ${f.col}: ${f.err}`);
-    if (transient.length > 6) console.log(`  … and ${transient.length - 6} more`);
-    console.log("  Nothing here is a finding about the code, and no allowlist entry below is stale.");
-    if ((Date.now() - startedAt) >= RETRY_BUDGET_MS) {
-      console.log(`  (The ${RETRY_BUDGET_MS / 60000}min retry budget ran out, so later columns got one attempt each`);
-      console.log("   rather than three — say so rather than let the attempt count differ silently.)");
-    }
-    console.log("  Re-run it. If it persists, check the Supabase project is up and the anon key is valid.");
-  }
-  process.exit(1);
-}
-// A read can also come back healthy and empty — wrong project, an emptied table, or RLS
-// rejecting every row (PostgREST answers 200 with []). No query errored, so the check above
-// cannot see it, and every column would read NO DATA and pass vacuously. 46 enriched columns
-// are not all empty in a catalog of 205k routes: treat a wholesale-empty read as broken,
-// never as clean. Same rule as check:counts refusing an empty read.
-const noData = results.filter((r) => r.verdict === "NO DATA");
-if (noData.length === results.length && results.length > 0) {
-  console.log("\nEVERY column came back with no rows, and no query reported an error.");
-  console.log("  That is not a clean catalog — it is a read that found nothing: an empty or wrong");
-  console.log("  project, or RLS rejecting every row (PostgREST answers 200 with [] for that).");
-  console.log("  Refusing to report this as a pass.");
-  process.exit(1);
-}
 // `startsWith`, not `===`: a sentinel column reports "NEVER RENDERS (sentinel)" and must fail
 // exactly like any other unrendered column. An equality test here would let the whole sentinel
 // class report a defect and still exit 0 — the false pass this guard keeps having to relearn.
