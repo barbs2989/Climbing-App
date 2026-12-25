@@ -57,8 +57,8 @@ try {
   res.forEach((r) => { if (r.status === "fulfilled") made.push(r.value); });
   const failed = res.find((r) => r.status === "rejected"); if (failed) throw failed.reason;
   const [O, M, S, J] = res.map((r) => r.value);
-  // A username each: without one every screen is the "Choose your username" step.
-  await Promise.all([["olive", O], ["morgan", M], ["sam", S], ["jules", J]].map(([n, u]) => svc(`profiles?id=eq.${u.id}`, { method: "PATCH", body: JSON.stringify({ username: `${n}_${u.id.slice(0, 8)}`, discoverable: false, show_on_ranks: false }) })));
+  // A username and a filled-in profile each: without them the setup steps cover the screen.
+  await Promise.all([["olive", O], ["morgan", M], ["sam", S], ["jules", J]].map(([n, u]) => svc(`profiles?id=eq.${u.id}`, { method: "PATCH", body: JSON.stringify({ username: `${n}_${u.id.slice(0, 8)}`, location: "Bellingham, WA", disciplines: ["alpine", "trad"], trad_grade: "5.9", bio: "Walk account.", discoverable: false, show_on_ranks: false }) })));
 
   // A: PRIVATE group owned by O, M its moderator, S waiting to join, J a member.
   const A = crypto.randomUUID(), B = crypto.randomUUID(); groups.push(A, B);
