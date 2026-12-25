@@ -34,7 +34,7 @@ const add = async (table, row) => {
 };
 const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const BAKER = "wa_mount_baker_north_ridge", COLEMAN = "wa_mount_baker_coleman_deming", STUART = "wa_mount_stuart_north_ridge", COLCHUCK = "wa_colchuck_peak_colchuck_glacier";
-const PORT = 5297, base = `http://127.0.0.1:${PORT}/Climbing-App/`;
+const PORT = 5300 + (process.pid % 600) /* its own: two sessions ran this at once, and the second would have walked the first's build */, base = `http://127.0.0.1:${PORT}/Climbing-App/`;
 
 let fx = null, server = null, browser = null;
 try {
@@ -42,6 +42,7 @@ try {
   const dist = path.join(OUT, "dist");
   if (!process.argv.includes("--reuse-build")) { const b = spawnSync(NPX, [...NPX_PRE, "vite", "build", "--outDir", dist, "--emptyOutDir"], { cwd: ROOT, encoding: "utf8", env: { ...process.env, VITE_DEMO_AUTOLOGIN: "false" } }); if (b.status) throw new Error("vite build failed: " + (b.stderr || "").slice(-800)); }
   server = spawn(NPX, [...NPX_PRE, "vite", "preview", "--outDir", dist, "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], { cwd: ROOT, stdio: "ignore" });
+  server.on("exit", (code) => { if (code && code !== 143 /* our own stop, at the end */) console.log("  FAIL  the preview server stopped (" + code + "): another process may hold port " + PORT); });
   for (let i = 0; i < 120; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 1000)); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 180000 });
   fx = await createFixture((m) => console.log(m));
@@ -93,6 +94,9 @@ try {
   await stage("conditions on a climb I logged", () => add("climb_logs", { user_id: mate, route_id: "wa_fantasy_falls", date_climbed: day(-3), discipline: "ice", notes: "Fixture conditions", cond_tags: ["Good ice"], trip_report_visibility: "friends" }));
   await stage("notice, route", () => add("user_notices", { user_id: me, kind: "contribution_approved", title: "Fixture: your route edit is live", link: { route: STUART } }));
   await stage("notice, area", () => add("user_notices", { user_id: me, kind: "contribution_approved", title: "Fixture: your area is live", link: { area: "wa_world_wall" } }));
+  await stage("notice, group approved", () => add("user_notices", { user_id: me, kind: "group_approved", title: "You’re in Fixture Alpine Club", body: "Your request to join was approved.", link: { group: g } }));
+  await stage("notice, event cancelled", () => add("user_notices", { user_id: me, kind: "group_event_cancelled", title: "Cancelled: Fixture picnic", body: "This event is no longer happening.", link: { group: g, date: day(5) } }));
+  await stage("notice, safety report", () => add("user_notices", { user_id: me, kind: "safety_report", title: "Fixture: a safety report is waiting", link: { desk: "reports" } }));
   await stage("notice, plain", () => add("user_notices", { user_id: me, kind: "contribution_warning", title: "Fixture: a plain warning", body: "Two edits were turned down. " + "Please check the facts before sending another one. ".repeat(4) + "END OF NOTICE" }));
 
   // [what, the row's words, the words of the screen it must open]
@@ -125,11 +129,20 @@ try {
     ["back in season", /Back in season/, /Fantasy Falls[^]*Overview/],
     ["route notice", /Fixture: your route edit is live/, /North Ridge[^]*(Overview|Plan)/i],
     ["area notice", /Fixture: your area is live/, /World Wall/],
+    ["group approved", /You’re in Fixture Alpine Club/, /Fixture Alpine Club[^]*Members[^]*About/],
+    ["event cancelled", /Cancelled: Fixture picnic/, /Fixture Alpine Club[^]*UPCOMING EVENTS/i],
+    ["fire alert", /Active fire near /, /Overview[^]*Conditions[^]*Safety/],
+    ["safety report", /Fixture: a safety report is waiting/, null],
     ["plain notice", /Fixture: a plain warning/, /END OF NOTICE/],
   ];
 
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 860 } });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 860 }, serviceWorkers: "block" /* or it answers past the fire feed below */ });
   await ctx.addInitScript(({ k, v }) => { try { if (!localStorage.getItem(k)) localStorage.setItem(k, v); } catch {} }, { k: STORAGE_KEY, v: JSON.stringify(sessionForStorage(fx.session)) });
+  // One fire, a mile from whichever objective is asked about: the feed is real, so on a day with none nothing would be raised.
+  await ctx.route(/services3\.arcgis\.com\/.*[?&]distance=/, (route) => {
+    const [lng, lat] = new URL(route.request().url()).searchParams.get("geometry").split(",").map(Number);
+    return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: [lng, lat + 0.015] }, properties: { IrwinID: "fixture-fire", IncidentName: "FIXTURE", IncidentSize: 800, PercentContained: 5, FireDiscoveryDateTime: Date.now() - 864e5 } }] }) });
+  });
   const pg = await ctx.newPage(); pg.setDefaultTimeout(120000);
   const errs = []; pg.on("pageerror", (e) => errs.push(e.message));
   const bell = async () => { await pg.goto(base, { waitUntil: "domcontentloaded" }); await pg.locator('button[title="Notifications"]').first().click({ timeout: 180000 }); };
@@ -142,6 +155,11 @@ try {
   await pg.screenshot({ path: path.join(OUT, "00-bell.png") });
   check(!/Who showed up for .*Stuart/i.test(await panel.innerText()), "a crew nobody else was on does not ask who showed up");
 
+  // Names arrive after the rows do; a row that never picks them up reads "you climbed a route" for good.
+  const VAGUE = /you climbed a route|A climber (joined|asked|invited|gave|vouched|commented)|vouch for a climber|“?undefined/;
+  for (let t = 0; t < 60 && VAGUE.test(await panel.innerText()); t++) await pg.waitForTimeout(500);
+  check(!VAGUE.test(await panel.innerText()), "every row names its climber and climb once loaded", (await panel.innerText()).split("\n").filter((l) => VAGUE.test(l)).join(" | "));
+
   let n = 0;
   for (const [what, row, want] of CASES.filter((c) => !ONLY || ONLY.split(",").some((o) => c[0].includes(o)))) {
     n++; const shot = path.join(OUT, String(n).padStart(2, "0") + "-" + what.replace(/\W+/g, "-") + ".png");
@@ -149,7 +167,8 @@ try {
       if (n > 1) await bell();
       const r = panel.getByText(row).first();
       if (!(await r.waitFor({ timeout: 60000 }).then(() => true, () => false))) { check(false, `${what}: the row is in the bell`); await pg.screenshot({ path: shot }); continue; }
-      const before = errs.length; await r.click();
+      const before = errs.length; const popup = want ? null : ctx.waitForEvent("page", { timeout: 60000 }).catch(() => null); await r.click();
+      if (!want) { const w = await popup; await w?.waitForURL(/review\.html#reports/, { timeout: 30000 }).catch(() => {}); check(/review\.html#reports$/.test(w?.url() || ""), `${what}: the tap opens the Review desk in its own window`, w ? w.url() : "no window opened"); await w?.close(); continue; }
       let text = "", hit = false;
       for (let t = 0; t < 60 && !hit; t++) { await pg.waitForTimeout(500); text = await seen(); hit = want.test(text) && (/plain notice|declined request/.test(what) || !(await panel.count())); }
       await pg.waitForTimeout(800); await pg.screenshot({ path: shot });
@@ -167,8 +186,8 @@ try {
     // Home's list and the desktop rail go through the same opener.
     await pg.goto(base, { waitUntil: "domcontentloaded" });
     const homeBtn = pg.getByRole("button", { name: /^Notifications,|^Notifications$/ }).last(); await homeBtn.click();
-    const hr = pg.getByText(/Did you climb /).first();
-    if (check(await hr.waitFor({ timeout: 30000 }).then(() => true, () => false), "Home lists Did you climb it?")) { await hr.click(); check(await pg.getByText("Log it").first().waitFor({ timeout: 30000 }).then(() => true, () => false), "...and Home's tap opens the log form"); }
+/* Home draws the first eight, then "View all": use one that is among them. */const hr = pg.getByText(CASES[1][1]).first();
+    if (check(await hr.waitFor({ timeout: 30000 }).then(() => true, () => false), "Home lists the crewmate's report")) { await hr.click(); check(await pg.getByRole("dialog", { name: "Your side of a trip report" }).waitFor({ timeout: 30000 }).then(() => true, () => false), "...and Home's tap opens Your side"); }
   }
   check(!errs.length, "no page errors on the whole walk", errs.slice(0, 3).join(" | "));
 } catch (e) { bad++; console.log("  FAIL  the probe stopped: " + (e && e.stack || e)); }
