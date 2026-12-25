@@ -8,6 +8,7 @@
 // Every case proves its edit LANDED by checksum before the probe is believed, and restores the
 // file byte-identically afterwards. Do not commit while this is running: it edits app sources in
 // place, and #1190 shipped a branch that was not what the green run measured.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

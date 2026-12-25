@@ -1,3 +1,4 @@
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { fileURLToPath } from "node:url";
 // Injection harness for audit:road-coverage's self-test. The audit's headline COPY number is ZERO,
 // which is exactly what a broken finder prints — so the self-test is the only thing standing

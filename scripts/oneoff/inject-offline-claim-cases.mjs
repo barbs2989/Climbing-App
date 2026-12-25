@@ -27,6 +27,7 @@
  * Every case proves its edit landed by CHECKSUM and restores the file byte-identically.
  */
 
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";

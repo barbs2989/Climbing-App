@@ -13,6 +13,7 @@
 // documentation, and the deliberate whole-roster readers must keep the requester -- a rule that
 // only ever removes them is satisfied by removing them everywhere, which would hide a requester
 // from the organiser who has to accept them.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

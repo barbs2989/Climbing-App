@@ -5,6 +5,7 @@
 // checksum before believing the verdict, and restore the file byte-identically.
 //
 // Case 3 must PASS: a comment mentioning the render site is documentation, not a regression.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";

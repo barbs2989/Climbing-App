@@ -10,6 +10,7 @@
 //   * case 2 — a flag removed ENTIRELY is `audit:silent-reverts`' subject, not this guard's.
 //     Failing on it would make two guards argue over one commit.
 //   * (case 5 is a fail-CLOSED case: a broken scan must never print a clean sweep.)
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

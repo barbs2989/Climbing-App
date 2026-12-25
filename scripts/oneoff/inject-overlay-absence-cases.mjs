@@ -13,6 +13,7 @@
 // drove that branch and passed, because it only ever asked whether the exit code was non-zero and
 // whether the message appeared -- an exit code says nothing about what the OUTPUT claims, and
 // `tail` is how a guard gets read by hand.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

@@ -20,6 +20,7 @@
 // EXACTLY ONE problem is required, not "mine is among them": a case that trips its own rule AND
 // something else is not a clean attribution either, and demanding one is what makes the fail-closed
 // branch visible.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";

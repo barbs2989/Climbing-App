@@ -1,3 +1,4 @@
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { fileURLToPath } from "node:url";
 // Injection cases for check:trailhead-direction-shape: prove it goes RED in both directions (a walk the
 // detector must catch, good directions it must not hide) and GREEN on a correct row. Each edit is

@@ -1,3 +1,4 @@
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { fileURLToPath } from "node:url";
 // Injection cases for `check:jsx-comments`. Its healthy output is "no comment is rendered as
 // copy", which is also what a guard whose traversal silently stopped visiting JSXText prints.

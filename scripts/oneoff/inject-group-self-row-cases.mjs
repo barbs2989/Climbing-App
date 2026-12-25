@@ -10,6 +10,7 @@
 // so is reordering the append — a suite that pinned either would forbid ordinary work.
 //
 // IT EDITS ClimbMatch.jsx IN PLACE. Do not commit, and do not build, while it runs.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

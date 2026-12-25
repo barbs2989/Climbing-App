@@ -7,6 +7,7 @@
 // Two cases must stay SILENT: a COMMENT naming the shape is documentation (the guard's own header
 // does it, and so does CLAUDE.md's account of the defect), and the module-relative form is the
 // prescribed repair — a guard that flagged either would forbid its own explanation or its own fix.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -19,6 +20,8 @@ const TMP = path.join(ROOT, "scripts/oneoff/zz-injected-case.mjs");
 // point of it. A literal here would make the suite fail on itself before any case ran.
 const W = ".claude" + "/worktrees";
 const PIN = '"/Users/nathanbarber/dev/Climbing-App/' + W + '/some-other-tree"';
+
+const FLOOR = "if (files.length < 200)";
 
 const CASES = [
   { name: "a pinned ROOT constant", silent: false,
@@ -65,7 +68,7 @@ for (const c of CASES) {
 
 // Fail-closed: a walk that finds almost nothing must report a broken walk, not a clean tree.
 const guardSrc = fs.readFileSync(GUARD, "utf8");
-const gutted = guardSrc.replace("if (files.length < 200)", "if (files.length < 999999)");
+const gutted = guardSrc.replace(FLOOR, "if (files.length < 999999)");
 if (gutted === guardSrc) { console.log("  BROKEN CASE  could not gut the floor"); bad++; }
 else {
   fs.writeFileSync(GUARD, gutted);

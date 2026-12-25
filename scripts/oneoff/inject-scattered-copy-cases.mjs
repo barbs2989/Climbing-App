@@ -12,6 +12,7 @@
 // a CONTROL rather than a section (correct copy), the FAQ answer reworded honestly (a guard
 // pinned to one phrasing forbids improving it), and an emergency contact that becomes settable in
 // a way section 4b must report as a moved premise rather than as a defect in the copy.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

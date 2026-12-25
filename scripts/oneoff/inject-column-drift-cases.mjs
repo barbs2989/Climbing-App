@@ -8,6 +8,7 @@
 // Judged PER SECTION, never on the exit code: a mutation that adds a column also makes the
 // fixture disagree with the snapshot, so section C fires too and every case would look alike
 // from an exit status. Three cases must stay SILENT in the section they target.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "child_process";
 import fs from "fs";
 import os from "os";

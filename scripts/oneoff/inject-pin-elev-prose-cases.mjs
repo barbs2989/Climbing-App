@@ -8,6 +8,7 @@
 // The faults live in the DATA, so a case cannot inject one by editing code and must never write to
 // the live project. Every case is a synthetic catalog handed to `--fixture`, the mechanism
 // audit:trailhead-road already sets. Nothing here reads the database.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";

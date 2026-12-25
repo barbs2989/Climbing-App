@@ -5,6 +5,7 @@
 // -- verbatim, as it stood on main from 2026-09-02 to 2026-09-04 -- plus the two shapes that must
 // stay SILENT, because a rule that fires on a precedent citation would tell an author to delete
 // correct documentation.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import crypto from "crypto";
 import { execFileSync } from "child_process";

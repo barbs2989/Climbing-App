@@ -13,6 +13,7 @@
 // Every case proves its edit LANDED by checksum before believing the verdict.
 //
 //   node scripts/oneoff/inject-clickable-swap-cases.mjs
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";

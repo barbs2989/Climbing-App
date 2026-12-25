@@ -12,6 +12,7 @@
 //
 // Two cases must stay SILENT: a comment quoting the forged constant is documentation, and the
 // snake_case read in the invite pool is CORRECT there because useProfileSearch returns raw rows.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

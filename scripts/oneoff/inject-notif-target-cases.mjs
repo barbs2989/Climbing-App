@@ -13,6 +13,7 @@
 //
 // Two cases must stay SILENT: a comment quoting the old list is documentation, and adding a NEW
 // destination kind is ordinary work that must not fire an affordance guard.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

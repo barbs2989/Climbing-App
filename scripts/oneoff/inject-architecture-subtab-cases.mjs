@@ -10,6 +10,7 @@
 // it. The check reads only the bullet's own line for exactly that reason, and a version
 // that scanned the whole entry would fail on its own documentation — the trap
 // check:ci-cancel records from the other side.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";

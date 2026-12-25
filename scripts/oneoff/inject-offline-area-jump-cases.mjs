@@ -15,6 +15,7 @@
  * after so a run that damages the tree says TREE NOT RESTORED rather than exiting 0 over it.
  */
 
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
