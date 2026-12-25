@@ -112,9 +112,15 @@ strip are formation-only, so a region needs only `blurb`.
   34 moved, 1 cleared (ky_parking_lot), 12 were right. Where the NEIGHBOURS were wrong instead they were fixed too (19 areas, plus vt_red_light_district):
   flag-fixes/plan-2026-12-24-far-pins.json. Then 16 group pins those had dragged off: plan-2026-12-24-far-pins-parents.json. Undo: records/undo/far-pins-*.
   Right as they are, do not "fix": the 4 Mooner's Hollow boulders (St. Francois State Park) in mo_em_closed; their siblings are at Lost Hill Lake.
-- OPEN: 204 inner areas (805 climbs) sit on a WIDE region's or state's pin and were missed by the 535 sweep; the biggest group is 69 under Southwest
-  Virginia. The other ~1,000 matches are small crags sharing one pin, which is fine. Candidates to read, not changed. ky_the_oasis: 7 areas sit about
-  400 m from central Bowling Green, probably a region pin; no location found.
+- REGION PINS 2026-12-25 (owner said ok): the 204 inner areas on a wide region's or state's pin all read (9 were already fixed by FAR PINS, 195 left):
+  176 moved, 3 cleared (ct_beach_rock, nm_leopold_s_needle, ok_quarry_the), 3 kept but marked approximate (co_shambala, tn_southern_weight_loss_center,
+  tx_back_country_boulders), 13 already right. 4 wrong neighbours fixed as well (al_winter_wall, nb_second_tier, ok_little_wedge,
+  nt_mt_sir_james_macbrien_peak), and 24 group pins. Plans: flag-fixes/plan-2026-12-25-region-pins.json and -parents.json; undo records/undo/region-pins-*;
+  tools/evidence-region-pins.cjs gathers the evidence. Bluefield Boulders (62 areas) is at the East River Mountain overlook on the WV line, ~74 km from
+  the Southwest Virginia pin it held.
+- OPEN: ky_the_oasis: 7 areas sit about 400 m from central Bowling Green, probably a region pin; no location found.
+- REGION PINS were written in two runs (the database slowed after 50 rows), so there are two area undo files: the 08-02 one lists all 186 rows and undoes
+  everything by itself; the 08-28 one repeats the last 136. All 186 were read back against the plan afterwards.
 - 2026-12-24: co_eldorado_canyon_state_park and co_beige_tube_area_the_narrows put back to our text (someone had added access text /
   a named source; no ledger row says who). Undo file: rollbacks/rollback-two-restore-2026-12-24.json.
 - DB write DONE 2026-12-24: 86 written, VERIFIED 86 of 86 live. Three SummitPost-sourced entries were first refused as unread: SummitPost
