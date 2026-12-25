@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 104 tables, 1012 columns, 572 keyed/checked constraints (185 foreign keys), 324 RLS policies.
+-- Counts: 104 tables, 1013 columns, 573 keyed/checked constraints (185 foreign keys), 324 RLS policies.
 -- Functions and triggers are in SUPABASE_FUNCTIONS.sql, written by the same command.
 -- Not covered: views, standalone indexes (see supabase/migrations/).
 
@@ -1846,12 +1846,14 @@ END) STORED,
   pronouns text[],
   is_reviewer boolean NOT NULL DEFAULT false,
   home_place_id text,
+  crew_invites_from text NOT NULL DEFAULT 'everyone'::text,
   CONSTRAINT profiles_pkey PRIMARY KEY (id),
   CONSTRAINT profiles_username_key UNIQUE (username),
   CONSTRAINT profiles_account_type_check CHECK ((account_type = ANY (ARRAY['primary'::text, 'secondary'::text]))),
   CONSTRAINT profiles_avail_week_values CHECK ((avail_week <@ ARRAY['mon_am'::text, 'mon_pm'::text, 'tue_am'::text, 'tue_pm'::text, 'wed_am'::text, 'wed_pm'::text, 'thu_am'::text, 'thu_pm'::text, 'fri_am'::text, 'fri_pm'::text, 'sat_am'::text, 'sat_pm'::text, 'sun_am'::text, 'sun_pm'::text])),
   CONSTRAINT profiles_availability_values CHECK ((availability <@ ARRAY['weekends'::text, 'weekday_am'::text, 'weekday_pm'::text, 'flexible'::text])),
   CONSTRAINT profiles_climbing_since_range CHECK (((climbing_since IS NULL) OR ((climbing_since >= 1930) AND (climbing_since <= 2100)))),
+  CONSTRAINT profiles_crew_invites_from_chk CHECK ((crew_invites_from = ANY (ARRAY['everyone'::text, 'friends'::text, 'nobody'::text]))),
   CONSTRAINT profiles_gender_known CHECK (((gender IS NULL) OR (gender = ANY (ARRAY['woman'::text, 'man'::text, 'non_binary'::text, 'genderqueer'::text, 'genderfluid'::text, 'agender'::text, 'two_spirit'::text])))),
   CONSTRAINT profiles_hiking_speed_range CHECK (((hiking_speed_ft_hr IS NULL) OR ((hiking_speed_ft_hr >= 100) AND (hiking_speed_ft_hr <= 6000)))),
   CONSTRAINT profiles_level_check CHECK (((level IS NULL) OR (level = ANY (ARRAY['Beginner'::text, 'Intermediate'::text, 'Advanced'::text, 'Expert'::text])))),
