@@ -81,7 +81,10 @@ Each entry: the columns, what belongs, what to move out, what is not allowed.
 
 ### Beta and route breakdown
 
-- **`beta`**: how the climbing goes. Moves, crux, rests, route-finding on the climb.
+- **`beta`**: how the climbing goes. Moves, crux, rests, route-finding on the climb. **Not a pitch-by-pitch
+  list**: the same rule as the overview (`hasPitchList()`, refused by `enrich:apply`). The 20 routes whose beta
+  held one, all with a full breakdown already, were trimmed on 2026-12-25 and the facts the list alone carried
+  were added to their rows (`audits/pitch-lists-out-of-descriptions/beta/`).
 - **`pitch_detail`**: an ARRAY, one row per pitch or section: `{pitch, grade, lengthM, notes, anchor, belay,
   bolts, crux, style}`. `anchor` is the anchor type, `belay` is where the station is.
 - Move out of beta: car-to-base travel (`approach`), getting off (`descent` / `descent_text`), what to bring (the

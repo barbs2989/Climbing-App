@@ -435,7 +435,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
 | `lib/db-catalog-more.js` | `fetchCragGuide`, `CRAG_GUIDE_MAX_ROUTES`: the guide's one read, on the tap |
 | `src/components/RouteFinderPanel.tsx` | `RouteFinderPanel`, the route finder and its filters |
 | `src/components/PartnersHereCard.tsx` | `PartnersHereCard`, the area page's partners card; lists nobody: the climber count, two buttons into Crews › Find set to this area (*Find crews here · N open*, *Find partners here*), List me here and the groups link (owner 2026-12-17) |
-| `src/components/StatePicker.tsx` | `StatePicker`, Pick a state |
+| `src/components/StatePicker.tsx` | `StatePicker`, Pick a state. **On the website it is the phone's ruled list in two columns** (owner 2026-12-25, chosen from a mockup; it was a grid of bordered cards): the countries are the heading itself, two words in the display face to switch between (a `radiogroup`, only when there are two or more), the country's climb total in the mono face, *A to Z* / *Most climbs*, then each region as a row with its name, bar, count and chevron, read down the first column and then the second. A failed load offers *Try again* |
 | `src/components/DbSearchSplit.tsx` | `DbSearchSplit`, area search results split into areas and climbs |
 | `src/components/SearchModeHint.tsx` | `SearchModeHint` (the Routes tab's *Looking for a peak or crag? N areas named “x”* row), `AREAS_PLACEHOLDER`, `ROUTES_PLACEHOLDER`, `RoutesInsteadHint`, `AreasInsteadHint` |
 | `src/components/DownloadedSearch.tsx` | `DownloadedSearch`, the phone Climbs tab's search over what is downloaded (`useDeviceSearch`, `useDeviceSearchScope` in `lib/db.js`) |

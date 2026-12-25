@@ -1412,6 +1412,20 @@ that they had none — on the one screen whose whole subject is who you climb wi
     asserts the script sits before the entry, listens in capture, is limited to scripts, keeps its
     guard and the cache-bypassing fetch. Driven by hand: `vite preview`, `serviceWorkers: "block"`,
     `page.route` 404ing the entry once (reloads, app mounts) and always (one reload, then the message).
+  - **Outside the 30 s the same error read as a bug with a Try Again that could not work** (owner note 2026-12-25,
+    "it keeps happening when I choose different disciplines"; `app_errors` held 8 *reading 'default'* rows in 90 days,
+    all tabs open across a deploy, 5 in the last 14 days at dozens of deploys a day). `React.lazy` keeps the failed
+    import for the life of the page. The check now imports `lazyFileMissing` and runs it on six engine wordings and two
+    ordinary bugs, asserts the section card answers it with `onClick={reloadForUpdate}`, that `reloadForUpdate` sets
+    the marker, calls `noteReloadPending()`, re-fetches with `cache: "reload"` and reloads, and that `public/sw.js`
+    serves its cached copy of an `/assets/` 404. Driven by hand (`vite preview`): worker blocked and the chunk 404ing
+    always draws the card with *Reload* and no *Try Again*. The worker's fallback needs a host that really answers 404
+    (`vite preview` answers 200 with the page for any missing file, so a walk against it proves nothing): a static
+    server with the chunk's file renamed after the worker held it answered 404 itself, and the page got 200 and the
+    chunk's bytes through the worker, with a name that never existed still 404.
+    The Near me crash that note names was a different bug (2026-12-01, `nearby.length` under `disc &&` while the moved
+    map's read was out, hidden by an `as unknown[]` cast; gone since #4786): `scripts/oneoff/probe-nearme-disc-crash.mjs`
+    walks every chip and seven map moves against made-up data, no database.
   - **`preventDefault()` makes the import resolve to UNDEFINED** (2026-11-18, signed-in walk). Vite rethrows only
     when the event is NOT prevented; prevented, the import yields `undefined`, and `React.lazy` throws its own
     *Cannot read properties of undefined (reading 'default')* into the boundary while the reload is in flight.
