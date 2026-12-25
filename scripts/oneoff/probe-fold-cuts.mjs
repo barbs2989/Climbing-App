@@ -10,6 +10,9 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { settledText } from "../lib/render-settle.mjs";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+
+assertQuietBox("probe-fold-cuts.mjs");
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const ROUTES = (process.env.ROUTES || "wa_big_four_mountain_tower_route,wa_mount_rainier_disappointment_cleaver,wa_mount_baker_coleman_deming,wa_liberty_bell_beckey_route").split(",");
