@@ -205,13 +205,14 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
       {chipRow}
     </div>:<div style={{marginBottom:ROUTE_GAP}}>{chipRow}</div>}
     {/* "Before you go": `cal` only since 2026-12-02 (the season sentence and When to go are SEASON's, on the Conditions tab) — what is left of the plan's note once its road and closure sentences moved to GETTING THERE (owner note 2026-10-28, scripts/oneoff/move-cal-road-notes.mjs). */}
-    {(it&&it.cal)?<div style={{display:"flex",gap:12,background:C.tealBg,border:"1px solid "+C.tealDim,borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
+    {(it&&it.cal)?<div data-fold-here="" style={{display:"flex",gap:12,background:C.tealBg,border:"1px solid "+C.tealDim,borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
       <span style={{flexShrink:0,paddingTop:1}}><ActionIcon name="info" size={16} color={C.teal}/></span>
       <div style={{minWidth:0,display:"flex",flexDirection:"column",gap:4}}>
         <div style={{...SUB_LABEL,color:C.teal}}>Before you go</div>
         {it&&it.cal?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5}}>{it.cal}</div>:null}
       </div>
     </div>:null}
+    {/* The section folds HERE (Capped, lib/foldCut.js; owner 2026-12-24: "right before the before you go part"): the at-a-glance card stays up, and "Before you go", or the first day when there is none, opens the rest. */(showSummary&&!(it&&it.cal))?<div data-fold-here=""/>:null}
     {days.map((d: StoredDay,i: number)=><DayCard key={i} n={d.n||i+1} title={d.title} objective={d.objective} figures={d} note={d.note} schedule={d.schedule} onContribute={onContribute} last={i===days.length-1&&!parsed.multi}/>)}
     {parsed.multi?parsed.days.map((d,i)=><DayCard key={i} n={d.n} figures={null} note={d.text} steps={splitItinerarySteps(d.text)} last={i===parsed.days.length-1}/>):null}
     {(!days.length&&!parsed.multi&&proseIt)?(()=>{const steps=splitItinerarySteps(parsed.days[0].text);return <div style={{...CARD,padding:"12px 16px",marginBottom:ROUTE_GAP}}>{steps.length>1?<ul style={{margin:0,paddingLeft:18,display:"flex",flexDirection:"column",gap:8}}>{steps.map((s: string,si: number)=><li key={si} style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>{s}</li>)}</ul>:<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.6}}>{parsed.days[0].text}</div>}</div>;})():null}
