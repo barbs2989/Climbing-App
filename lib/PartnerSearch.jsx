@@ -71,8 +71,8 @@ export default function PartnerSearch({onGroupEvent,searchMemory,friendIds,frien
    stops meaning anything.
    Both id spaces are compared as strings: seed climbers are numbers, real profiles uuids,
    and blocked entries can now be either. */
-const _blockedIds=new Set(((blocked||[]).map(function(b){return String(b&&b.id);})));
-/* NOT YOURSELF (compat audit 2026-11-18): searching your own name listed you with a match % against yourself ("84% match · based on limited info", "Overlaps yours"). */const realPeople=((peopleRes&&peopleRes.data)||[]).filter(function(p){return !(DB_UID&&String(p.id)===String(DB_UID))&&!_blockedIds.has(String(p.id));});
+const _blockedIds=new Set(((blocked||[]).map(function(b){return String(b&&b.id);})));/* WHO MAY BE LISTED: nobody you blocked, and never you. Every list of climbers on this screen goes through this one test. */const _mayList=function(p){var k=String(p&&p.id);return !_blockedIds.has(k)&&!(DB_UID&&k===String(DB_UID));};
+/* NOT YOURSELF (compat audit 2026-11-18): searching your own name listed you with a match % against yourself ("84% match · based on limited info", "Overlaps yours"). */const realPeople=((peopleRes&&peopleRes.data)||[]).filter(_mayList);
   /* Real climbers, listed rather than only findable by typing an exact name. This was
      deliberately search-only until profiles.discoverable existed (0104). Listing is on by
      default since 0195 (the user's call; 0110 had made it opt-in while the list could still
@@ -80,7 +80,7 @@ const _blockedIds=new Set(((blocked||[]).map(function(b){return String(b&&b.id);
      and excludes me; blocked climbers are filtered here on the same both-id-spaces rule as
      search, since a block that holds in one surface and not another means nothing. */
   const browseRes=useDiscoverableProfiles(USE_DB&&!_lock?DB_UID:null,24)/* not under a place lock: Everyone is never drawn there, and its 24 ids fed ~9 enrichment reads for nobody (audit 4) */;
-  const _browseRaw=((browseRes&&browseRes.data)||[]).filter(function(p){return !_blockedIds.has(String(p.id))&&String(p.id)!==String(DB_UID);});
+  const _browseRaw=((browseRes&&browseRes.data)||[]).filter(_mayList);
   /* NEAR: search the real list by distance (0189), the Mountain Project shape -- an origin and a
      radius -- with the distance SHOWN coming from the same record the radius filtered on. The
      origin is either the climber's own zip (owner-only table) or where their phone is right now,
@@ -114,7 +114,7 @@ const _blockedIds=new Set(((blocked||[]).map(function(b){return String(b&&b.id);
      climbers lead, nearest first and carrying their distance, then everyone else, each once. Anywhere still hides nobody. */
   const _anyNearOn=USE_DB&&!!DB_UID&&mode==="anyone"&&_nearBy==="any"&&!!_myZip;
   const anyNearRes=usePartnersNear(_myZip,500,_anyNearOn);
-  const browsePeople=(function(){var near=(_anyNearOn&&anyNearRes.data?anyNearRes.data:[]).filter(function(p){return !_blockedIds.has(String(p.id))&&String(p.id)!==String(DB_UID);});if(!near.length)return _browseRaw;var seen=new Set(near.map(function(p){return String(p.id);}));return near.concat(_browseRaw.filter(function(p){return !seen.has(String(p.id));}));})();
+  const browsePeople=(function(){var near=(_anyNearOn&&anyNearRes.data?anyNearRes.data:[]).filter(_mayList);if(!near.length)return _browseRaw;var seen=new Set(near.map(function(p){return String(p.id);}));return near.concat(_browseRaw.filter(function(p){return !seen.has(String(p.id));}));})();
   /* Everyone waits for that read too, so the nearby climbers do not arrive on top of a list already being read; a failed one falls back to the plain list. */
   const _browseLoading=browseRes.isLoading||(_anyNearOn&&anyNearRes.isLoading);
   /* NEAR THE CLIMB (owner 2026-11-23): filling a crew also searches around the CREW'S place, not around the organiser — who is close to the climb is what the trip needs. partners_near takes any point and returns each climber's distance from it, rounded up to 5 mi like every other distance here. */
@@ -124,8 +124,8 @@ const _blockedIds=new Set(((blocked||[]).map(function(b){return String(b&&b.id);
   /* Measured from the CLIMB, not your zip, so it needs none (owner 2026-11-24 lifted the zip gate; it was behind it from 2026-11-23). */
   const _nearOn=!!(_icPt&&USE_DB&&DB_UID);
   const invNearRes=usePartnersNear(_icPt,_icMi,_nearOn);
-  const invNearPeople=_icPt?((invNearRes&&invNearRes.data)||[]).filter(function(p){return !_blockedIds.has(String(p.id))&&String(p.id)!==String(DB_UID)&&crewCanInvite(p.disciplines,null,_icPlace,null);}):[];
-  const nearPeople=((nearRes&&nearRes.data)||[]).filter(function(p){return !_blockedIds.has(String(p.id))&&String(p.id)!==String(DB_UID);});
+  const invNearPeople=_icPt?((invNearRes&&invNearRes.data)||[]).filter(function(p){return _mayList(p)&&crewCanInvite(p.disciplines,null,_icPlace,null);}):[];
+  const nearPeople=((nearRes&&nearRes.data)||[]).filter(_mayList);
   /* My Objectives / By Route / By Area reach REAL climbers too (0211). They filtered the example
      profiles only, so a real climber who saved the route you picked could not be found through it.
      The distance chips above still apply: with Near my zip / Near me now on, it is also a radius search. */
@@ -135,15 +135,15 @@ const _blockedIds=new Set(((blocked||[]).map(function(b){return String(b&&b.id);
   const _objArea=null;
   const _objOn=!!(_objIds&&_objIds.length);
   const objRes=usePartnersByObjective(_objIds,_objArea,_nearBy!=="any"?_origin:null,nearMi,USE_DB&&!!DB_UID&&_objOn&&(_nearBy==="any"||!!_origin));
-  const objPeople=((objRes&&objRes.data)||[]).filter(function(p){return !_blockedIds.has(String(p.id))&&String(p.id)!==String(DB_UID);});
+  const objPeople=((objRes&&objRes.data)||[]).filter(_mayList);
   /* LISTED AREAS (0300). Near my areas: climbers whose listings overlap mine. By Area: climbers listed at the picked area, inside it, or across a wider area that contains it. Both take the same optional origin + radius as the other searches. */
   const _myAreasN=Array.isArray(myAreas)?myAreas.length:0;
   const myAreaRes=usePartnersForMyAreas(_nearBy!=="any"?_origin:null,nearMi,USE_DB&&!!DB_UID&&mode==="mine"&&_myAreasN>0&&(_nearBy==="any"||!!_origin));
-  const myAreaPeople=((myAreaRes&&myAreaRes.data)||[]).filter(function(p){return !_blockedIds.has(String(p.id))&&String(p.id)!==String(DB_UID);});
+  const myAreaPeople=((myAreaRes&&myAreaRes.data)||[]).filter(_mayList);
   /* FRIENDS (owner 2026-12-02, PR 5 of the Crews redesign): a Search by choice -- open crews a friend is in, then your friends who are listed as partners (discoverable), wherever they climb. */const _friendIds=(friendIds||[]).filter(function(id){return !_blockedIds.has(String(id));});const friendRowsQ=usePartnerRowsByIds(mode==="friends"&&USE_DB&&DB_UID?_friendIds:[]);const friendPeople=Object.values((friendRowsQ&&friendRowsQ.data)||{}).filter(function(p){return p&&String(p.id)!==String(DB_UID);});
   const _searchAreaId=mode==="area"?(areaId||areaState||null):null;
   const inAreaRes=usePartnersInArea(_searchAreaId,_nearBy!=="any"?_origin:null,nearMi,USE_DB&&!!DB_UID&&!!_searchAreaId&&(_nearBy==="any"||!!_origin));
-  const inAreaPeople=((inAreaRes&&inAreaRes.data)||[]).filter(function(p){return !_blockedIds.has(String(p.id))&&String(p.id)!==String(DB_UID);});
+  const inAreaPeople=((inAreaRes&&inAreaRes.data)||[]).filter(_mayList);
   /* SAVED AREAS: the places the climber saved (Save area, 0322) as the search — every listed climber at any of them, or at one picked from the chips. The saved list stays owner-only; only climbers who LISTED themselves come back. A saved PEAK is searched too since 0456 (owner 2026-11-18): climbers can list themselves at a peak. */
   const _savedCardsQ=useAreaCardsByIds(USE_DB&&DB_UID?(savedAreaIds||[]):[])/* every saved place, not the first 60: Your places lists them all (useAreaCardsByIds reads in batches) *//* every mode: the You card counts them too (review of #3909) */;
   const savedAreas=(savedAreaIds||[]).map(function(id){var a=(_savedCardsQ.data||{})[id];return a&&a.type!=="world"&&a.type!=="country"?{id:id,name:a.name||id}:null;}).filter(Boolean).slice(0,SAVED_SEARCH_LIM);
@@ -158,10 +158,10 @@ const _blockedIds=new Set(((blocked||[]).map(function(b){return String(b&&b.id);
   /* THE ALL SEARCH READS THE FIRST 12 SAVED AREAS (SAVED_SEARCH_LIM); a saved place past them that you are not also listed at is left out of All, so the row and the page say how many rather than "all" (review of #4068). A picked one is searched whatever its place in the list. */const _allSkipped=(function(){var listed=new Set((Array.isArray(myAreas)?myAreas:[]).map(function(l){return l&&l.areaId;}));return (savedAreaIds||[]).filter(function(id){var a=(_savedCardsQ.data||{})[id];return a&&a.type!=="world"&&a.type!=="country";}).slice(SAVED_SEARCH_LIM).filter(function(id){return !listed.has(id);}).length;})();
   const _minePickIds=mode==="mine"?minePicks.filter(function(id){return _minePlaces.some(function(a){return a.id===id;});}):[];
   const pickRes=usePartnersInAreas(_minePickIds,_nearBy!=="any"?_origin:null,nearMi,USE_DB&&!!DB_UID&&_minePickIds.length>0&&(_nearBy==="any"||!!_origin));
-  const pickPeople=(pickRes.data||[]).filter(function(p){return !_blockedIds.has(String(p.id))&&String(p.id)!==String(DB_UID);});
+  const pickPeople=(pickRes.data||[]).filter(_mayList);
   const _savedSearchIds=mode==="mine"&&!_minePickIds.length?savedAreas.map(function(a){return a.id;}):[];
   const savedRes=usePartnersInAreas(_savedSearchIds,_nearBy!=="any"?_origin:null,nearMi,USE_DB&&!!DB_UID&&_savedSearchIds.length>0&&(_nearBy==="any"||!!_origin));
-  const savedPeople=(savedRes.data||[]).filter(function(p){return !_blockedIds.has(String(p.id))&&String(p.id)!==String(DB_UID);});
+  const savedPeople=(savedRes.data||[]).filter(_mayList);
   /* A PEAK (owner 2026-11-18, 0456): climbers LISTED at the peak (partners_in_area, the same reach as an area) and climbers whose
      mountain objectives sit on it (partners_by_objective's area half), one list: listed first, then objectives, each climber once. */
   const [fineOpen,setFineOpen]=useState(false),[safetyOpen,setSafetyOpen]=useState(false);
@@ -169,7 +169,7 @@ const _blockedIds=new Set(((blocked||[]).map(function(b){return String(b&&b.id);
   const _peakOn=USE_DB&&!!DB_UID&&!!_peakId&&(_nearBy==="any"||!!_origin);
   const peakListRes=usePartnersInArea(_peakId,_nearBy!=="any"?_origin:null,nearMi,_peakOn);
   const peakObjRes=usePartnersByObjective(null,_peakId,_nearBy!=="any"?_origin:null,nearMi,_peakOn);
-  const peakPeople=(function(){var seen=new Set(),out=[];((peakListRes.data||[]).concat(peakObjRes.data||[])).forEach(function(p){var k=String(p&&p.id);if(!p||seen.has(k)||_blockedIds.has(k)||k===String(DB_UID))return;seen.add(k);out.push(p);});return out;})();
+  const peakPeople=(function(){var seen=new Set(),out=[];((peakListRes.data||[]).concat(peakObjRes.data||[])).forEach(function(p){var k=String(p&&p.id);if(!p||seen.has(k)||!_mayList(p))return;seen.add(k);out.push(p);});return out;})();
   /* MY CLIMBS & AREAS (owner 2026-11-24): ONE list, as Join a crew's "My climbs & areas" is -- climbers listed where you are listed, then at
      your saved areas, then who share an objective, each climber once. It replaced My areas (with its Where I'm listed / Saved areas
      buttons) and My objectives: three ways to ask one question. */
