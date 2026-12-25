@@ -1,3 +1,4 @@
+import type { Climber } from "../types/app.ts";
 import { knotHead, noteBox } from "../../lib/accents.js";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { dayText, C, pubName, ME, climberLine, mutualCount, SZ6, mutualLabel, mutualFirstNames, pubFirst, gdlabel, SL, shortDate, relTime } from "../../ClimbMatchCore.jsx";
@@ -16,15 +17,10 @@ import type { ReactNode } from "react";
 
 type CrewRequestsViewId = string | number;
 /** A climber as a request names them: a seed climber (integer id) or a real profile (uuid). */
-interface CrewRequestsViewPerson {
+interface CrewRequestsViewPerson extends Pick<Climber, "username" | "showName" | "avatar" | "online" | "objectiveIds"> {
   id: CrewRequestsViewId;
   name: string;
-  username?: string | null;
-  showName?: boolean | null;
-  avatar?: string | null;
-  online?: boolean;
   verified?: boolean;
-  objectiveIds?: ReadonlyArray<string> | null;
 }
 /** The place a crew is on, as crewPlace() resolves it. */
 interface CrewRequestsViewPlace { name?: string; grade?: string | null; parentName?: string | null }

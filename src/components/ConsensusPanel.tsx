@@ -1,3 +1,4 @@
+import type { LogEntry } from "../types/app.ts";
 import { useMemo, useState } from "react";
 import { withoutRoadTags, isReportsHazardRow, uncategorisedRecentHazards } from "../../lib/climberHazards.js";
 import { isHazardTag, useRealAuthors, buildConsensus, C, ROUTE_GAP, ago, isRecent, SUB_LABEL, RECENT_DAYS, catOf, uTempU, uElev, MONTHS } from "../../ClimbMatchCore.jsx";
@@ -13,15 +14,12 @@ import { photoThumb } from "../../lib/photoThumb";
 import { clickable } from "../../lib/clickable";
 
 /** One trip report as this panel reads it. */
-interface ConsensusReport {
-  date?: string | null;
-  condTags?: string[] | null;
+interface ConsensusReport extends Pick<LogEntry, "date" | "condTags" | "avatar"> {
   text?: string | null;
   /** The reporter's account id, so verified status and level can be looked up. */
   _authorId?: string | null;
   /** The reporter's display name and how they climbed it: the freshness row names the latest party. */
   user?: string | null;
-  avatar?: string | null;
   tickType?: string | null;
   /** A report its climber kept private: it feeds the conditions and names nobody. */
   _anon?: boolean;

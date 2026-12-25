@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import { tx } from "../../lib/tapWords.js";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { C, hlMatch } from "../../ClimbMatchCore.jsx";
@@ -17,13 +18,7 @@ export interface ChainArea {
 export interface StateRow { id: string; name: string; path?: string | null }
 export interface CountryRow { id: string; name: string }
 /** A catalog search hit (`useCatalogAreaSearch`): the area, its type and size, and the trail that tells namesakes apart. */
-export interface AreaHit {
-  id: string;
-  name: string;
-  area_type?: string | null;
-  route_count?: number | null;
-  trail?: ReadonlyArray<string> | null;
-}
+export type DbAreaPickerHit = Pick<AreaRow, "id" | "name" | "area_type" | "route_count" | "trail">;
 export interface DbAreaPickerProps {
   chain: ChainArea[];
   onChain: (chain: ChainArea[]) => void;
@@ -77,12 +72,12 @@ export default function DbAreaPicker({chain,onChain,sel,fld,seedAreaId,isLeaf,se
      the state first is the step that hid the box. "mount" matching 1,669 areas is handled by the
      ranking (exact, then starts-with, then size) and by saying how many there were. */
   const searchQ=useCatalogAreaSearch(q,12);
-  const hits: AreaHit[]=(searchQ.data&&searchQ.data.rows)||[];
+  const hits: DbAreaPickerHit[]=(searchQ.data&&searchQ.data.rows)||[];
   const hitTotal=(searchQ.data&&searchQ.data.total)||0;
   const dupQ=useCatalogAreaSearch(newArea||"",4);
-  const dupHits: AreaHit[]=(dupQ.data&&dupQ.data.rows)||[];
+  const dupHits: DbAreaPickerHit[]=(dupQ.data&&dupQ.data.rows)||[];
   const pick=function(id: string){setResolveId(id);setQ("");if(onNewArea)onNewArea("");};
-  const hitRow=function(m: AreaHit,query: string){return <div key={m.id} {...clickable(function(){pick(m.id);})} style={{padding:"8px 12px",cursor:"pointer",borderBottom:"1px solid "+C.borderLight}}>
+  const hitRow=function(m: DbAreaPickerHit,query: string){return <div key={m.id} {...clickable(function(){pick(m.id);})} style={{padding:"8px 12px",cursor:"pointer",borderBottom:"1px solid "+C.borderLight}}>
     <div style={{fontSize:13.5,fontWeight:700,color:C.text}}>{hlMatch(m.name,query)}<span style={{fontSize:11.5,fontWeight:600,color:C.textMuted}}>{" · "+m.area_type+(m.route_count?(" · "+m.route_count+" climb"+(m.route_count===1?"":"s")):"")}</span></div>
     <div style={{fontSize:11.5,color:C.textMuted,marginTop:1,lineHeight:1.4}}>{(m.trail||[]).join(" › ")}</div>
   </div>;};

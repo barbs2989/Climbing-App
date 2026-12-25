@@ -1,3 +1,4 @@
+import type { Climber } from "../types/app.ts";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { useState } from "react";
 import { BTN_LG, SOLID_FILL } from "../../lib/buttonStyles.js";
@@ -7,13 +8,8 @@ import { POP_CLOSE } from "../../lib/popupChrome.js";
 import Av from "./Av.tsx";
 
 /** The climber being asked to connect: `pubFirst` names them the way they asked; `climberLine` writes the sub-line. */
-export interface ConnectClimber {
+export interface ConnectClimber extends Pick<Climber, "name" | "username" | "showName" | "avatar" | "online"> {
   id?: string | number;
-  name?: string | null;
-  username?: string | null;
-  showName?: boolean | null;
-  avatar?: string | null;
-  online?: boolean;
   objectiveIds?: ReadonlyArray<string | number> | null;
 }
 /** A route both of you want: the seed `ROUTES` shape or the caller's `routeById`. */

@@ -1,3 +1,4 @@
+import type { Climber } from "../types/app.ts";
 import { useReliabilityOf } from "../../lib/db.js";
 import { dayText, C, DB_UID, ME, PROFILE_GRADES, availOf, profileDiscGrades, compat, compatSummary, compatUnknown, compatWhy, localYmd, pubNameRow, uApproxDist, uRate, availSlotLabels } from "../../ClimbMatchCore.jsx";
 import { clickable } from "../../lib/clickable";
@@ -17,15 +18,10 @@ import DisciplineSkills from "./DisciplineSkills.tsx";
 import type { SkillNeed } from "../../lib/disciplineSkills.js";
 
 /** A `profiles` row as PARTNER_COLS returns it (snake_case), plus the `listed_*`/`dist_mi`/`free_until` columns a near or area search adds. */
-export interface PartnerRow {
+export interface PartnerRow extends Pick<Climber, "name" | "username" | "avatar" | "bio" | "location"> {
   id: string;
-  name?: string | null;
-  username?: string | null;
   show_name?: boolean | null;
   resume_public?: boolean | null;
-  avatar?: string | null;
-  bio?: string | null;
-  location?: string | null;
   disciplines?: string[] | null;
   sport_grade?: string | null;
   trad_grade?: string | null;
@@ -66,19 +62,12 @@ export interface PartnerListing {
   above?: boolean | null;
 }
 /** The row's projection of a real profile into the shape `compat()` scores and `FullProfile` opens. */
-export interface RealClimberCand {
+export interface RealClimberCand extends Pick<Climber, "username" | "avatar" | "bio" | "location" | "sportGrade" | "tradGrade" | "boulderGrade"> {
   id: string;
   name: string;
-  username?: string | null;
   showName: boolean;
   resumePublic: boolean;
-  avatar?: string | null;
-  bio?: string | null;
-  location?: string | null;
   disciplines: string[];
-  sportGrade?: string | null;
-  tradGrade?: string | null;
-  boulderGrade?: string | null;
   climbGrades?: Record<string, { grade?: string; role?: string; follow?: string }>;
   gender?: string;
   pronouns?: string[];

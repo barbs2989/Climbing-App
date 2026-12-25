@@ -1,3 +1,4 @@
+import type { Climber } from "../types/app.ts";
 import PopupFrame from "./PopupFrame.tsx";
 import { useState } from "react";
 import { createPortal } from "react-dom";
@@ -26,7 +27,7 @@ export interface TripReplySheetProps {
   showToast: (msg: string) => void;
 }
 
-interface ProfileRow { id: string; name?: string | null; username?: string | null; show_name?: boolean; avatar?: string | null }
+interface ProfileRow extends Pick<Climber, "name" | "username" | "avatar"> { id: string; show_name?: boolean; }
 
 /** Your side of a trip report about you: "I was there" (a report you dispute doesn't count), or a note your crewmate
  *  reads on their recap (context; it still counts). */

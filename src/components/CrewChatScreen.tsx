@@ -1,3 +1,4 @@
+import type { Climber } from "../types/app.ts";
 import { POP_BACK } from "../../lib/popupChrome.js";
 import { photoThumb } from "../../lib/photoThumb";
 import { clickable } from "../../lib/clickable";
@@ -11,13 +12,7 @@ import { useFocusMessage } from "../../lib/useFocusMessage.js";
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 import type { ChatMessage, ReactKey } from "./MessageRow.tsx";
 
-interface CrewChatScreenPerson {
-  id: string | number;
-  name?: string | null;
-  username?: string | null;
-  showName?: boolean | null;
-  avatar?: string | null;
-}
+type CrewChatScreenPerson = Pick<Climber, "id" | "name" | "username" | "showName" | "avatar">;
 /** A crew chat bubble: the shared message shape plus the sender's avatar. */
 interface CrewChatScreenMsg extends ChatMessage { avatar?: string | null }
 /** What crewPlace() resolves a crew to; `kind` is "route", "area" or "missing". */

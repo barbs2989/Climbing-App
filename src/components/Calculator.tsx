@@ -1,3 +1,4 @@
+import type { Climb } from "../types/app.ts";
 import { FT_PER_M } from "../../lib/unitFactors.js";
 import { uImp, gainBelowOwnPins, RSL as SL, C, SUB_LABEL, loggedTimeStats, fmtDurMin, uElev, pitchedFraction, gn, scarfHrs, techHrs, uDist } from "../../ClimbMatchCore.jsx";
 import { useState } from "react";
@@ -40,7 +41,7 @@ interface Segment {
   type?: string | null;
 }
 /** The route; only the fields the calculator itself reads (planTimes and the other helpers read more). */
-export interface CalculatorRoute {
+export interface CalculatorRoute extends Pick<Climb, "pitches" | "grade" | "discipline"> {
   timing?: {
     recommendedStart?: string | null;
     approachTimeHrs?: number | null;
@@ -55,9 +56,6 @@ export interface CalculatorRoute {
   distKm?: number | string | null;
   gainM?: number | string | null;
   lossM?: number | string | null;
-  pitches?: number | null;
-  grade?: string | null;
-  discipline?: string | null;
   segments?: Segment[] | null;
 }
 export interface CalculatorProps {

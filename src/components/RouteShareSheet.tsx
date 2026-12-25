@@ -1,3 +1,4 @@
+import type { Climber } from "../types/app.ts";
 import PopupFrame from "./PopupFrame.tsx";
 import { knotHead } from "../../lib/accents.js";
 import { tx } from "../../lib/tapWords.js";
@@ -20,7 +21,7 @@ import { useWideScreen } from "../../lib/wideLayout.js";
 import { withProtection } from "../../lib/grade";
 
 /** A climber offered in the share list: a connection, or a seed climber. */
-interface ShareSheetClimber { id: string | number; name?: string | null; username?: string | null; showName?: boolean | null; avatar?: string | null; _profile?: boolean }
+interface ShareSheetClimber extends Pick<Climber, "id" | "name" | "username" | "showName" | "avatar"> { _profile?: boolean }
 
 /** A stored topo photo with its lines, as useRouteTopos reads it. */
 interface SheetTopo { storage_path?: string | null; alt?: string | null; caption?: string | null; moderation?: string | null; topo_lines?: unknown[] | null }

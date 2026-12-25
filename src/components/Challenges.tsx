@@ -1,3 +1,4 @@
+import type { Climb, LogEntry } from "../types/app.ts";
 import PopupFrame from "./PopupFrame.tsx";
 import LoadingRows from "./LoadingRows.tsx";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
@@ -15,27 +16,17 @@ import ListPage, { ListPageEmpty } from "./ListPage.tsx";
 import type { CuratedList } from "./TrackedLists.tsx";
 
 /** A climb log as the Logbook holds them (yours), or as a profile sheet hands another climber's; a route's own `activity` rows share the shape, with `user`. */
-export interface ChallengeLog {
+export interface ChallengeLog extends Pick<LogEntry, "user" | "date" | "tickType" | "text" | "avatar" | "stars" | "gpxName"> {
   routeId?: string | number | null;
-  user?: string | null;
-  date?: string | null;
-  tickType?: string | null;
-  text?: string | null;
   condTags?: ReadonlyArray<string> | null;
-  avatar?: string | null;
-  stars?: number | null;
   partners?: unknown;
   cond?: unknown;
   photos?: unknown;
   photoAlts?: unknown;
-  gpxName?: string | null;
 }
 /** A route in a list's roster — or a PEAK posing as one (`_peak`, with `ft`), or a roster entry the catalog lacks (`_noOpen`). */
-export interface ListRoute {
+export interface ListRoute extends Pick<Climb, "name" | "grade" | "mountainId"> {
   id: string;
-  name: string;
-  grade?: string | null;
-  mountainId?: string | null;
   driveMinSLC?: number | null;
   activity?: ReadonlyArray<ChallengeLog> | null;
   _peak?: boolean;
@@ -47,21 +38,14 @@ export interface ListRoute {
   [k: string]: unknown;
 }
 /** What the Report button hands `onOpenReport`: the row's log, with the route and its mountain attached. */
-export interface ChallengeAscent {
+export interface ChallengeAscent extends Pick<LogEntry, "user" | "avatar" | "date" | "tickType" | "stars" | "text" | "gpxName"> {
   route: ListRoute;
   mtn: unknown;
-  user?: string | null;
-  avatar?: string | null;
-  date?: string | null;
-  tickType?: string | null;
-  stars?: number | null;
   condTags?: ReadonlyArray<string> | null;
-  text?: string | null;
   partners?: unknown;
   cond?: unknown;
   photos?: unknown;
   photoAlts?: unknown;
-  gpxName?: string | null;
 }
 /** A curated list with a roster of routes (or peaks). */
 export interface RosterList extends CuratedList {

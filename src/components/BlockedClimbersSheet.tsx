@@ -1,3 +1,4 @@
+import type { Climber } from "../types/app.ts";
 import PopupFrame from "./PopupFrame.tsx";
 import { C } from "../../ClimbMatchCore.jsx";
 import { POP_BACK } from "../../lib/popupChrome.js";
@@ -7,7 +8,7 @@ import ActionIcon from "./ActionIcon.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
 /** A blocked climber: an example row or a stored block (`_dbId` is the block row's id). */
-interface BlockedClimbersSheetRow { id: string | number; name?: string | null; avatar?: string | null; _dbId?: string | number }
+interface BlockedClimbersSheetRow extends Pick<Climber, "id" | "name" | "avatar"> { _dbId?: string | number }
 
 export interface BlockedClimbersSheetProps {
   /** The stored block row for a climber id, if there is one. */

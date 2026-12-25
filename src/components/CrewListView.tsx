@@ -1,3 +1,4 @@
+import type { Climber, Crew } from "../types/app.ts";
 import PopupFrame from "./PopupFrame.tsx";
 import { tx } from "../../lib/tapWords.js";
 import { SOLID_FILL } from "../../lib/buttonStyles.js";
@@ -26,14 +27,11 @@ import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 type CrewListViewId = string | number;
 /** A climber as a crew roster or friends list holds them: a seed climber (integer id) or a real profile (uuid). */
-interface CrewListViewPerson {
+interface CrewListViewPerson extends Pick<Climber, "username" | "showName" | "avatar"> {
   /** Set when a vouch is opened from a past crew card: that crew's climb and day, offered first. */
   _crewClimb?: { route: { id: string | number }; date?: string | null } | null;
   id: CrewListViewId;
   name: string;
-  username?: string | null;
-  showName?: boolean | null;
-  avatar?: string | null;
   objectiveIds?: ReadonlyArray<string>;
 }
 interface CrewListViewRoute { id: string; name: string; mountainId?: string; grade?: string; pitches?: number | string | null; _dbArea?: { name?: string; parentName?: string | null; region?: string | null } | null }
@@ -53,7 +51,7 @@ interface CrewListViewPlace {
   lng?: number;
 }
 /** A crew as App holds it: seed crews and stored ones both carry these fields. */
-interface CrewListViewCrew {
+interface CrewListViewCrew extends Pick<Crew, "dismissed" | "archived" | "cleared"> {
   id: CrewListViewId;
   routeId?: string | null;
   date?: string | null;
@@ -63,9 +61,6 @@ interface CrewListViewCrew {
   dateForced?: boolean;
   _dbId?: string;
   members: ReadonlyArray<CrewListViewMember>;
-  dismissed?: boolean;
-  archived?: boolean;
-  cleared?: boolean;
   shareToken?: string;
   shareOn?: boolean;
   /** Invite only and unlisted (0426). */

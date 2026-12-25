@@ -1,3 +1,4 @@
+import type { Climb, LogEntry } from "../types/app.ts";
 import PopupFrame from "./PopupFrame.tsx";
 import { tx } from "../../lib/tapWords.js";
 import { C, ME, FALLBACK_AV, MeH, AVAIL_SLOT_OPTS, availSlotOn, profileGradeRows } from "../../ClimbMatchCore.jsx";
@@ -27,9 +28,9 @@ import { recapYear } from "./YearInClimbing.tsx";
 /** The profile as App's editor keeps it; only what this tab writes is named. */
 interface MeTabProfile { [k: string]: unknown }
 /** A climb log; only what the counts and the recap read. */
-interface MeTabLog { routeId: string | number; tickType?: string | null; date?: string | null; scoutOnly?: boolean | null }
+type MeTabLog = Pick<LogEntry, "routeId" | "tickType" | "date" | "scoutOnly">;
 /** A route, as a logged climb names one. */
-interface MeTabRoute { id: string | number; name: string; grade?: string | null; discipline?: string | null; style?: string | null }
+type MeTabRoute = Pick<Climb, "id" | "name" | "grade" | "discipline" | "style">;
 /** A vouch you gave. */
 interface MeTabGivenVouch { _targetId: string | number; _dbId?: string | null; targetName?: string; targetUsername?: string | null; targetShowName?: boolean; targetAvatar?: string; route: string; date: string; [k: string]: unknown }
 /** What to call the climber a vouch is for, as their profile does: their name when they show it, else their @username. */

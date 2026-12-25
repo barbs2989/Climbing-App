@@ -1,3 +1,4 @@
+import type { Climber, LogEntry } from "../types/app.ts";
 import { foldKeepingPlace } from "../../lib/keepPlace.js";
 import { SOLID_FILL } from "../../lib/buttonStyles.js";
 import { tx } from "../../lib/tapWords.js";
@@ -29,9 +30,9 @@ import type { Dispatch, SetStateAction } from "react";
 import type { ListsAtStamp } from "./Challenges.tsx";
 
 /** A climber on the friends list or a feed row: a seed climber or a real profile. */
-interface TodayTabPerson { id: string | number; name: string; avatar?: string | null; online?: boolean; [k: string]: unknown }
+interface TodayTabPerson extends Pick<Climber, "id" | "avatar" | "online"> { name: string; [k: string]: unknown }
 /** A climb log as Home's feed reads one. */
-interface TodayTabLog { date: string; user: string; avatar?: string | null; stars?: number | null; tickType?: string | null; _dbId?: string | null; [k: string]: unknown }
+interface TodayTabLog extends Pick<LogEntry, "avatar" | "stars" | "tickType" | "_dbId"> { date: string; user: string; [k: string]: unknown }
 /** A route as Home reads one. */
 interface TodayTabRoute { id: string; name: string; mountainId?: string; _dbArea?: unknown; activity?: ReadonlyArray<TodayTabLog> | null; [k: string]: unknown }
 /** One row of the friend activity feed. */

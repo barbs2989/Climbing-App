@@ -1,14 +1,11 @@
+import type { LogEntry } from "../types/app.ts";
 import { NOT_A_COMPLETION } from "../../lib/ticks.js";
 import { DLOCALE, summitedLog } from "../../ClimbMatchCore.jsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import { FONT_MONO } from "../../lib/fonts.js";
 
 /** What the strip reads off a logged climb: its day, and how it ended. */
-export interface LogMonthStripLog {
-  date?: string | null;
-  tickType?: string | null;
-  summited?: boolean | null;
-}
+export type LogMonthStripLog = Pick<LogEntry, "date" | "tickType" | "summited">;
 
 export interface LogMonthStripProps {
   /** The climbs the Completed list can show (a log whose climb did not load is left out by the caller). */

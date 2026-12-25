@@ -1,3 +1,4 @@
+import type { Climb, Climber } from "../types/app.ts";
 import ListState from "./ListState.tsx";
 import { NOT_A_COMPLETION } from "../../lib/ticks.js";
 import { milesBetween } from "../../lib/geo.js";
@@ -48,14 +49,8 @@ import VouchCard, { type Vouch } from "./VouchCard.tsx";
 import VouchSort, { type VouchSortKey } from "./VouchSort.tsx";
 
 /** A route this sheet names: a seed route, a DB route hydrated by id, or the caller's `routeById` result. `catOf` and `crewPlace` read the whole row. */
-export interface ProfileRoute {
+export interface ProfileRoute extends Pick<Climb, "name" | "grade" | "discipline" | "style" | "mountainId" | "_dbArea"> {
   id: string;
-  name: string;
-  grade?: string | null;
-  discipline?: string | null;
-  style?: string | null;
-  mountainId?: string | null;
-  _dbArea?: { name?: string | null } | null;
   activity?: ReadonlyArray<ProfileActivity> | null;
   [k: string]: unknown;
 }
@@ -77,21 +72,13 @@ export interface ProfileCondReport { routeId?: string | null }
  * (id/name/avatar) and is filled in here from `profiles`, received vouches, objectives and the verification read —
  * `_real` marks it, `_verKnown` says the verification read landed. The `__` fields are what App hydrated for it.
  */
-export interface ProfileClimber {
+export interface ProfileClimber extends Pick<Climber, "name" | "username" | "showName" | "avatar" | "bio" | "location" | "level" | "years" | "sportGrade" | "tradGrade" | "boulderGrade" | "verified" | "_real"> {
   id?: string | number | null;
-  name?: string | null;
-  username?: string | null;
-  showName?: boolean | null;
   resumePublic?: boolean | null;
-  avatar?: string | null;
-  bio?: string | null;
-  location?: string | null;
   age?: number | string | null;
   gender?: string | null;
   /** 0475: pronoun slugs, up to four. */
   pronouns?: string[] | null;
-  level?: string | null;
-  years?: number | string | null;
   disciplines: ReadonlyArray<string>;
   skills?: ReadonlyArray<string> | null;
   certifications: ReadonlyArray<string>;
@@ -103,9 +90,6 @@ export interface ProfileClimber {
   availability?: unknown;
   availWeek?: unknown;
   hikingSpeedFtHr?: number | null;
-  sportGrade?: string | null;
-  tradGrade?: string | null;
-  boulderGrade?: string | null;
   objectiveIds: ReadonlyArray<string>;
   partnerAreaPaths?: ReadonlyArray<string | null | undefined>;
   /** The vouches that SHOW: every count and average on the profile reads this list. */
@@ -116,8 +100,6 @@ export interface ProfileClimber {
   photos?: string[] | null;
   photoAlts?: Record<string, string> | null;
   pyramid?: StoredPyramid | null;
-  verified?: boolean | null;
-  _real?: boolean;
   _verKnown?: boolean;
   /** The rounded distance a nearby search returned; no coordinate is ever shared. */
   _distMi?: number | string | null;
