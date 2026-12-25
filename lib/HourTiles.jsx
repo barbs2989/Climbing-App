@@ -43,8 +43,8 @@ const FIGURE = { fontFamily: FONT_MONO, fontSize: 20, fontWeight: 600, wordSpaci
 export function Tile({ label, when, value, sub, tone, wide }) {
   return <div style={{ padding: "2px 0", margin: "3px 0", minWidth: 0, gridColumn: wide ? "1 / -1" : undefined }}>
     <div style={{ fontSize: 12, fontWeight: 800, color: C.label, textTransform: "uppercase", letterSpacing: 0.5, ...knotHead(tone || C.borderHi) }}>{label}</div>
-    {when ? <div style={{ fontSize: 11.5, fontWeight: 600, color: C.textMuted, marginTop: 2 }}>{whenText(when)}</div> : null}
-    <div style={{ ...(typeof value === "string" && /\d/.test(value) ? FIGURE : { fontSize: 21, fontWeight: 800 }), color: tone || C.text, marginTop: 5, lineHeight: 1.15, overflowWrap: "anywhere" }}>{value}</div>
+    {when ? <div style={{ fontSize: 12, fontWeight: 600, color: C.textMuted, marginTop: 2 }}>{whenText(when)}</div> : null}
+    <div style={{ ...(typeof value === "string" && /\d/.test(value) ? FIGURE : { fontSize: 21, fontWeight: 800 }), color: tone || C.text, marginTop: 4, lineHeight: 1.15, overflowWrap: "anywhere" }}>{value}</div>
     {sub ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 3, lineHeight: 1.4 }}>{sub}</div> : null}
   </div>;
 }
@@ -52,7 +52,7 @@ export function Tile({ label, when, value, sub, tone, wide }) {
 /** @param {{title: string, children?: import("react").ReactNode, min?: number}} props */
 export function TileGroup({ title, children, min }) {
   return <div style={{ marginTop: 12 }}>
-    <div style={{ fontSize: 12.5, fontWeight: 800, color: C.text, margin: "0 0 6px", paddingBottom: 4, borderBottom: "1px solid " + C.borderLight }}>{title}</div>
+    <div style={{ fontSize: 13, fontWeight: 800, color: C.text, margin: "0 0 8px", paddingBottom: 4, borderBottom: "1px solid " + C.borderLight }}>{title}</div>
     <TileGrid min={min}>{children}</TileGrid>
   </div>;
 }

@@ -25,7 +25,7 @@ const card = C => ({ background: C.card, borderRadius: 12, padding: "12px 16px",
 // THE AREA SHEET (owner, 2026-11-11: "create borders between each section so it reads nicely"): the area page's
 // top sections sit in ONE bordered sheet, split by 1px rules, instead of a stack of floating cards with 12px gaps
 // between them -- the gaps and card padding were most of the height you scrolled past to reach the areas below.
-export const areaSheet = C => ({ background: C.card, borderRadius: 12, border: "1px solid " + C.border, marginBottom: 14, overflow: "hidden" });
+export const areaSheet = C => ({ background: C.card, borderRadius: 12, border: "1px solid " + C.border, marginBottom: 16, overflow: "hidden" });
 export const areaSection = (C, first) => ({ padding: "12px 16px", borderTop: first ? "none" : "1px solid " + C.border });
 const headRow = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 };
 const Head = ({ children, C }) => <div role="heading" aria-level={3} style={{ fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{children}</div>;
@@ -49,9 +49,9 @@ export function AboutCard({ area, C, onEdit, flat, first }) {
         <div style={long && !open ? { maxHeight: clampPx, overflow: "hidden", WebkitMaskImage: "linear-gradient(to bottom, #000 70%, transparent)", maskImage: "linear-gradient(to bottom, #000 70%, transparent)" } : null}>
           {blurb.split(/\n{2,}/).map((p, i) => <div key={i} style={{ fontSize: 13, color: C.textSub, lineHeight: 1.6, marginTop: i ? 8 : 0, overflowWrap: "anywhere" }}>{p}</div>)}
         </div>
-        {long ? <button onClick={(e) => foldKeepingPlace(e, () => setOpen(!open), open)} aria-expanded={open} style={{minHeight:44, background: "none", border: "none", padding: "8px 0 0", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>{open ? "Show less" : flat ? "Show more" : "Read more"}</button> : null}
+        {long ? <button onClick={(e) => foldKeepingPlace(e, () => setOpen(!open), open)} aria-expanded={open} style={{minHeight:44, background: "none", border: "none", padding: "8px 0 0", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{open ? "Show less" : flat ? "Show more" : "Read more"}</button> : null}
       </>
-      : <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>{"No description yet. Climbed here? "}{onEdit ? <button onClick={() => onEdit("blurb")} style={{ background: "none", border: "none", padding: 0, color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Tell people what it is like</button> : "Tell people what it is like"}{"."}</div>}
+      : <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5 }}>{"No description yet. Climbed here? "}{onEdit ? <button onClick={() => onEdit("blurb")} style={{ background: "none", border: "none", padding: 0, color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Tell people what it is like</button> : "Tell people what it is like"}{"."}</div>}
   </div>;
 }
 
@@ -60,7 +60,7 @@ export function MonthStrip({ months, C, compact }) {
   const on = new Set((months || []).map(Number));
   return <div role="img" aria-label={"Season: " + monthsLabel(months)} style={{ display: "flex", gap: 2 }}>
     {MONTH_ABBR.map((m, i) => <div key={m} style={{ flex: 1, textAlign: "center" }}>
-      <div style={{ height: compact ? 6 : 8, borderRadius: 3, background: on.has(i + 1) ? C.green : "rgba(255,255,255,0.08)" }} />
+      <div style={{ height: compact ? 6 : 8, borderRadius: 4, background: on.has(i + 1) ? C.green : "rgba(255,255,255,0.08)" }} />
       {compact ? null : <div style={{ fontSize: 9.5, color: on.has(i + 1) ? C.text : C.textMuted, marginTop: 3, fontWeight: on.has(i + 1) ? 700 : 500 }}>{m[0]}</div>}
     </div>)}
   </div>;
@@ -89,7 +89,7 @@ export function loggedTopMonths(counts) {
 // look nicer"). The icon and tint are keyed by the label and are decoration only -- the label still says what it is.
 // `loggedMonths`: the twelve counts from useAreaLoggedMonths, or null to draw no MOST LOGGED strip.
 const FACT_LOOK = { Rock: ["rock", "orange"], Faces: ["explore", "teal"], Elevation: ["mountain", "blue"], "Walk-in": ["clock", "green"], Parking: ["car", "amber"], Season: ["calendar", "green"] };
-const factLbl = C => ({ fontSize: 10.5, fontWeight: 700, color: C.label, letterSpacing: 0.3, textTransform: "uppercase" });
+const factLbl = C => ({ fontSize: 11, fontWeight: 700, color: C.label, letterSpacing: 0.3, textTransform: "uppercase" });
 function FactTile({ label, value, C }) {
   const [icon, tone] = FACT_LOOK[label] || ["info", "teal"];
   // A long value (a parking lot described in a sentence) takes the whole row rather than wrapping into a tall, thin tile.
@@ -101,8 +101,8 @@ function FactTile({ label, value, C }) {
 }
 // A month strip with its heading on the left and what it says on the right, on the inset surface the tiles use.
 function MonthBlock({ title, summary, tone, first, children, C }) {
-  return <div style={{ marginTop: first ? 0 : 10, padding: "12px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginBottom: 7 }}><span style={factLbl(C)}>{title}</span><span style={{ fontSize: 12.5, fontWeight: 700, color: C[tone] }}>{summary}</span></div>
+  return <div style={{ marginTop: first ? 0 : 12, padding: "12px 12px", borderRadius: 12, background: C.surface, border: "1px solid " + C.borderLight }}>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginBottom: 8 }}><span style={factLbl(C)}>{title}</span><span style={{ fontSize: 13, fontWeight: 700, color: C[tone] }}>{summary}</span></div>
     {children}
   </div>;
 }
@@ -118,9 +118,9 @@ function MissingFactTile({ label, field, onEdit, C, instead }) {
     {/* The label is one word and stays on one line: in a half-width tile "WALK-IN" broke at its hyphen into "WALK-" over "IN" (mobile audit, 2026-12-24). */}
     <div style={{ minWidth: 0, flex: 1, textAlign: "left" }}><div style={{ ...factLbl(C), whiteSpace: "nowrap" }}>{label}</div><div style={{ fontSize: 13, fontStyle: "italic", color: C.textMuted, lineHeight: 1.3, overflowWrap: "anywhere" }}>{instead || "Not on file yet"}</div>
       {/* + Add sits UNDER the words, not beside them: in a phone's half-width tile it left 47px, and "Not on file yet" broke over three lines (audit, 2026-12-25). */}
-      {onEdit ? <div aria-hidden="true" style={{ fontSize: 12.5, fontWeight: 700, lineHeight: 1.3, marginTop: 2, color: C.blue }}>{instead ? "+ Add its own" : "+ Add"}</div> : null}</div>
+      {onEdit ? <div aria-hidden="true" style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.3, marginTop: 2, color: C.blue }}>{instead ? "+ Add its own" : "+ Add"}</div> : null}</div>
   </>;
-  const st = { gridColumn: instead ? "1 / -1" : undefined, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, minWidth: 0, minHeight: 52, padding: "9px 12px", borderRadius: 12, background: C.surface, border: "1px dashed " + C.border, width: "100%", font: "inherit" };
+  const st = { gridColumn: instead ? "1 / -1" : undefined, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, minWidth: 0, minHeight: 52, padding: "8px 12px", borderRadius: 12, background: C.surface, border: "1px dashed " + C.border, width: "100%", font: "inherit" };
   return onEdit
     ? <button type="button" onClick={() => onEdit(field)} aria-label={"Add " + label.toLowerCase() + " — " + (instead || "not on file yet")} style={{ ...st, cursor: "pointer" }}>{inner}</button>
     : <div style={st}>{inner}</div>;
@@ -158,7 +158,7 @@ export function AreaFactsCard({ area, C, uElev, onEdit, loggedMonths, cragParkin
     {season ? <MonthBlock title="Season" summary={monthsLabel(season)} tone="green" first={!facts.length} C={C}><MonthStrip months={season} C={C} /></MonthBlock> : null}
     {logged ? <MonthBlock title="Most logged here" summary={monthsLabel(loggedTopMonths(logged)) + " · " + loggedTotal.toLocaleString() + " log" + (loggedTotal !== 1 ? "s" : "")} tone="blue" first={!facts.length && !season} C={C}><LoggedMonthStrip counts={logged} C={C} /></MonthBlock> : null}
     {/* What is on file comes first; the facts still missing follow it, each one an Add. */}
-    {missing.length ? <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 8, marginTop: facts.length || season || logged ? 10 : 0 }}>
+    {missing.length ? <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 8, marginTop: facts.length || season || logged ? 12 : 0 }}>
       {missing.map(([l, k]) => ({ l, k, instead: k === "parking_pin" && cragParking ? "Same parking as " + cragParking : null })).sort((a, b) => Number(!!a.instead) - Number(!!b.instead)) /* the full-width tile last, so it leaves no hole in the grid */
         .map(({ l, k, instead }) => <MissingFactTile key={l} label={l} field={k} onEdit={onEdit} C={C} instead={instead} />)}
     </div> : null}
@@ -177,23 +177,23 @@ export function ClimbsChart({ stats, loading, error, C, discOptions, onDisc, chi
   const max = rows.length ? Math.max(...rows.map(d => Number(d.n))) : 0;
   const can = disc => !!(onDisc && discOptions && discOptions.includes(disc));
   return <div style={bare ? { marginTop: 8 } : card(C)}>
-    <div style={headRow}><Head C={C}>{bare ? "By type" : "Climbs here"}</Head>{rows.length ? <span style={{ fontSize: 12.5, color: C.textSub, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{sum.toLocaleString() + " climb" + (sum !== 1 ? "s" : "")}</span> : null}</div>
+    <div style={headRow}><Head C={C}>{bare ? "By type" : "Climbs here"}</Head>{rows.length ? <span style={{ fontSize: 13, color: C.textSub, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{sum.toLocaleString() + " climb" + (sum !== 1 ? "s" : "")}</span> : null}</div>
     {loading && !stats ? <div style={{ fontSize: 12, color: C.textMuted }}>Counting…</div> : null}
-    {error && !stats ? <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>Couldn't count the climbs here just now — check your connection and try again.</div> : null}
+    {error && !stats ? <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5 }}>Couldn't count the climbs here just now — check your connection and try again.</div> : null}
     {stats && !rows.length ? <EmptyState C={C} icon="chart" style={{ padding: "12px 16px 8px" }}>No climbs filed here yet.</EmptyState> : null}
     {rows.map(d => {
       const label = DS[d.disc] || DL[d.disc] || d.disc, n = Number(d.n), pct = max ? Math.max(2, Math.round(n / max * 100)) : 0, col = DISC_COLORS[d.disc] || C.blue;
       const inner = <>
-        <span style={{ width: 92, flexShrink: 0, fontSize: 12.5, fontWeight: 600, color: C.text, textAlign: "left", overflowWrap: "anywhere" }}>{label}</span>
+        <span style={{ width: 92, flexShrink: 0, fontSize: 13, fontWeight: 600, color: C.text, textAlign: "left", overflowWrap: "anywhere" }}>{label}</span>
         <span aria-hidden="true" style={{ flex: 1, minWidth: 0, height: 12, display: "flex", alignItems: "center" }}><span style={{ width: pct + "%", height: 12, borderRadius: "0 4px 4px 0", background: col }} /></span>
-        <span style={{ width: 54, flexShrink: 0, fontSize: 12.5, fontWeight: 700, color: C.textSub, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{n.toLocaleString()}</span>
+        <span style={{ width: 54, flexShrink: 0, fontSize: 13, fontWeight: 700, color: C.textSub, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{n.toLocaleString()}</span>
       </>;
       const st = { display: "flex", alignItems: "center", gap: 8, width: "100%", minHeight: 36, padding: "2px 0", background: "none", border: "none", cursor: can(d.disc) ? "pointer" : "default", textAlign: "left" };
       return can(d.disc)
         ? <button key={d.disc} onClick={() => onDisc(d.disc)} aria-label={label + " — " + n.toLocaleString() + " climb" + (n !== 1 ? "s" : "") + ", open in Route finder"} style={st}>{inner}</button>
         : <div key={d.disc} role="img" aria-label={label + " — " + n.toLocaleString() + " climb" + (n !== 1 ? "s" : "")} style={st}>{inner}</div>;
     })}
-    {stats && total > sum ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 4 }}>{"+" + (total - sum).toLocaleString() + " filed with no type"}</div> : null}
+    {stats && total > sum ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 4 }}>{"+" + (total - sum).toLocaleString() + " filed with no type"}</div> : null}
     {children}
   </div>;
 }
@@ -297,13 +297,13 @@ export function GradeSpread({ stats, C, standalone, bare, onGrade }) {
   const named = discs.some(k => k);
   // UNDERLINED TEXT, NOT OUTLINED PILLS (owner, 2026-12-02 restyle): the picked one is the text colour over an orange rule, the
   // look of the Climbs list's sort control. Still buttons that say aria-pressed, still one scrolling row.
-  const chip = on => ({ boxSizing: "border-box", flexShrink: 0, minHeight: 44, padding: "8px 10px", margin: "0 -8px", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, background: "none", color: on ? C.text : C.textMuted, fontSize: 13, fontWeight: 700, lineHeight: 1.25, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" });
+  const chip = on => ({ boxSizing: "border-box", flexShrink: 0, minHeight: 44, padding: "8px 12px", margin: "0 -8px", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, background: "none", color: on ? C.text : C.textMuted, fontSize: 13, fontWeight: 700, lineHeight: 1.25, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" });
   /* The words stay 16px apart, and each tab reaches 8px into that space on both sides (its padding, handed back as margin), so two tabs meet and "Ice" and "Aid" are 42px targets, not 22px (mobile audit, 2026-12-23). */
   const chipRow = { display: "flex", gap: 16, overflowX: "auto", marginBottom: 8, borderBottom: "1px solid " + C.borderLight };
-  const pick = { flex: "0 1 auto", minWidth: 150, maxWidth: "100%", minHeight: 44, boxSizing: "border-box", padding: "10px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 14, fontWeight: 700, cursor: "pointer" };
+  const pick = { flex: "0 1 auto", minWidth: 150, maxWidth: "100%", minHeight: 44, boxSizing: "border-box", padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 14, fontWeight: 700, cursor: "pointer" };
   return <div style={bare ? null : standalone ? card(C) : { marginTop: 12, paddingTop: 12, borderTop: "1px solid " + C.border }}>
-    <div style={{ ...headRow, marginBottom: 6 }}><Head C={C}>Grade spread</Head>{scales.length > 1 ? null : <span style={{ fontSize: 11.5, color: C.textMuted }}>{SYS_NAME[sys] || sys}</span>}</div>
-    {wide && (named || scales.length > 1) ? <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+    <div style={{ ...headRow, marginBottom: 8 }}><Head C={C}>Grade spread</Head>{scales.length > 1 ? null : <span style={{ fontSize: 12, color: C.textMuted }}>{SYS_NAME[sys] || sys}</span>}</div>
+    {wide && (named || scales.length > 1) ? <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
       {named ? <select aria-label="Grade spread discipline" value={disc} onChange={e => { setPicked(e.target.value); setPickedSys(null); }} style={pick}>{discs.map(k => <option key={k || "none"} value={k}>{discName(k)}</option>)}</select> : null}
       {scales.length > 1 ? <select aria-label="Grade spread grading scale" value={sys} onChange={e => setPickedSys(e.target.value)} style={pick}>{scales.map(k => <option key={k} value={k}>{SYS_PICK[k] || k}</option>)}</select> : null}
     </div> : null}
@@ -386,13 +386,13 @@ export function GradeSpreadDisclosure({ stats, loading, error, C, discOptions, o
         "Climbs here by type" will be, about as tall as both (145-178px measured), so every card under it does not
         drop ~150px when the counts arrive. */}
     {loading && !stats ? <div aria-busy="true">
-      <div aria-hidden="true" style={{ height: 105, display: "flex", alignItems: "flex-end", gap: 4, paddingBottom: 18, boxSizing: "border-box" }}>{SKELETON_BARS.map((h, i) => <span key={i} style={{ flex: 1, height: h + "%", background: C.border, borderRadius: 2, opacity: 0.6 }} />)}</div>
-      <div style={{ marginTop: 8, minHeight: 44, display: "flex", alignItems: "center", borderTop: "1px dashed " + C.border, fontSize: 12.5, color: C.textMuted }}>Counting…</div>
+      <div aria-hidden="true" style={{ height: 105, display: "flex", alignItems: "flex-end", gap: 4, paddingBottom: 16, boxSizing: "border-box" }}>{SKELETON_BARS.map((h, i) => <span key={i} style={{ flex: 1, height: h + "%", background: C.border, borderRadius: 2, opacity: 0.6 }} />)}</div>
+      <div style={{ marginTop: 8, minHeight: 44, display: "flex", alignItems: "center", borderTop: "1px dashed " + C.border, fontSize: 13, color: C.textMuted }}>Counting…</div>
     </div> : null}
-    {error && !stats ? <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>Couldn't count the climbs here just now — check your connection and try again.</div> : null}
+    {error && !stats ? <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5 }}>Couldn't count the climbs here just now — check your connection and try again.</div> : null}
     {rows.length ? <button onClick={() => setOpen(!open)} aria-expanded={open} style={{ marginTop: spread ? 8 : 0, width: "100%", textAlign: "left", minHeight: 44, display: "flex", alignItems: "center", gap: 8, background: "none", border: "none", borderTop: spread ? "1px dashed " + C.border : "none", padding: "8px 0 0", cursor: "pointer", color: C.text }}>
-      <span style={{ flex: 1, textAlign: "left", fontSize: 12.5, fontWeight: 700 }}>{"Climbs here by type"}</span>
-      {open ? null : <span style={{ fontSize: 12.5, color: C.textSub, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{typed.toLocaleString() + " climb" + (typed !== 1 ? "s" : "")}</span>}
+      <span style={{ flex: 1, textAlign: "left", fontSize: 13, fontWeight: 700 }}>{"Climbs here by type"}</span>
+      {open ? null : <span style={{ fontSize: 13, color: C.textSub, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{typed.toLocaleString() + " climb" + (typed !== 1 ? "s" : "")}</span>}
       {/* RIGHT WHEN CLOSED, DOWN WHEN OPEN, and big enough to read as the button (owner, 2026-11-25: "make the
           dropdown button on the right larger ... the collapsed view to point right at all times"). It was a 12px
           "▾" that pointed DOWN while closed: under the Grade spread chart it read as already open. */}

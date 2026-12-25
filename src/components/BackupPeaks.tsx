@@ -53,10 +53,10 @@ export default function BackupPeaks({ pt, onOpenArea }: BackupPeaksProps) {
     <div style={{ fontSize: 13, color: C.text, lineHeight: 1.5 }}>{own.dry === n ? "Every one of the next " + n + " days is forecast dry on this climb." : "This climb: " + own.dry + " of the next " + n + " days forecast dry."}</div>
     {best.length ? best.map(function (p) {
       const w = p.week, dry = w.days.filter(function (d) { return d.dry; }).map(function (d) { return dayName(d.date); });
-      return <button key={p.id} disabled={!onOpenArea} onClick={function () { if (onOpenArea) onOpenArea({ id: p.id, name: p.name }); }} style={{ display: "block", width: "100%", minHeight: 44, textAlign: "left", background: C.surface, border: "1px solid " + C.border, borderRadius: 10, padding: "10px 12px", marginTop: 8, cursor: onOpenArea ? "pointer" : "default", color: C.text, font: "inherit" }}>
+      return <button key={p.id} disabled={!onOpenArea} onClick={function () { if (onOpenArea) onOpenArea({ id: p.id, name: p.name }); }} style={{ display: "block", width: "100%", minHeight: 44, textAlign: "left", background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "12px 12px", marginTop: 8, cursor: onOpenArea ? "pointer" : "default", color: C.text, font: "inherit" }}>
         <span style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "baseline" }}>
           <span style={{ fontSize: 14, fontWeight: 700, minWidth: 0, overflowWrap: "anywhere" }}>{p.name}</span>
-          <span style={{ fontSize: 12.5, fontWeight: 700, color: C.green, flexShrink: 0 }}>{w.dry + " of " + n + " dry"}</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: C.green, flexShrink: 0 }}>{w.dry + " of " + n + " dry"}</span>
         </span>
         <span style={{ display: "block", fontSize: 12, color: C.textSub, lineHeight: 1.45, marginTop: 2 }}>{far(p.mi) + " away · dry " + (w.dry === n ? "every day" : dry.join(", "))}</span>
       </button>;

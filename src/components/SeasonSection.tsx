@@ -28,10 +28,10 @@ export default function SeasonSection({ pt }: SeasonSectionProps) {
   const name = function (i: number) { return new Date(Date.UTC(2026, i, 15)).toLocaleDateString(DLOCALE, { month: "short", timeZone: "UTC" }); };
   const top = Math.max(...m.months.map(function (x) { return x.dryPct; })), driest = m.months.map(function (x, i) { return { i, p: x.dryPct }; }).filter(function (x) { return x.p >= top - 5; });
   return <div>{head}
-    <div style={{ fontSize: 13, color: C.text, lineHeight: 1.5, marginBottom: 6 }}><b>{driest.length > 6 ? "No month stands out as driest" : "Driest: " + driest.map(function (x) { return name(x.i) + " (" + Math.round(x.p) + "% of days)"; }).join(", ")}</b></div>
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 4, marginBottom: 6 }}>{m.months.map(function (x, i) {
+    <div style={{ fontSize: 13, color: C.text, lineHeight: 1.5, marginBottom: 8 }}><b>{driest.length > 6 ? "No month stands out as driest" : "Driest: " + driest.map(function (x) { return name(x.i) + " (" + Math.round(x.p) + "% of days)"; }).join(", ")}</b></div>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 4, marginBottom: 8 }}>{m.months.map(function (x, i) {
       return <div key={i} aria-current={i === now ? "date" : undefined} style={{ background: C.surface, border: "1px solid " + (i === now ? C.blue : "transparent"), borderRadius: 8, padding: "4px 4px", textAlign: "center", minWidth: 0 }}>
-        <div style={{ fontSize: 10.5, color: C.textMuted, fontWeight: 700 }}>{name(i)}</div>
+        <div style={{ fontSize: 11, color: C.textMuted, fontWeight: 700 }}>{name(i)}</div>
         <div style={{ fontSize: 12, color: C.text, fontWeight: 700 }}>{uTemp(x.hi)}<span style={{ color: C.textMuted, fontWeight: 500 }}>{"/" + uTemp(x.lo)}</span></div>
         <div style={{ fontSize: 11, color: x.dryPct >= top - 5 ? C.green : C.textSub, fontWeight: 600 }}>{Math.round(x.dryPct) + "% dry"}</div>
         {x.snow != null && x.snow >= 1 ? <div style={{ fontSize: 10, color: C.textSub, overflowWrap: "anywhere" }}>{uSnowfall(x.snow) + " snow"}</div> : null}

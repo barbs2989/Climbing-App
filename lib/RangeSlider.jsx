@@ -69,8 +69,8 @@ export function RangeSlider({ label, min, max, minGap, value, onChange, fmt, sna
     </div>;
   };
   return <div>
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
-      <span style={{ fontSize: 15, fontWeight: 800, color: C.green }}>{fmt(lo)} <span style={{ color: C.textMuted, fontWeight: 600 }}>to</span> {fmt(hi)}</span>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
+      <span style={{ fontSize: 16, fontWeight: 800, color: C.green }}>{fmt(lo)} <span style={{ color: C.textMuted, fontWeight: 600 }}>to</span> {fmt(hi)}</span>
     </div>
     <div style={{ padding: "0 " + HIT / 2 + "px" }}>
       <div ref={box} style={{ position: "relative", height: HIT, touchAction: "pan-y" }}

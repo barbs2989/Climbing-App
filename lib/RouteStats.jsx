@@ -54,7 +54,7 @@ export function ViewingNow({ presence, noun, onViewProfile }) {
   const others = (presence && presence.others) || 0, viewers = (presence && presence.viewers) || [];
   if (!others && !viewers.length) return null;
   const k = Math.max(others, viewers.length);
-  return <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 8, fontSize: 12.5, color: C.textSub }}>
+  return <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 8, fontSize: 13, color: C.textSub }}>
     <span style={{ width: 7, height: 7, borderRadius: "50%", background: C.green, flexShrink: 0 }} />
     <span><b style={{ color: C.green }}>{n(k)}</b> {k === 1 ? "climber" : "climbers"} viewing this {noun || "climb"} now</span>
     {viewers.slice(0, 4).map((v, i) => {
@@ -73,10 +73,10 @@ function Tile({ label, value, sub, onOpen, go }) {
   const body = <>
     <div style={{ ...SUB_LABEL, marginBottom: 2 }}>{label}</div>
     <div style={{ fontSize: 20, fontWeight: 800, color: C.text, lineHeight: 1.2 }}>{n(value)}</div>
-    {sub ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.4, marginTop: 2 }}>{sub}</div> : null}
-    {onOpen && go ? <div style={{ display: "flex", alignItems: "center", gap: 2, fontSize: 11.5, fontWeight: 700, color: C.blue, lineHeight: 1.4, marginTop: 3 }}>{go}<Chevron size={13} color={C.blue} /></div> : null}
+    {sub ? <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.4, marginTop: 2 }}>{sub}</div> : null}
+    {onOpen && go ? <div style={{ display: "flex", alignItems: "center", gap: 2, fontSize: 12, fontWeight: 700, color: C.blue, lineHeight: 1.4, marginTop: 3 }}>{go}<Chevron size={13} color={C.blue} /></div> : null}
   </>;
-  const box = { background: C.surface, border: "1px solid " + (onOpen ? C.blueDim : C.border), borderRadius: 12, padding: "9px 11px", minWidth: 0 };
+  const box = { background: C.surface, border: "1px solid " + (onOpen ? C.blueDim : C.border), borderRadius: 12, padding: "8px 12px", minWidth: 0 };
   return onOpen ? <button type="button" onClick={onOpen} style={{ ...box, display: "block", width: "100%", textAlign: "left", font: "inherit", color: "inherit", cursor: "pointer" }}>{body}</button> : <div style={box}>{body}</div>;
 }
 
@@ -87,7 +87,7 @@ function Tile({ label, value, sub, onOpen, go }) {
 export default function RouteStats({ routeId, disc, cragOnly, onOpenPartners, live }) {
   const q = useRouteStats(routeId);
   if (!routeId) return null;
-  if (q.isError) return <div style={{ marginBottom: 12 }}><SL>ROUTE STATS</SL>{live}<div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>Route stats aren’t reachable right now. Try again in a moment.</div></div>;
+  if (q.isError) return <div style={{ marginBottom: 12 }}><SL>ROUTE STATS</SL>{live}<div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5 }}>Route stats aren’t reachable right now. Try again in a moment.</div></div>;
   const s = q.data;
   if (!s) return null;
   const stars = Array.isArray(s.star_counts) ? s.star_counts.map(Number) : [0, 0, 0, 0, 0];
@@ -125,12 +125,12 @@ export default function RouteStats({ routeId, disc, cragOnly, onOpenPartners, li
       <Tile label="On objectives" value={s.objectives} sub={Number(s.objectives) === 1 ? "climber saved it" : "climbers saved it"} onOpen={onOpenPartners && (cragOnly || Number(s.objectives) > 0) ? onOpenPartners : null} go={cragOnly ? "Partners at this crag" : "See who"} />
     </div>
     {typical.length ? <div style={{ marginTop: 12 }}>
-      {typical.map(([k, v]) => <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 12.5, lineHeight: 1.5, padding: "4px 0", borderBottom: "1px solid " + C.border }}>
+      {typical.map(([k, v]) => <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 13, lineHeight: 1.5, padding: "4px 0", borderBottom: "1px solid " + C.border }}>
         <span style={{ color: C.textSub }}>{k}</span><span style={{ color: C.text, fontWeight: 700, textAlign: "right" }}>{v}</span>
       </div>)}
     </div> : null}
     {raters ? <div style={{ marginTop: 12 }}>
-      <div style={{ ...SUB_LABEL, marginBottom: 5 }}>Climber votes · {plural(raters, "climber", "climbers")}</div>
+      <div style={{ ...SUB_LABEL, marginBottom: 4 }}>Climber votes · {plural(raters, "climber", "climbers")}</div>
       {[5, 4, 3, 2, 1].map((k) => <div key={k} role="img" aria-label={k + " star" + (k === 1 ? "" : "s") + ": " + plural(stars[k - 1], "climber", "climbers")} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3 }}>
         <span style={{ width: 26, fontSize: 12, color: C.textSub, flexShrink: 0 }}>{k}★</span>
         <span style={{ flex: 1, height: 8, background: C.surface, borderRadius: 4, overflow: "hidden" }}><span style={{ display: "block", height: "100%", width: (stars[k - 1] / topStar * 100) + "%", background: C.amber, borderRadius: 4 }} /></span>
@@ -138,27 +138,27 @@ export default function RouteStats({ routeId, disc, cragOnly, onOpenPartners, li
       </div>)}
     </div> : null}
     {feelN ? <div data-grade-feel="" style={{ marginTop: 12 }}>
-      <div style={{ ...SUB_LABEL, marginBottom: 5 }}>How the grade felt · {plural(feelN, "answer", "answers")}</div>
+      <div style={{ ...SUB_LABEL, marginBottom: 4 }}>How the grade felt · {plural(feelN, "answer", "answers")}</div>
       {feel.map(([k, v]) => <BarRow key={k} label={k} value={v} top={topFeel} color={C.amber} labelWidth={96} />)}
     </div> : null}
     {gv.n ? <div data-grade-votes="" style={{ marginTop: 12 }}>
-      <div style={{ ...SUB_LABEL, marginBottom: 5 }}>Climbers’ grade · {plural(gv.n, "vote", "votes")}</div>
-      <div style={{ fontSize: 13, color: gv.middle ? C.text : C.textSub, fontWeight: gv.middle ? 700 : 500, marginBottom: 6 }}>{gv.middle ? "Climbers say " + gv.middle : "Climbers’ grade shows once " + GRADE_VOTE_MIN + " climbers have voted"}</div>
+      <div style={{ ...SUB_LABEL, marginBottom: 4 }}>Climbers’ grade · {plural(gv.n, "vote", "votes")}</div>
+      <div style={{ fontSize: 13, color: gv.middle ? C.text : C.textSub, fontWeight: gv.middle ? 700 : 500, marginBottom: 8 }}>{gv.middle ? "Climbers say " + gv.middle : "Climbers’ grade shows once " + GRADE_VOTE_MIN + " climbers have voted"}</div>
       {gv.rows.map(([k, v]) => <BarRow key={k} label={k} value={v} top={topVote} color={C.blue} labelWidth={96} />)}
     </div> : null}
     {ticks.length ? <div style={{ marginTop: 12 }}>
-      <div style={{ ...SUB_LABEL, marginBottom: 5 }}>How it was climbed · {plural(ticks.reduce((a, t) => a + t[1], 0), "climb", "climbs")}</div>
+      <div style={{ ...SUB_LABEL, marginBottom: 4 }}>How it was climbed · {plural(ticks.reduce((a, t) => a + t[1], 0), "climb", "climbs")}</div>
       {ticks.map(([k, v]) => <BarRow key={k} label={k} value={v} top={topTick} color={C.blue} labelWidth={96} />)}
     </div> : null}
     {reasons.length ? <div style={{ marginTop: 12 }}>
-      <div style={{ ...SUB_LABEL, marginBottom: 5 }}>Why parties turned back</div>
+      <div style={{ ...SUB_LABEL, marginBottom: 4 }}>Why parties turned back</div>
       {reasons.map(([k, v]) => <BarRow key={k} label={k} value={v} top={topReason} color={C.textMuted} labelWidth={120} />)}
     </div> : null}
     {dated ? <div style={{ marginTop: 12 }}>
-      <div style={{ ...SUB_LABEL, marginBottom: 5 }}>{sendWord} by month · {plural(dated, "dated send", "dated sends")}</div>
+      <div style={{ ...SUB_LABEL, marginBottom: 4 }}>{sendWord} by month · {plural(dated, "dated send", "dated sends")}</div>
       <div role="img" aria-label={months.map((v, i) => MONTH_NAMES[i] + " " + v).join(", ")} style={{ display: "flex", alignItems: "flex-end", gap: 3, height: 52 }}>
         {months.map((v, i) => <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 3, height: "100%", justifyContent: "flex-end" }}>
-          <div style={{ width: "100%", height: v ? Math.max(4, v / topMonth * 36) : 2, background: v ? C.green : C.border, borderRadius: 3 }} />
+          <div style={{ width: "100%", height: v ? Math.max(4, v / topMonth * 36) : 2, background: v ? C.green : C.border, borderRadius: 4 }} />
           <div style={{ fontSize: 10, color: C.textMuted }}>{MONTHS[i]}</div>
         </div>)}
       </div>

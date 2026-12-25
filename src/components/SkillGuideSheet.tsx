@@ -21,16 +21,16 @@ export default function SkillGuideSheet({skillKey, onClose}: SkillGuideSheetProp
   const guide = skillGuide(skillKey);
   const skillTable: Record<string, { label: string }> = SKILLS;
   const title = skillKey && skillTable[skillKey] ? skillTable[skillKey].label : "Skill guide";
-  const H = {fontSize:11,fontWeight:800,color:C.label,textTransform:"uppercase" as const,letterSpacing:0.6,margin:"14px 0 5px"};
-  const linkSt = {display:"block",color:C.blue,fontSize:13.5,lineHeight:1.4,padding:"7px 0",textDecoration:"underline"};
+  const H = {fontSize:11,fontWeight:800,color:C.label,textTransform:"uppercase" as const,letterSpacing:0.6,margin:"16px 0 4px"};
+  const linkSt = {display:"block",color:C.blue,fontSize:14,lineHeight:1.4,padding:"8px 0",textDecoration:"underline"};
   const links = (ls: {label: string; url: string}[]) => ls.map(l => <a key={l.url+l.label} href={safeHref(l.url)} target="_blank" rel="noopener noreferrer" style={linkSt}>{l.label}</a>);
   const note = <div style={{fontSize:12,color:C.textSub,lineHeight:1.5,background:C.amberBg,border:"1px solid "+C.amber,borderRadius:8,padding:"8px 12px",marginTop:4}}>{GUIDE_DISCLAIMER}</div>;
   const body = guide ? <><div style={{fontSize:12,fontWeight:700,color:guide.tier === "G" ? C.amber : C.textMuted,marginTop:2}}>{TIER_LABEL[guide.tier]+(guide.tier === "G" ? " — learn it from a guide" : "")}</div>
       <div style={{fontSize:14,color:C.text,lineHeight:1.5,marginTop:8}}>{guide.what}</div>
-      <div style={H}>When you need it</div><div style={{fontSize:13.5,color:C.textSub,lineHeight:1.5}}>{guide.when}</div>
-      <div style={H}>What goes wrong</div><ul style={{margin:0,paddingLeft:20}}>{guide.watch.map(w => <li key={w} style={{fontSize:13.5,color:C.textSub,lineHeight:1.5,marginBottom:6}}>{w}</li>)}</ul>
+      <div style={H}>When you need it</div><div style={{fontSize:14,color:C.textSub,lineHeight:1.5}}>{guide.when}</div>
+      <div style={H}>What goes wrong</div><ul style={{margin:0,paddingLeft:20}}>{guide.watch.map(w => <li key={w} style={{fontSize:14,color:C.textSub,lineHeight:1.5,marginBottom:8}}>{w}</li>)}</ul>
       <div style={H}>Learn more</div>{links(guide.links)}
       <div style={H}>Learn it in person</div>{links(COURSES[guide.courses] || [])}
-      <div style={{marginTop:10}}>{note}</div></> : null;
-  return createPortal(<PopupFrame C={C} kind="sheet" z={9850} onClick={onClose} tabIndex={-1} onKeyDown={e => { if (e.key === "Escape") onClose(); }} role="dialog" aria-modal="true" aria-label={title}><div onClick={e => e.stopPropagation()} style={{background:C.bg,width:"100%",maxWidth:520,maxHeight:"88vh",overflowY:"auto",overscrollBehavior:"contain",borderRadius:"16px 16px 0 0",padding:"16px 16px 20px",border:"1px solid "+C.border,borderBottom:"none",boxSizing:"border-box"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12}}><div style={{color:C.text,fontSize:17,fontWeight:700,...knotHead(C.brand)}}>{title}</div><button aria-label={"Close "+title} onClick={onClose} style={POP_CLOSE}>✕</button></div>{body}</div></PopupFrame>, document.body);
+      <div style={{marginTop:12}}>{note}</div></> : null;
+  return createPortal(<PopupFrame C={C} kind="sheet" z={9850} onClick={onClose} tabIndex={-1} onKeyDown={e => { if (e.key === "Escape") onClose(); }} role="dialog" aria-modal="true" aria-label={title}><div onClick={e => e.stopPropagation()} style={{background:C.bg,width:"100%",maxWidth:520,maxHeight:"88vh",overflowY:"auto",overscrollBehavior:"contain",borderRadius:"16px 16px 0 0",padding:"16px 16px 20px",border:"1px solid "+C.border,borderBottom:"none",boxSizing:"border-box"}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12}}><div style={{color:C.text,fontSize:18,fontWeight:700,...knotHead(C.brand)}}>{title}</div><button aria-label={"Close "+title} onClick={onClose} style={POP_CLOSE}>✕</button></div>{body}</div></PopupFrame>, document.body);
 }

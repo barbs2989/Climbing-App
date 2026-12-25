@@ -107,8 +107,8 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, ope
   const reset = () => { setOpen(false); setShown(FIRST + STEP); };
   const clear = () => { setDisc(""); setWhen(""); setSince(""); setKind(""); reset(); };
 
-  if ((q.isLoading && !q.data) || (ids.length > 0 && rowsQ.isLoading && !rowsQ.data)) return <div style={{ marginTop: 14 }}><LoadingRows C={C} label="Loading the latest reports…" rows={2} /></div>;
-  if (q.isError || rowsQ.isError) return <div role="alert" style={{ marginTop: 14, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, color: C.text }}>
+  if ((q.isLoading && !q.data) || (ids.length > 0 && rowsQ.isLoading && !rowsQ.data)) return <div style={{ marginTop: 16 }}><LoadingRows C={C} label="Loading the latest reports…" rows={2} /></div>;
+  if (q.isError || rowsQ.isError) return <div role="alert" style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 13, color: C.text }}>
     <span style={{ flex: "1 1 200px", minWidth: 0 }}>Couldn’t load the latest reports for this area.</span>
     <button onClick={() => { if (q.isError) q.refetch(); else rowsQ.refetch(); }} style={{ ...BTN, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>Retry</button>
   </div>;
@@ -139,16 +139,16 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, ope
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <span style={{ fontSize: 13, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{climb}</span>
-            {outcome ? <span style={{ fontSize: 10.5, fontWeight: 800, color: a.summited ? C.green : C.textSub, background: a.summited ? C.greenBg : C.surface, borderRadius: 999, padding: "1px 8px" }}>{outcome}</span> : null}
-            {haz ? <span style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 10.5, color: C.red, fontWeight: 800 }}><span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="alert" size={11} color="currentColor" /></span>Hazard</span> : null}
+            {outcome ? <span style={{ fontSize: 11, fontWeight: 800, color: a.summited ? C.green : C.textSub, background: a.summited ? C.greenBg : C.surface, borderRadius: 999, padding: "1px 8px" }}>{outcome}</span> : null}
+            {haz ? <span style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 11, color: C.red, fontWeight: 800 }}><span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="alert" size={11} color="currentColor" /></span>Hazard</span> : null}
           </div>
-          <div style={{ fontSize: 11.5, color: C.textMuted }}>{[isReport ? "Trip report" : "Logged climb", a.user, fmtDate(a.date), dl].filter(Boolean).join(" · ")}</div>
-          {hazList.length ? <div style={{ fontSize: 11.5, color: C.red, fontWeight: 700, marginTop: 3, lineHeight: 1.4, overflowWrap: "anywhere" }}>{"Reported: " + hazList.join(" · ")}</div> : null}
-          {okList.length ? <div style={{ fontSize: 11.5, color: C.textSub, marginTop: 2, lineHeight: 1.4, overflowWrap: "anywhere" }}>{"Conditions: " + okList.join(" · ")}</div> : null}
+          <div style={{ fontSize: 12, color: C.textMuted }}>{[isReport ? "Trip report" : "Logged climb", a.user, fmtDate(a.date), dl].filter(Boolean).join(" · ")}</div>
+          {hazList.length ? <div style={{ fontSize: 12, color: C.red, fontWeight: 700, marginTop: 3, lineHeight: 1.4, overflowWrap: "anywhere" }}>{"Reported: " + hazList.join(" · ")}</div> : null}
+          {okList.length ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 2, lineHeight: 1.4, overflowWrap: "anywhere" }}>{"Conditions: " + okList.join(" · ")}</div> : null}
           {isReport ? <ReportNote text={plain(a.text)} C={C} /> : null}
         </div>
       </div>
-      {onOpenReport ? <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 7, paddingLeft: 40 }}>
+      {onOpenReport ? <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8, paddingLeft: 40 }}>
         <button onClick={openReport} aria-label={"View " + what + ": " + climb + ", by " + a.user} style={{ ...BTN_SM, minHeight: 34, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid }}>{"View " + what}</button>
         <button onClick={openRoute} aria-label={"Open the route page for " + climb} style={{ ...BTN_SM, minHeight: 34, border: "1px solid " + C.border, background: C.surface, color: C.text }}>Route page</button>
       </div> : null}
@@ -156,12 +156,12 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, ope
   };
 
   return (
-    <section aria-label={"Latest from " + (area.name || "this area")} style={{ marginTop: 14, background: C.card, borderRadius: 12, border: "1px solid " + (hazardCount ? C.red + "55" : C.border), padding: "12px 12px" }}>
+    <section aria-label={"Latest from " + (area.name || "this area")} style={{ marginTop: 16, background: C.card, borderRadius: 12, border: "1px solid " + (hazardCount ? C.red + "55" : C.border), padding: "12px 12px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: rows.length || totalAll > FIRST || hazardTags.length ? 8 : 0 }}>
         <CardHead C={C} style={{}}>Latest from this area</CardHead>
-        {hazardCount ? <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11.5, fontWeight: 700, color: C.red, background: C.redBg, borderRadius: 999, padding: "2px 8px" }}><span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="alert" size={12} color="currentColor" /></span>{hazardCount + " hazard report" + (hazardCount !== 1 ? "s" : "") + " · last " + RECENT_DAYS + " days"}</span> : null}
+        {hazardCount ? <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 700, color: C.red, background: C.redBg, borderRadius: 999, padding: "2px 8px" }}><span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="alert" size={12} color="currentColor" /></span>{hazardCount + " hazard report" + (hazardCount !== 1 ? "s" : "") + " · last " + RECENT_DAYS + " days"}</span> : null}
       </div>
-      {hazardTags.length ? <div style={{ fontSize: 12.5, color: C.text, lineHeight: 1.5, marginBottom: 8, padding: "8px 10px", borderRadius: 10, background: C.redBg, border: "1px solid " + C.red + "55", overflowWrap: "anywhere" }}>
+      {hazardTags.length ? <div style={{ fontSize: 13, color: C.text, lineHeight: 1.5, marginBottom: 8, padding: "8px 12px", borderRadius: 8, background: C.redBg, border: "1px solid " + C.red + "55", overflowWrap: "anywhere" }}>
         <span style={{ color: C.red, fontWeight: 800 }}>{"Hazards reported in the last " + RECENT_DAYS + " days: "}</span>
         {hazardTags.map(([t, n]) => t + (n > 1 ? " (" + n + ")" : "")).join(" · ")}
       </div> : null}
@@ -184,7 +184,7 @@ export default function AreaLatestReports({ area, onOpenRoute, onOpenReport, ope
           <option value="log">Logged climbs only</option>
         </select>
       </div> : null}
-      {filtered ? <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", fontSize: 12, color: C.textSub, marginBottom: rows.length ? 6 : 0 }}>
+      {filtered ? <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", fontSize: 12, color: C.textSub, marginBottom: rows.length ? 8 : 0 }}>
         <span aria-live="polite">{settling ? "Updating…" : total ? total + " of " + totalAll + " match" : "Nothing here matches these filters."}</span>
         <button onClick={clear} style={{ ...BTN_SM, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>Clear filters</button>
       </div> : null}

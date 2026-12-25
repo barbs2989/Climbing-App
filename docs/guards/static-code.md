@@ -1265,6 +1265,26 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     deferred, but the call runs at module scope. Not followed on purpose: following calls means
     evaluating the program. Recorded in the suite as a known miss, not a case.
 
+- **`check:design-scales`** asserts that **every inline style picks its text size, its corner and its
+  spacing from one scale** (owner note, 2026-12-25: "every page uses the exact same color palette, font
+  sizes, button styles, and card spacing"). Text from 10 to 18px is one of 10 11 12 13 14 16 18
+  (`TYPE` in `lib/scale.js`); a corner is 4 (stamp), 8 (control), 12 (card), 16 (pop-up or sheet), 20
+  (chip), a 0-2px bar end, or a pill or circle whose width or height is written in the same style; a
+  padding, margin or gap is never 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18 or 19.
+  - **Why it exists.** The radius and spacing pass of 2026-12-02 (#4150) had no guard, and three weeks
+    later the app held about 90 new off-scale corners. The audit that built this guard also found 36
+    text sizes, about 2,000 of them fractional, and that margins had never been put on the scale.
+  - **What it cannot see.** A size that arrives through a variable or a prop, a style written as a
+    template string or as CSS in `index.html`, text inside an `<svg>` (the drawing's own units), display
+    sizes of 19px and up (titles, glyphs, the wordmark: each is its own decision) and chart labels under
+    10px. It checks membership in a scale, not whether two on-scale values look right side by side.
+  - **The exceptions are counted per file** in `scripts/lib/design-scales-allowed.json`: 36 files, 57
+    values when written, nearly all a text field's 9px padding (shrinking it would shrink a tap target),
+    plus the 24px nav island, the reaction bar and the switch. A count may fall and may not rise, and the
+    guard fails when an allowance is higher than what the file holds. After fixing one, run
+    `node scripts/check-design-scales.mjs --write-allowed`.
+  - **Built with a parser** (`@babel/parser`), because the app's lines are thousands of characters long
+    and a regex cannot tell a `<text>` element's `fontSize` from a `<div>`'s. Static, in `npm run build`.
 - **`check:no-left-stripes`** asserts that **no box wears a thick coloured line down its left side**
   (owner, 2026-11-25: "I don't like the thick line on the left side of boxes. Remove all of those and
   find something more unique"). 82 stripes in 50 files (31 heading bars, 2 bar spans, 13 callout cards,

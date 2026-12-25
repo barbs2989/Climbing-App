@@ -62,7 +62,7 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
   const wx = topFireZone((wq.data && wq.data.zones) || []);
   const wxLive = wx ? zoneInEffect(wx) : false;
   const wxWhen = wx ? (wxLive ? fmtEnds(wx.ends, locale) : fmtStarts(wx.starts, locale)) : null;
-  const wrap = { border: "1px solid " + C.border, background: C.surface, borderRadius: 12, padding: "12px 13px", marginBottom: 12 }; // the route page's ROUTE_GAP
+  const wrap = { border: "1px solid " + C.border, background: C.surface, borderRadius: 12, padding: "12px 12px", marginBottom: 12 }; // the route page's ROUTE_GAP
   /* = core's CardHead look (12/800, tracked, a 3px bar), so the first card on Safety reads as one of
      the route page's card titles. The fire-level heading below keeps its tone on text and bar. */
   const hd = { fontSize: 12, fontWeight: 800, letterSpacing: 0.5, textTransform: "uppercase", color: C.text, marginBottom: 8, ...knotHead(C.brand), lineHeight: 1.1 };
@@ -78,7 +78,7 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
   const offline = typeof navigator !== "undefined" && navigator.onLine === false;
   const notNone = q.error && wq.error ? "not a report that nothing is burning, or that no warning is in effect." : q.error ? "not a report that nothing is burning." : "not a report that no warning is in effect.";
   const failText = (offline ? "You're offline. This check needs a connection — it is " : "The federal service didn't answer. This is ") + notNone;
-  const retryBtn = <button onClick={retry} style={{ display: "block", marginTop: 8, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>;
+  const retryBtn = <button onClick={retry} style={{ display: "block", marginTop: 8, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Try again</button>;
   if (failed.length && !fires.length && !wx) {
     return (
       <div style={{ ...wrap, borderColor: C.amber, background: C.amberBg }}>
@@ -146,13 +146,13 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
             {wx ? <span style={{ display: "block", fontSize: 12, color: C.textSub }}>{fires.length ? wxSummary : (wxLive ? "In effect " : "Issued for later, ") + (wxWhen || "")}</span> : null}
             {/* A read that FAILED beside one that found something: said on the CLOSED row too. Left
                 only in the folded body, a fire row with no warning line read as "no warning here". */}
-            {failed.length ? <span style={{ display: "block", fontSize: 11.5, color: C.amber }}>{"Couldn't check for " + failed.join(" or ")}</span> : null}
+            {failed.length ? <span style={{ display: "block", fontSize: 12, color: C.amber }}>{"Couldn't check for " + failed.join(" or ")}</span> : null}
           </span>
           <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron open={open} size={15} color={tone.c} /></span>
         </button>
       </div>
 
-      <div hidden={!open} style={{ marginTop: 10 }}>
+      <div hidden={!open} style={{ marginTop: 12 }}>
       {wx ? (
         <div style={{ display: "flex", alignItems: "center", gap: 8, paddingBottom: fires.length ? 8 : 0, marginBottom: fires.length ? 8 : 0, borderBottom: fires.length ? "1px solid " + C.border : "none" }}>
           <ActionIcon name="alert" size={15} color={wxLive && wx.kind === "warning" ? C.red : C.amber} />
@@ -173,20 +173,20 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
             <span style={{ width: 8, height: 8, borderRadius: "50%", background: fireColor(f, C), flexShrink: 0, marginTop: 4 }} />
             <span style={{ flex: 1, minWidth: 0 }}>
               <span style={{ display: "block", fontSize: 13, fontWeight: 700, color: C.text }}>{f.name}</span>
-              <span style={{ display: "block", fontSize: 11.5, color: C.textSub, lineHeight: 1.5 }}>
+              <span style={{ display: "block", fontSize: 12, color: C.textSub, lineHeight: 1.5 }}>
                 {[fmtAcres(f.acres), fmtContained(f.contained), fmtDiscovered(f.discovered)].filter(Boolean).join(" · ")}
               </span>
             </span>
-            <span style={{ fontSize: 11.5, color: C.textMuted, flexShrink: 0 }}>{uDistMi(Math.round(f.originMi * 10) / 10)}</span>
+            <span style={{ fontSize: 12, color: C.textMuted, flexShrink: 0 }}>{uDistMi(Math.round(f.originMi * 10) / 10)}</span>
           </div>
         ))}
         {fires.length > 4 ? (
-          <div style={{ fontSize: 11.5, color: C.textMuted }}>and {fires.length - 4} more nearby</div>
+          <div style={{ fontSize: 12, color: C.textMuted }}>and {fires.length - 4} more nearby</div>
         ) : null}
       </div>
 
       {/* Rule 2, stated where the numbers are, not buried in a footnote. */}
-      <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.55, marginTop: 9, borderTop: "1px solid " + C.border, paddingTop: 8 }}>
+      <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.55, marginTop: 8, borderTop: "1px solid " + C.border, paddingTop: 8 }}>
         Distances are to each fire&apos;s <b>reported point of origin</b>. A large fire&apos;s edge can be
         far closer than that — open the map to see mapped perimeters.
         Listed here: fires still burning whose edge is likely within {uDistMi(5)} for a new or small
@@ -198,7 +198,7 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
       {/* A read that failed while the other found something: the found half shows, and the
           failed half still says it could not look (rule 3). */}
       {failed.length ? (
-        <div style={{ fontSize: 11.5, color: C.text, lineHeight: 1.5, marginTop: 9, display: "flex", gap: 8 }}>
+        <div style={{ fontSize: 12, color: C.text, lineHeight: 1.5, marginTop: 8, display: "flex", gap: 8 }}>
           <ActionIcon name="alert" size={14} color={C.amber} />
           <span><b>Couldn&apos;t check for {failed.join(" or ")}.</b> <span style={{ color: C.textSub }}>{failText}</span>{retryBtn}</span>
         </div>
@@ -223,7 +223,7 @@ function Foot({ C, coord, ActionIcon, onOpenFireMap }) {
         fire far from a route can still close its access road.
       </div>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8 }}>
-        <a href="https://www.fs.usda.gov/alerts" target="_blank" rel="noopener noreferrer" style={{ color: C.blue, textDecoration: "none", fontSize: 11.5, fontWeight: 700, ...TEXT_TAP }}>Forest Service alerts →</a>
+        <a href="https://www.fs.usda.gov/alerts" target="_blank" rel="noopener noreferrer" style={{ color: C.blue, textDecoration: "none", fontSize: 12, fontWeight: 700, ...TEXT_TAP }}>Forest Service alerts →</a>
       </div>
     </>
   );
@@ -253,7 +253,7 @@ function MapCard({ C, coord, ActionIcon, onOpen }) {
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) tiles.push([dx, dy]);
   return (
     <button onClick={onOpen} aria-label="Open fire map — fire perimeters and red-flag warnings around this climb"
-      style={{ display: "block", width: "100%", marginTop: 10, padding: 0, borderRadius: 12, overflow: "hidden", border: "1px solid " + C.blueDim, background: C.card, cursor: "pointer", textAlign: "left" }}>
+      style={{ display: "block", width: "100%", marginTop: 12, padding: 0, borderRadius: 12, overflow: "hidden", border: "1px solid " + C.blueDim, background: C.card, cursor: "pointer", textAlign: "left" }}>
       <span aria-hidden="true" style={{ display: "block", position: "relative", height: PREVIEW_H, overflow: "hidden", background: C.surface }}>
         <span style={{ position: "absolute", left: "50%", top: PREVIEW_H / 2, width: 768, height: 768, marginLeft: -ox, marginTop: -oy }}>
           {tiles.map(([dx, dy]) => (
@@ -263,7 +263,7 @@ function MapCard({ C, coord, ActionIcon, onOpen }) {
               style={{ position: "absolute", left: (dx + 1) * 256, top: (dy + 1) * 256, width: 256, height: 256, display: "block" }} />
           ))}
         </span>
-        <span style={{ position: "absolute", left: "50%", top: PREVIEW_H / 2, width: 14, height: 14, marginLeft: -7, marginTop: -7, borderRadius: "50%", background: C.blue, border: "3px solid #ffffff", boxSizing: "border-box", boxShadow: "0 1px 4px rgba(0,0,0,0.5)" }} />
+        <span style={{ position: "absolute", left: "50%", top: PREVIEW_H / 2, width: 14, height: 14, marginLeft: -8, marginTop: -8, borderRadius: "50%", background: C.blue, border: "3px solid #ffffff", boxSizing: "border-box", boxShadow: "0 1px 4px rgba(0,0,0,0.5)" }} />
         {/* OpenTopoMap tiles: CC-BY-SA, so the licence credit rides on the picture. Plain text — the card is one button and cannot hold a link. */}
         <span style={{ position: "absolute", left: 0, right: 0, bottom: 0, fontSize: 9, lineHeight: 1.35, padding: "1px 4px", background: "rgba(0,0,0,0.55)", color: "#d6d6d6", textAlign: "right" }}>{TILE_CREDIT.topo.text}</span>
       </span>
@@ -271,7 +271,7 @@ function MapCard({ C, coord, ActionIcon, onOpen }) {
         <ActionIcon name="map" size={18} color={C.blue} />
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: "block", fontSize: 14, fontWeight: 800, color: C.blue }}>Open fire map</span>
-          <span style={{ display: "block", fontSize: 11.5, color: C.textSub, lineHeight: 1.4 }}>Fire perimeters and red-flag warnings around this climb</span>
+          <span style={{ display: "block", fontSize: 12, color: C.textSub, lineHeight: 1.4 }}>Fire perimeters and red-flag warnings around this climb</span>
         </span>
         <span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={16} color={C.textMuted}/></span>
       </span>

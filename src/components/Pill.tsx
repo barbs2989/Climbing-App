@@ -26,10 +26,10 @@ export default function Pill({ label, color, bg, sm, lg, icon }: PillProps) {
     <span
       style={{
         background: bg,
-        color: color && bg ? (blueOnBlue(color, bg, C.card) ? "#fff" : readableOn(color, bg, C.card)) : color,
-        padding: lg ? "4px 11px" : sm ? "2px 7px" : "3px 10px",
+        color: color && bg ? (blueOnBlue(color, bg, C.card) ? C.onSolid : readableOn(color, bg, C.card)) : color,
+        padding: lg ? "4px 12px" : sm ? "2px 8px" : "3px 12px",
         borderRadius: 20,
-        fontSize: lg ? 13.5 : sm ? 11 : 12,
+        fontSize: lg ? 14 : sm ? 11 : 12,
         fontWeight: lg ? 700 : 600,
         whiteSpace: "nowrap",
         display: "inline-flex",

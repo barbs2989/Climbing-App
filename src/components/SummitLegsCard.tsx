@@ -89,8 +89,8 @@ export default function SummitLegsCard({route,calc}: SummitLegsCardProps){
     </div>
     :shown.map(function(l){return <div key={l[0]} style={{padding:"8px 0"}}>
       <div style={{...SUB_LABEL,marginBottom:4}}>{l[0]}</div>
-      <div style={{display:"flex",flexWrap:"wrap",gap:"4px 18px"}}>{l[1].map(function(s){return <LegStatCell key={s[0]} label={s[0]} value={s[1]}/>;})}</div>
+      <div style={{display:"flex",flexWrap:"wrap",gap:"4px 16px"}}>{l[1].map(function(s){return <LegStatCell key={s[0]} label={s[0]} value={s[1]}/>;})}</div>
     </div>;})}
-    <div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:4}}>{note}</div>
+    <div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:4}}>{note}</div>
   </div>;
 }

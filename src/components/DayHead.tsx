@@ -22,7 +22,7 @@ export default function DayHead({ title, dayLabel, date, nav }: DayHeadProps) {
     return <button onClick={n ? n.go : undefined} disabled={!n} aria-label={n ? dir + " day: " + n.name : "No " + dir.toLowerCase() + " day in the forecast"} style={{ minWidth: 44, minHeight: 44, boxSizing: "border-box", padding: 0, borderRadius: 8, border: "1px solid " + C.border, background: "transparent", color: n ? C.blue : C.textMuted, opacity: n ? 1 : 0.45, fontSize: 18, fontWeight: 700, lineHeight: 1, cursor: n ? "pointer" : "default" }}>{glyph}</button>;
   };
   return <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
-    {title ? <CardHead style={{ margin: 0 }}>{title + " · " + when.toUpperCase()}</CardHead> : <div style={{ fontSize: 13.5, fontWeight: 800, color: C.text }}>{"Showing " + when}</div>}
+    {title ? <CardHead style={{ margin: 0 }}>{title + " · " + when.toUpperCase()}</CardHead> : <div style={{ fontSize: 14, fontWeight: 800, color: C.text }}>{"Showing " + when}</div>}
     <div role="group" aria-label={"Change day for every section, now " + dayLabel} style={{ display: "flex", gap: 8, flexShrink: 0 }}>{btn(nav && nav.prev, "‹", "Previous")}{btn(nav && nav.next, "›", "Next")}</div>
   </div>;
 }

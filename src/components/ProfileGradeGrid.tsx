@@ -35,8 +35,8 @@ export default function ProfileGradeGrid({ rows }: ProfileGradeGridProps) {
   if (!shown.length) return null;
   const roped = shown.some(r => r.k !== "boulder");
   const col = "minmax(64px,auto)";
-  const head = { fontSize: 10.5, fontWeight: 800, letterSpacing: 0.6, textTransform: "uppercase" as const, color: C.textMuted, textAlign: "center" as const, padding: "2px 5px 8px" };
-  const gradeStyle = { fontSize: 15, fontWeight: 800, color: C.text, textAlign: "center" as const, lineHeight: 1.2 };
+  const head = { fontSize: 11, fontWeight: 800, letterSpacing: 0.6, textTransform: "uppercase" as const, color: C.textMuted, textAlign: "center" as const, padding: "2px 4px 8px" };
+  const gradeStyle = { fontSize: 16, fontWeight: 800, color: C.text, textAlign: "center" as const, lineHeight: 1.2 };
   const dash = <div aria-hidden="true" style={{ ...gradeStyle, color: C.textMuted, fontWeight: 600 }}>–</div>;
   const val = (g: string) => g ? <div aria-hidden="true" style={gradeStyle}>{g}</div> : dash;
   return <div style={{ display: "grid", gridTemplateColumns: "1fr " + col + " " + col, columnGap: 0, alignItems: "center" }}>
@@ -46,10 +46,10 @@ export default function ProfileGradeGrid({ rows }: ProfileGradeGridProps) {
       <div aria-hidden="true" style={head}>Follows</div>
     </> : null}
     {shown.map((r, i) => {
-      const cell = { borderTop: i || roped ? "1px solid " + C.borderLight : "none", padding: "8px 5px", minHeight: 22 };
+      const cell = { borderTop: i || roped ? "1px solid " + C.borderLight : "none", padding: "8px 4px", minHeight: 22 };
       const followOnly = r.role === "follow";
       return <div key={r.k} style={{ display: "contents" }}>
-        <div style={{ ...cell, display: "flex", alignItems: "center", gap: 8, minWidth: 0, fontSize: 13.5, fontWeight: 700, color: C.text }}><span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><DiscIcon d={r.k === "boulder" ? "bouldering" : r.k} size={15} /></span><span aria-hidden="true" style={{ minWidth: 0 }}>{r.label}</span><span style={SR_ONLY}>{r.label + ": " + gradeRoleText(r)}</span></div>
+        <div style={{ ...cell, display: "flex", alignItems: "center", gap: 8, minWidth: 0, fontSize: 14, fontWeight: 700, color: C.text }}><span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><DiscIcon d={r.k === "boulder" ? "bouldering" : r.k} size={15} /></span><span aria-hidden="true" style={{ minWidth: 0 }}>{r.label}</span><span style={SR_ONLY}>{r.label + ": " + gradeRoleText(r)}</span></div>
         {r.k === "boulder"
           ? <div style={{ ...cell, gridColumn: "span 2" }}>{val(r.grade)}</div>
           : <>

@@ -44,7 +44,7 @@ export default function SearchModeHint({ C, q, areas, total, onSearchAreas, styl
       <ActionIcon name="mountain" size={17} color={C.blue} />
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: "block", fontSize: 13, fontWeight: 700, color: C.blue, overflowWrap: "anywhere" }}>{"Looking for a peak or crag? " + n.toLocaleString() + (n === 1 ? " area" : " areas") + " named “" + qq + "”"}</span>
-        <span style={{ display: "block", fontSize: 11.5, color: C.textMuted, overflowWrap: "anywhere" }}>{names}</span>
+        <span style={{ display: "block", fontSize: 12, color: C.textMuted, overflowWrap: "anywhere" }}>{names}</span>
       </span>
       <span aria-hidden="true" style={{ color: C.blue, fontWeight: 700, flexShrink: 0 }}>→</span>
     </button>

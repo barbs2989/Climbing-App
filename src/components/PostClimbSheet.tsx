@@ -67,15 +67,15 @@ export default function PostClimbSheet({ climb, vouchedIds, dayLabel, onClose, o
   const close = (e?: { stopPropagation: () => void }) => { if (e) e.stopPropagation(); onClose(); };
   const firsts = climb.people.map(function (p) { return pubFirst(p) as string; });
   const sub = climb.routeName + (climb.date ? " · " + dayLabel(climb.date) : "");
-  const H = { fontSize: 11.5, fontWeight: 800, color: C.textMuted, textTransform: "uppercase" as const, letterSpacing: 0.5, margin: "0 0 7px" };
+  const H = { fontSize: 12, fontWeight: 800, color: C.textMuted, textTransform: "uppercase" as const, letterSpacing: 0.5, margin: "0 0 8px" };
   const SOLID = { ...BTN, border: "1px solid " + C.actionSolid, ...SOLID_FILL(C), color: C.onSolid };
   const section = { padding: "12px 0", borderTop: "1px solid " + C.borderLight };
   return createPortal(<div onClick={(e) => { if (e.target === e.currentTarget) close(e); }} role="dialog" aria-modal="true" aria-label={"Climbed together: " + climb.routeName} style={{ position: "fixed", inset: 0, zIndex: 1300, background: C.scrim, display: "flex", alignItems: wide ? "center" : "flex-end", justifyContent: "center", padding: wide ? 16 : 0, boxSizing: "border-box" }}>
-    <div style={{ background: C.surface, color: C.text, borderRadius: wide ? 18 : "18px 18px 0 0", border: "1px solid " + C.border, width: "100%", maxWidth: 520, boxSizing: "border-box", maxHeight: wide ? "88vh" : "90vh", display: "flex", flexDirection: "column", boxShadow: "0 -10px 40px rgba(0,0,0,0.5)" }}>
+    <div style={{ background: C.surface, color: C.text, borderRadius: wide ? 16 : "16px 16px 0 0", border: "1px solid " + C.border, width: "100%", maxWidth: 520, boxSizing: "border-box", maxHeight: wide ? "88vh" : "90vh", display: "flex", flexDirection: "column", boxShadow: "0 -10px 40px rgba(0,0,0,0.5)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px 12px", borderBottom: "1px solid " + C.borderLight, flexShrink: 0 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 17, fontWeight: 800, overflowWrap: "anywhere" }}>{"You climbed with " + joinNames(firsts)}</div>
-          <div style={{ fontSize: 12.5, color: C.textMuted, marginTop: 2, lineHeight: 1.4, overflowWrap: "anywhere" }}>{sub}</div>
+          <div style={{ fontSize: 18, fontWeight: 800, overflowWrap: "anywhere" }}>{"You climbed with " + joinNames(firsts)}</div>
+          <div style={{ fontSize: 13, color: C.textMuted, marginTop: 2, lineHeight: 1.4, overflowWrap: "anywhere" }}>{sub}</div>
         </div>
         <button type="button" onClick={close} aria-label="Close" style={POP_CLOSE}>✕</button>
       </div>
@@ -83,25 +83,25 @@ export default function PostClimbSheet({ climb, vouchedIds, dayLabel, onClose, o
         {climb.note ? <div style={{ fontSize: 13, color: C.green, fontWeight: 700, lineHeight: 1.45, padding: "12px 0 2px", overflowWrap: "anywhere" }}>{climb.note}</div> : null}
         {climb.logged ? null : <div style={{ ...section, borderTop: climb.note ? section.borderTop : "none" }}>
           <div style={H}>Log it together</div>
-          <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.45, marginBottom: 9 }}>{"Add it to your logbook too. The climb, the day and your partner are filled in; you add how it went."}</div>
+          <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.45, marginBottom: 8 }}>{"Add it to your logbook too. The climb, the day and your partner are filled in; you add how it went."}</div>
           <button type="button" onClick={onLogIt} style={{ ...BTN_GO(C), width: "100%", minHeight: 44, fontWeight: 800 }}>Log it too</button>
         </div>}
         <div style={{ ...section, borderTop: (climb.logged && !climb.note) ? "none" : section.borderTop }}>
           <div style={H}>Vouch for who you climbed with</div>
-          <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.45, marginBottom: 8 }}>A vouch shows on their profile. Vouch only for a partner you would rope up with again.</div>
+          <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.45, marginBottom: 8 }}>A vouch shows on their profile. Vouch only for a partner you would rope up with again.</div>
           {climb.people.map(function (p) {
             const done = vouchedIds.indexOf(p.id) >= 0;
             const nm = pubName(p) as string;
             return <div key={String(p.id)} style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 0" }}>
               <Av src={p.avatar} size={32}/>
-              <div style={{ flex: 1, minWidth: 0, fontSize: 13.5, fontWeight: 700, overflowWrap: "anywhere" }}>{nm}{done ? <div style={{ fontSize: 12, color: C.green, fontWeight: 700, marginTop: 1 }}>Vouched</div> : null}</div>
+              <div style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700, overflowWrap: "anywhere" }}>{nm}{done ? <div style={{ fontSize: 12, color: C.green, fontWeight: 700, marginTop: 1 }}>Vouched</div> : null}</div>
               <button type="button" onClick={function () { onVouch(p); }} aria-label={(done ? "Edit your vouch for " : "Vouch for ") + nm} style={{ ...(done ? BTN_SECONDARY(C) : { ...BTN, border: "1px solid " + C.amber, background: C.amberBg, color: C.amber, fontWeight: 800 }), minHeight: 44, flexShrink: 0 }}>{done ? "Edit vouch" : "Vouch"}</button>
             </div>;
           })}
         </div>
         <div style={section}>
           <div style={H}>Climb again</div>
-          <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.45, marginBottom: 9 }}>{"Start a crew with " + joinNames(firsts) + " for your next climb. " + (climb.people.length > 1 ? "They each get" : "They get") + " an invite to accept or decline."}</div>
+          <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.45, marginBottom: 8 }}>{"Start a crew with " + joinNames(firsts) + " for your next climb. " + (climb.people.length > 1 ? "They each get" : "They get") + " an invite to accept or decline."}</div>
           <button type="button" aria-haspopup="dialog" onClick={onClimbAgain} style={{ ...SOLID, width: "100%", minHeight: 44, fontWeight: 800 }}>Climb with them again</button>
         </div>
         {/* STAY IN TOUCH, as the past crew card offers it (walk 2026-12-25): the partner who answers here may never open Past crews. */}

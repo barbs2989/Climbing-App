@@ -95,12 +95,12 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
   </div>;
   /* The caption is a line UNDER the map. Drawn over its foot it had no zIndex, so Leaflet's tile panes covered it and
      it was never seen; lifted above them, it would cover the satellite credit, which wraps to two lines on a phone. */
-  const caption=ready?<div style={{fontSize:11.5,color:C.textSub,textAlign:"center",marginTop:5,lineHeight:1.4}}>{hint}</div>:null;
-  const geoErr=me.err?<div style={{fontSize:11.5,color:me.asking?C.textSub:C.amber,marginTop:6}}>{me.err}</div>:null;
+  const caption=ready?<div style={{fontSize:12,color:C.textSub,textAlign:"center",marginTop:4,lineHeight:1.4}}>{hint}</div>:null;
+  const geoErr=me.err?<div style={{fontSize:12,color:me.asking?C.textSub:C.amber,marginTop:8}}>{me.err}</div>:null;
   if(fullscreen){
     /* Over the edit sheet it opens from (those sit at 100000), under the toast (Z_TOAST). */
     return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Place the pin" onKeyDown={function(e){if(e.key==="Escape"){e.stopPropagation();exitFullscreen();}}} style={{position:"fixed",inset:0,zIndex:100001,background:C.bg,padding:FULL_PAD,display:"flex",flexDirection:"column",boxSizing:"border-box",overscrollBehavior:"contain",outline:"none"}}>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,marginBottom:9}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,marginBottom:8}}>
         <span style={{fontSize:14,fontWeight:700,color:C.text}}>Place the pin</span>
         <button type="button" onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
       </div>
@@ -109,5 +109,5 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
       {geoErr}
     </div>,document.body);
   }
-  return <div style={{marginBottom:10}}>{box}{caption}{geoErr}</div>;
+  return <div style={{marginBottom:12}}>{box}{caption}{geoErr}</div>;
 }

@@ -33,7 +33,7 @@ export default function TopoSlide({p,height,i,n,near,onOpen}: TopoSlideProps){
       {r?<TopoNeighbourLines lines={others} lineW={1.4} lettered/>:null}
       {r&&line?<TopoLineOverlay points={line.points} variants={line.variants} pins={line.pins} pinSize={16}/>:null}
     </span>
-    {(!line&&!others.length)?<span style={{position:"absolute",left:10,bottom:10,background:"rgba(0,0,0,0.66)",color:"#fff",fontSize:12,fontWeight:700,padding:"5px 10px",borderRadius:12}}>No line drawn yet</span>:null}
-    {p.lines.length>1?<span style={{position:"absolute",left:10,top:10,background:"rgba(0,0,0,0.66)",color:"#fff",fontSize:12,fontWeight:700,padding:"5px 10px",borderRadius:12}}>{p.lines.length+" lines"}</span>:null}
+    {(!line&&!others.length)?<span style={{position:"absolute",left:10,bottom:10,background:"rgba(0,0,0,0.66)",color:"#fff",fontSize:12,fontWeight:700,padding:"4px 12px",borderRadius:12}}>No line drawn yet</span>:null}
+    {p.lines.length>1?<span style={{position:"absolute",left:10,top:10,background:"rgba(0,0,0,0.66)",color:"#fff",fontSize:12,fontWeight:700,padding:"4px 12px",borderRadius:12}}>{p.lines.length+" lines"}</span>:null}
   </button>;
 }

@@ -67,7 +67,7 @@ export function levelColors(level) {
 /** @param {{label?: unknown, onOpen: () => void}} props */
 export function WaitingMark({ label, onOpen }) {
   const name = (label || "this detail").toString().replace(/\s+/g, " ").trim();
-  return <button data-edit-waiting="" onClick={function (e) { e.stopPropagation(); onOpen(); }} aria-label={"Your edit to " + name + " is waiting for review. Open it"} style={{ flexShrink: 0, marginLeft: 6, background: C.amberBg, border: "1px solid " + C.amber + "66", color: C.text, borderRadius: 8, fontFamily: "inherit", fontSize: 11, fontWeight: 700, lineHeight: 1.4, padding: "1px 8px", minHeight: 24, boxSizing: "border-box", display: "inline-flex", alignItems: "center", cursor: "pointer", whiteSpace: "nowrap", pointerEvents: "auto", textTransform: "none", letterSpacing: 0 }}>{"Your edit is waiting"}</button>;
+  return <button data-edit-waiting="" onClick={function (e) { e.stopPropagation(); onOpen(); }} aria-label={"Your edit to " + name + " is waiting for review. Open it"} style={{ flexShrink: 0, marginLeft: 8, background: C.amberBg, border: "1px solid " + C.amber + "66", color: C.text, borderRadius: 8, fontFamily: "inherit", fontSize: 11, fontWeight: 700, lineHeight: 1.4, padding: "1px 8px", minHeight: 24, boxSizing: "border-box", display: "inline-flex", alignItems: "center", cursor: "pointer", whiteSpace: "nowrap", pointerEvents: "auto", textTransform: "none", letterSpacing: 0 }}>{"Your edit is waiting"}</button>;
 }
 
 /** @param {{level?: string, label?: unknown, onFlag?: unknown, compact?: boolean}} props */
@@ -78,9 +78,9 @@ export function ConfChip({ level, label, onFlag, compact }) {
   // Quiet by design (owner, 2026-12-17): the level is a short word in the level's colour with no box
   // ("High" / "Med." / "Low", never "locked" — the aria-label and the tooltip still say it), and Flag is
   // just the flag glyph, a 24px target, so the pair is as small as the RACK heading beside it.
-  return <span style={{ display: "inline-flex", alignItems: "center", gap: 2, flexShrink: 0, marginLeft: compact ? 4 : 6 }}>
+  return <span style={{ display: "inline-flex", alignItems: "center", gap: 2, flexShrink: 0, marginLeft: compact ? 4 : 8 }}>
     {level ? <span title={LEVEL_HELP[level]} aria-label={name + ": " + LEVEL_LABEL[level] + " confidence" + (level === "high" ? ", locked" : "")} style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.3, textTransform: "uppercase", color: col, lineHeight: 1.6, whiteSpace: "nowrap", opacity: level === "low" ? 0.85 : 1 }}>{LEVEL_SHORT[level]}</span> : null}
-    {onFlag ? <button onClick={function (e) { e.stopPropagation(); onFlag(); }} title={"Flag " + name + " as wrong"} aria-label={"Flag " + name + " as wrong"} style={{ background: "transparent", border: "none", color: C.textMuted, padding: 0, minHeight: 34, minWidth: 34, margin: -5, boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", cursor: "pointer", pointerEvents: "auto" /* 34px, drawn where the 24px one was (the margin hands the extra back): it sits inside a section header that is itself a control, so a thumb that missed the 24px flag folded the section instead (mobile audit, 2026-12-23). WCAG 2.5.8 asks 24. */ }}><ActionIcon name="flag" size={12} color={C.textMuted}/></button> : null}
+    {onFlag ? <button onClick={function (e) { e.stopPropagation(); onFlag(); }} title={"Flag " + name + " as wrong"} aria-label={"Flag " + name + " as wrong"} style={{ background: "transparent", border: "none", color: C.textMuted, padding: 0, minHeight: 34, minWidth: 34, margin: -4, boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", cursor: "pointer", pointerEvents: "auto" /* 34px, drawn where the 24px one was (the margin hands the extra back): it sits inside a section header that is itself a control, so a thumb that missed the 24px flag folded the section instead (mobile audit, 2026-12-23). WCAG 2.5.8 asks 24. */ }}><ActionIcon name="flag" size={12} color={C.textMuted}/></button> : null}
   </span>;
 }
 

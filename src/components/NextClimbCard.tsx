@@ -117,7 +117,7 @@ export default function NextClimbCard({ next, onOpenCrew, onSeeCrews, onFind, on
     const t = next;
     return <Section state="target">
       <div style={PLAN}><Plan day={t.when} tone={C.brand} name={t.name} icon="flag" state="Target day" rest={weekday(t.when) + ", no crew yet"} /></div>
-      <div style={{ ...SUB, display: "flex", alignItems: "center", gap: 5, marginTop: 8 }}><Icon name="lock" size={12} color={C.textSub} />Only you see this day.</div>
+      <div style={{ ...SUB, display: "flex", alignItems: "center", gap: 4, marginTop: 8 }}><Icon name="lock" size={12} color={C.textSub} />Only you see this day.</div>
       <div style={ROW}>
         <button type="button" onClick={function () { onStartForDay(t.routeId, t.when); }} style={GO}>Start a crew for that day</button>
         <button type="button" onClick={function () { onFindFor(t.routeId); }} style={TEXT}>Find partners</button>

@@ -60,12 +60,12 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
     finally { setBusy(false); }
   };
   const openFind = () => onFindPartnersInArea && onFindPartnersInArea({ id: area.id, name: area.name, areaType: area.area_type });
-  const findBtn = { ...BTN, width: "100%", boxSizing: "border-box" as const, minHeight: 44, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 13.5, fontWeight: 700, textAlign: "left" as const };
+  const findBtn = { ...BTN, width: "100%", boxSizing: "border-box" as const, minHeight: 44, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 14, fontWeight: 700, textAlign: "left" as const };
   return (
-    <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 14 }}>
-      <div style={{ marginBottom: 6 }}>
+    <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 16 }}>
+      <div style={{ marginBottom: 8 }}>
         <div style={{ fontSize: 13, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>Partners here</div>
-        <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 2 }}>{!on ? "Sign in to find crews and partners here." : countQ.isError ? "Couldn’t load who’s listed." : count == null ? "Counting…" : count === 0 ? (listed ? "You’re listed. Nobody else is yet." : "Nobody listed here yet — be the first.") : count + (listed ? " other climber" : " climber") + (count === 1 ? "" : "s") + " listed here or nearby"}</div>
+        <div style={{ fontSize: 13, color: C.textSub, marginTop: 2 }}>{!on ? "Sign in to find crews and partners here." : countQ.isError ? "Couldn’t load who’s listed." : count == null ? "Counting…" : count === 0 ? (listed ? "You’re listed. Nobody else is yet." : "Nobody listed here yet — be the first.") : count + (listed ? " other climber" : " climber") + (count === 1 ? "" : "s") + " listed here or nearby"}</div>
       </div>
       {/* TWO WAYS INTO CREWS › FIND, set to this area (owner 2026-12-17): the page draws no crew or climber, and no filter. */}
       {on && onFindPartnersInArea ? <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 8 }}>
@@ -73,11 +73,11 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
         <button onClick={openFind} aria-label={"Find partners at " + area.name} style={findBtn}><span>Find partners here</span><span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron size={16} color={C.textMuted} /></span></button>
       </div> : null}
       {/* List me here is a full-width button on its own line (owner 2026-11-23). */}
-      {on ? <div style={{ marginTop: 10, paddingTop: 12, borderTop: "1px solid " + C.border }}>
-      <button data-cm-fill="" onClick={toggle} disabled={busy} aria-pressed={listed} aria-label={listed ? "Listed at " + area.name + tx(" — tap to remove") : "List me at " + area.name} style={{ width: "100%", boxSizing: "border-box", minHeight: 44, padding: "0 12px", borderRadius: 8, border: "1px solid " + (listed ? C.green : C.blueDim), background: listed ? C.greenBg : C.blueBg, color: listed ? C.green : "#fff", fontSize: 13.5, fontWeight: 800, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>{listed ? "Listed ✓" : "List me here"}</button>
+      {on ? <div style={{ marginTop: 12, paddingTop: 12, borderTop: "1px solid " + C.border }}>
+      <button data-cm-fill="" onClick={toggle} disabled={busy} aria-pressed={listed} aria-label={listed ? "Listed at " + area.name + tx(" — tap to remove") : "List me at " + area.name} style={{ width: "100%", boxSizing: "border-box", minHeight: 44, padding: "0 12px", borderRadius: 8, border: "1px solid " + (listed ? C.green : C.blueDim), background: listed ? C.greenBg : C.blueBg, color: listed ? C.green : C.onSolid, fontSize: 14, fontWeight: 800, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>{listed ? "Listed ✓" : "List me here"}</button>
       {/* SAVE vs LIST ME (owner 2026-11-14: "whats the difference between saved areas and my areas?"). The page's
           Save area button is private: it adds the place to YOUR partner searches (My climbs & areas) but never lists you; this listing is what other climbers can see. One line says so. */}
-      <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginTop: 6, marginBottom: 2 }}>{hidden ? "You’re hidden from partner search, so a listing here isn’t shown to anyone. Turn it on in Settings › Privacy & safety. Saving an area only adds the place to your own partner searches." : listed ? "Climbers searching for partners here can find you. Saving an area doesn’t list you — it only adds the place to your own partner searches." : "Listing makes you findable by climbers searching here. Saving an area doesn’t — it only adds the place to your own partner searches."}</div>
+      <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginTop: 8, marginBottom: 2 }}>{hidden ? "You’re hidden from partner search, so a listing here isn’t shown to anyone. Turn it on in Settings › Privacy & safety. Saving an area only adds the place to your own partner searches." : listed ? "Climbers searching for partners here can find you. Saving an area doesn’t list you — it only adds the place to your own partner searches." : "Listing makes you findable by climbers searching here. Saving an area doesn’t — it only adds the place to your own partner searches."}</div>
       {/* Once listed, the follow-up — when you can climb here and what — is a real, full-width control, not a bare word. */}
       {listed && onListMe ? (
         <button onClick={() => onListMe({ areaId: area.id, name: area.name, areaType: area.area_type, disciplines: (area.disciplines || []).filter((d: string) => CRAG_FAMILY.includes(d)) })} aria-label={"Add the dates and climbing types for your listing at " + area.name} style={{ width: "100%", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, marginTop: 8, marginBottom: 4, padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, cursor: "pointer", textAlign: "left" }}>
@@ -85,15 +85,15 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={C.blue} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18" /></svg>
           </span>
           <span style={{ flex: 1, minWidth: 0 }}>
-            <span style={{ display: "block", fontSize: 13.5, fontWeight: 800, color: C.text }}>Add dates or climbing types</span>
-            <span style={{ display: "block", fontSize: 11.5, color: C.textMuted, marginTop: 2, lineHeight: 1.4 }}>When you can climb here, and what.</span>
+            <span style={{ display: "block", fontSize: 14, fontWeight: 800, color: C.text }}>Add dates or climbing types</span>
+            <span style={{ display: "block", fontSize: 12, color: C.textMuted, marginTop: 2, lineHeight: 1.4 }}>When you can climb here, and what.</span>
           </span>
           <span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={16} color={C.textMuted}/></span>
         </button>
       ) : null}
       </div> : null}
       {/* GROUPS NEAR HERE (0396): a climber looking at a crag they are travelling to can find the local groups from it. */}
-      {onGroupsHere ? <button onClick={() => onGroupsHere(area)} style={{ ...BTN_LINK(C), padding: "12px 0 0", fontSize: 12.5 }}>{"Climbing groups near " + area.name + " →"}</button> : null}
+      {onGroupsHere ? <button onClick={() => onGroupsHere(area)} style={{ ...BTN_LINK(C), padding: "12px 0 0", fontSize: 13 }}>{"Climbing groups near " + area.name + " →"}</button> : null}
     </div>
   );
 }

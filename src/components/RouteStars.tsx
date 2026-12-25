@@ -20,8 +20,8 @@ export default function RouteStars({ avg, votes, compact }: RouteStarsProps) {
   // An average whose count has not loaded is drawn without one, never as "No votes".
   const under = votes ? count : avg > 0 ? null : "No votes";
   const say = avg > 0 ? "Rated " + avg.toFixed(1) + " out of 5 stars" + (votes ? ", " + count : "") : "No votes yet";
-  return <div role="img" aria-label={say} title={say} data-cm-route-stars="" style={{ position: "relative", zIndex: 6, display: "flex", flexDirection: "column", alignItems: "center", gap: 3, flexShrink: 0, lineHeight: 1, whiteSpace: "nowrap", ...(compact ? { marginLeft: "auto", padding: "4px 0" } : { alignSelf: "flex-end", background: "rgba(18,17,15,0.66)", borderRadius: 11, padding: "7px 10px", border: "1px solid rgba(255,255,255,0.16)" }) }}>
+  return <div role="img" aria-label={say} title={say} data-cm-route-stars="" style={{ position: "relative", zIndex: 6, display: "flex", flexDirection: "column", alignItems: "center", gap: 3, flexShrink: 0, lineHeight: 1, whiteSpace: "nowrap", ...(compact ? { marginLeft: "auto", padding: "4px 0" } : { alignSelf: "flex-end", background: "rgba(18,17,15,0.66)", borderRadius: 12, padding: "8px 12px", border: "1px solid rgba(255,255,255,0.16)" }) }}>
     <span aria-hidden="true" style={{ letterSpacing: 1 }}><Stars n={avg} size={compact ? 14 : 17} outOf={5} /></span>
-    {under ? <span aria-hidden="true" style={{ color: compact ? C.textMuted : "rgba(255,255,255,0.85)", fontSize: 11.5, fontWeight: compact ? 500 : 700 }}>{under}</span> : null}
+    {under ? <span aria-hidden="true" style={{ color: compact ? C.textMuted : "rgba(255,255,255,0.85)", fontSize: 12, fontWeight: compact ? 500 : 700 }}>{under}</span> : null}
   </div>;
 }

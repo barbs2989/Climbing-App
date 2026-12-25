@@ -144,7 +144,7 @@ export default function Route3DView({ line, waypoints, tracks, title, view, kind
           if (w.onOpen) {
             const ob = document.createElement("button");
             ob.type = "button";
-            ob.style.cssText = "margin-top:6px;padding:7px 12px;border-radius:8px;border:none;background:" + C.actionSolid + ";color:#fff;font-size:12.5px;font-weight:700;cursor:pointer";
+            ob.style.cssText = "margin-top:6px;padding:7px 12px;border-radius:8px;border:none;background:" + C.actionSolid + ";color:#fff;font-size:13px;font-weight:700;cursor:pointer";
             ob.textContent = w.openLabel || "Open";
             ob.addEventListener("click", w.onOpen);
             card.appendChild(ob);
@@ -175,12 +175,12 @@ export default function Route3DView({ line, waypoints, tracks, title, view, kind
   const msg = state === "loading" ? "Loading 3D map…" : state === "fail" ? "The 3D map couldn’t load. Check your connection, or use the flat map." : state === "nogl" ? "This device can’t draw 3D maps. The flat map still works." : state === "empty" ? "This route has nothing to draw in 3D yet." : null;
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={"3D " + kind} style={{ position: "fixed", inset: 0, zIndex: 9700, background: C.bg, padding: FULL_PAD, display: "flex", flexDirection: "column" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 9, gap: 12 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8, gap: 12 }}>
         <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title ? title + " · 3D" : "3D " + kind}</span>
         <button onClick={onClose} aria-label="Close 3D map" style={POP_CLOSE}>✕</button>
       </div>
       <div style={{ position: "relative", flex: 1, minHeight: 0 }}>
-        <div ref={div} style={{ position: "absolute", inset: 0, borderRadius: 9, border: "1px solid " + C.border, overflow: "hidden", background: "#0e0d0b" }} />
+        <div ref={div} style={{ position: "absolute", inset: 0, borderRadius: 8, border: "1px solid " + C.border, overflow: "hidden", background: "#0e0d0b" }} />
         {/* The credit, in the map's corner and always shown, as on the flat maps (index.html styles theirs the same). MapLibre's own
             control opened as a white box three lines deep on a phone, over the map. It says what TERRAIN_CREDIT and
             TILE_CREDIT.sat say; keep the three in step. */}
@@ -191,7 +191,7 @@ export default function Route3DView({ line, waypoints, tracks, title, view, kind
         {line && line.length >= 2 ? <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><span aria-hidden="true" style={{ width: 16, height: 0, borderTop: "3px solid " + C.blue }} />Route line</span> : null}
         {(tracks || []).map((t) => <span key={t.id} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><span aria-hidden="true" style={{ width: 16, height: 0, borderTop: "3px solid " + t.color }} />{t.label}</span>)}
       </div>
-      <div style={{ fontSize: 11.5, color: C.textMuted, paddingTop: 4 }}>Drag with two fingers to tilt, twist to turn. On a computer, right-drag.{exaggeration !== 1 ? " The ground is raised " + exaggeration + "× so slopes read clearly." : ""}</div>
+      <div style={{ fontSize: 12, color: C.textMuted, paddingTop: 4 }}>Drag with two fingers to tilt, twist to turn. On a computer, right-drag.{exaggeration !== 1 ? " The ground is raised " + exaggeration + "× so slopes read clearly." : ""}</div>
     </div>,
     document.body
   );

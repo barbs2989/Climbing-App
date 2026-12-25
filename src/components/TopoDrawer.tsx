@@ -287,7 +287,7 @@ export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,sheetAsks
   };
   const toolHead={fontSize:11,fontWeight:700,color:C.label,letterSpacing:0.4,marginBottom:4};
   const sm=(on: boolean)=>({...CHIP,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:C.surface,color:on?C.onSolid:C.textSub});
-  const btn={flex:1,padding:8,background:C.surface,color:C.textSub,border:"1px solid "+C.border,borderRadius:9,fontSize:12.5,cursor:"pointer"};
+  const btn={flex:1,padding:8,background:C.surface,color:C.textSub,border:"1px solid "+C.border,borderRadius:8,fontSize:13,cursor:"pointer"};
   const nums=pinNums(pins);
   const inv="translate(-50%,-50%) scale("+(1/view.z)+")";   // handles keep their size while the photo zooms
   const handle=function(kind: "point"|"pin",l: number,i: number,x: number,y: number,col: string,cat?: string){
@@ -308,7 +308,7 @@ export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,sheetAsks
        handle's data-h is what onDown reads. */
     const dim=l!==act;const dd=on?11:7;
     return <span key={"pt"+l+":"+i} data-h={"point:"+l+":"+i} title={lineName(l)+", point "+(i+1)+" — drag to move"}
-      style={{position:"absolute",left:x+"%",top:y+"%",width:28,height:28,marginLeft:-14,marginTop:-14,transform:"scale("+(1/view.z)+")",transformOrigin:"50% 50%",cursor:"grab",touchAction:"none"}}>
+      style={{position:"absolute",left:x+"%",top:y+"%",width:28,height:28,marginLeft:-16,marginTop:-16,transform:"scale("+(1/view.z)+")",transformOrigin:"50% 50%",cursor:"grab",touchAction:"none"}}>
       <span style={{position:"absolute",left:"50%",top:"50%",width:dd,height:dd,marginLeft:-dd/2,marginTop:-dd/2,boxSizing:"border-box",pointerEvents:"none",
         borderRadius:"50%",background:col,opacity:dim&&!on?0.6:1,border:(on?2:1)+"px solid "+(on?C.onSolid:"rgba(0,0,0,0.85)"),
         boxShadow:on?"0 0 0 2px "+C.blue+"99":"0 0 0 1px rgba(255,255,255,0.35)"}}/>
@@ -330,7 +330,7 @@ export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,sheetAsks
         bolt, crux and rappel markers were invisible until the second tab was tried. One tap now picks any of them. */}
     <div role="group" aria-label="Lines" style={{marginBottom:8}}>
       <div style={toolHead}>LINES</div>
-      <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+      <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
         {lines.map(function(_l,l){const on=mode==="line"&&act===l;const col=l===0?TOPO_RED:TOPO_VAR;const vl=l>0?String(varLabels[l-1]||"").trim():"";return <button key={l} onClick={function(){setMode("line");setAct(l);setSel(null);}} aria-current={on?"true":undefined} style={{...CHIP,border:"1px solid "+(on?col:C.border),background:on?col+"22":C.surface,color:on?C.text:C.textSub,display:"inline-flex",alignItems:"center",gap:8,maxWidth:"100%",whiteSpace:"normal"}}>{swatch(col,l>0)}<span style={{overflowWrap:"anywhere"}}>{lineName(l)+(vl?" · "+vl:"")}</span></button>;})}
         {lines.length<6?<button onClick={function(){setMode("line");if(lastEmpty){setAct(lines.length-1);}else{setLines(function(ls){return ls.concat([[]]);});setVarLabels(function(a){const n=a.slice();while(n.length<lines.length)n.push("");return n;});setAct(lines.length);}setSel(null);}} style={{...CHIP,border:"1px dashed "+C.border,background:C.surface,color:C.textSub}}>+ Variation</button>:null}
       </div>
@@ -339,7 +339,7 @@ export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,sheetAsks
     {(mode==="line"&&act>0)?<input aria-label={"What is "+lineName(act).toLowerCase()+"? (optional)"} value={varLabels[act-1]||""} onChange={function(e: ChangeEvent<HTMLInputElement>){const v=e.target.value;setVarLabels(function(a){const n=a.slice();while(n.length<act)n.push("");n[act-1]=v;return n;});}} placeholder="What is this variation? e.g. 5.10a direct start (optional)" style={{width:"100%",boxSizing:"border-box",padding:"8px 12px",borderRadius:8,border:"1px solid "+TOPO_VAR+"88",background:C.card,color:C.text,fontSize:13,outline:"none",marginBottom:8}}/>:null}
     <div role="group" aria-label="Markers" style={{marginBottom:8}}>
       <div style={toolHead}>MARKERS</div>
-      <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>{PIN_CATEGORIES.map(function(c){const on=mode==="pin"&&pinCat===c[0];return <button key={c[0]} onClick={function(){setMode("pin");setPinCat(c[0]);setSel(null);}} aria-current={on?"true":undefined} style={{...CHIP,padding:"7px 10px",border:"1px solid "+(on?c[2]:C.border),background:on?c[2]+"22":C.surface,color:on?C.text:C.textSub,display:"inline-flex",alignItems:"center",gap:6}}><PinIcon cat={c[0]} size={16}/>{c[1]}</button>;})}</div>
+      <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>{PIN_CATEGORIES.map(function(c){const on=mode==="pin"&&pinCat===c[0];return <button key={c[0]} onClick={function(){setMode("pin");setPinCat(c[0]);setSel(null);}} aria-current={on?"true":undefined} style={{...CHIP,padding:"8px 12px",border:"1px solid "+(on?c[2]:C.border),background:on?c[2]+"22":C.surface,color:on?C.text:C.textSub,display:"inline-flex",alignItems:"center",gap:8}}><PinIcon cat={c[0]} size={16}/>{c[1]}</button>;})}</div>
     </div>
     {/* The hold-to-aim gesture is said out loud, ABOVE the photo (owner, 2026-11-14: "make it clear they can zoom in to an
         exact point by clicking and holding"): a gesture nobody is told about is one nobody uses. */}
@@ -359,7 +359,7 @@ export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,sheetAsks
     <div ref={vpRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
       tabIndex={0} role="application" aria-label={"Topo photo. "+(mode==="line"?"Drawing the "+lineName(act).toLowerCase():"Placing "+((pinText(pinCat)||"markers").toLowerCase()))} aria-describedby="topo-kb-help"
       onKeyDown={onKey} data-keeps-escape={sel?"true":undefined} onFocus={function(){if(!kb&&!sel)setKb({x:50,y:50});}} onBlur={function(){setKb(null);}}
-      style={{position:"relative",width:"100%",aspectRatio:ar||"4 / 3",background:C.card,borderRadius:9,overflow:"hidden",cursor:view.z>1?"grab":"crosshair",marginBottom:9,border:"1px solid "+C.border,touchAction:view.z>1?"none":"pan-y",userSelect:"none",WebkitUserSelect:"none",WebkitTouchCallout:"none"}}>
+      style={{position:"relative",width:"100%",aspectRatio:ar||"4 / 3",background:C.card,borderRadius:8,overflow:"hidden",cursor:view.z>1?"grab":"crosshair",marginBottom:8,border:"1px solid "+C.border,touchAction:view.z>1?"none":"pan-y",userSelect:"none",WebkitUserSelect:"none",WebkitTouchCallout:"none"}}>
       <div ref={frameRef} style={{position:"absolute",inset:0,transformOrigin:"0 0",transform:"translate("+view.tx+"px,"+view.ty+"px) scale("+view.z+")"}}>
         {photo?<img loading="lazy" decoding="async" src={photo} alt="Photo to draw the topo line on" onLoad={arOnLoad} draggable={false} style={TOPO_IMG}/>:<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,color:C.textMuted}}>{tx("Tap to place points")}</div>}
         {/* The zoom is a CSS scale on this layer, which non-scaling-stroke does not undo: divide it out so the line stays a thin line at 6x. */}<TopoLineOverlay points={points} variants={lines.slice(1)} lineW={2/view.z}/>
@@ -393,27 +393,27 @@ export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,sheetAsks
       })():null}
     </div>
     <div style={{display:"flex",gap:8,alignItems:"center",marginBottom:8}}>
-      <span style={{fontSize:11.5,color:C.textMuted,lineHeight:1.4,flex:1,minWidth:0}}>{view.z>1?(Math.round(view.z*10)/10)+"× — drag to move around":tx("Swipe up or down to scroll. Pinch or + to zoom.")}</span>
+      <span style={{fontSize:12,color:C.textMuted,lineHeight:1.4,flex:1,minWidth:0}}>{view.z>1?(Math.round(view.z*10)/10)+"× — drag to move around":tx("Swipe up or down to scroll. Pinch or + to zoom.")}</span>
       <button onClick={function(){zoomBy(1/1.6);}} disabled={view.z<=1} aria-label="Zoom out" style={Object.assign(sm(false),{minWidth:34,opacity:view.z<=1?0.45:1})}>−</button>
       <button onClick={function(){zoomBy(1.6);}} disabled={view.z>=ZOOM_MAX} aria-label="Zoom in" style={Object.assign(sm(false),{minWidth:34,opacity:view.z>=ZOOM_MAX?0.45:1})}>+</button>
       <button onClick={function(){setView({z:1,tx:0,ty:0});}} disabled={view.z<=1} aria-label="Fit the whole photo" style={Object.assign(sm(false),{opacity:view.z<=1?0.45:1})}>Fit</button>
     </div>
-    <div id="topo-kb-help" style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginBottom:4}}>Keyboard: Tab to the photo, then arrow keys move the cross (Shift for bigger steps) and Enter places a point. [ and ] select a point, the arrow keys move it, Delete removes it, Esc lets go.</div>
-    <div role="status" aria-live="polite" style={{fontSize:12,color:C.textSub,minHeight:kbMsg?17:0,marginBottom:kbMsg?6:0}}>{kbMsg}</div>
-    <div style={{display:"flex",gap:12,marginBottom:9}}>
+    <div id="topo-kb-help" style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginBottom:4}}>Keyboard: Tab to the photo, then arrow keys move the cross (Shift for bigger steps) and Enter places a point. [ and ] select a point, the arrow keys move it, Delete removes it, Esc lets go.</div>
+    <div role="status" aria-live="polite" style={{fontSize:12,color:C.textSub,minHeight:kbMsg?17:0,marginBottom:kbMsg?8:0}}>{kbMsg}</div>
+    <div style={{display:"flex",gap:12,marginBottom:8}}>
       <button onClick={function(){if(mode==="line")setLine(act,function(p){return p.slice(0,-1);});else setPins(function(p){return p.slice(0,-1);});setSel(null);}} style={btn}>{mode==="line"?"Undo last point":"Undo last marker"}</button>
       <button onClick={delSel} disabled={!sel} style={Object.assign({},btn,{opacity:sel?1:0.45,cursor:sel?"pointer":"default"})}>{sel?("Delete "+(sel.kind==="point"?"point "+(sel.i+1):"marker")):"Delete selected"}</button>
       <button onClick={function(){const _clr=function(){setLines([[]]);setVarLabels([]);setAct(0);setPins([]);setSel(null);};if(!lines.some(function(l){return l.length;})&&!pins.length)return _clr();askConfirm({title:"Clear the whole topo?",body:"Every line, point and marker you have drawn is removed.",confirmLabel:"Clear all"}).then(function(ok){if(ok)_clr();});}} style={btn}>Clear all</button>
     </div>
-    {pins.length?<div style={{marginBottom:9}}>{pins.map(function(pn,i){const g=pn.category==="grade";const ph=g?"Grade — e.g. 5.10-":pinText(pn.category)+" — note (optional)";return <div key={i} style={{display:"flex",gap:8,alignItems:"center",marginBottom:6}}>{nums[i]!=null?<PinNum n={nums[i]}/>:null}<PinIcon cat={pn.category} size={18}/><input ref={function(el: HTMLInputElement|null){if(el&&focusPin.current===i){focusPin.current=null;el.focus({preventScroll:true});}}} aria-label={ph} value={pn.note} maxLength={g?14:undefined} onChange={function(e: ChangeEvent<HTMLInputElement>){const v=e.target.value;setPins(function(p){return p.map(function(x,xi){return xi===i?Object.assign({},x,{note:v}):x;});});}} onFocus={function(){setSel({kind:"pin",i:i});}} placeholder={ph} style={{flex:1,padding:"8px 9px",borderRadius:8,border:"1px solid "+((sel&&sel.kind==="pin"&&sel.i===i)?C.blue:C.field),background:C.surface,color:C.text,fontSize:12,boxSizing:"border-box",outline:"none"}}/></div>;})}</div>:null}
+    {pins.length?<div style={{marginBottom:8}}>{pins.map(function(pn,i){const g=pn.category==="grade";const ph=g?"Grade — e.g. 5.10-":pinText(pn.category)+" — note (optional)";return <div key={i} style={{display:"flex",gap:8,alignItems:"center",marginBottom:8}}>{nums[i]!=null?<PinNum n={nums[i]}/>:null}<PinIcon cat={pn.category} size={18}/><input ref={function(el: HTMLInputElement|null){if(el&&focusPin.current===i){focusPin.current=null;el.focus({preventScroll:true});}}} aria-label={ph} value={pn.note} maxLength={g?14:undefined} onChange={function(e: ChangeEvent<HTMLInputElement>){const v=e.target.value;setPins(function(p){return p.map(function(x,xi){return xi===i?Object.assign({},x,{note:v}):x;});});}} onFocus={function(){setSel({kind:"pin",i:i});}} placeholder={ph} style={{flex:1,padding:"8px 9px",borderRadius:8,border:"1px solid "+((sel&&sel.kind==="pin"&&sel.i===i)?C.blue:C.field),background:C.surface,color:C.text,fontSize:12,boxSizing:"border-box",outline:"none"}}/></div>;})}</div>:null}
     {/* Two topos of one wall used to be "Latest" and "Alt 1": nothing said which drew the direct start and which the ramp. Optional, 60 characters, stored in topo_lines.label, shown on the thumbnail and as the line's chip in the viewer. */}
     {/* While a line is picked only (owner, 2026-11-14: "Variant line shouldn't be on pins. It should be on the
         draw line tab"): its "left-hand variation" example sat under the marker notes on Add pins. */}
-    {mode==="line"?<input aria-label="Name this line (optional)" value={label} maxLength={60} onChange={function(e: ChangeEvent<HTMLInputElement>){setLabel(e.target.value);}} placeholder="Name this line (optional) — e.g. direct start, left-hand variation" style={{width:"100%",boxSizing:"border-box",padding:"8px 12px",borderRadius:8,border:"1px solid "+C.field,background:C.card,color:C.text,fontSize:13,outline:"none",marginBottom:10}}/>:null}
+    {mode==="line"?<input aria-label="Name this line (optional)" value={label} maxLength={60} onChange={function(e: ChangeEvent<HTMLInputElement>){setLabel(e.target.value);}} placeholder="Name this line (optional) — e.g. direct start, left-hand variation" style={{width:"100%",boxSizing:"border-box",padding:"8px 12px",borderRadius:8,border:"1px solid "+C.field,background:C.card,color:C.text,fontSize:13,outline:"none",marginBottom:12}}/>:null}
     {foot||null}
     <div style={{display:"flex",gap:12}}>
-      <button onClick={cancel} disabled={!!saving&&!cancelMidSave} style={{flex:1,padding:9,background:C.surface,color:C.textSub,border:"1px solid "+C.border,borderRadius:8,fontSize:13,cursor:"pointer"}}>Cancel</button>
-      <button disabled={!canPost||!!saving} onClick={function(){if(saving)return;onSubmit({points:canSave?points:[],variants:variants,variantLabels:keptVar.map(function(o){return o.t;}),pins:cleanPins(),label:label.trim()||null});}} style={{flex:2,padding:9,background:canPost&&!saving?C.actionSolid:C.border,boxShadow:(canPost&&!saving)?SOLID_LEDGE(C):"none",color:C.onSolid,border:"none",borderRadius:8,fontSize:13,fontWeight:700,cursor:canPost&&!saving?"pointer":"default"}}>{saving?(savingLabel||"Saving…"):((!canSave&&emptyLabel)||saveLabel||"Save topo")}</button>
+      <button onClick={cancel} disabled={!!saving&&!cancelMidSave} style={{flex:1,padding:8,background:C.surface,color:C.textSub,border:"1px solid "+C.border,borderRadius:8,fontSize:13,cursor:"pointer"}}>Cancel</button>
+      <button disabled={!canPost||!!saving} onClick={function(){if(saving)return;onSubmit({points:canSave?points:[],variants:variants,variantLabels:keptVar.map(function(o){return o.t;}),pins:cleanPins(),label:label.trim()||null});}} style={{flex:2,padding:8,background:canPost&&!saving?C.actionSolid:C.border,boxShadow:(canPost&&!saving)?SOLID_LEDGE(C):"none",color:C.onSolid,border:"none",borderRadius:8,fontSize:13,fontWeight:700,cursor:canPost&&!saving?"pointer":"default"}}>{saving?(savingLabel||"Saving…"):((!canSave&&emptyLabel)||saveLabel||"Save topo")}</button>
     </div>
   </div>;
 }

@@ -470,16 +470,16 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   const flat = flatten(nodes), n = flat.length, selected = selectedId != null && nodes.some((x) => x.id === selectedId);
   const anyPending = nodes.some((x) => x.pending);
   const atEnd = !!(end && n && metresBetween(flat[n - 1], round([end.lat, end.lng])) < 3); // the same reach as append's "nothing to add"
-  const btn = { padding: "8px 11px", borderRadius: 8, border: "1px solid " + C.border, background: C.bg70, color: C.text, fontSize: 13, fontWeight: 600, cursor: "pointer" };
+  const btn = { padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.bg70, color: C.text, fontSize: 13, fontWeight: 600, cursor: "pointer" };
   const off = { opacity: 0.4, cursor: "default" };
   const b = (on) => (on ? btn : Object.assign({}, btn, off));
   // The kit's layer row, the one every map carries (it was a smaller hand-drawn copy here, Topo first).
   const layerBtns = ready ? <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={APP_C} /> : null;
-  const geoErr = me.err ? <div style={{ fontSize: 12, color: me.asking ? C.text70 : C.warning, marginTop: 6, lineHeight: 1.45 }}>{me.err}</div> : null;
+  const geoErr = me.err ? <div style={{ fontSize: 12, color: me.asking ? C.text70 : C.warning, marginTop: 8, lineHeight: 1.45 }}>{me.err}</div> : null;
   const status = n ? (n < need ? n + " of at least " + need + " points" : n + " points") + " · " + fmtTrailLen(pathLenM(flat)) + (anyPending ? " · following the trail…" : tx(" · tap to keep going")) : start ? tx("Tap the map along the trail, starting at " + mk.start) : tx("Tap where you park, then along the trail to " + mk.endName);
   const mapBox = (
     <div style={{ position: "relative", flex: fullscreen ? 1 : "none", minHeight: fullscreen ? 160 : 0 }}>
-      <div ref={mapDiv} role="application" aria-label={tx("Map: tap to add a point to the trail, drag a point to move it")} style={{ height: fullscreen ? "100%" : 300, borderRadius: 9, border: "1px solid " + C.border, overflow: "hidden", background: "#0e0d0b", cursor: "crosshair" }} />
+      <div ref={mapDiv} role="application" aria-label={tx("Map: tap to add a point to the trail, drag a point to move it")} style={{ height: fullscreen ? "100%" : 300, borderRadius: 8, border: "1px solid " + C.border, overflow: "hidden", background: "#0e0d0b", cursor: "crosshair" }} />
       {!ready ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: C.text70, fontSize: 13, pointerEvents: "none", textAlign: "center", padding: 16 }}>{mapFail ? "The map couldn't load. Upload or paste a recorded track instead." : "Loading map…"}</div> : null}
       {layerBtns}
       {/* ⤢ to go full screen and ✕ to leave it, in the SAME spot on the map, as the area map has it. */}
@@ -488,7 +488,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
     </div>
   );
   // The status line sits UNDER the map: drawn over its foot it covered the tile credit, which the tile licences require.
-  const statusEl = ready ? <div role="status" style={{ fontSize: 12, color: C.text, textAlign: "center", marginTop: 5, lineHeight: 1.4 }}>{status}</div> : null;
+  const statusEl = ready ? <div role="status" style={{ fontSize: 12, color: C.text, textAlign: "center", marginTop: 4, lineHeight: 1.4 }}>{status}</div> : null;
   const tools = (
     <>
       <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
@@ -509,7 +509,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   );
   if (fullscreen) {
     return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Draw the trail"} style={{ position: "fixed", inset: 0, zIndex: 10000, background: C.bg, padding: FULL_PAD, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 9 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 8 }}>
         <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title || "Draw the trail"}</span>
         <button onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
       </div>
