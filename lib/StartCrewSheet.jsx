@@ -6,6 +6,7 @@
 // area half: the area page's "Start a crew here", the Crews tab's "At an area…", a past crew's "…or an
 // area". It collects what the database demands of an area crew (the area and the session's discipline)
 // and what a session needs to be joinable (a day, a size), then hands `formCrew` a place.
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { knotHead } from "./accents.js";
 import { createPortal } from "react-dom";
 import { SOLID_LEDGE } from "./buttonStyles.js";
@@ -41,7 +42,7 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
     if (!canStart) { notify && notify(!area ? "Pick an area first" : areaNo ? "Pick a crag, canyon or range — " + area.name + " is " + (area.areaType === "peak" ? "a peak; start its crew from one of its climbs" : "too broad to meet at") : "Pick what the session is — sport, trad, bouldering…"); return; }
     onStart && onStart({ kind: "area", id: area.id, disc, name: area.name }, partners, { date: date || null, note: note.trim(), cap: Math.max(2, Math.min(12, Math.round(Number(cap)) || 4)), private: priv });
   };
-  return createPortal(<div onClick={onClose} role="dialog" aria-label="Start a crew" aria-modal="true" style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 1200, overflowY: "auto", overscrollBehavior: "contain", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "12px 8px" }}>
+  return createPortal(<PopupFrame C={C} kind="card" z={1200} padding="12px 8px" onClick={onClose} role="dialog" aria-label="Start a crew" aria-modal="true">
     <div onClick={(e) => e.stopPropagation()} style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 440, border: "1px solid " + C.border, overflow: "hidden" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 16px", borderBottom: "1px solid " + C.border }}><div style={{ color: C.text, fontSize: 17, fontWeight: 700, ...knotHead(C.brand) }}>{area ? "Start a crew at " + area.name : "Start a crew at an area"}</div><button onClick={onClose} style={POP_CLOSE} aria-label="Close">✕</button></div>
       <div style={{ padding: "12px 16px", maxHeight: "76vh", overflowY: "auto", overscrollBehavior: "contain" }}>
@@ -63,5 +64,5 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
         {!uid ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 8, lineHeight: 1.5 }}>Signed out, the crew is kept on this device only — sign in to let others find it.</div> : null}
       </div>
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

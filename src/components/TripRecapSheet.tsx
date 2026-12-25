@@ -1,3 +1,4 @@
+import PopupFrame from "./PopupFrame.tsx";
 import { useEffect, useState } from "react";
 import { SOLID_FILL } from "../../lib/buttonStyles.js";
 import { createPortal } from "react-dom";
@@ -136,7 +137,7 @@ export default function TripRecapSheet({ crewId, real = true, placeName, onClose
     </>;
   }
 
-  return createPortal(<div role="dialog" aria-modal="true" aria-label="How did it go?" style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1300, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto", boxSizing: "border-box" }}>
+  return createPortal(<PopupFrame C={C} kind="page" z={1300} role="dialog" aria-modal="true" aria-label="How did it go?">
     <div style={{ minHeight: "100%" }}>
       <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}>
         <button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button>
@@ -150,5 +151,5 @@ export default function TripRecapSheet({ crewId, real = true, placeName, onClose
         <button onClick={onClose} style={{ width: "100%", marginTop: 16, padding: 12, ...SOLID_FILL(C), color: C.onSolid, border: "none", borderRadius: 11, fontSize: 14, fontWeight: 700, cursor: "pointer" }}>Done</button>
       </div>
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

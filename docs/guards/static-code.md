@@ -660,6 +660,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     40 parsed symbols or 4 docs.
   - **Wildcards and expressions are skipped on purpose** (`CMAX_*`, `profile.zip`): only a plain
     identifier is checked, so a doc can still describe a family of names in prose.
+- **A `<PopupFrame>` is written back out for the guards** (`scripts/lib/popup-frame.mjs`, 2026-12-24): `check:overlay-portals`,
+  `check:overlay-width-cap`, `check:zindex`, `check:clickable` and `check:scroll-containment` find a pop-up by the style on its
+  `<div>`, which now lives in `src/components/PopupFrame.tsx`. A new guard that reads pop-up styles calls `expandPopupFrames(src, file)`
+  first. Measured when 64 layers moved: 111 overlays, 35 full-screen views, 191 z-indexes and 243 clickables, before and after.
 - **`check:planted-bugs`** drops small suites into `scripts/lib/planted-bugs.mjs`, the net every suite in
   `scripts/oneoff/inject-*` imports first: one that throws, one stopped, one killed outright, one killed over a file
   somebody then edited, two at once. The net saves a file the first time the suite writes over it (in this checkout's

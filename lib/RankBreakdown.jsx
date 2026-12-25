@@ -5,6 +5,7 @@
 // number and what those lines add, from the same snapshot. A private log never reaches this file: what private climbs
 // add is the summary's total minus its vis, shown as one line and never named. Each opening reads afresh. Following 8a.nu's scorecard (the ascents a score is summed from) and theCrag's
 // CPR timeline (the ascent list under a column).
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import ListState from "../src/components/ListState.tsx";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -110,7 +111,7 @@ export default function RankBreakdown({ target, onClose, boardBehind }) {
       {valText(x.val) ? <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.blue, fontVariantNumeric: "tabular-nums" }}>{valText(x.val)}</div> : null}
     </div>;
   };
-  return createPortal(<div onClick={onClose} tabIndex={-1} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }} role="dialog" aria-modal="true" aria-label={title} style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 100001, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "72px 12px 32px", overflowY: "auto", overscrollBehavior: "contain" }}>
+  return createPortal(<PopupFrame C={C} kind="card" z={100001} padding="72px 12px 32px" onClick={onClose} tabIndex={-1} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }} role="dialog" aria-modal="true" aria-label={title}>
     <div onClick={(e) => e.stopPropagation()} style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 460, border: "1px solid " + C.border, overflow: "hidden" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border }}>
         <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{title}</div>
@@ -127,5 +128,5 @@ export default function RankBreakdown({ target, onClose, boardBehind }) {
           </div>}</ListState>
       </div>
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

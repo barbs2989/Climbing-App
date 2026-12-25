@@ -143,7 +143,8 @@ Four functions do the real work; everything else is UI around them. The code is 
 - When adding a feature, follow the existing pattern: read and write through `lib/db.js`, add `useState` in `App`, and add a `tab===...`/sub-view branch in the render tree. Match the dense, inline-style formatting of surrounding code.
 - Styling is always inline `style={{...}}` referencing the `C` palette — do not introduce CSS files or a styling library.
 - A list says which of its four states it is in (loading, could not load, nothing here, the list) through
-  `src/components/ListState.tsx`; an on/off switch is `src/components/Switch.tsx`. Never write either out again.
+  `src/components/ListState.tsx`; an on/off switch is `src/components/Switch.tsx`; a pop-up's full-screen layer is
+  `src/components/PopupFrame.tsx`. Never write one out again.
 - To persist anything, use the existing `lib/db.js`/`lib/supabase.js` patterns (e.g. `submitContribution`) rather than writing new ad-hoc persistence, and make the call from `save({ apply, send, done, undo, couldnt })` in `App` (`saveChange` in `lib/save.js` elsewhere), which undoes it and says so when it fails.
 
 ### Data work: the rules that apply every time

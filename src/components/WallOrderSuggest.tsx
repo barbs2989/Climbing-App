@@ -9,6 +9,7 @@
 // submitWallOrderSuggestion) holding the line only; the owner reads it in the review queue and using it writes
 // routes.sort_order (0485). The sheet claims "sent" only after that write resolves, and a signed-out climber
 // gets a sign-in button, not a send (check:claims).
+import PopupFrame from "./PopupFrame.tsx";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { POP_CLOSE } from "../../lib/popupChrome.js";
@@ -94,7 +95,7 @@ export default function WallOrderSuggest({ area, routes, unplaced, C, onClose, o
     setBusy(false);
   };
 
-  return createPortal(<div role="dialog" aria-modal="true" aria-label={"Order of the climbs on " + name} style={{ position: "fixed", inset: 0, background: C.scrimStrong, zIndex: 100000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "72px 12px 32px", overflowY: "auto", overscrollBehavior: "contain" }}>
+  return createPortal(<PopupFrame C={C} kind="card" z={100000} padding="72px 12px 32px" role="dialog" aria-modal="true" aria-label={"Order of the climbs on " + name}>
     <div style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 460, border: "1px solid " + C.border, maxHeight: "92vh", display: "flex", flexDirection: "column", overflowY: "auto", overscrollBehavior: "contain" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0, position: "sticky", top: 0, background: C.surface, zIndex: 1 }}>
         <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{sent ? "Thanks — sent" : hasOrder ? "Suggest a different order" : "Add the wall order"}</div>
@@ -157,5 +158,5 @@ export default function WallOrderSuggest({ area, routes, unplaced, C, onClose, o
         <button onClick={send} disabled={!canSend} style={{ ...BTN, width: "100%", background: canSend ? C.actionSolid : C.card,boxShadow:(canSend)?SOLID_LEDGE(C):"none", color: canSend ? C.onSolid : C.textMuted, border: "1px solid " + (canSend ? C.actionSolid : C.border), cursor: canSend ? "pointer" : "default" }}>{busy ? "Sending…" : "Send to the owner"}</button>
       </div>}
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

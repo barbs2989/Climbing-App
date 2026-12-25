@@ -1,3 +1,4 @@
+import PopupFrame from "./PopupFrame.tsx";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { C, fuzzyMatch } from "../../ClimbMatchCore.jsx";
@@ -36,7 +37,7 @@ export default function YourPlacesPage({ places, picked, allSkipped, onToggle, o
   const none = !picked.length;
   const row = (on: boolean) => ({ display: "flex", alignItems: "center", gap: 11, width: "100%", minHeight: 52, padding: "12px 12px", borderRadius: 12, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.card, color: C.text, cursor: "pointer", textAlign: "left" as const, fontFamily: "inherit", boxSizing: "border-box" as const });
   const tick = (on: boolean) => <span aria-hidden="true" style={{ flexShrink: 0, width: 24, height: 24, borderRadius: 12, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", border: "1.5px solid " + (on ? C.blue : C.border), background: on ? C.blue : "transparent" }}>{on ? <ActionIcon name="check" size={14} color={C.onSolid} /> : null}</span>;
-  return createPortal(<div role="dialog" aria-modal="true" aria-label="Your places" onKeyDown={e => { if (e.key === "Escape" && !((e.target as { value?: string }).value)) { e.stopPropagation(); onClose(); } }} style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 9500, display: "flex", flexDirection: "column", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto", boxSizing: "border-box" }}>
+  return createPortal(<PopupFrame C={C} kind="column" z={9500} role="dialog" aria-modal="true" aria-label="Your places" onKeyDown={e => { if (e.key === "Escape" && !((e.target as { value?: string }).value)) { e.stopPropagation(); onClose(); } }}>
     <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
       <button title="Back" aria-label="Back" type="button" onClick={onClose} style={POP_BACK}>{"←"}</button>
       <div style={{ fontSize: 16, fontWeight: 800, color: C.text, flex: 1, minWidth: 0 }}>{"Your places · " + places.length}</div>
@@ -56,5 +57,5 @@ export default function YourPlacesPage({ places, picked, allSkipped, onToggle, o
     <div style={{ flexShrink: 0, padding: "12px 16px calc(12px + env(safe-area-inset-bottom))", borderTop: "1px solid " + C.border, background: C.bg }}>
       <button type="button" onClick={onClose} style={{ width: "100%", minHeight: 48, borderRadius: 12, border: "none", ...SOLID_FILL(C), color: C.onSolid, fontSize: 14, fontWeight: 800, fontFamily: "inherit", cursor: "pointer" }}>{none ? (allSkipped ? "Show climbers at " + (places.length - allSkipped) + " of " + places.length + " places" : "Show climbers at all places") : "Show climbers at " + (picked.length === 1 ? "1 place" : picked.length + " places")}</button>
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

@@ -1,3 +1,4 @@
+import PopupFrame from "./PopupFrame.tsx";
 import { createPortal } from "react-dom";
 import type { ReactNode } from "react";
 import { C } from "../../ClimbMatchCore.jsx";
@@ -28,7 +29,7 @@ export interface ListPageProps {
    and filter chips its list can use. The caller keeps the open flag, the query and the rows; this draws only the frame. */
 export default function ListPage({ title, onClose, zIndex = 9500, search, sort, filter, intro, children }: ListPageProps) {
   const field = { minWidth: 0, height: 44, boxSizing: "border-box" as const, borderRadius: 12, border: "1px solid " + C.field, background: C.surface, color: C.text, fontFamily: "inherit" };
-  return createPortal(<div role="dialog" aria-modal="true" aria-label={title} style={{ position: "fixed", inset: 0, background: C.bg, zIndex, display: "flex", flexDirection: "column", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto", boxSizing: "border-box" }}>
+  return createPortal(<PopupFrame C={C} kind="column" z={zIndex} role="dialog" aria-modal="true" aria-label={title}>
     <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
       <button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button>
       <div style={{ fontSize: 16, fontWeight: 800, color: C.text, flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{title}</div>
@@ -47,7 +48,7 @@ export default function ListPage({ title, onClose, zIndex = 9500, search, sort, 
       {intro ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, margin: "0 2px 10px" }}>{intro}</div> : null}
       {children}
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }
 
 /** What a page shows when its search or filter leaves nothing: the app’s EmptyState, with a search icon by default. */

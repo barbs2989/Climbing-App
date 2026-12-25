@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { assertCovered } from "./lib/guard-sources.mjs";
+import { expandPopupFrames } from "./lib/popup-frame.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SKIP = new Set(["node_modules", "dist", ".git", ".claude", "catalog", "scripts"]);
@@ -54,7 +55,7 @@ console.log(`  ok    Z_TOAST = ${ceiling} (${ceilingFile})`);
 // skipped by the numeric pattern.
 const offenders = [];
 for (const f of files) {
-  const src = readFileSync(f, "utf8");
+  const src = expandPopupFrames(readFileSync(f, "utf8"), f);
   for (const m of src.matchAll(/zIndex\s*:\s*(\d+)/g)) {
     const z = Number(m[1]);
     if (z < ceiling) continue;
@@ -107,7 +108,7 @@ if (!/createPortal/.test(block)) {
   process.exit(1);
 }
 
-const count = files.reduce((n, f) => n + [...readFileSync(f, "utf8").matchAll(/zIndex\s*:\s*\d+/g)].length, 0);
+const count = files.reduce((n, f) => n + [...expandPopupFrames(readFileSync(f, "utf8"), f).matchAll(/zIndex\s*:\s*\d+/g)].length, 0);
 console.log(`  ok    toast is portalled to <body> and uses Z_TOAST`);
 console.log(`  ok    ${count} literal z-index(es) all below the ceiling`);
 console.log("\nz-index stack: ok");

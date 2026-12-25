@@ -1,3 +1,4 @@
+import PopupFrame from "./PopupFrame.tsx";
 import { useState } from "react";
 import { C, pubFirst } from "../../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "../../lib/popupChrome.js";
@@ -28,7 +29,7 @@ export default function ReportModal({climber,onClose,onSubmit,alreadyBlocked}: R
      read from the same expression that submits it, so ticking the box and then switching to
      that reason cannot block somebody invisibly. */
   const _first=climber?pubFirst(climber):"them";const _danger=reason==="Someone is in danger";const _blockOffered=!_danger&&!alreadyBlocked;const _willBlock=_blockOffered&&alsoBlock;
-  return <div onClick={onClose} role="dialog" aria-label="Report climber" aria-modal="true" style={{position:"fixed",inset:0,background:C.scrimStrong,zIndex:1150,display:"flex",alignItems:"flex-start",justifyContent:"center",padding:"16px 12px",overflowY:"auto",overscrollBehavior:"contain"}}>
+  return <PopupFrame C={C} kind="card" z={1150} padding="16px 12px" onClick={onClose} role="dialog" aria-label="Report climber" aria-modal="true">
     <div onClick={e=>e.stopPropagation()} style={{background:C.surface,borderRadius:18,width:"100%",maxWidth:420,border:"1px solid "+C.border,overflow:"hidden"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,padding:"16px 16px",borderBottom:"1px solid "+C.border}}><div style={{flex:1,minWidth:0}}><div style={{fontSize:16,fontWeight:700}}>Report {climber?pubFirst(climber):"climber"}</div><div style={{fontSize:12,color:C.textMuted}}>Reports are confidential and reviewed by our team.</div></div><button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button></div>
       <div style={{padding:16}}>
@@ -41,5 +42,5 @@ export default function ReportModal({climber,onClose,onSubmit,alreadyBlocked}: R
       </div>
       <div style={{padding:"12px 16px",borderTop:"1px solid "+C.border}}><button disabled={!reason} onClick={()=>onSubmit(reason,detail,_willBlock)} style={{width:"100%",padding:12,background:reason?C.redSolid:C.border,color:reason?C.onSolid:C.textSub,border:"1px solid rgba(0,0,0,0.22)",boxSizing:"border-box",borderRadius:8,fontSize:15,cursor:reason?"pointer":"default",fontWeight:700}}>{_willBlock?"Submit report and block":"Submit report"}</button></div>
     </div>
-  </div>;
+  </PopupFrame>;
 }

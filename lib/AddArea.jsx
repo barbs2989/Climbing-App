@@ -7,6 +7,7 @@
 // Nothing is filed here. `onSubmit(value)` is App's: it owns the session, the login prompt and the
 // toast (check:claims), and resolves true once the contributions row is written. The area shows
 // only after the owner approves it (approve_new_area), and the sheet says so.
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { useCatalogAreaSearch } from "./db";
@@ -56,7 +57,7 @@ export default function AddArea({ parent, defaultName, C, onClose, onSubmit, onO
     setBusy(false);
   };
 
-  return createPortal(<div role="dialog" aria-modal="true" aria-label={"Add an area to " + (p.name || "this area")} style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 100000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "72px 12px 32px", overflowY: "auto", overscrollBehavior: "contain" }}>
+  return createPortal(<PopupFrame C={C} kind="card" z={100000} padding="72px 12px 32px" role="dialog" aria-modal="true" aria-label={"Add an area to " + (p.name || "this area")}>
     <div style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 460, border: "1px solid " + C.border, overflowY: "auto", overscrollBehavior: "contain", maxHeight: "92vh", display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}><div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{sent ? "Thanks for contributing" : "Add an area"}</div><button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button></div>
       {sent ? <div style={{ padding: 16 }}>
@@ -105,5 +106,5 @@ export default function AddArea({ parent, defaultName, C, onClose, onSubmit, onO
         <button onClick={submit} disabled={!canSubmit} style={{ ...BTN, width: "100%", background: canSubmit ? C.actionSolid : C.card,boxShadow:(canSubmit)?SOLID_LEDGE(C):"none", color: canSubmit ? C.onSolid : C.textMuted, border: "1px solid " + (canSubmit ? C.actionSolid : C.border), cursor: canSubmit ? "pointer" : "default" }}>{busy ? "Sending…" : nm ? "Send " + nm + " for review" : "Name the area to send it"}</button>
       </div>}
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

@@ -29,6 +29,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { componentFiles } from "./lib/guard-sources.mjs";
+import { expandPopupFrames } from "./lib/popup-frame.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CAP = 520;
@@ -161,7 +162,7 @@ const usedExempt = new Set();
 
 for (const f of FILES) {
   let src;
-  try { src = fs.readFileSync(path.join(ROOT, f), "utf8"); }
+  try { src = expandPopupFrames(fs.readFileSync(path.join(ROOT, f), "utf8"), f); }
   catch { console.error("check:overlay-width-cap: could not read " + f + " — nothing was analysed."); process.exit(1); }
   const fixedSeen = [];
   for (const v of fullScreenViews(src, fixedSeen)) {
@@ -177,6 +178,16 @@ for (const f of FILES) {
   anyFixed += fixedSeen.length;
 }
 
+// Named first: a stale exemption says which view went, where the floor below only says how many are left.
+const stale = EXEMPT.filter((e) => !usedExempt.has(e.key));
+if (stale.length) {
+  console.error("check:overlay-width-cap: STALE exemption(s) — they match no full-screen view any more:");
+  for (const e of stale) console.error(`  ${e.key} — ${e.why}`);
+  console.error("\nEither the view was removed (drop the entry) or it was renamed (re-point it).");
+  console.error("An exemption nobody can trace is a claim about code that no longer exists.\n");
+  process.exit(1);
+}
+
 // Fail CLOSED. "No view was uncapped" is also exactly what a scan that matched nothing prints,
 // and this one matches on a style-object shape that a reformat could change wholesale.
 // TWO floors, because ONE cannot see a PARTIAL break -- and a partial break is how a shape test
@@ -185,7 +196,10 @@ for (const f of FILES) {
 // check:refs, and it drops that file's views silently. Reformatting ClimbMatchCore alone takes
 // 24 -> 17 views, so the view floor trips on it.
 //
-// The floor is 34 against today's 36, and the fixed-style floor 110 against 124 (2026-12-09:
+// SINCE 2026-12-24 most views are a <PopupFrame> (scripts/lib/popup-frame.mjs writes each back out before the scan, and
+// throws on one it cannot), so a hand-written loss is one view at a time and the floor is today's count, 35.
+//
+// Before that the floor was 34 against 36, and the fixed-style floor 110 against 124 (2026-12-09:
 // views grew from 28 to 36 with the floors left behind, so a reformat of ClimbMatch.jsx -- now 6
 // views and 22 fixed styles -- left 30 and 102 and passed green; inject-overlay-width-cap-cases
 // caught it as brokenscan + brokenscan-firstdraft MISSED). Before that it was 26 against 28 (36 against 38 until the guide screens were removed on
@@ -200,8 +214,8 @@ for (const f of FILES) {
 // lib/DbAreaBrowser.jsx) can be reformatted without tripping either floor. A per-file expectation
 // would catch it and would be hand-maintained bookkeeping that rots, which this repo has been
 // burned by more than once; the floors are the cheaper trade.
-if (views < 34) {
-  console.error(`check:overlay-width-cap: found only ${views} opaque full-screen view(s) — expected at least 34.`);
+if (views < 35) {
+  console.error(`check:overlay-width-cap: found only ${views} opaque full-screen view(s) — expected at least 35.`);
   console.error("The scan is broken, the style shape moved, or views were deleted. NOT a clean result.");
   process.exit(1);
 }
@@ -211,14 +225,6 @@ if (anyFixed < 110) {
   process.exit(1);
 }
 
-const stale = EXEMPT.filter((e) => !usedExempt.has(e.key));
-if (stale.length) {
-  console.error("check:overlay-width-cap: STALE exemption(s) — they match no full-screen view any more:");
-  for (const e of stale) console.error(`  ${e.key} — ${e.why}`);
-  console.error("\nEither the view was removed (drop the entry) or it was renamed (re-point it).");
-  console.error("An exemption nobody can trace is a claim about code that no longer exists.\n");
-  process.exit(1);
-}
 
 if (findings.length) {
   console.error("\ncheck:overlay-width-cap: full-screen view(s) that ignore the app's 520px column\n");

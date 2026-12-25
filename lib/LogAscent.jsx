@@ -1,5 +1,6 @@
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { tx } from "./tapWords.js";
 import { logHasReport } from "./logReport.js";
 import { openFlag, canFlag } from "./reportBus.js";
@@ -175,7 +176,7 @@ export default function LogAscent({route,onClose,onSave,connections,crewMates,me
   useEffect(function(){commitRef.current=commit;});
   useEffect(function(){alive.current=true;return function(){alive.current=false;if(retryT.current)clearTimeout(retryT.current);};},[]);
   useEffect(function(){if(!_auto)return;if(lastSnap.current==null){lastSnap.current=_auto;return;}if(_auto===lastSnap.current)return;var t=setTimeout(function(){if(commitRef.current)commitRef.current(false);},1500);return function(){clearTimeout(t);};},[_auto]);
-  return createPortal(<div onClick={closeForm} role="dialog" aria-label="Log a climb" aria-modal="true" style={{position:"fixed",inset:0,background:C.scrimStrong,zIndex:850,display:"flex",alignItems:"flex-start",justifyContent:"center",padding:"16px 12px",overflowY:"auto",overscrollBehavior:"contain"}}>
+  return createPortal(<PopupFrame C={C} kind="card" z={850} padding="16px 12px" onClick={closeForm} role="dialog" aria-label="Log a climb" aria-modal="true">
     <div onClick={e=>e.stopPropagation()} style={{background:C.surface,borderRadius:18,width:"100%",maxWidth:440,border:`1px solid ${C.border}`,overflow:"hidden",maxHeight:"92vh",display:"flex",flexDirection:"column"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"16px 16px",borderBottom:`1px solid ${C.border}`}}><div style={{minWidth:0}}><div style={{fontSize:16,fontWeight:700}}>{scout?(existing&&existing._idx!=null?"Edit your report":"Report conditions"):stage==="tick"?"Log this climb":justLogged?"Logged":focus==="report"?(rockLog?"Send report":"Trip report"):(logHasReport(existing)?"Edit your report":"Edit your log")}</div><div style={{fontSize:12,color:C.textMuted}}>{route.name}{route&&route.id&&canFlag()?<span>{" · "}<button onClick={function(){openFlag({routeId:route.id,routeName:route.name||""});}} style={{background:"none",border:"none",padding:0,color:C.textMuted,fontSize:12,textDecoration:"underline",cursor:"pointer",fontFamily:"inherit"}}>{"Flag a problem with this "+climbNoun(route)+" page"}</button></span>:null}</div><div aria-live="polite" style={{fontSize:11,color:(stage!=="tick"&&saveState==="failed")?C.amber:C.green,fontWeight:700,marginTop:3,lineHeight:1.35}}>{stage==="tick"?"Saves to your logbook. Conditions and a write-up come after, if you want to add them.":(scout&&savedIdx==null)?"Shares the conditions you found. Not logged as climbed.":saveState==="failed"?"Not saved to your account yet. Trying again.":saveState==="saving"?"Saving…":saveState==="saved"?"Saved":saveState==="device"?"Saved on this device":"What you add here saves as you go"}</div></div><button onClick={closeForm} aria-label="Close" style={POP_CLOSE}>✕</button></div>
       {/* overscrollBehavior: the log-a-climb form is the longest pane in the app — it overflowed its box by 2,268px on demo data — so a drag that runs out of sheet scrolled the page underneath and the form appeared frozen. Invisible to every guard until 2026-08-09, because nothing could open this modal. */}
@@ -316,5 +317,5 @@ export default function LogAscent({route,onClose,onSave,connections,crewMates,me
       </div>
       <div style={{padding:"8px 16px",borderTop:`1px solid ${C.border}`}}><button onClick={function(){commit(stage!=="tick");}} style={{width:"100%",minHeight:40,padding:8,background:C.green,color:C.bg,border:"1px solid rgba(0,0,0,0.22)",boxSizing:"border-box",borderRadius:8,fontSize:14,cursor:"pointer",fontWeight:700}}>{stage==="tick"?"✓ Log it":(scout&&savedIdx==null)?"Report conditions":"Done"}</button></div>
     </div>
-  </div>,document.body);
+  </PopupFrame>,document.body);
 }

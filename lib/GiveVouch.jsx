@@ -1,5 +1,6 @@
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { knotHead } from "./accents.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { SOLID_FILL, BTN_SECONDARY } from "./buttonStyles.js";
@@ -55,10 +56,10 @@ export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLo
   const says=again||!!text.trim()||skills.length>0||Object.keys(ratings).some(k=>Number(ratings[k])>=1);
   /* Editing a vouch whose climb is gone, with no other shared climb: the words can still be saved; it stays not shown. */
   const canPost=says&&(picked||(initial&&ready));
-  const shell=body=>createPortal(<div onClick={onClose} role="dialog" aria-label={initial?"Edit your vouch":"Vouch for a climber"} aria-modal="true" style={{position:"fixed",inset:0,background:C.scrim,zIndex:9850,display:"flex",alignItems:"flex-end",justifyContent:"center"}}><div onClick={e=>e.stopPropagation()} style={{background:C.bg,width:"100%",maxWidth:440,borderRadius:"16px 16px 0 0",padding:18,maxHeight:"88vh",overflowY:"auto",overscrollBehavior:"contain",border:"1px solid "+C.borderHi,borderBottom:"none",boxShadow:"0 -12px 40px rgba(0,0,0,0.55)",boxSizing:"border-box"}}>
+  const shell=body=>createPortal(<PopupFrame C={C} kind="sheet" z={9850} onClick={onClose} role="dialog" aria-label={initial?"Edit your vouch":"Vouch for a climber"} aria-modal="true"><div onClick={e=>e.stopPropagation()} style={{background:C.bg,width:"100%",maxWidth:440,borderRadius:"16px 16px 0 0",padding:18,maxHeight:"88vh",overflowY:"auto",overscrollBehavior:"contain",border:"1px solid "+C.borderHi,borderBottom:"none",boxShadow:"0 -12px 40px rgba(0,0,0,0.55)",boxSizing:"border-box"}}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,position:"sticky",top:-18,zIndex:2,background:C.bg,margin:"-18px -18px 6px",padding:"16px 18px 8px"}}><div style={{color:C.text,fontSize:17,fontWeight:700,...knotHead(C.brand)}}>{initial?"Edit your vouch for "+fn:"Vouch for "+fn}</div><button onClick={onClose} style={POP_CLOSE} aria-label="Close">✕</button></div>
     {body}
-  </div></div>,document.body);
+  </div></PopupFrame>,document.body);
   const logBtn=onLogClimb?<button onClick={onLogClimb} style={{width:"100%",padding:12,...SOLID_FILL(C),color:C.onSolid,border:"1px solid rgba(0,0,0,0.22)",boxSizing:"border-box",borderRadius:12,fontSize:15,fontWeight:700,cursor:"pointer"}}>{"Log a climb with "+fn}</button>:null;
   /* Portalled, and ABOVE a climber's profile (9800), which stays open underneath: the sheet was drawn at
      z 220, under the profile, the résumé (9900) and most overlays, so every caller had to close what it was

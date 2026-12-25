@@ -2,6 +2,7 @@
 // components — everything that used to sit above App in ClimbMatch.jsx (see
 // CLAUDE.md). Mechanically extracted; module-level bindings that App reassigns
 // are written through __set_* shims because ESM import bindings are read-only.
+import PopupFrame from "./src/components/PopupFrame.tsx";
 import { MONTHS_SHORT } from "./lib/months.js";
 import { NONCOMPLETION_TICKS, isCompletedTick } from "./lib/ticks.js";
 import { FT_PER_M, KM_PER_MI, MM_PER_IN } from "./lib/unitFactors.js";
@@ -2849,7 +2850,7 @@ function RouteFinder({scope,onOpen,onBack}){
   <input aria-label="Search routes" value={q} onChange={e=>setQ(e.target.value)} placeholder="Search routes…" style={{width:"100%",padding:"12px 13px",borderRadius:8,border:"1px solid "+C.field,background:C.surface,color:C.text,fontSize:14,boxSizing:"border-box",outline:"none",marginBottom:8}}/><button onClick={()=>{setDf(af);setSheet(true);}} style={{width:"100%",minHeight:44,padding:"9px",borderRadius:8,border:"1px solid "+(nF?C.blue:C.border),background:nF?C.blueBg:C.surface,color:nF?C.onSolid:C.text,fontSize:13,fontWeight:700,cursor:"pointer",marginBottom:10}}>{"Filters"+(nF?" ("+nF+")":"")}</button>
   {afChips.length?<div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center",marginBottom:9}}>{afChips.map(c=><button key={c.k} onClick={c.clear} aria-label={"Remove filter: "+c.label} style={{display:"inline-flex",alignItems:"center",gap:4,padding:"8px 12px 8px 12px",borderRadius:16,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid,fontSize:12,fontWeight:700,cursor:"pointer"}}>{c.label}<span aria-hidden="true" style={POP_CHIP_X}>{"✕"}</span></button>)}<button onClick={()=>setAf(DEF)} style={{padding:"5px 8px",background:"none",border:"none",color:C.textMuted,fontSize:12,fontWeight:700,cursor:"pointer",textDecoration:"underline"}}>{"Clear all"}</button></div>:null}<div style={{fontSize:11.5,color:C.textMuted,marginBottom:8,padding:"0 2px"}}>{list.length+" route"+(list.length!==1?"s":"")+" · sorted by "+({popular:"popularity",hard:"hardest",easy:"easiest",az:"A→Z",za:"Z→A"}[af.sort])}</div>
   {body}
-  {sheet?createPortal(<div onClick={()=>setSheet(false)} role="dialog" aria-modal="true" aria-label="Filter routes" style={{position:"fixed",inset:0,background:C.scrim,zIndex:300,display:"flex",alignItems:"flex-end",justifyContent:"center"}}><div onClick={e=>e.stopPropagation()} style={{background:C.bg,width:"100%",maxWidth:440,borderRadius:"16px 16px 0 0",maxHeight:"88vh",display:"flex",flexDirection:"column",border:"1px solid "+C.borderHi,borderBottom:"none",boxShadow:"0 -12px 40px rgba(0,0,0,0.55)"}}>
+  {sheet?createPortal(<PopupFrame C={C} kind="sheet" z={300} onClick={()=>setSheet(false)} role="dialog" aria-modal="true" aria-label="Filter routes"><div onClick={e=>e.stopPropagation()} style={{background:C.bg,width:"100%",maxWidth:440,borderRadius:"16px 16px 0 0",maxHeight:"88vh",display:"flex",flexDirection:"column",border:"1px solid "+C.borderHi,borderBottom:"none",boxShadow:"0 -12px 40px rgba(0,0,0,0.55)"}}>
     <div style={{position:"sticky",top:0,zIndex:2,background:C.bg,borderRadius:"16px 16px 0 0",display:"flex",justifyContent:"space-between",alignItems:"center",padding:"16px 16px 12px",borderBottom:"1px solid "+C.border,flexShrink:0}}><div style={{fontSize:16,fontWeight:700}}>{"Filter routes"}</div><button onClick={()=>setSheet(false)} aria-label="Close" style={POP_CLOSE}>{"✕"}</button></div>
     {/* flex:1 + minHeight:0 are what make this pane scroll. Without them it is a flex child
         with the default min-height:auto, so it cannot shrink below its content: the sheet
@@ -2870,7 +2871,7 @@ function RouteFinder({scope,onOpen,onBack}){
     <div {...clickable(()=>setDf(d=>({...d,groupArea:!d.groupArea})))} style={{display:"flex",alignItems:"center",gap:12,marginTop:16,cursor:"pointer"}}><span style={{width:22,height:22,borderRadius:8,border:"1.5px solid "+(df.groupArea?C.blue:C.border),background:df.groupArea?C.actionSolid:"transparent",color:C.onSolid,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,flexShrink:0}}>{df.groupArea?"✓":""}</span><span style={{fontSize:13.5,fontWeight:600}}>{"Group results by area"}</span></div>
     <div style={{display:"flex",gap:8,marginTop:20}}><button onClick={()=>setDf(DEF)} style={{flex:1,padding:12,borderRadius:8,border:"1px solid "+C.border,background:C.surface,color:C.textSub,fontSize:14,fontWeight:700,cursor:"pointer"}}>{"Clear all"}</button><button onClick={()=>{setAf(df);setSheet(false);}} style={{flex:2,padding:12,borderRadius:12,border:"none",...SOLID_FILL(C),color:C.onSolid,fontSize:14,fontWeight:700,cursor:"pointer"}}>{(()=>{const n=countFor(df);return "Show "+n+" route"+(n!==1?"s":"");})()}</button></div>
     </div>
-  </div></div>,document.body):null}
+  </div></PopupFrame>,document.body):null}
   </div>;
 }
 // QuickMatch is unreachable in production and should not be ported as-is. It renders only
