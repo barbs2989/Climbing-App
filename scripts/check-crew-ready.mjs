@@ -156,6 +156,7 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
        ${extractBraced("const DAY_STYLES=")};
        ${extractBraced("function dayText(d,style=\"weekday\")")}
        ${extractBraced("function crewTimeLabel(t)")}
+       ${extractBraced("function crewHasCompany(c)")}
        ${extractBraced("function crewStage(c,ctx)")}
        crewStage.dayWaitingOnMe = dayWaitingOnMe;
        return crewStage;`
@@ -203,6 +204,9 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
       ["a crew of JUST YOU is not Crew ✓, and its summary asks you to invite (walkthrough 2026-11-14)",
         { ...full, members: [{ climberId: 0, status: "confirmed" }], dayAcks: { [D]: [0] } }, before,
         (st) => !st.steps[0].done && st.current === "crew" && /invite/.test(st.steps[0].summary)],
+      ["a day only its organizer can make is not \"Locked in\" before anyone has joined (2026-12-24)",
+        { ...full, members: [{ climberId: 0, status: "confirmed" }], dayAcks: { [D]: [0] } }, before,
+        (st) => /you can make it/.test(st.steps[1].summary) && !/Locked in/.test(st.steps[1].summary)],
       ["logged: Vouch is current",
         full, { today: D2, logged: true, hasMessages: true }, (st) => st.current === "vouch"],
     ];
@@ -389,6 +393,21 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
   const ok = !!m && !/date:\s*nd\[/.test(m[0]) && !/\bdate:nd/.test(card);
   if (!ok) failures.push("CrewCard's addDay/rmDay write `date` (crews.agreed_date) when a day is only PROPOSED");
   console.log(`  ${ok ? "ok  " : "FAIL"}  proposing a day on the crew card does not set the agreed day`);
+}
+
+// ONLY THE ORGANIZER INVITES (0426's "join or invite" policy). A plain member was offered "+ Invite Uma to Index" on
+// partner cards and on profiles, and every send was refused (three-climber walk, 2026-12-24).
+{
+  const can = new Function(extractBraced("function crewMayInvite(c)") + "\nreturn crewMayInvite;")();
+  const okR = can({ _dbId: "x", _organizerId: 0 }) && can({ _dbId: "x", _mine: true }) && can({ id: "local" }) && !can({ _dbId: "x", _organizerId: PARTNER }) && !can(null);
+  if (!okR) failures.push("crewMayInvite: only the crew's organizer (or a crew just made on this screen, or a guest's own) may invite");
+  console.log(`  ${okR ? "ok  " : "FAIL"}  only the crew's organizer may invite into it`);
+  const surfaces = { "lib/PartnerSearch.jsx": 2, "src/components/ClimberProfileSheet.tsx": 1, "src/components/CrewFriendsView.tsx": 1, "ClimbMatch.jsx": 1 };
+  for (const [f, n] of Object.entries(surfaces)) {
+    const okS = (readOpt(new URL("../" + f, import.meta.url)).match(/crewMayInvite\(/g) || []).length >= n;
+    if (!okS) failures.push(`${f} offers an invite into a crew without asking crewMayInvite`);
+    console.log(`  ${okS ? "ok  " : "FAIL"}  ${f} asks crewMayInvite before offering an invite`);
+  }
 }
 
 // WHO CAN BE REMOVED HOW (0590, owner 2026-12-02): someone INVITED who has not said they are in gets

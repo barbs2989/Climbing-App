@@ -387,6 +387,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     interesting one: **one of the four switches suppressed nothing at all**, which no persistence
     question could have found. See `check:notification-switches`, and note that an exemption
     recording a KNOWN defect beside its reason is how the next reader finds it.
+    It also asks that sign-up's last step (`NOTIF_COPY`, `lib/Onboarding.jsx`) has words for every switch: *Discussion* had none, and a newcomer read the raw key (2026-12-24).
   - **A WRITE NAMES THE COLUMN AS A KEY; A SELECT NAMES IT INSIDE A STRING.** That distinction is
     the persistence test, and **only the injection found it**: the first version accepted the
     column merely *appearing* in `lib/db.js`, where it appears in a **select** — so deleting the
