@@ -123,7 +123,7 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
   const _cx=useContext(ConfidenceCtx);const _gradeLv=_cx&&_cx.levels?_cx.levels.grade||null:null;
   const disc=catOf(route);
   const hasElevPts=route.elevPts&&route.elevPts.length>0;
-  const maxEl=hasElevPts?Math.max(...(route.elevPts as number[])):(route.highPointFt||0),minEl=hasElevPts?Math.min(...(route.elevPts as number[])):0,relief=maxEl-minEl;
+  /* The STORED high point wins: a recorded track samples a sharp summit low (Forbidden's West Ridge read 8,754 for an 8,815 ft top). */const maxEl=route.highPointFt||(hasElevPts?Math.max(...(route.elevPts as number[])):0),minEl=hasElevPts?Math.min(...(route.elevPts as number[])):0,relief=maxEl-minEl;
   const rawAscent=routeAscentFt(route);
   const hasAscent=rawAscent!=null&&rawAscent>0;
   const totalAscentFt=rawAscent||0;const gainIsWholeOuting=gainCoversWholeOuting(route);
