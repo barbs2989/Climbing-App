@@ -128,6 +128,11 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   a phone and a profile sheet; the website's Logbook draws it in its own header, so it passes `titled={false}`), and there is no second *Your challenges · 2026* heading. `YearChallenges`
   (`src/components/YearChallenges.tsx`) draws *All challenges · N of M done*, closed at first with the three nearest to done under it
   (*Closest to done*, or *Start with these* when nothing is started); open, it lists every row by group in their place.
+  **Sort and show** (owner, 2026-12-25: "sorting and viewing"): open, the list has a *Sort* select (*By group*, the default; *Closest to done*,
+  unfinished rows nearest first and finished ones last; *Name (A to Z)*) and *Show* chips with counts (*All · In progress · Not started · Done*;
+  a chip is drawn only when it has rows, and the chips only when there are two kinds). The picks are module variables in `YearChallenges`, kept
+  while the app is open. The lists browser (*Browse all N curated lists*) has a *Sort* select too: *By type* (peak lists, then route
+  ticklists, as before), *Most progress first* and *Name (A to Z)*, the last two as one run with no type headings (`listsSort`, `progOf`).
   **Personal challenges count THIS CALENDAR YEAR** (owner 2026-11-23, starting again on January 1; lists and badges count all time).
   Every count comes from ONE helper, `challengeStats(logs, routeById, {year})` over `challengeKeys(log, route)` in core, which `useBadges`
   also reads, so a row and its badge cannot disagree. Each row is a LADDER showing its next unreached tier, with the tier just passed under it (*✓ 25 reached*). Groups:
@@ -151,7 +156,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   `climb_logs.pitches_climbed`, owner 2026-11-23): `LogAscent` asks *PITCHES CLIMBED* on an Attempt, Turned around, Fell or Hung log of
   a 2+ pitch route; a stated number counts (capped at the route's count), blank keeps the rule above.
 - **Badges** are built by ONE hook, `useBadges` (`ClimbMatchCore.jsx`), on top of `useCuratedLists`, for three readers: the
-  Badges grid at the foot of `Challenges` (`BadgeGrid`; it shows the earned ones, and *Not earned yet · N* opens the rest — owner, 2026-12-25), the trophy case at the top of a profile (`FullProfile`, through `trophies()`),
+  Badges grid at the foot of `Challenges` (`BadgeGrid`; it shows the earned ones, newest first, and *Not earned yet · N* opens the rest, nearest to earned first — owner, 2026-12-25), the trophy case at the top of a profile (`FullProfile`, through `trophies()`),
   and App's *Badge earned* overlay (`BadgeWatcher`). The owner's bar (2026-10-22): a badge marks a REAL accomplishment, never a
   first step. The set: crag sends (sport, trad, top-rope, boulder, aid; different routes) 50/100/250/500; alpine summits (alpine,
   mountaineering, scrambling) 10/25/50/100, counting ONLY a log ticked *Summit*; ice & mixed 10/25/50; pitches 100/500/1,000;
