@@ -1315,22 +1315,65 @@ console.log("\n17. YOUR RANGE — the climber's own, one neutral line, never a f
   // RangeLine lives in src/components since PR67: stitched AFTER the card, so it runs to the next component or the end.
   const rl = (card2.match(/function RangeLine[\s\S]*?(?=\nfunction [A-Z]|\nexport default function|$)/) || [""])[0];
   eq("the range line is neutral: no red, amber or warning words", rl.length > 200 && !/C\.red|C\.amber|Warning|Caution/.test(rl), true);
-  eq("the line mounts once, after the day's flags, from that day's own summary", (card2.match(/<RangeLine route=\{route\} sum=\{day\.sum\} \/>/g) || []).length === 1 && /Nothing in the forecast flags this day\.<\/div>\}\s*<\/div>\s*<RangeLine/.test(card2), true);
-  eq("alpine, mountaineering and ice/mixed are their own scopes with no preset and no inherited default", /RANGE_ONLY = \{ alpine: "Alpine", mountaineering: "Mountaineering & scrambling", ice: "Ice & mixed" \}/.test(prefsSrc) && /ownOnly \? \(p\.temp\[scope\] \|\| null\)/.test(prefsSrc) && /scopeForDiscipline/.test(card2), true);
+  eq("the line mounts once, after the day's flags, from that day's own summary", (card2.match(/<RangeLine route=\{route\} sum=\{day\.sum\} days=\{days\} dayI=\{di\} dayName=\{dayName\} \/>/g) || []).length === 1 && /Nothing in the forecast flags this day\.<\/div>\}\s*<\/div>\s*<RangeLine/.test(card2), true);
+  // Every mountain kind is its own scope: mountaineering split from alpine 2026-11-23, scrambling from mountaineering and mixed from ice 2026-12-25 (owner).
+  eq("mountaineering, scrambling, alpine, ice and mixed are five scopes with no preset and no inherited default", /RANGE_ONLY = \{ mountaineering: "Mountaineering", scrambling: "Scrambling", alpine: "Alpine", ice: "Ice", mixed: "Mixed" \}/.test(prefsSrc) && /ownOnly \? \(p\.temp\[scope\] \|\| null\)/.test(prefsSrc) && /scopeForDiscipline/.test(card2), true);
   const fnText = (prefsSrc.match(/export function scopeForDiscipline[\s\S]*?\n}/) || [""])[0];
-  // Alpine and mountaineering were one scope until 2026-11-23 (owner: "alpine and mountaineering need to be separated").
-  eq("alpine maps to alpine; mountaineering and scrambling to mountaineering; ice and mixed to ice; crag disciplines to themselves", /d === "alpine"\) return "alpine"/.test(fnText) && /d === "mountaineering" \|\| d === "scrambling"\) return "mountaineering"/.test(fnText) && /d === "ice" \|\| d === "mixed"\) return "ice"/.test(fnText) && /COND_DISCS\.indexOf\(d\) >= 0\) return d/.test(fnText), true);
+  eq("each mountain discipline maps to its own scope; crag disciplines to themselves", /if \(RANGE_ONLY\[d\]\) return d;/.test(fnText) && /COND_DISCS\.indexOf\(d\) >= 0\) return d/.test(fnText), true);
   // The carry-over (lib/condPrefsSplit.js): without it every climber who saved an alpine range before the split
   // silently loses the temperature line on their walk-ups and scrambles. Run it, don't read it.
   const { carryAlpineRange } = await import(pathToFileURL(path.join(ROOT, "lib", "condPrefsSplit.js")).href);
   const pre = { alpine: [20, 50] };
   eq("a range saved BEFORE the split is carried onto mountaineering", carryAlpineRange(pre, undefined).mountaineering, [20, 50]);
   eq("...but a copy saved AFTER it (split) is left alone: a removed mountaineering range stays removed", carryAlpineRange(pre, true).mountaineering, undefined);
+  const mid = carryAlpineRange({ mountaineering: [20, 50], ice: [5, 30] }, true);
+  eq("a range saved before the SECOND split is carried onto scrambling and mixed", [mid.scrambling, mid.mixed], [[20, 50], [5, 30]]);
+  const after = carryAlpineRange({ mountaineering: [20, 50], ice: [5, 30] }, 2);
+  eq("...and a copy saved after it is left alone", [after.scrambling, after.mixed], [undefined, undefined]);
+  eq("...a scrambling range of its own is never overwritten", carryAlpineRange({ mountaineering: [20, 50], scrambling: [40, 70] }, true).scrambling, [40, 70]);
   eq("...a mountaineering range of its own is never overwritten", carryAlpineRange({ alpine: [20, 50], mountaineering: [30, 60] }, undefined).mountaineering, [30, 60]);
   eq("...and the input is not mutated", (carryAlpineRange(pre, undefined), pre.mountaineering), undefined);
-  eq("cleanPrefs carries through carryAlpineRange and marks its output split", /carryAlpineRange\(o\.temp, o\.split\)/.test(prefsSrc) && /out\.split = true/.test(prefsSrc), true);
-  // Each route's box is about its own kind of climbing: no crag chips on a mountain route, no mountain chips on a crag's score card.
-  eq("the crag score card hides the mountain scopes; Settings and the Menu (no disc) show both groups", /const showMtn = !disc \|\| ownOnly \|\| COND_DISCS\.indexOf\(disc\) < 0/.test(prefsSrc) && /\{showMtn \? <>/.test(prefsSrc) && /\{showCrag \? <>/.test(prefsSrc), true);
+  eq("cleanPrefs carries through carryAlpineRange and marks its output split", /carryAlpineRange\(o\.temp, o\.split\)/.test(prefsSrc) && /out\.split = SPLIT/.test(prefsSrc), true);
+  // Each route's box is about its own kind of climbing: a mountain route shows that kind alone, a crag route the crag kinds; Settings and the Menu (no disc) show every kind.
+  eq("a mountain route shows no picker, a crag route no mountain kinds, Settings and the Menu both groups", /const showCrag = !disc \|\| !RANGE_ONLY\[scopeForDiscipline\(disc\)\], showMtn = !disc;/.test(prefsSrc) && /\{showMtn \? <>/.test(prefsSrc) && /\{showCrag \? <div>/.test(prefsSrc), true);
+  eq("the crag wind, rain and humidity controls never show under a mountain kind", /\{ownOnly \? <div style=\{SECTION\}>[\s\S]*?MTN_LIMITS\[scope\]\.map[\s\S]*?<\/div> : <div style=\{SECTION\}>\s*<div style=\{HEAD\}>Crag climbing: wind, rain and more/.test(prefsSrc) && !/Crag score/.test(prefsSrc), true);
+  eq("what is set is said in words, not a dot", !/borderRadius: "50%"/.test(prefsSrc) && /"Not set"/.test(prefsSrc) && /"Same as all"/.test(prefsSrc), true);
+}
+
+/* ── 17b. YOUR LIMITS ── the climber's own, per mountain discipline (owner, 2026-12-25). Run, not read. */
+console.log("\n17b. YOUR LIMITS — tailored to the discipline, unknown is never inside, and no flag reads them");
+{
+  const L = await import(pathToFileURL(path.join(ROOT, "lib", "condLimits.js")).href), R = await import(pathToFileURL(path.join(ROOT, "lib", "condLimitReads.js")).href);
+  eq("the five disciplines do not share one list", new Set(Object.values(L.MTN_LIMITS).map(String)).size >= 4 && L.MTN_LIMITS.scrambling[0] === "dry" && L.MTN_LIMITS.ice[0] === "cold" && !L.MTN_LIMITS.mountaineering.includes("dry"), true);
+  eq("storage is cleaned to values the controls offer", L.cleanLimits({ ice: { wind: 30, cold: 99, freeze: true }, sport: { wind: 30 }, mixed: "x" }), { ice: { wind: 30 } });
+  eq("nothing is set by default", [L.cleanLimits(null), L.cleanLimits({})], [{}, {}]);
+  // 21 local days at UTC, 60 F and dry, then one change at a time. Day 15 is judged.
+  const t0 = Date.UTC(2026, 6, 1) / 1000, H = 24 * 21;
+  const mk = function (over) {
+    const a = function (v) { return Array.from({ length: H }, function (_, i) { return typeof v === "function" ? v(i) : v; }); };
+    const o = Object.assign({ temperature_2m: 60, rain: 0, showers: 0, snowfall: 0, weather_code: 0, visibility: 20000, freezing_level_height: 9000, is_day: function (i) { return i % 24 >= 6 && i % 24 < 20 ? 1 : 0; } }, over);
+    const hourly = { time: a(function (i) { return t0 + i * 3600; }) };
+    Object.keys(o).forEach(function (k) { hourly[k] = a(o[k]); });
+    return { timezone: "UTC", utc_offset_seconds: 0, hourly };
+  };
+  const D = 15, at = D * 24;
+  const facts = function (over, ctx) { const fc = mk(over); return R.limitFacts(fc, A.localDays(fc), D, Object.assign({ wind: 35, newSnow: 0, snowLegs: true, snowFt: 8000 }, ctx)); };
+  const st = function (scope, lim, f) { return R.limitReads({ [scope]: lim }, scope, f).map(function (x) { return x.state; })[0]; };
+  eq("wind: 35 mph is outside 30 and inside 40; unread is unknown", [st("mountaineering", { wind: 30 }, facts()), st("mountaineering", { wind: 40 }, facts()), st("mountaineering", { wind: 40 }, facts({}, { wind: null }))], ["out", "in", "unknown"]);
+  const rained = { rain: function (i) { return i === at - 40 ? 0.2 : 0; } };
+  eq("dry rock: rain 40 h before the day breaks 48 h and not 24 h", [st("scrambling", { dry: 48 }, facts(rained)), st("scrambling", { dry: 24 }, facts(rained))], ["out", "in"]);
+  eq("...rain in the climbing day breaks it, and showers count as rain", [st("alpine", { dry: 24 }, facts({ showers: function (i) { return i === at + 12 ? 0.2 : 0; } })), st("alpine", { dry: 24 }, facts())], ["out", "in"]);
+  eq("...rain in the evening, after dark, is still rain on the day (live census 2026-12-25: the rain flag showed and the limit read inside)", st("ice", { dry: 24 }, facts({ rain: function (i) { return i === at + 22 ? 0.2 : 0; } })), "out");
+  eq("...an unread hour is unknown, never dry", st("scrambling", { dry: 24 }, facts({ rain: function (i) { return i === at - 3 ? null : 0; }, showers: function (i) { return i === at - 3 ? null : 0; } })), "unknown");
+  eq("snow: 'none' allows a trace and not a measurable fall", [st("scrambling", { snow: 0 }, facts({}, { newSnow: 0.05 })), st("scrambling", { snow: 0 }, facts({}, { newSnow: 0.1 }))], ["in", "out"]);
+  eq("freeze: above the snow all night is out, under it is in, a dry route is not asked, no reading is unknown", [st("mountaineering", { freeze: true }, facts()), st("mountaineering", { freeze: true }, facts({ freezing_level_height: 7000 })), st("mountaineering", { freeze: true }, facts({}, { snowLegs: false })), st("mountaineering", { freeze: true }, facts({ freezing_level_height: null }))], ["out", "in", "na", "unknown"]);
+  eq("fog and storms: read is in or out, unread is unknown", [st("scrambling", { clear: true }, facts()), st("scrambling", { clear: true }, facts({ visibility: 500 })), st("scrambling", { clear: true }, facts({ visibility: null })), st("alpine", { storm: true }, facts()), st("alpine", { storm: true }, facts({}, { thunder: { at: 1 } })), st("alpine", { storm: true }, facts({ weather_code: null }))], ["in", "out", "unknown", "in", "out", "unknown"]);
+  const coldFor = function (n) { return { temperature_2m: function (i) { const d = Math.floor(i / 24); return d < D && d >= D - n ? 20 : 45; } }; };
+  eq("cold days: ice counts the week before, mixed the two weeks before", [st("ice", { cold: 5 }, facts(coldFor(5))), st("ice", { cold: 5 }, facts(coldFor(4))), st("mixed", { cold: 10 }, facts(coldFor(10))), st("mixed", { cold: 10 }, facts(coldFor(7)))], ["in", "out", "in", "out"]);
+  eq("...days that were not read are unknown, never warm", st("ice", { cold: 5 }, facts({ temperature_2m: null })), "unknown");
+  eq("a day is inside only when every limit was read and met; nothing to judge is null", [R.limitDay([{ state: "in" }, { state: "na" }]), R.limitDay([{ state: "in" }, { state: "unknown" }]), R.limitDay([{ state: "unknown" }, { state: "out" }]), R.limitDay([{ state: "na" }]), R.limitDay([])], ["in", "unknown", "out", null, null]);
+  const src = fs.readFileSync(path.join(ROOT, "lib", "alpineConditions.js"), "utf8");
+  eq("the flags never import the limits", /condLimit(s|Reads)\.js"/.test(src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*/g, "").split("\n").filter(function (l) { return /import/.test(l); }).join("\n")), false);
 }
 
 
@@ -1362,7 +1405,7 @@ console.log("\n18. A CLOCK CHANGE — local days, sunrise and today read in the 
 
   /* ── ...and the start's "days early" is counted ONCE (#2342): the start box said "Too long for one push" for a start
      two or more days early, while the hour strip below still printed "Start by 7:00 PM (the night before)". */
-  eq("the card counts the start's days early once, per day, from the forecast's own zone", /const daysEarly = \(?r\.start \? Math\.round\(\(Date\.parse\(d\.date\) - Date\.parse\(localAt\(fc, floorQ\(r\.start\.at\)\)\.date\)\) \/ 864e5\) : null\)?(?: as number)?;/.test(card) && /, r, \{ daysEarly: daysEarly \}\)\);/.test(card), true);
+  eq("the card counts the start's days early once, per day, from the forecast's own zone", /const daysEarly = \(?r\.start \? Math\.round\(\(Date\.parse\(d\.date\) - Date\.parse\(localAt\(fc, floorQ\(r\.start\.at\)\)\.date\)\) \/ 864e5\) : null\)?(?: as number)?;/.test(card) && /, r, \{ daysEarly: daysEarly, facts: limitFacts\([^\n]*\}\) \}\)\);/.test(card), true);
   eq("...the start box reads that count", /const st = floorQ\(day\.start\.at\), daysEarly = day\.daysEarly;/.test(card) && /startEl = daysEarly >= 2/.test(card), true);
   eq("...and the hour strip shows NO start key time when it is 2+ days early, and 'the night before' only at exactly 1", /const startOn = day\.start && !\(legs && legs\.floor\) && !\(day\.daysEarly >= 2\);/.test(card) && /after: day\.daysEarly === 1 \? " \(the night before\)" : ""/.test(card) && /const startI = startOn \?/.test(card), true);
 }

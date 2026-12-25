@@ -70,7 +70,7 @@
    {
     "n": 2,
     "anchor": "bolts with rings",
-    "notes": "About 32 m."
+    "notes": "About 32 m, so a single 70 m rope is needed; a 60 m falls short."
    },
    {
     "n": 3,
@@ -81,7 +81,7 @@
     "n": 4,
     "lengthM": 30,
     "anchor": "bolts with rings",
-    "notes": "A 70 m rope or two ropes is easiest."
+    "notes": "About 30 m, back to the ledges on the south shoulder."
    }
   ],
   "review": {
@@ -92,7 +92,7 @@
    "source_texts": {
     "https://www.mountainproject.com/route/105827746": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_south_buttress.txt"
    },
-   "changed": "Four pitches, no precise grades except pitch 4 variations; lengths marked approximate in the text are in notes. Rappel table written from the stated four rappels.",
+   "changed": "Four pitches, no precise grades except pitch 4 variations; lengths marked approximate in the text are in notes. Rappel table written from the stated four rappels. Rappel notes kept to one 70 m rope (one-rope rule).",
    "pitch_count_found": 4,
    "other_findings": "Stored rappels line says three; text lists four."
   }
@@ -196,21 +196,6 @@
     "notes": "Simul-climb or solo up to the summit. Class 3-4 with a few easy fifth-class moves."
    }
   ],
-  "rappel_detail": [
-   {
-    "n": 1,
-    "lengthM": 8,
-    "anchor": "natural",
-    "station": "East Ridge descent after a 30 ft class 4 downclimb",
-    "notes": "About 25 ft."
-   },
-   {
-    "n": 2,
-    "lengthM": 8,
-    "anchor": "natural",
-    "notes": "About 25 ft, then a short 5.0 section and class 4 ridge to the saddle."
-   }
-  ],
   "review": {
    "confidence": "medium",
    "sources": [
@@ -219,7 +204,7 @@
    "source_texts": {
     "https://www.mountainproject.com/route/112140542": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_south_gully.txt"
    },
-   "changed": "Four pitches with feet converted. Two descent rappels written as a table since both are stated.",
+   "changed": "Four pitches with feet converted. Two descent rappels written as a table since both are stated. Rappel table removed: the two short rappels belong to an optional continuation to another route; the descent itself is a downclimb.",
    "pitch_count_found": 4,
    "other_findings": "none"
   }
@@ -334,7 +319,7 @@
     "pitch": "4",
     "grade": "5.9",
     "lengthM": 46,
-    "notes": "Wanders up and right; a fixed belay may be passed near 45 m depending on line. Step down and right across a gap to a hand crack and ledge. Stated elsewhere as a full 60 m."
+    "notes": "Wanders up and right; a fixed belay may be passed near 45 m depending on line. Step down and right across a gap to a hand crack and ledge. It can run a full 60 m."
    },
    {
     "pitch": "5",

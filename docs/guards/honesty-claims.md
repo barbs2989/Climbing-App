@@ -1705,6 +1705,22 @@ rows. Its build script is gone; new reviews write the column.
     and uses no red or amber. `check:alpine-conditions` section 17 holds each of those. Do not add a
     default range or a preset here without a source that states one.
 
+  - **FIVE MOUNTAIN KINDS AND THEIR LIMITS (2026-12-25, owner: "mountaineering needs to be separate from scrambling too. Same
+    with ice and mixed ... tailored to the discipline"; section 17b).** Scopes are now mountaineering, scrambling, alpine, ice,
+    mixed. What each lists, and why (extended search, 2026-12-25):
+    - *Scrambling*: dry rock first. Colorado Mountain Club and UK scrambling guides: grades assume dry rock; wind is a balance
+      problem; snow or ice makes it winter climbing; low cloud hides the line.
+    - *Mountaineering*: NPS Rainier's route brief scores wind, precipitation, visibility and summit temperature. Published wind
+      cut-offs disagree (25-30 sustained, 40-45 mph gusts), so the climber picks and none is suggested.
+    - *Ice*: guides put good ice just under freezing but disagree on the cold end (-5 to -1 C; -5 to -10 C; brittle under about
+      -10 C), so still no default range; what every guide shares is cold days beforehand and no thaw or rain.
+    - *Mixed*: Abacus and Jottnar: turf freezes slowly and needs a long spell, so its cold count is over 14 days, not 7.
+    - *Avalanche danger is not a limit*: "inside your limit" beside a danger rating reads as a clearance.
+    Live census the same day, no database (static state files + live forecasts): 74,034 routes in WA, CO, WY, NH and Alberta,
+    none of the mountain ones on a crag scope; the limits were judged on 60 routes x 7 days against the same days' flags. That
+    found the rain window ending at the last daylight hour and starting at first light, while the flags count whole days; it
+    now counts whole days. A 30 mph limit and the 30 mph flag may both speak at exactly 30: "up to 30" includes it.
+
 ## The score against the forecast, and against outside forecasts (2026-11-26)
 
 - **`npm run audit:conditions-forecast`** (`scripts/audit-conditions-vs-forecast.mjs`) runs the app's OWN crag

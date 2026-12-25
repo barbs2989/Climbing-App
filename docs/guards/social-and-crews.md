@@ -315,6 +315,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - Verified by reading the LIVE policy text back out of `pg_policies` afterwards, not by trusting the
     apply: *existence is not agreement*, the rule `check:function-drift` exists for. `check:rls` green
     (127 policies checked).
+- **`check:crew` also holds who may invite** (2026-12-24): `crewMayInvite` is true for a crew's organizer only, and the four places that offer an
+  invite (`PartnerSearch`, `ClimberProfileSheet`, `CrewFriendsView`, App's invite dialog) each call it. It counts calls, so a fifth place
+  added without it is not seen. It also asserts that a day only its organizer can make does not read *Locked in*. The name `crewCanInvite`
+  belongs to `lib/crewFit.js` (does this climber fit this crew): a second function of that name was a parse error only lint reported.
 - **A CLIMBER WHO HAD ONLY ASKED TO JOIN COUNTED AS A CREW MEMBER, AND HELD A SPOT.** `#1554`
   introduced the third crew status and the comment beside `allConfirmed` states the rule outright
   — *"Someone who has asked to join is not in the crew yet"* — and **enumerates the four readers it
