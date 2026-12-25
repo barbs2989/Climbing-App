@@ -1,7 +1,7 @@
 import { FT_PER_M, KM_PER_MI } from "../../lib/unitFactors.js";
 import { glowCard, noteBox } from "../../lib/accents.js";
 import { tx } from "../../lib/tapWords.js";
-import { MONTHS, CRAG_CATS, catOf, blankItinDay, uLenN, uLenUnit, uImp, parseGpxText, MAX_BIVY, itinDraftVal, MAX_WAYPOINTS, ADDR_GRADES, ADDR_AIDS, ADDR_HAZ, uElev, uDist, C, ADDR_YDS, ADDR_CLS, SUB_LABEL, DISC_GEAR, intOnly, uDistMiUnit, uElevUnit, WP_TYPES, WP_SINGLE_TYPES, mtnOf, itinStoreVal, uLenIn, itinDraftToStructured } from "../../ClimbMatchCore.jsx";
+import { MONTHS, CRAG_CATS, catOf, uLenN, uLenUnit, uImp, parseGpxText, MAX_BIVY, itinDraftVal, MAX_WAYPOINTS, ADDR_GRADES, ADDR_AIDS, ADDR_HAZ, uElev, uDist, C, ADDR_YDS, ADDR_CLS, SUB_LABEL, DISC_GEAR, intOnly, uDistMiUnit, uElevUnit, WP_TYPES, WP_SINGLE_TYPES, mtnOf, itinStoreVal, uLenIn, itinDraftToStructured, itinDaysToDraft } from "../../ClimbMatchCore.jsx";
 import { breakdownRows, pitchEntryKind, isPitched } from "../../lib/breakdownRows.js";
 import { splitProtection } from "../../lib/grade.js";
 import { pitchShortfall, anchorKind } from "../../lib/pitchAnchors.js";
@@ -16,7 +16,7 @@ import { _rapEdited, fmtRappels } from "../../lib/rappelEdits.js";
 import { ROAD_KEYS, ACCESS_KEYS, TIMING_KEYS, CROWDS_KEYS, PARTNER_KEYS, SEASONAL_KEYS, EMERGENCY_KEYS, LOGISTICS_KEYS, CLIMATE_KEYS, SEASHAZ_KEYS, cleanMonths, MONTH_NAMES } from "../../lib/objKeys.js";
 import { splitSkillList } from "../../lib/requiredSkills.js";
 import { fmtSlingVal } from "../../lib/slingFormat.js";
-import { tripTrailheadDraft, viaPitchSpans, spanLabel, tripTrailheadMerge } from "../../lib/approaches.js";
+import { approachOptions, tripTrailheadDraft, viaPitchSpans, spanLabel, tripTrailheadMerge } from "../../lib/approaches.js";
 import { ROCK_OPTIONS, routeRock } from "../../lib/rockType";
 import { effDistIsWholeTrip, recShapeOf, OUTING_SHAPE_LABEL } from "../../lib/outing.js";
 import { fieldScope, scopeCtx } from "../../lib/fieldScope.js";
@@ -261,7 +261,12 @@ export default function SuggestFix({route,onClose,onSubmit,onLog,scrollTo,pendin
   /* The rack starts from the route's stored counts (rackSeedOf) and becomes an edit only when touched. The Alpine draws stepper shows only where # Alpine draws has no box of its own: two places to type one count wrote it twice, once as a number and once as "Alpine draws: Qty ×8". okField is read at render, after it is defined. */
   const rackCats=function(){return SF_RACK_CATS.filter(function(c){return c[2]!=="adraw"||!okField("alpineDraws");});};
   const rack=vals.rack||rackSeedOf(route);const setRack=function(fn: (r: SFRack)=>SFRack){setVals(function(v){return Object.assign({},v,{rack:fn(v.rack||rackSeedOf(route))});});};
-  const itin=vals.itinerary||{days:[blankItinDay()]};
+  /* THE PLAN OPENS ON THE ONE ON FILE (2026-12-24), as pitches, rappels and pins do. It opened on one blank day while an approved plan
+     replaces the whole column, so correcting one figure meant retyping every day, and the summary and "Before you go" note were lost. */
+  const itinSeed=useMemo<Itinerary>(function(){const it=route.itinerary as {days?: unknown[] | null; cal?: string | null; totalNote?: string | null} | null | undefined;return {cal:(it&&it.cal)||"",totalNote:(it&&it.totalNote)||"",days:itinDaysToDraft(it&&it.days) as Itinerary["days"]};},[route.itinerary]);
+  const itin=vals.itinerary||itinSeed;
+  /* Changed means different from what is on file, and holding at least one day: a figure typed and put back is no edit, and an emptied plan is never sent. */
+  const itinChanged=function(){if(!vals.itinerary)return false;const now=itinDraftToStructured(vals.itinerary);return now.days.length>0&&JSON.stringify(now)!==JSON.stringify(itinDraftToStructured(itinSeed));};
   const setItin=function(next: Itinerary){setVals(function(v){return Object.assign({},v,{itinerary:next});});};
   /* `note` is a reserved key alongside the size counters. A researched rack is prose —
      "Typically climbed with no protection on the standard class 3-4 ramp; a rope and light
@@ -545,7 +550,7 @@ export default function SuggestFix({route,onClose,onSubmit,onLog,scrollTo,pendin
      reads exactly what is on the app means the same. Whitespace alone is not an edit either. */
   const _txtField=function(f: SFField){return f.type==="text"||f.type==="long";};const _wsNorm=function(x: unknown){return String(x==null?"":x).replace(/\s+/g," ").trim();};
   const sameAsApp=function(f: SFField){return _txtField(f)&&_wsNorm(vals[f.k])!==""&&_wsNorm(vals[f.k])===_wsNorm(curRefStr(f));};
-  const isFilled=function(f: SFField){return filledStr(f)!==""&&!sameAsApp(f)&&/* The RACK pencil opens the sheet seeded with the rack as it stands. Untouched, that is not an edit: counted as one, a locked rack opened already demanding a reason, and sent the unchanged rack to the queue as a correction (second review, 2026-12-09). */!(f.k==="rack"&&rackSeed0!==null&&JSON.stringify(vals.rack)===rackSeed0);};
+  const isFilled=function(f: SFField){if(f.type==="itinerary")return itinChanged();return filledStr(f)!==""&&!sameAsApp(f)&&/* The RACK pencil opens the sheet seeded with the rack as it stands. Untouched, that is not an edit: counted as one, a locked rack opened already demanding a reason, and sent the unchanged rack to the queue as a correction (second review, 2026-12-09). */!(f.k==="rack"&&rackSeed0!==null&&JSON.stringify(vals.rack)===rackSeed0);};
   const changedFields=FIELDS.filter(function(f){return isFilled(f);});
   const allEmpty=changedFields.every(function(f){return !f.cur||f.cur==="—";});
   const fld: CSSProperties={width:"100%",padding:"9px 11px",borderRadius:9,border:"1px solid "+C.field,background:C.surface,color:C.text,fontSize:14,fontFamily:"inherit",boxSizing:"border-box",outline:"none"};
@@ -669,7 +674,12 @@ export default function SuggestFix({route,onClose,onSubmit,onLog,scrollTo,pendin
     </div>;})}
       {avars.length<MAX_VAR?<button onClick={addAvar} style={{width:"100%",padding:"9px 12px",borderRadius:8,border:"1px dashed "+C.border,background:C.card,color:C.blue,fontSize:12.5,fontWeight:700,cursor:"pointer"}}>{"+ Add another way in"}</button>:null}
     </div>;}
-    if(f.type==="itinerary"){return <ItineraryEditor itin={itin} onChange={setItin}/>;}
+    if(f.type==="itinerary"){const _nDays=(route.itinerary&&route.itinerary.days||[]).length;const _nVers=((route.itinerary as {versions?: unknown[]}|null|undefined)?.versions||[]).length;
+      /* Two plans the page can show that this box does NOT hold: another version of the climb, and another way in's own plan. Say which one is open. */
+      const _main=approachOptions(route).find(function(o: {stored?: boolean}){return !!o.stored;}) as {variant?: {name?: string | null}} | undefined;const _way=_main&&_main.variant&&_main.variant.name;
+      const _notes=[_nDays?"Loaded the "+_nDays+" day"+(_nDays!==1?"s":"")+" already on file. Edit what is wrong and leave the rest.":"",_nVers?"This is the usual plan; its other versions stay as they are.":"",_way?"This plan goes in by "+_way+".":""].filter(Boolean).join(" ");
+      const _txt=function(k: "totalNote"|"cal",label: string,ph: string){return <div style={{marginBottom:8}}>{bivyCap(label)}<textarea ref={fitText} aria-label={"Trip plan: "+label.toLowerCase()} value={String(itin[k]||"")} onChange={function(e){setItin(Object.assign({},itin,{[k]:e.target.value}));}} rows={2} placeholder={ph} style={{...fld,resize:"vertical"}}/></div>;};
+      return <div>{_notes?<div data-plan-loaded="" style={{fontSize:11.5,color:C.textMuted,lineHeight:1.5,marginBottom:8,padding:"8px 8px",background:C.surface,borderRadius:8,border:"1px solid "+C.border}}>{_notes}</div>:null}{_txt("totalNote","Summary","The whole trip in one sentence")}<ItineraryEditor itin={itin} onChange={setItin}/><div style={{height:10}}/>{_txt("cal","Before you go","What a party should know before starting")}</div>;}
     /* One card per site. Every field except the name is optional on purpose: a climber who only
        knows that the water at a camp has dried up should be able to say that without inventing a
        capacity or a permit. Blank means unchanged rather than cleared, the same contract the
