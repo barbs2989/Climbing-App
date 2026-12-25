@@ -118,11 +118,11 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
   else ok("signed out: a name and photos the climber shows do come back");
   for (const col of ["name", "photos", "photo_alts", "location", "gender", "pronouns", "availability", "avail_week", "free_until", "climb_grades",
     "hiking_speed_ft_hr", "discoverable", "account_type", "primary_account_id", "terms_accepted_version", "terms_accepted_at",
-    "pinned_states", "requests_from", "mutuals_visible", "trip_reports_default", "cert_expiry", "certifications"]) {
+    "pinned_states", "requests_from", "crew_invites_from", "mutuals_visible", "trip_reports_default", "cert_expiry", "certifications"]) {
     const r = await as("anon", null, `select "${col}" from profiles limit 1`);
     if (!r.error) fail(`signed out can read profiles.${col}`);
   }
-  ok("signed out: none of the 21 private / signed-in-only columns is readable");
+  ok("signed out: none of the 22 private / signed-in-only columns is readable");
   const star = await as("anon", null, `select * from profiles limit 1`);
   if (!star.error) fail("signed out, select * on profiles still works"); else ok("signed out: select * is refused");
   const filt = await as("anon", null, `select id from profiles where name ilike '%Alice%'`);
@@ -142,11 +142,11 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
     else if (p.location !== "Bellingham, WA" || p.gender !== "genderqueer" || (p.pronouns || []).join() !== "she_her,they_them") fail("B cannot read A's partner-matching columns");
     else ok("B (signed in): A's hidden name and photos are null/empty; partner columns (location, gender, pronouns) read");
   }
-  for (const col of ["name", "photos", "photo_alts", "terms_accepted_version", "pinned_states", "requests_from", "mutuals_visible", "trip_reports_default", "account_type", "primary_account_id"]) {
+  for (const col of ["name", "photos", "photo_alts", "terms_accepted_version", "pinned_states", "requests_from", "crew_invites_from", "mutuals_visible", "trip_reports_default", "account_type", "primary_account_id"]) {
     const x = await as("authenticated", B, `select "${col}" from profiles where id = $1`, [A]);
     if (!x.error) fail(`B can read A's ${col}`);
   }
-  ok("B (signed in): none of the 10 owner-only columns is readable");
+  ok("B (signed in): none of the 11 owner-only columns is readable");
   const blocked = await as("authenticated", C, `select id from profiles where id = $1`, [A]);
   if (blocked.error || blocked.rows.length) fail(`C, blocked by A, still reads A's row: ${JSON.stringify(blocked)}`);
   else ok("C (blocked by A): A's row is still hidden");
@@ -551,6 +551,33 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
   for (const [role, uid] of [["anon", null], ["authenticated", B]]) if (!(await as(role, uid, `select * from data_request_queue('open')`)).error) fail(`${role} can read every climber's data requests through data_request_queue()`);
   if (failures === before) ok("hazard votes and difficulty reads give counts to everyone, a voter's id to nobody; the data request queue refuses a non-admin");
   await db.exec(`delete from hazard_votes where route_id = 'vote_r1'; delete from route_difficulty_ratings where route_id = 'vote_r1'; delete from routes where id = 'vote_r1'`);
+}
+
+// ── 11b. who may invite you to a crew (0687): the setting and a block hold for both ways an invite arrives ──
+{
+  const before = failures;
+  await db.exec(`insert into routes (id, name, discipline, area_id) select 'inv_r1', 'Invite Route', 'trad', min(a.id) from areas a where not exists (select 1 from areas c where c.parent_id = a.id)`);
+  const mk = async (by) => (await db.query(`insert into crews (route_id, created_by) values ('inv_r1', $1) returning id`, [by])).rows[0].id;
+  const byA = await mk(A), byC = await mk(C);
+  const setTo = (v) => db.query(`update profiles set crew_invites_from = $1 where id = $2`, [v, B]);
+  const invite = async () => { const r = await as("authenticated", A, `insert into crew_members (crew_id, user_id, status) values ($1, $2, 'invited')`, [byA, B]); return r.error || "sent"; };
+  const claim = async () => { const r = await as("authenticated", B, `select claim_my_crew_email_invites() as n`); return r.error || r.rows[0].n; };
+  await db.query(`insert into crew_email_invites (crew_id, email, invited_by) values ($1, 'B@example.test', $2)`, [byA, A]);
+  await db.exec(`update auth.users set email_confirmed_at = now() where id = '${B}'`);
+  const say = async (when, dm, n) => { const i = await invite(), c = await claim(); if (!i.includes(dm)) fail(`crew invite, ${when}: "${i}", expected "${dm}"`); if (c !== n) fail(`email crew invite, ${when}: ${c} claimed, expected ${n}`); };
+  await say("set to everyone", "sent", 1);
+  await setTo("friends"); await say("friends only, a stranger", "only takes crew invites from friends", 0);
+  await db.exec(`insert into connections (requester, addressee, status) values ('${A}', '${B}', 'accepted')`);
+  await say("friends only, a friend", "sent", 1);
+  await setTo("nobody"); await say("nobody, a friend", "taking crew invites", 0);
+  const ask = await as("authenticated", B, `insert into crew_members (crew_id, user_id, status) values ($1, $2, 'pending')`, [byC, B]);
+  if (ask.error) fail(`a climber who takes no invites can no longer ask to join a crew: ${ask.error}`);
+  await db.exec(`delete from connections where requester = '${A}' and addressee = '${B}'`);
+  await setTo("everyone"); await db.exec(`insert into blocked_users (blocker, blocked) values ('${B}', '${A}')`);
+  await say("a blocked climber", "cannot be added to your crew", 0);
+  if (!(await as("authenticated", A, `select private.crew_invite_allowed($1, $2)`, [A, B])).error) fail("a climber can ask private.crew_invite_allowed() about anybody");
+  if (failures === before) ok("crew invites: everyone / friends / nobody and a block hold for an invite in the app and by email; asking to join is untouched");
+  await db.exec(`delete from blocked_users where blocker = '${B}'; delete from crews where route_id = 'inv_r1'; delete from routes where id = 'inv_r1'`);
 }
 
 // ── 12. "Download my data" reads every table that holds a climber's rows (2026-12-25) ────────────────
