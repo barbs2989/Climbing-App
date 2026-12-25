@@ -37,8 +37,12 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
    Left for whenever a guard is next touched: its own comment stripper, printer and Chrome starter give way to the
    shared ones in `scripts/lib/`, and the moved-components table in `guard-sources.mjs` is still typed by hand.
 13. Done 2026-12-24 (the 61 indexes were a real cost: 51 dropped, 10 kept because other audits need them).
+14. Done 2026-12-24 (`ListState`, `Switch` and `PopupFrame` in `src/components/`; 64 of 115 pop-up layers and 13 lists use
+    them, the rest as each screen is next touched).
+16. Done 2026-12-24 (the tick-list rosters, the rescue county table and the offline store left the first download: 1,853 kB
+    to 1,735 kB, 567 to 534 kB compressed). What is left in it is mostly `App` itself, item 18.
 
-What is left is the shared loading and pop-up blocks, the shared types and the smaller first download. The largest job, breaking up `App`, is last and needs your decision.
+What is left is the shared types. The largest job, breaking up `App`, is last and needs your decision.
 
 ---
 
@@ -55,18 +59,6 @@ screens it is partly switched off. **Done looks like:** one file of shared descr
 screen. **Size:** medium. **Risk:** low. **Can start now.**
 **Note item:** Add one file of shared TypeScript descriptions for a climb, an area, a crew, a log and a
 profile, and replace the per-file copies a few components at a time.
-
-### 16. First-open download size
-
-The first file a phone downloads is 1,858 kB (565 kB compressed), and 305 of the app's 587 modules load
-before anything shows. Some of that is reference data nobody needs on the first screen: the tick-list rosters
-(75 KB), the search-and-rescue county table (53 KB), the offline store (92 KB).
-
-**Why it matters:** load time at a trailhead on one bar of signal. **Done looks like:** reference tables and
-rarely opened screens load when first needed; 41 screens already do. **Size:** medium. **Risk:** low to
-medium. **Can start now.**
-**Note item:** Cut the first-open download: load the tick-list rosters, the search-and-rescue county table
-and the offline store only when a screen first needs them, and report the before and after sizes.
 
 ### 17. Smaller tidy-ups, when someone is in the area
 

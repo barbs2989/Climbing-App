@@ -67,7 +67,7 @@ process.on("exit", unlock);
 for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { unlock(); process.exit(130); });
 
 const TODAY = "src/components/TodayTab.tsx"; // Home's Pinned states card, lifted out of App in PR61
-const CM = "ClimbMatch.jsx", RD = "RouteDetail.jsx", CORE = "ClimbMatchCore.jsx", HELP = "lib/Help.jsx", DB = "lib/db.js", OFF = "lib/offline.js";
+const CM = "ClimbMatch.jsx", RD = "RouteDetail.jsx", CORE = "ClimbMatchCore.jsx", HELP = "lib/Help.jsx", DB = "lib/db.js", OFF = "lib/offlineStore.js";
 
 const TRIGGER_FILES = ["src/components/ManageAreasSheet.tsx", "src/components/TodayTab.tsx", "src/components/LogbookTab.tsx"];
 const CASES = [

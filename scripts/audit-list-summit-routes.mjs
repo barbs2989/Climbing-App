@@ -13,7 +13,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { SUPABASE_URL, headers as h, anonKey } from "./lib/supabase-env.mjs";
-import { PEAK_ROSTERS } from "../lib/lists.js";
+import { PEAK_ROSTERS } from "../lib/rosters.js";
 
 const CHECK = process.argv.includes("--check");
 const out = process.argv.slice(2).find(a => !a.startsWith("--")) ||
