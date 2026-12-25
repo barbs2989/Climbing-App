@@ -163,6 +163,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   becomes the note (102 mountain routes; `headlineChip`'s third element). A range chip that
   already shows the headline it contains is not replaced. Joke grades imported with a boulder problem
   ("V4 A5+", "5.15d V17 A5+") are data, not display, and are not touched.
+- **A ROCK GRADE UNDER AN ICE HEADLINE IS "ROCK GRADE" (2026-12-24).** `check:grade-parser` runs `iceGradeTile` over six
+  rows: 156 of 6,803 ice and mixed routes store a rock grade in `grade` beside a WI/AI/M grade, and the stats tile called it
+  the *Crux grade*. It cannot see a stored grade that is simply wrong (Cassin Ridge held 5.7; every published source says 5.8).
 - **A BARE OR ± YDS GRADE FROM 5.10 UP SITS ON A / B / C (0466, 2026-11-18).** 5.10-, 5.10 and 5.10+ were all
   stored at 10, below 5.10a, so "5.10c and up" dropped every 5.10+. No official mapping exists; the common reading
   is - ≈ a/b, bare ≈ b/c, + ≈ c/d (Mountain Project forum threads), and a split grade is stored at its FIRST letter
