@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Planted bugs for section 1 of check:a11y-badge-names: a control whose announced name runs two words together
-// ("Nathan BarberAttempt"), because the gap on screen is a margin. Drives Chrome, about a minute a case.
+// ("Nathan BarberAttempt"), because the gap on screen is a margin. Drives Chrome over the whole app and reads the database, so it needs both.
 //   node scripts/oneoff/inject-glued-name-cases.mjs [part of a case name]
 // The report rows this used to edit moved from Overview to the Reports tab, so the joined-up control is planted whole.
 import { runPlantedBugs } from "../lib/planted-bugs.mjs";
