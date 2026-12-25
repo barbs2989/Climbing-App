@@ -5299,12 +5299,13 @@ declare
   v_pref  text;
   v_last  timestamptz;
 begin
-  -- An abandoned pending request (90+ days) in EITHER direction is cleared, not counted against anyone.
+  -- An abandoned or declined request (90+ days old) in EITHER direction is cleared, not counted against anyone.
+  -- The 21-day wait after a decline reads connection_events, not this row, so it still holds.
   perform set_config('app.expiring_request', 'on', true);
   delete from connections
    where least(requester, addressee) = least(new.requester, new.addressee)
      and greatest(requester, addressee) = greatest(new.requester, new.addressee)
-     and status = 'pending' and created_at < now() - interval '90 days';
+     and status in ('pending', 'declined') and created_at < now() - interval '90 days';
   perform set_config('app.expiring_request', '', true);
 
   select requests_from into v_pref from profiles where id = new.addressee;
