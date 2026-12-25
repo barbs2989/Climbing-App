@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { addPartnerArea, removePartnerArea } from "../../lib/db";
+import { okToUnlist } from "../../lib/listing-details.js";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
 export interface ListMeSwitchProps {
@@ -12,6 +13,10 @@ export interface ListMeSwitchProps {
   uid: string;
   /** Whether the climber's own listings hold this place; undefined while they load. */
   listed: boolean | undefined;
+  /** The stored listing, so taking down one with dates, types or a note asks first. */
+  listing?: { disciplines?: unknown; freeFrom?: unknown; note?: unknown } | null;
+  /** profiles.discoverable === false: the account is hidden from partner search, so a listing shows them to nobody. */
+  hidden?: boolean;
   notify?: (msg: string) => void;
 }
 
@@ -19,7 +24,7 @@ export interface ListMeSwitchProps {
    allow them to list themselves in partner search for that area. Also same for peaks." Saving is a private bookmark
    (saved_areas); this switch is the public half — a partner_areas listing, the same write as the area page's Partners
    here card and Partners › Pick an area's List me box, optimistic the same way. A peak is a place since 0456. */
-export default function ListMeSwitch({ areaId, name, C, uid, listed, notify }: ListMeSwitchProps) {
+export default function ListMeSwitch({ areaId, name, C, uid, listed, listing, hidden, notify }: ListMeSwitchProps) {
   const [busy, setBusy] = useState(false);
   const [opt, setOpt] = useState<boolean | null>(null);
   useEffect(() => { setOpt(null); }, [listed, areaId]);
@@ -27,12 +32,13 @@ export default function ListMeSwitch({ areaId, name, C, uid, listed, notify }: L
   const on = opt == null ? listed : opt;
   const toggle = async () => {
     if (busy) return;
+    if (on && !(await okToUnlist(listing, name))) return;
     setBusy(true);
     setOpt(!on);
     try {
       if (on) await removePartnerArea(uid, areaId);
       else await addPartnerArea(uid, areaId, []);
-      if (notify) notify(on ? "No longer listed at " + name : "Listed at " + name + " — climbers searching it in Crews › Find can find you");
+      if (notify) notify(on ? "No longer listed at " + name : "Listed at " + name + (hidden ? ", but you’re hidden from partner search, so nobody sees it yet" : " — climbers searching it in Crews › Find can find you"));
     } catch (e: unknown) {
       setOpt(null);
       if (notify) notify((on ? "Couldn’t remove your listing — " : "Couldn’t list you at " + name + " — ") + ((e && (e as Error).message) || "try again"));
