@@ -48,7 +48,7 @@ npm run check:bottom-panels # a fixed panel at the bottom must RESERVE the space
 npm run check:back-button # the phone's Back button steps back inside the app (lib/backButton.js), and NO sideways swipe changes the page — removed 2026-11-18 (in build)
 npm run check:page-trail # closing a popup returns to the page it was opened from, never the tab underneath — lib/pageTrail.js (in build)
 npm run check:fix-filter # the "you are here" dot on every map (lib/fixFilter.js): which readings count, the dot smooths jitter standing still but keeps up walking, a coarse first fix frames its ring instead of zooming in (in build)
-npm run check:dead-props # props passed or declared but never read (runs in build + CI)
+npm run check:dead-props # props passed or declared but never read, or required by a .tsx component and left out by its .jsx caller (runs in build + CI)
 npm run check:boot # index.html's boot placeholder AND the Help tour still match the real nav
 npm run check:screen-lists # every guard walks EVERY tab the app has, and no tab it hasn't (in build)
 npm run check:icons # the app declares an icon, and every icon it names exists (in build)
