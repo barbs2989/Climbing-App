@@ -8,6 +8,10 @@ node_modules/
 .env.local
 .env
 
+# run logs: a job's result belongs in its README or its undo file (records/undo/). The 486 committed
+# before 2026-12-24 stay as they are.
+*.log
+
 # local-only service key for catalog loads (never commit)
 .env.load
 

@@ -166,6 +166,10 @@ Each rule below is a summary; the linked file has the incidents behind it and th
 - **Run `npm run check:sql -- fix.sql` before handing over any SQL.** The SQL Editor reports
   success for an UPDATE or DELETE that matched zero rows; a wrong id has already destroyed the only
   copy of a route. → [hand-written-sql.md](docs/codebase/hand-written-sql.md)
+- **A new data job uses the shared tools, never its own copy of the careful part.** Changing columns:
+  `runDataJob` in `scripts/lib/data-job.mjs` (previews unless `--apply`, undo file in `records/undo/`, re-read and
+  compared). Merging or deleting a climb or area: `scripts/pipeline/merge-or-delete.mjs`, which asks the database what
+  points at the row. → [supabase-scripts.md](docs/codebase/supabase-scripts.md)
 - **~91% of route ids are derived from the route NAME, not the peak.** Resolve ids through
   `areas` and assert the row's `area_id` before writing; never trust a name-shaped id. `dist_km`
   holds two conventions at once — never normalise it in bulk — and re-importing a legacy state

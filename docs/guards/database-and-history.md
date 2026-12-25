@@ -1657,3 +1657,23 @@ Owner rule: a peak route with rock-climbing pitches (5th class and above) is **a
   - `check:migration-replay` cannot carry this: its stand-in database sets NO default grants, so anon holds nothing there and
     every column-privilege question answers "no".
   **One list may name `partners`: `useMyLogs`** (your own logs, `.eq("user_id", userId)`, 2026-11-23). Section 7 runs every other `climb_logs` list signed out, and this one signed in as its author (`where user_id = auth.uid()`); a list naming `partners` anywhere else, or `useMyLogs` reading anything but its own rows, fails. Injection-tested by adding `partners` to `useUserLogs`. The exception exists because the author's own logbook and edit form need who they climbed with, which 0501 had taken from them along with every other column.
+
+## `check:merge-or-delete` and `check:data-job` — the two ways a job writes to the catalog (2026-12-24)
+
+How to use both tools: [supabase-scripts.md](../codebase/supabase-scripts.md).
+
+- **`check:merge-or-delete`** (in build, offline) runs the REAL SQL of `scripts/lib/merge-or-delete.mjs` in PGlite over a small
+  schema that points at climbs and areas every way the live one does. Why it exists: the merge recipe was pasted into 27
+  migrations and eight jobs typed their own list of tables to check; five of the seven written for climbs left out star
+  ratings, which are deleted with the climb.
+  - **References are found by foreign key AND by column name.** `climb_logs`, `objectives`, `crews`, `user_lists` and
+    `vouches` have no foreign key to `routes`. The script this grew from matched only the name `route_id`, so it never
+    saw `vouches.trip_route_id`. `areas.parent_peak` holds an area id and nothing says so: it is declared in `KINDS.area.soft`.
+  - **Cannot see:** an id inside a JSON value or a link in text. The delete scan reads spelling: a delete whose table name
+    is built from a variable passes it.
+  - `OLD` in the guard is the finished jobs that deleted by hand, frozen; a stale name fails.
+  - Also run once on 2026-12-24 over all 590 migrations replayed, with the live triggers: 27 columns point at a climb,
+    14 at an area; counts and paths followed a fold; the leaf rule refused a mixed one.
+- **`check:data-job`** (in build, offline) drives `scripts/lib/data-job.mjs` against a fake database that can lose a write, fail a
+  re-read, or change a row half way, and `scripts/lib/pins.mjs` (no pin twice, none dropped unsaid: how the Ptarmigan
+  Traverse lost Cascade Pass). It does not force a new one-off to use the helper; that stays a rule, not a guard.

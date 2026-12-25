@@ -122,6 +122,20 @@ table — the default 60 means ~3,400 round trips and takes over ten minutes.
 
 After any batch write, re-read the affected ids and reconcile counts. A 200 is not evidence the data changed.
 
+## Writing a data job (2026-12-24)
+
+**Changing columns on rows: `scripts/lib/data-job.mjs`.** Hand `runDataJob` a plan, `[{ id, expect: { name, area_id }, set: { column: value } }]`.
+A bare run prints every change and stops; `--apply` writes. It checks the whole plan first (one refusal stops everything),
+saves the old values to `records/undo/`, writes one row a second, leaves alone a row somebody changed meanwhile, then
+re-reads every row and exits 1 if anything differs. A trip plan must clear `lib/itineraryShape.js`; a pin list must clear
+`scripts/lib/pins.mjs`, and a pin that is meant to go is named in `dropPins`. Do not type these steps again in a new script.
+
+**Merging or deleting a climb or an area: `scripts/pipeline/merge-or-delete.mjs --plan plan.json`.** Never a hand-written DELETE, and
+never a hand-typed list of tables to check. The preview shows what points at each row. A row anything points at is skipped,
+unless a merge says `"moveRefs": true`, which moves those rows to the keeper. The plan format is at the top of the file.
+
+**Any other job that saves an undo file** gets its path from `undoPath()` in `scripts/lib/undo-file.mjs`. Log files are not committed.
+
 ## The schema document: `SUPABASE_SCHEMA.sql`
 
 `SUPABASE_SCHEMA.sql` at the repo root is the live `public` schema: every table's `CREATE TABLE`

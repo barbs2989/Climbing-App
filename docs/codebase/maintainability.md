@@ -118,7 +118,7 @@ of this audit:
 - **Daily (1 minute):** is the `ops-status` issue open? If it is, it names the red workflow and links its last run. `npm run ops:status` prints the same locally.
 - **Weekly:** `npm run errors:read` (crashes on phones, grouped); merge the grouped Dependabot minor/patch PR once `build` is green; glance at the Supabase dashboard's Database report (Disk IO budget has been exhausted by bulk jobs before).
 - **Per major upgrade:** one PR per package, read its migration guide, run `lint` + `type-check` + the guards that read what it touches.
-- **Before any bulk data job:** the throttle rules in CLAUDE.md, and a rollback JSON first.
+- **Before any bulk data job:** the throttle rules in CLAUDE.md, and `scripts/lib/data-job.mjs`, which saves the undo file first (records/undo/).
 
 ### Owner to-dos this audit could not do (they need the account)
 
