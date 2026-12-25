@@ -12,7 +12,8 @@ import ActionIcon from "../src/components/ActionIcon.tsx";
 // every section was the loudest thing on both pages (2026-10-24).
 // Drawn 28px tall, 32 before (owner, 2026-12-24: "make the edit button slightly smaller"); lib/tapSlop.js
 // still gives it a 44px touch area.
-export const editBtnStyle = (C) => ({ display: "inline-flex", alignItems: "center", gap: 4, minHeight: 28, padding: "3px 8px", borderRadius: 8, border: "1px solid " + C.border, background: "transparent", color: C.text, fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0, whiteSpace: "nowrap" });
+// A blue text link, no box (owner 2026-12-25, the button set: what only opens something is a link). Same 28px height.
+export const editBtnStyle = (C) => ({ display: "inline-flex", alignItems: "center", gap: 4, minHeight: 28, padding: "3px 8px", borderRadius: 8, border: "none", background: "transparent", color: C.blue, fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0, whiteSpace: "nowrap" });
 export const EditPencil = ({ C }) => <span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="log" size={13} color={C.blue} /></span>;
 
 export const EditIconButton = ({ onClick, title, C }) => (
