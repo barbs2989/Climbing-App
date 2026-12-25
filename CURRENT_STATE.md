@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Challenges: sort and show** (owner note, 2026-12-25: "review the whole challenges page ... with sorting and viewing"): the open challenge list sorts *By group*, *Closest to done* or by name and shows *All · In progress · Not started · Done*; the lists browser sorts by type, progress or name; earned badges are newest first and the ones to go nearest first. `src/components/YearChallenges.tsx`, `src/components/Challenges.tsx`.
 - **Availability has room above it on another climber’s profile** (owner note, 2026-12-25): the Availability heading sat right against the *Speed compatibility* box; that box now keeps the same gap below it as every other Overview section. `src/components/FullProfile.tsx`.
 - **Your next climb is no longer a box** (owner note, 2026-12-25): the day in large figures and the climb’s name sit straight on Home, and the row opens the crew. With no climb planned it moves below Find and Jump back in. `src/components/NextClimbCard.tsx`, `TodayTab.tsx`; see [logbook-crews-home.md](docs/features/logbook-crews-home.md).
 - **You choose who can invite you to a crew** (owner, 2026-12-25): Settings › Privacy & safety has Everyone, My friends or Nobody, enforced by the database (0687). It covers invites sent to your email too, where a climber you had blocked could still invite you.
