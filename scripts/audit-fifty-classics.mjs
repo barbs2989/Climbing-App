@@ -25,7 +25,10 @@
 // A route found this way still has to pass the region check below — a name match that crosses
 // states is a collision, not a find.
 import { SUPABASE_URL, headers, anonKey, requireServiceKey, patchRow } from "./lib/supabase-env.mjs";
-import { FIFTY_CLASSICS, routeInList } from "../lib/lists.js";
+import { FIFTY_CLASSICS } from "../lib/rosters.js";
+import { routeInList, loadRosters } from "../lib/lists.js";
+
+await loadRosters();   // the peak lists load on their own; until then no route is on one
 
 const argv = process.argv.slice(2);
 const WRITE = argv.includes("--write");

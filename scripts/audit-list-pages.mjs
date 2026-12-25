@@ -15,7 +15,7 @@
 //   node scripts/audit-list-pages.mjs --list bulgers    # one list
 import fs from "node:fs";
 import { SUPABASE_URL, headers, requireServiceKey } from "./lib/supabase-env.mjs";
-import { PEAK_ROSTERS, FIFTY_CLASSICS } from "../lib/lists.js";
+import { PEAK_ROSTERS, FIFTY_CLASSICS } from "../lib/rosters.js";
 
 const args = process.argv.slice(2);
 const jsonOut = args.includes("--json") ? args[args.indexOf("--json") + 1] : null;

@@ -56,10 +56,10 @@ const CASES = [
   {
     // offline.js was EXEMPT for this join until 2026-10-23; with the exemption gone, its return is a finding.
     name: "the state download regains its areas!inner(path) join",
-    file: "lib/offline.js",
+    file: "lib/offlineStore.js",
     edit: (s) => s.replace('from("routes").select("*").in("area_id", batch)', 'from("routes").select("*, areas!inner(path)").in("area_id", batch)'),
     expect: (r) => r.code !== 0 && /lib\/offline\.js:\d+ areas\(path\) omits `name`/.test(r.out),
-    want: "FAIL naming lib/offline.js — no exemption covers it now",
+    want: "FAIL naming lib/offlineStore.js — no exemption covers it now",
   },
   {
     name: "break the embed pattern so nothing matches",
