@@ -51,6 +51,15 @@ expect("a spare day of zeros is accepted, even as a NEW plan", { days: [{ title:
 expect("a day with no figures is accepted as STORED", { days: [{ title: "Hike out" }] }, null, true);
 expect("...but refused as a NEW plan", { days: [{ title: "Hike out" }] }, { complete: true }, false);
 expect("a schedule stop with no label is refused", { days: [{ title: "Summit day", schedule: [{ time: "5 AM" }] }] }, null, false);
+const V = { name: "One long push", days: [{ title: "Car to car", hours: "14-17", gainFt: 6700 }] };
+const M = { days: [{ title: "Hike in", hours: 5 }, { title: "Summit and out", hours: 10 }] };
+expect("a plan with a researched version is accepted", { ...M, versions: [V] }, null, true);
+expect("a version with no name is refused", { ...M, versions: [{ days: V.days }] }, null, false);
+expect("two versions of one name are refused", { ...M, versions: [V, V] }, null, false);
+expect("a version whose day has no figures is refused, even as STORED", { ...M, versions: [{ name: "Three days", days: [{ title: "Hike out" }] }] }, null, false);
+expect("a prose version is refused", { ...M, versions: ["Day 1: hike in."] }, null, false);
+expect("an empty versions list is refused", { ...M, versions: [] }, null, false);
+expect("versions inside a version are refused", { ...M, versions: [{ ...V, versions: [V] }] }, null, false);
 
 // ── 2. every writer applies it ──
 const writers = [];
