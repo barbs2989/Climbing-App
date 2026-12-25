@@ -1752,7 +1752,8 @@ function crewChatReaders(c){var org=(c&&c._organizerId!=null)?c._organizerId:0;r
    claim for another. */
 function crewChatParticipantLine(n){return n>0?("You + "+n+" climber"+(n===1?"":"s")+" \u00b7 group chat"):"Just you so far \u00b7 nobody else can read this yet";}
 const CREW_ARCHIVE_GRACE_DAYS=3;const CREW_UNSETTLED_GRACE_DAYS=14;
-function isReady(c,hasMessages){return !!(c&&crewAllConfirmed(c)&&(datesAgreed(c)||(c.date&&c.dateForced))&&c.meetPlace&&c.meetTime&&hasMessages);}
+/* `backcountry` adds the safety check, as crewStage's own Ready does: without it the All crews page and the celebration said Ready over a card reading "safety check (0 of 3)" (three-account walk, 2026-12-25). */
+function isReady(c,hasMessages,backcountry){return !!(c&&crewAllConfirmed(c)&&(datesAgreed(c)||(c.date&&c.dateForced))&&c.meetPlace&&c.meetTime&&hasMessages&&(!backcountry||crewInCrew(c).every(function(m){return (c.safetyDone||[]).indexOf(m.climberId)>=0;})));}
 /* THE CREW JOURNEY, ONE DERIVATION (2026-11-14, owner: "guided, not gated"). The crew card shows a
    7-step strip -- Crew, Day, Meet-up, Ready, Climb, Log, Vouch -- and ONE next step. Every step is
    derived here from data the crew already carries; nothing new is stored. Nothing is LOCKED either:

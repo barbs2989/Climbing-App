@@ -28,14 +28,14 @@ const failLines = (out) => out.split("\n").filter((l) => l.startsWith("FAIL") ||
 const CASES = [
   // The real historical defect, restored verbatim.
   { name: "isready-skips-your-row", file: CORE, silent: false,
-    find: "function isReady(c,hasMessages){return !!(c&&crewAllConfirmed(c)&&",
-    repl: 'function isReady(c,hasMessages){return !!(c&&crewInCrew(c).filter(m=>m.climberId!==0).every(m=>m.status==="confirmed")&&',
+    find: "function isReady(c,hasMessages,backcountry){return !!(c&&crewAllConfirmed(c)&&",
+    repl: 'function isReady(c,hasMessages,backcountry){return !!(c&&crewInCrew(c).filter(m=>m.climberId!==0).every(m=>m.status==="confirmed")&&',
     expect: "isReady no longer calls a crew you have not accepted READY" },
 
   { name: "celebration-rederives-it", file: APP, silent: false,
-    find: "var rdy=crewAllConfirmed(c)",
-    repl: 'var rdy=c.members&&c.members.length>0&&crewInCrew(c).every(function(m){return m.status==="confirmed";})',
-    expect: "and so does the celebration" },
+    find: 'return st.ready&&datesAgreed(c)?',
+    repl: 'return crewAllConfirmed(c)&&datesAgreed(c)?',
+    expect: "the celebration reads the card's own steps" },
 
   { name: "vacuous-on-an-empty-crew", file: CORE, silent: false,
     find: "return inC.length>0&&inC.every(function(m){return m.status===\"confirmed\";});",
@@ -55,8 +55,8 @@ const CASES = [
   // The load-bearing negative: sweeping the DATE test in too would make the celebration claim
   // everyone confirmed a day the organiser forced.
   { name: "date-test-swept-in-too", file: APP, silent: false,
-    find: "&&datesAgreed(c)&&!!(c.meetPlace&&c.meetTime)&&(crewMsgs[c.id]||[]).length>0;",
-    repl: "&&(datesAgreed(c)||(c.date&&c.dateForced))&&!!(c.meetPlace&&c.meetTime)&&(crewMsgs[c.id]||[]).length>0;",
+    find: "return st.ready&&datesAgreed(c)?",
+    repl: "return st.ready&&(datesAgreed(c)||c.dateForced)?",
     expect: "it still refuses a FORCED date" },
 
   { name: "chat-requirement-dropped", file: APP, silent: false,

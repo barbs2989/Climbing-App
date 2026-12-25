@@ -66,8 +66,8 @@ const CASES = [
   // expression -- stopped matching. The PROPERTY is unchanged (isReady must ask the requester rule);
   // only where it asks moved. The case below it cuts the shared link, which is the other half.
   { name: "isready", file: "core", expect: "isReady asks the same question",
-    find: 'function isReady(c,hasMessages){return !!(c&&crewAllConfirmed(c)&&',
-    repl: 'function isReady(c,hasMessages){return !!(c&&(c.members||[]).filter(m=>m.climberId!==0).every(m=>m.status==="confirmed")&&' },
+    find: 'function isReady(c,hasMessages,backcountry){return !!(c&&crewAllConfirmed(c)&&',
+    repl: 'function isReady(c,hasMessages,backcountry){return !!(c&&(c.members||[]).filter(m=>m.climberId!==0).every(m=>m.status==="confirmed")&&' },
 
   { name: "shared-link-cut", file: "core", expect: "crewAllConfirmed carries the rule",
     find: 'function crewAllConfirmed(c){var inC=crewInCrew(c);',

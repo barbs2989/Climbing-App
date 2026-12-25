@@ -122,7 +122,7 @@ const READERS = [
   ["core", "crewAllConfirmed carries the rule to both readiness derivations",
     'function crewAllConfirmed(c){var inC=crewInCrew(c);'],
   ["core", "isReady asks the same question",
-    'function isReady(c,hasMessages){return !!(c&&crewAllConfirmed(c)&&'],
+    'function isReady(c,hasMessages,backcountry){return !!(c&&crewAllConfirmed(c)&&'],
   ["app", "the crew-tab quick list denominator",
     'const otherMem=crewInCrew(cr).filter((m: CrewListViewMember)=>m.climberId!==0);'], // CrewListView.tsx since PR61, typed
   ["app", "“Invite X to one of your crews” counts the crew",
@@ -136,7 +136,7 @@ const READERS = [
   ["app", "THE SAFETY BRIEF — a requester's risk answers no longer reach analyzeAlignment",
     'crewInCrew(safetyCrewObj).filter(m=>m.climberId!==0).map(m=>crewMemberById(m.climberId))'],
   ["app", "the “Crew ready!” celebration",
-    'var rdy=crewAllConfirmed(c)'],
+    'var st=crewStageFor(c),read='],
 ];
 for (const [file, what, needle] of READERS) {
   const src = file === "core" ? core : app;
