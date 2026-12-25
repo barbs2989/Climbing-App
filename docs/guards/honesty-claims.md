@@ -1148,7 +1148,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **SEASON AT THE TOP** (`fetchAlpineClimate`): the crag card's five-year archive climate, but read
     at the route's high point (`elevation=` in metres; without it the archive reads the grid cell's
     own height, which on an area coordinate can sit thousands of feet below the summit) and with
-    snowfall. Each month shows high/low and snowfall, or wet days in a month under an inch of snow.
+    snowfall. Each month shows high/low, the share of days under 0.1 in (`dryPct`, 2026-12-24; it
+    was wet days) and snowfall of an inch or more. DRIER PEAKS NEARBY (`lib/backupPeaks.js`) is held here
+    too: which peaks, midnight's rain on the evening before, a gap is never a dry day, and a short answer
+    is refused. The guard cannot see the live request; the section renders nothing without a database.
     Live on 2026-10-07: Baker's summit July 44/25 °F and January 9/−2 °F with 76 in. `monthlyClimate`
     adds a `snow` key ONLY when snowfall was asked for, so a crag's reading is byte-for-byte unchanged.
     The guard stubs `fetch` to prove the archive is asked for the summit's height, not inferred from
