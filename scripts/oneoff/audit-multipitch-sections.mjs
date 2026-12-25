@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 import { fileHref } from "../lib/file-href.mjs";
 // Every route with TWO OR MORE pitches must show a ROUTE BREAKDOWN section and a RAPPELS section, full or
-// empty, on the tab that holds its plan content: Overview on a crag route (trad/sport/toprope/aid/bouldering,
-// which has no Plan tab since #2223), Plan on everything else. An empty one is a headed card with a pencil
+// empty, on its Plan tab (every route has one again since #4238; crag routes drew it on Overview before). An empty one is a headed card with a pencil
 // (EmptySection), never a bare one-line note, so a climber can see the section and fill it in (owner,
 // 2026-10-15, on Castleton Tower's 4-pitch Kor-Ingalls Route).
 //
@@ -56,7 +55,6 @@ await build({
 });
 const _err = console.error; console.error = (...a) => { if (!/useLayoutEffect/.test(String(a[0]))) _err(...a); };
 const { render, dbRouteToCamel, catOf } = require_(out);
-const CRAG = ["trad", "sport", "toprope", "aid", "bouldering"];
 const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, "\n").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").split("\n").map((s) => s.trim()).filter(Boolean).join(" | ");
 // A section is HEADED when its heading comes just before the empty line (the pencil is an icon since the no-emoji rule, so up to two short cells may sit between): "ROUTE BREAKDOWN | ✎ Edit" or, filled,
 // "ROUTE BREAKDOWN" after its Tap-for-detail chip; RAPPELS may read "RAPPELS · 3 rappels" or "3 RAPPELS".
@@ -66,8 +64,7 @@ const HAS_RAPPELS = /(^|\| )[^|]*RAPPELS[^|]*( \||$)/;
 const WALKOFF = /^\s*(?:none|no\b|n\/a|not required|zero|0)\b|walk[- ]?off/i;
 
 function check(route, label, problems, counts) {
-  const crag = CRAG.includes(catOf(route));
-  const tab = crag ? "overview" : "planner";
+  const tab = "planner";
   let t;
   try { t = text(render(route, tab)); } catch (e) { problems.push(`${label} ${route.id}: THREW ${e.message}`); return; }
   counts.rendered++;
@@ -131,21 +128,21 @@ for (const disc of ["trad", "sport", "aid"]) {
   // ...and with NO stored pitch list: since the sport fill, a single-pitch row often carries a one-row
   // pitch_detail, which rightly draws ROUTE BREAKDOWN and would fail every "shows nothing" case below.
   const base = { ...dbRouteToCamel(row), routeFt: 100, pitchDetail: [] };
-  const t1 = text(render(base, "overview"));
+  const t1 = text(render(base, "planner"));
   if (HAS_BREAKDOWN.test(t1)) problems.push(`synthetic ${base.id}: a 1-pitch ${disc} route already shows ROUTE BREAKDOWN`);
   if (HAS_RAPPELS.test(t1)) problems.push(`synthetic ${base.id}: a 1-pitch ${disc} route already shows RAPPELS (it lowers off)`);
   check({ ...base, pitches: 3 }, `synthetic(count 1->3,${disc})`, problems, counts);
-  const t3 = text(render({ ...base, pitches: 0, pitchDetail: [{ pitch: 1, grade: "5.8", lengthM: 30 }, { pitch: 2, grade: "5.9", lengthM: 35 }] }, "overview"));
+  const t3 = text(render({ ...base, pitches: 0, pitchDetail: [{ pitch: 1, grade: "5.8", lengthM: 30 }, { pitch: 2, grade: "5.9", lengthM: 35 }] }, "planner"));
   if (!HAS_RAPPELS.test(t3)) problems.push(`synthetic ${base.id}: pitches=0 with 2 contributed pitches shows no RAPPELS`);
   if (!HAS_BREAKDOWN.test(t3)) problems.push(`synthetic ${base.id}: pitches=0 with 2 contributed pitches shows no ROUTE BREAKDOWN`);
   // NO PITCH COUNT (owner note 2026-11-25): a blank count (0, or a placeholder 1) on a climb longer than a rope
   // reaches is multi-pitch (lib/pitchCount.js multiPitchByLength); one under it stays a single pitch.
   for (const p of [0, 1]) {
-    const tl = text(render({ ...base, pitches: p, routeFt: 600 }, "overview"));
+    const tl = text(render({ ...base, pitches: p, routeFt: 600 }, "planner"));
     if (!HAS_BREAKDOWN.test(tl)) problems.push(`synthetic ${base.id}: pitches=${p} at 600 ft shows no ROUTE BREAKDOWN`);
     if (!HAS_RAPPELS.test(tl)) problems.push(`synthetic ${base.id}: pitches=${p} at 600 ft shows no RAPPELS`);
     if (!/longer than one rope reaches/.test(tl)) problems.push(`synthetic ${base.id}: pitches=${p} at 600 ft does not say why it is multi-pitch`);
-    const ts = text(render({ ...base, pitches: p, routeFt: 200 }, "overview"));
+    const ts = text(render({ ...base, pitches: p, routeFt: 200 }, "planner"));
     if (HAS_BREAKDOWN.test(ts) || HAS_RAPPELS.test(ts)) problems.push(`synthetic ${base.id}: pitches=${p} at 200 ft shows a multi-pitch section`);
   }
 }
