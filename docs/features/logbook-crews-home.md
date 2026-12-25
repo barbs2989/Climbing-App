@@ -81,7 +81,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
 - **Sharing a list** (`ListsManager`'s *Share…*, `onShareList` → App's list share sheet): **Send to a friend in ClimbMatch** first (a chat from you in their Messages), then `ShareVia` (Text, Email, Copy link, More…), then Save as PDF (`printSheet` + `listSheetHtml`, a new tab with *← Back to ClimbMatch*). A list shown on your profile goes as one `?list=` link (`listLink`) that anyone can open, with or without an account; a private one goes as each climb with its own `?route=` link (`listShareText`). In a chat both draw as *Open the list ›* / *Open the climb ›* and open in place.
 - **Who you climbed with is never public** (0501, owner 2026-11-23): signed out, `climb_logs.partners` cannot be read at all, though Everyone reports themselves still can (0273); anon holds SELECT on every other climb_logs column by name, so a new column needs `grant select (<col>) on public.climb_logs to anon` in its migration (`check:profile-privacy` section 7). Other climbers' logs are read with named columns only: `TRIP_REPORT_COLS`, `useClimberReports` (their profile Activity, opened as reports) and `useUserLogs` (the résumé, four columns), never `*`. Your OWN logs come from `useMyLogs`, the one list allowed to name `partners`, read signed in only (2026-11-23: 0501 had narrowed `useUserLogs`, which App also hydrated your own `logs` from, so every write-up, condition and time loaded blank and an edit would have saved the blanks back; `check:log` now reads the hook's select list).
 - **Sharing a trip report** (`TripReport`'s 🔗, 2026-10-22): the sheet offers Share everything (the native share sheet, with photos where the device allows), Copy link, Copy text, Email, Facebook, Instagram (copies the caption) and Download (.txt). The link is `?report=<climb_logs id>`, which App's shared-links effect reads through `fetchTripReportById` (`lib/db.js`) and opens as that report over its climb, as Strava's activity link opens the activity. climb_logs' policy (0273) decides who can open it: anyone, signed out included, for Everyone; friends or the crew for theirs. Anyone else gets a toast saying it is not shared with them, and a failed read says so separately. The sheet says who can open your own report's link. A report kept to Just me (or one with no stored row) links its climb (`?route=`) instead, since nobody else could open it; Strava will not share an "Only you" activity either. It used to link the climb in every case, so a recipient never saw the report they were sent.
-- **Logbook > Challenges**: named tick-lists from `lib/lists.js` (`LISTS`, `routeInList`, `listPeaks`, `peakClimbed`).
+- **Logbook > Challenges**: named tick-lists from `lib/lists.js` (`LIST_ALIASES`, `routeInList`, `listPeaks`, `peakClimbed`).
   The lists and their progress are built by ONE hook, `useCuratedLists` (`ClimbMatchCore.jsx`), which Challenges and Home's `TrackedLists` both call.
   Every list counts every log; an expanded list in your own Logbook (signed in) has a **Show on Home** switch that only decides whether Home shows it
   (`profile_tracked_lists`, 0337, owner-only; `useMyTrackedLists`/`saveMyTrackedLists`; App's `trackedLists`/`toggleTrackedList`).
@@ -94,7 +94,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   over "peak · region", a missing grade left out. All fifty are in the catalog (2026-10-21). **#36 Shiprock is not offered** (`closed: true` on its roster entry, filtered by `fiftyRoutes`): the Navajo Nation has banned climbing there since 1970, so the list counts 49, as the 14ers leave out Mount Bross (2026-11-25).
   Peak lists (2026-10-22): **Colorado Centennials** (`co_cent`, 99 = the 52 fourteeners + 47 thirteeners, Mount Bross excluded as on the
   14ers card), **Adirondack 46** (`adk46`) and **Sierra Peaks Section** (`sps`, 247 active peaks in list order). Their rosters are in
-  `lib/lists.js` (`CO_CENTENNIAL_PEAKS`, `ADK_46_PEAKS`, `SPS_PEAKS`); the summits the catalog lacked were ADDED with a standard route by
+  `lib/rosters.js` (`CO_CENTENNIAL_PEAKS`, `ADK_46_PEAKS`, `SPS_PEAKS`); the summits the catalog lacked were ADDED with a standard route by
   0344 (38 Colorado 13ers, 34 Adirondack peaks) and 0345 (155 Sierra peaks), and list peaks held only as climbing walls got a
   peak-bagger's route, so every entry can be ticked. A roster entry may carry `also`: the face sub-areas of a peak whose climbs sit
   on faces (Half Dome, Cathedral Peak); `peakClimbed` and `routeInList` count a log on any of them.
@@ -474,7 +474,8 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
 | `src/components/ClimbDaysHeatmap.tsx` | `ClimbDaysHeatmap`, the 52-week climbing-days grid |
 | `src/components/LogMonthStrip.tsx` | `LogMonthStrip`, the Logbook's twelve tappable months |
 | `lib/MyAscents.jsx`, `lib/LogAscent.jsx` (no visibility chooser since 2026-10-21: one line names the Settings choice; a new report sends `visibilityFromSetting` and `syncLogToDb` leaves the column out so 0272's insert trigger fills it from the stored setting), `lib/TripReport.jsx`, `lib/tripReportRow.js`, `lib/LogTagConfirmations.jsx` | Completed climbs, logging, trip reports, partner tag confirmation |
-| `lib/lists.js` | `LISTS`, `routeInList`, `listPeaks`, `peakClimbed`, `FIFTY_CLASSICS` (Challenges) |
+| `lib/lists.js` | `LIST_ALIASES`, `routeInList`, `listPeaks`, `peakClimbed`, `loadRosters`, `rostersState` (Challenges) |
+| `lib/rosters.js` | `PEAK_ROSTERS`, `FIFTY_CLASSICS`: the lists' peaks and climbs. Loads after the first screen; until it lands a screen says loading, never 0 |
 | `lib/CrewCard.jsx`, `lib/CrewGearList.jsx` | Crew card, gear list |
 | `lib/ics.js` | `buildIcs`, `downloadIcs` — the agreed day as a calendar file |
 | `src/components/ListMeSwitch.tsx` | `ListMeSwitch`, the List me switch on each saved area and peak in Logbook › Saved |
@@ -488,7 +489,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
 | `src/components/ClimbNameSearch.tsx`, `src/components/ClimbBrowseByArea.tsx` | A climb by name or by browsing (Partners › By Route's box and its *Browse by area*); + Create a crew › By Route |
 | `lib/FloatPlans.jsx`, `lib/GiveVouch.jsx`, `lib/Inbox.jsx`, `lib/NotifPanel.jsx` | Float plans, vouch sheet, messages, notifications |
 | `lib/SafetyTab.jsx` | `SafetyTab` — crew safety check: Team Alignment (server counts for a real crew) and the float plan |
-| `lib/offline.js` | Pinned/downloaded states and route packs |
+| `lib/offline.js` | Pinned/downloaded states and route packs. The door only: `lib/offlineStore.js` holds the store and loads on the first call, `lib/offlineRows.js` the instant helpers |
 | `src/components/TripRecapSheet.tsx` | `TripRecapSheet` — *How did it go?* after a crew's day (0519): each crewmate's outcome, or *We called it off*; `TRIP_OUTCOMES` |
 | `src/components/TripReplySheet.tsx` | `TripReplySheet` — *Your side* of a trip report about you: *I was there* or a note |
 | `lib/db.js` | All hooks and writes named above |

@@ -18,7 +18,10 @@
 // check:overlay-discovery finding 22 modals no guard could open.
 import fs from "node:fs";
 import { anonKey, requireServiceKey, selectAll, selectAllIn } from "./lib/supabase-env.mjs";
-import { LIST_ALIASES, routeInList, listPeaks, FIFTY_CLASSICS } from "../lib/lists.js";
+import { FIFTY_CLASSICS } from "../lib/rosters.js";
+import { LIST_ALIASES, routeInList, listPeaks, loadRosters } from "../lib/lists.js";
+
+await loadRosters();   // the peak lists load on their own; until then no route is on one
 
 // ---- Parse the cards the screen actually renders ------------------------------------------
 // Scoped to the `lists=[...]` array by balancing brackets over RAW source. Not a whole-file

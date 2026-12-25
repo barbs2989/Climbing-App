@@ -8,7 +8,7 @@
 //   npx esbuild scripts/oneoff/parity-route-finder-0369.mjs --bundle --platform=node --format=esm --define:import.meta.env={} --outfile=OUT.mjs && node OUT.mjs rows.json
 // 2026-10-24: 950 rows, all four comparisons 0.
 import fs from "fs";
-import { routeTripKm, routeGainFt } from "../../lib/offline.js";
+import { routeTripKm, routeGainFt } from "../../lib/offlineRows.js";
 import { effDistKm, effDistIsWholeTrip } from "../../lib/outing.js";
 
 const rows = JSON.parse(fs.readFileSync(process.argv[2], "utf8")).rows;
