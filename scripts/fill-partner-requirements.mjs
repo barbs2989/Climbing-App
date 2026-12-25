@@ -21,6 +21,7 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { requireServiceKey, selectAll, patchRow } from "./lib/supabase-env.mjs";
+import { undoPath } from "./lib/undo-file.mjs";
 import { shoutedStrings } from "./lib/shouted-prose.mjs";
 import { sourceIndex, copiedRuns } from "./lib/source-overlap.mjs";
 
@@ -62,7 +63,6 @@ function validate(id, o) {
 const canon = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
 const files = readdirSync(OUT).filter((f) => /^out-.*\.json$/.test(f) && (!ONLY || f === ONLY)).sort();
 const stamp = Date.now();
-const rbDir = fileURLToPath(new URL("./", import.meta.url));
 let wrote = 0, refused = 0, skipped = 0;
 const refusals = [];
 for (const f of files) {
@@ -98,11 +98,11 @@ for (const f of files) {
     const bad = new Map(found.map((x) => [x.id, x]));
     for (const id of [...ok]) if (bad.has(id)) { const b = bad.get(id); refusals.push([id, `${b.kind} (asks ${b.asked} on ${b.grade})`]); refused++; ok.splice(ok.indexOf(id), 1); }
   }
-  const rollback = [];
+  const rollback = [], rollbackFile = DRY || !ok.length ? null : undoPath(`rollback-fill-partner-requirements-${path.basename(f, ".json")}`);
   for (const id of ok) {
     if (DRY) { wrote++; continue; }
     rollback.push({ id, partner_requirements: null });
-    writeFileSync(path.join(rbDir, `rollback-fill-partner-requirements-${stamp}.json`), JSON.stringify(rollback, null, 1));
+    writeFileSync(rollbackFile, JSON.stringify(rollback, null, 1));
     await patchRow("routes", id, { partner_requirements: proposed[id] }, { key, filter: "partner_requirements=is.null" });
     const re = await selectAll("routes", "id,partner_requirements", `id=eq.${encodeURIComponent(id)}`, { key });
     if (canon(re[0].partner_requirements) !== canon(proposed[id])) throw new Error(`${id}: re-read does not match what was written`);
