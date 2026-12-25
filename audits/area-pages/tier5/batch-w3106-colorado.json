@@ -1,0 +1,40 @@
+{
+  "co_skull_crusher_boulder": {
+    "_expect": { "name": "Skull Crusher Boulder", "region": "Colorado" },
+    "blurb": "Skull Crusher Boulder is a granite block on Mount Herman, west of Monument. Its main side is an overhanging face shaped like an arrowhead, and a small cave on the south side holds a few more lines. You will find nine boulder problems from V1 to V6. Superior Nuchal Line at V4, Skull Crusher at V5 and Skull Crusher Center at V6 are among the notable ones.",
+    "review": { "sources": ["https://www.mountainproject.com/area/109635111/skull-crusher-boulder", "https://mountainproject.com/area/109635039/mount-herman", "https://mtnchalet.com/pages/mount-herman-rock-climbing"] }
+  },
+  "co_skull_rock": {
+    "_expect": { "name": "Skull Rock", "region": "Colorado" },
+    "blurb": "Skull Rock is a skull-shaped formation on Palisade Mountain, above Big Thompson Canyon. It takes roughly half an hour of steep gully hiking to get to the base. The rock faces south into full sun, so summer is a poor time for it. There are five trad routes and one top-rope, graded from 5.10 to 5.13b. Thor's Horn is the easiest, The Temple goes at 5.11a, and Skull Fracture is the hardest.",
+    "review": { "sources": ["https://www.mountainproject.com/area/105745930/skull-rock", "https://www.mountainproject.com/area/105746737/palisade-mountain"] }
+  },
+  "co_skully_boulder": {
+    "_expect": { "name": "Skully Boulder", "region": "Colorado" },
+    "blurb": "Skully Boulder is a small block in the Petrified Area of the Sailing Hawks bouldering near Durango, close to the big overhanging Petrified Boulder. Several of its problems work around a chalked scoop and prow in the middle of the face. There are six problems from V3 to V7, most of them near V5, including Molder, Skully and Skull & Crossbones. The Land That Gill Forgot lost rock in 2019, so do not expect it to climb as it once did.",
+    "review": { "sources": ["https://www.mountainproject.com/area/106508887/skully-boulder", "https://thetopo.com/crags/sailing-hawk-boulders/routelist/skully", "https://www.mountainproject.com/area/117136865/petrified-area"] }
+  },
+  "co_skyline_crag": {
+    "_expect": { "name": "Skyline Crag", "region": "Colorado" },
+    "blurb": "Skyline Crag sits high on Blodgett Peak in northwest Colorado Springs, and reaching it means a steep hike that climbs about 2,000 feet. The wall looks southeast, which suits fall, spring and mild winter days better than summer. There are eight routes from 5.7 to 5.12, five sport and three trad, all finishing at bolted anchors. Carry microspikes for the approach gully in winter or spring.",
+    "review": { "sources": ["https://mountainproject.com/area/126881354/skyline-crag", "https://www.mountainproject.com/area/112158493/blodgett-peak", "https://mtnchalet.com/pages/rock-climb-blodgett-peak"] }
+  },
+  "co_slab_boulder": {
+    "_expect": { "name": "Slab Boulder", "region": "Colorado" },
+    "blurb": "Slab Boulder is a quiet, out-of-the-way stop in the McInnis Canyon bouldering near Grand Junction. You hike in and up toward the canyon walls, and the slab hides behind a large square block. It stands about 10 feet tall with only a handful of other boulders around. There are six problems, all between V0 and V1+, so it suits easy slab mileage more than hard climbing.",
+    "review": { "sources": ["https://www.mountainproject.com/area/110236055/slab-boulder", "https://mountainproject.com/area/110234665/mcinnis-canyon-bouldering"] }
+  },
+  "co_slab_rock": {
+    "_expect": { "name": "Slab Rock", "region": "Colorado" },
+    "blurb": "Slab Rock belongs to the Upper Boulderfield, or Bulldog Boulders, on the Aspen side of Independence Pass at a little over 10,000 feet. It sits about level with the road, a very short stroll east along the roadside trail. The climbing runs from slabby to vertical, with a distinct corner and rounded vertical seams. There are six problems from V0 to V4, and Left Seam and Right Flake are the favorites.",
+    "review": { "sources": ["https://www.mountainproject.com/area/106546865/slab-rock", "https://www.mountainproject.com/area/106358058/upper-boulderfield-aka-bulldog-boulders"] }
+  },
+  "co_slab_routes": {
+    "_expect": { "name": "Slab Routes", "region": "Colorado" },
+    "blurb": "Slab Routes is a dark-rock slab at Rifle Arch, north of the town of Rifle, and the first climbing reached on the path that splits left toward the walls. The well-bolted moderates here are popular by local standards. There are seven sport routes from 5.8 to 5.10a, including Methane Mic, Jimboliar and Andy Wants Some Candy. Most of the climbing is single pitch, though a few bolted lines carry on above the anchors.",
+    "review": { "sources": ["https://www.mountainproject.com/area/110018785/slab-routes", "https://mountainproject.com/area/105989803/rifle-arch"] }
+  },
+  "_skipped": {
+    "co_skinner_mountain_boulders": "Location and grades conflict: the crag page places the boulders beside Kelsey Campground near Skinner Mountain (about 8 miles south of Buffalo Creek), while its pin, which equals the input coordinates, is about 8 km north of Skinner Mountain. The input stats also show a V9 that no page supports (likely the 5.9 / V0 Quadruple Cracks)."
+  }
+}
