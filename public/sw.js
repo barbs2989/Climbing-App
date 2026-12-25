@@ -193,7 +193,17 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith(
     fetch(req)
-      .then((res) => {
+      .then(async (res) => {
+        // A DEPLOY REMOVED THIS FILE, AND WE STILL HOLD IT (owner note 2026-12-25; app_errors: 8 "reading 'default'"
+        // crashes in 90 days, every one a tab left open across a deploy). Pages serves only the newest build's
+        // hashed files, so a tab opened before a deploy gets a 404 for the first lazy screen it opens. That tab's
+        // own build was precached above, and a hashed name can only ever be those exact bytes: serve the copy, and
+        // the screen opens with no reload and nothing lost. The copy is gone once any page load has seen the new
+        // build (pruneIfNewDeploy); then the 404 stands and main.jsx's reload answers it as before.
+        if (res && res.status === 404 && url.pathname.includes("/assets/")) {
+          const held = await caches.match(req, { ignoreVary: true });
+          if (held) return held;
+        }
         if (res && res.ok) {
           const copy = res.clone();
           caches.open(SHELL_CACHE).then((cache) => cache.put(req, copy));
