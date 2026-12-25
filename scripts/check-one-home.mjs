@@ -16,6 +16,9 @@ const RULES = [
   { what: "the ticks that are not a completed climb", home: "lib/ticks.js", use: "isCompletedTick / NOT_A_COMPLETION",
     // a list or a lookup naming a fall next to a hang, or a list of the ones that count
     copy: /"?Fell"?(:1)?,\s*"?Hung"?(:1)?,\s*"?Project|"?Redpoint"?:\s*1\b/, allow: [] },
+  { what: "the month names", home: "lib/months.js", use: "MONTHS_SHORT / MONTHS_LONG", copy: /"January",\s*"February"|"Jan",\s*"Feb"/, allow: [] },
+  { what: "how a stored day is written for a climber", home: "ClimbMatchCore.jsx", use: 'dayText(day, "day" | "weekday" | "full" | "long" | "dow" | "dowLong")',
+    copy: /new Date\([^()]*\+ ?"T12:00(:00)?Z?"\)\.toLocaleDateString\(DLOCALE,/, holds: /function dayText\(/, allow: [] },
 ];
 
 let bad = 0;
@@ -33,7 +36,7 @@ for (const f of files) {
   for (const r of rules) lines.forEach((l, i) => { const m = l.match(r.copy); if (m) fail(f + ":" + (i + 1) + " writes out " + r.what + " again (" + m[0] + "). Use " + r.use + " from " + r.home + "."); });
 }
 // each rule still has its home, holding what it is home to
-for (const r of RULES) if (!r.copy.test(fs.readFileSync(r.home, "utf8"))) fail(r.home + " no longer holds " + r.what);
+for (const r of RULES) if (!(r.holds || r.copy).test(fs.readFileSync(r.home, "utf8"))) fail(r.home + " no longer holds " + r.what);
 
 // the distance itself: one degree of latitude, both ways of giving a point, and a known pair
 const near = (a, b, tol, what) => { if (!(Math.abs(a - b) <= tol)) fail(what + ": " + a + ", expected " + b); };

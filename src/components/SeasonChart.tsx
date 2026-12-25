@@ -1,3 +1,4 @@
+import { MONTHS_SHORT } from "../../lib/months.js";
 import { useState } from "react";
 import type { PointerEvent } from "react";
 import { uTempN, C, uTemp, uPrecip } from "../../ClimbMatchCore.jsx";
@@ -29,7 +30,7 @@ export default function SeasonChart({clim,band}: SeasonChartProps){
   const lo=Math.min.apply(null,ms.map(function(m: SeasonMonth){return (uTempN((m.lo)) as number);}).concat([(uTempN((band[0])) as number)]))-3,hi=Math.max.apply(null,ms.map(function(m: SeasonMonth){return (uTempN((m.hi)) as number);}).concat([(uTempN((band[1])) as number)]))+3;
   const y=function(v: number){return 4+(1-(v-lo)/(hi-lo))*(H-8);};
   const fitCol: Record<string, string>={prime:C.green,good:C.amber,off:C.borderHi};
-  const NAMES=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const NAMES=MONTHS_SHORT;
   const curM=new Date().getMonth();
   const fits=ms.map(function(m: SeasonMonth){return monthFit(m,band);});
   const prime=NAMES.filter(function(_: string,i: number){return fits[i]==="prime";}),good=NAMES.filter(function(_: string,i: number){return fits[i]==="good";});

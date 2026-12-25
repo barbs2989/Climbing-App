@@ -1,4 +1,4 @@
-import { C, DLOCALE } from "../../ClimbMatchCore.jsx";
+import { dayText, C } from "../../ClimbMatchCore.jsx";
 import { crewStepLine } from "../../lib/inboxOrder.js";
 
 /** One step of crewStage() (ClimbMatchCore): the crew card's 7-step journey. */
@@ -39,7 +39,7 @@ const NEXT: Record<string, { label: string; k: string | null }> = {
 };
 
 function fmtDay(d: string): string {
-  try { return new Date(d + "T12:00:00").toLocaleDateString(DLOCALE, { weekday: "short", month: "short", day: "numeric" }); } catch (_e) { return d; }
+  return dayText(d,"weekday");
 }
 
 /* THE CREW CHAT'S PLAN STRIP (owner 2026-12-02, grill session: Messages is for getting a climb organised). Pinned

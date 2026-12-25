@@ -2,7 +2,7 @@ import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { POP_BACK, POP_CLOSE } from "../../lib/popupChrome.js";
 import { clickable } from "../../lib/clickable";
 import Av from "./Av.tsx";
-import { pubName, C, DLOCALE } from "../../ClimbMatchCore.jsx";
+import { dayText, pubName, C } from "../../ClimbMatchCore.jsx";
 import ActionIcon from "./ActionIcon.tsx";
 import MessageRow from "./MessageRow.tsx";
 import TypingIndicator from "./TypingIndicator.tsx";
@@ -10,7 +10,7 @@ import ChatComposer, { type ChatSendOpts } from "./ChatComposer.tsx";
 import { useFocusMessage } from "../../lib/useFocusMessage.js";
 
 function fmtDay(d: string): string {
-  try { return new Date(d + "T12:00:00").toLocaleDateString(DLOCALE, { weekday: "short", month: "short", day: "numeric" }); } catch (_e) { return d; }
+  return dayText(d,"weekday");
 }
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 import type { ChatMessage, ReactKey } from "./MessageRow.tsx";

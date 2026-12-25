@@ -8,7 +8,7 @@ import { DRY_DAY_IN } from "../../lib/conditionsScore.js";
 import { HEAD, MUTED, RETRY } from "../../lib/alpineConditionsShared.js";
 import CardHead from "./CardHead.tsx";
 import LoadingRows from "./LoadingRows.tsx";
-import { C, DLOCALE, uDistMiN, uDistMiUnit, uPrecip } from "../../ClimbMatchCore.jsx";
+import { dayText, C, uDistMiN, uDistMiUnit, uPrecip } from "../../ClimbMatchCore.jsx";
 
 /* DRIER PEAKS NEARBY: a backup for a wet week. Asked for by a tap, never on opening the tab: it is up to 51 points of
    forecast. It compares rain and snow ONLY, and says so; the pure rules are lib/backupPeaks.js. */
@@ -48,7 +48,7 @@ export default function BackupPeaks({ pt, onOpenArea }: BackupPeaksProps) {
   const { own, peaks } = wx.data, read = peaks.filter(function (p) { return p.week; });
   if (!own) return <div>{head}<div style={MUTED}>{"No peak far enough away for different weather is on file within " + far(BACKUP_MI) + "."}</div></div>;
   const n = own.days.length, best = drierPeaks(own, read).slice(0, SHOW);
-  const dayName = function (date: string) { return new Date(date + "T12:00:00Z").toLocaleDateString(DLOCALE, { weekday: "short", timeZone: "UTC" }); };
+  const dayName = function (date: string) { return dayText(date,"dow"); };
   return <div>{head}
     <div style={{ fontSize: 13, color: C.text, lineHeight: 1.5 }}>{own.dry === n ? "Every one of the next " + n + " days is forecast dry on this climb." : "This climb: " + own.dry + " of the next " + n + " days forecast dry."}</div>
     {best.length ? best.map(function (p) {

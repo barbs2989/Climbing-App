@@ -6,11 +6,12 @@
 // event the group. One timeline under day headers, from today on, read from lib/calendarAgenda.js;
 // the month grid above it (website AND phone) reads the same list. Nothing is created here: the
 // "+ Create an event" button left with this redesign (events are a group's, made on its Events tab).
+import { MONTHS_SHORT } from "./months.js";
 import { useState } from "react";
 import { glowCard } from "./accents.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { clickable } from "./clickable";
-import { C, DLOCALE, SZ2, daysUntil } from "../ClimbMatchCore.jsx";
+import { dayText, C, SZ2, daysUntil } from "../ClimbMatchCore.jsx";
 import Lbl from "../src/components/Lbl.tsx";
 import ActionIcon from "../src/components/ActionIcon.tsx";
 import DiscBadges from "../src/components/DiscBadges.tsx";
@@ -21,9 +22,9 @@ import Chevron from "../src/components/Chevron.tsx";
 import EmptyState from "../src/components/EmptyState.tsx";
 import { downloadIcs } from "./ics.js";
 
-const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const fD = (d) => { try { return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{weekday:"long",month:"short",day:"numeric"}); } catch (e) { return d; } };
-const fShort = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString(DLOCALE, { weekday: "short", month: "short", day: "numeric" }); } catch (e) { return d; } };
+const MON = MONTHS_SHORT;
+const fD = (d) => dayText(d, "longDay");
+const fShort = (d) => { return dayText(d,"weekday"); };
 const fT = (t) => { if (!t) return ""; const s = String(t); if (s.indexOf(":") < 0) return s; const p = s.split(":"); let H = +p[0]; if (isNaN(H)) return s; const ap = H >= 12 ? "PM" : "AM"; H = H % 12 || 12; return H + ":" + (p[1] || "00") + " " + ap; };
 const rel = (d) => { const n = daysUntil(d); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : "In " + n + " days"; };
 const addBtn = { flexShrink: 0, margin: "3px 0 3px auto", minHeight: 44, padding: "0 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8 };

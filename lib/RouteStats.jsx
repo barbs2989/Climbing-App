@@ -1,4 +1,5 @@
-import { ADDR_GRADES, ADDR_YDS, C, DLOCALE, SL, SUB_LABEL, realProfileId, FALLBACK_AV } from "../ClimbMatchCore.jsx";
+import { MONTHS_LONG } from "./months.js";
+import { dayText, ADDR_GRADES, ADDR_YDS, C, DLOCALE, SL, SUB_LABEL, realProfileId, FALLBACK_AV } from "../ClimbMatchCore.jsx";
 import { useRouteStats } from "./db.js";
 import { GRADE_VOTE_MIN, gradeVoteScale, gradeVoteSummary } from "./gradeVotes.js";
 import Chevron from "../src/components/Chevron.tsx";
@@ -19,7 +20,7 @@ import { clickable } from "./clickable";
    route's social numbers live: the header strip is gone, its "viewing now" moved here, and 0535 adds
    how it was climbed, the summit rate, why parties turned back, and typical car-to-car and party size. */
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
-const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTH_NAMES = MONTHS_LONG;
 const n = (v) => Number(v || 0).toLocaleString(DLOCALE);
 const plural = (v, one, many) => n(v) + " " + (Number(v) === 1 ? one : many);
 /* How many of those climbers did it in the past 12 months (0371): a lifetime count alone cannot say
@@ -93,7 +94,7 @@ export default function RouteStats({ routeId, disc, cragOnly, onOpenPartners, li
   const raters = stars.reduce((a, b) => a + b, 0), topStar = Math.max(1, ...stars);
   const months = Array.isArray(s.sends_by_month) ? s.sends_by_month.map(Number) : [];
   const dated = months.reduce((a, b) => a + b, 0), topMonth = Math.max(1, ...months);
-  const last = s.last_climbed ? new Date(s.last_climbed + "T12:00:00").toLocaleDateString(DLOCALE, { month: "short", day: "numeric", year: "numeric" }) : null;
+  const last = s.last_climbed ? dayText(s.last_climbed,"full") : null;
   const sendWord = cragOnly ? "Sends" : "Sends / summits";
   /* 0535. The two medians come back only when three or more logs carry the figure, so neither can
      be one climber's own private time; the summit rate counts only logs that ANSWERED the question. */

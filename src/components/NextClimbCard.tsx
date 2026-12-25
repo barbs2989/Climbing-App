@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { C, DLOCALE } from "../../ClimbMatchCore.jsx";
+import { dayText, C, DLOCALE } from "../../ClimbMatchCore.jsx";
 import { BTN, BTN_SECONDARY, SOLID_FILL } from "../../lib/buttonStyles.js";
 import { HERO_SHEEN } from "../../lib/ScreenHero.jsx";
 import ActionIcon from "./ActionIcon.tsx";
@@ -100,7 +100,7 @@ function Head({ tile, title, children }: { tile: ReactNode; title: string; child
   </div>;
 }
 
-const fmtDay = (when: string) => new Date(when + "T12:00:00").toLocaleDateString(DLOCALE, { weekday: "short", month: "short", day: "numeric" });
+const fmtDay = (when: string) => dayText(when,"weekday");
 
 /**
  * YOUR NEXT CLIMB (owner 2026-12-02, PR 4 of the Crews redesign: the crew, a plan, is the unit, so Home leads with the

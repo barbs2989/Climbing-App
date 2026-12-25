@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { SOLID_FILL, SOLID_LEDGE } from "../../lib/buttonStyles.js";
 import { addRouteListing, removeRouteListing, saveRouteListing } from "../../lib/db";
 import { CARD, EYEBROW } from "../../lib/cardStyles.js";
-import { DLOCALE, localYmd } from "../../ClimbMatchCore.jsx";
+import { dayText, localYmd } from "../../ClimbMatchCore.jsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
 /** One of the climber's own route listings (0489), as `useMyRouteListings` hands it back. */
@@ -26,7 +26,7 @@ export interface ListMeOnRouteBoxProps {
   notify?: (msg: string) => void;
 }
 
-const fmtDay = (d: string) => { try { return new Date(d + "T12:00:00").toLocaleDateString(DLOCALE, { month: "short", day: "numeric" }); } catch { return d; } };
+const fmtDay = (d: string) => { return dayText(d,"day"); };
 /** "Free Nov 28–30", or "" for a listing with no window. */
 export const routeListingWindow = (l: { freeFrom?: string | null; freeTo?: string | null } | null | undefined) => (l && l.freeFrom && l.freeTo) ? (l.freeFrom === l.freeTo ? "Free " + fmtDay(l.freeFrom) : "Free " + fmtDay(l.freeFrom) + "–" + fmtDay(l.freeTo)) : "";
 

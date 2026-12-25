@@ -5,7 +5,7 @@ import { clickable } from "./clickable";
 import { searchMatches } from "./search";
 import { useProfilesByIds, useMessageSearch } from "./db";
 import { useEffect, useRef, useState } from "react";
-import { C, DLOCALE, FALLBACK_AV, ME, ROUTES, SZ5, crewPlace, crewSize, localYmd, onImgErr, pubFirst, pubName } from "../ClimbMatchCore.jsx";
+import { dayText, C, DLOCALE, FALLBACK_AV, ME, ROUTES, SZ5, crewPlace, crewSize, localYmd, onImgErr, pubFirst, pubName } from "../ClimbMatchCore.jsx";
 import { photoThumb } from "./photoThumb";
 import { orderInbox, crewStepLine, sharedRouteOf, dmClimbOf, dmClimbLine } from "./inboxOrder.js";
 import SwipeRow from "../src/components/SwipeRow.tsx";
@@ -76,7 +76,7 @@ export default function Inbox({restrictedIds,dmUnavailable,crewUnavailable,dmLoa
   const hitPerson=function(id){return ((hitPeopleQ.data||[]).find(function(x){return String(x.id)===String(id);}))||null;};
   /* COMING UP (owner 2026-12-02): a crew still ahead is listed whether or not anyone has written yet -- organising it is what Messages is for. */
   const _activeSet=new Set(activeCrews||[]);const today=localYmd();
-  const fD=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{weekday:"short",month:"short",day:"numeric"});}catch(e){return d;}};
+  const fD=d=>{return dayText(d,"weekday");};
   const dmIds=Object.keys(msgs||{}).filter(id=>(msgs[id]||[]).length>0);
   const _realDmIds=dmIds.filter(id=>!/^\d+$/.test(id));const dmProfilesQ=useProfilesByIds(_realDmIds);
   /* A THREAD IS DROPPED BELOW UNTIL ITS SENDER'S PROFILE ARRIVES (dmThreads filters on `c`), and the

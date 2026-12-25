@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, DLOCALE } from "../../ClimbMatchCore.jsx";
+import { dayText, C } from "../../ClimbMatchCore.jsx";
 import { useCrewSharePreview } from "../../lib/db.js";
 
 export interface CrewShareCardProps {
@@ -27,7 +27,7 @@ interface CrewPreview {
 }
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
-const fmtDay = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(DLOCALE, { weekday: "short", month: "short", day: "numeric" });
+const fmtDay = (d: string) => dayText(d,"weekday");
 
 /**
  * A crew someone shared by link (0381; owner decisions 2026-10-28, Gora audit): drawn at the top of
