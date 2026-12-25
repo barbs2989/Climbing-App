@@ -31,6 +31,7 @@ import { TEXT_TAP } from "./buttonStyles.js";
 import { loadLeaflet, applyBaseLayer, BaseLayerToggle, tipText, useFollowMe, LocateButton } from "./mapKit";
 import { useActiveFires, useFirePerimeters, useFireWeather, useHeat, HEAT_MIN_ZOOM, HEAT_HOURS, fmtHoursAgo, useSmokeWindow, smokeHours, smokeTileUrl, fmtSmokeHour, SMOKE_BANDS, SMOKE_MAX_NATIVE_ZOOM, fireColor, fireLevel, fmtAcres, fmtContained, fmtDiscovered, fmtEnds, fmtStarts, zoneInEffect, topFireZone, fireDistMi, useFiresNear, NEAR_ROUTE_KM, fireIsCurrent, fireNearPlace, fmtReported } from "./fire";
 import FireAlertSheet from "./FireAlertSheet";
+import { KM_PER_MI } from "./unitFactors.js";
 import Chevron from "../src/components/Chevron.tsx";
 
 const Z = 3000;
@@ -171,7 +172,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
   // map is ~20 mi from middle to top, less than the reach of a large fire, so "none near" read off the view would
   // be a claim about ground nobody looked at. One rule with the route's own panel (fireMatters).
   const span = (focus && focus.spanMi) || 0;
-  const nearQ = useFiresNear(focus && show.fires ? focus : null, NEAR_ROUTE_KM + Math.round(span * 1.609344));
+  const nearQ = useFiresNear(focus && show.fires ? focus : null, NEAR_ROUTE_KM + Math.round(span * KM_PER_MI));
   const nearData = nearQ.data;
   const near = useMemo(() => ((nearData && nearData.fires) || NO_ITEMS).filter(f => fireIsCurrent(f) && fireNearPlace(f, span)), [nearData, span]);
   const [farOpen, setFarOpen] = useState(false);
@@ -556,8 +557,8 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
           stays on the row, since it is a control and not an explanation, and a failed smoke read is said unfolded. */}
       {mapFail ? null : (
         <div style={{ flexShrink: 0, borderTop: "1px solid " + C.border, background: C.surface, fontSize: 11, color: C.textSub }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 12px", minHeight: 44, boxSizing: "border-box" }}>
-            <button onClick={() => setKeyOpen(o => !o)} aria-expanded={keyOpen} style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 36, padding: "0 4px", border: "none", background: "none", color: C.text, fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Map key<Chevron open={keyOpen} size={13} color={C.textMuted} /></button>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "0 12px", minHeight: 44, boxSizing: "border-box" }}>
+            <button onClick={() => setKeyOpen(o => !o)} aria-expanded={keyOpen} style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44, padding: "0 4px", border: "none", background: "none", color: C.text, fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Map key<Chevron open={keyOpen} size={13} color={C.textMuted} /></button>
             {show.smoke ? (
               <div style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 8 }}>
                 <span style={{ minWidth: 0, textAlign: "right" }}>{smokeAt != null ? "Smoke forecast, " + fmtSmokeHour(smokeAt, locale) : "Smoke forecast"}</span>
