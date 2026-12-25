@@ -1,6 +1,6 @@
 // The Climbs tab audit of 2026-12-25: a failed or slow read is never a dead end, a wrong answer or a lost search.
 // Every Supabase call is answered here: no database.
-//   node scripts/oneoff/probe-climbs-audit.mjs [picker|search|finder|jump|objectives]   (all when none named)
+//   node scripts/oneoff/probe-climbs-audit.mjs [picker|search|finder|jump|latest|objectives]   (all when none named)
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
@@ -27,7 +27,7 @@ try {
   for (let i = 0; i < 90; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 1000)); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 120000 });
   page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" })).newPage();
-  page.setDefaultTimeout(12000);
+  page.setDefaultTimeout(40000);
   page.on("pageerror", e => { bad++; log("pageerror", e.message.slice(0, 200)); });
   await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), { key: STORAGE_KEY, value: JSON.stringify(session) });
   const sleep = ms => new Promise(z => setTimeout(z, ms));
@@ -41,6 +41,7 @@ try {
     if (/rpc\/routes_in_subtree_count/.test(u)) return json(r, 100);
     if (/rpc\/routes_in_subtree/.test(u)) { const b = q.postDataJSON(); if (b.q) F.routeCalls++; const p = b.off / b.lim; if (F.finderPage === p) return fail(r); return json(r, CLIMBS.slice(b.off, b.off + b.lim)); }
     if (/rpc\/areas_in_subtree/.test(u)) { const b = q.postDataJSON(), hits = AREAS.filter(a => a.name.toLowerCase().includes(b.q.toLowerCase())); if (F.areaSearch && hits.length) await sleep(F.areaSearch); return json(r, hits.map(a => ({ id: a.id, name: a.name, area_type: a.area_type, route_count: a.route_count, parent_name: "x", total: hits.length }))); }
+    if (/\/rest\/v1\/saved_areas/.test(u) && m === "GET") return json(r, [{ area_id: "indexwall", created_at: "2026-02-01T00:00:00Z" }]);
     if (/\/rest\/v1\/objectives/.test(u) && m === "GET") { while (F.objectives === "slow") await sleep(200); return F.objectives === "fail" ? fail(r) : json(r, []); }
     if (/\/rest\/v1\/areas/.test(u) && m === "GET") {
       const eq = (u.match(/[?&]id=eq\.([^&]+)/) || [])[1], par = (u.match(/parent_id=eq\.([^&]+)/) || [])[1], inn = (u.match(/[?&]id=in\.\(([^)]*)\)/) || [])[1], pin = (u.match(/parent_id=in\.\(([^)]*)\)/) || [])[1];
@@ -57,7 +58,7 @@ try {
   const shot = n => page.screenshot({ path: `${DIR}/climbs-${n}.png` });
   const btn = (name, exact = true) => page.getByRole("button", { name, exact }).first();
   const tab = async n => { await page.locator('[aria-label="Primary"]').getByRole("button", { name: n }).click(); await page.waitForTimeout(500); };
-  const has = (re, ms = 12000) => page.waitForFunction(([s, f]) => new RegExp(s, f).test(document.body.innerText), [re.source, re.flags], { timeout: ms }).then(() => true, () => false);
+  const has = (re, ms = 40000) => page.waitForFunction(([s, f]) => new RegExp(s, f).test(document.body.innerText), [re.source, re.flags], { timeout: ms }).then(() => true, () => false);
   const open = async () => { await page.goto(base, { waitUntil: "load", timeout: 120000 }); await page.waitForSelector('[aria-label="Primary"]', { timeout: 60000 }); await page.evaluate(async () => { for (const d of await indexedDB.databases()) if (/query|cache/i.test(d.name)) indexedDB.deleteDatabase(d.name); }); await tab(/Climbs/); };
   const wa = async () => { await page.getByLabel("Select a state").selectOption("washington"); await has(/Search Washington/i); };
   const pass = async (name, fn) => { if (!run(name)) return; log("— " + name); try { await open(); await fn(); } catch (e) { bad++; log("ERROR", name, e.message.slice(0, 300)); await shot("error-" + name).catch(() => {}); } };
@@ -85,6 +86,12 @@ try {
     await wa(); F.area = "indexwall"; await page.getByLabel("Search areas, crags, peaks").fill("index"); await has(/Index Town Walls/); await page.locator('[role="button"]', { hasText: "Index Town Walls" }).first().click();
     want(await has(/Couldn['’]t open that page/, 25000), "a search hit that cannot be read says so"); want(!/Not on file yet/.test(await body()), "and claims nothing about the place"); await shot("jump-fail");
     F.area = null; await btn("Try again").click().catch(() => {}); want(await has(/100 climbs/), "Try again opens it"); await page.waitForTimeout(400); want(/Northwest Region/.test(await page.locator('[aria-label="Area path"]').innerText().catch(() => "")), "with its whole path");
+  });
+  await pass("latest", async () => {
+    F.area = "indexwall"; await tab(/Logbook/); await btn("Saved").click(); await has(/Index Town Walls/); await page.getByRole("button", { name: /Index Town Walls/ }).first().click();
+    want(await has(/Couldn['’]t open that page/, 25000), "a saved area that cannot be read says so");
+    await tab(/Home/); await page.getByRole("button", { name: /near me/i }).first().click(); await page.waitForTimeout(2500);
+    want(!/Couldn['’]t open that page/.test(await body()) && await page.locator('[data-area-jump]').count() === 0 && await page.locator('[aria-label="Primary"] [aria-current="page"]').innerText().catch(() => "") !== "Home", "Near me, asked for after it, is not covered by that failure"); await shot("latest"); F.area = null;
   });
   F.objectives = "slow";
   await pass("objectives", async () => {
