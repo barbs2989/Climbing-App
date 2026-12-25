@@ -162,7 +162,7 @@ const PROMISES = [
   { control: "Show my real name publicly",
     re: /your username,? or (?:your )?real name|your real name if you choose|choose(?:s)? (?:to show )?your real name/i },
   { control: "Toggle online status", re: /online status/i },
-  { control: "Who can invite you to a crew", re: /who can invite you|crew invites? settings?/i },
+  { control: "Who can invite you to a crew", re: /who can invite you|crew invites? settings?/i }, // offered since 0687
 ];
 
 /* A control leaves the gated set TWO ways and they need opposite treatment. The first version of

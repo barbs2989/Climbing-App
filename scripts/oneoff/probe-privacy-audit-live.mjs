@@ -34,6 +34,18 @@ try {
   }
   want((await api("/rest/v1/rpc/objectives_of_user", { method: "POST", body: { p_user: A.id } })).status >= 400, "signed out, objectives are refused");
   want((await api("/rest/v1/rpc/data_request_queue", { jwt: B.jwt, method: "POST", body: { p_status: "open" } })).status >= 400, "a climber cannot read the data request queue");
+  // 1b. who can invite you to a crew (0687): the setting, a stranger, and the email path
+  const crew = (await api("/rest/v1/crews", { jwt: A.jwt, method: "POST", body: { route_id: ROUTE, created_by: A.id, private: true }, headers: { Prefer: "return=representation" } })).body;
+  const cid = Array.isArray(crew) && crew[0]?.id; want(!!cid, "a crew is made", crew);
+  const invite = () => api("/rest/v1/crew_members", { jwt: A.jwt, method: "POST", body: { crew_id: cid, user_id: B.id, status: "invited" } });
+  const claim = () => api("/rest/v1/rpc/claim_my_crew_email_invites", { jwt: B.jwt, method: "POST", body: {} });
+  const setTo = (v) => api("/rest/v1/profiles?id=eq." + B.id, { jwt: B.jwt, method: "PATCH", body: { crew_invites_from: v } });
+  want((await setTo("friends")).status < 300, "a climber saves who can invite them");
+  const i1 = await invite(); want(i1.status >= 400 && /only takes crew invites from friends/.test(i1.body?.message || ""), "friends only: a stranger's invite is refused, with the reason", i1);
+  await api("/rest/v1/crew_email_invites", { jwt: A.jwt, method: "POST", body: { crew_id: cid, email: B.email, invited_by: A.id } });
+  const c1 = await claim(); want(c1.body === 0, "friends only: a stranger's email invite does not arrive", c1);
+  await setTo("nobody"); const i2 = await invite(); want(i2.status >= 400 && /taking crew invites/.test(i2.body?.message || ""), "nobody: refused", i2);
+  await setTo("everyone"); const c2 = await claim(); want(c2.body === 1, "everyone: the email invite arrives", c2);
   // 2. the export's reads, as the app sends them
   const reads = await Promise.all(EXPORT_TABLES.map(async ([t, own, sort, cols]) => {
     const val = own[0] === "climber_email" ? A.email : A.id, f = own.length === 1 ? `${own[0]}=eq.${encodeURIComponent(val)}` : `or=(${own.map((c) => c + ".eq." + val).join(",")})`;
