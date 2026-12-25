@@ -24,7 +24,7 @@ const CASES = [
   {
     name: "the honesty line is deleted — an unplaced pin looks identical to a placed one",
     file: "wl",
-    edit: (s) => s.replace(/\{placed\?null:<div style=\{\{fontSize:11,color:C\.textMuted,marginTop:6,lineHeight:1\.45\}\}>No coordinate on file[^<]*<\/div>\}/, "{null}"),
+    edit: (s) => s.replace(/\{placed\?null:<div style=\{\{fontSize:11,color:C\.textMuted,marginTop:8,lineHeight:1\.45\}\}>No coordinate on file[^<]*<\/div>\}/, "{null}"),
     expect: "fail",
   },
   {
