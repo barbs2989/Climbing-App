@@ -1,9 +1,9 @@
 #!/bin/bash
 # Apply region batches through the shared DB slot. Run from the worktree root.
-#   DONE=<file> LOG=<file> bash audits/area-pages/regions/tools/apply-regions.sh 001 002 ...
+#   SLOT=<your own name> DONE=<file> LOG=<file> bash audits/area-pages/regions/tools/apply-regions.sh 001 002 ...
 # Remembers finished batches in $DONE; a batch the apply refuses entries in is still marked done (refusals are
 # grepped from $LOG and reworded by hand, then re-applied as their own run).
-SLOT=area-pages-regions-t5
+SLOT=${SLOT:?set SLOT to a name no other session uses}
 DONE=${DONE:-/tmp/regions.done}; LOG=${LOG:-/tmp/regions.log}
 touch "$DONE"
 node ~/dev/db-throttle/dbslot.mjs acquire $SLOT >> "$LOG" 2>&1
