@@ -66,7 +66,7 @@ try {
     for (const t of ["Skills", "Vouches", "Objectives"]) { await tabTo(OWN, t); await shot("own-" + t); log("--- own " + t + "\n" + (await text(OWN)).slice(-500)); }
     want(/Index warm-ups/.test(await text(OWN)), "your own Objectives tab lists your public list, as others see it");
     await tabTo(OWN, "Overview"); await page.getByRole("button", { name: /climbing résumé/ }).first().click(); await page.waitForTimeout(2000); await shot("resume");
-    const r = await text('[role="dialog"][aria-label="Climbing resume"]'); log("--- résumé\n" + r); want(/Ice\s/.test(r) && /Bouldering/.test(r), "the résumé names every discipline");
+    const r = await text('[role="dialog"][aria-label="Climbing resume"]'); log("--- résumé\n" + r); want(/Ice\s/.test(r) && /Bouldering/.test(r), "the résumé names every discipline"); want(!/solo/i.test(r), "a climb with no partner tagged is not called solo");
   }
   if (run("edit")) {
     await openOwn(); const ed = '[role="dialog"][aria-label="Edit profile"]', gone = async () => (await page.locator(ed).count()) === 0, asks = async () => (await page.getByRole("alertdialog").count()) > 0;
