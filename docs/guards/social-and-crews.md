@@ -216,11 +216,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     a single run was wasted. It is exact here only because the probe's wiring failures carry a
     `[wiring]` marker so a failure never reads as its own pass — the sibling suite cannot use the
     check for exactly that reason and says so instead.
-  - `scripts/oneoff/probe-a-notification-that-goes-somewhere-says-so.mjs` — 15 assertions, no
-    browser, no DB, `notifTarget` lifted from source. Injection-tested **8/8**
-    (`scripts/oneoff/inject-notif-target-cases.mjs`); case 1 is the shipped defect restored verbatim,
-    and **two must stay SILENT** — a comment quoting the old list, and adding a NEW destination kind,
-    which is ordinary work an affordance guard must not forbid.
+  - Its hand-run probe and injection suite (2026-08) are deleted: `check:notif-targets` replaced them on 2026-12-24, and Home
+    no longer keeps a chain of its own.
 - **FOUR MORE MAPPINGS NAMED A CLIMBER THE WAY THEY DID NOT ASK, AND THE OBVIOUS SWEEP WOULD HAVE
   MISSED THE WORST ONE.** `PARTNER_COLS` states the contract in its own comment — *"`show_name` is on
   every list that becomes a CLIMBER OBJECT, because `pubName()` decides between the display name and
@@ -1108,3 +1105,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   Why it exists: on 2026-12-09 the rule was inline in App and wrong three times in one day, each by reading something that had not arrived: `logs` while that read was out (it asked about climbs already in Completed, and counted in the bell), this device's copy of the days (a day moved on another phone), and then the account's days off the wrong shape (`useMyTargetDays` answers `{ days, startedAt }`, so it would never have asked). No browser walk stages a signed-in account with a passed day and no log, which is why it is a function and a guard and not a walk.
   What it pins besides the rule: the bail ticks are ONE list, `lib/ticks.js` `NOT_A_COMPLETION`, matching the database (migration `*_a_logged_objective_is_done.sql` `private.objective_live`, and every list of them in `SUPABASE_FUNCTIONS.sql`), and a scout report (no tick, no stars: `isScoutRow`) is not a completed climb in any of them.
   What it cannot see: whether the row renders, counts toward the bell, or opens the log form.
+
+- **`check:notif-targets`** asserts that **every kind of notification App builds has somewhere to go, and that the bell, Home and the desktop rail all open it through App's `openNotif`** (2026-12-24, owner: "when I clicked on it wouldn't allow me to").
+  Why it exists: the three lists each kept their own chain of fields. `notifTarget` lacked `targetAsk` (*Did you climb it?* was a dead row in the bell) and `commentAlert` (a reply opened its author's profile), and dropped `view` (a crew or group invite never reached Requests); Home sent a friend's *accepted* or kudos row to the bell for a second tap; the rail never opened anything but the list.
+  How: it reads the rows out of App's syntax tree (object literals with a string `id`, `text` and `read`), so a new kind is checked unregistered, and runs the real `notifTarget` over each. The older hand-run probe and its injection suite pinned the wiring this replaced (*Home's third chain is left alone*), so they are deleted.
+  What it cannot see: whether the opened screen has anything on it. `scripts/oneoff/probe-every-notification-opens.mjs` (hand-run, two throwaway accounts) raises 19 kinds, taps each and reads the screen; `check:trip-reports` case (f) holds the *Who showed up?* rule in the database. Fire alerts take their id from `lib/fire.js`, so they are not counted here; they carry `route`.

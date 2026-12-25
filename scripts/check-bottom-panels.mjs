@@ -51,13 +51,13 @@ const DECLARED = [
     reserves: true,
   },
   {
-    style: 'position:"fixed",top:HEAD_H/ZOOM,bottom:0,left:"calc(var(--cm-col-left) / "+ZOOM+")",width:280/ZOOM',
+    style: 'position:"fixed",top:HEAD_H/ZOOM,bottom:0,left:"calc(var(--cm-wide-left) / "+ZOOM+")",width:MSG_LIST_W/ZOOM',
     file: "lib/Inbox.jsx",
     why: "the desktop Messages LEFT PANE (Inbox pane=\"side\", 1024px+ only) — it runs to the bottom of the window by design, beside the conversation, not over it",
     // Drawn at the website's ZOOM since 2026-11-04 (it zooms itself, so its geometry is written
-    // divided by ZOOM and still lands 280 screen px wide at the column's left edge).
-    // ClimbMatch.jsx reserves its 280px: #appscroll takes paddingLeft:280/ZOOM (it is zoomed too) while the pane is open
-    // (_inboxSide) and the "Choose a conversation" prompt takes marginLeft:280, so nothing in the
+    // divided by ZOOM and still lands MSG_LIST_W screen px wide at the page block's left edge).
+    // The page column makes room: while the pane is open (_inboxSide) ClimbMatch.jsx lays the column out with
+    // wideMessages(), which starts it MSG_LIST_W right of the pane's left edge, so nothing in the
     // page column is ever drawn underneath it.
     reserves: true,
   },
