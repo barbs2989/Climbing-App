@@ -49,6 +49,10 @@ export interface PostClimbSheetProps {
   onLogIt: () => void;
   onVouch: (p: PostClimbPerson) => void;
   onClimbAgain: () => void;
+  /** "friends" | "out" (you asked) | "in" (they asked) | "none". */
+  friendState: (id: string | number) => string;
+  /** Asks, accepts or takes back, whichever that climber's state calls for (App's connect). */
+  onConnect: (p: PostClimbPerson) => void;
 }
 
 /** Names as a sentence: "Avery", "Avery and Blake", "Avery, Blake and Casey". */
@@ -57,7 +61,8 @@ function joinNames(names: string[]): string {
   return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
 }
 
-export default function PostClimbSheet({ climb, vouchedIds, dayLabel, onClose, onLogIt, onVouch, onClimbAgain }: PostClimbSheetProps) {
+export default function PostClimbSheet({ climb, vouchedIds, dayLabel, onClose, onLogIt, onVouch, onClimbAgain, friendState, onConnect }: PostClimbSheetProps) {
+  const notFriends = climb.people.filter(function (p) { return friendState(p.id) !== "friends"; });
   const wide = useWideScreen();
   const close = (e?: { stopPropagation: () => void }) => { if (e) e.stopPropagation(); onClose(); };
   const firsts = climb.people.map(function (p) { return pubFirst(p) as string; });
@@ -99,6 +104,14 @@ export default function PostClimbSheet({ climb, vouchedIds, dayLabel, onClose, o
           <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.45, marginBottom: 9 }}>{"Start a crew with " + joinNames(firsts) + " for your next climb. " + (climb.people.length > 1 ? "They each get" : "They get") + " an invite to accept or decline."}</div>
           <button type="button" aria-haspopup="dialog" onClick={onClimbAgain} style={{ ...SOLID, width: "100%", minHeight: 44, fontWeight: 800 }}>Climb with them again</button>
         </div>
+        {/* STAY IN TOUCH, as the past crew card offers it (walk 2026-12-25): the partner who answers here may never open Past crews. */}
+        {notFriends.length ? <div style={section}>
+          <div style={H}>Stay in touch</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{notFriends.map(function (p) {
+            const st = friendState(p.id);
+            return <button key={String(p.id)} type="button" onClick={function () { onConnect(p); }} style={{ ...BTN_SECONDARY(C), minHeight: 44, fontWeight: 700 }}>{st === "out" ? "Requested · undo" : (st === "in" ? "Accept " : "+ Add ") + pubFirst(p)}</button>;
+          })}</div>
+        </div> : null}
       </div>
       <div style={{ display: "flex", padding: "12px 16px calc(12px + env(safe-area-inset-bottom, 0px))", borderTop: "1px solid " + C.borderLight, flexShrink: 0 }}>
         <button type="button" onClick={close} style={{ ...BTN_SECONDARY(C), flex: 1, minHeight: 44, fontWeight: 800 }}>Not now</button>
