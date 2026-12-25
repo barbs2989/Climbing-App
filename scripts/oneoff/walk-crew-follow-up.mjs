@@ -67,8 +67,9 @@ try {
   const crew = (await svc("crews", body("POST", { created_by: U.ana.id, route_id: ROUTE, dates: [YESTERDAY], agreed_date: YESTERDAY, cap: 4, private: true, meet_place: "Trailhead", meet_time: "05:00" })))[0];
   await svc("crew_members", body("POST", { crew_id: crew.id, user_id: U.ben.id, status: "confirmed", invited_by: U.ana.id }));
   await svc("crew_members?crew_id=eq." + crew.id, body("PATCH", { joined_at: back, confirmed_at: back }));
+  await svc("crew_day_acks", body("POST", [U.ana, U.ben].map((u) => ({ crew_id: crew.id, user_id: u.id, date: YESTERDAY }))));
   await svc("crews_messages", body("POST", { crew_id: crew.id, user_id: U.ben.id, body: "Great day, thanks Ana" }));
-  await svc("climb_logs", body("POST", { user_id: U.ana.id, route_id: ROUTE, date_climbed: YESTERDAY, discipline: "mountaineering", tick_type: "Summit", stars: 4, partners: [U.ben.id], trip_report_visibility: "friends" }));
+  await svc("climb_logs", body("POST", { user_id: U.ana.id, crew_id: crew.id, route_id: ROUTE, date_climbed: YESTERDAY, discipline: "mountaineering", tick_type: "Summit", stars: 4, partners: [U.ben.id], trip_report_visibility: "friends" }));
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 120000 });
   await Promise.all([phone("ana"), phone("ben")]);
 
