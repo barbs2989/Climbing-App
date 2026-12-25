@@ -16,6 +16,7 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   | A direct message, **once until you read that conversation** (0660) | `messages` insert | Crew updates | the chat |
   | A crew chat message, **once until you open that chat** (an `@username` mention always pushes) | `crews_messages` insert | Crew updates | the crew chat |
   | A friend request | `connections` → pending | Requests & vouches | Requests |
+  | **Send reminder** on an invite you have not answered, at most once a day per crew (0682) | `crew_remind_invitee()` | Crew updates | Requests |
   | A crew invite / a request to join your crew | `crew_members` → invited / pending | Crew updates | Requests / the crew |
   | A day proposed in your crew (not once it has its day), **at most once a day per crew** (0660) | `crews.dates` gains a day | Crew updates | the crew |
   | A group invite / a join request to a group you run | `group_members` → invited / pending | Requests & vouches | Requests |
