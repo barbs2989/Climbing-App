@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { dayText, C } from "../../ClimbMatchCore.jsx";
+import { dayText, C, localYmd } from "../../ClimbMatchCore.jsx";
 import { useCrewSharePreview } from "../../lib/db.js";
 
 export interface CrewShareCardProps {
@@ -48,8 +48,13 @@ export default function CrewShareCard({ token, signedIn, onJoin, onSignIn, onDis
   if (q.isError) return <div style={box}>{head}<div style={{ fontSize: 12.5, color: C.amber, lineHeight: 1.5, marginBottom: 6 }}>Couldn’t load this crew right now. The link may still work — try again in a moment.</div><div style={{ display: "flex", gap: 12 }}><button type="button" onClick={() => { q.refetch(); }} style={{ background: "none", border: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", padding: "4px 0" }}>Try again</button>{close}</div></div>;
   const p = q.data as CrewPreview | null | undefined;
   if (!p) return <div style={box}>{head}<div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginBottom: 6 }}>This crew link has expired or was turned off by its organizer.</div>{close}</div>;
-  const day = p.agreed_date && ISO_DAY.test(p.agreed_date) ? p.agreed_date : ((p.dates || []).filter(d => ISO_DAY.test(d)).sort()[0] || null);
-  const open = Math.max(0, (p.cap || 0) - (p.going || 0));
+  const proposed = (p.dates || []).filter(d => ISO_DAY.test(d)).sort();
+  /* The next day put forward, not one already gone; the last one while the link outlives it by a day. */
+  const day = p.agreed_date && ISO_DAY.test(p.agreed_date) ? p.agreed_date : (proposed.find(d => d >= localYmd()) || proposed[proposed.length - 1] || null);
+  /* A size of 0 is NO LIMIT (0499), as the crew card and the database read it. It drew "2 of 0 · Full" and shut the button on a crew with room. */
+  const noLimit = !(p.cap > 0);
+  const spots = Math.max(0, (p.cap || 0) - (p.going || 0));
+  const open = noLimit || spots > 0;
   const names = (p.first_names || []).slice(0, 3);
   const others = Math.max(0, (p.going || 0) - names.length);
   const who = names.length ? names.join(", ") + (others ? " + " + others + " more" : "") : (p.going + (p.going === 1 ? " climber" : " climbers"));
@@ -61,7 +66,7 @@ export default function CrewShareCard({ token, signedIn, onJoin, onSignIn, onDis
   return <div data-crew-share="" style={box}>
     {head}
     <div style={{ fontSize: 15, fontWeight: 800, color: C.text, lineHeight: 1.3, marginBottom: 3, overflowWrap: "anywhere" }}>{p.place_name || "A climb"}</div>
-    <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginBottom: 8 }}>{(day ? fmtDay(day) : "Date to be agreed") + " · " + p.going + " of " + p.cap + (open ? " · " + open + (open === 1 ? " spot left" : " spots left") : " · Full")}</div>
+    <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginBottom: 8 }}>{(day ? fmtDay(day) : "Date to be agreed") + " · " + (noLimit ? p.going + " in" : p.going + " of " + p.cap + (open ? " · " + spots + (spots === 1 ? " spot left" : " spots left") : " · Full"))}</div>
     <div style={{ fontSize: 12.5, color: C.text, marginBottom: 10 }}>{"With " + who}</div>
     {sent
       ? <div style={{ fontSize: 12.5, color: C.green, fontWeight: 700, lineHeight: 1.5 }}>Request sent. The organizer will see it in Requests.</div>
