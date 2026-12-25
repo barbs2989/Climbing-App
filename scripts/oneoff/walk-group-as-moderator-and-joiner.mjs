@@ -367,7 +367,7 @@ try {
     await tab(p, "Events"); await btn(p, "+ Create event").click();
     const f = p.getByRole("dialog", { name: "Event details" });
     await f.getByLabel("Title", { exact: true }).fill("Walk series"); await f.getByLabel("Event date").fill(soon(5)); await f.getByLabel("Time", { exact: true }).fill("7am");
-    await f.getByLabel("Find the crag, peak or area").fill("Little Si"); await f.getByRole("button", { name: /^Little Si\b/ }).first().click(); await f.getByText("Little Si", { exact: true }).waitFor();
+    await f.getByLabel("Find the crag, peak or area").fill("Little Si"); await f.getByRole("button", { name: /^Little Si\b/ }).first().click(); await f.getByRole("button", { name: /^Clear where this event is/ }).waitFor();
     await f.getByRole("button", { name: "Monthly", exact: true }).click();
     await p.route(/rest\/v1\/group_events/, async (rt) => { if (rt.request().method() === "POST") await new Promise((q) => setTimeout(q, 2500)); await rt.continue(); });
     await f.locator("button").last().evaluate((b) => { b.click(); setTimeout(() => b.click(), 400); });
