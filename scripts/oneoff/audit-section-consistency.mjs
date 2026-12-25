@@ -26,7 +26,7 @@ const TABS = ["overview", "planner", "forecast", "conditions", "safety", "partne
 const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 const panels = (route) => { const r = enrichRoute(route), m = route._dbArea; return { partnerReqPanel: h(M.PartnerRequirementsPanel, { route: r, C, ActionIcon: M.Icon, onEdit: noop }), condPanels: h(M.Aspect, { route: r, sunReports: {}, onSuggestSun: noop }), safetyPanels: m ? h(M.EmergencyRescueCard, { route: r, mountain: m }) : null, crowdsEl: h(M.CrowdsPanel, { route: r, C, ActionIcon: M.Icon }) }; };
 const draw = (route, tab) => { try { return renderToStaticMarkup(h(QueryClientProvider, { client: qc }, h(Page, { route, initialSubTab: tab, onBack: noop, onSubTab: noop, contribs: [], myReports: [], connections: [], comments: {}, hzVotes: {}, sunReports: {}, gearEdits: {}, diffRatings: {}, crewsForRoute: [], myStars: {}, presence: null, ...panels(route) }))); } catch (e) { return "CRASH " + e.message; } };
-const text = (s) => s.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/\s+/g, " ").trim();
+const text = (s) => s.replace(/<[^>]*>/g, "").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim(); // &amp; last, so "&amp;#x27;" is not unescaped twice
 const heads = (html) => [...html.matchAll(/role="heading" aria-level="2"[^>]*>(.*?)<\/span>/g)].map((m) => text(m[1])).filter(Boolean);
 
 // ── load the snapshot ──
