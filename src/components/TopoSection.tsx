@@ -23,7 +23,7 @@ import type { TopoDrawerPin, TopoDrawerResult } from "./TopoDrawer.tsx";
 import type { TopoPoint } from "./TopoLineOverlay.tsx";
 import type { TopoModalLine, TopoModalPhoto } from "./TopoPhotoModal.tsx";
 import { topoNeighbours } from "./TopoNeighbourLines.tsx";
-import { BTN } from "../../lib/buttonStyles.js";
+import { BTN, BTN_QUIET } from "../../lib/buttonStyles.js";
 
 export interface TopoSectionProps {
   /** The route page the topos belong to; the area is the peak or crag it hangs under. */
@@ -261,7 +261,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
         {toposUnavailable?null:<ol aria-label="How to add a topo" style={{listStyle:"none",margin:"0 auto 12px",padding:0,maxWidth:340,textAlign:"left",display:"flex",flexDirection:"column",gap:8}}>
           {[["1","Add a photo",climbNoun(route)==="problem"?"One you took of the boulder.":"One you took of the peak, face or wall."],["2","Draw the line on it","Tap along the "+climbNoun(route)+" to trace it, then add variations and markers for "+(climbNoun(route)==="problem"?"the crux and any hazard":"belays, bolts, the crux and rappels")+". Nothing is posted until you tap Post topo."]].map(function(st){return <li key={st[0]} style={{display:"flex",gap:12,alignItems:"flex-start"}}><span aria-hidden="true" style={{flexShrink:0,width:22,height:22,borderRadius:11,background:C.blueBg,border:"1px solid "+C.blueDim,color:C.onSolid,fontSize:12,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center"}}>{st[0]}</span><span style={{fontSize:12,lineHeight:1.45,color:C.textSub}}><b style={{color:C.label}}>{st[1]}.</b> {st[2]}</span></li>;})}
         </ol>}
-        <button onClick={pickFile} style={{...BTN,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid}}>Add a topo photo</button>
+        <button onClick={pickFile} style={BTN_QUIET(C)}>Add a topo photo</button>
       </div>
     :<>
       {/* A CAROUSEL (owner note, 2026-12-24: "if multiple topo photos are added, are we having a carousel scroll?"). The topos
@@ -275,7 +275,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
       {/* Drawing is one tap from the page: it used to be found only inside the enlarged photo. */}
       <div style={{display:"flex",gap:8,marginTop:8}}>
         <button onClick={function(){startDraw(cur,myLine);}} style={{...BTN,flex:1,border:"1px solid "+C.border,background:C.surface,color:C.text}}>{myLine?"Edit your line":"Draw on this photo"}</button>
-        <button onClick={pickFile} style={{...BTN,flex:1,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid}}>Add a topo photo</button>
+        <button onClick={pickFile} style={{...BTN_QUIET(C),flex:1}}>Add a topo photo</button>
       </div>
     </>}
     {toposSavedOnly?<div style={{fontSize:12,color:C.amber,lineHeight:1.45,marginTop:8}}>{"No signal. Showing the "+photos.length+" topo"+(photos.length!==1?"s":"")+" you saved on this device. Any others need a connection."}</div>:null}
