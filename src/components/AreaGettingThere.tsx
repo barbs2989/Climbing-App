@@ -8,7 +8,7 @@ import ActionIcon from "./ActionIcon";
 import WalkInMap, { walkInPts } from "../../lib/WalkInMap.jsx";
 import { fmtTrailLen, trailLenM } from "../../lib/TrailDrawMap.jsx";
 import { MIN_RECORDED_PTS } from "../../lib/track.js";
-import { useCragParkingAbove } from "../../lib/db";
+import { useCragParkingAbove, useCragWalkInAbove } from "../../lib/db";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import { safeHref } from "../../lib/safeUrl.js";
 
@@ -72,12 +72,19 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute, di
   const [view3d, setView3d] = useState(false);
   const [drawOpen, setDrawOpen] = useState(false);
   const ownNote = area.parking_note && String(area.parking_note).trim();
-  const walk = area.approach && String(area.approach).trim();
   const ownPark = area.parking_lat != null && area.parking_lng != null && isFinite(Number(area.parking_lat)) && isFinite(Number(area.parking_lng)) ? { lat: Number(area.parking_lat), lng: Number(area.parking_lng) } : null;
   // A wall with no parking of its own shows its CRAG's (the rule a climb's page has followed since #3800), named as the
   // crag's; its own pencil and pin links still edit this wall's own fields.
   const upQ = useCragParkingAbove(area);
   const up = !ownNote && !ownPark && upQ.data ? upQ.data as { name: string | null; note: string | null; lat: number | null; lng: number | null; pinName: string | null } : null;
+  // The walk in follows the same rule: this area's own words, else its crag's, named as the crag's.
+  const ownWalk = area.approach && String(area.approach).trim();
+  const walkQ = useCragWalkInAbove(area);
+  const upWalk = !ownWalk && !area.approach_min && walkQ.data ? walkQ.data as { name: string | null; approach: string; approachMin: number | null } : null;
+  const walk = ownWalk || (upWalk && upWalk.approach) || null;
+  const walkMin = area.approach_min || (upWalk && upWalk.approachMin) || null;
+  // The crag above is one read behind this page. Until it answers, and when it fails, "No directions on file" is not known.
+  const failed = upQ.isError || walkQ.isError, pending = upQ.isLoading || walkQ.isLoading;
   const note = ownNote || (up && up.note) || null;
   const park = ownPark || (up && up.lat != null && up.lng != null ? { lat: up.lat, lng: up.lng } : null);
   const parkName = ownPark || ownNote ? area.parking_name : up ? up.pinName : null;
@@ -107,16 +114,18 @@ export default function AreaGettingThere({ area, C, onEdit, flat, trailRoute, di
   const canDraw = !!trailRoute && !!dest && !area.coords_approx && (area.area_type === "crag" || area.area_type === "wall");
   return <div style={flat ? { padding: "12px 16px", borderTop: "1px solid " + C.border } : { background: C.card, borderRadius: 12, padding: "12px 16px", border: "1px solid " + C.border, marginBottom: 14 }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 }}><div role="heading" aria-level={3} style={{ fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>Getting there</div>{onEdit ? <EditIconButton C={C} onClick={() => onEdit(ownNote ? "approach" : "parking_note")} title={"Edit how to get to " + area.name} /> : null}</div>
-    {!note && !walk ? <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginBottom: dest ? 10 : 0 }}>{(park ? "No written directions yet" : "No directions on file yet") + ". Know the way in? "}{onEdit ? <button onClick={() => onEdit("parking_note")} style={{ background: "none", border: "none", padding: 0, color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Add it</button> : "Add it"}{"."}</div> : null}
+    {failed && !(note && walk) ? <div role="status" style={{ fontSize: 12.5, color: C.red, lineHeight: 1.5, marginBottom: 6 }}>{"Couldn’t check the crag above for its parking and walk in. "}<button onClick={() => { if (upQ.isError) upQ.refetch(); if (walkQ.isError) walkQ.refetch(); }} disabled={upQ.isFetching || walkQ.isFetching} style={{ minHeight: 44, background: "none", border: "none", padding: 0, color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>{upQ.isFetching || walkQ.isFetching ? "Checking…" : "Try again"}</button></div> : null}
+    {!note && !walk && !failed && !pending ? <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginBottom: dest ? 10 : 0 }}>{(park ? "No written directions yet" : "No directions on file yet") + ". Know the way in? "}{onEdit ? <button onClick={() => onEdit("parking_note")} style={{ background: "none", border: "none", padding: 0, color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Add it</button> : "Add it"}{"."}</div> : null}
     <div style={clampSt}>
-    {note || park ? <Step icon="car" tone="amber" title="Drive & park" last={!(walk || area.approach_min)} C={C} >
+    {note || park ? <Step icon="car" tone="amber" title="Drive & park" last={!(walk || walkMin)} C={C} >
       {up ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginBottom: 4 }}>{"Parking for " + (up.name || "the crag") + ", shared by every wall there."}</div> : null}
       {parkName && parkName !== "Trailhead" ? <div style={{ display: "flex", alignItems: "flex-start", gap: 4, fontSize: 12.5, fontWeight: 700, color: C.text, lineHeight: 1.4, marginBottom: 4 }}><span aria-hidden="true" style={{ display: "flex", flexShrink: 0, marginTop: 2 }}><ActionIcon name="pin" size={13} color={C.amber} /></span><span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{parkName}</span></div> : null}
       {note ? <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, marginTop: 2, marginBottom: park ? 8 : 0 }}>{note}</div> : null}
       {park ? <CopyCoordButton lat={park.lat} lng={park.lng} what="parking" C={C} /> : null}
       {park && onEdit ? <button onClick={() => onEdit("parking_pin")} style={pinLink}>{up ? "Pin this wall's own parking" : "Move the pin"}</button> : null}
     </Step> : null}
-    {walk || area.approach_min ? <Step icon="walk" tone="green" title="Walk in" last C={C} meta={area.approach_min ? <span style={chipSt}><ActionIcon name="clock" size={12} color={C.green} />{"about " + area.approach_min + " min"}</span> : null}>
+    {walk || walkMin ? <Step icon="walk" tone="green" title="Walk in" last C={C} meta={walkMin ? <span style={chipSt}><ActionIcon name="clock" size={12} color={C.green} />{"about " + walkMin + " min"}</span> : null}>
+      {upWalk ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginTop: 2 }}>{"The walk in to " + (upWalk.name || "the crag") + ", shared by every wall there."}</div> : null}
       {walk ? <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, marginTop: 2 }}>{walk}</div> : null}
     </Step> : null}
     </div>

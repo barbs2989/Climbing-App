@@ -107,7 +107,7 @@ const CRAG = (extra) => ROUTE(Object.assign({ discipline: "sport", areaType: "cr
    that list, which is why a crag Overview can never carry a drive control — see section 1. */
 const BARE = { road: undefined, approach: undefined, approachLogistics: undefined, waypoints: [], descent: undefined, descentText: undefined, rappels: undefined, driveMinSLC: undefined };
 
-let plan, tilesProbe, factsProbe, noCoord, cragOv, cragOvOnly, cragDup, gateOnly, itinOutback, rawKm100, rawKm40, estPoint;
+let plan, tilesProbe, factsProbe, noCoord, cragOv, cragOvOnly, cragDup, gateOnly, itinOutback, rawKm100, rawKm40, estPoint, gapDir, gapDup, gapNone, gapIce, gapPin, gapCragDir, lapsed;
 try {
   plan = render(ROUTE(), "planner");
   // No coordinate anywhere: no pin, no logistics lat/lng. trailheadPoint() resolves nothing.
@@ -132,6 +132,15 @@ try {
   tilesProbe = render(ROUTE({ distKm: 10, approachLogistics: { trailhead: "Probe Trailhead", trailheadLat: LAT, trailheadLng: LNG, trailheadDirection: "From the highway, turn north.", peakLat: 48.7, peakLng: -121.1 } }), "planner");
   // Section 10: the three trailhead facts, one of them blank.
   factsProbe = render(ROUTE({ approachLogistics: { trailhead: "Probe Trailhead", trailheadLat: LAT, trailheadLng: LNG, trailheadDirection: "From the highway, turn north.", trailheadPass: "Probe Pass", trailheadParking: "Gravel probe lot for about 20 cars.", trailheadFacilities: "  " } }), "planner");
+  // Section 11: what GETTING THERE says when it has less than a full road block.
+  const LOG = { trailhead: "Probe Trailhead", trailheadDirection: "From the highway, turn north." };
+  gapDir = render(ROUTE({ road: undefined, waypoints: [], approachLogistics: LOG }), "planner");
+  gapDup = render(ROUTE({ road: undefined, waypoints: [], approachLogistics: LOG, approach: "From the highway, turn north. Then walk the old grade." }), "planner");
+  gapNone = render(ROUTE({ road: undefined, waypoints: [], approachLogistics: undefined }), "planner");
+  gapIce = render(ROUTE({ road: undefined, waypoints: [], approachLogistics: undefined, _dbArea: { id: "probe_area", name: "Probe Flow", areaType: "crag", parkingNote: "Probe pullout note." } }), "planner");
+  gapPin = render(CRAG(Object.assign({}, BARE, { _dbArea: { id: "probe_area", name: "Probe Crag", areaType: "crag", lat: 48.7, lng: -121.1, parkingLat: 48.71, parkingLng: -121.11 } })), "planner");
+  gapCragDir = render(CRAG(Object.assign({}, BARE, { approachLogistics: LOG, _dbArea: { id: "probe_area", name: "Probe Crag", areaType: "crag", lat: 48.7, lng: -121.1, coordsApprox: true } })), "planner");
+  lapsed = render(ROUTE({ road: { name: "Probe Road", status: "Closed through January 2, 2020 by a fire order." } }), "planner");
   // Section 8's outback fixture: its column holds the ROUND TRIP of a 31 mi each-way itinerary.
   itinOutback = render(ROUTE({ distKm: 100, itinerary: { days: [{ miles: 31 }, { miles: 31 }] } }), "planner");
   /* Section 8's PAIRS: each fixture against a CONTROL identical but for the itinerary, which is
@@ -386,6 +395,23 @@ if (/Parking\s*Gravel probe lot for about 20 cars\./.test(fBefore)) ok("the park
 else fail("the TRAILHEAD card does not show approach_logistics.trailheadParking under a Parking label");
 if (!/Toilet and water/.test(fCard)) ok("a blank facilities value draws no Toilet and water label");
 else fail("the TRAILHEAD card prints a Toilet and water label over a blank value");
+
+/* -- 11. GETTING THERE claims a gap only where there is one (audit, 2026-12-25) ----------------
+   410 climbs said "No driving directions yet" over a TRAILHEAD card that gave the drive; about 9,000 titled an empty
+   card "Location on file"; 601 peak and ice climbs held an area parking note no screen printed. */
+const NO_DRIVE = /No driving directions yet/;
+const say = (cond, good, bad) => (cond ? ok(good) : fail(bad));
+for (const [n, h] of [["a drive on the TRAILHEAD card", gapDir], ["a drive the approach repeats", gapDup], ["a crag climb's drive with no pin", gapCragDir]])
+  say(!NO_DRIVE.test(text(h)) && /From the highway, turn north/.test(text(h)), n + ": shown, and no gap is claimed over it", n + ": the page hides the drive, or says there is none beside it");
+say(NO_DRIVE.test(text(gapNone)) && /Add the trailhead/.test(text(gapNone)) && !/Location on file/.test(text(gapNone)), "nothing on file: the gap is named, the empty card offers Add the trailhead and claims no location", "a climb with no trailhead at all still reads as having a location on file, or offers no way to add it");
+say(/Parking\s*Probe pullout note\./.test(text(gapIce)), "an ice climb prints its area's parking note", "an ice or peak climb drops its area's parking note");
+say(/No written directions yet/.test(text(gapPin)) && !NO_DRIVE.test(text(gapPin)), "a pinned lot reads as no WRITTEN directions", "a crag with its parking pinned says nothing says how to get there");
+say(/coordinates are approximate/.test(text(gapCragDir)), "directions to an approximate crag pin say so", "directions go to an approximate crag pin with no warning");
+say(/An end date given here has passed/.test(text(lapsed)), "a closure past its own end date is flagged", "a closure whose end date has passed prints as if it still stood");
+say(!/An end date given here has passed/.test(pTxt), "...and an undated road is not", "the lapsed-closure line shows on a road with no end date");
+{ const { lapsedClosureLine: L } = await import("../lib/road.js"); const at = Date.UTC(2026, 11, 25);
+  say(L(["closed through 31 October 2026"], at) && L(["order runs through at least Oct 31, 2026"], at) && !L(["closed through April 30, 2027", "an order that ran through October 31, 2026", "through October", null], at) && !L(["closed through December 25, 2026"], at),
+    "lapsedClosureLine reads both date orders, and is quiet on a future date, a finished order and the last day itself", "lapsedClosureLine misjudges a date"); }
 
 console.log("");
 if (failures) {

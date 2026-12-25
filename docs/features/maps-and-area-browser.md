@@ -103,6 +103,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   (with **Try again**) stand where the list of areas or climbs goes, not at the foot of a state's or region's page. A crag, peak or wall draws no search box
   and asks for no subtree counts until its list of areas is known (`aboveLeaf`); when only that list fails, the climbs that loaded are still shown (`isLeaf`).
   A wall whose crag holds the parking says *Same parking as <crag>* in AREA FACTS, agreeing with Getting there (`useCragParkingAbove`).
+  Getting there shows the crag's WALK IN the same way (`useCragWalkInAbove`, the same one read; 348 crags, audit 2026-12-25), named as the crag's. While that read is pending it does not say *No directions on file yet*; if it fails it says so, with *Try again*.
 - **Sorting a crag's own climb list** (`AREA_LIST_SORTS` / `sortAreaRoutes`, leaf areas only): chips over the list read **Left → right**
   (default, as Mountain Project and theCrag list a wall), **Right → left**, **A → Z**, **Z → A**. The wall orders read `routes.sort_order` and are
   offered only when at least one climb in the list has one; climbs without a position go last, by name, under a line counting them.
