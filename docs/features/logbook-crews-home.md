@@ -255,9 +255,10 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
     in the 14 days before — they are reported and do NOT report (a climber who left early used to be able to file
     "called off", which clears the whole trip). Joining after the day puts nobody on it. An organizer's removal is
     recorded only once the day has begun everywhere (`crew_trip_today() >= d`), and the organizer is never "others" for
-    the disband guard and the day lock. A climber who came off a trip after it began is asked from `my_trip_recaps()`
-    (`useMyTripRecaps`): the crew is no longer in their crews, so that read drives their alert and opens the sheet by
-    the crew's uuid. The Day sheet shows a locked notice while `tripDayLocked`, `updateCrew` returns whether the save
+    the disband guard and the day lock. **Who is asked *Who showed up?*** is `my_trip_recaps()` alone since 0680
+    (`useMyTripRecaps`): the trips I was on, on the crew still or since off it, whose window is open by the crew's own
+    date AND that have a crewmate to mark. The app used to work it out from its copy of the crew, so a crew nobody else
+    was on asked too and opened a sheet with nothing to tap (owner, 2026-12-24). A crew I am off opens by its uuid. The Day sheet shows a locked notice while `tripDayLocked`, `updateCrew` returns whether the save
     landed and the day toasts wait for it, Past crews asks only a confirmed member, and a partner card waits only for
     its OWN climber's reliability (`placeholderData: keepPreviousData`, so a growing list does not re-blank cards).
   - **Third review (0525, owner 2026-11-24: "do another pass"): a trip is FIXED once its day comes.** From the trip's day
@@ -290,6 +291,12 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
     window has a day of slack each side (local date vs UTC). Both alerts obey Settings › Notifications › *Crew
     updates*; *Who showed up* goes once you have filed (or there is nobody to mark), and *A crewmate marked you* stays
     until you have said *I was there*, a note included. A crewmate's chips wait while their answer saves.
+  - **One opener for every notification (2026-12-24).** `openNotif` in `ClimbMatch.jsx` asks `notifTarget`
+    (`ClimbMatchCore.jsx`) where a row goes and takes you there; the bell (`NotifPanel` `onOpen`), Home and the rail
+    (`tapNotif`, which also marks it read) all use it. *Did you climb it?* opens the log form, a reply or mention its
+    thread, a crew or group invite Requests, a group event that event (Requests when you were invited without being a
+    member), an accepted friend or kudos the climber. A place that cannot be opened says so; a plain notice opens its
+    full text in the bell. A new kind: give it a field `notifTarget` knows (`check:notif-targets` fails otherwise).
   - **The day everyone ticks is STORED (0560, found 2026-12-02).** Every read above starts from `crews.agreed_date`, but
     it was written only by *Make it the trip day* (was *Pick this day*) (offered only when two or more days agree) or *Lock this day anyway*. A
     crew that all ticked ONE day read *Locked in* on its card (`agreedDate`) with no day in the database, so its
