@@ -59,10 +59,16 @@ const CASES = [
     repl: "return st.ready&&(datesAgreed(c)||c.dateForced)?",
     expect: "it still refuses a FORCED date" },
 
-  { name: "chat-requirement-dropped", file: APP, silent: false,
-    find: "&&!!(c.meetPlace&&c.meetTime)&&(crewMsgs[c.id]||[]).length>0;",
-    repl: "&&!!(c.meetPlace&&c.meetTime);",
-    expect: "and still requires the chat to have started" },
+  // The chat step now reaches the celebration through the card (st.ready, crewStage), so dropping that is the bug.
+  { name: "card-steps-dropped", file: APP, silent: false,
+    find: "return st.ready&&datesAgreed(c)?",
+    repl: "return datesAgreed(c)?",
+    expect: "...and marks a change it watched" },
+
+  { name: "celebrates-every-time-the-chat-opens", file: APP, silent: false,
+    find: "if(!was.delete(id))return;",
+    repl: "",
+    expect: "...and marks a change it watched" },
 
   // MUST STAY SILENT -- a comment quoting the old expression is this fix's own documentation.
   { name: "SILENT-comment-quotes-the-old-form", file: CORE, silent: true,
