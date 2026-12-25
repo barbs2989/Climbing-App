@@ -1,0 +1,12 @@
+-- 0677 — a climber's vouches are read through vouches_about() again, and not straight from the table.
+--
+-- 0640 dropped `view vouches`, leaving `read own vouches` (the voucher and the team) as the only read policy on the
+-- table. Every other reader goes through vouches_about(), which leaves out a vouch its receiver hid, one the team took
+-- down, one whose climb is gone, one from a banned voucher, and one silenced by a block either way.
+-- 0669, written against the older table, re-created `view vouches` for blocks. Permissive policies are OR-ed, so the
+-- looser one won: any signed-in climber could read all of those with a plain select.
+--
+-- Dropping it loses nothing 0669 wanted. A blocked climber still cannot read a vouch, here or through
+-- vouches_about(), and its trigger (guard_vouch_not_blocked, on insert and update) stays. Every function that reads
+-- the table is SECURITY DEFINER, and the app only writes to it, reading back the caller's own row.
+drop policy if exists "view vouches" on public.vouches;
