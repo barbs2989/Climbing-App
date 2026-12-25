@@ -1,4 +1,4 @@
--- 0679: "Who showed up?" is asked only when there is somebody to mark, and only while the answer is accepted.
+-- 0680: "Who showed up?" is asked only when there is somebody to mark, and only while the answer is accepted.
 --
 -- The app raised that notification from its own copy of the crew: I am confirmed, the crew has a day, the day is within
 -- 14 days by the PHONE'S date. Whether anyone can be marked is the database's rule (0527: a crewmate confirmed before the
@@ -41,7 +41,7 @@ as $$
    limit 50;
 $$;
 comment on function public.my_trip_recaps() is
-  'The caller''s crew trips that can be reported on right now: inside the crew-local window (0527), the caller was on the trip, and at least one crewmate can be marked. Still on the crew or since off it. Drives the "Who showed up?" notification (0526, 0679).';
+  'The caller''s crew trips that can be reported on right now: inside the crew-local window (0527), the caller was on the trip, and at least one crewmate can be marked. Still on the crew or since off it. Drives the "Who showed up?" notification (0526, 0680).';
 revoke all on function public.my_trip_recaps() from public, anon;
 grant execute on function public.my_trip_recaps() to authenticated;
 

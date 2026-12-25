@@ -472,7 +472,7 @@ else fail("signed out can read reliability counts");
   if (mine.rows?.some((r) => r.crew_id === id(45) && r.place === null) !== undefined && mine.rows.some((r) => r.crew_id === id(45)) && !theirRep.error) ok("a crewmate removed after the day still sees the trip (my_trip_recaps) and can report the organizer (0526)");
   else fail(`removed after the day: my_trip_recaps ${JSON.stringify(mine.rows || mine.error)}; their report ${theirRep.error || "ok"}`);
 
-  // (f) "Who showed up?" (0679): asked of a member still on the crew, and only when there is somebody to mark, in the window.
+  // (f) "Who showed up?" (0680): asked of a member still on the crew, and only when there is somebody to mark, in the window.
   await crew(46, `${T} - 1`, [I]);    // two on the trip
   await crew(47, `${T} - 1`, []);     // the organizer alone
   await crew(48, `${T} - 1`, []);     // ...and one whose only crewmate came in after the day
@@ -483,7 +483,7 @@ else fail("signed out can read reliability counts");
   const asked = await as("authenticated", H, `select crew_id from my_trip_recaps()`), askedLate = await as("authenticated", J, `select crew_id from my_trip_recaps()`);
   LATE_JOINERS.delete(J);
   const has = (q, n) => (q.rows || []).some((r) => r.crew_id === id(n));
-  if (has(asked, 46) && ![47, 48, 49, 60].some((n) => has(asked, n)) && askedLate.rows && !has(askedLate, 48)) ok("\"Who showed up?\" is asked only of a climber who was on the trip, with somebody to mark, inside the window (0679)");
+  if (has(asked, 46) && ![47, 48, 49, 60].some((n) => has(asked, n)) && askedLate.rows && !has(askedLate, 48)) ok("\"Who showed up?\" is asked only of a climber who was on the trip, with somebody to mark, inside the window (0680)");
   else fail(`who showed up: organizer asked about ${JSON.stringify((asked.rows || []).map((r) => r.crew_id.slice(-2)))} ${asked.error || ""}; the late joiner ${JSON.stringify(askedLate)}`);
   const recap = await as("authenticated", H, `select about_id from crew_recap($1)`, [id(46)]);
   if (recap.rows?.length === 1 && recap.rows[0].about_id === I) ok("...and the sheet it opens has that crewmate to mark");

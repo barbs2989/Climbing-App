@@ -247,7 +247,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
     in the 14 days before — they are reported and do NOT report (a climber who left early used to be able to file
     "called off", which clears the whole trip). Joining after the day puts nobody on it. An organizer's removal is
     recorded only once the day has begun everywhere (`crew_trip_today() >= d`), and the organizer is never "others" for
-    the disband guard and the day lock. **Who is asked *Who showed up?*** is `my_trip_recaps()` alone since 0679
+    the disband guard and the day lock. **Who is asked *Who showed up?*** is `my_trip_recaps()` alone since 0680
     (`useMyTripRecaps`): the trips I was on, on the crew still or since off it, whose window is open by the crew's own
     date AND that have a crewmate to mark. The app used to work it out from its copy of the crew, so a crew nobody else
     was on asked too and opened a sheet with nothing to tap (owner, 2026-12-24). A crew I am off opens by its uuid. The Day sheet shows a locked notice while `tripDayLocked`, `updateCrew` returns whether the save
