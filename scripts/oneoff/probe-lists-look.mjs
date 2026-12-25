@@ -1,5 +1,5 @@
-// Home's Climbing lists and the Climbs tab's state list, phone and website, for the 2026-12-25 look review (owner:
-// "climbing lists on home need a revamp too"; the website's states should look like the phone's list). Every Supabase
+// Home's Climbing lists (open rows) and the Climbs tab's state list (the phone's list, two columns on the website), with
+// sample lists, logs and regions (owner 2026-12-25: "climbing lists on home need a revamp too"). Every Supabase
 // call is answered here: no database.   node scripts/oneoff/probe-lists-look.mjs [shot-prefix] [name-width,...]
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { chromium } from "playwright-core";
@@ -34,8 +34,7 @@ const COUNTRIES = [{ id: "usa", name: "United States", path: "usa", parent_id: n
 const STATES = [...US.map((n, i) => ({ id: "us_" + slug(n), name: n, path: "usa." + slug(n), parent_id: "usa", area_type: "state", route_count: count(n, i) })), ...CA.map((n, i) => ({ id: "ca_" + slug(n), name: n, path: "canada." + slug(n), parent_id: "canada", area_type: "state", route_count: count(n, i) }))].sort((a, b) => a.name.localeCompare(b.name));
 COUNTRIES[0].route_count = STATES.filter(s => s.parent_id === "usa").reduce((a, s) => a + s.route_count, 0); COUNTRIES[1].route_count = STATES.filter(s => s.parent_id === "canada").reduce((a, s) => a + s.route_count, 0);
 const SHOTS = [["home-some", 390], ["home-some", 320], ["home-some", 1280], ["home-many", 390], ["home-one", 390], ["home-none", 390], ["home-none", 1280], ["states", 390], ["states", 1280], ["states", 1600], ["states-canada", 1280]];
-const LOOKQ = process.env.LOOK ? "?look=" + process.env.LOOK + (process.env.LOOK === "c" ? "&pins=Washington,California,Utah" : "") : "";
-const PRE = process.argv[2] || "now", ONLY = /^[a-z-]+-\d/.test(process.argv[3] || "") ? process.argv[3].split(",") : null;
+const PRE = process.argv[2] || "lists", ONLY = /^[a-z-]+-\d/.test(process.argv[3] || "") ? process.argv[3].split(",") : null;
 let browser, page;
 try {
   for (let i = 0; i < 90; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 500)); }
@@ -60,10 +59,10 @@ try {
       if (/\/rest\/v1\/routes\?/.test(u)) { const rows = ROUTES.filter(x => u.includes(x.id)); return json(r, one ? rows[0] || null : rows); }
       return json(r, one ? null : []);
     });
-    await page.goto(base + LOOKQ, { waitUntil: "domcontentloaded" });
+    await page.goto(base, { waitUntil: "domcontentloaded" });
     let seen;
     if (name.startsWith("home-")) {
-      const el = page.getByText(name === "home-none" ? (LOOKQ ? "Choose a list" : "Follow a climbing list here") : "Climbing lists", { exact: true }).first();
+      const el = page.getByText(name === "home-none" ? "Choose a list" : "Climbing lists", { exact: true }).first();
       seen = await el.waitFor({ timeout: 90000 }).then(() => true, () => false);
       if (seen) { await page.waitForTimeout(2500); await el.evaluate(n => n.scrollIntoView({ block: "center" })); await page.waitForTimeout(600); }
     } else {
@@ -76,10 +75,18 @@ try {
     await page.screenshot({ path: `${DIR}/${PRE}-${name}-${width}.png` });
     if (seen && name.startsWith("home-")) {
       // The lists section alone: from its heading (or its one box) down to the next section.
-      const box = await page.evaluate(() => { const all = [...document.querySelectorAll("h2,div,button,span")]; const leaf = t => all.filter(n => n.innerText && n.innerText.trim().toLowerCase().startsWith(t) && n.getBoundingClientRect().height < 200).pop(); const a = leaf("climbing lists") || leaf("follow a climbing list here"), b = leaf("pinned states"); if (!a || !b) return null; const ra = (a.closest("button") || a).getBoundingClientRect(), rb = b.getBoundingClientRect(); const main = (a.closest("section") || a.parentElement.parentElement).getBoundingClientRect(); return { x: Math.max(0, main.left - 16), y: ra.top - 14 + scrollY, width: main.width + 32, height: rb.top - ra.top - 4 }; });
+      const box = await page.evaluate(() => { const all = [...document.querySelectorAll("h2,div,button,span")]; const leaf = t => all.filter(n => n.innerText && n.innerText.trim().toLowerCase().startsWith(t) && n.getBoundingClientRect().height < 200).pop(); const a = leaf("climbing lists"), b = leaf("pinned states"); if (!a || !b) return null; const ra = (a.closest("button") || a).getBoundingClientRect(), rb = b.getBoundingClientRect(); const main = (a.closest("section") || a.parentElement.parentElement).getBoundingClientRect(); return { x: Math.max(0, main.left - 16), y: ra.top - 14 + scrollY, width: main.width + 32, height: rb.top - ra.top - 4 }; });
       if (box && box.height > 20) await page.screenshot({ path: `${DIR}/${PRE}-${name}-${width}-crop.png`, clip: box, fullPage: true }).catch(e => log("crop", e.message.slice(0, 100))); else log("no crop box", JSON.stringify(box));
     }
     if (name.startsWith("states")) await page.screenshot({ path: `${DIR}/${PRE}-${name}-${width}-full.png`, fullPage: true });
+    if (seen && name.startsWith("home-") && name !== "home-none") {
+      const m = await page.evaluate(() => { const h = [...document.querySelectorAll("h2")].find(n => /climbing lists/i.test(n.innerText)); const sec = h && h.closest("section"); if (!sec) return null; const rows = [...sec.querySelectorAll("button")]; return { rows: rows.length, small: rows.filter(b => b.getBoundingClientRect().height < 44).length, boxed: rows.filter(b => parseFloat(getComputedStyle(b).borderLeftWidth) > 0).length, over: sec.scrollWidth > sec.clientWidth + 1 }; });
+      log("     ", JSON.stringify(m)); want(!!m && m.rows > 1 && !m.boxed && !m.over && (width > 900 || !m.small), `${name} at ${width}: open rows, nothing boxed, fits` + (width > 900 ? "" : ", every button at least 44px tall"));
+    }
+    if (seen && name.startsWith("states") && width > 900) {
+      const m = await page.evaluate(() => { const rg = document.querySelector('[role="radiogroup"][aria-label="Country"]'); const rows = [...document.querySelectorAll("button[aria-label$=\" climbs\"]")].filter(b => b.children.length === 4); const xs = new Set(rows.map(b => Math.round(b.getBoundingClientRect().left))); return { tabs: rg ? rg.querySelectorAll("button").length : 0, rows: rows.length, columns: xs.size, boxed: rows.filter(b => parseFloat(getComputedStyle(b).borderLeftWidth) > 0).length, cut: rows.filter(b => b.firstElementChild.scrollWidth > b.firstElementChild.clientWidth + 1).length }; });
+      log("     ", JSON.stringify(m)); want(!!m && m.tabs === 2 && m.columns === 2 && m.rows >= 10 && !m.boxed && !m.cut, `${name} at ${width}: two columns of open rows, both countries offered, no name cut`);
+    }
     if (!seen) log((await page.evaluate(() => document.body.innerText)).slice(0, 400));
     await ctx.close();
   }
