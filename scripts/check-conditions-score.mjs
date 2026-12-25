@@ -462,6 +462,9 @@ console.log("check:conditions-score");
   else fail(`the disciplines offered a range (${offered}) differ from the ones the conditions score covers (${covered})`);
   if (/saveMyCondPrefs\(/.test(prefs) && /useMyCondPrefs\(/.test(prefs) && /useCondPrefsAccount\(uid\)/.test(app)) ok("Your conditions is saved to the account and read back on sign-in");
   else fail("Your conditions no longer reaches the account");
+  // A change made offline, or with the app closed inside the save pause, was undone by the account's older copy on the next load (2026-12-25).
+  if (/if \(acct\) \{ setDirty\(/.test(prefs) && /setDirty\(null\); setSync\("saved"\)/.test(prefs) && /addEventListener\("visibilitychange", flush\)/.test(prefs) && /if \(!uid \|\| accountRead !== uid\) return;/.test(prefs) && /onClick=\{retryCondSave\}/.test(prefs)) ok("an unsaved change survives a reload, is sent when the app is hidden, never lands over an unread account copy, and a failed save offers Try again");
+  else fail("a change to Your conditions can be lost before it reaches the account");
   if (/useCondPrefs\(\)/.test(card) && !/BAND_PREF\.load\(\)/.test(card) && /updateCondPrefs\(/.test(prefs) && /useSyncExternalStore/.test(prefs)) ok("the route card reads ONE prefs store that broadcasts changes");
   else fail("a prefs reader loads storage on its own again, so the card can go stale after a change in Settings");
   /* The controls may carry props (onSignIn since 2026-11-05), so match the tag, not a bare `<CondPrefsControls/>`. */
