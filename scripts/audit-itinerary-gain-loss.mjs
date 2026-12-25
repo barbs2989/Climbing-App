@@ -17,10 +17,7 @@
 // Usage: node scripts/audit-itinerary-gain-loss.mjs [--out=file.json] [--selftest]
 import fs from "node:fs";
 import { SUPABASE_URL, headers, requireServiceKey, selectAll } from "./lib/supabase-env.mjs";
-
-const num = (v) => (v == null || v === "" || !Number.isFinite(+v) ? null : +v);
-const hoursHi = (h) => { if (h == null || h === "") return null; if (typeof h === "number") return h; const m = String(h).match(/(\d+(?:\.\d)?)\s*(?:[-–]\s*(\d+(?:\.\d)?))?/); return m ? +(m[2] || m[1]) : null; };
-const ONE_WAY = /traverse|loop|\bto\b|via .* to |point.to.point|descent|ski.?out|\bthru\b|link.?up|north.*to.*south|from .* to /i;
+import { gainLossFindings } from "./lib/itinerary-gain-loss.mjs";
 
 // Findings read by hand and found not to be defects, so they are not re-reported (2026-12-23). Barnes, Old Guard and
 // Rimrock were judged from the plan's own day titles and notes; only Johannesburg was matched to published figures. The
@@ -31,39 +28,6 @@ export const CHECKED = {
   wa_rimrock_ridge_scramble: { kinds: ["closure"], why: "the plan stops at the Le Conte-Sentinel col on purpose; no schedule beyond it is published" },
   wa_johannesburg_mountain_northeast_rib_1951_route: { kinds: ["pace"], why: "3,500 ft in about a mile to the 7,100 ft bivy is the published figure" },
 };
-
-/** Every way one plan's gain/loss figures contradict themselves or the route; [] when they hold. */
-export function gainLossFindings(route, it) {
-  const out = [];
-  const days = (it && Array.isArray(it.days) ? it.days : []);
-  const g = days.map((d) => num(d.gainFt)), l = days.map((d) => num(d.lossFt));
-  const haveG = g.filter((v) => v != null).length, haveL = l.filter((v) => v != null).length;
-  if (!haveG && !haveL) return out;
-  days.forEach((d, i) => {
-    const at = "day " + (i + 1) + (d.title ? " (" + d.title + ")" : "");
-    const hh = hoursHi(d.hours), mi = num(d.miles);
-    if (g[i] != null && hh && g[i] / hh > 2000) out.push({ kind: "pace", day: i + 1, msg: at + ": " + g[i] + " ft gain in " + hh + " h is " + Math.round(g[i] / hh) + " ft/hr" });
-    if (g[i] != null && mi && g[i] / mi > 2500) out.push({ kind: "pace", day: i + 1, msg: at + ": " + g[i] + " ft gain over " + mi + " mi is " + Math.round(g[i] / mi) + " ft/mi" });
-    if (l[i] != null && mi && l[i] / mi > 2500) out.push({ kind: "pace", day: i + 1, msg: at + ": " + l[i] + " ft loss over " + mi + " mi is " + Math.round(l[i] / mi) + " ft/mi" });
-    if (l[i] != null && hh && l[i] / hh > 3000) out.push({ kind: "pace", day: i + 1, msg: at + ": " + l[i] + " ft loss in " + hh + " h is " + Math.round(l[i] / hh) + " ft/hr" });
-  });
-  const sg = g.reduce((a, v) => a + (v || 0), 0), sl = l.reduce((a, v) => a + (v || 0), 0);
-  const oneWay = ONE_WAY.test(route.name || "");
-  if (!oneWay && haveG && haveL && haveG === days.length && haveL === days.length && Math.abs(sg - sl) > 0.12 * Math.max(sg, sl) + 250)
-    out.push({ kind: "closure", msg: "returns to the trailhead but climbs " + sg + " ft and drops " + sl + " ft" });
-  const rg = num(route.gain_ft), rl = num(route.loss_ft);
-  if (rg && rl && Math.abs(rl - rg) / rg <= 0.03 && haveG === days.length && Math.abs(sg - rg) > 0.3 * rg + 300)
-    out.push({ kind: "whole", msg: "days climb " + sg + " ft; the route page says " + rg + " ft" });
-  const hp = num(route.high_point_ft);
-  if (hp && haveG === days.length && haveL === days.length) {
-    let run = 0, peak = 0;
-    for (let i = 0; i < days.length; i++) { run += g[i] - l[i]; peak = Math.max(peak, run); }
-    // run is height above the car; the high point can be at most (high_point - car) above it. The car is unknown; the
-    // loosest bound is the whole high point (car at sea level), so only an impossible climb is reported
-    if (peak > hp + 1500) out.push({ kind: "summit", msg: "the days leave you " + peak + " ft above the car; the high point is " + hp + " ft" });
-  }
-  return out;
-}
 
 if (process.argv.includes("--selftest")) {
   const eq = (a, b, m) => { if (a !== b) { console.error("selftest FAIL: " + m + " (" + a + " vs " + b + ")"); process.exit(1); } };
@@ -87,7 +51,8 @@ for (let i = 0; i < ids.length; i += 100) {
   for (const row of await r.json()) {
     checked++;
     const ck = CHECKED[row.id];
-    const f = gainLossFindings(row, row.itinerary).filter((x) => !(ck && ck.kinds.includes(x.kind)));
+    const versions = ((row.itinerary && row.itinerary.versions) || []).flatMap((v) => gainLossFindings(row, v).map((x) => ({ ...x, msg: "version \"" + v.name + "\": " + x.msg })));
+    const f = [...gainLossFindings(row, row.itinerary), ...versions].filter((x) => !(ck && ck.kinds.includes(x.kind)));
     if (ck) setAside++;
     if (row.itinerary && (row.itinerary.days || []).some((d) => d.gainFt != null || d.lossFt != null)) figured++;
     if (f.length) found.push({ id: row.id, name: row.name, discipline: row.discipline, findings: f, days: row.itinerary.days.map((d) => [d.gainFt, d.lossFt, d.hours, d.miles]), gain_ft: row.gain_ft, loss_ft: row.loss_ft, high_point_ft: row.high_point_ft });

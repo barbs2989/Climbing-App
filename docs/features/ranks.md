@@ -163,7 +163,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 ## 3. Files
 | File | Key symbols |
 |---|---|
-| `lib/Leaderboards.jsx` | `Leaderboards`, `meStats`, `rowToPP`, `byOf`, `rankAt`, `lbRow`, `DISCS`, `NOT_SENT` |
+| `lib/Leaderboards.jsx` | `Leaderboards`, `meStats`, `rowToPP`, `byOf`, `rankAt`, `lbRow`, `DISCS` |
 | `src/components/RankRidge.tsx` | `RankRidge` (the drawn ridge over the table; reads only the rows it is handed) |
 | `lib/RankBreakdown.jsx` | `RankBreakdown`, `itemsFor` |
 | `lib/rankGrade.js` | `rankGrade`, `styleGrade` |

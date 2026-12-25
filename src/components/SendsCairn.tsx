@@ -1,5 +1,6 @@
+import { NOT_A_COMPLETION } from "../../lib/ticks.js";
 import { useState } from "react";
-import { C, NONCOMPLETION_TICKS, ROUTES, routeGradeSystem } from "../../ClimbMatchCore.jsx";
+import { C, ROUTES, routeGradeSystem } from "../../ClimbMatchCore.jsx";
 import { FONT_MONO } from "../../lib/fonts.js";
 import type { PyramidLog, PyramidRoute, StoredPyramid } from "./AscentPyramid.tsx";
 
@@ -54,7 +55,7 @@ export default function SendsCairn({ logs, pyramid, routeById }: SendsCairnProps
     const sys = routeGradeSystem(r);
     if (!sys) return;
     const t = l.tickType || "";
-    put(sys, r.grade, 1, !(t === "Project" || NONCOMPLETION_TICKS.indexOf(t) >= 0));
+    put(sys, r.grade, 1, !NOT_A_COMPLETION.includes(t));
   });
   else if (pyramid) {
     const add = (sys: string, obj?: Record<string, number> | null) => { Object.keys(obj || {}).forEach(g => { const n = obj ? obj[g] : 0; if (n) put(sys, g, n, true); }); };

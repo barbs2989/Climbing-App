@@ -43,13 +43,6 @@ What is left is the projects, starting with one home for each rule. The largest 
 
 The same rule is written out in several places, and the copies have started to differ:
 
-- **Unit conversions:** the feet-per-metre factor is typed inline 89 times in 30 files (plus a rounded 3.28 in
-  7 places); miles-to-kilometres is spelled three ways. Units mistakes are a known repeat problem here.
-- **Which logged climbs count as done:** the list of ticks that are not a completed climb (attempt, turned
-  around, fell, hung, project) is typed in 7 places as 3 different lists: four database functions in two
-  spellings, and three lists in the app, one of which lacks two entries, so the résumé and the sends chart
-  added this week each put one back by hand.
-- **Peak heights:** typed once per tick list, which is how eleven peaks came to show two heights (fixed 2026-12-24; `check:list-summit-audit` now holds it).
 - **Dates:** a "format this day" helper is defined in 7 files; the one that ignored the climber's setting was fixed on 2026-12-24.
   Month names are typed as a table in 13 files.
 - **"Which season is this month"** is written three times; the discipline label four times over three tables.
@@ -62,9 +55,7 @@ The same rule is written out in several places, and the copies have started to d
 when copies drift. **Done looks like:** one function or one table for each, imported everywhere; the guard for
 units (`check:units`) then has one place to watch. **Size:** medium, in small independent steps.
 **Risk:** low per step. **Can start now.**
-**Note item:** Give each repeated rule one home, one rule per pull request, in this order: feet and miles
-conversions, "which ticks count as a completed climb", peak heights, day and
-month formatting.
+**Note item:** Give each repeated rule one home, one rule per pull request, in this order: day and month formatting.
 
 ### 12. The guards: shared tools, checks that can fail, and saying what was not checked
 

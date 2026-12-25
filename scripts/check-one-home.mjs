@@ -11,6 +11,11 @@ const RULES = [
     copy: /\b(6371|3958|3959|12742|111320|110540|111111)(\.\d+)?\b/,
     // the magnetic-model radii are the World Magnetic Model's own constants, not a distance
     allow: ["lib/declination.js"] },
+  { what: "a unit conversion factor", home: "lib/unitFactors.js", use: "FT_PER_M / KM_PER_MI / FT_PER_MI / MM_PER_IN",
+    copy: /(?<![\w.])(3\.28\d*|0?\.3048|1\.609\d*|1609\.3\d*|0?\.6213\d*|2\.54|25\.4)(?![\w.])/, allow: [] },
+  { what: "the ticks that are not a completed climb", home: "lib/ticks.js", use: "isCompletedTick / NOT_A_COMPLETION",
+    // a list or a lookup naming a fall next to a hang, or a list of the ones that count
+    copy: /"?Fell"?(:1)?,\s*"?Hung"?(:1)?,\s*"?Project|"?Redpoint"?:\s*1\b/, allow: [] },
 ];
 
 let bad = 0;

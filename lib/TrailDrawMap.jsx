@@ -1,3 +1,4 @@
+import { FT_PER_M, FT_PER_MI } from "./unitFactors.js";
 import { tx } from "./tapWords.js";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -32,8 +33,8 @@ import { pathLenM, routeLeg } from "./trailRouting.js";
 // In the climber's units (check:units): feet/miles or metres/kilometres.
 export function fmtTrailLen(m) {
   if (loadUnits() === "metric") return m < 1000 ? Math.round(m / 10) * 10 + " m" : (m / 1000).toFixed(2) + " km";
-  const ft = m * 3.28084;
-  return ft < 1000 ? Math.round(ft / 10) * 10 + " ft" : (ft / 5280).toFixed(2) + " mi";
+  const ft = m * FT_PER_M;
+  return ft < 1000 ? Math.round(ft / 10) * 10 + " ft" : (ft / FT_PER_MI).toFixed(2) + " mi";
 }
 export function trailLenM(pts) { return pathLenM(pts || []); }
 
