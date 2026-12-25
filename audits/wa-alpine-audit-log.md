@@ -44253,3 +44253,31 @@ Network note: this run used WebSearch result snippets only; no direct page fetch
 No DB fixes this batch (0 statements).
 
 Next batch continues id-ascending from `wa_east_twin_needle_thread_of_ice`.
+
+## Batch 667 (2026-12-25) -- Eldorado Peak (5 routes), Elephant Butte, Elephant Head (2 routes)
+
+Checked: `wa_eldorado_peak_east_ridge`, `wa_eldorado_peak_eldorado_glacier_nw`, `wa_eldorado_peak_north_ridge`,
+`wa_eldorado_peak_northeast_face`, `wa_eldorado_peak_west_arete`, `wa_elephant_butte_standard_route`,
+`wa_elephant_head_lower_west_face`, `wa_elephant_head_variation_p1_west_face`.
+
+No DB fixes (0 SQL statements). 2 flagged for human review, not fixed:
+- **wa_eldorado_peak_east_ridge** `high_point_ft` (8,868) disagrees with the other four Eldorado/Main
+  Peak routes audited this batch (all 8,872), and independent sources themselves range 8,861-8,878 ft
+  with no clear authoritative figure -- flagged rather than guessed which value is right.
+- **wa_eldorado_peak_west_arete** FA date (Aug 24, 1969) is 5 days off the only dated source found
+  (Mountain Project: Aug 29, 1969, same two climbers) -- single source, flagged rather than overwritten.
+
+Clean, matched sources closely: `wa_eldorado_peak_north_ridge`, `wa_eldorado_peak_northeast_face`
+(FA party for the East Ridge route itself confirmed by Mountain Project), `wa_elephant_butte_standard_route`
+(elevation, Diablo trailhead, Sourdough/Stetattle Ridge approach all match Wikipedia/SummitPost/trip reports).
+
+`wa_elephant_head_lower_west_face` and `wa_elephant_head_variation_p1_west_face` are boilerplate rows
+(generic "verify access..." text, no route-specific detail). The peak itself and its general Dome
+Peak/Itswoot Ridge location check out against Listsofjohn and a SummitPost mention, but no source was
+found with pitch-level grade/length detail to confirm or refute the stored figures -- left as-is; this
+is an enrichment-depth gap, not an audit finding.
+
+Network note: `en.wikipedia.org` is outside this session's allowed hosts (WebFetch refused it);
+`mountainproject.com`/`summitpost.org` remain DNS-blocked as in prior batches. WebSearch snippets only.
+
+Next batch continues id-ascending from `wa_elephant_head_variation_p1_west_face`.
