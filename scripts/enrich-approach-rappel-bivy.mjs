@@ -28,6 +28,7 @@ import fs from "fs";
 import { patchRow, SUPABASE_URL, anonKey, requireServiceKey } from "./lib/supabase-env.mjs";
 import { sectionsAsEntries } from "../lib/breakdownRows.js";
 import { shoutedStrings } from "./lib/shouted-prose.mjs";
+import { statesNothing } from "./lib/states-nothing.mjs";
 import { checkEntry, proseStrings } from "./lib/source-overlap.mjs";
 import { validateEntry, lockViolations, ledgerValueMatches, nextLedgerRow } from "./lib/research-ledger.mjs";
 
@@ -609,6 +610,13 @@ for (const id of ids) {
   const shouted = shoutedStrings(body);
   if (shouted.length) {
     for (const f of shouted.slice(0, 5)) console.error(`REFUSING ${id} — ${f.path} is written in ALL CAPS (${f.fragments.slice(0, 6).join(" ")}). Write it in sentence case; a real acronym goes in ACRONYMS in scripts/lib/shouted-prose.mjs`);
+    process.exitCode = 1; continue;
+  }
+
+  // A value field takes the fact or null, never "not recorded" (owner, 2026-12-24).
+  const empty = statesNothing(body);
+  if (empty.length) {
+    for (const f of empty.slice(0, 5)) console.error(`REFUSING ${id} — ${f.path} does not hold its fact: "${f.text}". Leave out what is not known (null), and put any other fact in the field it belongs to`);
     process.exitCode = 1; continue;
   }
 
