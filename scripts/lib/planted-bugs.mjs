@@ -13,6 +13,8 @@
 //      { name, file, find, repl, expect: /text the guard's failure must contain/ }   the guard must fail, saying this
 //      { name, file, find, repl, expect: null }                                      must stay silent
 //      { name, edits: [[file, find, repl], ...], expect }                            more than one edit
+//    `args` (on the suite, or on one case) is passed to the guard: a slow browser guard's shorter walk, say. The clean
+//    run a case is compared with is made with the same args.
 //
 //   node scripts/lib/planted-bugs.mjs --restore   puts back what a killed suite left behind
 import fs from "node:fs";
@@ -140,22 +142,32 @@ function install() {
   for (const [s, code] of [["SIGINT", 130], ["SIGTERM", 143], ["SIGHUP", 129]]) process.on(s, () => process.exit(code));
 }
 
-const run = (guard) => {
-  try { return { code: 0, out: execFileSync("node", [path.join(ROOT, guard)], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64e6 }) }; }
+const run = (guard, args = []) => {
+  try { return { code: 0, out: execFileSync("node", [path.join(ROOT, guard), ...args], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64e6 }) }; }
   catch (e) { return { code: e.status ?? 1, out: String(e.stdout || "") + String(e.stderr || "") }; }
 };
 
 /** Runs every case and exits: 0 when each did what it declared. */
-export function runPlantedBugs({ guard, cases }) {
+export function runPlantedBugs({ guard, cases, args = [] }) {
   const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
-  const clean = run(guard);
-  if (clean.code !== 0) { console.error(`REFUSED: ${guard} already fails with nothing planted, so no case would mean anything.\n${clean.out.slice(-1500)}`); process.exit(2); }
+  const cleanRuns = new Map();
+  const cleanFor = (a) => {
+    const key = JSON.stringify(a);
+    if (!cleanRuns.has(key)) {
+      const r = run(guard, a);
+      if (r.code !== 0) { console.error(`REFUSED: ${[guard, ...a].join(" ")} already fails with nothing planted, so no case would mean anything.\n${r.out.slice(-1500)}`); process.exit(2); }
+      cleanRuns.set(key, r);
+    }
+    return cleanRuns.get(key);
+  };
   let bad = 0, ran = 0;
   for (const c of cases) {
     if (only.length && !only.some((o) => c.name.includes(o))) continue;
     ran++;
     const wrong = (why) => { console.log(`  FAIL  ${c.name}: ${why}`); bad++; };
     if (c.expect === undefined) { wrong("says neither what the guard must report nor (expect: null) that it must stay silent"); continue; }
+    const cArgs = c.args || args;
+    const clean = cleanFor(cArgs);
     if (c.expect && c.expect.test(clean.out)) { wrong("what it expects is already printed by a clean run, so it cannot tell the two apart"); continue; }
     const texts = new Map(), before = new Map();
     let broken = null;
@@ -168,7 +180,7 @@ export function runPlantedBugs({ guard, cases }) {
     if (!broken && [...texts].every(([f, s]) => s === before.get(f))) broken = "its edit changes nothing";
     if (broken) { wrong(broken); continue; }
     let r;
-    try { for (const [f, s] of texts) fs.writeFileSync(path.join(ROOT, f), s); r = run(guard); }
+    try { for (const [f, s] of texts) fs.writeFileSync(path.join(ROOT, f), s); r = run(guard, cArgs); }
     finally { for (const [f, s] of before) fs.writeFileSync(path.join(ROOT, f), s); }
     if (c.expect === null) { if (r.code === 0) console.log(`  ok    ${c.name}: silent, as it must be`); else wrong("the guard failed on correct code\n" + r.out.slice(-600)); }
     else if (r.code === 0) wrong("MISSED, the guard passed");
