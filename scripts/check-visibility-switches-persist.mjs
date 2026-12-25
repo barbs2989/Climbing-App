@@ -118,7 +118,7 @@ if (!gatedRanges.length) dead("found no PRIVACY_CONTROLS_LIVE-gated block — th
 const isGated = (i) => gatedRanges.some(([a, b]) => i >= a && i <= b);
 
 const found = [];
-for (const m of app.matchAll(/aria-checked=\{([A-Za-z_$][\w$]*)\}/g)) {
+for (const m of app.matchAll(/(?:aria-checked|<Switch C=\{C\} on)=\{([A-Za-z_$][\w$]*)\}/g)) {
   found.push({ flag: m[1], at: m.index, gated: isGated(m.index), file: "app" });
 }
 /* ClimbMatchCore.jsx renders the profile EDITOR, whose switches read a DRAFT (`draft.showRealName`)
@@ -126,7 +126,7 @@ for (const m of app.matchAll(/aria-checked=\{([A-Za-z_$][\w$]*)\}/g)) {
  * an App construct -- so a Core switch is always rendered and always has to be declared. A
  * `role="checkbox"` is deliberately not collected: an attestation or an also-block tickbox is a form
  * input, not a claim about what others can see. */
-for (const m of core.matchAll(/aria-checked=\{(draft\.[A-Za-z_$][\w$]*|[A-Za-z_$][\w$]*)\}/g)) {
+for (const m of core.matchAll(/(?:aria-checked|<Switch C=\{C\} on)=\{(draft\.[A-Za-z_$][\w$]*|[A-Za-z_$][\w$]*)\}/g)) {
   const before = core.slice(Math.max(0, m.index - 400), m.index);
   if (/role="checkbox"/.test(before)) continue;
   found.push({ flag: m[1], at: m.index, gated: false, file: "core" });

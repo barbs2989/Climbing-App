@@ -1,9 +1,9 @@
+import ListState from "./ListState.tsx";
 import { useState, useMemo, useEffect } from "react";
 import { usePinnedBar } from "../../lib/usePinnedBar.js";
 import { useWideScreen } from "../../lib/wideLayout.js";
 import { useAreaSearch, useSubtreeRoutes, useAreaNamesByIds, useAreaTrailsByIds, areaSearchTotal } from "../../lib/db";
 import { clickable } from "../../lib/clickable";
-import LoadingRows from "./LoadingRows.tsx";
 import EmptyState from "./EmptyState.tsx";
 import EmptyDrawing from "./EmptyDrawing.tsx";
 import { ATYPE, areaWhere } from "../../lib/areaBrowserShared.js";
@@ -88,10 +88,7 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
         // of them were hidden behind a second scrollbar. They run down the page instead.
         <div style={{ marginTop: 6, opacity: held ? 0.5 : 1, transition: "opacity 120ms" }} aria-busy={held || undefined}>
           {mode === "areas" ? (
-            la ? <LoadingRows C={C} label="Loading…" style={{padding: "16px 4px"}}/>
-            : ea ? <div style={{ fontSize: 13, color: C.red, padding: "16px 4px", textAlign: "center" }}>Couldn't search areas.</div>
-            : !areaHits || !areaHits.length ? <EmptyState C={C} icon="search" art={<EmptyDrawing kind="cairn" />} action={<RoutesInsteadHint C={C} onSearchRoutes={() => setMode("routes")} />}>No areas match.</EmptyState>
-            : <>
+            <ListState C={C} loading={!!la} loadingLabel="Loading…" failed={!!ea} style={{padding: "16px 4px"}} whenFailed={<div style={{ fontSize: 13, color: C.red, padding: "16px 4px", textAlign: "center" }}>Couldn't search areas.</div>} empty={!areaHits || !areaHits.length} whenEmpty={<EmptyState C={C} icon="search" art={<EmptyDrawing kind="cairn" />} action={<RoutesInsteadHint C={C} onSearchRoutes={() => setMode("routes")} />}>No areas match.</EmptyState>}>{() => <>
               {areaHits.map((a: DbSearchSplitArea) => (
                 <div key={a.id} {...clickable(() => onJumpToArea(a))} style={row}>
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -102,19 +99,14 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
                 </div>
               ))}
               {areaSearchTotal(areaHits) > areaHits.length ? <div style={{ fontSize: 11.5, color: C.textMuted, padding: "12px 4px", textAlign: "center" }}>{"Closest " + areaHits.length + " of " + areaSearchTotal(areaHits).toLocaleString() + " — keep typing to narrow."}</div> : null}
-            </>
+            </>}</ListState>
           ) : <>
             {/* Which areas these words name, one tap from the Areas tab (owner note 2026-11-26): the Routes tab matches a
                 climb's own name only, so "rainier" here lists no climb on Mount Rainier. */}
             {!ea && !la ? <SearchModeHint C={C} q={qq} areas={areaHits} total={areaHits ? areaSearchTotal(areaHits) : 0} onSearchAreas={() => setMode("areas")} /> : null}
-            {lr ? <LoadingRows C={C} label="Loading…" style={{padding: "16px 4px"}}/>
-            : er ? <div style={{ fontSize: 13, color: C.red, padding: "16px 4px", textAlign: "center" }}>Couldn't search routes.</div>
-            : !routeHits || !routeHits.length ? <EmptyState C={C} icon="search" art={<EmptyDrawing kind="cairn" />} action={areaHits && areaHits.length ? undefined : <AreasInsteadHint C={C} onSearchAreas={() => setMode("areas")} />}>No routes match.</EmptyState>
-            // The same row every other route list draws (discipline glyph, Classic, your Done/Saved, grade),
-            // with the hit's crag as its place and the typed text in bold, as the seed search showed it.
-            : routeHits.map((r: DbSearchSplitRoute) => (
+            <ListState C={C} loading={!!lr} loadingLabel="Loading…" failed={!!er} style={{padding: "16px 4px"}} whenFailed={<div style={{ fontSize: 13, color: C.red, padding: "16px 4px", textAlign: "center" }}>Couldn't search routes.</div>} empty={!routeHits || !routeHits.length} whenEmpty={<EmptyState C={C} icon="search" art={<EmptyDrawing kind="cairn" />} action={areaHits && areaHits.length ? undefined : <AreasInsteadHint C={C} onSearchAreas={() => setMode("areas")} />}>No routes match.</EmptyState>}>{() => routeHits.map((r: DbSearchSplitRoute) => (
               <RouteRow key={r.id} r={r as DbSearchSplitRoute & RouteRowRoute} onOpen={() => onOpenRoute(r)} C={C} highlight={qq} areaName={areaWhere(r.area_id, hitAreaNames, hitAreaTrails, scope.id)} />
-            ))}
+            ))}</ListState>
           </>}
         </div>
       ) : null}

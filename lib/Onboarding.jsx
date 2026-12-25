@@ -34,6 +34,7 @@
 // is uploaded and saved the moment it is chosen (saveProfileAvatar says why it cannot wait), the
 // alerts are the Settings switches themselves (lib/notif-pref.js), and the rest goes back to App's
 // onFinish, which writes the same columns saveEdit writes.
+import Switch from "../src/components/Switch.tsx";
 import { USE_DB } from "./supabase";
 import { SOLID_LEDGE } from "./buttonStyles.js";
 import { clickable } from "./clickable";
@@ -264,7 +265,7 @@ export default function Onboarding({hasZip,onFinish,onSkip,onSignOut,onUsernameS
   }else if(step==="alerts"){
     body=<div>
       {H("bell","Stay in the loop","Choose what shows up in your notifications. You can change these any time in Settings → Notifications.",true)}
-      {NOTIF_FLAGS.map(function(k){var t=NOTIF_COPY[k]||[k,""];var on=notifPrefs?notifPrefs[k]!==false:true;return <div key={k} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,background:C.card,borderRadius:12,padding:"12px 16px",border:"1px solid "+C.border,marginBottom:9}}><div style={{minWidth:0}}><div style={{fontSize:14.5,fontWeight:700,color:C.text}}>{t[0]}</div><div style={{fontSize:12.5,color:C.textMuted,marginTop:2,lineHeight:1.4}}>{t[1]}</div></div><button onClick={function(){if(onNotifChange)onNotifChange(k,!on);}} aria-label={t[0]} role="switch" aria-checked={on} style={{flexShrink:0,position:"relative",width:48,height:28,borderRadius:14,border:"none",background:on?C.green:C.border,cursor:"pointer"}}><span style={{position:"absolute",top:3,left:on?23:3,width:22,height:22,borderRadius:"50%",background:C.onSolid,transition:"left .15s"}}/></button></div>;})}
+      {NOTIF_FLAGS.map(function(k){var t=NOTIF_COPY[k]||[k,""];var on=notifPrefs?notifPrefs[k]!==false:true;return <div key={k} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,background:C.card,borderRadius:12,padding:"12px 16px",border:"1px solid "+C.border,marginBottom:9}}><div style={{minWidth:0}}><div style={{fontSize:14.5,fontWeight:700,color:C.text}}>{t[0]}</div><div style={{fontSize:12.5,color:C.textMuted,marginTop:2,lineHeight:1.4}}>{t[1]}</div></div><Switch C={C} on={on} onToggle={function(){if(onNotifChange)onNotifChange(k,!on);}} label={t[0]} big/></div>;})}
     </div>;
     foot=<Foot primary={<button onClick={finish} disabled={!climbOk} style={primaryStyle(climbOk)}>Finish setup</button>}/>;
   }

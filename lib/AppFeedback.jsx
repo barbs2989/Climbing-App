@@ -15,13 +15,13 @@
 // Same invariant as the sheets these replace: never clear what was typed unless it was saved,
 // never claim a delivery that did not happen.
 
+import ListState from "../src/components/ListState.tsx";
 import { tx } from "./tapWords.js";
 import { SOLID_LEDGE, SOLID_FILL } from "./buttonStyles.js";
 import { useState } from "react";
 import { C } from "../ClimbMatchCore.jsx";
 import { fileAppFeedback, useAppFeedbackQueue, useAppRatingSummary, setAppFeedbackStatus } from "./db.js";
 import pkg from "../package.json";
-import LoadingRows from "../src/components/LoadingRows.tsx";
 import { safeHref } from "./safeUrl.js";
 
 export const APP_VERSION = pkg.version;
@@ -155,10 +155,7 @@ export function AppFeedbackQueue({ notify }) {
   };
   return <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
     <div style={{ fontSize: 12.5, color: sum.error ? C.red : C.textSub, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", lineHeight: 1.5 }}>{summary}</div>
-    {isLoading ? <LoadingRows C={C} label="Loading feedback…" style={{padding: "12px 2px"}}/>
-      : error ? <div style={{ fontSize: 12.5, color: C.red, padding: "12px 2px" }}>{"Couldn't load feedback — " + ((error && error.message) || "try again") + ". Do not read this as 'no feedback'."}</div>
-      : !data || !data.length ? <div style={{ fontSize: 12.5, color: C.textMuted, padding: "12px 2px" }}>No unread feedback.</div>
-      : data.map((r) => {
+    <ListState C={C} loading={isLoading} loadingLabel="Loading feedback…" failed={!!error} style={{padding: "12px 2px"}} whenFailed={<div style={{ fontSize: 12.5, color: C.red, padding: "12px 2px" }}>{"Couldn't load feedback — " + ((error && error.message) || "try again") + ". Do not read this as 'no feedback'."}</div>} empty={!data || !data.length} whenEmpty={<div style={{ fontSize: 12.5, color: C.textMuted, padding: "12px 2px" }}>No unread feedback.</div>}>{() => data.map((r) => {
         const mail = r.reply_to ? "mailto:" + encodeURIComponent(r.reply_to) + "?subject=" + encodeURIComponent("Your ClimbMatch feedback") : null;
         return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px" }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
@@ -173,6 +170,6 @@ export function AppFeedbackQueue({ notify }) {
             <button disabled={busy === r.id} onClick={() => done(r)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 12.5, fontWeight: 600, cursor: busy === r.id ? "default" : "pointer" }}>{busy === r.id ? "Working…" : "Mark as read"}</button>
           </div>
         </div>;
-      })}
+      })}</ListState>
   </div>;
 }
