@@ -1,5 +1,5 @@
 import { tx } from "../../lib/tapWords.js";
-import { C, FALLBACK_AV, pubName, DLOCALE, CAT, RSL as SL, catOf, agreedDate, enrichRoute } from "../../ClimbMatchCore.jsx";
+import { dayText, C, FALLBACK_AV, pubName, CAT, RSL as SL, catOf, agreedDate, enrichRoute } from "../../ClimbMatchCore.jsx";
 import CardHead from "./CardHead.tsx";
 import ListPage from "./ListPage.tsx";
 import { useState } from "react";
@@ -124,7 +124,7 @@ export default function RoutePartnersTab({_listedHere,_raRes,areaLimit,_rpObj,_r
   const signedIn=!!(USE_DB&&who);
   const _pf=signedIn&&!!findKit&&!(cragOnly&&mtn._unnamed);
   const _an=(!mtn._unnamed&&mtn.name)||"this crag";
-  const day=function(d: string){return new Date(d+"T12:00").toLocaleDateString(DLOCALE,{month:"short",day:"numeric"});};
+  const day=function(d: string){return dayText(d,"day");};
   /* CURRENT CREWS (owner, 2026-11-23): ONE section, always drawn, in place of "Crews on this climb" and "Sessions at <crag>",
      which appeared only when a crew existed and left your own crews out. Yours first, then every open crew on this route and,
      on a crag route, every session at its crag. A crew whose day has passed is not forming (the `upcoming` test above). */

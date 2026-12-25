@@ -25,7 +25,7 @@ import { USE_DB } from "./supabase";
 import { POP_BACK, POP_CLOSE, POP_REMOVE } from "./popupChrome.js";
 import { UNLISTABLE_AREA_TYPES, removePartnerArea, removeRouteListing, savePartnerArea, useAreaCardsByIds, useAreaChildren, useCatalogAreaSearch } from "./db";
 import { discLabel } from "./discLabels.js";
-import { C, CRAG_CATS, DLOCALE, SL, haptic, localYmd } from "../ClimbMatchCore.jsx";
+import { dayText, C, CRAG_CATS, SL, haptic, localYmd } from "../ClimbMatchCore.jsx";
 import { ALPINE_COND_DISCIPLINES } from "./alpineConditions.js";
 import ActionIcon from "../src/components/ActionIcon.tsx";
 import SwipeRow from "../src/components/SwipeRow.tsx";
@@ -44,7 +44,7 @@ const HIT_LIM = 30;
 const NO_LISTING = UNLISTABLE_AREA_TYPES; // world, country, state/province (0542)
 // What a climber can want at a place: crag types at a crag, the alpine family at a peak (0456 allows both).
 const discsFor = (areaType) => areaType === "peak" ? ALPINE_COND_DISCIPLINES : CRAG_CATS;
-const fmtDay = (d) => { if (!d) return ""; try { return new Date(d + "T12:00:00").toLocaleDateString(DLOCALE, { month: "short", day: "numeric" }); } catch (e) { return d; } };
+const fmtDay = (d) => { if (!d) return ""; return dayText(d,"day"); };
 export const windowText = (l) => (l && l.freeFrom && l.freeTo) ? (l.freeFrom === l.freeTo ? "Free " + fmtDay(l.freeFrom) : "Free " + fmtDay(l.freeFrom) + "–" + fmtDay(l.freeTo)) : "Any time";
 // The coming Saturday–Sunday (today, when today is one of them), and the one after it.
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };

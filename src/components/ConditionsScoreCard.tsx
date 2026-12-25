@@ -1,6 +1,6 @@
 import { noteBox } from "../../lib/accents.js";
 import { tx } from "../../lib/tapWords.js";
-import { C, catOf, ROUTE_GAP, DLOCALE, uTemp, uPrecip, uWind, RSL as SL, uTempN, uWindN, uImp } from "../../ClimbMatchCore.jsx";
+import { dayText, C, catOf, ROUTE_GAP, DLOCALE, uTemp, uPrecip, uWind, RSL as SL, uTempN, uWindN, uImp } from "../../ClimbMatchCore.jsx";
 import { CRAG_SCORE_DISCIPLINES, scoreForecast, starsLabel, FACTOR_LABEL, aqiCategory, WEIGHTS, clockAt } from "../../lib/conditionsScore";
 import { aidCard } from "../../lib/alpineConditions.js";
 import { useState, useEffect, useMemo, useRef } from "react";
@@ -174,8 +174,8 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
   const col=function(s: number | null | undefined){return s==null?C.border:s>=4?C.green:s>=2.5?C.amber:C.red;};
   const fmt=function(s: number | null | undefined){return s==null?"–":s.toFixed(1);};
   const starRow=function(s: number | null | undefined){const out=[];for(let i=1;i<=5;i++)out.push(<span key={i} style={{color:s!=null&&s>=i-0.25?col(s):C.borderHi}}>★</span>);return out;};
-  const dayName=function(d: {date: string},i: number){if(i===0)return "Today";return new Date(d.date+"T12:00:00Z").toLocaleDateString(DLOCALE,{weekday:"short",timeZone:"UTC"});};
-  const dayDate=function(d: {date: string}){return new Date(d.date+"T12:00:00Z").toLocaleDateString(DLOCALE,{month:"short",day:"numeric",timeZone:"UTC"});};
+  const dayName=function(d: {date: string},i: number){if(i===0)return "Today";return dayText(d.date,"dow");};
+  const dayDate=function(d: {date: string}){return dayText(d.date,"day");};
   const whenOf=function(x: {date: string; hr: number}){const i=days.findIndex(function(d){return d.date===x.date;});return (i===0?"today":i===1?"tomorrow":i>0?dayName(days[i],i):x.date)+" "+clockHr(x.hr);};
   const hrs=day.hours;
   /* ONE CLOCK AXIS for every day's hour strip (owner, 2026-10-24: "the boxes aren't consistent size"): the columns
@@ -314,7 +314,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
       {condRow("Rock",rockLbl,rk?C.text:C.textMuted)}
       {rockFacts}
       {condRow("Drying time","About "+score.dryNeed+" h after a typical rain"+(cp.rain==="cautious"?" (you give it longer)":"")+"; less after a drizzle, longer after a soaking")}
-      {condRow("Past rain",score.rainMeasured?(function(){const t=score.rainMeasured.through,l=score.local(t);return "Measured up to "+clockAt(score,t)+(l.date===days[0].date?" today":" "+new Date(l.date+"T12:00:00Z").toLocaleDateString(DLOCALE,{weekday:"long",timeZone:"UTC"}))+"; forecast after that";})():"Modelled — no rain measurements reach this crag",score.rainMeasured?C.text:C.textMuted)}
+      {condRow("Past rain",score.rainMeasured?(function(){const t=score.rainMeasured.through,l=score.local(t);return "Measured up to "+clockAt(score,t)+(l.date===days[0].date?" today":" "+dayText(l.date,"dowLong"))+"; forecast after that";})():"Modelled — no rain measurements reach this crag",score.rainMeasured?C.text:C.textMuted)}
       {curF?condRow("Last rain",curF.snowLies&&!curF.raining?"Snow on the rock":curF.raining?(curF.snowed?"Snow in the past hour":"In the past hour"):curF.atLeast?"None in the past 14 days":agoH(curF.val)+" · "+uPrecip(curF.rain24)+" in the day before it stopped"):null}
       {cur&&cur.dryFrac!=null?condRow("Rock now",cur.dryFrac>=1?(cur.factors.dry&&cur.factors.dry.damp?"Dried out from rain, but the air is at its dew point — shaded rock may be damp":"Likely dry"):"Likely wet — about "+Math.round(cur.dryFrac*100)+"% dried",cur.dryFrac>=1?C.green:C.amber):null}
       {dryLine?condRow("Likely dry from",dryLine):null}

@@ -10,7 +10,7 @@ import { clickable } from "./clickable";
 import { useAreaPathsBatch } from "./db";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { C, CAT, DLOCALE, FALLBACK_COVER, ME, MOUNTAINS, catOf, climberLine, crewPlace, profileGradeRows, inArea, onImgErr, placeSub, placeTrip, pubFirst, uDistMi, uImp } from "../ClimbMatchCore.jsx";
+import { dayText, C, CAT, FALLBACK_COVER, ME, MOUNTAINS, catOf, climberLine, crewPlace, profileGradeRows, inArea, onImgErr, placeSub, placeTrip, pubFirst, uDistMi, uImp } from "../ClimbMatchCore.jsx";
 import { crewGradeFit } from "./crewFit.js";
 import Av from "../src/components/Av.tsx";
 import DiscIcon from "../src/components/DiscIcon.tsx";
@@ -31,7 +31,7 @@ export default function CrewFinder({embed,onRequestJoin,requested,onViewProfile,
   const fitOf=pl=>crewGradeFit(myGradeRows,pl);
   const friendIn=oc=>(oc.members||[oc.organizer]).some(mid=>connections&&connections.some(f=>f.id===mid));
   const dowOf=d=>{if(!d)return null;const dt=new Date(d+"T12:00:00");return isNaN(+dt)?null:dt.getDay();};
-  const fmt=d=>{if(!d)return"Flexible dates";try{return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{weekday:"short",month:"short",day:"numeric"});}catch(e){return d;}};
+  const fmt=d=>{if(!d)return"Flexible dates";return dayText(d,"weekday");};
   /* ONE place, a route or an area (0302). crewPlace resolves either -- the route's peak/crag (via `_dbArea`, which
      is how a REAL crew got a name and a coordinate at all: reading only `areas` once printed "undefined · 5.9") or
      the area card App fetched. `rOf` is the route for the route-only chips (gain, pitches); an area crew has none. */

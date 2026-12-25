@@ -2,6 +2,7 @@
 // components — everything that used to sit above App in ClimbMatch.jsx (see
 // CLAUDE.md). Mechanically extracted; module-level bindings that App reassigns
 // are written through __set_* shims because ESM import bindings are read-only.
+import { MONTHS_SHORT } from "./lib/months.js";
 import { NONCOMPLETION_TICKS, isCompletedTick } from "./lib/ticks.js";
 import { FT_PER_M, KM_PER_MI, MM_PER_IN } from "./lib/unitFactors.js";
 import { milesBetween } from "./lib/geo.js";
@@ -188,12 +189,16 @@ function avgStars(r){var a=((r&&r.activity)||[]).filter(function(x){return x&&x.
    nothing was on screen -- but a vouch built from a row with no `created_at` carries `date: ""`,
    and adding callers without hardening this would have put "Invalid Date" in front of a climber.
    Falsy in, empty out; unparseable in, the input back unchanged. */
-export function shortDate(d){
+export const shortDate=d=>dayText(d,"full");
+/* ONE WAY TO WRITE A DAY (cleanup item 8): a "YYYY-MM-DD" or a timestamp, in the climber's own date style. day "Jul 4" · weekday "Sat, Jul 4" · full "Jul 4, 2026" · long "Saturday, July 4" · longDay "Saturday, Jul 4" · dow "Sat" · dowLong "Saturday". */
+const DAY_STYLES={day:{month:"short",day:"numeric"},weekday:{weekday:"short",month:"short",day:"numeric"},full:{month:"short",day:"numeric",year:"numeric"},long:{weekday:"long",month:"long",day:"numeric"},longDay:{weekday:"long",month:"short",day:"numeric"},dow:{weekday:"short"},dowLong:{weekday:"long"}};
+/** @param {any} d @param {"day"|"weekday"|"full"|"long"|"longDay"|"dow"|"dowLong"} [style] @returns {string} */
+export function dayText(d,style="weekday"){
   if(!d)return "";
   var raw=String(d);
   var dt=new Date(raw.indexOf("T")>=0?raw:raw+"T12:00:00");
   if(isNaN(dt.getTime()))return raw;
-  try{return dt.toLocaleDateString(DLOCALE,{month:"short",day:"numeric",year:"numeric"});}catch(e){return raw;}
+  try{return dt.toLocaleDateString(DLOCALE,/** @type {any} */(DAY_STYLES[style]));}catch(e){return raw;}
 }
 /* `vouches.reason` holds what the voucher SAID as JSON ({ratings, skills, text, practicedOn, wouldClimbAgain}; older ones also a typed `route`/`routeId`, no longer shown: the climb is the row's own, 0640);
    an old or one-tap vouch holds plain words, or nothing. Every reader goes through this one parser: the
@@ -1169,7 +1174,7 @@ function passesFilters(r,f){
 const LVL={Beginner:{color:C.green,bg:C.greenBg},Intermediate:{color:C.amber,bg:C.amberBg},Advanced:{color:C.blue,bg:C.blueBg},Expert:{color:C.red,bg:C.redBg}};
 /** @type {Record<string, string>} — indexed by a climber's level in FullProfile.tsx. */
 const LEVEL_DESC={Beginner:"New to climbing — building fundamentals on easier, well-protected terrain.",Intermediate:"Comfortable on moderate routes — leads or follows mid-grade sport, trad, and scrambles.",Advanced:"Confident on hard, technical terrain — leads steep sport and committing trad.",Expert:"Highly experienced across disciplines — operates on demanding, serious objectives."};
-const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTHS=MONTHS_SHORT;
 /* 0359: the gender a climber may state, in the order onboarding and the editor offer it. Unset (null) is "Prefer not to say", never a value. */
 /* 0475: four more beside the first three (the list Hinge and Bumble add to woman / man / non-binary). The third entry is how the partner filter names the GROUP ("Women"). No "transgender" value: a trans woman who picks Woman is found by a search for women. */
 const GENDERS=[["woman","Woman","Women"],["man","Man","Men"],["non_binary","Non-binary","Non-binary"],["genderqueer","Genderqueer","Genderqueer"],["genderfluid","Genderfluid","Genderfluid"],["agender","Agender","Agender"],["two_spirit","Two-Spirit","Two-Spirit"]];const genderLabel=g=>{const x=GENDERS.find(y=>y[0]===g);return x?x[1]:"";};
@@ -1764,7 +1769,7 @@ function crewStage(c,ctx){
   ctx=ctx||{};c=c||{};
   var today=ctx.today||localYmd();
   var nameOf=ctx.nameOf||function(id){return id===0?"you":"a crewmate";};
-  var fmt=ctx.fmtDate||function(d){try{return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{weekday:"short",month:"short",day:"numeric"});}catch(e){return d;}};
+  var fmt=ctx.fmtDate||function(d){return dayText(d,"weekday");};
   var list=function(ids){var n=ids.map(nameOf);return n.length<2?(n[0]||""):n.slice(0,-1).join(", ")+" and "+n[n.length-1];};
   var org=(c._organizerId!=null)?c._organizerId:0;
   var others=crewInCrew(c).filter(function(m){return m.climberId!==0;});

@@ -6,7 +6,7 @@ import { planTimes } from "../../lib/planTimes.js";
 import { isMultiDayOuting } from "../../lib/outing.js";
 import { wholeDayLegs, hasSnowLegs, bridgeWord, snowFloorFt, localDays, todayOf, dayFlags, modelSpread, modelDays, modelHours, ensembleDay, daySummary, alertsForDay, normAlerts, alertLevel, fogHours, airDay, smokeFlag, localAt, LIMITS } from "../../lib/alpineConditions.js";
 import { sunFace, groundFt, windowLabel, clockOf, floorQ, KIND_LABEL, flagText } from "../../lib/alpineConditionsShared.js";
-import { catOf, C, ROUTE_GAP, DLOCALE, uElev, uTemp, uWind, uSnowfall } from "../../ClimbMatchCore.jsx";
+import { dayText, catOf, C, ROUTE_GAP, uElev, uTemp, uWind, uSnowfall } from "../../ClimbMatchCore.jsx";
 import { shadeGrid, gridPx, highestNear, SUMMIT_SNAP_M, faceSunBands } from "../../lib/terrainShade.js";
 import { loadTerrain } from "../../lib/ShadeMap.jsx";
 import CardHead from "./CardHead.tsx";
@@ -238,7 +238,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
   const days = model.days, fc = model.fc;
   if (!days.length) return <div style={box}>{head}<div style={{ fontSize: 12.5, color: C.textSub }}>The forecast came back with no days ahead to read.</div></div>;
   const day = days[Math.min(dayI, days.length - 1)];
-  const dayName = function (d: ForecastBoxDay, i: number) { return i === 0 ? "Today" : new Date(d.date + "T12:00:00Z").toLocaleDateString(DLOCALE, { weekday: "short", timeZone: "UTC" }); };
+  const dayName = function (d: ForecastBoxDay, i: number) { return i === 0 ? "Today" : dayText(d.date,"dow"); };
   const nWarn = function (d: ForecastBoxDay) { return d.flags.filter(function (f: ForecastBoxFlag) { return f.level === "warn"; }).length; };
   const nCaution = function (d: ForecastBoxDay) { return d.flags.filter(function (f: ForecastBoxFlag) { return f.level === "caution"; }).length; };
   const dot = function (col: string) { return <span style={{ display: "inline-block", width: 7, height: 7, borderRadius: "50%", background: col, margin: "0 1.5px" }} />; };
@@ -319,7 +319,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
   // The route's own published start (timing.recommendedStart, free prose: "2:30 AM from camp"), beside the one
   // counted from the forecast -- the Plan tab shows it too. Shown only where the card gives a start box.
   const pubStart = route.timing && typeof route.timing.recommendedStart === "string" && route.timing.recommendedStart.trim() ? route.timing.recommendedStart.trim() : null;
-  const fullDay = new Date(day.date + "T12:00:00Z").toLocaleDateString(DLOCALE, { weekday: "long", month: "short", day: "numeric", timeZone: "UTC" });
+  const fullDay = dayText(day.date,"longDay");
   return <div><div style={{ padding: "2px 0 4px", marginBottom: 6 }}>
     <div aria-live="polite" style={{ fontSize: 12, color: C.textSub, marginBottom: 5 }}>{"Showing "}<b style={{ color: C.text }}>{(Math.min(dayI, days.length - 1) === 0 ? "today, " : "") + fullDay}</b>{" — every section below is for this day."}</div>
     <div role="group" aria-label="Day" style={{ display: "flex", gap: 4, overflowX: "auto", paddingBottom: 4 }}>{days.map(function (d: ForecastBoxDay, i: number) {
@@ -355,7 +355,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
        the switch names the point and its height, and the line over the table says it. At mid-mountain the
        "This forecast" row (the summit's printed day) and the off-the-models marks are left out: they are the top's. */
     const m = atMid ? spMid : sp, where = atMid ? midWhere : topWhere;
-    return <ForecastModels head={<DayHead title="FORECAST MODELS" dayLabel={dayName(day, di)} date={new Date(day.date + "T12:00:00Z").toLocaleDateString(DLOCALE, { month: "short", day: "numeric", timeZone: "UTC" })} nav={nav} />} rows={m ? modelDays(m, day.date) : []} state={m ? "ok" : (atMid ? spMidErr : spErr) ? "error" : "loading"} showFl={true}
+    return <ForecastModels head={<DayHead title="FORECAST MODELS" dayLabel={dayName(day, di)} date={dayText(day.date,"day")} nav={nav} />} rows={m ? modelDays(m, day.date) : []} state={m ? "ok" : (atMid ? spMidErr : spErr) ? "error" : "loading"} showFl={true}
       hours={m ? modelHours(m, day.date, 3) : null} ens={m ? ensembleDay((m as { ens?: unknown }).ens, day.date) : null} split={atMid ? [] : (function () { const f = day.flags.find(function (x) { return x.key === "models-disagree"; }); return f && f.v && Array.isArray((f.v as { over?: unknown }).over) ? (f.v as { over: string[] }).over : []; })()}
       shown={atMid ? null : { hi: s.hi, lo: s.lo, gust: s.gust, rain: s.precip, fl: s.flMean, snow: s.snow, liquid: s.liquid }} where={where} at={atSw} atMid={atMid} onRetry={function () { if (atMid) setSpMidTries(spMidTries + 1); else setSpTries(spTries + 1); }} />;
   })()}

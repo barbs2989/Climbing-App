@@ -153,6 +153,8 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
        const TODAY="2026-07-20";
        function daysUntil(ds){return ds?Math.round((Date.parse(ds+"T12:00:00Z")-Date.parse(TODAY+"T12:00:00Z"))/864e5):null;}
        ${extractBraced("function dayWaitingOnMe(c)")}
+       ${extractBraced("const DAY_STYLES=")};
+       ${extractBraced("function dayText(d,style=\"weekday\")")}
        ${extractBraced("function crewTimeLabel(t)")}
        ${extractBraced("function crewStage(c,ctx)")}
        crewStage.dayWaitingOnMe = dayWaitingOnMe;
