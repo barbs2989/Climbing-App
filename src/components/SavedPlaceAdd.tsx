@@ -34,7 +34,7 @@ export default function SavedPlaceAdd({ C, kind, savedIds, onSave }: SavedPlaceA
   const peak = kind === "peak";
   const noun = peak ? "peak" : "area";
   const fits = (t: string | null | undefined) => (peak ? t === "peak" : t !== "peak" && t !== "world");
-  const searchQ = useCatalogAreaSearch(USE_DB && open ? q : "", LIM);
+  const searchQ = useCatalogAreaSearch(USE_DB && open ? q : "", LIM, kind);
   const rows: PlaceHit[] = (searchQ.data && searchQ.data.rows) || [];
   const dbHits = rows.filter((a) => a && a.id && fits(a.area_type));
   const term = q.trim().toLowerCase();
