@@ -11,6 +11,7 @@ the architecture, and the working rules. The detail lives in `docs/`:
 | [docs/codebase/supabase-scripts.md](docs/codebase/supabase-scripts.md) | write a script that reads or writes Supabase, or run a DB guard from a worktree |
 | [docs/codebase/hand-written-sql.md](docs/codebase/hand-written-sql.md) | hand the user SQL to paste into the Supabase SQL Editor |
 | [docs/codebase/route-identity.md](docs/codebase/route-identity.md) | resolve, dedupe, import or write to route rows by id |
+| [docs/codebase/section-rules.md](docs/codebase/section-rules.md) | research a route, write into any route or area column, or audit what is stored: what each section and field holds, what moves out, what is never allowed, and the audit roadmap |
 | [docs/codebase/enrichment-prose.md](docs/codebase/enrichment-prose.md) | write researched text into any existing `routes` column |
 | [docs/codebase/scraping.md](docs/codebase/scraping.md) | fetch a web page from a script or research agent (Firecrawl fallback, its key and limits) |
 | [docs/codebase/research-ledger.md](docs/codebase/research-ledger.md) | research or verify route facts, or touch `route_field_evidence` / the lock rules (skills: `.claude/skills/route-research/`) |
