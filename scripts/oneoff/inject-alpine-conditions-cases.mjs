@@ -107,7 +107,7 @@ const CASES = [
     find: ' && Date.parse(String(a.date).slice(0, 10) + "T12:00:00Z") >= cut', repl: "",
     expect: "fail", expectText: "from the last 60 days, newest first" },
   { name: "16. the alpine tick list loses Turned around", file: CORE,
-    find: 'if(c==="alpine")return ["Summit","Turned around","Onsight","Lead","Follow","Hung","Fell"];', repl: 'if(c==="alpine")return ["Summit","Onsight","Lead","Follow","Hung","Fell"];',
+    find: 'if(c==="alpine")return ["Summit","Turned around","Onsight","Lead","Swapped leads","Follow","Solo","Hung","Fell"]', repl: 'if(c==="alpine")return ["Summit","Onsight","Lead","Swapped leads","Follow","Solo","Hung","Fell"]',
     expect: "fail", expectText: "can log a Summit AND a Turned around" },
   { name: "17. a zone named after its forecasting centre is printed", file: AVY,
     find: "const base = { zone: zoneName(p),", repl: "const base = { zone: p.name || null,",

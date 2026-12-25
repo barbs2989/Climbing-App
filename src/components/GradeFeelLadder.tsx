@@ -44,6 +44,7 @@ export default function GradeFeelLadder({ grade, value, onChange, C }: GradeFeel
           })}
         </div>
       </div>
+      <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginTop: 6 }}>Counted with other climbers’ answers on the climb’s page. It never changes the grade.</div>
     </div>
   );
 }
