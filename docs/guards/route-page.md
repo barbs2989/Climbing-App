@@ -114,7 +114,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     sample walked ~282,000 rows. But Postgres's cheap in-page update is ruled out by any column an index
     NAMES, its condition included. Measured with `scripts/oneoff/measure-routes-nn-index-cost.mjs` on 14,230
     real climbs: filling a named column took the cheap path 0% of the time against 50-55% without them, and
-    wrote 2.0-2.5 times the log. 0677 dropped 51, which brings the cheap path
+    wrote 2.0-2.5 times the log. 0678 dropped 51, which brings the cheap path
     back to 43-51%. **Ten stay** because an audit or check filters the whole catalog on that column: approach_logistics, approach_variants, bivy, gpx, itinerary,
     partner_requirements, rappel_count_note, rappel_detail, seasonal_guidance, waypoints. A NEW whole-catalog
     `<col>=not.is.null` read of any other sparse column should use the snapshot, not a new index.

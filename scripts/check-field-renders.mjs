@@ -28,7 +28,7 @@ import { fileHref } from "./lib/file-href.mjs";
 // It reads NO DATABASE (since 2026-12-24). The rows are the public nightly snapshot the app itself
 // downloads for offline use (scripts/build-state-snapshots.mjs): raw PostgREST rows, every column.
 // Sampling live needed 61 partial indexes on `routes` (0387) so that one query per column did not
-// walk 315k rows, and those indexes were kept up to date on every write; 0677 dropped 51 of them.
+// walk 315k rows, and those indexes were kept up to date on every write; 0678 dropped 51 of them.
 //
 //   npm run check:field-renders
 //   npm run check:field-renders -- --snap <folder of washington-*.json.gz>   # no download

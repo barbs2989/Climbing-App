@@ -2,7 +2,7 @@
 //
 // The production counters cannot say: they mix every write with every index. So this loads real climbs from
 // the public nightly snapshot into local Postgres copies (PGlite), identical but for these indexes, and runs
-// the SAME one-row updates in each: all 61, the ten 0677 keeps, and none. Touches no database but its own.
+// the SAME one-row updates in each: all 61, the ten 0678 keeps, and none. Touches no database but its own.
 //
 //   node scripts/oneoff/measure-routes-nn-index-cost.mjs --snap <folder of state *.json.gz files> [--updates 200] [--only all|ten|none]
 //
