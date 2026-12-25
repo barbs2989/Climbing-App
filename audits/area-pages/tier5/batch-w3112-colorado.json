@@ -1,17 +1,4 @@
 {
- "co_takur_ghar": {
-  "_expect": {
-   "name": "Takur Ghar",
-   "region": "Colorado"
-  },
-  "blurb": "Takur Ghar is a granite boulder on Robert's Ridge, near the Air Force Academy in Colorado Springs. It holds seven problems: two at V0, one at V1, two at V2, and one each at V6 and V7, several of them tied to a corridor feature. As is typical along the ridge, expect short, powerful climbing on sharp crimps and slopers with friendly topouts.",
-  "review": {
-   "sources": [
-    "https://www.mountainproject.com/area/119375426/takur-ghar",
-    "https://www.mountainproject.com/area/119375253/roberts-ridge"
-   ]
-  }
- },
  "co_team_wall": {
   "_expect": {
    "name": "Team Wall",
@@ -104,5 +91,7 @@
    ]
   }
  },
- "_skipped": {}
+ "_skipped": {
+  "co_takur_ghar": "Air Force Academy land (Robert's Ridge): the parent Academy climbing page says there is no longer public access"
+ }
 }
