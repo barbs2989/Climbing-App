@@ -130,8 +130,8 @@ strip are formation-only, so a region needs only `blurb`.
 - NEXT: nothing queued. Only the 447 + ~1,200 minor places are left, expected yield well under 10%.
 
 ## Second look at the 102 skipped regions of 100+ climbs (2026-12-25, branch `area-pages-last-gaps`)
-- 43 written = r1545-r1548. They had failed on fetching or on the two-page rule; the page itself plus its biggest sub-areas' pages load
-  with plain curl. Three (az_main_boulders, az_icecapades, az_upper_sullivan_s) hold a one-line automatic count, not researched text. The other 56 stay blank ON PURPOSE:
+- 44 written = r1545-r1548, applied and VERIFIED 44 of 44 live. They had failed on fetching or on the two-page rule; the page itself plus its biggest sub-areas' pages load
+  with plain curl. Three (az_main_boulders, az_icecapades, az_upper_sullivan_s) hold a one-line automatic count, not researched text. The other 55 stay blank ON PURPOSE:
   closed or permission-only climbing, wrappers round another region, or a page that says nothing about the place. Do not retry them.
 - These rest on one site plus our own counts, so the 8-word check was not enough: each sentence was also compared with the pages by shared
   content words, and about 30 that tracked a page's sentence were rewritten. Do the same for any batch with a single source site.
