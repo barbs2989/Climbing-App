@@ -44114,3 +44114,23 @@ Network notes: mountainproject.com, stephabegg.com, and open-tacos's Vercel mirr
 No DB fixes this batch (0 statements).
 
 Next batch continues id-ascending from `wa_colchuck_balanced_rock_west_face`.
+
+## Batch 658 — 2026-12-25 (pass 10)
+
+Routes: wa_colchuck_balanced_rock_west_face_p3_1984_variation, wa_colchuck_peak_colchuck_glacier, wa_colchuck_peak_holsten_hilden, wa_colchuck_peak_north_buttress_couloir, wa_colchuck_peak_northeast_couloir, wa_colchuck_peak_northeast_gully, wa_colchuck_peak_south_face, wa_colchuck_peak_south_route.
+
+**Fixed (1):** wa_colchuck_peak_south_face's `fa` ("Ed Cooper and Ron Niccoli on August 7, 1958") doesn't belong to this route — no source found names a "South Face" on Colchuck Peak at all, let alone this party/date. The only confirmed Cooper+Niccoli first ascent anywhere is Squaretop Mountain's North Buttress (III 5.7, 1960, per Wikipedia's route list for that peak) — a different peak and a different year. Same cross-route/cross-peak contamination pattern as batch 654's Chair Peak East Face; nulled rather than guessed at.
+
+**Clean (4):** wa_colchuck_peak_colchuck_glacier's FA (Elvin & Norma Johnson, William & Kathy Long, August 11 1948) matches both SummitPost and Mountain Project exactly, and its 8,705 ft high point matches the area row and outside sources. wa_colchuck_peak_north_buttress_couloir's FA (Ray Lilleby and Jim Wickwire) matches SummitPost's exact date (July 15 1962) and Mountain Project's month/year; its "5.0 YDS" grade is consistent with the stored `rock_grade` ("Class 3-4 / low 5th exit") rather than an error. wa_colchuck_peak_holsten_hilden's FA (Jens Holsten, Dan Hilden, Jan 2011), AI3 ice grade, M6 mixed grade and III commitment all match Mountain Project and the AAC publications archive; the existing `corrections` field already correctly hedges the AAC full report's IV vs. the AAC annual summary's III. wa_colchuck_peak_northeast_couloir's FA (Edmunds, Gerhardt, Kregel, Markov, Jan 1975) is corroborated only by Mountain Project (single source, no independent confirmation found) — already correctly treated as such by the existing `corrections`/`data_quality` fields from a prior pass; nothing new to add.
+
+**Flagged for human review (2):**
+- wa_colchuck_peak_northeast_gully: no source found (Mountain Project, SummitPost, Mountaineers, AAC) names a "Northeast Gully" route on Colchuck Peak anywhere — the peak's documented lines are the Colchuck Glacier/East Route, North Buttress Couloir, Northeast Couloir, Northeast Buttress and West Route, none of which is called a "gully" distinct from the Northeast Couloir. The row itself is an otherwise-empty stub (every field beyond id/name/area_id/discipline is generic auto-generated placeholder text). Could be a duplicate/mis-split of the Northeast Couloir or an unconfirmed catalog entry — needs a human with guidebook access (Beckey's Cascade Alpine Guide) to settle via the route-identity procedure, not something this audit's column-value-fix scope resolves.
+- wa_colchuck_peak_south_face's identity, separately from its now-nulled `fa`: no source found names a "South Face" as a distinct documented route on Colchuck Peak at all (see above) — same open question as the Northeast Gully row, flagged for a human to resolve rather than assumed real or deleted here.
+
+wa_colchuck_peak_south_route's "Class 2" grade and its approach via Ingalls Creek to Porcupine Creek couldn't be confirmed verbatim (no source names a "South Route" by that name), but a SummitPost photo caption independently describes a route up from Ingalls Creek via Porcupine Creek as a viable, "probably technically the easiest" line to the Colchuck-Dragontail col area — consistent with, not contradicting, the stored approach and an easier grade than the peak's commonly-cited Class 3 standard (NE) route. Left as stored. wa_colchuck_balanced_rock_west_face_p3_1984_variation (FA year "1984" only) is an already-thin stub with nothing found to confirm or contradict it, same pattern as the "Foot of Faith" variation flagged in batch 657 — left alone.
+
+Network notes: mountainproject.com and summitpost.org were both unreachable by direct fetch from this session (DNS resolution blocked for both hosts); corroboration above came from web search result snippets rather than reading those pages directly.
+
+SQL: `audits/sql/2026-12-25-batch-658.sql` (1 statement, passed `check:sql`).
+
+Next batch continues id-ascending from `wa_colchuck_peak_south_route`.
