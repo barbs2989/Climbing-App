@@ -49,6 +49,9 @@ Standing rules those guards enforce, worth knowing before you write the code:
 - A failed read must never look like an empty account, and no success message before a write that can fail unseen.
 - Rappels describe ONE rope only. A Class 1-3 route or a hike has no RACK card, and no rope unless it crosses a glacier.
 - Mountaineering is only a walk-up and a scramble is never roped: a 5.x grade makes it alpine.
+- A time, distance, gain or drop for one stretch of a route has ONE source (`planTimes()`, the route's own figures),
+  and every section prints it: no card times or measures its own second total (`check:trip-figures-match`).
+- A pitch-by-pitch list goes in the route breakdown (`pitch_detail`), never in a description or the beta text.
 
 There is no unit test suite; `check:types` type-checks `src/` (strict TypeScript), `lint` runs
 ESLint (`eslint.config.js`), and the other `check:` scripts stand in for the rest. They target the failure mode this codebase

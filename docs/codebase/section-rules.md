@@ -74,10 +74,17 @@ Each entry: the columns, what belongs, what to move out, what is not allowed.
 - Move out: statistics (the tiles hold them), driving and trail directions, the rack list, permit rules, the
   descent.
 - Not allowed: one party's trip story, dated conditions, how the page was researched.
+- **No pitch-by-pitch list** (owner, 2026-12-25: "make that standing rule"). "P1: ... P2: ..." goes in
+  `pitch_detail`, one row per pitch; the overview may say how many pitches and which is the crux. `hasPitchList()`
+  (`lib/pitchListInProse.js`) is the test, `enrich:apply` refuses a `set.overview` that fails it, and the 936
+  routes that held one were sorted on 2026-12-25 (`audits/pitch-lists-out-of-descriptions/`).
 
 ### Beta and route breakdown
 
-- **`beta`**: how the climbing goes. Moves, crux, rests, route-finding on the climb.
+- **`beta`**: how the climbing goes. Moves, crux, rests, route-finding on the climb. **Not a pitch-by-pitch
+  list**: the same rule as the overview (`hasPitchList()`, refused by `enrich:apply`). The 20 routes whose beta
+  held one, all with a full breakdown already, were trimmed on 2026-12-25 and the facts the list alone carried
+  were added to their rows (`audits/pitch-lists-out-of-descriptions/beta/`).
 - **`pitch_detail`**: an ARRAY, one row per pitch or section: `{pitch, grade, lengthM, notes, anchor, belay,
   bolts, crux, style}`. `anchor` is the anchor type, `belay` is where the station is.
 - Move out of beta: car-to-base travel (`approach`), getting off (`descent` / `descent_text`), what to bring (the
