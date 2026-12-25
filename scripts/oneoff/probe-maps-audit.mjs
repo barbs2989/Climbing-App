@@ -1,6 +1,8 @@
 // The maps audit's browser walk (2026-12-25): Near me close in, full screen, a map that fails to load and is retried,
 // the Fire map and a route map. node scripts/oneoff/probe-maps-audit.mjs near|fail|route [out-dir]; BASE = a running app.
 import { chromium } from "playwright-core";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+assertQuietBox("probe-maps-audit.mjs");
 const mode = process.argv[2] || "near", T = (process.argv[3] || ".") + "/";
 const b = await chromium.launch({ channel: "chrome", headless: true });
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, geolocation: { latitude: 47.8207, longitude: -121.5551, accuracy: 15 }, permissions: ["geolocation"], serviceWorkers: "block" });
