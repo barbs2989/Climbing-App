@@ -118,7 +118,7 @@ strip are formation-only, so a region needs only `blurb`.
   nt_mt_sir_james_macbrien_peak), and 24 group pins. Plans: flag-fixes/plan-2026-12-25-region-pins.json and -parents.json; undo records/undo/region-pins-*;
   tools/evidence-region-pins.cjs gathers the evidence. Bluefield Boulders (62 areas) is at the East River Mountain overlook on the WV line, ~74 km from
   the Southwest Virginia pin it held.
-- SETTLED 2026-12-25: ky_the_oasis and its 7 pinned areas now sit on the west edge of Mammoth Cave NP (37.243,-86.28), marked approximate. It is private land whose exact spot is shared only with coalition members: do not try to pin it closer. Parking Lot still has no pin. (`flag-fixes/apply-oasis-pin.mjs`)
+- SETTLED 2026-12-25: ky_the_oasis and its 7 pinned areas now sit on the west edge of Mammoth Cave NP (37.243,-86.28), marked approximate. It is private land whose exact spot is shared only with coalition members: do not try to pin it closer. Parking Lot: pinned the same way later that day. (`flag-fixes/apply-oasis-pin.mjs`)
 - FIXED 2026-12-25: ky_pilot_rock was pinned about 39 km off; now on its summit (36.92101,-87.28636), with its four faces. (`flag-fixes/apply-pilot-rock-pin.mjs`)
 - REGION PINS were written in two runs (the database slowed after 50 rows), so there are two area undo files: the 08-02 one lists all 186 rows and undoes
   everything by itself; the 08-28 one repeats the last 136. All 186 were read back against the plan afterwards.
@@ -128,6 +128,14 @@ strip are formation-only, so a region needs only `blurb`.
   refuses the checker's browser user agent but serves plain curl, so save the page (htmlToText) and pass `review.source_texts`.
 - apply-regions.sh now REQUIRES `SLOT=<own name>`: a hard-coded name made two sessions share, and release, one slot.
 - NEXT: nothing queued. Only the 447 + ~1,200 minor places are left, expected yield well under 10%.
+
+## Second look at the 102 skipped regions of 100+ climbs (2026-12-25, branch `area-pages-last-gaps`)
+- 43 written = r1545-r1548. They had failed on fetching or on the two-page rule; the page itself plus its biggest sub-areas' pages load
+  with plain curl. Three (az_main_boulders, az_icecapades, az_upper_sullivan_s) hold a one-line automatic count, not researched text. The other 56 stay blank ON PURPOSE:
+  closed or permission-only climbing, wrappers round another region, or a page that says nothing about the place. Do not retry them.
+- These rest on one site plus our own counts, so the 8-word check was not enough: each sentence was also compared with the pages by shared
+  content words, and about 30 that tracked a page's sentence were rewritten. Do the same for any batch with a single source site.
+- ky_parking_lot now has the same approximate point as The Oasis (`flag-fixes/apply-oasis-parking-lot-pin.mjs`).
 
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
