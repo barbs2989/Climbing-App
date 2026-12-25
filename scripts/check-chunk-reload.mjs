@@ -77,6 +77,31 @@ else for (const [engine, msg] of [
   ["Safari", "undefined is not an object (evaluating 'n.default')"],
 ]) if (!new RegExp(sw[1], sw[2]).test(msg)) fail.push(`AppErrorBoundary's swallowed-chunk test no longer matches ${engine}'s message ("${msg}")`);
 
+// OUTSIDE THOSE 30 s THE SAME ERROR MUST STILL NOT READ AS A BUG WITH A "TRY AGAIN" (owner note 2026-12-25, "it keeps
+// happening"; app_errors held 8 of these in 90 days). React.lazy keeps the failed import, so the section card has to
+// know the error in every engine's wording, both the thrown import and the prevented one, and its button has to
+// reload. And the service worker hands back its own copy of a hashed file the host now 404s, so most tabs open
+// across a deploy never reach the card at all.
+{
+  const { lazyFileMissing } = await import("../lib/chunkReload.js");
+  for (const [engine, msg, want] of [
+    ["Chrome (prevented)", "Cannot read properties of undefined (reading 'default')", true],
+    ["Firefox (prevented)", "can't access property \"default\", n is undefined", true],
+    ["Safari (prevented)", "undefined is not an object (evaluating 'g._result.default')", true],
+    ["Chrome", "Failed to fetch dynamically imported module: https://x/assets/A-1.js", true],
+    ["Firefox", "error loading dynamically imported module: https://x/assets/A-1.js", true],
+    ["Safari", "Importing a module script failed.", true],
+    ["an ordinary bug", "Cannot read properties of undefined (reading 'length')", false],
+    ["a bug naming a default value", "defaultZoom is not defined", false],
+  ]) if (lazyFileMissing(msg) !== want) fail.push(`lib/chunkReload.js lazyFileMissing() ${want ? "no longer matches" : "now matches"} ${engine}: "${msg}"`);
+  const sec = read("lib/SectionErrorBoundary.jsx");
+  if (!/lazyFileMissing\(msg\)/.test(sec) || !/onClick=\{reloadForUpdate\}/.test(sec)) fail.push("lib/SectionErrorBoundary.jsx no longer answers a missing lazy file with a Reload button (lazyFileMissing(msg) … onClick={reloadForUpdate}) — Try Again re-renders React.lazy's kept failure for ever");
+  const ru = (chunkLib.match(/export function reloadForUpdate\(\) \{[\s\S]*?\n\}/) || [""])[0];
+  if (!/cache:\s*"reload"/.test(ru) || !/location\.reload\(\)/.test(ru) || !/noteReloadPending\(\)/.test(ru) || !/CHUNK_RELOAD_KEY/.test(ru)) fail.push("lib/chunkReload.js reloadForUpdate() must set the reload marker, call noteReloadPending(), re-fetch the page past the HTTP cache and reload");
+  const worker = read("public/sw.js");
+  if (!/res\.status === 404 && url\.pathname\.includes\("\/assets\/"\)[\s\S]{0,160}caches\.match\(req, \{ ignoreVary: true \}\)/.test(worker)) fail.push("public/sw.js no longer serves its cached copy of an /assets/ file the host answers 404 for — a tab open across a deploy crashes on its first lazy screen");
+}
+
 // A history step after location.reload() CANCELS the reload (measured live 2026-11-18). The deploy
 // reload's error unmounts App when it reaches AppErrorBoundary, and lib/backButton.js steps history on
 // unmount -- so main.jsx must flag the reload first, and backButton.js must not step while it is flagged.
