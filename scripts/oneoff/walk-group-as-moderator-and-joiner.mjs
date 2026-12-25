@@ -2,7 +2,7 @@
 // verify-group-moderator-0679.mjs; this asks whether the screens offer each job and draw the right thing after it.
 // Phone viewport, vite dev, throwaway accounts on the reserved .invalid domain, everything removed in `finally`.
 //
-//   node scripts/oneoff/walk-group-as-moderator-and-joiner.mjs [--moderator|--joiner|--bell|--owner|--settings|--upload] [--anyway]
+//   node scripts/oneoff/walk-group-as-moderator-and-joiner.mjs [--moderator|--joiner|--bell|--owner|--settings|--upload|--member] [--anyway]
 //
 // Needs the service key and a DB slot.
 import { chromium } from "playwright-core";
@@ -328,8 +328,62 @@ try {
     await f.getByRole("button", { name: "Save settings" }).click();
     ok("U: saved once it is in, the photo is kept", await sees(p, "Group settings saved") && !!(rows(await svc(`groups?id=eq.${E}&select=avatar_url`))[0] || {}).avatar_url);
   };
+  // A MEMBER'S DAY: what a slow read says, whose box a draft is in, a post that fails, and an event made, repeated and extended.
+  const member = async () => {
+    const X = crypto.randomUUID(), Y = crypto.randomUUID(); groups.push(X, Y);
+    await put("groups", [X, Y].map((id, i) => ({ id, name: ["Walk Quiet Club", "Walk Loud Club"][i], created_by: O.id, policy: "open", event_policy: "anyone", visibility: i ? "public" : "private", location: "Squamish, BC" })));
+    await put("group_members", [X, Y].map((g) => ({ group_id: g, user_id: J.id, role: "member", status: "active" })));
+    await put("group_posts", { group_id: X, author: O.id, body: "walk quiet post" });
+    const [area] = rows(await svc("areas?name=eq.Little%20Si&select=id&limit=1")); if (!area) dead("no Little Si in the catalog");
+    const p = pages.member = await open(J, "none"); await sees(p, /Home|Climbs/, 120000);
+    // SLOW READS: held until the screen has been read.
+    let hold = true; const held = [];
+    await p.route(/rest\/v1\/group_(posts|events)\?/, async (rt) => { if (rt.request().method() === "GET" && hold) await new Promise((q) => held.push(q)); await rt.continue().catch(() => {}); });
+    await p.goto(`${base}?group=${X}`, { waitUntil: "domcontentloaded", timeout: 180000 });
+    await sees(p, "Walk Quiet Club", 120000);
+    await tab(p, "Discussion"); await p.getByLabel("Post to the group").waitFor();
+    ok("P: a discussion still loading says so, not \"No posts yet\"", held.length > 0 && !/No posts yet/.test(await text(p)) && /Loading posts/.test(await text(p)));
+    await tab(p, "Events"); ok("P: ...and so do its events", !/No events scheduled/.test(await text(p)) && /Loading events/.test(await text(p)));
+    hold = false; held.forEach((q) => q());
+    await tab(p, "Discussion"); ok("P: ...then the post", await sees(p, "walk quiet post"));
+
+    const box = p.getByLabel("Post to the group");
+    await box.fill("walk private words"); await p.getByRole("group", { name: "Topic (optional)" }).getByRole("button").first().click();
+    await p.getByRole("dialog").getByRole("button", { name: "Back", exact: true }).last().click();
+    const to = async (name) => { await p.getByRole("button", { name: new RegExp("^" + name) }).last().click(); await tab(p, "Discussion"); await box.waitFor(); };
+    if (!(await p.getByRole("button", { name: /^Walk Loud Club/ }).count())) await p.getByRole("button", { name: "Your groups", exact: true }).click();
+    await to("Walk Loud Club");
+    ok("P: a draft stays in the group it was typed in", (await box.inputValue()) === "" && (await p.getByRole("group", { name: "Topic (optional)" }).locator('[aria-pressed="true"]').count()) === 0, await box.inputValue());
+    await p.getByRole("dialog").getByRole("button", { name: "Back", exact: true }).last().click(); await to("Walk Quiet Club");
+    ok("P: ...and is still there on the way back", (await box.inputValue()) === "walk private words");
+    // a post that fails, with more typed while it was on its way
+    await p.route(/rest\/v1\/group_posts/, async (rt) => { if (rt.request().method() !== "POST") return rt.fallback(); await new Promise((q) => setTimeout(q, 3000)); await rt.fulfill({ status: 400, contentType: "application/json", body: '{"message":"no"}' }); });
+    await btn(p, "Post").click(); ok("P: posting says so", await sees(p, "Posting…", 2500)); await box.fill("typed since");
+    ok("P: a failed post comes back without losing what was typed since", await sees(p, /back in the box/) && (await box.inputValue()) === "walk private words\n\ntyped since", await box.inputValue());
+    await p.unroute(/rest\/v1\/group_posts/); await box.fill("walk second try"); await btn(p, "Post").click();
+    let n = 0; for (let k = 0; k < 30 && !n; k++) { n = rows(await svc(`group_posts?group_id=eq.${X}&author=eq.${J.id}&select=id`)).length; if (!n) await new Promise((q) => setTimeout(q, 1000)); }
+    ok("P: ...and posts once", n === 1, String(n));
+
+    // AN EVENT: two quick taps, a slow save, one series.
+    await tab(p, "Events"); await btn(p, "+ Create event").click();
+    const f = p.getByRole("dialog", { name: "Event details" });
+    await f.getByLabel("Title", { exact: true }).fill("Walk series"); await f.getByLabel("Event date").fill(soon(5)); await f.getByLabel("Time", { exact: true }).fill("7am");
+    await f.getByLabel("Find the crag, peak or area").fill("Little Si"); await f.getByRole("button", { name: /^Little Si\b/ }).first().click(); await f.getByText("Little Si", { exact: true }).waitFor();
+    await f.getByRole("button", { name: "Monthly", exact: true }).click();
+    await p.route(/rest\/v1\/group_events/, async (rt) => { if (rt.request().method() === "POST") await new Promise((q) => setTimeout(q, 2500)); await rt.continue(); });
+    await f.locator("button").last().evaluate((b) => { b.click(); setTimeout(() => b.click(), 400); });
+    const sheet = p.getByRole("dialog", { name: "Event", exact: true }); await sheet.getByText("Walk series").first().waitFor();
+    await new Promise((q) => setTimeout(q, 5000));
+    const evs = async () => rows(await svc(`group_events?group_id=eq.${X}&select=id,area_id&order=event_date`));
+    let e = await evs(); ok("P: two quick taps make one series of 6", e.length === 6, String(e.length));
+    await sheet.getByRole("button", { name: /^Add 6 more/ }).click(); await sees(p, /^Added 6 more/);
+    e = await evs(); ok("P: dates added to a series keep its place", e.length === 12 && e.every((x) => x.area_id && x.area_id === e[0].area_id), JSON.stringify(e.map((x) => !!x.area_id)));
+    await sheet.getByRole("button", { name: "Back" }).click();
+    ok("P: an event with a place and no meeting spot shows the place", /Walk series[\s\S]{0,80}Little Si/.test(await p.getByRole("button", { name: /^Walk series/ }).first().innerText()));
+    ok("P: nothing reads undefined / NaN / [object Object]", !/undefined|NaN|\[object Object\]/.test(await text(p)));
+  };
   // Side by side; one failing part must not hide the other's results. A flag (--owner, --settings...) runs that part alone.
-  const parts = [["moderator", moderator], ["joiner", joiner], ["bell", bell], ["owner", owner], ["settings", settings], ["upload", upload]], only = parts.filter(([n]) => process.argv.includes("--" + n)), run = only.length ? only : parts;
+  const parts = [["moderator", moderator], ["joiner", joiner], ["bell", bell], ["owner", owner], ["settings", settings], ["upload", upload], ["member", member]], only = parts.filter(([n]) => process.argv.includes("--" + n)), run = only.length ? only : parts;
   (await Promise.allSettled(run.map(([n, f]) => f().catch(async (e) => { throw new Error(await why(n) + " -- " + String(e).slice(0, 400)); })))).forEach((r, i) => { if (r.status === "rejected") ok(`the ${run[i][0]} walk finished`, false, String(r.reason).slice(0, 900)); });
   ok("no uncaught page error", errs.length === 0, errs.join(" | "));
 } catch (e) { console.error(String((e && e.stack) || e)); fail++; } finally {
