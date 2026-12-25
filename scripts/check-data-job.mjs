@@ -84,7 +84,7 @@ const f = undoPath("Some Job!", dir);
 saveNew(f, { before: 1 });
 let threw = false; try { saveNew(f, {}); } catch { threw = true; }
 is("an undo file is never written over", threw && JSON.parse(fs.readFileSync(f, "utf8")).before === 1);
-is("its name carries the job and the time", /some-job-\d{4}-\d\d-\d\dT[\d-]+Z\.json$/.test(f), f);
+is("its name carries the job and the time", /some-job-\d{4}-\d\d-\d\dT[\d-]+Z$/.test(path.basename(f, ".json")), f);
 is("it lives outside scripts/", !UNDO_DIR.startsWith("scripts"));
 fs.rmSync(dir, { recursive: true, force: true });
 
