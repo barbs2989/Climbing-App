@@ -1,8 +1,9 @@
+import { metresBetween } from "../../lib/geo.js";
 import { uImp, wpPlaced, wpType, C, ROUTE_GAP, renderProse, proseHasMarkup } from "../../ClimbMatchCore.jsx";
 import { _shortDist } from "../../lib/shortDist.js";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { USE_DB } from "../../lib/supabase";
-import { pendingBaseCheckins, savePendingBaseCheckins, acquireBaseFix, distM, baseCheckinMessage, headingFromOrientation, smoothHeading, baseGuide, relativeBearing, bearingDeg, BASE_CONFIRM_MIN, BASE_CHECKIN_POINTS, turnWord } from "../../lib/baseCheckin";
+import { pendingBaseCheckins, savePendingBaseCheckins, acquireBaseFix, baseCheckinMessage, headingFromOrientation, smoothHeading, baseGuide, relativeBearing, bearingDeg, BASE_CONFIRM_MIN, BASE_CHECKIN_POINTS, turnWord } from "../../lib/baseCheckin";
 import { checkInAtRouteBase, withdrawBaseCheckin } from "../../lib/db";
 import { EMPTY_ARR } from "../../lib/emptyArr.js";
 import { declinationDeg } from "../../lib/declination";
@@ -112,7 +113,7 @@ export default function BaseCheckinPanel({route,who,spots,q,onLogClimb,logged}: 
   const busy=st.phase==="locating"||st.phase==="sending"||st.phase==="withdrawing";
   const top=clusters[0];const confirmed=!!(top&&top.confirmed);
   /* Held: a confirmed spot more than 200 m from the recorded pin is a different place, not a correction (0363), and on a route whose pins are locked anything past 25 m is the owner's call (0672). A confirmed spot that was NOT held has already moved the pin onto itself, so any gap past 25 m means held. */
-  const pinGap=confirmed&&baseWp?distM(top,{lat:+baseWp.lat,lng:+baseWp.lng}):null;const held=pinGap!=null&&pinGap>25;
+  const pinGap=confirmed&&baseWp?metresBetween(top,{lat:+baseWp.lat,lng:+baseWp.lng}):null;const held=pinGap!=null&&pinGap>25;
   const target=confirmed?{lat:top.lat,lng:top.lng,what:"the spot "+top.n+" climbers confirmed on-site"}:baseWp?{lat:+baseWp.lat,lng:+baseWp.lng,what:"the start this route records"}:top?{lat:top.lat,lng:top.lng,what:"the spot "+(top.n===1?"one climber":top.n+" climbers")+" checked in at — not confirmed yet"}
     /* Last, a CRAG's own coordinate: a base pin on a crag sits 0–1 m from it (measured for 0188), so it
        gets a climber to the wall. Never a PEAK's — that is the summit, kilometres from any start. An area with NO type counts as a

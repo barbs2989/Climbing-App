@@ -5,7 +5,8 @@
 // can put a point that sits exactly on the drawn line 400 m from the closest stored vertex.
 // Each segment is projected onto a local flat plane around its own first vertex — at segment
 // lengths of metres to a few km the error is far below the 500 m tolerance it is compared with.
-import { pointOf, metresBetween } from "../../lib/track.js";
+import { pointOf } from "../../lib/track.js";
+import { metresBetween } from "../../lib/geo.js";
 
 const M_PER_DEG_LAT = 111320;
 

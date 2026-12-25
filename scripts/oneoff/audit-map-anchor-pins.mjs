@@ -9,7 +9,8 @@
 import zlib from "zlib";
 import fs from "fs";
 import { recordedTrackPts } from "../../lib/track.js";
-import { mapAnchor, metres } from "../../lib/mapAnchor.js";
+import { mapAnchor } from "../../lib/mapAnchor.js";
+import { metresBetween as metres } from "../../lib/geo.js";
 
 const argv = process.argv.slice(2);
 const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? (argv[i + 1] ?? true) : d; };
