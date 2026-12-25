@@ -74,13 +74,13 @@ try {
   const aR = await a("group_event_rsvps", { method: "POST", body: JSON.stringify({ event_id: eid, user_id: A.id }) });
   ok("the host can RSVP", aR.status === 201, `${aR.status} ${aR.text.slice(0, 100)}`);
   const bR = await b("group_event_rsvps", { method: "POST", body: JSON.stringify({ event_id: eid, user_id: B.id }) });
-  ok("capacity 1 is enforced: B's RSVP to a full event is refused", bR.status >= 400 && /full/i.test(bR.text), `${bR.status} ${bR.text.slice(0, 100)}`);
+  ok("capacity 1 is enforced: B's RSVP to a full event goes on the waitlist (0621)", bR.status === 201 && rows(bR)[0].status === "waitlist", `${bR.status} ${bR.text.slice(0, 100)}`);
   const fakeR = await b("group_event_rsvps", { method: "POST", body: JSON.stringify({ event_id: eid, user_id: A.id }) });
   ok("B cannot RSVP as A", fakeR.status >= 400, `${fakeR.status}`);
   const aUn = await a(`group_event_rsvps?event_id=eq.${eid}&user_id=eq.${A.id}`, { method: "DELETE" });
   ok("the host can withdraw their RSVP", rows(aUn).length === 1, `${aUn.status} ${aUn.text.slice(0, 80)}`);
-  const bR2 = await b("group_event_rsvps", { method: "POST", body: JSON.stringify({ event_id: eid, user_id: B.id }) });
-  ok("...which frees the seat for B", bR2.status === 201, `${bR2.status} ${bR2.text.slice(0, 100)}`);
+  const bR2 = await b(`group_event_rsvps?event_id=eq.${eid}&user_id=eq.${B.id}&select=status`);
+  ok("...which moves B in from the waitlist", rows(bR2).length === 1 && rows(bR2)[0].status === "going", `${bR2.status} ${bR2.text.slice(0, 100)}`);
 
   const inv = await a("group_event_invites", { method: "POST", body: JSON.stringify({ event_id: eid, invitee: B.id, invited_by: A.id }) });
   ok("a member can invite a fellow member", inv.status === 201, `${inv.status} ${inv.text.slice(0, 160)}`);
