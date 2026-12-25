@@ -102,12 +102,12 @@ export default function WallOrderSuggest({ area, routes, unplaced, C, onClose, o
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button>
       </div>
       {sent ? <div style={{ padding: 16 }}>
-        <div style={{ textAlign: "center", fontWeight: 700, fontSize: 15, color: C.text, marginBottom: 12 }}>{"Sent to the owner for review"}</div>
-        <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, marginBottom: 12 }}>{"Nothing on the page has changed. The owner checks each suggested order, and you get a notification either way."}</div>
+        <div style={{ textAlign: "center", fontWeight: 700, fontSize: 15, color: C.text, marginBottom: 12 }}>{"Sent to ClimbMatch for review"}</div>
+        <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, marginBottom: 12 }}>{"Nothing on the page has changed. ClimbMatch checks each suggested order, and you get a notification either way."}</div>
         <button onClick={onClose} style={{ ...BTN, width: "100%", ...SOLID_FILL(C), color: C.onSolid, border: "none" }}>Done</button>
       </div> : <div style={{ padding: 16 }}>
         <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 12 }}>
-          {"Put the climbs on "}<b>{name}</b>{" in the order they sit on the wall as you face it: 1 is the climb furthest left. Nothing on the page changes until the owner has checked it."}
+          {"Put the climbs on "}<b>{name}</b>{" in the order they sit on the wall as you face it: 1 is the climb furthest left. Nothing on the page changes until ClimbMatch has checked it."}
         </div>
         {order.length > 1 ? <button {...hold} onClick={() => act(o => o.slice().reverse())} style={{ ...BTN, width: "100%", minHeight: 44, background: C.surface, color: C.text, border: "1px solid " + C.border, marginBottom: 12 }}>{"Listed backwards? Reverse the whole order"}</button> : null}
         <div style={lbl}>Left to right</div>
@@ -155,7 +155,7 @@ export default function WallOrderSuggest({ area, routes, unplaced, C, onClose, o
         </div> : null}
         {err ? <div role="alert" style={{ fontSize: 12.5, color: C.red, lineHeight: 1.45, marginBottom: 10 }}>{err}</div> : null}
         {!canSend && !busy ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginBottom: 8 }}>{order.length < 2 ? "Place at least two climbs to send an order." : !changed ? "Move or place a climb to send a new order." : ""}</div> : null}
-        <button onClick={send} disabled={!canSend} style={{ ...BTN, width: "100%", background: canSend ? C.actionSolid : C.card,boxShadow:(canSend)?SOLID_LEDGE(C):"none", color: canSend ? C.onSolid : C.textMuted, border: "1px solid " + (canSend ? C.actionSolid : C.border), cursor: canSend ? "pointer" : "default" }}>{busy ? "Sending…" : "Send to the owner"}</button>
+        <button onClick={send} disabled={!canSend} style={{ ...BTN, width: "100%", background: canSend ? C.actionSolid : C.card,boxShadow:(canSend)?SOLID_LEDGE(C):"none", color: canSend ? C.onSolid : C.textMuted, border: "1px solid " + (canSend ? C.actionSolid : C.border), cursor: canSend ? "pointer" : "default" }}>{busy ? "Sending…" : "Send"}</button>
       </div>}
     </div>
   </PopupFrame>, document.body);

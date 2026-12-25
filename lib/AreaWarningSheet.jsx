@@ -57,11 +57,11 @@ export default function AreaWarningSheet({ area, C, onClose, onSubmit, onSignIn 
       </div>
       {sent ? <div style={{ padding: 16 }}>
         <div style={{ textAlign: "center", fontWeight: 700, fontSize: 15, color: C.text, marginBottom: 12 }}>{"It is on the page now"}</div>
-        <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, marginBottom: 12 }}>{"Climbers see it on " + name + " and every climb there, marked as reported by a climber, until its end date. The owner reviews every warning and can take it down."}</div>
+        <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, marginBottom: 12 }}>{"Climbers see it on " + name + " and every climb there, marked as reported by a climber, until its end date. ClimbMatch reviews every warning and can take it down."}</div>
         <button onClick={onClose} style={{ ...BTN, width: "100%", ...SOLID_FILL(C), color: C.onSolid, border: "none" }}>Done</button>
       </div> : <div style={{ padding: 16 }}>
         <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 12 }}>
-          {"Something climbers at "}<b>{name}</b>{" need to know for now: a closure, a loose block, a bad bolt, a locked gate. It shows right away, marked as reported by a climber (never your name), and the owner reviews it."}
+          {"Something climbers at "}<b>{name}</b>{" need to know for now: a closure, a loose block, a bad bolt, a locked gate. It shows right away, marked as reported by a climber (never your name), and ClimbMatch reviews it."}
         </div>
         <div style={{ marginBottom: 14 }}>
           <div style={lbl} id="aw-kind">What kind?</div>

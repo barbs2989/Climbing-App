@@ -48,12 +48,12 @@ export default function AreaWrongSpot({ area, route = null, C, onClose, onSubmit
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button>
       </div>
       {sent ? <div style={{ padding: 16 }}>
-        <div style={{ textAlign: "center", fontWeight: 700, fontSize: 15, color: C.text, marginBottom: 12 }}>{"Sent to the owner for review"}</div>
-        <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, marginBottom: 12 }}>{"Nothing on the page has changed. The owner checks each claim and moves the " + what + " if it is in the wrong place."}</div>
+        <div style={{ textAlign: "center", fontWeight: 700, fontSize: 15, color: C.text, marginBottom: 12 }}>{"Sent to ClimbMatch for review"}</div>
+        <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, marginBottom: 12 }}>{"Nothing on the page has changed. ClimbMatch checks each claim and moves the " + what + " if it is in the wrong place."}</div>
         <button onClick={onClose} style={{ ...BTN, width: "100%", ...SOLID_FILL(C), color: C.onSolid, border: "none" }}>Done</button>
       </div> : <div style={{ padding: 16 }}>
         <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 12 }}>
-          {"Tell us where "}<b>{name}</b>{route && area && area.name ? " belongs. It is filed under " + area.name + " now. Nothing on the page changes: the owner checks every claim and moves the climb." : " belongs. Nothing on the page changes: the owner checks every claim and moves the " + what + "."}
+          {"Tell us where "}<b>{name}</b>{route && area && area.name ? " belongs. It is filed under " + area.name + " now. Nothing on the page changes: ClimbMatch checks every claim and moves the climb." : " belongs. Nothing on the page changes: ClimbMatch checks every claim and moves the " + what + "."}
         </div>
         <div style={{ marginBottom: 14 }}>
           <div style={lbl}>Where should it be?</div>
@@ -69,7 +69,7 @@ export default function AreaWrongSpot({ area, route = null, C, onClose, onSubmit
           {onSignIn ? <button onClick={onSignIn} style={{ ...BTN, width: "100%", marginTop: 8, ...SOLID_FILL(C), color: C.onSolid, border: "none" }}>Sign in</button> : null}
         </div> : null}
         {err ? <div role="alert" style={{ fontSize: 12.5, color: C.red, lineHeight: 1.45, marginBottom: 10 }}>{err}</div> : null}
-        <button onClick={send} disabled={!canSend} style={{ ...BTN, width: "100%", background: canSend ? C.actionSolid : C.card,boxShadow:(canSend)?SOLID_LEDGE(C):"none", color: canSend ? C.onSolid : C.textMuted, border: "1px solid " + (canSend ? C.actionSolid : C.border), cursor: canSend ? "pointer" : "default" }}>{busy ? "Sending…" : "Send to the owner"}</button>
+        <button onClick={send} disabled={!canSend} style={{ ...BTN, width: "100%", background: canSend ? C.actionSolid : C.card,boxShadow:(canSend)?SOLID_LEDGE(C):"none", color: canSend ? C.onSolid : C.textMuted, border: "1px solid " + (canSend ? C.actionSolid : C.border), cursor: canSend ? "pointer" : "default" }}>{busy ? "Sending…" : "Send"}</button>
       </div>}
     </div>
   </PopupFrame>, document.body);

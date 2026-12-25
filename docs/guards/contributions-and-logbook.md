@@ -676,6 +676,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     NEIGHBOURING line on the same peak, or a rock-feature chip on a Class 2-4 scramble. Six
     more, where the text disagrees with itself, were left alone. No guard can see this class.
 
+- `check:area-edit-fields` also holds the area page's *Awaiting review* banner (`PendingAreaEdits`) to `areaValueLabel()` since 2026-12-25: it was the one
+  reader of a held value the guard did not look at, and it printed a parking pin as "[object Object]" and an elevation with no unit.
 - **`check:area-edit-fields`** asserts that the eight AREA fields a climber may suggest an edit to
   are **one list, read five ways**. **Since 0378** (the crag's parking pin, `parking_pin`) each SQL
   anchor is read from the NEWEST migration that defines it, not pinned to 0304/0319: a later
