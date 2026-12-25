@@ -73,6 +73,7 @@ const ROUTES = {
   "partial, a published approach shorter than the walk": { ...bare, pitches: 6, timing: { approachTimeHrs: 1 } },
   "partial, a published descent": { ...bare, pitches: 6, timing: { descentTimeHrs: 2 } },
   "partial, published summit legs": { ...bare, pitches: 6, timing: { approachTimeHrs: 1, summitTimeHrs: 4, descentTimeHrs: 1 } },
+  "partial, one published whole day": { ...bare, timing: { totalHrs: 11 } },
   "loop": { ...base, outingShape: "loop", distKm: 14 * 1.609344, waypoints: [...wps, { type: "Camp", name: "Descent Camp", lat: 47.1, lng: -121.1, elev: 5000, distMi: 9 }] },
   "loop, published summit time": { ...base, outingShape: "loop", distKm: 14 * 1.609344, pitches: 8, timing: { summitTimeHrs: 10, descentTimeHrs: 5 }, waypoints: wps },
 };
@@ -86,8 +87,13 @@ for (const [name, route] of Object.entries(ROUTES)) for (const calc of SETTINGS)
   if (!tp.totals) { ok(`${tag}: draws a trip profile`, false, tp.reason); continue; }
   const up = tp.totals.up, down = tp.totals.down;
   const sumUp = k => tp.legs.up.reduce((s, l) => s + (l[k] || 0), 0), sumDown = k => tp.legs.down.reduce((s, l) => s + (l[k] || 0), 0);
-  ok(`${tag}: the legs up add up to the way up (time, distance)`, near(sumUp("timeH"), up.timeH) && Math.abs(sumUp("km") - up.km) < 1e-6, `${sumUp("timeH")} / ${up.timeH}`);
-  if (tp.partial) {
+  ok(`${tag}: the legs up add up to the way up (time, distance)`, (up.timeH == null ? sumUp("timeH") === 0 : near(sumUp("timeH"), up.timeH)) && Math.abs(sumUp("km") - up.km) < 1e-6, `${sumUp("timeH")} / ${up.timeH}`);
+  if (tp.partial && P.publishedIsWholeDay) {
+    // B2. One published car-to-car day: the walk has no time of its own anywhere (Mt Langley, 2026-12-25).
+    ok(`${tag}: a whole-day partial profile times no leg`, tp.wholeDayH != null && near(tp.wholeDayH, P.tripH) && up.timeH == null && down.timeH == null && [...tp.legs.up, ...tp.legs.down].every(l => l.timeH == null), `${tp.wholeDayH} / ${up.timeH} / ${down.timeH}`);
+    ok(`${tag}: the card prints the whole day and no leg time`, (pr => pr.includes("known only for the whole day") && !pr.includes("Their times are") && !/\d\s?hr\b/.test(pr.replace(/about [\d.]+ hr car to car/, ""))) (text(A.profileHtml(route))), text(A.profileHtml(route)).slice(0, 500));
+    ok(`${tag}: its distance is still measured`, up.km > 0 && near(up.km, down.km), `${up.km}`);
+  } else if (tp.partial) {
     // B.
     const published = P.storedApproachH != null || P.loneApproachH != null;
     ok(`${tag}: Approach is never less than the profile's walk in`, P.hikeH >= up.timeH - 1e-6, `${P.hikeH} < ${up.timeH}`);
