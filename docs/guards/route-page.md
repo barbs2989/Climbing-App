@@ -121,9 +121,6 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - It replaced `scripts/oneoff/measure-which-tab-renders-each-field.mjs`, which hardcoded
     `ROOT` to the `rappels-rack-filter-class-audit` worktree — so it silently measured a
     different branch's code than the one you ran it in.
-  - **A status word that only drives a caption needs a sentinel.** `gear_confidence` is never printed; once
-    longer notes were written into it the guard called it dead and this job was red on `main` for days. Its
-    sentinel looks for the caption, on the ALPINE base: a crag climb never draws that rack box.
   - **Six ways this kind of probe reports a healthy column as dead.** All six were live in the
     first drafts and the count went 15 → 3 as each was fixed, so distrust a first run: a
     hardcoded root; too few sub-tabs (`climate` renders on *conditions*); rendering
@@ -157,6 +154,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
         as a base rating without asking.
   - The `KNOWN` map records **reasons, not passes**, and a name in it that starts rendering
     fails as stale bookkeeping.
+  - **`PROVEN_ELSEWHERE` holds a column read as a STATE, not printed** (2026-12-24):
+    `gear_confidence` only switches the RACK caption ("inferred" says so, "verified" says
+    nothing). The 2026-12 sport/trad fill runs wrote pipeline notes into it on 399 routes
+    ("Area-level details only; … unrecorded"); those must never reach a screen, but the ranking
+    picked one and main went red with "reaches no screen". It is reported UNPROVABLE and proven by
+    `scripts/oneoff/prove-gear-confidence-caption.mjs`, which itself had been checking nothing:
+    its trad fixture looked for RACK on Plan and Overview, and the card is drawn only on Plan,
+    only outside `CRAG_CATS`. Its fixture is alpine now. Those 399 notes are still in the column,
+    unread; they are bookkeeping, not a defect, and clearing them is a separate decision.
   - **The `FIELDS` list is hand-maintained, and that was checked rather than assumed —
     deriving it automatically was measured and REJECTED.** `dbRouteToCamel` reads 61 columns
     against the 54 walked here, so 21 are unwalked; each was probed with a sentinel across all

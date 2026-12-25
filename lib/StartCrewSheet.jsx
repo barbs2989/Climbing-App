@@ -12,6 +12,7 @@ import { SOLID_LEDGE } from "./buttonStyles.js";
 import { useState } from "react";
 import { POP_CLOSE } from "./popupChrome.js";
 import { discLabel } from "./discLabels.js";
+import { partySizeHint } from "./partySize.js";
 import { C, CRAG_CATS, SL, crewMax, pubName } from "../ClimbMatchCore.jsx";
 import AreaPlacePicker, { crewAreaRefusal } from "../src/components/AreaPlacePicker.tsx";
 import Av from "../src/components/Av.tsx";
@@ -52,6 +53,7 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
           <div><SL>Day (optional)</SL><input type="date" aria-label="Session day" value={date} onChange={(e) => setDate(e.target.value)} style={field} /></div>
           <div><SL>Crew size</SL><input type="number" min={2} max={12} aria-label="Crew size" value={cap} onChange={(e) => setCap(e.target.value)} style={field} />{(Number(cap) < 2 || Number(cap) > 12 || !Number.isInteger(Number(cap))) ? <div role="alert" style={{ fontSize: 11.5, color: C.red, marginTop: 4 }}>Pick a crew size from 2 to 12 — we’ll use {Math.max(2, Math.min(12, Math.round(Number(cap)) || 4))}.</div> : null}</div>
+          {partySizeHint(disc) ? <div data-party-size="" style={{ gridColumn: "1 / -1", marginTop: -4, fontSize: 12, color: C.textMuted, lineHeight: 1.45 }}>{partySizeHint(disc)}</div> : null}
         </div>
         <SL>A line for the crew (optional)</SL>
         <input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Swapping burns on the 5.11s, two spots" aria-label="Note for the crew" style={{ ...field, marginBottom: 12 }} />

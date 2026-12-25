@@ -343,11 +343,6 @@ const SENTINELS = {
   fwa: { base: BASES.alpine, patch: { fwa: "ZZFWAZZ" } },
   anchor: { base: BASES.crag, patch: { anchor: "ZZANCHORZZ" } },
   location: { base: BASES.crag, patch: { location: "ZZLOCATIONZZ" } },
-  // A status word that DRIVES a caption ("inferred from this route's own description…") and is never
-  // printed, so no real value can be found on screen. It read UNPROVABLE while every value was short;
-  // longer notes in the column then made it NEVER RENDERS, and this job was red for days (2026-12).
-  // The caption is on RouteRackBox, which a crag climb never draws, and needs a rack of the route's own.
-  gear_confidence: { base: { ...BASES.alpine, detailedRack: "Single rack of cams 0.3-3in, small-to-mid stoppers" }, patch: { gearConfidence: "inferred" }, anchor: "inferred from this route" },
   // `difficulty` had a sentinel here, anchored on DiffRadar's "Route-finding" label, asserting
   // the seeded profile stayed wired. The owner reset the breakdown to climbers' reads only
   // (2026-09-30), so DiffRadar renders on every route and reads no column — the anchor is now
@@ -425,6 +420,8 @@ function assessRow(cand, field) {
 // Defined up here with a self-test rather than beside its one use, because the self-test has
 // to run BEFORE the columns are walked: this guard's healthy output is "no findings", which is exactly
 // what a broken detector prints. Same reasoning as check:overflow's injected shapes.
+// Columns read as a state rather than printed, proven by a script of their own (see the loop).
+const PROVEN_ELSEWHERE = { gear_confidence: "scripts/oneoff/prove-gear-confidence-caption.mjs" };
 const RENDERED = (v) => !/^NEVER RENDERS\b|^NO DATA$|^UNPROVABLE/.test(v);
 for (const [verdict, want] of [
   ["renders", true], ["partial (2 of 5)", true], ["conditional (alpine only)", true],
@@ -459,6 +456,16 @@ for (const [col, field] of FIELDS) {
     });
     continue;
   }
+  // gear_confidence is read as a STATE, never printed: the RACK caption changes on "inferred"
+  // (and on no route-specific rack), and says nothing extra on "verified". Its values used to be
+  // those two words only, too short to be leaves, so this column came out UNPROVABLE on its own.
+  // Then the 2026-12 sport/trad fill runs wrote pipeline notes into it on 399 routes (2026-12-24 count) ("Area-level
+  // details only; route-specific gear counts and placements unrecorded.", "generic
+  // discipline-based recommendation; verify locally"). Those are the pipeline talking and must
+  // never reach a screen, so finding them absent is right, but the ranking below picked one
+  // and main went red with "reaches no screen". The caption is proven by
+  // scripts/oneoff/prove-gear-confidence-caption.mjs, which renders all three states.
+  if (PROVEN_ELSEWHERE[col]) { results.push({ col, field, verdict: "UNPROVABLE (state, not text: " + PROVEN_ELSEWHERE[col] + ")", tabs: [], missing: [] }); continue; }
   const rows = rowsWith(col);
   if (!rows.length) { results.push({ col, field, verdict: "NO DATA", tabs: [] }); continue; }
 

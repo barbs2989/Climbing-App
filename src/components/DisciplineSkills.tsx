@@ -16,7 +16,7 @@ export interface DisciplineSkillsProps {
 const SHOWN = 3;
 const labels: Record<string, { label: string } | undefined> = SKILLS;
 
-/** THE SKILLS THAT MATTER FOR THE DISCIPLINE BEING SEARCHED, or for the route whose Find tab this is, on a climber's card (owner, 2026-12-24, from an approved mockup). What climbers say about themselves, so it always reads "self-reported"; it filters and scores nothing. */
+/** THE SKILLS THAT MATTER FOR THE DISCIPLINE BEING SEARCHED, or for the route whose Find tab this is, on a climber's card (owner, 2026-12-24, from an approved mockup). What climbers say about themselves, so it always reads "self-reported"; it scores nothing. Skills picked under Filters come first. */
 export default function DisciplineSkills({ need, skills, failed, listsDisc }: DisciplineSkillsProps) {
   const [open, setOpen] = useState(false);
   const read = Array.isArray(skills);
