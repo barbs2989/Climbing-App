@@ -75,6 +75,18 @@ try {
   if (ev2) { await stage("going", () => add("group_event_rsvps", { event_id: ev2.id, user_id: me })); await stage("event message", () => add("comments", { target_id: "ge_" + ev2.id, user_id: mate, text: "Fixture: bring a rope" })); }
   const g2 = await stage("mate's group", () => add("groups", { created_by: mate, name: "Fixture Belay Club", blurb: "x", disciplines: ["sport"], visibility: "private" }));
   if (g2) await stage("group invite", () => add("group_members", { group_id: g2.id, user_id: me, status: "invited", invited_by: mate }));
+  await stage("reported post", () => add("group_reports", { group_id: g, target_kind: "member", reported_user: mate, reporter: mate, reason: "Fixture reason" }));
+  const g3 = await stage("a third group", () => add("groups", { created_by: mate, name: "Fixture Closed Club", blurb: "x", disciplines: ["sport"], visibility: "private" }));
+  if (g3) await stage("declined request", () => add("group_join_declines", { group_id: g3.id, user_id: me, message: "Fixture: members only for now", declined_by: mate }));
+  // Friend accepted: the fixture's connection, answered today. Joined my crew: the mate, after me.
+  await fetch(`${SUPABASE_URL}/rest/v1/connections?requester=eq.${me}&addressee=eq.${mate}`, { method: "PATCH", headers: { ...headers(SVC), "Content-Type": "application/json" }, body: JSON.stringify({ responded_at: new Date().toISOString() }) });
+  const mine = await stage("my later crew", () => add("crews", { created_by: me, route_id: COLEMAN, dates: [day(15)], cap: 4 }));
+  if (mine) await stage("mate joined it", () => add("crew_members", { crew_id: mine.id, user_id: mate, status: "confirmed", invited_by: me, joined_at: new Date(Date.now() + 60000).toISOString() }));
+  await stage("a vouch with no climb", () => add("vouches", { from_id: me, to_id: mate, reason: JSON.stringify({ text: "Fixture vouch", ratings: {} }) }));
+  // Climbs nobody else has saved or logged (checked 2026-12-24), so no real climber hears about these.
+  await stage("objective a friend climbed", async () => { await add("objectives", { user_id: me, route_id: "wa_spinnaker_peak_s_route" }); return add("climb_logs", { user_id: mate, route_id: "wa_spinnaker_peak_s_route", date_climbed: day(-2), discipline: "mountaineering", tick_type: "Summit", stars: 4, notes: "Fixture friend report", trip_report_visibility: "friends" }); });
+  await stage("unsent climb, in season", () => add("climb_logs", { user_id: me, route_id: "wa_fantasy_falls", date_climbed: day(-300), discipline: "ice", tick_type: "Turned around", stars: 3, notes: "x", trip_report_visibility: "private" }));
+  await stage("conditions on a climb I logged", () => add("climb_logs", { user_id: mate, route_id: "wa_fantasy_falls", date_climbed: day(-3), discipline: "ice", notes: "Fixture conditions", cond_tags: ["Good ice"], trip_report_visibility: "friends" }));
   await stage("notice, route", () => add("user_notices", { user_id: me, kind: "contribution_approved", title: "Fixture: your route edit is live", link: { route: STUART } }));
   await stage("notice, area", () => add("user_notices", { user_id: me, kind: "contribution_approved", title: "Fixture: your area is live", link: { area: "wa_world_wall" } }));
   await stage("notice, plain", () => add("user_notices", { user_id: me, kind: "contribution_warning", title: "Fixture: a plain warning", body: "Two edits were turned down. " + "Please check the facts before sending another one. ".repeat(4) + "END OF NOTICE" }));
@@ -98,6 +110,14 @@ try {
     ["event tomorrow", /You’re going — Fixture gym night/, /Fixture gym night[^]*going/i],
     ["event message", /in Fixture gym night: Fixture: bring a rope/, /bring a rope/],
     ["group invite", /invited you to join|You’re invited to join/, /Requests[^]*Fixture Belay Club/i],
+    ["reported post", /was reported: Fixture reason/, /Fixture Alpine Club[^]*Fixture reason/],
+    ["declined request", /Fixture: members only for now/, /Fixture: members only for now/],
+    ["friend accepted", /accepted your friend request/, /robin_[^]*(Overview|Vouches)/],
+    ["joined my crew", /joined your .*crew/, /My crews[^]*Coleman/],
+    ["vouch to fix", /isn’t showing/, /Vouches you.ve given[^]*robin_/i],
+    ["friend on my objective", /one of your objectives/, /Fixture friend report/],
+    ["conditions on a logged climb", /reported conditions on Fantasy Falls/, /Fantasy Falls[^]*Reports/],
+    ["back in season", /Back in season/, /Fantasy Falls[^]*Overview/],
     ["route notice", /Fixture: your route edit is live/, /North Ridge[^]*(Overview|Plan)/i],
     ["area notice", /Fixture: your area is live/, /World Wall/],
     ["plain notice", /Fixture: a plain warning/, /END OF NOTICE/],
@@ -118,7 +138,7 @@ try {
   check(!/Who showed up for .*Stuart/i.test(await panel.innerText()), "a crew nobody else was on does not ask who showed up");
 
   let n = 0;
-  for (const [what, row, want] of CASES.filter((c) => !ONLY || c[0].includes(ONLY))) {
+  for (const [what, row, want] of CASES.filter((c) => !ONLY || ONLY.split(",").some((o) => c[0].includes(o)))) {
     n++; const shot = path.join(OUT, String(n).padStart(2, "0") + "-" + what.replace(/\W+/g, "-") + ".png");
     try {
       if (n > 1) await bell();
@@ -126,7 +146,7 @@ try {
       if (!(await r.waitFor({ timeout: 60000 }).then(() => true, () => false))) { check(false, `${what}: the row is in the bell`); await pg.screenshot({ path: shot }); continue; }
       const before = errs.length; await r.click();
       let text = "", hit = false;
-      for (let t = 0; t < 60 && !hit; t++) { await pg.waitForTimeout(500); text = await seen(); hit = want.test(text) && (what === "plain notice" || !(await panel.count())); }
+      for (let t = 0; t < 60 && !hit; t++) { await pg.waitForTimeout(500); text = await seen(); hit = want.test(text) && (/plain notice|declined request/.test(what) || !(await panel.count())); }
       await pg.waitForTimeout(800); await pg.screenshot({ path: shot });
       check(hit, `${what}: the tap opens it`, text.slice(0, 400));
       if (errs.length > before) check(false, `${what}: no page error`, errs.slice(before).join(" | "));
