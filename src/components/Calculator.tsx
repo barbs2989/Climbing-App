@@ -1,3 +1,4 @@
+import { FT_PER_M } from "../../lib/unitFactors.js";
 import { uImp, gainBelowOwnPins, RSL as SL, C, SUB_LABEL, loggedTimeStats, fmtDurMin, uElev, pitchedFraction, gn, scarfHrs, techHrs, uDist } from "../../ClimbMatchCore.jsx";
 import { useState } from "react";
 import { FONT_MONO } from "../../lib/fonts.js";
@@ -92,7 +93,7 @@ function NumBox({label,value,min,max,onCommit}: {label: string; value: number; m
    LATE end of the real window. A value below 0 is that hour of the evening before; the clocks below count
    on from it unchanged. */
 const START_HOURS=Array.from({length:35},(_,i)=>-3+i*0.5);
-const uGain=(m: number)=>uImp()?Math.round(m*3.28084).toLocaleString()+" ft":Math.round(m).toLocaleString()+" m";
+const uGain=(m: number)=>uImp()?Math.round(m*FT_PER_M).toLocaleString()+" ft":Math.round(m).toLocaleString()+" m";
 /* THE PLANNER PRINTED ITS DAY PLAN TWICE, AND THE SECOND COPY WAS THE WORSE ONE.
    `timing.sectionBreakdown[i]` is `{section, fromTo, note, hrs}` and `itinerary.days[i]` is
    `{n, title, note, hours, miles, gainFt, lossFt, packLb, objective, schedule}` — and entry for

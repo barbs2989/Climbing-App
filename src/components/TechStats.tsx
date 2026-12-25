@@ -1,3 +1,4 @@
+import { FT_PER_M } from "../../lib/unitFactors.js";
 import { renderProse, proseHasMarkup, catOf, routeAscentFt, gainCoversWholeOuting, wpIs, uElev, shapeOf, uDist, uDistMi, C, CRAG_CATS, SUB_LABEL } from "../../ClimbMatchCore.jsx";
 import { effDistKm, recShapeOf, effDistIsWholeTrip, roadWalkMi } from "../../lib/outing.js";
 import { uLen } from "../../lib/uLen.js";
@@ -130,7 +131,7 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
   const distKm=effDistKm(route);
   const hasDist=distKm!=null&&distKm>0;
   const roundTripKm=hasDist?distKm*2:null;
-  const avgGrade=(hasDist&&hasAscent)?((totalAscentFt/3.28084/(distKm*1000))*100):null;
+  const avgGrade=(hasDist&&hasAscent)?((totalAscentFt/FT_PER_M/(distKm*1000))*100):null;
   const waterCount=(route.waypoints||[]).filter(w=>wpIs(w,"Water")).length;
   const usePitchSumForLen=!route.routeFt&&route.pitchDetail&&route.pitchDetail.length;
   const climbLenRaw=route.routeFt||(route.pitchDetail&&route.pitchDetail.length?route.pitchDetail.reduce((a,pp)=>a+(pp.lengthM||0),0):null);

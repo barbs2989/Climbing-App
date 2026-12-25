@@ -1,3 +1,4 @@
+import { KM_PER_MI } from "../../lib/unitFactors.js";
 import { useState, useEffect } from "react";
 import { fetchSnotelStations, nearestStation, fetchSnotelDepth, snowReading } from "../../lib/snotel.js";
 import CardHead from "./CardHead.tsx";
@@ -29,7 +30,7 @@ export default function SnowSection({ pt }: SnowSectionProps) {
   if (st.error) return <div>{head}<div style={{ ...MUTED, color: C.amber }}>Couldn’t load the snow station. This says nothing about the snow.</div><button onClick={function () { setTries(tries + 1); }} style={RETRY}>Try again</button></div>;
   if (st.none) return <div>{head}<div style={MUTED}>{"No snow station within " + (uImp() ? "19 mi" : "30 km") + " of this climb."}</div></div>;
   const s = st.st, r = st.r, below = pt.elevFt != null && s.elevFt != null ? pt.elevFt - s.elevFt : null;
-  const where = "Snow station " + (uImp() ? (s.km < 1.609 ? "under 1 mi" : Math.round(s.km / 1.60934) + " mi") : s.km < 1 ? "under 1 km" : Math.round(s.km) + " km") + " away at " + uElev(s.elevFt) + (below != null && below > 300 ? ", " + uElev(Math.round(below / 100) * 100) + " below the top of this climb" : "");
+  const where = "Snow station " + (uImp() ? (s.km < KM_PER_MI ? "under 1 mi" : Math.round(s.km / KM_PER_MI) + " mi") : s.km < 1 ? "under 1 km" : Math.round(s.km) + " km") + " away at " + uElev(s.elevFt) + (below != null && below > 300 ? ", " + uElev(Math.round(below / 100) * 100) + " below the top of this climb" : "");
   if (!r) return <div>{head}<div style={MUTED}>{where + ". It has not reported this week."}</div></div>;
   const ch = function (d: number | null, w: string) { return d == null ? null : (d > 0 ? "+" : d < 0 ? "−" : "±") + uSnowfall(Math.abs(d)) + " " + w; };
   const stale = Date.now() - Date.parse(r.date + "T12:00:00Z") > 2.5 * 864e5;

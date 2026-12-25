@@ -1,5 +1,6 @@
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
+import { FT_PER_M } from "./unitFactors.js";
 import { glowCard } from "./accents.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { tx } from "./tapWords.js";
@@ -80,7 +81,7 @@ export default function EditProfileScreen({draft,setDraft,onSave,onCancel,onAvat
   /* YOUR PACE (moved here from the Profile tab's Speed profile card, owner 2026-12-24: one Edit profile button). Typed in the climber's units and drafted in ft/hr, as stored; 100 to 6,000 ft/hr is the database's own range. A rate outside it keeps the pace the editor opened with, so an untouched or mistyped box never changes what is saved; an emptied one clears it. */
   const [paceAtOpen]=useState(draft?.hikingSpeedFtHr||null);
   const [paceTxt,setPaceTxt]=useState(paceAtOpen?String(uRateN(paceAtOpen)):"");
-  const paceFt=t=>{const n=parseInt(t,10);const ft=uImp()?n:Math.round(n*3.28084);return ft>=100&&ft<=6000?ft:null;};
+  const paceFt=t=>{const n=parseInt(t,10);const ft=uImp()?n:Math.round(n*FT_PER_M);return ft>=100&&ft<=6000?ft:null;};
   const paceBad=paceTxt!==""&&!paceFt(paceTxt);
   const typePace=v=>{const t=v.replace(/[^0-9]/g,"");setPaceTxt(t);set("hikingSpeedFtHr",t===""?null:(paceFt(t)||paceAtOpen));};
   /* NO USERNAME YET: signup asks only for a name, so every new account opens this editor with the field empty -- and Save stays disabled until it is filled, so a new climber's first edit could not be saved at all. Prefill a suggestion, as Instagram does at signup: the name's letters plus four digits, so two climbers called Alex rarely collide on the unique column. Signed-in only; the climber can change it before Save. */

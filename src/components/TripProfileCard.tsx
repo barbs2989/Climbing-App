@@ -1,3 +1,4 @@
+import { FT_PER_M, KM_PER_MI } from "../../lib/unitFactors.js";
 import { C, SUB_LABEL, RSL as SL, uImp, catOf } from "../../ClimbMatchCore.jsx";
 import { planTimes } from "../../lib/planTimes.js";
 import { tripProfile, apportion } from "../../lib/tripProfile.js";
@@ -63,8 +64,8 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
      climber who knew the camps and their distances had no way to learn that this was where they went. */
   if(!tp.legs){if(!tripProfilePertinent(route))return null;const ec=tripProfileEmptyCopy(tp.reason);const fix=ec.fix==="timing"?onEditTiming:onEditWaypoints;return <EmptySection title="TRIP PROFILE" what="No leg-by-leg profile yet" why={ec.why} cta={fix?ec.cta:undefined} onFix={fix} lead={shapeRow}/>;}
   const imp=uImp();
-  const dispKm=function(k: number){return imp?k*0.621371:k;};
-  const dispFt=function(f: number){return imp?f:f/3.28084;};
+  const dispKm=function(k: number){return imp?k/KM_PER_MI:k;};
+  const dispFt=function(f: number){return imp?f:f/FT_PER_M;};
   const fmtD=function(v: number){return v.toFixed(1)+(imp?" mi":" km");};
   const fmtG=function(v: number){return Math.round(v).toLocaleString()+(imp?" ft":" m");};
   const legName=function(w: TpPin | null | undefined){return (w&&(w.name||w.type))||"Waypoint";};
