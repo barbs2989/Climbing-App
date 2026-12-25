@@ -177,7 +177,7 @@ try {
     } catch (e) { check(false, what, e.message); }
   }
 
-  if (!ONLY) {
+  if (!ONLY || ONLY === "home") {
     // The one the owner tapped, all the way: answer it, and the answer is saved.
     await bell(); await panel.getByText(CASES[0][1]).first().click();
     const late = pg.getByRole("button", { name: /^On time — / }).first(); await late.click(); await pg.waitForTimeout(3000);
@@ -186,8 +186,17 @@ try {
     // Home's list and the desktop rail go through the same opener.
     await pg.goto(base, { waitUntil: "domcontentloaded" });
     const homeBtn = pg.getByRole("button", { name: /^Notifications,|^Notifications$/ }).last(); await homeBtn.click();
-/* Home draws the first eight, then "View all": use one that is among them. */const hr = pg.getByText(CASES[1][1]).first();
-    if (check(await hr.waitFor({ timeout: 30000 }).then(() => true, () => false), "Home lists the crewmate's report")) { await hr.click(); check(await pg.getByRole("dialog", { name: "Your side of a trip report" }).waitFor({ timeout: 30000 }).then(() => true, () => false), "...and Home's tap opens Your side"); }
+/* Home draws what waits on you, then the first eight of the rest, newest first: tap whichever known kinds are there. */
+    await pg.waitForTimeout(6000);
+    const page = await seen(); const there = CASES.filter((c) => c[2] && !/plain notice|declined request/.test(c[0]) && c[1].test(page));
+    console.log("  Home shows: " + there.map((c) => c[0]).join(", "));
+    check(there.length >= 5, "Home lists notifications", there.length + " known kinds");
+    for (const [i, c] of there.entries()) {
+      if (i) { await pg.goto(base, { waitUntil: "domcontentloaded" }); await homeBtn.click(); }
+      await pg.getByText(c[1]).first().click(); let hit = false, text = "";
+      for (let t = 0; t < 60 && !hit; t++) { await pg.waitForTimeout(500); text = await seen(); hit = c[2].test(text) && !(await panel.count()); }
+      check(hit, "Home, " + c[0] + ": the tap opens it", text.slice(0, 300));
+    }
   }
   check(!errs.length, "no page errors on the whole walk", errs.slice(0, 3).join(" | "));
 } catch (e) { bad++; console.log("  FAIL  the probe stopped: " + (e && e.stack || e)); }
