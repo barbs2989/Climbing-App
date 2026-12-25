@@ -519,6 +519,24 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     refuses, so half 1 is its coverage. Anon key for routes; refuses a read under 100k rows.
   - Never add a new duplicate to the baseline: merge it (0213 is the pattern), then
     `--write-baseline` only to record groups that were FIXED.
+  - **Half 3: one climb under TWO NAMES (2026-12-25).** Austera Peak held one climb as "Austera Peak" and
+    "Southwest Ridge", and about 2,100 more climbs were in twice: Mountain Project had renamed them (often to
+    drop an offensive name) or moved them to another wall between our first load and the later imports, and
+    nothing compared anything but names. About 200 were Idaho walls closed to climbing, whose old copy still read as open. Half 3 fails when a name that gives two ("Babel (a.k.a. Faux Bro)") sits beside a row in the
+    same area called either one. Pairs read and found to be two climbs are in
+    `scripts/data/two-names-read-as-different.json`; read a new hit before adding it there.
+  - **What settles a pair is the Mountain Project page, not the names or the grade.** OpenBeta's copy
+    gives the page id an old row was loaded from (`climbs { metadata { mp_id } }`), and the importers' map
+    files give the page id of a newer one. The same id twice is one climb. Two ids are two climbs even
+    when the names nearly match: every such pair whose pages were read (Scamper / Scamper (aka Predator),
+    The Green Egg / Green Mountain Gringo) was two lines. Checked against the first ascents both sides recorded:
+    about 960 agreed and none disagreed. The name-and-wall lookup that finds the page id can hit a same-named
+    wall elsewhere in the state ("Boulder B", 33 km off), so a pair more than 5 km apart is held.
+  - **Near-identical TEXT is not a sign.** 100 pairs of Washington crag rows share a templated blurb and
+    are different climbs. Nor is a shared name map: "Unknown" rows are mapped to several pages each.
+  - **Half 3 cannot see a plain rename** ("Stranglehold" / "Jupiter"): nothing in the names says so. The
+    importers now hold a climb graded like one of ours on that wall which the page no longer lists
+    (`scripts/lib/renamed-climb.mjs`; this guard runs its known answers first).
 
 - **`check:area-duplicates`** asks whether any PLACE is filed twice — the area-level twin of
   `check:catalog-duplicates`, which cannot see a copy under a different parent. Built 2026-09-30
@@ -1637,6 +1655,12 @@ Owner rule: a peak route with rock-climbing pitches (5th class and above) is **a
 - **Residue fixed 2026-10-25 (owner's note: "5.6 or 5.7 yds still counted as mountaineering").** 0280 turned a mountaineering row alpine but kept "mountaineering" in its `disciplines` list, and `rDiscs` reads that list, so **83 live alpine routes with a 5.x grade still showed the Mountaineering chip**. The audit's primary-column pass could not see it (their `discipline` was already alpine). Fixed three ways: `rDiscs` drops "mountaineering" from a 5.x route as it does "scrambling"; `scripts/oneoff/strip-mountaineering-residue.mjs` stripped the tag from exactly those 83 rows (paced, each PATCH asserts its old list; re-read: 0 left; 20 alpine+mountaineering rows with no 5.x kept as walk-ups); this audit now also fails on a five-class alpine row listing mountaineering. Note the audit's `disciplines=cs.` array filter times out on `routes`, so the residue scan reads the indexed primary `discipline=eq.alpine` and filters the array in memory. No new trigger: 0366 already keeps every grade-driven write honest.
 - **Class 1-2 mountaineering rows lost "alpine"/"scrambling" from their list** (walk-ups — Baker Easton, Rainier Emmons, Mount Townsend's trail). **Class 3+ lists were left alone**: a first draft that rebuilt lists from the Class grade tagged Rainier's Disappointment Cleaver a scramble.
 
+- **`check:profile-privacy`, sections 11 and 12 (0685, privacy audit 2026-12-25).** 11: `hazard_votes` and
+  `route_difficulty_ratings` give a stranger no row, and their two count functions no id. 12: every line of
+  `lib/dataExportTables.js` runs as the climber, and a table holding climbers' rows (a foreign key to an account, or a
+  `user_id` / `contributor` / `climber_email` column) must be exported or left out with a reason. It cannot see a table
+  keyed to a climber some other way, nor whether a left-out reason is still true. `gps_submissions` is keyed by EMAIL, so
+  no cascade reaches it: a table like that also needs a line in `delete-account`.
 - **`check:profile-privacy` (0434/0435, 0501): what the API itself hands a signed-out or a signed-in stranger.** Replays every
   migration into PGlite with Supabase's default grants, then reads `profiles` as anon and authenticated (hidden name and
   photos, private columns, every app select list) and, since 0501, `climb_logs` signed out (section 7): `partners` and

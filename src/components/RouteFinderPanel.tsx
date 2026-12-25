@@ -1,5 +1,6 @@
 import { FT_PER_M, KM_PER_MI } from "../../lib/unitFactors.js";
 import { useState, useEffect, useMemo, Fragment } from "react";
+import { getFinderMemory, setFinderMemory } from "../../lib/climbsReturn.js";
 import { usePinnedBar } from "../../lib/usePinnedBar.js";
 import { useSubtreeRoutes, useSubtreeRouteCount, useAreaChildren, useAreaNamesByIds, useAreaTrailsByIds, useAreaPeakElevationsByIds, useAreaSearch, areaSearchTotal } from "../../lib/db";
 import { discLabel } from "../../lib/areaDiscLabel.js";
@@ -50,6 +51,8 @@ export interface RouteFinderPanelProps {
   onToggleBookmark?: ((areaId: string) => void) | null;
   onAddClimb?: AddHereFooterProps["onAddClimb"];
   onAddArea?: AddHereFooterProps["onAddArea"];
+  /** Which finder this is: another tab and back reopens it with its words, filters and place (lib/climbsReturn.js). */
+  memoryKey?: string;
   /** Words and filters to open with (the website header's typed search). */
   initial?: { id?: string; q?: string; filters?: Partial<RouteFinderPanelFilters> } | null;
 }
@@ -207,7 +210,9 @@ const withDiscs = (f: RouteFinderPanelFilters, discs: string[]): RouteFinderPane
   // A row opened but still at Any/Any stays on screen while its scale is still offered (the sheet's opened() keeps them too).
   const ok = gradeScalesFor(discs), open: RouteFinderPanelGradeRanges = {};
   for (const [s, r] of Object.entries(f.gr || {})) if (ok.includes(s) && !r[0] && !r[1]) open[s] = ["", ""];
-  return withRanges({ ...f, discs }, { ...open, ...gradeRangesOf({ ...f, discs }) });
+  // ...and a filter the new disciplines do not use goes too, here rather than when the sheet is applied: a removed chip
+  // or a ticked type otherwise left a value narrowing the list (or the sheet's count) with no row on screen for it.
+  return dropUnfit(withRanges({ ...f, discs }, { ...open, ...gradeRangesOf({ ...f, discs }) }));
 };
 const hasGradeRange = (f: RouteFinderPanelFilters) => Object.keys(gradeRangesOf(f)).length > 0;
 /** The RPC's grade_ranges (0550): each label resolved to its number, [min, max], null for an open end. */
@@ -239,9 +244,12 @@ const sortsFor = (discs: string[] | null | undefined) => noWallOrder(discs) ? [[
 // would order by noise. Grade sorts still need a discipline, because grades on two scales do not compare.
 const EXTRA_SORTS: [string, string, string][] = [["classic", "Classics first", ""], ["len_desc", "Longest", "len"], ["len_asc", "Shortest", "len"], ["pitches_desc", "Most pitches", "minPitches"], ["gain_desc", "Most gain", "gain"], ["gain_asc", "Least gain", "gain"]];
 const extraFits = (discs: string[], k: string) => { const e = EXTRA_SORTS.find(x => x[0] === k); return !e || !e[2] || fitsDiscs(discs || [], e[2]); };
-const sortFor = (discs: string[] | null | undefined, s: string): string => s === "near" ? sortFor(discs, "lr") : noWallOrder(discs) && (s === "lr" || s === "rl") ? "area" : !extraFits(discs || [], s) ? sortFor(discs, "lr") : s;
+// Easiest / Hardest need a discipline: Clear all keeps the order, and a kept grade sort with no discipline left the Sort button blank.
+const sortFor = (discs: string[] | null | undefined, s: string): string => s === "near" || ((s === "grade_asc" || s === "grade_desc") && !(discs && discs.length)) ? sortFor(discs, "lr") : noWallOrder(discs) && (s === "lr" || s === "rl") ? "area" : !extraFits(discs || [], s) ? sortFor(discs, "lr") : s;
 // Every sort the finder offers for these disciplines, in the order the sheet and the Sort menu list them.
 const sortChoices = (discs: string[]): string[][] => [...sortsFor(discs), ...(discs.length ? [["grade_asc", "↓ Easiest"], ["grade_desc", "↑ Hardest"]] : []), ...EXTRA_SORTS.filter(e => extraFits(discs, e[0])).map(e => [e[0], e[1]])];
+/** Climbs per page of the finder's list. */
+const FINDER_PAGE = 40;
 const finderNoun = (discs: string[] | null | undefined, n: number) => (boulderOnly(discs) ? " problem" : " route") + (n !== 1 ? "s" : "");
 // A whole state (or more) is not listed until an area in it is picked or a name is typed: an
 // unfiltered California list took 3.3 s in the database (2026-10-21), and nobody pages through
@@ -290,15 +298,15 @@ export const dropUnfit = (f: RouteFinderPanelFilters): RouteFinderPanelFilters =
 };
 /** "3+ pitches", "Up to 5 pitches", "3–5 pitches", "4 pitches". 0 means no bound on that side. */
 export const pitchRangeLabel = (lo: number, hi: number) => { const n = (k: number) => k + (k === 1 ? " pitch" : " pitches"); return lo && hi ? (lo === hi ? n(lo) : lo + "–" + hi + " pitches") : hi ? "Up to " + n(hi) : lo + "+ pitches"; };
-/** The finder's figure filters, in ONE list: a climb with no such figure is hidden while one is set. */
+/** The finder's figure filters, in ONE list: a climb with no such figure is hidden while one is set (length too, below). */
 const FIGURE_KEYS = ["gain", "trip", "elev", "elevMax", "prom"] as const;
-const figureSet = (f: RouteFinderPanelFilters) => FIGURE_KEYS.some(k => f[k] && f[k] !== "any");
+const figureSet = (f: RouteFinderPanelFilters) => (!!f.len && f.len !== "any") || FIGURE_KEYS.some(k => f[k] && f[k] !== "any");
 const narrowsAreas = (f: RouteFinderPanelFilters) => !!((f.elev && f.elev !== "any") || (f.elevMax && f.elevMax !== "any") || (f.prom && f.prom !== "any"));
 /** The empty filter state, shared by the Route finder and the area page's climb list. */
 export const FINDER_DEF: RouteFinderPanelFilters = { discs: [], sortBy: "lr", minStars: 0, minPitches: 0, maxPitches: 0, len: "any", gSys: "", gLo: "", gHi: "", gain: "any", trip: "any", elev: "any", prom: "any" };
 export const isFinderMetric = isMetric;
-/** How many filters are set (the order is not one). */
-export const finderFilterCount = (af: RouteFinderPanelFilters) => af.discs.length + Object.keys(gradeRangesOf(af)).length + (af.minStars ? 1 : 0) + (af.minPitches ? 1 : 0) + (af.maxPitches ? 1 : 0) + (af.len !== "any" ? 1 : 0) + FIGURE_KEYS.filter(k => af[k] && af[k] !== "any").length;
+/** How many filters are set (the order is not one): one per chip, so a From / Up to pair is one filter. */
+export const finderFilterCount = (af: RouteFinderPanelFilters) => af.discs.length + Object.keys(gradeRangesOf(af)).length + (af.minStars ? 1 : 0) + (af.minPitches || af.maxPitches ? 1 : 0) + (af.len !== "any" ? 1 : 0) + FIGURE_KEYS.filter(k => af[k] && af[k] !== "any" && !(k === "elevMax" && af.elev && af.elev !== "any")).length;
 /** One removable chip per applied filter. The applied-filter chip is a second label site, so length goes through
     lenLabel like the sheet's own chips, or the two disagree about units. Removing a discipline keeps the grade range
     only while the disciplines left share its scale. Shared by the Route finder and the area page's list. */
@@ -329,7 +337,7 @@ export function FinderChipLine({ chips, onClearAll, C }: { chips: RouteFinderPan
     <button onClick={onClearAll} style={{ ...BTN_LINK(C), flexShrink: 0, whiteSpace: "nowrap", padding: "8px 8px", color: C.textMuted, textDecoration: "underline" }}>Clear all</button>
   </div>;
 }
-export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElevN, uElevUnit, presetDisc, bookmarks, onToggleBookmark, onAddClimb, onAddArea, initial }: RouteFinderPanelProps) {
+export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElevN, uElevUnit, presetDisc, bookmarks, onToggleBookmark, onAddClimb, onAddArea, initial, memoryKey }: RouteFinderPanelProps) {
   const DEF = FINDER_DEF;
   const metric = isMetric(uElevUnit);
   // A chart bar on the area page opens the finder already narrowed to its discipline.
@@ -337,24 +345,24 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   // LOCATION: where the search runs. Starts as the area the finder was opened from; on a state it
   // must be narrowed to an area inside it first (FINDER_NEEDS_AREA). The panel is keyed by the
   // scope's id, so a new scope starts a new Location.
-  const [loc, setLoc] = useState<AddHereFooterArea>(scope);
+  const [mem] = useState<{ loc: AddHereFooterArea; q: string; mode: string; af: RouteFinderPanelFilters } | null>(() => memoryKey ? getFinderMemory(memoryKey) : null);
+  const [loc, setLoc] = useState<AddHereFooterArea>(mem ? mem.loc : scope);
   // A search handed in from outside (the website header's typed search) arrives as `initial`: its
   // words and filters, on the area it was scoped to (which is this panel's scope).
-  const [q, setQ] = useState(initial ? initial.q || "" : "");
+  const [q, setQ] = useState(mem ? mem.q : initial ? initial.q || "" : "");
   // The query follows the box a beat behind, so typing "castle" is one search, not six.
-  const [qD, setQD] = useState(initial ? initial.q || "" : "");
+  const [qD, setQD] = useState(mem ? mem.q : initial ? initial.q || "" : "");
   useEffect(() => { const t = setTimeout(() => setQD(q), 250); return () => clearTimeout(t); }, [q]);
   const needsAreaFor = (f: RouteFinderPanelFilters) => !!FINDER_NEEDS_AREA[loc.area_type] && !qD.trim() && !narrowsAreas(f);
   const { wrapRef: barWrap, barRef, pin: pinRaw } = usePinnedBar();
     // Routes | Areas. One text box serves both, so switching carries what you typed across.
-  const [mode, setMode] = useState("routes");
-  const AF0 = initial && initial.filters ? { ...DEF, ...initial.filters } : DEF0;
+  const [mode, setMode] = useState(mem ? mem.mode : "routes");
+  const AF0 = mem ? mem.af : initial && initial.filters ? dropUnfit({ ...DEF, ...initial.filters }) : DEF0;
   const [af, setAf] = useState<RouteFinderPanelFilters>(AF0);
   const [df, setDf] = useState<RouteFinderPanelFilters>(AF0);
-  useEffect(() => { setDf(d => { const n = dropUnfit(d); return (["minPitches", "len", ...FIGURE_KEYS] as const).some(k => n[k] !== d[k]) ? n : d; }); }, [df.discs]);
+  useEffect(() => { if (memoryKey) setFinderMemory({ key: memoryKey, loc, q, mode, af }); }, [memoryKey, loc, q, mode, af]);
   const needsArea = needsAreaFor(af);
   const [sheet, setSheet] = useState(false);
-  const [page, setPage] = useState(0);
   /* THE WEBSITE'S LIST (competitor review batch B, item 11, owner 2026-11-04): a Compact rows toggle (remembered on the device) and Export CSV of the loaded results; the phone keeps its cards. */
   const wide = useWideScreen();
   const [compact, setCompact] = useState(() => { try { return localStorage.getItem("cm_finder_compact") === "1"; } catch { return false; } });
@@ -363,8 +371,16 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   // Resolved against the APPLIED disciplines' scales, so a label saved under one discipline can
   // never be read on another's number line (a "V5" bound is not a 5.5 bound).
   const gradeOn = hasGradeRange(af);
-  const queryArgs = { ...finderArgs(qD, af, metric), page };
-  const { data: batch, isLoading: lr0, error } = useSubtreeRoutes(needsArea ? null : loc.id, queryArgs);
+  // Start the list over only when the QUERY changes, not when `af` is a new object holding the same
+  // filters: "Show routes" with nothing changed stores a fresh object, and keyed on its identity
+  // this emptied the list while the query, unchanged, never refetched to refill it — "600 routes",
+  // "No routes match these filters", and a page too short to scroll (2026-11-24).
+  const queryKey = JSON.stringify(finderArgs(qD, af, metric)), listKey = loc.id + "|" + queryKey;
+  // The page belongs to ITS query, so a changed filter reads page 1 at once and never the old page number of the new list.
+  const [pageAt, setPageAt] = useState({ key: "", n: 0 });
+  const page = pageAt.key === listKey ? pageAt.n : 0;
+  const queryArgs = { ...finderArgs(qD, af, metric), page, pageSize: FINDER_PAGE };
+  const { data: batch, isLoading: lr0, error, refetch } = useSubtreeRoutes(needsArea ? null : loc.id, queryArgs);
   const { data: total } = useSubtreeRouteCount(needsArea ? null : loc.id, queryArgs);
   // A disabled query can still report loading; while the area picker shows, nothing is loading.
   const isLoading = !needsArea && lr0;
@@ -380,15 +396,11 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   // frame later and RECORDED that "hidden" as the page's own value, so on close this effect cleared
   // it and the shared lock then put "hidden" back. Never add a second lock here.
 
-  // Start the list over only when the QUERY changes, not when `af` is a new object holding the same
-  // filters: "Show routes" with nothing changed stores a fresh object, and keyed on its identity
-  // this emptied the list while the query, unchanged, never refetched to refill it — "600 routes",
-  // "No routes match these filters", and a page too short to scroll (2026-11-24).
-  const queryKey = JSON.stringify(finderArgs(qD, af, metric));
-  useEffect(() => { setPage(0); setAll([]); }, [queryKey, loc.id]);
+  useEffect(() => { setAll([]); }, [listKey]);
   useEffect(() => {
     if (!batch) return;
-    setAll(prev => page === 0 ? batch : [...prev, ...batch]);
+    // Written at the page's own place, so a page read a second time replaces itself instead of repeating.
+    setAll(prev => [...prev.slice(0, page * FINDER_PAGE), ...batch]);
   }, [batch, page]);
   const areaIds = useMemo(() => [...new Set(all.map(r => r.area_id).filter(Boolean))], [all]);
   const { data: areaNames } = useAreaNamesByIds(areaIds);
@@ -402,7 +414,9 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   // Wenatchee & Leavenworth › Leavenworth › Icicle Creek" over every wall, two to four lines on a phone, repeating the
   // path the climber is already in (2026-11-18). The export keeps the whole trail.
   const shownTrailOf = (id: string) => { const t = trailOf(id), i = t.findIndex(c => c.id === loc.id); return i >= 0 ? t.slice(i + 1) : t; };
-  const { data: areaHits, isLoading: la, error: ea }: { data?: RouteFinderPanelAreaHit[] | null; isLoading: boolean; error: unknown } = useAreaSearch(scope.id, qD.trim());
+  const { data: areaHits, isLoading: laFirst, isPlaceholderData: heldHits, error: ea }: { data?: RouteFinderPanelAreaHit[] | null; isLoading: boolean; isPlaceholderData?: boolean; error: unknown } = useAreaSearch(scope.id, qD.trim());
+  // An empty answer held from the LAST words is not "No areas match" for these.
+  const la = laFirst || (!!heldHits && !(areaHits && areaHits.length));
   // Asked on the Routes tab too (owner note 2026-11-26: say which box finds a peak). One query for both tabs, so the
   // Routes tab can name the areas the words match (SearchModeHint) and switching to Areas shows them from the cache.
 
@@ -418,7 +432,14 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   const rowBtn = (on: unknown) => ({ ...BTN_LG, flexShrink: 0, minHeight: 44, padding: "0 13px", display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13.5, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.text });
 
   const savePill = (on: boolean) => ({ ...CHIP, flexShrink: 0, padding: "2px 8px", minHeight: 28, fontSize: 11, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub });
+  // THE COUNT IS ITS OWN READ and can time out on a big area while the list answers. The list then said "40 routes" and drew no
+  // Load more, so the rest could not be reached (2026-12-25). Without a count, a full last page means there may be more.
+  const pageFailed = !!error && !batch;
+  const hasMore = all.length > 0 && (total != null ? all.length < total : pageFailed || all.length >= (page + 1) * FINDER_PAGE);
+  const waiting = !all.length && (isLoading || !!(batch && batch.length));
   const nRes = total != null ? total : all.length;
+  const countText = total == null && waiting ? "Searching…" : nRes.toLocaleString() + (total == null && hasMore ? "+" : "") + finderNoun(af.discs, nRes);
+  const grouped = !!GROUPED_SORTS[sortFor(af.discs, af.sortBy)]; // the order the list IS in, not the one last picked
 
   return (
     <div>
@@ -450,7 +471,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
       {/* ONE SENTENCE OF WHAT IS FILTERED (batch B, item 11): the count and the active filters' own chip labels, "42 climbs ·
           Sport · 5.8–5.10 · 2+ pitches". The order is on the Sort button above it. */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 4, padding: "0 2px" }}>
-        {!needsArea && !(error && total == null && !all.length) ? <div style={{ fontSize: 11.5, color: C.textMuted, minWidth: 0, overflowWrap: "anywhere" }}>{nRes.toLocaleString() + finderNoun(af.discs, nRes) + (wide && afChips.length ? " · " + afChips.map(c => c.label).join(" · ") : "")}</div> : <span />}
+        {!needsArea && !(error && total == null && !all.length) ? <div style={{ fontSize: 11.5, color: C.textMuted, minWidth: 0, overflowWrap: "anywhere" }}>{countText + (wide && afChips.length ? " · " + afChips.map(c => c.label).join(" · ") : "")}</div> : <span />}
         <span style={{ position: "relative", flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5, minHeight: 32, padding: "0 4px", fontSize: 12.5, fontWeight: 700, color: C.text }}>
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4" /></svg>
           <span aria-hidden="true" style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{"Sort: " + ((sortChoices(af.discs).find(o => o[0] === sortFor(af.discs, af.sortBy)) || ["", ""])[1])}</span>
@@ -487,7 +508,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
                 <div style={{ fontSize: 14.5, fontWeight: 700, color: C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{a.name}</div>
                 <div style={{ fontSize: 11.5, color: C.textMuted, overflowWrap: "anywhere" }}>{[ATYPE[a.area_type] || a.area_type, a.parent_name].filter(Boolean).join(" · ")}</div>
               </div>
-              {a.route_count > 0 ? <span style={{ fontSize: 12, color: C.textMuted, flexShrink: 0 }}>{a.route_count + " climb" + (a.route_count !== 1 ? "s" : "")}</span> : null}
+              {a.route_count > 0 ? <span style={{ fontSize: 12, color: C.textMuted, flexShrink: 0 }}>{a.route_count.toLocaleString() + " climb" + (a.route_count !== 1 ? "s" : "")}</span> : null}
             </div>
           ))}
           {areaSearchTotal(areaHits) > areaHits.length ? <div style={{ fontSize: 11.5, color: C.textMuted, padding: "12px 4px", textAlign: "center" }}>{"Closest " + areaHits.length + " of " + areaSearchTotal(areaHits).toLocaleString() + " — keep typing to narrow."}</div> : null}
@@ -508,14 +529,15 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
         ))}
       </> : <>
       {af.minStars ? <div style={{ fontSize: 11.5, color: C.textMuted, margin: "8px 2px", lineHeight: 1.45 }}>{"Unrated climbs still show."}</div> : null}
-      {qD.trim() && !ea ? <SearchModeHint C={C} q={qD} areas={areaHits} total={areaHits ? areaSearchTotal(areaHits) : 0} onSearchAreas={() => setMode("areas")} /> : null}
+      {qD.trim() && !ea && !la && !heldHits ? <SearchModeHint C={C} q={qD} areas={areaHits} total={areaHits ? areaSearchTotal(areaHits) : 0} onSearchAreas={() => setMode("areas")} /> : null}
       {error && !all.length ? <div style={{ color: C.red, fontSize: 12.5 }}>Couldn't search routes — check your connection and try again.</div> : null}
-      {error && all.length ? <div style={{ color: C.textMuted, fontSize: 12.5 }}>Couldn't refresh just now — showing the results from your last load.</div> : null}
+      {pageFailed && !all.length ? <button onClick={() => { refetch(); }} style={{ ...BTN_SECONDARY(C), ...CHIP, marginTop: 8 }}>Try again</button> : null}
+      {error && batch && all.length ? <div style={{ color: C.textMuted, fontSize: 12.5 }}>Couldn't refresh just now — showing the results from your last load.</div> : null}
       {/* GROUPED BY WALL on a wall sort: a heading opens the wall's page and saves it; the rows under
           it then drop the wall's name, which the heading already says. */}
       {all.map((r, i) => {
         const wall = areaNames && areaNames[r.area_id];
-        const head = GROUPED_SORTS[af.sortBy] && (i === 0 || all[i - 1].area_id !== r.area_id);
+        const head = grouped && (i === 0 || all[i - 1].area_id !== r.area_id);
         const booked = (bookmarks || []).includes(r.area_id);
         return <Fragment key={r.id}>
           {head ? (
@@ -524,16 +546,16 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
               {onToggleBookmark ? <button onClick={() => onToggleBookmark(r.area_id)} aria-label={booked ? "Remove " + (wall || "this wall") + " from Saved" : "Save " + (wall || "this wall")} style={{ ...savePill(booked), alignSelf: "center" }}>{booked ? "★ Saved" : "☆ Save"}</button> : null}
             </div>
           ) : null}
-          <RouteRow r={r} onOpen={onOpen} C={C} flat areaName={GROUPED_SORTS[af.sortBy] ? null : [...shownTrailOf(r.area_id).map(c => c.name), wall].filter(Boolean).join(" › ") || null} dense={wide && compact} />
+          <RouteRow r={r} onOpen={onOpen} C={C} flat areaName={grouped ? null : [...shownTrailOf(r.area_id).map(c => c.name), wall].filter(Boolean).join(" › ") || null} dense={wide && compact} />
         </Fragment>;
       })}
       {isLoading && <LoadingRows C={C} label="Loading…"/>}
-      {!isLoading && all.length > 0 && total != null && all.length < total && (
-        <button onClick={() => setPage(p => p + 1)} style={{ width: "100%", padding: 12, borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", marginTop: 4 }}>Load more</button>
-      )}
+      {/* A page that failed is asked for AGAIN: the button used to move on to the next one, leaving 40 climbs out of the list. */}
+      {!isLoading && pageFailed && all.length ? <div style={{ color: C.red, fontSize: 12.5, margin: "10px 2px 6px" }}>Couldn't load more climbs — check your connection.</div> : null}
+      {!isLoading && hasMore ? <button onClick={() => { if (pageFailed) refetch(); else setPageAt({ key: listKey, n: page + 1 }); }} style={{ width: "100%", padding: 12, borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", marginTop: 4 }}>{pageFailed ? "Try again" : "Load more"}</button> : null}
       {/* A star minimum no longer empties a search (0334: unrated climbs stay in), so the
           explanation left is the grade range's: a route with no readable grade fails it. */}
-      {!isLoading && !error && !all.length && <div style={{ fontSize: 13, color: C.textMuted, textAlign: "center", padding: "26px 12px", lineHeight: 1.5 }}>{gradeOn ? "No routes match these filters. A climb must fit every grade range set, and one with no grade on the scales you picked is hidden — try widening a range or setting it back to Any." : figureSet(af) ? "No routes match these filters. Climbs missing the figure are hidden." : "No routes match these filters."}</div>}
+      {!isLoading && !error && !all.length && !waiting && <div style={{ fontSize: 13, color: C.textMuted, textAlign: "center", padding: "26px 12px", lineHeight: 1.5 }}>{gradeOn ? "No routes match these filters. A climb must fit every grade range set, and one with no grade on the scales you picked is hidden — try widening a range or setting it back to Any." : figureSet(af) ? "No routes match these filters. Climbs missing a figure you filter on, such as length, are hidden." : "No routes match these filters."}</div>}
       </>}
       </>}
 
@@ -649,14 +671,16 @@ export function FinderFilterSheet({ title, df, setDf, onClose, onApply, showLabe
             <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>Unrated climbs still show.</div>
             {fitsDiscs(df.discs, "minPitches") ? <>
             {lab("Pitches")}
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{([[0, "Any"], [1, "1+ (single)"], [2, "2+ (multi-pitch)"], [3, "3+"], [5, "5+"], [10, "10+"]] as [number, string][]).map(o => chip(o[1], df.minPitches === o[0], () => setDf(d => ({ ...d, minPitches: o[0], maxPitches: o[0] && d.maxPitches && d.maxPitches < o[0] ? 0 : d.maxPitches }))))}</div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{([[0, "Any"], [1, "1 (single)"], [2, "2+ (multi-pitch)"], [3, "3+"], [5, "5+"], [10, "10+"]] as [number, string][]).map(o => chip(o[1], o[0] === 1 ? df.maxPitches === 1 : df.minPitches === o[0] && df.maxPitches !== 1, () => setDf(d => ({ ...d, minPitches: o[0], maxPitches: o[0] === 1 ? 1 : d.maxPitches === 1 || d.maxPitches < o[0] ? 0 : d.maxPitches }))))}</div>
+            {/* 1 is EXACTLY one, as Mountain Project's "Exactly 1": it read "1+ (single)" and kept every multi-pitch climb, so it filtered nothing. */}
             {/* A pitch RANGE (owner note): the row above is the least, this one the most. A "most" below the least is cleared. */}
             <div style={{ fontSize: 11.5, color: C.textMuted, margin: "10px 0 6px" }}>Up to</div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{([[0, "Any"], [1, "1 (single)"], [2, "2"], [3, "3"], [5, "5"], [10, "10"]] as [number, string][]).filter(o => !o[0] || !df.minPitches || o[0] >= df.minPitches).map(o => chip(o[1], df.maxPitches === o[0], () => setDf(d => ({ ...d, maxPitches: o[0] }))))}</div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{([[0, "Any"], [2, "2"], [3, "3"], [5, "5"], [10, "10"]] as [number, string][]).filter(o => !o[0] || !df.minPitches || o[0] >= df.minPitches).map(o => chip(o[1], df.maxPitches === o[0], () => setDf(d => ({ ...d, minPitches: d.minPitches === 1 ? 0 : d.minPitches, maxPitches: o[0] }))))}</div>
             </> : null}
             {fitsDiscs(df.discs, "len") ? <>
             {lab("Length")}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{LEN_BUCKETS.map(o => chip(lenLabel(o, uElevN, uElevUnit), df.len === o[0], () => setDf(d => ({ ...d, len: o[0] }))))}</div>
+            {df.len !== "any" ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>Climbs with no length on record are hidden.</div> : null}
             </> : null}
             {/* Recorded mostly on mountain routes (0369's header has the counts), so each says what a
                 climb without the figure does: it is hidden while the filter is set, as an ungraded climb is by a grade range. */}
@@ -678,7 +702,7 @@ export function FinderFilterSheet({ title, df, setDf, onClose, onApply, showLabe
             {lab("Prominence")}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{PROM_MINS.map(o => chip(minLabel(o, metric, eU), df.prom === o[0], () => setDf(d => ({ ...d, prom: o[0] }))))}</div>
             </> : null}
-            {figureSet(df) ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>Climbs missing this figure are hidden.</div> : null}
+            {FIGURE_KEYS.some(k => df[k] && df[k] !== "any") ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>Climbs missing this figure are hidden.</div> : null}
             </> : null}
             </div>
             <div style={{ flexShrink: 0, display: "flex", gap: 8, padding: "12px 16px calc(env(safe-area-inset-bottom) + 12px)", borderTop: "1px solid " + C.border, background: C.bg }}>

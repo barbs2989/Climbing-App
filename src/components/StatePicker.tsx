@@ -1,6 +1,7 @@
 import { useCountries, useStates } from "../../lib/db";
 import { useState } from "react";
 import type { CSSProperties } from "react";
+import { getPickedCountry, setPickedCountry } from "../../lib/climbsReturn.js";
 import { useWideScreen } from "../../lib/wideLayout.js";
 import { subdivisionNoun, countryOfArea } from "../../lib/countries";
 import { SL } from "../../lib/areaBrowserParts.jsx";
@@ -21,13 +22,15 @@ export interface StatePickerProps {
 }
 export default function StatePicker({ onPick, C }: StatePickerProps) {
   const { data: countries, isLoading: lc, error: ec } = useCountries();
-  const { data: states, isLoading, error } = useStates();
+  const { data: states, isLoading, error, refetch } = useStates();
   // null = the climber has not chosen yet. The tab OPENS ON THE UNITED STATES (owner 2026-11-04: the
   // website's tab opened on two country chips over "Choose a country above" — an empty page; later
   // that day, from the competitor review, the phone too: it opened on two empty selects, and every
   // competitor opens on a list). Canada is one tap away in the select. Clicking the chosen country
   // still clears it (""), as before.
-  const [countryId, setCountryId] = useState<string | null>(null);
+  // Kept for the visit (lib/climbsReturn.js): Back from a province reopens Canada, not the United States.
+  const [countryId, setCountry] = useState<string | null>(getPickedCountry);
+  const setCountryId = (id: string) => { setPickedCountry(id); setCountry(id); };
   const [sort, setSort] = useState<"az" | "most">("az");
   const wide = useWideScreen();
   const usId = countries ? (countries.find(c => c.name === "United States") || { id: "" }).id : "";
@@ -147,7 +150,7 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
       {/* Same split: red is for "you have nothing", muted is for "this may be out of date".
           Telling someone to check their connection is useless advice when the list they
           asked for is already on screen and working. */}
-      {error && !(states && states.length) ? <div style={{ color: C.red, fontSize: 12.5, marginTop: 8 }}>Couldn't load states — check your connection and try again.</div> : null}
+      {error && !(states && states.length) ? <div style={{ color: C.red, fontSize: 12.5, marginTop: 8 }}>Couldn't load states — check your connection and try again.<button onClick={() => { void refetch(); }} style={{ display: "block", marginTop: 9, minHeight: 44, padding: "8px 14px", background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div> : null}
       {error && states && states.length ? <div style={{ color: C.textMuted, fontSize: 12.5, marginTop: 8 }}>Couldn't refresh just now — showing the list from your last load.</div> : null}
     </div>
   );

@@ -79,6 +79,7 @@ must(isReady(unanswered, true) === false, "isReady no longer calls a crew you ha
 must(isReady(healthy, true) === true, "...while an ordinary ready crew still reads ready");
 must(isReady(withRequester, true) === true, "...and a pending requester does not hold it shut");
 must(isReady(healthy, false) === false, "the chat still has to have started");
+must(isReady(healthy, true, true) === false && isReady({ ...healthy, safetyDone: healthy.members.map((m) => m.climberId) }, true, true) === true, "a backcountry crew is not ready until every safety check is in");
 
 console.log("\n=== 3. what is deliberately NOT shared ===");
 // The load-bearing negative. Sweeping the date test into the shared helper would make the
@@ -96,14 +97,14 @@ console.log("\n=== 4. both derivations call it ===");
 // correctly wired isReady as broken.
 const coreCalls = (CORES.match(/crewAllConfirmed\(c\)/g) || []).length - (CORES.match(/function crewAllConfirmed\(c\)/g) || []).length;
 must(coreCalls === 1, "isReady resolves through crewAllConfirmed (found " + coreCalls + " call site(s) in core, want 1)");
-must((APP.match(/crewAllConfirmed\(c\)/g) || []).length === 1, "and so does the celebration");
+must(!/crewAllConfirmed\(c\)/.test(APP) && /crewStageFor\(c\)/.test(APP), "and the celebration reads the card's own steps (crewStage)");
 must(!/filter\(m=>m\.climberId!==0\)\.every/.test(CORES), "isReady no longer skips your own row");
 must(!/crewInCrew\(c\)\.every\(function\(m\)\{return m\.status==="confirmed";\}\)/.test(APP), "the celebration no longer re-derives it");
 
 console.log("\n=== 5. the celebration keeps its own guards ===");
-const celeb = APP.slice(APP.indexOf("var rdy="), APP.indexOf("var rdy=") + 400);
+const celeb = APP.slice(APP.indexOf("const crewReadyKey="), APP.indexOf("const crewReadyKey=") + 900);
 must(/datesAgreed\(c\)/.test(celeb) && !/dateForced/.test(celeb), "it still refuses a FORCED date -- its copy claims everyone confirmed the day");
-must(/crewMsgs\[c\.id\]/.test(celeb), "...and still requires the chat to have started");
+must(/st\.ready/.test(celeb) && /was\.delete\(id\)/.test(celeb), "...and marks a change it watched, from not ready to ready");
 
 console.log("");
 if (fails.length) { console.log("FAILED " + fails.length + " of " + (fails.length + pass) + ":"); fails.forEach((f) => console.log("  - " + f)); process.exit(1); }

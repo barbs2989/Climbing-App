@@ -215,6 +215,18 @@ const comps = [...new Set([...branch.matchAll(/<(Route[A-Za-z]+Tab)\b/g)].map((m
 const mounting = comps.filter((c) => { const f = path.join(ROOT, `src/components/${c}.tsx`); return fs.existsSync(f) && /<ConsensusPanel\b/.test(readAppFile(f)); });
 check(mounting.length > 0, `that tab draws ${mounting.join(", ") || "no tab component"}, which mounts ConsensusPanel, so #climber-hazards exists there`);
 
+console.log("6. EMERGENCY & RESCUE reads the county out of a stored sentence (owner, 2026-12-24), so its dispatch line is found");
+{
+  const { countyPlace } = await import(fileHref(path.join(ROOT, "lib/rescueCounty.js")));
+  for (const [text, want] of [
+    ["Skagit County (summit on the Skagit/Chelan line)", "Skagit County, Washington"], ["Okanogan County, WA", "Okanogan County, Washington"],
+    ["Jefferson County (summit); the Whiskey Bend trailhead itself is in Clallam County", "Jefferson County, Washington"],
+    ["Chelan/Okanogan county line (Washington Pass straddles the two)", "Chelan and Okanogan counties, Washington"],
+    ["Okanogan/Whatcom county line, WA (US side); approach is via British Columbia, Canada", "Okanogan and Whatcom counties, Washington"],
+    ["Straddles the Chelan/Okanogan county line; both trailheads are in Okanogan", null], ["King and Queen County, VA", "King And Queen County, Virginia"], ["Carson City", "Carson City, Washington"],
+  ]) { const p = countyPlace(text, "Washington"); const got = p ? `${p.county}, ${p.state}` : null; check(got === want, `"${text.slice(0, 48)}" reads ${want || "no county (the coordinate decides)"}${got === want ? "" : `, got ${got}`}`); }
+}
+
 console.log(`\n${cases} case(s), ${failures} failure(s).`);
 if (failures) {
   console.error("check:climber-hazards FAILED — see docs/guards/route-page.md (check:climber-hazards).");

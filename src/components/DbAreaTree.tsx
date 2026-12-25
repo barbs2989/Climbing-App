@@ -142,7 +142,7 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
   // 60 rather than the 40 the in-page search box uses: this is a full-screen list with
   // nothing else competing for the height, so the same cap that suits an inline dropdown
   // just truncates more often here.
-  const { data: results, isLoading: searching, error: searchError } = useAreaSearch(stateRoot.id, q.trim(), 60);
+  const { data: results, isLoading: searching, isPlaceholderData: held, error: searchError } = useAreaSearch(stateRoot.id, q.trim(), 60);
   // eslint-disable-next-line @typescript-eslint/no-unused-expressions -- original ternary statement, kept verbatim
   const toggle = (id: string) => setExpanded(s => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
   const total = areaSearchTotal(results);
@@ -204,7 +204,7 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
       </div>
       <div ref={scrollRef} style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", paddingBottom: 30 }}>
         {q.trim() ? (
-          searching ? <LoadingRows C={C} label="Loading…" style={{padding: "26px 16px"}}/>
+          searching || (held && !(results && results.length)) ? <LoadingRows C={C} label="Loading…" style={{padding: "26px 16px"}}/>
           : searchError ? <div style={{ padding: "26px 16px", textAlign: "center", color: C.red, fontSize: 13 }}>Couldn't search areas — check your connection and try again.</div>
           : !results || !results.length ? <div style={{ padding: "26px 16px", textAlign: "center", color: C.textMuted, fontSize: 13 }}>{'No areas match "' + q.trim() + '"'}</div>
           : <>

@@ -1,0 +1,254 @@
+[
+ {
+  "table": "route_field_evidence",
+  "row": {
+   "route_id": "wa_southeast_mox_peak_beckey_route_west_ridge",
+   "field": "approach_logistics",
+   "value": {
+    "trailhead": "Depot Creek Road washout (via Chilliwack Lake, BC)",
+    "trailheadLat": 49.033,
+    "trailheadLng": -121.4025
+   },
+   "method": "single-source",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://trailcatjim.com/hard-mox-peak-easy-mox-peak-depot-creek-falls/",
+     "fact": "Start: Depot Creek Road washout (via Chilliwack Lake, BC)",
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "http://drdirtbag.com/2015/07/22/mox-peaks-redoubt-14h50/",
+     "fact": "Start: Depot Creek Road washout (via Chilliwack Lake, BC)",
+     "retrieved_at": "2026-11-23"
+    }
+   ],
+   "expires_at": null,
+   "history": [],
+   "batch": "batch-r11.json",
+   "set_at": "2026-11-23T21:41:01.357+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "row": {
+   "route_id": "wa_ingalls_peak_east_peak_southwest_face",
+   "field": "approach_logistics",
+   "value": {
+    "trailhead": "Esmeralda Trailhead",
+    "trailheadLat": 47.436706,
+    "trailheadLng": -120.936915
+   },
+   "method": "single-source",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_InfraRecreationSites_01/MapServer/0/query?where=site_cn%3D%275190010416%27&outFields=site_name&f=json",
+     "fact": "Esmeralda Trailhead 47.43671,-120.93691",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": null,
+   "history": [],
+   "batch": "batch.json",
+   "set_at": "2026-11-18T18:56:53.851+00:00"
+  }
+ },
+ {
+  "table": "route_field_confidence",
+  "row": {
+   "route_id": "wa_prusik_peak_stanley_burgner",
+   "field": "waypoints",
+   "level": "high",
+   "reason": "research: agree-2",
+   "set_by": null,
+   "set_at": "2026-11-18T20:10:41.969678+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "row": {
+   "route_id": "wa_prusik_peak_stanley_burgner",
+   "field": "approach_logistics",
+   "value": {
+    "trailhead": "Stuart Lake Trailhead",
+    "trailheadLat": 47.527806,
+    "trailheadLng": -120.820515
+   },
+   "method": "single-source",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_InfraRecreationSites_01/MapServer/0/query?where=site_cn%3D%276221.005511%27&outFields=site_name&f=json",
+     "fact": "Stuart Lake Trailhead 47.52781,-120.82052",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": null,
+   "history": [],
+   "batch": "batch.json",
+   "set_at": "2026-11-18T18:57:23.146+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "row": {
+   "route_id": "wa_prusik_peak_stanley_burgner",
+   "field": "waypoints/Gnome Tarn",
+   "value": {
+    "lat": 47.4847453,
+    "lng": -120.7895113,
+    "name": "Gnome Tarn"
+   },
+   "method": "agree-2",
+   "level": "locked",
+   "evidence": [
+    {
+     "fact": "47.4847453,-120.7895113",
+     "measurement": "USGS GNIS 1528620 'Gnome Tarn' (lake), DomesticNames_WA",
+     "retrieved_at": "2026-11-18"
+    },
+    {
+     "fact": "13 m",
+     "measurement": "OSM relation 17086353 \"Gnome Tarn\" (natural=water) centre 47.4846778,-120.7896516, 13 m from the GNIS point (Overpass, 2026-11-18)",
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": null,
+   "history": [],
+   "batch": "batch-e-e1-wapass.json,batch-e-e2-enchantments.json,batch-e-e3-volcanoes.json,batch-e-e4-crags.json",
+   "set_at": "2026-11-18T20:10:41.898+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "row": {
+   "route_id": "wa_prusik_peak_stanley_burgner",
+   "field": "waypoints/Prusik Peak summit",
+   "value": {
+    "lat": 47.4874957,
+    "lng": -120.7843035,
+    "name": "Prusik Peak summit"
+   },
+   "method": "agree-2",
+   "level": "locked",
+   "evidence": [
+    {
+     "fact": "47.4874957,-120.7843035",
+     "measurement": "USGS GNIS 1528402 'Prusik Peak' summit point, DomesticNames_WA (reused from batch C, Prusik West Ridge)",
+     "retrieved_at": "2026-11-18"
+    },
+    {
+     "fact": "22 m",
+     "measurement": "USGS 3DEP 1 m, 9x9 grid at 10 m round the GNIS point (2026-11-18): GNIS point 7,965 ft, highest sample 8,004 ft 22 m away - gap 39 ft, under the 50 ft spire rule, so the USGS point stands; OSM peak node 348974816 22 m away (batch C)",
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": null,
+   "history": [],
+   "batch": "batch-e-e1-wapass.json,batch-e-e2-enchantments.json,batch-e-e3-volcanoes.json,batch-e-e4-crags.json",
+   "set_at": "2026-11-18T20:10:41.898+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "row": {
+   "route_id": "wa_prusik_peak_stanley_burgner",
+   "field": "waypoints/Stuart Lake Trailhead",
+   "value": {
+    "lat": 47.5278,
+    "lng": -120.8205,
+    "name": "Stuart Lake Trailhead"
+   },
+   "method": "agree-2",
+   "level": "locked",
+   "evidence": [
+    {
+     "url": "https://www.fs.usda.gov/r06/okanogan-wenatchee/recreation/stuart-lake-trailhead",
+     "fact": "Latitude 47.5278, Longitude -120.8205, 3,400 ft (reused from batch B, Mount Stuart North Ridge; re-read 2026-11-18)",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    },
+    {
+     "fact": "inside lot",
+     "measurement": "OSM parking way 150227748 \"Stuart Lake Trailhead Parking\" (OSM API geometry, read 2026-11-18): the point lies inside the lot polygon; USGS 3DEP reads 3,399 ft there",
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": null,
+   "history": [],
+   "batch": "batch-e-e1-wapass.json,batch-e-e2-enchantments.json,batch-e-e3-volcanoes.json,batch-e-e4-crags.json",
+   "set_at": "2026-11-18T20:10:41.898+00:00"
+  }
+ },
+ {
+  "table": "route_field_confidence",
+  "row": {
+   "route_id": "wa_little_big_chief_mountain_falcon_route",
+   "field": "approachLogistics",
+   "level": "high",
+   "reason": "research: agree-2",
+   "set_by": null,
+   "set_at": "2026-11-18T18:56:59.779561+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "row": {
+   "route_id": "wa_little_big_chief_mountain_falcon_route",
+   "field": "approach_logistics",
+   "value": {
+    "trailhead": "Dingford Creek Trailhead",
+    "trailheadLat": 47.517325,
+    "trailheadLng": -121.4543
+   },
+   "method": "agree-2",
+   "level": "locked",
+   "evidence": [
+    {
+     "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_InfraRecreationSites_01/MapServer/0/query?where=site_cn%3D%2711220010357%27&outFields=site_name&f=json",
+     "fact": "Dingford Creek Trailhead 47.51732,-121.45430",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    },
+    {
+     "url": "https://www.wta.org/go-hiking/hikes/dingford-creek",
+     "fact": "Dingford Creek Trailhead (within 11 m) 47.51732,-121.45430",
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": null,
+   "history": [],
+   "batch": "batch.json",
+   "set_at": "2026-11-18T18:57:00.949+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "row": {
+   "route_id": "wa_mount_olympus_2_north_ridge_via_blue_glacier",
+   "field": "approach_logistics",
+   "value": {
+    "trailhead": "Hoh Rain Forest Trailhead (Hoh River Trail)",
+    "trailheadLat": 47.860086,
+    "trailheadLng": -123.934709
+   },
+   "method": "single-source",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?where=POINAME%3D'Hoh%20Rain%20Forest%20Trailhead%20(Hoh%20River%20Trail)'&outFields=POINAME&f=json",
+     "fact": "Hoh Rain Forest Trailhead (Hoh River Trail) 47.86009,-123.93471",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": null,
+   "history": [],
+   "batch": "batch.json",
+   "set_at": "2026-11-18T18:57:10.069+00:00"
+  }
+ }
+]

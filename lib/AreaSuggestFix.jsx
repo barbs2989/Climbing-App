@@ -22,7 +22,8 @@ import { tx } from "./tapWords.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AREA_EDIT_FIELDS, MONTH_ABBR, PIN_NAME_MAX, areaDraftLabel, areaEditsFrom, myPendingAreaEdits, monthsLabel } from "./areaFields";
-import { uImp, uElev, SUB_LABEL } from "../ClimbMatchCore.jsx";
+import { KM_PER_MI } from "./unitFactors.js";
+import { uImp, uElev, uDistMi, SUB_LABEL } from "../ClimbMatchCore.jsx";
 import Chevron from "../src/components/Chevron.tsx";
 import CardHead from "../src/components/CardHead.tsx";
 import { clickable } from "./clickable";
@@ -103,7 +104,7 @@ export function AreaFieldRows({ area, rows, myId, C, vals, setVals, problems, fo
           </div>
           <input value={pin.name} onChange={e => setPin({ name: e.target.value })} maxLength={PIN_NAME_MAX} placeholder={hasPin && a.parking_name && a.parking_name !== "Trailhead" ? "Name (now: " + a.parking_name + ")" : "Name, if it has one (e.g. Main lot)"} aria-label="Parking name (optional)" style={input} />
           <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginTop: 5 }}>{tx(f.hint)}</div>
-          {pinFar > FAR_KM ? <div role="status" style={{ fontSize: 11.5, color: C.amber, lineHeight: 1.45, marginTop: 5 }}>{"This pin is " + Math.round(pinFar) + " km from the crag — check it is the right spot before sending."}</div> : null}
+          {pinFar > FAR_KM ? <div role="status" style={{ fontSize: 11.5, color: C.amber, lineHeight: 1.45, marginTop: 5 }}>{"This pin is " + uDistMi(Math.round(pinFar / KM_PER_MI)) + " from the " + (a.area_type === "peak" ? "summit" : "crag") + " — check it is the right spot before sending."}</div> : null}
         </div> : null}
         {problems && problems[f.k] ? <div role="alert" style={{ fontSize: 11.5, color: C.amber, marginTop: 5 }}>{problems[f.k]}</div> : null}
       </div> : null}

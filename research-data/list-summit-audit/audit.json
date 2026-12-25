@@ -539,7 +539,7 @@
   "ut_nuns_the",
   "ut_owl_rock",
   "ut_sister_superior_group",
-  "ut_south_sixshooter",
+  "ut_south_six_shooter_peak",
   "ut_standing_rock",
   "ut_sunflower_tower",
   "ut_the_priest",
@@ -3945,17 +3945,6 @@
    "summits": true,
    "confidence": "high",
    "reason": "South Face: a classic alpine line that tops out on Mount Clarence King"
-  },
-  {
-   "id": "ca_mt_clarence_king_standard_route",
-   "name": "Standard route",
-   "peak": "ca_mt_clarence_king",
-   "area": "ca_mt_clarence_king",
-   "discipline": "alpine",
-   "grade": "Class 5",
-   "summits": true,
-   "confidence": "high",
-   "reason": "Standard route: a classic alpine line that tops out on Mount Clarence King"
   },
   {
    "id": "ca_north_east_ridge_full",
@@ -8798,17 +8787,6 @@
    "reason": "Tops out and crosses right to road"
   },
   {
-   "id": "co_walk_on_the_wild_side_3",
-   "name": "Walk on the Wild Side",
-   "peak": "co_pike_s_peak",
-   "area": "co_pike_s_peak_2",
-   "discipline": "alpine",
-   "grade": "5.10c",
-   "summits": false,
-   "confidence": "high",
-   "reason": "Duplicate of Bigger Bagger Pinnacle route; pinnacle not summit"
-  },
-  {
    "id": "co_megamydal_traverse",
    "name": "Megamydal Traverse",
    "peak": "co_pyramid_peak",
@@ -9434,17 +9412,6 @@
    "summits": false,
    "confidence": "low",
    "reason": "AI2 ice line on the north face; not confirmed to finish on the summit"
-  },
-  {
-   "id": "id_mullladymillsap",
-   "name": "MullladyMillsap",
-   "peak": "id_mt_borah",
-   "area": "id_mt_borah",
-   "discipline": "alpine",
-   "grade": "5.6",
-   "summits": true,
-   "confidence": "low",
-   "reason": "technical route on Borah's face; summit finish not confirmed"
   },
   {
    "id": "id_psycho_therapy",
@@ -11933,17 +11900,6 @@
    "reason": "Gulch ice/snow route to the summit"
   },
   {
-   "id": "or_partly_void_mostly_stars",
-   "name": "Partly Void, Mostly Stars",
-   "peak": "or_mt_thielsen",
-   "area": "or_mt_thielsen",
-   "discipline": "alpine",
-   "grade": "5.7",
-   "summits": true,
-   "confidence": "low",
-   "reason": "Alpine route on Thielsen; assumed to the summit"
-  },
-  {
    "id": "or_west_ridge_2",
    "name": "West Ridge",
    "peak": "or_mt_thielsen",
@@ -13000,21 +12956,21 @@
    "reason": "Unknown/unidentified sister spire placeholder"
   },
   {
-   "id": "ut_south_face",
+   "id": "ut_south_six_shooter_peak_south_face",
    "name": "South Face",
-   "peak": "ut_south_sixshooter",
-   "area": "ut_south_sixshooter",
+   "peak": "ut_south_six_shooter_peak",
+   "area": "ut_south_six_shooter_peak",
    "discipline": "trad",
-   "grade": "5.7",
+   "grade": "5.7 C0",
    "summits": true,
    "confidence": "high",
    "reason": "Named South Six Shooter tower route; normally tops out"
   },
   {
-   "id": "ut_unknown_62",
+   "id": "ut_south_six_shooter_peak_unknown",
    "name": "Unknown",
-   "peak": "ut_south_sixshooter",
-   "area": "ut_south_sixshooter",
+   "peak": "ut_south_six_shooter_peak",
+   "area": "ut_south_six_shooter_peak",
    "discipline": "trad",
    "grade": "5.11",
    "summits": false,
@@ -13022,10 +12978,10 @@
    "reason": "Unknown placeholder entry"
   },
   {
-   "id": "ut_unnamed_offwidth",
+   "id": "ut_south_six_shooter_peak_unnamed_offwidth",
    "name": "Unnamed offwidth",
-   "peak": "ut_south_sixshooter",
-   "area": "ut_south_sixshooter",
+   "peak": "ut_south_six_shooter_peak",
+   "area": "ut_south_six_shooter_peak",
    "discipline": "trad",
    "grade": "5.10",
    "summits": false,
@@ -13603,17 +13559,6 @@
    "summits": true,
    "confidence": "high",
    "reason": "Standard/named route on Argonaut Peak, finishes on summit"
-  },
-  {
-   "id": "wa_austera_peak",
-   "name": "Austera Peak",
-   "peak": "wa_austera_peak",
-   "area": "wa_austera_peak",
-   "discipline": "alpine",
-   "grade": "5.2",
-   "summits": true,
-   "confidence": "high",
-   "reason": "Standard/named route on Austera Peak, finishes on summit"
   },
   {
    "id": "wa_austera_peak_southwest_ridge",
@@ -14505,17 +14450,6 @@
    "summits": true,
    "confidence": "low",
    "reason": "filed under the peak where the traverse ends"
-  },
-  {
-   "id": "wa_main_peak_northwest_ice_couloir",
-   "name": "Northwest Ice Couloir",
-   "peak": "wa_eldorado_peak",
-   "area": "wa_main_peak",
-   "discipline": "ice",
-   "grade": "AI2-3 Steep Snow",
-   "summits": true,
-   "confidence": "low",
-   "reason": "No data; Eldorado NW couloir reaches summit ridge"
   },
   {
    "id": "wa_main_peak_tepeh_towers",
@@ -15629,17 +15563,6 @@
    "reason": "the standard route to the Mount Rahm summit"
   },
   {
-   "id": "rainier_central_mowich_face",
-   "name": "Central Mowich Face",
-   "peak": "wa_mount_rainier",
-   "area": "wa_mount_rainier",
-   "discipline": "alpine",
-   "grade": null,
-   "summits": true,
-   "confidence": "low",
-   "reason": "Ends at Liberty Cap or the main summit; carryover via the summit"
-  },
-  {
    "id": "rainier_north_mowich_headwall",
    "name": "North Mowich Headwall",
    "peak": "wa_mount_rainier",
@@ -15649,17 +15572,6 @@
    "summits": true,
    "confidence": "low",
    "reason": "Ends at Liberty Cap (a Rainier summit); standard carryover crosses to the main summit"
-  },
-  {
-   "id": "wa_bread_loaf",
-   "name": "Bread Loaf",
-   "peak": "wa_mount_rainier",
-   "area": "wa_mount_rainier",
-   "discipline": "bouldering",
-   "grade": "V0",
-   "summits": false,
-   "confidence": "high",
-   "reason": "V0 boulder by the Silver Falls loop trail, ~1900 ft elevation"
   },
   {
    "id": "wa_glacier_peak_south_tahoma_headwall",
@@ -16168,17 +16080,6 @@
    "reason": "Cascadian Couloir: a standard scrambling route to the Mount Stuart summit (descent is from the summit)"
   },
   {
-   "id": "wa_mount_stuart_direct_north_ridge",
-   "name": "Direct North Ridge",
-   "peak": "wa_mount_stuart",
-   "area": "wa_mount_stuart",
-   "discipline": "alpine",
-   "grade": "5.9+",
-   "summits": true,
-   "confidence": "low",
-   "reason": "Full North Ridge to the summit; no description"
-  },
-  {
    "id": "wa_mount_stuart_girth_pillar",
    "name": "Girth Pillar",
    "peak": "wa_mount_stuart",
@@ -16672,17 +16573,6 @@
    "summits": true,
    "confidence": "high",
    "reason": "Neve Glacier / Standard Route: a standard mountaineering route to the Snowfield Peak summit (descent is from the summit)"
-  },
-  {
-   "id": "wa_southeast_mox_peak_beckey_route_west_ridge",
-   "name": "Beckey Route (West Ridge)",
-   "peak": "wa_southeast_mox_peak",
-   "area": "wa_southeast_mox_peak",
-   "discipline": "alpine",
-   "grade": "5.5 PG13",
-   "summits": true,
-   "confidence": "high",
-   "reason": "Beckey Route (West Ridge): a standard alpine route to the Southeast Mox Peak summit (descent is from the summit)"
   },
   {
    "id": "wa_southeast_mox_peak_se_rib",

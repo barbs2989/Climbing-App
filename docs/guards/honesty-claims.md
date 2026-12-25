@@ -925,6 +925,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   trad / top-rope / bouldering only — `lib/conditionsScore.js`, card `ConditionsScoreCard` in
   `RouteDetail.jsx`) **adds up, leaves out what it did not measure, and is offered nowhere it cannot
   judge**. Static, no network, no credentials; in `npm run build`.
+  - **`rockName` is pinned (2026-12-25)**: a stored rock description prints as the rocks it names, and one naming none
+    gives way to the crag's. It reads words, so a new phrasing of 40 characters or fewer with none of them passes as is.
   - **The SEASON chart's verdicts are pinned (2026-10-28)**: `monthFit` once read only the afternoon
     high, so a Canadian July (Squamish 79 °F against the 45-68 band) read "Off season" (owner's note,
     2026-10-24; fixed in #2784 without a pin). Eight measured months (Open-Meteo archive 2021-25) must
@@ -1702,6 +1704,22 @@ rows. Its build script is gone; new reviews write the column.
     all-climbing range. It never reaches `dayFlags`, a flag level, a day-tab dot, a count or a start time,
     and uses no red or amber. `check:alpine-conditions` section 17 holds each of those. Do not add a
     default range or a preset here without a source that states one.
+
+  - **FIVE MOUNTAIN KINDS AND THEIR LIMITS (2026-12-25, owner: "mountaineering needs to be separate from scrambling too. Same
+    with ice and mixed ... tailored to the discipline"; section 17b).** Scopes are now mountaineering, scrambling, alpine, ice,
+    mixed. What each lists, and why (extended search, 2026-12-25):
+    - *Scrambling*: dry rock first. Colorado Mountain Club and UK scrambling guides: grades assume dry rock; wind is a balance
+      problem; snow or ice makes it winter climbing; low cloud hides the line.
+    - *Mountaineering*: NPS Rainier's route brief scores wind, precipitation, visibility and summit temperature. Published wind
+      cut-offs disagree (25-30 sustained, 40-45 mph gusts), so the climber picks and none is suggested.
+    - *Ice*: guides put good ice just under freezing but disagree on the cold end (-5 to -1 C; -5 to -10 C; brittle under about
+      -10 C), so still no default range; what every guide shares is cold days beforehand and no thaw or rain.
+    - *Mixed*: Abacus and Jottnar: turf freezes slowly and needs a long spell, so its cold count is over 14 days, not 7.
+    - *Avalanche danger is not a limit*: "inside your limit" beside a danger rating reads as a clearance.
+    Live census the same day, no database (static state files + live forecasts): 74,034 routes in WA, CO, WY, NH and Alberta,
+    none of the mountain ones on a crag scope; the limits were judged on 60 routes x 7 days against the same days' flags. That
+    found the rain window ending at the last daylight hour and starting at first light, while the flags count whole days; it
+    now counts whole days. A 30 mph limit and the 30 mph flag may both speak at exactly 30: "up to 30" includes it.
 
 ## The score against the forecast, and against outside forecasts (2026-11-26)
 

@@ -41,8 +41,8 @@ export default function AscentPyramid({logs,pyramid,routeById,emptyMsg}: AscentP
      from a flash at all. Each grade is now a stacked bar with a segment per style, in this order
      (most to least committing). Hung/Fell/Attempt/Project are drawn as a faint "Not sent" segment
      and are NOT counted as sends -- the old header counted them in "N sends". */
-  const STYLES: [string, string, string][]=[["onsight","Onsight",C.green],["flash","Flash",C.teal],["redpoint","Redpoint",C.blue],["pinkpoint","Pinkpoint",C.pink],["lead","Lead",C.indigo],["send","Send",C.cyan],["summit","Summit",C.lime],["follow","Follow",C.amber],["tr","Top-rope",C.orange],["none","Not sent",C.textMuted]];
-  const STYLE_OF: Record<string, string>={Onsight:"onsight",Flash:"flash",Redpoint:"redpoint",Pinkpoint:"pinkpoint",Lead:"lead",Send:"send",Sent:"send",Repeat:"send",Completed:"send",Summit:"summit",Follow:"follow","Top-rope":"tr","Top rope":"tr",Toprope:"tr",TR:"tr"};
+  const STYLES: [string, string, string][]=[["onsight","Onsight",C.green],["flash","Flash",C.teal],["redpoint","Redpoint",C.blue],["pinkpoint","Pinkpoint",C.pink],["lead","Lead",C.indigo],["swap","Swapped leads",C.brown],["solo","Solo",C.yellow],["send","Send",C.cyan],["summit","Summit",C.lime],["follow","Follow",C.amber],["tr","Top-rope",C.orange],["none","Not sent",C.textMuted]];
+  const STYLE_OF: Record<string, string>={Onsight:"onsight",Flash:"flash",Redpoint:"redpoint",Pinkpoint:"pinkpoint",Lead:"lead","Swapped leads":"swap",Solo:"solo",Send:"send",Sent:"send",Repeat:"send",Completed:"send",Summit:"summit",Follow:"follow","Top-rope":"tr","Top rope":"tr",Toprope:"tr",TR:"tr"};
   const styleOf=(t?: string | null)=>STYLE_OF[t||""]||(NOT_A_COMPLETION.indexOf(t||"")>=0?"none":"send");
   const useLogs=!!(logs&&logs.length);
   const [discF,setDiscF]=useState<string[]>([]);

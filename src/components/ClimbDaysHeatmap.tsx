@@ -20,6 +20,10 @@ export interface ClimbDaysHeatmapProps {
 const DAY = 86400000;
 const key = (d: Date) => d.toISOString().slice(0, 10);
 
+// The last 52 weeks open at TODAY's end: a phone shows about 20 weeks, and from the left those were the oldest, so a
+// climber out last month saw an empty grid. A calendar year opens at January. Module scope: one ref, called once on mount.
+const toEnd = (el: HTMLDivElement | null) => { if (el) el.scrollLeft = el.scrollWidth; };
+
 export default function ClimbDaysHeatmap({ dates, C, whose, year }: ClimbDaysHeatmapProps) {
   const counts: Record<string, number> = {};
   for (const d of dates) { const k = String(d || "").slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(k)) counts[k] = (counts[k] || 0) + 1; }
@@ -46,7 +50,7 @@ export default function ClimbDaysHeatmap({ dates, C, whose, year }: ClimbDaysHea
   return <div>
     {/* 52 weeks are wider than the column, so the grid scrolls sideways; a scrollable region must take keyboard
         focus (axe scrollable-region-focusable) so the arrow keys can reach the far end without a mouse. */}
-    <div role="img" aria-label={name} tabIndex={0} style={{ overflowX: "auto", paddingBottom: 2 }}>
+    <div ref={year == null ? toEnd : undefined} role="img" aria-label={name} tabIndex={0} style={{ overflowX: "auto", paddingBottom: 2 }}>
       <div style={{ display: "flex", gap, marginLeft: 0, marginBottom: 3, minWidth: nWeeks * (cell + gap) }}>{labels.map((l, i) => <div key={i} style={{ width: cell, flexShrink: 0, fontSize: 9.5, color: C.textMuted, whiteSpace: "nowrap", overflow: "visible" }}>{l}</div>)}</div>
       <div style={{ display: "flex", gap, minWidth: nWeeks * (cell + gap) }}>{weeks.map((col, i) => <div key={i} style={{ display: "flex", flexDirection: "column", gap }}>{col.map(d => { const n = counts[key(d)] || 0; const future = d.getTime() > todayUtc.getTime(); if (outside(d)) return <div key={key(d)} style={{ width: cell, height: cell }} />; return <div key={key(d)} title={future ? undefined : dayLabel(d) + (n ? ": " + n + (n === 1 ? " climb" : " climbs") : "")} style={{ width: cell, height: cell, borderRadius: 2, background: future ? "transparent" : shade(n), border: future ? "1px dashed " + C.border : "1px solid " + (n ? "transparent" : C.border), boxSizing: "border-box" }} /> })}</div>)}</div>
     </div>

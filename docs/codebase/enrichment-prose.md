@@ -64,6 +64,16 @@ value, put the reasoning somewhere else.**
   the GRADES panel on the route page — so the words are not lost, but the split is done by
   a list of cut tokens and a new phrasing can defeat it. Put the qualifier in
   `pitch_detail[].notes` or `beta`.
+- **A field with nothing known is NULL, never a sentence saying so** (owner, 2026-12-24). About 2,300 WA and AZ
+  climbs held "Route-specific crux not recorded.", "Season not specified; check current conditions." or "Aspect not
+  specified." It prints as the fact, hides the add prompt, and outranks the crag's own season and walk-in.
+  `scripts/lib/states-nothing.mjs` refuses it in `enrich:apply`. The same census (nightly snapshot, no DB) cut
+  `routes.rock` to the rock type (4,367 climbs; `rockName()` in `lib/rockType.js` holds it on screen), `aspect` to
+  compass letters or `varies`, `prot_rating` to PG/PG13/R/X, `rope_type` to the type (length is `rope_length_m`, the
+  reasons are `rope_note`) and `areas.parent_peak` to the name. Undo: `scripts/rollback-rock-type-only-2026-12-25.json`
+  and `scripts/rollback-value-fields-2026-12-25.json`. **Measured clean or already split by the reader, don't redo:**
+  `rock_grade` / `ice_grade` / `aid_grade` (`gradeDetail` prints the words under the chips), `emergency.county`
+  (`countyPlace` reads the county; the card's County row prints the sentence), `face`, `season`, `areas.rock` / `aspect` / `avy_zone`.
 - **`itinerary` (the Trip plan) is a STRUCTURE, never prose** (owner, 2026-11-11: "text only plans
   convert day by day, make that a rule in the app when we do other routes and states"). 310 rows held
   a prose string on 2026-11-11 (283 shown on a peak route's Plan tab, 27 on trad/sport rows that show
