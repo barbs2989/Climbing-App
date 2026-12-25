@@ -25,11 +25,11 @@ const sum = () => crypto.createHash("sha1").update(fs.readFileSync(abs)).digest(
 const CASES = [
   // THE REAL HISTORICAL DEFECT, restored verbatim: a key no editor row carries.
   { name: "length-read-from-a-key-nothing-writes", expect: "fail",
-    find: "const _len=uLenIn(p.lengthM)", repl: "const _len=uLenIn(p.len)",
+    find: "const _len=p._len&&String(p.lengthM)===p._len.txt?p._len.v:uLenIn(p.lengthM)", repl: "const _len=uLenIn(p.len)",
     says: /length was typed and the submitted row carries/ },
 
   { name: "bolts-hardcoded", expect: "fail",
-    find: "bolts:isFinite(_bolts)?_bolts:0,", repl: "bolts:0,",
+    find: "...(isFinite(_bolts)?{bolts:_bolts}:{}),", repl: "bolts:0,",
     says: /bolts was typed/ },
   { name: "anchor-hardcoded", expect: "fail",
     find: 'anchor:String(p.anchor||"").trim(),', repl: 'anchor:"",',
