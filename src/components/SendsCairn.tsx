@@ -1,3 +1,4 @@
+import { SCALE_LABELS } from "../../lib/discLabels.js";
 import { NOT_A_COMPLETION } from "../../lib/ticks.js";
 import { useState } from "react";
 import { C, ROUTES, routeGradeSystem } from "../../ClimbMatchCore.jsx";
@@ -15,7 +16,7 @@ interface Stone { band: string; n: number; ord: number }
 interface SysStack { stones: Record<string, Stone>; tries: number; top: string | null; topOrd: number }
 
 const SYS_ORDER = ["yds", "v", "class", "wi", "m", "aid"];
-const SYS_LABEL: Record<string, string> = { yds: "Roped climbing", v: "Bouldering", class: "Peaks & scrambles", wi: "Ice", m: "Mixed", aid: "Aid" };
+const SYS_LABEL: Record<string, string> = SCALE_LABELS;
 /* Four hand-cut corner sets, taken in turn, so no two neighbouring stones are the same shape. */
 const STONE_RADII = ["16px 20px 14px 18px", "18px 14px 20px 15px", "15px 20px 16px 22px", "20px 16px 22px 16px"];
 

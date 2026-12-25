@@ -1436,7 +1436,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   five values for the Earth's radius in 16 files. Second: the unit factors, `lib/unitFactors.js` (feet per metre was typed
   89 times in 30 files, and miles to kilometres was spelled three ways). Third: which ticks are
   a completed climb, `lib/ticks.js` (three lists in the app, one missing Pinkpoint, so a pinkpointed climb stayed unfinished). Fourth: the month names, `lib/months.js`,
-  and how a stored day is written, core's `dayText`. It recognises a copy by its constant, so one that hides it (a radius
+  and how a stored day is written, core's `dayText`. Then who is signed in (`lib/sessionUid.js`),
+  the season of a month, the grade-scale names, and the partner search's "nobody blocked, never yourself". It recognises a copy by its constant, so one that hides it (a radius
   worked out from another number) is missed. `lib/declination.js` is exempt: its radii belong to the magnetic model.
   Scripts are not read.
 

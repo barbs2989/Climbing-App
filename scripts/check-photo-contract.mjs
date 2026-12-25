@@ -104,7 +104,7 @@ for (const [decl, label] of [
 // mislabelled report — but stamping centrally means a new call site cannot get it wrong.
 const rep = fnBody(db, "export async function reportPhoto", "reportPhoto");
 if (rep) {
-  if (/auth\.getSession\(\)/.test(rep) && /reporter:\s*uid/.test(rep)) ok("reportPhoto stamps the reporter from the session");
+  if (/await sessionUid\(\)/.test(rep) && /reporter:\s*uid/.test(rep)) ok("reportPhoto stamps the reporter from the session");
   else fail("reportPhoto no longer stamps the reporter from the session — a report could be filed under another name");
 }
 

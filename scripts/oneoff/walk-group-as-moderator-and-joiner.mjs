@@ -1,0 +1,167 @@
+// THE GROUP SCREENS, driven in the real app as a MODERATOR (M) and as somebody JOINING (J). The database half is
+// verify-group-moderator-0679.mjs; this asks whether the screens offer each job and draw the right thing after it.
+// Phone viewport, vite dev, throwaway accounts on the reserved .invalid domain, everything removed in `finally`.
+//
+//   node scripts/oneoff/walk-group-as-moderator-and-joiner.mjs [--anyway]
+//
+// Needs the service key and a DB slot.
+import { chromium } from "playwright-core";
+import { spawn } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { NPX, NPX_PRE } from "../lib/npx.mjs";
+import { sessionForStorage, STORAGE_KEY } from "../lib/ui-fixture.mjs";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+import { randomBytes } from "node:crypto";
+import { SUPABASE_URL, anonKey, requireServiceKey } from "../lib/supabase-env.mjs";
+import { POLICY_VERSION } from "../../lib/policy.js";
+
+const URL = SUPABASE_URL, ANON = anonKey(), SERVICE = requireServiceKey();
+let fail = 0;
+const ok = (label, cond, detail) => { console.log(`${cond ? "  ok  " : "FAIL  "}${label}${cond || !detail ? "" : `  -- ${detail}`}`); if (!cond) fail++; };
+const dead = (m) => { throw new Error("nothing was verified: " + m); };
+
+async function admin(p, init = {}) {
+  const r = await fetch(`${URL}/auth/v1/${p}`, { ...init, headers: { apikey: SERVICE, Authorization: `Bearer ${SERVICE}`, "Content-Type": "application/json" } });
+  return { status: r.status, json: await r.json().catch(() => null) };
+}
+async function makeUser(tag) {
+  const stamp = `${process.pid.toString(36)}${randomBytes(4).toString("hex")}`;
+  const email = `ui-grp${tag}-${stamp}@climbmatch-qa.invalid`, password = `Qa!${randomBytes(9).toString("hex")}Aa1`;
+  const r = await admin("admin/users", { method: "POST", body: JSON.stringify({ email, password, email_confirm: true, user_metadata: { name: "Probe " + tag, terms_version: POLICY_VERSION } }) });
+  if (r.status >= 300 || !r.json || !r.json.id) dead(`could not create ${tag} (${r.status})`);
+  const t = await fetch(`${URL}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
+  const b = await t.json().catch(() => ({}));
+  if (!t.ok || !b.access_token) dead(`could not sign in as ${tag}`);
+  return { id: r.json.id, tok: b.access_token, session: b };
+}
+const rows = (r) => (Array.isArray(r.json) ? r.json : []);
+const svc = async (p, init = {}) => {
+  const r = await fetch(`${URL}/rest/v1/${p}`, { ...init, headers: { apikey: SERVICE, Authorization: `Bearer ${SERVICE}`, "Content-Type": "application/json", Prefer: "return=representation", ...(init.headers || {}) } });
+  const text = await r.text(); let json = null; try { json = text ? JSON.parse(text) : null; } catch {}
+  return { status: r.status, json, text };
+};
+
+assertQuietBox("walk-group-as-moderator-and-joiner.mjs");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const PORT = 5437, base = `http://127.0.0.1:${PORT}/Climbing-App/`;
+const J_ = (b) => ({ method: "POST", body: JSON.stringify(b) });
+const put = async (t, b) => { const r = await svc(t, J_(b)); if (r.status >= 300) dead(`${t} (${r.status}) ${r.text.slice(0, 160)}`); return rows(r); };
+const soon = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const made = [], groups = [];
+let server, browser;
+try {
+  server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], { cwd: ROOT, stdio: "ignore", env: { ...process.env, VITE_DEMO_AUTOLOGIN: "false" } });
+  const up = (async () => { for (let i = 0; i < 90; i++) { try { if ((await fetch(base)).ok) return; } catch {} await new Promise((r) => setTimeout(r, 1000)); } dead("dev server never came up"); })();
+  const res = await Promise.allSettled(["Olive", "Morgan", "Sam", "Jules"].map(makeUser));
+  res.forEach((r) => { if (r.status === "fulfilled") made.push(r.value); });
+  const failed = res.find((r) => r.status === "rejected"); if (failed) throw failed.reason;
+  const [O, M, S, J] = res.map((r) => r.value);
+  // A username and a filled-in profile each: without them the setup steps cover the screen.
+  await Promise.all([["olive", O], ["morgan", M], ["sam", S], ["jules", J]].map(([n, u]) => svc(`profiles?id=eq.${u.id}`, { method: "PATCH", body: JSON.stringify({ username: `${n}_${u.id.slice(0, 8)}`, location: "Bellingham, WA", disciplines: ["alpine", "trad"], trad_grade: "5.9", bio: "Walk account.", discoverable: false, show_on_ranks: false }) })));
+
+  // A: PRIVATE group owned by O, M its moderator, S waiting to join, J a member.
+  const A = crypto.randomUUID(), B = crypto.randomUUID(); groups.push(A, B);
+  await put("groups", { id: A, name: "Walk Mod Club", created_by: O.id, policy: "approval", visibility: "private" });
+  await put("group_members", [{ group_id: A, user_id: M.id, role: "moderator", status: "active" }, { group_id: A, user_id: J.id, role: "member", status: "active" }, { group_id: A, user_id: S.id, role: "member", status: "pending" }]);
+  const [ev] = await put("group_events", { group_id: A, host: J.id, title: "Walk meetup", event_date: soon(6) });
+  await put("group_event_rsvps", { event_id: ev.id, user_id: J.id });
+  await put("comments", { user_id: J.id, target_id: "ge_" + ev.id, text: "walk event comment" });
+  const [po] = await put("group_posts", { group_id: A, author: J.id, body: "walk post to take down" });
+  await put("group_reports", { group_id: A, reporter: O.id, target_kind: "post", target_id: po.id, reported_user: J.id, reason: "Spam or scam", snapshot: "walk post to take down", status: "open" });
+  // B: PUBLIC open group run by O alone, with a post of theirs. J joins it from its link.
+  await put("groups", { id: B, name: "Walk Open Club", created_by: O.id, policy: "open", visibility: "public" });
+  await put("group_posts", { group_id: B, author: O.id, body: "walk owner post" });
+  await put("user_notices", { user_id: J.id, kind: "group_approved", title: "You’re in Walk Mod Club", body: "Your request to join was approved.", link: { group: A } });
+  await up;
+
+  browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 180000 });
+  const errs = [];
+  const open = async (u, gid) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage(); page.setDefaultTimeout(60000);
+    page.on("pageerror", (e) => errs.push(e.message.slice(0, 200)));
+    await page.addInitScript(([k, v]) => { try { localStorage.setItem(k, v); } catch {} }, [STORAGE_KEY, JSON.stringify(sessionForStorage(u.session))]);
+    await page.goto(`${base}?group=${gid}`, { waitUntil: "domcontentloaded", timeout: 180000 });
+    return page;
+  };
+  const sees = async (page, text, ms = 45000) => { try { await page.getByText(text).last().waitFor({ state: "visible", timeout: ms }); return true; } catch { return false; } };
+  const btn = (page, name, exact = true) => page.getByRole("button", { name, exact }).last();
+  const tab = (page, name) => page.locator(".cm-hscroll").getByRole("button", { name, exact: true }).click();
+  const text = (page) => page.evaluate(() => document.body.innerText);
+
+  // What covers the middle of the screen, and a picture, when a walk stops: a blocked tap names only "<div>".
+  const pages = {};
+  const why = async (n) => { const p = pages[n]; if (!p) return ""; const shot = path.join(process.env.CLAUDE_JOB_DIR || "/tmp", `walk-${n}.png`); await p.screenshot({ path: shot, timeout: 20000 }).catch(() => {}); return shot + " dialogs: " + (await p.evaluate(() => [...document.querySelectorAll("[role=dialog],[role=alertdialog]")].map((d) => d.getAttribute("aria-label") + " z" + getComputedStyle(d).zIndex).join("; ")).catch(() => "?")); };
+  const moderator = async () => {
+    const p = pages.moderator = await open(M, A);
+    ok("M: the group opens", await sees(p, "Walk Mod Club", 120000));
+    await tab(p, "Members");
+    ok("M: the waiting request is on the Members tab", await sees(p, /wants to join/));
+    ok("M: is not offered + Mod (owner only)", !/\+ Mod/.test(await text(p)));
+    await btn(p, "Approve").click();
+    ok("M: approving puts them on the roster", await sees(p, /Members · 4/i) && await sees(p, /sam_/));
+    // remove, let back in, re-read: the removed copy used to outrank every later read of the roster
+    await p.getByRole("button", { name: /^Remove .*sam/i }).last().evaluate((e) => e.click());
+    await btn(p, "Remove from group").click();
+    ok("M: removing them drops the count", await sees(p, /Members · 3/i));
+    await put("group_members", { group_id: A, user_id: S.id, role: "member", status: "active" });
+    await tab(p, "About"); await btn(p, "Make public").click(); await btn(p, "Make private").click();
+    await btn(p, "Make public").waitFor();
+    await tab(p, "Members");
+    ok("M: a climber let back in is on the roster again without a reload", await sees(p, /Members · 4/i) && await sees(p, /sam_/),  (await p.getByRole("dialog").allInnerTexts()).join(" | ").slice(0, 700));
+
+    await tab(p, "Discussion");
+    ok("M: the report waits on the Discussion tab", await sees(p, /Reported · 1/i));
+    await btn(p, "Remove post").click(); await p.getByRole("alertdialog").getByRole("button", { name: "Remove post" }).click();
+    ok("M: the reported post is removed and the report closed", await sees(p, /Post removed/) && rows(await svc(`group_posts?id=eq.${po.id}&select=id`)).length === 0);
+
+    await tab(p, "Events"); await p.getByRole("button", { name: /Walk meetup/ }).last().click();
+    const sheet = p.getByRole("dialog", { name: "Event", exact: true });
+    ok("M: the event thread shows the comment", await sees(p, "walk event comment"));
+    await sheet.getByRole("button", { name: "Comment options" }).click(); await btn(p, "Remove comment").click();
+    await p.getByRole("alertdialog").getByRole("button", { name: "Remove comment" }).click();
+    let gone = false; for (let i = 0; i < 30 && !gone; i++) { gone = !!(rows(await svc(`comments?target_id=eq.ge_${ev.id}&select=deleted`))[0] || {}).deleted; if (!gone) await new Promise((r) => setTimeout(r, 1000)); }
+    ok("M: a comment under somebody else's event comes down", gone);
+    ok("M: is not offered Edit on somebody else's event", (await sheet.getByRole("button", { name: "Edit", exact: true }).count()) === 0);
+    await sheet.getByRole("button", { name: "Cancel event" }).click();
+    ok("M: the confirm says they are not the host and that people are told", await sees(p, /You’re not its host\. Everyone going is told/));
+    await p.getByRole("alertdialog").getByRole("button", { name: "Cancel event" }).click();
+    ok("M: somebody else's event is cancelled", await sees(p, "Event cancelled") && rows(await svc(`group_events?id=eq.${ev.id}&select=id`)).length === 0);
+    const t = await text(p); ok("M: nothing reads undefined / NaN / [object Object]", !/undefined|NaN|\[object Object\]/.test(t));
+  };
+  const joiner = async () => {
+    const p = pages.joiner = await open(J, B);
+    ok("J: the shared link opens the group", await sees(p, "Walk Open Club", 90000), (await text(p)).slice(0, 400));
+    await btn(p, "Join group").click();
+    ok("J: joins", await sees(p, "Joined Walk Open Club"));
+    await tab(p, "Members");
+    ok("J: is on the roster once, by name, beside the owner", await sees(p, /Members · 2/i) && await sees(p, /jules_/) && await sees(p, /olive_/) && !/A climber\b/.test(await text(p)));
+    ok("J: a plain member is offered no manager control", !/\+ Mod|Make private|Group settings/.test(await text(p)));
+    await tab(p, "Discussion"); await sees(p, "walk owner post");
+    await btn(p, "Post options").click(); await btn(p, "Report post").click();
+    ok("J: a report on the only manager goes to ClimbMatch, not to them", await sees(p, /only one running this group/) && !/This group’s moderators/.test(await text(p)));
+    };
+  // --bell runs this part alone.
+  const bell = async () => {
+    const p = pages.bell = await open(J, B); await sees(p, "Walk Open Club", 120000);
+    await p.goto(base, { waitUntil: "domcontentloaded", timeout: 180000 });
+    await p.getByRole("button", { name: /^Notifications/ }).first().click();
+    ok("J: the bell says the request was approved", await sees(p, /You’re in Walk Mod Club/));
+    await p.getByText(/You’re in Walk Mod Club/).last().click();
+    ok("J: tapping it opens the group", await sees(p, "Discussion") && /Walk Mod Club/.test(await text(p)));
+  };
+  // Side by side; one failing part must not hide the other's results.
+  const ran = (process.argv.includes("--bell") ? [["bell", bell]] : [["moderator", moderator], ["joiner", joiner], ["bell", bell]]).map(([n, f]) => f().catch(async (e) => { throw new Error(await why(n) + " -- " + String(e).slice(0, 300)); }));
+  (await Promise.allSettled(ran)).forEach((r, i) => { if (r.status === "rejected") ok(`the ${process.argv.includes("--bell") ? "bell" : ["moderator", "joiner", "bell"][i]} walk finished`, false, String(r.reason).slice(0, 900)); });
+  ok("no uncaught page error", errs.length === 0, errs.join(" | "));
+} catch (e) { console.error(String((e && e.stack) || e)); fail++; } finally {
+  if (browser) await browser.close().catch(() => {});
+  if (server) server.kill("SIGTERM");
+  for (const g of groups) await svc(`groups?id=eq.${g}`, { method: "DELETE" });
+  await Promise.all(made.map((u) => admin(`admin/users/${u.id}`, { method: "DELETE" })));
+  const left = made.length ? rows(await svc(`profiles?id=in.(${made.map((u) => u.id).join(",")})&select=id`)) : [];
+  if (left.length) { console.error(`LEAKED ${left.length} account(s)`); fail++; }
+}
+console.log(fail ? `\n${fail} failure(s).` : "\nok — both walks.");
+process.exit(fail ? 1 : 0);
