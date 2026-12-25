@@ -1360,8 +1360,6 @@ if(prev!=null){setVerified(false);setCrews(function(cs){return cs.filter(functio
   useEffect(function(){
     if(!uid||!myGroupsQ.data)return;
     setCreatedGroups(myGroupsQ.data);
-    /* A TAP'S OWN COPY LASTS ONLY UNTIL THE SERVER ANSWERS (owner note 2026-12-24). groupMembers, groupMods and groupVis hold what a tap changed; kept for the whole session they outranked every later read, so a climber you removed and then let back in stayed missing from the roster, and nobody who joined afterwards ever appeared. */
-    var _ans=function(p){var o=Object.assign({},p);myGroupsQ.data.forEach(function(g){delete o[g.id];});return o;};setGroupMembers(_ans);setGroupMods(_ans);setGroupVis(_ans);
     var _dbJoined=myGroupsQ.data.filter(function(g){return g.joined;}).map(function(g){return g.id;});
     setJoinedGroups(_dbJoined);
     /* A request I already sent reads as sent after a reload. pendingGroups was never hydrated, so the
@@ -1370,6 +1368,9 @@ if(prev!=null){setVerified(false);setCrews(function(cs){return cs.filter(functio
     var _dbGids=new Set(myGroupsQ.data.map(function(g){return g.id;}));
     setPendingGroups(function(p){return p.filter(function(x){return !_dbGids.has(x);}).concat(myGroupsQ.data.filter(function(g){return g.myStatus==="pending";}).map(function(g){return g.id;}));});
   },[uid,myGroupsQ.data]);
+  /* A TAP'S OWN COPY LASTS ONLY UNTIL THE SERVER ANSWERS (owner note 2026-12-24). groupMembers, groupMods and groupVis hold what a tap changed; kept for the whole session they outranked every later read, so a climber you removed and then let back in stayed missing from the roster, and nobody who joined afterwards ever appeared. Keyed on WHEN the answer came, not on the list: a re-read equal to the list before the tap keeps the same object, so an effect on the list alone would not run and the tap's copy would stay. */
+  const _groupsAnsweredAt=myGroupsQ.dataUpdatedAt;useEffect(function(){if(!uid||!myGroupsQ.data)return;
+    var _ans=function(p){var o=Object.assign({},p);myGroupsQ.data.forEach(function(g){delete o[g.id];});return o;};setGroupMembers(_ans);setGroupMods(_ans);setGroupVis(_ans);},[uid,_groupsAnsweredAt,myGroupsQ.data]);
   /* THE TRIP PACK AND THE SAVED AREAS ARE HYDRATED FROM THE DEVICE, AND THIS EFFECT MUST STAY
      BELOW THE SIGN-IN RESET ABOVE. Effects run in declaration order, and that reset clears both
      lists on every `uid` transition — so declared above it, this would fill them and be wiped

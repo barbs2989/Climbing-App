@@ -90,8 +90,11 @@ try {
   const tab = (page, name) => page.locator(".cm-hscroll").getByRole("button", { name, exact: true }).click();
   const text = (page) => page.evaluate(() => document.body.innerText);
 
+  // What covers the middle of the screen, and a picture, when a walk stops: a blocked tap names only "<div>".
+  const pages = {};
+  const why = async (n) => { const p = pages[n]; if (!p) return ""; const shot = path.join(process.env.CLAUDE_JOB_DIR || "/tmp", `walk-${n}.png`); await p.screenshot({ path: shot, timeout: 20000 }).catch(() => {}); return shot + " dialogs: " + (await p.evaluate(() => [...document.querySelectorAll("[role=dialog],[role=alertdialog]")].map((d) => d.getAttribute("aria-label") + " z" + getComputedStyle(d).zIndex).join("; ")).catch(() => "?")); };
   const moderator = async () => {
-    const p = await open(M, A);
+    const p = pages.moderator = await open(M, A);
     ok("M: the group opens", await sees(p, "Walk Mod Club", 120000));
     await tab(p, "Members");
     ok("M: the waiting request is on the Members tab", await sees(p, /wants to join/));
@@ -106,7 +109,7 @@ try {
     await tab(p, "About"); await btn(p, "Make public").click(); await btn(p, "Make private").click();
     await btn(p, "Make public").waitFor();
     await tab(p, "Members");
-    ok("M: a climber let back in is on the roster again without a reload", await sees(p, /Members · 4/i) && await sees(p, /sam_/), (await text(p)).slice(-500));
+    ok("M: a climber let back in is on the roster again without a reload", await sees(p, /Members · 4/i) && await sees(p, /sam_/),  (await p.getByRole("dialog").allInnerTexts()).join(" | ").slice(0, 700));
 
     await tab(p, "Discussion");
     ok("M: the report waits on the Discussion tab", await sees(p, /Reported · 1/i));
@@ -128,7 +131,7 @@ try {
     const t = await text(p); ok("M: nothing reads undefined / NaN / [object Object]", !/undefined|NaN|\[object Object\]/.test(t));
   };
   const joiner = async () => {
-    const p = await open(J, B);
+    const p = pages.joiner = await open(J, B);
     ok("J: the shared link opens the group", await sees(p, "Walk Open Club", 90000), (await text(p)).slice(0, 400));
     await btn(p, "Join group").click();
     ok("J: joins", await sees(p, "Joined Walk Open Club"));
@@ -145,7 +148,8 @@ try {
     ok("J: tapping it opens the group", await sees(p, "Discussion") && /Walk Mod Club/.test(await text(p)));
   };
   // Side by side; one failing part must not hide the other's results.
-  (await Promise.allSettled([moderator(), joiner()])).forEach((r, i) => { if (r.status === "rejected") ok(`the ${["moderator", "joiner"][i]} walk finished`, false, String(r.reason).slice(0, 500)); });
+  const ran = [["moderator", moderator], ["joiner", joiner]].map(([n, f]) => f().catch(async (e) => { throw new Error(await why(n) + " -- " + String(e).slice(0, 300)); }));
+  (await Promise.allSettled(ran)).forEach((r, i) => { if (r.status === "rejected") ok(`the ${["moderator", "joiner"][i]} walk finished`, false, String(r.reason).slice(0, 900)); });
   ok("no uncaught page error", errs.length === 0, errs.join(" | "));
 } catch (e) { console.error(String((e && e.stack) || e)); fail++; } finally {
   if (browser) await browser.close().catch(() => {});
