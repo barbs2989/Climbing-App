@@ -82,6 +82,13 @@ try {
   ok("Crews opens on Mine", await waitText("ana", /No trip coming up/), await text("ana"));
   ok("...which does not say she has no crews", !/You have no crews yet/.test(await text("ana"))); await shot("ana", "2-mine");
   await btn("ana", /^Past crews/).click();
+  // Ana logged the crew's own trip, so the database lists that day twice for her: as her log and as the trip.
+  const listed = P.ana.waitForResponse((r) => r.url().includes("vouch_climbs_with") && r.status() === 200);
+  await btn("ana", "Vouch").first().click(); const sent = (await (await listed).json()).length;
+  await P.ana.getByRole("radiogroup", { name: "Climb you did together" }).waitFor(); await shot("ana", "2b-vouch");
+  const rows = await P.ana.getByRole("radiogroup", { name: "Climb you did together" }).getByRole("radio").count();
+  ok("the vouch lists one day out once", sent === 2 && rows === 1, `${sent} sent, ${rows} drawn`);
+  await P.ana.getByRole("dialog", { name: /vouch/i }).last().getByRole("button", { name: "Close" }).click();
   await btn("ana", "Crew chat").click();
   ok("Crew chat on the past crew opens its chat", await waitText("ana", /Great day, thanks Ana/), await text("ana")); await shot("ana", "3-chat");
   const box = P.ana.getByRole("textbox", { name: "Message" }); await box.fill("Same again soon?"); await box.press("Enter"); await sleep(3000);
@@ -95,10 +102,6 @@ try {
   ok("...and says once Ana has been asked", await waitText("ben", /Requested · undo/), await text("ben"));
   let asked = []; for (let i = 0; i < 10 && !asked.length; i++) { asked = await svc(`connections?requester=eq.${U.ben.id}&addressee=eq.${U.ana.id}&select=status`); if (!asked.length) await sleep(700); }
   ok("...and the database has the request", asked.length === 1);
-  await P.ben.getByRole("button", { name: "Vouch for Ana Walker" }).click();
-  await waitText("ben", /Climb you did together/i); await sleep(2500);
-  const rows = await P.ben.getByRole("radiogroup", { name: "Climb you did together" }).getByRole("radio").count();
-  ok("the vouch lists the day out once", rows === 1, rows + " rows"); await shot("ben", "6-vouch");
   ok("no page error", !errs.length, errs.join(" | "));
 } catch (e) {
   fail++; console.log("FAIL  the walk stopped: " + e.message.slice(0, 500));
