@@ -219,6 +219,8 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
   statement pointed at Feedback, which sends nothing. Four flags rather than one, so each page is
   its own overlay the browser walks open by name. `closeSettings` closes the sheet and any open page when a row leaves Settings.
 
+- **A saved setting is never guessed** (profile audit, second pass, 2026-12-25): the account-backed switches start at a new account's defaults, so Privacy & safety draws them only once your profile row has been read for this account (`accountState`, from `pinsFor`/`profileReadFailed` in `ClimbMatch.jsx`). Before that it says *Loading your saved settings…*, or *Couldn’t load your saved settings* with *Try again*; the device's own controls (your name while viewing a climb, the inbox filter) stay. A guest gets one line and *Sign in*, not switches that save nothing. *Message* on a profile asks a guest to sign in too (`openDm`), like Friend, Invite and Vouch.
+- **Your usual risk tolerance** (Settings › Your data & account › *Crew safety check*; `lib/risk-pref.js`): kept on this device, per account, never sent. Each crew's safety check opens with it already picked and still theirs to change (`Questionnaire`'s `startRisk`). Tap it again to clear it. Until 2026-12-25 it said *Risk tolerance saved* and was gone on the next load, and no real crew read it.
 - **The sign-in screen** (`lib/AuthModal.jsx`, `LoginScreen`): the live site opens on it (`LOGIN_FIRST` in `ClimbMatchCore.jsx`,
   set by `VITE_LOGIN_FIRST` in deploy.yml alongside `VITE_DEMO_AUTOLOGIN`), unless this device already holds a real session.
   *View as guest* (`onGuest`) enters the app with the sample content, remembered for the tab only (`markGuest`/`wasGuest` in

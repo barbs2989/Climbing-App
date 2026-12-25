@@ -1,7 +1,10 @@
 // The profile audit of 2026-12-25: your own Profile tab, another climber's profile, and Edit profile, signed in as a
 // made-up climber. Another climber's profile is opened three times: normally, while their row is still loading, and after
 // the read of it failed. Every Supabase call is answered here, so it never touches the database.
-//   node scripts/oneoff/probe-profile-audit.mjs [own|edit|ok|slow|fail]...   (all when none named; reuses a server already on 5411)
+// Settings and the notch were added in the second pass: Privacy & safety read, failed and as a guest, the risk default, the
+// signed-out view of another climber, and every page's bar under a 47px notch.
+//   node scripts/oneoff/probe-profile-audit.mjs [own|edit|ok|slow|fail|privacy|privacyfail|risk|guest|notch]...
+//   (all when none named; reuses a server already on 5411, so the parts can run side by side against one server)
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
@@ -24,28 +27,31 @@ const pal = { ...mine, id: PAL, name: "Sam Rivers", username: "samrivers", bio: 
 const route = (id, name, grade, discipline) => ({ id, name, grade, discipline, style: discipline, area_id: "a1", areas: { id: "a1", name: "Index Town Walls", path: "usa/washington/index", area_type: "crag" } });
 const ROUTES = [route("r1", "Godzilla", "5.9", "trad"), route("r2", "Princely Ambitions", "5.9", "trad"), route("r3", "Toxic Shock", "5.9", "trad")];
 const lg = (id, u, r, tick, d) => ({ id, user_id: u, route_id: r, discipline: "trad", date_climbed: d, created_at: d + "T12:00:00Z", trip_report_visibility: "public", tick_type: tick, stars: 4, cond_tags: [], photos: [], partners: [] });
+const REPORT = "00000000-0000-4000-8000-0000000000d1";
 const logs = u => [lg("l1" + u, u, "r1", "Lead", "2026-09-12"), lg("l2" + u, u, "r2", "Onsight", "2026-08-02"), lg("l3" + u, u, "r3", "Follow", "2026-07-02")];
-let palMode = "ok", browser, page;
+let palMode = "ok", ownFails = false, browser, page;
 try {
   for (let i = 0; i < 90; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 1000)); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 120000 });
   page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" })).newPage();
   page.on("pageerror", e => { bad++; log("pageerror", e.message.slice(0, 200)); });
   page.on("console", m => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) log("console", m.text().slice(0, 300)); });
-  await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), { key: STORAGE_KEY, value: JSON.stringify(session) });
+  await page.addInitScript(({ key, value }) => { if (sessionStorage.getItem("cm_guest") !== "1") localStorage.setItem(key, value); }, { key: STORAGE_KEY, value: JSON.stringify(session) });
   const json = (r, body, status = 200) => r.fulfill({ status, contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*", "access-control-expose-headers": "*" }, body: JSON.stringify(body) }).catch(() => {});
   await page.route(/supabase\.co\//, async r => {
     const q = r.request(), u = decodeURIComponent(q.url()), m = q.method(), one = /vnd\.pgrst\.object/.test(q.headers().accept || "");
     if (m === "OPTIONS") return json(r, {});
     if (/\/auth\/v1\/user/.test(u)) return json(r, user);
+    if (/rpc\/my_profile/.test(u) && ownFails) return json(r, { message: "timeout", code: "57014" }, 500);
     if (/rpc\/my_profile/.test(u)) return json(r, one ? mine : [mine]);
     if (/rpc\/objectives_of_user/.test(u)) return json(r, [{ route_id: "r3" }]);
     if (/\/rest\/v1\/profiles\?/.test(u)) {
       if (m === "PATCH") { Object.assign(mine, q.postDataJSON()); return json(r, one ? mine : [mine]); }
-      if (one && u.includes("eq." + PAL)) { if (palMode === "fail") return json(r, { message: "timeout", code: "57014" }, 500); if (palMode === "slow") await new Promise(z => setTimeout(z, 12000)); return json(r, pal); }
+      if (one && u.includes("eq." + PAL)) { if (palMode === "fail") return json(r, { message: "timeout", code: "57014" }, 500); if (palMode === "slow") await new Promise(z => setTimeout(z, 12000)); return json(r, Object.fromEntries(Object.entries(pal).filter(([k]) => u.includes(k)))); }
       const rows = [mine, pal].filter(p => u.includes(p.id)); return json(r, one ? rows[0] || null : rows);
     }
     if (/\/rest\/v1\/connections/.test(u)) return json(r, [{ id: "c1", requester: UID, addressee: PAL, status: "accepted", created_at: "2026-02-01T00:00:00Z", responded_at: "2026-02-02T00:00:00Z" }]);
+    if (/\/rest\/v1\/climb_logs/.test(u) && u.includes("eq." + REPORT)) { const row = { ...lg(REPORT, PAL, "r1", "Lead", "2026-09-12"), notes: "Dry and quick.", profiles: { id: PAL, name: "Sam Rivers", username: "samrivers", show_name: true, avatar: "" } }; return json(r, one ? row : [row]); }
     if (/\/rest\/v1\/climb_logs/.test(u) && m === "GET") return json(r, one ? null : u.includes(PAL) ? logs(PAL) : u.includes(UID) ? logs(UID) : []);
     if (/\/rest\/v1\/objectives/.test(u)) return json(r, [{ route_id: "r3", created_at: "2026-02-01T00:00:00Z" }]);
     if (/\/rest\/v1\/user_lists/.test(u)) return json(r, [{ id: "00000000-0000-4000-8000-0000000000c1", user_id: u.includes(PAL) ? PAL : UID, name: "Index warm-ups", description: "", route_ids: ["r1", "r2"], shared: true, created_at: "2026-02-01T00:00:00Z" }]);
@@ -90,6 +96,47 @@ try {
     await tabTo(DLG, "Skills"); const s = await text(DLG); log("--- pal " + mode + " skills\n" + (s || "").slice(-300));
     if (mode !== "ok") want(!/Not shared yet|Location not set|recorded a trail pace|keeps their résumé private/.test(o) && !/None listed/.test(s), "their profile " + (mode === "slow" ? "still loading" : "failed to load") + ": nothing is called unset");
     else want(/Bellingham/.test(o) && /Crevasse rescue/i.test(s) && /AIARE 1/.test(s), "their profile, once read, shows what they entered");
+  }
+  const PRIV = '[role="dialog"][aria-label="Privacy & safety"]', DATA = '[role="dialog"][aria-label="Your data & account"]';
+  const settings = async name => { await page.evaluate(() => document.querySelector('[role="banner"] button[aria-label^="Menu"]').click()); await page.waitForTimeout(600); await page.locator('[role="dialog"][aria-label="Menu"]').getByRole("button", { name: /^Settings/ }).first().click(); await page.waitForTimeout(500); if (name) { await page.locator('[role="dialog"][aria-label="Settings"]').getByRole("button", { name }).click(); await page.waitForSelector(`[role="dialog"][aria-label="${name}"]`, { timeout: 30000 }); await page.waitForTimeout(600); } };
+  const asGuest = async () => { await page.evaluate(k => { localStorage.removeItem(k); sessionStorage.setItem("cm_guest", "1"); }, STORAGE_KEY); await open(); };
+  const isOn = async label => page.locator(PRIV).getByRole("switch", { name: label }).getAttribute("aria-checked", { timeout: 3000 }).catch(() => null);
+  if (run("privacy")) {
+    Object.assign(mine, { show_on_ranks: false, mutuals_visible: false, trip_reports_default: "private", requests_from: "nobody" });
+    await open(); await settings("Privacy & safety"); await long("privacy", PRIV + " > div");
+    want((await isOn("Show me on leaderboards")) === "false" && (await isOn("Show mutual friends")) === "false", "Privacy shows what the account has saved");
+    want((await page.locator(PRIV).getByRole("radio", { name: "Just me" }).getAttribute("aria-checked")) === "true", "Privacy shows who can read your trip reports, as saved");
+    await page.locator(PRIV).getByRole("switch", { name: "Show me on leaderboards" }).click(); await page.waitForTimeout(500); want(mine.show_on_ranks === true, "a switch writes the account");
+    await page.goBack().catch(() => {}); await page.waitForTimeout(600); want((await page.locator(PRIV).count()) === 0 && (await page.locator('[role="dialog"][aria-label="Settings"]').count()) === 1, "Back leaves Privacy for Settings");
+  }
+  if (run("privacyfail")) {
+    Object.assign(mine, { show_on_ranks: false }); ownFails = true; await open(); await settings("Privacy & safety"); await page.waitForTimeout(6000); await shot("privacy-fail"); log("--- privacy, profile read failed\n" + (await text(PRIV)));
+    want((await isOn("Show me on leaderboards")) === null, "a failed profile read draws no leaderboard switch (it would claim the default)");
+    ownFails = false; await page.locator(PRIV).getByRole("button", { name: "Try again" }).click({ timeout: 3000 }).catch(() => {}); await page.waitForTimeout(3000); want((await isOn("Show me on leaderboards")) === "false", "Try again brings the saved settings");
+  }
+  if (run("risk")) {
+    await open(); await settings("Your data & account"); await long("data", DATA + " > div"); await page.locator(DATA).getByRole("button", { name: /Conservative/ }).click(); await page.waitForTimeout(400);
+    await open(); await settings("Your data & account"); want(await page.locator(DATA).getByRole("button", { name: /Conservative/ }).evaluate(b => b.getAttribute("aria-current") === "true" || b.getAttribute("aria-pressed") === "true"), "the risk tolerance picked in Settings is still picked after a reload");
+  }
+  if (run("guest")) {
+    await open(); await asGuest(); await settings("Privacy & safety"); await shot("guest-privacy"); const g = await text(PRIV); log("--- guest privacy\n" + g); want(/Sign in/.test(g) && (await isOn("Show me on leaderboards")) === null, "a guest is not handed switches that save nothing");
+    await open(); await settings("Your data & account"); await long("guest-data", DATA + " > div"); want(!/demo/i.test(await text(DATA)), "a guest's Settings does not call the app a demo");
+    await open(); await page.goto(base + "?report=" + REPORT, { waitUntil: "load" }); await page.waitForTimeout(5000); await shot("guest-report");
+    await page.getByText(/Sam Rivers/).first().click({ timeout: 8000 }); await page.waitForSelector(DLG, { timeout: 20000 }); await page.waitForTimeout(2000);
+    await long("guest-pal", DLG + " > div"); log("--- guest pal\n" + (await text(DLG))); await tabTo(DLG, "Skills"); const gs = await text(DLG); log("--- guest pal skills\n" + gs);
+    want(/Sign in to see this/.test(gs) && !/None listed|Not shared yet/.test(gs), "signed out, their private fields read Sign in to see this");
+    for (const b of ["+ Friend", "Message", "Invite to crew", "Vouch"]) {
+      await page.goto(base + "?report=" + REPORT, { waitUntil: "load" }); await page.getByText(/Sam Rivers/).first().click({ timeout: 30000 }); await page.waitForSelector(DLG, { timeout: 20000 }); await page.waitForTimeout(1200);
+      await page.locator(DLG).getByRole("button", { name: b }).first().click(); await page.waitForTimeout(1500); const said = await page.evaluate(() => document.body.innerText); await shot("guest-tap-" + b.replace(/\W/g, ""));
+      want(/sign in to|log in to|welcome back|create account|sign up/i.test(said.replace(/Sign in to see (this|home area)/g, "")), "a guest who taps " + b + " is asked to sign in");
+    }
+  }
+  if (run("notch")) {
+    const cdp = await page.context().newCDPSession(page); await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: { top: 47, bottom: 34 } });
+    const clear = async (sel, what) => { const t = await page.evaluate(s => { const e = document.querySelector(s); return e ? Math.min(...[...e.querySelectorAll("button")].map(b => b.getBoundingClientRect()).filter(b => b.width).map(b => b.top)) : null; }, sel); want(t !== null && t >= 47, what + " clears a 47px notch (first button at " + t + ")"); };
+    await openOwn(); await page.getByRole("button", { name: "Edit profile", exact: true }).first().click(); await page.waitForTimeout(1500); await clear('[role="dialog"][aria-label="Edit profile"]', "Edit profile"); await shot("notch-edit");
+    for (const [n, sel] of [["Privacy & safety", PRIV], ["Notifications", '[role="dialog"][aria-label="Notifications"]'], ["Your data & account", DATA], ["Legal & help", '[role="dialog"][aria-label="Legal & help"]']]) { await open(); await settings(n); await clear(sel, n); }
+    await open(); await settings(null); await clear('[role="dialog"][aria-label="Settings"]', "Settings"); await shot("notch-settings");
   }
 } catch (e) { bad++; log("ERROR", e.message); if (page) await page.screenshot({ path: DIR + "/error.png" }).catch(() => {}); }
 finally { if (browser) await browser.close().catch(() => {}); server.kill(); }
