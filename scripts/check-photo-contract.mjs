@@ -142,7 +142,7 @@ else {
   const allowed = (mig.match(/reason in \(([^)]*)\)/) || [, ""])[1]
     .split(",").map((s) => s.trim().replace(/^'|'$/g, "")).filter(Boolean);
   // One list since 2026-12-25 (lib/photoReasons.js), read by both viewers that offer a report. Imported, not matched.
-  const { PHOTO_REPORT_REASONS } = await import(new URL("../lib/photoReasons.js", import.meta.url).href);
+  const { PHOTO_REPORT_REASONS } = await import("../lib/photoReasons.js");
   const offered = (PHOTO_REPORT_REASONS || []).map((r) => r[0]);
   for (const f of ["src/components/RoutePhotoLightbox.tsx", "src/components/AreaPhotoStrip.tsx"]) {
     if (!/PHOTO_REPORT_REASONS\.map\(/.test(mustRead(f))) fail(`${f} no longer draws its report reasons from lib/photoReasons.js`);

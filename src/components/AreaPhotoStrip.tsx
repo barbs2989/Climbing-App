@@ -134,7 +134,7 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
             <button onClick={() => setCapFor(c => c === cur.id ? null : cur.id)} style={act("#fff")}>{capFor === cur.id ? "Close caption" : cur.caption ? "Edit caption" : "+ Add a caption"}</button>
             <button disabled={acting} onClick={() => remove(cur)} style={act(C.red)}>{acting ? "Removing…" : "Remove"}</button>
           </> : null}
-          {!cur.mine && canReportContent() ? <button disabled={acting} onClick={() => report(cur)} aria-expanded={cur.storage_path ? undefined : asking === cur.id} style={act(C.textSub)}>{asking === cur.id ? "Cancel" : "Report"}</button> : null}
+          {!cur.mine && canReportContent() ? <button disabled={acting} onClick={() => report(cur)} aria-expanded={cur.storage_path ? undefined : asking === cur.id} style={{ ...act(C.textSub), minHeight: 44 }}>{asking === cur.id ? "Cancel" : "Report"}</button> : null}
           {note && note.id === cur.id ? <span role={note.ok ? "status" : "alert"} style={{ fontSize: 12.5, color: note.ok ? C.green : C.red, lineHeight: 1.4 }}>{note.t}</span> : null}
         </div>
         {asking === cur.id ? <div role="group" aria-label="Why are you reporting this photo?" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>{PHOTO_REPORT_REASONS.map(r => <button key={r[0]} disabled={acting} onClick={() => fileReport(cur, r[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 12.5, fontWeight: 600, cursor: "pointer" }}>{r[1]}</button>)}</div> : null}

@@ -6,6 +6,9 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+
+assertQuietBox("probe-photo-viewers.mjs");
 
 const OUT = process.env.PROBE_OUT || path.resolve("probe-out"); fs.mkdirSync(OUT, { recursive: true });
 const PORT = Number(process.env.PROBE_PORT) || 5513;
