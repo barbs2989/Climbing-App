@@ -106,6 +106,16 @@ for (const f of files) {
   traverse(ast, {
     JSXElement(path) {
       const open = path.node.openingElement;
+      // SECTION 2 — a switch. There is one, src/components/Switch.tsx (item 14 of the cleanup page), so its own
+      // markup is checked once below, every use must say what it turns on, and a copy written out by hand fails.
+      if (open.name.type === "JSXIdentifier" && open.name.name === "Switch") {
+        switches++;
+        if (!attr(open, "label") || !attr(open, "on")) mute.push({ where: short + ":" + open.loc.start.line, why: "a <Switch> with no label or no on" });
+        return;
+      }
+      if (short !== "Switch.tsx" && open.name.name === "button" && /width:\s*4[68],\s*height:\s*2[68],\s*borderRadius:\s*1[34]/.test(src.slice(open.start, open.end))) {
+        mute.push({ where: short + ":" + open.loc.start.line, why: "a switch drawn by hand: use src/components/Switch.tsx" });
+      }
       if (!isButtonLike(open)) return;
       scanned++;
       const text = src.slice(path.node.start, path.node.end);
@@ -115,19 +125,6 @@ for (const f of files) {
       // SECTION 1 — is it named at all?
       if (!namedItself(open) && !hasText(path.node.children)) unnamed.push({ where, head });
 
-      // SECTION 2 — the switch shape, matched on the control's OWN inline geometry rather than
-      // on a variable name, because these are written inline with no class and no component.
-      if (/width:46,\s*height:26,\s*borderRadius:13/.test(text)) {
-        switches++;
-        const role = attr(open, "role");
-        const roleIsSwitch = role && role.value && role.value.type === "StringLiteral"
-          && role.value.value === "switch";
-        // aria-checked is what role="switch" uses. aria-pressed also announces a boolean and is
-        // accepted rather than demanded: a guard that insists on ONE spelling tells the author to
-        // swap working markup for different working markup, which this check already did once.
-        const statey = !!(attr(open, "aria-checked") || attr(open, "aria-pressed"));
-        if (!roleIsSwitch || !statey) mute.push({ where, head, roleIsSwitch: !!roleIsSwitch, statey });
-      }
       if (LIST) console.log("  " + where + "  " + head.slice(0, 100));
     },
   });
@@ -142,17 +139,14 @@ if (scanned < 200) {
   console.error("That is a broken scan, not a clean app (818 at the time of writing).");
   process.exit(1);
 }
-// The floor is 5 against a real 9, and "at least one" was measurably NOT ENOUGH: injection case 6
-// restyles the geometry in ClimbMatch.jsx only, the lone switch in ClimbMatchCore.jsx kept a
-// zero-test satisfied, and the guard reported ok having checked 1 of 9. A partial restyle is the
-// realistic way this shape test dies, not a simultaneous one. Well below 9 so ordinary churn does
-// not trip it, well above what any partial restyle leaves behind.
-if (switches < 5) {
-  console.error("check:control-names FAILED — the switch shape matched only " + switches + " control(s).");
-  console.error("Section 2 checked almost nothing. If the switches were restyled, update the shape");
-  console.error("test here; do not read this as 'every switch announces its state'.");
+if (switches < 10) {
+  console.error("check:control-names FAILED — only " + switches + " <Switch> found (13 at the time of writing).");
+  console.error("Section 2 checked almost nothing; do not read this as 'every switch announces its state'.");
   process.exit(1);
 }
+const own = readFileSync(ROOT + "src/components/Switch.tsx", "utf8");
+for (const [re, what] of [[/role="switch"/, 'role="switch"'], [/aria-(checked|pressed)=\{on\}/, "aria-checked={on}"], [/aria-label=\{label\}/, "aria-label={label}"]])
+  if (!re.test(own)) mute.push({ where: "Switch.tsx", why: "the shared switch has lost its " + what });
 
 if (unnamed.length) {
   console.error("\n" + unnamed.length + " button-like control(s) announce NO NAME at all:");
@@ -163,8 +157,7 @@ if (unnamed.length) {
 if (mute.length) {
   console.error("\n" + mute.length + " switch(es) do not announce their state:");
   for (const m of mute) {
-    console.error("  " + m.where + (m.roleIsSwitch ? "" : "  [no role=\"switch\"]")
-      + (m.statey ? "" : "  [no aria-checked]") + "\n      " + m.head.slice(0, 150));
+    console.error("  " + m.where + "  " + m.why);
   }
   console.error("\nA switch whose only state signal is a green background is unreadable to a screen");
   console.error("reader and to anyone who cannot separate the two colours. Take aria-checked from");

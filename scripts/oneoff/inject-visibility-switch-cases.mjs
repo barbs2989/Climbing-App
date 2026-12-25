@@ -78,8 +78,8 @@ const CASES = [
 
   { name: "core-undeclared", file: "lib/EditProfileScreen.jsx", must: "fail",
     why: "a NEW editor switch in Core must be declared, not silently unchecked",
-    find: 'aria-checked={draft.showRealName}',
-    repl: 'aria-checked={draft.brandNewEditorFlag}' },
+    find: 'on={draft.showRealName}',
+    repl: 'on={draft.brandNewEditorFlag}' },
 
   /* MUST STAY SILENT — both are correct work the first draft flagged. */
   { name: "derived-ok", file: CM, must: "pass", why: "SILENT: `discoverable` is derived, not hydrated — correct",
@@ -89,7 +89,7 @@ const CASES = [
    * nothing and must not be required to persist — otherwise the guard would demand a column for
    * every control the app has deliberately withheld. */
   { name: "gated-new", file: "src/components/SettingsPrivacySheet.tsx", must: "pass", why: "SILENT: an undeclared flag inside a gated block promises nothing",
-    find: "aria-checked={locPrecise}", repl: "aria-checked={brandNewGatedFlag}" },
+    find: "on={locPrecise}", repl: "on={brandNewGatedFlag}" },
 ];
 
 function runGuard() {

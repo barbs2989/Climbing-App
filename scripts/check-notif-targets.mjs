@@ -60,7 +60,7 @@ for (const [id, list] of rows) for (const row of list) {
   const t = notifTarget(row);
   if (IN_PLACE[id]) { ok(true, `${id} ${IN_PLACE[id]}`); continue; }
   ok(!!t, `${id} ${t ? (t.kind === "profile" ? "opens the climber" : "opens its screen") : "goes NOWHERE: the tap would do nothing. Give notifTarget a field for it"}`);
-  if (t && t.kind === "profile") ok(!Object.keys(row).some((k) => !["id", "icon", "text", "sub", "read", "cat", "climberId", "act"].includes(k)), `${id} carries no other destination that the profile would hide`);
+  if (t && t.kind === "profile") ok(!Object.keys(row).some((k) => !["id", "icon", "text", "sub", "read", "cat", "climberId", "act", /* when it happened, or is due: not a destination */ "ts", "due"].includes(k)), `${id} carries no other destination that the profile would hide`);
 }
 
 console.log("\n2. every field the rule sends somewhere is handled by the opener");
