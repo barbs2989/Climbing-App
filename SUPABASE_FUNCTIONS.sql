@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 400 functions, 154 triggers.
+-- Counts: 403 functions, 154 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -4502,6 +4502,28 @@ begin
 end
 $function$;
 
+-- data_request_queue(p_status text) · may call: authenticated, service_role
+CREATE OR REPLACE FUNCTION public.data_request_queue(p_status text DEFAULT 'open'::text)
+ RETURNS TABLE(id uuid, created_at timestamp with time zone, status text, kind text, note text, reply_to text, requester_name text)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+begin
+  if not is_admin(auth.uid()) then
+    raise exception 'admin only' using errcode = '42501';
+  end if;
+  return query
+    select r.id, r.created_at, r.status, r.kind, r.note, u.email::text, p.name
+      from data_requests r
+      left join auth.users u on u.id = r.user_id
+      left join profiles p on p.id = r.user_id
+     where p_status is null or r.status = p_status
+     order by r.created_at asc
+     limit 200;
+end;
+$function$;
+
 -- decide_appeal(p_appeal uuid, p_decision text, p_note text) · may call: authenticated, service_role
 CREATE OR REPLACE FUNCTION public.decide_appeal(p_appeal uuid, p_decision text, p_note text DEFAULT NULL::text)
  RETURNS void
@@ -6693,7 +6715,7 @@ AS $function$
    limit 40;
 $function$;
 
--- objectives_of_user(p_user uuid) · may call: anon, authenticated, service_role
+-- objectives_of_user(p_user uuid) · may call: authenticated, service_role
 CREATE OR REPLACE FUNCTION public.objectives_of_user(p_user uuid)
  RETURNS TABLE(route_id text, created_at timestamp with time zone)
  LANGUAGE sql
@@ -9513,6 +9535,19 @@ AS $function$
     'route-start', 'route_start', 'start', 'climb', 'crag/route start', 'route')
 $function$;
 
+-- route_difficulty_votes(p_route text) · may call: anon, authenticated, service_role
+CREATE OR REPLACE FUNCTION public.route_difficulty_votes(p_route text)
+ RETURNS TABLE(axis text, rating smallint, n integer, mine boolean)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  select r.axis, r.rating, count(*)::integer, (auth.uid() is not null and r.user_id = auth.uid()) as mine
+    from route_difficulty_ratings r
+   where r.route_id = p_route
+   group by 1, 2, 4;
+$function$;
+
 -- route_field_confidence_map(p_route_id text) · may call: anon, authenticated, service_role
 CREATE OR REPLACE FUNCTION public.route_field_confidence_map(p_route_id text)
  RETURNS jsonb
@@ -9654,6 +9689,22 @@ AS $function$
     when 7 then coalesce(snow, case when gs = 'snow' then gn end)
     when 8 then commitment_num(commit)
     else gn end
+$function$;
+
+-- route_hazard_votes(p_route text) · may call: anon, authenticated, service_role
+CREATE OR REPLACE FUNCTION public.route_hazard_votes(p_route text)
+ RETURNS TABLE(hazard_label text, still integer, gone integer, mine text)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  select v.hazard_label,
+         (count(*) filter (where v.vote = 'still'))::integer,
+         (count(*) filter (where v.vote = 'gone'))::integer,
+         max(v.vote) filter (where v.user_id = auth.uid())
+    from hazard_votes v
+   where v.route_id = p_route
+   group by v.hazard_label;
 $function$;
 
 -- route_logged_with(p_route_id text, p_limit integer) · may call: anon, authenticated, public, service_role
