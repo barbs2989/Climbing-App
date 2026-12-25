@@ -168,8 +168,9 @@
   that fits our brand better"), top to bottom: a 56px photo and the name in the display face (the photo is
   mouse-only, the name is the one keyboard stop), *@handle · level · Nyr* (`partner_signals`), *● Free this weekend*, and the match % as a plain figure in the
   number face (or its refusal; no coloured box, so a middling match no longer reads as a warning); **the rope**: the match braid across the
-  whole card (`MatchBraid` with `fill`) in a darker band over the sentence of what you share; the grades as figures with the discipline under each, and a chip for a
-  discipline with no grade; then one fact per line behind a small icon: the listing ("Listed at Hellgate · Trad · free Oct 18–19", with its note;
+  whole card (`MatchBraid` with `fill`) in a darker band over the sentence of what you share; the grades as figures with the discipline under each, in equal columns
+  (`data-grade-figures`; Sport, Trad, Alpine, Boulder… in `PROFILE_GRADES` order) with a dash for a listed discipline whose grade they left blank, so Alpine lines up
+  with the rest (owner note, 2026-12-24); a chip, on its own row under them, only for a discipline no profile grade exists for (scrambling, mountaineering), or for all of them when they gave no grade; then one fact per line behind a small icon: the listing ("Listed at Hellgate · Trad · free Oct 18–19", with its note;
   "Listed across Utah" for an ancestor match),
   *where · ~distance · pace* on one line; *Usually free: … ✓ Overlaps yours* (the free line is `availSlotLabels()`: the profile's own Availability chip labels for that week, or *Flexible*; both read `availOf()`, which takes a climber's WEEK GRID when they have one and their stored tags only when they do not, so the card shows the schedule the profile shows; 2026-11-23); the bio; then the list's extras
   (`cardExtras` in PartnerSearch: shared objectives with Form crew / Invite, *+ Invite <name> to <crew>* — one crew is one button, more fold under an
