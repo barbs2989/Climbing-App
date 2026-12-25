@@ -181,5 +181,35 @@ console.log("7. borrowed numbers keep Overview's label");
 const sc = cards(summit);
 check(sc[0] && /total ascent/.test(sc[0].text) && !/approach gain/.test(sc[0].text), "on a summit route the borrowed gain reads \"total ascent\", never \"approach gain\"");
 
+console.log("8. one card shape on every discipline; filler and a repeat are not an approach (owner note 2026-12-25)");
+{
+  const { isFillerApproach, isFillerDescent, sameProse } = await import(fileHref(path.join(ROOT, "lib/fillerText.js")));
+  const WALK = "Probe walk: from the lot take the climbers' path left to the wall.";
+  const CRAG = (extra) => ROUTE(Object.assign({ discipline: "trad", areaType: "crag", pitches: 1, approach: undefined, approachVariants: [], _dbArea: { id: "w", name: "Probe Wall", areaType: "crag", approach: WALK, approachMin: 12 } }, extra));
+  const walk = render(CRAG(), "planner"), wc = cards(walk);
+  check(wc.length === 1 && wc[0].kind === "walk" && wc[0].text.includes("Walk in to Probe Wall") && wc[0].text.includes("about 12 min on foot") && wc[0].text.includes(WALK), "a crag's walk-in is an approach card: its name, the time on foot, the walk");
+  check(count(walk, ">APPROACH<") === 1 && !/>WALK-IN</.test(walk), "...under the one APPROACH heading, with no second box headed WALK-IN");
+  const twice = render(CRAG({ approach: WALK.toUpperCase() + "  " }), "planner");
+  check(count(text(twice).toLowerCase(), WALK.toLowerCase()) === 1, "a climb whose own paragraph only repeats the crag's walk-in prints it once");
+  const own = render(CRAG({ approach: PROSE }), "planner"), oc = cards(own);
+  check(oc.length === 1 && oc[0].text.includes(WALK) && oc[0].text.includes("This climb") && oc[0].text.includes(PROSE), "a climb's own paragraph goes inside the walk-in card, labelled as this climb's");
+  const withVars = cards(render(CRAG({ approachVariants: [V0] }), "planner"));
+  check(withVars.length === 2 && withVars[0].kind === "walk" && withVars[1].text.includes(V0.name), "a crag climb with ways in of its own shows them after the walk-in, same heading");
+  const FILL_A = ["Use established local access to Probe Wall; verify current trail and road conditions.", "Use established local access and check current conditions before setting out.", "Start from Probe Pullout and follow established access to Probe Wall."];
+  const FILL_D = ["Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling.", "Downclimb only where secure; use pads and spotters and assess the landing.", "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."];
+  check(FILL_A.every(isFillerApproach) && FILL_D.every(isFillerDescent), "the stock approach and descent sentences are recognised");
+  check(!isFillerApproach(WALK) && !isFillerApproach("Use the established access from Lost River Road parking and follow the trail to the Main Wall.") && !isFillerDescent("Rappel the route.") && !isFillerDescent("Walk off right, then verify the gully is dry before descending it.") && !isFillerApproach("") && !isFillerDescent(null), "...and a sentence that says something real is kept");
+  /* lib/db-route-row.js imports without extensions, so plain node cannot load it: its source is read instead. */
+  const mapper = fs.readFileSync(path.join(ROOT, "lib/db-route-row.js"), "utf8");
+  check(/descentText:\s*isFillerDescent\(r\.descent_text\)\s*\?\s*null\s*:\s*r\.descent_text/.test(mapper) && /approach:\s*isFillerApproach\(r\.approach\)\s*\?\s*null\s*:\s*r\.approach/.test(mapper), "a route row read from the database carries a stock sentence as nothing on file (dbRouteToCamel)");
+  check(sameProse("A walk.  Up the hill", "a walk up the HILL.") && !sameProse("", "") && !sameProse("A walk", "A walk up"), "sameProse ignores case, spacing and punctuation, and nothing else");
+  const lacks = render(ROUTE({ approachVariants: [{ name: "Probe bare way" }] }), "planner");
+  check(/data-approach-lacks/.test(lacks) && text(lacks).includes("+ Time") && text(lacks).includes("+ Finding the base"), "an approach card lists what it lacks as add buttons");
+  const full = render(ROUTE({ approachVariants: [Object.assign({}, V0, { hours: "2", baseFinding: "Probe base." })] }), "planner");
+  check(!/data-approach-lacks/.test(full), "...and none when the time, the base and the hazards are all on file");
+  const tips = render(ROUTE({ beta: ["Probe tip: start early."] }), "overview");
+  check(/role="heading"[^>]*>BETA</.test(tips.replace(/<\/?span(?! role)[^>]*>/g, "")) || />BETA</.test(tips), "a mountain route whose beta is one-liners keeps its BETA heading over PRO TIPS");
+}
+
 if (failures) { console.log(`\ncheck:approach-section: ${failures} FAILED`); process.exit(1); }
 console.log("\ncheck:approach-section: ok — one APPROACH section; the main way in is first, marked, and carries the paragraph.");
