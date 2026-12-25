@@ -6,7 +6,8 @@ import { C as APP_C, WpIcon, wpColor, wpDivIcon } from "../ClimbMatchCore.jsx";
 import { loadUnits } from "./units-pref";
 import { MIN_RECORDED_PTS } from "./track";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
-import { distM, pathLenM, routeLeg } from "./trailRouting.js";
+import { M_PER_DEG, metresBetween } from "./geo.js";
+import { pathLenM, routeLeg } from "./trailRouting.js";
 
 // TRACE THE WALK IN ON THE MAP. A crag's trail used to be addable only as a recorded GPX, so the
 // line reached a crag only after someone had walked it with a watch running AND thought to export
@@ -56,12 +57,12 @@ const HISTORY_CAP = 50;
 // chord over the old spot that skips trail that was right.
 function dropNear(via, at, end, m = 40, toward) {
   if (end === "end") {
-    let e = via.length; while (e > 0 && distM(via[e - 1], at) <= m) e--;
-    if (toward && e < via.length) { let best = -1, bd = e > 0 ? distM(via[e - 1], toward) : Infinity; for (let k = e; k < via.length; k++) { const d = distM(via[k], toward); if (d < bd) { bd = d; best = k; } } if (best >= 0) e = best + 1; }
+    let e = via.length; while (e > 0 && metresBetween(via[e - 1], at) <= m) e--;
+    if (toward && e < via.length) { let best = -1, bd = e > 0 ? metresBetween(via[e - 1], toward) : Infinity; for (let k = e; k < via.length; k++) { const d = metresBetween(via[k], toward); if (d < bd) { bd = d; best = k; } } if (best >= 0) e = best + 1; }
     return via.slice(0, e);
   }
-  let s = 0; while (s < via.length && distM(via[s], at) <= m) s++;
-  if (toward && s > 0) { let best = -1, bd = s < via.length ? distM(via[s], toward) : Infinity; for (let k = 0; k < s; k++) { const d = distM(via[k], toward); if (d < bd) { bd = d; best = k; } } if (best >= 0) s = best; }
+  let s = 0; while (s < via.length && metresBetween(via[s], at) <= m) s++;
+  if (toward && s > 0) { let best = -1, bd = s < via.length ? metresBetween(via[s], toward) : Infinity; for (let k = 0; k < s; k++) { const d = metresBetween(via[k], toward); if (d < bd) { bd = d; best = k; } } if (best >= 0) s = best; }
   return via.slice(s);
 }
 // Remembered for the session, not across them: a climber tracing two crags in one sitting keeps the mode.
@@ -262,14 +263,14 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
   const undo = () => { if (!undoRef.current.length) return; redoRef.current.push(nodesRef.current); restore(undoRef.current.pop()); setHistN({ undo: undoRef.current.length, redo: redoRef.current.length }); };
   const redo = () => { if (!redoRef.current.length) return; undoRef.current.push(nodesRef.current); restore(redoRef.current.pop()); setHistN({ undo: undoRef.current.length, redo: redoRef.current.length }); };
   // A tap on the spot the line already ends at (Finish at C twice, a slow double tap) adds nothing.
-  const append = (lat, lng) => { const cur = nodesRef.current, nn = node([lat, lng]); if (cur.length && distM(cur[cur.length - 1].a, nn.a) < 3) return; const next = cur.concat([nn]); commit(next, withLegs(next, [next.length - 1])); };
+  const append = (lat, lng) => { const cur = nodesRef.current, nn = node([lat, lng]); if (cur.length && metresBetween(cur[cur.length - 1].a, nn.a) < 3) return; const next = cur.concat([nn]); commit(next, withLegs(next, [next.length - 1])); };
   // A point added ON a routed leg splits the routed points at the nearest one (nothing is asked of
   // the router, so nothing can come back straight); on a straight leg it is two straight legs, or
   // two routed ones when Follow trails is on.
   const insertAt = (i, lat, lng) => {
     const cur = nodesRef.current, nn = node([lat, lng]);
     // On (or within a few metres of) a neighbouring anchor: nothing to add, no stacked duplicate.
-    if ((cur[i - 1] && distM(cur[i - 1].a, nn.a) < 3) || (cur[i] && distM(cur[i].a, nn.a) < 3)) return false;
+    if ((cur[i - 1] && metresBetween(cur[i - 1].a, nn.a) < 3) || (cur[i] && metresBetween(cur[i].a, nn.a) < 3)) return false;
     const next = cur.slice();
     // On a routed leg the routed points are split beside the nearest one (every point kept). With
     // Follow trails ON both halves are then routed afresh through the new anchor, since a point
@@ -278,11 +279,11 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
     if (routed(cur[i])) {
       const via = cur[i].via;
       let best = 0, bd = Infinity;
-      via.forEach((p, k) => { const d = distM(p, nn.a); if (d < bd) { bd = d; best = k; } });
+      via.forEach((p, k) => { const d = metresBetween(p, nn.a); if (d < bd) { bd = d; best = k; } });
       // Before or after its nearest routed point: whichever of the two path segments beside that
       // point the drop is closer to (a switchback doubles back, so distance to the previous anchor
       // would pick the wrong side and draw a tiny out-and-back).
-      const segD = (p, q) => { if (!p || !q) return Infinity; const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; return Math.min(distM(nn.a, m), distM(nn.a, p), distM(nn.a, q)); };
+      const segD = (p, q) => { if (!p || !q) return Infinity; const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; return Math.min(metresBetween(nn.a, m), metresBetween(nn.a, p), metresBetween(nn.a, q)); };
       const before = via[best - 1] || cur[i - 1].a, after = via[best + 1] || cur[i].a;
       const cut = segD(before, via[best]) <= segD(via[best], after) ? best : best + 1;
       nn.via = via.slice(0, cut); nn.stub = cur[i].stub;
@@ -292,7 +293,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
       // is an exact split: nothing to ask, even with Follow trails on.
       // How far the drop is from the leg AS DRAWN (metres, to the nearest segment), not from its nearest point: routed points can be 50 m apart.
       if (!propsRef.current.follow) { commit(next, []); return true; }
-      const kx = Math.cos(nn.a[0] * Math.PI / 180) * 111320, ky = 110540, P = [nn.a[0] * ky, nn.a[1] * kx];
+      const kx = Math.cos(nn.a[0] * Math.PI / 180) * M_PER_DEG, ky = M_PER_DEG, P = [nn.a[0] * ky, nn.a[1] * kx];
       const full = [cur[i - 1].a].concat(via, [cur[i].a]);
       let offM = Infinity;
       for (let k = 1; k < full.length; k++) { const A = [full[k - 1][0] * ky, full[k - 1][1] * kx], B = [full[k][0] * ky, full[k][1] * kx]; const dx = B[0] - A[0], dy = B[1] - A[1], l2 = dx * dx + dy * dy; const t = l2 ? Math.max(0, Math.min(1, ((P[0] - A[0]) * dx + (P[1] - A[1]) * dy) / l2)) : 0; offM = Math.min(offM, Math.hypot(P[0] - (A[0] + t * dx), P[1] - (A[1] + t * dy))); }
@@ -312,14 +313,14 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
     commit(next, touched);
     return true;
   };
-  const moveAnchor = (id, lat, lng) => { const cur = nodesRef.current, i = cur.findIndex((n) => n.id === id); if (i < 0) return false; const at = round([lat, lng]); if ([cur[i - 1], cur[i + 1]].some((nb) => nb && distM(nb.a, at) < 3)) { deleteAnchor(id); return true; } /* dropped onto a neighbour: the two are one point, so the dragged one goes (never two anchors on one spot, nor a sub-metre leg) */ if (sameP(cur[i].a, at)) return false; /* a press and release is not a move */ const next = cur.slice(); next[i] = Object.assign({}, cur[i], { a: at, told: carry(cur[i].told) }); if (next[i + 1]) next[i + 1] = Object.assign({}, next[i + 1], { told: carry(next[i + 1].told) });
+  const moveAnchor = (id, lat, lng) => { const cur = nodesRef.current, i = cur.findIndex((n) => n.id === id); if (i < 0) return false; const at = round([lat, lng]); if ([cur[i - 1], cur[i + 1]].some((nb) => nb && metresBetween(nb.a, at) < 3)) { deleteAnchor(id); return true; } /* dropped onto a neighbour: the two are one point, so the dragged one goes (never two anchors on one spot, nor a sub-metre leg) */ if (sameP(cur[i].a, at)) return false; /* a press and release is not a move */ const next = cur.slice(); next[i] = Object.assign({}, cur[i], { a: at, told: carry(cur[i].told) }); if (next[i + 1]) next[i + 1] = Object.assign({}, next[i + 1], { told: carry(next[i + 1].told) });
     // A routed leg beside the moved anchor keeps its points (they now end a few metres off, which
     // is honest). With Follow trails ON it is asked again and keeps them if the router cannot
     // answer; OFF asks nothing, as the switch promises. Other legs go straight, or route when ON.
     const touched = [], on = propsRef.current.follow;
     // With Follow off the routed points that sat within the moved distance of the anchor's OLD spot
     // are dropped, or the line would run out to the old spot and back: the rest of the path stays.
-    const oldA = cur[i].a, movedM = distM(oldA, next[i].a);
+    const oldA = cur[i].a, movedM = metresBetween(oldA, next[i].a);
     // Only the RUN of routed points next to the old spot (the end of the leg into it, the start of the
     // leg out of it), never a bend elsewhere that merely passes within reach.
     const trim = (via, k) => dropNear(via, oldA, k === i ? "end" : "start", movedM, next[i].a); // a trim that takes most of a leg is said ("gone")
@@ -467,7 +468,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
 
   const flat = flatten(nodes), n = flat.length, selected = selectedId != null && nodes.some((x) => x.id === selectedId);
   const anyPending = nodes.some((x) => x.pending);
-  const atEnd = !!(end && n && distM(flat[n - 1], round([end.lat, end.lng])) < 3); // the same reach as append's "nothing to add"
+  const atEnd = !!(end && n && metresBetween(flat[n - 1], round([end.lat, end.lng])) < 3); // the same reach as append's "nothing to add"
   const btn = { padding: "8px 11px", borderRadius: 8, border: "1px solid " + C.border, background: C.bg70, color: C.text, fontSize: 13, fontWeight: 600, cursor: "pointer" };
   const off = { opacity: 0.4, cursor: "default" };
   const b = (on) => (on ? btn : Object.assign({}, btn, off));

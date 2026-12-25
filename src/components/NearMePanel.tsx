@@ -9,7 +9,7 @@ import MapAreaClimbs from "./MapAreaClimbs.tsx";
 import type { RouteRowRoute } from "./RouteRow.tsx";
 import { applyBaseLayer, loadLeaflet, useFollowMe, searchPlaces, BaseLayerToggle, LocateButton, useOverlays, ViewToggle } from "../../lib/mapKit";
 import { discIconMarkup } from "../../lib/disciplines";
-import { milesBetween } from "../../lib/geo.js";
+import { M_PER_DEG, milesBetween } from "../../lib/geo.js";
 import { CHIP, BTN, SOLID_FILL } from "../../lib/buttonStyles.js";
 import { POP_CLOSE_MEDIA, POP_CLOSE, POP_BACK, POP_REMOVE } from "../../lib/popupChrome.js";
 import { clickable } from "../../lib/clickable";
@@ -310,7 +310,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
     if (!ready || !L || !map || !focusPath || ["world", "country", "state"].includes(areaType)) return;
     const pts = focusPt ? fpPts.concat([focusPt]) : fpPts;
     if (pts.length < 2 || pts.every(p => Math.abs(p.lat - pts[0].lat) < 3e-4 && Math.abs(p.lng - pts[0].lng) < 3e-4)) return;
-    const spanM = Math.hypot((Math.max(...pts.map(p => p.lat)) - Math.min(...pts.map(p => p.lat))) * 110540, (Math.max(...pts.map(p => p.lng)) - Math.min(...pts.map(p => p.lng))) * 111320 * Math.cos(pts[0].lat * Math.PI / 180));
+    const spanM = Math.hypot((Math.max(...pts.map(p => p.lat)) - Math.min(...pts.map(p => p.lat))) * M_PER_DEG, (Math.max(...pts.map(p => p.lng)) - Math.min(...pts.map(p => p.lng))) * M_PER_DEG * Math.cos(pts[0].lat * Math.PI / 180));
     let pg: LeafletAny = null;
     try {
       if (!map.getPane("cmOutline")) { const pane = map.createPane("cmOutline"); pane.style.zIndex = "440"; pane.style.pointerEvents = "none"; }

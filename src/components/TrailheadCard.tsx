@@ -1,5 +1,6 @@
+import { milesBetween } from "../../lib/geo.js";
 import type { CSSProperties } from "react";
-import { wpIs, trailheadPoint, distMiles, C, WP_STYLE, SUB_LABEL, WpIcon } from "../../ClimbMatchCore.jsx";
+import { wpIs, trailheadPoint, C, WP_STYLE, SUB_LABEL, WpIcon } from "../../ClimbMatchCore.jsx";
 import { trailheadDirectionProblem } from "../../lib/trailheadDirectionShape";
 import EditIconButton from "./EditIconButton.tsx";
 import CopyCoordButton from "./CopyCoordButton.tsx";
@@ -50,7 +51,7 @@ export function trailheadInfo(route: TrailheadCardProps["route"]){
      457 m (p50 46, p90 290 — one trailhead recorded twice, imprecisely) and then jumps straight to
      5,733 m. Nothing lies between. The four beyond it are peaks with two GENUINE approaches, where
      the logistics name really is describing the other one, so those four take the pin's name. */
-  const _nameFollows=!!(tp&&!tp.derived&&tp.alt&&distMiles(tp,tp.alt)*1609.34>1000);
+  const _nameFollows=!!(tp&&!tp.derived&&tp.alt&&milesBetween(tp,tp.alt)*1609.34>1000);
   /* WHEN THE TITLE FOLLOWED THE PIN, THE DIRECTIONS PROSE BELOW IS ABOUT THE OTHER RECORD, and
      unlabelled it makes the card contradict itself: #1231 correctly flipped the NAME on the four
      routes past the 1,000 m gap and left `al.trailheadDirection` — which is the LOGISTICS record —

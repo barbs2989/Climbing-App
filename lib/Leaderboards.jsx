@@ -1,5 +1,6 @@
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
+import { milesBetween } from "./geo.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { tx } from "./tapWords.js";
 import { DISC_LABELS as DL } from "./discLabels";
@@ -7,7 +8,7 @@ import { clickable } from "./clickable";
 import { useState } from "react";
 import { useWideScreen } from "./wideLayout.js";
 import { useLeaderboard, useTopClimbs, useAreaPath, dbRouteToCamel, useVerifiedUsers, useCragRegular, useMyZip, usePartnerRowsByIds, useMatchObjectivesOfUsers, usePartnerAreasOfUsers, useReliabilityOf } from "./db";
-import { C, CAT, summitedLog, ME, MOUNTAINS, NONCOMPLETION_TICKS, ROUTES, catOf, distMiles, haveMyLoc, inArea, lbRowName, pubName, routeAscentFt, seedHistoryFor, uDistMi, uDistMiUnitLong, uElev } from "../ClimbMatchCore.jsx";
+import { C, CAT, summitedLog, ME, MOUNTAINS, NONCOMPLETION_TICKS, ROUTES, catOf, haveMyLoc, inArea, lbRowName, pubName, routeAscentFt, seedHistoryFor, uDistMi, uDistMiUnitLong, uElev } from "../ClimbMatchCore.jsx";
 import Av from "../src/components/Av.tsx";
 import ActionIcon from "../src/components/ActionIcon.tsx";
 import EmptyDrawing from "../src/components/EmptyDrawing.tsx";
@@ -103,7 +104,7 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   const acount=id=>ROUTES.filter(r=>inArea(r.mountainId,id)).length;const aCur=real?((areaPathQ.data||[]).slice(-1)[0]||{}):(MOUNTAINS.find(m=>m.id===areaId)||{});const aChain=real?(areaPathQ.data||[]):(()=>{const out=[];let cur=MOUNTAINS.find(m=>m.id===areaId);let g=0;while(cur&&g++<10){out.unshift(cur);if(cur.id==="usa"||!cur.parentId||cur.parentId==="world")break;cur=MOUNTAINS.find(m=>m.id===cur.parentId);}return out;})();/* The names above the ranked area, the country left off, as the search’s hits print it. */const aTrail=aChain.slice(1,-1).map(a=>a.name);
   const personInArea=(pp,aid)=>!!(pp.objectiveIds&&pp.objectiveIds.some(id=>{const r=ROUTES.find(x=>x.id===id);return r&&inArea(r.mountainId,aid);}));
   const friendIdSet=new Set([0,...(connections||[]).map(c=>c.id)]);
-  const withinRadius=pp=>radiusMi>=9000||!haveMyLoc()||distMiles(ME,pp)<=radiusMi;
+  const withinRadius=pp=>radiusMi>=9000||!haveMyLoc()||milesBetween(ME,pp)<=radiusMi;
   // The server already scoped the real population; the demo pool is scoped here.
   const scopePeople=real?ALL:ALL.filter(pp=>scope==="near"?withinRadius(pp):scope==="friends"?friendIdSet.has(pp.id):scope==="area"?personInArea(pp,areaId):true);
   // Empty means nobody BUT you. Real friends are uuids the demo pool never held, so the old
