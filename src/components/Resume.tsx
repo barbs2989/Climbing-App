@@ -8,7 +8,7 @@ import { SOLID_FILL, SOLID_LEDGE } from "../../lib/buttonStyles.js";
 import { tx } from "../../lib/tapWords.js";
 import { useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { C, DB_UID, MOUNTAINS, profileGradeRows, RESUME_STYLES, ROUTES, SL, appLink, escHtml, pubFirst, pubName, realProfileId, routeGradeSystem, seedHistoryFor } from "../../ClimbMatchCore.jsx";
+import { C, DB_UID, MOUNTAINS, profileGradeRows, RESUME_STYLES, ROUTES, SL, appLink, escHtml, pubFirst, pubName, realProfileId, routeGradeSystem, seedHistoryFor, shortDate } from "../../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "../../lib/popupChrome.js";
 import { EditIconButton as AreaEditIconButton } from "../../lib/areaChrome";
 import AscentPyramid, { type StoredPyramid } from "./AscentPyramid.tsx";
@@ -98,7 +98,7 @@ const logKey=(l: ResumeLog)=>String(l.routeId)+"|"+(l.date||"")+"|"+(l.tickType|
 export default function Resume({climber,logs,unavailable,loading,onClose,fstate,onConnect,onMessage,courses:coursesProp,extra,editable,onAddCourse,onRemoveCourse,onAddExtra,onRemoveExtra,toast,onExport,headline,onHeadline,routeById,onEditProfile,conditioning,onConditioning,hiddenLogs,onHideLog,onShowLog}: ResumeProps){
   const MN=["",...MONTHS_SHORT];
   const fmtMo=(d?: string | null)=>{if(!d)return"";const p=d.split("-");return (MN[parseInt(p[1])]||"")+" "+p[0];};
-  const fmtFull=(d?: string | null)=>{if(!d)return"";const p=d.split("-");return (MN[parseInt(p[1])]||"")+" "+(p[2]?parseInt(p[2])+", ":"")+p[0];};
+  /* a whole day in the climber’s own date style; a month alone has no day to order */const fmtFull=(d?: string | null)=>d&&d.split("-")[2]?shortDate(d):fmtMo(d);
   const todayIso=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);const today=fmtFull(todayIso);const wide=useWideScreen();
   /* "rock" carries its sport/trad split in `style`, as catOf reads it, so the Sport and Trad groups below can tell them apart. */const rockStyle=(r: ResumeRoute)=>r.discipline==="rock"?(r.style||"Trad").toLowerCase():r.discipline;
   const tickRow=(t: SeedTick): ResumeEntry=>{if(t.routeId){const r: ResumeRoute | null | undefined=(routeById?routeById(t.routeId):ROUTES.find(x=>x.id===t.routeId));const mt=r?(MOUNTAINS.find(m=>m.id===r.mountainId)||r._dbArea||null):null;return {date:t.date,name:r?r.name:t.routeId,area:mt?mt.name:"",grade:r?r.grade:"",disc:r?rockStyle(r):"",role:t.role,partner:t.partner,_key:"seed|"+String(t.routeId)+"|"+(t.date||"")};}return {date:t.date,name:t.name,area:t.area||"",grade:t.grade||"",disc:"",kind:t.kind,role:t.role,partner:t.partner,_key:"seed|"+String(t.name||"")+"|"+(t.date||"")};};

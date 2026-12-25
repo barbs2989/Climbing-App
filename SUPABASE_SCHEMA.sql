@@ -2481,6 +2481,7 @@ ALTER TABLE public.user_lists ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "moderation hides taken-down content" ON public.user_lists AS RESTRICTIVE FOR SELECT TO public USING (((moderation = 'visible'::text) OR (user_id = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
 CREATE POLICY "restricted accounts cannot edit" ON public.user_lists AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.user_lists AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
+CREATE POLICY "user_lists delete own" ON public.user_lists AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "user_lists insert own" ON public.user_lists AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "user_lists read own or shared" ON public.user_lists AS PERMISSIVE FOR SELECT TO public USING (((( SELECT auth.uid() AS uid) = user_id) OR (shared = true)));
 CREATE POLICY "user_lists update own" ON public.user_lists AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
