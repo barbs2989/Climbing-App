@@ -214,6 +214,9 @@ const CASES = [
   [{ discipline: "ice", grade: "5.8", ice_grade: "WI6", aid_grade: "A2" }, "WI6", "MUST NOT MOVE: an ice route keeps its one-scale headline"],
   [{ discipline: "bouldering", grade_system: "v", grade: "V4-5", aid_grade: "A5+" }, "V5", "MUST NOT MOVE: a boulder problem is not given an aid grade"],
   [{ discipline: "aid", grade_system: "aid", grade: "C1", aid_grade: "C1" }, "C1", "MUST NOT MOVE: an aid-only route says its aid grade once"],
+  // A range that repeats its letters (Early Winter Couloir, 2026-12-24) read as a minus grade.
+  [{ discipline: "ice", grade: "AI3", ice_grade: "AI2-AI3 M4+" }, "AI3", "a range that repeats its letters headlines its top, never \"AI2-\""],
+  [{ discipline: "ice", grade: "WI4-", ice_grade: "WI4-" }, "WI4-", "MUST NOT MOVE: a real minus grade keeps its minus"],
 ];
 let ran = 0;
 for (const [route, want, why] of CASES) {
@@ -226,6 +229,21 @@ for (const [route, want, why] of CASES) {
   }
 }
 if (ran < CASES.length) { console.error("check:grade-parser: fewer cases ran than exist — a guard that quietly stops asking still exits 0"); process.exit(1); }
+
+/* THE STATS TILE ON AN ICE OR MIXED ROUTE (owner note, 2026-12-24): under a WI/AI/M headline, a stored rock grade is the
+   "Rock grade", never the "Crux grade" (Cassin Ridge read WI4 above "Crux grade 5.7"). */
+const { iceGradeTile } = await import(pathToFileURL(truth).href);
+for (const [route, want] of [
+  [{ discipline: "ice", grade: "5.8", ice_grade: "AI4" }, "Rock grade|5.8"],
+  [{ discipline: "ice", grade: "4th", ice_grade: "AI2" }, "Rock grade|4th"],
+  [{ discipline: "mixed", grade: "5.9", ice_grade: "M6" }, "Rock grade|5.9"],
+  [{ discipline: "ice", grade: "WI4 M5", ice_grade: "WI3" }, "Crux grade|WI4 M5"],
+  [{ discipline: "ice", grade: "5.6" }, "Crux grade|5.6"],
+  [{ discipline: "ice" }, ""],
+]) {
+  const got = (iceGradeTile(route) || []).join("|");
+  if (got !== want) { console.error(`check:grade-parser FAILED — iceGradeTile(${JSON.stringify(route)}) returned "${got}", expected "${want}"`); process.exit(1); }
+}
 
 /* ONE GRADE AND A NOTICE. A range shows as one grade in the Composite Grade chip too, and the
    spread it carried survives as gradeRangeNote's sentence — never as a second grade. */

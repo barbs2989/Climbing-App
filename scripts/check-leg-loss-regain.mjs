@@ -13,7 +13,10 @@
 //      nothing is measured or computed by the app;
 //   4. a loop's whole-outing gain is not printed as the TRAILHEAD TO SUMMIT leg's gain; the note states it;
 //   5. a scrambling route's stored gain prints (scrambling was missing from tripLegGeometry's list);
-//   6. no leg card or its helper reads the track heights for a climb figure.
+//   6. no leg card or its helper reads the track heights for a climb figure;
+//   7. the two legs LINE UP (owner note, 2026-12-24): one grid, the same columns in the same order, Gain over
+//      Drop and Loss over Regain, a dash where one leg has no number; the Drop is the Gain to the foot, is there
+//      whenever the Gain is, and the DESCENT strip prints the same leg under the same heading.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -75,12 +78,12 @@ ok("a stated 0 prints nothing", !/Loss|Regain/.test(text(A.render("up", { ...bas
 // 4. A loop whose stored gain is the whole outing.
 const loop = { ...base, outingShape: "loop", gainFt: 10700, gainM: 10700 / 3.28084, lossFt: 10700, lossM: 10700 / 3.28084, distKm: 30 };
 const lc = text(A.render("up", loop));
-ok("loop: the whole outing's gain is not printed as the leg's", !/TRAILHEAD TO SUMMIT ↑ 10,700 ft Gain/.test(lc), lc);
+ok("loop: the whole outing's gain is not printed as the leg's", !/↑ 10,700 ft Gain/.test(lc), lc);
 ok("loop: the note states the whole outing's gain", /whole outing gains 10,700 ft/.test(lc), lc);
 
 // 5. Scrambling prints its gain.
 const scr = { ...base, gpxPts: null, elevPts: null, discipline: "scrambling", gainFt: 3200, gainM: 3200 / 3.28084, lossFt: 2900, lossM: 2900 / 3.28084 };
-ok("a scramble prints its stored gain", /TRAILHEAD TO SUMMIT ↑ 3,200 ft Gain/.test(text(A.render("up", scr))), text(A.render("up", scr)));
+ok("a scramble prints its stored gain", /TRAILHEAD TO SUMMIT ~[\d.]+ mi Distance ↑ 3,200 ft Gain/.test(text(A.render("up", scr))), text(A.render("up", scr)));
 
 // 6. Source: the helper and the cards never read track heights for a climb figure.
 for (const f of ["lib/tripLegs.js", "src/components/SummitLegsCard.tsx", "src/components/DescentLegStrip.tsx"]) {
@@ -88,5 +91,26 @@ for (const f of ["lib/tripLegs.js", "src/components/SummitLegsCard.tsx", "src/co
   ok(`${f} does not read elevPts or measure a track`, !/elevPts|climbAlong|measuredLegClimb|recordedTrackPts/.test(src), f);
 }
 
-console.log(`\ncheck:leg-loss-regain: ${fail ? `${fail} of ${ran} FAILED` : `ok — the leg cards print only the published approach loss and return regain (${ran} assertions).`}`);
+// 7. The legs line up. A leg's cells are read back out of the card's markup, value then label.
+const legCells = (r) => { const h = A.render("up", r); if (!/data-leg-grid/.test(h)) return null;
+  return text(h).split(/(?=SUMMIT TO TRAILHEAD|SUMMIT TO CAMP|TOP OF THE CLIMB TO TRAILHEAD)/).map(l => (l.match(/\b(Distance|Gain|Drop|Loss|Regain|Time)\b/g) || []).join(" ")); };
+const same = (label, r, want) => { const got = legCells(r); ok(label, JSON.stringify(got) === JSON.stringify(want), JSON.stringify(got)); };
+same("both legs print the same columns in the same order", base, ["Distance Gain Time", "Distance Drop Time"]);
+same("Loss sits over Regain", pub, ["Distance Gain Loss Time", "Distance Drop Regain Time"]);
+const lossOnly = { ...base, approachLossFt: 1600 };
+same("a published Loss with no published Regain keeps its column", lossOnly, ["Distance Gain Loss Time", "Distance Drop Regain Time"]);
+ok("...as a dash, never a number the app made up", /— Regain/.test(text(A.render("up", lossOnly))), text(A.render("up", lossOnly)));
+// 5,700 ft is 1,737 m is 5,699 ft: the way it read before.
+const odd = { ...base, gainFt: 5700, gainM: 1737, lossFt: null, lossM: null };
+ok("the Drop is the Gain to the foot", /↑ 5,700 ft Gain[^]*↓ 5,700 ft Drop/.test(text(A.render("up", odd))), text(A.render("up", odd)));
+ok("a larger stored loss still prints as the Drop", /↑ 5,700 ft Gain[^]*↓ 6,400 ft Drop/.test(text(A.render("up", { ...odd, lossFt: 6400, lossM: 1951 }))), text(A.render("up", { ...odd, lossFt: 6400, lossM: 1951 })));
+const noKm = text(A.render("up", { ...odd, distKm: null }));
+ok("an out-and-back with no distance on file still prints both", /↑ 5,700 ft Gain[^]*↓ 5,700 ft Drop/.test(noKm), noKm);
+ok("a loop prints no Drop for a leg it does not have", !/Drop/.test(lc), lc);
+const ice = { ...base, discipline: "ice", _dbArea: { areaType: "crag" } };
+const iceCard = text(A.render("up", ice)), iceStrip = text(A.render("down", ice));
+ok("the DESCENT strip carries the card's own heading", /TOP OF THE CLIMB TO TRAILHEAD/.test(iceCard) && iceStrip.startsWith("TOP OF THE CLIMB TO TRAILHEAD"), iceStrip);
+ok("...and the card's own numbers", card.includes(strip), strip);
+
+console.log(`\ncheck:leg-loss-regain: ${fail ? `${fail} of ${ran} FAILED` : `ok — the leg cards line up, and print only the published approach loss and return regain (${ran} assertions).`}`);
 process.exit(fail ? 1 : 0);
