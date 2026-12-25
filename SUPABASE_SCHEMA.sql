@@ -1522,7 +1522,7 @@ CREATE TABLE public.hazard_votes (
 ALTER TABLE public.hazard_votes ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "hazard votes delete own" ON public.hazard_votes AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "hazard votes insert own" ON public.hazard_votes AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND (vote = ANY (ARRAY['still'::text, 'gone'::text]))));
-CREATE POLICY "hazard votes public read" ON public.hazard_votes AS PERMISSIVE FOR SELECT TO public USING (true);
+CREATE POLICY "hazard votes read own" ON public.hazard_votes AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "hazard votes update own" ON public.hazard_votes AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND (vote = ANY (ARRAY['still'::text, 'gone'::text]))));
 CREATE POLICY "restricted accounts cannot edit" ON public.hazard_votes AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.hazard_votes AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
@@ -2063,7 +2063,7 @@ CREATE TABLE public.route_difficulty_ratings (
 ALTER TABLE public.route_difficulty_ratings ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "difficulty ratings delete own" ON public.route_difficulty_ratings AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "difficulty ratings insert own" ON public.route_difficulty_ratings AS PERMISSIVE FOR INSERT TO public WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND ((rating >= 1) AND (rating <= 5)) AND (axis = ANY (ARRAY['physical'::text, 'technical'::text, 'exposure'::text, 'commitment'::text, 'routefinding'::text, 'power'::text, 'endurance'::text, 'fingery'::text, 'mental'::text, 'protection'::text, 'sustained'::text, 'strenuous'::text, 'height'::text, 'landing'::text]))));
-CREATE POLICY "difficulty ratings public read" ON public.route_difficulty_ratings AS PERMISSIVE FOR SELECT TO public USING (true);
+CREATE POLICY "difficulty ratings read own" ON public.route_difficulty_ratings AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "difficulty ratings update own" ON public.route_difficulty_ratings AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK (((( SELECT auth.uid() AS uid) = user_id) AND ((rating >= 1) AND (rating <= 5)) AND (axis = ANY (ARRAY['physical'::text, 'technical'::text, 'exposure'::text, 'commitment'::text, 'routefinding'::text, 'power'::text, 'endurance'::text, 'fingery'::text, 'mental'::text, 'protection'::text, 'sustained'::text, 'strenuous'::text, 'height'::text, 'landing'::text]))));
 CREATE POLICY "restricted accounts cannot edit" ON public.route_difficulty_ratings AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.route_difficulty_ratings AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));

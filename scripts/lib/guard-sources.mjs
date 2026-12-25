@@ -134,6 +134,7 @@ export const MOVED = {
     // Not moved OUT of core — born lazy (0300/0302) — but registered the same way so every guard that
     // reads "core" (overlay discovery, absence copy, real-profile rows, popup chrome) sees them.
     "lib/MyPartnerAreas.jsx", "lib/StartCrewSheet.jsx",
+    "src/components/ClimbTableRow.tsx",
     "src/components/RiskBadge.tsx",
     "src/components/FindJumpBar.tsx",
     "src/components/DiscBadge.tsx",
