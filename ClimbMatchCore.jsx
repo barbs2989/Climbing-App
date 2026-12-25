@@ -2635,30 +2635,20 @@ function OverviewMap({onOpenClimb,onOpenArea,disc,filters,wishlist,scope}){useEf
 const lbRowName=(rank,name,isMe,verified,location,value,suffix)=>[rank,name,isMe?"you":"",location||"",(value==null?"":value+" "+suffix),(!isMe&&verified)?"verified":""].filter(Boolean).join(", ");/* In the order the row SHOWS it (WCAG 2.5.3): the ✓ is a glyph, not a word, so "verified" goes last -- between the name and the town it split the words a voice-control user reads off the row. */
 
 
-/* WHERE A NOTIFICATION GOES, once. NotifPanel derived this TWICE -- an if/else chain for the
-   CLICK and a separate `tappable` boolean for the AFFORDANCE -- and the two disagreed: the boolean
-   listed climberId/tab/route/group and omitted `recap` and `goto`. So a recap notification
-   NAVIGATED on tap while rendering no chevron and `cursor:"default"`, i.e. a row that works and
-   signposts itself as inert. Visible on the CI demo capture, where "Did your crew make Schoolroom
-   on May 24? Mark who showed" is the ONE activity row with no arrow after it.
-   Home has a THIRD chain for the same question. It is safe only because it ends in a fallback that
-   opens this panel, and that fallback is why every row there is legitimately tappable -- not
-   because its list of kinds is complete. Left alone deliberately; it navigates the app directly
-   rather than delegating, so it shares the DESTINATION question and not the acting on it.
-   The profile branch keeps the field NAMED climberId so check:no-sample-content
-   can see it. */
+/* WHERE A NOTIFICATION GOES, once (audit 2026-12-24, owner: "when I clicked on it wouldn't allow me to"). Every list that draws
+   notifications (the bell, Home, the desktop rail) opens a row through App's openNotif, which asks THIS. There used to be three
+   chains, and each had its own holes: here "Did you climb it?" resolved to nothing, a reply or a mention opened its author's
+   profile instead of the thread, and a crew invite opened the inviter instead of Requests. A NEW KIND of notification is added
+   here and to check:notif-targets, which fails on a kind with nowhere to go. null = there is nowhere to go (a plain notice): the
+   row then opens its full text in place. */
 function notifTarget(n){
   if(!n)return null;
-  if(n.writeup||n.crewlog||n.crew!=null||n.logfocus||n.fix||n.myreport||n.myvouches||n.vouchfix||n.belay||n.objreport||n.tripReply)return {kind:"go",to:n};
-  if(n.group)return {kind:"go",to:{group:n.group}};
-  /* A notice to an ADMIN that a safety report or appeal is waiting (0551): it opens that section of the Review desk (review.html). */
-  if(n.desk)return {kind:"go",to:{desk:n.desk}};
-  if(n.recap)return {kind:"go",to:{recap:n.recap}};
+  if(n.desk||n.writeup||n.crewlog||n.crew!=null||n.logfocus||n.fix||n.myreport||n.myvouches||n.vouchfix||n.belay||n.objreport||n.tripReply||n.targetAsk||n.commentAlert||n.group||n.recap||n.area||n.route)return {kind:"go",to:n};
   if(n.goto)return {kind:"go",to:{tab:"crew",view:n.goto}};
-  if(n.area)return {kind:"go",to:{area:n.area}};
-  if(n.route)return {kind:"go",to:{route:n.route}};
+  /* A row that names a VIEW (Crew › Requests) goes there even when it carries the climber whose photo it shows. */
+  if(n.tab&&n.view)return {kind:"go",to:n};
   if(n.climberId!=null)return {kind:"profile",climberId:n.climberId};
-  if(n.tab)return {kind:"go",to:{tab:n.tab,lbtab:n.lbtab}};
+  if(n.tab)return {kind:"go",to:n};
   return null;
 }
 

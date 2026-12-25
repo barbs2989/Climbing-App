@@ -6383,17 +6383,30 @@ CREATE OR REPLACE FUNCTION public.my_trip_recaps()
  STABLE SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
 AS $function$
-  select c.id, x.agreed_date, coalesce(r.name, a.name)
-    from public.crew_departures x
-    join public.crews c on c.id = x.crew_id
+  with mine as (
+    -- still on the crew
+    select c.id, case when c.agreed_date ~ '^\d{4}-\d{2}-\d{2}$' then c.agreed_date::date end as d
+      from public.crew_members m
+      join public.crews c on c.id = m.crew_id
+     where m.user_id = auth.uid() and m.status = 'confirmed'
+    union
+    -- came off it once its day had begun (0526)
+    select c.id, x.agreed_date
+      from public.crew_departures x
+      join public.crews c on c.id = x.crew_id
+     where x.user_id = auth.uid() and c.agreed_date = to_char(x.agreed_date, 'YYYY-MM-DD')
+  )
+  select c.id, mine.d, coalesce(r.name, a.name)
+    from mine
+    join public.crews c on c.id = mine.id
     left join public.routes r on r.id = c.route_id
     left join public.areas a on a.id = c.area_id
-   where auth.uid() is not null and x.user_id = auth.uid()
-     and c.agreed_date = to_char(x.agreed_date, 'YYYY-MM-DD')
-     and public.crew_trip_was_on(c.id, auth.uid(), x.agreed_date)
-     and public.crew_trip_open(c.id, x.agreed_date)
-     and not exists (select 1 from public.crew_members m where m.crew_id = c.id and m.user_id = auth.uid() and m.status = 'confirmed')
-   order by x.agreed_date desc
+   where auth.uid() is not null
+     and mine.d between current_date - 16 and current_date + 1   -- the cheap test first; the crew-local window decides
+     and public.crew_trip_open(c.id, mine.d)
+     and public.crew_trip_was_on(c.id, auth.uid(), mine.d)
+     and public.crew_trip_has_others(c.id, auth.uid(), mine.d)
+   order by mine.d desc
    limit 50;
 $function$;
 
