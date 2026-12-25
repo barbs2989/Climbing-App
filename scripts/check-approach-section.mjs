@@ -143,6 +143,19 @@ const lc = cards(lf);
 check(lc[0] && lc[0].text.includes(V0.name) && lc[0].text.includes("Most used") && !lc[0].text.includes(PROSE), "longForm on another way in: the Most used card does NOT carry the paragraph");
 check(lc[1] && lc[1].text.includes(PROSE), "...the way in it describes does");
 check(lc[1] && /approach gain/.test(lc[1].text) && !(lc[0] && /approach gain/.test(lc[0].text)), "...and so do the route-level numbers, which measure the same approach");
+console.log("3d. ...and with a way in picked (HOW YOU GET THERE)");
+const LFV = [Object.assign({}, V0, { primary: true }), Object.assign({}, V1, { longForm: true, trip: { approachLogistics: { trailhead: "Probe south lot", trailheadLat: 1, trailheadLng: 1 } } })];
+const pk = (extra) => cards(render(ROUTE({ gainFt: 1200, discipline: "trad", areaType: "peak", approachVariants: LFV, ...extra }), "planner"));
+const pd = pk({}), ps = pk({ _linkApproach: "probe-south-gully" });
+check(pd.length === 2 && pd[0].text.includes(V0.name) && !pd[0].text.includes(PROSE) && pd[1].text.includes(PROSE), "the stored way in picked: a paragraph marked as the other way in's stays on that card");
+check(pd[0] && /approach gain/.test(pd[0].text) && !/approach gain/.test(pd[1].text), "...while the row's own numbers stay with the way in the row stores");
+check(ps[0] && ps[0].text.includes(V1.name) && ps[0].text.includes(PROSE), "the way in the paragraph describes picked: it leads and keeps the paragraph");
+
+console.log("3e. base finding and hours");
+const bf = render(ROUTE({ approachVariants: [Object.assign({}, V0, { baseFinding: "Probe base one.\n\nProbe base two.", hours: "About 25 minutes from the notch" }), Object.assign({}, V1, { hours: "3-4" })] }), "planner");
+check(/<p[^>]*>Probe base one\.<\/p><p[^>]*>Probe base two\.<\/p>/.test(bf.replace(/<\/?span[^>]*>/g, "")), "Finding the base keeps its paragraphs");
+check(text(bf).includes("About 25 minutes from the notch") && text(bf).includes("3-4 hr"), "hours that name minutes are left alone; a bare range gets its unit");
+
 console.log("4. stream crossing reads hazards only");
 check(bc[1] && bc[1].text.includes("Stream crossing"), "a ford in the hazards shows the chip");
 check(bc[0] && !bc[0].text.includes("Stream crossing"), "a way in with no crossing hazard does not");
@@ -161,6 +174,8 @@ check(text(none).includes("No approach description"), "neither: the GapNote says
 console.log("6. a crag's ways in render on its Plan tab (every crag has one since 2026-12-02; on Overview 2026-10-07 to 2026-12-02)");
 check(/>Plan</.test(cragVars) && text(cragVars).includes(V0.name), "a crag whose only approach data is ways in shows them on its Plan tab");
 check(/>Plan</.test(cragNone) && text(cragNone).includes("No approach description"), "...and a bare crag shows the approach placeholder there (control)");
+
+check(text(render(ROUTE({ discipline: "sport", areaType: "crag", pitches: 1, approach: undefined, approachVariants: [], _dbArea: { id: "w", name: "Wall", areaType: "crag", approachMin: 10 } }), "planner")).includes("about 10 min on foot"), "a crag that stores only the minutes still says them");
 
 console.log("7. borrowed numbers keep Overview's label");
 const sc = cards(summit);
