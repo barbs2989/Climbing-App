@@ -1373,6 +1373,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     not say it is one escapes rule 1, and the 19 found were the smallest drawn (Calendar's "Plan the
     day", since removed, the area tree's 38px expanders, the crew-member chip, a list's state groups, the hourly
     forecast, "Show N earlier comments"). A literal `open={true|false}` is a go-there arrow.
+    `<FoldPill open=…>` (2026-12-24) draws the Chevron for a whole-card dropdown, so rule 2 asks its USES and skips
+    `FoldPill.tsx` itself; injection-tested by dropping `aria-expanded` from `AccessFold`.
   - **Why the drawing and not only #2909's slop**: the slop widens a small control's touch area only
     where nothing else is nearer, and a tap between two stacked toggles TIES and goes to nobody;
     ROUTE BREAKDOWN's rows (35-38px, stacked 9px apart) are exactly that. Apple asks 44pt of a

@@ -2,8 +2,8 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { C, FOLD_GAP, ROUTE_GAP } from "../../ClimbMatchCore.jsx";
 import CardHead from "./CardHead.tsx";
-import Chevron from "./Chevron.tsx";
 import EditIconButton from "./EditIconButton.tsx";
+import FoldPill from "./FoldPill.tsx";
 
 export interface AccessFoldProps {
   /** What the closed row says it holds (the labels of the rows on file); shown under the heading and in the toggle's name. */
@@ -50,10 +50,7 @@ export default function AccessFold({summary,onEdit,children}: AccessFoldProps){c
       </div>
       <div style={{display:"flex",alignItems:"center",gap:8,marginTop:4}}>
         <span aria-hidden="true" style={{flex:1,minWidth:0,position:"relative",pointerEvents:"none",fontSize:12,color:C.textMuted,lineHeight:1.4,overflowWrap:"anywhere"}}>{open?null:summary}</span>
-        {/* A LABELLED pill, not a bare chevron (owner, 2026-11-05: "isn't clear that it's a dropdown"):
-            a 16px chevron at the end of a heading-and-caption row read as decoration, so the row looked
-            like a short card. The word says what the tap does; the pill says it is a control. */}
-        <span aria-hidden="true" style={{position:"relative",pointerEvents:"none",display:"inline-flex",alignItems:"center",gap:3,flexShrink:0,padding:"4px 8px 4px 12px",borderRadius:999,border:`1px solid ${C.blue}66`,background:C.blue+"14",color:C.blue,fontSize:12.5,fontWeight:700,lineHeight:1}}>{open?"Hide":"Show details"}<Chevron open={open} size={14} color={C.blue}/></span>
+        <FoldPill open={open}/>
       </div>
     </div>
     <div hidden={!open} style={{marginTop:9}}>{children}</div>
