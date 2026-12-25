@@ -187,7 +187,7 @@ npm run audit:itinerary-shape # does every LIVE trip plan follow that rule? fail
 npm run audit:itinerary-gain-loss # do a trip plan's per-DAY gain and loss close (out-and-back climbs what it drops), keep a sane pace, and agree with the route? read-only, service key
 npm run check:return-leg      # the walk is split at the summit, a route's stored legs win, the descent is the longer of stored and walked, and each red warning names the DAY it lands on (in build)
 npm run check:trip-profile # every route walked to a summit draws TRIP PROFILE, empty or not, and its legs split the route's own figures (in build)
-npm run check:leg-loss-regain # the leg cards print the downhill on the way up (Loss) and the uphill on the way back (Regain) from PUBLISHED figures only (0449), never measured; a loop's whole-outing gain is not printed as a leg (in build)
+npm run check:leg-loss-regain # the leg cards print the downhill on the way up (Loss) and the uphill on the way back (Regain) from PUBLISHED figures only (0449), never measured; a loop's whole-outing gain is not printed as a leg; the two legs share one set of columns and the DESCENT strip repeats the leg (in build)
 npm run audit:gain         # is a route gaining LESS than its own waypoints demand?
 npm run check:rappel-lengths # can the rope a route describes actually reach the rappel it states?
 npm run audit:rappel-claims  # does `rappels` claim raps the route's own descent_text denies?
