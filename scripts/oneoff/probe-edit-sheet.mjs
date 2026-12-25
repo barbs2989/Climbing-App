@@ -8,6 +8,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+assertQuietBox("probe-edit-sheet.mjs");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = process.argv[2];
 if (OUT) fs.mkdirSync(OUT, { recursive: true });
 const dir = fs.mkdtempSync(path.join(process.env.CLAUDE_JOB_DIR ? process.env.CLAUDE_JOB_DIR + "/tmp" : os.tmpdir(), "edit-sheet-"));
