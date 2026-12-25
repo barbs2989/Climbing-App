@@ -315,6 +315,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - Verified by reading the LIVE policy text back out of `pg_policies` afterwards, not by trusting the
     apply: *existence is not agreement*, the rule `check:function-drift` exists for. `check:rls` green
     (127 policies checked).
+- **`check:crew` also holds what a passed day may say** (2026-12-25): `crewStage` never calls an unlogged day *Climbed*, says when every
+  proposed day has passed, and does not count a pick on a passed day as an answer. It cannot see `CrewCard`; the browser half is
+  `scripts/oneoff/probe-crews-review.mjs`.
 - **`check:crew` also holds who may invite** (2026-12-24): `crewMayInvite` is true for a crew's organizer only, and the four places that offer an
   invite (`PartnerSearch`, `ClimberProfileSheet`, `CrewFriendsView`, App's invite dialog) each call it. It counts calls, so a fifth place
   added without it is not seen. It also asserts that a day only its organizer can make does not read *Locked in*. The name `crewCanInvite`

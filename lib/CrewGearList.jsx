@@ -13,7 +13,7 @@
 // anyone claims it, and a claim before its count. The list stays live: a crewmate's write pings this
 // crew's channel and the card refetches (useCrewGearSync).
 import { useEffect, useState } from "react";
-import { C } from "../ClimbMatchCore.jsx";
+import { C, pubFirst } from "../ClimbMatchCore.jsx";
 import { useCrewGearSync } from "./db";
 import { POP_REMOVE } from "./popupChrome.js";
 import SwipeRow from "../src/components/SwipeRow.tsx";
@@ -63,7 +63,8 @@ export default function CrewGearList({ crew, roster, onUpdateCrew }) {
   const nameOf = id => {
     if (id === 0) return "You";
     const m = (roster || []).find(p => p.id === id);
-    return m ? String(m.name || "").split(" ")[0] || "A crewmate" : "A crewmate";
+    // Their name as they show it: a climber with a hidden real name has no `name` here, so several read "A crewmate".
+    return m ? pubFirst(m) || "A crewmate" : "A crewmate";
   };
   const has = (g, id) => (claims[g] || []).indexOf(id) >= 0;
   const countOf = (g, id) => ((counts[g] || {})[id]) || 1;

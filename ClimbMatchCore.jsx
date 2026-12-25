@@ -1790,12 +1790,13 @@ function crewStage(c,ctx){
   var ds=(c.dates&&c.dates.length)?c.dates:(c.date?[c.date]:[]);
   var need=[0].concat((c.members||[]).filter(function(m){return m&&m.status==="confirmed"&&m.climberId!==0;}).map(function(m){return m.climberId;}));
   var acks=c.dayAcks||{};
-  var picked=function(id){return ds.some(function(d){return (acks[d]||[]).indexOf(id)>=0;});};
+  /* A day already gone cannot be picked, so it is neither proposed nor an answer (audit 2026-12-25: a crew whose four days had all passed still read "4 days proposed · waiting on Riley"). */var ahead=ds.filter(function(d){return String(d).slice(0,10)>=today;});
+  var picked=function(id){return ahead.some(function(d){return (acks[d]||[]).indexOf(id)>=0;});};
   var dayDone=!!(datesAgreed(c)||(c.date&&c.dateForced));
   var agreed=agreedDate(c)||((c.date&&c.dateForced)?c.date:null);
-  var waitDay=dayDone?[]:(!ds.length?[org]:need.filter(function(id){return !picked(id);}));
-  var daySum=dayDone?(agreed?(crewHasCompany(c)||c.dateForced?"Locked in: "+fmt(agreed):fmt(agreed)+" · you can make it"):"A day is locked in"):(!ds.length?"No days proposed yet":(ds.length+" day"+(ds.length===1?"":"s")+" proposed"+(waitDay.length?" · waiting on "+list(waitDay):" · none works for everyone yet")));
-  if(!dayDone&&ds.length&&!waitDay.length)waitDay=[org];
+  var waitDay=dayDone?[]:(!ahead.length?[org]:need.filter(function(id){return !picked(id);}));
+  var daySum=dayDone?(agreed?(crewHasCompany(c)||c.dateForced?"Locked in: "+fmt(agreed):fmt(agreed)+" · you can make it"):"A day is locked in"):(!ds.length?"No days proposed yet":!ahead.length?(ds.length===1?"The proposed day has passed — put a new one forward":"The proposed days have passed — put a new one forward"):(ahead.length+" day"+(ahead.length===1?"":"s")+" proposed"+(waitDay.length?" · waiting on "+list(waitDay):" · none works for everyone yet")));
+  if(!dayDone&&ahead.length&&!waitDay.length)waitDay=[org];
   /* 3 MEET-UP: a place AND a time, both saved on the crew. The summary says what IS set. */
   var mp=c.meetPlace||"",mt=c.meetTime||"";
   var meetDone=!!(mp&&mt);
@@ -1821,7 +1822,7 @@ function crewStage(c,ctx){
     {key:"day",label:"Day",short:"Day",done:dayDone,waitingOn:waitDay,summary:daySum},
     {key:"meet",label:"Meet-up",short:"Meet",done:meetDone,waitingOn:meetDone?[]:[org],summary:meetSum},
     {key:"ready",label:"Ready",short:"Ready",done:readyDone,parts:parts,waitingOn:firstOpen?firstOpen.waitingOn:[],summary:readyDone?"Ready to climb":(partsDone+" of "+parts.length+" done · next: "+firstOpen.label.toLowerCase())},
-    {key:"climb",label:"Climb",short:"Climb",done:climbDone,waitingOn:[],summary:climbDone?(agreed?"Climbed "+fmt(agreed):"Climbed"):dayReached?"Today":agreed?("On "+fmt(agreed)):"Waits on the day"},
+    {key:"climb",label:"Climb",short:"Climb",done:climbDone,waitingOn:[],/* A day going by is not a climb: only a log says Climbed. */summary:ctx.logged?(agreed?"Climbed "+fmt(agreed):"Climbed"):climbDone?("Planned for "+fmt(agreed)):dayReached?"Today":agreed?("On "+fmt(agreed)):"Waits on the day"},
     {key:"log",label:"Log",short:"Log",done:!!ctx.logged,waitingOn:[],summary:ctx.logged?"Logged":dayReached?"Log how it went":"After the climb"},
     {key:"vouch",label:"Vouch",short:"Vouch",done:!!ctx.vouched,waitingOn:[],summary:ctx.vouched?"Vouched":"After the climb, vouch for your partners"}
   ];
