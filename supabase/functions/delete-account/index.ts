@@ -8,9 +8,11 @@
 // never from the request body. An admin account is refused (deleting the only reviewer would leave
 // every report unanswered; hand that over first).
 // Order matters, because each step makes the next one possible:
-//   1. their uploaded FILES (topo-photos/<uid>/…) — a row delete leaves a file reachable at its
-//      public URL (the guide-documents bucket went with the guide feature, 0445);
-//   2. their contributions — `contributor` is text, not a foreign key, so nothing would cascade;
+//   1. their uploaded FILES (topo-photos/<uid>/… and the videos they sent in chats, chat-videos/<uid>/…,
+//      which this left behind until 2026-12-25) — a row delete leaves the file in storage;
+//   2. their contributions — `contributor` is text, not a foreign key, so nothing would cascade — and what is
+//      keyed by their EMAIL rather than their account: GPS tracks they submitted, the notes about those, and
+//      crew invitations sent to that address;
 //   3. the auth user — everything else is keyed to it and cascades (0266 made the last nine
 //      blocking foreign keys cascade or set null).
 //
@@ -60,7 +62,7 @@ serve(async (req) => {
     const { data: prof } = await supabase.from("profiles").select("is_admin").eq("id", uid).maybeSingle();
     if (prof && prof.is_admin) return json({ error: "An admin account can’t delete itself here — hand ClimbMatch Safety to another admin first." }, 409);
 
-    const files = await removePrefix(supabase, "topo-photos", uid);
+    const files = await removePrefix(supabase, "topo-photos", uid) + await removePrefix(supabase, "chat-videos", uid);
     // ROUTE AND AREA INFORMATION THE OWNER APPROVED STAYS IN THE CATALOG, WITHOUT THE CLIMBER'S NAME. The
     // Delete your account page (LegalView DELETE, "What is kept") has said so since 2026-11-26, and this
     // function deleted those rows anyway: for a field the page only overlays (waypoints, the rappel table,
@@ -74,6 +76,24 @@ serve(async (req) => {
     if (kErr) throw new Error("contributions (keep approved): " + kErr.message);
     const { error: cErr } = await supabase.from("contributions").delete().eq("contributor", uid);
     if (cErr) throw new Error("contributions: " + cErr.message);
+    // KEYED BY EMAIL, so nothing cascades (privacy audit, 2026-12-25). A track the owner approved is the
+    // climb's line now and stays without the climber's name, address or words, as an approved edit does; every
+    // other one goes, and its notification rows with it.
+    const email = userData.user.email;
+    if (email) {
+      const { error: gErr } = await supabase.from("gps_submissions").delete().eq("climber_email", email).neq("status", "approved");
+      if (gErr) throw new Error("gps_submissions: " + gErr.message);
+      const { error: gkErr } = await supabase.from("gps_submissions")
+        .update({ climber_email: null, climber_name: "Anonymous", notes: null, device_type: null }).eq("climber_email", email);
+      if (gkErr) throw new Error("gps_submissions (keep approved): " + gkErr.message);
+      for (const col of ["climber_email", "recipient_email"]) {
+        const { error: nErr } = await supabase.from("gps_notifications").delete().eq(col, email);
+        if (nErr) throw new Error("gps_notifications: " + nErr.message);
+      }
+      const { error: iErr } = await supabase.from("crew_email_invites").delete()
+        .ilike("email", email.replace(/[\\%_]/g, "\\$&")); // the address as the organizer typed it, any case
+      if (iErr) throw new Error("crew_email_invites: " + iErr.message);
+    }
     const { error: dErr } = await supabase.auth.admin.deleteUser(uid);
     if (dErr) throw new Error("auth: " + dErr.message);
     // Read back: a delete that "succeeded" but left the user is the false confirmation this app has

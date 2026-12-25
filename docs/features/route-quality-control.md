@@ -18,6 +18,17 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   - **Take back for area edits**: `withdrawAreaEdit` in `ClimbMatch.jsx` → `withdrawMyFieldEdit` (0611's function takes any of the caller's own waiting field rows).
   - **The row a pencil opens at is always listed.** `GROUPED` keeps a field that `fieldScope` drops when it is the sheet's `scrollTo`: the page draws some sections on data alone (a camp panel on any peak, a stored ways-in list or seasonal-hazard rows on a crag, the rack prompt on a Class 4 scramble, a ropework box), and those pencils opened the sheet at the top with no row for what was tapped. The rappel TABLE's pencil opens `rappelDetail`, not the one-line `rap` beside it.
   - **Does it reach the Review desk?** Yes, both kinds: each is a `contributions` row of kind `field`, status `pending`; `useFieldContributions` (`lib/db-moderation.js`) reads route and area rows in one query and `review/ReviewDesk.jsx` labels an area row *· area*. Approving writes the `routes` or `areas` column.
+- **An edit sends back what it did not change (2026-12-25, `lib/editRows.js`, `check:edit-rows`).** An approved list
+  replaces the column, so each row editor carries the stored keys it has no box for (a rappel's pull note, a way in's
+  objective hazards, a camp's pin), waypoints open with their directions, and an untouched length, height or distance
+  is sent as the exact stored number. Chip fields (hazards, objective hazards) open with what is on file picked, so a
+  tap adds to the list; taking one off is a removal and asks why. Hazards, objective hazards, other names, variations
+  (one per line), essentials, watch-outs and pro tips are sent as LISTS, so a comma inside an item no longer splits it
+  and the database's removal check can count them. A pin with no coordinate is sent without `lat`/`lng`.
+- **What counts as an edit** is `differs()` in `SuggestFix.tsx`: what would be sent is not what is on file. A pitch
+  moved and moved back, or a chip that says what the page says, is not one. `fieldProblem()` names what would have been
+  dropped or refused (a camp or way in with no name, half a coordinate, an Other-details line with no label, a permit
+  link without https://) and holds Submit. Closing with something typed asks *Discard your edits?*.
 - **Every route edit is held for the owner (0382).** A climber's edit on the route page's "Add or fix
   info" sheet is written to `contributions` (kind `field`) with status `pending` and shows nowhere
   until the owner approves it — an empty field and a second climber sending the same value make no
@@ -253,7 +264,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   See `docs/features/maps-and-area-browser.md`.
   **Two more sections** sit beside that table, switched by tabs at the top (owner, 2026-11-23, off the Menu):
   *Trails & GPS tracks* (`GpsSubmissionQueue`, 0397; `review.html#trails`) and *Accessibility reports*
-  (`AccessibilityReportQueue`, 0343/0354; `review.html#access`). Each is the same component the Menu tile
+  (`AccessibilityReportQueue`, 0343/0354; `review.html#access`). *Data requests* (`DataRequestQueue`, 0685; `review.html#datarequests`) sits beside it. Each is the same component the Menu tile
   used to open, so the review calls are unchanged; each tab shows its waiting count from `useAdminQueueCounts`,
   which no longer counts these two into the Menu button's badge. "Open" on a track opens the route in the app in a new tab.
   *Wrong place claims* (`AreaPlacementQueue`, 0372; `review.html#placements`) and *Feedback & ratings* (`AppFeedbackQueue`, 0365;

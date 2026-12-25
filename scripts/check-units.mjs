@@ -46,6 +46,7 @@
 // BANNER AND CAN NEVER READ AS A PASS -- the contract check:a11y-badges' `--only=route` already
 // sets, because a flag that let a partial run look complete would be the false pass this whole
 // file is built to refuse.
+import { carriedKeys } from "../lib/editRows.js";
 import { SEED_ME } from "./lib/seed-climbers.mjs";
 import { build } from "esbuild";
 import { createRequire } from "module";
@@ -1047,8 +1048,8 @@ async function runVariants() {
   // stub: this section measures the distMi/gainFt boundary, and a variant with no `trip` seeds no
   // trip boxes. The trip boxes keep the same lossless rule by carrying their seeded strings in
   // `_tSeed`, and are submitted only in "own trailhead" mode, which this fixture never enters.
-  const seed0 = new Function("route", "itinDraftVal", "blankVar", "tripDraft", "return " + seedExpr + ";");
-  const seed = (route, idv, bv) => seed0(route, idv, bv, () => ({}));
+  const seed0 = new Function("route", "itinDraftVal", "blankVar", "tripDraft", "carriedKeys", "return " + seedExpr + ";");
+  const seed = (route, idv, bv) => seed0(route, idv, bv, () => ({}), carriedKeys);
 
   const storeKey = 'if(f.type==="variants")return (vals.approachVariants||[])';
   const storeAt = src.indexOf(storeKey);
@@ -1215,7 +1216,8 @@ async function runPitches() {
   if (seedEnd < 0) dead("could not bound the routePitches seed");
   const seedExpr = src.slice(seedAt + seedKey.length - seedBody.length, seedEnd + SEED_TAIL.length);
   if (!/\.map\(/.test(seedExpr) || !/lengthM:/.test(seedExpr)) dead("the seed is not the map-over-pitchDetail shape this section reads");
-  const seed = new Function("route", "uLenN", "blankPitch", "return " + await stripTypes(seedExpr, { expression: true }) + ";");
+  const seed0 = new Function("route", "uLenN", "blankPitch", "carriedKeys", "return " + await stripTypes(seedExpr, { expression: true }) + ";");
+  const seed = (route, uLenN, bp) => seed0(route, uLenN, bp, carriedKeys);
 
   const storeKey = 'if(f.type==="pitches")return (vals.pitchDetail||[])';
   const storeAt = src.indexOf(storeKey);

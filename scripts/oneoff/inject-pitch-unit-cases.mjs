@@ -32,7 +32,7 @@ const abs = path.join(ROOT, "src", "components", "SuggestFix.tsx");
 const sum = () => crypto.createHash("sha1").update(fs.readFileSync(abs)).digest("hex");
 
 const SEED = 'lengthM:p.lengthM!=null?uLenN(p.lengthM) as number:""';
-const STORE = "const _len=uLenIn(p.lengthM),_bolts=parseInt(p.bolts as string,10);";
+const STORE = "const _len=p._len&&String(p.lengthM)===p._len.txt?p._len.v:uLenIn(p.lengthM),_bolts=parseInt(p.bolts as string,10);";
 
 // PR59: the pitch editor and the rappel editor now both sit in SuggestFix.tsx and spell the length label and
 // placeholder identically, and check-units tests the SOURCE with one regex over everything, so reverting only the
