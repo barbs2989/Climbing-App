@@ -61,9 +61,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import RouteDetail from ${JSON.stringify(path.join(ROOT, "RouteDetail.jsx"))};
 export * from ${JSON.stringify(path.join(ROOT, "lib", "alpineConditions.js"))};
 export { flagText, forecastPoint, KIND_LABEL } from ${JSON.stringify(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))};
+export { backupCandidates, dryWeek, drierPeaks } from ${JSON.stringify(path.join(ROOT, "lib", "backupPeaks.js"))};
 export { planTimes } from ${JSON.stringify(path.join(ROOT, "lib", "planTimes.js"))};
 export { CRAG_SCORE_DISCIPLINES, monthlyClimate } from ${JSON.stringify(path.join(ROOT, "lib", "conditionsScore.js"))};
-export { fetchAlpineClimate, nwsHeightShiftF, visibilityInMetres, heightRead, shiftToHeight, freeAirSeries, freeAirMiddle, onHours, trueHeightUrl, atTrueHeight, frozenToSnow, capSnowToWater, snowCapRatio, zoneLocalTimes, NBM_TOP_M } from ${JSON.stringify(path.join(ROOT, "lib", "forecast.js"))};
+export { fetchDryWeeks, fetchAlpineClimate, nwsHeightShiftF, visibilityInMetres, heightRead, shiftToHeight, freeAirSeries, freeAirMiddle, onHours, trueHeightUrl, atTrueHeight, frozenToSnow, capSnowToWater, snowCapRatio, zoneLocalTimes, NBM_TOP_M } from ${JSON.stringify(path.join(ROOT, "lib", "forecast.js"))};
 export { clockOf } from ${JSON.stringify(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))};
 export { __set_UNITS, tickTypesFor, NONCOMPLETION_TICKS } from ${JSON.stringify(path.join(ROOT, "ClimbMatchCore.jsx"))};
 export { inGeometry, zoneFor, avyReading, DANGER_NAME } from ${JSON.stringify(path.join(ROOT, "lib", "avalanche.js"))};
@@ -711,6 +712,24 @@ eq("...and with no height on file it asks for none, rather than inventing one", 
 eq("a snow route mounts the season section", /Climate at the top/.test(glHtml), true);
 eq("a failed climate read says it says nothing about the season", /st\.error\) return[\s\S]{0,300}Couldn’t load the climate\. This says nothing about the season\./.test(card), true);
 eq("...and the season says where it was read and that it is a guide, not a forecast", /"Averages for " \+ m\.years \+ " at "[\s\S]{0,160}a guide to the season, not a forecast\./.test(card), true);
+// DRY DAYS (climbable.day audit, 2026-12-24). 0.1 in is a wet day, 0.09 a dry one; the share is of the month's own days.
+const DRYA = { daily: Object.assign({}, ARCH.daily, { precipitation_sum: ARCH.daily.time.map((t) => (+t.slice(5, 7) === 7 ? 0.09 : +t.slice(8) <= 14 && t.slice(5, 7) === "02" ? 0 : 0.1)) }) };
+eq("a month's dry share counts days UNDER 0.1 in", (() => { const m = A.monthlyClimate(DRYA).months; return [m[6].dryPct, Math.round(m[1].dryPct), m[0].dryPct]; })(), [100, 50, 0]);
+// DRIER PEAKS NEARBY: which peaks, which days, and the order.
+const pk = (id, dLat, x) => Object.assign({ id, name: id, lat: 48 + dLat, lng: -121, elevation_ft: 8000, disciplines: ["alpine"] }, x);
+eq("a backup is a mountain climb 12 to 60 mi off, one per neighbourhood, nearest first",
+  A.backupCandidates({ lat: 48, lng: -121 }, [pk("far", 1), pk("b", 0.5), pk("too-near", 0.1), pk("a", 0.2), pk("beside-a", 0.21), pk("boulder", 0.8, { disciplines: ["bouldering"] })]).map((p) => p.id), ["a", "b"]);
+const wk = (at) => { const time = [], precipitation = []; for (let i = 0; i < 168; i++) { time.push(Date.UTC(2026, 0, 5) / 1000 + i * 3600); precipitation.push(at[i] === undefined ? 0 : at[i]); } return { utc_offset_seconds: 0, hourly: { time, precipitation } }; };
+eq("rain stamped at midnight belongs to the evening before", A.dryWeek(wk({ 24: 0.2 })).days.map((d) => d.dry), [false, true, true, true, true, true, true]);
+eq("a missing hour is no reading, never a dry day", A.dryWeek(wk({ 30: null })), null);
+const W = (dry, inch) => ({ dry, inch, days: [] });
+eq("only peaks with MORE dry days are listed: dry days, then less rain, then nearer",
+  A.drierPeaks(W(3, 1), [{ id: "same", mi: 1, week: W(3, 0) }, { id: "gap", mi: 1, week: null }, { id: "c", mi: 9, week: W(5, 1) }, { id: "b", mi: 8, week: W(5, 1) }, { id: "a", mi: 50, week: W(5, 0.2) }, { id: "top", mi: 60, week: W(7, 0) }]).map((r) => r.id), ["top", "a", "b", "c"]);
+globalThis.fetch = (u) => { asked.push(String(u)); return Promise.resolve({ ok: true, json: () => Promise.resolve([wk({})]) }); };
+const short = await A.fetchDryWeeks([{ lat: 48, lng: -121, elevFt: 9000 }, { lat: 48.5, lng: -120, elevFt: null }]).then(() => "ok", () => "refused");
+globalThis.fetch = realFetch;
+eq("a height not on file is asked as nan, and fewer answers than points is refused, not lined up wrong", [/elevation=2743,nan&/.test(asked[asked.length - 1]), short], [true, "refused"]);
+eq("a failed comparison says nothing about the weather", /Couldn’t compare the peaks\. This says nothing about their weather\./.test(card), true);
 // MODELS DISAGREE. One day, three of the six models, every hour the same value per model (three: the range is untrimmed).
 const SPD = (gusts, highs, fls) => {
   const time = [], H = { time }, t0 = Date.UTC(2026, 0, 15) / 1000;

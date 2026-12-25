@@ -11,6 +11,7 @@ import { reportFreshness, recentOutcomes, BOX, clockOf, sunPins, groundFt, KIND_
 import ReportFreshness from "../src/components/ReportFreshness.tsx";
 import OutcomesSection from "../src/components/OutcomesSection.tsx";
 import SeasonSection from "../src/components/SeasonSection.tsx";
+import BackupPeaks from "../src/components/BackupPeaks.tsx";
 import SnowSection from "../src/components/SnowSection.tsx";
 import AvalancheSection from "../src/components/AvalancheSection.tsx";
 import StreamsSection from "../src/components/StreamsSection.tsx";
@@ -49,7 +50,7 @@ export function forecastMidPoint(route, pt) {
    "Aspect and sun needs to be near shade map"). seasonEl: the route's one SEASON section, drawn right after CLIMATE AT
    THE TOP (owner, 2026-12-16: "Climate by month needs to be near season"). Both draw even when the card has nothing
    else to say, so neither is lost. */
-export default function AlpineConditionsCard({ route, mtn, calc, activity, reportsUnavailable, aspectEl = null, seasonEl = null, forecastEl = null }) {
+export default function AlpineConditionsCard({ route, mtn, calc, activity, reportsUnavailable, aspectEl = null, seasonEl = null, forecastEl = null, onOpenArea = undefined }) {
   /* Read as of TODAY: a route whose usual line melts out (routes.snow_free_from, lib/terrain.js snowFreeOn) is a dry
      route past that date, so it loses its snow and glacier flags then and keeps them before. The card covers this
      week, so today's date stands for all seven days. */
@@ -70,6 +71,8 @@ export default function AlpineConditionsCard({ route, mtn, calc, activity, repor
     <ForecastBox route={route} calc={calc} kind={kind} terrain={terrain} pt={pt} mid={mid} />
     {forecastEl ? <div style={{ marginTop: ROUTE_GAP }}>{forecastEl}</div> : null}
     {aspectEl ? <div style={{ marginTop: ROUTE_GAP }}>{aspectEl}</div> : null}
+    {/* A backup for a wet week, on a climb that goes up a mountain (an ice or mixed crag is picked for its ice, not a dry day). */}
+    {pt && kind !== "waterfall" && kind !== "cragmixed" ? <div style={{ ...BOX, marginTop: ROUTE_GAP }}><BackupPeaks pt={pt} onOpenArea={onOpenArea} /></div> : null}
     {pt ? <div style={BOX}>
       {avyOn ? <AvalancheSection pt={pt} /> : null}
       <div style={{ marginTop: avyOn ? ROUTE_GAP : 0 }}><SnowSection pt={pt} /></div>
