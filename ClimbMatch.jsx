@@ -130,7 +130,7 @@ import { deleteLogEntry } from "./lib/deleteLogEntry.js";
 import { saveChange, saveFailedText, isConnectionFailure } from "./lib/save.js";
 import { useNewAlerts, groupReqAlertId, newBox, newFirst } from "./lib/newAlerts.js";
 import { agreedState, alertStateDirty, mergeAlertState, newestFirst } from "./lib/alertState.js";
-import { useAlertRefresh } from "./lib/alertRefresh.js";
+import { useAlertRefresh, useOpenCrewsRefresh } from "./lib/alertRefresh.js";
 import NewTag from "./src/components/NewTag.tsx";
 import ManageAreasSheet from "./src/components/ManageAreasSheet.tsx";
 import PrivacySheet from "./src/components/PrivacySheet.tsx";
@@ -330,7 +330,7 @@ export default function App(){
      crews and a crew a real climber created could be found by nobody, on the screen whose entire
      purpose is finding one. The row carries ids, so the route name and the organiser are resolved
      the way every other real-identity surface resolves them, never against the old sample climbers. */
-  const crewListQ=useCrewListings();
+  const crewListQ=useCrewListings();useOpenCrewsRefresh(USE_DB&&(tab==="discover"||!!selRoute));
   const crewListingsUnavailable=!!(USE_DB&&crewListQ&&crewListQ.isError)/* signed out too: the listings read runs for a guest, and a guest on Crews › Find read a failed one as "No open crews here yet" (audit 2026-12-09) */;
   const _openCrewRows=useMemo(function(){
     var rows=(crewListQ.data||[]);

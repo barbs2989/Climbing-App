@@ -73,6 +73,7 @@ try {
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 180000 });
   await phone("riley"); await Promise.all([phone("sam"), phone("toni"), phone("uma")]);
 
+  const t0 = Date.now();
   console.log("\n1. Riley finds Sam at Index and starts a session with them");
   await findAtIndex("riley");
   ok("Sam's card offers a session at Index itself", await waitText("riley", /Sam Walker/) );
@@ -99,6 +100,7 @@ try {
   await btn("sam", /Accept/).first().click();
   ok("the only thing left is Sam's own day", await waitText("sam", /1 day proposed · waiting on you(?! and)/), await text("sam"));
 
+  console.log(`      (${Math.round((Date.now() - t0) / 1000)} s after the phones opened)`);
   console.log("\n3. Toni asks to join and is let in; Uma asks and is turned down");
   for (const t of ["toni", "uma"]) { await findAtIndex(t); await btn(t, "Request to join crew").first().click(); ok(`${t}: asked`, await waitText(t, /Requested/)); }
   await P.riley.reload({ waitUntil: "domcontentloaded" }); await btn("riley", "Crews").last().click({ timeout: 120000 });
@@ -112,7 +114,8 @@ try {
 
   console.log("\n4. Only the organizer is offered an invite");
   await findAtIndex("toni");
-  ok("Toni, a member, sees Uma but no '+ Invite Uma to Index'", /Uma Walker/.test(await text("toni")) && !/\+ Invite Uma to Index/.test(await text("toni")));
+  ok("Toni, a member, sees Uma's card", await waitText("toni", /Uma Walker[\s\S]*Plan a session at Index/), await text("toni")); await sleep(4000);
+  ok("...with no '+ Invite Uma to Index'", !/\+ Invite Uma to Index/.test(await text("toni")));
   await findAtIndex("riley");
   ok("Riley, the organizer, does (control)", await waitText("riley", /\+ Invite Uma to Index/), await text("riley"));
   await btn("riley", "+ Invite Uma to Index").click(); await btn("riley", /^Send/).last().click(); await sleep(3000);
@@ -124,6 +127,8 @@ try {
   ok("no page error and no refused crew write", !errs.length, errs.join(" | "));
 } catch (e) {
   fail++; console.log("FAIL  the walk stopped: " + e.message.slice(0, 400));
+  if (made.length) console.log("      listed: " + JSON.stringify((await svc(`crew_listings?created_by=in.(${made})&select=id,area_id,dates,cap`)).json).slice(0, 400));
+  for (const t in P) { const x = await text(t).catch(() => ""); const at = x.search(/open crews/i); console.log(`      ${t}: ${x.slice(at < 0 ? 0 : at, (at < 0 ? 0 : at) + 350).replace(/\s+/g, " ")}`); }
   for (const t in P) await P[t].screenshot({ path: path.join(OUT || process.env.CLAUDE_JOB_DIR || "/tmp", `stopped-${t}.png`) }).catch(() => {});
 } finally {
   if (browser) await browser.close().catch(() => {});
