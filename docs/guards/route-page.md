@@ -75,6 +75,24 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   to anchor on; it accepts "Rock" or "Rock & drying", and FAILS if the standalone ROCK section is drawn beside it
   (injected by un-gating `cragFactsEl("cond")` in RouteDetail: trad and sport both failed).
   - **Reports owns the reports (2026-12-16).** For every crag and alpine discipline, a route with two reports must list both and *Been here lately?* on Reports (sub-tab `conditions`), show none of them on Conditions (`forecast`), and carry the tab bar's report count beside Reports. Added after the split from Conditions (#4472) shipped with the count still on Conditions: no guard looked, and a code review caught it. Injected back, the bug fails 9 assertions.
+- **`check:stored-facts-shown`** pins four readers added by the 2026-12-25 "stored but not shown" audit: the Location
+  row on a mountain, ice or mixed route (595 routes stored one; `TechStats` built the row only in its crag branch), the
+  when-to-go note (`best_season`) under a best window (819 routes held both and showed only the window), a rope note that
+  states none of ROPEWORK's three facts (the card said "No ropework notes yet" over it on 11 routes), and the facts and
+  way in a region stores (660 regions hold a parking pin; only a crag, peak or wall drew Getting there). It also runs
+  `lib/locationText.js`: a `location` that only names the route's area path ("Concord Tower, Liberty Bell Group,
+  Washington", about 1,200 mountain routes) is not printed.
+  **What it cannot see:** a column with no reader at all. For that, rerun the sweep it came from:
+  `node scripts/oneoff/sweep-stored-but-not-shown.mjs PICK.json OUT.json` draws real climbs from the nightly snapshot on
+  all seven tabs, closed and with every fold open, and lists each stored text path whose words never appear.
+  **Measured non-findings, do not re-derive:** a pitch's belay and anchor show when its row is tapped open (the row's open
+  state is an index, so the sweep's fold pass does not open it); `descent` and `descent_text` show the longer one
+  (`descentBeta`); `pro_needs` is the rack source only when `rack_items` and `detailed_rack` are empty; `turnaround`,
+  `bail`, `corrections`, `verif`, `data_quality` and `difficulty` have no reader by owner decision.
+  **Traps met building the sweep:** forcing every `useState(false)` open also mounts pop-ups, which call
+  `document.body` and crash the whole render, so every folded field read as "nowhere" until portals were stubbed; and
+  the panels App hands the page (`partnerReqPanel`, `condPanels`, `safetyPanels`, `crowdsPanel`) must be passed in or
+  their columns read as unshown.
 - **`check:approach-section`** renders the real `RouteDetail` and pins that the Plan tab has
   **one** APPROACH section. There used to be two: "APPROACHES · N ways in" (`approach_variants`)
   and, under it, a separate APPROACH box holding the `approach` paragraph, which read as a third

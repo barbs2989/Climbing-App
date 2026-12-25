@@ -129,8 +129,10 @@ function MissingFactTile({ label, field, onEdit, C, instead }) {
 const PLACEHOLDER_PARKING = ["Trailhead", "Parking"];
 // `cragParking`: the name of the crag above whose parking this wall uses (Getting there draws it), or null. Without it the
 // card said a wall's parking was "Not on file yet" while Getting there, on the same page, named the lot (audit, 2026-12-25).
-/** @param {{ area: any, C: any, uElev?: any, onEdit?: any, loggedMonths?: number[] | null, cragParking?: string | null }} props */
-export function AreaFactsCard({ area, C, uElev, onEdit, loggedMonths, cragParking = null }) {
+// `storedOnly`: an area above the crags (a region or range) that holds a fact of its own shows what is on file and asks
+// for nothing: its page has no editor, so a "missing" tile there would be an Add that opens nothing.
+/** @param {{ area: any, C: any, uElev?: any, onEdit?: any, loggedMonths?: number[] | null, cragParking?: string | null, storedOnly?: boolean }} props */
+export function AreaFactsCard({ area, C, uElev, onEdit, loggedMonths, cragParking = null, storedOnly = false }) {
   // facts: [label, value, field] on file. missing: [label, field] -- EVERY fact the card knows is listed, on file or
   // not (owner, 2026-11-25), each with the AREA_EDIT_FIELDS key its Add opens. check:area-page-honest reads both.
   const facts = [], missing = [];
@@ -144,8 +146,10 @@ export function AreaFactsCard({ area, C, uElev, onEdit, loggedMonths, cragParkin
   if ((area.parking_lat != null && area.parking_lng != null) || parkName) facts.push(["Parking", parkName || "Pinned on the map", "parking_pin"]); else missing.push(["Parking", "parking_pin"]);
   const season = Array.isArray(area.season_months) && area.season_months.length ? area.season_months : null;
   if (!season) missing.push(["Season", "season_months"]);
+  if (storedOnly) missing.length = 0;
+  if (storedOnly && !facts.length && !season) return null;
   // The pencil opens at the first fact still missing, else at the first one on file.
-  const pencilAt = missing.length ? missing[0][1] : facts[0][2];
+  const pencilAt = missing.length ? missing[0][1] : facts.length ? facts[0][2] : "season_months";
   return <div style={card(C)}>
     <div style={headRow}><Head C={C}>Area facts</Head>{onEdit ? <EditIconButton C={C} onClick={() => onEdit(pencilAt)} title={"Edit the facts about " + area.name} /> : null}</div>
     {facts.length ? <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 8 }}>
