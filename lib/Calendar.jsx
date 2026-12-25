@@ -6,7 +6,7 @@
 // event the group. One timeline under day headers, from today on, read from lib/calendarAgenda.js;
 // the month grid above it (website AND phone) reads the same list. Nothing is created here: the
 // "+ Create an event" button left with this redesign (events are a group's, made on its Events tab).
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { glowCard } from "./accents.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { clickable } from "./clickable";
@@ -15,7 +15,7 @@ import Lbl from "../src/components/Lbl.tsx";
 import ActionIcon from "../src/components/ActionIcon.tsx";
 import DiscBadges from "../src/components/DiscBadges.tsx";
 import { POP_BACK } from "./popupChrome.js";
-import { useWideScreen } from "./wideLayout.js";
+import { HEAD_H, ZOOM, useWideScreen } from "./wideLayout.js";
 import MonthGrid from "./MonthGrid.jsx";
 import Chevron from "../src/components/Chevron.tsx";
 import EmptyState from "../src/components/EmptyState.tsx";
@@ -37,10 +37,26 @@ function EventDate({ e, date }) {
   return <div style={{ flexShrink: 0, width: 46, textAlign: "center", borderRadius: 8, overflow: "hidden", border: "1px solid " + C.border }}><div style={{ background: e.accent || C.actionSolid, color: C.onBright, fontSize: 11, fontWeight: 800, letterSpacing: 0.4, padding: "2px 0", textTransform: "uppercase" }}>{MON[(+dd[1]) - 1]}</div><div style={{ fontSize: 18, fontWeight: 800, background: C.surface, padding: "3px 0" }}>{+dd[2]}</div></div>;
 }
 
+/* ON THE WEBSITE THE CALENDAR IS THE PAGE (owner, 2026-12-24: "you can only scroll if you are in the middle of
+   the page"). It was the phone's fixed box laid over the column, scrolling inside itself, so the wheel over
+   either side panel, the margins or the header moved nothing. Drawn in the page's own flow, as Help is, the
+   WINDOW scrolls it, from wherever the mouse is. This hook opens it at its top, and closes onto the top of the
+   page behind, as before: that page left the document, so its scroll offset went with it. The Menu that opened
+   it may still have <body> pinned (lib/dialogA11y.js), where the offset to restore is held in body.top. */
+function useOwnPageScroll(on) {
+  useEffect(() => {
+    if (!on) return undefined;
+    if (document.body.style.position === "fixed") document.body.style.top = "0px";
+    window.scrollTo(0, 0);
+    return () => window.scrollTo(0, 0);
+  }, [on]);
+}
+
 export default function Calendar({ items, unavailable, targetsUnavailable, loading, onClose, onOpenCrew, onOpenEvent, onOpenRoute, memberName }) {
   /* A real crew member's id is a uuid, which the old sample climbers never matched -- so this read "You, Climber". App resolves members (crewMemberById) and passes the name in; nobody is named when it cannot. */
   const nm = (id) => id === 0 ? "You" : ((memberName && memberName(id)) || null);
   const wide = useWideScreen();
+  useOwnPageScroll(wide);
   const [day, setDay] = useState(null);
   const all = items || [];
   const shown = day ? all.filter((x) => x.date === day || (x.kind === "tentative" && (x.also || []).indexOf(day) >= 0)) : all;
@@ -93,8 +109,8 @@ export default function Calendar({ items, unavailable, targetsUnavailable, loadi
     </div>;
   };
 
-  return (<div style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1100, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto",boxSizing:"border-box" }}>
-    <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(12px + env(safe-area-inset-top)) 16px 12px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}><button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button><div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Calendar</div></div>
+  const page = <>
+    <div style={{ position: "sticky", top: wide ? HEAD_H / ZOOM : 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(12px + env(safe-area-inset-top)) 16px 12px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}><button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button><div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Calendar</div></div>
     <div style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 40px", color: C.text }}>
       {/* A failed crews read is NOT an empty calendar (review 2026-12-09): say so above whatever did load, in the rail's words. */(unavailable || targetsUnavailable) ? <div role="status" style={{ marginBottom: 14, padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.amber, background: C.amberBg, color: C.amber, fontSize: 13, lineHeight: 1.45 }}>{unavailable && targetsUnavailable ? "Couldn’t load your crew days or target days just now. Some may be missing below." : unavailable ? "Couldn’t load your crew days just now. Crew climbs may be missing below." : "Couldn’t load your target days just now. Target days may be missing below."}</div> : null}
       {all.length ? <MonthGrid items={all} compact={!wide} day={day} onPickDay={setDay} onOpenCrew={onOpenCrew} onOpenEvent={onOpenEvent} onOpenRoute={onOpenRoute} /> : null}
@@ -106,5 +122,7 @@ export default function Calendar({ items, unavailable, targetsUnavailable, loadi
       {others.length ? <div style={{ marginTop: 10 }}><div style={{ fontFamily: FONT_DISPLAY, fontSize: 16, lineHeight: 1.15, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 8 }}>Other events</div>{others.map((x) => eventRow(x, false))}</div> : null}
       {anyFirm ? <div style={{ marginTop: 8, fontSize: 11.5, color: C.textMuted, display: "flex", alignItems: "center", gap: 8 }}><span style={{ flexShrink: 0, display: "inline-flex" }}><ActionIcon name="info" size={15} color={C.textMuted} /></span><span>ClimbMatch doesn’t send reminders.</span></div> : null}
     </div>
-  </div>);
+  </>;
+  if (wide) return <div data-cm-calendar-page="" style={{ zoom: ZOOM, background: C.bg }}>{page}</div>;
+  return (<div style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1100, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto",boxSizing:"border-box" }}>{page}</div>);
 }

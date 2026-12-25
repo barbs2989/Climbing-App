@@ -197,7 +197,7 @@ room for side-panel ads later. The phone app keeps its own look.
   - **☰ Menu** fills the whole window, as on a phone, with its content centred in a 720px column.
   - **Full-screen views are pages.** Every view that covers the phone screen (Calendar, Messages, Edit
     profile, a group, an event, Settings' sub-pages, Best day, Manage areas, Terms…) is drawn in the
-    page column under the top bar, so the top bar, sidebar and rail stay usable; the sidebar, the
+    page column under the top bar, so the top bar, sidebar and rail stay usable (Help and the Calendar are drawn in the page's flow, so the window scrolls them; the others are fixed boxes that scroll inside themselves); the sidebar, the
     wordmark, the search, ★, the avatar, Calendar and Messages leave an open page first
     (`_closePages`); the Menu opens above an open page. Settings itself stays a small window, and hides while one of its pages is open.
   - **Route pages** (see route-page.md): breadcrumb, facts beside a photo, and at 1280px+ the route
@@ -219,6 +219,12 @@ room for side-panel ads later. The phone app keeps its own look.
     made on a group's Events tab); the note reads only "ClimbMatch doesn't send reminders." Before this
     the page took `upcomingClimbs`, which also carries a crew waiting on you to pick a day, and drew every
     row as *Ready*.
+  - **On the website the Calendar scrolls with the window** (owner, 2026-12-24: "you can only scroll if you are in
+    the middle of the page"): it is drawn in the page's own flow, as Help is, not as a fixed box that scrolls
+    inside itself, so the wheel works over the side panels, the margins and the header too, and so do the
+    window's scroll bar and the Page Down / End keys. Its title bar sticks under the site header. `useOwnPageScroll`
+    (`lib/Calendar.jsx`) opens it at its top, and ← Back lands at the top of the page behind. The phone keeps
+    the full-screen box.
   - **The month view** (`MonthGrid`), above the timeline on the website AND the phone, draws the same list:
     filled = firm (settled crew day, event you are going to), dashed = not settled (every proposed day of a
     forming crew, an event you are not going to), a dot = a target day. The website shows two titled entries
