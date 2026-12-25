@@ -25,7 +25,7 @@ export interface PeakPickerProps {
 const LIM = 40;
 export default function PeakPicker({ C, value, onPick, savedPeaks, label }: PeakPickerProps) {
   const [q, setQ] = useState("");
-  const searchQ = useCatalogAreaSearch(USE_DB ? q : "", LIM);
+  const searchQ = useCatalogAreaSearch(USE_DB ? q : "", LIM, "peak");
   const dbHits: PeakHit[] = ((searchQ.data && searchQ.data.rows) || []).filter((a: PeakHit) => a && a.id && a.area_type === "peak");
   const seedHits: PeakHit[] = !USE_DB && q.trim().length >= 2 ? MOUNTAINS.filter((m) => m.areaType === "peak" && (m.name || "").toLowerCase().includes(q.trim().toLowerCase())).slice(0, 12).map((m) => ({ id: String(m.id), name: m.name, area_type: "peak" })) : [];
   const hits = seedHits.concat(dbHits.filter((d) => !seedHits.some((x) => (x.name || "").toLowerCase() === (d.name || "").toLowerCase())));

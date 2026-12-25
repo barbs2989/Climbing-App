@@ -24,7 +24,7 @@ import { BTN_LG, SOLID_FILL } from "./buttonStyles.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { USE_DB } from "./supabase";
 import { POP_BACK, POP_CLOSE, POP_REMOVE } from "./popupChrome.js";
-import { UNLISTABLE_AREA_TYPES, removePartnerArea, removeRouteListing, savePartnerArea, useAreaCardsByIds, useAreaChildren, useCatalogAreaSearch } from "./db";
+import { UNLISTABLE_AREA_TYPES, removePartnerArea, removeRouteListing, savePartnerArea, useAreaCardsByIds, useAreaTrailsByIds, useAreaChildren, useCatalogAreaSearch } from "./db";
 import { discLabel } from "./discLabels.js";
 import { dayText, C, CRAG_CATS, SL, haptic, localYmd } from "../ClimbMatchCore.jsx";
 import { ALPINE_COND_DISCIPLINES } from "./alpineConditions.js";
@@ -34,6 +34,8 @@ import SwipeHint from "../src/components/SwipeHint.tsx";
 import { phoneX } from "./srOnly.js";
 import Chevron from "../src/components/Chevron.tsx";
 import { useWideScreen } from "./wideLayout.js";
+import { placeWhere } from "./placeWhere.ts";
+import { clickable } from "./clickable.js";
 
 const TYPE_LABEL = { state: "State", region: "Region", range: "Range", canyon: "Canyon", crag: "Crag", wall: "Wall", peak: "Peak", boulder: "Boulder", sector: "Sector" };
 // How many SUGGESTED areas the dropdown offers (it is folded, so a long list costs nothing until opened).
@@ -85,7 +87,7 @@ function AreaFinder({ listed, onPick, chain, setChain }) {
   </div>;
 }
 
-export default function MyPartnerAreas({ uid, listings, listingsError, prefill, discoverable, onOpenPrivacy, onClose, notify, suggestFrom, routeListings, routeListingsError }) {
+export default function MyPartnerAreas({ uid, listings, listingsError, listingsLoading, onRetry, onOpenArea, onOpenRouteFind, prefill, discoverable, onOpenPrivacy, onClose, notify, suggestFrom, routeListings, routeListingsError, routeListingsLoading }) {
   /* OPENED ON ONE LISTING (a chip under Partners › My areas, review 2026-11-18): Back, Escape and Save return to Partners, where you came from. They used to drop you on the full Listed areas list, one more screen to leave. */
   const direct = !!(prefill && prefill.areaId);
   const leaveDraft = () => { if (direct) onClose(); else setDraft(null); };
@@ -99,6 +101,12 @@ export default function MyPartnerAreas({ uid, listings, listingsError, prefill, 
   const hitTotal = (searchQ.data && searchQ.data.total) || 0;
   const qOk = q.trim().length >= 2;
   const listed = useMemo(() => new Set((listings || []).map((l) => l.areaId)), [listings]);
+  /* YOUR LISTINGS ARE KNOWN only once the read has answered (audit 2026-12-25). Until then the screen may not say you are listed
+     nowhere, and may not open the form: a listing you already have would open blank, and Save would write the blank over it. */
+  const known = !listingsLoading && !listingsError;
+  /* WHERE EACH ONE IS, ending with its state, as Logbook › Saved says it: two listings called "Main Wall" read the same without it. */
+  const trailsQ = useAreaTrailsByIds(USE_DB ? [...listed] : [], { keep: true });
+  const whereOf = (id) => { const t = (trailsQ.data || {})[id]; return t && t.length && t[0].state ? placeWhere(t.map((x) => x.name)) : ""; };
   // SUGGESTED FROM YOUR CLIMBS: the areas the climber's own logged and saved climbs sit in, and the areas they saved,
   // each carrying WHY (suggestWhy). A wall is too fine a place to find a partner at, so it is offered as its crag (its
   // reasons merged into the crag's); a peak is offered as itself (0456). An area already listed is not offered again.
@@ -128,7 +136,7 @@ export default function MyPartnerAreas({ uid, listings, listingsError, prefill, 
   const now = new Date(), today = localYmd(now);
   const wk1 = weekendFrom(now, 0), wk2 = weekendFrom(now, 1);
 
-  useEffect(() => { if (!prefill || !prefill.areaId) return; const ex = (listings || []).find((l) => l.areaId === prefill.areaId); startEdit(ex || { areaId: prefill.areaId, name: prefill.name, areaType: prefill.areaType, disciplines: prefill.disciplines || [] }); }, [prefill && prefill.areaId]); // eslint-disable-line react-hooks/exhaustive-deps -- re-run only when the prefilled AREA changes
+  useEffect(() => { if (!known || !prefill || !prefill.areaId) return; const ex = (listings || []).find((l) => l.areaId === prefill.areaId); startEdit(ex || { areaId: prefill.areaId, name: prefill.name, areaType: prefill.areaType, disciplines: prefill.disciplines || [] }); }, [prefill && prefill.areaId, known]); // eslint-disable-line react-hooks/exhaustive-deps -- re-run only when the prefilled AREA changes, or the listings land
 
   function startEdit(l) {
     const ff = l.freeFrom || "", ft = l.freeTo || "";
@@ -141,6 +149,7 @@ export default function MyPartnerAreas({ uid, listings, listingsError, prefill, 
     if (!draft || busy) return;
     if ((draft.freeFrom && !draft.freeTo) || (!draft.freeFrom && draft.freeTo)) { notify && notify("Pick both days of the window, or choose Any time"); return; }
     if (draft.freeFrom && draft.freeTo && draft.freeTo < draft.freeFrom) { notify && notify("The window ends before it starts"); return; }
+    if (draft.freeTo && draft.freeTo < today) { notify && notify("Those dates have passed — pick new ones, or choose Any time"); return; }
     setBusy(true);
     try { await savePartnerArea(uid, { areaId: draft.areaId, disciplines: draft.disciplines, freeFrom: draft.freeFrom || null, freeTo: draft.freeTo || null, note: draft.note }); haptic && haptic("light");
       // Opened FOR this place (List me at <crag> on a route or area page): back to that page, not on into the
@@ -180,7 +189,8 @@ export default function MyPartnerAreas({ uid, listings, listingsError, prefill, 
         {draft ? <div>
           <div style={{ ...card, padding: "12px 16px", marginBottom: 6 }}>
             <div style={{ fontSize: 16, fontWeight: 800, color: C.text }}>{draft.name}</div>
-            <div style={{ fontSize: 12.5, color: C.textMuted, marginTop: 2 }}>{[draft.areaType ? (TYPE_LABEL[draft.areaType] || draft.areaType) : "", draft.parentName || ""].filter(Boolean).join(" · ") || "Area"}</div>
+            <div style={{ fontSize: 12.5, color: C.textMuted, marginTop: 2 }}>{[draft.areaType ? (TYPE_LABEL[draft.areaType] || draft.areaType) : "", (editing && whereOf(draft.areaId) ? "in " + whereOf(draft.areaId) : draft.parentName) || ""].filter(Boolean).join(" · ") || "Area"}</div>
+            {editing && onOpenArea ? <button type="button" onClick={() => onOpenArea(draft.areaId)} style={{ background: "none", border: "none", padding: "12px 0 0", minHeight: 36, color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", textAlign: "left" }}>{"Open its page on Climbs ›"}</button> : null}
           </div>
           <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 6, lineHeight: 1.5 }}>Climbers who search here, inside it, or across a wider area that contains it will see you.</div>
           <SL>What you climb here</SL>
@@ -193,7 +203,7 @@ export default function MyPartnerAreas({ uid, listings, listingsError, prefill, 
             {[["any", "Any time"], ["wk1", "This weekend · " + fmtDay(wk1.freeFrom)], ["wk2", "Next weekend · " + fmtDay(wk2.freeFrom)], ["dates", "Pick dates"]].map(([k, lab]) => <button key={k} aria-pressed={draft.pick === k} onClick={() => pickWindow(k)} style={pill(draft.pick === k)}>{lab}</button>)}
           </div>
           {draft.pick === "dates" ? <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8 }}><span style={{ fontSize: 12, color: C.textMuted }}>From</span><input type="date" aria-label="Free from" min={today} value={draft.freeFrom} onChange={(e) => setDraft({ ...draft, freeFrom: e.target.value, freeTo: draft.freeTo && draft.freeTo >= e.target.value ? draft.freeTo : e.target.value })} style={{ ...field, flex: 1 }} /><span style={{ color: C.textMuted }}>to</span><input type="date" aria-label="Free until" min={draft.freeFrom || today} value={draft.freeTo} onChange={(e) => setDraft({ ...draft, freeTo: e.target.value })} style={{ ...field, flex: 1 }} /></div> : null}
-          <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 4 }}>{draft.pick === "any" ? "You stay listed until you remove it." : (draft.freeFrom && draft.freeTo ? windowText(draft) + "." : "Pick the first and last day.")}</div>
+          <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 4 }}>{draft.pick === "any" ? "You stay listed until you remove it." : (draft.freeFrom && draft.freeTo ? (draft.freeTo < today ? "Those dates have passed. Pick new ones, or choose Any time." : windowText(draft) + ".") : "Pick the first and last day.")}</div>
           <SL>A line for partners (optional)</SL>
           <input value={draft.note} maxLength={140} onChange={(e) => setDraft({ ...draft, note: e.target.value })} placeholder="e.g. Looking for a rope gun on weekends" aria-label="Note for partners" style={{ ...field, marginBottom: 4 }} />
           <div style={{ fontSize: 11.5, color: C.textMuted, textAlign: "right", marginBottom: 16 }}>{(draft.note || "").length}/140</div>
@@ -201,6 +211,9 @@ export default function MyPartnerAreas({ uid, listings, listingsError, prefill, 
           {/* Apart from Save (owner, 2026-11-18: "too close together"): 10px under the save button put a thumb aimed at Save on the one tap that deletes the listing. A rule and 28px either side of it now. */}
           {editing ? <div aria-hidden="true" style={{ height: 1, background: C.border, margin: "28px 0" }} /> : null}
           {editing ? <button onClick={() => remove({ areaId: draft.areaId })} disabled={busy} style={{ ...BTN_LG, width: "100%", minHeight: 48, border: "1px solid " + C.border, background: C.surface, color: C.red }}>Remove this listing</button> : null}
+        </div> : !known ? <div role="status" style={{ fontSize: 13, color: listingsError ? C.amber : C.textMuted, lineHeight: 1.5 }}>
+          {listingsError ? "Couldn’t load your listed areas. Check your connection and try again." : "Loading your listed areas…"}
+          {listingsError && onRetry ? <button type="button" onClick={onRetry} style={{ ...BTN_LG, display: "block", minHeight: 44, marginTop: 12, border: "1px solid " + C.border, background: C.surface, color: C.text }}>Try again</button> : null}
         </div> : <div>
           <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, marginBottom: 14 }}>List the crags, canyons and ranges you climb. Climbers looking for a partner there will find you, and you’ll see who climbs where you do.</div>
           <SL>Add an area</SL>
@@ -213,22 +226,22 @@ export default function MyPartnerAreas({ uid, listings, listingsError, prefill, 
           {q.trim() ? <div style={{ marginBottom: 16 }}>{!qOk ? <div style={{ fontSize: 12, color: C.textMuted }}>Keep typing — at least two letters.</div> : searchQ.isError ? <div style={{ fontSize: 12, color: C.amber }}>Couldn’t search areas right now.</div> : searchQ.isPending && !hits.length ? <div style={{ fontSize: 12, color: C.textMuted }}>Searching…</div> : !hits.length ? <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.5 }}>Nothing in the catalog is named “{q.trim()}”. Try part of the name (“smith” finds Smith Rock), or the full name instead of a nickname.</div> : <>{searchQ.data && searchQ.data.fuzzy ? <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 6 }}>{"No exact match for “" + q.trim() + "” — closest names:"}</div> : null}{hits.map((a) => { const no = NO_LISTING.has(a.area_type); const already = listed.has(a.id); return <button key={a.id} disabled={no} onClick={() => startEdit(already ? (listings || []).find((l) => l.areaId === a.id) : { areaId: a.id, name: a.name, areaType: a.area_type, parentName: (a.trail && a.trail.length ? a.trail[a.trail.length - 1] : null), disciplines: [] })} style={{ ...card, display: "flex", alignItems: "center", gap: 12, width: "100%", textAlign: "left", minHeight: 52, padding: "8px 12px", color: no ? C.textMuted : C.text, cursor: no ? "default" : "pointer", marginBottom: 6, opacity: no ? 0.6 : 1 }}><span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 14, fontWeight: 700, overflowWrap: "anywhere" }}>{a.name}</span><span style={{ display: "block", fontSize: 12, color: C.textMuted, overflowWrap: "anywhere" }}>{[TYPE_LABEL[a.area_type] || a.area_type, (a.trail || []).slice(-2).join(" › "), a.route_count ? a.route_count + " climb" + (a.route_count === 1 ? "" : "s") : ""].filter(Boolean).join(" · ")}</span></span><span style={{ fontSize: 12, fontWeight: 800, color: no ? C.textMuted : already ? C.green : C.blue, flexShrink: 0 }}>{no ? "Too broad to list" : already ? "Listed ✓" : "+ Add"}</span></button>; })}{hitTotal > hits.length ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 4 }}>{"Showing " + hits.length + " of " + hitTotal + " matches, closest names first — type more of the name to narrow."}</div> : null}</>}</div> : null}
           {/* YOUR LISTINGS COME FIRST (owner, 2026-11-18): what you came to see or change sits right under the search box; the suggestions and the open-ended area finder follow it, so a long state list never pushes your own listings off the screen. */}
           <SL>{listingsN ? "Listed at " + listingsN + " area" + (listingsN === 1 ? "" : "s") : "Your listings"}</SL>
-          {listingsError ? <div style={{ fontSize: 12.5, color: C.amber, marginBottom: 10 }}>Couldn’t load your listed areas — try again in a moment.</div> : null}
           {listingsN ? <SwipeHint text="Swipe left to remove a listing." /> : null}
           {listingsN ? /* EVERY LISTING, no "Show all N" fold (owner note 2026-11-25: "don't have the button show all dropdown just list all the areas they are listed at"). */(listings || []).map((l) => { const past = l.freeTo && l.freeTo < today; return <SwipeRow key={l.areaId} radius={12} action="remove" onDelete={() => remove(l)}><div style={{ ...card, display: "flex", alignItems: "center", gap: 12, padding: "4px 8px 4px 4px" }}>
             <button onClick={() => startEdit(l)} aria-label={"Edit " + l.name} style={{ flex: 1, minWidth: 0, textAlign: "left", background: "none", border: "none", padding: "8px 12px", cursor: "pointer", color: C.text }}>
-              <span style={{ display: "block", fontSize: 14.5, fontWeight: 700 }}>{l.name}<span style={{ fontSize: 11.5, fontWeight: 700, color: C.textMuted, marginLeft: 7 }}>{TYPE_LABEL[l.areaType] || ""}</span></span>
+              <span style={{ display: "block", fontSize: 14.5, fontWeight: 700, overflowWrap: "anywhere" }}>{l.name}</span>
+              <span style={{ display: "block", fontSize: 12, color: C.textMuted, marginTop: 2, overflowWrap: "anywhere" }}>{[TYPE_LABEL[l.areaType] || "", whereOf(l.areaId) ? "in " + whereOf(l.areaId) : ""].filter(Boolean).join(" · ")}</span>
               <span style={{ display: "block", fontSize: 12.5, color: C.textSub, marginTop: 2 }}>{(l.disciplines && l.disciplines.length ? l.disciplines.map((d) => discLabel(d)).join(", ") : l.areaType === "peak" ? "Any discipline" : "Any crag type") + " · "}<span style={{ color: past ? C.amber : C.textSub }}>{past ? "Window ended " + fmtDay(l.freeTo) + tx(" — tap to update") : windowText(l)}</span></span>
               {l.note ? <span style={{ display: "block", fontSize: 12, color: C.textMuted, marginTop: 2, fontStyle: "italic" }}>{l.note}</span> : null}
             </button>
             <button onClick={() => remove(l)} aria-label={"Remove " + l.name} className={px.className} style={{ ...POP_REMOVE, ...px.style }}>✕</button>
-          </div></SwipeRow>; }) : !listingsError ? <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, padding: "12px 16px", border: "1px dashed " + C.border, borderRadius: 12 }}>You’re not listed anywhere yet. Search above or browse below{suggestions.length ? tx(", or open Suggested from your climbs") : ""}, or use “List me here” on any area page.</div> : null}
-          {routeListingsError ? <div style={{ fontSize: 12.5, color: C.amber, lineHeight: 1.5, padding: "12px 2px 0" }}>Couldn’t load the climbs you’re listed on — check your connection and try again.</div> : (routeListings || []).length ? <div style={{ marginTop: 14 }}>
+          </div></SwipeRow>; }) : <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, padding: "12px 16px", border: "1px dashed " + C.border, borderRadius: 12 }}>You’re not listed anywhere yet. Search above or browse below{suggestions.length ? tx(", or open Suggested from your climbs") : ""}, or use “List me here” on any area page.</div>}
+          {routeListingsError ? <div style={{ fontSize: 12.5, color: C.amber, lineHeight: 1.5, padding: "12px 2px 0" }}>Couldn’t load the climbs you’re listed on — check your connection and try again.</div> : routeListingsLoading ? <div role="status" style={{ fontSize: 12.5, color: C.textMuted, padding: "12px 2px 0" }}>Loading the climbs you’re listed on…</div> : (routeListings || []).length ? <div style={{ marginTop: 14 }}>
             <SL>{"Climbs you’re listed on · " + routeListings.length}</SL>
-            <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 8, lineHeight: 1.5 }}>Climbers who open one of these can find you on its Find tab. To change the dates or note, open the climb and go to Find.</div>
+            <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 8, lineHeight: 1.5 }}>Climbers who open one of these can find you on its Find tab. {onOpenRouteFind ? tx("Tap a climb to change its dates or note on its Find tab.") : "To change the dates or note, open the climb and go to Find."}</div>
             <SwipeHint text="Swipe left to take yourself off a climb." />
             {routeListings.map((l) => <SwipeRow key={l.routeId} radius={12} action="remove" onDelete={() => removeRoute(l)}><div style={{ ...card, display: "flex", alignItems: "center", gap: 8, padding: "4px 8px 4px 4px" }}>
-              <div style={{ flex: 1, minWidth: 0, padding: "8px 12px" }}>
+              <div {...(onOpenRouteFind ? clickable(() => onOpenRouteFind(l.routeId)) : {})} style={{ flex: 1, minWidth: 0, padding: "8px 12px", cursor: onOpenRouteFind ? "pointer" : undefined }}>
                 <span style={{ display: "block", fontSize: 14.5, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{l.name}{l.grade ? <span style={{ fontSize: 11.5, fontWeight: 700, color: C.textMuted, marginLeft: 7 }}>{l.grade}</span> : null}</span>
                 <span style={{ display: "block", fontSize: 12.5, color: C.textSub, marginTop: 2 }}>{l.freeTo && l.freeTo < today ? "Dates ended " + fmtDay(l.freeTo) : windowText(l)}</span>
                 {l.note ? <span style={{ display: "block", fontSize: 12, color: C.textMuted, marginTop: 2, fontStyle: "italic", overflowWrap: "anywhere" }}>{l.note}</span> : null}
