@@ -1,5 +1,6 @@
 // Injection-test check:crew-place — prove each rule can FAIL, and prove the edit landed before
 // believing what the guard says about it.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import { execSync } from "child_process";
 

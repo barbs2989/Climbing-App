@@ -15,6 +15,7 @@
 // the app, because that is where the defect was — 11 removes the ternary pruning and requires
 // the four declarations to go stale, which is what proves the widening is load-bearing rather
 // than decorative.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import crypto from "crypto";
 import { execFileSync } from "child_process";

@@ -11,6 +11,7 @@
 // CASE 5 MUST PASS. The probe's own comments name the strings it forbids, so a text-based
 // scan would fail on its own documentation; case 5 adds a fresh comment containing both
 // forbidden shapes and requires silence.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

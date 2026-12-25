@@ -15,6 +15,7 @@
 // checker cannot write. `--fixture` makes the audit read a JSON file instead of Supabase.
 //
 //   node scripts/oneoff/inject-trailhead-road-agreement-cases.mjs
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "child_process";
 import fs from "fs";
 import os from "os";

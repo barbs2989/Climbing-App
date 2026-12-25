@@ -6,6 +6,7 @@
 // Every case proves its edit LANDED by checksum before believing what the guard says about it,
 // and restores the file byte-identically afterwards. Checksum movement proves an edit happened,
 // not that it was the right one — case 3 is the one that needs that distinction.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";

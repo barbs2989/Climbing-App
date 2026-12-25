@@ -14,6 +14,7 @@
 // colour test walks the AST and cannot see a comment at all, while the fetch and bare-unit tests
 // are textual and read a MASKED copy whose line-comment pattern protects `://`, because the
 // forecast URL is an https one.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";

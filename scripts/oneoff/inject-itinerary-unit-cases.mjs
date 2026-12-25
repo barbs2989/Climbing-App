@@ -10,6 +10,7 @@
 // other direction, which would be worse than the defect it replaces.
 //
 // IT EDITS ClimbMatchCore.jsx (and, for the two editor-label cases, src/components/ItineraryEditor.tsx) IN PLACE. Do not commit, and do not build, while it runs.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

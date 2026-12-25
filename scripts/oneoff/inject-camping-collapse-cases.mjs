@@ -7,6 +7,7 @@
 //
 // Judged on whether the NAMED assertion fired, not on the exit code: several of these also
 // perturb other assertions, and an exit code cannot tell the intended catch from a side effect.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execSync } from "child_process";
 import crypto from "crypto";
 import fs from "fs";

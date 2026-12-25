@@ -1,3 +1,4 @@
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { fileURLToPath } from "node:url";
 // inject-control-name-cases — prove check:control-names FAILS on the defects it claims to catch.
 //

@@ -1,3 +1,4 @@
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { fileURLToPath } from "node:url";
 // Injection harness for check:waypoint-placement. Its healthy output is "ok", which is exactly what
 // a guard that renders nothing also prints — and this one bundles and renders, so it has plenty of

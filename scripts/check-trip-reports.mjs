@@ -469,7 +469,7 @@ else fail("signed out can read reliability counts");
   await voteRemove(H, id(45), I);
   const mine = await as("authenticated", I, `select * from my_trip_recaps()`);
   const theirRep = await report(I, id(45), H, "no_show");
-  if (mine.rows?.some((r) => r.crew_id === id(45) && r.place === null) !== undefined && mine.rows.some((r) => r.crew_id === id(45)) && !theirRep.error) ok("a crewmate removed after the day still sees the trip (my_trip_recaps) and can report the organizer (0526)");
+  if ((mine.rows || []).filter((r) => r.crew_id === id(45) && r.trip_date).length === 1 && !theirRep.error) ok("a crewmate removed after the day still sees the trip (my_trip_recaps) and can report the organizer (0526)");
   else fail(`removed after the day: my_trip_recaps ${JSON.stringify(mine.rows || mine.error)}; their report ${theirRep.error || "ok"}`);
 }
 

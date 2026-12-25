@@ -12,6 +12,7 @@
 //
 //   node scripts/oneoff/inject-profile-draft-cases.mjs
 
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";

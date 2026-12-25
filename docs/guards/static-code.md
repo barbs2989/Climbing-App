@@ -660,6 +660,18 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     40 parsed symbols or 4 docs.
   - **Wildcards and expressions are skipped on purpose** (`CMAX_*`, `profile.zip`): only a plain
     identifier is checked, so a doc can still describe a family of names in prose.
+- **`check:planted-bugs`** drops small suites into `scripts/lib/planted-bugs.mjs`, the net every suite in
+  `scripts/oneoff/inject-*` imports first: one that throws, one stopped, one killed outright, one killed over a file
+  somebody then edited, two at once. The net saves a file the first time the suite writes over it (in this checkout's
+  own git folder) and puts it back when the suite ends; after a hard kill the next suite does, or
+  `node scripts/lib/planted-bugs.mjs --restore`. A file that changed since is left alone and named.
+  - **A new suite is a list of cases**: `runPlantedBugs({ guard, cases: [{ name, file, find, repl, expect }] })`, with
+    `expect` the text the failure must contain, or `null` for "must stay silent". `inject-vouch-picker-cases.mjs` is the model.
+  - It replaced one suite's own recovery, which ran `git checkout` on the files and so would have thrown away
+    uncommitted work in them.
+- **`check:injection-anchors`**, since 2026-12-24, fails on a suite it cannot read (it used to skip 25 of 119 without a
+  word; read properly, 9 of them held 29 dead anchors), on one that writes without the net, and on a planted bug a
+  killed suite left behind. A suite that plants nothing in a file is listed in its `FEEDS_FIXTURES`, with what it feeds.
 - **`check:injection-anchors`** asks whether every **injection case still LANDS**. A suite is the
   PROOF that a guard can fail, so a case whose anchor no longer occurs in its target file proves
   nothing: the harness reports *"edit never landed"* or `HARNESS BUG`, **nothing runs

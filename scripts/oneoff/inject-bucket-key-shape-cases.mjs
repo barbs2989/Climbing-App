@@ -23,6 +23,7 @@
 //
 // Do not commit while this is running, and do not run it alongside inject-approach-bucket-cases —
 // both edit ClimbMatchCore.jsx and an overlapping run can "restore" the other's injected text.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";

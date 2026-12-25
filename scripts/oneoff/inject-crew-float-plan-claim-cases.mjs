@@ -15,6 +15,7 @@
 // quoting the property access section 5 forbids (it masks comments with Babel, or its own
 // explanation decides the verdict), and the honest sentence REWORDED, since a guard pinned to one
 // phrasing forbids improving the copy.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

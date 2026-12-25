@@ -1,3 +1,4 @@
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { fileURLToPath } from "node:url";
 // Injection cases for check:no-module-scope-core-reads: prove it goes RED on the defect that took
 // the live site down on 2026-10-23 (#2678 → #2679), and GREEN on the four shapes that look like it

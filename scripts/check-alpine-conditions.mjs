@@ -42,6 +42,7 @@
 //                  out loud); a glacier or alpine ice row, or a multi-day one, keeps NO start and is no
 //                  longer called "only a minimum".
 // Thresholds and their research live in docs/guards/honesty-claims.md.
+import { blankComments } from "./lib/blank-comments.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -1190,7 +1191,10 @@ console.log("\n15. FOG, SNOWFALL, SNOW LEVEL, STREAM FLOW, REPORT FRESHNESS — 
   eq("a failed gauge read is 'not measured' with a retry", /Couldn’t load stream gauges, so stream flow is not measured\./.test(card), true);
   eq("the card states that a gauge is not the crossing, the depth-times-speed range, and early crossing", /different stream from the one you cross/.test(card) && /depth times speed/.test(card) && /cross early/.test(card), true);
   eq("a flagged gauge reading shows NO number", /so no number is shown/.test(card), true);
-  eq("no provider is named in the new sections (the gauge's agency never prints)", !/USGS|Open-Meteo|NWS|SNOTEL/.test(card.slice(card.indexOf("function SnowfallSection"), card.indexOf("/* WEATHER ALERTS for the selected day:"))), true);
+  eq("no provider is named in the new sections (the gauge's agency never prints)", ["SnowfallSection", "StreamsSection", "AlertsSection"].map((n) => {
+    const code = blankComments(fs.readFileSync(path.join(ROOT, "src", "components", n + ".tsx"), "utf8"));
+    return code.includes("function " + n) ? (/USGS|Open-Meteo|NWS|SNOTEL/.exec(code) || ["none"])[0] : "ANCHOR LOST";
+  }), ["none", "none", "none"]);
   eq("fog is a CAUTION that says the model is unchecked in mountains and no fog hour is not a clear day", /whose accuracy in the mountains is unchecked; no fog hour is not a clear day/.test(card + FLAG_WORDS), true);
   eq("the snow section hands snowLevel the RAW local day (it has `hours`); the card's per-day summary has none and crashed the route page", /const raw = localDays\(fc\)\.find\(function \(d\) \{ return d\.date === day\.date; \}\);[\s\S]{0,120}lvl = raw \? snowLevel\(fc, raw\) : null/.test(card), true);
   eq("...and snowLevel on a day shape WITHOUT hours would throw, which is why it must not be handed one", (() => { try { A.snowLevel(fc, { date: "2026-10-08" }); return false; } catch (e) { return true; } })(), true);
