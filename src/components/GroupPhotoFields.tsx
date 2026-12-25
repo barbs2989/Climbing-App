@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 import { C } from "../../ClimbMatchCore.jsx";
 import { uploadGroupPhoto } from "../../lib/db";
@@ -17,6 +17,8 @@ interface GroupPhotoFieldsProps {
   uid: string | null;
   /** Hands a changed picture back to the form's draft; it is saved with the form. */
   onChange: (patch: { avatarUrl?: string; coverUrl?: string }) => void;
+  /** Told when an upload starts and ends, so the form can hold its Save until the picture is in the draft. */
+  onBusy: (busy: boolean) => void;
   showToast: (msg: string, ms?: number) => void;
 }
 
@@ -25,7 +27,10 @@ interface GroupPhotoFieldsProps {
    the form's draft; the group row takes it when the form is saved, so Cancel keeps the old picture.
    Remove sets "", which saves as null: back to the initial and the colour band. A guest's group exists
    only on this device, so a guest's pick is a local preview, as the guest profile photo is. */
-export default function GroupPhotoFields({ name, avatarUrl, coverUrl, uid, onChange, showToast }: GroupPhotoFieldsProps) {
+export default function GroupPhotoFields({ name, avatarUrl, coverUrl, uid, onChange, onBusy, showToast }: GroupPhotoFieldsProps) {
+  /* AN UPLOAD CAN OUTLIVE THE FORM (2026-12-25). Closed or saved mid-upload, the finished photo was written into a draft that no longer existed: a form with no name opened, and the app crashed on it. Once this is off the screen, a late answer is dropped. */
+  const here = useRef(true);
+  useEffect(() => { here.current = true; return () => { here.current = false; }; }, []);
   const [busy, setBusy] = useState<Slot | null>(null);
   const initial = String(name || "?").trim().charAt(0).toUpperCase() || "?";
   const pick = (slot: Slot) => (e: ChangeEvent<HTMLInputElement>) => {
@@ -35,11 +40,16 @@ export default function GroupPhotoFields({ name, avatarUrl, coverUrl, uid, onCha
     const put = (url: string) => onChange(slot === "avatar" ? { avatarUrl: url } : { coverUrl: url });
     if (!uid) { put(URL.createObjectURL(f)); showToast("Photo added on this device — sign in to keep it"); return; }
     setBusy(slot);
+    onBusy(true);
     uploadGroupPhoto(f).then((url: string | null) => {
+      if (!here.current) return;
       setBusy(null);
+      onBusy(false);
       if (url) put(url);
     }).catch((err: unknown) => {
+      if (!here.current) return;
       setBusy(null);
+      onBusy(false);
       showToast((err instanceof Error && err.message) || "Couldn’t upload that photo. Check your connection and try again.", 3600);
     });
   };
