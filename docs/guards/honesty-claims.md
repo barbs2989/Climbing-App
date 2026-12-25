@@ -925,6 +925,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   trad / top-rope / bouldering only — `lib/conditionsScore.js`, card `ConditionsScoreCard` in
   `RouteDetail.jsx`) **adds up, leaves out what it did not measure, and is offered nowhere it cannot
   judge**. Static, no network, no credentials; in `npm run build`.
+  - **`rockName` is pinned (2026-12-25)**: a stored rock description prints as the rocks it names, and one naming none
+    gives way to the crag's. It reads words, so a new phrasing of 40 characters or fewer with none of them passes as is.
   - **The SEASON chart's verdicts are pinned (2026-10-28)**: `monthFit` once read only the afternoon
     high, so a Canadian July (Squamish 79 °F against the 45-68 band) read "Off season" (owner's note,
     2026-10-24; fixed in #2784 without a pin). Eight measured months (Open-Meteo archive 2021-25) must
