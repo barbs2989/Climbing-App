@@ -466,12 +466,12 @@ const myConnQ=useMyConnections(uid);/* `connections` is React state hydrated fro
   };
   /* DELETE A CUSTOM LIST (Logbook audit 2026-12-25, 0684): a list could be made but never taken away. It leaves the screen at once; a refused delete puts it back where it was and says so. */
   const onDeleteList=function(ul){
-    var at=(userLists||[]).findIndex(function(l){return l.id===ul.id;});
-    if(uid&&!ul._dbId){showToast("That list is still saving. Try again in a moment.");return;}
-    setUserLists(function(ls){return (ls||[]).filter(function(l){return l.id!==ul.id;});});
-    var said="Deleted "+(ul.name||"that list");
-    if(!uid){showToast(said);return;}
-    save({send:()=>deleteListRow(ul._dbId),couldnt:"delete that list",undo:()=>{setUserLists(function(ls){var n=(ls||[]).slice();if(n.some(function(l){return l.id===ul.id;}))return n;n.splice(at<0?n.length:Math.min(at,n.length),0,ul);return n;});},done:()=>{showToast(said);}});
+    var at=(userLists||[]).findIndex(function(l){return l.id===ul.id;}),nm=ul.name||"that list";
+    var drop=function(){setUserLists(function(ls){return (ls||[]).filter(function(l){return l.id!==ul.id;});});};
+    if(!uid){drop();showToast("Deleted "+nm+" from this device");return;}
+    if(!ul._dbId){showToast("That list is still saving. Try again in a moment.");return;}
+    drop();
+    save({send:()=>deleteListRow(ul._dbId),couldnt:"delete that list",undo:()=>{setUserLists(function(ls){var n=(ls||[]).slice();if(n.some(function(l){return l.id===ul.id;}))return n;n.splice(at<0?n.length:Math.min(at,n.length),0,ul);return n;});},done:()=>{showToast("Deleted "+nm);}});
   };
   const _blockRow=function(otherId){return ((myBlockQ&&myBlockQ.data)||[]).find(function(r){return r.blockedId===otherId;})||null;};
 const _isUid=function(v){return typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);};
