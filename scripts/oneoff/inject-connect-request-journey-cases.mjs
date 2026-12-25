@@ -51,8 +51,8 @@ const CASES = [
     name: "write-gone",
     // The request now carries the optional note (0257); `_note` keeps this unique against the
     // re-ask inside _resolvePairClash, which passes `note`.
-    find: `sendConnectionRequest(uid,c.id,_note).then`,
-    repl: `false&&sendConnectionRequest(uid,c.id,_note).then`,
+    find: `send:()=>sendConnectionRequest(uid,c.id,_note)`,
+    repl: `send:()=>Promise.resolve()`,
     // The assertion this case must fire, matched against FAIL lines only. Matching the text an
     // assertion prints when it PASSES reports MISSED against a guard firing correctly, which this
     // repo has done twice.
