@@ -136,7 +136,7 @@ const CASES = [
     name: "backdrop-dismisses-dirty-form",
     file: SF,
     why: "the backdrop closes unconditionally again, so one tap beside the panel discards up to 35 typed fields.",
-    edit: (s) => s.replace("onClick={totalUpdates>0?undefined:onClose} role=\"dialog\" aria-modal=\"true\" aria-label=\"Contribute info\"",
+    edit: (s) => s.replace("onClick={totalUpdates>0?undefined:close} role=\"dialog\" aria-modal=\"true\" aria-label=\"Contribute info\"",
                            "onClick={onClose} role=\"dialog\" aria-modal=\"true\" aria-label=\"Contribute info\""),
   },
   {

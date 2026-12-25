@@ -285,7 +285,8 @@ if (!fixTag) fail("ANCHOR LOST: SuggestFix's backdrop tag moved — the contribu
 // The condition is `totalUpdates>0`, not `canSubmit` (2026-12-09): canSubmit is false while a REQUIRED Why is
 // still empty (a removal, or a correction to a locked detail since 0641), so with it a stray tap threw away a
 // typed correction before the climber reached the Why box at the foot of the form.
-else if (/onClick=\{totalUpdates>0\?undefined:onClose\}/.test(fixTag[0]))
+// `close` since 2026-12-25: it asks before discarding anything typed that is not yet a complete edit.
+else if (/onClick=\{totalUpdates>0\?undefined:close\}/.test(fixTag[0]) && /const close=function\(\)\{leave\(onClose\);\}/.test(rd) && /askConfirm\(\{title:"Discard your edits\?"/.test(rd))
   ok("SuggestFix's backdrop only dismisses an EMPTY form — typed beta survives a stray tap");
 else fail(`SuggestFix's backdrop dismisses unconditionally — a tap beside the panel discards up to 35 typed fields: ${fixTag[0].slice(0, 120)}`);
 if (/const canSubmit=totalUpdates>0/.test(rd))
