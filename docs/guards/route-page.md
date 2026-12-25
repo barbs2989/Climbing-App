@@ -95,6 +95,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **Route-level numbers backfill the MAIN card only, under Overview's own labels.** On a summit
     route `gain_ft` is the whole ascent — printing it as "approach gain" would claim the trail
     climbs 5,500 ft before the route starts. Section 7 pins that.
+  - **With a way in picked (2026-12-25, section 3d).** `approachCards` (`lib/approachIndex.js`) decides which card
+    leads, which carries the paragraph and which the numbers, for the page and the printed sheet. The row's numbers
+    stay with the way in the row stores; its paragraph stays with the one `longForm` marks, and that way in keeps it
+    when picked (`applyApproach` used to clear it, so the one long account vanished on the pick it described).
+    Three routes had the split: Hagan South, Glacier Peak Frostbite Ridge, Castle Peak The Drawbridge.
+  - **Finding the base is prose (3e).** 601 of 949 stored notes hold paragraph breaks (536 routes) and were drawn as
+    one block; it renders through `renderProse`. `approachHours` leaves "About 25 minutes from…" alone.
   - **Structurally blind to whether `primary` is TRUE on the ground.** That is research data; this
     proves only that the screen honours the column.
 - **`check:field-renders`** asks, for every enriched `routes` column, whether its value ever

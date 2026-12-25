@@ -481,9 +481,9 @@ export default function SuggestFix({route,onClose,onSubmit,onLog,scrollTo,pendin
         distMi:itinDraftVal(v,"distMi"),gainFt:itinDraftVal(v,"gainFt"),
         _orig:{distMi:v.distMi,gainFt:v.gainFt},
         hours:v.hours!=null?String(v.hours):"",notes:v.notes||"",whyThisWay:v.whyThisWay||"",
-        /* Not edited here, but CARRIED: the form has no box for them, and dropping them on submit
-           meant any edit to a way in silently deleted its base-finding note, its MOST USED mark and
-           the mark saying which way in the route's paragraph describes. */
+        /* The base-finding note has its own box (2026-12-25). The MOST USED mark and the mark saying which way in
+           the route's paragraph describes are not edited here, but CARRIED: dropping them on submit silently
+           deleted them. */
         baseFinding:v.baseFinding||"",primary:v.primary===true,longForm:v.longForm===true,storedRow:v.storedRow===true,
         /* ...and the WAY-IN LINK (lib/approaches.js) the same way: dropping `viaRouteId` would turn the
            Southeast Ridge's "via Fisher Chimneys" back into a prose card on the next accepted edit. */
@@ -644,6 +644,7 @@ export default function SuggestFix({route,onClose,onSubmit,onLog,scrollTo,pendin
       <input aria-label={"Approach "+(idx+1)+" season"} value={av.season} onChange={function(e){setAvar(idx,"season",e.target.value);}} placeholder="Window, e.g. Jul-Sep" style={Object.assign({},fld,{marginBottom:7})}/>
       <textarea aria-label={"Approach "+(idx+1)+" hazards, one per line"} value={av.hazards} onChange={function(e){setAvar(idx,"hazards",e.target.value);}} rows={2} placeholder="Hazards, one per line" style={Object.assign({},fld,{marginBottom:7,resize:"vertical"})}/>
       <RichEditor noLink ariaLabel={"Approach "+(idx+1)+" notes"} value={av.notes} onChange={function(md){setAvar(idx,"notes",md);}} placeholder="What the walk in is actually like"/>
+      <div style={{marginTop:7}}><RichEditor noLink ariaLabel={"Approach "+(idx+1)+": finding the base of the climbing"} value={av.baseFinding||""} onChange={function(md){setAvar(idx,"baseFinding",md);}} placeholder="Finding the base: how you know you are at the start of the climbing"/></div>
       {avars.length>1&&!av.primary?<textarea aria-label={"Approach "+(idx+1)+": why a party would go this way"} value={av.whyThisWay||""} onChange={function(e){setAvar(idx,"whyThisWay",e.target.value);}} rows={2} placeholder="Why go this way instead of the most used one, e.g. early season while the gully holds snow" style={Object.assign({},fld,{marginTop:7,marginBottom:0,resize:"vertical"})}/>:null}
       <div style={{marginTop:9,paddingTop:9,borderTop:"1px solid "+C.border}}>
         <div style={{fontSize:11,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.4,marginBottom:6}}>Where this way in starts</div>
@@ -823,7 +824,7 @@ const _pv=(k[3]==="list")?(splitSkillList(v).length?splitSkillList(v):undefined)
   const fieldProblem=function(f: SFField): string{if(vals[f.k]===undefined)return "";
     if(f.type==="waypoints"){for(let i=0;i<(vals.waypoints||[]).length;i++){const w=(vals.waypoints as SFWpRow[])[i],p=coordProblem(w.lat,w.lng);if(p)return "Waypoint "+(i+1)+" "+p+".";}return "";}
     if(f.type==="bivy"){const i=(vals.bivy||[]).findIndex(function(b){return !String(b.name||"").trim()&&[b.elev,b.capacity,b.water,b.permit,b.notes,b.nights,b.why].some(function(x){return String(x||"").trim();});});return i<0?"":"Site "+(i+1)+" needs a name.";}
-    if(f.type==="variants"){for(let i=0;i<(vals.approachVariants||[]).length;i++){const x=(vals.approachVariants as SFVarRow[])[i];if(!String(x.name||"").trim()&&!String(x.notes||"").trim()&&(x.mode||[x.season,x.distMi,x.gainFt,x.hours,x.hazards,x.whyThisWay].some(function(y){return String(y||"").trim();})))return "Way in "+(i+1)+" needs a name.";const p=x.mode==="own"?coordProblem(x.thLat,x.thLng):"";if(p)return "Way in "+(i+1)+"’s trailhead "+p+".";}return "";}
+    if(f.type==="variants"){for(let i=0;i<(vals.approachVariants||[]).length;i++){const x=(vals.approachVariants as SFVarRow[])[i];if(!String(x.name||"").trim()&&!String(x.notes||"").trim()&&(x.mode||[x.season,x.distMi,x.gainFt,x.hours,x.hazards,x.whyThisWay,x.baseFinding].some(function(y){return String(y||"").trim();})))return "Way in "+(i+1)+" needs a name.";const p=x.mode==="own"?coordProblem(x.thLat,x.thLng):"";if(p)return "Way in "+(i+1)+"’s trailhead "+p+".";}return "";}
     if(f.k==="extraFacts"&&factLines(vals.extraFacts).bad.length)return "Write each line as Label: value, e.g. Topout: walk off left.";
     if(f.k==="permitUrl"&&String(vals.permitUrl||"").trim()&&!/^https?:\/\/\S+$/i.test(String(vals.permitUrl).trim()))return "A permit link starts with https:// and has no spaces.";
     return "";};
