@@ -122,22 +122,43 @@ table — the default 60 means ~3,400 round trips and takes over ten minutes.
 
 After any batch write, re-read the affected ids and reconcile counts. A 200 is not evidence the data changed.
 
-## The schema document: `SUPABASE_SCHEMA.sql`
+## Writing a data job (2026-12-24)
+
+**Changing columns on rows: `scripts/lib/data-job.mjs`.** Hand `runDataJob` a plan, `[{ id, expect: { name, area_id }, set: { column: value } }]`.
+A bare run prints every change and stops; `--apply` writes. It checks the whole plan first (one refusal stops everything),
+saves the old values to `records/undo/`, writes one row a second, leaves alone a row somebody changed meanwhile, then
+re-reads every row and exits 1 if anything differs. A trip plan must clear `lib/itineraryShape.js`; a pin list must clear
+`scripts/lib/pins.mjs`, and a pin that is meant to go is named in `dropPins`. Do not type these steps again in a new script.
+
+**Merging or deleting a climb or an area: `scripts/pipeline/merge-or-delete.mjs --plan plan.json`.** Never a hand-written DELETE, and
+never a hand-typed list of tables to check. The preview shows what points at each row. A row anything points at is skipped,
+unless a merge says `"moveRefs": true`, which moves those rows to the keeper. The plan format is at the top of the file.
+
+**Any other job that saves an undo file** gets its path from `undoPath()` in `scripts/lib/undo-file.mjs`. Log files are not committed.
+
+## The schema documents: `SUPABASE_SCHEMA.sql` and `SUPABASE_FUNCTIONS.sql`
 
 `SUPABASE_SCHEMA.sql` at the repo root is the live `public` schema: every table's `CREATE TABLE`
 (types, NOT NULL, defaults, identity, primary/unique/check/foreign keys), the foreign-key index,
 RLS flags and every `CREATE POLICY`. It is **generated**, not written by hand, from the catalog
 through the linked CLI (one read-only SELECT):
 
-    npm run gen:schema                # rewrite the file from the live database
-    npm run gen:schema -- --check     # exit 1 if the committed file has drifted from live
+`SUPABASE_FUNCTIONS.sql` (2026-12-24), written by the same command, holds every live function, one
+current copy each, with who may call it, and every trigger, including the ones on `auth.users`. A
+migration re-sends a whole function to change one line of it, so review the change in THIS file's diff:
+it shows only the lines that really changed, and an earlier fix undone by a stale paste shows as
+removed lines. Its text is what production RUNS; `check:function-drift` is what compares that with the
+migrations. Functions an extension brought in are left out.
+
+    npm run gen:schema                # rewrite both files from the live database
+    npm run gen:schema -- --check     # exit 1 if either committed file has drifted from live
     SUPABASE_WORKDIR=<main checkout> npm run gen:schema   # from a fresh worktree with no supabase/.temp link (2026-11-18)
 
 Run `npm run gen:schema` after ANY change to the database structure (a migration, a DDL run in
 the SQL Editor, a policy edit) and commit the result in the same PR. It needs the link state
 (`supabase/.temp`) and so, like the function guards, cannot run in a fresh worktree until that is
 symlinked. It is deliberately not part of `npm run build`: the build must never reach the live
-database. Views, functions, triggers and standalone indexes are not in it; the migrations are.
+database. Views and standalone indexes are in neither file; the migrations have them.
 
 It runs `npx --yes supabase@3`, not a bare `npx supabase` (2026-12-02): `--read-only` exists only in
 CLI 3, and a bare `npx` runs a GLOBAL install first — this Mac's is 2.110, which answers
