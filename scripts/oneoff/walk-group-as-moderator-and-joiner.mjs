@@ -2,7 +2,7 @@
 // verify-group-moderator-0679.mjs; this asks whether the screens offer each job and draw the right thing after it.
 // Phone viewport, vite dev, throwaway accounts on the reserved .invalid domain, everything removed in `finally`.
 //
-//   node scripts/oneoff/walk-group-as-moderator-and-joiner.mjs [--moderator|--joiner|--bell|--owner] [--anyway]
+//   node scripts/oneoff/walk-group-as-moderator-and-joiner.mjs [--moderator|--joiner|--bell|--owner|--settings|--upload] [--anyway]
 //
 // Needs the service key and a DB slot.
 import { chromium } from "playwright-core";
@@ -87,7 +87,8 @@ try {
   };
   const sees = async (page, text, ms = 45000) => { try { await page.getByText(text).last().waitFor({ state: "visible", timeout: ms }); return true; } catch { return false; } };
   const btn = (page, name, exact = true) => page.getByRole("button", { name, exact }).last();
-  const tab = (page, name) => page.locator(".cm-hscroll").getByRole("button", { name, exact: true }).click();
+  // The open group's own tabs: Your groups, under it, has an Events tab too.
+  const tab = (page, name) => page.getByRole("dialog").locator(".cm-hscroll").getByRole("button", { name, exact: true }).click();
   const text = (page) => page.evaluate(() => document.body.innerText);
 
   // What covers the middle of the screen, and a picture, when a walk stops: a blocked tap names only "<div>".
@@ -224,14 +225,123 @@ try {
     ok("O: ...nor Delete or Hand over in settings, as a moderator", !/Delete this group|Hand the group over/.test(await form.innerText()));
     ok("O: nothing reads undefined / NaN / [object Object]", !/undefined|NaN|\[object Object\]/.test(await text(p)));
   };
-  // Side by side; one failing part must not hide the other's results. --bell or --owner runs that part alone.
-  const parts = [["moderator", moderator], ["joiner", joiner], ["bell", bell], ["owner", owner]], only = parts.filter(([n]) => process.argv.includes("--" + n)), run = only.length ? only : parts;
+  const ICON = path.join(ROOT, "public/icon-192.png");
+  const openForm = async (p) => { await tab(p, "About"); await p.getByRole("button", { name: /^Group settings/ }).last().click(); const f = p.getByRole("dialog", { name: "Group settings" }); await f.getByLabel("Group name").waitFor(); return f; };
+  // EVERY OTHER FIELD OF THE SETTINGS FORM: refused as it should be, saved as typed, seen by the people it is for, and cleared again.
+  const settings = async () => {
+    const D = crypto.randomUUID(); groups.push(D);
+    await put("groups", { id: D, name: "Walk Settings Club", created_by: O.id, policy: "open", visibility: "public", location: "Squamish, BC" });
+    await put("group_members", [{ group_id: D, user_id: M.id, role: "moderator", status: "active" }, { group_id: D, user_id: J.id, role: "member", status: "active" }]);
+    const row = async () => rows(await svc(`groups?id=eq.${D}&select=*`))[0] || {};
+    const p = pages.settings = await open(O, D);
+    ok("F: the group opens", await sees(p, "Walk Settings Club", 120000));
+    let f = await openForm(p);
+    await f.getByLabel("Add the group’s cover photo").setInputFiles(ICON); await f.getByLabel("Change the group’s cover photo").waitFor();
+    await f.getByLabel("Add the group’s avatar").setInputFiles(ICON); await f.getByLabel("Change the group’s avatar").waitFor();
+    await f.getByRole("button", { name: "Search the catalog instead" }).click();
+    await f.getByLabel("Search crags, peaks and areas").fill("Little Si"); await f.getByRole("button", { name: /^Little Si\b/ }).first().click();
+    await f.getByRole("button", { name: /^Change where the group climbs, now Little Si/ }).waitFor();
+    await f.getByLabel("Town the group is based in").fill("North Bend, WA");
+    await f.getByRole("button", { name: "Colour: Orange" }).click();
+    await f.getByLabel("Announcement", { exact: true }).fill("walk announcement");
+    await f.getByLabel("Welcome message").fill("walk welcome");
+    await f.getByLabel("What to call moderators").fill("Crew lead");
+    for (const d of ["Sport", "Ice"]) await f.getByRole("button", { name: d, exact: true }).click();
+    await f.getByRole("button", { name: /^Approval required/ }).click();
+    await f.getByRole("button", { name: "+ Add a question" }).click(); await f.getByLabel("Question 1", { exact: true }).fill("Hardest lead?"); await f.getByRole("checkbox").check();
+    await f.getByRole("button", { name: "+ Add a question" }).click(); await f.getByLabel("Question 2", { exact: true }).fill("Own a rope?");
+    await f.getByRole("button", { name: "Multiple choice" }).last().click(); await f.getByLabel("Answer choice 1 for question 2").fill("Yes");
+    await f.getByRole("button", { name: "Moderators only" }).first().click(); await f.getByRole("button", { name: "Moderators only" }).last().click();
+    await f.getByRole("button", { name: "Add a link" }).click(); await f.getByLabel("Link 1 label").fill("Our site"); await f.getByLabel("Link 1 address").fill("http://example.org");
+    const save = f.getByRole("button", { name: "Save settings" });
+    await save.click(); ok("F: one answer to choose from is refused, in words", await sees(p, /needs at least two answers/));
+    await f.getByLabel("Answer choice 2 for question 2").fill("No");
+    await save.click(); ok("F: an http:// link is refused, in words", await sees(p, /must start with https/));
+    ok("F: ...and nothing was saved by either", (await row()).announcement === null);
+    await f.getByLabel("Link 1 address").fill("example.org/walk");
+    await save.click(); ok("F: it saves", await sees(p, "Group settings saved"), (await text(p)).slice(-400));
+    const g = await row();
+    const want = { accent: "#f0883e", announcement: "walk announcement", welcome_text: "walk welcome", mod_title: "Crew lead", location: "North Bend, WA", region: "Washington", policy: "approval", visibility: "public", invite_policy: "mods", event_policy: "mods", name: "Walk Settings Club" };
+    for (const [k, v] of Object.entries(want)) ok(`F: ${k} is stored as chosen`, g[k] === v, JSON.stringify(g[k]));
+    ok("F: the catalog place gives it a point", !!g.area_id && typeof g.lat === "number", JSON.stringify([g.area_id, g.lat]));
+    ok("F: disciplines", JSON.stringify(g.disciplines) === '["Sport","Ice"]', JSON.stringify(g.disciplines));
+    ok("F: the link, with https in front", JSON.stringify(g.links) === JSON.stringify([{ url: "https://example.org/walk", label: "Our site" }]) || (g.links || []).some((l) => l.url === "https://example.org/walk" && l.label === "Our site"), JSON.stringify(g.links));
+    const Q = g.join_questions || []; ok("F: both questions", Q.length === 2 && Q[0].prompt === "Hardest lead?" && Q[0].required === true && Q[1].type === "choice" && Q[1].required === false && (Q[1].options || []).join() === "Yes,No", JSON.stringify(Q));
+    for (const k of ["cover_url", "avatar_url"]) { const u = g[k] ? await fetch(g[k]) : null; ok(`F: ${k} is a picture that opens`, !!u && u.ok && /^image\//.test(u.headers.get("content-type") || ""), JSON.stringify(g[k])); }
+    f = await openForm(p);
+    ok("F: reopened, the form holds what was saved", await f.getByLabel("Announcement", { exact: true }).inputValue() === "walk announcement" && await f.getByLabel("Link 1 address").inputValue() === "https://example.org/walk" && await f.getByLabel("Answer choice 2 for question 2").inputValue() === "No" && await f.getByRole("button", { name: "Colour: Orange" }).getAttribute("aria-pressed") === "true");
+    await f.getByRole("button", { name: "Close", exact: true }).click();
+
+    // A plain member sees each of them, and is offered neither thing kept for moderators.
+    const m = pages.settingsMember = await open(J, D);
+    ok("F: a member sees the announcement", await sees(m, "walk announcement", 120000));
+    await tab(m, "Discussion"); ok("F: ...the welcome note", await sees(m, "walk welcome"));
+    ok("F: ...and no + Invite, now that only moderators invite", (await m.getByRole("button", { name: "+ Invite" }).count()) === 0);
+    await tab(m, "Members"); ok("F: ...the moderators' own title", await sees(m, "Crew lead"));
+    await tab(m, "Events"); ok("F: ...no Create event, and why", (await m.getByRole("button", { name: /Create event/ }).count()) === 0 && await sees(m, /organizers? and moderators|moderators/i));
+    await tab(m, "About"); await sees(m, "Our site");
+    ok("F: ...the link, the place and the town", await m.getByRole("link", { name: /Our site/ }).getAttribute("href") === "https://example.org/walk" && await sees(m, "Climbs around Little Si") && await sees(m, "Based in North Bend, WA"));
+
+    // S asks to join and has to answer.
+    const a = pages.settingsAsker = await open(S, D);
+    await sees(a, "Walk Settings Club", 120000); await btn(a, "Request to join").click();
+    const ask = a.getByRole("dialog", { name: /^Ask to join/ });
+    await ask.getByRole("button", { name: "Send request" }).click();
+    ok("F: a required question has to be answered", await sees(a, "Please answer: Hardest lead?"));
+    await ask.getByLabel("Hardest lead?").fill("5.9 at Index"); await ask.getByRole("radio", { name: "No", exact: true }).click(); await ask.getByRole("button", { name: "Send request" }).click();
+    ok("F: the request goes in", await sees(a, /Request sent/));
+    await p.reload({ waitUntil: "domcontentloaded", timeout: 180000 }); await sees(p, "Walk Settings Club", 120000);
+    if (!(await p.locator(".cm-hscroll").getByRole("button", { name: "Members", exact: true }).count())) await p.goto(`${base}?group=${D}`, { waitUntil: "domcontentloaded", timeout: 180000 });
+    await tab(p, "Members"); ok("F: the owner reads both answers", await sees(p, "5.9 at Index", 90000) && /Own a rope\?/.test(await text(p)));
+
+    // ...and everything optional comes off again.
+    f = await openForm(p);
+    for (const b of ["Remove the group’s cover photo", "Remove the group’s avatar", "Remove link 1", "Remove question 2", "Remove question 1", "Colour: picked from the name"]) await f.getByRole("button", { name: b }).click();
+    for (const l of ["Welcome message", "What to call moderators"]) await f.getByLabel(l).fill("");
+    await f.getByLabel("Announcement", { exact: true }).fill("");
+    await f.getByRole("button", { name: /^Change where the group climbs/ }).click(); await f.getByRole("button", { name: /Enter a place yourself/ }).click();
+    await f.getByRole("button", { name: "Save settings" }).click(); ok("F: a typed place needs its name", await sees(p, "Name the place the group climbs."));
+    await f.getByLabel("Place name").fill("Squamish"); await f.getByLabel("State or province").selectOption("BC");
+    await f.getByRole("button", { name: "Save settings" }).click(); ok("F: clearing saves", await sees(p, "Group settings saved"));
+    const e = await row();
+    ok("F: ...every optional field is empty", ["cover_url", "avatar_url", "accent", "announcement", "welcome_text", "mod_title", "area_id", "lat"].every((k) => e[k] === null) && !(e.links || []).length && !(e.join_questions || []).length, JSON.stringify(e).slice(0, 800));
+    ok("F: ...and the typed place is filed under its province", e.location === "Squamish, BC" && e.region === "British Columbia", JSON.stringify([e.location, e.region]));
+    ok("F: nothing reads undefined / NaN / [object Object]", !/undefined|NaN|\[object Object\]/.test(await text(p)));
+  };
+  // A PHOTO STILL UPLOADING when the form is closed or saved: the finished upload must not write into a form that is gone.
+  const upload = async () => {
+    const E = crypto.randomUUID(); groups.push(E);
+    await put("groups", { id: E, name: "Walk Upload Club", created_by: O.id, policy: "open", visibility: "private", location: "Squamish, BC" });
+    const p = pages.upload = await open(O, E); await sees(p, "Walk Upload Club", 120000);
+    let sent = 0, done = 0;
+    await p.route(/storage\/v1\/object\/topo-photos/, async (rt) => { if (rt.request().method() !== "POST") return rt.continue(); sent++; await new Promise((q) => setTimeout(q, 6000)); await rt.continue(); });
+    p.on("response", (x) => { if (/storage\/v1\/object\/topo-photos/.test(x.url()) && x.request().method() === "POST") done++; });
+    const until = async (g) => { for (let k = 0; k < 120 && !g(); k++) await new Promise((q) => setTimeout(q, 500)); return g(); };
+    let f = await openForm(p);
+    await f.getByLabel("Add the group’s avatar").setInputFiles(ICON); await until(() => sent === 1);
+    const save = f.getByRole("button", { name: /Save settings|Uploading/ }).last();
+    ok("U: Save waits while a photo uploads", await save.isDisabled());
+    await f.getByRole("button", { name: "Close", exact: true }).click();
+    ok("U: (control) the upload finished after the form closed", await until(() => done === 1)); await new Promise((q) => setTimeout(q, 3000));
+    ok("U: the closed form stays closed and the page stands", (await p.getByRole("dialog", { name: /^Group (details|settings)$/ }).count()) === 0 && /Walk Upload Club/.test(await text(p)), (await text(p)).slice(0, 300));
+    f = await openForm(p); await f.getByLabel("Add the group’s avatar").setInputFiles(ICON); await f.getByLabel("Change the group’s avatar").waitFor();
+    await f.getByRole("button", { name: "Save settings" }).click();
+    ok("U: saved once it is in, the photo is kept", await sees(p, "Group settings saved") && !!(rows(await svc(`groups?id=eq.${E}&select=avatar_url`))[0] || {}).avatar_url);
+  };
+  // Side by side; one failing part must not hide the other's results. A flag (--owner, --settings...) runs that part alone.
+  const parts = [["moderator", moderator], ["joiner", joiner], ["bell", bell], ["owner", owner], ["settings", settings], ["upload", upload]], only = parts.filter(([n]) => process.argv.includes("--" + n)), run = only.length ? only : parts;
   (await Promise.allSettled(run.map(([n, f]) => f().catch(async (e) => { throw new Error(await why(n) + " -- " + String(e).slice(0, 400)); })))).forEach((r, i) => { if (r.status === "rejected") ok(`the ${run[i][0]} walk finished`, false, String(r.reason).slice(0, 900)); });
   ok("no uncaught page error", errs.length === 0, errs.join(" | "));
 } catch (e) { console.error(String((e && e.stack) || e)); fail++; } finally {
   if (browser) await browser.close().catch(() => {});
   if (server) server.kill("SIGTERM");
   for (const g of groups) await svc(`groups?id=eq.${g}`, { method: "DELETE" });
+  // The photos these accounts uploaded: storage is not cascaded with the account.
+  for (const u of made) {
+    const H = { apikey: SERVICE, Authorization: `Bearer ${SERVICE}`, "Content-Type": "application/json" }, st = `${URL}/storage/v1/object`;
+    const l = await fetch(`${st}/list/topo-photos`, { method: "POST", headers: H, body: JSON.stringify({ prefix: u.id, limit: 100 }) }).then((x) => x.json()).catch(() => []);
+    if (Array.isArray(l) && l.length) { const d = await fetch(`${st}/topo-photos`, { method: "DELETE", headers: H, body: JSON.stringify({ prefixes: l.map((o) => `${u.id}/${o.name}`) }) }); if (!d.ok) { console.error(`LEAKED ${l.length} photo(s) of ${u.id}`); fail++; } }
+  }
   await Promise.all(made.map((u) => admin(`admin/users/${u.id}`, { method: "DELETE" })));
   const left = made.length ? rows(await svc(`profiles?id=in.(${made.map((u) => u.id).join(",")})&select=id`)) : [];
   if (left.length) { console.error(`LEAKED ${left.length} account(s)`); fail++; }
