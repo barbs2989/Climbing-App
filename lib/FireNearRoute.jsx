@@ -32,7 +32,7 @@
 // Conditions tab reads it at this point already (air quality / the smoke flag).
 import { knotHead } from "./accents.js";
 import { useState } from "react";
-import { useFiresNear, useFireWeatherAt, topFireZone, zoneInEffect, fmtEnds, fmtStarts, NEAR_ROUTE_KM, fireMatters, fireIsClose, fireColor, fmtAcres, fmtContained, fmtDiscovered } from "./fire";
+import { useFiresNear, useFireWeatherAt, topFireZone, zoneInEffect, fmtEnds, fmtStarts, NEAR_ROUTE_KM, fireMatters, fireIsClose, fireIsCurrent, fireColor, fmtAcres, fmtContained, fmtDiscovered } from "./fire";
 import FireAlertSheet from "./FireAlertSheet";
 import { TILE_CREDIT } from "./mapKit";
 import Chevron from "../src/components/Chevron.tsx";
@@ -54,8 +54,9 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
   if (!coord || !Number.isFinite(coord.lat) || !Number.isFinite(coord.lng)) return null;
 
   // Only the fires close enough to matter, by size and containment (the rule and its evidence
-  // are in lib/fire.js, at FIRE_REACH_MI). The Fire map still draws every one.
-  const fires = ((q.data && q.data.fires) || []).filter(fireMatters);
+  // are in lib/fire.js, at FIRE_REACH_MI), and only those still burning (fireIsCurrent: the federal
+  // feed keeps last summer's fires all winter). The Fire map draws the farther ones.
+  const fires = ((q.data && q.data.fires) || []).filter(fireMatters).filter(f => fireIsCurrent(f));
   // The headline product, by the Fire map's own ranking (in effect now, then a Warning, then
   // soonest to end), so the panel and the map's banner can never name different products.
   const wx = topFireZone((wq.data && wq.data.zones) || []);
@@ -188,8 +189,8 @@ export default function FireNearRoute({ coord, C, ActionIcon, uDistMi = mi => Ma
       <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.55, marginTop: 9, borderTop: "1px solid " + C.border, paddingTop: 8 }}>
         Distances are to each fire&apos;s <b>reported point of origin</b>. A large fire&apos;s edge can be
         far closer than that — open the map to see mapped perimeters.
-        Listed here: fires not yet contained whose edge is likely within {uDistMi(5)} for a new or small
-        fire, up to {uDistMi(35)} for the largest. The map shows every fire.
+        Listed here: fires still burning whose edge is likely within {uDistMi(5)} for a new or small
+        fire, up to {uDistMi(35)} for the largest. The map shows fires farther out.
       </div>
       </>
       ) : null}

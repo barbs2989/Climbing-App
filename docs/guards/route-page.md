@@ -1174,6 +1174,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     weeks or months old (never closed out), and the alert rule skipped the panel's own list test (`fireMatters`), so
     it alerted on fires of unknown size 5.7-9.5 mi off that the route page does not show. `fireAlertsFor` now needs
     `fireMatters && fireIsClose && fireIsCurrent`; 4 new fixtures, each injection-tested.
+  - **Still burning (2026-12-25).** The Fire map drew last summer's fires in December. `fireIsCurrent` used to pass any
+    fire reporting under 100% containment, whatever its age; it now needs a DATE (found within 14 days, or an ICS-209
+    within 7). Seven real records from that day's feed are fixtures, and the guard fails if the map's fires, its
+    perimeters or the route panel stop asking, or if hidden fires are not counted on screen. Do not date a fire by
+    `ModifiedOnDateTime`: clerical edits renew it, which is why NIFC's own fall-off rules leave them in.
   - **Objective fire PUSH (0592, 2026-12-09).** The data layer is now TWO files, `lib/fire.js` (hooks) and
     `supabase/functions/_shared/fireData.js` (readers + rules, no React, so the `send-push` edge function runs them);
     the guard reads them as ONE text and fails if `lib/fire.js` stops re-exporting the core. It runs `runFireScan`

@@ -503,6 +503,31 @@ if (/networkMode\s*:\s*["']online["']/.test(code[DATA])) {
     if (s !== show || r !== red) fail(`${DATA}: ${what}: listed=${s} red=${r}, expected listed=${show} red=${red}`);
   }
   if (!fails) ok(`${DATA}: fireMatters/fireIsClose decide ${cases.length} concrete fires as the rule says`);
+  // STILL BURNING (owner, 2026-12-25: the map drew last summer's fires "in places where it's winter"). Real records from
+  // that day's feed, judged on that day; and every surface has to ask.
+  {
+    const xmas = Date.parse("2026-12-25T18:00:00Z"), d = n => xmas - n * 86400000;
+    const wcases = [
+      [{ contained: 100, discovered: d(176), reported: d(8) }, false, "Luna, WA: 100% contained, found in July"],
+      [{ contained: 0, discovered: d(123), reported: d(11) }, false, "Garda Falls, WA: 0% on file, no crew report in 11 days"],
+      [{ contained: null, discovered: d(154), reported: d(142) }, false, "5-4, CA: never closed out"],
+      [{ contained: 100, discovered: d(4), reported: d(4) }, false, "a new fire already 100% contained"],
+      [{ contained: 96, discovered: d(179), reported: d(3) }, true, "Aspen Acres, CO: crews reported 3 days ago"],
+      [{ contained: null, discovered: d(1), reported: null }, true, "a winter fire found yesterday"],
+      [{ contained: null, discovered: null, reported: null }, false, "no date at all"],
+    ];
+    let wrong = 0;
+    for (const [f, want, what] of wcases) if (F.fireIsCurrent(f, xmas) !== want) { wrong++; fail(`${DATA}: fireIsCurrent — ${what}: ${!want}, expected ${want}`); }
+    if (!wrong) ok(`${DATA}: fireIsCurrent decides ${wcases.length} winter records as the rule says`);
+    if (!/\.filter\(\s*f\s*=>\s*fireIsCurrent\(f\)\s*\)/.test(p)) fail(`${PANEL}: fires that are out are not left off the route panel (fireIsCurrent)`);
+    const m = raw[MAP];
+    for (const v of ["allFires", "allPerims"]) if (!new RegExp("showOld \\? " + v + " : " + v + "\\.filter\\(f => fireIsCurrent\\(f\\)\\)").test(m)) fail(`${MAP}: ${v} is drawn without fireIsCurrent — last summer's fires come back in winter`);
+    if (!/older fires? in view/.test(m) || !/setShowOld/.test(m)) fail(`${MAP}: hidden older fires are not counted on screen with a way to show them`);
+    if (!/fireNearPlace\(f, span\)/.test(m) || !/useFiresNear\(/.test(m)) fail(`${MAP}: "near" is not the shared distance rule over its own distance query`);
+    // A range is one point in the catalog: a fire in it, 28 mi from that point, is near it and not near a crag there.
+    const wide = { originMi: 28, acres: 60, contained: null };
+    if (!F.fireNearPlace(wide, 25) || F.fireNearPlace(wide)) fail(`${DATA}: fireNearPlace does not measure from a wide place's edge`);
+  }
   // The query must reach every fire the rule can list: the widest reach plus a million-acre radius.
   const widest = Math.max(...F.FIRE_REACH_MI.map(r => r[1]));
   const needKm = (widest + F.fireRadiusMi(1e6)) * 1.609344;
@@ -520,8 +545,8 @@ console.log("\n--- objective alerts fire on the RED cases only, and never on a r
   const now = Date.parse("2026-08-10T18:00:00Z"), H = 3600e3;
   const place = { key: "47.5,-121.0", lat: 47.5, lng: -121.0, routes: [{ id: "r1", name: "A Route" }] };
   // `daysAgo` is when the fire was discovered (default yesterday). An ALERT needs a CURRENT fire (fireIsCurrent):
-  // discovered in the last FIRE_ALERT_FRESH_DAYS, or still reporting containment under 100%.
-  const fire = (id, originMi, acres, contained, daysAgo = 1) => ({ id, name: id, originMi, acres, contained, discovered: now - daysAgo * 24 * H });
+  // discovered in the last FIRE_ALERT_FRESH_DAYS, or with a crew report in the last FIRE_REPORT_DAYS.
+  const fire = (id, originMi, acres, contained, daysAgo = 1, reportedAgo = null) => ({ id, name: id, originMi, acres, contained, discovered: now - daysAgo * 24 * H, reported: reportedAgo == null ? null : now - reportedAgo * 24 * H });
   const zone = (kind, startsIn, endsIn) => ({ kind, label: kind === "warning" ? "Red Flag Warning" : "Fire Weather Watch", starts: new Date(now + startsIn * H).toISOString(), ends: new Date(now + endsIn * H).toISOString(), url: "u-" + kind + startsIn, eventKey: "KSEW.FW." + (kind === "warning" ? "W" : "A") + ".00" + (40 + startsIn) });
   const kinds = r => F.fireAlertsFor([{ place, ...r }], now).map(a => a.kind).sort().join(",");
   const acases = [
@@ -529,7 +554,8 @@ console.log("\n--- objective alerts fire on the RED cases only, and never on a r
     [{ fires: [fire("far", 20, 5000, 20)], zones: [] }, "", "a fire the panel LISTS but does not paint red (5,000 acres, 20 mi)"],
     [{ fires: [fire("done", 4, 3000, 100)], zones: [] }, "", "a contained fire 4 mi off"],
     [{ fires: [fire("stale", 2, 0.3, null, 19)], zones: [] }, "", "a fire found 19 days ago that reports NO containment (a record never closed out)"],
-    [{ fires: [fire("old-but-worked", 3, 5000, 20, 60)], zones: [] }, "fire", "a 60-day-old fire whose crews still report 20% contained"],
+    [{ fires: [fire("old-but-worked", 3, 5000, 20, 60, 1)], zones: [] }, "fire", "a 60-day-old fire whose crews reported yesterday, 20% contained"],
+    [{ fires: [fire("winter", 3, 400, 0, 123, 11)], zones: [] }, "", "a 123-day-old fire still on file at 0%, last crew report 11 days ago (Garda Falls, seen 2026-12-25)"],
     [{ fires: [fire("no-date", 3, 50, null, NaN)], zones: [] }, "", "an unreported fire with no discovery date"],
     [{ fires: [fire("unlisted", 7, null, null, 1)], zones: [] }, "", "a fresh fire of unknown size 7 mi off — red by distance, but the panel does not LIST it (5 mi reach)"],
     [{ fires: [], zones: [zone("warning", -1, 6)] }, "rfw", "a Red Flag Warning in effect now"],
@@ -689,7 +715,7 @@ console.log("\n--- randomized: the alert rule's invariants hold on 500 seeded sc
     for (const c of cells) {
       feed[key(c.lat, c.lng)] = {
         fires: rnd() < 0.15 ? null : ["F1", "F2", "F3", "F4"].filter(() => rnd() < 0.5).map(id => ({ id, name: id, originMi: Math.floor(rnd() * 400) / 10,
-          acres: pick([null, 0.3, 50, 800, 5000, 100000]), contained: pick([null, null, 0, 20, 100]), discovered: pick([now - DAY, now - 10 * DAY, now - 30 * DAY, now - 200 * DAY, null]) })),
+          acres: pick([null, 0.3, 50, 800, 5000, 100000]), contained: pick([null, null, 0, 20, 100]), discovered: pick([now - DAY, now - 10 * DAY, now - 30 * DAY, now - 200 * DAY, null]), reported: pick([null, now - DAY, now - 11 * DAY]) })),
         zones: rnd() < 0.15 ? null : ["KSEW.FW.W.0001", "KSEW.FW.W.0002", "KSEW.FW.A.0003"].filter(() => rnd() < 0.5).map(ek => ({ kind: ek.includes(".W.") ? "warning" : "watch", label: "x", eventKey: ek,
           url: "u" + Math.floor(rnd() * 9), starts: pick([new Date(now + pick([-5, -1, 2, 10]) * H).toISOString(), null]), ends: pick([new Date(now + pick([-1, 3, 12]) * H).toISOString(), null]) })),
       };
