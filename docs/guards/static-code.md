@@ -1444,7 +1444,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   (`BY_HAND_MAX`, a `.catch` or `then`'s second function that toasts) may only go down. What decides that a server
   message is shown is `refusalText()`: our own `new Error("…")`, or one raised with P0001, 22023 or 42501 that does not
   read like Postgres itself; a constraint's name or a policy never reaches a climber. It cannot see a save made in a
-  component under `src/components/`, or whether `undo` really reverses `apply`.
+  component under `src/components/`, or whether `undo` really reverses `apply`. It also reads `saveEdit` (Edit profile): the
+  editor closes on the tap, so its toasts must say it is saving, that it saved, and, signed out, that the edit stays on this device.
 
 - **`check:one-home`** (2026-12-24, in build) — a rule that was written out in several files, with copies that had started
   to differ, now has one home, and a new copy fails. `RULES` in the script is the list: what the rule is, its home, and the
