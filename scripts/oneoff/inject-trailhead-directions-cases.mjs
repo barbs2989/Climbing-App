@@ -56,8 +56,8 @@ const CASES = [
   {
     file: CARD,
     name: "2. TrailheadCard restates the road again",
-    find: '    {(dir&&!dup)?<div style={{fontSize:12.5,',
-    repl: '    <div>{"Road \\u00b7 "}{route.road&&route.road.name}</div>\n    {(dir&&!dup)?<div style={{fontSize:12.5,',
+    find: '    {(dir&&!dup)?<div style={{fontSize:13,',
+    repl: '    <div>{"Road \\u00b7 "}{route.road&&route.road.name}</div>\n    {(dir&&!dup)?<div style={{fontSize:13,',
     expect: "fail",
   },
   {
@@ -125,8 +125,8 @@ const CASES = [
        user asked for the TRAILHEAD card to carry only where it is and how to drive there. */
     file: CARD,
     name: "8. the TRAILHEAD card prints an Elevation / Approach tile again",
-    find: '    {(dir&&!dup)?<div style={{fontSize:12.5,',
-    repl: '    <div><div>{"2,400 ft"}</div><div>Elevation</div><div>Approach (one way)</div></div>\n    {(dir&&!dup)?<div style={{fontSize:12.5,',
+    find: '    {(dir&&!dup)?<div style={{fontSize:13,',
+    repl: '    <div><div>{"2,400 ft"}</div><div>Elevation</div><div>Approach (one way)</div></div>\n    {(dir&&!dup)?<div style={{fontSize:13,',
     expect: "fail",
     expectText: "the TRAILHEAD card prints stat tiles again",
   },

@@ -18,7 +18,7 @@ export interface CreateCrewSheetPick {
 const FILTER_AT = 10;
 
 const ROW = { display: "flex", alignItems: "center", gap: 12, width: "100%", minHeight: 44, boxSizing: "border-box" as const, textAlign: "left" as const, padding: "8px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, color: C.text, fontFamily: "inherit", cursor: "pointer" };
-const SUB = { display: "block", fontSize: 11.5, color: C.textMuted, marginTop: 1, overflowWrap: "anywhere" as const };
+const SUB = { display: "block", fontSize: 12, color: C.textMuted, marginTop: 1, overflowWrap: "anywhere" as const };
 
 export interface SavedClimbListProps {
   picks: ReadonlyArray<CreateCrewSheetPick>;
@@ -44,16 +44,16 @@ export function SavedClimbList({ picks, formedIds = [], onRoute, disabled = fals
   const shown = ql ? picks.map(g => ({ list: g.list, rs: g.rs.filter(r => (r.name || "").toLowerCase().includes(ql)) })).filter(g => g.rs.length) : picks;
   return <div>
     <SL>{heading || ("From your saved climbs" + (total ? " · " + total : ""))}</SL>
-    <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, margin: "-4px 0 8px" }}>
+    <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, margin: "-4px 0 8px" }}>
       {intro ? intro : total ? "Every climb on your lists — My Objectives first, then each list you made. A climb on two lists shows once." : (emptyText || "Climbs you save to My Objectives or any of your lists show up here.")}
     </div>
     {total > FILTER_AT ? <input value={q} onChange={e => setQ(e.target.value)} placeholder="Filter your saved climbs" aria-label="Filter your saved climbs" style={{ width: "100%", boxSizing: "border-box", padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.bg, color: C.text, marginBottom: 8, fontFamily: "inherit" }} /> : null}
-    {shown.map(g => <div key={g.list.id} style={{ marginBottom: 10 }}>
-      {g.list.name ? <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.4, textTransform: "uppercase", color: C.label, margin: "0 2px 5px", overflowWrap: "anywhere" }}>{g.list.name}</div> : null}
+    {shown.map(g => <div key={g.list.id} style={{ marginBottom: 12 }}>
+      {g.list.name ? <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.4, textTransform: "uppercase", color: C.label, margin: "0 2px 4px", overflowWrap: "anywhere" }}>{g.list.name}</div> : null}
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {g.rs.map(r => { const has = formedIds.includes(r.id); const off = has || disabled; const where = [r.grade, routePlace(r)].filter(Boolean).join(" · ");
           return <button key={r.id} type="button" disabled={off} onClick={() => onRoute(r.id)} style={{ ...ROW, cursor: off ? "default" : "pointer", color: off ? C.textMuted : C.text }}>
-            <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 13.5, fontWeight: 700, overflowWrap: "anywhere" }}>{r.name}</span>{where ? <span style={SUB}>{where}</span> : null}</span>
+            <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 14, fontWeight: 700, overflowWrap: "anywhere" }}>{r.name}</span>{where ? <span style={SUB}>{where}</span> : null}</span>
             {has ? <span style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, color: C.textSub, border: "1px solid " + C.border, borderRadius: 20, padding: "2px 8px" }}>Crew formed</span> : null}
           </button>; })}
       </div>
@@ -102,8 +102,8 @@ export default function CreateCrewSheet({ picks, formedIds, onClose, onRoute, on
   const areaNo = area ? crewAreaRefusal(area.areaType) : null;
   const modes: ReadonlyArray<readonly ["route" | "area", string]> = onArea ? [["route", "By Route"], ["area", "By Area"]] : [];
   return createPortal(<div onClick={onClose} tabIndex={-1} onKeyDown={e => { if (e.key === "Escape") onClose(); }} role="dialog" aria-modal="true" aria-label={title} style={{ position: "fixed", inset: 0, zIndex: 1150, background: C.scrimStrong, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
-    <div onClick={e => e.stopPropagation()} style={{ background: C.surface, borderRadius: "18px 18px 0 0", border: "1px solid " + C.border, width: "100%", maxWidth: 520, padding: 16, boxSizing: "border-box", maxHeight: "90%", overflowY: "auto", overscrollBehavior: "contain" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
+    <div onClick={e => e.stopPropagation()} style={{ background: C.surface, borderRadius: "16px 16px 0 0", border: "1px solid " + C.border, width: "100%", maxWidth: 520, padding: 16, boxSizing: "border-box", maxHeight: "90%", overflowY: "auto", overscrollBehavior: "contain" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 16, fontWeight: 700, color: C.text, ...knotHead(C.brand), overflowWrap: "anywhere" }}>{title}</div>
           <div style={{ fontSize: 12, color: C.textMuted, marginTop: 2, paddingLeft: 12 }}>{subtitle}</div>
@@ -116,14 +116,14 @@ export default function CreateCrewSheet({ picks, formedIds, onClose, onRoute, on
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
           {([[true, "Just people I invite", "Not listed. Only climbers you invite see it."], [false, "Let others ask to join", "Listed in Crews › Find. You approve each request."]] as const).map(([v, label, sub]) => {
             const on = invitesOnly === v;
-            return <button key={label} type="button" role="radio" aria-checked={on} onClick={() => setInvitesOnly(v)} style={{ ...ROW, display: "block", textAlign: "left", minHeight: 64, background: on ? C.blueBg : C.card, border: "1px solid " + (on ? C.blue : C.border), cursor: "pointer", color: C.text }}><span style={{ display: "block", fontSize: 13.5, fontWeight: 800 }}>{(on ? "● " : "○ ") + label}</span><span style={SUB}>{sub}</span></button>;
+            return <button key={label} type="button" role="radio" aria-checked={on} onClick={() => setInvitesOnly(v)} style={{ ...ROW, display: "block", textAlign: "left", minHeight: 64, background: on ? C.blueBg : C.card, border: "1px solid " + (on ? C.blue : C.border), cursor: "pointer", color: C.text }}><span style={{ display: "block", fontSize: 14, fontWeight: 800 }}>{(on ? "● " : "○ ") + label}</span><span style={SUB}>{sub}</span></button>;
           })}
         </div>
       </div> : null}
 
       {modes.length ? <div>
-        <div style={{ fontFamily: FONT_DISPLAY, fontSize: 18, lineHeight: 1.15, fontWeight: 600, color: C.text, letterSpacing: 0.7, textTransform: "uppercase", marginBottom: 10 }}>Search by</div>
-        <div role="group" aria-label="Create a crew by" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 18 }}>{modes.map(x => <button key={x[0]} type="button" onClick={() => setBy(x[0])} aria-current={by === x[0] ? "true" : undefined} style={{ padding: "8px 8px", borderRadius: 8, border: "1px solid " + (by === x[0] ? C.blue : C.border), background: by === x[0] ? C.blueBg : C.surface, color: by === x[0] ? "#fff" : C.textSub, cursor: "pointer", fontSize: 12.5, fontWeight: 600 }}>{x[1]}</button>)}</div>
+        <div style={{ fontFamily: FONT_DISPLAY, fontSize: 18, lineHeight: 1.15, fontWeight: 600, color: C.text, letterSpacing: 0.7, textTransform: "uppercase", marginBottom: 12 }}>Search by</div>
+        <div role="group" aria-label="Create a crew by" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 16 }}>{modes.map(x => <button key={x[0]} type="button" onClick={() => setBy(x[0])} aria-current={by === x[0] ? "true" : undefined} style={{ padding: "8px 8px", borderRadius: 8, border: "1px solid " + (by === x[0] ? C.blue : C.border), background: by === x[0] ? C.blueBg : C.surface, color: by === x[0] ? C.onSolid : C.textSub, cursor: "pointer", fontSize: 13, fontWeight: 600 }}>{x[1]}</button>)}</div>
       </div> : null}
 
       {by === "area" && onArea ? <div>

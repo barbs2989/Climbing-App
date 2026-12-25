@@ -223,10 +223,10 @@ export default function YearInClimbing({ logs, routeById, onClose, showToast, ro
      orange; sections parted by a hairline, not boxed; a knot before each heading; figures in the mono face. What it
      says, counts and shares is unchanged. */
   const H = (t: string) => <CardHead tone={C.brand} style={{ marginBottom: 8 }}>{t}</CardHead>;
-  const sec = { borderTop: "1px solid " + C.borderLight, padding: "14px 0" } as const;
+  const sec = { borderTop: "1px solid " + C.borderLight, padding: "16px 0" } as const;
   const row = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, padding: "8px 0", fontSize: TYPE.md, color: C.text } as const;
   const note = { fontSize: TYPE.sm, color: C.textSub, lineHeight: 1.5 } as const;
-  const btn = { ...BTN_SECONDARY(C), flex: 1, minHeight: 44, padding: "9px 8px", fontSize: TYPE.sm, whiteSpace: "nowrap" } as const;
+  const btn = { ...BTN_SECONDARY(C), flex: 1, minHeight: 44, padding: "8px 8px", fontSize: TYPE.sm, whiteSpace: "nowrap" } as const;
   const delta = (k: TileKey) => { if (!r.prev) return null; const d = r[k] - r.prev[k]; return d === 0 ? "same as " + (year - 1) : (d > 0 ? "+" : "−") + Math.abs(d) + " vs " + (year - 1); };
   const txt = recapText(r, who);
   const no = () => showToast("Couldn’t copy. Your browser blocked clipboard access.");
@@ -261,7 +261,7 @@ export default function YearInClimbing({ logs, routeById, onClose, showToast, ro
       {r.byDisc.length ? <div style={sec}>{H("Logged, by discipline")}<div style={{ display: "flex", columnGap: 24, rowGap: 8, flexWrap: "wrap" }}>{r.byDisc.map(d => <span key={d.disc} style={{ fontSize: TYPE.md, color: C.textSub, whiteSpace: "nowrap" }}>{d.label + " "}<span style={{ fontFamily: FONT_MONO, fontWeight: 600, color: C.text }}>{d.n}</span></span>)}</div></div> : null}
       {r.first ? <div style={sec}>{H(r.last ? "First and last climb" : "Your climb in " + year)}{[r.first, r.last].filter((x): x is { name: string; date: string } => !!x).map((x, i) => <div key={i} style={{ ...row, alignItems: "baseline", borderTop: i ? "1px solid " + C.borderLight : "none" }}><span style={{ overflowWrap: "anywhere" }}>{x.name}</span><span style={{ fontFamily: FONT_MONO, color: C.textMuted, flexShrink: 0, fontSize: TYPE.sm }}>{dayName(x.date)}</span></div>)}</div> : null}
     </> : null}
-    <div style={{ borderTop: "1px solid " + C.borderLight, paddingTop: 14 }}>{any ? <>
+    <div style={{ borderTop: "1px solid " + C.borderLight, paddingTop: 16 }}>{any ? <>
       <div style={{ fontFamily: FONT_DISPLAY, fontSize: 18, lineHeight: 1.15, color: C.text, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.7, marginBottom: 8 }}>Share your year</div>
       {/* One picture (the portrait card Strava's Year in Sport shares), the native share sheet where the browser has one, and
           a copy that really writes to the clipboard. Numbers only: no partner's name leaves the app. */}

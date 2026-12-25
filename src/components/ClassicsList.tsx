@@ -55,7 +55,7 @@ export default function ClassicsList({ rows, total, withWall, dense, onOpen, C, 
           const pitches = r.pitches > 1 && r.discipline !== "bouldering" && r.discipline !== "scrambling" ? r.pitches + "p" : null;
           const sub = [withWall ? r.area_name || null : null, r.discipline ? (DL[r.discipline] || r.discipline) : null, pitches, r.note || null].filter(Boolean).join(" · ");
           const ticked = done.has(String(r.id)), saved = wish.has(String(r.id));
-          const marks = ticked || saved ? <span style={{ flexShrink: 0, display: "inline-flex", gap: 3, fontSize: 11.5, fontWeight: 800 }}>
+          const marks = ticked || saved ? <span style={{ flexShrink: 0, display: "inline-flex", gap: 3, fontSize: 12, fontWeight: 800 }}>
             {ticked ? <span title="You logged this" aria-label="logged" style={{ color: C.green }}>{"✓"}</span> : null}
             {saved ? <span title="In your objectives" aria-label="objective" style={{ color: C.amber }}>{"★"}</span> : null}
           </span> : null;
@@ -72,10 +72,10 @@ export default function ClassicsList({ rows, total, withWall, dense, onOpen, C, 
           </div>;
         })}
       </div>
-      {open && all > rows.length ? <div style={{ fontSize: 12, color: C.textMuted, margin: "6px 2px 0" }}>{"The first " + rows.length.toLocaleString() + " of " + all.toLocaleString() + " classic climbs here, best first."}</div> : null}
+      {open && all > rows.length ? <div style={{ fontSize: 12, color: C.textMuted, margin: "8px 2px 0" }}>{"The first " + rows.length.toLocaleString() + " of " + all.toLocaleString() + " classic climbs here, best first."}</div> : null}
       {rest > 0 ? (
         <button onClick={toggle} aria-expanded={open} style={{ minHeight: 44, width: "100%", textAlign: "left", display: "flex", alignItems: "center", gap: 8, background: "none", border: "none", padding: "8px 0 0", cursor: "pointer" }}>
-          <span style={{ flex: 1, textAlign: "left", fontSize: 12.5, fontWeight: 700, color: C.blue }}>{open ? "Show fewer" : "Show all " + all.toLocaleString() + (title ? "" : " classic climbs")}</span>
+          <span style={{ flex: 1, textAlign: "left", fontSize: 13, fontWeight: 700, color: C.blue }}>{open ? "Show fewer" : "Show all " + all.toLocaleString() + (title ? "" : " classic climbs")}</span>
           <Chevron open={open} size={14} color={C.blue} />
         </button>
       ) : null}

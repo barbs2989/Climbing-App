@@ -46,7 +46,7 @@ export default function ListMeInAreaBox({ areaId, areaName, areaType, C, uid, my
   const prep = areaType && AT_SPOT.has(areaType) ? "at" : "in";
   /* A STATE is searchable but not listable (0542): say where a listing goes instead of offering nothing, since this is
      the box a climber who has just picked "Utah" would look to. A country or the world needs no note. */
-  if (areaType === "state") return <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginTop: 12, overflowWrap: "anywhere" }}>{"To list yourself, pick a region, crag or peak inside " + name + " — a whole state or province is too broad."}</div>;
+  if (areaType === "state") return <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, marginTop: 12, overflowWrap: "anywhere" }}>{"To list yourself, pick a region, crag or peak inside " + name + " — a whole state or province is too broad."}</div>;
   if (areaType && NO_LISTING.has(areaType)) return null;
   const toggle = async () => {
     if (busy) return;
@@ -64,10 +64,10 @@ export default function ListMeInAreaBox({ areaId, areaName, areaType, C, uid, my
   return (
     <div role="region" aria-label={"List yourself " + prep + " " + name} style={{ ...CARD(C, listed ? C.green : C.blueDim), marginTop: 12 }}>
       <div style={EYEBROW(listed ? C.green : C.blue)}>Your listing</div>
-      <div style={{ fontSize: 14.5, fontWeight: 800, color: C.text, marginBottom: 4, overflowWrap: "anywhere" }}>{listed ? "You’re listed " + prep + " " + name + " ✓" : "Climb " + prep + " " + name + "?"}</div>
-      <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginBottom: 10 }}>{hidden ? "You’re hidden from partner search, so a listing here isn’t shown to anyone. Turn it on in Settings › Privacy & safety." : listed ? "Climbers who search " + name + " can find you and reach out." : "List yourself here so climbers searching " + name + " can find you."}</div>
+      <div style={{ fontSize: 14, fontWeight: 800, color: C.text, marginBottom: 4, overflowWrap: "anywhere" }}>{listed ? "You’re listed " + prep + " " + name + " ✓" : "Climb " + prep + " " + name + "?"}</div>
+      <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, marginBottom: 12 }}>{hidden ? "You’re hidden from partner search, so a listing here isn’t shown to anyone. Turn it on in Settings › Privacy & safety." : listed ? "Climbers who search " + name + " can find you and reach out." : "List yourself here so climbers searching " + name + " can find you."}</div>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <button type="button" onClick={toggle} disabled={busy} aria-pressed={listed} aria-label={listed ? "Listed " + prep + " " + name + tx(" — tap to remove") : "List me " + prep + " " + name} style={{ flex: listed ? "0 0 auto" : "1 1 auto", minHeight: 44, padding: "0 16px", borderRadius: 8, border: listed ? "1px solid " + C.border : "none", background: listed ? C.surface : C.actionSolid,boxShadow:(listed)?"none":SOLID_LEDGE(C), color: listed ? C.textSub : C.onSolid, fontSize: 13.5, fontWeight: 800, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1, overflowWrap: "anywhere" }}>{listed ? "Remove listing" : "List me " + prep + " " + name}</button>
+        <button type="button" onClick={toggle} disabled={busy} aria-pressed={listed} aria-label={listed ? "Listed " + prep + " " + name + tx(" — tap to remove") : "List me " + prep + " " + name} style={{ flex: listed ? "0 0 auto" : "1 1 auto", minHeight: 44, padding: "0 16px", borderRadius: 8, border: listed ? "1px solid " + C.border : "none", background: listed ? C.surface : C.actionSolid,boxShadow:(listed)?"none":SOLID_LEDGE(C), color: listed ? C.textSub : C.onSolid, fontSize: 14, fontWeight: 800, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1, overflowWrap: "anywhere" }}>{listed ? "Remove listing" : "List me " + prep + " " + name}</button>
         {listed && onListMe ? (
           <button type="button" onClick={() => onListMe({ areaId, name: areaName, areaType: areaType || null, disciplines: [] })} aria-label={"Add the dates and climbing types for your listing " + prep + " " + name} style={{ flex: "1 1 auto", minHeight: 44, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "0 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 13, fontWeight: 700, cursor: "pointer", textAlign: "left" }}>
             <span>Add dates or climbing types</span>

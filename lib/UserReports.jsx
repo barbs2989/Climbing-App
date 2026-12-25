@@ -36,7 +36,7 @@ export function MyFiledReports() {
   const label = (st) => (st === "reviewing" ? "Being looked at" : st === "open" ? "Filed" : "Closed");
   return (
     <div style={{ background: C.card, borderRadius: 12, border: "1px solid " + C.border, padding: "12px 16px" }}>
-      <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 10, lineHeight: 1.5 }}>
+      <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 12, lineHeight: 1.5 }}>
         Reports you have filed. “Closed” means ClimbMatch Safety reviewed it — what was decided
         about someone else stays private to them, whether that was removing what they posted,
         suspending or banning their account, or no action. Blocking is the part that is under your

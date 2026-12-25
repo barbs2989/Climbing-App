@@ -38,9 +38,9 @@ export interface ListStateProps {
  */
 export default function ListState({ C, loading, loadingLabel, rows, failed, whenFailed, onRetry, retryStyle, empty, whenEmpty, style, failedStyle, children }: ListStateProps) {
   if (failed) {
-    const line = typeof whenFailed === "string" ? <div style={{ fontSize: 12.5, color: C.amber, lineHeight: 1.5, ...failedStyle }}>{whenFailed}</div> : whenFailed;
+    const line = typeof whenFailed === "string" ? <div style={{ fontSize: 13, color: C.amber, lineHeight: 1.5, ...failedStyle }}>{whenFailed}</div> : whenFailed;
     if (!onRetry) return <>{line}</>;
-    return <div>{line}<button onClick={onRetry} style={retryStyle || { marginTop: 9, background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>;
+    return <div>{line}<button onClick={onRetry} style={retryStyle || { marginTop: 8, background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>;
   }
   if (loading) return <LoadingRows C={C} label={loadingLabel} rows={rows} style={style} />;
   if (empty) return typeof whenEmpty === "string" ? <EmptyState C={C}>{whenEmpty}</EmptyState> : <>{whenEmpty}</>;

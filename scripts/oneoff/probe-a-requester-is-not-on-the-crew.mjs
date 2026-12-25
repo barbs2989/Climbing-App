@@ -111,7 +111,7 @@ const READERS = [
   ["core", "PartnerSearch shared-objective chip says which it is",
     'const asked=crewAskedToJoin(ex,c.id);'],
   ["core", "PartnerSearch invite chip keeps the invite button suppressed for a requester",
-    'return asked?<span style={{flexShrink:0,fontSize:11.5,fontWeight:700,color:C.amber,padding:"3px 4px"}}>Asked to join</span>'],
+    'return asked?<span style={{flexShrink:0,fontSize:12,fontWeight:700,color:C.amber,padding:"3px 4px"}}>Asked to join</span>'],
   ["core", "“Invite to your crew” no longer reads a crew as full on spots nobody holds",
     'if(cr.cap&&crewSize(cr)>=cr.cap)return false;'],
   ["core", "the inbox crew-thread preview counts the crew, not the requests",

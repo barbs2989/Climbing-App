@@ -35,5 +35,5 @@ export default function DbAreaLevel({parentId,value,placeholder,onPick,sel}: DbA
      conclude they had reached a leaf and try to file a route against a container. */
   if(q.isError)return <div style={{fontSize:12,color:C.amber,padding:"8px 2px",lineHeight:1.45}}>{"Couldn’t load what’s inside this area — this is not a claim it holds nothing. Try again in a moment."}</div>;
   if(!kids.length)return null;
-  return <div style={{position:"relative",marginBottom:7}}><select aria-label={placeholder} value={value||""} onChange={e=>{const v=e.target.value;onPick(v?(kids.find(k=>k.id===v)||null):null);}} style={sel}><option value="">{placeholder}</option>{kids.map(k=><option key={k.id} value={k.id}>{k.name+(k.route_count?(" · "+k.route_count+" climb"+(k.route_count===1?"":"s")):"")}</option>)}</select></div>;
+  return <div style={{position:"relative",marginBottom:8}}><select aria-label={placeholder} value={value||""} onChange={e=>{const v=e.target.value;onPick(v?(kids.find(k=>k.id===v)||null):null);}} style={sel}><option value="">{placeholder}</option>{kids.map(k=><option key={k.id} value={k.id}>{k.name+(k.route_count?(" · "+k.route_count+" climb"+(k.route_count===1?"":"s")):"")}</option>)}</select></div>;
 }

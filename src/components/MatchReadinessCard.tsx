@@ -12,7 +12,7 @@ export interface MatchReadinessCardProps { rows: ReadonlyArray<MatchReadinessRow
    left blank at half, so the sentence says that rather than "missing". */
 export default function MatchReadinessCard({ rows }: MatchReadinessCardProps){
   const blank=rows.filter(r=>r.ok===false).length;const unknown=rows.filter(r=>r.ok!==true&&r.ok!==false).length;
-  return <div data-match-readiness="" style={{marginBottom:14}}>
+  return <div data-match-readiness="" style={{marginBottom:16}}>
     <MeH>What your match % can read</MeH>
     <div style={{background:C.card,borderRadius:12,border:"1px solid "+C.border,padding:"12px"}}>
       <div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,marginBottom:8}}>{"Other climbers see a match % with you, worked out from these parts of your profile. "+(blank?"A blank one counts as half, so filling it in sharpens the %.":unknown?"Some parts couldn’t be checked yet.":"Every part is filled in.")+" Only you see this card."}</div>

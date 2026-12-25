@@ -32,8 +32,8 @@ export default function AlertsSection({ day, dayLabel, nav, alerts, fc, onRetry 
         return <div key={a.id + i} style={{ background: C.surface, border: "1px solid " + col + "77", borderRadius: 12, padding: "8px 12px" }}>
           <div style={{ fontSize: 14, fontWeight: 800, color: col }}>{a.event}</div>
           <div style={{ fontSize: 12, color: C.text, marginTop: 2 }}>{windowLabel(fc, a)}</div>
-          <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2 }}>{[a.severity + " severity", a.urgency, a.certainty].filter(Boolean).join(" · ")}</div>
-          {a.what ? <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.5, marginTop: 5 }}>{"As issued: " + a.what}</div> : null}
+          <div style={{ fontSize: 12, color: C.textMuted, marginTop: 2 }}>{[a.severity + " severity", a.urgency, a.certainty].filter(Boolean).join(" · ")}</div>
+          {a.what ? <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.5, marginTop: 4 }}>{"As issued: " + a.what}</div> : null}
         </div>;
       })}</div>}</ListState>
     <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 8 }}>Alerts cover a whole zone, not just this route. No alert is not an all-clear.</div>

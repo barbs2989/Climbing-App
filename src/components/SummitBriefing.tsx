@@ -129,13 +129,13 @@ export default function SummitBriefing({ area, routes, uElev, uDistMi, C }: Summ
   if (!rows || !rows.length) return null;
   const lbl = { fontSize: 11, fontWeight: 800, color: C.label, textTransform: "uppercase", letterSpacing: 0.5 };
   return (
-    <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 16px", marginBottom: 14 }}>
-      <CardHead C={C} style={{ marginBottom: 10 }}>ACROSS EVERY ROUTE HERE</CardHead>
+    <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 16px", marginBottom: 16 }}>
+      <CardHead C={C} style={{ marginBottom: 12 }}>ACROSS EVERY ROUTE HERE</CardHead>
       {rows.map(([label, value, note]) => (
-        <div key={label} style={{ marginBottom: 10 }}>
+        <div key={label} style={{ marginBottom: 12 }}>
           <div style={lbl}>{label}</div>
-          <div style={{ fontSize: 15, color: C.text, fontWeight: 700, marginTop: 3, lineHeight: 1.4 }}>{value}</div>
-          {note ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2, lineHeight: 1.4 }}>{note}</div> : null}
+          <div style={{ fontSize: 16, color: C.text, fontWeight: 700, marginTop: 3, lineHeight: 1.4 }}>{value}</div>
+          {note ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 2, lineHeight: 1.4 }}>{note}</div> : null}
         </div>
       ))}
       {/* NOT here, deliberately: a season window. Combining the routes' own `season` strings

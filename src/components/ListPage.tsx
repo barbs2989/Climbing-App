@@ -35,17 +35,17 @@ export default function ListPage({ title, onClose, zIndex = 9500, search, sort, 
       <div style={{ fontSize: 16, fontWeight: 800, color: C.text, flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{title}</div>
     </div>
     <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", padding: "16px 16px 40px" }}>
-      {search ? <div style={{ position: "relative", marginBottom: 9 }}>
+      {search ? <div style={{ position: "relative", marginBottom: 8 }}>
         <input type="search" aria-label={search.label} value={search.value} onChange={e => search.onChange(e.target.value)} placeholder={search.placeholder} style={{ ...field, width: "100%", padding: "0 44px 0 12px", fontSize: 14, outline: "none" }} />
         {search.value ? <button onClick={() => search.onChange("")} aria-label="Clear search" style={{ ...POP_REMOVE, position: "absolute", right: 5, top: "50%", transform: "translateY(-50%)" }}>✕</button> : null}
       </div> : null}
-      {sort ? <label style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12, fontSize: 12.5, fontWeight: 700, color: C.textSub }}>Sort
+      {sort ? <label style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12, fontSize: 13, fontWeight: 700, color: C.textSub }}>Sort
         <select aria-label={sort.label} value={sort.value} onChange={e => sort.onChange(e.target.value)} style={{ ...field, flex: 1, padding: "0 12px", fontSize: 13, cursor: "pointer" }}>{sort.options.map(o => <option key={o[0]} value={o[0]}>{o[1]}</option>)}</select>
       </label> : null}
       {filter ? <div role="group" aria-label={filter.label} style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-        {filter.options.map(o => { const on = filter.value === o[0]; return <button key={o[0]} type="button" aria-pressed={on} onClick={() => filter.onChange(o[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 22, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 12.5, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" }}>{o[1]}</button>; })}
+        {filter.options.map(o => { const on = filter.value === o[0]; return <button key={o[0]} type="button" aria-pressed={on} onClick={() => filter.onChange(o[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 22, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" }}>{o[1]}</button>; })}
       </div> : null}
-      {intro ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, margin: "0 2px 10px" }}>{intro}</div> : null}
+      {intro ? <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, margin: "0 2px 12px" }}>{intro}</div> : null}
       {children}
     </div>
   </PopupFrame>, document.body);

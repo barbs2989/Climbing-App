@@ -25,8 +25,8 @@ export default function ObjectivesPanel({ area, onOpen, C }: ObjectivesPanelProp
     <div>
       <ScreenHero C={C} title={"My objectives" + (area ? " · " + area.name : "")} />
       {isLoading && <LoadingRows C={C} label="Loading…"/>}
-      {error && !(data && data.length) ? <div style={{ color: C.red, fontSize: 12.5 }}>Couldn't load your objectives — check your connection and try again.{rowsError ? <button onClick={() => { void refetch(); }} style={{ display: "block", marginTop: 9, minHeight: 44, padding: "8px 14px", background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button> : null}</div> : null}
-      {error && data && data.length ? <div style={{ color: C.textMuted, fontSize: 12.5 }}>Couldn't refresh just now — showing the list from your last load.</div> : null}
+      {error && !(data && data.length) ? <div style={{ color: C.red, fontSize: 13 }}>Couldn't load your objectives — check your connection and try again.{rowsError ? <button onClick={() => { void refetch(); }} style={{ display: "block", marginTop: 8, minHeight: 44, padding: "8px 16px", background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button> : null}</div> : null}
+      {error && data && data.length ? <div style={{ color: C.textMuted, fontSize: 13 }}>Couldn't refresh just now — showing the list from your last load.</div> : null}
       {!isLoading && !error && (!data || !data.length) && (
         <EmptyState C={C} icon="target">{tx("No objectives here yet. Open a climb and tap to add it to your objectives.")}</EmptyState>
       )}

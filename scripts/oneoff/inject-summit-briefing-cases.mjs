@@ -28,8 +28,8 @@ const CASES = [
   {
     name: "access-block-restored",
     why: "the owner removed Access & permits from the peak overview; putting its heading back must fail the guard.",
-    find: `      <CardHead C={C} style={{ marginBottom: 10 }}>ACROSS EVERY ROUTE HERE</CardHead>`,
-    repl: `      <CardHead C={C} style={{ marginBottom: 10 }}>ACROSS EVERY ROUTE HERE</CardHead>\n      <div>Access &amp; permits</div>`,
+    find: `      <CardHead C={C} style={{ marginBottom: 12 }}>ACROSS EVERY ROUTE HERE</CardHead>`,
+    repl: `      <CardHead C={C} style={{ marginBottom: 12 }}>ACROSS EVERY ROUTE HERE</CardHead>\n      <div>Access &amp; permits</div>`,
     expect: "has NO Access & permits block",
   },
   {

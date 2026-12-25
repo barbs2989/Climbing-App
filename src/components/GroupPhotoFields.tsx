@@ -68,18 +68,18 @@ export default function GroupPhotoFields({ name, avatarUrl, coverUrl, uid, onCha
   };
   return <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
     <div>
-      <div aria-hidden="true" style={{ height: 96, borderRadius: 12, overflow: "hidden", border: "1px solid " + C.border, background: C.blueBg, display: "flex", alignItems: "center", padding: coverUrl ? 0 : "0 14px", color: C.blue, fontSize: 30, fontWeight: 800, marginBottom: 8 }}>
+      <div aria-hidden="true" style={{ height: 96, borderRadius: 12, overflow: "hidden", border: "1px solid " + C.border, background: C.blueBg, display: "flex", alignItems: "center", padding: coverUrl ? 0 : "0 16px", color: C.blue, fontSize: 30, fontWeight: 800, marginBottom: 8 }}>
         {coverUrl ? <img src={photoThumb(coverUrl, 520)} onError={thumbFallback} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /> : initial}
       </div>
-      <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 6 }}>Cover photo — across the top of the group’s page and its card in Discover.</div>
+      <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 8 }}>Cover photo — across the top of the group’s page and its card in Discover.</div>
       {chooser("cover", !!coverUrl, "cover photo")}
     </div>
     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-      <div aria-hidden="true" style={{ width: 64, height: 64, borderRadius: 16, overflow: "hidden", flexShrink: 0, background: C.surface, border: "1px solid " + C.border, color: C.textSub, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 27, fontWeight: 800 }}>
+      <div aria-hidden="true" style={{ width: 64, height: 64, borderRadius: 12, overflow: "hidden", flexShrink: 0, background: C.surface, border: "1px solid " + C.border, color: C.textSub, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 27, fontWeight: 800 }}>
         {avatarUrl ? <img src={photoThumb(avatarUrl, 64)} onError={thumbFallback} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /> : initial}
       </div>
       <div style={{ minWidth: 0 }}>
-        <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 6 }}>Avatar — beside the group’s name everywhere it is listed.</div>
+        <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 8 }}>Avatar — beside the group’s name everywhere it is listed.</div>
         {chooser("avatar", !!avatarUrl, "avatar")}
       </div>
     </div>

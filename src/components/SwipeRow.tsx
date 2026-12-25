@@ -71,17 +71,17 @@ export default function SwipeRow({ onDelete, radius, action, onArchive, hover, o
   const actBtn = { ...BTN_SM, border: "1px solid " + C.border, background: C.card, color: C.text, whiteSpace: "nowrap" as const };
   return (
     <div className={wide ? "cm-swipe" : undefined} style={{ position: "relative", overflow: "hidden", borderRadius: flush ? 0 : radius || 13, marginBottom: gap != null ? gap : flush ? 0 : 8, display: beside ? "flex" : undefined, alignItems: beside ? "center" : undefined }}>
-      <div aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, background: hot ? C.redSolid : C.redBg, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 18, color: hot ? C.onSolid : C.red, fontWeight: 800, fontSize: 13, opacity: dx < -6 ? 1 : 0, transition: "background .12s" }}>
+      <div aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, background: hot ? C.redSolid : C.redBg, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 16, color: hot ? C.onSolid : C.red, fontWeight: 800, fontSize: 13, opacity: dx < -6 ? 1 : 0, transition: "background .12s" }}>
         {hot ? "Release to " + verb : tx("← Swipe further to ") + verb}
       </div>
-      {onArchive ? <div aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, background: hotR ? C.actionSolid : C.blueBg, display: "flex", alignItems: "center", justifyContent: "flex-start", paddingLeft: 18, color: hotR ? C.onSolid : "#fff", fontWeight: 800, fontSize: 13, opacity: dx > 6 ? 1 : 0, transition: "background .12s" }}>
+      {onArchive ? <div aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, background: hotR ? C.actionSolid : C.blueBg, display: "flex", alignItems: "center", justifyContent: "flex-start", paddingLeft: 16, color: hotR ? C.onSolid : C.onSolid, fontWeight: 800, fontSize: 13, opacity: dx > 6 ? 1 : 0, transition: "background .12s" }}>
         {hotR ? "Release to archive" : tx("Swipe further to archive →")}
       </div> : null}
       <div onTouchStart={start} onTouchMove={move} onTouchEnd={end} onTouchCancel={cancel} style={{ transform: "translateX(" + dx + "px)", transition: dx ? "none" : "transform .2s ease", position: "relative", touchAction: "pan-y", background: bg, flex: beside ? "1 1 0" : undefined, minWidth: 0 }}>
         {children}
       </div>
       {acts ? <div className="cm-swipe-acts" style={overlay
-        ? { position: "absolute", top: 1, bottom: 1, right: 1, display: "flex", alignItems: "center", gap: 8, paddingLeft: 28, paddingRight: 10, background: "linear-gradient(to right, transparent, " + C.card + " 24px)", borderRadius: "0 " + ((radius || 13) - 1) + "px " + ((radius || 13) - 1) + "px 0" }
+        ? { position: "absolute", top: 1, bottom: 1, right: 1, display: "flex", alignItems: "center", gap: 8, paddingLeft: 28, paddingRight: 12, background: "linear-gradient(to right, transparent, " + C.card + " 24px)", borderRadius: "0 " + ((radius || 13) - 1) + "px " + ((radius || 13) - 1) + "px 0" }
         : { display: "flex", alignItems: "center", gap: 8, paddingLeft: 8, flexShrink: 0 }}>
         {onArchive ? <button onClick={function () { onArchive(); }} style={actBtn}>Archive</button> : null}
         {onDelete ? <button onClick={function () { onDelete(); }} style={{ ...actBtn, color: C.red }}>{Verb}</button> : null}

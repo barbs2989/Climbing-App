@@ -113,7 +113,7 @@ export default function DbSuggestedClimbs({ area, onOpen, C }: DbSuggestedClimbs
   const failed = !total && !loading && reads.some(q => q.isError) && (!!classicsQ.isError || !classics);
   if (!total && !loading && !failed) return null;
   const retry = () => { reads.forEach(q => { if (q.isError) q.refetch(); }); if (classicsQ.isError) classicsQ.refetch(); };
-  const lbl = { fontSize: 11.5, fontWeight: 700, color: C.label, textTransform: "uppercase", letterSpacing: 0.3, margin: "2px 0 7px" };
+  const lbl = { fontSize: 12, fontWeight: 700, color: C.label, textTransform: "uppercase", letterSpacing: 0.3, margin: "2px 0 8px" };
   // eslint-disable-next-line no-sparse-arrays -- the hole is the fallback pair [, d]: label is d itself
   const discLabel = (d: string) => (DISCIPLINES.find(x => x[0] === d) || [, d])[1];
   /* Three headings, because they are three different claims and only one of them can be true of a
@@ -121,18 +121,18 @@ export default function DbSuggestedClimbs({ area, onOpen, C }: DbSuggestedClimbs
      typed into a profile. */
   const bandTitle = (s: { src?: string; disc: string }) => s.src === "stated" ? discLabel(s.disc) + " near the grade on your profile" : (s.src === "viewed" ? "Because you've been looking at " : "Because you've been climbing ") + discLabel(s.disc);
   return (
-    <div style={{ margin: "14px 0" }}>
+    <div style={{ margin: "16px 0" }}>
       <button onClick={() => setOpen(o => !o)} aria-expanded={open} style={{minHeight:44, width: "100%", display: "flex", alignItems: "center", gap: 8, background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "12px 12px", cursor: "pointer" }}>
-        <span style={{ flex: 1, textAlign: "left", fontSize: 13.5, fontWeight: 700, color: C.text }}>{"Suggested climbs" + (total ? " · " + total : "")}</span>
+        <span style={{ flex: 1, textAlign: "left", fontSize: 14, fontWeight: 700, color: C.text }}>{"Suggested climbs" + (total ? " · " + total : "")}</span>
         <Chevron open={open} color={C.blue} />
       </button>
       {open && loading ? <LoadingRows C={C} label="Finding climbs for you…" rows={3} style={{ padding: "12px 0" }} /> : null}
-      {open && failed ? <div role="alert" style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginTop: 9, padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 12.5, color: C.text }}>
+      {open && failed ? <div role="alert" style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginTop: 8, padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.card, fontSize: 13, color: C.text }}>
         <span style={{ flex: "1 1 200px", minWidth: 0 }}>Couldn’t load suggestions for this area.</span>
         <button onClick={retry} style={{ ...BTN, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>Retry</button>
       </div> : null}
       {open && total ? (
-        <div style={{ marginTop: 9 }}>
+        <div style={{ marginTop: 8 }}>
           {objectives.length ? <div><div style={lbl}>From your objectives</div>{objectives.map(r => <RouteRow key={r.id} r={r} onOpen={onOpen} C={C} areaName={placeOf(r)} />)}</div> : null}
           {recent.length ? <div><div style={lbl}>Pick up where you left off</div>{recent.map(r => <RouteRow key={r.id} r={r} onOpen={onOpen} C={C} />)}</div> : null}
           {bands.map(b => <div key={b.slot.src + ":" + b.slot.disc}><div style={lbl}>{bandTitle(b.slot)}</div>{b.rows.map(r => <RouteRow key={r.id} r={r} onOpen={onOpen} C={C} />)}</div>)}

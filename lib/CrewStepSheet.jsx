@@ -22,12 +22,12 @@ export default function CrewStepSheet({ title, stepNo, stepOf, sub, onClose, nex
   const SOLID = { ...BTN_PRIMARY(C), ...SOLID_FILL(C), border: "1px solid " + C.actionSolid, color: C.onSolid };
   const close = (e) => { if (e) e.stopPropagation(); onClose && onClose(); };
   return createPortal(<div onClick={close} role="dialog" aria-modal="true" aria-label={title} style={{ position: "fixed", inset: 0, zIndex: 1200, background: C.scrim, display: "flex", alignItems: wide ? "center" : "flex-end", justifyContent: "center", padding: wide ? 16 : 0, boxSizing: "border-box" }}>
-    <div onClick={(e) => e.stopPropagation()} style={{ background: C.surface, color: C.text, borderRadius: wide ? 18 : "18px 18px 0 0", border: "1px solid " + C.border, width: "100%", maxWidth: 520, boxSizing: "border-box", maxHeight: wide ? "88vh" : "90vh", display: "flex", flexDirection: "column", boxShadow: "0 -10px 40px rgba(0,0,0,0.5)" }}>
+    <div onClick={(e) => e.stopPropagation()} style={{ background: C.surface, color: C.text, borderRadius: wide ? 16 : "16px 16px 0 0", border: "1px solid " + C.border, width: "100%", maxWidth: 520, boxSizing: "border-box", maxHeight: wide ? "88vh" : "90vh", display: "flex", flexDirection: "column", boxShadow: "0 -10px 40px rgba(0,0,0,0.5)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px 12px", borderBottom: "1px solid " + C.borderLight, flexShrink: 0 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          {stepNo ? <div style={{ fontSize: 11.5, fontWeight: 800, color: C.textMuted, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 2 }}>{"Step " + stepNo + " of " + (stepOf || 7)}</div> : null}
-          <div style={{ fontSize: 17, fontWeight: 800, overflowWrap: "anywhere" }}>{title}</div>
-          {sub ? <div style={{ fontSize: 12.5, color: C.textMuted, marginTop: 2, lineHeight: 1.4, overflowWrap: "anywhere" }}>{sub}</div> : null}
+          {stepNo ? <div style={{ fontSize: 12, fontWeight: 800, color: C.textMuted, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 2 }}>{"Step " + stepNo + " of " + (stepOf || 7)}</div> : null}
+          <div style={{ fontSize: 18, fontWeight: 800, overflowWrap: "anywhere" }}>{title}</div>
+          {sub ? <div style={{ fontSize: 13, color: C.textMuted, marginTop: 2, lineHeight: 1.4, overflowWrap: "anywhere" }}>{sub}</div> : null}
         </div>
         <button type="button" onClick={close} aria-label="Close" style={POP_CLOSE}>✕</button>
       </div>

@@ -15,5 +15,5 @@ export interface SwipeHintProps {
 export default function SwipeHint({ text }: SwipeHintProps) {
   const wide = useWideScreen();
   if (wide) return null;
-  return <div aria-hidden="true" style={{ fontSize: 11.5, color: C.textMuted, margin: "0 2px 8px" }}>{text}</div>;
+  return <div aria-hidden="true" style={{ fontSize: 12, color: C.textMuted, margin: "0 2px 8px" }}>{text}</div>;
 }

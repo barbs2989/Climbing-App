@@ -86,10 +86,10 @@ function Confidence({ e, shown, split, mSplit }: { e: ForecastEnsembleDay; shown
   const lines: string[] = ["Day’s high " + span(uTemp(hi[0]), uTemp(hi[1]))];
   if (gu) lines.push("Top gust " + span(uWind(Math.max(0, gu[0])), uWind(gu[1])) + " (1 run in 10 is stronger)");
   if (e.wet != null) lines.push(e.wet + "% chance of " + uPrecip(LIMITS.ensWetIn) + " or more");
-  return <div style={{ border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", marginBottom: 10 }}>
+  return <div style={{ border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", marginBottom: 12 }}>
     <div style={{ fontSize: 13, fontWeight: 800, color: C.text }}>{"Confidence: "}<span style={{ color: tone }}>{name}</span></div>
     <div style={{ fontSize: 12, color: C.textSub, marginTop: 2 }}>{(why.length ? "The runs spread on " + andJoin(why) + "." : "The runs agree on " + andJoin(read) + ".") + (more.length ? " " + more.join(" ") : "")}</div>
-    <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: 12, color: C.text, lineHeight: 1.5 }}>{lines.map(function (l) { return <li key={l}>{l}</li>; })}</ul>
+    <ul style={{ margin: "8px 0 0", paddingLeft: 16, fontSize: 12, color: C.text, lineHeight: 1.5 }}>{lines.map(function (l) { return <li key={l}>{l}</li>; })}</ul>
     <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{"From " + e.n + " runs of the European and American models, each started from slightly different weather. Each range is how far 8 runs in 10 spread" + (shown ? ", laid around this forecast" : "") + (offRuns ? " (the high: the runs’ own, as this forecast sits outside them)" : "") + "."}</div>
   </div>;
 }
@@ -97,15 +97,15 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
   const [byHour, setByHour] = useState(false);
   const temp = function (r: { hi: number | null; lo: number | null }) { return r.hi != null ? uTemp(r.hi) + (r.lo != null ? " / " + uTemp(r.lo) : "") : dash; };
   const fl = function (v: number) { return uElev(Math.round(v / 100) * 100); };
-  const th = { fontSize: 10.5, color: C.textMuted, fontWeight: 700, textAlign: "left" as const, padding: "0 4px 4px 0", verticalAlign: "bottom" as const };
-  const td = { fontSize: 12, color: C.text, padding: "5px 4px 5px 0", borderTop: "1px solid " + C.border, verticalAlign: "top" as const, overflowWrap: "anywhere" as const };
+  const th = { fontSize: 11, color: C.textMuted, fontWeight: 700, textAlign: "left" as const, padding: "0 4px 4px 0", verticalAlign: "bottom" as const };
+  const td = { fontSize: 12, color: C.text, padding: "4px 4px 4px 0", borderTop: "1px solid " + C.border, verticalAlign: "top" as const, overflowWrap: "anywhere" as const };
   const noGust = rows.some(function (r) { return r.gust == null; }), noFl = showFl && rows.some(function (r) { return r.fl == null; });
   const mid = modelMiddle(rows) as Record<string, { range: [number, number]; out: string[] }>;
   // Where the MODELS split among themselves (the middle row says "split"), and where only the printed value sits off
   // them (that row's cell says so instead): review 2026-12-02.
   const mSplit = ((spreadOfRows(rows, null) || { over: [] }) as { over: string[] }).over;
   const off = function (k: string) { return split.indexOf(k) >= 0 && mSplit.indexOf(k) < 0; };
-  const offLine = <div style={{ fontSize: 10.5, color: C.amber, fontWeight: 700, marginTop: 1 }}>off the models</div>;
+  const offLine = <div style={{ fontSize: 11, color: C.amber, fontWeight: 700, marginTop: 1 }}>off the models</div>;
   // A cell the trim set aside: dimmed, so the eye goes to the middle of the models first.
   const isOut = function (k: string, m: string) { return !!mid[k] && mid[k].out.indexOf(m) >= 0; };
   /* An OUTLIER (a model outside the trimmed range) is drawn in the muted text colour, not at 55% opacity: opacity took the amber, red and blue figures to 2.4-3.5:1 on the card (check:axe, 2026-12-03), and the muted colour says the same thing at 6:1. Spread AFTER a cell's own colour, so it wins. */
@@ -147,11 +147,11 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
     if (!x) return <td style={{ ...td, color: C.textMuted }}>{dash}</td>;
     const s = mSplit.indexOf(flagKey) >= 0, a = f(x.range[0]), b = f(x.range[1]);
     const txt = span(a, b);
-    return <td style={{ ...td, color: s ? C.amber : C.textSub, fontWeight: s ? 800 : 600 }}>{txt}{note ? <div style={{ fontSize: 10.5, fontWeight: 400, color: C.textMuted, marginTop: 1 }}>{note}</div> : null}{s ? <div style={{ fontSize: 10.5, marginTop: 1 }}>split</div> : null}</td>;
+    return <td style={{ ...td, color: s ? C.amber : C.textSub, fontWeight: s ? 800 : 600 }}>{txt}{note ? <div style={{ fontSize: 11, fontWeight: 400, color: C.textMuted, marginTop: 1 }}>{note}</div> : null}{s ? <div style={{ fontSize: 11, marginTop: 1 }}>split</div> : null}</td>;
   };
   const anyOut = Object.keys(mid).some(function (k) { return mid[k].out.length > 0; });
   const hourTable = function (h: ForecastModelHours) {
-    const cellTd = { fontSize: 11.5, color: C.text, padding: "5px 8px 5px 0", borderTop: "1px solid " + C.border, verticalAlign: "top" as const, whiteSpace: "nowrap" as const };
+    const cellTd = { fontSize: 12, color: C.text, padding: "4px 8px 4px 0", borderTop: "1px solid " + C.border, verticalAlign: "top" as const, whiteSpace: "nowrap" as const };
     return <div data-cm-scroll-x="" tabIndex={0} role="region" aria-label="Each forecast model by the hour" style={{ overflowX: "auto", overscrollBehavior: "contain", marginTop: 8, paddingBottom: 4 }}>
       <table style={{ borderCollapse: "collapse", minWidth: "100%" }}>
         <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model in 3-hour steps, read at " + where}</caption>
@@ -205,12 +205,12 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
           </tbody>
         </table>
         {hours && hours.slots.length && hours.rows.length ? <>
-          <button onClick={function () { setByHour(!byHour); }} aria-expanded={byHour} style={{ marginTop: 8, minHeight: 44, width: "100%", background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <button onClick={function () { setByHour(!byHour); }} aria-expanded={byHour} style={{ marginTop: 8, minHeight: 44, width: "100%", background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <span>{byHour ? "Hide the models by hour" : "See each model by hour"}</span><Chevron open={byHour} size={14} color={C.blue} />
           </button>
           {byHour ? hourTable(hours) : null}
         </> : null}
-        {showFl ? <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 6 }}>
+        {showFl ? <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 8 }}>
           {(atMid ? "Read partway up, not at the top: the flags above are still read at the top, and so is the card’s printed forecast, so the “This forecast” row is left out here. " : "") + "Close together: the forecast is likely to hold. Split: plan for the worse one." + (anyOut ? " Dimmed: outside the middle row." : "") + (noGust || noFl ? " A dash: that model does not publish " + (noGust && noFl ? "gusts or a freezing level" : noGust ? "gusts" : "a freezing level") + "." : "")}
         </div> : null}
       </div>}</ListState>

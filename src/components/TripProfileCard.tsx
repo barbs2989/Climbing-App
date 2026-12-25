@@ -85,12 +85,12 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
     return <div key={heading} style={{padding:"8px 0 2px"}}>
       <div style={{...SUB_LABEL,marginBottom:2}}>{heading}</div>
       {rows.map(function(r,i){return <div key={i} style={{padding:"8px 0",borderTop:"1px solid "+C.borderLight}}>
-        <div style={{fontSize:12.5,color:C.textSub,lineHeight:1.4,marginBottom:4,minWidth:0,overflowWrap:"anywhere"}}>{legName(r.from)+" → "+legName(r.to)}</div>
-        <div style={{display:"flex",flexWrap:"wrap",gap:"4px 18px"}}>{r.items}</div>
+        <div style={{fontSize:13,color:C.textSub,lineHeight:1.4,marginBottom:4,minWidth:0,overflowWrap:"anywhere"}}>{legName(r.from)+" → "+legName(r.to)}</div>
+        <div style={{display:"flex",flexWrap:"wrap",gap:"4px 16px"}}>{r.items}</div>
       </div>;})}
       <div style={{padding:"8px 0",borderTop:"1px solid "+C.border}}>
-        <div style={{fontSize:12.5,fontWeight:700,color:C.text,marginBottom:4}}>{partEnd!=null?(heading==="UP"?"Walk to "+partEnd:"Walk back from "+partEnd):tp.oneWay?"Whole way up":heading==="UP"?"Whole approach and climb":"Whole descent"}</div>
-        <div style={{display:"flex",flexWrap:"wrap",gap:"4px 18px"}}>{totItems}</div>
+        <div style={{fontSize:13,fontWeight:700,color:C.text,marginBottom:4}}>{partEnd!=null?(heading==="UP"?"Walk to "+partEnd:"Walk back from "+partEnd):tp.oneWay?"Whole way up":heading==="UP"?"Whole approach and climb":"Whole descent"}</div>
+        <div style={{display:"flex",flexWrap:"wrap",gap:"4px 16px"}}>{totItems}</div>
       </div>
     </div>;
   };
@@ -103,11 +103,11 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
     {shapeRow}
     <div style={{background:C.surface,borderRadius:12,padding:"4px 12px 12px",border:"1px solid "+C.border,marginBottom:12}}>
       {upLegs}{dnLegs}
-      {tp.oneWay?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{"This route comes down a different way than it goes up, so only the way up is split into legs; the way down is in DESCENT. The legs share out the time to the summit that Full trip time prints, by the length and climb of each."}</div>:null}
-      {partEnd!=null?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{"No distance from "+partEnd+" to the summit is on file, so the legs stop there."+(tp.wholeDayH!=null?"":" Their times are the walk alone, at your pace and pack; the climb is in Full trip time.")}</div>:null}
-      {tp.unplaced?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{tp.unplaced+(tp.unplaced===1?" waypoint has":" waypoints have")+" no distance from the trailhead, so "+(tp.unplaced===1?"it has":"they have")+" no leg of "+(tp.unplaced===1?"its":"their")+" own."}</div>:null}
-      {tp.wholeDayH!=null?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{"This route's time is known only for the whole day"+(tp.wholeDayH>0?", about "+tp.wholeDayH.toFixed(1)+" hr car to car":"")+", so no leg has a time of its own."}</div>:null}
-      {tp.offTrack?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:6}}>{tp.offTrack+(tp.offTrack===1?" waypoint sits":" waypoints sit")+" off the recorded track, so "+(tp.offTrack===1?"it has":"they have")+" no leg of "+(tp.offTrack===1?"its":"their")+" own."}</div>:null}
+      {tp.oneWay?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{"This route comes down a different way than it goes up, so only the way up is split into legs; the way down is in DESCENT. The legs share out the time to the summit that Full trip time prints, by the length and climb of each."}</div>:null}
+      {partEnd!=null?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{"No distance from "+partEnd+" to the summit is on file, so the legs stop there."+(tp.wholeDayH!=null?"":" Their times are the walk alone, at your pace and pack; the climb is in Full trip time.")}</div>:null}
+      {tp.unplaced?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{tp.unplaced+(tp.unplaced===1?" waypoint has":" waypoints have")+" no distance from the trailhead, so "+(tp.unplaced===1?"it has":"they have")+" no leg of "+(tp.unplaced===1?"its":"their")+" own."}</div>:null}
+      {tp.wholeDayH!=null?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{"This route's time is known only for the whole day"+(tp.wholeDayH>0?", about "+tp.wholeDayH.toFixed(1)+" hr car to car":"")+", so no leg has a time of its own."}</div>:null}
+      {tp.offTrack?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{tp.offTrack+(tp.offTrack===1?" waypoint sits":" waypoints sit")+" off the recorded track, so "+(tp.offTrack===1?"it has":"they have")+" no leg of "+(tp.offTrack===1?"its":"their")+" own."}</div>:null}
     </div>
   </div>;
 }

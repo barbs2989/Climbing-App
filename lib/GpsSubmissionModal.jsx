@@ -308,11 +308,11 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
 
   if (showSuccess) {
     return shell(
-      <div style={{ padding: '22px 16px 16px', textAlign: 'center' }}>
+      <div style={{ padding: '24px 16px 16px', textAlign: 'center' }}>
         <div aria-hidden="true" style={S.successMark}>✓</div>
         {/* No turnaround is promised: a person reviews tracks when they can, and nothing measures or enforces 24-48 hours. */}<p style={{ margin: '0 0 12px', fontSize: 14, color: C.text, lineHeight: 1.5 }}>{crag ? 'Your trail to the crag is waiting for a person to review it.' : 'Your GPS track is waiting for a person to review it.'}</p>
-        {/* The score rates a RECORDING (point density, spread); a traced line has neither, so it shows none. */}{drawing ? null : <div style={{ ...S.box, marginBottom: 12, fontSize: 15, fontWeight: 700, color: C.blue }}>Quality score: {qualityScore}/100</div>}
-        <p style={{ margin: '0 0 16px', fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>
+        {/* The score rates a RECORDING (point density, spread); a traced line has neither, so it shows none. */}{drawing ? null : <div style={{ ...S.box, marginBottom: 12, fontSize: 16, fontWeight: 700, color: C.blue }}>Quality score: {qualityScore}/100</div>}
+        <p style={{ margin: '0 0 16px', fontSize: 13, color: C.textMuted, lineHeight: 1.5 }}>
           {crag ? "Once it's approved the trail shows on the crag map of every climb at this crag." : "Once it's approved your track shows up on this route's page."} Thank you for helping the climbing community!
           {emailed ? " We've emailed you a receipt." : ''}
           {canMarkParking && parkPt && sendPark ? (parkFailed ? " Your parking spot could not be sent for review; use Suggest an edit on the crag page to send it." : ' Your parking spot was sent for review too.') : ''}
@@ -327,7 +327,7 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
   const check = (on, label, set) => (
     <button role="checkbox" aria-checked={on} onClick={() => set(!on)} style={{ ...S.checkRow, border: '1px solid ' + (on ? C.blue : C.border), background: on ? C.blueBg : C.card }}>
       <span aria-hidden="true" style={{ ...S.checkBox, border: '1px solid ' + (on ? C.blue : C.borderHi), background: on ? C.actionSolid : 'transparent' }}>{on ? '✓' : ''}</span>
-      <span style={{ minWidth: 0, fontSize: 13.5, fontWeight: 600, color: C.text, lineHeight: 1.4 }}>{label}</span>
+      <span style={{ minWidth: 0, fontSize: 14, fontWeight: 600, color: C.text, lineHeight: 1.4 }}>{label}</span>
     </button>
   )
   const devices = [
@@ -341,7 +341,7 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
     <>
       <div style={{ padding: 16 }}>
         {/* A crag climb summits nothing, so its track is the walk in: say where to start and stop the recording. */}
-        {crag && <p style={{ margin: '0 0 14px', fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>From where you park to the base of the crag, or on to this climb if it sits away from the main wall. Stop at the base: the climb itself is not part of it. Trace it on the map, or add a recording from your phone or watch.</p>}
+        {crag && <p style={{ margin: '0 0 16px', fontSize: 13, color: C.textMuted, lineHeight: 1.5 }}>From where you park to the base of the crag, or on to this climb if it sits away from the main wall. Stop at the base: the climb itself is not part of it. Trace it on the map, or add a recording from your phone or watch.</p>}
 
         <div style={S.section}>{crag ? 'THE TRAIL' : 'THE TRACK'}</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
@@ -354,7 +354,7 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
 
         {/* Kept MOUNTED behind the other tabs: unmounting it would turn a routed line back into one anchor per point and lose Undo. */}
         {canMarkParking && <div style={{ marginBottom: 8 }}>
-          <button type="button" aria-pressed={markingPark} onClick={() => setMarkingPark(m => !m)} style={{ padding: '10px 12px', minHeight: 44, borderRadius: 8, border: '1px solid ' + (markingPark ? mapC.accent : mapC.border), background: markingPark ? mapC.accent : mapC.bg70, color: mapC.text, fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>{markingPark ? 'Tap the map where you park (tap here to go back to the trail)' : parkPt ? 'Move the parking spot' : 'Add the parking spot'}</button>
+          <button type="button" aria-pressed={markingPark} onClick={() => setMarkingPark(m => !m)} style={{ padding: '12px 12px', minHeight: 44, borderRadius: 8, border: '1px solid ' + (markingPark ? mapC.accent : mapC.border), background: markingPark ? mapC.accent : mapC.bg70, color: mapC.text, fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>{markingPark ? 'Tap the map where you park (tap here to go back to the trail)' : parkPt ? 'Move the parking spot' : 'Add the parking spot'}</button>
           {parkPt && <label style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 8, fontSize: 12, color: mapC.text70, minHeight: 44 }}><input type="checkbox" checked={sendPark} onChange={e => setSendPark(e.target.checked)} />{"Also suggest this as the crag's parking pin (checked before it shows)"}</label>}
         </div>}
         {canDraw && <div style={{ display: tab === 'draw' ? 'block' : 'none' }}><TrailDrawMap start={parkAt || parkPt} end={cragAt} pts={drawPts} setPts={setDrawPts} C={mapC} active={tab === 'draw'} parkMode={markingPark && canMarkParking} onPark={(p) => { setParkPt(p); setMarkingPark(false) }} onShape={(s) => setDrawPending(s.some((x) => x.pending))} initialShape={initialShape && initialShape.length ? initialShape : null} /></div>}
@@ -398,8 +398,8 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
           <div>
             {devices.map(([name, steps]) => (
               <div key={name} style={{ ...S.box, marginBottom: 8 }}>
-                <div style={{ fontSize: 13.5, fontWeight: 700, color: C.text, marginBottom: 4 }}>{name}</div>
-                <ol style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: C.textSub, lineHeight: 1.55 }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: C.text, marginBottom: 4 }}>{name}</div>
+                <ol style={{ margin: 0, paddingLeft: 16, fontSize: 13, color: C.textSub, lineHeight: 1.55 }}>
                   {steps.map((s) => <li key={s}>{s}</li>)}
                 </ol>
               </div>
@@ -416,30 +416,30 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
               <span style={{ fontSize: 16, fontWeight: 700, color: qualityScore >= 70 ? C.green : C.amber }}>{qualityScore}/100</span>
             </div>
             {validationIssues.length > 0 && (
-              <div style={{ fontSize: 12.5, color: C.textMuted, marginTop: 6, lineHeight: 1.45 }}>
+              <div style={{ fontSize: 13, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>
                 {validationIssues.map((issue, i) => <div key={i} style={{ marginBottom: 3 }}>{issue}</div>)}
               </div>
             )}
-            {qualityScore >= 90 && <div style={{ fontSize: 12.5, color: C.green, marginTop: 6 }}>High quality: likely to be approved quickly</div>}
+            {qualityScore >= 90 && <div style={{ fontSize: 13, color: C.green, marginTop: 8 }}>High quality: likely to be approved quickly</div>}
           </div>
         )}
 
         {!drawing && <>
-          <div style={{ ...S.section, marginTop: 18 }}>{crag ? 'WHEN YOU WALKED IT' : 'WHEN YOU CLIMBED IT'}</div>
+          <div style={{ ...S.section, marginTop: 16 }}>{crag ? 'WHEN YOU WALKED IT' : 'WHEN YOU CLIMBED IT'}</div>
           <input aria-label={crag ? 'Date you last walked it' : 'Climb date'}
             type="date"
             value={climbDate}
             onChange={(e) => setClimbDate(e.target.value)}
-            style={{ ...S.field, colorScheme: 'dark', marginBottom: 10 }}
+            style={{ ...S.field, colorScheme: 'dark', marginBottom: 12 }}
           />
         </>}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: drawing ? 18 : 0 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: drawing ? 16 : 0 }}>
           {!drawing && check(confirmations.climbed, crag ? "I've walked this trail myself" : 'I personally climbed this exact route', (v) => setConfirmations({ ...confirmations, climbed: v }))}
           {check(confirmations.isRoute, crag ? 'This is the walk in from parking, not the climb' : 'This is the climbing route, not the approach', (v) => setConfirmations({ ...confirmations, isRoute: v }))}
         </div>
 
         {!drawing && <>
-          <label htmlFor="gps-device" style={{ ...S.section, display: 'block', marginTop: 18 }}>RECORDED WITH</label>
+          <label htmlFor="gps-device" style={{ ...S.section, display: 'block', marginTop: 16 }}>RECORDED WITH</label>
           <select id="gps-device" aria-label="GPS device type"
             value={deviceType}
             onChange={(e) => setDeviceType(e.target.value)}
@@ -456,12 +456,12 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
           </select>
         </>}
 
-        <div style={{ ...S.section, marginTop: 18 }}>ABOUT YOU <span style={{ fontWeight: 500 }}>(optional)</span></div>
+        <div style={{ ...S.section, marginTop: 16 }}>ABOUT YOU <span style={{ fontWeight: 500 }}>(optional)</span></div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <input id="gps-name" aria-label="Your name (optional)" type="text" value={climbName} onChange={(e) => setClimbName(e.target.value)} placeholder="Your name" style={{ ...S.field, flex: '1 1 150px', minWidth: 0 }} />
         </div>
 
-        <label htmlFor="gps-notes" style={{ ...S.section, display: 'block', marginTop: 18 }}>NOTES <span style={{ fontWeight: 500 }}>(optional)</span></label>
+        <label htmlFor="gps-notes" style={{ ...S.section, display: 'block', marginTop: 16 }}>NOTES <span style={{ fontWeight: 500 }}>(optional)</span></label>
         <textarea
           id="gps-notes"
           value={notes}
@@ -477,7 +477,7 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
       <div style={{ padding: '12px 16px', borderTop: '1px solid ' + C.border }}>
         {error && <div role="alert" style={S.error}>{error}</div>}
         {/* WHY Submit is off, in words on the sheet: a tooltip on a disabled button is shown by no phone and read by no screen reader. */}
-        {drawing && !submitting && (drawPts.length < MIN_RECORDED_PTS || drawPending) ? <div style={{ fontSize: 12.5, color: C.textMuted, marginBottom: 8, textAlign: 'right' }}>{drawPts.length < MIN_RECORDED_PTS ? tx('Tap at least ' + MIN_RECORDED_PTS + ' points along the trail to submit it (you have ' + drawPts.length + ').') : 'Still following the trail for a leg.'}</div> : null}
+        {drawing && !submitting && (drawPts.length < MIN_RECORDED_PTS || drawPending) ? <div style={{ fontSize: 13, color: C.textMuted, marginBottom: 8, textAlign: 'right' }}>{drawPts.length < MIN_RECORDED_PTS ? tx('Tap at least ' + MIN_RECORDED_PTS + ' points along the trail to submit it (you have ' + drawPts.length + ').') : 'Still following the trail for a leg.'}</div> : null}
         <div style={{ display: 'flex', gap: 12 }}>
           <button onClick={onClose} disabled={submitting} style={S.secondary}>Cancel</button>
           <button onClick={handleSubmit} disabled={submitting || (drawing && (drawPts.length < MIN_RECORDED_PTS || drawPending))} title={drawing && drawPts.length < MIN_RECORDED_PTS ? tx('Tap at least ' + MIN_RECORDED_PTS + ' points along the trail') : drawing && drawPending ? 'Still following the trail for a leg' : undefined} style={{ ...S.primary, flex: 2, ...(submitting || (drawing && (drawPts.length < MIN_RECORDED_PTS || drawPending)) ? { background: C.border, color: C.textSub, cursor: 'default' } : {}) }}>
@@ -491,22 +491,22 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
 
 // Built at render, not at module scope: C comes from core (check:no-module-scope-core-reads).
 function sheetStyles() {
-  const field = { width: '100%', boxSizing: 'border-box', padding: '12px 11px', borderRadius: 9, border: '1px solid ' + C.field, background: C.card, color: C.text, fontSize: 14, fontFamily: 'inherit', outline: 'none' }
-  const btn = { boxSizing: 'border-box', padding: 12, borderRadius: 11, fontSize: 15, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }
+  const field = { width: '100%', boxSizing: 'border-box', padding: '12px 12px', borderRadius: 8, border: '1px solid ' + C.field, background: C.card, color: C.text, fontSize: 14, fontFamily: 'inherit', outline: 'none' }
+  const btn = { boxSizing: 'border-box', padding: 12, borderRadius: 12, fontSize: 16, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }
   return {
-    card: { background: C.surface, borderRadius: 18, width: '100%', maxWidth: 500, border: '1px solid ' + C.border, overflow: 'hidden', color: C.text },
+    card: { background: C.surface, borderRadius: 16, width: '100%', maxWidth: 500, border: '1px solid ' + C.border, overflow: 'hidden', color: C.text },
     header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '16px 16px', borderBottom: '1px solid ' + C.border },
     title: { fontSize: 16, fontWeight: 700, color: C.text },
     subtitle: { fontSize: 12, color: C.textMuted, marginTop: 2, overflowWrap: 'anywhere' },
     section: { fontSize: 12, color: C.textMuted, fontWeight: 700, letterSpacing: 0.3, marginBottom: 8 },
-    help: { margin: '0 0 8px', fontSize: 12.5, color: C.textMuted, lineHeight: 1.45 },
-    pill: { padding: '7px 12px', borderRadius: 20, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' },
+    help: { margin: '0 0 8px', fontSize: 13, color: C.textMuted, lineHeight: 1.45 },
+    pill: { padding: '8px 12px', borderRadius: 20, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' },
     field,
     box: { background: C.card, border: '1px solid ' + C.border, borderRadius: 12, padding: '12px 12px', textAlign: 'left' },
     drop: { padding: 24, border: '2px dashed ' + C.borderHi, borderRadius: 12, textAlign: 'center', background: C.card },
-    checkRow: { width: '100%', display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left', padding: '11px 12px', borderRadius: 11, cursor: 'pointer', boxSizing: 'border-box', fontFamily: 'inherit' },
-    checkBox: { flexShrink: 0, width: 18, height: 18, borderRadius: 5, color: C.onSolid, fontSize: 12, lineHeight: '16px', textAlign: 'center', fontWeight: 700 },
-    error: { background: C.redBg, border: '1px solid ' + C.red, borderRadius: 12, padding: '9px 12px', marginBottom: 10, fontSize: 13, color: C.text, lineHeight: 1.45 },
+    checkRow: { width: '100%', display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left', padding: '12px 12px', borderRadius: 12, cursor: 'pointer', boxSizing: 'border-box', fontFamily: 'inherit' },
+    checkBox: { flexShrink: 0, width: 18, height: 18, borderRadius: 4, color: C.onSolid, fontSize: 12, lineHeight: '16px', textAlign: 'center', fontWeight: 700 },
+    error: { background: C.redBg, border: '1px solid ' + C.red, borderRadius: 12, padding: '8px 12px', marginBottom: 12, fontSize: 13, color: C.text, lineHeight: 1.45 },
     successMark: { width: 44, height: 44, margin: '0 auto 12px', borderRadius: 22, background: C.greenBg, border: '1px solid ' + C.green, color: C.green, fontSize: 22, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' },
     primary: { ...btn, width: '100%', flex: 1, ...SOLID_FILL(C), color: C.onSolid, border: '1px solid rgba(0,0,0,0.22)' },
     secondary: { ...btn, flex: 1, background: C.card, color: C.text, border: '1px solid ' + C.border },

@@ -58,6 +58,6 @@ export default function PhotoSwiper<T>({ items, index, onIndex, render, label, h
     <div ref={ref} onScroll={onScroll} onKeyDown={onKey} tabIndex={0} role="region" aria-roledescription="carousel" aria-label={label + ", photo " + (index + 1) + " of " + items.length + ". Swipe or use the arrow keys."} className="cm-hscroll" style={{ display: "flex", height: "100%", overflowX: "auto", overflowY: "hidden", scrollSnapType: "x mandatory", overscrollBehaviorX: "contain", scrollbarWidth: "none" }}>
       {items.map((it, i) => <div key={i} style={{ flex: "0 0 100%", width: "100%", height: "100%", scrollSnapAlign: "center", scrollSnapStop: "always", position: "relative", overflow: "hidden" }}>{render(it, i)}</div>)}
     </div>
-    {counter && items.length > 1 ? <div aria-hidden="true" style={{ position: "absolute", top: 10, right: 10, background: "rgba(0,0,0,0.66)", color: "#fff", fontSize: 12.5, fontWeight: 700, padding: "5px 10px", borderRadius: 12, pointerEvents: "none" }}>{(index + 1) + " / " + items.length}</div> : null}
+    {counter && items.length > 1 ? <div aria-hidden="true" style={{ position: "absolute", top: 10, right: 10, background: "rgba(0,0,0,0.66)", color: "#fff", fontSize: 13, fontWeight: 700, padding: "4px 12px", borderRadius: 12, pointerEvents: "none" }}>{(index + 1) + " / " + items.length}</div> : null}
   </div>;
 }

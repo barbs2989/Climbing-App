@@ -220,11 +220,11 @@ const rangeText = function (r) { return uTemp(r[0]) + "–" + uTemp(r[1]); };
 // A mountain range runs below zero, and "-1°–50°" reads as a minus beside a dash: spelled out in sentences.
 const spanText = function (r) { return uTemp(r[0]) + " to " + uTemp(r[1]); };
 const same = function (a, b) { return !!a && !!b && a[0] === b[0] && a[1] === b[1]; };
-const LBL = { fontSize: 10.5, fontWeight: 800, color: C.label, letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 5 };
-const NOTE = { fontSize: 11.5, color: C.textMuted, lineHeight: 1.5, marginTop: 6 };
+const LBL = { fontSize: 11, fontWeight: 800, color: C.label, letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 4 };
+const NOTE = { fontSize: 12, color: C.textMuted, lineHeight: 1.5, marginTop: 8 };
 // A section of the panel, and the small caption over each group of scope chips.
-const HEAD = { fontSize: 13.5, fontWeight: 800, color: C.text, marginBottom: 8 };
-const GROUP = { fontSize: 11.5, fontWeight: 700, color: C.textSub, marginBottom: 6 };
+const HEAD = { fontSize: 14, fontWeight: 800, color: C.text, marginBottom: 8 };
+const GROUP = { fontSize: 12, fontWeight: 700, color: C.textSub, marginBottom: 8 };
 const SECTION = { borderTop: "1px solid " + C.border, paddingTop: 16 };
 // A step the climber can SEE: a whole degree C when metric, a whole degree F otherwise, and a whole km/h or mph.
 const snapTemp = function (f) { return uTempIn(uTempN(f)); };
@@ -274,7 +274,7 @@ export function CondPrefsControls({ disc, onSignIn }) {
   const clearRange = function () { updateCondPrefs(function (x) { delete x.temp[scope]; return x; }); };
   // Plain one-handle sliders for what has no unit to convert (a percentage, an hour of the day).
   const slider = function (label, val, min, max, onChange, text) {
-    return <label style={{ display: "block", marginBottom: 8 }}><div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, color: C.textSub, fontWeight: 600, marginBottom: 2 }}><span>{label}</span><span style={{ color: C.text, fontWeight: 800 }}>{text}</span></div>
+    return <label style={{ display: "block", marginBottom: 8 }}><div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: C.textSub, fontWeight: 600, marginBottom: 2 }}><span>{label}</span><span style={{ color: C.text, fontWeight: 800 }}>{text}</span></div>
       <input type="range" aria-label={label} aria-valuetext={text} min={min} max={max} step={1} value={val} onChange={function (e) { onChange(+e.target.value); }} style={{ width: "100%", accentColor: C.green }} /></label>;
   };
   const scopeName = scope === "all" ? "all crag climbing" : ownOnly ? RANGE_ONLY[scope] : DISC_NAME[scope];
@@ -293,13 +293,13 @@ export function CondPrefsControls({ disc, onSignIn }) {
     const n = Object.keys(p.mtn[k] || {}).length + (p.temp[k] ? 1 : 0);
     return n ? n + " set" : "Not set";
   };
-  const scopeChip = function (d) { return chip(scope === d[0], <><span style={{ display: "block" }}>{d[1]}</span>{" "}<span style={{ display: "block", fontSize: 10.5, fontWeight: 600, color: C.textMuted, marginTop: 1 }}>{scopeSub(d[0])}</span></>, function () { setScope(d[0]); }, d[0]); };
+  const scopeChip = function (d) { return chip(scope === d[0], <><span style={{ display: "block" }}>{d[1]}</span>{" "}<span style={{ display: "block", fontSize: 11, fontWeight: 600, color: C.textMuted, marginTop: 1 }}>{scopeSub(d[0])}</span></>, function () { setScope(d[0]); }, d[0]); };
   const cragScopes = [["all", "All crag climbing"]].concat(COND_DISCS.map(function (k) { return [k, DISC_NAME[k]]; }));
   const mtnScopes = Object.keys(RANGE_ONLY).map(function (k) { return [k, RANGE_ONLY[k]]; });
   // A route's own box is about that route's kind of climbing; Settings and the Menu pass no `disc` and show every kind.
   const showCrag = !disc || !RANGE_ONLY[scopeForDiscipline(disc)], showMtn = !disc;
   return <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-    <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5 }}>{"Changes save as you make them, and every route’s Conditions tab uses them straight away. "}<b style={{ color: sync === "failed" ? C.amber : C.text }}>{sync === "saving" ? "Saving…" : sync === "loading" ? "Checking your account…" : sync === "failed" ? "Not on your account yet." : "Saved."}</b></div>
+    <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5 }}>{"Changes save as you make them, and every route’s Conditions tab uses them straight away. "}<b style={{ color: sync === "failed" ? C.amber : C.text }}>{sync === "saving" ? "Saving…" : sync === "loading" ? "Checking your account…" : sync === "failed" ? "Not on your account yet." : "Saved."}</b></div>
     {showCrag ? <div>
       <div style={GROUP}>Crag climbing · sets the conditions score</div>
       <div role="group" aria-label="Crag climbing to set conditions for" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{cragScopes.map(scopeChip)}</div>
@@ -318,8 +318,8 @@ export function CondPrefsControls({ disc, onSignIn }) {
         : "Anything from " + rangeText(eff) + " scores full marks for " + scopeName + (scope === "all" ? ", unless you give a discipline its own range" : own ? "" : ", from your all-crag range") + "; the score fades to nothing " + uTempDelta(25) + "° below it and " + uTempDelta(20) + "° above. Drag either end." + (scope === "all" ? " Default is Mild, and Cool for bouldering." : "")}</div>
       {/* A range-only scope is on or off: one plain action says which way it goes (was two chips, "Not set" / "My range", that read as a choice of values). */}
       {ownOnly ? (own
-        ? <button onClick={clearRange} style={{ minHeight: 44, background: "none", border: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", ...TEXT_TAP }}>{"Remove my " + scopeName.toLowerCase() + " range"}</button>
-        : <div style={{ marginTop: 8 }}><button onClick={function () { setRange(RANGE_START[scope].slice()); }} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "1px solid " + C.green, background: "transparent", color: C.green, fontSize: 12.5, fontWeight: 800, cursor: "pointer" }}>{"Set a range for " + scopeName.toLowerCase()}</button></div>) : null}
+        ? <button onClick={clearRange} style={{ minHeight: 44, background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", ...TEXT_TAP }}>{"Remove my " + scopeName.toLowerCase() + " range"}</button>
+        : <div style={{ marginTop: 8 }}><button onClick={function () { setRange(RANGE_START[scope].slice()); }} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "1px solid " + C.green, background: "transparent", color: C.green, fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{"Set a range for " + scopeName.toLowerCase()}</button></div>) : null}
     </div>
     {ownOnly ? <div style={SECTION}>
       <div style={HEAD}>{scopeName + ": your limits"}</div>
@@ -347,38 +347,38 @@ export function CondPrefsControls({ disc, onSignIn }) {
     <div><div style={LBL}>After rain</div><div role="group" aria-label="After rain" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{chip(p.rain === "normal", "Usual drying time", function () { updateCondPrefs(function (x) { x.rain = "normal"; return x; }); }, "n")}{chip(p.rain === "cautious", "Give it longer", function () { updateCondPrefs(function (x) { x.rain = "cautious"; return x; }); }, "c")}</div>
       <div style={NOTE}>{p.rain === "cautious" ? "Rock gets half as long again to dry before it counts as dry." : "Rock gets the usual drying time for its type."}</div></div>
     <div>
-      <button onClick={function () { setMore(!more); }} aria-expanded={more} style={{minHeight:44, background: "none", border: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", ...TEXT_TAP }}>{(more ? "Fewer conditions" : "More conditions (optional)") + (hasExtras(p) && !more ? " · some set" : "")}</button>
+      <button onClick={function () { setMore(!more); }} aria-expanded={more} style={{minHeight:44, background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", ...TEXT_TAP }}>{(more ? "Fewer conditions" : "More conditions (optional)") + (hasExtras(p) && !more ? " · some set" : "")}</button>
     </div>
     {more ? <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <div>
         <div style={LBL}>Humidity you’re fine with</div>
         <div role="group" aria-label="Humidity you’re fine with" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>{chip(p.rhMax == null, "Default (up to " + RH_FULL_PCT + "%)", function () { updateCondPrefs(function (x) { x.rhMax = null; return x; }); }, "h")}</div>
         {slider("Most humid I’ll climb in", rh, RH_MIN, RH_MAX, function (v) { updateCondPrefs(function (x) { x.rhMax = v; return x; }); }, "up to " + rh + "%")}
-        <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.5 }}>{"Full marks up to " + rh + "%, fading to nothing by " + rhZero(rh) + "%. The friction reading (crisp, okay, greasy) is still about the air, so it can say greasy on a day you’re fine with."}</div>
+        <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.5 }}>{"Full marks up to " + rh + "%, fading to nothing by " + rhZero(rh) + "%. The friction reading (crisp, okay, greasy) is still about the air, so it can say greasy on a day you’re fine with."}</div>
       </div>
       <div>
         <div style={LBL}>Sun or shade</div>
         <div role="group" aria-label="Sun or shade" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{[[null, "Follow my temperatures"], ["sun", "I want sun"], ["shade", "I want shade"], ["either", "Don’t mind"]].map(function (o) { return chip(p.sun === o[0], o[1], function () { updateCondPrefs(function (x) { x.sun = o[0]; return x; }); }, String(o[0])); })}</div>
-        <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.5, marginTop: 6 }}>{p.sun ? "Walls in " + (p.sun === "either" ? "sun or shade score alike." : p.sun === "sun" ? "sun score highest." : "shade score highest.") : "Without a choice, it wants sun when it’s cold for you and shade when it’s hot."}</div>
+        <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.5, marginTop: 8 }}>{p.sun ? "Walls in " + (p.sun === "either" ? "sun or shade score alike." : p.sun === "sun" ? "sun score highest." : "shade score highest.") : "Without a choice, it wants sun when it’s cold for you and shade when it’s hot."}</div>
       </div>
       <div>
         <div style={LBL}>Daylight window</div>
         <div role="group" aria-label="Daylight window" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>{chip(!p.window, "Any daylight hour", function () { updateCondPrefs(function (x) { x.window = null; return x; }); }, "any")}</div>
         <RangeSlider label="Daylight window" min={0} max={24} minGap={WIN_MIN_SPAN} step={1} value={win} fmt={hourName} snap={Math.round} ticks={HOUR_TICKS} tickFmt={hourTick} ends={["start no earlier than", "finish by"]} onChange={function (r) { setWin(r[0], r[1]); }} />
-        <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{p.window ? "The best window is picked from " + hourName(win[0]) + " to " + hourName(win[1]) + ". Hours outside it are still shown." : "The best window can fall in any daylight hour."}</div>
+        <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{p.window ? "The best window is picked from " + hourName(win[0]) + " to " + hourName(win[1]) + ". Hours outside it are still shown." : "The best window can fall in any daylight hour."}</div>
       </div>
       <div>
         <div style={LBL}>Smoke and air quality</div>
         <div role="group" aria-label="Smoke and air quality" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{[[null, "Standard"], ["sensitive", "Sensitive lungs"], ["relaxed", "Relaxed"]].map(function (o) { return chip(p.aq === o[0], o[1], function () { updateCondPrefs(function (x) { x.aq = o[0]; return x; }); }, String(o[0])); })}</div>
-        <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.5, marginTop: 6 }}>{(function () { var l = AQ_LIMITS[p.aq] || AQ_LIMITS.default; return "Above AQI " + l[0] + " the score is held to 2 ★ and above " + l[1] + " to 1 ★." + (p.aq === "relaxed" ? " Above AQI 300 (hazardous) it is held to 1 ★ whatever you pick." : ""); })()}</div>
+        <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.5, marginTop: 8 }}>{(function () { var l = AQ_LIMITS[p.aq] || AQ_LIMITS.default; return "Above AQI " + l[0] + " the score is held to 2 ★ and above " + l[1] + " to 1 ★." + (p.aq === "relaxed" ? " Above AQI 300 (hazardous) it is held to 1 ★ whatever you pick." : ""); })()}</div>
       </div>
     </div> : null}
       </div>
     </div>}
     <div style={SECTION}>
-      <div role="status" style={{ fontSize: 11.5, color: sync === "failed" ? C.amber : C.textMuted, lineHeight: 1.5 }}>{sync === "local" && onSignIn ? "Saved on this device." : (SYNC_TEXT[sync] || SYNC_TEXT.local)}</div>
-      {sync === "failed" ? <button onClick={retryCondSave} style={{ minHeight: 44, background: "none", border: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", ...TEXT_TAP }}>Try again</button> : null}
-      {sync === "local" && onSignIn ? <button onClick={onSignIn} style={{ minHeight: 44, background: "none", border: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", ...TEXT_TAP }}>Sign in to keep it on your account</button> : null}
+      <div role="status" style={{ fontSize: 12, color: sync === "failed" ? C.amber : C.textMuted, lineHeight: 1.5 }}>{sync === "local" && onSignIn ? "Saved on this device." : (SYNC_TEXT[sync] || SYNC_TEXT.local)}</div>
+      {sync === "failed" ? <button onClick={retryCondSave} style={{ minHeight: 44, background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", ...TEXT_TAP }}>Try again</button> : null}
+      {sync === "local" && onSignIn ? <button onClick={onSignIn} style={{ minHeight: 44, background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", ...TEXT_TAP }}>Sign in to keep it on your account</button> : null}
     </div>
   </div>;
 }

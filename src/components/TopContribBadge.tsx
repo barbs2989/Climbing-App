@@ -33,7 +33,7 @@ export default function TopContribBadge({ climber, style }: TopContribBadgeProps
   return (
     <span
       title={areas.map((a) => a.name).join(", ")}
-      style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, fontWeight: 700, color: C.amber, background: C.amberBg, border: "1px solid " + C.amber + "44", padding: "2px 8px", borderRadius: 9, whiteSpace: "nowrap", ...(style || {}) }}
+      style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, fontWeight: 700, color: C.amber, background: C.amberBg, border: "1px solid " + C.amber + "44", padding: "2px 8px", borderRadius: 8, whiteSpace: "nowrap", ...(style || {}) }}
     >
       <Lbl s={"🏆 Top Contributor"} />{" · " + label}
     </span>

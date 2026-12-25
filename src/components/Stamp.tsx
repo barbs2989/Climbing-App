@@ -29,9 +29,9 @@ export default function Stamp({ label, color, lg }: StampProps) {
         color: ink,
         border: "1.5px solid " + ink,
         borderRadius: 4,
-        padding: lg ? "2.5px 8px" : "1.5px 6px",
+        padding: lg ? "2.5px 8px" : "1.5px 8px",
         fontFamily: FONT_MONO,
-        fontSize: lg ? 13 : 11.5,
+        fontSize: lg ? 13 : 12,
         fontWeight: 600,
         lineHeight: 1.35,
       }}

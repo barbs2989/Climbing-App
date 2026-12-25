@@ -171,36 +171,36 @@ export default function ShadeMap({ lat, lng, rise, set, at0, dayKey, clock, C, p
   if (!named) {
     const pinSh = shAt(0), sp0 = spans ? spans[0] : null;
     pinLine = pinSh === null ? " · no height on file at the pin" : "";
-    if (sp0) spanEl = <div style={{ fontSize: 12.5, color: sp0.length ? C.yellow : C.textSub, lineHeight: 1.5, marginTop: 4 }}>{sp0.length ? "Sun reaches the pin " + spanText(sp0) : "The terrain keeps the pin in shade from sunrise to sunset"}</div>;
+    if (sp0) spanEl = <div style={{ fontSize: 13, color: sp0.length ? C.yellow : C.textSub, lineHeight: 1.5, marginTop: 4 }}>{sp0.length ? "Sun reaches the pin " + spanText(sp0) : "The terrain keeps the pin in shade from sunrise to sunset"}</div>;
   } else {
     if (d && sun.alt > 0) pinLine = pts.map(function (p, k) { const s = shAt(k); return s === undefined ? " · " + p.label + " off the map" : s === null ? " · " + p.label + " unknown" : ""; }).join("");
-    if (spans) spanEl = <div style={{ marginTop: 6 }}>{pts.map(function (p, k) {
+    if (spans) spanEl = <div style={{ marginTop: 8 }}>{pts.map(function (p, k) {
       const sp = spans[k];
       const txt = sp === undefined ? "Too far from the climb for the terrain here" : sp === null ? "No height on file at this pin" : sp.length ? "Sun " + spanText(sp) : "In the terrain’s shade from sunrise to sunset";
-      return <div key={p.key} style={{ display: "grid", gridTemplateColumns: "104px minmax(0,1fr)", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight, fontSize: 12.5, lineHeight: 1.45 }}><span style={{ color: C.textMuted, fontSize: 12 }}>{p.label}</span><span style={{ color: sp && sp.length ? C.yellow : C.textSub }}>{txt}</span></div>;
+      return <div key={p.key} style={{ display: "grid", gridTemplateColumns: "104px minmax(0,1fr)", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight, fontSize: 13, lineHeight: 1.45 }}><span style={{ color: C.textMuted, fontSize: 12 }}>{p.label}</span><span style={{ color: sp && sp.length ? C.yellow : C.textSub }}>{txt}</span></div>;
     })}</div>;
   }
   /* The badges beside the clock. The slider's aria-valuetext says the time AND these, so a screen reader hears one
      short summary as it moves; an aria-live region around the clock and badges read them all again on every step. */
   const readouts = sun.alt <= 0 ? [{ key: "night", text: "Sun below the horizon", col: C.textSub, bg: C.surface }] : !d ? [] : (named ? pts : pts.slice(0, 1)).map(function (p, k) { const sh = shAt(k); if (sh === undefined || sh === null) return null; return { key: p.key || k, text: (named ? p.label + ": " : "") + (sh ? "In shade" : "In sun"), col: sh ? C.blue : C.yellow, bg: sh ? C.blueBg : C.amberBg }; }).filter(Boolean);
-  const btn = { background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, padding: "7px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer" };
-  const sw = function (col) { return <span aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: 2, background: col, marginRight: 5, verticalAlign: "-1px" }} />; };
+  const btn = { background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 700, cursor: "pointer" };
+  const sw = function (col) { return <span aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: 2, background: col, marginRight: 4, verticalAlign: "-1px" }} />; };
   return <div ref={boxRef} data-shade-map="1">
     <div style={{ position: "relative", height: 260, borderRadius: 12, overflow: "hidden", border: "1px solid " + C.border, background: "#0e0d0b", isolation: "isolate" }}>
-      {mapFail ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: 16, fontSize: 12.5, color: C.amber, textAlign: "center", lineHeight: 1.5 }}>The map couldn’t load. The sun times below still come from the terrain.</div> : <div ref={mapDiv} style={{ position: "absolute", inset: 0 }} />}
+      {mapFail ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: 16, fontSize: 13, color: C.amber, textAlign: "center", lineHeight: 1.5 }}>The map couldn’t load. The sun times below still come from the terrain.</div> : <div ref={mapDiv} style={{ position: "absolute", inset: 0 }} />}
       {ready ? <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} /> : null}
-      {seen && !terr ? <div aria-live="polite" style={{ position: "absolute", left: 10, bottom: 10, zIndex: 1000, background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "4px 8px", fontSize: 11.5, color: C.textSub }}>Loading the terrain…</div> : null}
+      {seen && !terr ? <div aria-live="polite" style={{ position: "absolute", left: 10, bottom: 10, zIndex: 1000, background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "4px 8px", fontSize: 12, color: C.textSub }}>Loading the terrain…</div> : null}
     </div>
-    {terr && terr.error ? <div style={{ marginTop: 10 }}><div style={{ fontSize: 12.5, color: C.amber, lineHeight: 1.5, marginBottom: 8 }}>{"Couldn’t load the terrain around this " + (place || "crag") + ", so no shade is drawn. This says nothing about sun or shade."}</div><button onClick={function () { setTries(tries + 1); }} style={btn}>Try again</button></div> : null}
-    {steep ? <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 12px", marginTop: 8, fontSize: 11.5, color: C.textSub }}>
+    {terr && terr.error ? <div style={{ marginTop: 12 }}><div style={{ fontSize: 13, color: C.amber, lineHeight: 1.5, marginBottom: 8 }}>{"Couldn’t load the terrain around this " + (place || "crag") + ", so no shade is drawn. This says nothing about sun or shade."}</div><button onClick={function () { setTries(tries + 1); }} style={btn}>Try again</button></div> : null}
+    {steep ? <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 12px", marginTop: 8, fontSize: 12, color: C.textSub }}>
       <span>{sw("rgba(12,18,40,0.75)")}Shade</span>
-      <button onClick={function () { setSteepOn(!steepOn); }} aria-pressed={steepOn} style={{ padding: "4px 9px", borderRadius: 8, border: "1px solid " + (steepOn ? C.orange : C.border), background: steepOn ? C.orangeBg : "transparent", color: steepOn ? C.orange : C.textSub, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>{sw("rgba(240,136,62,0.85)")}{"Steep (" + STEEP_DEG + "°+) and in sun"}</button>
+      <button onClick={function () { setSteepOn(!steepOn); }} aria-pressed={steepOn} style={{ padding: "4px 8px", borderRadius: 8, border: "1px solid " + (steepOn ? C.orange : C.border), background: steepOn ? C.orangeBg : "transparent", color: steepOn ? C.orange : C.textSub, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{sw("rgba(240,136,62,0.85)")}{"Steep (" + STEEP_DEG + "°+) and in sun"}</button>
     </div> : null}
-    <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px" }}>
+    <div style={{ marginTop: 12, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px" }}>
       <span style={{ fontSize: 26, fontWeight: 800, color: C.text, letterSpacing: -0.3, lineHeight: 1.1 }}>{clock(t)}</span>
       {readouts.map(function (r) { return <span key={r.key} style={{ fontSize: 14, fontWeight: 800, color: r.col, background: r.bg, border: "1px solid " + r.col + "55", borderRadius: 8, padding: "3px 12px" }}>{r.text}</span>; })}
     </div>
-    {sun.alt > 0 || pinLine ? <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginTop: 3 }}>{(sun.alt > 0 ? sunLine : "") + (sun.alt > 0 ? pinLine : pinLine.replace(/^ · /, ""))}</div> : null}
+    {sun.alt > 0 || pinLine ? <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, marginTop: 3 }}>{(sun.alt > 0 ? sunLine : "") + (sun.alt > 0 ? pinLine : pinLine.replace(/^ · /, ""))}</div> : null}
     <div style={{ marginTop: 8 }}>
       <input type="range" min={rise} max={set} step={STEP} value={t} onChange={function (e) { setT(+e.target.value); }} aria-label="Time of day for the shade" aria-valuetext={clock(t) + (readouts.length ? ", " + readouts.map(function (r) { return r.text; }).join(", ") : "")} style={{ width: "100%", accentColor: C.yellow, margin: 0 }} />
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: C.textMuted, marginTop: 2 }}><span>{"Sunrise " + clock(rise)}</span><span>{"Sunset " + clock(set)}</span></div>
