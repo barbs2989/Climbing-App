@@ -92,7 +92,7 @@ begin
   end if;
 
   -- A trip that is over is not news.
-  if coalesce(c.agreed_date::text, (select max(d::text) from unnest(c.dates) d), '9999') < (current_date - 1)::text then return null; end if;
+  if coalesce(c.agreed_date::text, (select max(d) from jsonb_array_elements_text(c.dates) d), '9999') < (current_date - 1)::text then return null; end if;
   if me is not null and me <> old.user_id then
     perform _notify(old.user_id, 'crew_removed', 'You’re no longer on the ' || push_crew_place(c.id) || ' crew',
                     'Most of the crew agreed to the change.', null);
@@ -115,7 +115,7 @@ create trigger crew_member_gone after delete on public.crew_members
 create or replace function public.crew_disbanded_notice() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
-  if coalesce(old.agreed_date::text, (select max(d::text) from unnest(old.dates) d), '9999') < (current_date - 1)::text then return old; end if;
+  if coalesce(old.agreed_date::text, (select max(d) from jsonb_array_elements_text(old.dates) d), '9999') < (current_date - 1)::text then return old; end if;
   perform _notify(m.user_id, 'crew_disbanded', 'The ' || push_crew_place(old.id) || ' crew was disbanded',
                   'The organizer ended it, so this trip is off unless you start your own crew.',
                   case when old.agreed_date is null then null else jsonb_build_object('date', old.agreed_date) end)

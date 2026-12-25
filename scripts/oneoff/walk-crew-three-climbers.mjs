@@ -108,7 +108,7 @@ try {
   console.log("\n2. Ready means ready, on every phone");
   await tap("Olive", /^Crew chat/); await pages.Olive.getByPlaceholder("Message the crew…").fill("Hi both"); await pages.Olive.keyboard.press("Enter");
   ok("no 'Crew ready!' while the safety check is open", !(await sees("Olive", /Crew ready!/, 4000)));
-  await notNow("Olive"); await tap("Olive", /Open the checklist/); await tap("Olive", "✓ Done"); await tap("Olive", /^Crews/);
+  await notNow("Olive"); await pages.Olive.getByRole("button", { name: "Back", exact: true }).first().click();
   await answer("Avery", "Conservative");
   ok("the availability box knows the day is agreed", await sees("Avery", /Your day is already agreed/) && !/No single slot works/.test(await text("Avery")));
   await answer("Olive", "Moderate"); await answer("Blake", "Moderate");
