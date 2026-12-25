@@ -136,22 +136,29 @@ unless a merge says `"moveRefs": true`, which moves those rows to the keeper. Th
 
 **Any other job that saves an undo file** gets its path from `undoPath()` in `scripts/lib/undo-file.mjs`. Log files are not committed.
 
-## The schema document: `SUPABASE_SCHEMA.sql`
+## The schema documents: `SUPABASE_SCHEMA.sql` and `SUPABASE_FUNCTIONS.sql`
 
 `SUPABASE_SCHEMA.sql` at the repo root is the live `public` schema: every table's `CREATE TABLE`
 (types, NOT NULL, defaults, identity, primary/unique/check/foreign keys), the foreign-key index,
 RLS flags and every `CREATE POLICY`. It is **generated**, not written by hand, from the catalog
 through the linked CLI (one read-only SELECT):
 
-    npm run gen:schema                # rewrite the file from the live database
-    npm run gen:schema -- --check     # exit 1 if the committed file has drifted from live
+`SUPABASE_FUNCTIONS.sql` (2026-12-24), written by the same command, holds every live function, one
+current copy each, with who may call it, and every trigger, including the ones on `auth.users`. A
+migration re-sends a whole function to change one line of it, so review the change in THIS file's diff:
+it shows only the lines that really changed, and an earlier fix undone by a stale paste shows as
+removed lines. Its text is what production RUNS; `check:function-drift` is what compares that with the
+migrations. Functions an extension brought in are left out.
+
+    npm run gen:schema                # rewrite both files from the live database
+    npm run gen:schema -- --check     # exit 1 if either committed file has drifted from live
     SUPABASE_WORKDIR=<main checkout> npm run gen:schema   # from a fresh worktree with no supabase/.temp link (2026-11-18)
 
 Run `npm run gen:schema` after ANY change to the database structure (a migration, a DDL run in
 the SQL Editor, a policy edit) and commit the result in the same PR. It needs the link state
 (`supabase/.temp`) and so, like the function guards, cannot run in a fresh worktree until that is
 symlinked. It is deliberately not part of `npm run build`: the build must never reach the live
-database. Views, functions, triggers and standalone indexes are not in it; the migrations are.
+database. Views and standalone indexes are in neither file; the migrations have them.
 
 It runs `npx --yes supabase@3`, not a bare `npx supabase` (2026-12-02): `--read-only` exists only in
 CLI 3, and a bare `npx` runs a GLOBAL install first — this Mac's is 2.110, which answers

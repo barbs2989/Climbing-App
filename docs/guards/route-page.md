@@ -101,16 +101,23 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   reaches a screen. A column can be mapped in `dbRouteToCamel`, offered in the fix form, and
   displayed **nowhere**: `descent_text` was populated on 1,021 routes and rendered on none
   while the form invited climbers to write into it (#707). Grep cannot find that — every
-  identifier is referenced. Only rendering can. It pulls a **real value from the live DB** per
+  identifier is referenced. Only rendering can. It pulls a **real value from the nightly snapshot** per
   column, injects it onto a bare route, renders all six sub-tabs, and looks for it on screen.
-  Runs on every PR via `render-guards.yml`; not a build gate (it reads the DB).
-  - **Every column in `FIELDS` needs a partial index `routes (id) where <col> is not null`**
-    (0387). The sample query is `<col>=not.is.null&order=id.asc&limit=8`; on a column filled on
-    under 6% of 315k routes, without that index the planner walks `routes_pkey` and discards rows
-    until it finds eight — 282,764 rows and ~1.8 GB of buffer reads for `climbing_route` alone,
-    61 times per run, on every PR push from every parallel session. That load was the likeliest
-    cause of the 2026-10-28 database stall. Adding a column to `FIELDS`? Add its index in a new
-    migration (`create index concurrently` by hand on production, then record the version).
+  Runs on a timer in `render-guards.yml`; not a build gate (it downloads 14 MB).
+  - **It reads no database (2026-12-24).** The rows come from the public nightly snapshot the app uses for
+    offline states, Washington's files only: raw rows, every column, and at least 8 filled rows for every
+    column a sentinel does not judge. `-- --snap <folder>` uses files already on disk. A download that
+    fails ends the run before any verdict; a name in `FIELDS` that is no column fails against
+    `SUPABASE_SCHEMA.sql` (the snapshot cannot tell "no such column" from "empty").
+  - **Why it stopped sampling live: an index costs every write, even one it does not hold.** 0387 (2026-10-28)
+    gave each of its 61 columns a partial index `routes (id) where <col> is not null`, because without one each
+    sample walked ~282,000 rows. But Postgres's cheap in-page update is ruled out by any column an index
+    NAMES, its condition included. Measured with `scripts/oneoff/measure-routes-nn-index-cost.mjs` on 14,230
+    real climbs: filling a named column took the cheap path 0% of the time against 50-55% without them, and
+    wrote 2.0-2.5 times the log. 0678 dropped 51, which brings the cheap path
+    back to 43-51%. **Ten stay** because an audit or check filters the whole catalog on that column: approach_logistics, approach_variants, bivy, gpx, itinerary,
+    partner_requirements, rappel_count_note, rappel_detail, seasonal_guidance, waypoints. A NEW whole-catalog
+    `<col>=not.is.null` read of any other sparse column should use the snapshot, not a new index.
   - It replaced `scripts/oneoff/measure-which-tab-renders-each-field.mjs`, which hardcoded
     `ROOT` to the `rappels-rack-filter-class-audit` worktree — so it silently measured a
     different branch's code than the one you ran it in.
