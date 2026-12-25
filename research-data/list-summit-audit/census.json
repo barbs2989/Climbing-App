@@ -3819,8 +3819,8 @@
    "area_type": "crag",
    "parent_id": "ut_castle_valley"
   },
-  "ut_south_sixshooter": {
-   "id": "ut_south_sixshooter",
+  "ut_south_six_shooter_peak": {
+   "id": "ut_south_six_shooter_peak",
    "name": "South Sixshooter",
    "area_type": "crag",
    "parent_id": "ut_indian_creek"
@@ -9035,26 +9035,6 @@
    "shape": null,
    "desc": null,
    "descent": "This is the standard route on the peak and also the way down: downclimb the same line from the summit block."
-  },
-  {
-   "id": "ca_mt_clarence_king_standard_route",
-   "name": "Standard route",
-   "area": "ca_mt_clarence_king",
-   "peak": "ca_mt_clarence_king",
-   "peakName": "Mount Clarence King",
-   "lists": [
-    "sps"
-   ],
-   "viaAlso": false,
-   "discipline": "alpine",
-   "grade": "Class 5",
-   "pitches": null,
-   "lengthM": null,
-   "highFt": null,
-   "gainFt": null,
-   "shape": null,
-   "desc": "Class 4 to the summit block, which is Class 5.",
-   "descent": null
   },
   {
    "id": "ca_north_east_ridge_full",
@@ -18041,27 +18021,6 @@
    "descent": "After a mossy top-out, scramble up a short way, then cross right over the top of Total Abandon to return to the road and car."
   },
   {
-   "id": "co_walk_on_the_wild_side_3",
-   "name": "Walk on the Wild Side",
-   "area": "co_pike_s_peak_2",
-   "peak": "co_pike_s_peak",
-   "peakName": "Pikes Peak",
-   "lists": [
-    "co14",
-    "co_cent"
-   ],
-   "viaAlso": true,
-   "discipline": "alpine",
-   "grade": "5.10c",
-   "pitches": 0,
-   "lengthM": null,
-   "highFt": null,
-   "gainFt": null,
-   "shape": null,
-   "desc": null,
-   "descent": null
-  },
-  {
    "id": "co_megamydal_traverse",
    "name": "Megamydal Traverse",
    "area": "co_pyramid_peak",
@@ -19235,26 +19194,6 @@
    "shape": null,
    "desc": null,
    "descent": "The route reaches a notch on the northwest ridge, and easy scrambling then leads to the summit. From the summit, follow the standard ridge trail most of the way down. At a notch with a tree, leave the trail and go right, then travel cross-country northwest back to the mouth of the Rock Creek drainage."
-  },
-  {
-   "id": "id_mullladymillsap",
-   "name": "MullladyMillsap",
-   "area": "id_mt_borah",
-   "peak": "id_mt_borah",
-   "peakName": "Mount Borah",
-   "lists": [
-    "id12"
-   ],
-   "viaAlso": false,
-   "discipline": "alpine",
-   "grade": "5.6",
-   "pitches": 0,
-   "lengthM": null,
-   "highFt": null,
-   "gainFt": null,
-   "shape": null,
-   "desc": null,
-   "descent": null
   },
   {
    "id": "id_psycho_therapy",
@@ -23777,26 +23716,6 @@
    "descent": null
   },
   {
-   "id": "or_partly_void_mostly_stars",
-   "name": "Partly Void, Mostly Stars",
-   "area": "or_mt_thielsen",
-   "peak": "or_mt_thielsen",
-   "peakName": "Mount Thielsen",
-   "lists": [
-    "cascade"
-   ],
-   "viaAlso": false,
-   "discipline": "alpine",
-   "grade": "5.7",
-   "pitches": 0,
-   "lengthM": null,
-   "highFt": null,
-   "gainFt": null,
-   "shape": null,
-   "desc": null,
-   "descent": null
-  },
-  {
    "id": "or_west_ridge_2",
    "name": "West Ridge",
    "area": "or_mt_thielsen",
@@ -25717,17 +25636,17 @@
    "descent": null
   },
   {
-   "id": "ut_south_face",
+   "id": "ut_south_six_shooter_peak_south_face",
    "name": "South Face",
-   "area": "ut_south_sixshooter",
-   "peak": "ut_south_sixshooter",
+   "area": "ut_south_six_shooter_peak",
+   "peak": "ut_south_six_shooter_peak",
    "peakName": "South Six Shooter",
    "lists": [
     "desert"
    ],
    "viaAlso": false,
    "discipline": "trad",
-   "grade": "5.7",
+   "grade": "5.7 C0",
    "pitches": 3,
    "lengthM": null,
    "highFt": null,
@@ -25737,10 +25656,10 @@
    "descent": "two rappels"
   },
   {
-   "id": "ut_unknown_62",
+   "id": "ut_south_six_shooter_peak_unknown",
    "name": "Unknown",
-   "area": "ut_south_sixshooter",
-   "peak": "ut_south_sixshooter",
+   "area": "ut_south_six_shooter_peak",
+   "peak": "ut_south_six_shooter_peak",
    "peakName": "South Six Shooter",
    "lists": [
     "desert"
@@ -25757,10 +25676,10 @@
    "descent": null
   },
   {
-   "id": "ut_unnamed_offwidth",
+   "id": "ut_south_six_shooter_peak_unnamed_offwidth",
    "name": "Unnamed offwidth",
-   "area": "ut_south_sixshooter",
-   "peak": "ut_south_sixshooter",
+   "area": "ut_south_six_shooter_peak",
+   "peak": "ut_south_six_shooter_peak",
    "peakName": "South Six Shooter",
    "lists": [
     "desert"
@@ -26815,26 +26734,6 @@
    "shape": null,
    "desc": null,
    "descent": "Descend by reversing the ascent gully. The single technical obstacle is the 50-foot chockstone gully near the top: rappel it rather than downclimbing (a webbing/sling anchor is typically found immediately above the chockstone — inspect and consider backing it up with fresh webbing, as reports note it sees heavy wear). A 40 m rope is ideal for this rappel and a 30 m rope will also reach; be careful"
-  },
-  {
-   "id": "wa_austera_peak",
-   "name": "Austera Peak",
-   "area": "wa_austera_peak",
-   "peak": "wa_austera_peak",
-   "peakName": "Austera Peak",
-   "lists": [
-    "bulgers"
-   ],
-   "viaAlso": false,
-   "discipline": "alpine",
-   "grade": "5.2",
-   "pitches": 0,
-   "lengthM": 390,
-   "highFt": 8339,
-   "gainFt": null,
-   "shape": null,
-   "desc": null,
-   "descent": "Reverse the route: climb back up the ~75 ft rappel pitch (well-protected 5.5), navigate the moat, retrace the north ridge/McAllister Glacier traverse back through Klawatti Col, and cross the Inspiration Glacier back to camp."
   },
   {
    "id": "wa_austera_peak_southwest_ridge",
@@ -28455,26 +28354,6 @@
    "shape": "outback",
    "desc": null,
    "descent": "Reverse the approach: from the Klawatti col camp or the Inspiration Glacier high camp, cross back over the Inspiration Glacier, descend the Eldorado Glacier to the Roush Creek basin, climb back over the notch into the Eldorado Creek basin, then descend the boulder field and the steep forest trail to the Cascade River log crossing and the car. The boulder field and the steep, rooty trail below it a"
-  },
-  {
-   "id": "wa_main_peak_northwest_ice_couloir",
-   "name": "Northwest Ice Couloir",
-   "area": "wa_main_peak",
-   "peak": "wa_eldorado_peak",
-   "peakName": "Eldorado Peak",
-   "lists": [
-    "bulgers"
-   ],
-   "viaAlso": true,
-   "discipline": "ice",
-   "grade": "AI2-3 Steep Snow",
-   "pitches": 1,
-   "lengthM": 305,
-   "highFt": null,
-   "gainFt": null,
-   "shape": null,
-   "desc": null,
-   "descent": null
   },
   {
    "id": "wa_main_peak_tepeh_towers",
@@ -30524,27 +30403,6 @@
    "descent": "No rappel anchors are reported in the crux gully; downclimb it (the alternate, longer Class 3 gully just downhill and right of it may be an easier downclimb than the Class 4/5 line). From the upper terrace, reverse the traverse back down to the Custer-Spickard saddle and Ouzel Lake camp, or to Silver Lake, or continue over to Mount Custer if adding it to the day."
   },
   {
-   "id": "rainier_central_mowich_face",
-   "name": "Central Mowich Face",
-   "area": "wa_mount_rainier",
-   "peak": "wa_mount_rainier",
-   "peakName": "Mount Rainier",
-   "lists": [
-    "bulgers",
-    "cascade"
-   ],
-   "viaAlso": false,
-   "discipline": "alpine",
-   "grade": null,
-   "pitches": 5,
-   "lengthM": 1497,
-   "highFt": 14112,
-   "gainFt": 6200,
-   "shape": null,
-   "desc": "Central Mowich Face offers two route variations on the northwest face of Mount Rainier. Route follows steep snow and ice sections on a north-facing glacier. Two main variations exist: Grade III (direct, snow-dominant) and Grade IV (ice-steep variation).",
-   "descent": "From Liberty Cap or the main summit, descend via Emmons-Winthrop to Camp Schurman, or via Disappointment Cleaver to Camp Muir, depending on party preference and conditions."
-  },
-  {
    "id": "rainier_north_mowich_headwall",
    "name": "North Mowich Headwall",
    "area": "wa_mount_rainier",
@@ -30564,27 +30422,6 @@
    "shape": "point",
    "desc": "North Mowich Headwall (Edmunds Headwall) is a steep Grade IV ice and mixed route on the north side of Mount Rainier. Features sustained steep slopes and narrow hourglass rock/ice section.",
    "descent": "From Liberty Cap, cross to the main summit area or descend directly via Emmons-Winthrop to Camp Schurman."
-  },
-  {
-   "id": "wa_bread_loaf",
-   "name": "Bread Loaf",
-   "area": "wa_mount_rainier",
-   "peak": "wa_mount_rainier",
-   "peakName": "Mount Rainier",
-   "lists": [
-    "bulgers",
-    "cascade"
-   ],
-   "viaAlso": false,
-   "discipline": "bouldering",
-   "grade": "V0",
-   "pitches": 0,
-   "lengthM": 2,
-   "highFt": 1914,
-   "gainFt": 100,
-   "shape": null,
-   "desc": null,
-   "descent": "There is no descent in the alpine sense — this is a single boulder a few feet off an established loop trail. After bouldering, simply walk back out the way you came (or continue the loop in the other direction back to a trailhead), following the Silver Falls Loop/Eastside Trail. No rappelling, downclimbing exposure, or route-finding is involved."
   },
   {
    "id": "wa_glacier_peak_south_tahoma_headwall",
@@ -31533,26 +31370,6 @@
    "descent": "Standard descent is simply reversing the ascent line — a walk-off/downclimb with no rappelling (0 rappels). From the false summit (~9,200 ft), descend the broken class 2-3 ridge back to the couloir, then work down the Cascadian Couloir itself, staying on the established climber's-left talus path around the permanent snowfield near 8,800 ft (parties who wander onto the right side of the snowfield h"
   },
   {
-   "id": "wa_mount_stuart_direct_north_ridge",
-   "name": "Direct North Ridge",
-   "area": "wa_mount_stuart",
-   "peak": "wa_mount_stuart",
-   "peakName": "Mount Stuart",
-   "lists": [
-    "bulgers"
-   ],
-   "viaAlso": false,
-   "discipline": "alpine",
-   "grade": "5.9+",
-   "pitches": 20,
-   "lengthM": 853,
-   "highFt": null,
-   "gainFt": null,
-   "shape": null,
-   "desc": null,
-   "descent": null
-  },
-  {
    "id": "wa_mount_stuart_girth_pillar",
    "name": "Girth Pillar",
    "area": "wa_mount_stuart",
@@ -32451,26 +32268,6 @@
    "shape": null,
    "desc": null,
    "descent": "Descent reverses the ascent line rather than following an independent route. From the summit, downclimb the exposed class 3 (occasionally low class 4) notch and gully back down to the rocks above the Neve Glacier, then retrace the glacier crossing - roped, watching for crevasses and softening snow bridges later in the day - back up to the Colonial-Neve col. From the col, descend the Colonial Glaci"
-  },
-  {
-   "id": "wa_southeast_mox_peak_beckey_route_west_ridge",
-   "name": "Beckey Route (West Ridge)",
-   "area": "wa_southeast_mox_peak",
-   "peak": "wa_southeast_mox_peak",
-   "peakName": "Southeast Mox Peak",
-   "lists": [
-    "bulgers"
-   ],
-   "viaAlso": false,
-   "discipline": "alpine",
-   "grade": "5.5 PG13",
-   "pitches": 3,
-   "lengthM": 2594,
-   "highFt": null,
-   "gainFt": null,
-   "shape": null,
-   "desc": null,
-   "descent": null
   },
   {
    "id": "wa_southeast_mox_peak_se_rib",

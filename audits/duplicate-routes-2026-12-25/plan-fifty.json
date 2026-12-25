@@ -1,0 +1,30 @@
+[
+ {
+  "keep": "bc_mount_sir_donald_northwest_ridge",
+  "drop": "bc_mount_sir_donald_northwest_arete",
+  "base": "longer",
+  "set": {
+   "alt_names": [
+    "Northwest Arete"
+   ]
+  },
+  "why": "The one classic northwest ridge."
+ },
+ {
+  "keep": "bc_south_howser_tower_beckey_chouinard",
+  "drop": "bc_south_howser_tower_west_buttress",
+  "grade": "keep",
+  "set": {
+   "alt_names": [
+    "West Buttress"
+   ]
+  },
+  "why": "The West Buttress route is the Beckey-Chouinard."
+ },
+ {
+  "keep": "ak_mt_huntington_the_harvard_route",
+  "drop": "ak_mt_huntington_west_face",
+  "grade": "keep",
+  "why": "The west face entry describes the Harvard Route by name."
+ }
+]

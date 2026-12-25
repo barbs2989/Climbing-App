@@ -1,0 +1,171 @@
+[
+ {
+  "keep": "wa_austera_peak_southwest_ridge",
+  "drop": "wa_austera_peak",
+  "carry": [
+   "access",
+   "road",
+   "emergency",
+   "fa"
+  ],
+  "set": {
+   "name": "Standard Route (McAllister and Klawatti Glaciers)",
+   "alt_names": [
+    "Austera Peak",
+    "Southwest Ridge",
+    "Chockstone Route"
+   ],
+   "beta": "This is the standard route to Austera Peak, and in practice the only one. From the Eldorado high camp, rope up early, traverse the Inspiration Glacier to Klawatti Col, follow the upper McAllister Glacier along Klawatti's north ridge to the notch at about 7,900 ft, and rappel or downclimb about 75 ft to the Klawatti Glacier. Traverse high and left to Austera and leave packs and crampons where the rock begins.\n\nMost of the rock is 4th class. A lower top comes first, and many parties stop there; the true summit is a separate, loose tower a few feet higher, reached by the 5.2 chockstone chimney or by easier ledges around its east side. Coming home, the 75 ft step at the notch has to be climbed, usually as one short belayed pitch of about 5.5, so carry a small rack."
+  },
+  "why": "One climb: only one route up the peak is documented; the third row for it, Chockstone Route, was folded in on 2026-10-01."
+ },
+ {
+  "keep": "wa_mount_stuart_north_ridge",
+  "drop": "wa_mount_stuart_direct_north_ridge",
+  "set": {
+   "grade": "5.9+",
+   "alt_names": [
+    "Direct North Ridge"
+   ]
+  },
+  "why": "Researched as one climb and merged 2026-10-01; the Mountain Project copy came back under a new id."
+ },
+ {
+  "keep": "wa_eldorado_peak_eldorado_glacier_nw",
+  "drop": "wa_main_peak_northwest_ice_couloir",
+  "grade": "keep",
+  "set": {
+   "name": "Northwest Ice Couloir",
+   "alt_names": [
+    "Northwest Couloir"
+   ]
+  },
+  "why": "Same couloir, length and first ascent; merged 2026-10-01 and re-imported since."
+ },
+ {
+  "keep": "wa_southeast_mox_peak_se_rib",
+  "drop": "wa_southeast_mox_peak_beckey_route_west_ridge",
+  "set": {
+   "grade": "5.5 PG13"
+  },
+  "why": "Same name reversed, same 1941 first ascent, same three 5.5 pitches."
+ },
+ {
+  "keep": "wa_skookum_peak_twinsisters_scramble",
+  "drop": "wa_skookum_peak_twinsisters_jaw_s_tooth_and_northwest_ridge",
+  "set": {
+   "alt_names": [
+    "Jaw's Tooth and Northwest Ridge"
+   ],
+   "beta": "From the basin northwest of Skookum, zigzag up 4th and low 5th class ground to a striking layback corner, a sustained and very good 5.6 pitch, then easy ground to the top of Jaws' Tooth, a 65 ft pinnacle on Skookum's north ridge. Rappel or downclimb low 5th into the notch on its south side. The north ridge beyond is firm red dunite at low 5th, about 5.4, with immense exposure on its knife-edge sections; work along the small ledges with hands on positive edges to the summit. Descend 3rd class gullies on the south side, or continue toward Little Sister as one leg of the Green Creek Circuit."
+  },
+  "why": "One line: over Jaws' Tooth, then the ridge to Skookum's summit, 5.6."
+ },
+ {
+  "keep": "wa_the_temple_south_ridge",
+  "drop": "wa_the_temple_west_face",
+  "set": {
+   "grade": "5.6 PG13",
+   "alt_names": [
+    "West Face"
+   ]
+  },
+  "why": "Same west side, two pitches, 5.6 slab past a bolt to the summit."
+ },
+ {
+  "keep": "wa_the_tooth_south_face",
+  "drop": "wa_summer_fall_rock_2_south_face",
+  "why": "The Tooth's South Face from Pineapple Pass, 5.4, filed in two areas of the same peak."
+ },
+ {
+  "keep": "wa_ingalls_peak_east_route",
+  "drop": "wa_ingalls_peak_east_peak_southwest_face",
+  "set": {
+   "name": "East Peak (Southwest Face)",
+   "alt_names": [
+    "East Peak (Low Fifth Class)"
+   ]
+  },
+  "why": "The East Peak's 5.3 two-pitch, 200 ft southwest face, filed on the peak and on its subpeak."
+ },
+ {
+  "keep": "wa_cascade_peak_east_ridge",
+  "drop": "wa_cascade_peak_nw_chimney",
+  "grade": "keep",
+  "set": {
+   "name": "Northwest Chimney",
+   "alt_names": [
+    "East Ridge and NW Chimney"
+   ]
+  },
+  "why": "Same three 5.8 pitches on Cascade Peak's northwest side; the East Ridge in the old name is Johannesburg's, from a trip that climbed both."
+ },
+ {
+  "keep": "wa_mount_rainier_mowich_face",
+  "drop": "rainier_central_mowich_face",
+  "set": {
+   "name": "Central Mowich Face",
+   "alt_names": [
+    "Mowich Face"
+   ],
+   "fa": "Dee Molenaar, Gene Prater, Jim Wickwire, and Dick Pargeter",
+   "beta": "Grade III to IV snow and ice on the northwest side, topping out on the Liberty Cap Glacier. The original line cuts left at about 12,500 ft to an hourglass of snow, ice and rock, gains a ledge, and follows a 40 to 50 degree snow ramp to the top. The harder line cuts right there instead, through a couple of AI2-3 ice steps and four to six pitches of 50 to 60 degree snow."
+  },
+  "why": "Same text, same two variations and the same first-ascent party."
+ },
+ {
+  "keep": "wa_prusik_peak_south_face_burgner_stanley",
+  "drop": "wa_prusik_peak_stanley_burgner",
+  "set": {
+   "alt_names": [
+    "Stanley-Burgner"
+   ]
+  },
+  "why": "The 1968 south face route, named with its two climbers in either order."
+ },
+ {
+  "keep": "wa_northwest_face_4",
+  "drop": "wa_little_big_chief_mountain_falcon_route",
+  "set": {
+   "name": "Falcon Route (Northwest Face)",
+   "alt_names": [
+    "Northwest Face"
+   ]
+  },
+  "why": "Same 2001 first ascent, IV 5.9, 15 pitches; each source gives the other name as an alias."
+ },
+ {
+  "keep": "wa_mount_olympus_blue_glacier",
+  "drop": "wa_mount_olympus_2_north_ridge_via_blue_glacier",
+  "why": "The standard Blue Glacier climb of the West Peak under Mountain Project's title.",
+  "set": {
+   "alt_names": [
+    "North Ridge via Blue Glacier"
+   ]
+  }
+ },
+ {
+  "keep": "ca_mt_clarence_king_south_face",
+  "drop": "ca_mt_clarence_king_standard_route",
+  "grade": "keep",
+  "set": {
+   "alt_names": [
+    "Standard route"
+   ]
+  },
+  "why": "The 5.4 South Face is the standard route and the descent."
+ },
+ {
+  "keep": "co_north_maroon_peak_maroon_bells_traverse",
+  "drop": "co_bells_traverse_submitted_as_maroon_ridge",
+  "grade": "keep",
+  "base": "longer",
+  "why": "The North Maroon to Maroon Peak ridge, filed on the peak and on the group.",
+  "skip": [
+   "sort_order",
+   "detailed_rack",
+   "pitches",
+   "commitment"
+  ]
+ }
+]
