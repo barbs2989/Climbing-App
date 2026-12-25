@@ -27,7 +27,7 @@ import { downloadIcs } from "./ics.js";
 import { partySizeHint } from "./partySize.js";
 import { routeTerrain } from "./terrain.js";
 import { useWideScreen } from "./wideLayout.js";
-import { C, tripReportsOpen, tripDayLocked, profileDiscGrades, DLOCALE, DOW, FALLBACK_AV, FALLBACK_COVER, ME, agreedDate, dayWaitingOnMe, dayRankPos, dayRankLabel, rankAgreedDays, blankItinDay, crewPlace, crewStage, crewTimeLabel, itinDaysToDraft, getAvailableItineraries, haptic, hasSlot, itinDraftToStructured, uElev, uDistMi, uMass, onImgErr, placeLabel, placeSub, placeTrip, pubFirst, pubName, realProfileId, weekOf } from "../ClimbMatchCore.jsx";
+import { dayText, C, tripReportsOpen, tripDayLocked, profileDiscGrades, DOW, FALLBACK_AV, FALLBACK_COVER, ME, agreedDate, dayWaitingOnMe, dayRankPos, dayRankLabel, rankAgreedDays, blankItinDay, crewPlace, crewStage, crewTimeLabel, itinDaysToDraft, getAvailableItineraries, haptic, hasSlot, itinDraftToStructured, uElev, uDistMi, uMass, onImgErr, placeLabel, placeSub, placeTrip, pubFirst, pubName, realProfileId, weekOf } from "../ClimbMatchCore.jsx";
 import ItineraryEditor from "../src/components/ItineraryEditor.tsx";
 import FloatPlan from "../src/components/FloatPlan.tsx";
 import MiniCalendar from "../src/components/MiniCalendar.tsx";
@@ -154,7 +154,7 @@ export default function CrewCard({openSheet,onSheetTaken,onSheetBack,onRecap,num
      and was removed; real avalanche context belongs behind "Safety plan" (onSafety), where it can name
      its source. */
   const backcountry=tp.tier==="Backcountry";
-  const fD=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{weekday:"short",month:"short",day:"numeric"});}catch(e){return d;}};
+  const fD=d=>{return dayText(d,"weekday");};
   const fT=crewTimeLabel;
   const findP=id=>roster.find(p=>p.id===id)||null;
   const nameOf=id=>{if(id===0)return "you";const p=findP(id);return p?pubFirst(p):"a crewmate";};
