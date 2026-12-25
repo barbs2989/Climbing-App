@@ -1,5 +1,6 @@
 import { FT_PER_M, KM_PER_MI } from "../../lib/unitFactors.js";
 import { useState, useEffect, useMemo, Fragment } from "react";
+import { getFinderMemory, setFinderMemory } from "../../lib/climbsReturn.js";
 import { usePinnedBar } from "../../lib/usePinnedBar.js";
 import { useSubtreeRoutes, useSubtreeRouteCount, useAreaChildren, useAreaNamesByIds, useAreaTrailsByIds, useAreaPeakElevationsByIds, useAreaSearch, areaSearchTotal } from "../../lib/db";
 import { discLabel } from "../../lib/areaDiscLabel.js";
@@ -50,6 +51,8 @@ export interface RouteFinderPanelProps {
   onToggleBookmark?: ((areaId: string) => void) | null;
   onAddClimb?: AddHereFooterProps["onAddClimb"];
   onAddArea?: AddHereFooterProps["onAddArea"];
+  /** Which finder this is: another tab and back reopens it with its words, filters and place (lib/climbsReturn.js). */
+  memoryKey?: string;
   /** Words and filters to open with (the website header's typed search). */
   initial?: { id?: string; q?: string; filters?: Partial<RouteFinderPanelFilters> } | null;
 }
@@ -246,6 +249,8 @@ const finderNoun = (discs: string[] | null | undefined, n: number) => (boulderOn
 // A whole state (or more) is not listed until an area in it is picked or a name is typed: an
 // unfiltered California list took 3.3 s in the database (2026-10-21), and nobody pages through
 // 44,000 climbs. Mountain Project's Route Finder starts from a Location the same way.
+/** Climbs a page of the list asks for. */
+const FINDER_PAGE = 40;
 const FINDER_NEEDS_AREA: Record<string, number> = { world: 1, country: 1, state: 1 };
 const gradeRangeLabel = (lo: string | null | undefined, hi: string | null | undefined) => lo && hi ? (lo === hi ? lo : lo + "–" + hi) : lo ? lo + " and up" : hi ? "Up to " + hi : "";
 // One filter state -> the RPC's arguments. Shared by the applied query and the sheet's draft
@@ -329,7 +334,7 @@ export function FinderChipLine({ chips, onClearAll, C }: { chips: RouteFinderPan
     <button onClick={onClearAll} style={{ ...BTN_LINK(C), flexShrink: 0, whiteSpace: "nowrap", padding: "8px 8px", color: C.textMuted, textDecoration: "underline" }}>Clear all</button>
   </div>;
 }
-export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElevN, uElevUnit, presetDisc, bookmarks, onToggleBookmark, onAddClimb, onAddArea, initial }: RouteFinderPanelProps) {
+export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElevN, uElevUnit, presetDisc, bookmarks, onToggleBookmark, onAddClimb, onAddArea, initial, memoryKey }: RouteFinderPanelProps) {
   const DEF = FINDER_DEF;
   const metric = isMetric(uElevUnit);
   // A chart bar on the area page opens the finder already narrowed to its discipline.
@@ -337,21 +342,23 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   // LOCATION: where the search runs. Starts as the area the finder was opened from; on a state it
   // must be narrowed to an area inside it first (FINDER_NEEDS_AREA). The panel is keyed by the
   // scope's id, so a new scope starts a new Location.
-  const [loc, setLoc] = useState<AddHereFooterArea>(scope);
+  const [mem] = useState<{ loc: AddHereFooterArea; q: string; mode: string; af: RouteFinderPanelFilters } | null>(() => memoryKey ? getFinderMemory(memoryKey) : null);
+  const [loc, setLoc] = useState<AddHereFooterArea>(mem ? mem.loc : scope);
   // A search handed in from outside (the website header's typed search) arrives as `initial`: its
   // words and filters, on the area it was scoped to (which is this panel's scope).
-  const [q, setQ] = useState(initial ? initial.q || "" : "");
+  const [q, setQ] = useState(mem ? mem.q : initial ? initial.q || "" : "");
   // The query follows the box a beat behind, so typing "castle" is one search, not six.
-  const [qD, setQD] = useState(initial ? initial.q || "" : "");
+  const [qD, setQD] = useState(mem ? mem.q : initial ? initial.q || "" : "");
   useEffect(() => { const t = setTimeout(() => setQD(q), 250); return () => clearTimeout(t); }, [q]);
   const needsAreaFor = (f: RouteFinderPanelFilters) => !!FINDER_NEEDS_AREA[loc.area_type] && !qD.trim() && !narrowsAreas(f);
   const { wrapRef: barWrap, barRef, pin: pinRaw } = usePinnedBar();
     // Routes | Areas. One text box serves both, so switching carries what you typed across.
-  const [mode, setMode] = useState("routes");
-  const AF0 = initial && initial.filters ? { ...DEF, ...initial.filters } : DEF0;
+  const [mode, setMode] = useState(mem ? mem.mode : "routes");
+  const AF0 = mem ? mem.af : initial && initial.filters ? { ...DEF, ...initial.filters } : DEF0;
   const [af, setAf] = useState<RouteFinderPanelFilters>(AF0);
   const [df, setDf] = useState<RouteFinderPanelFilters>(AF0);
   useEffect(() => { setDf(d => { const n = dropUnfit(d); return (["minPitches", "len", ...FIGURE_KEYS] as const).some(k => n[k] !== d[k]) ? n : d; }); }, [df.discs]);
+  useEffect(() => { if (memoryKey) setFinderMemory({ key: memoryKey, loc, q, mode, af }); }, [memoryKey, loc, q, mode, af]);
   const needsArea = needsAreaFor(af);
   const [sheet, setSheet] = useState(false);
   const [page, setPage] = useState(0);
@@ -363,8 +370,8 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   // Resolved against the APPLIED disciplines' scales, so a label saved under one discipline can
   // never be read on another's number line (a "V5" bound is not a 5.5 bound).
   const gradeOn = hasGradeRange(af);
-  const queryArgs = { ...finderArgs(qD, af, metric), page };
-  const { data: batch, isLoading: lr0, error } = useSubtreeRoutes(needsArea ? null : loc.id, queryArgs);
+  const queryArgs = { ...finderArgs(qD, af, metric), page, pageSize: FINDER_PAGE };
+  const { data: batch, isLoading: lr0, isFetching: lrF, error, refetch } = useSubtreeRoutes(needsArea ? null : loc.id, queryArgs);
   const { data: total } = useSubtreeRouteCount(needsArea ? null : loc.id, queryArgs);
   // A disabled query can still report loading; while the area picker shows, nothing is loading.
   const isLoading = !needsArea && lr0;
@@ -388,7 +395,8 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   useEffect(() => { setPage(0); setAll([]); }, [queryKey, loc.id]);
   useEffect(() => {
     if (!batch) return;
-    setAll(prev => page === 0 ? batch : [...prev, ...batch]);
+    // Placed by its page, so a page read twice replaces itself instead of listing its climbs twice.
+    setAll(prev => [...prev.slice(0, page * FINDER_PAGE), ...batch]);
   }, [batch, page]);
   const areaIds = useMemo(() => [...new Set(all.map(r => r.area_id).filter(Boolean))], [all]);
   const { data: areaNames } = useAreaNamesByIds(areaIds);
@@ -402,7 +410,9 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   // Wenatchee & Leavenworth › Leavenworth › Icicle Creek" over every wall, two to four lines on a phone, repeating the
   // path the climber is already in (2026-11-18). The export keeps the whole trail.
   const shownTrailOf = (id: string) => { const t = trailOf(id), i = t.findIndex(c => c.id === loc.id); return i >= 0 ? t.slice(i + 1) : t; };
-  const { data: areaHits, isLoading: la, error: ea }: { data?: RouteFinderPanelAreaHit[] | null; isLoading: boolean; error: unknown } = useAreaSearch(scope.id, qD.trim());
+  const { data: areaHits, isLoading: laFirst, isPlaceholderData: heldHits, error: ea }: { data?: RouteFinderPanelAreaHit[] | null; isLoading: boolean; isPlaceholderData?: boolean; error: unknown } = useAreaSearch(scope.id, qD.trim());
+  // An empty answer held from the LAST words is not "No areas match" for these.
+  const la = laFirst || (!!heldHits && !(areaHits && areaHits.length));
   // Asked on the Routes tab too (owner note 2026-11-26: say which box finds a peak). One query for both tabs, so the
   // Routes tab can name the areas the words match (SearchModeHint) and switching to Areas shows them from the cache.
 
@@ -418,6 +428,9 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   const rowBtn = (on: unknown) => ({ ...BTN_LG, flexShrink: 0, minHeight: 44, padding: "0 13px", display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13.5, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.text });
 
   const savePill = (on: boolean) => ({ ...CHIP, flexShrink: 0, padding: "2px 8px", minHeight: 28, fontSize: 11, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub });
+  // The order the list is really in: an order these disciplines do not offer falls back to a grouped one, which needs its headings.
+  const sortNow = sortFor(af.discs, af.sortBy);
+  const retryBtn = <button onClick={() => { void refetch(); }} disabled={lrF} style={{ display: "block", marginTop: 9, minHeight: 44, padding: "8px 14px", background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{lrF ? "Trying…" : "Try again"}</button>;
   const nRes = total != null ? total : all.length;
 
   return (
@@ -482,12 +495,12 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
         : !areaHits || !areaHits.length ? <EmptyState C={C} icon="search" action={<RoutesInsteadHint C={C} onSearchRoutes={() => setMode("routes")} />}>No areas match.</EmptyState>
         : <>
           {areaHits.map(a => (
-            <div key={a.id} {...clickable(() => onJumpToArea(a))} style={{ display: "flex", alignItems: "center", gap: 12, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 8, cursor: "pointer" }}>
+            <div aria-busy={heldHits || undefined} key={a.id} {...clickable(() => onJumpToArea(a))} style={{ display: "flex", alignItems: "center", gap: 12, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 8, cursor: "pointer" }}>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 14.5, fontWeight: 700, color: C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{a.name}</div>
                 <div style={{ fontSize: 11.5, color: C.textMuted, overflowWrap: "anywhere" }}>{[ATYPE[a.area_type] || a.area_type, a.parent_name].filter(Boolean).join(" · ")}</div>
               </div>
-              {a.route_count > 0 ? <span style={{ fontSize: 12, color: C.textMuted, flexShrink: 0 }}>{a.route_count + " climb" + (a.route_count !== 1 ? "s" : "")}</span> : null}
+              {a.route_count > 0 ? <span style={{ fontSize: 12, color: C.textMuted, flexShrink: 0 }}>{a.route_count.toLocaleString() + " climb" + (a.route_count !== 1 ? "s" : "")}</span> : null}
             </div>
           ))}
           {areaSearchTotal(areaHits) > areaHits.length ? <div style={{ fontSize: 11.5, color: C.textMuted, padding: "12px 4px", textAlign: "center" }}>{"Closest " + areaHits.length + " of " + areaSearchTotal(areaHits).toLocaleString() + " — keep typing to narrow."}</div> : null}
@@ -508,14 +521,14 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
         ))}
       </> : <>
       {af.minStars ? <div style={{ fontSize: 11.5, color: C.textMuted, margin: "8px 2px", lineHeight: 1.45 }}>{"Unrated climbs still show."}</div> : null}
-      {qD.trim() && !ea ? <SearchModeHint C={C} q={qD} areas={areaHits} total={areaHits ? areaSearchTotal(areaHits) : 0} onSearchAreas={() => setMode("areas")} /> : null}
-      {error && !all.length ? <div style={{ color: C.red, fontSize: 12.5 }}>Couldn't search routes — check your connection and try again.</div> : null}
-      {error && all.length ? <div style={{ color: C.textMuted, fontSize: 12.5 }}>Couldn't refresh just now — showing the results from your last load.</div> : null}
+      {qD.trim() && !ea && !la && !heldHits ? <SearchModeHint C={C} q={qD} areas={areaHits} total={areaHits ? areaSearchTotal(areaHits) : 0} onSearchAreas={() => setMode("areas")} /> : null}
+      {error && !all.length ? <div style={{ color: C.red, fontSize: 12.5 }}>Couldn't search routes — check your connection and try again.{retryBtn}</div> : null}
+      {error && all.length && page === 0 ? <div style={{ color: C.textMuted, fontSize: 12.5 }}>Couldn't refresh just now — showing the results from your last load.</div> : null}
       {/* GROUPED BY WALL on a wall sort: a heading opens the wall's page and saves it; the rows under
           it then drop the wall's name, which the heading already says. */}
       {all.map((r, i) => {
         const wall = areaNames && areaNames[r.area_id];
-        const head = GROUPED_SORTS[af.sortBy] && (i === 0 || all[i - 1].area_id !== r.area_id);
+        const head = GROUPED_SORTS[sortNow] && (i === 0 || all[i - 1].area_id !== r.area_id);
         const booked = (bookmarks || []).includes(r.area_id);
         return <Fragment key={r.id}>
           {head ? (
@@ -524,11 +537,14 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
               {onToggleBookmark ? <button onClick={() => onToggleBookmark(r.area_id)} aria-label={booked ? "Remove " + (wall || "this wall") + " from Saved" : "Save " + (wall || "this wall")} style={{ ...savePill(booked), alignSelf: "center" }}>{booked ? "★ Saved" : "☆ Save"}</button> : null}
             </div>
           ) : null}
-          <RouteRow r={r} onOpen={onOpen} C={C} flat areaName={GROUPED_SORTS[af.sortBy] ? null : [...shownTrailOf(r.area_id).map(c => c.name), wall].filter(Boolean).join(" › ") || null} dense={wide && compact} />
+          <RouteRow r={r} onOpen={onOpen} C={C} flat areaName={GROUPED_SORTS[sortNow] ? null : [...shownTrailOf(r.area_id).map(c => c.name), wall].filter(Boolean).join(" › ") || null} dense={wide && compact} />
         </Fragment>;
       })}
       {isLoading && <LoadingRows C={C} label="Loading…"/>}
-      {!isLoading && all.length > 0 && total != null && all.length < total && (
+      {/* A PAGE THAT FAILED IS ASKED FOR AGAIN. The message sat at the top of the list, and Load more moved on to the page
+          after it, so 40 climbs dropped out of the middle with nothing said. */}
+      {error && all.length && page > 0 ? <div role="status" style={{ color: C.amber, fontSize: 12.5, padding: "8px 2px" }}>Couldn't load more climbs — check your connection and try again.{retryBtn}</div> : null}
+      {!error && !isLoading && all.length > 0 && total != null && all.length < total && (
         <button onClick={() => setPage(p => p + 1)} style={{ width: "100%", padding: 12, borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", marginTop: 4 }}>Load more</button>
       )}
       {/* A star minimum no longer empties a search (0334: unrated climbs stay in), so the

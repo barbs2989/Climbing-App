@@ -11,7 +11,7 @@ import { POP_BACK } from "./popupChrome.js";
 import { ScreenHero, HERO_BG, HERO_SHEEN } from "./ScreenHero";
 import { nearbyPeaksLive, nearbyPeaksBounds, nearbyPeaksRows } from "./nearbyPeaks.js";
 import { ClimberCtx } from "./climberCtx.js";
-import { getClimbsAreaPos, setClimbsAreaPos, climbsHandledJumps, getClimbsPendingJump, setClimbsPendingJump, scrollAppToTop } from "./climbsReturn.js";
+import { getClimbsAreaPos, setClimbsAreaPos, climbsHandledJumps, getClimbsPendingJump, setClimbsPendingJump, scrollAppToTop, setFinderMemory } from "./climbsReturn.js";
 const HANDLED = climbsHandledJumps(); // the jump-request ids already handled; see lib/climbsReturn.js
 import LoadingRows from "../src/components/LoadingRows.tsx";
 import SummitBriefing from "../src/components/SummitBriefing.tsx";
@@ -47,7 +47,7 @@ function AreaDocTitle({ name }) {
   return null;
 }
 
-export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignIn, onLogHere, onOpenRoute, onOpenReport, C, bookmarks, onToggleBookmark, wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery, statedGrades, jumpToStateReq, jumpToAreaReq, jumpToNearReq, uElev, uElevN, uElevUnit, uDistMi, onAreaContext, onFireMap, onAddClimb, onAddArea, TopContributors, rootHeader, onSuggestAreaEdit, myId, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, notify, onGroupsHere, openCrewCountAt, onToggleWish, userLists }) {
+export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignIn, onLogHere, onOpenRoute, onOpenReport, C, bookmarks, onToggleBookmark, wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery, statedGrades, jumpToStateReq, jumpToAreaReq, jumpToNearReq, uElev, uElevN, uElevUnit, uDistMi, onAreaContext, onFireMap, onAddClimb, onAddArea, TopContributors, rootHeader, onSuggestAreaEdit, myId, uid, myListings, onListMe, onFindPartnersInArea, onViewProfile, notify, onGroupsHere, openCrewCountAt, onToggleWish, userLists, wishlistState }) {
   // Start where the Climbs tab stood when you last left it (lib/climbsReturn.js): picking another tab
   // unmounts this component, and the owner wants Climbs to reopen on the page you were looking at.
   const saved = useRef(getClimbsAreaPos()).current;
@@ -59,7 +59,7 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
   const [treeOpen, setTreeOpen] = useState(false);
   // A view handed in with a Near me request (Home's map: { lat, lng, zoom }), and whether to centre on the climber.
   const [nearLocate, setNearLocate] = useState(0);
-  const climber = useMemo(() => ({ wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery: slotQuery || null, stated: statedGrades || null, lists: userLists || [] }), [wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery, statedGrades, userLists]);
+  const climber = useMemo(() => ({ wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery: slotQuery || null, stated: statedGrades || null, lists: userLists || [], wishlistState: wishlistState || "ready" }), [wishlistState, wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery, statedGrades, userLists]);
   // The jump requests below are App props that STAY set once handled, so a remount would re-run the
   // last one (a search from an hour ago) over the position restored above. The ids already handled
   // live in lib/climbsReturn.js with the position, mutated in place as each request is handled.
@@ -101,7 +101,10 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
   // Picking somewhere directly supersedes any jump still loading (it would otherwise land late, over
   // the pick): bump the sequence so its awaits drop out, and forget it as pending.
   const jumpSeq = useRef(0);
-  const cancelJump = () => { jumpSeq.current++; setClimbsPendingJump(null); };
+  const cancelJump = () => { jumpSeq.current++; setClimbsPendingJump(null); setJumpFailed(null); };
+  // A jump whose area could not be read: { area, finder }. The page is not drawn from the few columns a search hit or
+  // a map pin carries: its facts all read "Not on file yet" and its Back went to All areas.
+  const [jumpFailed, setJumpFailed] = useState(null);
   const pickState = s => { cancelJump(); setStateNode(s); setStack([]); setScreen("areas"); };
 
   // A jump still loading when the tab was left (its request already marked handled) resumes here, so
@@ -114,7 +117,7 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
     const p = getClimbsPendingJump();
     if (p) {
       const fresh = (r, id) => !!r && r.id !== id;
-      if (fresh(jumpToStateReq, HANDLED.state) || fresh(jumpToAreaReq, HANDLED.area) || fresh(jumpToFinderReq, HANDLED.finder) || fresh(jumpToNearReq, HANDLED.near)) setClimbsPendingJump(null);
+      if (fresh(jumpToStateReq, HANDLED.state) || (!areaDropped && fresh(jumpToAreaReq, HANDLED.area)) || (!finderDropped && fresh(jumpToFinderReq, HANDLED.finder)) || fresh(jumpToNearReq, HANDLED.near)) setClimbsPendingJump(null);
       else jumpToArea(p.area, p.finder);
     }
     const seqRef = jumpSeq;
@@ -140,12 +143,14 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
   const jumpToArea = async (a, finderReq) => {
     const seq = ++jumpSeq.current;
     setClimbsPendingJump({ area: a, finder: finderReq || null });
-    setTreeOpen(false);
+    setTreeOpen(false); setJumpFailed(null);
     setStateNode(a); setStack([]); setScreen("areas");
     const ok = await jumpToAreaSteps(a, seq);
     if (jumpSeq.current !== seq) return false;
     setClimbsPendingJump(null);
-    if (ok && finderReq) {
+    if (!ok) { setJumpFailed({ area: a, finder: finderReq || null }); return false; }
+    if (finderReq) {
+      setFinderMemory(null);
       setFinderDisc("");
       setFinderInit({ id: finderReq.id, q: finderReq.search.q, filters: finderReq.search.filters });
       setScreen("finder");
@@ -160,11 +165,11 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
     // `_narrow`: a map pin's row carries only the columns the map draws (useNearbyAreas).
     if (!a.path || a._narrow) {
       const row = await fetchArea(a.id).catch(() => null);
-      if (jumpSeq.current !== seq) return false;
-      if (row) { full = row; setStateNode(row); }
+      if (jumpSeq.current !== seq || !row) return false;
+      full = row; setStateNode(row);
     }
-    const ancestors = await fetchAreaBreadcrumb(full).catch(() => []);
-    if (jumpSeq.current !== seq) return false;
+    const ancestors = await fetchAreaBreadcrumb(full).catch(() => null);
+    if (jumpSeq.current !== seq || !ancestors) return false;
     const state = ancestors.find(x => x.area_type === "state");
     if (!state) return true;
     setStateNode(state);
@@ -174,25 +179,33 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
   // Saved-areas chips (and anything outside the browser) jump to a DB area by id;
   // the full row is fetched here because jumpToArea needs area_type + ltree path.
   const jumpAreaRowQ = useArea(jumpToAreaReq ? jumpToAreaReq.areaId : null);
+  // THE LATEST TAP WINS. Every request's id is the time it was made, so an area still loading (or that failed) is
+  // dropped once a state, a search or Near me was asked for after it. It used to keep the screen on "Couldn't open that
+  // page" over the map the climber had since opened, or land late and take them off it.
+  const newerThan = (r) => [jumpToStateReq, jumpToAreaReq, jumpToFinderReq, jumpToNearReq].some(o => !!o && o !== r && o.id > r.id);
+  const areaDropped = !!jumpToAreaReq && newerThan(jumpToAreaReq);
+  const finderDropped = !!jumpToFinderReq && newerThan(jumpToFinderReq);
   useEffect(() => {
-    if (!jumpToAreaReq || HANDLED.area === jumpToAreaReq.id || !jumpAreaRowQ.data) return;
+    if (areaDropped || !jumpToAreaReq || HANDLED.area === jumpToAreaReq.id || !jumpAreaRowQ.data) return;
     HANDLED.area = jumpToAreaReq.id;
     jumpToArea(jumpAreaRowQ.data);
-  }, [jumpToAreaReq, jumpAreaRowQ.data]); // eslint-disable-line react-hooks/exhaustive-deps -- fires once per new request id; pickState/jumpToArea are fresh each render and only call setters and the stable jumpSeq ref
+  }, [jumpToAreaReq, jumpAreaRowQ.data, areaDropped]); // eslint-disable-line react-hooks/exhaustive-deps -- fires once per new request id; pickState/jumpToArea are fresh each render and only call setters and the stable jumpSeq ref
   // AN AREA STILL ON ITS WAY SAYS SO (owner 2026-12-25: "many don't open", tapping peaks in the curated lists). While its row loaded,
   // and for good when the read failed, this screen showed the state picker or the last area, as if the tap had done nothing.
-  const jumpWaiting = !!jumpToAreaReq && HANDLED.area !== jumpToAreaReq.id;
+  const jumpWaiting = !!jumpToAreaReq && !areaDropped && HANDLED.area !== jumpToAreaReq.id;
   const jumpUnavailable = jumpWaiting && !jumpAreaRowQ.data && (jumpAreaRowQ.isError || jumpAreaRowQ.isSuccess || jumpAreaRowQ.fetchStatus === "paused");
   // A search handed in from outside (the website header's typed search): go to the area it was
   // scoped to, then open the finder there with its words and filters.
   const finderLocQ = useArea(jumpToFinderReq && jumpToFinderReq.search.loc ? jumpToFinderReq.search.loc.id : null);
   useEffect(() => {
-    if (!jumpToFinderReq || HANDLED.finder === jumpToFinderReq.id) return;
-    if (finderLocQ.isError) { HANDLED.finder = jumpToFinderReq.id; if (notify) notify("Couldn’t open the Route finder there — check your connection and try again."); return; }
+    if (finderDropped || !jumpToFinderReq || HANDLED.finder === jumpToFinderReq.id) return;
     if (!finderLocQ.data) return;
     HANDLED.finder = jumpToFinderReq.id;
     jumpToArea(finderLocQ.data, jumpToFinderReq);
-  }, [jumpToFinderReq, finderLocQ.data, finderLocQ.isError, notify]); // eslint-disable-line react-hooks/exhaustive-deps -- fires once per new request id; pickState/jumpToArea are fresh each render and only call setters and the stable jumpSeq ref
+  }, [jumpToFinderReq, finderLocQ.data, finderDropped]); // eslint-disable-line react-hooks/exhaustive-deps -- fires once per new request id; pickState/jumpToArea are fresh each render and only call setters and the stable jumpSeq ref
+  // The same wait for a typed search: its place loads first, and the last area stood there meanwhile, as if nothing had happened.
+  const finderWaiting = !!jumpToFinderReq && !!jumpToFinderReq.search.loc && !finderDropped && HANDLED.finder !== jumpToFinderReq.id;
+  const finderUnavailable = finderWaiting && !finderLocQ.data && (finderLocQ.isError || finderLocQ.isSuccess || finderLocQ.fetchStatus === "paused");
   // "NEAR ME" from the search box (owner 2026-11-04): open the map at the climber's position, from
   // wherever the browser stands — before a state is picked too, so the map is drawn ahead of the picker.
   useEffect(() => {
@@ -225,6 +238,11 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
     setClimbsAreaPos({ stateNode, stack, screen, finderDisc, finderInit });
   }, [stateNode, stack, screen, finderDisc, finderInit]);
 
+  // The page asked for from outside, or a jump inside the browser that could not be read: one card for both.
+  const failedJump = jumpUnavailable ? { again: () => jumpAreaRowQ.refetch(), leave: () => { HANDLED.area = jumpToAreaReq.id; jump(-1); }, busy: jumpAreaRowQ.isFetching }
+    : finderUnavailable ? { again: () => finderLocQ.refetch(), leave: () => { HANDLED.finder = jumpToFinderReq.id; jump(-1); }, busy: finderLocQ.isFetching }
+    : !jumpWaiting && !finderWaiting && jumpFailed ? { again: () => jumpToArea(jumpFailed.area, jumpFailed.finder), leave: () => jump(-1), busy: false } : null;
+
   const treeBtn = stateNode ? <button onClick={() => setTreeOpen(true)} aria-haspopup="dialog" aria-label={"Area tree of " + stateNode.name} style={{ ...POP_BACK, width: "auto", gap: 5, fontSize: 14, flexShrink: 0, padding: "0 13px", marginLeft: "auto" }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="6" height="5" rx="1" /><rect x="15" y="10" width="6" height="5" rx="1" /><rect x="15" y="17" width="6" height="5" rx="1" /><path d="M6 8v11h9M6 12.5h9" /></svg><span>Area tree</span></button> : null;
   // THE AREA PAGE'S HEADER CARD draws these two (AreaPage headerNav): a Back that names where it goes, and the path
   // ABOVE the area (the card's title names the area itself). The Back is marked data-cm-step-back because it sits at
@@ -246,11 +264,11 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
     ),
   } : null;
 
-  if (jumpWaiting) return <div data-area-jump={jumpUnavailable ? "failed" : "loading"}>{jumpUnavailable ? <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: 16 }}>
+  if (jumpWaiting || finderWaiting || failedJump) return <div data-area-jump={failedJump ? "failed" : "loading"}>{failedJump ? <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: 16 }}>
     <div style={{ fontSize: 14, color: C.amber, lineHeight: 1.5, marginBottom: 12 }}>{"Couldn’t open that page. Check your connection and try again."}</div>
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-      <button onClick={() => jumpAreaRowQ.refetch()} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "none", background: C.actionSolid, color: C.onSolid, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>{jumpAreaRowQ.isFetching ? "Trying…" : "Try again"}</button>
-      <button onClick={() => { HANDLED.area = jumpToAreaReq.id; jump(-1); }} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>All areas</button>
+      <button onClick={failedJump.again} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "none", background: C.actionSolid, color: C.onSolid, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>{failedJump.busy ? "Trying…" : "Try again"}</button>
+      <button onClick={failedJump.leave} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>All areas</button>
     </div>
   </div> : <LoadingRows C={C} label="Opening the page…" rows={4} style={{ padding: "20px 0" }} />}</div>;
 
@@ -315,14 +333,14 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
       ) : !stateNode ? (
         <>{rootHeader || null}<StatePicker onPick={pickState} C={C} /></>
       ) : screen === "finder" ? (
-        <RouteFinderPanel key={current.id + (finderInit ? ":" + finderInit.id : "")} initial={finderInit} scope={current} onOpen={onOpenRoute} onJumpToArea={jumpToArea} C={C} uElevN={uElevN} uElevUnit={uElevUnit} presetDisc={finderDisc} bookmarks={bookmarks} onToggleBookmark={onToggleBookmark} onAddClimb={onAddClimb} onAddArea={onAddArea} />
+        <RouteFinderPanel key={current.id + (finderInit ? ":" + finderInit.id : "")} initial={finderInit} scope={current} onOpen={onOpenRoute} onJumpToArea={jumpToArea} C={C} uElevN={uElevN} uElevUnit={uElevUnit} memoryKey={current.id + (finderInit ? ":" + finderInit.id : "")} presetDisc={finderDisc} bookmarks={bookmarks} onToggleBookmark={onToggleBookmark} onAddClimb={onAddClimb} onAddArea={onAddArea} />
       ) : screen === "objectives" ? (
         <ObjectivesPanel area={current} onOpen={onOpenRoute} C={C} />
       ) : (
         // `areaDiscussion` (App's area comment thread) is drawn HERE, in the area-page branch only:
         // never under the Map, the Route finder or Objectives (owner 2026-11-11, "Remove discussion
         // from area maps"). Placed by this component, so it switches in the same render as the screen.
-        <><AreaPage key={current.id} headerNav={areaNav} onSignIn={onSignIn} onLog={onLogHere} TopContributors={TopContributors} onFireMap={onFireMap} onAddClimb={onAddClimb} onAddArea={onAddArea} uid={uid} myListings={myListings} onListMe={onListMe} onFindPartnersInArea={onFindPartnersInArea} onViewContributor={onViewProfile} notify={notify} onGroupsHere={onGroupsHere} openCrewCountAt={openCrewCountAt} uElev={uElev} uElevN={uElevN} uElevUnit={uElevUnit} uDistMi={uDistMi} area={current} booked={bookmarks.includes(current.id)} onToggleSave={() => onToggleBookmark(current.id)} onToggleWish={onToggleWish} onDrill={drill} onFinder={d => { /* A chart bar hands a discipline; the inline form on the website hands a whole filter set, opened the way a saved search is (item 15). */ if (d && typeof d === "object") { setFinderInit({ id: "inline-" + Date.now(), q: "", filters: d }); setFinderDisc(""); } else { setFinderInit(null); setFinderDisc(typeof d === "string" ? d : ""); } setScreen("finder"); }} onSuggestAreaEdit={onSuggestAreaEdit} myId={myId} onNear={() => setScreen("near")} onObjectives={() => setScreen("objectives")} onAllAreas={() => setTreeOpen(true)} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} onJumpToArea={jumpToArea} C={C} />{areaDiscussion}</>
+        <><AreaPage key={current.id} headerNav={areaNav} onSignIn={onSignIn} onLog={onLogHere} TopContributors={TopContributors} onFireMap={onFireMap} onAddClimb={onAddClimb} onAddArea={onAddArea} uid={uid} myListings={myListings} onListMe={onListMe} onFindPartnersInArea={onFindPartnersInArea} onViewContributor={onViewProfile} notify={notify} onGroupsHere={onGroupsHere} openCrewCountAt={openCrewCountAt} uElev={uElev} uElevN={uElevN} uElevUnit={uElevUnit} uDistMi={uDistMi} area={current} booked={bookmarks.includes(current.id)} onToggleSave={() => onToggleBookmark(current.id)} onToggleWish={onToggleWish} onDrill={drill} onFinder={d => { /* A chart bar hands a discipline; the inline form on the website hands a whole filter set, opened the way a saved search is (item 15). */ setFinderMemory(null); if (d && typeof d === "object") { setFinderInit({ id: "inline-" + Date.now(), q: "", filters: d }); setFinderDisc(""); } else { setFinderInit(null); setFinderDisc(typeof d === "string" ? d : ""); } setScreen("finder"); }} onSuggestAreaEdit={onSuggestAreaEdit} myId={myId} onNear={() => setScreen("near")} onObjectives={() => setScreen("objectives")} onAllAreas={() => setTreeOpen(true)} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} onJumpToArea={jumpToArea} C={C} />{areaDiscussion}</>
       )}
       {treeOpen && stateNode ? (
         <DbAreaTree stateRoot={stateNode} current={current} ancestorIds={stack.map(a => a.id)} onNavigate={jumpToArea} onClose={() => setTreeOpen(false)} C={C} />
