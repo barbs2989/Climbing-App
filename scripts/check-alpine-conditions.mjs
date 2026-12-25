@@ -68,7 +68,8 @@ export { fetchDryWeeks, fetchAlpineClimate, nwsHeightShiftF, visibilityInMetres,
 export { clockOf } from ${JSON.stringify(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))};
 export { __set_UNITS, tickTypesFor, NONCOMPLETION_TICKS } from ${JSON.stringify(path.join(ROOT, "ClimbMatchCore.jsx"))};
 export { inGeometry, zoneFor, avyReading, DANGER_NAME } from ${JSON.stringify(path.join(ROOT, "lib", "avalanche.js"))};
-export { nearestStation, kmBetween, snowReading } from ${JSON.stringify(path.join(ROOT, "lib", "snotel.js"))};
+export { nearestStation, snowReading } from ${JSON.stringify(path.join(ROOT, "lib", "snotel.js"))};
+export { kmBetween } from ${JSON.stringify(path.join(ROOT, "lib", "geo.js"))};
 export { recentOutcomes, reportFreshness, sunPins, sunFace } from ${JSON.stringify(path.join(ROOT, "lib", "AlpineConditionsCard.jsx"))};
 const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 const noop = () => {};

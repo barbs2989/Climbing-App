@@ -111,22 +111,28 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   page is full.
   `Challenges` (`src/components/Challenges.tsx`) has three parts: personal challenges, curated lists, badges.
   On a curated list's page each climb is its own box: a rounded `C.border` outline, the fill alternating `C.surface` / `C.rowAlt` row by row (owner, 2026-12-02; `rowAlt` added so the two shades are 1.3:1 apart — `card`/`surface` were 1.07:1, too faint to see). Each row carries `data-list-row`, which `check:challenge-rows` finds it by.
-  **Personal challenges count THIS CALENDAR YEAR** (owner 2026-11-23: *Your challenges · 2026*, starting again on January 1; the
-  badges count all time). Every count comes from ONE helper, `challengeStats(logs, routeById, {year})` over `challengeKeys(log, route)`
-  in core, which `useBadges` also reads, so a row and its badge cannot disagree. Each row is a LADDER showing its next unreached tier.
-  Groups: *Volume* (climbs 25/50/100, pitches 100/300/500/1,000, different days 25/50/100); *Disciplines* (different climbs sent
-  25/50/100, then one row per discipline the climber has EVER logged: sport, trad, top rope 25/50/100, problems 50/100/250, ice or
-  mixed 10/25, alpine/mountaineering/scrambling summits 5/10/25, multipitch routes 5/10/25 once a 2+ pitch route is logged);
+  **One heading, and the full list is a dropdown** (owner, 2026-12-25): one row reads *Challenges & Lists · 2026* (`MeH` in `Challenges`, on
+  a phone and a profile sheet; the website's Logbook draws it in its own header, so it passes `titled={false}`), and there is no second *Your challenges · 2026* heading. `YearChallenges`
+  (`src/components/YearChallenges.tsx`) draws *All challenges · N of M done*, closed at first with the three nearest to done under it
+  (*Closest to done*, or *Start with these* when nothing is started); open, it lists every row by group in their place.
+  **Personal challenges count THIS CALENDAR YEAR** (owner 2026-11-23, starting again on January 1; lists and badges count all time).
+  Every count comes from ONE helper, `challengeStats(logs, routeById, {year})` over `challengeKeys(log, route)` in core, which `useBadges`
+  also reads, so a row and its badge cannot disagree. Each row is a LADDER showing its next unreached tier. Groups:
+  *Volume* (climbs 25/50/100/200, pitches 100/300/500/1,000, pitches in one day 5/10/20/30, problems in one day 5/10/20, days
+  25/50/100, weekends 10/20/40, months 6/9/12, winter days (Dec-Feb) 5/10/25); *Disciplines* (different climbs 25/50/100, disciplines
+  3/4/5, then one row per discipline the climber has EVER logged: sport, trad, top rope 25/50/100, problems 50/100/250, ice or mixed
+  10/25, aid 3/5/10, alpine/mountaineering/scrambling summits 5/10/25, multipitch 5/10/25, routes of 5+ pitches 3/5/10);
   *Grade* (per graded discipline: *New hardest grade*, beating the best sent before this year, and a *pyramid* of 1 at this
-  year's top level, 2 one level down, 4 two down, a level being the whole number of `gradeNumFor`); *Places & people* (crags or
-  areas 5/10/25 by `mountainId`, states or provinces 3/5/10 by `routeLoc`, partners 5/10/25, yours only); *Community* (conditions
-  reported, vouches given, yours only). A route counts once FINISHED (the `routeCompleted` ticks; alpine, mountaineering and
+  year's top level, 2 one level down, 4 two down, a level being the whole number of `gradeNumFor`); *Style* (onsights or flashes
+  5/10/25/50, leads 10/25/50/100, unfinished climbs finished on a later day 1/3/5/10 — drawn once there is one to go back for —, state
+  or Fifty Classics 5/10/25, first letters 10/20/26); *Places & people* (crags or areas 5/10/25 by `mountainId`, first visits 3/5/10,
+  states or provinces 3/5/10 by `routeLoc`, partners 5/10/25 and new partners 1/3/5, yours only); *Community* (conditions, trip reports
+  and photos 5/10/25, vouches given 5/10/25, yours only, this year's like the rest). A route counts once FINISHED (the `routeCompleted` ticks; alpine, mountaineering and
   scrambling only on a summit); a day, area, state and partner count on any climb, an attempt included.
   All are DERIVED from the logs it is handed, so a new log updates them the moment it is
   saved (`setLogs`; the logged route's row arrives through `useRoutesByIds`), and nothing is stored. Another climber's profile sheet
   (`FullProfile`) renders the same component with their logs (`__theirLogs`, read by `useClimberReports`, so only what their trip-report
-  visibility lets you read) and `self={false}`: *Their challenges* shows the log-derived rows, never the vouch or log-conditions rows, which are only
-  drawn where the caller passed them, nor the partners row (`resumeLogs` carries no partners). Which of another climber's rows count as climbs is `isScoutRow` (`lib/tripReportRow.js`), the same rule as your own: a *Conditions* tick, or no tick AND no stars, is a report; a starless Summit is a climb (it used to test `stars!=null` and dropped it from their profile and résumé, fixed 2026-12-02). `pitchesClimbed` counts a log's route
+  visibility lets you read) and `self={false}`: *Their challenges* shows the log-derived rows, never the *Community* rows, nor the partners rows (`resumeLogs` carries no partners). Which of another climber's rows count as climbs is `isScoutRow` (`lib/tripReportRow.js`), the same rule as your own: a *Conditions* tick, or no tick AND no stars, is a report; a starless Summit is a climb (it used to test `stars!=null` and dropped it from their profile and résumé, fixed 2026-12-02). `pitchesClimbed` counts a log's route
   pitches, so a 5-pitch route finished counts 5, each lap again; Attempt/Turned around/Project add 0, a route with no count is 1 pitch
   only on a roped crag discipline, an unresolved route adds 0. **Pitches climbed on a climb not finished** (0500,
   `climb_logs.pitches_climbed`, owner 2026-11-23): `LogAscent` asks *PITCHES CLIMBED* on an Attempt, Turned around, Fell or Hung log of
@@ -448,6 +454,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
 | `src/components/DirectChatScreen.tsx` | `DirectChatScreen`, a direct chat |
 | `src/components/CrewChatScreen.tsx` | `CrewChatScreen`, a crew chat |
 | `src/components/Challenges.tsx` | `Challenges` — the Challenges & Lists panel (moved from core in PR48) |
+| `src/components/YearChallenges.tsx` | `YearChallenges` — this year's challenge rows: the dropdown and the nearest three |
 | `src/components/BadgeGrid.tsx` | `BadgeGrid` — the badges grid under Challenges and in the profile's trophy case |
 | `ClimbMatchCore.jsx` | `useCuratedLists`, `useBadges`, `trophies`, `BadgeWatcher`, `monthRuns`, `yearCounts`, `pitchesClimbed`, `datesAgreed`, `agreedDate`, `isArchivedCrew`, `crewPlace`, `placeTrip`, `placeCap`, `placeLabel`, `placeSub`, `placeMatchesLog` |
 | `src/components/ItineraryEditor.tsx` | `ItineraryEditor` — the day-by-day itinerary editor (and its `TIME_PRESETS`), rendered by the crew plan, the log, add-a-climb and the route page |

@@ -194,7 +194,8 @@ import ReactDOM from "react-dom";
 import RouteDetail from ${JSON.stringify(RD_PATH)};
 import ItineraryEditor from ${JSON.stringify(IE_PATH)};
 import FullProfile from ${JSON.stringify(path.join(ROOT, "src/components/FullProfile.tsx"))};
-export { distMiles, ME } from ${JSON.stringify(CORE_PATH)};
+export { ME } from ${JSON.stringify(CORE_PATH)};
+export { milesBetween } from ${JSON.stringify(path.join(ROOT, "lib", "geo.js"))};
 export {
   uTemp, uTempN, uTempDelta, uWind, uWindN, uPrecip, uSnowfall,
   uTempU, uTempIn, buildConsensus,
@@ -260,7 +261,7 @@ export function renderProfile(climber) {
     "uDistMiIn", "itinDraftVal", "itinStoreVal", "uElev", "ROUTE_LENGTHS",
     "routeLengthLabel", "uDistMi", "uDistMiUnitLong", "uElevN", "uElevUnit",
     "passesFilters", "__set_UNITS", "renderRoute", "renderEditor",
-    "renderProfile", "distMiles", "ME"];
+    "renderProfile", "milesBetween", "ME"];
   for (const n of NEED) if (M[n] === undefined) dead(`${n} is not exported — nothing below was checked.`);
   return M;
 }
@@ -1387,7 +1388,7 @@ async function runProfile() {
   //    fact, never the phrasing.
   await loadBundle();
 
-  // `dist` IS NOT A PROP -- it is `climber._real ? null : distMiles(ME, climber)` -- so the
+  // `dist` IS NOT A PROP -- it is `climber._real ? null : milesBetween(ME, climber)` -- so the
   // fixture has to be a SEED-shaped climber carrying coordinates and a `vouches` array, which the
   // component reads unconditionally. A `_real` climber renders no distance at all, so a
   // plausible-looking fixture makes every assertion below pass VACUOUSLY.
@@ -1399,7 +1400,7 @@ async function runProfile() {
   // The app's ME has no location since the examples were removed (2026-11-26); the profile measures
   // from ME, so place it where the demo climber was (SEED_ME, scripts/lib/seed-climbers.mjs) for this render.
   Object.assign(M.ME, { lat: SEED_ME.lat, lng: SEED_ME.lng });
-  const D = M.distMiles(M.ME, CLIMBER);
+  const D = M.milesBetween(M.ME, CLIMBER);
   if (!isFinite(D) || D <= 0) dead(`the profile fixture produced no distance (${D}) -- the render assertions would be vacuous`);
   ok(`the profile fixture is ${D.toFixed(1)} mi from ME, so the distance line is reachable at all`);
 
