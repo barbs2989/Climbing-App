@@ -138,6 +138,7 @@ npm run check:real-profile-rows # no row prints a level/trust a real profile lac
 npm run check:mutual-friends # a mutual friend is real, named as they asked, and counted as the list that renders (in build)
 npm run check:crew  # guards the crew "Ready" calculation (in build)
 npm run check:target-ask # "Did you climb it?" asks only about a target day the ACCOUNT holds, that has passed, with nothing logged since (lib/targetAsk.js); App goes through it, behind its three reads (in build)
+npm run check:notifications-steady # the notification list does not come and go by itself: two devices' read/archived state merges, newest first, and every read behind the list is asked again while the app is open (in build)
 npm run check:partner-areas # crag partners are found by AREA both ways up the tree, and a crag-route objective is a tick list, not a match signal (in build)
 npm run check:crew-place # a crew has ONE place, a route or an area, and every surface that names it resolves it through crewPlace() (in build)
 npm run check:rank-breakdown # the climbs behind a Ranks number ADD UP to it: leaderboard() and rank_breakdown() count the same way, and the sheet's sentences state the SQL's constants (in build)

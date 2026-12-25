@@ -16,6 +16,7 @@ import { ZOOM } from "./wideLayout.js";
 import BrandMark from "../src/components/BrandMark.tsx";
 import { LogTagRow } from "./LogTagConfirmations.jsx";
 import NewTag from "../src/components/NewTag.tsx";
+import NotifWhen from "../src/components/NotifWhen.tsx";
 
 /* THE WEBSITE'S OWN PIECES (lib/wideLayout.js). Everything here renders only at 1024px and up — the
    phone app never mounts it (its Climbs tab searches the DEVICE instead: src/components/DownloadedSearch.tsx).
@@ -302,7 +303,7 @@ export function AvatarMenu({ avatar, name, items }) {
 
 /* UPCOMING-UNAVAILABLE: the crews read failed, so the agreed days are unknown, not none (check:overlay-absence:
    "No crew days agreed yet" over a failed read told a climber with crew days that they had none). */
-export function WideRail({ news, upcoming, upcomingUnavailable, alerts, waiting, newN: newCount, guest, onSignIn, onOpenCal, onOpenAlerts, onFindPartners, ad, showToast }) {
+export function WideRail({ news, upcoming, upcomingUnavailable, alerts, alertsLoading, alertsFailed, waiting, newN: newCount, guest, onSignIn, onOpenCal, onOpenAlerts, onFindPartners, ad, showToast }) {
   const unread = alerts.filter(n => !n.read);
   /* ONE ALERTS LIST (owner, 2026-10-23, #2734): this card shows what Home's Alerts button shows —
      `waiting` (requests, invites, unread chats, a day or a climb to confirm; amber, first) and then
@@ -318,8 +319,10 @@ export function WideRail({ news, upcoming, upcomingUnavailable, alerts, waiting,
   useRailFollow(asideRef);
   const SHOW = 3;
   const waitShown = waiting.slice(0, SHOW);
-  const unreadShown = unread.slice(0, Math.max(0, SHOW - waitShown.length));
-  const moreN = waiting.length + unread.length - waitShown.length - unreadShown.length;
+  /* THE LATEST, READ OR NOT (owner note 2026-12-24): the card listed unread rows only, so opening Home's list emptied it
+     to "all caught up" in front of you. A read row stays, in quieter text, until newer ones push it off. */
+  const latestShown = alerts.slice(0, Math.max(0, SHOW - waitShown.length));
+  const moreN = waiting.length + alerts.length - waitShown.length - latestShown.length;
   return <aside ref={asideRef} aria-label="Highlights" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
     <section aria-labelledby="rail-upcoming" style={CARD}>
       <div id="rail-upcoming" style={{ ...SECTION, marginBottom: 6 }}>Coming up</div>
@@ -331,8 +334,8 @@ export function WideRail({ news, upcoming, upcomingUnavailable, alerts, waiting,
     <section aria-labelledby="rail-alerts" style={CARD}>
       <button id="rail-alerts" onClick={() => setAlertsOpen(o => !o)} aria-expanded={alertsOpen} style={{minHeight:44, ...SECTION, width: "100%", display: "flex", alignItems: "center", gap: 8, padding: 0, border: "none", background: "transparent", cursor: "pointer", textAlign: "left" }}>{newN ? <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: 4, background: waiting.length ? C.amber : C.blue, flexShrink: 0 }}/> : null}<span style={{ flex: 1 }}>{newN ? "Notifications · " + newN + " new" : "Notifications"}</span><span aria-hidden="true" style={{ display: "flex" }}><Chevron open={alertsOpen} size={14} color={C.blue} /></span></button>
       {!alertsOpen ? null : <div style={{ marginTop: 6 }}>{guest ? <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.45, padding: "2px 2px 4px" }}>Sign in to get notifications.<button onClick={onSignIn} style={{ display: "block", marginTop: 8, padding: 0, border: "none", background: "transparent", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Sign in ›</button></div> : null}
-      {waitShown.map((u, i) => u.tag ? <LogTagRow key={"w" + i} compact fresh={news.isNew(u.newId || u.id)} tag={u.tag} showToast={showToast} /> : <button key={"w" + i} onClick={u.go} style={{ ...ROW, alignItems: "flex-start", boxSizing: "border-box", height: 53 }}><span aria-hidden="true" style={{ display: "flex", marginTop: 1, flexShrink: 0 }}><ActionIcon name={u.icon} size={15} color={C.amber} /></span><span style={{ minWidth: 0, fontSize: 13, lineHeight: 1.4, fontWeight: 700, color: C.text, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" }}><NewTag on={news.isNew(u.newId || u.id)}/>{u.text}</span></button>)}
-      {guest ? null : unreadShown.length ? unreadShown.map(n => <button key={n.id} onClick={onOpenAlerts} style={{ ...ROW, alignItems: "flex-start", boxSizing: "border-box", height: 53 }}><span style={{ minWidth: 0, fontSize: 13, lineHeight: 1.4, color: C.text, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" }}><NewTag on={news.isNew(n.id)}/>{n.text}</span></button>) : waiting.length ? null : <div style={{ fontSize: 13, color: C.textMuted, padding: "2px 2px 4px" }}>You’re all caught up.</div>}
+      {waitShown.map((u, i) => u.tag ? <LogTagRow key={"w" + i} compact fresh={news.isNew(u.newId || u.id)} tag={u.tag} showToast={showToast} /> : <button key={"w" + i} onClick={u.go} style={{ ...ROW, alignItems: "flex-start", boxSizing: "border-box", height: 53 }}><span aria-hidden="true" style={{ display: "flex", marginTop: 1, flexShrink: 0 }}><ActionIcon name={u.icon} size={15} color={C.amber} /></span><span style={{ minWidth: 0, flex: 1, fontSize: 13, lineHeight: 1.4, fontWeight: 700, color: C.text, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" }}><NewTag on={news.isNew(u.newId || u.id)}/>{u.text}</span><NotifWhen ts={u.ts}/></button>)}
+      {guest ? null : latestShown.length ? latestShown.map(n => <button key={n.id} onClick={onOpenAlerts} style={{ ...ROW, alignItems: "flex-start", boxSizing: "border-box", height: 53 }}><span style={{ minWidth: 0, flex: 1, fontSize: 13, lineHeight: 1.4, color: n.read && !news.isNew(n.id) ? C.textSub : C.text, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" }}><NewTag on={news.isNew(n.id)}/>{n.text}</span><NotifWhen ts={n.ts}/></button>) : waiting.length ? null : <div style={{ fontSize: 13, color: alertsFailed ? C.amber : C.textMuted, lineHeight: 1.45, padding: "2px 2px 4px" }}>{alertsFailed ? "Couldn’t load your notifications just now." : alertsLoading ? "Loading…" : "You’re all caught up."}</div>}
       {alerts.length || moreN > 0 ? <button onClick={onOpenAlerts} style={{ marginTop: 4, padding: "4px 12px", border: "none", background: "transparent", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{moreN > 0 ? "See all notifications · " + moreN + " more ›" : "See all notifications ›"}</button> : null}</div>}
     </section>
     {ad ? <RailAd /> : null}
