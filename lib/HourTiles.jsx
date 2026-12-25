@@ -11,6 +11,7 @@
 import { knotHead } from "./accents.js";
 import { useRef, useEffect } from "react";
 import { C } from "../ClimbMatchCore.jsx";
+import { FONT_MONO } from "./fonts.js";
 import { boxZoom } from "./wideLayout.js";
 
 const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
@@ -35,12 +36,15 @@ export function whenText(when) {
   if (/^\d/.test(when)) return "During " + when;
   return when.charAt(0).toUpperCase() + when.slice(1);
 }
+// A value with a number in it is set in the number face (lib/fonts.js); a word ("None", "Trace") stays in the body face.
+// The face's space is a full digit wide, so it is drawn in: "14 mph", not "14  mph".
+const FIGURE = { fontFamily: FONT_MONO, fontSize: 20, fontWeight: 600, wordSpacing: "-0.25em" };
 /** @param {{label: string, when?: string|null, value?: import("react").ReactNode, sub?: import("react").ReactNode, tone?: string|null, wide?: boolean}} props */
 export function Tile({ label, when, value, sub, tone, wide }) {
   return <div style={{ padding: "2px 0", margin: "3px 0", minWidth: 0, gridColumn: wide ? "1 / -1" : undefined }}>
     <div style={{ fontSize: 12, fontWeight: 800, color: C.label, textTransform: "uppercase", letterSpacing: 0.5, ...knotHead(tone || C.borderHi) }}>{label}</div>
     {when ? <div style={{ fontSize: 11.5, fontWeight: 600, color: C.textMuted, marginTop: 2 }}>{whenText(when)}</div> : null}
-    <div style={{ fontSize: 21, fontWeight: 800, color: tone || C.text, marginTop: 5, lineHeight: 1.15, overflowWrap: "anywhere" }}>{value}</div>
+    <div style={{ ...(typeof value === "string" && /\d/.test(value) ? FIGURE : { fontSize: 21, fontWeight: 800 }), color: tone || C.text, marginTop: 5, lineHeight: 1.15, overflowWrap: "anywhere" }}>{value}</div>
     {sub ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 3, lineHeight: 1.4 }}>{sub}</div> : null}
   </div>;
 }
