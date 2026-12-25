@@ -29,7 +29,7 @@ for (const p of plans) {
 }
 if (bad) { console.error(bad + " problem(s); nothing written."); process.exit(1); }
 if (!APPLY) { console.log("Dry run. --apply writes."); process.exit(0); }
-const file = DIR + "before.json";
+const file = DIR + "rollback-itineraries.json";
 if (!fs.existsSync(file)) fs.writeFileSync(file, JSON.stringify(Object.fromEntries([...before].map(([id, r]) => [id, r.itinerary])), null, 1) + "\n");
 for (const [id, itinerary] of todo) await patchRow("routes", id, { itinerary }, { key });
 const after = await read();
