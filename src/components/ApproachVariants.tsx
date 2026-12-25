@@ -37,6 +37,8 @@ export interface ApproachVariantsProps {
   onEdit?: (() => void) | null;
   /** Opens the editor at the long-form paragraph. */
   onEditProse?: (() => void) | null;
+  /** The edit sheet offers ways in on this route (lib/fieldScope.js): the main card then lists what it lacks as add buttons. */
+  canAdd?: boolean;
 }
 
 /* APPROACH — ONE section, holding every way in. It used to be two: "APPROACHES · N ways in"
@@ -63,7 +65,7 @@ export interface ApproachVariantsProps {
    answer to "how do I know I'm at the start of the climbing", which is the question that actually
    gets parties lost, and burying it mid-paragraph is exactly how it got lost before.
    Moved verbatim from RouteDetail.jsx; only the types were added. */
-export default function ApproachVariants({route,noHead,onEdit,onEditProse}: ApproachVariantsProps){
+export default function ApproachVariants({route,noHead,onEdit,onEditProse,canAdd}: ApproachVariantsProps){
   const vars=Array.isArray(route.approachVariants)?route.approachVariants.filter(Boolean):[];
   const prose=route.approach?String(route.approach):"";
   if(!vars.length&&!prose)return null;
@@ -95,6 +97,7 @@ export default function ApproachVariants({route,noHead,onEdit,onEditProse}: Appr
     const facts=[hrsTxt,distTxt,gainTxt].filter(Boolean);
     const crossing=approachHasCrossing(haz);
     const why=v.primary!==true&&marked&&vars.length>1?String(v.whyThisWay||"").trim():"";
+    const lacks=[hrsTxt?null:"Time",v.baseFinding?null:"Finding the base",haz.length?null:"Hazards on the way in"].filter((x): x is string=>!!x);
     const badge=v.primary===true&&marked&&vars.length>1;/* the primary card, not the first one: with a way in picked, the picked card leads and must not inherit MOST USED */
     return <div key={i} data-approach-card={main?"main":"other"} style={{background:C.card,border:"1px solid "+(badge?C.greenDim:C.border),borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
       {seasonFull?<div data-approach-window="1" style={{fontSize:13,fontWeight:700,color:C.onSolid,background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:12,padding:"8px 12px",lineHeight:1.5,marginBottom:8,overflowWrap:"anywhere"}}>{seasonFull}</div>:null}
@@ -118,6 +121,10 @@ export default function ApproachVariants({route,noHead,onEdit,onEditProse}: Appr
         {renderProse(v.baseFinding,{fontSize:13,color:C.text,lineHeight:1.55})}
       </div>:null}
       {haz.length?<div style={{marginTop:8,display:"flex",flexDirection:"column",gap:4}}>{haz.map((h,hi)=><div key={hi} style={{display:"flex",gap:8,alignItems:"flex-start",background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:8,padding:"4px 8px"}}><span style={{flexShrink:0,marginTop:1}}><ActionIcon name="alert" size={12} color={C.amber}/></span><span style={{fontSize:12,color:C.text,lineHeight:1.45}}>{h}</span></div>)}</div>:null}
+      {/* WHAT THIS CARD LACKS, as add buttons (owner note 2026-12-25: "when we don't have data ... we still need to show the
+          sections so users can add the missing info"). The card drew only what was stored, so a way in with no time
+          and no word on finding the start looked complete. Same line TECHNICAL STATS ends with; main card only. */}
+      {main&&canAdd&&onEdit&&lacks.length?<div data-approach-lacks="1" style={{marginTop:8,display:"flex",flexWrap:"wrap",alignItems:"center",gap:8}}><span style={{fontSize:12,color:C.textMuted}}>Not on file yet</span>{lacks.map(l=><button key={l} onClick={onEdit} style={{border:"1px solid "+C.border,background:"none",color:C.blue,fontSize:12,fontWeight:700,borderRadius:20,padding:"3px 12px",cursor:"pointer"}}>{"+ "+l}</button>)}</div>:null}
     </div>;
   };
   const editFn=vars.length?onEdit:onEditProse;
