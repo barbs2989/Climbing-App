@@ -219,6 +219,8 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
   statement pointed at Feedback, which sends nothing. Four flags rather than one, so each page is
   its own overlay the browser walks open by name. `closeSettings` closes the sheet and any open page when a row leaves Settings.
 
+- **Your data is yours to take and to remove** (privacy audit, 2026-12-25): *Export my data* builds the file on the device from reads the row policies already allow. A new table that holds climbers' rows must be added to `lib/dataExportTables.js` or the migration's CI check fails. *Opt out* and *Ask us* file a `data_requests` row, which the Review desk lists oldest first with the address to answer (`data_request_queue()`); until 0685 nothing read that table. *Delete my account* (`supabase/functions/delete-account`, live only once deployed) removes the files in `topo-photos` and `chat-videos`, and what is keyed by email: GPS tracks (an approved one stays without a name), their receipts, and crew invites to that address.
+- **Who sees a vote**: hazard votes and difficulty ratings are readable by their owner alone (0685); everyone else gets counts from `route_hazard_votes()` and `route_difficulty_votes()`. **Objectives** are for signed-in climbers, as the Privacy Policy says: a guest on a profile's Objectives tab is asked to sign in, and `objectives_of_user()` refuses them.
 - **A saved setting is never guessed** (profile audit, second pass, 2026-12-25): the account-backed switches start at a new account's defaults, so Privacy & safety draws them only once your profile row has been read for this account (`accountState`, from `pinsFor`/`profileReadFailed` in `ClimbMatch.jsx`). Before that it says *Loading your saved settings…*, or *Couldn’t load your saved settings* with *Try again*; the device's own controls (your name while viewing a climb, the inbox filter) stay. A guest gets one line and *Sign in*, not switches that save nothing. *Message* on a profile asks a guest to sign in too (`openDm`), like Friend, Invite and Vouch.
 - **Your usual risk tolerance** (Settings › Your data & account › *Crew safety check*; `lib/risk-pref.js`): kept on this device, per account, never sent. Each crew's safety check opens with it already picked and still theirs to change (`Questionnaire`'s `startRisk`). Tap it again to clear it. Until 2026-12-25 it said *Risk tolerance saved* and was gone on the next load, and no real crew read it.
 - **The sign-in screen** (`lib/AuthModal.jsx`, `LoginScreen`): the live site opens on it (`LOGIN_FIRST` in `ClimbMatchCore.jsx`,
@@ -277,7 +279,10 @@ profile can also open as `FullProfile` and `Resume` overlays from anywhere (part
 | `src/components/SettingsNotifsSheet.tsx` | `SettingsNotifsSheet`, Settings › Notifications (lifted from App, PR63) |
 | `src/components/SettingsLegalSheet.tsx` | `SettingsLegalSheet`, Settings › Legal & help |
 | `src/components/DeleteAccountConfirm.tsx` | `DeleteAccountConfirm`, the delete-account confirmation |
-| `src/components/DataRequestSheet.tsx` | `DataRequestSheet`, the data export / deletion request |
+| `src/components/DataRequestSheet.tsx` | `DataRequestSheet`: *Export my data* (downloads at once; *Ask us* for what is not in it) and the opt-out request |
+| `lib/dataExport.js` | `downloadMyData`: every table that holds the climber's rows, read as the climber, as one JSON file; one failed read downloads nothing |
+| `lib/dataExportTables.js` | `EXPORT_TABLES`, `EXPORT_FUNCTIONS`, `EXPORT_LEFT_OUT`: what the file holds and what it leaves out, checked against the schema by `check:profile-privacy` |
+| `lib/DataRequests.jsx` | `DataRequestQueue`: what climbers asked for, on the Review desk (`review.html#datarequests`, 0685) |
 | `src/components/BlockedClimbersSheet.tsx` | `BlockedClimbersSheet`, Blocked climbers |
 | `src/components/ReportUserSheet.tsx` | `ReportUserSheet`, report a climber |
 | `src/components/AboutSheet.tsx` | `AboutSheet`, About us |
