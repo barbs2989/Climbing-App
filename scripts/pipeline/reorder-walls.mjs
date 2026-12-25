@@ -9,6 +9,7 @@
 //   node scripts/pipeline/reorder-walls.mjs --plan walls.json [--apply]
 //   walls.json: [{ area, order: [route ids, left to right], add: [ids that had no position] , why }]
 import { readFileSync, writeFileSync } from "node:fs";
+import { undoPath } from "../lib/undo-file.mjs";
 import { SUPABASE_URL, requireServiceKey, headers, patchRow } from "../lib/supabase-env.mjs";
 const arg = k => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : null; };
 const APPLY = process.argv.includes("--apply"), plan = JSON.parse(readFileSync(arg("plan"), "utf8"));
@@ -26,7 +27,7 @@ for (const w of plan) {
   const writes = w.order.map((id, i) => [id, i + 1]).filter(([id, n]) => cur.get(id) !== n);
   console.log(`${w.area}: ${w.order.length} placed, ${writes.length} positions change${APPLY ? "" : " (dry run)"} — ${w.why}`);
   if (!APPLY) continue;
-  writeFileSync(`scripts/rollback-reorder-walls-${w.area}-${Date.now()}.json`, JSON.stringify(rows, null, 1));
+  writeFileSync(undoPath(`rollback-reorder-walls-${w.area}`), JSON.stringify(rows, null, 1));
   for (const [id, n] of writes) { await patchRow("routes", id, { sort_order: n }); await sleep(1100); }
   const back = await get(`routes?select=id,sort_order&area_id=eq.${encodeURIComponent(w.area)}`);
   const bad = w.order.filter((id, i) => back.find(r => r.id === id)?.sort_order !== i + 1);

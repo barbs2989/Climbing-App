@@ -1,0 +1,30 @@
+// value -> bare rock type. Unlisted values that name no rock become null; unlisted values that DO name one stop the run.
+export const CLEAN = new Set(["basalt","granite","tuff","granodiorite","sandstone","andesite","diorite","volcanic rock","limestone","gneiss","tonalite","gabbro","conglomerate","metavolcanic rock","breccia","Basalt","Granite","dacite","welded tuff","schist","quartzite","phyllite","quartz monzonite","pegmatite","migmatite","metamorphic rock","arkose","mudstone","monzogranite","quartz diorite","metasedimentary rock","rhyolite","monzonite","amphibolite","greywacke","River-polished granite","norite","anorthosite","diabase","siltstone","Sandstone","Granodiorite","volcanic tuff","serpentinite","Gneiss","Granite and gneiss","tufa","peridotite","Gabbro","Dacite","Limestone","volcanic","Andesite","varnished sandstone","Peridotite","shale","traprock"].filter(v => v !== "River-polished granite" && v !== "varnished sandstone"));
+export const MAP = {
+  "Granite.": "granite", "Granodiorite.": "granodiorite", "Gneiss.": "gneiss", "Basalt.": "basalt", "Andesite.": "andesite", "Diorite.": "diorite",
+  "River-polished granite": "granite", "varnished sandstone": "sandstone", "soft sandstone": "sandstone", "Chuckanut sandstone.": "sandstone",
+  "Columnar basalt.": "basalt", "Solid, steep volcanic metamorphic rock; can feel slick.": "metavolcanic rock", "Basalt columns with orange and yellow lichen.": "basalt",
+  "Volcanic metamorphic rock.": "metavolcanic rock", "Meta-volcanic rock with slab and roof features.": "metavolcanic rock", "Granite or granodiorite with slab and crack features; inspect the route.": "granite or granodiorite",
+  "Basalt columns.": "basalt", "Basalt columns and cracks.": "basalt", "Granite with cracks, faces, and slab features.": "granite", "Granite with cracks, faces, and knobs.": "granite",
+  "Eroded basalt columns.": "basalt", "Generally good Mount Erie rock with sport faces and traditional crack lines.": null, "Granite or granodiorite; inspect features and placements.": "granite or granodiorite",
+  "Blocky, juggy metamorphic rock.": "metamorphic rock", "Granite cliff bands with varied face and crack features.": "granite", "Granite slab with knobs.": "granite", "Fine-grained granite with crack and slab features.": "granite",
+  "Metamorphic rock; quality varies": "metamorphic rock", "Andesite columns.": "andesite", "Granite boulder; inspect landings and rock before each attempt.": "granite",
+  "Basalt; area routes are short and steep, often crimpy, with some bouldery starts.": "basalt", "Streaked orange-and-white basalt.": "basalt", "Columnar basalt; steep, powerful sport climbing.": "basalt",
+  "Poured concrete with embedded natural stones.": "concrete", "Textured diorite.": "diorite", "Basalt; steep to overhanging face and sustained climbing.": "basalt", "Red columnar basalt.": "basalt",
+  "Granite slab; delicate slab climbing, with some routes still being cleaned.": "granite", "Grippy andesite with a granite-like feel.": "andesite", "Granite; compact face climbing with edges and small features.": "granite",
+  "Granite or mixed alpine rock; inspect route and anchor conditions.": "granite", "Textured basalt; inspect for coastal moss and loose rock.": "basalt", "Andesite or volcanic rock with variable texture.": "andesite",
+  "Blocky andesite": "andesite", "Delicate sandstone with pockets and varied holds.": "sandstone", "Overhanging limestone, locally tufa-streaked.": "limestone", "Sandstone, fragile when wet.": "sandstone",
+  "Granite with cracks and corners.": "granite", "Granite with steep cracks and aretes.": "granite", "Granite peak terrain; exact route feature not recorded.": "granite", "Granite boulder; inspect holds and landing for each problem.": "granite",
+  "Cobble-studded welded-tuff breccia.": "welded tuff breccia", "White granite.": "granite", "Granite slab; area description notes some bolted slabs are runout.": "granite", "Glacier, snow and volcanic terrain.": "volcanic rock",
+  "Fractured andesite and basalt with loose rock.": "andesite and basalt", "Columnar-jointed andesite.": "andesite", "Basalt; area routes are short and steep.": "basalt", "Granite dome with cracks and slab routes; exact route feature not recorded.": "granite",
+  "Monastery-type granite": "granite", "Granite; glacier-scoured north-slope slabs": "granite", "Granite; wide-crack character is noted for the area, but route-specific features are not recorded.": "granite", "Basalt ridge; coastal moss and loose exposed crest are noted.": "basalt",
+  "Granite cracks and bolted lines; some cracks are reported dirty.": "granite", "Granite dome with prominent hand crack; exact route feature not recorded.": "granite", "Granodiorite; area is known for loose rock.": "granodiorite",
+  "Granite dome; the famous hand crack splits the dome.": "granite", "Granite dome with cracks and slab routes; prominent hand crack splits the dome.": "granite", "Granite dome; prominent hand crack splits the formation.": "granite",
+  "Granite crack climbing; prominent hand crack splits the dome.": "granite", "Granite alpine spire with exposed face and summit terrain.": "granite", "Basalt; area routes are short and steep, often crimpy.": "basalt",
+};
+/* Hazards that lived only in the rock string: kept in rock_quality where that is empty. */
+export const HAZARD = {
+  "Sharp, sometimes loose or flaky glacial erratic rock.": "Sharp, sometimes loose or flaky.", "Sandstone, fragile when wet.": "Fragile when wet.", "Granodiorite; area is known for loose rock.": "The area is known for loose rock.",
+  "Loose alpine rock.": "Loose.", "Fractured andesite and basalt with loose rock.": "Fractured, with loose rock.", "Textured basalt; inspect for coastal moss and loose rock.": "Watch for coastal moss and loose rock.",
+  "Basalt ridge; coastal moss and loose exposed crest are noted.": "Coastal moss and a loose, exposed crest.", "Dark, more broken rock; exact lithology not specified.": "Broken rock.", "Granite slab; area description notes some bolted slabs are runout.": "Some bolted slabs are runout.",
+};

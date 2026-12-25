@@ -11,6 +11,8 @@
 // needs two review.sources. patchRow throws unless exactly one row changed; the row is re-read
 // and reconciled; writes are paced (owner's rule) and a rollback file keeps every old value.
 import fs from "fs";
+import path from "path";
+import { undoPath } from "../lib/undo-file.mjs";
 import { patchRow, SUPABASE_URL, headers, requireServiceKey } from "../lib/supabase-env.mjs";
 
 const args = process.argv.slice(2);
@@ -19,7 +21,7 @@ const from = (() => { const i = args.indexOf("--from"); return i >= 0 ? args[i +
 if (!from) { console.error("usage: --from <batch.json> [--dry]"); process.exit(2); }
 const batch = JSON.parse(fs.readFileSync(from, "utf8"));
 const key = requireServiceKey();
-const ROLLBACK = `scripts/rollback-area-pin-${Date.now()}.json`;
+const ROLLBACK = DRY ? null : undoPath("rollback-area-pin");
 const rollback = {};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const okLat = v => typeof v === "number" && Math.abs(v) <= 90, okLng = v => typeof v === "number" && Math.abs(v) <= 180;
@@ -54,5 +56,5 @@ for (const [id, e] of Object.entries(batch)) {
   if (drift.length) { console.log(`✗ ${id}: re-read differs on ${drift.join(", ")}`); failed++; } else wrote++;
   await sleep(1100);
 }
-console.log(`\n${DRY ? "dry run" : "done"}: ${wrote} written, ${failed} refused${wrote ? ` · rollback: ${ROLLBACK}` : ""}`);
+console.log(`\n${DRY ? "dry run" : "done"}: ${wrote} written, ${failed} refused${wrote ? ` · rollback: ${path.relative(process.cwd(), ROLLBACK)}` : ""}`);
 process.exit(failed ? 1 : 0);

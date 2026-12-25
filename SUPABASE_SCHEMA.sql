@@ -10,7 +10,8 @@
 -- file has drifted from the live database.
 --
 -- Counts: 103 tables, 1007 columns, 568 keyed/checked constraints (183 foreign keys), 319 RLS policies.
--- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
+-- Functions and triggers are in SUPABASE_FUNCTIONS.sql, written by the same command.
+-- Not covered: views, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
 -- accessibility_reports (accessibility_reports_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE

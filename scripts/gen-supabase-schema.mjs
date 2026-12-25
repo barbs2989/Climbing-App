@@ -3,8 +3,12 @@ import { NPX, NPX_PRE } from "./lib/npx.mjs";
 // (columns, types, NOT NULL, defaults, identity, primary/unique/check/foreign keys), its RLS
 // flags and its CREATE POLICY statements. Read-only: one SELECT through the linked CLI.
 //
-//   npm run gen:schema          rewrite SUPABASE_SCHEMA.sql from the live database
-//   npm run gen:schema -- --check   exit 1 if the committed file no longer matches live
+// And SUPABASE_FUNCTIONS.sql (2026-12-24): one current copy of every live function, who may call
+// it, and every trigger. A migration re-sends a whole function to change a line of it, so the
+// migration's own diff is all new text; the diff of THIS file is only the lines that changed.
+//
+//   npm run gen:schema          rewrite both files from the live database
+//   npm run gen:schema -- --check   exit 1 if either committed file no longer matches live
 //
 // Needs the link state (supabase/.temp) — see docs/codebase/supabase-scripts.md. Not run by
 // `npm run build`: the build must never reach the live database.
@@ -16,6 +20,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "SUPABASE_SCHEMA.sql");
+const FN_OUT = path.join(ROOT, "SUPABASE_FUNCTIONS.sql");
 const CHECK = process.argv.includes("--check");
 
 // quote_ident() quotes only what PostgreSQL would otherwise misread (keywords, capitals), so the
@@ -52,7 +57,28 @@ select json_build_object(
               'permissive', p.permissive, 'roles', p.roles, 'cmd', p.cmd,
               'qual', p.qual, 'with_check', p.with_check)
               order by p.tablename, p.policyname), '[]'::json)
-            from pg_policies p where p.schemaname = 'public')
+            from pg_policies p where p.schemaname = 'public'),
+  /* Ours only: a function an extension brought in (pg_trgm, unaccent) is not this repo's to review.
+     prokind 'a' (aggregate) has no pg_get_functiondef, which would fail the whole read. */
+  'functions', (select coalesce(json_agg(json_build_object(
+              'name', p.proname, 'args', pg_get_function_identity_arguments(p.oid),
+              'def', pg_get_functiondef(p.oid),
+              'callers', (select coalesce(json_agg(r.who order by r.who), '[]'::json) from (
+                            select case when x.grantee = 0 then 'public' else pg_get_userbyid(x.grantee)::text end as who
+                            from aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) x
+                            where x.privilege_type = 'EXECUTE' and x.grantee <> p.proowner) r))
+              order by p.proname, pg_get_function_identity_arguments(p.oid)), '[]'::json)
+            from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'public' and p.prokind in ('f', 'p', 'w')
+              and not exists (select 1 from pg_depend d where d.classid = 'pg_proc'::regclass and d.objid = p.oid and d.deptype = 'e')),
+  /* Also a trigger on another schema's table that runs one of our functions (auth.users -> handle_new_user). */
+  'triggers', (select coalesce(json_agg(json_build_object(
+              'schema', tn.nspname, 'table', c.relname, 'name', t.tgname, 'enabled', t.tgenabled,
+              'def', pg_get_triggerdef(t.oid)) order by tn.nspname, c.relname, t.tgname), '[]'::json)
+            from pg_trigger t
+            join pg_class c on c.oid = t.tgrelid join pg_namespace tn on tn.oid = c.relnamespace
+            join pg_proc p on p.oid = t.tgfoid join pg_namespace pn on pn.oid = p.pronamespace
+            where not t.tgisinternal and (tn.nspname = 'public' or pn.nspname = 'public'))
 ) as schema;`;
 
 /* SUPABASE_WORKDIR (2026-11-18): a fresh worktree has no supabase/.temp link; the CLI's --workdir points at a checkout that has one.
@@ -81,6 +107,11 @@ try {
 if (!schema || !schema.tables?.length) {
   console.error("FAIL: the live catalog came back empty. An empty read means the scan broke,");
   console.error("      never that the database has no tables. Not writing the file.");
+  process.exit(1);
+}
+if (!schema.functions?.length || !schema.triggers?.length) {
+  console.error("FAIL: the live catalog answered with no functions or no triggers. That is a broken read,");
+  console.error("      never an empty database. Not writing either file.");
   process.exit(1);
 }
 
@@ -117,7 +148,8 @@ out.push("-- and commit the result in the same PR. `npm run gen:schema -- --chec
 out.push("-- file has drifted from the live database.");
 out.push("--");
 out.push(`-- Counts: ${tables.length} tables, ${schema.columns.length} columns, ${schema.constraints.length} keyed/checked constraints (${fkRows.length} foreign keys), ${schema.policies.length} RLS policies.`);
-out.push("-- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).");
+out.push("-- Functions and triggers are in SUPABASE_FUNCTIONS.sql, written by the same command.");
+out.push("-- Not covered: views, standalone indexes (see supabase/migrations/).");
 out.push("");
 out.push("-- ── Foreign keys ───────────────────────────────────────────────────────────────");
 for (const k of fkRows) out.push(`-- ${k.table} (${k.name}): ${k.def}`);
@@ -145,15 +177,51 @@ for (const t of tables) {
 }
 const doc = out.join("\n") + "\n";
 
+// ── the functions file ───────────────────────────────────────────────────────
+// Sorted by plain code-unit order here, not by the database's collation, so the order can never shift under a diff.
+const { functions, triggers } = schema;
+const by = (key) => (a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
+functions.sort(by((f) => `${f.name}(${f.args})`));
+triggers.sort(by((t) => `${t.schema}.${t.table}.${t.name}`));
+const TG_STATE = { D: "DISABLED", R: "fires on a replica only", A: "fires always, replica included" };
+const fnDoc = [
+  "-- SUPABASE_FUNCTIONS.sql",
+  "--",
+  "-- Every function and trigger live in the ClimbMatch Supabase project, one current copy each.",
+  "-- READ THIS to see what a function does today; supabase/migrations/ holds every past version.",
+  "--",
+  "-- GENERATED from the live database by scripts/gen-supabase-schema.mjs. Do not hand-edit, and do",
+  "-- not run it: to change a function write a migration, apply it, then `npm run gen:schema` and",
+  "-- commit the result in the same PR. The diff here is the lines that really changed.",
+  "--",
+  "-- \"may call\" lists every role holding EXECUTE besides the owner; `public` means everyone.",
+  "-- Functions that belong to an extension are left out.",
+  "--",
+  `-- Counts: ${functions.length} functions, ${triggers.length} triggers.`,
+  "",
+  "-- ── Triggers ───────────────────────────────────────────────────────────────────",
+  ...triggers.map((t) => `${t.def};${t.enabled === "O" ? "" : ` -- ${TG_STATE[t.enabled] || t.enabled}`}`),
+  "",
+  "-- ── Functions ──────────────────────────────────────────────────────────────────",
+  ...functions.flatMap((f) => [
+    "",
+    `-- ${f.name}(${f.args}) · may call: ${f.callers.join(", ") || "the owner only"}`,
+    // Trailing spaces and CRs carry no meaning and would trip `git diff --check`.
+    f.def.replace(/[ \t\r]+$/gm, "").trimEnd() + ";",
+  ]),
+].join("\n") + "\n";
+
+const files = [[OUT, doc], [FN_OUT, fnDoc]];
 if (CHECK) {
-  const committed = fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf8") : "";
-  if (committed !== doc) {
-    console.error("FAIL: SUPABASE_SCHEMA.sql no longer matches the live database.");
+  const stale = files.filter(([file, text]) => !fs.existsSync(file) || fs.readFileSync(file, "utf8") !== text);
+  if (stale.length) {
+    for (const [file] of stale) console.error(`FAIL: ${path.basename(file)} no longer matches the live database.`);
     console.error("      Run: npm run gen:schema   (then commit the result)");
     process.exit(1);
   }
-  console.log(`OK: SUPABASE_SCHEMA.sql matches the live database (${tables.length} tables, ${schema.policies.length} policies).`);
+  console.log(`OK: both files match the live database (${tables.length} tables, ${schema.policies.length} policies, ${functions.length} functions, ${triggers.length} triggers).`);
   process.exit(0);
 }
-fs.writeFileSync(OUT, doc);
-console.log(`Wrote ${path.relative(ROOT, OUT).replace(/\\/g, "/")}: ${tables.length} tables, ${schema.columns.length} columns, ${fkRows.length} foreign keys, ${schema.policies.length} policies.`);
+for (const [file, text] of files) fs.writeFileSync(file, text);
+console.log(`Wrote SUPABASE_SCHEMA.sql: ${tables.length} tables, ${schema.columns.length} columns, ${fkRows.length} foreign keys, ${schema.policies.length} policies.`);
+console.log(`Wrote SUPABASE_FUNCTIONS.sql: ${functions.length} functions, ${triggers.length} triggers.`);
