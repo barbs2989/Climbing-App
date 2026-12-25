@@ -17,7 +17,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { itineraryShapeErrors } from "../lib/itineraryShape.js";
+import { itineraryShapeErrors, withStoredPlanParts } from "../lib/itineraryShape.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let fail = 0, ran = 0;
@@ -60,6 +60,14 @@ expect("a version whose day has no figures is refused, even as STORED", { ...M, 
 expect("a prose version is refused", { ...M, versions: ["Day 1: hike in."] }, null, false);
 expect("an empty versions list is refused", { ...M, versions: [] }, null, false);
 expect("versions inside a version are refused", { ...M, versions: [{ ...V, versions: [V] }] }, null, false);
+
+// An approved edit is shown instead of the stored plan, so it must carry what the edit sheet cannot show.
+const same = (label, got, want) => { ran++; if (JSON.stringify(got) === JSON.stringify(want)) console.log("  ok    " + label); else { fail++; console.log("  FAIL  " + label + " — got " + JSON.stringify(got)); } };
+const S = { ...M, cal: "Permit needed.", totalNote: "Two days.", versions: [V] };
+same("an edit with the same days keeps the note, the summary and the versions", withStoredPlanParts({ days: M.days }, S), { days: M.days, cal: S.cal, totalNote: S.totalNote, versions: S.versions });
+same("...a different number of days drops the summary only", withStoredPlanParts({ days: V.days }, S), { days: V.days, cal: S.cal, versions: S.versions });
+same("...and a route with no plan adds nothing", withStoredPlanParts({ days: V.days }, null), { days: V.days });
+ran++; if (/withStoredPlanParts\(itinDraftToStructured\(vals\.itinerary\),\s*route\.itinerary\)/.test(fs.readFileSync(path.join(ROOT, "src/components/SuggestFix.tsx"), "utf8"))) console.log("  ok    the edit sheet sends a plan through withStoredPlanParts"); else { fail++; console.log("  FAIL  SuggestFix sends an itinerary edit without withStoredPlanParts: the note, summary and versions vanish once approved"); }
 
 // ── 2. every writer applies it ──
 const writers = [];
