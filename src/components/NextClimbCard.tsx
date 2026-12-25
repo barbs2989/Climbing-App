@@ -1,8 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
 import { dayText, C, DLOCALE } from "../../ClimbMatchCore.jsx";
-import { BTN, BTN_SECONDARY, SOLID_FILL } from "../../lib/buttonStyles.js";
-import { HERO_SHEEN } from "../../lib/ScreenHero.jsx";
+import { BTN, BTN_LINK, SOLID_FILL } from "../../lib/buttonStyles.js";
+import { FONT_DISPLAY } from "../../lib/fonts.js";
+import { TYPE } from "../../lib/scale.js";
 import ActionIcon from "./ActionIcon.tsx";
+import Chevron from "./Chevron.tsx";
 
 /** What Home knows about the climber's next plan (App's homeNextClimb). */
 export type NextClimb =
@@ -40,115 +42,97 @@ interface NextClimbCardProps {
   onFindFor: (routeId: string | number) => void;
 }
 
-/* THE BRAND, NOT A GREY BOX (owner 2026-12-16: "your next climb section on homepage needs to fit the brand better with
-   ui"). It sits right under Home's greeting, whose header is the topo-lined warm glow (HOME_GLOW), and it was the one
-   generic CARD on the screen with a BLUE eyebrow and navy button. Now it carries the same language as that header:
-   a faint orange wash, an orange edge and HERO_SHEEN's lift, the eyebrow in
-   C.brand, and the brand's solid orange (SOLID_FILL) on its one main action. A dated plan leads with a calendar tile
-   (month over day) so the day reads at a glance, and its state is a chip: green Locked in, amber Proposed, orange
-   Target day. The tile is decoration (aria-hidden): the full date is still in the text beside the chip.
-   TEXT STAYS AA OVER THE LINES (audit 2026-12-16): the topo's orange contour (27% opacity) runs BEHIND the words, and
-   where it crossed a glyph the orange eyebrow measured 3.35:1 and the muted lock line 2.94:1. A scrim of the card's own
-   colour (60%) sits between the topo and the text, and the wash is 12%: worst case over a line is then 4.70:1 for the
-   eyebrow and 6.18:1 for C.textSub, which is why the lock line is textSub and not textMuted. axe cannot measure text on
-   a background image (it reports these "incomplete"), so these numbers were worked out from the palette.
-   SMALLER, NO TOPO (owner 2026-12-16: "remove the topo image for the your next climb", "make your next climb smaller
-   too"): the contour rings belong to the greeting header alone, so the card is the wash on C.card with no lines behind
-   the words (and no scrim to hold them back), and it is tighter -- less padding, a smaller title and tile -- while its
-   buttons keep the 44px a thumb needs. */
-const BRAND_EDGE = "rgba(255,138,61,0.34)";
-const BOX: CSSProperties = { boxSizing: "border-box", overflow: "hidden", borderRadius: 16, padding: "11px 12px 11px", marginBottom: 10, border: "1px solid " + BRAND_EDGE, boxShadow: HERO_SHEEN, background: "linear-gradient(150deg, rgba(255,138,61,0.12) 0%, rgba(255,138,61,0.03) 55%, rgba(255,138,61,0) 100%), " + C.card };
-const EYEBROW_ROW: CSSProperties = { display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, fontWeight: 800, color: C.brand, textTransform: "uppercase", letterSpacing: 0.9, marginBottom: 7 };
-const TITLE: CSSProperties = { fontSize: 16, fontWeight: 800, color: C.text, lineHeight: 1.25, overflowWrap: "anywhere" };
-const SUB: CSSProperties = { fontSize: 12.5, color: C.textSub, lineHeight: 1.4 };
-const ROW: CSSProperties = { display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" };
-const GO: CSSProperties = { ...BTN, ...SOLID_FILL(C), border: "1px solid " + C.actionSolid, color: C.onSolid, flex: "1 1 150px", minHeight: 44 };
-const ALT: CSSProperties = { ...BTN_SECONDARY(C), flex: "1 1 110px", minHeight: 44 };
+/* NOT A BOX (owner 2026-12-25: "I still don't like your next climb. Can we not have it be a box?"). It was a grey card
+   (2026-12-02), then an orange-washed card with a calendar tile, a chip and two buttons inside it (2026-12-16): a box
+   full of boxes on a screen whose other sections are a heading over open rows. Now it is drawn like them, straight on
+   the page: Home's section heading, the climb's name in the display face, and the day as large figures with no tile
+   round them. The state is coloured words, not a chip. With a crew the whole row opens it (a chevron, no button); the
+   one solid button is left for the states that ask you to start something, and every other action is plain text.
+   Where it sits is TodayTab's: a plan leads Home, "no plan" comes after Find and Jump back in. */
+const HEAD_ROW: CSSProperties = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 8 };
+const HEADING: CSSProperties = { margin: 0, fontFamily: FONT_DISPLAY, fontSize: TYPE.lg, fontWeight: 600, lineHeight: 1.15, letterSpacing: 0.7, textTransform: "uppercase", color: C.text };
+const NAME: CSSProperties = { display: "block", fontFamily: FONT_DISPLAY, fontSize: 26, fontWeight: 700, color: C.text, lineHeight: 1.1, overflowWrap: "anywhere" };
+const SUB: CSSProperties = { fontSize: TYPE.md, color: C.textSub, lineHeight: 1.45 };
+const PLAN: CSSProperties = { display: "flex", alignItems: "center", gap: 16, width: "100%", minHeight: 56, boxSizing: "border-box", padding: "4px 2px", textAlign: "left" };
+const ROW: CSSProperties = { display: "flex", alignItems: "center", gap: "4px 20px", marginTop: 12, flexWrap: "wrap" };
+const GO: CSSProperties = { ...BTN, ...SOLID_FILL(C), border: "none", color: C.onSolid, minHeight: 44, padding: "0 16px", fontFamily: "inherit" };
+const TEXT: CSSProperties = { ...BTN_LINK(C), fontSize: TYPE.md, minHeight: 44, fontFamily: "inherit" };
 
 /** Decoration only: every icon here sits beside words that already say it, so a screen reader skips it. */
 function Icon({ name, size, color }: { name: string; size: number; color: string }) {
   return <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0 }}><ActionIcon name={name} size={size} color={color} /></span>;
 }
 
-function Eyebrow() {
-  return <div style={EYEBROW_ROW}><Icon name="mountain" size={14} color={C.brand} />Your next climb</div>;
+function Section({ state, right, children }: { state: string; right?: ReactNode; children: ReactNode }) {
+  return <section aria-label="Your next climb" data-cm-next-climb={state}>
+    <div style={HEAD_ROW}><h2 style={HEADING}>Your next climb</h2>{right}</div>
+    {children}
+  </section>;
 }
 
-/** The leading tile: a calendar page for a dated plan, the mountain mark otherwise. */
-function Tile({ day, tone }: { day?: string | null; tone: string }) {
-  const tile: CSSProperties = { flexShrink: 0, width: 44, height: 48, boxSizing: "border-box", borderRadius: 10, background: C.surface, border: "1px solid " + (day ? tone : BRAND_EDGE), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", overflow: "hidden" };
-  if (!day) return <div aria-hidden="true" style={{ ...tile, background: C.orangeBg }}><Icon name="mountain" size={22} color={C.brand} /></div>;
+/** The day as figures, month over number, in the state's colour. Real text: the line beside it gives only the weekday. */
+function Day({ day, tone }: { day: string; tone: string }) {
   const d = new Date(day + "T12:00:00");
-  return <div aria-hidden="true" style={{ ...tile, justifyContent: "flex-start" }}>
-    <div style={{ width: "100%", textAlign: "center", background: tone, color: C.onBright, fontSize: 9.5, fontWeight: 800, letterSpacing: 0.8, textTransform: "uppercase", padding: "2px 0" }}>{d.toLocaleDateString(DLOCALE, { month: "short" })}</div>
-    <div style={{ fontSize: 18, fontWeight: 800, color: C.text, lineHeight: 1.1, marginTop: 3 }}>{d.toLocaleDateString(DLOCALE, { day: "numeric" })}</div>
-  </div>;
+  return <span style={{ display: "block", flexShrink: 0, minWidth: 44, textAlign: "center", fontFamily: FONT_DISPLAY, color: tone }}>
+    <span style={{ display: "block", fontSize: 20, fontWeight: 600, lineHeight: 1, letterSpacing: 0.7, textTransform: "uppercase" }}>{d.toLocaleDateString(DLOCALE, { month: "short" })}</span>{" "}
+    <span style={{ display: "block", fontSize: 40, fontWeight: 700, lineHeight: 0.95 }}>{d.toLocaleDateString(DLOCALE, { day: "numeric" })}</span>{" "}
+  </span>;
 }
 
-/** A one- or two-word state, never a sentence (check:token-boxes). */
-function Chip({ icon, color, bg, children }: { icon: string; color: string; bg: string; children: ReactNode }) {
-  return <span style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "3px 9px", borderRadius: 12, background: bg, color, fontSize: 11.5, fontWeight: 800, lineHeight: 1.3, whiteSpace: "nowrap", flexShrink: 0 }}><Icon name={icon} size={12} color={color} />{children}</span>;
-}
+const weekday = (when: string) => dayText(when, "dowLong");
 
-function Head({ tile, title, children }: { tile: ReactNode; title: string; children: ReactNode }) {
-  return <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-    {tile}
-    <div style={{ flex: 1, minWidth: 0 }}>
-      <div style={TITLE}>{title}</div>
-      <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "4px 8px", marginTop: 4 }}>{children}</div>
-    </div>
-  </div>;
+/** The day, the climb's name, and one line under it: the state in its colour, then the rest. */
+function Plan({ day, tone, name, icon, state, rest }: { day: string | null; tone: string; name: string; icon: string; state: string | null; rest: string }) {
+  return <>
+    {day ? <Day day={day} tone={tone} /> : null}
+    <span style={{ flex: 1, minWidth: 0 }}>
+      <span style={NAME}>{name}</span>{" "}
+      <span style={{ ...SUB, display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0 8px", marginTop: 4 }}>
+        {state ? <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: tone, fontWeight: 700 }}><Icon name={icon} size={13} color={tone} />{state}</span> : null}{" "}
+        <span>{rest}</span>
+      </span>
+    </span>
+  </>;
 }
-
-const fmtDay = (when: string) => dayText(when,"weekday");
 
 /**
- * YOUR NEXT CLIMB (owner 2026-12-02, PR 4 of the Crews redesign: the crew, a plan, is the unit, so Home leads with the
- * next one). With a crew: its place and its day (Locked in, or the soonest day proposed), and Open crew. With none:
- * Get out climbing -- Find a crew or partner, or Start a crew. A failed crews read says so; it is not "no plan".
+ * YOUR NEXT CLIMB (owner 2026-12-02, PR 4 of the Crews redesign: the crew, a plan, is the unit). With a crew: its place
+ * and its day (Locked in, or the soonest day proposed), and the row opens it. With none: Start a crew, or find one. A
+ * failed crews read says so; it is not "no plan".
  */
 export default function NextClimbCard({ next, onOpenCrew, onSeeCrews, onFind, onStart, onStartForDay, onFindFor }: NextClimbCardProps) {
   if (!next || next.state === "loading") return null;
-  if (next.state === "unavailable") return <section aria-label="Your next climb" data-cm-next-climb="unavailable" style={BOX}><Eyebrow /><div style={{ ...SUB, color: C.amber }}>Couldn’t load your crews — check your connection and try again.</div></section>;
-  if (next.state === "none") return <section aria-label="Your next climb" data-cm-next-climb="none" style={BOX}>
-    <Eyebrow />
-    <Head tile={<Tile tone={C.brand} />} title="Get out climbing">
-      <div style={SUB}>{next.asked ? "You’ve asked to join " + (next.asked === 1 ? "a crew" : next.asked + " crews") + " — waiting on the organizer. Meanwhile, find another crew or a partner, or start your own." : "No climb planned yet. Join a crew or find a partner, or start a plan and invite climbers into it."}</div>
-    </Head>
+  if (next.state === "unavailable") return <Section state="unavailable"><div style={{ ...SUB, color: C.amber }}>Couldn’t load your crews. Check your connection and try again.</div></Section>;
+  if (next.state === "none") return <Section state="none">
+    <div style={SUB}>{next.asked ? "You’ve asked to join " + (next.asked === 1 ? "a crew" : next.asked + " crews") + " and the organizer hasn’t answered yet. Meanwhile, start your own or find another." : "No climb planned yet. Start a crew and invite climbers into it, or join one."}</div>
     <div style={ROW}>
-      <button type="button" onClick={onFind} style={GO}>Find a crew or partner</button>
-      <button type="button" onClick={onStart} style={ALT}>Start a crew</button>
-      {next.asked ? <button type="button" onClick={onSeeCrews} style={ALT}>Your crews</button> : null}
+      <button type="button" onClick={onStart} style={GO}>Start a crew</button>
+      <button type="button" onClick={onFind} style={TEXT}>Find a crew or partner</button>
+      {next.asked ? <button type="button" onClick={onSeeCrews} style={TEXT}>Your crews</button> : null}
     </div>
-  </section>;
-  /* A FALLBACK, NOT A RIVAL (owner, 2026-12-09): a crew always wins this card. With no crew, an objective you gave a
-     target day is the plan you have, so the card names it and offers the two ways to turn it into a trip. */
+  </Section>;
+  /* A FALLBACK, NOT A RIVAL (owner, 2026-12-09): a crew always wins this section. With no crew, an objective you gave a
+     target day is the plan you have, so it is named here with the two ways to turn it into a trip. */
   if (next.state === "target") {
     const t = next;
-    return <section aria-label="Your next climb" data-cm-next-climb="target" style={BOX}>
-      <Eyebrow />
-      <Head tile={<Tile day={t.when} tone={C.brand} />} title={t.name}>
-        <Chip icon="flag" color={C.brand} bg={C.orangeBg}>Target day</Chip>
-        <span style={SUB}>{fmtDay(t.when) + " · no crew yet"}</span>
-      </Head>
+    return <Section state="target">
+      <div style={PLAN}><Plan day={t.when} tone={C.brand} name={t.name} icon="flag" state="Target day" rest={weekday(t.when) + ", no crew yet"} /></div>
       <div style={{ ...SUB, display: "flex", alignItems: "center", gap: 5, marginTop: 8 }}><Icon name="lock" size={12} color={C.textSub} />Only you see this day.</div>
       <div style={ROW}>
         <button type="button" onClick={function () { onStartForDay(t.routeId, t.when); }} style={GO}>Start a crew for that day</button>
-        <button type="button" onClick={function () { onFindFor(t.routeId); }} style={ALT}>Find partners</button>
-        {t.asked ? <button type="button" onClick={onSeeCrews} style={ALT}>Your crews</button> : null}
+        <button type="button" onClick={function () { onFindFor(t.routeId); }} style={TEXT}>Find partners</button>
+        {t.asked ? <button type="button" onClick={onSeeCrews} style={TEXT}>Your crews</button> : null}
       </div>
-    </section>;
+    </Section>;
   }
-  const tone = next.set ? C.green : C.amber;
-  return <section aria-label="Your next climb" data-cm-next-climb="some" style={BOX}>
-    <Eyebrow />
-    <Head tile={<Tile day={next.when} tone={tone} />} title={next.name}>
-      {next.set && next.when ? <Chip icon="check" color={C.green} bg={C.greenChip}>Locked in</Chip> : next.when ? <Chip icon="clock" color={C.amber} bg={C.amberBg}>Proposed</Chip> : null}
-      <span style={SUB}>{next.set && next.when ? fmtDay(next.when) : next.when ? fmtDay(next.when) + " · no day agreed yet" : "No day picked yet"}</span>
-    </Head>
-    <div style={ROW}>
-      <button type="button" onClick={() => onOpenCrew(next.crewId)} style={GO}>Open crew</button>
-      {next.more > 0 ? <button type="button" onClick={onSeeCrews} style={ALT}>{"All crews · " + (next.more + 1)}</button> : null}
-    </div>
-  </section>;
+  const n = next, locked = n.set && !!n.when;
+  const state = locked ? "Locked in" : n.when ? "Proposed" : null;
+  const rest = !n.when ? "No day picked yet" : locked ? weekday(n.when) : weekday(n.when) + ", no day agreed yet";
+  return <Section state="some" right={n.more > 0 ? <button type="button" onClick={onSeeCrews} style={{ ...TEXT, margin: "-12px 0" }}>{"All " + (n.more + 1) + " crews"}</button> : null}>
+    {/* data-cm-fill: a row, not an action button, so the website's stylesheet leaves it the full width of the column. */}
+    <button type="button" data-cm-fill aria-label={[n.name, state, n.when && dayText(n.when, "day"), rest].filter(Boolean).join(", ")} onClick={() => onOpenCrew(n.crewId)} style={{ ...PLAN, border: "none", background: "none", color: C.text, fontFamily: "inherit", cursor: "pointer" }}>
+      <Plan day={n.when} tone={locked ? C.green : C.amber} name={n.name} icon={locked ? "check" : "clock"} state={state} rest={rest} />
+      <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron size={18} color={C.textMuted} /></span>
+    </button>
+  </Section>;
 }
