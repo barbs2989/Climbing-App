@@ -452,6 +452,8 @@ function assessRow(cand, field) {
 // Defined up here with a self-test rather than beside its one use, because the self-test has
 // to run BEFORE the DB work: this guard's healthy output is "no findings", which is exactly
 // what a broken detector prints. Same reasoning as check:overflow's injected shapes.
+// Columns read as a state rather than printed, proven by a script of their own (see the loop).
+const PROVEN_ELSEWHERE = { gear_confidence: "scripts/oneoff/prove-gear-confidence-caption.mjs" };
 const RENDERED = (v) => !/^NEVER RENDERS\b|^NO DATA$|^UNPROVABLE/.test(v);
 for (const [verdict, want] of [
   ["renders", true], ["partial (2 of 5)", true], ["conditional (alpine only)", true],
@@ -526,6 +528,16 @@ for (const [col, field] of FIELDS) {
     });
     continue;
   }
+  // gear_confidence is read as a STATE, never printed: the RACK caption changes on "inferred"
+  // (and on no route-specific rack), and says nothing extra on "verified". Its values used to be
+  // those two words only, too short to be leaves, so this column came out UNPROVABLE on its own.
+  // Then the 2026-12 sport/trad fill runs wrote pipeline notes into it on 399 routes (2026-12-24 count) ("Area-level
+  // details only; route-specific gear counts and placements unrecorded.", "generic
+  // discipline-based recommendation; verify locally"). Those are the pipeline talking and must
+  // never reach a screen, so finding them absent is right, but the ranking below picked one
+  // and main went red with "reaches no screen". The caption is proven by
+  // scripts/oneoff/prove-gear-confidence-caption.mjs, which renders all three states.
+  if (PROVEN_ELSEWHERE[col]) { results.push({ col, field, verdict: "UNPROVABLE (state, not text: " + PROVEN_ELSEWHERE[col] + ")", tabs: [], missing: [] }); continue; }
   const rows = await rowWith(col);
   if (!rows.length) { results.push({ col, field, verdict: "NO DATA", tabs: [] }); continue; }
 
