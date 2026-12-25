@@ -44281,3 +44281,39 @@ Network note: `en.wikipedia.org` is outside this session's allowed hosts (WebFet
 `mountainproject.com`/`summitpost.org` remain DNS-blocked as in prior batches. WebSearch snippets only.
 
 Next batch continues id-ascending from `wa_elephant_head_variation_p1_west_face`.
+
+## Batch 668 (2026-12-25) -- Energizer Bunny, Esmeralda Peaks, Fifth of July Mountain, Fire on the Mountain, Fish & Whistle, Flora Mountain, Flycatcher Buttress, Forbidden Peak (East Ledges)
+
+Checked: `wa_energizer_bunny`, `wa_esmeralda_peaks_scramble`, `wa_fifth_of_july_mountain_scramble`,
+`wa_fire_on_the_mountain`, `wa_fish_whistle`, `wa_flora_mountain_southwest_slope`, `wa_flycatcher_buttress`,
+`wa_forbidden_peak_east_ledges`.
+
+No DB fixes (0 SQL statements). 1 flagged for human review, not fixed:
+- **wa_fish_whistle** (Vesper Peak) stored FA (Darin Berdinka, Sept 11 2017) could not be confirmed.
+  Berdinka's documented Vesper north-face FAs found this run are Ragged Edge (2013, with Gene Pires)
+  and True Grit (2015), not Fish & Whistle, and no source ties him to this specific route.
+  `mountainproject.com`, which hosts a dedicated page for this route, is DNS-blocked from this
+  session, so the claim couldn't be checked directly either way.
+
+Clean, matched sources closely:
+- `wa_energizer_bunny` (Prusik Peak) -- FA/grade/length (5.10+ A0, ~450 ft/137 m) match Steph Abegg's
+  own AAC writeup and trip report; she herself marks the FA "FA(?)" (unconfirmed), the same
+  uncertainty the row carries.
+- `wa_esmeralda_peaks_scramble` -- elevation (6,765 ft) matches Wikipedia/SummitPost.
+- `wa_fifth_of_july_mountain_scramble` -- elevation (7,696 ft) and coordinates (48.048393, -120.741592)
+  match Wikipedia's figure and its DMS coordinates converted exactly.
+- `wa_fire_on_the_mountain` (Sloan Peak) -- FA (Herrington & Roberts, 2009) and pitch count (8)
+  confirmed by Steph Abegg/Cascade Climbers trip reports; the row's "5.10d" vs. sources' "5.10+" is
+  the same grade written two ways, not a conflict.
+- `wa_flora_mountain_southwest_slope` -- FA (Leuthold & Metzger, Sept 11 1940) confirmed exactly by
+  Wikipedia; elevation (8,323 ft) vs. sources' 8,320-8,325 ft is normal survey variance, not fixed.
+- `wa_flycatcher_buttress` (North Early Winters Spire) -- FA/FFA (Marts/McPherson/McPherson 1965,
+  Burdo 1990 onsight free solo) matches an OpenBeta-mirrored listing exactly; a single 2008 trip
+  report's 9-pitch/5.9 A0 count vs. the row's 10 pitches/5.10b is single-source, normal guidebook
+  variance between an aided and a free-graded line, not fixed.
+- `wa_forbidden_peak_east_ledges` -- elevation (8,815 ft) confirmed by Wikipedia/WTA/Mountain Project.
+
+Network note: WebSearch snippets only this run; `mountainproject.com` remains DNS-blocked (not tried
+via WebFetch directly this batch).
+
+Next batch continues id-ascending from `wa_forbidden_peak_east_ledges`.
