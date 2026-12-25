@@ -68,6 +68,7 @@ const fields = [...new Set([...ruleSrc.replace(/\/\*[\s\S]*?\*\//g, "").matchAll
 if (fields.length < 15) dead(`read only ${fields.length} fields out of notifTarget`);
 const opener = handlers.goSpecial + handlers.openNotif;
 for (const f of fields) ok(new RegExp(`\\b[no]\\.${f}\\b`).test(opener), `\`${f}\` is acted on`);
+ok(new RegExp(`import \\{[^}]*\\bnotifTarget\\b[^}]*\\} from "\\./ClimbMatchCore\\.jsx"`).test(app), "App imports notifTarget (without it every tap throws)");
 ok(/showToast\(/.test(handlers.openNotif), "a place that cannot be opened says so");
 
 console.log("\n3. the bell, Home and the rail all use that opener");

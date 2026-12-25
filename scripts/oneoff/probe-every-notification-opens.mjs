@@ -9,7 +9,7 @@
 // Hand-run: writes fixture rows to production and deletes them. Nothing it writes is public: logs are friends-only or the
 // tapping account's own, comments sit on a friends-only report, the group is private.
 import { chromium } from "playwright-core";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,7 +36,12 @@ const PORT = 5297, base = `http://127.0.0.1:${PORT}/Climbing-App/`;
 
 let fx = null, server = null, browser = null;
 try {
-  server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], { cwd: ROOT, stdio: "ignore", env: { ...process.env, VITE_DEMO_AUTOLOGIN: "false" } });
+  // A production build, served: loads in a second where the dev server took minutes on a busy machine.
+  const dist = path.join(OUT, "dist");
+  if (!process.argv.includes("--reuse-build")) { const b = spawnSync(NPX, [...NPX_PRE, "vite", "build", "--outDir", dist, "--emptyOutDir"], { cwd: ROOT, encoding: "utf8", env: { ...process.env, VITE_DEMO_AUTOLOGIN: "false" } }); if (b.status) throw new Error("vite build failed: " + (b.stderr || "").slice(-800)); }
+  server = spawn(NPX, [...NPX_PRE, "vite", "preview", "--outDir", dist, "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], { cwd: ROOT, stdio: "ignore" });
+  for (let i = 0; i < 120; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 1000)); }
+  browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 180000 });
   fx = await createFixture((m) => console.log(m));
   const me = fx.owner.id, mate = fx.mate.id, g = fx.group.id;
   const skipped = [];
@@ -54,9 +59,11 @@ try {
   // The fixture's main crew climbed yesterday (who showed up, how did it go). A second one had nobody else on it: it must NOT ask.
   const solo = await stage("solo crew", () => add("crews", { created_by: me, route_id: STUART, dates: [day(-1)], agreed_date: day(-1), date_forced: true, cap: 3 }));
   if (solo) await fetch(`${SUPABASE_URL}/rest/v1/crew_members?crew_id=eq.${solo.id}`, { method: "PATCH", headers: { ...headers(SVC), "Content-Type": "application/json" }, body: JSON.stringify({ confirmed_at: new Date(Date.now() - 5 * 864e5).toISOString(), joined_at: new Date(Date.now() - 5 * 864e5).toISOString() }) });
-  await stage("report about me", () => add("crew_trip_reports", { crew_id: fx.crew.id, trip_crew: fx.crew.id, reporter_id: mate, about_id: me, trip_date: fx.crew.agreed_date, outcome: "late", created_at: new Date(Date.now() - 8 * 864e5).toISOString() }));
+  await stage("report about me", () => add("crew_trip_reports", { crew_id: fx.crew.id, trip_crew: fx.crew.id, reporter_id: mate, about_id: me, trip_date: fx.crew.agreed_date, outcome: "late", updated_at: new Date(Date.now() - 8 * 864e5).toISOString() }));
   const soon = await stage("crew tomorrow", () => add("crews", { created_by: mate, route_id: COLCHUCK, dates: [day(1)], agreed_date: day(1), date_forced: true, cap: 3, meet_place: "Lower lot" }));
   if (soon) await stage("seat me tomorrow", () => add("crew_members", { crew_id: soon.id, user_id: me, status: "confirmed", invited_by: mate }));
+  if (soon) for (const u of [me, mate]) await stage("ready for tomorrow", () => add("crew_day_acks", { crew_id: soon.id, user_id: u, date: day(1) }));
+  await stage("join request", async () => { const own = await add("crews", { created_by: me, route_id: BAKER, dates: [day(12)], cap: 4 }); return add("crew_members", { crew_id: own.id, user_id: mate, status: "pending", invited_by: null }); });
   await stage("vouch", () => add("vouches", { from_id: mate, to_id: me, reason: JSON.stringify({ text: "Solid on the rope", ratings: {} }), trip_crew: fx.crew.id, trip_date: fx.crew.agreed_date, trip_route_id: BAKER }));
   // A target day that passed on an objective with nothing logged.
   await stage("objective", () => add("objectives", { user_id: me, route_id: STUART }));
@@ -85,6 +92,7 @@ try {
     ["comment on my report", /commented on your trip report/, /Fixture comment on your report/],
     ["vouch", /vouched for you/, /Vouches/],
     ["crew invite", /invited you onto their crew/, /Requests[^]*invite/i],
+    ["join request", /asked to join your crew/, /Requests[^]*(Accept|asked)/i],
     ["new event", /New event — Fixture crag day/, /Fixture crag day[^]*(Going|RSVP|I’m going)/i],
     ["event invite", /invited you to Fixture crag day/, /Fixture crag day[^]*(Going|RSVP|I’m going)/i],
     ["event tomorrow", /You’re going — Fixture gym night/, /Fixture gym night[^]*going/i],
@@ -95,11 +103,9 @@ try {
     ["plain notice", /Fixture: a plain warning/, /END OF NOTICE/],
   ];
 
-  for (let i = 0; i < 240; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 1000)); }
-  browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 180000 });
   const ctx = await browser.newContext({ viewport: { width: 390, height: 860 } });
   await ctx.addInitScript(({ k, v }) => { try { if (!localStorage.getItem(k)) localStorage.setItem(k, v); } catch {} }, { k: STORAGE_KEY, v: JSON.stringify(sessionForStorage(fx.session)) });
-  const pg = await ctx.newPage(); pg.setDefaultTimeout(60000);
+  const pg = await ctx.newPage(); pg.setDefaultTimeout(120000);
   const errs = []; pg.on("pageerror", (e) => errs.push(e.message));
   const bell = async () => { await pg.goto(base, { waitUntil: "domcontentloaded" }); await pg.locator('button[title="Notifications"]').first().click({ timeout: 180000 }); };
   // What the climber can see: the words of whatever is on top in the middle of the screen, else the page.
