@@ -42,7 +42,7 @@ try {
     if (/rpc\/my_profile/.test(u)) return json(r, one ? mine : [mine]);
     const del = m === "DELETE";
     if (/\/rest\/v1\/(climb_logs|user_lists|user_itineraries|saved_areas)/.test(u) && m === "GET" && !one) {
-      if (mode === "slow") await new Promise(z => setTimeout(z, 9000));
+      while (mode === "slow") await new Promise(z => setTimeout(z, 200)); // held until the slow pass is over, so a busy box cannot let the answer in early
       if (mode === "fail") return json(r, { message: "timeout", code: "57014" }, 500);
     }
     if (/\/rest\/v1\/profiles\?/.test(u)) return json(r, one ? mine : [mine]);
