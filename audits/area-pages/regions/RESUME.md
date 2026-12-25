@@ -92,8 +92,12 @@ strip are formation-only, so a region needs only `blurb`.
   other 562 were cut to 115 hand-picked named ranges, parks, peaks and crags = r1524-r1543: 45 written (39%). The remaining 447 were
   NOT researched. Totals: 331 researched, 86 written, 245 skipped. Sonnet agents, 3 batches each.
 - Reviewer cuts: `tools/fix-tier1-w*.cjs` (never re-run one). Same skip rules as 5-9, plus mostly-private land.
-- Data flags: az_tam_o_shanter pin is in Phoenix, the crags are near Kearny; al_bankhead_forest_thompson_creek_trail pin is ~80 km off
-  the Sipsey page of that name (34.33, -87.46); wy_granite_creek_towers pin (43.0046, -107.842) should be near 44.59, -107.56.
+- PINS FIXED live 2026-12-24 (owner's go; script + before-values in `flag-fixes/`): Tam O'Shanter AZ (+ Burn Zone, Red Wall),
+  Thompson Creek Trail AL (+ Journey, Will Robinson), Granite Creek Towers WY (+ Snafflehound, Whistlepig). Cause: Mountain Project gives a
+  page without coordinates a per-state placeholder point, and the import kept it. A child with only a placeholder took its parent's pin.
+- NOT fixed, same cause: exact points shared by areas in 4+ different parts of a state = 74 points, 535 areas in the 12-23 snapshot (candidates to
+  read, not proof). On the three points above alone: Eagletail Mountains ×2, Fool's Gold Wall, Hinterland, Top of the World, Waugh Wall (AZ);
+  Ship Rock, Sipsey Picnic Area, Home Crag Boulders (AL); Beef Trail Towers, Brindle Falls, T-Rex Boulders (WY).
 - 2026-12-24: co_eldorado_canyon_state_park and co_beige_tube_area_the_narrows put back to our text (someone had added access text /
   a named source; no ledger row says who). Undo file: rollbacks/rollback-two-restore-2026-12-24.json.
 - DB write DONE 2026-12-24: 86 written, VERIFIED 86 of 86 live. Three SummitPost-sourced entries were first refused as unread: SummitPost
