@@ -1419,7 +1419,10 @@ that they had none — on the one screen whose whole subject is who you climb wi
     ordinary bugs, asserts the section card answers it with `onClick={reloadForUpdate}`, that `reloadForUpdate` sets
     the marker, calls `noteReloadPending()`, re-fetches with `cache: "reload"` and reloads, and that `public/sw.js`
     serves its cached copy of an `/assets/` 404. Driven by hand (`vite preview`): worker blocked and the chunk 404ing
-    always draws the card with *Reload* and no *Try Again*. The worker's 404 fallback: see the PR for what was run.
+    always draws the card with *Reload* and no *Try Again*. The worker's fallback needs a host that really answers 404
+    (`vite preview` answers 200 with the page for any missing file, so a walk against it proves nothing): a static
+    server with the chunk's file renamed after the worker held it answered 404 itself, and the page got 200 and the
+    chunk's bytes through the worker, with a name that never existed still 404.
     The Near me crash that note names was a different bug (2026-12-01, `nearby.length` under `disc &&` while the moved
     map's read was out, hidden by an `as unknown[]` cast; gone since #4786): `scripts/oneoff/probe-nearme-disc-crash.mjs`
     walks every chip and seven map moves against made-up data, no database.
