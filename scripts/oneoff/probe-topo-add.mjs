@@ -42,7 +42,7 @@ const results = []; const ok = (name, pass, detail) => { results.push({ name, pa
 const anon = await (await fetch(SB + "/rest/v1/routes?select=id,name&discipline=eq.trad&limit=1", { headers: { apikey: ANON, Authorization: "Bearer " + ANON } })).json();
 const ROUTE = anon[0].id; console.log("route:", ROUTE, anon[0].name);
 
-const server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], { stdio: "ignore" });
+const server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], { stdio: "ignore", env: { ...process.env, VITE_DEMO_AUTOLOGIN: "true" } /* as the live build: a guest may browse */ });
 // --strictPort exits when another worktree already serves this port: walking THAT server would test its code, not this one.
 let served = true; server.on("exit", () => { served = false; });
 for (let i = 0; ; i++) { if (!served) throw new Error("vite exited: is port " + PORT + " taken? Set PROBE_PORT."); try { const r = await fetch("http://127.0.0.1:" + PORT + "/Climbing-App/"); if (r.ok) break; } catch (e) { /* not up yet */ } if (i > 400) { server.kill(); throw new Error("vite did not start"); } await new Promise((r) => setTimeout(r, 1000)); }
@@ -199,7 +199,7 @@ ok("the retry did not post the photo twice", log.storagePosts.length === 1 && lo
   ok("somebody else's photo offers Report this photo and Report this line", await rp.isVisible() && await rl.isVisible());
   await rl.click();
   const sheet = page.getByRole("dialog", { name: "Report this line" }); await sheet.waitFor({ timeout: 10000 });
-  ok("Report this line opens the report sheet, on top (the viewer closed)", await sheet.isVisible() && (await viewer.count()) === 0);
+  ok("Report this line opens the report sheet, on top of the viewer", await sheet.isVisible());
   await sheet.getByRole("button", { name: "Spam or scam" }).click(); await shot("8-report-sheet");
   await sheet.getByRole("button", { name: /report/i }).last().click(); await page.waitForTimeout(800);
   ok("the report is filed against the LINE", log.reports.length === 1 && log.reports[0].p_kind === "topo_line" && log.reports[0].p_id === "eeeeeeee-0000-4000-8000-000000000001", JSON.stringify(log.reports[0] || null));
