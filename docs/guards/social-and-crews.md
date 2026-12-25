@@ -78,6 +78,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   PGlite with Supabase's default grants, builds five climbers with logs and crews, and drives each rule as the climber
   who would try to break it: 60 assertions. Hand-run like `check:trip-reports` (~40 s of WASM), declared in
   `check:guard-wiring`'s EXCLUDED with its trigger.
+  Being hand-run, it was not run on 0669, which re-created `view vouches` and turned nine of its assertions red until
+  0677 dropped the policy: run it on ANY migration that names `vouches`.
   - **What it proves:** signed out reads nothing; a vouch is refused with no climb, off a log that does not name the
     receiver, off someone else's log, off a trip that has not happened or they were not on, and when it says nothing;
     one per pair; a reader gets the climb and its MONTH; the voucher cannot move it or touch hidden/moderation; a vouch
