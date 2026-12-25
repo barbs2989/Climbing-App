@@ -80,7 +80,7 @@ else {
     walk: JSON.parse(tt[1].replace(/(\w+):/g, "\"$1\":")).walk,
     alpine: JSON.parse("[" + /if\(c==="alpine"\)return \[([^\]]*)\]/.exec(tf[0])[1] + "]"),
   };
-  const words = ["onsight", "flash", "redpoint", "pinkpoint", "fell/hung", "follow", "second", "TR", "top rope", "send", "repeat", "attempt", "lead", "summit", "hang dog"];
+  const words = ["onsight", "flash", "redpoint", "pinkpoint", "fell/hung", "follow", "second", "TR", "top rope", "send", "repeat", "attempt", "lead", "summit", "hang dog", "solo", "rope solo", "alternate leads"];
   let bad = [];
   for (const [disc, list] of Object.entries(LISTS)) for (const w of words) for (const lead of ["", "Onsight", "Redpoint"]) {
     const out = tickFor(w, lead, list);
@@ -98,7 +98,10 @@ else {
   eq(tickFor("Attempt", "", LISTS.boulder), "Project", "a boulder Attempt is a Project");
   eq(tickFor("TR", "", LISTS.roped), "Top-rope", "MP TR is Top-rope");
   eq(tickFor("Tick", "", LISTS.roped), null, "a bare tick claims no style");
-  eq(tickFor("Solo", "", LISTS.roped), null, "a style we have no word for stays blank");
+  eq([tickFor("Solo", "", LISTS.roped), tickFor("Rope solo", "", LISTS.roped), tickFor("Solo", "", LISTS.boulder), tickFor("Solo", "", LISTS.walk)], ["Solo", "Lead", "Send", "Summit"], "a Solo is a Solo, a rope solo is a Lead, and a boulder or a walk takes its plain done word");
+  eq([tickFor("Alternate Leads", "", LISTS.roped), tickFor("Alternate leads", "", LISTS.roped.filter((t) => t !== "Swapped leads"))], ["Swapped leads", "Lead"], "alternate leads is Swapped leads, and a Lead where the climb offers no swap");
+  eq(tickFor("Onsight", "", LISTS.boulder), "Onsight", "a boulder Onsight stays an Onsight");
+  eq(tickFor("Simul climb", "", LISTS.roped), null, "a style we have no word for stays blank");
 
   // 5b. WHAT IS WRITTEN is never blank. A log with no tick word and no stars is a CONDITIONS REPORT
   // to every reader (isScoutRow), so a climb imported with a bare "tick" and no rating left My

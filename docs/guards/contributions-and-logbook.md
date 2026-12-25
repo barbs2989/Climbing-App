@@ -804,3 +804,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
 
 
 **List pages round 3 (2026-12-17).** Fifty Classics, Desert Towers, California 14ers leftovers, Idaho 12ers and Cascade volcano worklists (`research-data/list-pages-2026-11-26/ctx3/`, 91 routes): only 6 routes had a field a page for THIS line supported (`batch3-apply.json`, rollback-apply6.json); 3 agents opened pages for 36 routes and the rest returned nothing usable (SummitPost-only descriptions, shared-trailhead figures belonging to another line, season never stated). Do not rerun without a new source such as a licensed guidebook.
+- **`check:crowds-solitude`** (2026-12-25) guards how the log form's Crowds answer reaches CROWDS & SOLITUDE
+  (`lib/crowds.js`). Until then the answers filled only the *Climbers report* box: the Solitude stars were the
+  stored `crowds.solitudeRating` whatever climbers said, private reports were left out, and a conditions-only
+  report counted as a climb in *Busiest days*. It reads the form's own answers from `COND_ENUMS.crowds`, so a
+  renamed answer fails instead of silently no longer counting. It cannot see whether the panel is mounted
+  (`check:field-renders` renders it).
