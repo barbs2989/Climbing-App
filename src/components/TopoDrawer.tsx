@@ -5,7 +5,7 @@ import { askConfirm } from "../../lib/ConfirmSheet.jsx";
 import { CHIP, SOLID_LEDGE } from "../../lib/buttonStyles.js";
 import { boxZoom } from "../../lib/wideLayout.js";
 import { C } from "../../ClimbMatchCore.jsx";
-import type { KeyboardEvent, ChangeEvent, PointerEvent } from "react";
+import type { KeyboardEvent, ChangeEvent, PointerEvent, ReactNode } from "react";
 import GradeTag from "./GradeTag.tsx";
 import PinIcon from "./PinIcon.tsx";
 import PinNum from "./PinNum.tsx";
@@ -43,8 +43,15 @@ export interface TopoDrawerProps {
   onSubmit: (result: TopoDrawerResult) => void;
   /** Written with whether the drawing has unsaved work, so the sheet around the editor can ask before closing. */
   dirtyRef?: { current: boolean } | null;
-  /** Ask with this copy on Cancel even when nothing is drawn: the photo itself was just posted, so cancelling takes it down. */
-  discardAsk?: {title: string; body: string; confirmLabel: string} | null;
+  /** The sheet around the editor asks before discarding (it owns the photo and the caption too): Cancel calls onCancel straight away. */
+  sheetAsks?: boolean;
+  /** Cancel stays live while saving: a new photo's upload can be called off. */
+  cancelMidSave?: boolean;
+  /** The save button's words, and what it reads while saving (default "Save topo" / "Saving…"). */
+  saveLabel?: string | null;
+  savingLabel?: string | null;
+  /** Drawn above the Cancel / Save row: the caption of a photo not posted yet. */
+  foot?: ReactNode;
   /** The save is on its way: Save topo reads "Saving…" and takes no second tap (a second tap stored the line twice), and Cancel waits. */
   saving?: boolean;
   /** With nothing drawn, the save button is live and reads this, and hands back an empty drawing: a photo that already shows its line (a scanned or marked-up topo) can be posted as it is. Without it, Save topo waits for a line or a marker. */
@@ -66,7 +73,7 @@ const LOUPE_PX = 112;
 /* Exported for lib/LogAscent.jsx, which lets a climber draw a topo while logging the climb (lazy import, so the
    log form does not pull this file into its chunk until the control is tapped).
    Moved verbatim from RouteDetail.jsx (PR58); only the types were added. */
-export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,discardAsk,saving,emptyLabel}: TopoDrawerProps){
+export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,sheetAsks,cancelMidSave,saveLabel,savingLabel,foot,saving,emptyLabel}: TopoDrawerProps){
   // lines[0] is the route line; lines[1..] are its variations.
   const [lines,setLines]=useState<TopoPoint[][]>(function(){return [((initial&&initial.points)||[]).slice()].concat(((initial&&initial.variants)||[]).map(function(v){return v.slice();}));});
   const [act,setAct]=useState(0);         // which line a tap extends
@@ -98,7 +105,7 @@ export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,discardAs
      different is unsaved, and dirtyRef lets the sheet around the editor ask before closing too. */
   const snapNow=JSON.stringify([lines,varLabels,pins,label]);const [snap0]=useState(snapNow);const dirty=snapNow!==snap0;
   useEffect(function(){if(dirtyRef)dirtyRef.current=dirty;},[dirty,dirtyRef]);
-  const cancel=function(){if(!dirty&&!discardAsk)return onCancel();askConfirm(discardAsk||{title:"Discard this drawing?",body:"The points and markers you placed are not saved.",confirmLabel:"Discard"}).then(function(ok){if(ok)onCancel();});};
+  const cancel=function(){if(!dirty||sheetAsks)return onCancel();askConfirm({title:"Discard this drawing?",body:"The points and markers you placed are not saved.",confirmLabel:"Discard"}).then(function(ok){if(ok)onCancel();});};
 
   /* SCROLLING PAST THE PHOTO (owner, 2026-11-14: "difficult to navigate the page and scroll without dots
      or lines being drawn"). The photo fills most of a phone's sheet, and it used to swallow every touch
@@ -278,6 +285,7 @@ export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,discardAs
     // held); with nothing selected it reaches the dialog, which closes as usual.
     if(k==="Escape"&&sel){e.preventDefault();setSel(null);setKbMsg("Selection cleared.");}
   };
+  const toolHead={fontSize:11,fontWeight:700,color:C.label,letterSpacing:0.4,marginBottom:4};
   const sm=(on: boolean)=>({...CHIP,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:C.surface,color:on?C.onSolid:C.textSub});
   const btn={flex:1,padding:8,background:C.surface,color:C.textSub,border:"1px solid "+C.border,borderRadius:9,fontSize:12.5,cursor:"pointer"};
   const nums=pinNums(pins);
@@ -317,27 +325,25 @@ export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,discardAs
   const lastEmpty=lines.length>1&&!lines[lines.length-1].length;
   const swatch=function(col: string,dashed: boolean){return <TopoSwatch color={col} dashed={dashed}/>;};
   return <div>
-    <div style={{display:"flex",gap:8,marginBottom:8}}>{[["line","Draw line"],["pin","Add pins"]].map(function(m){return <button key={m[0]} onClick={function(){setMode(m[0]);setSel(null);}} style={sm(mode===m[0])}>{m[1]}</button>;})}</div>
-    {mode==="line"?<div style={{display:"flex",gap:4,flexWrap:"wrap",marginBottom:8}}>
-      {lines.map(function(_l,l){const on=act===l;const col=l===0?TOPO_RED:TOPO_VAR;const vl=l>0?String(varLabels[l-1]||"").trim():"";return <button key={l} onClick={function(){setAct(l);setSel(null);}} aria-current={on?"true":undefined} style={{...CHIP,border:"1px solid "+(on?col:C.border),background:on?col+"22":C.surface,color:on?C.text:C.textSub,display:"inline-flex",alignItems:"center",gap:8,maxWidth:"100%"}}>{swatch(col,l>0)}<span style={{overflowWrap:"anywhere"}}>{lineName(l)+(vl?" · "+vl:"")}</span></button>;})}
-      {lines.length<6?<button onClick={function(){if(lastEmpty){setAct(lines.length-1);}else{setLines(function(ls){return ls.concat([[]]);});setVarLabels(function(a){const n=a.slice();while(n.length<lines.length)n.push("");return n;});setAct(lines.length);}setSel(null);}} style={{...CHIP,border:"1px dashed "+C.border,background:C.surface,color:C.textSub}}>+ Variation</button>:null}
-    </div>:null}
+    {/* EVERY TOOL ON SHOW (owner note, 2026-12-24: "it needs to have all the options of adding lines and such. What
+        happened to all of all that?"). Lines and markers sat behind two tabs, Draw line and Add pins, so the belay,
+        bolt, crux and rappel markers were invisible until the second tab was tried. One tap now picks any of them. */}
+    <div role="group" aria-label="Lines" style={{marginBottom:8}}>
+      <div style={toolHead}>LINES</div>
+      <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+        {lines.map(function(_l,l){const on=mode==="line"&&act===l;const col=l===0?TOPO_RED:TOPO_VAR;const vl=l>0?String(varLabels[l-1]||"").trim():"";return <button key={l} onClick={function(){setMode("line");setAct(l);setSel(null);}} aria-current={on?"true":undefined} style={{...CHIP,border:"1px solid "+(on?col:C.border),background:on?col+"22":C.surface,color:on?C.text:C.textSub,display:"inline-flex",alignItems:"center",gap:8,maxWidth:"100%",whiteSpace:"normal"}}>{swatch(col,l>0)}<span style={{overflowWrap:"anywhere"}}>{lineName(l)+(vl?" · "+vl:"")}</span></button>;})}
+        {lines.length<6?<button onClick={function(){setMode("line");if(lastEmpty){setAct(lines.length-1);}else{setLines(function(ls){return ls.concat([[]]);});setVarLabels(function(a){const n=a.slice();while(n.length<lines.length)n.push("");return n;});setAct(lines.length);}setSel(null);}} style={{...CHIP,border:"1px dashed "+C.border,background:C.surface,color:C.textSub}}>+ Variation</button>:null}
+      </div>
+    </div>
     {/* The caption that tells a reader what this yellow line IS. No cap: a variation's reason can take a sentence ("goes left at the roof to avoid the wet chimney — 5.10a, runout"). */}
     {(mode==="line"&&act>0)?<input aria-label={"What is "+lineName(act).toLowerCase()+"? (optional)"} value={varLabels[act-1]||""} onChange={function(e: ChangeEvent<HTMLInputElement>){const v=e.target.value;setVarLabels(function(a){const n=a.slice();while(n.length<act)n.push("");n[act-1]=v;return n;});}} placeholder="What is this variation? e.g. 5.10a direct start (optional)" style={{width:"100%",boxSizing:"border-box",padding:"8px 12px",borderRadius:8,border:"1px solid "+TOPO_VAR+"88",background:C.card,color:C.text,fontSize:13,outline:"none",marginBottom:8}}/>:null}
-    {mode==="pin"?<div style={{display:"flex",gap:4,flexWrap:"wrap",marginBottom:8}}>{PIN_CATEGORIES.map(function(c){return <button key={c[0]} onClick={function(){setPinCat(c[0]);}} aria-current={pinCat===c[0]?"true":undefined} style={{...CHIP,border:"1px solid "+(pinCat===c[0]?c[2]:C.border),background:pinCat===c[0]?c[2]+"22":C.surface,color:pinCat===c[0]?(c[0]==="grade"?C.text:c[2]):C.textSub,display:"inline-flex",alignItems:"center",gap:8}}><PinIcon cat={c[0]} size={16}/>{c[1]}</button>;})}</div>:null}
-    <div style={{fontSize:11.5,color:C.textMuted,marginBottom:6,lineHeight:1.45}}>{mode==="line"?(tx("Tap the photo to add a point to the ")+(act===0?"route line (red)":"variation (yellow, dashed)")+". Drag a dot to move it."):(pinCat==="grade"?tx("Tap beside a pitch, then type its grade — e.g. 5.10-. Drag a marker to move it."):tx("Pick a marker — belay station, rappel station… — then tap where it is on the rock. Drag a marker to move it."))}</div>
-    {/* The hold-to-aim gesture said out loud (owner, 2026-11-14: "make it clear they can zoom in to an exact
-        point by clicking and holding"): a gesture nobody is told about is one nobody uses. */}
-    <div style={{display:"flex",gap:8,alignItems:"flex-start",fontSize:12,color:C.text,background:C.blueBg+"55",border:"1px solid "+C.blueDim,borderRadius:8,padding:"8px 12px",marginBottom:8,lineHeight:1.4}}>
-      <svg aria-hidden="true" viewBox="0 0 16 16" width={16} height={16} style={{flexShrink:0,marginTop:1}}><circle cx="6.5" cy="6.5" r="4.6" fill="none" stroke={C.blue} strokeWidth="1.8"/><path d="M10 10 L14.5 14.5" stroke={C.blue} strokeWidth="2" strokeLinecap="round"/><path d="M6.5 4.4 V8.6 M4.4 6.5 H8.6" stroke={C.blue} strokeWidth="1.4" strokeLinecap="round"/></svg>
-      <span><b>{tx("Press and hold")}</b>{tx(" to zoom in on an exact spot — slide to aim, then lift to place it. Lift off the photo to cancel. Swipe up or down to scroll; pinch or + to zoom the photo.")}</span>
+    <div role="group" aria-label="Markers" style={{marginBottom:8}}>
+      <div style={toolHead}>MARKERS</div>
+      <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>{PIN_CATEGORIES.map(function(c){const on=mode==="pin"&&pinCat===c[0];return <button key={c[0]} onClick={function(){setMode("pin");setPinCat(c[0]);setSel(null);}} aria-current={on?"true":undefined} style={{...CHIP,padding:"7px 10px",border:"1px solid "+(on?c[2]:C.border),background:on?c[2]+"22":C.surface,color:on?C.text:C.textSub,display:"inline-flex",alignItems:"center",gap:6}}><PinIcon cat={c[0]} size={16}/>{c[1]}</button>;})}</div>
     </div>
-    <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginBottom:6}}>
-      {view.z>1?<span style={{fontSize:11.5,color:C.textMuted,marginRight:"auto"}}>{(Math.round(view.z*10)/10)+"×"}</span>:null}
-      <button onClick={function(){zoomBy(1/1.6);}} disabled={view.z<=1} aria-label="Zoom out" style={Object.assign(sm(false),{minWidth:34,opacity:view.z<=1?0.45:1})}>−</button>
-      <button onClick={function(){zoomBy(1.6);}} disabled={view.z>=ZOOM_MAX} aria-label="Zoom in" style={Object.assign(sm(false),{minWidth:34,opacity:view.z>=ZOOM_MAX?0.45:1})}>+</button>
-      <button onClick={function(){setView({z:1,tx:0,ty:0});}} disabled={view.z<=1} aria-label="Fit the whole photo" style={Object.assign(sm(false),{opacity:view.z<=1?0.45:1})}>Fit</button>
-    </div>
+    {/* The hold-to-aim gesture is said out loud, ABOVE the photo (owner, 2026-11-14: "make it clear they can zoom in to an
+        exact point by clicking and holding"): a gesture nobody is told about is one nobody uses. */}
+    <div style={{fontSize:12,color:C.textSub,marginBottom:8,lineHeight:1.45}}>{mode==="line"?(tx("Tap the photo to add a point to the ")+(act===0?"route line (red)":"variation (yellow, dashed)")+". Drag a dot to move it. "):(pinCat==="grade"?tx("Tap beside a pitch, then type its grade, e.g. 5.10-. Drag a marker to move it. "):tx("Tap the photo where the "+(pinText(pinCat)||"marker").toLowerCase()+" is. Drag a marker to move it. "))}<b style={{color:C.text}}>{tx("Press and hold")}</b>{tx(" to zoom in on an exact spot, then lift to place it.")}</div>
     {/* touchAction:"none" is load-bearing: without it the browser claims the gesture for
         scrolling and pinching, and neither ever reaches these handlers on a touch screen.
 
@@ -357,7 +363,7 @@ export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,discardAs
       <div ref={frameRef} style={{position:"absolute",inset:0,transformOrigin:"0 0",transform:"translate("+view.tx+"px,"+view.ty+"px) scale("+view.z+")"}}>
         {photo?<img loading="lazy" decoding="async" src={photo} alt="Photo to draw the topo line on" onLoad={arOnLoad} draggable={false} style={TOPO_IMG}/>:<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,color:C.textMuted}}>{tx("Tap to place points")}</div>}
         {/* The zoom is a CSS scale on this layer, which non-scaling-stroke does not undo: divide it out so the line stays a thin line at 6x. */}<TopoLineOverlay points={points} variants={lines.slice(1)} lineW={2/view.z}/>
-        {/* The line's dots are handles only on the Draw line tab: on Add pins they hid the rock a marker
+        {/* The line's dots are handles only while a line is picked: with a marker picked they hid the rock a marker
             goes on and a tap meant for a marker grabbed a dot instead. The line itself stays drawn. */}
         {mode==="line"?lines.map(function(ln,l){return ln.map(function(p,i){return handle("point",l,i,p.x,p.y,l===0?TOPO_RED:TOPO_VAR);});}):null}
         {(loupe&&loupe.aim&&!loupe.off)?<span aria-hidden="true" style={{position:"absolute",left:loupe.p.x+"%",top:loupe.p.y+"%",width:22,height:22,transform:inv,pointerEvents:"none",boxSizing:"border-box",border:"2px solid #fff",borderRadius:"50%",boxShadow:"0 0 0 1.5px rgba(0,0,0,0.8)"}}/>:null}
@@ -386,6 +392,12 @@ export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,discardAs
         </div>;
       })():null}
     </div>
+    <div style={{display:"flex",gap:8,alignItems:"center",marginBottom:8}}>
+      <span style={{fontSize:11.5,color:C.textMuted,lineHeight:1.4,flex:1,minWidth:0}}>{view.z>1?(Math.round(view.z*10)/10)+"× — drag to move around":tx("Swipe up or down to scroll. Pinch or + to zoom.")}</span>
+      <button onClick={function(){zoomBy(1/1.6);}} disabled={view.z<=1} aria-label="Zoom out" style={Object.assign(sm(false),{minWidth:34,opacity:view.z<=1?0.45:1})}>−</button>
+      <button onClick={function(){zoomBy(1.6);}} disabled={view.z>=ZOOM_MAX} aria-label="Zoom in" style={Object.assign(sm(false),{minWidth:34,opacity:view.z>=ZOOM_MAX?0.45:1})}>+</button>
+      <button onClick={function(){setView({z:1,tx:0,ty:0});}} disabled={view.z<=1} aria-label="Fit the whole photo" style={Object.assign(sm(false),{opacity:view.z<=1?0.45:1})}>Fit</button>
+    </div>
     <div id="topo-kb-help" style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginBottom:4}}>Keyboard: Tab to the photo, then arrow keys move the cross (Shift for bigger steps) and Enter places a point. [ and ] select a point, the arrow keys move it, Delete removes it, Esc lets go.</div>
     <div role="status" aria-live="polite" style={{fontSize:12,color:C.textSub,minHeight:kbMsg?17:0,marginBottom:kbMsg?6:0}}>{kbMsg}</div>
     <div style={{display:"flex",gap:12,marginBottom:9}}>
@@ -395,12 +407,13 @@ export default function TopoDrawer({initial,onCancel,onSubmit,dirtyRef,discardAs
     </div>
     {pins.length?<div style={{marginBottom:9}}>{pins.map(function(pn,i){const g=pn.category==="grade";const ph=g?"Grade — e.g. 5.10-":pinText(pn.category)+" — note (optional)";return <div key={i} style={{display:"flex",gap:8,alignItems:"center",marginBottom:6}}>{nums[i]!=null?<PinNum n={nums[i]}/>:null}<PinIcon cat={pn.category} size={18}/><input ref={function(el: HTMLInputElement|null){if(el&&focusPin.current===i){focusPin.current=null;el.focus({preventScroll:true});}}} aria-label={ph} value={pn.note} maxLength={g?14:undefined} onChange={function(e: ChangeEvent<HTMLInputElement>){const v=e.target.value;setPins(function(p){return p.map(function(x,xi){return xi===i?Object.assign({},x,{note:v}):x;});});}} onFocus={function(){setSel({kind:"pin",i:i});}} placeholder={ph} style={{flex:1,padding:"8px 9px",borderRadius:8,border:"1px solid "+((sel&&sel.kind==="pin"&&sel.i===i)?C.blue:C.field),background:C.surface,color:C.text,fontSize:12,boxSizing:"border-box",outline:"none"}}/></div>;})}</div>:null}
     {/* Two topos of one wall used to be "Latest" and "Alt 1": nothing said which drew the direct start and which the ramp. Optional, 60 characters, stored in topo_lines.label, shown on the thumbnail and as the line's chip in the viewer. */}
-    {/* On the Draw line tab only (owner, 2026-11-14: "Variant line shouldn't be on pins. It should be on the
+    {/* While a line is picked only (owner, 2026-11-14: "Variant line shouldn't be on pins. It should be on the
         draw line tab"): its "left-hand variation" example sat under the marker notes on Add pins. */}
     {mode==="line"?<input aria-label="Name this line (optional)" value={label} maxLength={60} onChange={function(e: ChangeEvent<HTMLInputElement>){setLabel(e.target.value);}} placeholder="Name this line (optional) — e.g. direct start, left-hand variation" style={{width:"100%",boxSizing:"border-box",padding:"8px 12px",borderRadius:8,border:"1px solid "+C.field,background:C.card,color:C.text,fontSize:13,outline:"none",marginBottom:10}}/>:null}
+    {foot||null}
     <div style={{display:"flex",gap:12}}>
-      <button onClick={cancel} disabled={!!saving} style={{flex:1,padding:9,background:C.surface,color:C.textSub,border:"1px solid "+C.border,borderRadius:8,fontSize:13,cursor:"pointer"}}>Cancel</button>
-      <button disabled={!canPost||!!saving} onClick={function(){if(saving)return;onSubmit({points:canSave?points:[],variants:variants,variantLabels:keptVar.map(function(o){return o.t;}),pins:cleanPins(),label:label.trim()||null});}} style={{flex:2,padding:9,background:canPost&&!saving?C.actionSolid:C.border,boxShadow:(canPost&&!saving)?SOLID_LEDGE(C):"none",color:C.onSolid,border:"none",borderRadius:8,fontSize:13,fontWeight:700,cursor:canPost&&!saving?"pointer":"default"}}>{saving?"Saving…":(canSave?"Save topo":(emptyLabel||"Save topo"))}</button>
+      <button onClick={cancel} disabled={!!saving&&!cancelMidSave} style={{flex:1,padding:9,background:C.surface,color:C.textSub,border:"1px solid "+C.border,borderRadius:8,fontSize:13,cursor:"pointer"}}>Cancel</button>
+      <button disabled={!canPost||!!saving} onClick={function(){if(saving)return;onSubmit({points:canSave?points:[],variants:variants,variantLabels:keptVar.map(function(o){return o.t;}),pins:cleanPins(),label:label.trim()||null});}} style={{flex:2,padding:9,background:canPost&&!saving?C.actionSolid:C.border,boxShadow:(canPost&&!saving)?SOLID_LEDGE(C):"none",color:C.onSolid,border:"none",borderRadius:8,fontSize:13,fontWeight:700,cursor:canPost&&!saving?"pointer":"default"}}>{saving?(savingLabel||"Saving…"):((!canSave&&emptyLabel)||saveLabel||"Save topo")}</button>
     </div>
   </div>;
 }
