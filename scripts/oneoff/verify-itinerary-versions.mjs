@@ -13,13 +13,14 @@ import { SUPABASE_URL, anonKey } from "../lib/supabase-env.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), PORT = 5397, SHOTS = process.env.SHOT_DIR;
 const plans = JSON.parse(fs.readFileSync(path.join(ROOT, "research-data/itinerary-versions-2026-12-24/plans.json"), "utf8"));
-const base = `http://127.0.0.1:${PORT}/Climbing-App/`, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// BASE_URL=<address> tests an app that is already served (vite preview of a build, or the live site) instead of a dev server.
+const base = process.env.BASE_URL || `http://127.0.0.1:${PORT}/Climbing-App/`, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let bad = 0, n = 0;
 const must = (c, m) => { n++; console.log(`  ${c ? "ok   " : "FAIL "} ${m}`); if (!c) bad++; };
 async function waitFor(fn, ms = 60000) { const t = Date.now(); for (;;) { const v = await fn().catch(() => null); if (v || Date.now() - t > ms) return v; await sleep(500); } }
 let fixture = null, server = null, browser = null;
 try {
-  server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], { cwd: ROOT, stdio: "ignore", env: { ...process.env, VITE_DEMO_AUTOLOGIN: "false" } });
+  if (!process.env.BASE_URL) server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], { cwd: ROOT, stdio: "ignore", env: { ...process.env, VITE_DEMO_AUTOLOGIN: "false" } });
   if (!(await waitFor(async () => (await fetch(base)).ok, 120000))) throw new Error("dev server never came up");
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 180000 });
   fixture = await createFixture(console.log);
