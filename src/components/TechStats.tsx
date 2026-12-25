@@ -1,3 +1,4 @@
+import { routeLocationText } from "../../lib/locationText.js";
 import type { Climb } from "../types/app.ts";
 import { FT_PER_M } from "../../lib/unitFactors.js";
 import { renderProse, proseHasMarkup, catOf, routeAscentFt, gainCoversWholeOuting, wpIs, uElev, shapeOf, uDist, uDistMi, C, CRAG_CATS, SUB_LABEL } from "../../ClimbMatchCore.jsx";
@@ -276,6 +277,11 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
   const _xf=(Array.isArray(route.extraFacts)?route.extraFacts:[]).filter(function(x: {label?: unknown, value?: unknown}){return x&&typeof x.label==="string"&&typeof x.value==="string"&&x.label.trim()&&x.value.trim();}) as {label: string, value: string}[];
   if(_xf.length)facts.push(["Other details",<>{_xf.map(function(x,i){return <div key={i} style={{marginTop:i?3:0}}><span style={{fontWeight:700,color:C.text}}>{x.label.trim()}</span>{": "+x.value.trim()}</div>;})}</>]);
   if(_vars.length)facts.push(["Variations",<>{_vars.map(function(v,i){return <div key={i} style={{marginTop:i?3:0}}>{v}</div>;})}</>]);
+  /* WHERE THE LINE STARTS, on a mountain, ice or mixed route too (audit, 2026-12-25): the Location row was built only in
+     the crag branch below, so 595 mountain-family routes that store one ("Toe of the big ridge east of Royce", "Deep notch
+     at the headwall's south end") showed it nowhere. A location that only names the area the route is filed under (an
+     import wrote the area path into about 1,200 of them) is not one: lib/locationText.js. */
+  if(!crag){const _mloc=routeLocationText(route);if(_mloc)facts.unshift(["Location",proseHasMarkup(_mloc)?renderProse(_mloc,{}):_mloc]);}
   if(crag){
     /* The route's own area (a wall, crag or peak): crag-wide facts are read from it and, with onEditArea, added to it. */
     const _ar=route._dbArea||null;const _arNoun=_ar&&["crag","wall","peak"].includes(String(_ar.areaType))?String(_ar.areaType):"area";
@@ -371,7 +377,7 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
      MOVE into THE CLIMB (they are not copied), with the grade panel, and THE CLIMB adds what only Plan said before:
      which pitch the crux is on, the rack in one line (the counted rows, rackRows) and the rope or simul-climbing. It
      ends with a link to the pitch-by-pitch on Plan. Empty facts stay "+ Add", as on every card (owner, 2026-11-25). */
-  const CLIMB_L=new Set(["Climb length","Pitches","Crux grade","Protection","Rock","Crux","Rack","Rope","Simul-climbing","Variations"]);
+  const CLIMB_L=new Set(["Climb length","Pitches","Crux grade","Protection","Rock","Crux","Rack","Rope","Simul-climbing","Variations","Location"]);
   const _pRows=breakdownRows(route).rows as {_kind: string; _badge?: string; crux?: boolean | null; grade?: string | null}[];const _pitches=_pRows.filter(function(r){return r._kind==="pitch";});
   /* Which pitch the crux is on: the pitches the breakdown marks as the crux, else the one pitch whose grade is the crux grade. Two at most, or it says nothing. */
   const _cxG=(route.cruxGrade||route.grade)?cruxGrade(route.cruxGrade||route.grade):null;
@@ -382,6 +388,7 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
   const _sc=scopeCtx(route,disc);
   if(!isNoRackClass(route)){const _rr=rackRows(route);const _rt=_rr.length?null:routeRackFor(route as Parameters<typeof routeRackFor>[0]);if(_rr.length)climbFacts.push(["Rack",_rr.map(rackItemLine).join(" · ")]);else if(_rt&&_rt.length)climbFacts.push(["Rack",_rt.map(function(x: unknown){return String(x).trim();}).filter(Boolean).join(" · ")]);/* a rack stored as text, as Plan's RACK card shows it */else if(fieldScope("rack",_sc))climbMiss.push(["Rack",null,true]);}
   if(!isNoRopeClass(route)){const _rf=ropeworkFacts(route);const _rope=[route.ropeType,_rf.length].filter(Boolean).join(" ").trim();const _rn=String(route.ropeNote||"").trim();if(_rope)climbFacts.push(["Rope",_rope]);else if(_rn)climbFacts.push(["Rope",_rn]);/* the rope note alone, as ROPEWORK shows it */else if(fieldScope("ropeLen",_sc))climbMiss.push(["Rope",null,true]);if(_rf.simul)climbFacts.push(["Simul-climbing",_rf.simul]);}
+  facts.filter(function(f){return f[0]==="Location";}).forEach(function(f){climbFacts.unshift(f);});
   facts.filter(function(f){return f[0]==="Variations";}).forEach(function(f){climbFacts.push(f);});
   const _bdId=_pRows.length?"route-breakdown":null;
   const foot=onOpenPlan?<button onClick={function(){onOpenPlan(_bdId);}} style={{...BTN,width:"100%",marginTop:12,display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid,textAlign:"left"}}><span>{_bdId?"Pitch by pitch":"Rack, ropework and descent"}<span style={{display:"block",fontSize:11.5,fontWeight:500,color:C.textMuted,marginTop:2}}>{/* No count here: the breakdown may describe fewer pitches than the route has (Direct North Buttress: 11 of 21), and the Pitches tile above already says how many. */_bdId?"Route breakdown · on the Plan tab":"On the Plan tab"}</span></span><span aria-hidden="true">→</span></button>:null;

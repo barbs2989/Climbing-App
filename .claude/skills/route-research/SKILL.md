@@ -13,6 +13,12 @@ description: Research and VERIFY route-page fields (grade, length, pitches, FA, 
 > summit pin was refused.
 > Pilot state: **Washington**. Companion skills: `route-waypoints-and-tracks`, `route-prose`.
 
+## Which field a fact goes in
+
+Before writing any value, read **`docs/codebase/section-rules.md`**: for every section and field, what it holds,
+what must be moved out of it, and what is never allowed (filler, research talk, `N/A` sentences, prose in a value
+field, a list stored as an object). A fact with no field there is reported, not squeezed into the nearest column.
+
 ## The one rule that makes data converge
 
 **A locked field is never researched or written again** — except by the 3-source overturn

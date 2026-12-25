@@ -69,6 +69,12 @@ function RopeworkBox({route,onEdit}: {route: RopeworkRoute; onEdit?: (() => void
   const headCx=_cx&&_cx.levels&&_lv?{..._cx,levels:{..._cx.levels,ropeNote:_lv}}:_cx;
   const any=!!(f.length||f.link||f.simul);
   /* Empty: a placeholder, where a rope is part of the route at all (not a scramble or a hike). */
+  /* A STORED NOTE THAT STATES NONE OF THE THREE FACTS is shown as written (audit, 2026-12-25). The card said "No ropework
+     notes yet. Nothing says what rope this needs" over a note that did (Mt. Hood's South Side: "Many parties climb unroped
+     because a rope team without protection on the steep chutes can turn one slip into a team fall..."), and the note
+     reached no screen. The three rows stay the rule wherever one of them can be read. */
+  const _note=route&&route.ropeNote?String(route.ropeNote).trim():"";
+  if(!any&&_note&&!["scrambling","hiking","scramble","hike","bouldering"].includes(route&&route.discipline as string))return <div data-ropework-note="" style={{background:C.card,borderRadius:12,padding:"12px 16px",border:`1px solid ${C.border}`,marginTop:12}}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:3,gap:12}}><CardHead>ROPEWORK</CardHead>{onEdit?<EditIconButton onClick={onEdit} title="Edit the ropework note"/>:null}</div><div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55,marginTop:6,overflowWrap:"anywhere"}}>{_note}</div></div>;
   if(!any)return (onEdit&&!["scrambling","hiking","scramble","hike","bouldering"].includes(route&&route.discipline as string))?<div style={{background:C.card,borderRadius:12,padding:"12px 16px",border:`1px solid ${C.border}`,marginTop:12}}><CardHead style={{marginBottom:6}}>ROPEWORK</CardHead><GapNote what="No ropework notes yet" why="Nothing says what rope this needs, whether the pitches link, or whether parties simul-climb." cta="Add ropework notes" onFix={onEdit}/></div>:null;
   const row=function(label: string,value?: string | null){return <div style={{display:"flex",gap:12,fontSize:12.5,lineHeight:1.55,marginTop:6}}><div style={{width:112,flexShrink:0,color:C.textMuted}}>{label}</div><div style={{color:C.textSub,wordBreak:"break-word",overflowWrap:"break-word",minWidth:0}}>{value||"Not stated"}</div></div>;};
   return <div style={{background:C.card,borderRadius:12,padding:"12px 16px",border:`1px solid ${C.border}`,marginTop:12}}>
