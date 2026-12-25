@@ -57,7 +57,7 @@ const LEGACY = { id: "aaaaaaaa-0000-4000-8000-000000000001", user_id: UID, route
 
 const table = [LEGACY];           // climb_logs
 const calls = [];                 // every write the app attempted: { m, id, body, at }
-const net_ = { slowInsertMs: 0, cutUpdates: false };
+const net_ = { slowInsertMs: 0, cutUpdates: false, cutInserts: false, loseReply: false };
 let seq = 1;
 const newId = () => "bbbbbbbb-0000-4000-8000-" + String(seq++).padStart(12, "0");
 
@@ -66,7 +66,9 @@ let server = null, browser = null;
 try {
   const port = await claimPort(5350);
   const base = `http://127.0.0.1:${port}/Climbing-App/`;
-  server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], { cwd: ROOT, stdio: "ignore", env: { ...process.env } });
+  // DIST=<folder>: a build made beforehand (npx vite build --outDir <folder>) loads in seconds, where the dev server
+  // takes a minute a page on a busy box
+  server = spawn(NPX, [...NPX_PRE, "vite", ...(process.env.DIST ? ["preview", "--outDir", process.env.DIST] : []), "--host", "127.0.0.1", "--port", String(port), "--strictPort"], { cwd: ROOT, stdio: "ignore", env: { ...process.env } });
   if (!(await waitForServer(base))) { console.error("dev server never came up"); process.exit(1); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 120000 });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
@@ -101,8 +103,12 @@ try {
       if (m === "POST") {
         calls.push({ m, body, at: Date.now() });
         if (net_.slowInsertMs) await sleep(net_.slowInsertMs);
+        if (net_.cutInserts) return route.abort("internetdisconnected");
+        const sent = Array.isArray(body) ? body[0] : body;
+        if (sent.id && table.some((r) => r.id === sent.id)) return route.fulfill({ status: 409, contentType: "application/json", body: JSON.stringify({ code: "23505", message: "duplicate key value violates unique constraint \"climb_logs_pkey\"" }) });
         const row = { id: newId(), created_at: new Date().toISOString(), fa_ascent: false, developed: false, ...(Array.isArray(body) ? body[0] : body) };
         table.push(row);
+        if (net_.loseReply) { net_.loseReply = false; return route.abort("connectionreset"); }
         return send([row], 201);
       }
       if (m === "PATCH") {
@@ -134,7 +140,7 @@ try {
   }, { label, scope });
   const head = () => page.evaluate((q) => { const d = document.querySelector(q); return d ? d.innerText.slice(0, 260) : ""; }, DLG);
   const waitHead = (re, ms) => page.waitForFunction(({ q, src }) => { const d = document.querySelector(q); return !!d && new RegExp(src).test(d.innerText.slice(0, 260)); }, { q: DLG, src: re.source }, { timeout: ms }).catch(() => {});
-  const openRoute = async (id) => { await page.goto(base + "?route=" + id, { waitUntil: "domcontentloaded" }); await page.waitForSelector('button[aria-label^="Log"]', { timeout: 90000 }).catch(() => {}); await sleep(2000); };
+  const openRoute = async (id) => { await page.goto(base + "?route=" + id, { waitUntil: "domcontentloaded" }); await page.waitForSelector('button[aria-label*="Log this climb"]', { timeout: 90000 }).catch(() => {}); await sleep(2000); };
   const writes = (m) => calls.filter((c) => c.m === m);
   const completedCount = async () => {
     await tap("Logbook"); await sleep(1200); await tap("Completed"); await sleep(1500);
@@ -147,7 +153,9 @@ try {
   const bodyText = await page.evaluate(() => document.body.innerText);
   must(!/Sign in to get notifications|View as guest/.test(bodyText), "the app treats the stored session as signed in");
   // a new account is shown the terms once; accept them as a climber would, so nothing sits over the pages below
-  await tap("I’m 18 or older — I accept"); await sleep(1200);
+  // (waited for: on a busy box it lands after the page, and then covered everything the probe tapped)
+  await page.waitForFunction(() => /18 or older — I accept/.test(document.body.innerText), null, { timeout: 45000 }).catch(() => {});
+  await tap("I’m 18 or older — I accept"); await page.waitForFunction(() => !/18 or older — I accept/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {}); await sleep(1200);
   const blocked = await page.evaluate(() => [...document.querySelectorAll('[role="dialog"]')].map((d) => d.getAttribute("aria-label") || d.innerText.slice(0, 40)));
   must(blocked.length === 0, `nothing is open over the climb's page (${blocked.join(" | ") || "no dialogs"})`);
 
@@ -195,8 +203,8 @@ try {
   net_.cutUpdates = true;
   const beforeCut = writes("PATCH").length;
   await page.fill(DLG + ' input[aria-label="Car-to-car time in hours"]', "9:30").catch(() => {});
-  await waitHead(/Not saved/, 15000);
-  must(/Not saved/.test(await head()), 'the form says "Not saved to your account yet"');
+  await waitHead(/Kept on this device/, 15000);
+  must(/Kept on this device/.test(await head()), 'the form says it is kept on this device');
   must(writes("PATCH").filter((c) => c.cut).length >= 1, "that update really was cut");
   const toasts = await page.evaluate(() => [...document.querySelectorAll('[role="status"],[role="alert"]')].map((x) => (x.textContent || "").trim()).filter((t) => /didn.t (save|reach)/i.test(t)));
   must(toasts.length === 0, `no toast was raised over the form for it (${toasts.length})`);
@@ -248,6 +256,70 @@ try {
   must(writes("DELETE").length === 1, `one delete went out (${writes("DELETE").length})`);
   const n3 = await completedCount();
   must(n3 === 2, `Completed still counts 2: no ghost of the deleted climb (${n3})`);
+
+  // ── F. logged with no signal, the app closed, opened again ──
+  console.log("\nF. logged with no signal; the app is closed and opened again");
+  const count = (id) => table.filter((r) => r.route_id === id).length, text = () => page.evaluate(() => document.body.innerText);
+  const KEPT = /Not in your account yet/, ice = "co_mt_belford_mt_belford_falls";
+  await openRoute(ice);
+  net_.cutInserts = true;
+  await tap("Log this climb"); await page.waitForSelector(DLG); await sleep(500);
+  await tap("Lead", DLG); await sleep(200); await tap("✓ Log it", DLG);
+  await waitHead(/Kept on this device/, 15000);
+  must(await tap("Done", DLG), "closed the form with nothing sent");
+  await sleep(1500);
+  await page.reload({ waitUntil: "domcontentloaded" }); await sleep(3500);
+  must(await completedCount() === 3, "the climb is still in Completed after the reload");
+  must(KEPT.test(await text()), "...marked as not in the account yet");
+  must(count(ice) === 0, "and it really is not there");
+  net_.cutInserts = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await page.waitForFunction(() => !/Not in your account yet/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+  must(count(ice) === 1, `it was sent by itself, once, when the signal came back (${count(ice)})`);
+  must(!KEPT.test(await text()), "the mark is gone");
+  await page.reload({ waitUntil: "domcontentloaded" }); await sleep(3500);
+  must(await completedCount() === 3 && count(ice) === 1, "and it is one climb after another reload");
+
+  // ── G. the insert lands but its answer is lost ──
+  console.log("\nG. the first save lands and its answer is lost");
+  const crag = "wa_just_enough", had = count(crag);
+  await openRoute(crag);
+  net_.loseReply = true;
+  await tap("Logged. Log this climb again"); await page.waitForSelector(DLG); await sleep(500);
+  await tap("Redpoint", DLG); await sleep(200); await tap("✓ Log it", DLG);
+  await waitHead(/Kept on this device/, 15000);
+  await waitHead(/\bSaved\b/, 25000);
+  must(/\bSaved\b/.test(await head()), "the retry was accepted");
+  must(count(crag) === had + 1, `one row, not two (${count(crag) - had})`);
+  const g = table[table.length - 1];
+
+  // ── H. a track attached, then removed ──
+  console.log("\nH. Remove track");
+  await tap("Photos and track", DLG); await sleep(700);
+  const gpx = (body) => ({ name: "day.gpx", mimeType: "application/gpx+xml", buffer: Buffer.from('<?xml version="1.0"?><gpx version="1.1">' + body + "</gpx>") });
+  const pick = (f) => page.setInputFiles(DLG + ' input[accept=".gpx"]', f);
+  const until = async (f) => { for (let i = 0; i < 40 && !f(); i++) await sleep(250); return f(); };
+  await pick(gpx("<trk><trkseg>" + [0, 1, 2].map((i) => `<trkpt lat="48.7${i}" lon="-121.8${i}"><ele>${1000 + i}</ele></trkpt>`).join("") + "</trkseg></trk>"));
+  must(await until(() => !!g.gpx_track), "the track was saved");
+  await pick(gpx("not a track")); await sleep(2500);
+  must(!!g.gpx_track && /Couldn’t read that GPX file, so it wasn’t attached/.test(await text()), "a file that cannot be read says so, and the good track stays");
+  must(await tap("Remove GPS track", DLG), "pressed Remove track");
+  must(await until(() => g.gpx_track === null), "the account no longer holds the track");
+
+  // ── I. answers the account would refuse ──
+  console.log("\nI. a cleared date, a rating taken back, an impossible rappel");
+  const day = g.date_climbed;
+  await tap("The climb", DLG); await sleep(600);
+  await page.fill(DLG + ' input[aria-label="Date climbed"]', ""); await sleep(300);
+  must(/Until you do, this is dated/.test(await text()), "a cleared date says which day the log keeps");
+  await tap("Rate 4 stars", DLG); must(await until(() => g.stars === 4), "rated 4 stars");
+  await tap("Rate 4 stars", DLG); must(await until(() => g.stars === null), "a second tap takes the rating back");
+  must(g.date_climbed === day, "the log keeps its day");
+  await tap("The descent", DLG); await sleep(600);
+  await page.fill(DLG + ' input[aria-label="Number of rappels"]', "900");
+  await page.fill(DLG + ' input[aria-label^="Longest rappel"]', "100"); 
+  must(await until(() => g.rappel_longest_m > 0) && g.rappel_count == null, `900 rappels is left out and the rest saves (${g.rappel_count}, ${g.rappel_longest_m} m)`);
+  await tap("Done", DLG); await sleep(800);
 
   must(pageErrors.length === 0, `no uncaught page errors${pageErrors.length ? " — " + pageErrors[0] : ""}`);
   console.log(`\n  writes seen: ${writes("POST").length} insert(s), ${writes("PATCH").length} update(s), ${writes("DELETE").length} delete(s)`);
