@@ -6,7 +6,7 @@ import { loadLeaflet, applyBaseLayer, BaseLayerToggle, LocateButton, useFollowMe
 import { C as APP_C, WpIcon, wpColor, wpDivIcon } from "../ClimbMatchCore.jsx";
 import { loadUnits } from "./units-pref";
 import { MIN_RECORDED_PTS } from "./track";
-import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
+import { FULL_PAD, POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
 import { M_PER_DEG, metresBetween } from "./geo.js";
 import { pathLenM, routeLeg } from "./trailRouting.js";
 
@@ -508,7 +508,7 @@ export default function TrailDrawMap({ start, end, pts, setPts, C, marks, title,
     </>
   );
   if (fullscreen) {
-    return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Draw the trail"} style={{ position: "fixed", inset: 0, zIndex: 10000, background: C.bg, padding: 12, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain" }}>
+    return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Draw the trail"} style={{ position: "fixed", inset: 0, zIndex: 10000, background: C.bg, padding: FULL_PAD, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 9 }}>
         <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title || "Draw the trail"}</span>
         <button onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>

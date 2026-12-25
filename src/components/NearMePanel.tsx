@@ -7,11 +7,11 @@ import type { Box } from "../ringLayout.ts";
 import { ClimberCtx } from "../../lib/climberCtx.js";
 import MapAreaClimbs from "./MapAreaClimbs.tsx";
 import type { RouteRowRoute } from "./RouteRow.tsx";
-import { applyBaseLayer, loadLeaflet, useFollowMe, searchPlaces, BaseLayerToggle, LocateButton, useOverlays, ViewToggle } from "../../lib/mapKit";
+import { applyBaseLayer, loadLeaflet, useFollowMe, searchPlaces, tipText, BaseLayerToggle, LocateButton, useOverlays, ViewToggle } from "../../lib/mapKit";
 import { discIconMarkup } from "../../lib/disciplines";
 import { M_PER_DEG, milesBetween } from "../../lib/geo.js";
 import { CHIP, BTN, SOLID_FILL } from "../../lib/buttonStyles.js";
-import { POP_CLOSE_MEDIA, POP_CLOSE, POP_BACK, POP_REMOVE } from "../../lib/popupChrome.js";
+import { POP_CLOSE_MEDIA, POP_CLOSE, POP_BACK, POP_REMOVE, FULL_PAD } from "../../lib/popupChrome.js";
 import { clickable } from "../../lib/clickable";
 import { createPortal } from "react-dom";
 import LoadingRows from "./LoadingRows.tsx";
@@ -105,6 +105,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   const movedRef = useRef(false), framedRef = useRef(false);
   const [ready, setReady] = useState(false);
   const [mapFail, setMapFail] = useState(false);
+  const [tries, setTries] = useState(0); // Try again after the map failed to load
   const [bounds, setBounds] = useState<NearMePanelBounds | null>(null);
   const [center, setCenter] = useState(center0 || null);
   const [baseLayer, setBaseLayer] = useState("street");
@@ -173,10 +174,18 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   const [shown, setShown] = useState(!focusPath);
   useEffect(() => { if (!shown && ready && fpDone && !fpPts.length) setShown(true); }, [shown, ready, fpDone, fpPts]);
   useEffect(() => { if (shown) return; const t = setTimeout(() => setShown(true), 2500); return () => clearTimeout(t); }, [shown]);
-  const { data, isLoading, error } = useNearbyAreas(bounds);
-  const nearbyAll: NearMePanelArea[] | undefined = data && data.rows;
+  const { data, isLoading, error, refetch } = useNearbyAreas(bounds);
+  // THE LAST ANSWER STAYS WHILE THE NEXT ONE LOADS. Each pan or zoom is a new read, and with nothing kept the list
+  // emptied to a loading bar and the page jumped on every move. What is kept is cut to what is in view below, so it
+  // never lists a place the map has left; and if the new read fails, the rings and rows already here stand.
+  const lastRef = useRef<NearMePanelArea[] | undefined>(undefined);
+  if (data) lastRef.current = data.rows as NearMePanelArea[];
+  const nearbyAll = lastRef.current;
   const typesOf = (a: NearMePanelArea) => Array.isArray(a.disciplines) ? a.disciplines : (a.dominant_discipline ? [a.dominant_discipline] : []);
   const nearby = useMemo(() => nearbyAll && (disc ? nearbyAll.filter(a => typesOf(a).includes(disc)) : nearbyAll), [nearbyAll, disc]);
+  const inBox = (a: NearMePanelArea) => !bounds || (a.lat >= bounds.minLat && a.lat <= bounds.maxLat && a.lng >= bounds.minLng && a.lng <= bounds.maxLng);
+  // What is IN VIEW: the read's box is a little wider than the map (snapBox), the list and its counts are the map's own.
+  const inView = useMemo(() => (nearby || []).filter(inBox), [nearby, bounds]); // eslint-disable-line react-hooks/exhaustive-deps -- inBox reads only bounds
   // The names a cluster can carry: every area above the rings in view, below the state. One id-keyed read.
   const ancIds = useMemo(() => ancestorIds((nearby || []).map(a => a.path || "").filter(Boolean)), [nearby]);
   const { data: ancNames } = useAreaNamesByIds(ancIds);
@@ -203,10 +212,10 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   useEffect(() => { setClimbsOpen({}); }, [pick]);
   const discsInView = useMemo(() => {
     const n: Record<string, number> = {};
-    (nearbyAll || []).forEach(a => typesOf(a).forEach(d => { n[d] = (n[d] || 0) + 1; }));
+    (nearbyAll || []).filter(inBox).forEach(a => typesOf(a).forEach(d => { n[d] = (n[d] || 0) + 1; }));
     if (disc && !n[disc]) n[disc] = 0; // keep the active chip on screen so it can be cleared
     return (Object.entries(n) as [NearMePanelDisc, number][]).sort((a, b) => b[1] - a[1]);
-  }, [nearbyAll, disc]);
+  }, [nearbyAll, disc, bounds]); // eslint-disable-line react-hooks/exhaustive-deps -- inBox reads only bounds
 
   const readBounds = (map: LeafletAny) => {
     try {
@@ -229,6 +238,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
       markRef.current = L.layerGroup().addTo(map);
       mapRef.current = map;
       setReady(true);
+      setMapFail(false);
       setMapObj(map);
       map.on("moveend", () => readBounds(map));
       map.on("dragstart", () => { movedRef.current = true; });
@@ -252,8 +262,16 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
     loadLeaflet(init, () => setMapFail(true));
     const ft = setTimeout(() => { if (!cancelled && !mapRef.current) setMapFail(true); }, 9000);
     return () => { cancelled = true; clearTimeout(ft); if (ro) ro.disconnect(); if (mapRef.current) { try { mapRef.current.remove(); } catch (e) { /* the map is gone or not laid out yet; nothing to update */ } mapRef.current = null; markRef.current = null; tileRef.current = null; placeMarkRef.current = null; } };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- builds the Leaflet map once; area type, base layer and centre are applied by their own effects and a rebuild would reset the view
+  }, [tries]); // eslint-disable-line react-hooks/exhaustive-deps -- builds the Leaflet map once, and again only when Try again is pressed after it failed; area type, base layer and centre are applied by their own effects and a rebuild would reset the view
   useEffect(() => { if (!mapRef.current) return; applyBaseLayer(mapRef.current, tileRef, baseLayer); }, [baseLayer]);
+  // THE LIST WORKS WITHOUT THE MAP. The read waits on the map's view, so when Leaflet could not load nothing was ever
+  // read, under a line promising "the nearest areas are listed below". With no map the box is drawn round the place the
+  // panel was opened on, or round the climber once they are found.
+  useEffect(() => {
+    if (!mapFail || ready || !center) return;
+    const d = areaType === "world" || areaType === "country" ? 10 : areaType === "state" ? 2.5 : 0.25;
+    setBounds({ minLat: center.lat - d, maxLat: center.lat + d, minLng: center.lng - d * 1.4, maxLng: center.lng + d * 1.4 });
+  }, [mapFail, ready, center, areaType]);
 
   // THE BULLSEYE on the area you came from. A crag or a peak: on its own coordinate. An area that holds others
   // (a region, a canyon, a range): on the middle of its climbs, weighted by their counts. A region's own point
@@ -346,7 +364,10 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
     }
     const size = map.getSize();
     const under = (a: NearMePanelArea) => !!focusPath && !!a.path && (a.path === focusPath || a.path.startsWith(focusPath + "."));
-    const pts = nearby.filter(a => a.lat != null && a.lng != null).map(a => { const pt = map.latLngToContainerPoint([a.lat, a.lng]); return { a, x: pt.x, y: pt.y, climbs: a.route_count || 0, path: a.path || "", name: a.name || "", side: under(a) ? 1 : 0 }; });
+    const pts = nearby.filter(a => a.lat != null && a.lng != null).map(a => { const pt = map.latLngToContainerPoint([a.lat, a.lng]); return { a, x: pt.x, y: pt.y, climbs: a.route_count || 0, path: a.path || "", name: a.name || "", side: under(a) ? 1 : 0 }; })
+      // Only what the map shows, and a ring's width past its edge: the read reaches further, and an area in view must never
+      // be folded into a ring that sits off the map.
+      .filter(p => p.x > -CLUSTER_PX && p.y > -CLUSTER_PX && p.x < size.x + CLUSTER_PX && p.y < size.y + CLUSTER_PX);
     const rings = layoutRings(pts, { clusterPx: CLUSTER_PX, nameOf: id => (ancNames as Record<string, string> | undefined)?.[id], avoid, width: size.x, height: size.y });
     rings.forEach(ring => {
       const areas = ring.areas, n = areas.length;
@@ -360,17 +381,16 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
       const at = n === 1 ? { lat: areas[0].lat, lng: areas[0].lng } : map.containerPointToLatLng([ring.x, ring.y]);
       const lat = at.lat, lng = at.lng;
       const mk = L.marker([lat, lng], { icon: L.divIcon({ html, className: "", iconSize: [box, box], iconAnchor: [box / 2, box / 2] }), zIndexOffset: isFocus ? 500 : dim ? -500 : 0 });
-      const safe = (t: string) => t.replace(/[<>&]/g, "");
       if (n === 1) {
         const a = areas[0];
         // MP's hover card: the name in bold, then the count.
-        mk.bindTooltip("<b>" + safe(a.name || "") + "</b><br>" + a.route_count + " climb" + (a.route_count !== 1 ? "s" : "") + (wl ? "<br>" + onList(wl) : ""), { direction: "top" });
+        mk.bindTooltip("<b>" + tipText(a.name) + "</b><br>" + a.route_count + " climb" + (a.route_count !== 1 ? "s" : "") + (wl ? "<br>" + onList(wl) : ""), { direction: "top" });
         named(mk, a.name + ", " + a.route_count + " climb" + (a.route_count !== 1 ? "s" : "") + (wl ? ", " + onList(wl) : ""));
         mk.on("click", () => setPick({ areas: [a], cluster: false }));
       } else {
         // A cluster is one ring for all its areas, as MP's parent-area ring is: their climbs added up, under
         // the name of the area they share.
-        mk.bindTooltip("<b>" + safe(ring.name) + "</b><br>" + n + " areas · " + ring.climbs + (ring.climbs === 1 ? " climb" : " climbs") + (wl ? "<br>" + onList(wl) : "") + "<br>" + tx("Tap to zoom in"), { direction: "top" });
+        mk.bindTooltip("<b>" + tipText(ring.name) + "</b><br>" + n + " areas · " + ring.climbs + (ring.climbs === 1 ? " climb" : " climbs") + (wl ? "<br>" + onList(wl) : "") + "<br>" + tx("Tap to zoom in"), { direction: "top" });
         named(mk, ring.name + ", " + n + " areas, " + ring.climbs + (ring.climbs === 1 ? " climb" : " climbs") + (wl ? ", " + onList(wl) : "") + tx(", tap to zoom in"));
         mk.on("click", () => {
           setPick({ areas, cluster: true });
@@ -379,7 +399,9 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
       }
       grp.addLayer(mk);
     });
-  }, [ready, nearby, wlByArea, ancNames]); // eslint-disable-line react-hooks/exhaustive-deps -- markers are redrawn when the map is ready, the nearby list changes, your list's counts or the shared areas' names arrive; theme colours, the focus and the area type are fixed for this panel's life
+    // `bounds`: rings share and split by their distance ON SCREEN, so every zoom lays them out again. Close in, a zoom
+    // asks for the same rows as before, and the shared rings used to stay shared however far in you went.
+  }, [ready, nearby, bounds, wlByArea, ancNames]); // eslint-disable-line react-hooks/exhaustive-deps -- markers are redrawn when the map is ready, the nearby list or the view changes, your list's counts or the shared areas' names arrive; theme colours, the focus and the area type are fixed for this panel's life
 
   // Live, and refining: see useFollowMe in lib/mapKit.jsx. Only the FIRST fix re-centres the
   // nearby list -- re-querying on every step of a walk would refetch for nothing.
@@ -403,7 +425,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   // near me"). It used to centre on the climber only when the browser said location was ALREADY
   // granted; a phone that still had to ask (Safari answers "prompt" most days) stayed on the whole
   // country until a second press on "Me". The tap now requests the position itself, once per tap.
-  useEffect(() => { if (ready && autoLocate) me.locate(); }, [ready, autoLocate]); // eslint-disable-line react-hooks/exhaustive-deps -- once per Near me tap, when the map is ready; me is a per-render hook result
+  useEffect(() => { if ((ready || mapFail) && autoLocate) me.locate(); }, [ready, mapFail, autoLocate]); // eslint-disable-line react-hooks/exhaustive-deps -- once per Near me tap, when the map is ready (or has failed: the list still needs the position); me is a per-render hook result
 
   const goToPlace = (p: NearMePanelPlace) => {
     const L = window.L, map = mapRef.current;
@@ -413,7 +435,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
       if (p.bbox) map.fitBounds(p.bbox, { maxZoom: 13 }); else map.setView([p.lat, p.lng], 12);
       if (placeMarkRef.current) map.removeLayer(placeMarkRef.current);
       const html = "<div style='width:16px;height:16px;border-radius:50%;background:" + C.actionSolid + ";border:3px solid #fff;box-shadow:0 0 0 4px " + C.actionSolid + "55,0 2px 7px rgba(0,0,0,0.6);'></div>";
-      placeMarkRef.current = L.marker([p.lat, p.lng], { icon: L.divIcon({ html, className: "", iconSize: [16, 16], iconAnchor: [8, 8] }), zIndexOffset: 1000 }).bindTooltip(p.name, { direction: "top", permanent: true }).addTo(map);
+      placeMarkRef.current = L.marker([p.lat, p.lng], { icon: L.divIcon({ html, className: "", iconSize: [16, 16], iconAnchor: [8, 8] }), zIndexOffset: 1000 }).bindTooltip(tipText(p.name), { direction: "top", permanent: true }).addTo(map);
     } catch (e) { /* the map is gone or not laid out yet; nothing to update */ }
   };
   const findPlace = (e?: FormEvent) => {
@@ -440,17 +462,24 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   const here = me.at;
   const viewCenter = useMemo(() => bounds ? { lat: (bounds.minLat + bounds.maxLat) / 2, lng: (bounds.minLng + bounds.maxLng) / 2 } : center, [bounds, center]);
   const sorted = useMemo(() => {
-    if (!nearby) return [];
     const from = here || viewCenter;
-    const withDist = nearby.map(a => ({ ...a, _key: from ? milesBetween(from, a) : 1e9, _mi: here ? milesBetween(here, a) : null }));
+    const withDist = inView.map(a => ({ ...a, _key: from ? milesBetween(from, a) : 1e9, _mi: here ? milesBetween(here, a) : null }));
     return withDist.sort((a, b) => a._key - b._key).slice(0, 60);
-  }, [nearby, viewCenter, here]);
+  }, [inView, viewCenter, here]);
+  // The Snow layer lists the satellite passes over what the map SHOWS, not over where it opened: after a pan to another
+  // range it offered the first one's dates, blank here. Quarter-degree steps, so a small pan asks nothing; none for a
+  // view wider than one pass, which gets the daily picture.
+  const snowAt = useMemo(() => !bounds || bounds.maxLat - bounds.minLat > 3 || !viewCenter ? null : { lat: Math.round(viewCenter.lat * 4) / 4, lng: Math.round(viewCenter.lng * 4) / 4 }, [bounds, viewCenter]);
+  const clearPlace = () => {
+    setPlaceQ(""); setPlace({ busy: false, err: "", alts: [] });
+    if (placeMarkRef.current && mapRef.current) { try { mapRef.current.removeLayer(placeMarkRef.current); } catch (e) { /* the map is gone; nothing to remove */ } placeMarkRef.current = null; }
+  };
   const discChip = (k: NearMePanelDisc | null, label: string, on: boolean) => <button key={k || "all"} onClick={() => setDisc(k)} aria-pressed={on} style={{ ...CHIP, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0 }}>{label}</button>;
 
   const searchUI = (
     <>
         <form onSubmit={findPlace} role="search" style={{ display: "flex", gap: 8, marginBottom: place.err || place.alts.length ? 4 : 8 }}>
-          <div style={{ position: "relative", flex: 1, minWidth: 0 }}><input type="search" value={placeQ} onChange={e => setPlaceQ(e.target.value)} placeholder="Go to a town, county or zip/postal code" aria-label="Go to a town, county or zip/postal code" enterKeyHint="search" style={{ width: "100%", boxSizing: "border-box", padding: "12px 40px 12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 16 }} />{placeQ ? <button type="button" onClick={() => setPlaceQ("")} aria-label="Clear search" style={{ ...POP_REMOVE, position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)" }}>✕</button> : null}</div>
+          <div style={{ position: "relative", flex: 1, minWidth: 0 }}><input type="search" value={placeQ} onChange={e => setPlaceQ(e.target.value)} placeholder="Town, county or zip/postal code" aria-label="Go to a town, county or zip/postal code" enterKeyHint="search" style={{ width: "100%", boxSizing: "border-box", padding: "12px 40px 12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 16 }} />{placeQ ? <button type="button" onClick={clearPlace} aria-label="Clear search" style={{ ...POP_REMOVE, position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)" }}>✕</button> : null}</div>
           <button type="submit" disabled={!placeQ.trim() || place.busy} style={{ ...BTN, ...SOLID_FILL(C), color:C.onSolid, border: "none", flexShrink: 0, opacity: !placeQ.trim() || place.busy ? 0.6 : 1 }}>{place.busy ? "Finding…" : "Go"}</button>
         </form>
         {place.err ? <div role="status" style={{ color: C.red, fontSize: 12, marginBottom: 8 }}>{place.err}</div> : null}
@@ -465,13 +494,14 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   const mapBox = (
     <div style={{ position: "relative", flex: fullscreen ? 1 : "none", minHeight: 0 }}>
       <div ref={mapDiv} style={{ width: "100%", height: fullscreen ? "100%" : 260, borderRadius: 12, overflow: "hidden", background: C.surface, opacity: shown ? 1 : 0 }} />
-      {!ready || !shown ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: C.textMuted, fontSize: 12.5, pointerEvents: "none", textAlign: "center", padding: 16 }}>{mapFail ? "Map couldn't load — the nearest areas are listed below." : "Loading map…"}</div> : null}
-      <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} snow snowAt={center} overlays={overlays} keyLeft={54 /* past the zoom buttons, bottom left here */} on3d={ready && bounds ? () => setView3d(true) : undefined} />
+      {!ready || !shown ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: C.textMuted, fontSize: 12.5, pointerEvents: "none", textAlign: "center", padding: 16, flexDirection: "column", gap: 8 }}>{mapFail && !ready ? <><span>{"Map couldn't load. Check your connection." + (center ? " The areas here are still listed below." : "")}</span><button type="button" onClick={() => { setMapFail(false); setTries(n => n + 1); }} style={{ ...BTN, border: "1px solid " + C.border, background: C.card, color: C.blue, pointerEvents: "auto" }}>Try again</button></> : "Loading map…"}</div> : null}
+      {/* No map, no layers to pick and nothing to enlarge: over the message they covered its words. */}
+      {mapFail && !ready ? null : <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} snow snowAt={snowAt} overlays={overlays} keyLeft={54 /* past the zoom buttons, bottom left here */} on3d={ready && bounds ? () => setView3d(true) : undefined} />}
       {/* ⤢ to go full screen and ✕ to leave it, in the SAME spot on the map, so the way out is where the
           way in was (owner, 2026-10-24: "Exit full screen is a little hidden on the map"). Drawn OPAQUE, with a
           shadow: the translucent fill let the circles beneath show through it. Full screen also has
           ← Back in its title row. */}
-      <button onClick={() => setFullscreen(f => !f)} aria-label={fullscreen ? "Exit full screen" : "Full screen"} title={fullscreen ? "Exit full screen" : "Full screen"} style={Object.assign({}, POP_CLOSE_MEDIA, { position: "absolute", top: 10, right: 10, zIndex: 1000, background: C.surface, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" })}>{fullscreen ? "✕" : "⤢"}</button>
+      {mapFail && !ready && !fullscreen ? null : <button onClick={() => setFullscreen(f => !f)} aria-label={fullscreen ? "Exit full screen" : "Full screen"} title={fullscreen ? "Exit full screen" : "Full screen"} style={Object.assign({}, POP_CLOSE_MEDIA, { position: "absolute", top: 10, right: 10, zIndex: 1000, background: C.surface, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" })}>{fullscreen ? "✕" : "⤢"}</button>}
       {/* WHERE AM I, on the map itself, as the route map has it: bottom-right, above the tile
           credit, in full screen too. It used to be a full-width button above the map, which full
           screen hid. */}
@@ -514,6 +544,19 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
     </section>
   ) : null;
   const errUI = geoErr ? <div role="status" style={{ color: me.asking ? C.textMuted : C.red, fontSize: 12, marginTop: 6 }}>{geoErr}</div> : null;
+  const readErr = <div role="alert" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "4px 12px", marginBottom: 8 }}>
+    <span style={{ color: sorted.length ? C.textMuted : C.red, fontSize: 12.5, flex: "1 1 180px" }}>{sorted.length ? "Couldn't read this view just now. Showing the areas already loaded." : "Couldn't load the areas here. Check your connection."}</span>
+    <button type="button" onClick={() => { refetch(); }} style={{ ...BTN, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>Try again</button>
+  </div>;
+  // The areas in view, and whether that is all of them: past 500 the read is the busiest 500 (`capped`).
+  const word = disc ? (DL[disc] || disc).toLowerCase() + " areas" : "areas";
+  const capped = !!data && data.capped, where = ready ? " in view" : " around here", more = ready ? ". Zoom in to see more." : ".";
+  const countLine = !data || !sorted.length ? "" : capped
+    ? "Showing " + (sorted.length < inView.length ? sorted.length + " of " : "") + "the busiest " + inView.length + " " + word + where + (!disc && data.total != null ? " (" + data.total.toLocaleString() + " in all)" : "") + more
+    : inView.length > sorted.length ? "Showing the " + sorted.length + " nearest " + (here ? "you" : "the middle of the map") + " of " + inView.length + " " + word + where + more : "";
+  const emptyLine = isLoading || !bounds || sorted.length || error ? "" : disc && (nearbyAll || []).some(inBox) ? "No " + (DL[disc] || disc).toLowerCase() + tx(" areas in view — pan, zoom out, or tap All.") : "No climbs in view. Pan or zoom out to see more.";
+  // In full screen the type buttons are away with the list, so a filter still on says so.
+  const statusLine = emptyLine || (disc ? "Showing " + word + " only." : "");
   const title = "Map" + (name ? " · " + name : "");
   // The areas in view (type filter applied), busiest first, as 3D pins: each opens its area.
   const view3dEl = view3d && bounds ? (
@@ -539,7 +582,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
           element around `mapBox` in full screen would make React unmount the map's div, and with it
           the Leaflet map, every time the climber went in or out. */}
       {hostRef.current ? createPortal(
-        <div role={fullscreen ? "dialog" : undefined} aria-modal={fullscreen ? "true" : undefined} aria-label={fullscreen ? title : undefined} style={fullscreen ? { position: "fixed", inset: 0, zIndex: 9700, background: C.bg, padding: "calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px)", display: "flex", flexDirection: "column" } : { position: "relative" }}>
+        <div role={fullscreen ? "dialog" : undefined} aria-modal={fullscreen ? "true" : undefined} aria-label={fullscreen ? title : undefined} style={fullscreen ? { position: "fixed", inset: 0, zIndex: 9700, background: C.bg, padding: FULL_PAD, display: "flex", flexDirection: "column" } : { position: "relative" }}>
           {/* The title row clears the notch (safe-area-inset-top): the page is viewport-fit=cover, so
               with a flat 12px it sat under the phone's status bar and the ✕ was hidden until you
               looked for it (owner, 2026-10-24). ← Back leads, as on every other screen. */}
@@ -553,14 +596,15 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
           {mapBox}
           {pickUI}
           {errUI}
+          {/* Full screen hides the list, and with it every line that says a read failed or found nothing. */}
+          {fullscreen && !pick ? (error ? <div style={{ marginTop: 6 }}>{readErr}</div> : statusLine ? <div role="status" style={{ color: C.textMuted, fontSize: 12, marginTop: 6 }}>{statusLine}</div> : null) : null}
         </div>, hostRef.current) : null}
       {!fullscreen ? (
         <>
-          <div style={{ fontSize: 11.5, color: C.textMuted, marginBottom: 8 }}>{"Pan or zoom the map, or type a town above, to see areas anywhere else." + (me.acc != null ? " The green dot is you." : "")}</div>
-          {!center && !bounds ? <div style={{ color: C.textMuted, fontSize: 12.5, marginBottom: 8 }}>{tx('Tap "Me" on the map to find climbs near you.')}</div> : null}
-          {error && !sorted.length ? <div style={{ color: C.red, fontSize: 12.5 }}>Couldn't load nearby areas — check your connection and try again.</div> : null}
-          {error && sorted.length ? <div style={{ color: C.textMuted, fontSize: 12.5 }}>Couldn't refresh just now — showing the areas from your last load.</div> : null}
-          {isLoading && bounds ? <LoadingRows C={C} label="Loading nearby climbs…"/> : null}
+          <div style={{ fontSize: 11.5, color: C.textMuted, marginBottom: 8 }}>{ready ? "Pan or zoom the map, or type a town above, to see areas anywhere else." + (me.acc != null ? " The green dot is you." : "") : ""}</div>
+          {!center && !bounds && ready ? <div style={{ color: C.textMuted, fontSize: 12.5, marginBottom: 8 }}>{tx('Tap "Me" on the map to find climbs near you.')}</div> : null}
+          {error ? readErr : null}
+          {isLoading && bounds && !sorted.length ? <LoadingRows C={C} label="Loading nearby climbs…"/> : null}
           {discsInView.length > 1 || disc ? (
             <div style={{ marginBottom: 8 }}>
               <div role="group" aria-label="Filter areas by type of climbing" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 }}>
@@ -570,8 +614,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
               <div style={{ fontSize: 11, color: C.textMuted, marginTop: 2 }}>Shows areas with at least one climb of that type — on the map too.</div>
             </div>
           ) : null}
-          {data && data.total != null && !disc && data.total > sorted.length ? <div style={{ color: C.textMuted, fontSize: 11.5, marginBottom: 8 }}>{"Showing the busiest " + sorted.length + " of " + data.total + " areas in view — zoom in to see more."}</div> : null}
-          {disc && ((nearby as unknown[]).length > sorted.length || (data && (data.total as number) > (nearbyAll as unknown[]).length)) ? <div style={{ color: C.textMuted, fontSize: 11.5, marginBottom: 8 }}>{"Showing " + sorted.length + " " + (DL[disc] || disc).toLowerCase() + (sorted.length === 1 ? " area" : " areas") + " — zoom in to see more."}</div> : null}
+          {countLine ? <div style={{ color: C.textMuted, fontSize: 11.5, marginBottom: 8 }}>{countLine}</div> : null}
           {sorted.map(a => (
             <div key={a.id} {...clickable(() => onOpenArea(a))} style={{ background: C.card, border: "1px solid " + (wlByArea[a.id] ? C.amber : C.border), borderRadius: 12, padding: "12px 12px", marginBottom: 8, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
               <span style={{ minWidth: 0 }}>
@@ -581,7 +624,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
               <span style={{ color: C.textMuted, fontSize: 12 }}>{a._mi != null ? fmtMi(a._mi) + " · " : ""}{a.route_count} climb{a.route_count !== 1 ? "s" : ""}</span>
             </div>
           ))}
-          {!isLoading && bounds && !sorted.length && !error ? <div style={{ color: C.textMuted, fontSize: 12.5 }}>{disc && nearbyAll && nearbyAll.length ? "No " + (DL[disc] || disc).toLowerCase() + tx(" areas in view — pan, zoom out, or tap All.") : "No climbs in view. Pan or zoom out to see more."}</div> : null}
+          {emptyLine ? <div style={{ color: C.textMuted, fontSize: 12.5 }}>{emptyLine}</div> : null}
         </>
       ) : null}
     </div>

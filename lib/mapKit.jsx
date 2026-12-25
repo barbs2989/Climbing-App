@@ -112,9 +112,10 @@ function fetchSnowPasses(lat, lng) {
 function useSnowPasses(at, active) {
   const lat = at && at.lat != null ? Number(at.lat) : null, lng = at && at.lng != null ? Number(at.lng) : null;
   const [res, setRes] = useState(null);
+  // `fellBack`: the catalogue did not answer, so this list is not the place's own passes.
   useEffect(() => {
     if (!active) return undefined;
-    if (lat == null || lng == null || !isFinite(lat) || !isFinite(lng)) { setRes({ list: viirsPasses(), fellBack: true }); return undefined; }
+    if (lat == null || lng == null || !isFinite(lat) || !isFinite(lng)) { setRes({ list: viirsPasses(), fellBack: false }); return undefined; }
     let live = true;
     setRes(null);
     fetchSnowPasses(lat, lng).then(
@@ -336,6 +337,14 @@ function tuneLeaflet() {
 export function loadLeaflet(onReadyRaw, onError) {
   const onReady = () => { tuneLeaflet(); onReadyRaw(); };
   if (window.L) { onReady(); return; }
+  // A LOAD THAT FAILED IS TRIED AGAIN by the next map that opens. The failed script tag used to stay on the page and
+  // every later map was told "failed" from it, so one map opened with no signal left every map in the app dead
+  // until the app was reloaded.
+  const old = document.getElementById("leaflet-js");
+  if (old && old.dataset.state && old.dataset.state !== "loading") {
+    old.remove();
+    const css = document.getElementById("leaflet-css"); if (css) css.remove();
+  }
   if (!document.getElementById("leaflet-css")) {
     const lk = document.createElement("link");
     lk.id = "leaflet-css"; lk.rel = "stylesheet";
@@ -364,18 +373,6 @@ export function loadLeaflet(onReadyRaw, onError) {
     // rather than breaking the page. Verified by injecting a bad hash, not assumed.
     sc.onerror = () => { sc.dataset.state = "error"; if (onError) onError(); };
     document.body.appendChild(sc);
-  } else if (sc.dataset.state === "error") {
-    // Already failed once. Report it NOW rather than attaching a listener to an event
-    // that has been and gone — that path left the caller waiting on its own timeout
-    // (9s in NearMePanel) before it could even say the map was unavailable, and left
-    // any caller without a timeout stuck on "Loading map…" forever.
-    if (onError) onError();
-  } else if (sc.dataset.state === "loaded") {
-    // Settled successfully, but `window.L` was falsy at the top of this call — the CDN
-    // answered 200 with something that is not Leaflet (a captive portal or an error
-    // page both do this). Neither event will fire again, so treat it as a failure
-    // instead of hanging.
-    if (onError) onError();
   } else {
     sc.addEventListener("load", () => { if (window.L) onReady(); else if (onError) onError(); });
     if (onError) sc.addEventListener("error", onError);
@@ -386,6 +383,11 @@ export function loadLeaflet(onReadyRaw, onError) {
 // tearing the whole map down — preserves pan/zoom/markers/geolocation state,
 // which matters most for WaypointMapPicker (don't lose a precise pick) and
 // NearMePanel (don't refire a network refetch on every toggle tap).
+// Leaflet draws a tooltip's text as HTML. Names typed by climbers, or read from OpenStreetMap and the fire services, go
+// through here first.
+const TIP_ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+/** @param {unknown} t @returns {string} */
+export const tipText = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => TIP_ESC[c]);
 // The tile credit's own control, once per map. Every map is built with attributionControl:false (Leaflet's default
 // prefix links Leaflet itself, which its BSD licence does not require); Leaflet then shows the credit of every layer
 // on the map -- the base layer's, and the slope overlay's while it is on. A map that builds its first layer itself
@@ -446,13 +448,15 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, over
   const pick = snow ? snowPick(baseLayer) : null;
   const passes = useSnowPasses(snowAt, !!pick);
   const list = passes ? passes.list : null;
-  const hasPick = !!pick, pickP = pick ? pick.p : null;
-  // Bare "snow" becomes a real pass as soon as the list is in.
+  const hasPick = !!pick, pickP = pick ? pick.p : null, pickDate = pick ? pick.date : null, fellBack = !!passes && passes.fellBack;
+  // Bare "snow" becomes a real pass as soon as the list is in. So does a pass that never flew over the place the map has
+  // been moved to: its tiles there are blank. Not when the list is only the fallback, which cannot say.
   useEffect(() => {
-    if (!hasPick || pickP || !list || !list.length) return;
+    if (!hasPick || !list || !list.length) return;
+    if (pickP && (fellBack || list.some((x) => x.p === pickP && x.date === pickDate))) return;
     const clear = list.find((x) => x.cloud != null && x.cloud <= SNOW_DEFAULT_MAX_CLOUD);
     setBaseLayer(snowKey(clear || list[0]));
-  }, [hasPick, pickP, list, setBaseLayer]);
+  }, [hasPick, pickP, pickDate, list, fellBack, setBaseLayer]);
   // Stepping is by DATE, not by index, so a key chosen before a remount still steps correctly.
   const older = pick && pick.p && list ? list.find((x) => x.date < pick.date) : null;
   const newer = pick && pick.p && list ? list.filter((x) => x.date > pick.date).pop() : null;
@@ -633,6 +637,13 @@ export function useFollowMe(mapRef, { C, zoom = 15, onFix } = {}) {
     else if (zoomPendingRef.current && autoRef.current && fix.acc <= FIX_GOOD_M) { zoomPendingRef.current = false; map.setView(ll, Math.max(map.getZoom(), zoom)); }
     else if (autoRef.current) map.panTo(ll, { animate: true });
   };
+  // THE DOT SURVIVES A REBUILT MAP. Full screen builds a new map on most of them, and the dot came back only with the
+  // next reading, which a phone lying still or a laptop may not send for minutes. Runs after every render: a rebuilt
+  // map is a ref, and its host always renders when one is ready.
+  useEffect(() => {
+    const c = curRef.current, e = estRef.current;
+    if (c && e && mapRef.current && hookedRef.current && hookedRef.current !== mapRef.current) draw({ ...c, lat: e.lat, lng: e.lng }, false);
+  });
   // Centre on a fix. A GPS-grade one zooms in; a coarse one (wifi / tower) frames its whole ring, and
   // the map zooms in when the first GPS-grade reading lands -- not street level on a 1 km guess.
   const frame = (map, ll, acc) => {

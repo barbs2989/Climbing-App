@@ -302,6 +302,15 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   list is the answer: the zoomed view refetches and re-clusters, and areas on one spot never separate. A single pin's card over the
   map is gone (owner note 2026-10-24: "I would prefer if the climbs showed up in list view below the map"). It keeps the SAME Leaflet map: the map renders through a portal into a host div the panel owns, and only
   that div moves, into `document.body` and back into the inline slot, so markers, zoom, pan and the dot survive the round trip (2026-10-23).
+  **Reading the view** (audit, 2026-12-25): each pan or zoom reads the view's box grown to the next 0.01 degrees (`snapBox`, `lib/geo.js`), and the
+  list, its type counts and its "Showing..." line are then cut to what is really in view. The last areas stay on screen while the next read runs, and if it
+  fails, with a line saying so and *Try again*. Rings are laid out again on every zoom, so shared rings always split as you go in. The line says
+  *the 60 nearest you / the middle of the map*, or *the busiest 500* once the read is capped. Full screen shows the failed-read and nothing-in-view
+  lines too, and says when a type filter is still on. The Snow layer lists the passes over what the map shows, not over where it opened (none over a view wider than 3 degrees, which gets the
+  daily picture). If the map library cannot load, the areas round the place (or round you) are still listed, with *Try again* on the map.
+- **Every full-screen map** (route, area, Getting there, 3D, trail drawer, pin picker, Fire) clears the notch and home bar (`FULL_PAD`, `lib/popupChrome.js`) and
+  closes on Escape. The route map and Getting there keep the view you had zoomed to when they go in and out of full screen, and your dot is redrawn at once
+  (`useFollowMe`). A failed map download is tried again by the next map that opens (`loadLeaflet`). Guard: `check:map-kit`.
 - **Fire map** (`FireMap`, `lib/FireMap.jsx`; data in `lib/fire.js`): opens from an area page below the state (a range, peak, crag or wall — never a world, country or state page, the first screen after the picker; the seed-path card in `ClimbMatch.jsx` follows the same rule) and a route's Safety tab. Layers, each a chip:
   Fires (WFIGS incident points — the point of ORIGIN, coloured by containment, sized by acres), Perimeters, Red flag (NWS fire-weather
   zones) and **Heat** (`useHeat`: VIIRS satellite detections from the last 48 h, newer brighter, drawn at their real ~375 m footprint
