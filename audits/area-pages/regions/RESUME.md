@@ -108,8 +108,13 @@ strip are formation-only, so a region needs only `blurb`.
 - PARENT PINS 2026-12-24 (owner said yes): 37 parents pinned at an average that fell outside their own contents moved to the page's pin or the
   federal name (flag-fixes/plan-2026-12-24-parent-pins.json; undo records/undo/parent-pins-*). Every averaged parent (2,950) was tested with
   tools/census-averaged-parents.cjs. The rest are genuinely wide regions, or their page and contents disagree: left alone.
-- OPEN: 47 inner areas pinned >50 km from tightly grouped siblings (tools/census-far-children.cjs; co_the_vault 18,506 km, co_dihedrals 1,284 km).
-  These far pins are what dragged the averages. Candidates to read, not changed.
+- FAR PINS 2026-12-24 (owner said yes): the 47 inner areas pinned >50 km from tightly grouped siblings (tools/census-far-children.cjs) all read.
+  34 moved, 1 cleared (ky_parking_lot), 12 were right. Where the NEIGHBOURS were wrong instead they were fixed too (19 areas, plus vt_red_light_district):
+  flag-fixes/plan-2026-12-24-far-pins.json. Then 16 group pins those had dragged off: plan-2026-12-24-far-pins-parents.json. Undo: records/undo/far-pins-*.
+  Right as they are, do not "fix": the 4 Mooner's Hollow boulders (St. Francois State Park) in mo_em_closed; their siblings are at Lost Hill Lake.
+- OPEN: 204 inner areas (805 climbs) sit on a WIDE region's or state's pin and were missed by the 535 sweep; the biggest group is 69 under Southwest
+  Virginia. The other ~1,000 matches are small crags sharing one pin, which is fine. Candidates to read, not changed. ky_the_oasis: 7 areas sit about
+  400 m from central Bowling Green, probably a region pin; no location found.
 - 2026-12-24: co_eldorado_canyon_state_park and co_beige_tube_area_the_narrows put back to our text (someone had added access text /
   a named source; no ledger row says who). Undo file: rollbacks/rollback-two-restore-2026-12-24.json.
 - DB write DONE 2026-12-24: 86 written, VERIFIED 86 of 86 live. Three SummitPost-sourced entries were first refused as unread: SummitPost
