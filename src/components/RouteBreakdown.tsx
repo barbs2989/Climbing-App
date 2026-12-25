@@ -164,7 +164,7 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
         return <div key={r._i} data-kind={r._kind} data-label={isPitch?("P"+r._badge+(r._title?" "+r._title:"")):r._label} id={isPitch?("pitch-"+r._pIdx):undefined} style={{display:"flex",gap:12,scrollMarginTop:"80px"}}>
           <div style={{display:"flex",flexDirection:"column",alignItems:"center",flexShrink:0}}>
             <div aria-hidden="true" data-rope-knot="" style={{minWidth:isPitch?32:24,height:24,boxSizing:"border-box",padding:isPitch?"0 4px":0,marginTop:12,borderRadius:12,background:r.crux?C.amberBg:C.card,border:"2px solid "+(r.crux?C.amber:(isPitch?C.brand:C.borderHi)),display:"flex",alignItems:"center",justifyContent:"center",fontFamily:FONT_MONO,fontSize:11,fontWeight:600,color:r.crux?C.amber:(isPitch?C.text:C.textSub)}}>{isPitch?("P"+r._badge):r._seq}</div>
-            {last?null:<div data-rope="" style={{flex:1,width:2,background:C.brand,minHeight:14,marginBottom:-12}}/>}
+            {last?null:<div data-rope="" style={{flex:1,width:2,background:C.brand,minHeight:14,marginBottom:-10}}/>}
           </div>
           <div style={{flex:1,minWidth:0,paddingBottom:last?0:8}}>
             <div {...(hasMore?clickable(function(){setOpen(isOpen?null:r._i);}):{})} aria-expanded={hasMore?isOpen:undefined}  style={{padding:"8px 12px",minHeight:44,boxSizing:"border-box",display:"flex",flexDirection:"column",justifyContent:"center",cursor:hasMore?"pointer":"default"}}>

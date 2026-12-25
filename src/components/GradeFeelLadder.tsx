@@ -37,7 +37,7 @@ export default function GradeFeelLadder({ grade, value, onChange, C }: GradeFeel
             return (
               <button key={o[0]} type="button" aria-pressed={on} onClick={function () { onChange(on ? null : o[0]); }} style={{ position: "relative", background: "transparent", border: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", alignItems: "center", cursor: "pointer", fontFamily: "inherit", color: on ? C.text : C.textSub }}>
                 <span aria-hidden="true" style={{ marginTop: 8, width: on ? 4 : 2, height: 48, background: on ? C.brand : C.field, borderRadius: 2 }} />
-                {on ? <span aria-hidden="true" style={{ position: "absolute", top: 22, left: "50%", width: 20, height: 20, marginLeft: -12, boxSizing: "border-box", borderRadius: "50%", background: C.card, border: "4px solid " + C.brand, animation: "cm-pop .28s ease-out" }} /> : null}
+                {on ? <span aria-hidden="true" style={{ position: "absolute", top: 22, left: "50%", width: 20, height: 20, marginLeft: -10, boxSizing: "border-box", borderRadius: "50%", background: C.card, border: "4px solid " + C.brand, animation: "cm-pop .28s ease-out" }} /> : null}
                 <span style={{ marginTop: 12, fontSize: 14, fontWeight: on ? 700 : 500, whiteSpace: "nowrap" }}>{o[1]}</span>
               </button>
             );

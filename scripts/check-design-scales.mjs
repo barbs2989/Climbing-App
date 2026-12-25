@@ -18,7 +18,9 @@
 //            and sheets), 20 (chips), 999 or "50%" - or the box is a pill or a circle whose
 //            width or height is written in the same style (radius at least 45% of it).
 //   SPACING  a padding, margin or gap is not 5 6 7 9 10 11 13 14 15 17 18 or 19 px: the scale
-//            is 4 8 12 16 24 (1-3px nudges and 20 are left alone).
+//            is 4 8 12 16 24 (1-3px nudges and 20 are left alone). A NEGATIVE margin is an offset,
+//            not spacing (it centres a pin on its point, overlaps two avatars, or cancels a
+//            padding), so it is never policed: snapping -14 on a 28px pin moved it off its spot.
 // What it CANNOT see: a size passed in through a variable or a prop, a style built from a
 // template string, CSS in index.html, and whether two values that are both on the scale look
 // right together. It is a floor, not a design review.
@@ -52,7 +54,6 @@ const leaves = (v, out = []) => {
   if (!v) return out;
   if (v.type === "ConditionalExpression") { leaves(v.consequent, out); leaves(v.alternate, out); }
   else if (v.type === "LogicalExpression") { leaves(v.left, out); leaves(v.right, out); }
-  else if (v.type === "UnaryExpression" && v.operator === "-" && v.argument.type === "NumericLiteral") out.push({ value: v.argument.value, loc: v.loc });
   else if (v.type === "NumericLiteral" || v.type === "StringLiteral") out.push(v);
   return out;
 };
@@ -90,7 +91,7 @@ for (const f of files) {
         for (const n of leaves(p.node.value)) {
           const vals = typeof n.value === "number" ? [n.value]
             : /^(-?[\d.]+(px)?|auto)(\s+(-?[\d.]+(px)?|auto))*$/.test(n.value) ? n.value.split(/\s+/).map(parseFloat).filter((x) => !Number.isNaN(x)) : [];
-          for (const v of vals) if (OFF_SPACING.has(Math.abs(v))) { hit(n.loc, `${k} ${v} is off the spacing scale (4 8 12 16 24)`); break; }
+          for (const v of vals) if (v >= 0 && OFF_SPACING.has(v)) { hit(n.loc, `${k} ${v} is off the spacing scale (4 8 12 16 24)`); break; }
         }
       }
     },

@@ -123,7 +123,7 @@ export default function Comments({targetId,comments,onAdd,onViewProfile,onEdit,o
      React dropped onto a line of its own. So it never wraps; the gap is 12, every link keeps its words together, and only
      the time may give way (it ellipsizes) on the narrowest screen. */
   const meta: CSSProperties={display:"flex",alignItems:"center",gap:12,flexWrap:"nowrap",minWidth:0,marginTop:3,paddingLeft:12};
-  const lnk: CSSProperties={background:"none",border:"none",padding:"8px 2px",margin:"-8px -2px",fontSize:12,fontWeight:700,cursor:"pointer",color:C.textMuted,whiteSpace:"nowrap",flexShrink:0};
+  const lnk: CSSProperties={background:"none",border:"none",padding:"8px 2px",margin:"-6px -2px",fontSize:12,fontWeight:700,cursor:"pointer",color:C.textMuted,whiteSpace:"nowrap",flexShrink:0};
   // `c.reactions` is { "<climber>": "<key>" } and `c.myReaction` is resolved by the caller, which is the only place that knows
   // whether "me" is a uuid (DB) or seed id 0 (demo). The pill shows the top three and the total; it opens the picker.
   // The pill is Facebook's: the top emoji stacked on discs with the total, at the bubble's lower edge. It opens the bar.
@@ -149,7 +149,7 @@ export default function Comments({targetId,comments,onAdd,onViewProfile,onEdit,o
       if(canPost&&onBlock&&a&&a.id!=null&&a.id!==0){const nm=a.name||"this climber";it.push(["Block "+nm.split(" ")[0],()=>{askConfirm({title:"Block "+nm+"?",body:"You won’t see their comments or posts. This also removes them as a friend and clears any friend requests between you.",confirmLabel:"Block"}).then(function(ok){if(ok)onBlock(a);});},true]);}
     }
     return it;};
-  const moreBtn=(c: ThreadComment,isReply: boolean)=>menuItems(c,isReply).length?<button onClick={()=>setMenuFor({id:c.id,reply:!!isReply})} aria-label={isReply?"Reply options":"Comment options"} style={{flexShrink:0,width:44,height:44,margin:-8,display:"flex",alignItems:"center",justifyContent:"center",background:"none",border:"none",borderRadius:22,cursor:"pointer",padding:0}}><ActionIcon name="more" size={16} color={C.textMuted}/></button>:null;
+  const moreBtn=(c: ThreadComment,isReply: boolean)=>menuItems(c,isReply).length?<button onClick={()=>setMenuFor({id:c.id,reply:!!isReply})} aria-label={isReply?"Reply options":"Comment options"} style={{flexShrink:0,width:44,height:44,margin:-7,display:"flex",alignItems:"center",justifyContent:"center",background:"none",border:"none",borderRadius:22,cursor:"pointer",padding:0}}><ActionIcon name="more" size={16} color={C.textMuted}/></button>:null;
   const modNote=(c: ThreadComment,w: string)=>(c.userId===0||c.mine)&&c.moderation&&c.moderation!=="visible"?<div style={{color:C.amber,fontSize:12,fontWeight:700,marginTop:4,paddingLeft:12}}>{c.moderation==="removed"?"Removed by ClimbMatch Safety — only you can see it":"Hidden while ClimbMatch Safety reviews it"}{canAppeal()?<span {...clickable(()=>openAppeal({kind:"comment",id:c.id,label:"this "+w+"’s removal"}))} style={{marginLeft:8,textDecoration:"underline",cursor:"pointer"}}>Appeal</span>:null}</div>:null;
   const mainMention=mentionCandidates?groupMentionMatch(text,mentionCandidates):null;
   const replyMention=mentionCandidates?groupMentionMatch(replyTxt,mentionCandidates):null;

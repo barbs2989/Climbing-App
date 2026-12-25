@@ -263,7 +263,7 @@ function MapCard({ C, coord, ActionIcon, onOpen }) {
               style={{ position: "absolute", left: (dx + 1) * 256, top: (dy + 1) * 256, width: 256, height: 256, display: "block" }} />
           ))}
         </span>
-        <span style={{ position: "absolute", left: "50%", top: PREVIEW_H / 2, width: 14, height: 14, marginLeft: -8, marginTop: -8, borderRadius: "50%", background: C.blue, border: "3px solid #ffffff", boxSizing: "border-box", boxShadow: "0 1px 4px rgba(0,0,0,0.5)" }} />
+        <span style={{ position: "absolute", left: "50%", top: PREVIEW_H / 2, width: 14, height: 14, marginLeft: -7, marginTop: -7, borderRadius: "50%", background: C.blue, border: "3px solid #ffffff", boxSizing: "border-box", boxShadow: "0 1px 4px rgba(0,0,0,0.5)" }} />
         {/* OpenTopoMap tiles: CC-BY-SA, so the licence credit rides on the picture. Plain text — the card is one button and cannot hold a link. */}
         <span style={{ position: "absolute", left: 0, right: 0, bottom: 0, fontSize: 9, lineHeight: 1.35, padding: "1px 4px", background: "rgba(0,0,0,0.55)", color: "#d6d6d6", textAlign: "right" }}>{TILE_CREDIT.topo.text}</span>
       </span>
