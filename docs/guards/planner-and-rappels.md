@@ -1317,6 +1317,9 @@ characters, with hours, miles or gain).
   apply script, which had its own checks but not the shared rule.
   - **Cannot see:** a writer that is not in those two places (a hand-pasted SQL update, the SQL
     Editor). Migration 0409 is what stops those.
+- **Versions (2026-12-24).** `itinerary.versions` (the other ways parties split a climb) goes through the same rule:
+  each needs a unique name of 40 characters or less, days that clear the COMPLETE bar, and no versions of its own.
+  It cannot tell a researched version from an invented one; the sources sit beside the plans in `research-data/`.
 - **`audit:itinerary-shape`** (hand-run, service key) reads every live plan. It FAILS on prose or a
   malformed plan and REPORTS gap days (a day with no hours, miles or gain), which are not failures:
   the page shows them as gaps with *+ Add*. First run, 2026-11-11: 842 plans, 310 prose, 0 otherwise
@@ -1371,4 +1374,6 @@ Trap: the first version ended at the FIRST summit, so the Three Sisters traverse
 - **Route-level gain, same audit (2026-12-24)**: `audit:gain` flagged 18 WA routes, and the same rule run on the nightly snapshot (`--fixture`, no DB) flagged 2 elsewhere. Granite Mountain and Thielsen had two publishers each and were corrected (`research-data/leg-gain-2026-12-24/`, which lists what was found for the rest). Curtis Ridge and Mount Si are right as stored: they stop below the pin. The others have no published total, so they stay. **Do not fill `gain_ft`, `approach_loss_ft` or `return_gain_ft` with a sum of our own**: Sherpa W Ridge was filled that way in #4670 and put back a few hours later (`scripts/oneoff/revert-sherpa-leg-figures-2026-12-24.mjs`), because these columns take published figures only.
 - **`CHECKED` in the script** sets aside named finding kinds that were read by hand and are not defects: Barnes and Old Guard (one-way plans), Rimrock Ridge (deliberately partial), Johannesburg NE Rib (a published steep day). The output line counts them. Add a route there only after reading its plan.
 - Still open, no published per-day figure found: Baker Park Glacier Headwall, Direct West Face, Icy Peak SW. Live after the fixes: 917 plans read, 14 flagged, 3 of them `closure` (these three) and 11 `whole`. This replaces the "left open" list above.
+- The rule itself is `gainLossFindings` in `scripts/lib/itinerary-gain-loss.mjs`; the audit reads each plan's versions too,
+  and `scripts/oneoff/apply-trip-plans-versions-2026-12-24.mjs` refuses to write a version that breaks it.
 - Selftest: `node scripts/audit-itinerary-gain-loss.mjs --selftest`.
