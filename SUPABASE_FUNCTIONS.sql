@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 405 functions, 154 triggers.
+-- Counts: 406 functions, 154 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -9705,7 +9705,7 @@ AS $function$
     (
       (o[1] and (case when disc in ('sport', 'trad', 'toprope', 'rock') or gs = 'yds' then gn else rk end) is not null)
       or (o[2] and (case when gs = 'class' then gn end) is not null)
-      or (o[3] and (case when disc = 'bouldering' or gs = 'v' then gn end) is not null)
+      or (o[3] and (case when gs = 'v' or (disc = 'bouldering' and gs is distinct from 'yds') then gn end) is not null)
       or (o[4] and coalesce(ice, case when gs = 'wi' then gn end) is not null)
       or (o[5] and coalesce(mix, case when gs = 'm' then gn end) is not null)
       or (o[6] and coalesce(aid, case when gs = 'aid' then gn end) is not null)
@@ -9714,7 +9714,7 @@ AS $function$
     )
     and grade_in(o[1], case when disc in ('sport', 'trad', 'toprope', 'rock') or gs = 'yds' then gn else rk end, lo[1], hi[1])
     and grade_in(o[2], case when gs = 'class' then gn end, lo[2], hi[2])
-    and grade_in(o[3], case when disc = 'bouldering' or gs = 'v' then gn end, lo[3], hi[3])
+    and grade_in(o[3], case when gs = 'v' or (disc = 'bouldering' and gs is distinct from 'yds') then gn end, lo[3], hi[3])
     and grade_in(o[4], coalesce(ice, case when gs = 'wi' then gn end), lo[4], hi[4])
     and grade_in(o[5], coalesce(mix, case when gs = 'm' then gn end), lo[5], hi[5])
     and grade_in(o[6], coalesce(aid, case when gs = 'aid' then gn end), lo[6], hi[6])
@@ -9732,7 +9732,7 @@ AS $function$
   select case scale
     when 1 then case when disc in ('sport', 'trad', 'toprope', 'rock') or gs = 'yds' then gn else rk end
     when 2 then case when gs = 'class' then gn end
-    when 3 then case when disc = 'bouldering' or gs = 'v' then gn end
+    when 3 then case when gs = 'v' or (disc = 'bouldering' and gs is distinct from 'yds') then gn end
     when 4 then coalesce(ice, case when gs = 'wi' then gn end)
     when 5 then coalesce(mix, case when gs = 'm' then gn end)
     when 6 then coalesce(aid, case when gs = 'aid' then gn end)
@@ -9755,6 +9755,17 @@ AS $function$
     from hazard_votes v
    where v.route_id = p_route
    group by v.hazard_label;
+$function$;
+
+-- route_is_of(disc text, more jsonb, discs text[]) · may call: anon, authenticated, public, service_role
+CREATE OR REPLACE FUNCTION public.route_is_of(disc text, more jsonb, discs text[])
+ RETURNS boolean
+ LANGUAGE sql
+ IMMUTABLE PARALLEL SAFE
+AS $function$
+  select disc = any (discs)
+    or (more is not null and jsonb_typeof(more) = 'array'
+      and more ?| (case when disc = 'bouldering' then array_remove(discs, 'alpine') else discs end))
 $function$;
 
 -- route_logged_with(p_route_id text, p_limit integer) · may call: anon, authenticated, public, service_role
@@ -10184,7 +10195,7 @@ begin
   select r.* from ra cross join lateral (
     select x.* from routes x
     where x.area_id = ra.id
-    and (discs is null or x.discipline = any (discs))
+    and (discs is null or route_is_of(x.discipline, x.disciplines, discs))
     and (case
       when grade_sys = 'wi' then x.ice_grade_num is not null and (min_grade is null or x.ice_grade_num >= min_grade) and (max_grade is null or x.ice_grade_num <= max_grade)
       when grade_sys = 'm' then x.mixed_grade_num is not null and (min_grade is null or x.mixed_grade_num >= min_grade) and (max_grade is null or x.mixed_grade_num <= max_grade)
@@ -10239,7 +10250,7 @@ begin
   where ra.path <@ root.path
     and (q is null or q = '' or coalesce(r.name_search, search_norm(r.name)) like all (search_patterns(q)))
     and (search_lead_pattern(q) is null or r.name_search like search_lead_pattern(q))
-    and (discs is null or r.discipline = any (discs))
+    and (discs is null or route_is_of(r.discipline, r.disciplines, discs))
     and (case
       when grade_sys = 'wi' then r.ice_grade_num is not null and (min_grade is null or r.ice_grade_num >= min_grade) and (max_grade is null or r.ice_grade_num <= max_grade)
       when grade_sys = 'm' then r.mixed_grade_num is not null and (min_grade is null or r.mixed_grade_num >= min_grade) and (max_grade is null or r.mixed_grade_num <= max_grade)
@@ -10320,7 +10331,7 @@ begin
   select count(*) from ra cross join lateral (
     select 1 from routes x
     where x.area_id = ra.id
-    and (discs is null or x.discipline = any (discs))
+    and (discs is null or route_is_of(x.discipline, x.disciplines, discs))
     and (case
       when grade_sys = 'wi' then x.ice_grade_num is not null and (min_grade is null or x.ice_grade_num >= min_grade) and (max_grade is null or x.ice_grade_num <= max_grade)
       when grade_sys = 'm' then x.mixed_grade_num is not null and (min_grade is null or x.mixed_grade_num >= min_grade) and (max_grade is null or x.mixed_grade_num <= max_grade)
@@ -10355,7 +10366,7 @@ begin
   where ra.path <@ root.path
     and (q is null or q = '' or coalesce(r.name_search, search_norm(r.name)) like all (search_patterns(q)))
     and (search_lead_pattern(q) is null or r.name_search like search_lead_pattern(q))
-    and (discs is null or r.discipline = any (discs))
+    and (discs is null or route_is_of(r.discipline, r.disciplines, discs))
     and (case
       when grade_sys = 'wi' then r.ice_grade_num is not null and (min_grade is null or r.ice_grade_num >= min_grade) and (max_grade is null or r.ice_grade_num <= max_grade)
       when grade_sys = 'm' then r.mixed_grade_num is not null and (min_grade is null or r.mixed_grade_num >= min_grade) and (max_grade is null or r.mixed_grade_num <= max_grade)
