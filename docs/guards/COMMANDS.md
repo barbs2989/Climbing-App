@@ -296,7 +296,7 @@ npm run audit:grade-num-drift # ...and does the STORED grade_num still agree wit
 npm run check:search-norm # "mt baker" finds Mount Baker — the JS and SQL spelling rules are ONE table (in build)
 npm run check:approve-route-columns # nothing may fork approve_new_route again (in build)
 npm run check:counts# does every areas.route_count still match the truth?
-npm run check:catalog-duplicates # can a duplicate route land again (triggers live on INSERT+UPDATE), and has one?
+npm run check:catalog-duplicates # can a duplicate route land again (triggers live on INSERT+UPDATE), and has one, under one name or two?
 npm run check:area-duplicates # is any PLACE filed twice? (same-name areas < 3 km, vs a READ list; daily)
 npm run check:area-sort-labels # no area is named with the source's sort label ("a1. The Uberfall"); daily
 npm run check:generic-area-names # no area is named only by discipline ("Bouldering", "CO Ice & Mixed") or by the source's placeholder ("New Sub-Area 1"); daily

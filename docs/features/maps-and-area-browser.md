@@ -142,7 +142,7 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
     ours its routes vote for (MP-id map, else a name unique in the state; ≥60% of votes). Two MP walls voting for one area: the one
     with twice the votes keeps it, else both are logged `shared`. Only 5.x climbs are added (MP files slides as Trad). An add is NOT
     made when the id map files it on another wall of ours (`ELSEWHERE`), its name contains or sits inside an unmatched name on the
-    wall, MP repeats the name, it names the wall itself, or `refuse_duplicate_route` (0216) refuses it — those go on the review list.
+    wall, one of our climbs there has its grade and is no longer on MP's list (MP may have renamed it, 2026-12-25), MP repeats the name, it names the wall itself, or `refuse_duplicate_route` (0216) refuses it — those go on the review list.
     Walls only ordered, never sub-areas (owner: ordering walls is too confusing).
   - **Added climbs get full details**: `--state <slug> --facts --apply` reads each added climb's route page and stores length,
     pitches, GPS and the star average where empty; `extract-route-details.mjs <state> --adds` batches the description, protection,
