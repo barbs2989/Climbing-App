@@ -1,0 +1,18 @@
+{
+ "ca_clark_mountain": {
+  "_expect": { "name": "Clark Mountain", "region": "California" },
+  "blurb": "Clark Mountain stands abruptly above Mountain Pass, just north of Interstate 15, and is the high point of Mojave National Preserve. It is a destination for hard sport climbing on high-quality limestone, with grades that reach 5.15. The Third Tier is the crag that holds the climbing at that level. Routes mostly face southeast. Expect a long approach that relies on rocky dirt roads with no regular upkeep.",
+  "review": { "sources": ["https://en.wikipedia.org/wiki/Clark_Mountain_(California)", "https://www.mountainproject.com/area/109963875/clark-mountain"] }
+ },
+ "ca_mount_tallac": {
+  "_expect": { "name": "Mount Tallac", "region": "California" },
+  "blurb": "Mount Tallac rises over the southwest side of Lake Tahoe, in the Desolation Wilderness of Eldorado National Forest, close to South Lake Tahoe. The climbing is mountain terrain: scrambling, mountaineering and alpine objectives, including lines on the Tallac Headwall. The mountain lies roughly where Sierra granite meets older metamorphosed sedimentary rock, and the latter is crumbly on the southern and eastern slopes. Trails make the summit reachable as a class 1 to 2 hike. Several lines suit winter and spring, and the Northeast Ridge is a steep, direct way up that is usually feasible only in winter. For dry ground, late July through late October is the better window, after most snow has melted, while heavy snow usually begins in November.",
+  "review": { "sources": ["https://www.summitpost.org/mount-tallac/150430", "https://en.wikipedia.org/wiki/Mount_Tallac", "https://www.mountainproject.com/area/112924368/mount-tallac"] }
+ },
+ "_skipped": {
+  "bc_tellot_glacier_peaks": "Only one usable fetched page (a Claw Peak sub-area page); theCrag refused the fetch and other material is about the Waddington Range, single climbs or trip reports.",
+  "bc_north_joffre_creek": "Only one usable fetched page (the area page); others are a single-route article, a forum that would not load, or trip reports.",
+  "ca_trona_pinnacles": "Only one fetched page mentions climbing; the BLM and Wikipedia pages say nothing about it.",
+  "ca_dogtooth_peak": "No two usable pages about this Sierra peak: one is a trip report, and the other peak pages fetched are a different Dogtooth in Wyoming and another in Alaska."
+ }
+}

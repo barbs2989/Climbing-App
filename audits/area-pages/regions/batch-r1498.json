@@ -1,0 +1,35 @@
+{
+  "nt_vampire_peaks": {
+    "_expect": {
+      "name": "Vampire Peaks",
+      "region": "Northwest Territories"
+    },
+    "blurb": "The Vampire Peaks are a remote cluster of granite towers in the Logan Mountains, part of the greater Mackenzie range, within Nahanni National Park Reserve. They sit northwest of the Cirque of the Unclimbables and see fewer parties than it does. The climbing is traditional, on tall walls and columns, and the Fortress is a wall of roughly 1,500 feet. Parties get in either by helicopter or by paddling rivers in the South Nahanni drainage and then hiking. Across the park, most climbing trips run in July or August. Snow can arrive in any month.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/111867183/vampire-peaks",
+        "https://parcs.canada.ca/pn-np/nt/nahanni/activ/escalade-climbing",
+        "https://americanalpineclub.org/publications/aaj/north-america-canada-vampire-spires-fortress-you-enjoy-myself/"
+      ]
+    }
+  },
+  "wy_shirley_mountains": {
+    "_expect": {
+      "name": "Shirley Mountains",
+      "region": "Wyoming"
+    },
+    "blurb": "The Shirley Mountains are a small range in central Wyoming, northwest of Medicine Bow on the southwest edge of Shirley Basin. The range's escarpment has granite on its eastern face and limestone higher up, with mounds, towers and steep walls along it. At Cliffs Beyond Difficulty the climbing is bolted sport on limestone, on a wall that faces west. Routes there run about 50 to 75 feet and finish at ram's horn anchors. Summer mornings are the best time at that cliff. Once autumn cools things down, afternoons in the sun can be comfortable.",
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/area/108756343/shirley-mountains",
+        "https://www.mountainproject.com/area/109452320/cliffs-beyond-difficulty"
+      ]
+    }
+  },
+  "_skipped": {
+    "mo_sw_morse_park_neosho": "Only climbing page is a thin Mountain Project listing; city and conservation pages do not mention climbing.",
+    "nb_gardner_s_creek_beach": "Only Mountain Project stubs; the Main Beach page holds one sentence of description, not enough to write from.",
+    "nt_great_slave_lake": "No two fetchable pages on climbing around the lake: the one regional article could not be fetched, and the rest cover single routes or Yellowknife.",
+    "ok_lake_eucha": "Only bare Mountain Project listings; no page describes climbing at the lake."
+  }
+}
