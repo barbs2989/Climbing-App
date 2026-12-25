@@ -78,7 +78,7 @@ const blockAt = (i) => {
 for (const m of app.matchAll(/\{PRIVACY_CONTROLS_LIVE\?/g)) {
   const w = blockAt(m.index);
   if (!w) dead("a PRIVACY_CONTROLS_LIVE block does not close — the brace walk ran off the end of the file");
-  const label = /aria-label="([^"]+)"/.exec(w) || /letterSpacing:0\.3\}\}>([A-Z][A-Z ]{4,})</.exec(w);
+  const label = /\b(?:aria-)?label="([^"]+)"/.exec(w) || /letterSpacing:0\.3\}\}>([A-Z][A-Z ]{4,})</.exec(w);
   /* An unnameable gated control is a BROKEN SCAN, not an unnamed one, and it has to be fatal
      because of the OFFERED branch below: a control whose label is not found matches no entry, so
      the entry looks not-gated, is classified OFFERED, and its promise test is SKIPPED — a document
@@ -173,7 +173,7 @@ const PROMISES = [
      - OFFERED (present, just not behind the flag): fine. Section 1 asks whether a document
        promises a control the app WITHHOLDS, so an offered control has no question to answer —
        and the entry survives, so re-gating re-arms it. */
-const offered = PROMISES.filter((p) => !gated.includes(p.control) && app.includes(`aria-label="${p.control}"`)).map((p) => p.control);
+const offered = PROMISES.filter((p) => !gated.includes(p.control) && (app.includes(`aria-label="${p.control}"`) || app.includes(` label="${p.control}"`))).map((p) => p.control);
 const stale = PROMISES.filter((p) => !gated.includes(p.control) && !offered.includes(p.control));
 if (stale.length) {
   dead(`${stale.length} promise entr(ies) name a control that is no longer gated, so they can never fire: ${stale.map((p) => `"${p.control}"`).join(", ")}. The app's gated labels are: ${gated.map((g) => `"${g}"`).join(", ")}. Re-key them, or drop the entry if the control is genuinely gone.`);

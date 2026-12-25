@@ -23,8 +23,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PEAK_ROSTERS, peakClimbed, routeInList } from "../lib/lists.js";
+import { PEAK_ROSTERS } from "../lib/rosters.js";
+import { peakClimbed, routeInList, loadRosters } from "../lib/lists.js";
 import { NOT_SUMMIT, reachesSummit } from "../lib/listSummit.js";
+
+await loadRosters();   // the peak lists load on their own; until then no route is on one
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const AUDIT = path.join(ROOT, "research-data/list-summit-audit/audit.json");

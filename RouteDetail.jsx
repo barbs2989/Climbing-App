@@ -91,6 +91,7 @@ import CragRack from "./src/components/CragRack.tsx";
 import RoutePartnersTab from "./src/components/RoutePartnersTab.tsx";
 import RouteSafetyTab from "./src/components/RouteSafetyTab.tsx";
 import RouteOverviewTab from "./src/components/RouteOverviewTab.tsx";
+import "./lib/sarTable.js"; // the county rescue lines, for the emergency card and the printed sheet
 import RouteShareSheet from "./src/components/RouteShareSheet.tsx";
 import RoutePhotoLightbox from "./src/components/RoutePhotoLightbox.tsx";
 import { climbNoun, ClimbNoun } from "./lib/discLabels.js";
