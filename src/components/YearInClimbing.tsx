@@ -76,6 +76,8 @@ export interface Recap {
   best: Array<{ disc: string; label: string; grade: string; isNew: boolean }>;
   byDisc: Array<{ disc: string; label: string; n: number }>;
   months: number[]; busiest: number | null;
+  /** The same twelve counts for the year before, or null when nothing was logged in it. */
+  prevMonths: number[] | null;
   homeTurf: { name: string; days: number } | null;
   newAreas: number;
   topPartner: { name: string; days: number } | null;
@@ -96,10 +98,12 @@ export function buildRecap(logs: ReadonlyArray<RecapLog>, routeById: (id: string
   yl.forEach(l => {
     const day = String(l.date || "").slice(0, 10), r = routeById(l.routeId);
     const m = parseInt(day.slice(5, 7), 10) - 1; if (m >= 0 && m < 12) monthDays[m][day] = 1;
-    if (r) { const c = catOf(r); (disc[c] = disc[c] || {})[String(r.id)] = 1; const an = recapAreaName(r); if (an) (areaDays[an] = areaDays[an] || {})[day] = 1; }
+    if (r) { const c = catOf(r); if (c) (disc[c] = disc[c] || {})[String(r.id)] = 1; const an = recapAreaName(r); if (an) (areaDays[an] = areaDays[an] || {})[day] = 1; }
     (l.partners || []).forEach(p => { const n = String(p || "").trim(); if (!n || UUID.test(n)) return; const k = n.toLowerCase(); (partnerDays[k] = partnerDays[k] || { name: n, days: {} }).days[day] = 1; });
   });
   const months = monthDays.map(o => Object.keys(o).length);
+  const py = String(year - 1), prevDays: Array<Record<string, 1>> = RECAP_MONTHS.map(() => ({}));
+  logs.forEach(l => { if (!recapCounted(l) || yearOf(l) !== py) return; const day = String(l.date || "").slice(0, 10), m = parseInt(day.slice(5, 7), 10) - 1; if (m >= 0 && m < 12) prevDays[m][day] = 1; });
   const top = Math.max(0, ...months);
   let homeTurf: Recap["homeTurf"] = null;
   Object.keys(areaDays).forEach(k => { const n = Object.keys(areaDays[k]).length; if (!homeTurf || n > homeTurf.days) homeTurf = { name: k, days: n }; });
@@ -118,10 +122,36 @@ export function buildRecap(logs: ReadonlyArray<RecapLog>, routeById: (id: string
     best,
     byDisc: Object.keys(disc).map(d => ({ disc: d, label: labelOf(d), n: Object.keys(disc[d]).length })).sort((a, b) => b.n - a.n),
     /* A busiest month only when one month stands out: four months of one day each have none. */
+    prevMonths: pv.climbs ? prevDays.map(o => Object.keys(o).length) : null,
     months, busiest: top && months.filter(n => n === top).length === 1 ? months.indexOf(top) : null,
     homeTurf, newAreas: Object.keys(mine).length, topPartner,
     first: named(sorted[0]), last: sorted.length > 1 ? named(sorted[sorted.length - 1]) : null,
   };
+}
+
+/* THE YEAR'S RIDGE (owner's note 2026-12-25, "find more unique ui things ... ie year in climbing"; mock-up
+   https://claude.ai/artifact/5t4tqWSCcMAeEP3jqfZPTa, idea A). Month by month was twelve bars, the chart every app
+   draws. It is one ridge line now, the app's own mark: each month is a point on the skyline, as high as its days
+   out, and the busiest month is the summit, marked with the rope's knot. Last year's line runs dashed behind it. The
+   same line heads the share picture. It restates counts the recap already holds, so it is one picture to a screen
+   reader, named with every month's number. Nothing in it moves. */
+const RIDGE_W = 350, RIDGE_BASE = 96, RIDGE_TOP = 14;
+/** The ridge's twelve points for a box `w` wide whose floor is at `base` and whose highest point is at `top`. */
+const ridgePts = (vals: ReadonlyArray<number>, max: number, w: number, base: number, top: number): Array<[number, number]> =>
+  vals.map((v, m) => [(m + 0.5) * (w / 12), base - (Math.max(0, v) / Math.max(1, max)) * (base - top)]);
+function YearRidge({ months, prevMonths, busiest, label }: { months: number[]; prevMonths: number[] | null; busiest: number | null; label: string }) {
+  const max = Math.max(1, ...months, ...(prevMonths || []));
+  const pts = ridgePts(months, max, RIDGE_W, RIDGE_BASE, RIDGE_TOP);
+  const line = "M0," + RIDGE_BASE + pts.map(p => " L" + p[0].toFixed(1) + "," + p[1].toFixed(1)).join("") + " L" + RIDGE_W + "," + RIDGE_BASE;
+  const prev = prevMonths ? ridgePts(prevMonths, max, RIDGE_W, RIDGE_BASE, RIDGE_TOP).map((p, i) => (i ? " L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join("") : null;
+  const peak = busiest != null ? pts[busiest] : null;
+  return <svg role="img" aria-label={label} data-cm-year-ridge="" viewBox={"0 0 " + RIDGE_W + " 118"} width="100%" style={{ display: "block" }}>
+    <path d={line + " Z"} fill={C.surface} />
+    {prev ? <path d={prev} fill="none" stroke={C.textMuted} strokeWidth="1.2" strokeDasharray="3 4" /> : null}
+    <path d={line} fill="none" stroke={C.textSub} strokeWidth="1.6" strokeLinejoin="round" />
+    {peak ? <><line x1={peak[0]} y1={peak[1] + 6} x2={peak[0]} y2={RIDGE_BASE} stroke={C.brand} strokeWidth="1" strokeDasharray="2 3" /><circle cx={peak[0]} cy={peak[1]} r="5" fill={C.bg} stroke={C.brand} strokeWidth="2.2" /></> : null}
+    {RECAP_MONTHS.map(m => <text key={m} x={pts[m][0]} y="112" textAnchor="middle" fontSize="11" fill={m === busiest ? C.brand : C.textMuted}>{monthName(m, "short").slice(0, 1)}</text>)}
+  </svg>;
 }
 
 type TileKey = "days" | "routes" | "pitches" | "summits" | "areas" | "partners";
@@ -137,36 +167,44 @@ export function recapText(r: Recap, who: string): string {
     .join("\n");
 }
 
-/** The recap as a 1080x1350 picture (the portrait shape Instagram and Strava share), drawn on a canvas in the app's own palette. */
+/** The recap as a 1080x1350 picture (the portrait shape Instagram and Strava share), drawn on a canvas in the app's own
+    palette and faces: the year's ridge across the top, the figures in the mono face under it. Numbers only. */
 function drawCard(r: Recap, who: string): Promise<Blob | null> {
-  return new Promise(resolve => {
+  const faces = typeof document !== "undefined" && document.fonts && document.fonts.load ? Promise.all([document.fonts.load('600 96px "Barlow Condensed"'), document.fonts.load('600 72px "IBM Plex Mono"')]).then(() => null, () => null) : Promise.resolve(null);
+  /* A face that has not loaded falls back down its stack, so the picture is drawn either way. */
+  return faces.then(() => new Promise<Blob | null>(resolve => {
     const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const g = cv.getContext("2d"); if (!g) { resolve(null); return; }
     const sans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
     g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
-    g.fillStyle = C.brand; g.fillRect(0, 0, W, 14);
+    const base = 625, pts = ridgePts(r.months, Math.max(1, ...r.months), W, base, 330);
+    g.beginPath(); g.moveTo(0, base); pts.forEach(p => g.lineTo(p[0], p[1])); g.lineTo(W, base); g.lineTo(W, 675); g.lineTo(0, 675); g.closePath(); g.fillStyle = C.surface; g.fill();
+    g.beginPath(); g.moveTo(0, base); pts.forEach(p => g.lineTo(p[0], p[1])); g.lineTo(W, base); g.strokeStyle = C.textSub; g.lineWidth = 4; g.lineJoin = "round"; g.stroke();
+    if (r.busiest != null) { const p = pts[r.busiest]; g.beginPath(); g.arc(p[0], p[1], 15, 0, Math.PI * 2); g.fillStyle = C.bg; g.fill(); g.strokeStyle = C.brand; g.lineWidth = 6.5; g.stroke(); }
     g.textBaseline = "top";
-    g.fillStyle = C.blue; g.font = "700 34px " + sans; g.fillText("YEAR IN CLIMBING", 80, 90);
-    g.fillStyle = C.text; g.font = "800 88px " + sans; g.fillText(who + "’s " + r.year, 80, 140, W - 160);
+    g.fillStyle = C.textSub; g.font = "700 30px " + sans; g.fillText("YEAR IN CLIMBING", 80, 72);
+    g.fillStyle = C.text; g.font = "600 116px " + FONT_DISPLAY; g.fillText(who + "’s " + r.year, 80, 112, W - 160);
     const tiles = tilesOf(r).slice(0, 6);
     tiles.forEach(([k, many, one], i) => {
-      const x = 80 + (i % 2) * 470, y = 300 + Math.floor(i / 2) * 210;
-      g.fillStyle = C.card; g.fillRect(x, y, 450, 185); g.strokeStyle = C.border; g.lineWidth = 2; g.strokeRect(x, y, 450, 185);
-      g.fillStyle = C.text; g.font = "800 80px " + sans; g.fillText(String(r[k]), x + 32, y + 26, 390);
-      g.fillStyle = C.textSub; g.font = "600 32px " + sans; g.fillText(r[k] === 1 ? one : many, x + 32, y + 124, 390);
+      const x = 80 + (i % 3) * 320, y = 705 + Math.floor(i / 3) * 160;
+      g.fillStyle = k === "days" ? C.brand : C.text; g.font = "600 76px " + FONT_MONO; g.fillText(String(r[k]), x, y, 290);
+      g.fillStyle = C.textSub; g.font = "500 30px " + sans; g.fillText(r[k] === 1 ? one : many, x, y + 92, 290);
     });
-    let y = 300 + Math.ceil(tiles.length / 2) * 210 + 20;
+    let y = 705 + Math.ceil(tiles.length / 3) * 160 + 10;
+    g.fillStyle = C.borderLight; g.fillRect(80, y, W - 160, 2); y += 34;
+    const half = r.best.length && r.homeTurf ? (W - 160) / 2 - 20 : W - 160;
     if (r.best.length) {
-      g.fillStyle = C.blue; g.font = "700 30px " + sans; g.fillText("HARDEST", 80, y); y += 48;
-      g.fillStyle = C.text; g.font = "700 40px " + sans; g.fillText(r.best.slice(0, 4).map(b => b.label + " " + b.grade).join("  ·  "), 80, y, W - 160); y += 76;
+      g.fillStyle = C.textMuted; g.font = "700 26px " + sans; g.fillText("HARDEST", 80, y);
+      g.fillStyle = C.text; g.font = "600 38px " + FONT_MONO; r.best.slice(0, 2).forEach((b, i) => g.fillText(b.grade + " " + b.label.toLowerCase(), 80, y + 44 + i * 52, half));
     }
-    if (r.homeTurf && y < H - 200) {
-      g.fillStyle = C.blue; g.font = "700 30px " + sans; g.fillText("HOME TURF", 80, y); y += 48;
-      g.fillStyle = C.text; g.font = "700 40px " + sans; g.fillText(r.homeTurf.name, 80, y, W - 160);
+    if (r.homeTurf) {
+      const x = r.best.length ? 80 + (W - 160) / 2 + 20 : 80;
+      g.fillStyle = C.textMuted; g.font = "700 26px " + sans; g.fillText("HOME TURF", x, y);
+      g.fillStyle = C.text; g.font = "600 54px " + FONT_DISPLAY; g.fillText(r.homeTurf.name, x, y + 42, half);
     }
-    g.fillStyle = C.brand; g.font = "800 40px " + sans; g.fillText("ClimbMatch", 80, H - 110);
+    g.fillStyle = C.brand; g.font = "600 50px " + FONT_DISPLAY; g.fillText("ClimbMatch", 80, H - 108);
     cv.toBlob(b => resolve(b), "image/png");
-  });
+  }));
 }
 
 export default function YearInClimbing({ logs, routeById, onClose, showToast, routesLoading, routesFailed }: YearInClimbingProps) {
@@ -206,7 +244,6 @@ export default function YearInClimbing({ logs, routeById, onClose, showToast, ro
       showToast("Picture saved");
     }, () => { setBusy(false); showToast("Couldn’t draw the picture on this device"); });
   };
-  const top = Math.max(1, ...r.months);
   const dayCount = (n: number) => n + (n === 1 ? " day" : " days");
   return <div onClick={onClose} tabIndex={-1} onKeyDown={e => { if (e.key === "Escape") onClose(); }} role="dialog" aria-modal="true" aria-label="Year in review" style={{ position: "fixed", inset: 0, background: C.scrim, zIndex: 155, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}><div onClick={e => e.stopPropagation()} style={{ background: C.bg, width: "100%", maxWidth: 460, maxHeight: "88vh", overflowY: "auto", overscrollBehavior: "contain", borderRadius: RADIUS.lg, border: "1px solid " + C.border, padding: "20px 20px 16px", boxSizing: "border-box" }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 4 }}><div style={{ minWidth: 0 }}><div style={{ fontSize: TYPE.sm, fontWeight: 700, color: C.textSub, letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Year in Climbing</div><div style={{ fontFamily: FONT_DISPLAY, fontSize: 32, fontWeight: 600, lineHeight: 1.05, letterSpacing: 0.3, color: C.text, overflowWrap: "anywhere" }}>{who + "’s " + year}</div></div><button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button></div>
@@ -218,7 +255,7 @@ export default function YearInClimbing({ logs, routeById, onClose, showToast, ro
     <div style={{ ...sec, borderTop: any ? sec.borderTop : "none" }}><ClimbDaysHeatmap C={C} year={year} dates={logs.filter(recapCounted).map(l => l.date)} /></div>
     {any ? <>
       {r.best.length ? <div style={sec}>{H("Hardest in " + year)}{r.best.map((b, i) => <div key={b.disc} style={{ ...row, borderTop: i ? "1px solid " + C.borderLight : "none" }}><span>{b.label}</span><span style={{ display: "flex", alignItems: "center", gap: 8 }}>{b.isNew ? <span style={{ fontSize: TYPE.xs, fontWeight: 700, color: C.amber, border: "1px solid " + C.amber, borderRadius: RADIUS.sm, padding: "1px 8px" }}>New best</span> : null}<span style={{ fontFamily: FONT_MONO, fontSize: TYPE.base, fontWeight: 600 }}>{b.grade}</span></span></div>)}<div style={{ fontSize: TYPE.xs, color: C.textMuted, marginTop: 4, lineHeight: 1.45 }}>Climbs you finished, by their catalog grade. A new best beats every year before it.</div></div> : null}
-      <div style={sec}>{H("Month by month")}<div role="img" aria-label={"Climbing days per month in " + year + ": " + RECAP_MONTHS.map(m => monthName(m, "short") + " " + r.months[m]).join(", ")} style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 72 }}>{RECAP_MONTHS.map(m => <div key={m} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}><div style={{ width: "100%", height: Math.round((r.months[m] / top) * 50), minHeight: r.months[m] ? 3 : 1, background: r.months[m] ? (m === r.busiest ? C.brand : C.textMuted) : C.border, borderRadius: 2 }} /><div aria-hidden="true" style={{ fontSize: TYPE.xs, color: C.textMuted }}>{monthName(m, "short").slice(0, 1)}</div></div>)}</div>{r.busiest != null ? <div style={{ ...note, marginTop: 8 }}>{"Busiest month: " + monthName(r.busiest, "long") + ", " + dayCount(r.months[r.busiest])}</div> : null}</div>
+      <div style={sec}>{H("Month by month")}<YearRidge months={r.months} prevMonths={r.prevMonths} busiest={r.busiest} label={"Climbing days per month in " + year + ": " + RECAP_MONTHS.map(m => monthName(m, "short") + " " + r.months[m]).join(", ") + (r.prevMonths ? ". The dashed line is " + (year - 1) + "." : "")} />{r.busiest != null || r.prevMonths ? <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginTop: 8, flexWrap: "wrap" }}>{r.busiest != null ? <div style={note}>{"Your high point: "}<span style={{ color: C.text, fontWeight: 700 }}>{monthName(r.busiest, "long")}</span>{", "}<span style={{ fontFamily: FONT_MONO, color: C.text }}>{r.months[r.busiest]}</span>{r.months[r.busiest] === 1 ? " day" : " days"}</div> : null}{r.prevMonths ? <div style={{ fontSize: TYPE.xs, color: C.textMuted, whiteSpace: "nowrap" }}>{"Dashed line is " + (year - 1)}</div> : null}</div> : null}</div>
       {r.homeTurf ? <div style={sec}>{H("Your home turf")}<div style={{ fontFamily: FONT_DISPLAY, fontSize: 22, fontWeight: 600, lineHeight: 1.15, color: C.text, overflowWrap: "anywhere" }}>{r.homeTurf.name}</div><div style={{ ...note, marginTop: 4 }}>{"Where you climbed on the most days: " + dayCount(r.homeTurf.days) + "."}{r.newAreas ? " " + r.newAreas + (r.newAreas === 1 ? " crag or area" : " crags and areas") + " you climbed at for the first time." : ""}</div></div> : null}
       {r.topPartner ? <div style={sec}>{H("Most days out with")}<div style={{ fontSize: TYPE.base, fontWeight: 700, color: C.text }}>{r.topPartner.name}</div><div style={{ ...note, marginTop: 4 }}>{dayCount(r.topPartner.days) + " together. Only you see this; it is left out of what you share."}</div></div> : null}
       {r.byDisc.length ? <div style={sec}>{H("Logged, by discipline")}<div style={{ display: "flex", columnGap: 24, rowGap: 8, flexWrap: "wrap" }}>{r.byDisc.map(d => <span key={d.disc} style={{ fontSize: TYPE.md, color: C.textSub, whiteSpace: "nowrap" }}>{d.label + " "}<span style={{ fontFamily: FONT_MONO, fontWeight: 600, color: C.text }}>{d.n}</span></span>)}</div></div> : null}
