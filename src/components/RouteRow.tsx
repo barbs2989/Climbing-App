@@ -1,4 +1,4 @@
-import { FT_PER_M } from "../../lib/unitFactors.js";
+import { ftFromWholeMetres } from "../../lib/unitFactors.js";
 import { useContext } from "react";
 import { DISC_LABELS as DL } from "../../lib/discLabels";
 import { clickable } from "../../lib/clickable";
@@ -68,7 +68,7 @@ export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = tr
   const grade = rowGrade(r);
   // The LENGTH follows the pitches ("Trad · 5 pitches · 600 ft", owner 2026-11-23: show it when searching for climbs),
   // in the climber's units through uElev, exactly as the route page's Height stat. No stored length, no text.
-  const length = r.length_m != null && r.length_m > 0 ? uElev(r.length_m * FT_PER_M) : null;
+  const length = r.length_m != null && r.length_m > 0 ? uElev(ftFromWholeMetres(r.length_m)) : null;
   const sub = [areaName || null, r.discipline ? (DL[r.discipline] || r.discipline) : null, pitches, length].filter(Boolean).join(" · ");
   const id = r.id == null ? null : String(r.id);
   const done = id != null && !!completedIds && (completedIds.has(id) || completedIds.has(r.id as string | number));
