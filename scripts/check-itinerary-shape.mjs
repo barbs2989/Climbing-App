@@ -76,5 +76,18 @@ for (const w of writers) {
   else { fail++; console.log("  FAIL  " + w + " writes an itinerary without calling itineraryShapeErrors (lib/itineraryShape.js)"); }
 }
 
+// ── 3. a climber can correct the plan, and correcting it cannot wipe it (2026-12-24) ──
+// An approved plan replaces the whole column, so the edit sheet must open on the plan on file, never a blank day.
+const wired = (file, re, what) => {
+  ran++;
+  if (re.test(fs.readFileSync(path.join(ROOT, file), "utf8"))) console.log("  ok    " + what);
+  else { fail++; console.log("  FAIL  " + file + ": " + what + " — not found"); }
+};
+wired("src/components/ItineraryView.tsx", /<SL action=\{showSummary&&onContribute\?<EditIconButton onClick=\{onContribute\}[^>]*\/>:undefined\}>Trip plan<\/SL>/, "the Trip plan heading has an edit pencil");
+wired("src/components/SuggestFix.tsx", /const itinSeed=useMemo<Itinerary>\([\s\S]{0,300}?cal:\(it&&it\.cal\)[\s\S]{0,60}?totalNote:\(it&&it\.totalNote\)[\s\S]{0,60}?days:itinDaysToDraft\(it&&it\.days\)/, "the edit sheet is seeded with the stored days, summary and note");
+wired("src/components/SuggestFix.tsx", /const itin=vals\.itinerary\|\|itinSeed;/, "the editor opens on that seed");
+wired("src/components/SuggestFix.tsx", /if\(f\.type==="itinerary"\)return itinChanged\(\);/, "an untouched or emptied plan is not an edit");
+wired("src/components/ItineraryEditor.tsx", /setDayField\(di,"hours",e\.target\.value\.replace\(\/\[\^0-9\.\\-–\]\/g,""\)\)/, "an hours range keeps its dash while it is edited");
+
 if (fail) { console.error("\ncheck:itinerary-shape FAILED — " + fail + " of " + ran + "."); process.exit(1); }
 console.log("\ncheck:itinerary-shape: ok — a trip plan is day by day or nothing, and all " + writers.length + " writers refuse prose (" + ran + " checks).");
