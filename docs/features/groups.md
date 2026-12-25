@@ -9,6 +9,22 @@ for a member, About · Discussion · Events · Members for anyone else. There is
 (owner 2026-11-23: a photo someone posts already shows in the Discussion).
 
 ## 1. What it does today
+- **A moderator can do every part of the job, and the people they act on are told** (owner note 2026-12-24; migration
+  0679). From testing a group as its moderator and as somebody joining:
+  - The owner and moderators can **cancel any event** that is not over, and a series' later dates, not only the host
+    (`evMod` in App). The confirm says when you are not the host. Editing and adding dates stay the host's.
+  - They can **remove a comment under an event** (`remove_group_comment` now knows `ge_` threads as well as `gp_`).
+  - **Nobody sees or closes a report about themselves** (RLS on `group_reports`). When the person reported is the only
+    one running the group, the report sheet says so and sends it to ClimbMatch instead (`othersRun`).
+  - **An approved request is announced**: a `group_approved` notice in the bell that opens the group.
+  - **A cancelled event is announced** to its host (if somebody else cancelled it), everyone going and the waitlist: a
+    `group_event_cancelled` notice with its day. A series cancelled together is one notice with the number of dates.
+    Bell only, no phone push. Deleting a whole group sends none.
+  - **What a tap changed lasts only until the server answers.** `groupMembers`, `groupMods` and `groupVis` are cleared by
+    each `useMyGroups` read; they used to last the session, so a removed member who came back never reappeared.
+  - A reported post reads *already been removed* only when the feed was fully read (`GROUP_FEED_MAX`), a ban list that
+    fails to load says so, and a request another manager already answered says that and clears.
+  - Probes: `scripts/oneoff/verify-group-moderator-0679.mjs` (rules), `walk-group-as-moderator-and-joiner.mjs` (screens).
 - **The day-before reminder says what the forecast holds** (owner 2026-12-09, Groups redesign follow-up). The soonest event you're
   going to today or tomorrow that has a catalog place adds that day's forecast word to its *You're going* bell row (*· Rain
   likely*), from the same read the event sheet shows (`useEventDayForecast`; `_remWxEv` in App). One event per day carries it
@@ -176,7 +192,7 @@ for a member, About · Discussion · Events · Members for anyone else. There is
   (`seriesExtension` continues the cadence after the last date, from today on for a series that already ran out, and `createGroupEvents` writes the round under the same `series_id`),
   and **Cancel this and the N after it** (`seriesLater`, `deleteGroupEvents`, one confirm). The host's 10-day reminder
   for the last event of a series says it is the last. Only the host may edit (the `group events edited by the host`
-  policy); a group organizer can cancel but sees none of these tools on another host's event.
+  policy); on another host's event an organizer gets only the two cancel buttons (2026-12-24).
 - **Share an event** (owner 2026-11-13). A public group's event sheet offers *Share this event*: Text, Email,
   Facebook, Copy link and More… (`ShareVia` with `facebook`). Facebook's dialog takes only the link, so the message is
   copied first, to paste into a post or a Facebook group. The message carries the title, date, time, place and group,
