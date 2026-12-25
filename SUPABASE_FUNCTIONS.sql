@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 399 functions, 152 triggers.
+-- Counts: 400 functions, 154 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -66,6 +66,8 @@ CREATE TRIGGER crew_day_acks_settle_day AFTER INSERT OR DELETE OR UPDATE OF date
 CREATE TRIGGER crew_email_invites_respect_cap BEFORE INSERT ON public.crew_email_invites FOR EACH ROW EXECUTE FUNCTION crew_email_invites_respect_cap();
 CREATE TRIGGER crew_float_filings_drop_on_leave AFTER DELETE ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_float_filings_drop_on_leave();
 CREATE TRIGGER crew_member_gone AFTER DELETE ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_member_gone();
+CREATE TRIGGER crew_members_answer_accepted AFTER UPDATE OF status ON public.crew_members FOR EACH ROW WHEN (((old.status = 'pending'::text) AND (new.status = 'confirmed'::text))) EXECUTE FUNCTION crew_answer_notice();
+CREATE TRIGGER crew_members_answer_declined AFTER DELETE ON public.crew_members FOR EACH ROW WHEN ((old.status = ANY (ARRAY['invited'::text, 'pending'::text]))) EXECUTE FUNCTION crew_answer_notice();
 CREATE TRIGGER crew_members_demoted AFTER UPDATE OF status ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_member_demoted();
 CREATE TRIGGER crew_members_departed AFTER DELETE ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_member_departed();
 CREATE TRIGGER crew_members_guard_blocked BEFORE INSERT ON public.crew_members FOR EACH ROW EXECUTE FUNCTION guard_crew_invite_not_blocked();
@@ -3370,6 +3372,43 @@ begin
          case when (select enough from k) then (select count(*)::int from n where n.q_communication >= 2) else 0 end;
 end; $function$;
 
+-- crew_answer_notice() · may call: service_role
+CREATE OR REPLACE FUNCTION public.crew_answer_notice()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  v_me    uuid := auth.uid();
+  v_org   uuid;
+  v_place text;
+begin
+  if v_me is null then return null; end if;
+  select c.created_by into v_org from crews c where c.id = old.crew_id;
+  if v_org is null or v_org = old.user_id then return null; end if;
+  if not exists (select 1 from profiles p where p.id = old.user_id) then return null; end if;
+  if exists (select 1 from blocked_users b where (b.blocker = v_org and b.blocked = old.user_id)
+                                              or (b.blocker = old.user_id and b.blocked = v_org)) then return null; end if;
+  v_place := push_crew_place(old.crew_id);
+
+  if tg_op = 'UPDATE' then
+    if v_me = old.user_id then return null; end if;
+    perform _notify(old.user_id, 'crew_joined', 'You’re in the ' || v_place || ' crew',
+                    'Your request to join was accepted.', jsonb_build_object('crew', old.crew_id));
+  elsif old.status = 'invited' and v_me = old.user_id then
+    perform _notify(v_org, 'crew_invite_declined', push_name(old.user_id) || ' can’t join your ' || v_place || ' crew',
+                    'They declined your invite, so their spot is open again.', jsonb_build_object('crew', old.crew_id));
+  elsif old.status = 'pending' and v_me = v_org then
+    perform _notify(old.user_id, 'crew_request_declined', 'You didn’t get a spot on the ' || v_place || ' crew',
+                    'Look for another open crew, or start your own.', jsonb_build_object('crew', old.crew_id));
+  end if;
+  return null;
+exception when others then  -- telling somebody must never refuse the answer itself
+  raise warning 'crew_answer_notice: %', sqlerrm;
+  return null;
+end $function$;
+
 -- crew_creator_joins() · may call: service_role
 CREATE OR REPLACE FUNCTION public.crew_creator_joins()
  RETURNS trigger
@@ -3442,7 +3481,7 @@ CREATE OR REPLACE FUNCTION public.crew_disbanded_notice()
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 begin
-  if coalesce(old.agreed_date::text, (select max(d::text) from unnest(old.dates) d), '9999') < (current_date - 1)::text then return old; end if;
+  if coalesce(old.agreed_date::text, (select max(d) from jsonb_array_elements_text(old.dates) d), '9999') < (current_date - 1)::text then return old; end if;
   perform _notify(m.user_id, 'crew_disbanded', 'The ' || push_crew_place(old.id) || ' crew was disbanded',
                   'The organizer ended it, so this trip is off unless you start your own crew.',
                   case when old.agreed_date is null then null else jsonb_build_object('date', old.agreed_date) end)
@@ -3623,7 +3662,7 @@ begin
   end if;
 
   -- A trip that is over is not news.
-  if coalesce(c.agreed_date::text, (select max(d::text) from unnest(c.dates) d), '9999') < (current_date - 1)::text then return null; end if;
+  if coalesce(c.agreed_date::text, (select max(d) from jsonb_array_elements_text(c.dates) d), '9999') < (current_date - 1)::text then return null; end if;
   if me is not null and me <> old.user_id then
     perform _notify(old.user_id, 'crew_removed', 'You’re no longer on the ' || push_crew_place(c.id) || ' crew',
                     'Most of the crew agreed to the change.', null);

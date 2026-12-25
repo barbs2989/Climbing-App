@@ -125,7 +125,8 @@ try {
   ok("Olive's card drops to two", await sees("Olive", /2 of 2 in/));
   ok("Olive and Avery are both told", (await notice(O, "crew_member_left")).length === 1 && (await notice(A, "crew_member_left")).length === 1);
   ok("Blake, who left, is not", (await notice(B, "crew_member_left")).length === 0 && (await notice(B, "crew_removed")).length === 0);
-  await bell("Olive"); ok("Olive's bell names him", await sees("Olive", /Blake Walker left your West Ridge crew/)); await pages.Olive.keyboard.press("Escape"); await open("Olive");
+  await open("Olive"); await bell("Olive"); ok("Olive's bell names him", await sees("Olive", /Blake Walker left your West Ridge crew/), (await text("Olive")).slice(0, 400)); await open("Olive");
+  ok("a quick tap on Crews after opening the app lands on Mine", await sees("Olive", /2 of 2 in/));
   await step("Olive", "gear");
   ok("the list keeps what Blake had added, and who is bringing it", await sees("Olive", /Bringing: Avery/) && await sees("Olive", /3 wanted/), (await text("Olive")).slice(-700));
   await tap("Olive", "✓ Done");
