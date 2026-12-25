@@ -264,7 +264,7 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   See `docs/features/maps-and-area-browser.md`.
   **Two more sections** sit beside that table, switched by tabs at the top (owner, 2026-11-23, off the Menu):
   *Trails & GPS tracks* (`GpsSubmissionQueue`, 0397; `review.html#trails`) and *Accessibility reports*
-  (`AccessibilityReportQueue`, 0343/0354; `review.html#access`). Each is the same component the Menu tile
+  (`AccessibilityReportQueue`, 0343/0354; `review.html#access`). *Data requests* (`DataRequestQueue`, 0685; `review.html#datarequests`) sits beside it. Each is the same component the Menu tile
   used to open, so the review calls are unchanged; each tab shows its waiting count from `useAdminQueueCounts`,
   which no longer counts these two into the Menu button's badge. "Open" on a track opens the route in the app in a new tab.
   *Wrong place claims* (`AreaPlacementQueue`, 0372; `review.html#placements`) and *Feedback & ratings* (`AppFeedbackQueue`, 0365;
