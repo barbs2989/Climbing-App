@@ -459,6 +459,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     wants its own change with the migration cited. And the **"Crew ready!" celebration** is a second
     derivation of readiness sitting beside `isReady` with different guards; only its pending
     blindness is fixed here, because consolidating it would change WHEN the celebration fires.
+    **Consolidated 2026-12-25:** it fired over a card reading *safety check (0 of 3)*, so it now reads `crewStage`
+    and marks only a change from not ready to ready; `isReady` takes `backcountry` and wants the safety checks too.
   - `scripts/oneoff/probe-a-requester-is-not-on-the-crew.mjs` — 26 assertions, no browser, no DB. It
     **lifts the three helpers from source** by balancing braces (a retyped copy would agree with
     itself whatever the app did, which is the whole question), executes the rule, and asserts all
