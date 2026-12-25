@@ -1,5 +1,6 @@
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
+import { MONTHS_SHORT } from "./months.js";
 import ListPage from "../src/components/ListPage.tsx";
 import { clickable } from "./clickable";
 import { Fragment, useEffect, useState } from "react";
@@ -52,7 +53,7 @@ export default function MyAscents({month,onClearMonth,logs,onOpen,onReport,onVou
   const [adisc,setADisc]=useState("all");const [aloc,setALoc]=useState("all");const [hl,setHl]=useState(null);useEffect(function(){if(!focusId)return;var idx=-1,bestDate="";logs.forEach(function(l,i){if(l.routeId===focusId&&(l.date||"")>=bestDate){bestDate=l.date||"";idx=i;}});if(idx<0)return;setHl(idx);var sc=setTimeout(function(){var el=document.getElementById("asc-"+idx);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},60);var tm=setTimeout(function(){setHl(null);},2600);return function(){clearTimeout(sc);clearTimeout(tm);};},[focusId,logs]);
   /* A TABLE ON THE WEBSITE (competitor review batch B, item 18, owner 2026-11-04): the same climbs as one sortable table — # · Date · Climb · Where · Grade · Discipline · Style · Stars — whose column headers drive the SAME `asort` the Sort select drives (aria-sort says which). Table / Cards toggle, because a card carries what a row cannot: partners, notes, the vouch and report buttons. The phone keeps its cards. */
   const wide=useWideScreen();/* the website's narrower column (1280 to ~1390px windows): the table drops its Discipline column and shows the discipline as the icon beside the grade, as the cards do, so Style and Stars are not pushed off the side */const narrowCol=useNarrowColumn();const [view,setView]=useState("table");const table=wide&&view==="table";
-  const MN=["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const MN=["",...MONTHS_SHORT];
   const fmt=d=>{if(!d)return"";const q=d.split("-");return (MN[parseInt(q[1])]||"")+" "+(q[2]?parseInt(q[2])+", ":"")+q[0];};
   /* The edit control names what it opens: a write-up is "Edit report"; a crag climb without one is "Edit log" (the form opens at its top); anything else without one keeps the "Add trip report" prompt, which opens at the write-up box. */
   /* A REPORT is any report content, not only a typed write-up (lib/logReport.js): conditions filled in with the write-up box left empty is still "Edit report", and it opens at the top, where what was filled in is. */const editLabel=(l,r)=>logHasReport(l)?"Edit report":CRAG_CATS.includes(catOf(r))?"Edit log":"Add trip report";const editFocus=(l,r)=>l.text?"report":(logHasReport(l)||CRAG_CATS.includes(catOf(r)))?null:"report";

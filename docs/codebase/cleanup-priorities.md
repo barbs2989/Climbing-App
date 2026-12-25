@@ -43,8 +43,6 @@ What is left is the projects, starting with one home for each rule. The largest 
 
 The same rule is written out in several places, and the copies have started to differ:
 
-- **Dates:** a "format this day" helper is defined in 7 files; the one that ignored the climber's setting was fixed on 2026-12-24.
-  Month names are typed as a table in 13 files.
 - **"Which season is this month"** is written three times; the discipline label four times over three tables.
 - **"Who is signed in":** a helper exists and is used 7 times; the long form is written out 23 times.
 - **"Not blocked, and not me"** (a safety rule) is repeated 9 times in the partner search.
@@ -55,7 +53,7 @@ The same rule is written out in several places, and the copies have started to d
 when copies drift. **Done looks like:** one function or one table for each, imported everywhere; the guard for
 units (`check:units`) then has one place to watch. **Size:** medium, in small independent steps.
 **Risk:** low per step. **Can start now.**
-**Note item:** Give each repeated rule one home, one rule per pull request, in this order: day and month formatting.
+**Note item:** Give the season of a month, "who is signed in" and "not blocked, and not me" one home each.
 
 ### 12. The guards: shared tools, checks that can fail, and saying what was not checked
 

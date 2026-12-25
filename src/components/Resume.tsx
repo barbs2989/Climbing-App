@@ -1,3 +1,4 @@
+import { MONTHS_SHORT } from "../../lib/months.js";
 import { NOT_A_COMPLETION } from "../../lib/ticks.js";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { SOLID_FILL, SOLID_LEDGE } from "../../lib/buttonStyles.js";
@@ -106,7 +107,7 @@ export interface ResumeProps {
 /* A logged climb's key on this résumé: the route, the day and the tick type. Stored in climber_resumes.hidden_logs. */
 const logKey=(l: ResumeLog)=>String(l.routeId)+"|"+(l.date||"")+"|"+(l.tickType||"");
 export default function Resume({climber,logs,unavailable,loading,onClose,fstate,onConnect,onMessage,courses:coursesProp,extra,editable,onAddCourse,onRemoveCourse,onAddExtra,onRemoveExtra,toast,onExport,headline,onHeadline,routeById,onEditProfile,conditioning,onConditioning,hiddenLogs,onHideLog,onShowLog}: ResumeProps){
-  const MN=["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const MN=["",...MONTHS_SHORT];
   const fmtMo=(d?: string | null)=>{if(!d)return"";const p=d.split("-");return (MN[parseInt(p[1])]||"")+" "+p[0];};
   const fmtFull=(d?: string | null)=>{if(!d)return"";const p=d.split("-");return (MN[parseInt(p[1])]||"")+" "+(p[2]?parseInt(p[2])+", ":"")+p[0];};
   const todayIso=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);const today=fmtFull(todayIso);const wide=useWideScreen();
