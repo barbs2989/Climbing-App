@@ -36,6 +36,7 @@ import {
 import { GpsSubmissionQueue } from "../lib/GpsSubmissionQueue";
 import { editRemoves } from "../lib/editRemoves.js";
 import { AccessibilityReportQueue } from "../lib/AccessibilityReports";
+import { DataRequestQueue } from "../lib/DataRequests";
 import { RouteProposalQueue, AreaProposalQueue, AreaPlacementQueue, AreaWarningQueue } from "../lib/RouteProposals";
 import { AppFeedbackQueue } from "../lib/AppFeedback";
 import { C, DLOCALE, sameEditValue } from "../ClimbMatchCore";
@@ -175,8 +176,9 @@ export default function ReviewDesk() {
 // review.html#placements and review.html#feedback open them; Feedback counts open notes, as the Menu tile did.
 // BASE CHECK-INS (0547, 0672, review.html#basepins): spots held for the owner (the tab's count), pins check-ins moved on their own, and every climb checked in at.
 // AREA WARNINGS (0662, review.html#warnings): climbers' access and hazard warnings, LIVE at once; Keep or Take down. Admin only (resolve_area_warning).
+// DATA REQUESTS (0685, review.html#datarequests): what climbers asked for from Settings, Your data; admin only.
 // SAFETY (2026-11-26, review.html#safety): reports about climbers and content, reported photos and appeals; admin only.
-const SECTIONS = [["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Base check-ins"], ["access", "Accessibility reports"],
+const SECTIONS = [["edits", "Edits, flags & wall orders", true], ["safety", "Safety reports"], ["proposals", "Proposed climbs & areas"], ["placements", "Wrong place claims"], ["warnings", "Area warnings"], ["trails", "Trails & GPS tracks"], ["basepins", "Base check-ins"], ["access", "Accessibility reports"], ["datarequests", "Data requests"],
   ["feedback", "Feedback & ratings"], ["history", "History", true], ["climbers", "Climbers"], ["appeals", "Appeals"], ["locks", "Locks"], ["worklist", "Worklist"]];
 const fromHash = (admin) => { const h = (typeof window !== "undefined" && window.location.hash || "").slice(1); return SECTIONS.some(([k, , rev]) => k === h && (admin || rev)) ? h : "edits"; };
 function Desk({ admin }) {
@@ -202,6 +204,9 @@ function Desk({ admin }) {
     </div> : sec === "access" ? <div style={{ maxWidth: 640 }}>
       <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Problems climbers and visitors reported from the Accessibility statement. The statement promises a reply within 5 business days; reply by email, then mark it answered.</p>
       <AccessibilityReportQueue notify={notify} />
+    </div> : sec === "datarequests" ? <div style={{ maxWidth: 640 }}>
+      <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>What climbers asked for from Settings › Your data: something missing from the copy they downloaded, or to opt out of a use of their data. Reply by email within a month, then mark it answered.</p>
+      <DataRequestQueue notify={notify} />
     </div> : sec === "placements" ? <div style={{ maxWidth: 640 }}>
       <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Climbers who say an area is filed in the wrong place. Nothing on the page changes until you move it: then mark the claim moved, or not wrong.</p>
       <AreaPlacementQueue />
