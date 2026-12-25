@@ -41,10 +41,10 @@ export default function MonthGrid({ items, compact, day, onPickDay, onOpenCrew, 
   const navBtn = { width: 44, height: 44, borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 16, cursor: "pointer" };
   return (
     <section aria-label="Month view" style={{ marginBottom: 20 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
         <button onClick={() => step(-1)} aria-label="Previous month" style={navBtn}>‹</button>
         <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 800 }}>{title}</div>
-        {ym.y !== now.getFullYear() || ym.m !== now.getMonth() ? <button onClick={() => setYm({ y: now.getFullYear(), m: now.getMonth() })} style={{ ...navBtn, width: "auto", padding: "0 12px", fontSize: 12.5, fontWeight: 700 }}>Today</button> : null}
+        {ym.y !== now.getFullYear() || ym.m !== now.getMonth() ? <button onClick={() => setYm({ y: now.getFullYear(), m: now.getMonth() })} style={{ ...navBtn, width: "auto", padding: "0 12px", fontSize: 13, fontWeight: 700 }}>Today</button> : null}
         <button onClick={() => step(1)} aria-label="Next month" style={navBtn}>›</button>
       </div>
       <div role="grid" aria-label={title} style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", border: "1px solid " + C.border, borderRadius: 12, overflow: "hidden", background: C.border, gap: 1 }}>
@@ -62,8 +62,8 @@ export default function MonthGrid({ items, compact, day, onPickDay, onOpenCrew, 
           }
           return <div key={k} role="gridcell" aria-label={name} style={{ background: inMonth ? C.bg : C.surface, minHeight: 78, padding: 4, display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
             {num}
-            {its.slice(0, 2).map(x => { const l = looks(x), col = colorOf(x); return <button key={x.key} onClick={() => open(x)} title={labelOf(x)} style={{ display: "flex", alignItems: "center", gap: 4, width: "100%", textAlign: "left", border: (l === "outlined" ? "1px dashed " : "1px solid ") + (l === "dot" ? C.border : col), borderRadius: 8, background: l === "filled" ? C.card : C.bg, color: l === "filled" ? C.text : C.textSub, fontSize: 11, fontWeight: 700, padding: "2px 5px", cursor: "pointer", overflowWrap: "anywhere" }}>{l === "dot" ? <Mark x={x} /> : null}{labelOf(x)}</button>; })}
-            {its.length > 2 ? <div style={{ fontSize: 10.5, color: C.textMuted, paddingLeft: 3 }}>{"+" + (its.length - 2) + " more"}</div> : null}
+            {its.slice(0, 2).map(x => { const l = looks(x), col = colorOf(x); return <button key={x.key} onClick={() => open(x)} title={labelOf(x)} style={{ display: "flex", alignItems: "center", gap: 4, width: "100%", textAlign: "left", border: (l === "outlined" ? "1px dashed " : "1px solid ") + (l === "dot" ? C.border : col), borderRadius: 8, background: l === "filled" ? C.card : C.bg, color: l === "filled" ? C.text : C.textSub, fontSize: 11, fontWeight: 700, padding: "2px 4px", cursor: "pointer", overflowWrap: "anywhere" }}>{l === "dot" ? <Mark x={x} /> : null}{labelOf(x)}</button>; })}
+            {its.length > 2 ? <div style={{ fontSize: 11, color: C.textMuted, paddingLeft: 3 }}>{"+" + (its.length - 2) + " more"}</div> : null}
           </div>;
         })}
       </div>

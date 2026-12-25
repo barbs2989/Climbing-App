@@ -42,10 +42,10 @@ export default class SectionErrorBoundary extends Component {
     const outer = compact ? { display: "flex", justifyContent: "center", boxSizing: "border-box" } : { padding: "28px 16px", display: "flex", justifyContent: "center", boxSizing: "border-box" };
     if (updated) return (
       <div role="alert" style={outer}>
-        <div style={{ maxWidth: 420, width: "100%", boxSizing: "border-box", background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "22px 18px", textAlign: "center" }}>
+        <div style={{ maxWidth: 420, width: "100%", boxSizing: "border-box", background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "24px 16px", textAlign: "center" }}>
           <div style={{ fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 8, lineHeight: 1.3 }}>ClimbMatch was just updated</div>
-          <div style={{ fontSize: 13.5, color: C.textSub, lineHeight: 1.55 }}>This part of the app needs the new version. Reloading now; tap Reload if it doesn’t.</div>
-          <button type="button" onClick={() => window.location.reload()} style={{ marginTop: 16, width: "100%", boxSizing: "border-box", padding: "12px 16px", borderRadius: 12, border: "1px solid " + C.actionSolid, ...SOLID_FILL(C), color: "#fff", fontSize: 14.5, fontWeight: 700, cursor: "pointer" }}>Reload</button>
+          <div style={{ fontSize: 14, color: C.textSub, lineHeight: 1.55 }}>This part of the app needs the new version. Reloading now; tap Reload if it doesn’t.</div>
+          <button type="button" onClick={() => window.location.reload()} style={{ marginTop: 16, width: "100%", boxSizing: "border-box", padding: "12px 16px", borderRadius: 12, border: "1px solid " + C.actionSolid, ...SOLID_FILL(C), color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer" }}>Reload</button>
         </div>
       </div>
     );
@@ -53,21 +53,21 @@ export default class SectionErrorBoundary extends Component {
     // Try Again would re-render the same failed import for ever, so the one button here loads the page again.
     if (lazyFileMissing(msg)) return (
       <div role="alert" style={outer}>
-        <div style={{ maxWidth: 420, width: "100%", boxSizing: "border-box", background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "22px 18px", textAlign: "center" }}>
+        <div style={{ maxWidth: 420, width: "100%", boxSizing: "border-box", background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "24px 16px", textAlign: "center" }}>
           <div style={{ fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 8, lineHeight: 1.3 }}>This part of the app couldn’t be downloaded</div>
-          <div style={{ fontSize: 13.5, color: C.textSub, lineHeight: 1.55 }}>Either the connection dropped or ClimbMatch was just updated. Reload to get it. Anything you were typing here may be lost.</div>
-          <button type="button" onClick={reloadForUpdate} style={{ marginTop: 16, width: "100%", boxSizing: "border-box", padding: "12px 16px", borderRadius: 12, border: "1px solid " + C.actionSolid, ...SOLID_FILL(C), color: "#fff", fontSize: 14.5, fontWeight: 700, cursor: "pointer" }}>Reload</button>
+          <div style={{ fontSize: 14, color: C.textSub, lineHeight: 1.55 }}>Either the connection dropped or ClimbMatch was just updated. Reload to get it. Anything you were typing here may be lost.</div>
+          <button type="button" onClick={reloadForUpdate} style={{ marginTop: 16, width: "100%", boxSizing: "border-box", padding: "12px 16px", borderRadius: 12, border: "1px solid " + C.actionSolid, ...SOLID_FILL(C), color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer" }}>Reload</button>
         </div>
       </div>
     );
     return (
       <div role="alert" style={outer}>
-        <div style={{ maxWidth: 420, width: "100%", boxSizing: "border-box", background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "22px 18px", textAlign: "center" }}>
+        <div style={{ maxWidth: 420, width: "100%", boxSizing: "border-box", background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "24px 16px", textAlign: "center" }}>
           <div style={{ fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 8, lineHeight: 1.3 }}>Something went wrong loading this section</div>
-          <div style={{ fontSize: 13.5, color: C.textSub, lineHeight: 1.55 }}>
+          <div style={{ fontSize: 14, color: C.textSub, lineHeight: 1.55 }}>
             {compact ? "Try again. The rest of this screen still works." : "Try again. Anything you were typing here may be lost. The rest of the app still works, so you can pick another tab."}
           </div>
-          <button type="button" onClick={this.retry} style={{ marginTop: 16, width: "100%", boxSizing: "border-box", padding: "12px 16px", borderRadius: 12, border: "1px solid " + C.actionSolid, ...SOLID_FILL(C), color: "#fff", fontSize: 14.5, fontWeight: 700, cursor: "pointer" }}>Try Again</button>
+          <button type="button" onClick={this.retry} style={{ marginTop: 16, width: "100%", boxSizing: "border-box", padding: "12px 16px", borderRadius: 12, border: "1px solid " + C.actionSolid, ...SOLID_FILL(C), color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer" }}>Try Again</button>
         </div>
       </div>
     );

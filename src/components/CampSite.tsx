@@ -82,32 +82,32 @@ export default function CampSite({b,i,calc,dayCount,slept,prev,hideWhy}: CampSit
      an open card — it is the field a party most needs and the longest one to wade through. */
   const tone=(b&&{Camp:C.blue,Bivy:C.teal,Hut:C.amber}[b.kind as "Camp"|"Bivy"|"Hut"])||C.blue;
   const DTONE={"Why here":C.green,Capacity:tone,Water:C.blue,Permit:C.amber};
-  const chip=function(c: string,bd: string){return {fontSize:11,fontWeight:700,color:c,background:C.surface,border:"1px solid "+bd,borderRadius:20,padding:"2px 9px"};};
+  const chip=function(c: string,bd: string){return {fontSize:11,fontWeight:700,color:c,background:C.surface,border:"1px solid "+bd,borderRadius:20,padding:"2px 8px"};};
   return <div style={{background:C.card,...glowCard(tone,C.card),borderRadius:12,marginBottom:ROUTE_GAP,overflow:"hidden"}}>
     <div {...(more?clickable(function(){setOpen(!open);}):{})} aria-expanded={more?open:undefined} style={{minHeight:44,boxSizing:"border-box",padding:"12px 12px",cursor:more?"pointer":"default"}}>
       <div style={{display:"flex",alignItems:"flex-start",gap:12}}>
-        <div aria-hidden="true" style={{width:30,height:30,borderRadius:8,background:tone+"22",color:tone,display:"flex",alignItems:"center",justifyContent:"center",fontSize:15,flexShrink:0}}>{"☾"}</div>
+        <div aria-hidden="true" style={{width:30,height:30,borderRadius:8,background:tone+"22",color:tone,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,flexShrink:0}}>{"☾"}</div>
         <div style={{flex:1,minWidth:0}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8}}>
             <div style={{fontSize:14,fontWeight:700,color:C.text,minWidth:0,wordBreak:"break-word",lineHeight:1.3}}>{nm}</div>
-            {b.elev!=null?<span style={{flexShrink:0,fontSize:12.5,fontWeight:800,color:tone,whiteSpace:"nowrap"}}>{uElev(b.elev)}</span>:null}
+            {b.elev!=null?<span style={{flexShrink:0,fontSize:13,fontWeight:800,color:tone,whiteSpace:"nowrap"}}>{uElev(b.elev)}</span>:null}
           </div>
-          {fromTh?<div style={{fontSize:11.5,color:C.textSub,lineHeight:1.4,marginTop:2}}>{fromTh}</div>:null}
-          {step?<div style={{fontSize:11.5,color:C.textSub,lineHeight:1.4,marginTop:1}}>{step}</div>:null}
-          {walk?<div style={{fontSize:11.5,color:C.textSub,lineHeight:1.4,marginTop:1}}>{walk}</div>:null}
-          {sleptLine?<div style={{fontSize:11.5,color:C.green,fontWeight:700,lineHeight:1.4,marginTop:1}}>{sleptLine}</div>:null}
-          {(b.kind||b.onTrack||more||night||use)?<div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:8,marginTop:7}}>
+          {fromTh?<div style={{fontSize:12,color:C.textSub,lineHeight:1.4,marginTop:2}}>{fromTh}</div>:null}
+          {step?<div style={{fontSize:12,color:C.textSub,lineHeight:1.4,marginTop:1}}>{step}</div>:null}
+          {walk?<div style={{fontSize:12,color:C.textSub,lineHeight:1.4,marginTop:1}}>{walk}</div>:null}
+          {sleptLine?<div style={{fontSize:12,color:C.green,fontWeight:700,lineHeight:1.4,marginTop:1}}>{sleptLine}</div>:null}
+          {(b.kind||b.onTrack||more||night||use)?<div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:8,marginTop:8}}>
             {night?<span style={chip(C.green,C.green+"55")}>{night}</span>:null}
             {use?<span style={chip(b.role==="main"?C.blue:C.textSub,(b.role==="main"?C.blue:C.textSub)+"55")}>{use}</span>:null}
             {b.kind?<span style={chip(tone,tone+"55")}>{b.kind}</span>:null}
             {b.onTrack?<span style={chip(C.textMuted,C.border)}>{"Marked on the track"}</span>:null}
-            {more?<span style={{fontSize:11.5,fontWeight:700,color:C.blue,marginLeft:"auto",whiteSpace:"nowrap"}}>{open?"Less ":"More "}<Chevron inline open={open} size={13} color={C.blue}/></span>:null}
+            {more?<span style={{fontSize:12,fontWeight:700,color:C.blue,marginLeft:"auto",whiteSpace:"nowrap"}}>{open?"Less ":"More "}<Chevron inline open={open} size={13} color={C.blue}/></span>:null}
           </div>:null}
         </div>
       </div>
     </div>
     {open&&more?<div style={{borderTop:"1px solid "+C.borderLight,background:C.surface,padding:"12px 12px 3px"}}>
-      {(why?[["Why here",why]]:[]).concat(detail).concat(b.notes?[["Notes",b.notes]]:[]).map(function(r,ri){return <div key={ri} style={{display:"flex",gap:12,marginBottom:11}}><span aria-hidden="true" style={{...knotMark(DTONE[r[0] as keyof typeof DTONE]||C.borderHi),marginTop:3}}/><div style={{minWidth:0}}><div style={{fontSize:10.5,fontWeight:800,color:DTONE[r[0] as keyof typeof DTONE]||C.textMuted,letterSpacing:0.6,marginBottom:3}}>{r[0].toUpperCase()}</div><div style={{fontSize:12.5,color:C.text,lineHeight:1.6,opacity:0.88}}>{r[1]}</div></div></div>;})}
+      {(why?[["Why here",why]]:[]).concat(detail).concat(b.notes?[["Notes",b.notes]]:[]).map(function(r,ri){return <div key={ri} style={{display:"flex",gap:12,marginBottom:12}}><span aria-hidden="true" style={{...knotMark(DTONE[r[0] as keyof typeof DTONE]||C.borderHi),marginTop:3}}/><div style={{minWidth:0}}><div style={{fontSize:11,fontWeight:800,color:DTONE[r[0] as keyof typeof DTONE]||C.textMuted,letterSpacing:0.6,marginBottom:3}}>{r[0].toUpperCase()}</div><div style={{fontSize:13,color:C.text,lineHeight:1.6,opacity:0.88}}>{r[1]}</div></div></div>;})}
     </div>:null}
   </div>;
 }

@@ -20,8 +20,8 @@ export function DataRequestQueue({ notify }) {
   const { data, isLoading, error } = useDataRequestQueue(true, "open");
   const [busy, setBusy] = useState(null);
   if (isLoading) return <LoadingRows C={C} label="Loading data requests…" style={{ padding: "12px 2px" }} />;
-  if (error) return <div style={{ fontSize: 12.5, color: C.red, padding: "12px 2px" }}>{"Couldn't load data requests — " + ((error && error.message) || "try again") + ". Do not read this as 'no requests'."}</div>;
-  if (!data || !data.length) return <div style={{ fontSize: 12.5, color: C.textMuted, padding: "12px 2px" }}>No open data requests.</div>;
+  if (error) return <div style={{ fontSize: 13, color: C.red, padding: "12px 2px" }}>{"Couldn't load data requests — " + ((error && error.message) || "try again") + ". Do not read this as 'no requests'."}</div>;
+  if (!data || !data.length) return <div style={{ fontSize: 13, color: C.textMuted, padding: "12px 2px" }}>No open data requests.</div>;
   const close = (r) => {
     setBusy(r.id);
     setDataRequestStatus(r.id, "done")
@@ -36,13 +36,13 @@ export function DataRequestQueue({ notify }) {
       return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px" }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
           <span style={{ fontSize: 13, fontWeight: 700, color: C.text }}>{KINDS[r.kind] || r.kind}</span>
-          <span style={{ fontSize: 11.5, color: w.late ? C.red : C.textMuted, fontWeight: w.late ? 700 : 400, marginLeft: "auto" }}>{w.text}</span>
+          <span style={{ fontSize: 12, color: w.late ? C.red : C.textMuted, fontWeight: w.late ? 700 : 400, marginLeft: "auto" }}>{w.text}</span>
         </div>
-        {r.note ? <div style={{ fontSize: 12.5, color: C.textSub, marginTop: 6, lineHeight: 1.45, whiteSpace: "pre-wrap" }}>{r.note}</div> : null}
-        <div style={{ fontSize: 12, color: C.textMuted, marginTop: 6 }}>{"From " + (r.requester_name || "a climber") + (r.reply_to ? " · " + r.reply_to : " · no email on the account")}</div>
-        <div style={{ display: "flex", gap: 8, marginTop: 9, flexWrap: "wrap" }}>
-          {mail ? <a href={safeHref(mail)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid, fontSize: 12.5, fontWeight: 700, textDecoration: "none" }}>Reply by email</a> : null}
-          <button disabled={busy === r.id} onClick={() => close(r)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 12.5, fontWeight: 600, cursor: busy === r.id ? "default" : "pointer" }}>{busy === r.id ? "Working…" : "Mark as answered"}</button>
+        {r.note ? <div style={{ fontSize: 13, color: C.textSub, marginTop: 8, lineHeight: 1.45, whiteSpace: "pre-wrap" }}>{r.note}</div> : null}
+        <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8 }}>{"From " + (r.requester_name || "a climber") + (r.reply_to ? " · " + r.reply_to : " · no email on the account")}</div>
+        <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
+          {mail ? <a href={safeHref(mail)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>Reply by email</a> : null}
+          <button disabled={busy === r.id} onClick={() => close(r)} style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 13, fontWeight: 600, cursor: busy === r.id ? "default" : "pointer" }}>{busy === r.id ? "Working…" : "Mark as answered"}</button>
         </div>
       </div>;
     })}

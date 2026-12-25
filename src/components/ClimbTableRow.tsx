@@ -76,15 +76,15 @@ export default function ClimbTableRow({ head, name, area, state, grade, tag, tag
     </div>
     {wide ? <div style={{ ...small, fontSize: where.length > 34 ? 11 : 12 }}>{where}</div> : null}
     <div style={{ minWidth: 0 }}>
-      <div style={{ fontFamily: FONT_MONO, fontSize: 12.5, fontWeight: 600, lineHeight: 1.3, color: C.text, overflowWrap: "anywhere" }}>{grade}</div>
+      <div style={{ fontFamily: FONT_MONO, fontSize: 13, fontWeight: 600, lineHeight: 1.3, color: C.text, overflowWrap: "anywhere" }}>{grade}</div>
       {tag ? <div style={{ fontSize: 11, fontWeight: 700, lineHeight: 1.3, color: tagColor || C.textMuted }}>{tag}</div> : null}
     </div>
     <div style={{ minWidth: 0 }}>
-      <div style={{ fontFamily: FONT_MONO, fontSize: 12.5, fontWeight: 600, lineHeight: 1.3, color: dateColor || C.text, whiteSpace: "nowrap" }}>{date ? dayText(date, "day") : ""}</div>
+      <div style={{ fontFamily: FONT_MONO, fontSize: 13, fontWeight: 600, lineHeight: 1.3, color: dateColor || C.text, whiteSpace: "nowrap" }}>{date ? dayText(date, "day") : ""}</div>
       {date ? <div style={{ fontSize: 11, lineHeight: 1.3, color: dateColor || C.textMuted, whiteSpace: "nowrap" }}>{(dateNote ? dateNote + " " : "") + date.slice(0, 4)}</div> : null}
     </div>
   </>;
-  const line = { minHeight: 54, boxSizing: "border-box" as const, padding: "6px 0 6px 12px", cursor: "pointer" };
+  const line = { minHeight: 54, boxSizing: "border-box" as const, padding: "8px 0 8px 12px", cursor: "pointer" };
   return <div id={id} style={{ borderBottom: "1px solid " + C.borderLight, background: lit || picked ? C.blueBg : open && !picking ? "radial-gradient(120% 130px at 100% 0%, " + tint(C.brand, "2e") + ", transparent 70%), " + C.card : "transparent", transition: "background 0.3s" }}>
     {picking
       ? <div {...clickable(onPick, { role: "checkbox" })} aria-checked={!!picked} aria-label={(picked ? "Selected: " : "Select ") + name} style={{ ...line, display: "flex", alignItems: "center", gap: 8, paddingRight: 12 }}>
@@ -94,12 +94,12 @@ export default function ClimbTableRow({ head, name, area, state, grade, tag, tag
       : <div style={{ display: "flex", alignItems: "center", gap: 4, paddingRight: 4 }}>
         <div {...clickable(() => onOpen && onOpen())} style={{ ...grid, ...line }}>{cells}</div>
         {onAction ? <button type="button" onClick={(e) => { e.stopPropagation(); onAction(); }} aria-label={(actionLabel || "Log") + ": " + name} style={{ width: 52, minHeight: 44, padding: 0, flexShrink: 0, background: "none", border: "none", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-          <span style={{ height: 28, padding: "0 10px", boxSizing: "border-box", borderRadius: 8, border: "1px solid " + C.greenDim, background: C.greenBg, color: C.green, fontSize: 12.5, fontWeight: 700, display: "inline-flex", alignItems: "center" }}>{actionLabel || "Log"}</span>
+          <span style={{ height: 28, padding: "0 12px", boxSizing: "border-box", borderRadius: 8, border: "1px solid " + C.greenDim, background: C.greenBg, color: C.green, fontSize: 13, fontWeight: 700, display: "inline-flex", alignItems: "center" }}>{actionLabel || "Log"}</span>
         </button> : reserve ? <span style={{ width: 52, flexShrink: 0 }} /> : null}
         <button type="button" onClick={onToggle} aria-expanded={!!open} aria-label={"Details: " + name} style={{ width: 40, minHeight: 44, padding: 0, flexShrink: 0, background: "none", border: "none", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
           <span style={{ width: 28, height: 28, boxSizing: "border-box", borderRadius: 8, border: "1px solid " + (open ? C.brand : C.field), background: C.card, display: "inline-flex", alignItems: "center", justifyContent: "center" }}><Chevron open={open} size={15} color={open ? C.brand : C.textSub} /></span>
         </button>
       </div>}
-    {open && !picking ? <div style={{ padding: "2px 12px 14px" }}>{children}</div> : null}
+    {open && !picking ? <div style={{ padding: "2px 12px 16px" }}>{children}</div> : null}
   </div>;
 }

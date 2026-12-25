@@ -60,5 +60,5 @@ export function Turnstile({ onToken, onError, resetKey }) {
     return () => { gone = true; if (id != null && window.turnstile) { try { window.turnstile.remove(id); } catch (e) { /* already gone */ } } };
   }, [resetKey]);
   if (!CAPTCHA_ON) return null;
-  return <div ref={box} style={{ minHeight: 65, marginBottom: 10, display: "flex", justifyContent: "center" }} />;
+  return <div ref={box} style={{ minHeight: 65, marginBottom: 12, display: "flex", justifyContent: "center" }} />;
 }

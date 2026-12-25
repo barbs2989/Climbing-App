@@ -42,6 +42,6 @@ export default function AreaPlacePicker({ value, onChange, homeStateId = "" }: A
   const footer = (): ReactNode => value ? (no ? <span style={{ color: C.amber }}>{value.name + (value.areaType === "peak" ? " is a peak — its crews form on its climbs. Pick a crag, canyon or range." : " is too broad to meet at — pick a place inside it.")}</span> : "Meeting at " + value.name + ".") : "Pick the crag, canyon or range you’re meeting at — as far down as you like.";
   return <div>
     <AreaNameSearch query={q} setQuery={setQ} placeholder="Search any crag, canyon or range" refuse={h => crewAreaRefusal(h.area_type)} onPick={fromName} />
-    <div style={{ marginTop: 10 }}><AreaRegionSelect areaCountry={country} setAreaCountry={v => { setCountry(v); onChange(null); }} areaState={stateId} setAreaState={v => { setStateId(v); onChange(null); }} areaId={regionId} setAreaId={setRegionId} hasArea={a => ROUTES.some(r => inArea(r.mountainId, a.id))} path={path} setPath={setPath} onPick={fromTree} footer={footer} /></div>
+    <div style={{ marginTop: 12 }}><AreaRegionSelect areaCountry={country} setAreaCountry={v => { setCountry(v); onChange(null); }} areaState={stateId} setAreaState={v => { setStateId(v); onChange(null); }} areaId={regionId} setAreaId={setRegionId} hasArea={a => ROUTES.some(r => inArea(r.mountainId, a.id))} path={path} setPath={setPath} onPick={fromTree} footer={footer} /></div>
   </div>;
 }

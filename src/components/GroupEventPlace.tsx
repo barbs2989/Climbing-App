@@ -22,9 +22,9 @@ export default function GroupEventPlace({areaId,areaName,date,ahead,onOpenPlace}
   const name=areaName||"this place";
   return <div>
     <button onClick={onOpenPlace} aria-label={"At "+name+", open its page"} style={{display:"inline-flex",alignItems:"center",minHeight:44,padding:0,background:"none",border:"none",color:C.blue,fontSize:13,fontWeight:700,cursor:"pointer",textAlign:"left"}}>{"At "+name+" ›"}</button>
-    {wx.isError?<div role="status" style={{fontSize:12.5,color:C.textMuted,lineHeight:1.45}}>{"Couldn’t load the forecast for that day just now."}</div>
-      :wx.isLoading?<div style={{fontSize:12.5,color:C.textMuted,lineHeight:1.45}}>{"Checking the forecast…"}</div>
-      :wx.data?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.45}}>{"Forecast for the day: "}<span style={{fontWeight:700,color:wx.data.kind==="dry"?C.green:wx.data.kind==="some"?C.amber:C.red}}>{wx.data.word}</span>{wx.data.pop!=null&&wx.data.kind!=="snow"?" · "+wx.data.pop+"% chance of rain at most":""}</div>
+    {wx.isError?<div role="status" style={{fontSize:13,color:C.textMuted,lineHeight:1.45}}>{"Couldn’t load the forecast for that day just now."}</div>
+      :wx.isLoading?<div style={{fontSize:13,color:C.textMuted,lineHeight:1.45}}>{"Checking the forecast…"}</div>
+      :wx.data?<div style={{fontSize:13,color:C.textSub,lineHeight:1.45}}>{"Forecast for the day: "}<span style={{fontWeight:700,color:wx.data.kind==="dry"?C.green:wx.data.kind==="some"?C.amber:C.red}}>{wx.data.word}</span>{wx.data.pop!=null&&wx.data.kind!=="snow"?" · "+wx.data.pop+"% chance of rain at most":""}</div>
       :null}
   </div>;
 }

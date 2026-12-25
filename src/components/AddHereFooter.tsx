@@ -27,8 +27,8 @@ export default function AddHereFooter({ area, onAddClimb, onAddArea, cell, C }: 
   // In a cell, flexGrow/flexBasis rather than `flex: 1`: wideLayout shrinks a lone `flex: 1` button to its label.
   const btn = { ...BTN_LG, ...(cell ? { flexGrow: 1, flexBasis: 0 } : { flex: 1 }), minWidth: 0, border: "1px dashed " + C.border, background: C.surface, color: C.blue, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 };
   return (
-    <div style={cell ? { flex: (canArea && onAddClimb ? "2 1 260px" : "1 1 180px"), minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "space-between" } : { marginTop: 10, marginBottom: 14 }}>
-      <div style={{ fontSize: 13.5, fontWeight: 700, color: C.text, marginBottom: 8 }}>{canArea && onAddClimb ? "Don’t see a climb or area here?" : canArea ? "Don’t see an area here?" : "Don’t see a climb here?"}</div>
+    <div style={cell ? { flex: (canArea && onAddClimb ? "2 1 260px" : "1 1 180px"), minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "space-between" } : { marginTop: 12, marginBottom: 16 }}>
+      <div style={{ fontSize: 14, fontWeight: 700, color: C.text, marginBottom: 8 }}>{canArea && onAddClimb ? "Don’t see a climb or area here?" : canArea ? "Don’t see an area here?" : "Don’t see a climb here?"}</div>
       <div style={{ display: "flex", gap: 8 }}>
         {onAddClimb ? <button onClick={() => onAddClimb(area)} aria-label={"Add a climb to " + area.name} style={btn}>{"Add a climb"}<span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={14} color={"currentColor"}/></span></button> : null}
         {canArea ? <button onClick={() => onAddArea(area)} aria-label={"Add an area to " + area.name} style={btn}>{"Add an area"}<span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={14} color={"currentColor"}/></span></button> : null}

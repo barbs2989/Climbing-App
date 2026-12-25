@@ -141,47 +141,47 @@ export default function BaseCheckinPanel({route,who,spots,q,onLogClimb,logged}: 
   const locNote=String(route.location||"").trim();
   return <div style={{background:C.card,borderRadius:12,padding:"12px 16px",border:`1px solid ${C.border}`,marginTop:ROUTE_GAP,marginBottom:12}}>
     <CardHead style={{marginBottom:8}}>BASE OF THE CLIMB</CardHead>
-    {q.isError?<div style={{fontSize:12.5,color:C.textSub,marginBottom:8}}>Couldn’t load check-ins at the base — try again in a moment.</div>
-    :top?<div style={{marginBottom:9}}>
+    {q.isError?<div style={{fontSize:13,color:C.textSub,marginBottom:8}}>Couldn’t load check-ins at the base — try again in a moment.</div>
+    :top?<div style={{marginBottom:8}}>
       <div style={{fontSize:13,color:C.text,fontWeight:600,marginBottom:3}}>{top.lat.toFixed(5)+", "+top.lng.toFixed(5)}</div>
       <div style={{fontSize:12,color:confirmed?C.green:C.textSub,fontWeight:confirmed?600:400,marginBottom:3}}>{(confirmed?"✓ Confirmed on-site by ":"Checked in on-site by ")+top.n+" climber"+(top.n!==1?"s":"")+(top.mine?", including you":"")+(clusters.length>1?" · "+(clusters.length-1)+" other spot"+(clusters.length-1!==1?"s":"")+" reported":"")}</div>
-      <div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginBottom:5}}>{confirmed?(held?"That is "+_baseDist(Math.round(pinGap))+" from the start this route records, so the Base pin does not move on its own: ClimbMatch checks it first.":"The route’s Base pin on the map follows this spot."):(baseWp?"The Base pin on the map is still the start this route records. ":"")+"A spot becomes this route’s Base pin once "+BASE_CONFIRM_MIN+" climbers check in within 25 m of the same spot and are most of those who checked in."}</div>
-      <a href={safeHref("https://www.google.com/maps/search/?api=1&query="+top.lat.toFixed(6)+","+top.lng.toFixed(6))} target="_blank" rel="noopener noreferrer" style={{fontSize:12.5,color:C.blue,fontWeight:600,textDecoration:"none"}}>Open the base in maps ›</a>
+      <div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginBottom:4}}>{confirmed?(held?"That is "+_baseDist(Math.round(pinGap))+" from the start this route records, so the Base pin does not move on its own: ClimbMatch checks it first.":"The route’s Base pin on the map follows this spot."):(baseWp?"The Base pin on the map is still the start this route records. ":"")+"A spot becomes this route’s Base pin once "+BASE_CONFIRM_MIN+" climbers check in within 25 m of the same spot and are most of those who checked in."}</div>
+      <a href={safeHref("https://www.google.com/maps/search/?api=1&query="+top.lat.toFixed(6)+","+top.lng.toFixed(6))} target="_blank" rel="noopener noreferrer" style={{fontSize:13,color:C.blue,fontWeight:600,textDecoration:"none"}}>Open the base in maps ›</a>
     </div>
     :q.isPending?<LoadingRows C={C} label="Loading check-ins…" style={{marginBottom:8}}/>
-    :<div style={{fontSize:12.5,color:C.textSub,marginBottom:8}}>{baseWp?"Nobody has checked in at the base yet — the Base pin on the map is where this route records its start.":"Nobody has checked in at the base yet."}</div>}
-    {target?<div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:12,padding:"8px 12px",marginBottom:10}}>
-      {!guide?<button onClick={startGuide} style={{...BTN,width:"100%",background:C.blueBg,color:"#fff",border:`1px solid ${C.blueDim}`}}>How far am I from the base?</button>
+    :<div style={{fontSize:13,color:C.textSub,marginBottom:8}}>{baseWp?"Nobody has checked in at the base yet — the Base pin on the map is where this route records its start.":"Nobody has checked in at the base yet."}</div>}
+    {target?<div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:12,padding:"8px 12px",marginBottom:12}}>
+      {!guide?<button onClick={startGuide} style={{...BTN,width:"100%",background:C.blueBg,color:C.onSolid,border:`1px solid ${C.blueDim}`}}>How far am I from the base?</button>
       :<div><div role="status" aria-live="polite">
         <div style={{fontSize:13,color:guide.err?C.amber:g&&g.arrived?C.green:C.text,fontWeight:600,lineHeight:1.45}}>{guide.err?guide.err:g?g.line:"Finding you — this works best out in the open…"}</div>
-        {g?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:3}}>{"Measured to "+target.what+". Updates as you walk."}</div>:null}
-        {g&&locNote&&g.d<=100?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5,marginTop:6}}><span style={{fontWeight:700,color:C.text}}>Where it starts: </span>{proseHasMarkup(locNote)?renderProse(locNote,{marginTop:2}):locNote}</div>:null}
+        {g?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:3}}>{"Measured to "+target.what+". Updates as you walk."}</div>:null}
+        {g&&locNote&&g.d<=100?<div style={{fontSize:13,color:C.textSub,lineHeight:1.5,marginTop:8}}><span style={{fontWeight:700,color:C.text}}>Where it starts: </span>{proseHasMarkup(locNote)?renderProse(locNote,{marginTop:2}):locNote}</div>:null}
         </div>
         {/* Outside the live region: the arrow's words change with every turn of the phone, and announcing each would drown out the distance. */}
         {g&&!g.arrived?(!compass?<button onClick={startCompass} style={{...BTN,width:"100%",marginTop:8,background:"transparent",color:C.blue,border:`1px solid ${C.blueDim}`}}>Point the way with your compass</button>
-          :compass.err?<div style={{fontSize:12,color:C.amber,lineHeight:1.45,marginTop:6}}>{compass.err}</div>
+          :compass.err?<div style={{fontSize:12,color:C.amber,lineHeight:1.45,marginTop:8}}>{compass.err}</div>
           :rel!=null?<div style={{display:"flex",alignItems:"center",gap:12,marginTop:8}}>
             <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" style={{flexShrink:0}}><circle cx="22" cy="22" r="20" fill="none" stroke={C.border} strokeWidth="2"/><path d="M22 5 L31 31 L22 25 L13 31 Z" fill={C.blue} transform={"rotate("+rel.toFixed(1)+" 22 22)"}/></svg>
-            <div style={{minWidth:0}}><div style={{fontSize:13.5,fontWeight:700,color:C.text}}>{turnWord(rel)}</div>
-              <div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:2}}>{"Hold your phone flat in front of you. Metal gear and the rock itself can pull a compass off"+(Number.isFinite(compass.acc)&&(compass.acc as number)>25?" — it is unsure right now (±"+Math.round(compass.acc as number)+"°); move the phone in a figure eight to recalibrate":"")+"."}</div></div>
+            <div style={{minWidth:0}}><div style={{fontSize:14,fontWeight:700,color:C.text}}>{turnWord(rel)}</div>
+              <div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:2}}>{"Hold your phone flat in front of you. Metal gear and the rock itself can pull a compass off"+(Number.isFinite(compass.acc)&&(compass.acc as number)>25?" — it is unsure right now (±"+Math.round(compass.acc as number)+"°); move the phone in a figure eight to recalibrate":"")+"."}</div></div>
           </div>
-          :<div style={{fontSize:12,color:C.textSub,marginTop:6}}>Waiting for the compass…</div>):null}
-        <button onClick={function(){stopGuide();setGuide(null);stopCompass();setCompass(null);}} style={{marginTop:7,padding:0,background:"none",border:"none",color:C.blue,fontSize:12.5,fontWeight:600,cursor:"pointer"}}>Stop</button>
+          :<div style={{fontSize:12,color:C.textSub,marginTop:8}}>Waiting for the compass…</div>):null}
+        <button onClick={function(){stopGuide();setGuide(null);stopCompass();setCompass(null);}} style={{marginTop:8,padding:0,background:"none",border:"none",color:C.blue,fontSize:13,fontWeight:600,cursor:"pointer"}}>Stop</button>
       </div>}
     </div>:null}
-    {st.phase==="done"?<div role="status" style={{fontSize:12.5,color:C.green,fontWeight:600,marginBottom:8}}>{st.late?"✓ Your saved check-in was sent and accepted — thanks for marking the start.":"✓ You’re checked in at the base."}{held?null:<span style={{display:"block",fontWeight:400,color:C.textSub,marginTop:2}}>{confirmed&&top.mine?"Climbers agree on your spot, so it earns you "+BASE_CHECKIN_POINTS+" contribution points.":"It earns you "+BASE_CHECKIN_POINTS+" contribution points once "+BASE_CONFIRM_MIN+" climbers agree on the spot."}</span>}</div>
-    :st.phase==="refused"?<div role="status" style={{fontSize:12.5,color:C.amber,lineHeight:1.45,marginBottom:8}}>{baseCheckinMessage(st.res,_baseDist)}</div>
-    :st.phase==="queued"?<div role="status" style={{fontSize:12.5,color:C.textSub,lineHeight:1.45,marginBottom:8}}>No signal here. Your GPS reading is saved on this phone and will be sent, and checked, the next time you open this climb with a connection.</div>
-    :st.phase==="error"?<div role="status" style={{fontSize:12.5,color:C.red,marginBottom:8}}>{st.withdraw?"Couldn’t remove your check-in — try again.":"Couldn’t check you in — try again."}</div>
-    :st.phase==="locating"?<div role="status" style={{fontSize:12.5,color:C.textSub,marginBottom:8}}>{"Getting a steady GPS fix — stand still"+(prog?" ("+prog.good+" good reading"+(prog.good!==1?"s":"")+")":"")+"…"}</div>
-    :st.phase==="sending"?<div role="status" style={{fontSize:12.5,color:C.textSub,marginBottom:8}}>Checking your position against this climb…</div>:null}
+    {st.phase==="done"?<div role="status" style={{fontSize:13,color:C.green,fontWeight:600,marginBottom:8}}>{st.late?"✓ Your saved check-in was sent and accepted — thanks for marking the start.":"✓ You’re checked in at the base."}{held?null:<span style={{display:"block",fontWeight:400,color:C.textSub,marginTop:2}}>{confirmed&&top.mine?"Climbers agree on your spot, so it earns you "+BASE_CHECKIN_POINTS+" contribution points.":"It earns you "+BASE_CHECKIN_POINTS+" contribution points once "+BASE_CONFIRM_MIN+" climbers agree on the spot."}</span>}</div>
+    :st.phase==="refused"?<div role="status" style={{fontSize:13,color:C.amber,lineHeight:1.45,marginBottom:8}}>{baseCheckinMessage(st.res,_baseDist)}</div>
+    :st.phase==="queued"?<div role="status" style={{fontSize:13,color:C.textSub,lineHeight:1.45,marginBottom:8}}>No signal here. Your GPS reading is saved on this phone and will be sent, and checked, the next time you open this climb with a connection.</div>
+    :st.phase==="error"?<div role="status" style={{fontSize:13,color:C.red,marginBottom:8}}>{st.withdraw?"Couldn’t remove your check-in — try again.":"Couldn’t check you in — try again."}</div>
+    :st.phase==="locating"?<div role="status" style={{fontSize:13,color:C.textSub,marginBottom:8}}>{"Getting a steady GPS fix — stand still"+(prog?" ("+prog.good+" good reading"+(prog.good!==1?"s":"")+")":"")+"…"}</div>
+    :st.phase==="sending"?<div role="status" style={{fontSize:13,color:C.textSub,marginBottom:8}}>Checking your position against this climb…</div>:null}
     {who?<div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
-      <button onClick={go} disabled={busy} aria-busy={busy?"true":undefined} style={{padding:"8px 12px",background:busy?C.border:C.actionSolid,boxShadow:(busy)?"none":SOLID_LEDGE(C),color:C.onSolid,border:"none",borderRadius:8,fontSize:12.5,fontWeight:700,cursor:busy?"default":"pointer"}}>{mineAny?"I’m at the base — check in again":"I’m at the base — check in"}</button>
-      {mineAny?<button onClick={function(){askConfirm({title:"Remove your check-in?",body:"Checking in again means being back at the base of the climb.",confirmLabel:"Remove check-in"}).then(function(ok){if(ok)withdraw();});}} disabled={busy} style={{padding:"8px 12px",background:C.surface,color:C.textSub,border:`1px solid ${C.border}`,borderRadius:8,fontSize:12.5,fontWeight:600,cursor:busy?"default":"pointer"}}>Remove my check-in</button>:null}
+      <button onClick={go} disabled={busy} aria-busy={busy?"true":undefined} style={{padding:"8px 12px",background:busy?C.border:C.actionSolid,boxShadow:(busy)?"none":SOLID_LEDGE(C),color:C.onSolid,border:"none",borderRadius:8,fontSize:13,fontWeight:700,cursor:busy?"default":"pointer"}}>{mineAny?"I’m at the base — check in again":"I’m at the base — check in"}</button>
+      {mineAny?<button onClick={function(){askConfirm({title:"Remove your check-in?",body:"Checking in again means being back at the base of the climb.",confirmLabel:"Remove check-in"}).then(function(ok){if(ok)withdraw();});}} disabled={busy} style={{padding:"8px 12px",background:C.surface,color:C.textSub,border:`1px solid ${C.border}`,borderRadius:8,fontSize:13,fontWeight:600,cursor:busy?"default":"pointer"}}>Remove my check-in</button>:null}
     </div>:<div style={{fontSize:12,color:C.textMuted}}>Sign in to check in when you’re standing at the start of the climb.</div>}
     {/* WHAT HAPPENS AFTER (audit 2026-11-26): a check-in marks the START, not an ascent, so it never ticks
         the climb by itself; the climber who checked in and has not logged it is offered the log form here. */}
-    {who&&onLogClimb&&!logged&&(st.phase==="done"||mineAny)?<button onClick={onLogClimb} style={{marginTop:8,padding:0,background:"none",border:"none",color:C.blue,fontSize:12.5,fontWeight:600,cursor:"pointer",minHeight:32}}>Back down? Log this climb ›</button>:null}
-    {who?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:8}}>Uses your phone’s GPS, and only works at the start of the climb: your position is checked against where this climb is on file. Other climbers see the spot and how many climbers stood there — never who, or when.</div>:null}
+    {who&&onLogClimb&&!logged&&(st.phase==="done"||mineAny)?<button onClick={onLogClimb} style={{marginTop:8,padding:0,background:"none",border:"none",color:C.blue,fontSize:13,fontWeight:600,cursor:"pointer",minHeight:32}}>Back down? Log this climb ›</button>:null}
+    {who?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>Uses your phone’s GPS, and only works at the start of the climb: your position is checked against where this climb is on file. Other climbers see the spot and how many climbers stood there — never who, or when.</div>:null}
   </div>;
 }

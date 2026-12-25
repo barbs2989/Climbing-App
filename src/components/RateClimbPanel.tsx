@@ -18,6 +18,6 @@ export default function RateClimbPanel({ id, mine, onPick }: RateClimbPanelProps
     <div style={{ display: "flex", justifyContent: "center", gap: 4, marginTop: 4 }}>{[1, 2, 3, 4, 5].map(function (n) {
       return <button key={n} type="button" onClick={function () { onPick(n); }} aria-label={"Rate " + n + " star" + (n === 1 ? "" : "s")} aria-pressed={n <= mine} style={{ width: 48, height: 48, padding: 0, background: "none", border: "none", cursor: "pointer", fontSize: 30, lineHeight: 1, color: n <= mine ? C.amber : C.textMuted }}>{"★"}</button>;
     })}</div>
-    {mine ? <button type="button" onClick={function () { onPick(null); }} style={{ minHeight: 44, padding: "8px 12px", background: "none", border: "none", cursor: "pointer", color: C.blue, fontSize: 12.5, fontWeight: 700 }}>Remove my rating</button> : null}
+    {mine ? <button type="button" onClick={function () { onPick(null); }} style={{ minHeight: 44, padding: "8px 12px", background: "none", border: "none", cursor: "pointer", color: C.blue, fontSize: 13, fontWeight: 700 }}>Remove my rating</button> : null}
   </div>;
 }

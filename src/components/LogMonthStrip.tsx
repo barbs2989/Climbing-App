@@ -60,19 +60,19 @@ export default function LogMonthStrip({ logs, C, month, onPick }: LogMonthStripP
         const n = m.kinds.length, on = m.key === month, over = n > STRIP_MARKS_MAX;
         const shown = over ? m.kinds.slice(0, STRIP_MARKS_MAX - 1) : m.kinds;
         return <button key={m.key} type="button" disabled={!n} aria-pressed={on} aria-label={m.name + ", " + n + (n === 1 ? " climb" : " climbs")} onClick={() => onPick(on ? null : m.key)}
-          style={{ height: 84, padding: "0 0 6px", background: on ? C.blueBg : "transparent", border: "none", borderTop: "2px solid " + (on ? C.blue : "transparent"), borderRadius: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", gap: 3, cursor: n ? "pointer" : "default", color: on ? C.text : n ? C.textSub : C.textMuted, minWidth: 0 }}>
+          style={{ height: 84, padding: "0 0 8px", background: on ? C.blueBg : "transparent", border: "none", borderTop: "2px solid " + (on ? C.blue : "transparent"), borderRadius: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", gap: 3, cursor: n ? "pointer" : "default", color: on ? C.text : n ? C.textSub : C.textMuted, minWidth: 0 }}>
           {over ? <span aria-hidden="true" style={{ fontFamily: FONT_MONO, fontSize: 10, lineHeight: 1, color: C.textSub }}>{n}</span> : null}
           <span aria-hidden="true" style={{ display: "flex", flexDirection: "column-reverse", alignItems: "center", gap: 3 }}>{shown.map((k, i) => <span key={i} style={{ display: "flex" }}>{mark(k, 9)}</span>)}</span>
           <span aria-hidden="true" style={{ fontSize: 11, lineHeight: 1, fontWeight: on ? 700 : 600, marginTop: 2 }}>{m.letter}</span>
         </button>;
       })}
     </div>
-    <div aria-hidden="true" style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", marginTop: 9, fontSize: 11.5, color: C.textMuted }}>
-      {([["summit", "Summit"], ["sent", "Sent"], ["attempt", "Attempt"]] as const).map((x) => <span key={x[0]} style={{ display: "flex", alignItems: "center", gap: 6 }}>{mark(x[0], 9)}{x[1]}</span>)}
+    <div aria-hidden="true" style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", marginTop: 8, fontSize: 12, color: C.textMuted }}>
+      {([["summit", "Summit"], ["sent", "Sent"], ["attempt", "Attempt"]] as const).map((x) => <span key={x[0]} style={{ display: "flex", alignItems: "center", gap: 8 }}>{mark(x[0], 9)}{x[1]}</span>)}
     </div>
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginTop: 6, minHeight: 32, fontSize: 12.5, color: C.textSub }}>
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 8, minHeight: 32, fontSize: 13, color: C.textSub }}>
       <span>{picked ? "Showing " + picked.name + "." : months.some((m) => m.kinds.length) ? "Tap a month to see only its climbs." : "No climbs in the last 12 months."}</span>
-      {picked ? <button type="button" onClick={() => onPick(null)} style={{ minHeight: 32, padding: "5px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 12.5, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Show all</button> : null}
+      {picked ? <button type="button" onClick={() => onPick(null)} style={{ minHeight: 32, padding: "4px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 13, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Show all</button> : null}
     </div>
   </div>;
 }

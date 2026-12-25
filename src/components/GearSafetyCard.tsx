@@ -16,6 +16,6 @@ export default function GearSafetyCard({route}: {route: GearSafetyRoute}){
   if(!rows.length)return null;
   return <div style={{background:C.card,borderRadius:12,padding:"12px 16px",border:`1px solid ${C.border}`,marginTop:12}}>
     <CardHead style={{marginBottom:3}}>GEAR & SAFETY</CardHead>
-    {rows.map(function(r){return <div key={r[0]} style={{display:"flex",gap:12,fontSize:12.5,lineHeight:1.55,marginTop:6}}><div style={{width:112,flexShrink:0,color:C.textMuted}}>{r[0]}</div><div style={{color:C.textSub,overflowWrap:"anywhere",minWidth:0}}>{r[1]}</div></div>;})}
+    {rows.map(function(r){return <div key={r[0]} style={{display:"flex",gap:12,fontSize:13,lineHeight:1.55,marginTop:8}}><div style={{width:112,flexShrink:0,color:C.textMuted}}>{r[0]}</div><div style={{color:C.textSub,overflowWrap:"anywhere",minWidth:0}}>{r[1]}</div></div>;})}
   </div>;
 }

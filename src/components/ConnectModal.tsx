@@ -39,8 +39,8 @@ export default function ConnectModal({climber,onClose,onSend,routeById}: Connect
   const MAX=300;
   /* Portalled, like FullProfile. "+ Add" under Stay in touch is tapped inside Past crews, itself a portal on document.body; left in App's tree this sheet sat EARLIER in the DOM than the list it opens from, so only its zIndex kept it on top. Here it is the last child of body, so order and zIndex agree. */
   return createPortal(<div onClick={onClose} role="dialog" aria-modal="true" aria-label="Connect with climber" style={{position:"fixed",inset:0,zIndex:9950,background:C.scrim,display:"flex",alignItems:"flex-end",justifyContent:"center",padding:0}}>
-    <div onClick={e=>e.stopPropagation()} style={{background:C.surface,borderRadius:"18px 18px 0 0",border:"1px solid "+C.border,width:"100%",maxWidth:520,padding:18,boxShadow:"0 -10px 40px rgba(0,0,0,0.5)",maxHeight:"90%",overflowY:"auto",overscrollBehavior:"contain"}}>
-      <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}>
+    <div onClick={e=>e.stopPropagation()} style={{background:C.surface,borderRadius:"16px 16px 0 0",border:"1px solid "+C.border,width:"100%",maxWidth:520,padding:16,boxShadow:"0 -10px 40px rgba(0,0,0,0.5)",maxHeight:"90%",overflowY:"auto",overscrollBehavior:"contain"}}>
+      <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:16}}>
         <Av src={c.avatar} size={46} online={c.online}/>
         <div style={{flex:1,minWidth:0}}>
           <div style={{fontSize:16,fontWeight:700}}>Connect with {first}</div>
@@ -48,18 +48,18 @@ export default function ConnectModal({climber,onClose,onSend,routeById}: Connect
         </div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button>
       </div>
-      {shared.length?<div style={{display:"flex",alignItems:"center",gap:8,background:C.greenBg,border:"1px solid "+C.greenDim,borderRadius:12,padding:"12px 12px",marginBottom:14}}><span style={{fontSize:17,flexShrink:0}}></span><div style={{fontSize:12.5,color:C.green,fontWeight:600,lineHeight:1.45}}>You both want to climb {shared.map(r=>r.name).join(", ")}</div></div>:null}
+      {shared.length?<div style={{display:"flex",alignItems:"center",gap:8,background:C.greenBg,border:"1px solid "+C.greenDim,borderRadius:12,padding:"12px 12px",marginBottom:16}}><span style={{fontSize:18,flexShrink:0}}></span><div style={{fontSize:13,color:C.green,fontWeight:600,lineHeight:1.45}}>You both want to climb {shared.map(r=>r.name).join(", ")}</div></div>:null}
       <div style={{fontFamily:FONT_DISPLAY,fontSize:18,lineHeight:1.15,color:C.text,fontWeight:600,textTransform:"uppercase",letterSpacing:0.7,marginBottom:8}}>Add a note (optional)</div>
-      <textarea aria-label="Add a note (optional)" value={note} onChange={e=>setNote(e.target.value.slice(0,MAX))} placeholder={suggested} rows={4} style={{width:"100%",padding:"12px 12px",borderRadius:8,border:"1px solid "+C.field,background:C.bg,color:C.text,fontSize:13.5,lineHeight:1.5,boxSizing:"border-box",resize:"vertical",fontFamily:"inherit",outline:"none"}}/>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:7,marginBottom:15}}>
-        <button onClick={()=>setNote(suggested)} style={{background:"transparent",border:"none",color:C.blue,fontSize:12.5,fontWeight:600,cursor:"pointer",padding:0}}>Use suggested note</button>
+      <textarea aria-label="Add a note (optional)" value={note} onChange={e=>setNote(e.target.value.slice(0,MAX))} placeholder={suggested} rows={4} style={{width:"100%",padding:"12px 12px",borderRadius:8,border:"1px solid "+C.field,background:C.bg,color:C.text,fontSize:14,lineHeight:1.5,boxSizing:"border-box",resize:"vertical",fontFamily:"inherit",outline:"none"}}/>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:8,marginBottom:16}}>
+        <button onClick={()=>setNote(suggested)} style={{background:"transparent",border:"none",color:C.blue,fontSize:13,fontWeight:600,cursor:"pointer",padding:0}}>Use suggested note</button>
         <span style={{fontSize:12,color:note.length>MAX-30?C.amber:C.textMuted}}>{note.length}/{MAX}</span>
       </div>
       <div style={{display:"flex",gap:12}}>
-        <button onClick={onClose} style={{...BTN_LG,flex:"0 0 auto",padding:"13px 17px",background:C.surface,color:C.textSub,border:"1px solid "+C.border}}>Cancel</button>
+        <button onClick={onClose} style={{...BTN_LG,flex:"0 0 auto",padding:"12px 16px",background:C.surface,color:C.textSub,border:"1px solid "+C.border}}>Cancel</button>
         <button onClick={()=>onSend(note.trim())} style={{...BTN_LG,flex:1,...SOLID_FILL(C),color:C.onSolid,border:"none"}}>{note.trim()?"Send request":"Send without note"}</button>
       </div>
-      <div style={{fontSize:12,color:C.textMuted,textAlign:"center",marginTop:11,lineHeight:1.5}}>A connection is mutual — {first} confirms before you’re connected.</div>
+      <div style={{fontSize:12,color:C.textMuted,textAlign:"center",marginTop:12,lineHeight:1.5}}>A connection is mutual — {first} confirms before you’re connected.</div>
     </div>
   </div>,document.body);
 }

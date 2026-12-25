@@ -131,13 +131,13 @@ function buildRows({ mine, logs, condReports, givenVouches, routeById }: YearCha
 function Row({ c }: { c: ChallengeRow }) {
   const cpl = c.cur >= c.tgt, pct = Math.min(100, Math.round(c.cur / c.tgt * 100));
   return <div data-challenge-row="" style={{ background: C.card, border: "1px solid " + (cpl ? c.col : C.border), borderRadius: 12, padding: "12px 16px" }}>
-    <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 11 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
       <span style={{ display: "inline-flex" }}><ActionIcon name={c.icon} size={16} color={c.col}/></span>
       <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 600, color: C.text }}>{c.label}</span>
       <span style={{ fontSize: 12, fontWeight: 700, color: cpl ? c.col : C.textMuted, whiteSpace: "nowrap" }}>{cpl ? "✓ Done" : c.binary ? "Not yet" : c.cur + " / " + c.tgt}</span>
     </div>
     {/* A ladder moves its goal on, so the tier just reached is said here; else the 25th climb only turned "24 / 25" into "25 / 50". */}
-    {c.past ? <div style={{ fontSize: 12, fontWeight: 600, color: c.col, margin: "-5px 0 9px 28px" }}>{"✓ " + c.past.toLocaleString("en-US") + " reached"}</div> : null}
+    {c.past ? <div style={{ fontSize: 12, fontWeight: 600, color: c.col, margin: "-4px 0 8px 28px" }}>{"✓ " + c.past.toLocaleString("en-US") + " reached"}</div> : null}
     <div style={{ height: 8, background: C.surface, borderRadius: 5, overflow: "hidden" }}><div style={{ width: Math.max(pct, 3) + "%", height: "100%", background: c.col, borderRadius: 4 }}/></div>
   </div>;
 }
@@ -164,19 +164,19 @@ export default function YearChallenges(props: YearChallengesProps) {
   const shown = rows.filter(r => showOn === "all" || statusOf(r) === showOn);
   const flat = sort === "near" ? shown.slice().sort(nearFirst) : sort === "name" ? shown.slice().sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: "base", numeric: true })) : null;
   const field = { minWidth: 0, height: 44, boxSizing: "border-box" as const, borderRadius: 12, border: "1px solid " + C.field, background: C.surface, color: C.text, fontFamily: "inherit" };
-  const sub = { fontSize: 11.5, fontWeight: 700, color: C.label, textTransform: "uppercase", letterSpacing: 0.4, margin: "4px 2px 7px" } as const;
-  return <div style={{ marginBottom: 11 }}>
-    {streak >= 2 ? <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.amberBg, border: "1px solid " + C.amber, borderRadius: 20, padding: "8px 12px", marginBottom: 11, fontSize: 12.5, fontWeight: 700, color: C.amber }}><span><CountUp value={streak}/>-mo logging streak</span></div> : null}
-    <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, margin: "0 2px 10px" }}>{"Challenges count " + yr + " and start again on January 1. Lists and badges count all time."}</div>
+  const sub = { fontSize: 12, fontWeight: 700, color: C.label, textTransform: "uppercase", letterSpacing: 0.4, margin: "4px 2px 8px" } as const;
+  return <div style={{ marginBottom: 12 }}>
+    {streak >= 2 ? <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.amberBg, border: "1px solid " + C.amber, borderRadius: 20, padding: "8px 12px", marginBottom: 12, fontSize: 13, fontWeight: 700, color: C.amber }}><span><CountUp value={streak}/>-mo logging streak</span></div> : null}
+    <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, margin: "0 2px 12px" }}>{"Challenges count " + yr + " and start again on January 1. Lists and badges count all time."}</div>
     <button onClick={() => setOpen(!open)} aria-expanded={open} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, width: "100%", minHeight: 44, boxSizing: "border-box", marginBottom: 12, padding: "8px 12px", background: C.surface, border: "1px solid " + C.border, borderRadius: 12, color: C.text, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
       <span>{"All challenges · " + done + " of " + rows.length + " done"}</span><Chevron size={14} color={C.textMuted} open={open}/>
     </button>
     {open ? <>
-      <label style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, fontSize: 12.5, fontWeight: 700, color: C.textSub }}>Sort
+      <label style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12, fontSize: 13, fontWeight: 700, color: C.textSub }}>Sort
         <select aria-label="Sort challenges" value={sort} onChange={e => setSort(e.target.value)} style={{ ...field, flex: 1, padding: "0 12px", fontSize: 13, cursor: "pointer" }}>{SORTS.map(o => <option key={o[0]} value={o[0]}>{o[1]}</option>)}</select>
       </label>
       {SHOWS.length > 2 ? <div role="group" aria-label="Show challenges" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-        {SHOWS.map(o => { const on = showOn === o[0]; return <button key={o[0]} type="button" aria-pressed={on} onClick={() => setShow(o[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 22, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 12.5, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" }}>{o[1] + " · " + counts[o[0]]}</button>; })}
+        {SHOWS.map(o => { const on = showOn === o[0]; return <button key={o[0]} type="button" aria-pressed={on} onClick={() => setShow(o[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 22, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" }}>{o[1] + " · " + counts[o[0]]}</button>; })}
       </div> : null}
     </> : null}
     {open && flat ? <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 12 }}>{flat.map(c => <Row key={c.label} c={c}/>)}</div> : open ? CH_GROUPS.map(g => {

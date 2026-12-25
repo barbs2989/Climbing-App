@@ -24,13 +24,13 @@ import { TOPO } from "./ScreenHero";
 const TOPO_GATE = TOPO;
 
 const c = { bg: "#12110f", card: "#1a1916", border: "#514a41", field: "#776e62", text: "#f1ede6", sub: "#a69d90", blue: "#62aee8", brand: "#ff8a3d", red: "#e8605c", green: "#84b972" };
-const provBtn = { width: "100%", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: 12, minHeight: 46, borderRadius: 11, border: "1px solid " + c.border, fontSize: 15, fontWeight: 600, cursor: "pointer" };
+const provBtn = { width: "100%", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: 12, minHeight: 46, borderRadius: 12, border: "1px solid " + c.border, fontSize: 16, fontWeight: 600, cursor: "pointer" };
 // A provider the project has not switched on yet ("coming soon") is drawn DARK and outlined: as two
 // white slabs at 60% opacity they were the brightest thing on the sign-in screen and read as broken.
 // Live, each keeps its own white brand button. Both stay the same shape, for guideline 4.8's equal prominence.
 const provSoon = { background: "transparent", color: c.sub, border: "1px solid " + c.border };
-const hint = { color: c.sub, fontSize: 12, marginTop: -6, marginBottom: 10 };
-const field = { width: "100%", boxSizing: "border-box", background: "#12110f", border: "1px solid " + c.field, borderRadius: 12, padding: "11px 13px", color: c.text, fontSize: 15, marginBottom: 10, outline: "none" };
+const hint = { color: c.sub, fontSize: 12, marginTop: -8, marginBottom: 12 };
+const field = { width: "100%", boxSizing: "border-box", background: "#12110f", border: "1px solid " + c.field, borderRadius: 12, padding: "12px 12px", color: c.text, fontSize: 16, marginBottom: 12, outline: "none" };
 
 // "Did you mean …@gmail.com?" -- the common misspellings of the big mail domains, and a .con/.cmo ending.
 // Create account asks for the email twice for a reason (below); this catches the typo typed twice.
@@ -202,9 +202,9 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
     if (error) setErr(error.message);
   };
 
-  const legalLink = { background: "none", border: "none", color: c.blue, fontSize: 11.5, fontWeight: 700, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "2px", ...TEXT_TAP_INLINE };
+  const legalLink = { background: "none", border: "none", color: c.blue, fontSize: 12, fontWeight: 700, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "2px", ...TEXT_TAP_INLINE };
   const legalLine = (verb) => onLegal ? (
-    <div style={{ marginTop: 12, fontSize: 11.5, color: c.sub, lineHeight: 1.5, textAlign: "center" }}>
+    <div style={{ marginTop: 12, fontSize: 12, color: c.sub, lineHeight: 1.5, textAlign: "center" }}>
       By {verb} you agree to our{" "}
       <button onClick={() => onLegal("terms")} style={legalLink}>Terms of Service</button>
       {", "}
@@ -215,7 +215,7 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
   ) : null;
   const a11yLink = onLegal ? (
     <div style={{ marginTop: 8, textAlign: "center" }}>
-      <button onClick={() => onLegal("accessibility")} style={{ background: "none", border: "none", color: c.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", padding: "4px 8px", minHeight: 24 }}>Accessibility — report a problem</button>
+      <button onClick={() => onLegal("accessibility")} style={{ background: "none", border: "none", color: c.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", padding: "4px 8px", minHeight: 24 }}>Accessibility — report a problem</button>
     </div>
   ) : null;
 
@@ -232,10 +232,10 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
     <div ref={paneRef} onClick={onClose} role="dialog" aria-modal="true" aria-label={TITLE[mode]} style={gate ? { position: "fixed", inset: 0, background: TOPO_GATE + ", radial-gradient(120% 60% at 50% 0%, #2a1a12 0%, " + c.bg + " 58%)", zIndex: 100010, overflowY: "auto", overscrollBehavior: "contain", display: "flex", justifyContent: "center", padding: "calc(16px + env(safe-area-inset-top)) 16px 24px", boxSizing: "border-box" } : { position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 100010, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
       <div onClick={(e) => e.stopPropagation()} style={gate ? { width: "100%", maxWidth: 420, color: c.text } : { width: "100%", maxWidth: 380, background: c.card, border: "1px solid " + c.border, borderRadius: 16, padding: 20, color: c.text }}>
         {gate && (mode === "in" || mode === "up") && (
-          <div style={{ textAlign: "center", margin: "18px 0 26px" }}>
-            <BrandMark size={76} color={c.brand} glow style={{ margin: "0 auto 14px" }} />
+          <div style={{ textAlign: "center", margin: "16px 0 24px" }}>
+            <BrandMark size={76} color={c.brand} glow style={{ margin: "0 auto 16px" }} />
             <div style={{ fontSize: 31, fontWeight: 800, letterSpacing: -0.6 }}>Climb<span style={{ color: c.brand }}>Match</span></div>
-            <div style={{ fontSize: 14, color: c.sub, lineHeight: 1.5, marginTop: 6 }}>Find partners, trusted beta, and a climbing community built on trust.</div>
+            <div style={{ fontSize: 14, color: c.sub, lineHeight: 1.5, marginTop: 8 }}>Find partners, trusted beta, and a climbing community built on trust.</div>
           </div>
         )}
         {/* ARRIVED BY A SHARED LINK: someone sent a climb or a list, and this screen is the first thing the
@@ -265,12 +265,12 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
           <div>
             <button onClick={() => goProvider("apple")} disabled={busy} aria-label={(mode === "up" ? "Sign up with Apple" : "Sign in with Apple") + (appleSoon ? ", coming soon" : "")} style={{ ...provBtn, ...(appleSoon ? provSoon : { background: "#fff", color: "#000" }), opacity: busy ? 0.7 : 1 }}>
               <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.03-2.64 2.16-3.91 2.26-3.97-1.23-1.8-3.15-2.05-3.83-2.08-1.63-.17-3.18.96-4.01.96-.83 0-2.1-.94-3.46-.91-1.78.03-3.42 1.03-4.34 2.63-1.85 3.21-.47 7.96 1.33 10.56.88 1.27 1.93 2.7 3.3 2.65 1.33-.05 1.83-.86 3.43-.86 1.6 0 2.05.86 3.45.83 1.43-.02 2.33-1.29 3.2-2.57 1.01-1.47 1.43-2.9 1.45-2.97-.03-.01-2.78-1.07-2.81-4.23zM13.74 4.83c.73-.89 1.22-2.12 1.09-3.35-1.05.04-2.32.7-3.07 1.58-.67.78-1.27 2.03-1.11 3.24 1.17.09 2.37-.6 3.09-1.47z" /></svg>
-              {mode === "up" ? "Sign up with Apple" : "Sign in with Apple"}{appleSoon && <span style={{ fontWeight: 500, fontSize: 12.5, color: c.sub }}>· coming soon</span>}
+              {mode === "up" ? "Sign up with Apple" : "Sign in with Apple"}{appleSoon && <span style={{ fontWeight: 500, fontSize: 13, color: c.sub }}>· coming soon</span>}
             </button>
             <button onClick={() => goProvider("google")} disabled={busy} aria-label={"Continue with Google" + (googleSoon ? ", coming soon" : "")} style={{ ...provBtn, marginTop: 8, ...(googleSoon ? provSoon : { background: "#fff", color: "#1f2328" }), opacity: busy ? 0.7 : 1 }}>
-              <span aria-hidden="true" style={{ fontWeight: 800, color: "#4285F4" }}>G</span> Continue with Google{googleSoon && <span style={{ fontWeight: 500, fontSize: 12.5, color: c.sub }}>· coming soon</span>}
+              <span aria-hidden="true" style={{ fontWeight: 800, color: "#4285F4" }}>G</span> Continue with Google{googleSoon && <span style={{ fontWeight: 500, fontSize: 13, color: c.sub }}>· coming soon</span>}
             </button>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "14px 0" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "16px 0" }}>
               <div style={{ flex: 1, height: 1, background: c.border }} />
               <span style={{ fontSize: 12, color: c.sub }}>or use email</span>
               <div style={{ flex: 1, height: 1, background: c.border }} />
@@ -300,12 +300,12 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
         {mode !== "forgot" && !done && (
           <div style={{ position: "relative" }}>
             <input value={password} onChange={(e) => setPassword(e.target.value)} onKeyDown={(e) => e.key === "Enter" && go()} aria-label={mode === "reset" ? "New password" : "Password"} placeholder={mode === "reset" ? "New password" : "Password"} type={showPw ? "text" : "password"} autoComplete={mode === "in" ? "current-password" : "new-password"} style={{ ...field, paddingRight: 52 }} />
-            <button type="button" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? "Hide password" : "Show password"} aria-pressed={showPw} style={{ position: "absolute", right: 4, top: 2, height: 42, minWidth: 44, padding: "0 8px", background: "none", border: "none", color: c.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>{showPw ? "Hide" : "Show"}</button>
+            <button type="button" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? "Hide password" : "Show password"} aria-pressed={showPw} style={{ position: "absolute", right: 4, top: 2, height: 42, minWidth: 44, padding: "0 8px", background: "none", border: "none", color: c.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{showPw ? "Hide" : "Show"}</button>
           </div>
         )}
         {mode === "in" && (
           <div style={{ textAlign: "right", marginTop: -4, marginBottom: 12 }}>
-            <button onClick={() => { setErr(""); setInfo(""); setPassword(""); setMode("forgot"); }} style={{ background: "none", border: "none", color: c.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", ...TEXT_TAP }}>Forgot password?</button>
+            <button onClick={() => { setErr(""); setInfo(""); setPassword(""); setMode("forgot"); }} style={{ background: "none", border: "none", color: c.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", ...TEXT_TAP }}>Forgot password?</button>
           </div>
         )}
         {/* A NATIVE checkbox, deliberately. The main app hand-builds controls out of divs and
@@ -313,25 +313,25 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
             its own styles and already uses real inputs, so a native one is keyboard-operable
             and announced correctly with nothing added. */}
         {mode === "up" && (
-          <label style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "8px 0", margin: "-8px 0 4px", fontSize: 12.5, color: c.sub, lineHeight: 1.45, cursor: "pointer" }}>
+          <label style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "8px 0", margin: "-8px 0 4px", fontSize: 13, color: c.sub, lineHeight: 1.45, cursor: "pointer" }}>
             <input type="checkbox" checked={adult} onChange={(e) => { setAdult(e.target.checked); if (e.target.checked) setErr(""); }} style={{ marginTop: 2, width: 16, height: 16, accentColor: c.blue, flexShrink: 0, cursor: "pointer" }} />
             <span>I am 18 or older.</span>
           </label>
         )}
         {mode === "up" && (
-          <label style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "8px 0", margin: "-8px 0 4px", fontSize: 12.5, color: c.sub, lineHeight: 1.45, cursor: "pointer" }}>
+          <label style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "8px 0", margin: "-8px 0 4px", fontSize: 13, color: c.sub, lineHeight: 1.45, cursor: "pointer" }}>
             <input type="checkbox" checked={agreed} onChange={(e) => { setAgreed(e.target.checked); if (e.target.checked) setErr(""); }} style={{ marginTop: 2, width: 16, height: 16, accentColor: c.blue, flexShrink: 0, cursor: "pointer" }} />
             <span>I agree to the Terms of Service and Community Guidelines. ClimbMatch has zero tolerance for objectionable content or abusive users.</span>
           </label>
         )}
         {needsCaptcha && <Turnstile resetKey={mode + ":" + captchaRound} onToken={(t) => { setCaptcha(t); if (t) setErr(""); }} onError={setErr} />}
-        {err && <div role="alert" style={{ color: c.red, fontSize: 12.5, marginBottom: 10, lineHeight: 1.45 }}>{err}</div>}
-        {info && <div role="status" style={{ color: c.green, fontSize: 12.5, marginBottom: 10, lineHeight: 1.45 }}>{info}</div>}
-        <button onClick={done ? () => onRecovered && onRecovered() : go} disabled={busy} style={{ width: "100%", padding: 12, borderRadius: 8, border: "none", background: "#b45309", /* the solid action fill and its ledge: SOLID_FILL in buttonStyles.js, written out because this screen draws before the palette loads */ boxShadow: busy ? "none" : "0 2px 0 #7a3606", color: "#fff", fontSize: 15, fontWeight: 700, cursor: busy ? "default" : "pointer", opacity: busy ? 0.7 : 1 }}>
+        {err && <div role="alert" style={{ color: c.red, fontSize: 13, marginBottom: 12, lineHeight: 1.45 }}>{err}</div>}
+        {info && <div role="status" style={{ color: c.green, fontSize: 13, marginBottom: 12, lineHeight: 1.45 }}>{info}</div>}
+        <button onClick={done ? () => onRecovered && onRecovered() : go} disabled={busy} style={{ width: "100%", padding: 12, borderRadius: 8, border: "none", background: "#b45309", /* the solid action fill and its ledge: SOLID_FILL in buttonStyles.js, written out because this screen draws before the palette loads */ boxShadow: busy ? "none" : "0 2px 0 #7a3606", color: "#fff", fontSize: 16, fontWeight: 700, cursor: busy ? "default" : "pointer", opacity: busy ? 0.7 : 1 }}>
           {busy ? "…" : done ? "Continue to ClimbMatch" : ACTION[mode]}
         </button>
         {onGuest && (mode === "in" || mode === "up") && (
-          <button onClick={onGuest} disabled={busy} style={{ width: "100%", marginTop: 10, padding: 12, borderRadius: 8, border: "1px solid " + c.border, background: "transparent", color: c.text, fontSize: 15, fontWeight: 700, cursor: busy ? "default" : "pointer" }}>View as guest</button>
+          <button onClick={onGuest} disabled={busy} style={{ width: "100%", marginTop: 12, padding: 12, borderRadius: 8, border: "1px solid " + c.border, background: "transparent", color: c.text, fontSize: 16, fontWeight: 700, cursor: busy ? "default" : "pointer" }}>View as guest</button>
         )}
         {/* Shown on BOTH sign-in and create-account, because the Terms bind on "creating an
             account OR using ClimbMatch" and when realAuthGate is on this screen is the only
@@ -344,11 +344,11 @@ export default function LoginScreen({ onClose, onAuthed, recovery, onRecovered, 
             this screen. Not on forgot/reset, for the same reason as the line above. */}
         {(mode === "in" || mode === "up") && a11yLink}
         {mode === "forgot" ? (
-          <div style={{ textAlign: "center", marginTop: 14, fontSize: 13, color: c.sub }}>
+          <div style={{ textAlign: "center", marginTop: 16, fontSize: 13, color: c.sub }}>
             <button onClick={() => { setErr(""); setInfo(""); setMode("in"); }} aria-label="Back to sign in" title="Back to sign in" style={POP_BACK}>{"←"}</button>
           </div>
         ) : mode === "reset" ? null : (
-          <div style={{ textAlign: "center", marginTop: 14, fontSize: 13, color: c.sub }}>
+          <div style={{ textAlign: "center", marginTop: 16, fontSize: 13, color: c.sub }}>
             {mode === "in" ? "New here? " : "Already have an account? "}
             <button onClick={() => { setErr(""); setInfo(""); setMode(mode === "in" ? "up" : "in"); }} style={{ background: "none", border: "none", color: c.blue, fontWeight: 700, cursor: "pointer", fontSize: 13, ...TEXT_TAP }}>
               {mode === "in" ? "Create an account" : "Sign in"}
