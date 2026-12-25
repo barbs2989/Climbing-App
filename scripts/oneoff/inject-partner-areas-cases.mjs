@@ -2,6 +2,7 @@
 // believing what the guard says about it. The guard replays supabase/migrations/ end-state, so the
 // cases edit the migration that creates the objects (0300), the one that last re-creates the three
 // readers (0311) and lib/db.js, run the guard, and restore.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import { execSync } from "child_process";
 

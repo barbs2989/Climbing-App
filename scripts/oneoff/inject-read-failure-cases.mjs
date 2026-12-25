@@ -6,6 +6,7 @@
 // repeatedly and an edit that never applied reads as a guard that missed.
 //
 //   node scripts/oneoff/inject-read-failure-cases.mjs
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";

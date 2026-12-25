@@ -11,6 +11,7 @@
 // modified" — the trap CLAUDE.md records for check:log.
 //
 //   node scripts/oneoff/inject-inert-control-cases.mjs
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";

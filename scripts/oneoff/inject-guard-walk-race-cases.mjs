@@ -7,6 +7,7 @@
 //
 // Case `writer` is the real defect: it puts check:policy-claims' bundle back at the repo root,
 // which is where it was when check:write-feedback died mid-build.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

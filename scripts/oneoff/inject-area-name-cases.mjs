@@ -8,6 +8,7 @@
 // One case must PASS, and it is the one that matters: a comment naming `areas(path)` is
 // documentation (RouteDetail.jsx carries exactly such a comment now). The offline.js exemption
 // it also proved is gone (2026-10-23); its case now proves that file's join would be caught.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

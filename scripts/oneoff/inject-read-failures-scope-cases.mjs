@@ -9,6 +9,7 @@
 // queries and flagging them would report correct code.
 //
 // Each case proves its edit landed BY CHECKSUM and restores the file byte-identically.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

@@ -1,3 +1,4 @@
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { fileURLToPath } from "node:url";
 // Injection cases for `audit:ground-index`. Its healthy output is "0 retired, 0 drift", which is
 // also exactly what a broken audit prints — so a clean run proves nothing until each case has been

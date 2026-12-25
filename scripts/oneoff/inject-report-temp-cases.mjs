@@ -10,6 +10,7 @@
 // prints a bare degree sign, and a probe that flagged it would forbid #1567's convention.
 //
 // IT EDITS THE APP FILES IN PLACE. Do not commit, and do not run the build, while it is running.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

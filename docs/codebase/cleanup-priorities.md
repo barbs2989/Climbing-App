@@ -32,57 +32,17 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
 10. Done 2026-12-24 (one data-job helper, undo files in `records/undo/`, log files no longer committed). A further step
    still needs your yes: moving job records older than a few months into a second repository.
 11. Done 2026-12-24 (`npm run gen:schema` also writes every live function and trigger into `SUPABASE_FUNCTIONS.sql`).
+12. Done 2026-12-24 (every planted-bug suite uses `scripts/lib/planted-bugs.mjs`, which puts the source back even after
+   a hard kill; `check:injection-anchors` reads all 119 suites or fails; the four checks that could not fail now can).
+   Left for whenever a guard is next touched: its own comment stripper, printer and Chrome starter give way to the
+   shared ones in `scripts/lib/`, and the moved-components table in `guard-sources.mjs` is still typed by hand.
 13. Done 2026-12-24 (the 61 indexes were a real cost: 51 dropped, 10 kept because other audits need them).
 
-What is left is the guards' shared tools and the items under it. The largest job, breaking up `App`, is last and needs your decision.
+What is left is the shared loading and pop-up blocks, the shared types and the smaller first download. The largest job, breaking up `App`, is last and needs your decision.
 
 ---
 
 ## Group 2: worth a project each
-
-### 12. The guards: shared tools, checks that can fail, and saying what was not checked
-
-The guards are this project's test suite, and they are cheap to run: the whole build, all 150 of them, takes
-a median of 2 minutes 49 seconds on GitHub. Their cost is upkeep by hand. In the commit history, 97 commits
-"repoint" a guard after code moved, 186 mention fixing a planted-bug case, 63 mention a guard that "went
-blind", and 51 a false positive.
-
-- **Every guard brings its own copy of the plumbing.** Across the scripts, a pass/fail printer is defined 69
-  times, an argument reader 46, a comment stripper 26, a "start the app in Chrome" block 17, a hand-written
-  bracket counter 28. The shared folder has 40 helper files but none for these.
-- **The planted-bug tests are 123 copies of one loop** (edit the app's source, run the guard, put the file
-  back). 80 of them have no "put it back" step that survives an interruption, so a killed run leaves the
-  planted bug in the real source file.
-- **One guard says more than it checked.** `check:injection-anchors` exists to prove those planted bugs still
-  land. It prints "every injection anchor still lands" after reading 98 of the 123 files; the other 25 are
-  written in a shape it cannot read, and two of the anchors in them are dead today.
-- **A few checks cannot fail at all:** two of the five "planted bug" cases in `scripts/check-crag-guide.mjs`
-  compare a piece of text with itself; one comparison in `scripts/check-alpine-conditions.mjs` and one in
-  `scripts/check-trip-reports.mjs` are always true; one test in `scripts/check-merge-survival.mjs` reads a
-  field that no entry has.
-- **Many guards match the exact spelling of the code** rather than what it does, so a harmless reformat turns
-  the build red.
-- **Old measuring scripts go blind and keep printing a clean result.** 181 finished scripts read the app's
-  source from its old file names. One I ran, `measure-unwired-db-writes.mjs`, now reports "called by nothing:
-  0" only because the split of `lib/db.js` put every function's own definition inside the text it searches.
-  The guard notes cite 317 one-off scripts by path as their evidence.
-- **One guard name can hide many checks:** `check:alpine-conditions` is 18 checks in 1,347 lines; `check:units`
-  is 9 in 1,567.
-- **A hand-kept table decides what the guards can see.** `scripts/lib/guard-sources.mjs` lists 246 moved
-  components by hand; miss a row and the guards read text that no longer holds the code. The double-tap guard
-  added this week works the same way: it checks a hand-typed list of 25 writes, so a new one is checked
-  only if someone remembers to add it.
-
-**Done looks like:** the repeated plumbing moves into the shared folder (one comment stripper, one "render
-the app" harness, one browser launcher, one reporter, one planted-bug runner that always restores the file);
-`check:injection-anchors` names the files it could not read and fails on them; the checks that cannot fail
-are fixed or removed; the moved-components table is generated from the files instead of typed. Split the
-many-in-one guards only when one is next touched. Good models already in the repo: `check:read-failures`,
-`check:outage-flag-reach` and `check:overlay-discovery` read the code properly and fail when they cannot.
-**Size:** medium to large, in steps. **Risk:** low (guards only). **Can start now.**
-**Note item:** Add one shared planted-bug runner for the `inject-…` suites that always puts the source file
-back, make `check:injection-anchors` list and fail on the suites it cannot read, and fix the guard checks
-that cannot fail (named in item 12 of `docs/codebase/cleanup-priorities.md`).
 
 ### 14. Shared pop-up frame, switch and "loading / empty / failed" blocks
 

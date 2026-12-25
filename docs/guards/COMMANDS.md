@@ -65,6 +65,7 @@ npm run check:tap-slop # a touch just off a small control still reaches it — l
 npm run check:dropdown-targets # every dropdown toggle is DRAWN 44px tall, and every turning chevron sits in a control that says aria-expanded (in build)
 npm run check:doc-paths # every file path this document names still EXISTS (in build)
 npm run check:feature-docs # every docs/features doc names files and SYMBOLS that exist, and CURRENT_STATE.md indexes them all (in build)
+npm run check:planted-bugs # a planted bug is taken out of the source however its suite ends, a hard kill included (in build)
 npm run check:injection-anchors # every INJECTION CASE still LANDS, so a guard's proof cannot rot (in build)
 npm run check:zindex # the toast stays above every overlay, so an error can be read (in build)
 npm run check:scroll-containment # every scroll pane contains its overscroll, so a sheet never reads as STUCK (in build)

@@ -11,6 +11,7 @@
 // on everything, and this repo has shipped exactly that: a rule that flags correct work is one
 // people learn to ignore.
 
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

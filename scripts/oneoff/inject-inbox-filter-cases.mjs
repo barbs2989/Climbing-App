@@ -7,6 +7,7 @@
 // Case 6 must stay SILENT — a comment quoting the old wording is documentation.
 //
 // IT EDITS ClimbMatch.jsx IN PLACE. Do not commit, and do not build, while it runs.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

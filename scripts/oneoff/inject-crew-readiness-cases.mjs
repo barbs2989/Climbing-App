@@ -6,6 +6,7 @@
 // captures the clean run first and refuses to attribute anything if the probe is not green.
 //
 // It edits the app files in place, so do not commit while it is running.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";

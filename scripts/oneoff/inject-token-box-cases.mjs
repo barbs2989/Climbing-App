@@ -8,6 +8,7 @@
 //     containing the camping defect, because the panel maps over `campSites(route)`
 // The current design renders real rows and asks the MARKUP, which is why it found the approach
 // season pill on its first run. Each case proves its edit landed by checksum before judging.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execSync } from "child_process";
 import crypto from "crypto";
 import fs from "fs";

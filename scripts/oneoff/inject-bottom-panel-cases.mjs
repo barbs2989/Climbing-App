@@ -12,6 +12,7 @@
 //
 //   node scripts/oneoff/inject-bottom-panel-cases.mjs
 
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -28,16 +29,16 @@ function runGuard() {
   } catch (e) { return { code: e.status ?? 1, out: (e.stdout || "") + (e.stderr || "") }; }
 }
 
-const SPACER = 'const on=section===x[0];';
+const SPACER = 'const on = view === x[0];';
 
 const CASES = [
   ["1  THE REAL REVERT — reservation dropped, flag kept", "ClimbMatch.jsx",
     ',paddingBottom:_needsPolicy&&policyH?policyH:undefined,', ',',
     true, "reserves no space"],
-  ["2  a second bottom-anchored fixed panel, undeclared", "ClimbMatchCore.jsx",
+  ["2  a second bottom-anchored fixed panel, undeclared", "src/components/CrewsViewSwitch.tsx",
     SPACER, SPACER + 'const _c2=<div style={{position:"fixed",left:0,right:0,bottom:0,height:40}}/>;void _c2;',
     true, "not declared"],
-  ["3  MUST PASS — a full-screen overlay is out of scope", "ClimbMatchCore.jsx",
+  ["3  MUST PASS — a full-screen overlay is out of scope", "src/components/CrewsViewSwitch.tsx",
     SPACER, SPACER + 'const _c3=<div style={{position:"fixed",left:0,right:0,top:0,bottom:0}}/>;void _c3;',
     false, null],
   ["4  the declared panel's style renamed -> STALE, not silent", "src/components/PolicyUpdateNotice.tsx",

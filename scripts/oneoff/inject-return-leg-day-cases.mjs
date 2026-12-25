@@ -21,6 +21,7 @@
 // The last four cases edit lib/planTimes.js (a case's `file`), for the stored-legs section: a summit
 // leg that holds the way down must send its descent share DOWN (push, derived, and a multi-day
 // route's summit day from camp), and a single-day route's one-way climb must be left whole.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";

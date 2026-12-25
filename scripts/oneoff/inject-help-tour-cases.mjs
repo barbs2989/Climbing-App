@@ -15,6 +15,7 @@
 // that case reported a catch while section 2 had never run. It now renames the tab
 // in index.html too, leaving section 2 as the only thing that can fail. An
 // injection that produces a different failure is not a catch.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";

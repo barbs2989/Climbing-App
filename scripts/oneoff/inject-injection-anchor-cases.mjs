@@ -20,6 +20,7 @@
 //
 // Expectations are matched against the guard's own FAIL text, never against the text an assertion
 // prints when it PASSES — a mistake this repo has recorded three times.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";

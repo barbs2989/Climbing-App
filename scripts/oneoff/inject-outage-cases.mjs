@@ -1,3 +1,4 @@
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { NPM, NPM_PRE } from "../lib/npx.mjs";
 // Injection cases for check:outage.
 //

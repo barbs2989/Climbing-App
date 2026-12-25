@@ -9,6 +9,7 @@
 // each link independently, or it is passing on the strength of its neighbours.
 // CASE 5 MUST STAY SILENT -- a comment naming the flag is documentation, and a guard that flagged
 // it would forbid explaining itself.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

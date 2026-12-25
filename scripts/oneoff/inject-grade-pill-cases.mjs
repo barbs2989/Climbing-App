@@ -12,6 +12,7 @@
 // quoting the forbidden chain is this guard's own documentation, two SPELLINGS of one column is
 // what RouteDetail's COMPOSITE GRADE block correctly does, and a route whose record holds only a
 // commitment grade must keep showing it.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "child_process";
 import crypto from "crypto";
 import fs from "fs";

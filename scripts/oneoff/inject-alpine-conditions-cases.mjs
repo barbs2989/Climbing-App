@@ -34,6 +34,7 @@
 //   23 a start from a fit party's stored legs that no longer says so
 //
 // DO NOT COMMIT WHILE THIS RUNS — it edits the app source in place (#1190).
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "child_process";
 import crypto from "crypto";
 import fs from "fs";

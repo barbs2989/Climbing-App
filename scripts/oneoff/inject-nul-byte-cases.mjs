@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { fileURLToPath } from "node:url";
 // Injection harness for check:no-nul.
 //

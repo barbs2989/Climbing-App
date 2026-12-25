@@ -9,6 +9,7 @@
 // sharpest form of the defect, and invisible to any assertion that inspects a row it dropped.
 //
 // IT EDITS src/components/SuggestFix.tsx IN PLACE. Do not commit, and do not build, while it runs.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

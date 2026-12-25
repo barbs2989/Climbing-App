@@ -11,6 +11,7 @@
 // is "the file was never modified". That trap is on record in CLAUDE.md for check:log.
 //
 //   node scripts/oneoff/inject-clickable-shield-cases.mjs
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";

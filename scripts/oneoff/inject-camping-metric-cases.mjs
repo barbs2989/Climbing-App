@@ -8,6 +8,7 @@
 //
 // Judged on whether the SECTION 10 assertion fired, not on exit code alone — these edits also
 // perturb other sections, and judging on exit code makes a correct run read as a catch.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execSync } from "child_process";
 import crypto from "crypto";
 import fs from "fs";

@@ -14,6 +14,7 @@
 //
 // It EDITS src/components/FriendsSheet.tsx IN PLACE, so do not commit while it is running -- #1190 was committed
 // mid-suite and shipped whichever revert happened to be live.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import crypto from "node:crypto";
 import path from "node:path";

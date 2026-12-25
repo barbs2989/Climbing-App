@@ -73,7 +73,8 @@ eq("routes first, then boulders, each easiest first", G.bestAtEachGrade(mixed).m
 console.log("4. the printed page");
 G.__set_UNITS("imperial");
 const html = G.cragGuideHtml({ area: areas[0], crumbs: ["Washington", "Test Crag"], areas, routes, ticks: null, ticksFailed: false, cut: false });
-ok("a stored name is escaped", html.includes("&lt;script&gt;") && !html.includes("<script>"));
+const escaped = (h) => h.includes("&lt;script&gt;") && !h.includes("<script>");
+ok("a stored name is escaped", escaped(html));
 ok("nothing prints undefined / null / NaN", !/undefined|>null<|NaN/.test(html), (html.match(/.{30}(undefined|>null<|NaN).{30}/) || [""])[0]);
 ok("the season prints as months", html.includes("Apr–Jun") || html.includes("Apr-Jun"));
 ok("the parking pin prints", html.includes("47.10000, -121.20000"));
@@ -125,7 +126,8 @@ console.log("5. wiring");
 const page = readAppFile("src/components/AreaPage.tsx");
 const fn = (page.match(/const printGuide = async[\s\S]*?\n {2}\};/) || [""])[0];
 ok("the area page has printGuide", !!fn);
-ok("the window opens BEFORE the reads", fn.indexOf("window.open(") > -1 && fn.indexOf("window.open(") < fn.indexOf("await fetchCragGuide("));
+const opensFirst = (code) => code.indexOf("window.open(") > -1 && code.indexOf("window.open(") < code.indexOf("await fetchCragGuide(");
+ok("the window opens BEFORE the reads", opensFirst(fn));
 ok("the opened window is handed to printSheet", /printSheet\([^;]*,\s*notify,\s*w\)/.test(fn));
 ok("a failed read closes the window and says so", /catch\s*\{[\s\S]*w\.close\(\)[\s\S]*notify\(/.test(fn));
 const core = readAppFile("ClimbMatchCore.jsx");
@@ -141,8 +143,8 @@ ok("the topo read's failure sets topoFailed, and it reads visible wall photos on
 // INJECTION: each rule above must be able to fail.
 console.log("6. injection cases (each must FAIL the rule it targets)");
 const inj = [
-  ["an unescaped name reads as escaped", () => "<td><script>".includes("&lt;script&gt;")],
-  ["a window opened after the await reads as before", () => { const f = "const g = await fetchCragGuide(a); window.open(\"\")"; return f.indexOf("window.open(") < f.indexOf("await fetchCragGuide("); }],
+  ["an unescaped name reads as escaped", () => escaped(html.replace("&lt;script&gt;", "<script>"))],
+  ["a window opened after the await reads as before", () => opensFirst(fn.replace("window.open(", "later(").replace("await fetchCragGuide(", "await fetchCragGuide(window.open("))],
   ["two lines of one climb on a photo read as one", () => [...G.topoPlacements(tsecs, [{ ...redrawn, lines: redrawn.lines.map((l) => ({ ...l, route_id: l.created_at < "2026-03" ? "r1" : "r3" })) }]).values()][0][0].lines.length === 1],
   ["a javascript: photo reads as printable", () => G.topoPlacements(tsecs, [T2]).size > 0],
   ["a section order by insertion reads as A to Z", () => JSON.stringify(G.guideSections([areas[0], areas[1], areas[2]].map((a, i) => ({ ...a, name: ["Test Crag", "B", "A"][i] })), routes).map((s) => s.path.join(">"))) === JSON.stringify(["", "B", "A"])],

@@ -34,6 +34,7 @@
 // It EDITS ClimbMatch.jsx IN PLACE, so do not commit while it runs, and two runs must never
 // overlap: both snapshot and restore the same file, so the second would capture the first's
 // injected text and write it back as though it were the original.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import crypto from "node:crypto";
 import path from "node:path";

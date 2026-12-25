@@ -7,6 +7,7 @@
 // prints. Each case reverts ONE half of the fix, proves the edit landed BY CHECKSUM, restores the
 // file byte-identically, and is judged on the probe's OWN failure text rather than on an exit code
 // — several cases perturb more than one assertion, so an exit status cannot tell them apart.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
