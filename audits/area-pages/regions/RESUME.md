@@ -105,8 +105,11 @@ strip are formation-only, so a region needs only `blurb`.
   `coords_approx` = true marks every pin that is a landmark, a road distance or a wide parent's pin (the area page then says so).
   Cleared, cannot be placed: wi_bank_buildering, al_home_crag_boulders_a_k_a_sherriff_boulders, ct_lemon_boulder.
   Coyote Rocks (Vedauwoo): two published pins 9.6 km apart, nothing independent settles it; left in place, marked approximate.
-  NOT changed: parents whose own pin is an AVERAGE dragged off by these: wy_shell_canyon, wy_rock_springs, az_crown_king_area,
-  az_eagletail_mountains, co_pagosa_springs (tools/census-averaged-parents.cjs lists 100 more over 10 km off; many are wide regions, candidates only).
+- PARENT PINS 2026-12-24 (owner said yes): 37 parents pinned at an average that fell outside their own contents moved to the page's pin or the
+  federal name (flag-fixes/plan-2026-12-24-parent-pins.json; undo records/undo/parent-pins-*). Every averaged parent (2,950) was tested with
+  tools/census-averaged-parents.cjs. The rest are genuinely wide regions, or their page and contents disagree: left alone.
+- OPEN: 47 inner areas pinned >50 km from tightly grouped siblings (tools/census-far-children.cjs; co_the_vault 18,506 km, co_dihedrals 1,284 km).
+  These far pins are what dragged the averages. Candidates to read, not changed.
 - 2026-12-24: co_eldorado_canyon_state_park and co_beige_tube_area_the_narrows put back to our text (someone had added access text /
   a named source; no ledger row says who). Undo file: rollbacks/rollback-two-restore-2026-12-24.json.
 - DB write DONE 2026-12-24: 86 written, VERIFIED 86 of 86 live. Three SummitPost-sourced entries were first refused as unread: SummitPost
