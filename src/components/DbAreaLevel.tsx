@@ -5,9 +5,9 @@ import { useAreaChildren } from "../../lib/db.js";
 import LoadingRows from "./LoadingRows.tsx";
 
 /** The columns of an `areas` row this level reads (`useAreaChildren` selects every column). */
-export type DbArea = Pick<AreaRow, "id" | "name" | "route_count">;
+export type DbAreaLevelArea = Pick<AreaRow, "id" | "name" | "route_count">;
 /** The slice of a `useAreaChildren` result this component reads. */
-interface AreaQuery { data?: DbArea[] | null; isLoading?: boolean; isError?: boolean; }
+interface AreaQuery { data?: DbAreaLevelArea[] | null; isLoading?: boolean; isError?: boolean; }
 
 export interface DbAreaLevelProps {
   /** The area whose children fill this select; nothing renders without one. */
@@ -15,7 +15,7 @@ export interface DbAreaLevelProps {
   value?: string | null;
   placeholder: string;
   /** The picked child row, or null when the placeholder is chosen. */
-  onPick: (area: DbArea | null) => void;
+  onPick: (area: DbAreaLevelArea | null) => void;
   /** The picker's select style. */
   sel?: CSSProperties;
 }

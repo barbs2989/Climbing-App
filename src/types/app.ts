@@ -5,6 +5,8 @@
 //     interface CardClimb extends Pick<Climb, "id" | "name"> { matchScore: number }
 // Only the fields two or more components read are here; add one when a second component needs it. A field is optional
 // and nullable because the database leaves it blank and old saved copies lack it: a component that needs a value checks.
+// Start that name with the component's (`DbAreaPickerHit`, not `AreaHit`): the guards read the moved components as one
+// text, where a `type` sharing a name with another file's `type` or `interface` cannot be parsed.
 // Database rows arrive in snake_case (`AreaRow`); lib/db-route-row.js turns a route row into a `Climb`.
 
 /** A seed row's number or a database id. Compare two with String() on both sides. */

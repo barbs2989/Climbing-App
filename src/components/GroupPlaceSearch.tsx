@@ -10,7 +10,7 @@ export interface GroupPlacePick {
   name: string;
   trail: string[];
 }
-type PlaceHit = Pick<AreaRow, "id" | "name" | "area_type" | "route_count" | "trail">;
+type GroupPlaceHit = Pick<AreaRow, "id" | "name" | "area_type" | "route_count" | "trail">;
 export interface GroupPlaceSearchProps {
   /** The box's placeholder and its accessible name. */
   label: string;
@@ -25,7 +25,7 @@ export interface GroupPlaceSearchProps {
 export default function GroupPlaceSearch({label,onPick}: GroupPlaceSearchProps){
   const [q,setQ]=useState("");
   const searchQ=useCatalogAreaSearch(q,8);
-  const hits: PlaceHit[]=(searchQ.data&&searchQ.data.rows)||[];
+  const hits: GroupPlaceHit[]=(searchQ.data&&searchQ.data.rows)||[];
   const typed=q.trim().length>=2;
   return <div>
     <input aria-label={label} value={q} onChange={function(e){setQ(e.target.value);}} placeholder={label} style={{width:"100%",boxSizing:"border-box",padding:"9px 12px",borderRadius:8,border:"1px solid "+C.field,background:C.surface,color:C.text,fontSize:13,outline:"none"}}/>
