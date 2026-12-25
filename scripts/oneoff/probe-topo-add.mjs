@@ -15,6 +15,7 @@ const OUT = process.env.PROBE_OUT || path.resolve("probe-out");
 fs.mkdirSync(OUT, { recursive: true });
 const env = Object.fromEntries(fs.readFileSync(".env.local", "utf8").split(/\r?\n/).filter((l) => l.includes("=")).map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim()]));
 const SB = env.VITE_SUPABASE_URL, ANON = env.VITE_SUPABASE_ANON_KEY;
+const POLICY = fs.readFileSync("lib/policy.js", "utf8").match(/POLICY_VERSION = "([^"]+)"/)[1];
 const PORT = Number(process.env.PROBE_PORT) || 5497;
 const UID = "11111111-2222-4333-8444-555555555555";
 
@@ -75,6 +76,11 @@ await page.route(SB + "/**", async (route) => {
     const b = req.postDataJSON(); const row = { id: "bbbbbbbb-0000-4000-8000-000000000001", ...b, created_by: UID, created_at: new Date().toISOString() };
     topos = topos.map((t) => t.id === b.topo_id ? { ...t, topo_lines: [row] } : t); return json(row, 201);
   }
+  // The probe account has onboarded and accepted the policies, or their screens cover the route page.
+  if ((p === "/rest/v1/profiles" && (m === "GET" || m === "HEAD") && url.search.includes(UID)) || p === "/rest/v1/rpc/my_profile") {
+    const row = { id: UID, username: "probe", name: "Probe Climber", disciplines: ["trad"], created_at: "2026-01-01T00:00:00Z", terms_accepted_version: POLICY, terms_accepted_at: "2026-12-24T00:00:00Z" };
+    return json(/vnd\.pgrst\.object/.test(req.headers().accept || "") ? row : [row]);
+  }
   if (m === "GET" || m === "HEAD") { const h = { ...req.headers(), authorization: "Bearer " + ANON }; return route.continue({ headers: h }); }
   if (p === "/rest/v1/rpc/report_content") { log.reports.push(req.postDataJSON()); return json("cccccccc-0000-4000-8000-000000000001"); }
   log.passedWrites.push(m + " " + p); // never forwarded
@@ -90,7 +96,7 @@ try {
   // The probe account has accepted no policy version; the notice would sit over the editor.
   await page.addStyleTag({ content: "[data-probe-hide]{display:none !important}" });
   const hideNotice = () => page.evaluate(() => { for (const b of document.querySelectorAll("button")) if (/I accept/.test(b.textContent || "")) { let e = b; while (e.parentElement && getComputedStyle(e).position !== "fixed") e = e.parentElement; e.setAttribute("data-probe-hide", "1"); } });
-  await page.getByRole("button", { name: /I accept/ }).waitFor({ timeout: 15000 }).catch(() => {});
+  await page.getByRole("button", { name: /I accept/ }).waitFor({ timeout: 4000 }).catch(() => {});
   await hideNotice();
   await add.scrollIntoViewIfNeeded(); await shot("1-section");
 
