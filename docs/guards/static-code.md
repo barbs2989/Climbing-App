@@ -358,6 +358,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
 - **Rules of hooks** are ESLint's (`react-hooks/rules-of-hooks`, in `npm run lint`, run by the build). `check:hooks` did the
   same job until 2026-12-24 and was removed once ESLint was shown to report the four mistakes it existed for, the #377
   hook-in-a-click-handler included.
+- **`check:dead-props` also asks whether a `.jsx` caller leaves out a REQUIRED prop** (2026-12-25), read from the component's
+  `<Name>Props` interface. Type-check cannot: it does not type the `.jsx` caller. #4770 read `myCrewInvitesQ.isPending` in
+  `CrewRequestsView` and App never passed it, so Crews › Requests crashed for everyone with no crew invite; that walk's climber
+  had invites. It judges only `src/components/<Name>.tsx` with an interface of that name, skips spreads, and fails if it judges
+  under 200 calls. It cannot see a prop passed as `undefined`.
 - **`check:dead-props`** asks two questions of every component: does it destructure a prop
   it never references, and does a call site pass a prop it never destructures? The second
   is the runtime bug — `<Foo onSave={…}/>` where `Foo` reads `onSubmit` looks correct at

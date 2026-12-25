@@ -1,9 +1,15 @@
 // check:dead-props — a prop is either read by the component or it should not be there.
 //
-// Two questions, both about write paths that do not exist:
+// Three questions, about wiring that does not exist:
 //
 //   1. Does a component destructure a prop and never reference it?
 //   2. Does a JSX call site pass a prop the component never destructures?
+//   3. Does a .jsx call site LEAVE OUT a prop the component's <Name>Props interface requires?
+//
+// (3) is what type-check cannot see: it types the .tsx component but not its .jsx caller. #4770 made
+// CrewRequestsView read `myCrewInvitesQ.isPending`, App never passed it, and Crews > Requests crashed for
+// every climber with no crew invite waiting (2026-12-25) with lint, type-check and the build all green.
+// A prop marked optional (`?`) or whose type admits undefined is not asked for; a call that spreads is skipped.
 //
 // (2) is the one that bites at runtime: <Foo onSave={...}/> where Foo reads `onSubmit`
 // looks correct at both ends and silently does nothing. (1) is slower-acting but did
@@ -56,6 +62,10 @@ const files = [];
 })(ROOT);
 assertCovered(files, ROOT, "check:dead-props");
 
+const required = new Map(); // Name -> [prop], from `export interface <Name>Props`
+const calls = []; // {comp, attrs:Set, rel, line} for (3)
+const admitsUndefined = (t) => !!t && (t.type === "TSUndefinedKeyword" || t.type === "TSUnknownKeyword" || t.type === "TSAnyKeyword" || (t.type === "TSUnionType" && t.types.some(admitsUndefined)));
+
 const asts = [];
 for (const file of files) {
   const rel = relative(ROOT, file).replace(/\\/g, "/");
@@ -72,6 +82,13 @@ const uses = []; // {comp, attr, rel, line}
 
 for (const [rel, ast] of asts) {
   traverse(ast, {
+    TSInterfaceDeclaration(path) {
+      const m = /^([A-Z]\w*)Props$/.exec(path.node.id.name);
+      if (!m || rel !== `src/components/${m[1]}.tsx`) return;
+      required.set(m[1], path.node.body.body
+        .filter((x) => (x.type === "TSPropertySignature" || x.type === "TSMethodSignature") && !x.optional && !admitsUndefined(x.typeAnnotation?.typeAnnotation))
+        .map((x) => x.key.name ?? x.key.value));
+    },
     Function(path) {
       let name = path.node.id?.name;
       if (!name && path.parent.type === "VariableDeclarator") name = path.parent.id?.name;
@@ -132,6 +149,11 @@ for (const [rel, ast] of asts) {
     JSXOpeningElement(path) {
       const el = path.node.name;
       if (el.type !== "JSXIdentifier" || !/^[A-Z]/.test(el.name)) return;
+      if (rel.endsWith(".jsx") && !path.node.attributes.some((a) => a.type !== "JSXAttribute")) {
+        const attrs = new Set(path.node.attributes.map((a) => a.name.name));
+        if (!path.node.selfClosing) attrs.add("children");
+        calls.push({ comp: el.name, attrs, rel, line: path.node.loc.start.line });
+      }
       for (const attr of path.node.attributes) {
         if (attr.type !== "JSXAttribute") continue;
         uses.push({ comp: el.name, attr: attr.name.name, rel, line: attr.loc.start.line });
@@ -164,6 +186,22 @@ for (const use of uses) {
     text: `<${use.comp} ${use.attr}={...}> — ${use.comp} never destructures ${use.attr}` });
 }
 
+let judged = 0;
+for (const c of calls) {
+  // a .jsx file with its own component of that name is not calling the .tsx one
+  if (!required.has(c.comp) || (byName.get(c.comp) || []).some((d) => d.rel === c.rel)) continue;
+  judged++;
+  for (const prop of required.get(c.comp)) {
+    if (c.attrs.has(prop)) continue;
+    findings.push({ kind: "missing", key: `missing:${c.rel}:${c.comp}:${prop}`, rel: c.rel, line: c.line,
+      text: `<${c.comp}> is not given ${prop}, which ${c.comp}Props requires — it is undefined there` });
+  }
+}
+if (judged < 200) { // 500+ when written: a drop to near nothing means the match broke, not that the app shrank
+  console.error(`check:dead-props — only ${judged} .jsx call(s) of a typed component were judged; question 3 has gone blind.`);
+  process.exit(1);
+}
+
 if (UPDATE) {
   writeFileSync(BASELINE, JSON.stringify(findings.map((f) => f.key).sort(), null, 2) + "\n");
   console.log(`check:dead-props — baseline rewritten with ${findings.length} known exception(s).`);
@@ -177,11 +215,17 @@ const stale = [...baseline].filter((k) => !seen.has(k));
 
 if (fresh.length) {
   const dead = fresh.filter((f) => f.kind === "dead").length;
-  const ghost = fresh.length - dead;
-  console.error(`\ncheck:dead-props — ${fresh.length} prop(s) passed or declared but never read:\n`);
+  const missing = fresh.filter((f) => f.kind === "missing").length;
+  const ghost = fresh.length - dead - missing;
+  console.error(`\ncheck:dead-props — ${fresh.length} prop(s) not wired at both ends:\n`);
   for (const f of fresh) console.error(`  ${f.rel}:${f.line}  ${f.text}`);
   console.error(`
-${dead} destructured-but-unread, ${ghost} passed-but-not-a-prop.
+${dead} destructured-but-unread, ${ghost} passed-but-not-a-prop, ${missing} required-but-not-passed.
+
+A required-but-not-passed prop is undefined at runtime, and often a crash: PASS it. Mark it
+optional in the interface only if the component really does cope without it.
+
+For the other two:
 
 Remove the prop at BOTH ends. Removals cascade -- deleting a param strands the wiring
 that existed only to feed it -- so re-run until this is clean rather than once.
@@ -197,12 +241,13 @@ If a prop genuinely must stay unread, record it:
   process.exit(1);
 }
 if (stale.length) console.log(`check:dead-props — ${stale.length} baseline entry(ies) no longer present; run --update to shrink it.`);
-console.log(`check:dead-props: ok — every prop is read by the component that receives it (${baseline.size} known exception(s)).`);
+console.log(`check:dead-props: ok — every prop is read by the component that receives it, and ${judged} .jsx calls pass every required prop (${baseline.size} known exception(s)).`);
 
-/* Injection tests — each of these must FAIL the guard. All three were real defects.
+/* Injection tests — each of these must FAIL the guard. All were real defects.
  *
  *   1. dead param:   const EditIconButton=({onClick,title,zzDead})=>...      -> "dead" finding
  *   2. ghost prop:   <EditIconButton onClick={x} title="y" zzGhost={1}/>     -> "ghost" finding
+ *   4. missing:      drop myCrewInvitesQ={...} from <CrewRequestsView> in ClimbMatch.jsx -> "missing" finding
  *   3. JSX-valued:   a prop used ONLY as <ActionIcon/> must NOT be reported  -> stays clean
  *
  * (3) is the false-positive direction: an Identifier-only visitor called 6 live props dead.
