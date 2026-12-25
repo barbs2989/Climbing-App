@@ -810,3 +810,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   report counted as a climb in *Busiest days*. It reads the form's own answers from `COND_ENUMS.crowds`, so a
   renamed answer fails instead of silently no longer counting. It cannot see whether the panel is mounted
   (`check:field-renders` renders it).
+- **`check:unsent-logs`** (2026-12-25) guards the log form's saves. It runs `lib/unsentLogs.js` against the in-memory
+  IndexedDB (`scripts/lib/idb-shim.mjs`): newest copy wins, an older save's drop or refusal leaves a newer copy alone,
+  each account sees its own, photos return. It compares `lib/logLimits.js` with the schema's checks, and reads the
+  seams from the source: kept before sent, the insert carries its own id, a repeat of that id is an update, *Remove
+  track* sends null (`merged.gpxTrack` is tested against `undefined`: testing for any empty value put the removed track
+  back), and the three logbook reads page past PostgREST's 1000 rows. **Cannot see:** the flow in a browser. For that
+  run `node scripts/oneoff/probe-log-save-queue.mjs` (sections F to I), which answers the network itself and needs no database.

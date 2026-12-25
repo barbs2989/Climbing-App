@@ -1756,7 +1756,8 @@ function crewChatReaders(c){var org=(c&&c._organizerId!=null)?c._organizerId:0;r
    claim for another. */
 function crewChatParticipantLine(n){return n>0?("You + "+n+" climber"+(n===1?"":"s")+" \u00b7 group chat"):"Just you so far \u00b7 nobody else can read this yet";}
 const CREW_ARCHIVE_GRACE_DAYS=3;const CREW_UNSETTLED_GRACE_DAYS=14;
-function isReady(c,hasMessages){return !!(c&&crewAllConfirmed(c)&&(datesAgreed(c)||(c.date&&c.dateForced))&&c.meetPlace&&c.meetTime&&hasMessages);}
+/* `backcountry` adds the safety check, as crewStage's own Ready does: without it the All crews page and the celebration said Ready over a card reading "safety check (0 of 3)" (three-account walk, 2026-12-25). */
+function isReady(c,hasMessages,backcountry){return !!(c&&crewAllConfirmed(c)&&(datesAgreed(c)||(c.date&&c.dateForced))&&c.meetPlace&&c.meetTime&&hasMessages&&(!backcountry||crewInCrew(c).every(function(m){return (c.safetyDone||[]).indexOf(m.climberId)>=0;})));}
 /* THE CREW JOURNEY, ONE DERIVATION (2026-11-14, owner: "guided, not gated"). The crew card shows a
    7-step strip -- Crew, Day, Meet-up, Ready, Climb, Log, Vouch -- and ONE next step. Every step is
    derived here from data the crew already carries; nothing new is stored. Nothing is LOCKED either:
@@ -1946,7 +1947,7 @@ function notifIcon(n){var s=((((n&&n.text)||"")+" "+((n&&n.tab)||""))).toLowerCa
 function nightsText(n){if(n==null||n==="")return "";var k=parseInt(n,10);if(isNaN(k))return "";return k===0?"Day trip":k+" night"+(k===1?"":"s");}
 function campSummary(c){if(!c)return "";var camps=Array.isArray(c.camps)?c.camps.filter(Boolean):[];return [nightsText(c.nights),camps.join(" \u2192 ")].filter(Boolean).join(" \u00b7 ");}
 function campLabel(c){return c&&Array.isArray(c.camps)&&c.camps.length?"Camped":(c&&String(c.nights)==="0"?"Trip":"Nights out");}
-function rapSummary(c){if(!c||!c.rapCount)return "";var l=Number(c.rapLongestM);return c.rapCount+(l?" · longest "+uLenN(l)+" "+uLenUnit():"")+(c.rapRope?" · "+c.rapRope:"");}
+function rapSummary(c){if(!c)return "";var l=Number(c.rapLongestM);/* any of the three alone is an answer: a report giving only the longest rappel or the rope showed neither */return [c.rapCount?String(c.rapCount):"",l?"longest "+uLenN(l)+" "+uLenUnit():"",c.rapRope||""].filter(Boolean).join(" · ");}
 function rappelReportsOf(activity){var rs=(activity||[]).filter(function(a){return a&&a.cond&&Number(a.cond.rapCount)>0;});if(!rs.length)return null;var mode=function(xs){var t={};xs.forEach(function(x){t[x]=(t[x]||0)+1;});var e=Object.entries(t).sort(function(a,b){return b[1]-a[1];});return e.length?{value:e[0][0],n:e[0][1]}:null;};var counts=rs.map(function(a){return Number(a.cond.rapCount);});var lens=rs.map(function(a){return Number(a.cond.rapLongestM);}).filter(function(n){return n>0;});var ropes=rs.map(function(a){return a.cond.rapRope;}).filter(Boolean);var dates=rs.map(function(a){return a.date;}).filter(Boolean).sort();return {n:rs.length,count:mode(counts),min:Math.min.apply(null,counts),max:Math.max.apply(null,counts),longestM:lens.length?Math.max.apply(null,lens):null,rope:mode(ropes),latest:dates.length?dates[dates.length-1]:null};}
 
 

@@ -271,6 +271,7 @@ npm run check:log  # BOTH climb_logs hydrations keep every column worth showing 
 npm run check:log-import # IMPORT CLIMBS reads a Mountain Project / theCrag / 8a CSV as meant: quoted cells, the date order, tick words our log form uses, and two climbs of one name are a CHOICE, never a guess (in build)
 npm run check:area-warnings # a climber's AREA WARNING (0662) is live at once, never names who raised it, ends within 180 days, 5 a day; a failed read says it could not check; the area page and a climb's Overview both draw it (in build)
 npm run check:grade-votes # CLIMBERS' GRADE (0661): one vote a climber, in the LADDER's order, the middle vote only from 5, a vote off the ladder never counted; the log form, App, the own-logs read and the newest route_stats keep grade_vote (in build)
+npm run check:unsent-logs # a climb logged with no signal is kept on the device and sent once; Remove track reaches the account; the form's date and number limits match the database; logbooks read past 1000 rows
 npm run check:crowds-solitude # the log form's Crowds answers reach the Solitude rating: every answer has a score, 3 answers replace the stored rating, private reports count, conditions-only reports are not climbs (in build)
 npm run check:challenge-rows # tick-list rows say something true, the tick matches the row, and no row's text overlaps at 390 or 320px
 npm run check:route-tags # real list prose still reaches a list key, and each key renders (in build)
@@ -296,7 +297,7 @@ npm run audit:grade-num-drift # ...and does the STORED grade_num still agree wit
 npm run check:search-norm # "mt baker" finds Mount Baker — the JS and SQL spelling rules are ONE table (in build)
 npm run check:approve-route-columns # nothing may fork approve_new_route again (in build)
 npm run check:counts# does every areas.route_count still match the truth?
-npm run check:catalog-duplicates # can a duplicate route land again (triggers live on INSERT+UPDATE), and has one?
+npm run check:catalog-duplicates # can a duplicate route land again (triggers live on INSERT+UPDATE), and has one, under one name or two?
 npm run check:area-duplicates # is any PLACE filed twice? (same-name areas < 3 km, vs a READ list; daily)
 npm run check:area-sort-labels # no area is named with the source's sort label ("a1. The Uberfall"); daily
 npm run check:generic-area-names # no area is named only by discipline ("Bouldering", "CO Ice & Mixed") or by the source's placeholder ("New Sub-Area 1"); daily

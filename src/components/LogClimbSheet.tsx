@@ -51,8 +51,8 @@ export interface LogClimbSheetProps {
   setLogs: Dispatch<SetStateAction<LogClimbSheetEntry[]>>;
   setNotifs: (update: (ns: LogClimbSheetList<LogClimbSheetNotif>) => unknown) => void;
   showToast: (t: string, d?: number) => void;
-  /** Saves the entry to the account. Resolves to the log's row id, or null when it did not save (signed out, or the write failed). quiet: say nothing on failure (the open form shows it). */
-  syncLogToDb: (entry: LogClimbSheetEntry, scoutOnly: boolean, dbId: string | number | null | undefined, opts?: { quiet?: boolean }) => Promise<string | null>;
+  /** Saves the entry to the account. Resolves to the log's row id, or null when it did not save (signed out, or the write failed). quiet: say nothing on failure (the open form shows it). failed: filled in with why it did not save, "refused" (an answer the account will not take) or "waiting". */
+  syncLogToDb: (entry: LogClimbSheetEntry, scoutOnly: boolean, dbId: string | number | null | undefined, opts?: { quiet?: boolean; failed?: string }) => Promise<string | null>;
   tripReportsDefault: string;
   uid: string | null | undefined;
   /** The account's row id for a log made in this visit, once its first save has come back. */
@@ -113,10 +113,10 @@ export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withd
   };
   /* stay: the form is still open (the tick just saved, a section was left, a pause in typing). The screen itself says
      Logged and Saved, so nothing is toasted over it (owner, 2026-12-09); a save that FAILS still says so (syncLogToDb). */
-  const onSave=function(e: LogClimbSheetSaved, opts?: { stay?: boolean; onResult?: (ok: boolean) => void }){
+  const onSave=function(e: LogClimbSheetSaved, opts?: { stay?: boolean; onResult?: (ok: boolean, why?: string) => void }){
     const stay=!!(opts&&opts.stay);
     /* The form is told whether the write LANDED: it said Saved the moment it handed the log over, and a save that failed stayed "Saved" and was never sent again (review, 2026-12-09). */
-    const told=opts&&opts.onResult;const sync=function(entry: LogClimbSheetEntry, cond: boolean, dbId: string | number | null | undefined){const p=syncLogToDb(entry,cond,dbId,{quiet:stay});/* a signed-in save resolves to the row id, or null when it did not land */if(told)p.then(function(rowId){told(!!rowId);});return p;};
+    const told=opts&&opts.onResult;const sync=function(entry: LogClimbSheetEntry, cond: boolean, dbId: string | number | null | undefined){const how: { quiet: boolean; failed?: string }={quiet:stay};const p=syncLogToDb(entry,cond,dbId,how);/* a signed-in save resolves to the row id, or null when it did not land */if(told)p.then(function(rowId){told(!!rowId,how.failed);});return p;};
     /* A badge this save earns is celebrated: BadgeWatcher counts what appears just after this stamp, then lets go. */
     const _bAt=Date.now();setBadgeAt(_bAt);setTimeout(function(){setBadgeAt(function(a){return a===_bAt?0:a;});},7000);
     const routeName=(routeById(e.routeId)||{}).name||"a climb";
@@ -126,8 +126,9 @@ export default function LogClimbSheet({addGpxTrack,addLogTopo,addSunReport,withd
       const k=locate(list,e);
       const old=k>=0?list[k]:undefined;
       const dbId=(old&&old._dbId)||e._editDbId||(e.id!=null?logDbIdOf(e.id):null)||null;
-      const merged: LogClimbSheetEntry=Object.assign({},e,{_dbId:dbId});
-      if(!merged.gpxTrack&&old&&old.gpxTrack)merged.gpxTrack=old.gpxTrack;
+      const merged: LogClimbSheetEntry=Object.assign({},e,{_dbId:dbId,_rowId:old&&old._rowId});
+      /* undefined: this save says nothing of the track, so the one it had stays. NULL IS "REMOVE TRACK" and must go through: testing for any empty value put the removed track straight back (audit 2026-12-25). */
+      if(merged.gpxTrack===undefined&&old&&old.gpxTrack)merged.gpxTrack=old.gpxTrack;
       if(srcCond===tgtCond){(tgtCond?setCondReports:setLogs)(function(p){return k>=0&&k<p.length?p.map(function(y,i){return i===k?merged:y;}):p.concat([merged]);});}
       else{(srcCond?setCondReports:setLogs)(function(p){return p.filter(function(_,i){return i!==k;});});(tgtCond?setCondReports:setLogs)(function(p){return p.concat([merged]);});}
       /* THE SUN VOTE FOLLOWS THE EDIT (review 2026-11-23): on a public report it is re-filed, replacing the climber's
