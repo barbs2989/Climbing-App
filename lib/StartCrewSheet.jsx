@@ -14,7 +14,7 @@ import { useState } from "react";
 import { POP_CLOSE } from "./popupChrome.js";
 import { discLabel } from "./discLabels.js";
 import { partySizeHint } from "./partySize.js";
-import { C, CRAG_CATS, SL, crewMax, pubName } from "../ClimbMatchCore.jsx";
+import { C, CRAG_CATS, SL, crewMax, localYmd, pubName } from "../ClimbMatchCore.jsx";
 import AreaPlacePicker, { crewAreaRefusal } from "../src/components/AreaPlacePicker.tsx";
 import Av from "../src/components/Av.tsx";
 
@@ -37,7 +37,9 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
   const setPlace = (a) => { setArea(a ? { ...a, disciplines: [] } : null); const d = a ? firstDisc(a) : ""; if (d) { setDisc(d); setCap(crewMax({ discipline: d })); } };
   const pickDisc = (d) => { setDisc(d); setCap(crewMax({ discipline: d })); };
   const areaNo = area ? crewAreaRefusal(area.areaType) : null;
-  const canStart = !!(area && area.id && !areaNo && disc);
+  // A day already gone files the crew under Past crews the moment it is made (2026-12-24 walk).
+  const today = localYmd(), dayGone = !!date && date < today;
+  const canStart = !!(area && area.id && !areaNo && disc && !dayGone);
   const start = () => {
     if (!canStart) { notify && notify(!area ? "Pick an area first" : areaNo ? "Pick a crag, canyon or range — " + area.name + " is " + (area.areaType === "peak" ? "a peak; start its crew from one of its climbs" : "too broad to meet at") : "Pick what the session is — sport, trad, bouldering…"); return; }
     onStart && onStart({ kind: "area", id: area.id, disc, name: area.name }, partners, { date: date || null, note: note.trim(), cap: Math.max(2, Math.min(12, Math.round(Number(cap)) || 4)), private: priv });
@@ -52,7 +54,7 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
         <SL>What you’re climbing</SL>
         <div role="group" aria-label="Session type" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>{CRAG_CATS.map((d) => <button key={d} aria-pressed={disc === d} onClick={() => pickDisc(d)} style={chip(disc === d)}>{discLabel(d)}</button>)}</div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
-          <div><SL>Day (optional)</SL><input type="date" aria-label="Session day" value={date} onChange={(e) => setDate(e.target.value)} style={field} /></div>
+          <div><SL>Day (optional)</SL><input type="date" aria-label="Session day" min={today} aria-invalid={dayGone || undefined} value={date} onChange={(e) => setDate(e.target.value)} style={field} />{dayGone ? <div role="alert" style={{ fontSize: 11.5, color: C.red, marginTop: 4 }}>That day has passed. Pick today or later.</div> : null}</div>
           <div><SL>Crew size</SL><input type="number" min={2} max={12} aria-label="Crew size" value={cap} onChange={(e) => setCap(e.target.value)} style={field} />{(Number(cap) < 2 || Number(cap) > 12 || !Number.isInteger(Number(cap))) ? <div role="alert" style={{ fontSize: 11.5, color: C.red, marginTop: 4 }}>Pick a crew size from 2 to 12 — we’ll use {Math.max(2, Math.min(12, Math.round(Number(cap)) || 4))}.</div> : null}</div>
           {partySizeHint(disc) ? <div data-party-size="" style={{ gridColumn: "1 / -1", marginTop: -4, fontSize: 12, color: C.textMuted, lineHeight: 1.45 }}>{partySizeHint(disc)}</div> : null}
         </div>

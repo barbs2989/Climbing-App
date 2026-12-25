@@ -84,6 +84,14 @@ for (const s of SWITCHES) {
   const stale = FLAGS.filter((k) => !ui.includes(k));
   if (stale.length) fail(`lib/notif-pref.js stores ${stale.map((k) => `"${k}"`).join(", ")}, which no switch offers — stale bookkeeping, and a value nobody can change`);
   else ok("the preference stores nothing the screen does not offer");
+  // Sign-up's last step draws one row per stored switch from its own words; a switch without any showed a newcomer the raw key
+  // ("discussion", 2026-12-24).
+  cases++;
+  const copy = fs.readFileSync(path.join(ROOT, "lib", "Onboarding.jsx"), "utf8").match(/const NOTIF_COPY\s*=\s*\{(.*)\};/);
+  if (!copy) dead("NOTIF_COPY is gone from lib/Onboarding.jsx — sign-up's switches cannot be read");
+  const bare = FLAGS.filter((k) => !new RegExp("\\b" + k + ": \\[\"[^\"]+\", \"[^\"]+\"\\]").test(copy[1]));
+  if (bare.length) fail(`sign-up offers ${bare.map((k) => `"${k}"`).join(", ")} with no words of its own — a newcomer reads the raw key`);
+  else ok("sign-up names every switch it offers");
 }
 
 // ── 3. THE WIRING. Asserted as SOURCE: the toggle is a click handler and the seed is a useState
