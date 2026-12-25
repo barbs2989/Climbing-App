@@ -74,6 +74,10 @@ Each entry: the columns, what belongs, what to move out, what is not allowed.
 - Move out: statistics (the tiles hold them), driving and trail directions, the rack list, permit rules, the
   descent.
 - Not allowed: one party's trip story, dated conditions, how the page was researched.
+- **A whole-route figure in a sentence must be the tile's figure.** "A six-pitch route" beside a tile reading 5
+  is a contradiction a climber sees. A figure for PART of the route ("three pitches of WI3 follow") is fine and is
+  nine in ten of what a pattern finds, so settle each by reading and research, never in bulk
+  (`audits/prose-numbers-vs-stored/`, 2026-12-25).
 - **No pitch-by-pitch list** (owner, 2026-12-25: "make that standing rule"). "P1: ... P2: ..." goes in
   `pitch_detail`, one row per pitch; the overview may say how many pitches and which is the crux. `hasPitchList()`
   (`lib/pitchListInProse.js`) is the test, `enrich:apply` refuses a `set.overview` that fails it, and the 936

@@ -1,5 +1,6 @@
 // Verifies the Route finder's filters against the live database, on SMALL roots only (a whole state
-// times out). Invariants: (1) the ten discipline chips partition an area; (2) for each discipline and
+// times out). Invariants: (1) the ten discipline chips cover an area: every typed climb is under at least one chip, and
+// (since 0689) a climb that lists two types is under both, so the chips may sum to MORE than the total, never less; (2) for each discipline and
 // each grade scale it offers, the single-grade buckets cover every graded route (no grade falls
 // between two buckets); (3) paging every sort returns every route exactly once; (4) a stars minimum
 // keeps unrated climbs. Usage: node scripts/oneoff/verify-finder-filters.mjs <area_id>...
@@ -19,8 +20,8 @@ let problems = 0; const say = (...a) => console.log(...a);
 for (const root of process.argv.slice(2)) {
   const total = await cnt(root); const per = {}; let sum = 0;
   for (const d of DISCS) { per[d] = await cnt(root, { disc: d }); sum += per[d]; }
-  const ok1 = sum === total; if (!ok1) problems++;
-  say(`\n${root}: ${total} routes; chips ${DISCS.filter(d => per[d]).map(d => d + "=" + per[d]).join(" ")}${ok1 ? "" : "   <-- CHIPS SUM TO " + sum}`);
+  const all10 = await cnt(root, { disc: DISCS.join(",") }); const ok1 = sum >= all10 && all10 <= total; if (!ok1) problems++; if (all10 < total) say(`  ${total - all10} climb(s) here carry no type any chip finds`);
+  say(`\n${root}: ${total} routes; chips ${DISCS.filter(d => per[d]).map(d => d + "=" + per[d]).join(" ")}${ok1 ? (sum > all10 ? "  (" + (sum - all10) + " under two chips)" : "") : "   <-- CHIPS SUM TO " + sum}`);
   for (const d of DISCS.filter(d => per[d])) for (const s of OFFERS[d]) {
     const sc = SC[s]; const R = (lo, hi) => ({ [s]: [lo, hi] });
     const all = await cnt(root, { disc: d, grade_ranges: R(sc[0][1], sc[sc.length - 1][2]) });

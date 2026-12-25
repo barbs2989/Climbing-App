@@ -1,0 +1,104 @@
+[
+ {
+  "id": "on_shotgun_riverside_mid_life_wasted_bolting",
+  "pitches": null,
+  "confidence": "unclear",
+  "evidence": "Mountain Project's header says 4 and its text lists pitches 2, 3 and 4 with no pitch 1. The Ontario guide booklet prints the same list but heads it '3 pitches'; pitch 1 appears to be the approach pitch to Cherry Pie Ledge, so 3 versus 4 is a counting choice.",
+  "sources": [
+   "~/dev/mp-data/_mp/_pitchtext/on_shotgun_riverside_mid_life_wasted_bolting.txt",
+   "https://www.mountainproject.com/route/125050775/mid-life-wasted-bolting",
+   "https://alpineclubtoronto.ca/wp-content/uploads/2026/06/Kynoch-Rock-v5.2-2026-06-03-Booklet.pdf"
+  ]
+ },
+ {
+  "id": "qc_d_en_vin_enchainement_c_t_coderre_linkup",
+  "pitches": null,
+  "confidence": "one-source",
+  "evidence": "Mountain Project's header says 8; its text lists 7 entries, one of them (Le Lien) given as 10+30 m, which would make 8 if split. The FQME topo has no matching linkup (its 'French connection' is a different 5-6 pitch combination).",
+  "sources": [
+   "~/dev/mp-data/_mp/_pitchtext/qc_d_en_vin_enchainement_c_t_coderre_linkup.txt",
+   "https://www.mountainproject.com/route/124937238/enchainement-cote-coderre-linkup",
+   "https://fqme.qc.ca/app/uploads/2018/09/Pinacle-rocher-TOPO-1.pdf"
+  ]
+ },
+ {
+  "id": "qc_la_fissure_oubli_e_l_encha_nement_des_fissures_linkup",
+  "pitches": null,
+  "confidence": "one-source",
+  "evidence": "Mountain Project says 7 and lists 7: five main pitches plus Jardinage and Sortie forcée, which are reached by rappel. The FQME topo has those last two routes but does not describe the linkup.",
+  "sources": [
+   "https://www.mountainproject.com/route/201783581/lenchainement-des-fissures-linkup",
+   "https://fqme.qc.ca/app/uploads/2018/09/Pinacle-rocher-TOPO-1.pdf"
+  ]
+ },
+ {
+  "id": "qc_main_wall_3_la_chemin_e_open_project",
+  "pitches": null,
+  "confidence": "one-source",
+  "evidence": "Mountain Project only: header says 4, text says 2 pitches have been climbed and 2 more to the top are unclimbed. No second source found.",
+  "sources": [
+   "~/dev/mp-data/_mp/_pitchtext/qc_main_wall_3_la_chemin_e_open_project.txt",
+   "https://www.mountainproject.com/route/202010542/la-cheminee-open-project"
+  ]
+ },
+ {
+  "id": "ut_hydrophobic_coyote",
+  "pitches": null,
+  "confidence": "one-source",
+  "evidence": "Mountain Project's header says 4 and its text describes P1-P4. The 1983 AAJ note mentions only the first pitch and gives no count.",
+  "sources": [
+   "~/dev/mp-data/_mp/_pitchtext/ut_hydrophobic_coyote.txt",
+   "https://www.mountainproject.com/route/117853217/hydrophobic-coyote",
+   "https://americanalpineclub.org/publications/aaj/north-america-united-states-utah-canyonlands-2/"
+  ]
+ },
+ {
+  "id": "ut_inner_vision",
+  "pitches": null,
+  "confidence": "one-source",
+  "evidence": "Mountain Project says 3 pitches, and a photo caption there describes two long pitches and a short one. No independent source found; our overview's 'four-pitch' is unsupported by anything seen.",
+  "sources": [
+   "https://www.mountainproject.com/route/107288165/inner-vision"
+  ]
+ },
+ {
+  "id": "wy_cirque_of_the_moon_holding_out_for_a_hero",
+  "pitches": null,
+  "confidence": "one-source",
+  "evidence": "Mountain Project's first-ascent text lists P1 to P11 while its header says 1 (clearly wrong), so the list points to 11. No independent source found.",
+  "sources": [
+   "~/dev/mp-data/_mp/_details/wyoming/in-029.json",
+   "https://www.mountainproject.com/route/201661106/holding-out-for-a-hero"
+  ]
+ },
+ {
+  "id": "yt_the_classroom_f_s_l_french_2nd_language",
+  "pitches": null,
+  "confidence": "one-source",
+  "evidence": "Mountain Project's header says 3 but its text lists only 2 pitches (5.6, 5.4) on an 18 m line. No second source found.",
+  "sources": [
+   "~/dev/mp-data/_mp/_pitchtext/yt_the_classroom_f_s_l_french_2nd_language.txt",
+   "https://www.mountainproject.com/route/122839691/fsl-french-2nd-language"
+  ]
+ },
+ {
+  "id": "yt_the_classroom_mathematics",
+  "pitches": null,
+  "confidence": "one-source",
+  "evidence": "Mountain Project's header says 3 but its text lists only 2 pitches (5.4, 5.3) on an 18 m line. No second source found.",
+  "sources": [
+   "~/dev/mp-data/_mp/_pitchtext/yt_the_classroom_mathematics.txt",
+   "https://www.mountainproject.com/route/122839661/mathematics"
+  ]
+ },
+ {
+  "id": "yt_the_classroom_physics",
+  "pitches": null,
+  "confidence": "one-source",
+  "evidence": "Mountain Project's header says 3 but its text lists only 2 pitches (5.6, 5.3) on an 18 m line. No second source found.",
+  "sources": [
+   "~/dev/mp-data/_mp/_pitchtext/yt_the_classroom_physics.txt",
+   "https://www.mountainproject.com/route/122839681/physics"
+  ]
+ }
+]

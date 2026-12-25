@@ -27,7 +27,7 @@ import SummitBriefing from "./SummitBriefing.tsx";
 import LoadingRows from "./LoadingRows.tsx";
 import EmptyState from "./EmptyState.tsx";
 import { discLabel } from "../../lib/areaDiscLabel.js";
-import { gradeNumFor, gradeSystemForDiscipline } from "../../lib/grade.js";
+import { gradeNumFor, gradeSystemForDiscipline, routeTypes } from "../../lib/grade.js";
 import RouteRow from "./RouteRow.tsx";
 import { DISC_GRADE_SCALES, FINDER_DEF, FinderFilterSheet, FinderChipLine, finderArgs, finderChips, finderFilterCount, dropUnfit, isFinderMetric } from "./RouteFinderPanel.tsx";
 import type { RouteFinderPanelFilters } from "./RouteFinderPanel.tsx";
@@ -460,7 +460,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
                 const placed = routes.filter(r => r.sort_order != null && r.discipline !== "bouldering").length;
                 const opts = placed ? AREA_LIST_SORTS : AREA_LIST_SORTS.filter(o => o[0] !== "lr" && o[0] !== "rl");
                 const key = opts.some(o => o[0] === listSort) ? listSort : opts[0][0];
-                const discsHere = [...new Set(routes.map(r => r.discipline).filter(Boolean))] as string[];
+                const discsHere = [...new Set(routes.flatMap(r => routeTypes(r)))].filter(d => DISCIPLINES.some(x => x[0] === d)) as string[];
                 const metric = isFinderMetric(uElevUnit);
                 const passes = (f: RouteFinderPanelFilters) => { const t = finderRowFilter(finderArgs("", f, metric)); return routes.filter(r => t(r)); };
                 const shownAll = finderFilterCount(wf) ? passes(wf) : routes;
