@@ -67,7 +67,7 @@ const numSrc = numAt0 < 0 ? null : await stripTypes(src.slice(numAt0, src.indexO
 const mkRun = (imperial) => {
   const uLenIn = new Function("uImp", "_uNum", "return " + uliSrc[1])(() => imperial, new Function("return " + unum[1])());
   if (!numSrc) { console.error("ANCHOR LOST: isNumLbl is not where the pitches branch reads it"); process.exit(1); }
-  const f = new Function("vals", "uLenIn", "uImp", numSrc + "\nreturn " + branch + ";");
+  const f = new Function("vals", "uLenIn", "uImp", "isSecRow", numSrc + "\nreturn " + branch + ";");
   return (vals) => f(vals, uLenIn, () => imperial);
 };
 // METRIC is the canonical case, so the assertions below read as "what was typed is what is stored".
