@@ -30,12 +30,12 @@ function axBlurb(key: string,disc?: string | null){
   const m=D[key]||{};return m[disc as string]||m._;
 }
 /* Chart labels spell the FULL axis word (owner, 2026-12-17): the short third entry is no longer drawn, and labels sit outside the rings, anchored away from the chart so none overlaps it. */
-/* The radar's axes are per discipline (migration 0374 widened the stored axis list; 0689 added the
+/* The radar's axes are per discipline (migration 0374 widened the stored axis list; 0690 added the
    higher-is-better ones). ONE RULE for every axis (owner, 2026-12-25): the number counts how much of
    the thing the WORD names, so a lower number is always less of it or worse. Protection, Gear
    placements and Landing name something good, so 5 is the best there and a bold, runout climb scores
    LOW on Protection. Their keys end in _good and are new keys on purpose: the reads stored under the
-   old `protection` and `landing` keys ran the other way (5 = boldest, 5 = worst landing) and 0689
+   old `protection` and `landing` keys ran the other way (5 = boldest, 5 = worst landing) and 0690
    turned each one over (6 - rating) into the new key, so no stored read changed its meaning.
    Trad has no Commitment (single-pitch cragging has none worth rating; a long route's commitment grade
    is a route fact) and has Gear placements as its own axis. Ice, mixed and aid rate Protection where

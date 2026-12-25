@@ -1412,3 +1412,11 @@ reads the same `planTimes()` but is not asserted here.
 
 **Injection-tested** by hand: removing the floor in planTimes fails 36 of 186; turning off the loop's shared time
 fails 6.
+
+- **A whole-day partial profile times no leg (same day, follow-up).** A route that stores only one car-to-car
+  time (`publishedIsWholeDay`) and whose waypoints state a walk short of the summit drew timed partial legs:
+  Mt Langley's South Slopes read 5.3 hr up and 4.9 hr down to the saddle beside a Full trip time of one 11 hr
+  day with no approach or descent of its own. The partial branch of `tripProfile()` now does what every other
+  whole-day profile does: distance and gain per leg, `wholeDayH` for the time. It was the only such route of
+  2,232 with waypoints on the 2026-12-25 snapshot (measured by running `planTimes()` and `tripProfile()` over
+  every one: 1 disagreement, 0 after). Case "partial, one published whole day" pins it, render included.
