@@ -1,3 +1,4 @@
+import PopupFrame from "./PopupFrame.tsx";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { useState } from "react";
 import { BTN_LG, SOLID_FILL } from "../../lib/buttonStyles.js";
@@ -39,7 +40,7 @@ export default function CrewInviteModal({climber,climbers,route,onClose,onSend}:
   const suggested=(many?"Hi":"Hi "+first)+", want to join my crew for "+route.name+"? "+(withProtection(route.grade,route)?("It’s "+withProtection(route.grade,route)+". "):"")+"Looking for a solid, safety-minded partner — let me know!";
   const [note,setNote]=useState("");
   const MAX=300;
-  return <div onClick={onClose} role="dialog" aria-modal="true" aria-label="Invite to crew" style={{position:"fixed",inset:0,zIndex:80,background:C.scrim,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
+  return <PopupFrame C={C} kind="sheet" z={80} onClick={onClose} role="dialog" aria-modal="true" aria-label="Invite to crew">
     <div onClick={e=>e.stopPropagation()} style={{background:C.surface,borderRadius:"18px 18px 0 0",border:"1px solid "+C.border,width:"100%",maxWidth:520,padding:18,boxShadow:"0 -10px 40px rgba(0,0,0,0.5)",maxHeight:"90%",overflowY:"auto",overscrollBehavior:"contain"}}>
       <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:13}}>
         {many?null:<Av src={c.avatar} size={46} online={c.online}/>}
@@ -65,5 +66,5 @@ export default function CrewInviteModal({climber,climbers,route,onClose,onSend}:
       </div>
       <div style={{fontSize:12,color:C.textMuted,textAlign:"center",marginTop:11,lineHeight:1.5}}>{many?"Each climber can accept or decline your invite.":first+" can accept or decline your invite."}</div>
     </div>
-  </div>;
+  </PopupFrame>;
 }

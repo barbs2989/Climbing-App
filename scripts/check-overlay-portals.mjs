@@ -26,6 +26,7 @@ import { parse } from "@babel/parser";
 import _traverse from "@babel/traverse";
 const traverse = _traverse.default || _traverse;
 import { assertCovered } from "./lib/guard-sources.mjs";
+import { expandPopupFrames } from "./lib/popup-frame.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SKIP = new Set(["node_modules", "dist", ".git", ".claude", "catalog", "scripts", "audits"]);
@@ -132,7 +133,7 @@ const isFullScreen = (attr) => styleObjects(attr).some((obj) => {
 });
 
 for (const file of files) {
-  const src = readFileSync(file, "utf8");
+  const src = expandPopupFrames(readFileSync(file, "utf8"), file);
   let ast;
   try { ast = parse(src, { sourceType: "module", plugins: ["jsx", "typescript"] }); }
   catch (e) { console.error(`  parse error ${relative(ROOT, file).replace(/\\/g, "/")}: ${e.message}`); process.exit(1); }

@@ -6,6 +6,7 @@
 // 'area_placement' (lib/db.js submitAreaPlacementClaim); the owner reads it in the proposals queue,
 // moves the area by hand and resolves the claim. The sheet claims "sent" only after that write
 // resolves, and a signed-out climber gets a sign-in button, not a send (check:claims).
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { POP_CLOSE } from "./popupChrome.js";
@@ -40,7 +41,7 @@ export default function AreaWrongSpot({ area, route = null, C, onClose, onSubmit
     setBusy(false);
   };
 
-  return createPortal(<div role="dialog" aria-modal="true" aria-label={"Wrong place? " + name} style={{ position: "fixed", inset: 0, background: C.scrimStrong, zIndex: 100000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "72px 12px 32px", overflowY: "auto", overscrollBehavior: "contain" }}>
+  return createPortal(<PopupFrame C={C} kind="card" z={100000} padding="72px 12px 32px" role="dialog" aria-modal="true" aria-label={"Wrong place? " + name}>
     <div style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 460, border: "1px solid " + C.border, maxHeight: "92vh", display: "flex", flexDirection: "column", overflowY: "auto", overscrollBehavior: "contain" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
         <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{sent ? "Thanks — sent" : "Wrong place?"}</div>
@@ -71,5 +72,5 @@ export default function AreaWrongSpot({ area, route = null, C, onClose, onSubmit
         <button onClick={send} disabled={!canSend} style={{ ...BTN, width: "100%", background: canSend ? C.actionSolid : C.card,boxShadow:(canSend)?SOLID_LEDGE(C):"none", color: canSend ? C.onSolid : C.textMuted, border: "1px solid " + (canSend ? C.actionSolid : C.border), cursor: canSend ? "pointer" : "default" }}>{busy ? "Sending…" : "Send to the owner"}</button>
       </div>}
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

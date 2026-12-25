@@ -1,3 +1,4 @@
+import PopupFrame from "./PopupFrame.tsx";
 import { FT_PER_M, KM_PER_MI } from "../../lib/unitFactors.js";
 import { glowCard, noteBox } from "../../lib/accents.js";
 import { tx } from "../../lib/tapWords.js";
@@ -819,7 +820,7 @@ const _pv=(k[3]==="list")?(splitSkillList(v).length?splitSkillList(v):undefined)
      end or holding a single line, scrolled nothing at all (Chrome at 390px, raw touch). The page
      behind still cannot move: the card contains, and lib/dialogA11y.js locks the page.
      check:scroll-containment pins all three. */
-  return createPortal(<div onClick={totalUpdates>0?undefined:onClose} role="dialog" aria-modal="true" aria-label="Contribute info" style={{position:"fixed",inset:0,background:C.scrimStrong,zIndex:100000,display:"flex",alignItems:"flex-start",justifyContent:"center",padding:"72px 12px 32px",overflowY:"auto",overscrollBehavior:"contain"}}>
+  return createPortal(<PopupFrame C={C} kind="card" z={100000} padding="72px 12px 32px" onClick={totalUpdates>0?undefined:onClose} role="dialog" aria-modal="true" aria-label="Contribute info">
     <div onClick={function(e){e.stopPropagation();}} style={{background:C.surface,borderRadius:18,width:"100%",maxWidth:460,border:"1px solid "+C.border,overflowY:"auto",overscrollBehavior:"contain",overflowAnchor:"none",maxHeight:"calc(100dvh - 106px)",display:"flex",flexDirection:"column"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"16px 16px",borderBottom:"1px solid "+C.border,flexShrink:0}}><div style={{fontSize:16,fontWeight:700,color:C.text}}>{sent?"Thanks for contributing":"Add or fix info"}</div><button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button></div>
       <ContributionStandingNotice standing={_standing} onAppeal={function(){openAppeal({kind:"contributing",label:"your route-editing standing"});}}/>
@@ -862,5 +863,5 @@ const _pv=(k[3]==="list")?(splitSkillList(v).length?splitSkillList(v):undefined)
       <div style={{padding:"8px 16px 12px",borderTop:"1px solid "+C.border,flexShrink:0}}>{sendErr.length?<div role="alert" data-send-refused="" style={{background:C.redBg,border:"1px solid "+C.red+"55",borderRadius:12,padding:"8px 12px",marginBottom:8,fontSize:12.5,color:C.text,lineHeight:1.5}}><b>{sendErr.length===1?"Not sent":sendErr.length+" not sent"}</b>{sentOkN?" ("+sentOkN+(sentOkN===1?" other edit was":" other edits were")+" sent for review)":""}{sendErr.map(function(m,i){return <div key={i} style={{marginTop:4,overflowWrap:"anywhere"}}>{m}</div>;})}<div style={{marginTop:4,color:C.textSub}}>{"What you typed is still here. Fix it and send again."}</div></div>:null}{onLog?<div {...clickable(onLog)} style={{fontSize:12,color:C.blue,fontWeight:600,cursor:"pointer",textAlign:"center",marginBottom:9}}>Climbed it? Log a trip report instead →</div>:null}<div style={{fontSize:11.5,color:C.textMuted,textAlign:"center",marginBottom:8,lineHeight:1.4}}>No need to fill everything. Add or fix only what you know.</div><div style={{display:"flex",gap:12}}><button onClick={onClose} style={{flex:1,padding:12,background:C.surface,color:C.textSub,border:"1px solid "+C.border,borderRadius:8,fontSize:14,cursor:"pointer",fontWeight:600}}>Cancel</button><button onClick={submit} disabled={!canSubmit||sending} style={{flex:2,padding:12,background:canSubmit&&!sending?C.actionSolid:C.surface,boxShadow:(canSubmit&&!sending)?SOLID_LEDGE(C):"none",color:canSubmit&&!sending?C.onSolid:C.textMuted,border:canSubmit&&!sending?"none":"1px solid "+C.border,borderRadius:8,fontSize:14,cursor:canSubmit&&!sending?"pointer":"default",fontWeight:700}}>{sending?"Sending…":submitLbl}</button></div></div>
     </div>}
     </div>
-  </div>,document.body);
+  </PopupFrame>,document.body);
 }

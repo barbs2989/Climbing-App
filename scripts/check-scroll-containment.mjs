@@ -28,6 +28,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { appSources } from "./lib/guard-sources.mjs";
+import { expandPopupFrames } from "./lib/popup-frame.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const G = "check:scroll-containment";
@@ -66,7 +67,7 @@ for (const f of EXTRA) {
 
 let panes = 0; const bad = [];
 for (const f of files) {
-  const src = fs.readFileSync(path.join(ROOT, f), "utf8");
+  const src = expandPopupFrames(fs.readFileSync(path.join(ROOT, f), "utf8"), f);
   for (const p of scan(src)) {
     panes++;
     if (p.contained || ALLOWED.some((r) => r.test(p.opening))) continue;
@@ -161,7 +162,7 @@ const NESTED = [
 ];
 const nestedBad = [];
 for (const [f, test, why] of NESTED) {
-  const hits = scan(fs.readFileSync(path.join(ROOT, f), "utf8")).filter((p) => test.test(p.opening));
+  const hits = scan(expandPopupFrames(fs.readFileSync(path.join(ROOT, f), "utf8"), f)).filter((p) => test.test(p.opening));
   if (hits.length !== 1) { nestedBad.push(`${f}: ${test} should pick out ONE scroll pane and picks out ${hits.length}. Re-point it (${why}).`); continue; }
   if (!/overscrollBehavior\s*:\s*"auto"/.test(hits[0].body)) nestedBad.push(`${f}: ${why}: declares ${(hits[0].body.match(/overscrollBehavior\s*:\s*"\w+"/) || ["no overscrollBehavior"])[0]}, which TRAPS a drag that lands on it. It must be overscrollBehavior:"auto".`);
 }
