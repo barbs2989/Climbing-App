@@ -11,6 +11,7 @@ import Questionnaire from "../src/components/Questionnaire.tsx";
 import FloatPlan from "../src/components/FloatPlan.tsx";
 import { POP_BACK } from "./popupChrome.js";
 import { usePaneTop } from "./usePaneTop.js";
+import { loadRisk } from "./risk-pref.js";
 
 export default function SafetyTab({floatDefaults,members,meAnswers,onComplete,who,scope,onFiled,onSendToCrew,serverMode,server,unavailable,agreedDay}){
   /* THE OTHER HALF OF THE SAME DEFECT, and the worse half. `{view==="float"?<FloatPlan/>:…}`
@@ -27,7 +28,7 @@ export default function SafetyTab({floatDefaults,members,meAnswers,onComplete,wh
   const serverPending=!!serverMode&&!server;
   const readyCol=analysis.ready?C.green:analysis.discussion?C.amber:C.blue,readyBg=analysis.ready?C.greenBg:analysis.discussion?C.amberBg:C.blueBg,readyMsg=serverPending?(unavailable?"Couldn’t load your crew’s alignment":"Loading your crew’s alignment…"):analysis.ready?"Team Ready to Climb":analysis.discussion?"Discussion Required Before Confirming":!analysis.allDone?"Waiting for the rest of your crew":"Analyzing…";
   /* data-cm-step-back: the phone's top bar takes this Back over wherever it sits (lib/pageBack.js) -- once you have answered, the crew safety page's "mark me safety-ready" button pushes it below the top of the column. Named, not a bare "← Back" (walkthrough 2026-11-18): on a desktop it sits under "← Back to crews", and on a phone the bar reads its words. */
-  if(show)return <div><button title="Back to the safety check" aria-label="Back to the safety check" onClick={()=>setShow(false)} data-cm-step-back="true" style={POP_BACK}>{"←"}</button><Questionnaire onComplete={a=>{onComplete(a);setShow(false);}}/></div>;
+  if(show)return <div><button title="Back to the safety check" aria-label="Back to the safety check" onClick={()=>setShow(false)} data-cm-step-back="true" style={POP_BACK}>{"←"}</button><Questionnaire startRisk={loadRisk(who)} onComplete={a=>{onComplete(a);setShow(false);}}/></div>;
   return <div>
     <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:14}}>{[["alignment","Team alignment"],["float","Float plan"]].map(x=><button key={x[0]} onClick={()=>setView(x[0])} aria-current={view===x[0]?"true":undefined} style={{padding:"12px 8px",borderRadius:8,border:`1.5px solid ${view===x[0]?C.blue:C.border}`,background:view===x[0]?C.blueBg:C.surface,color:view===x[0]?"#fff":C.textSub,cursor:"pointer",fontSize:13,fontWeight:600}}>{x[1]}</button>)}</div>
     {view==="float"?<FloatPlan plan={floatPlan} onPlan={setFloatPlan} who={who} scope={scope} onFiled={onFiled} onSendToCrew={onSendToCrew}/>:<div>
