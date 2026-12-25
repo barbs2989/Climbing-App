@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { sessionForStorage, STORAGE_KEY } from "../lib/ui-fixture.mjs";
 import { assertQuietBox } from "../lib/quiet-box.mjs";
+import { randomBytes } from "node:crypto";
 import { SUPABASE_URL, anonKey, requireServiceKey } from "../lib/supabase-env.mjs";
 import { POLICY_VERSION } from "../../lib/policy.js";
 
@@ -25,8 +26,8 @@ async function admin(p, init = {}) {
   return { status: r.status, json: await r.json().catch(() => null) };
 }
 async function makeUser(tag) {
-  const stamp = `${process.pid.toString(36)}${Math.random().toString(36).slice(2, 8)}`;
-  const email = `ui-grp${tag}-${stamp}@climbmatch-qa.invalid`, password = `Qa!${Math.random().toString(36).slice(2, 12)}Aa1`;
+  const stamp = `${process.pid.toString(36)}${randomBytes(4).toString("hex")}`;
+  const email = `ui-grp${tag}-${stamp}@climbmatch-qa.invalid`, password = `Qa!${randomBytes(9).toString("hex")}Aa1`;
   const r = await admin("admin/users", { method: "POST", body: JSON.stringify({ email, password, email_confirm: true, user_metadata: { name: "Probe " + tag, terms_version: POLICY_VERSION } }) });
   if (r.status >= 300 || !r.json || !r.json.id) dead(`could not create ${tag} (${r.status})`);
   const t = await fetch(`${URL}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
@@ -96,7 +97,7 @@ try {
     ok("M: the waiting request is on the Members tab", await sees(p, /wants to join/));
     ok("M: is not offered + Mod (owner only)", !/\+ Mod/.test(await text(p)));
     await btn(p, "Approve").click();
-    ok("M: approving puts them on the roster", await sees(p, /Members · 4/i) && /sam_/.test(await text(p)));
+    ok("M: approving puts them on the roster", await sees(p, /Members · 4/i) && await sees(p, /sam_/));
     // remove, let back in, re-read: the removed copy used to outrank every later read of the roster
     await p.getByRole("button", { name: /^Remove .*sam/i }).last().evaluate((e) => e.click());
     await btn(p, "Remove from group").click();
@@ -105,7 +106,7 @@ try {
     await tab(p, "About"); await btn(p, "Make public").click(); await btn(p, "Make private").click();
     await btn(p, "Make public").waitFor();
     await tab(p, "Members");
-    ok("M: a climber let back in is on the roster again without a reload", await sees(p, /Members · 4/i) && /sam_/.test(await text(p)));
+    ok("M: a climber let back in is on the roster again without a reload", await sees(p, /Members · 4/i) && await sees(p, /sam_/), (await text(p)).slice(-500));
 
     await tab(p, "Discussion");
     ok("M: the report waits on the Discussion tab", await sees(p, /Reported · 1/i));
@@ -128,11 +129,11 @@ try {
   };
   const joiner = async () => {
     const p = await open(J, B);
-    ok("J: the shared link opens the group", await sees(p, "Walk Open Club", 120000));
+    ok("J: the shared link opens the group", await sees(p, "Walk Open Club", 90000), (await text(p)).slice(0, 400));
     await btn(p, "Join group").click();
     ok("J: joins", await sees(p, "Joined Walk Open Club"));
     await tab(p, "Members");
-    ok("J: is on the roster once, by name, beside the owner", await sees(p, /Members · 2/i) && /jules_/.test(await text(p)) && !/A climber\b/.test(await text(p)));
+    ok("J: is on the roster once, by name, beside the owner", await sees(p, /Members · 2/i) && await sees(p, /jules_/) && await sees(p, /olive_/) && !/A climber\b/.test(await text(p)));
     ok("J: a plain member is offered no manager control", !/\+ Mod|Make private|Group settings/.test(await text(p)));
     await tab(p, "Discussion"); await sees(p, "walk owner post");
     await btn(p, "Post options").click(); await btn(p, "Report post").click();

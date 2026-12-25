@@ -20,6 +20,8 @@ for a member, About · Discussion · Events · Members for anyone else. There is
   - **A cancelled event is announced** to its host (if somebody else cancelled it), everyone going and the waitlist: a
     `group_event_cancelled` notice with its day. A series cancelled together is one notice with the number of dates.
     Bell only, no phone push. Deleting a whole group sends none.
+  - **A shared link to a public group opens for someone who is not in it** (`groupLinkQ`, read by id), on About with
+    Join. Since 0487 it had told them the group *isn’t available*.
   - **What a tap changed lasts only until the server answers.** `groupMembers`, `groupMods` and `groupVis` are cleared by
     each `useMyGroups` read; they used to last the session, so a removed member who came back never reappeared.
   - A reported post reads *already been removed* only when the feed was fully read (`GROUP_FEED_MAX`), a ban list that

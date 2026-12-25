@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 393 functions, 147 triggers.
+-- Counts: 395 functions, 149 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -97,10 +97,12 @@ CREATE TRIGGER trg_group_event_spot_opened AFTER DELETE ON public.group_event_rs
 CREATE TRIGGER group_events_guard_moderation BEFORE INSERT OR UPDATE ON public.group_events FOR EACH ROW EXECUTE FUNCTION guard_moderation_column();
 CREATE TRIGGER group_events_screen_after AFTER INSERT OR UPDATE ON public.group_events FOR EACH ROW EXECUTE FUNCTION screen_after_insert('group_event', 'host');
 CREATE TRIGGER group_events_screen_floor BEFORE INSERT OR UPDATE ON public.group_events FOR EACH ROW EXECUTE FUNCTION screen_floor('group_event');
+CREATE TRIGGER trg_group_event_cancelled_notice BEFORE DELETE ON public.group_events FOR EACH ROW EXECUTE FUNCTION group_event_cancelled_notice();
 CREATE TRIGGER trg_group_event_cap_raised AFTER UPDATE OF capacity ON public.group_events FOR EACH ROW WHEN ((new.capacity IS DISTINCT FROM old.capacity)) EXECUTE FUNCTION group_event_cap_raised();
 CREATE TRIGGER trg_group_event_update BEFORE UPDATE ON public.group_events FOR EACH ROW EXECUTE FUNCTION guard_group_event_update();
 CREATE TRIGGER push_on_group_member AFTER INSERT OR UPDATE OF status ON public.group_members FOR EACH ROW EXECUTE FUNCTION push_on_group_member();
 CREATE TRIGGER trg_group_member_left_drop_rsvps AFTER DELETE ON public.group_members FOR EACH ROW EXECUTE FUNCTION group_member_left_drop_rsvps();
+CREATE TRIGGER trg_group_request_approved_notice AFTER UPDATE OF status ON public.group_members FOR EACH ROW WHEN (((old.status = 'pending'::text) AND (new.status = 'active'::text))) EXECUTE FUNCTION group_request_approved_notice();
 CREATE TRIGGER group_posts_broadcast_takedown AFTER UPDATE OF moderation ON public.group_posts FOR EACH ROW EXECUTE FUNCTION broadcast_moderation_takedown();
 CREATE TRIGGER group_posts_guard_moderation BEFORE INSERT OR UPDATE ON public.group_posts FOR EACH ROW EXECUTE FUNCTION guard_moderation_column();
 CREATE TRIGGER group_posts_screen_after AFTER INSERT OR UPDATE ON public.group_posts FOR EACH ROW EXECUTE FUNCTION screen_after_insert('group_post', 'author');
@@ -4781,6 +4783,45 @@ AS $function$
     else array[g ? 'yds', g ? 'class', g ? 'v', g ? 'wi', g ? 'm', g ? 'aid', g ? 'snow', g ? 'nccs'] end
 $function$;
 
+-- group_event_cancelled_notice() · may call: service_role
+CREATE OR REPLACE FUNCTION public.group_event_cancelled_notice()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  me     uuid := auth.uid();
+  v_name text;
+  r      record;
+begin
+  if me is null or old.moderation <> 'visible' or old.event_date < (now() at time zone 'utc')::date - 1 then return old; end if;
+  select g.name into v_name from groups g where g.id = old.group_id;
+  if v_name is null then return old; end if;
+  for r in select x.uid from (
+             select v.user_id as uid from group_event_rsvps v where v.event_id = old.id
+             union select old.host) x
+            where x.uid is not null and x.uid <> me
+  loop
+    -- Another date of the same series, cancelled in this same transaction: count it on the notice already written.
+    update user_notices n
+       set link = (n.link - 'date') || jsonb_build_object('dates', coalesce((n.link ->> 'dates')::int, 1) + 1)
+     where old.series_id is not null and n.user_id = r.uid and n.kind = 'group_event_cancelled'
+       and n.created_at = now() and n.link ->> 'series' = old.series_id::text;
+    if not found then
+      perform _notify(r.uid, 'group_event_cancelled', 'Cancelled: ' || old.title,
+                      case when r.uid = old.host then 'An organizer of ' || v_name || ' cancelled your event.'
+                           else 'This event in ' || v_name || ' is no longer happening.' end,
+                      jsonb_build_object('group', old.group_id, 'date', old.event_date)
+                      || case when old.series_id is null then '{}'::jsonb else jsonb_build_object('series', old.series_id) end);
+    end if;
+  end loop;
+  return old;
+exception when others then  -- telling them must never refuse the cancellation itself
+  raise warning 'group_event_cancelled_notice: %', sqlerrm;
+  return old;
+end $function$;
+
 -- group_event_cap_raised() · may call: service_role
 CREATE OR REPLACE FUNCTION public.group_event_cap_raised()
  RETURNS trigger
@@ -4927,6 +4968,25 @@ begin
        and e.event_date >= (now() at time zone 'utc')::date - 1
        and not exists (select 1 from group_event_invites i where i.event_id = r.event_id and i.invitee = r.user_id);
   end if;
+  return null;
+end $function$;
+
+-- group_request_approved_notice() · may call: service_role
+CREATE OR REPLACE FUNCTION public.group_request_approved_notice()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare v_name text;
+begin
+  select g.name into v_name from groups g where g.id = new.group_id;
+  if v_name is null or auth.uid() is not distinct from new.user_id then return null; end if;
+  perform _notify(new.user_id, 'group_approved', 'You’re in ' || v_name, 'Your request to join was approved.',
+                  jsonb_build_object('group', new.group_id));
+  return null;
+exception when others then  -- telling them must never refuse the approval itself
+  raise warning 'group_request_approved_notice: %', sqlerrm;
   return null;
 end $function$;
 
@@ -8531,10 +8591,13 @@ AS $function$
 declare t text; gid uuid;
 begin
   select c.target_id into t from comments c where c.id = cid;
-  if t is null or t not like 'gp\_%' then
+  if t like 'gp\_%' then
+    select p.group_id into gid from group_posts p where p.id::text = substr(t, 4);
+  elsif t like 'ge\_%' then
+    select e.group_id into gid from group_events e where e.id::text = substr(t, 4);
+  else
     raise exception 'That is not a comment in a group' using errcode = '42501';
   end if;
-  select p.group_id into gid from group_posts p where p.id::text = substr(t, 4);
   if gid is null or not is_group_manager(gid) then
     raise exception 'Only the group''s organizer or a moderator can remove this comment' using errcode = '42501';
   end if;

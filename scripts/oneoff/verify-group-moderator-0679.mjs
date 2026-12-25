@@ -4,6 +4,7 @@
 // Every refusal has a control that succeeds. Creates throwaway accounts on the reserved .invalid domain and deletes them.
 //
 //   node scripts/oneoff/verify-group-moderator-0679.mjs
+import { randomBytes } from "node:crypto";
 import { SUPABASE_URL, anonKey, requireServiceKey } from "../lib/supabase-env.mjs";
 import { POLICY_VERSION } from "../../lib/policy.js";
 
@@ -17,8 +18,8 @@ async function admin(p, init = {}) {
   return { status: r.status, json: await r.json().catch(() => null) };
 }
 async function makeUser(tag) {
-  const stamp = `${process.pid.toString(36)}${Math.random().toString(36).slice(2, 8)}`;
-  const email = `ui-grp${tag}-${stamp}@climbmatch-qa.invalid`, password = `Qa!${Math.random().toString(36).slice(2, 12)}Aa1`;
+  const stamp = `${process.pid.toString(36)}${randomBytes(4).toString("hex")}`;
+  const email = `ui-grp${tag}-${stamp}@climbmatch-qa.invalid`, password = `Qa!${randomBytes(9).toString("hex")}Aa1`;
   const r = await admin("admin/users", { method: "POST", body: JSON.stringify({ email, password, email_confirm: true, user_metadata: { name: "Probe " + tag, terms_version: POLICY_VERSION } }) });
   if (r.status >= 300 || !r.json || !r.json.id) dead(`could not create ${tag} (${r.status})`);
   const t = await fetch(`${URL}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: ANON, "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
