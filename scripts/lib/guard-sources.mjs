@@ -231,6 +231,7 @@ export const MOVED = {
     "src/components/AirSection.tsx",
     "src/components/AlertsSection.tsx",
     "src/components/AvalancheSection.tsx",
+    "src/components/BackupPeaks.tsx",
     "src/components/DayByDay.tsx",
     "src/components/DayHead.tsx",
     "src/components/ForecastBox.tsx",
