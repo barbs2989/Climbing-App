@@ -141,12 +141,12 @@ else {
   const mig = fs.readFileSync(path.join(migDir, migFile), "utf8");
   const allowed = (mig.match(/reason in \(([^)]*)\)/) || [, ""])[1]
     .split(",").map((s) => s.trim().replace(/^'|'$/g, "")).filter(Boolean);
-  // Anchored on the array literal, NOT on "any two-string pair": this file is 400k chars of
-  // dense JSX and a loose pattern collects chalk, crevasse, the sub-tab names and the seasons.
-  const at = rd.indexOf('[["not_this_route"');
-  if (at < 0) { fail("ANCHOR LOST: the reason list in the report sheet — it moved or was renamed"); }
-  const reasonsSrc = at < 0 ? "" : rd.slice(at, rd.indexOf("]]", at) + 2);
-  const offered = [...reasonsSrc.matchAll(/\["([a-z_]+)","[^"]+"\]/g)].map((m) => m[1]);
+  // One list since 2026-12-25 (lib/photoReasons.js), read by both viewers that offer a report. Imported, not matched.
+  const { PHOTO_REPORT_REASONS } = await import("../lib/photoReasons.js");
+  const offered = (PHOTO_REPORT_REASONS || []).map((r) => r[0]);
+  for (const f of ["src/components/RoutePhotoLightbox.tsx", "src/components/AreaPhotoStrip.tsx"]) {
+    if (!/PHOTO_REPORT_REASONS\.map\(/.test(mustRead(f))) fail(`${f} no longer draws its report reasons from lib/photoReasons.js`);
+  }
   const uiOnly = offered.filter((r) => !allowed.includes(r));
   if (!allowed.length) fail(`could not read the reason CHECK constraint out of ${migFile}`);
   else if (!offered.length) fail("the sheet offers no reasons — the reason list moved or was removed");

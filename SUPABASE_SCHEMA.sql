@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 103 tables, 1008 columns, 568 keyed/checked constraints (183 foreign keys), 320 RLS policies.
+-- Counts: 104 tables, 1012 columns, 572 keyed/checked constraints (185 foreign keys), 324 RLS policies.
 -- Functions and triggers are in SUPABASE_FUNCTIONS.sql, written by the same command.
 -- Not covered: views, standalone indexes (see supabase/migrations/).
 
@@ -137,6 +137,8 @@
 -- objectives (objectives_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- partner_areas (partner_areas_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 -- partner_areas (partner_areas_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+-- photo_likes (photo_likes_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
+-- photo_likes (photo_likes_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 -- profile_condition_prefs (profile_condition_prefs_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- profile_emergency_contacts (profile_emergency_contacts_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
 -- profile_tracked_lists (profile_tracked_lists_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
@@ -1686,6 +1688,22 @@ CREATE POLICY "owner removes own partner areas" ON public.partner_areas AS PERMI
 CREATE POLICY "owner updates own partner areas" ON public.partner_areas AS PERMISSIVE FOR UPDATE TO public USING ((( SELECT auth.uid() AS uid) = user_id)) WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
 CREATE POLICY "restricted accounts cannot edit" ON public.partner_areas AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.partner_areas AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
+
+CREATE TABLE public.photo_likes (
+  route_id text NOT NULL,
+  photo_url text NOT NULL,
+  user_id uuid NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT photo_likes_pkey PRIMARY KEY (route_id, photo_url, user_id),
+  CONSTRAINT photo_likes_photo_url_check CHECK (((photo_url ~~ 'https://%'::text) AND (length(photo_url) <= 1000))),
+  CONSTRAINT photo_likes_route_id_fkey FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE,
+  CONSTRAINT photo_likes_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
+ALTER TABLE public.photo_likes ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "photo likes delete own" ON public.photo_likes AS PERMISSIVE FOR DELETE TO public USING ((( SELECT auth.uid() AS uid) = user_id));
+CREATE POLICY "photo likes insert own" ON public.photo_likes AS PERMISSIVE FOR INSERT TO public WITH CHECK ((( SELECT auth.uid() AS uid) = user_id));
+CREATE POLICY "photo likes read own" ON public.photo_likes AS PERMISSIVE FOR SELECT TO public USING ((( SELECT auth.uid() AS uid) = user_id));
+CREATE POLICY "restricted accounts cannot post" ON public.photo_likes AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.places (
   id text NOT NULL,

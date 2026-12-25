@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 403 functions, 154 triggers.
+-- Counts: 404 functions, 154 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -2024,7 +2024,8 @@ AS $function$
   ok as (select area_takes_photos(p_area_id) as place),
   pics as (
     select t.id::text as id, t.storage_path, null::text as url, t.alt, nullif(btrim(coalesce(t.caption, '')), '') as caption,
-           t.route_id, r.name as route_name, t.area_id, a.name as area_name, t.created_at
+           t.route_id, r.name as route_name, t.area_id, a.name as area_name, t.created_at,
+           coalesce(t.created_by = auth.uid(), false) as mine
       from topos t
       join areas a on a.id = t.area_id
       left join routes r on r.id = t.route_id
@@ -2032,7 +2033,8 @@ AS $function$
        and (t.route_id is not null or t.area_photo)
     union all
     select c.id::text, null, c.value ->> 'url', nullif(c.value ->> 'alt', ''), nullif(btrim(coalesce(c.value ->> 'caption', '')), ''),
-           c.route_id, r.name, r.area_id, a.name, c.created_at
+           c.route_id, r.name, r.area_id, a.name, c.created_at,
+           coalesce(c.contributor = auth.uid()::text, false)
       from contributions c
       join routes r on r.id = c.route_id
       join areas a on a.id = r.area_id
@@ -7169,6 +7171,19 @@ AS $function$
           and o.photo_hash ~ '^[0-9a-f]{16}$'
           and bit_count(('x' || o.photo_hash)::bit(64) # ('x' || p_hash)::bit(64)) <= 8
           and (o.created_at, o.id) < (mine.created_at, mine.id));
+$function$;
+
+-- photo_likes_for(p_route text, p_urls text[]) · may call: anon, authenticated, service_role
+CREATE OR REPLACE FUNCTION public.photo_likes_for(p_route text, p_urls text[])
+ RETURNS TABLE(photo_url text, likes integer, mine boolean)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  select l.photo_url, count(*)::integer, coalesce(bool_or(l.user_id = auth.uid()), false)
+    from photo_likes l
+   where l.route_id = p_route and l.photo_url = any (p_urls[1:300])
+   group by l.photo_url;
 $function$;
 
 -- picker_grade_num(p text, OUT sys text, OUT num numeric) · may call: anon, authenticated, public, service_role
