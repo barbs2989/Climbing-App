@@ -519,6 +519,24 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     refuses, so half 1 is its coverage. Anon key for routes; refuses a read under 100k rows.
   - Never add a new duplicate to the baseline: merge it (0213 is the pattern), then
     `--write-baseline` only to record groups that were FIXED.
+  - **Half 3: one climb under TWO NAMES (2026-12-25).** Austera Peak held one climb as "Austera Peak" and
+    "Southwest Ridge", and about 2,100 more climbs were in twice: Mountain Project had renamed them (often to
+    drop an offensive name) or moved them to another wall between our first load and the later imports, and
+    nothing compared anything but names. About 200 were Idaho walls closed to climbing, whose old copy still read as open. Half 3 fails when a name that gives two ("Babel (a.k.a. Faux Bro)") sits beside a row in the
+    same area called either one. Pairs read and found to be two climbs are in
+    `scripts/data/two-names-read-as-different.json`; read a new hit before adding it there.
+  - **What settles a pair is the Mountain Project page, not the names or the grade.** OpenBeta's copy
+    gives the page id an old row was loaded from (`climbs { metadata { mp_id } }`), and the importers' map
+    files give the page id of a newer one. The same id twice is one climb. Two ids are two climbs even
+    when the names nearly match: every such pair whose pages were read (Scamper / Scamper (aka Predator),
+    The Green Egg / Green Mountain Gringo) was two lines. Checked against the first ascents both sides recorded:
+    about 960 agreed and none disagreed. The name-and-wall lookup that finds the page id can hit a same-named
+    wall elsewhere in the state ("Boulder B", 33 km off), so a pair more than 5 km apart is held.
+  - **Near-identical TEXT is not a sign.** 100 pairs of Washington crag rows share a templated blurb and
+    are different climbs. Nor is a shared name map: "Unknown" rows are mapped to several pages each.
+  - **Half 3 cannot see a plain rename** ("Stranglehold" / "Jupiter"): nothing in the names says so. The
+    importers now hold a climb graded like one of ours on that wall which the page no longer lists
+    (`scripts/lib/renamed-climb.mjs`; this guard runs its known answers first).
 
 - **`check:area-duplicates`** asks whether any PLACE is filed twice — the area-level twin of
   `check:catalog-duplicates`, which cannot see a copy under a different parent. Built 2026-09-30
