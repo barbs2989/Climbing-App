@@ -26,7 +26,8 @@ for a member, About · Discussion · Events · Members for anyone else. There is
     each `useMyGroups` read; they used to last the session, so a removed member who came back never reappeared.
   - A reported post reads *already been removed* only when the feed was fully read (`GROUP_FEED_MAX`), a ban list that
     fails to load says so, and a request another manager already answered says that and clears.
-  - Probes: `scripts/oneoff/verify-group-moderator-0679.mjs` (rules), `walk-group-as-moderator-and-joiner.mjs` (screens).
+  - Probes: `scripts/oneoff/verify-group-moderator-0679.mjs` (rules), `walk-group-as-moderator-and-joiner.mjs` (screens; `--owner` walks
+    settings, + Mod, decline with a message, ban and lift, invite and accept, and handing the group over).
 - **The day-before reminder says what the forecast holds** (owner 2026-12-09, Groups redesign follow-up). The soonest event you're
   going to today or tomorrow that has a catalog place adds that day's forecast word to its *You're going* bell row (*· Rain
   likely*), from the same read the event sheet shows (`useEventDayForecast`; `_remWxEv` in App). One event per day carries it

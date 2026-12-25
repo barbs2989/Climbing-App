@@ -1,8 +1,8 @@
-// THE GROUP SCREENS, driven in the real app as a MODERATOR (M) and as somebody JOINING (J). The database half is
+// THE GROUP SCREENS, driven in the real app as the OWNER (O), a MODERATOR (M) and somebody JOINING (J). The database half is
 // verify-group-moderator-0679.mjs; this asks whether the screens offer each job and draw the right thing after it.
 // Phone viewport, vite dev, throwaway accounts on the reserved .invalid domain, everything removed in `finally`.
 //
-//   node scripts/oneoff/walk-group-as-moderator-and-joiner.mjs [--anyway]
+//   node scripts/oneoff/walk-group-as-moderator-and-joiner.mjs [--moderator|--joiner|--bell|--owner] [--anyway]
 //
 // Needs the service key and a DB slot.
 import { chromium } from "playwright-core";
@@ -142,7 +142,6 @@ try {
     await btn(p, "Post options").click(); await btn(p, "Report post").click();
     ok("J: a report on the only manager goes to ClimbMatch, not to them", await sees(p, /only one running this group/) && !/This group’s moderators/.test(await text(p)));
     };
-  // --bell runs this part alone.
   const bell = async () => {
     const p = pages.bell = await open(J, B); await sees(p, "Walk Open Club", 120000);
     await p.goto(base, { waitUntil: "domcontentloaded", timeout: 180000 });
@@ -151,9 +150,83 @@ try {
     await p.getByText(/You’re in Walk Mod Club/).last().click();
     ok("J: tapping it opens the group", await sees(p, "Discussion") && /Walk Mod Club/.test(await text(p)));
   };
-  // Side by side; one failing part must not hide the other's results.
-  const ran = (process.argv.includes("--bell") ? [["bell", bell]] : [["moderator", moderator], ["joiner", joiner], ["bell", bell]]).map(([n, f]) => f().catch(async (e) => { throw new Error(await why(n) + " -- " + String(e).slice(0, 300)); }));
-  (await Promise.allSettled(ran)).forEach((r, i) => { if (r.status === "rejected") ok(`the ${process.argv.includes("--bell") ? "bell" : ["moderator", "joiner", "bell"][i]} walk finished`, false, String(r.reason).slice(0, 900)); });
+  // THE OWNER'S OWN JOBS: settings, a moderator, a decline with a message, a ban and lifting it, an invite, handing the group over.
+  // J reads the message and accepts the invite, agreeing to the rule O just wrote.
+  const owner = async () => {
+    const C = crypto.randomUUID(); groups.push(C);
+    await put("groups", { id: C, name: "Walk Owner Club", created_by: O.id, policy: "approval", visibility: "private", location: "Squamish, BC" });
+    await put("group_members", [M, S].map((u) => ({ group_id: C, user_id: u.id, role: "member", status: "active" })));
+    await put("group_members", { group_id: C, user_id: J.id, role: "member", status: "pending" });
+    await put("connections", { requester: O.id, addressee: J.id, status: "accepted" });
+    const role = async (u) => { const m = rows(await svc(`group_members?group_id=eq.${C}&user_id=eq.${u.id}&select=role,status`))[0]; return m ? m.role + " " + m.status : "none"; };
+    const becomes = async (f, want) => { let v; for (let k = 0; k < 40; k++) { v = await f(); if (v === want) return true; await new Promise((q) => setTimeout(q, 1000)); } return false; };
+    const p = pages.owner = await open(O, C);
+    ok("O: the group opens", await sees(p, "Walk Owner Club", 120000));
+    await tab(p, "About"); await p.getByRole("button", { name: /^Group settings/ }).last().click();
+    const form = p.getByRole("dialog", { name: "Group settings" });
+    await form.getByLabel("Group name").fill("Walk Owner Club Two");
+    await form.getByLabel("What is this group about? Who is it for?").fill("Walk about text");
+    await form.getByRole("button", { name: "+ Add a rule" }).click(); await form.getByLabel("Rule 1", { exact: true }).fill("Helmets on");
+    await form.getByRole("button", { name: "Save settings" }).click();
+    ok("O: settings save", await sees(p, "Group settings saved"), (await text(p)).slice(-500));
+    const g = rows(await svc(`groups?id=eq.${C}&select=name,blurb,rules,location,policy,visibility`))[0] || {};
+    ok("O: ...as typed, with nothing else changed", g.name === "Walk Owner Club Two" && g.blurb === "Walk about text" && (g.rules || []).length === 1 && g.rules[0].title === "Helmets on" && g.location === "Squamish, BC" && g.policy === "approval" && g.visibility === "private", JSON.stringify(g));
+
+    await tab(p, "Members"); await sees(p, /morgan_/);
+    await p.locator("div").filter({ hasText: /morgan_/ }).filter({ has: p.getByRole("button", { name: "+ Mod" }) }).last().getByRole("button", { name: "+ Mod" }).click();
+    ok("O: makes a member a moderator", await becomes(() => role(M), "moderator active"));
+
+    await btn(p, "Decline").click();
+    const dec = p.getByRole("dialog", { name: "Decline request" });
+    await dec.getByLabel("Message to them (optional)").fill("Full until spring, sorry");
+    await dec.getByRole("button", { name: "Decline request" }).click();
+    ok("O: declines a request with a message", await sees(p, /Request declined/) && await role(J) === "none");
+
+    await p.getByRole("button", { name: /^Remove .*sam/i }).last().evaluate((e) => e.click());
+    const rem = p.getByRole("dialog", { name: "Remove member" });
+    await rem.getByRole("checkbox").check(); await rem.getByLabel(/^Reason for the ban/).fill("walk reason");
+    await rem.getByRole("button", { name: "Remove and ban" }).click();
+    ok("O: bans a member", await sees(p, /^Banned /) && await role(S) === "none" && rows(await svc(`group_bans?group_id=eq.${C}&select=reason`)).length === 1);
+    await p.getByRole("button", { name: /Show banned · 1/ }).click();
+    ok("O: the ban list names them and the reason", await sees(p, "walk reason") && /sam_/.test(await text(p)));
+    await btn(p, "Lift ban").click(); await p.getByRole("alertdialog").getByRole("button", { name: "Lift ban" }).click();
+    ok("O: lifts the ban", await sees(p, "Ban lifted") && rows(await svc(`group_bans?group_id=eq.${C}&select=user_id`)).length === 0);
+
+    await btn(p, "+ Invite").click();
+    const inv = p.getByRole("dialog", { name: "Invite to group" });
+    await inv.getByRole("button", { name: "Invite", exact: true }).click();
+    ok("O: invites a friend", await inv.getByRole("button", { name: /Invited · undo/ }).waitFor().then(() => true, () => false) && await becomes(() => role(J), "member invited"));
+    await inv.getByRole("button", { name: "Close" }).click();
+
+    // J's side of both, on the Requests page.
+    const q = pages.invitee = await open(J, "none");
+    await q.goto(`${base}?push=requests`, { waitUntil: "domcontentloaded", timeout: 180000 });
+    ok("J: the invite names the group under its new name", await sees(q, /to join Walk Owner Club Two/, 120000));
+    await q.getByRole("button", { name: "✓ Accept" }).last().click();
+    ok("J: accepting shows the rule first", await sees(q, "Helmets on"));
+    const ask = q.getByRole("dialog").last(); await ask.getByRole("checkbox").check(); await ask.getByRole("button", { name: /Agree and join|Accept|Join/ }).last().click();
+    ok("J: is in", await becomes(() => role(J), "member active"));
+    await q.getByRole("button", { name: /^Notifications/ }).first().click();
+    ok("J: the bell carries the message on the decline", await sees(q, /Full until spring, sorry/));
+
+    await tab(p, "About"); await p.getByRole("button", { name: /^Group settings/ }).last().click();
+    const opt = form.getByLabel("Member to make the owner").locator("option", { hasText: /morgan_/ });
+    await form.getByLabel("Member to make the owner").selectOption(await opt.getAttribute("value"));
+    await form.getByRole("button", { name: "Hand over" }).click(); await p.getByRole("alertdialog").getByRole("button", { name: "Hand it over" }).click();
+    ok("O: hands the group over", await sees(p, /now owns Walk Owner Club Two/) && await role(M) === "owner active" && await role(O) === "moderator active");
+    // The roster itself has to be on screen first, or "no + Mod button" is true of a page that has not drawn. Timed from there.
+    await tab(p, "Members"); await p.getByText(/^Members · 3$/i).last().waitFor();
+    const from = Date.now(); let owns = true;
+    while (owns && Date.now() - from < 30000) { owns = /[+−] Mod\b/.test(await text(p)); if (owns) await new Promise((q) => setTimeout(q, 250)); }
+    console.log(`      the owner's buttons were gone after ${Date.now() - from} ms`);
+    ok("O: is no longer offered the owner's controls", !owns, await p.getByRole("button", { name: /Mod$/ }).allInnerTexts().then((t) => t.join(" | ")));
+    await tab(p, "About"); await p.getByRole("button", { name: /^Group settings/ }).last().click(); await form.getByLabel("Group name").waitFor();
+    ok("O: ...nor Delete or Hand over in settings, as a moderator", !/Delete this group|Hand the group over/.test(await form.innerText()));
+    ok("O: nothing reads undefined / NaN / [object Object]", !/undefined|NaN|\[object Object\]/.test(await text(p)));
+  };
+  // Side by side; one failing part must not hide the other's results. --bell or --owner runs that part alone.
+  const parts = [["moderator", moderator], ["joiner", joiner], ["bell", bell], ["owner", owner]], only = parts.filter(([n]) => process.argv.includes("--" + n)), run = only.length ? only : parts;
+  (await Promise.allSettled(run.map(([n, f]) => f().catch(async (e) => { throw new Error(await why(n) + " -- " + String(e).slice(0, 400)); })))).forEach((r, i) => { if (r.status === "rejected") ok(`the ${run[i][0]} walk finished`, false, String(r.reason).slice(0, 900)); });
   ok("no uncaught page error", errs.length === 0, errs.join(" | "));
 } catch (e) { console.error(String((e && e.stack) || e)); fail++; } finally {
   if (browser) await browser.close().catch(() => {});
@@ -163,5 +236,5 @@ try {
   const left = made.length ? rows(await svc(`profiles?id=in.(${made.map((u) => u.id).join(",")})&select=id`)) : [];
   if (left.length) { console.error(`LEAKED ${left.length} account(s)`); fail++; }
 }
-console.log(fail ? `\n${fail} failure(s).` : "\nok — both walks.");
+console.log(fail ? `\n${fail} failure(s).` : "\nok — every walk run.");
 process.exit(fail ? 1 : 0);
