@@ -66,7 +66,9 @@ let server = null, browser = null;
 try {
   const port = await claimPort(5350);
   const base = `http://127.0.0.1:${port}/Climbing-App/`;
-  server = spawn(NPX, [...NPX_PRE, "vite", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], { cwd: ROOT, stdio: "ignore", env: { ...process.env } });
+  // DIST=<folder>: a build made beforehand (npx vite build --outDir <folder>) loads in seconds, where the dev server
+  // takes a minute a page on a busy box
+  server = spawn(NPX, [...NPX_PRE, "vite", ...(process.env.DIST ? ["preview", "--outDir", process.env.DIST] : []), "--host", "127.0.0.1", "--port", String(port), "--strictPort"], { cwd: ROOT, stdio: "ignore", env: { ...process.env } });
   if (!(await waitForServer(base))) { console.error("dev server never came up"); process.exit(1); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 120000 });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
@@ -138,7 +140,7 @@ try {
   }, { label, scope });
   const head = () => page.evaluate((q) => { const d = document.querySelector(q); return d ? d.innerText.slice(0, 260) : ""; }, DLG);
   const waitHead = (re, ms) => page.waitForFunction(({ q, src }) => { const d = document.querySelector(q); return !!d && new RegExp(src).test(d.innerText.slice(0, 260)); }, { q: DLG, src: re.source }, { timeout: ms }).catch(() => {});
-  const openRoute = async (id) => { await page.goto(base + "?route=" + id, { waitUntil: "domcontentloaded" }); await page.waitForSelector('button[aria-label^="Log"]', { timeout: 90000 }).catch(() => {}); await sleep(2000); };
+  const openRoute = async (id) => { await page.goto(base + "?route=" + id, { waitUntil: "domcontentloaded" }); await page.waitForSelector('button[aria-label*="Log this climb"]', { timeout: 90000 }).catch(() => {}); await sleep(2000); };
   const writes = (m) => calls.filter((c) => c.m === m);
   const completedCount = async () => {
     await tap("Logbook"); await sleep(1200); await tap("Completed"); await sleep(1500);
@@ -151,7 +153,9 @@ try {
   const bodyText = await page.evaluate(() => document.body.innerText);
   must(!/Sign in to get notifications|View as guest/.test(bodyText), "the app treats the stored session as signed in");
   // a new account is shown the terms once; accept them as a climber would, so nothing sits over the pages below
-  await tap("I’m 18 or older — I accept"); await sleep(1200);
+  // (waited for: on a busy box it lands after the page, and then covered everything the probe tapped)
+  await page.waitForFunction(() => /18 or older — I accept/.test(document.body.innerText), null, { timeout: 45000 }).catch(() => {});
+  await tap("I’m 18 or older — I accept"); await page.waitForFunction(() => !/18 or older — I accept/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {}); await sleep(1200);
   const blocked = await page.evaluate(() => [...document.querySelectorAll('[role="dialog"]')].map((d) => d.getAttribute("aria-label") || d.innerText.slice(0, 40)));
   must(blocked.length === 0, `nothing is open over the climb's page (${blocked.join(" | ") || "no dialogs"})`);
 
@@ -281,7 +285,7 @@ try {
   const crag = "wa_just_enough", had = count(crag);
   await openRoute(crag);
   net_.loseReply = true;
-  await tap("Log this climb"); await page.waitForSelector(DLG); await sleep(500);
+  await tap("Logged. Log this climb again"); await page.waitForSelector(DLG); await sleep(500);
   await tap("Redpoint", DLG); await sleep(200); await tap("✓ Log it", DLG);
   await waitHead(/Kept on this device/, 15000);
   await waitHead(/\bSaved\b/, 25000);
