@@ -141,15 +141,19 @@ try {
     await tab(p, "Discussion"); await sees(p, "walk owner post");
     await btn(p, "Post options").click(); await btn(p, "Report post").click();
     ok("J: a report on the only manager goes to ClimbMatch, not to them", await sees(p, /only one running this group/) && !/This group’s moderators/.test(await text(p)));
-    await p.goto(base, { waitUntil: "domcontentloaded" });
+    };
+  // --bell runs this part alone.
+  const bell = async () => {
+    const p = pages.bell = await open(J, B); await sees(p, "Walk Open Club", 120000);
+    await p.goto(base, { waitUntil: "domcontentloaded", timeout: 180000 });
     await p.getByRole("button", { name: /^Notifications/ }).first().click();
     ok("J: the bell says the request was approved", await sees(p, /You’re in Walk Mod Club/));
     await p.getByText(/You’re in Walk Mod Club/).last().click();
     ok("J: tapping it opens the group", await sees(p, "Discussion") && /Walk Mod Club/.test(await text(p)));
   };
   // Side by side; one failing part must not hide the other's results.
-  const ran = [["moderator", moderator], ["joiner", joiner]].map(([n, f]) => f().catch(async (e) => { throw new Error(await why(n) + " -- " + String(e).slice(0, 300)); }));
-  (await Promise.allSettled(ran)).forEach((r, i) => { if (r.status === "rejected") ok(`the ${["moderator", "joiner"][i]} walk finished`, false, String(r.reason).slice(0, 900)); });
+  const ran = (process.argv.includes("--bell") ? [["bell", bell]] : [["moderator", moderator], ["joiner", joiner], ["bell", bell]]).map(([n, f]) => f().catch(async (e) => { throw new Error(await why(n) + " -- " + String(e).slice(0, 300)); }));
+  (await Promise.allSettled(ran)).forEach((r, i) => { if (r.status === "rejected") ok(`the ${process.argv.includes("--bell") ? "bell" : ["moderator", "joiner", "bell"][i]} walk finished`, false, String(r.reason).slice(0, 900)); });
   ok("no uncaught page error", errs.length === 0, errs.join(" | "));
 } catch (e) { console.error(String((e && e.stack) || e)); fail++; } finally {
   if (browser) await browser.close().catch(() => {});

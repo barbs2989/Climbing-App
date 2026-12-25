@@ -4793,6 +4793,7 @@ AS $function$
 declare
   me     uuid := auth.uid();
   v_name text;
+  n_dates int;
   r      record;
 begin
   if me is null or old.moderation <> 'visible' or old.event_date < (now() at time zone 'utc')::date - 1 then return old; end if;
@@ -4803,18 +4804,19 @@ begin
              union select old.host) x
             where x.uid is not null and x.uid <> me
   loop
-    -- Another date of the same series, cancelled in this same transaction: count it on the notice already written.
-    update user_notices n
-       set link = (n.link - 'date') || jsonb_build_object('dates', coalesce((n.link ->> 'dates')::int, 1) + 1)
+    -- Another date of the same series, cancelled in this same transaction: the notice already written is replaced by
+    -- one that counts it. Replaced, not updated: guard_notice_update() lets nothing but read_at change on a notice.
+    n_dates := null;
+    delete from user_notices n
      where old.series_id is not null and n.user_id = r.uid and n.kind = 'group_event_cancelled'
-       and n.created_at = now() and n.link ->> 'series' = old.series_id::text;
-    if not found then
-      perform _notify(r.uid, 'group_event_cancelled', 'Cancelled: ' || old.title,
-                      case when r.uid = old.host then 'An organizer of ' || v_name || ' cancelled your event.'
-                           else 'This event in ' || v_name || ' is no longer happening.' end,
-                      jsonb_build_object('group', old.group_id, 'date', old.event_date)
-                      || case when old.series_id is null then '{}'::jsonb else jsonb_build_object('series', old.series_id) end);
-    end if;
+       and n.created_at = now() and n.link ->> 'series' = old.series_id::text
+    returning coalesce((n.link ->> 'dates')::int, 1) + 1 into n_dates;
+    perform _notify(r.uid, 'group_event_cancelled', 'Cancelled: ' || old.title,
+                    case when r.uid = old.host then 'An organizer of ' || v_name || ' cancelled your event.'
+                         else 'This event in ' || v_name || ' is no longer happening.' end,
+                    jsonb_build_object('group', old.group_id)
+                    || case when n_dates is null then jsonb_build_object('date', old.event_date) else jsonb_build_object('dates', n_dates) end
+                    || case when old.series_id is null then '{}'::jsonb else jsonb_build_object('series', old.series_id) end);
   end loop;
   return old;
 exception when others then  -- telling them must never refuse the cancellation itself
@@ -6443,17 +6445,30 @@ CREATE OR REPLACE FUNCTION public.my_trip_recaps()
  STABLE SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
 AS $function$
-  select c.id, x.agreed_date, coalesce(r.name, a.name)
-    from public.crew_departures x
-    join public.crews c on c.id = x.crew_id
+  with mine as (
+    -- still on the crew
+    select c.id, case when c.agreed_date ~ '^\d{4}-\d{2}-\d{2}$' then c.agreed_date::date end as d
+      from public.crew_members m
+      join public.crews c on c.id = m.crew_id
+     where m.user_id = auth.uid() and m.status = 'confirmed'
+    union
+    -- came off it once its day had begun (0526)
+    select c.id, x.agreed_date
+      from public.crew_departures x
+      join public.crews c on c.id = x.crew_id
+     where x.user_id = auth.uid() and c.agreed_date = to_char(x.agreed_date, 'YYYY-MM-DD')
+  )
+  select c.id, mine.d, coalesce(r.name, a.name)
+    from mine
+    join public.crews c on c.id = mine.id
     left join public.routes r on r.id = c.route_id
     left join public.areas a on a.id = c.area_id
-   where auth.uid() is not null and x.user_id = auth.uid()
-     and c.agreed_date = to_char(x.agreed_date, 'YYYY-MM-DD')
-     and public.crew_trip_was_on(c.id, auth.uid(), x.agreed_date)
-     and public.crew_trip_open(c.id, x.agreed_date)
-     and not exists (select 1 from public.crew_members m where m.crew_id = c.id and m.user_id = auth.uid() and m.status = 'confirmed')
-   order by x.agreed_date desc
+   where auth.uid() is not null
+     and mine.d between current_date - 16 and current_date + 1   -- the cheap test first; the crew-local window decides
+     and public.crew_trip_open(c.id, mine.d)
+     and public.crew_trip_was_on(c.id, auth.uid(), mine.d)
+     and public.crew_trip_has_others(c.id, auth.uid(), mine.d)
+   order by mine.d desc
    limit 50;
 $function$;
 
