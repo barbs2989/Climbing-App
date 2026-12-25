@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { useDeviceSearch, useDeviceSearchScope } from "../../lib/db";
@@ -16,7 +17,7 @@ import RouteRow from "./RouteRow.tsx";
 import SearchModeHint, { AREAS_PLACEHOLDER, ROUTES_PLACEHOLDER } from "./SearchModeHint.tsx";
 import type { RouteRowRoute } from "./RouteRow.tsx";
 
-export interface DownloadedSearchArea { id: string; name: string; area_type: keyof typeof ATYPE; route_count?: number | null; where?: string }
+export interface DownloadedSearchArea extends Pick<AreaRow, "id" | "name" | "route_count"> { area_type: keyof typeof ATYPE; where?: string }
 export interface DownloadedSearchRoute extends RouteRowRoute { id: string; name: string; areaName?: string | null }
 export interface DownloadedSearchProps {
   C: typeof Palette;

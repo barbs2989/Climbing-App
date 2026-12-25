@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import type { CSSProperties } from "react";
 import { C } from "../../ClimbMatchCore.jsx";
 import { useAreaSearch } from "../../lib/db.js";
@@ -6,7 +7,7 @@ import EmptyState from "./EmptyState.tsx";
 import AreaRowArrow from "./AreaRowArrow.tsx";
 
 /** One area hit of `areas_in_subtree`: the area, its parent's name for disambiguation, and its climb count. */
-export interface AreaHit { id: string; name: string; parent_name?: string | null; route_count: number; }
+export interface AreaHit extends Pick<AreaRow, "id" | "name" | "parent_name"> { route_count: number; }
 /** The slice of a `useAreaSearch` result this component reads. */
 interface SearchQuery { data?: AreaHit[] | null; isLoading?: boolean; error?: unknown; }
 

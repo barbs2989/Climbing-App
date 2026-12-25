@@ -1,10 +1,11 @@
+import type { AreaRow } from "../types/app.ts";
 import type { CSSProperties } from "react";
 import { C } from "../../ClimbMatchCore.jsx";
 import { useAreaChildren } from "../../lib/db.js";
 import LoadingRows from "./LoadingRows.tsx";
 
 /** The columns of an `areas` row this level reads (`useAreaChildren` selects every column). */
-export interface DbArea { id: string; name: string; route_count?: number | null; }
+export type DbArea = Pick<AreaRow, "id" | "name" | "route_count">;
 /** The slice of a `useAreaChildren` result this component reads. */
 interface AreaQuery { data?: DbArea[] | null; isLoading?: boolean; isError?: boolean; }
 

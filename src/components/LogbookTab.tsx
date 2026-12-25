@@ -1,3 +1,4 @@
+import type { Crew } from "../types/app.ts";
 import { tx } from "../../lib/tapWords.js";
 import { ScreenHero } from "../../lib/ScreenHero";
 import { C, MOUNTAINS, ME, MeH, onImgErr, FALLBACK_COVER, mtnOf, shareOrCopy, itinShareText, printSheet, itinSheetHtml, shortDate } from "../../ClimbMatchCore.jsx";
@@ -31,7 +32,7 @@ interface LogbookTabRoute extends ListRoute { cover?: string }
 /** A saved place, once resolved against the seed tree or the database. */
 interface LogbookTabBookmark { id: string; name?: string | null; peak: boolean; seed?: (typeof MOUNTAINS)[number]; type?: string | null; /** Its nearest place above and its state or province ("Index, Washington"). */ where?: string | null }
 /** A crew, as the itinerary sharing reads it. */
-interface LogbookTabCrew { id: string | number; routeId?: string | number | null; areaId?: string | null; dismissed?: boolean; /** Filed away from Past crews (crew_past_state, 0370) */ archived?: boolean; cleared?: boolean; date?: string | null; itinerary?: unknown }
+interface LogbookTabCrew extends Pick<Crew, "id" | "routeId" | "areaId" | "cleared"> { dismissed?: boolean; /** Filed away from Past crews (crew_past_state, 0370) */ archived?: boolean; date?: string | null; itinerary?: unknown }
 /** A day plan on a route. */
 interface LogbookTabItinerary { days: ReadonlyArray<unknown>; [k: string]: unknown }
 /** A live read, as the hooks hand it back; only the fields this tab reads. */

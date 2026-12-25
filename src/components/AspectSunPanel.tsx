@@ -1,16 +1,14 @@
+import type { Climb } from "../types/app.ts";
 import { C, DLOCALE, ME, catOf, sunReadout } from "../../ClimbMatchCore.jsx";
 import Av from "./Av.tsx";
 import CardHead from "./CardHead.tsx";
 import EditIconButton from "./EditIconButton.tsx";
 
 /** The route as this panel reads it; `catOf` takes the whole row. */
-export interface AspectRoute {
-  id: string | number;
-  aspect?: string | null;
+export interface AspectRoute extends Pick<Climb, "id" | "aspect" | "discipline"> {
   sunNote?: string | null;
   /** `sun` (0247): when this wall is in sun or shade, as stated for it. Replaces the line worked out from the aspect. */
   sun?: string | null;
-  discipline?: string | null;
   style?: string | null;
   /** The crag's own row: its `aspect` is the wall's facing when the route states none. */
   _dbArea?: { aspect?: string | null } | null;

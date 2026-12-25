@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import PopupFrame from "./PopupFrame.tsx";
 import { knotHead } from "../../lib/accents.js";
 import { tx } from "../../lib/tapWords.js";
@@ -12,11 +13,8 @@ import { clickable } from "../../lib/clickable";
 import { ATYPE } from "../../lib/areaBrowserShared.js";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
-export interface DbAreaTreeArea {
-  id: string;
-  name: string;
+export interface DbAreaTreeArea extends Pick<AreaRow, "id" | "name" | "parent_name"> {
   parent_id: string;
-  parent_name?: string | null;
   area_type: keyof typeof ATYPE;
   route_count: number;
 }

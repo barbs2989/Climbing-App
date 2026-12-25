@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { C, MOUNTAINS, inArea } from "../../ClimbMatchCore.jsx";
@@ -7,7 +8,7 @@ import { USE_DB } from "../../lib/supabase.js";
 /** A seed area node (one entry of `MOUNTAINS`): what `hasArea` is asked about on the seed path. */
 export type SeedArea = (typeof MOUNTAINS)[number];
 /** The columns of an `areas` row this component reads (`useAreaChildren` selects every column). */
-interface DbArea { id: string; name: string; route_count: number; area_type?: string | null; }
+interface DbArea extends Pick<AreaRow, "id" | "name" | "area_type"> { route_count: number; }
 /** The slice of a `useAreaChildren` result this component reads. */
 interface AreaQuery { data?: DbArea[]; isLoading?: boolean; isError?: boolean; }
 /** What both paths have in common once filtered: an option for a select. */

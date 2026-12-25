@@ -1,3 +1,4 @@
+import type { Climber } from "../types/app.ts";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { POP_BACK, POP_CLOSE } from "../../lib/popupChrome.js";
 import { clickable } from "../../lib/clickable";
@@ -15,14 +16,8 @@ function fmtDay(d: string): string {
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 import type { ChatMessage, ReactKey } from "./MessageRow.tsx";
 
-interface DirectChatScreenPerson {
-  id: string | number;
+interface DirectChatScreenPerson extends Pick<Climber, "id" | "username" | "showName" | "avatar" | "online" | "objectiveIds"> {
   name: string;
-  username?: string | null;
-  showName?: boolean | null;
-  avatar?: string | null;
-  online?: boolean;
-  objectiveIds?: ReadonlyArray<string> | null;
 }
 interface DirectChatScreenRoute { id: string | number; name: string }
 /** What dmClimbOf returns: an upcoming crew you are both on, a climb shared in the chat, or a shared objective. */

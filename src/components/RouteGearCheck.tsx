@@ -1,3 +1,4 @@
+import type { Climb } from "../types/app.ts";
 import { ropeworkFacts, ropeworkLevel } from "../../lib/ropework";
 import { useContext } from "react";
 import { ConfidenceCtx } from "../../lib/confidence.jsx";
@@ -14,11 +15,8 @@ import { fitsPackingList } from "../../lib/gearFit";
 import { rackLeftovers, isNoRackClass, rackForNoRackClass, isNoRopeClass } from "../../lib/rack";
 
 /** The route fields the ropework card reads (ropeworkFacts reads the rest). */
-export interface RopeworkRoute {
-  discipline?: string | null;
-  ropeNote?: string | null;
+export interface RopeworkRoute extends Pick<Climb, "discipline" | "ropeNote" | "descentText"> {
   beta?: string | null;
-  descentText?: string | null;
   pitchDetail?: Array<{ notes?: string | null; note?: string | null; anchor?: string | null; grade?: string | null }> | null;
 }
 export interface RouteGearCheckProps {

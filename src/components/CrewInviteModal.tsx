@@ -1,3 +1,4 @@
+import type { Climber } from "../types/app.ts";
 import PopupFrame from "./PopupFrame.tsx";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { useState } from "react";
@@ -8,13 +9,7 @@ import Av from "./Av.tsx";
 import { withProtection } from "../../lib/grade";
 
 /** The climber being invited: `pubFirst` names them the way they asked (first name, or @username). */
-export interface InviteeClimber {
-  name?: string | null;
-  username?: string | null;
-  showName?: boolean | null;
-  avatar?: string | null;
-  online?: boolean;
-}
+export type InviteeClimber = Pick<Climber, "name" | "username" | "showName" | "avatar" | "online">;
 /** The crew's objective, as the card shows it. */
 export interface InviteRoute {
   name: string;

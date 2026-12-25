@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import { tx } from "../../lib/tapWords.js";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { C, hlMatch } from "../../ClimbMatchCore.jsx";
@@ -17,13 +18,7 @@ export interface ChainArea {
 export interface StateRow { id: string; name: string; path?: string | null }
 export interface CountryRow { id: string; name: string }
 /** A catalog search hit (`useCatalogAreaSearch`): the area, its type and size, and the trail that tells namesakes apart. */
-export interface AreaHit {
-  id: string;
-  name: string;
-  area_type?: string | null;
-  route_count?: number | null;
-  trail?: ReadonlyArray<string> | null;
-}
+export type AreaHit = Pick<AreaRow, "id" | "name" | "area_type" | "route_count" | "trail">;
 export interface DbAreaPickerProps {
   chain: ChainArea[];
   onChain: (chain: ChainArea[]) => void;

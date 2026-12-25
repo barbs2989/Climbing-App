@@ -1,3 +1,4 @@
+import type { Climb } from "../types/app.ts";
 import { useState, useEffect, useMemo } from "react";
 import { SOLID_LEDGE } from "../../lib/buttonStyles.js";
 import { C, ROUTES, ROUTE_GAP, RSL as SL, SUB_LABEL, rxOf } from "../../ClimbMatchCore.jsx";
@@ -17,7 +18,7 @@ export interface PairsWellWithProps {
   underLinkUps?: boolean;
 }
 /** A climb a pairing points at, as the card prints it. */
-export interface PairRoute { id: string | number; name: string; mountainId?: string | null; grade?: string | null; _dbArea?: { name?: string | null } | null }
+export type PairRoute = Pick<Climb, "id" | "name" | "mountainId" | "grade" | "_dbArea">;
 /** A pairing from the hand-written seed examples. */
 interface SeedPair { id: string; note: string; kind: "seed"; mine?: undefined }
 /** A researched pairing (route_pairs, 0656): the note says what the two climbs share. Printed with no attribution. */

@@ -1,3 +1,4 @@
+import type { Climber } from "../types/app.ts";
 import PopupFrame from "./PopupFrame.tsx";
 import { useEffect, useState } from "react";
 import { SOLID_FILL } from "../../lib/buttonStyles.js";
@@ -33,7 +34,7 @@ export interface TripRecapSheetProps {
 
 interface RecapMate { id: string; departed: boolean; outcome: string | null; theirReply: string | null; theirNote: string | null }
 interface RecapData { tripDate: string | null; open: boolean; calledOff: boolean; mates: RecapMate[] }
-interface ProfileRow { id: string; name?: string | null; username?: string | null; show_name?: boolean; avatar?: string | null }
+interface ProfileRow extends Pick<Climber, "name" | "username" | "avatar"> { id: string; show_name?: boolean; }
 
 /** "How did it go?": after a crew's day, each crewmate says what happened to each other crewmate — or that the crew
  *  called it off, which marks nobody. One tap per crewmate; a second tap on the same answer takes it back. Every tap

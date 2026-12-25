@@ -1,3 +1,4 @@
+import type { Climb } from "../types/app.ts";
 import { FT_PER_M } from "../../lib/unitFactors.js";
 import { renderProse, proseHasMarkup, catOf, routeAscentFt, gainCoversWholeOuting, wpIs, uElev, shapeOf, uDist, uDistMi, C, CRAG_CATS, SUB_LABEL } from "../../ClimbMatchCore.jsx";
 import { effDistKm, recShapeOf, effDistIsWholeTrip, roadWalkMi } from "../../lib/outing.js";
@@ -31,7 +32,7 @@ type Variation = string | {name?: string | null; grade?: string | null; note?: s
 /** A tile in the stats grid: label, value, colour. */
 type StatTile = [string, string | number | null | undefined, string];
 /** The route; only the fields this card reads. Everything may be missing on a bare route. */
-export interface TechStatsRoute {
+export interface TechStatsRoute extends Pick<Climb, "discipline" | "ropeNote" | "pitches" | "grade" | "bolts" | "anchor" | "sun" | "aspect" | "fixedGear" | "season" | "ropeType"> {
   /** routes.glacier_travel, the reviewed yes/no (audit:glacier-travel): the Glacier tile. */
   glacierTravel?: string | null;
   /** The stored day-by-day trip plan (lib/itineraryShape.js): the Trip length tile counts its days. */
@@ -47,10 +48,6 @@ export interface TechStatsRoute {
   pitchDetail?: {lengthM?: number | null; grade?: string | null; crux?: boolean | null}[] | null;
   /** The counted rack rows (0384), read through rackRows(): THE CLIMB's one-line rack. */
   rackItems?: unknown[] | null;
-  discipline?: string | null;
-  ropeNote?: string | null;
-  pitches?: number | null;
-  grade?: string | null;
   cruxGrade?: string | null;
   alpineGrade?: string | null; alpine_grade?: string | null;
   rockGrade?: string | null; rock_grade?: string | null;
@@ -66,16 +63,11 @@ export interface TechStatsRoute {
   crux?: string | null;
   altNames?: unknown; alt_names?: unknown;
   variations?: Variation[] | null;
-  bolts?: number | string | null;
-  anchor?: string | null;
   location?: string | null;
   descent?: string | null;
-  sun?: string | null;
-  aspect?: string | null;
   _dbArea?: {aspect?: string | null; areaType?: string | null; seasonMonths?: number[] | null; ancestorSeasonMonths?: number[] | null} | null;
-  wet?: string | null; rockQuality?: string | null; fixedGear?: string | null;
-  season?: string | null;
-  ropeLen?: string | number | null; ropeLengthM?: number | null; ropeType?: string | null;
+  wet?: string | null; rockQuality?: string | null; 
+  ropeLen?: string | number | null; ropeLengthM?: number | null; 
   fa?: string | null; ffa?: string | null; fwa?: string | null;
 }
 /** One card's parts: an alpine route draws two (THE OUTING, THE CLIMB), every other route one. */

@@ -1,3 +1,4 @@
+import type { Climb, Climber, LogEntry } from "../types/app.ts";
 import PopupFrame from "./PopupFrame.tsx";
 import { SCALE_LABELS } from "../../lib/discLabels.js";
 import { MONTHS_SHORT } from "../../lib/months.js";
@@ -41,32 +42,19 @@ export interface ResumeEntry {
 /** A tick stored on an example climber (`ticks`): a route id to resolve, or a hand-written row. */
 export interface SeedTick { routeId?: string | null; date?: string | null; name?: string | null; area?: string | null; grade?: string | null; kind?: string | null; role?: string | null; partner?: string | null }
 /** A climb log as the Logbook or a profile sheet hands them. */
-export interface ResumeLog { routeId: string | number; date?: string | null; tickType?: string | null; partners?: ReadonlyArray<string> | null; [k: string]: unknown }
+export interface ResumeLog extends Pick<LogEntry, "routeId" | "date" | "tickType" | "partners"> { [k: string]: unknown }
 /** The route a log or tick resolves to; `catOf` reads the whole row. */
-export interface ResumeRoute { id: string | number; name: string; grade?: string | null; discipline?: string | null; style?: string | null; mountainId?: string | null; _dbArea?: { name?: string | null } | null; [k: string]: unknown }
+export interface ResumeRoute extends Pick<Climb, "id" | "name" | "grade" | "discipline" | "style" | "mountainId" | "_dbArea"> { [k: string]: unknown }
 /** What `seedHistoryFor` returns for an example climber: their seed ascents with the route and its mountain attached. */
 export interface SeedHistoryTick { route: ResumeRoute; mtn: { name?: string | null }; date?: string | null; tickType?: string | null }
 /** The climber whose résumé this is: ME, a seed climber, or a real profile (`_real`, with `_verKnown` once the verification read landed). */
-export interface ResumeClimber {
+export interface ResumeClimber extends Pick<Climber, "name" | "username" | "showName" | "avatar" | "location" | "years" | "level" | "sportGrade" | "tradGrade" | "boulderGrade" | "certifications" | "verified" | "_real"> {
   id?: string | number | null;
-  name?: string | null;
-  username?: string | null;
-  showName?: boolean | null;
-  avatar?: string | null;
-  location?: string | null;
-  years?: number | string | null;
-  level?: string | null;
   disciplines?: ReadonlyArray<string> | null;
-  sportGrade?: string | null;
-  tradGrade?: string | null;
-  boulderGrade?: string | null;
   conditioning?: string | null;
   ticks?: ReadonlyArray<SeedTick> | null;
   courses?: ReadonlyArray<ResumeCourse> | null;
-  certifications?: ReadonlyArray<string> | null;
   pyramid?: StoredPyramid | null;
-  verified?: boolean | null;
-  _real?: boolean;
   _verKnown?: boolean;
   [k: string]: unknown;
 }

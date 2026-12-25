@@ -1,3 +1,4 @@
+import type { LogEntry } from "../types/app.ts";
 import { ROUTE_GAP, C, RSL as SL, RECENT_DAYS, MOUNTAINS, realAuthor, seedAuthor, shortDate, isRoadTag, renderMD } from "../../ClimbMatchCore.jsx";
 import { climbNoun } from "../../lib/discLabels.js";
 import { useState } from "react";
@@ -19,21 +20,17 @@ import { scrollBelowPinned } from "../../lib/pinnedTop.js";
 import { photoThumb } from "../../lib/photoThumb";
 
 /** One trip report row as the list reads it. */
-interface ReportsTabRow {
+interface ReportsTabRow extends Pick<LogEntry, "avatar" | "date" | "tickType" | "condTags"> {
   /** The stored report's id (a database row) or the seed record's; keys the card. */
   _dbId?: string | number | null;
   id?: string | number | null;
-  avatar?: string | null;
   user?: string | null;
   /** The reporter's account id, when the report is a stored one. */
   _authorId?: string | null;
-  date?: string | null;
   stars: number;
-  tickType?: string | null;
   outcomeReasons?: string[] | null;
   outcomeNote?: string | null;
   cond?: ReportCond | null;
-  condTags?: string[] | null;
   text?: string | null;
   /** The log form's HOW DID THE GRADE FEEL answer: soft, right or stiff. */
   gradeFeel?: string | null;

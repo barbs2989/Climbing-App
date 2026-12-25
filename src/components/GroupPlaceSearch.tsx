@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import { useState } from "react";
 import { C, hlMatch } from "../../ClimbMatchCore.jsx";
 import { useCatalogAreaSearch } from "../../lib/db.js";
@@ -9,13 +10,7 @@ export interface GroupPlacePick {
   name: string;
   trail: string[];
 }
-interface PlaceHit {
-  id: string;
-  name: string;
-  area_type?: string | null;
-  route_count?: number | null;
-  trail?: ReadonlyArray<string> | null;
-}
+type PlaceHit = Pick<AreaRow, "id" | "name" | "area_type" | "route_count" | "trail">;
 export interface GroupPlaceSearchProps {
   /** The box's placeholder and its accessible name. */
   label: string;

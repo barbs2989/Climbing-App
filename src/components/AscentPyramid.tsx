@@ -1,3 +1,4 @@
+import type { Climb } from "../types/app.ts";
 import { SCALE_LABELS } from "../../lib/discLabels.js";
 import { NOT_A_COMPLETION } from "../../lib/ticks.js";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -11,12 +12,7 @@ export interface PyramidLog {
   tickType?: string | null;
 }
 /** The route a log resolves to; `catOf`, `rDiscs` and `routeGradeSystem` read the whole row. */
-export interface PyramidRoute {
-  id: string | number;
-  grade?: string | null;
-  discipline?: string | null;
-  style?: string | null;
-}
+export type PyramidRoute = Pick<Climb, "id" | "grade" | "discipline" | "style">;
 /** Another climber's stored pyramid (`profiles`): sends per grade, roped and bouldering. */
 export interface StoredPyramid {
   rock?: Record<string, number> | null;

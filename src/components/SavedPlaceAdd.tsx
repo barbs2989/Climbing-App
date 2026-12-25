@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import { useState, type ReactNode } from "react";
 import { useCatalogAreaSearch, usePeakBranches } from "../../lib/db.js";
 import { USE_DB } from "../../lib/supabase";
@@ -6,7 +7,7 @@ import { placeWhere, seedTrail } from "../../lib/placeWhere.ts";
 import AreaRegionSelect, { type Place, type PickedPlace } from "./AreaRegionSelect.tsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
-interface PlaceHit { id: string; name?: string | null; area_type?: string | null; trail?: ReadonlyArray<string> | null }
+interface PlaceHit extends Pick<AreaRow, "id" | "area_type" | "trail"> { name?: string | null; }
 
 export interface SavedPlaceAddProps {
   C: typeof Palette;

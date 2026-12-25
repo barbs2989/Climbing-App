@@ -1,3 +1,4 @@
+import type { LogEntry } from "../types/app.ts";
 import { C, shortDate } from "../../ClimbMatchCore.jsx";
 import { clickable } from "../../lib/clickable";
 import { BTN_SM } from "../../lib/buttonStyles.js";
@@ -5,11 +6,7 @@ import Av from "./Av.tsx";
 import Chevron from "./Chevron.tsx";
 
 /** One climber's report behind a condition or hazard. */
-export interface CRowReport {
-  avatar?: string | null;
-  user?: string | null;
-  date?: string | null;
-}
+export type CRowReport = Pick<LogEntry, "avatar" | "user" | "date">;
 /** One aggregated condition or hazard, as buildConsensus groups it. */
 export interface CRowItem {
   label: string;

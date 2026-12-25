@@ -1,3 +1,4 @@
+import type { LogEntry } from "../types/app.ts";
 import { glowCard } from "../../lib/accents.js";
 import { foldKeepingPlace } from "../../lib/keepPlace.js";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
@@ -18,17 +19,12 @@ import type { ReportCond } from "./ReportStats.tsx";
 
 type ObjectivesListId = string | number;
 /** A trip report on a climb: an example report or one `tripRowToActivity` built from a stored row. */
-interface ObjectivesListReport {
+interface ObjectivesListReport extends Pick<LogEntry, "user" | "avatar" | "tickType" | "condTags" | "text"> {
   date: string;
-  user?: string | null;
-  avatar?: string | null;
-  tickType?: string | null;
   outcomeReasons?: string[] | null;
   outcomeNote?: string | null;
   cond?: ReportCond | null;
-  condTags?: string[] | null;
   photos?: unknown[] | null;
-  text?: string | null;
 }
 /** A saved climb: a seed route or a `dbRouteToCamel` row. */
 interface ObjectivesListRoute {

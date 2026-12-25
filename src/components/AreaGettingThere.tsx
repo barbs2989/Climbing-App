@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import { foldKeepingPlace } from "../../lib/keepPlace.js";
 import { EditIconButton, CopyCoordButton, noParkingPinButNoteLine, noParkingPinLine } from "../../lib/areaChrome";
 import { lazy, Suspense, useState } from "react";
@@ -17,13 +18,10 @@ const WalkIn3DView = lazy(() => import("../../lib/Route3DView.jsx"));
 // The trail form the route page's "Add the trail" opens (#2532): Draw on map first, then Paste, Upload, How to export.
 const CragTrailForm = lazy(() => import("../../lib/GpsSubmissionModal.jsx"));
 
-export interface AreaGettingThereArea {
+export interface AreaGettingThereArea extends Pick<AreaRow, "name" | "area_type" | "approach"> {
   /** The ltree path (root first); a wall with no parking of its own reads its crag's through it. */
   path?: string | null;
-  name: string;
-  area_type?: string | null;
   parking_note?: string | null;
-  approach?: string | null;
   approach_min?: number | null;
   parking_name?: string | null;
   parking_lat?: number | string | null;

@@ -1,14 +1,11 @@
+import type { Climber } from "../types/app.ts";
 import PopupFrame from "./PopupFrame.tsx";
 import { useState } from "react";
 import { C, pubFirst } from "../../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "../../lib/popupChrome.js";
 
 /** The climber being reported; `pubFirst` names them the way they asked. */
-export interface ReportedClimber {
-  name?: string | null;
-  username?: string | null;
-  showName?: boolean | null;
-}
+export type ReportedClimber = Pick<Climber, "name" | "username" | "showName">;
 export interface ReportModalProps {
   climber?: ReportedClimber | null;
   onClose: () => void;

@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import ListState from "./ListState.tsx";
 import { useState, useMemo, useEffect } from "react";
 import { usePinnedBar } from "../../lib/usePinnedBar.js";
@@ -16,7 +17,7 @@ import type { RouteRowRoute } from "./RouteRow.tsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
 export interface DbSearchSplitRoute { id: string; name: string; area_id: string; [column: string]: unknown }
-export interface DbSearchSplitArea { id: string; name: string; area_type: keyof typeof ATYPE; parent_name?: string | null; route_count: number }
+export interface DbSearchSplitArea extends Pick<AreaRow, "id" | "name" | "parent_name"> { area_type: keyof typeof ATYPE; route_count: number }
 export interface DbSearchSplitProps {
   /** The area whose subtree is searched. */
   scope: { id: string; name: string };

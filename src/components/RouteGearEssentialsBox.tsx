@@ -1,3 +1,4 @@
+import type { Climb } from "../types/app.ts";
 import { useState } from "react";
 import { catOf, C, DISC, SUB_LABEL } from "../../ClimbMatchCore.jsx";
 import { isMultiDayOuting } from "../../lib/outing.js";
@@ -9,13 +10,9 @@ import FoldPill from "./FoldPill.tsx";
 /** A stored text field that is a string on some routes and a list on others. */
 type TextOrList = string | string[] | null;
 /** The route fields the packing list reads (its own words are searched for snow and glacier evidence). */
-export interface GearEssentialsRoute {
+export interface GearEssentialsRoute extends Pick<Climb, "grade" | "overview" | "descentText" | "season"> {
   name?: string | null;
-  grade?: string | null;
-  overview?: string | null;
   approach?: string | null;
-  descentText?: string | null;
-  season?: string | null;
   hazards?: TextOrList;
   gear?: TextOrList;
   objHaz?: TextOrList;
