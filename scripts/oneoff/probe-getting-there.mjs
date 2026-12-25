@@ -7,6 +7,9 @@ import { chromium } from "playwright-core";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+
+assertQuietBox("probe-getting-there.mjs");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = process.argv[2];
 if (!OUT) { console.error("usage: probe-getting-there.mjs OUT.png"); process.exit(2); }

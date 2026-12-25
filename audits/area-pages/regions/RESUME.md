@@ -119,6 +119,7 @@ strip are formation-only, so a region needs only `blurb`.
   tools/evidence-region-pins.cjs gathers the evidence. Bluefield Boulders (62 areas) is at the East River Mountain overlook on the WV line, ~74 km from
   the Southwest Virginia pin it held.
 - SETTLED 2026-12-25: ky_the_oasis and its 7 pinned areas now sit on the west edge of Mammoth Cave NP (37.243,-86.28), marked approximate. It is private land whose exact spot is shared only with coalition members: do not try to pin it closer. Parking Lot still has no pin. (`flag-fixes/apply-oasis-pin.mjs`)
+- FIXED 2026-12-25: ky_pilot_rock was pinned about 39 km off; now on its summit (36.92101,-87.28636), with its four faces. (`flag-fixes/apply-pilot-rock-pin.mjs`)
 - REGION PINS were written in two runs (the database slowed after 50 rows), so there are two area undo files: the 08-02 one lists all 186 rows and undoes
   everything by itself; the 08-28 one repeats the last 136. All 186 were read back against the plan afterwards.
 - 2026-12-24: co_eldorado_canyon_state_park and co_beige_tube_area_the_narrows put back to our text (someone had added access text /
