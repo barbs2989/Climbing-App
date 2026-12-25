@@ -60,7 +60,7 @@ try {
   await openPlan(EL); must(await waitFor(async () => (await text()).includes("Edit my plan")), "after a reload the climb still has my plan");
   await page.evaluate(() => { const b = [...document.querySelectorAll('[aria-label="Primary"] button,[aria-label="Primary"] [role="button"]')].find((e) => (e.textContent || "").trim().startsWith("Logbook")); if (b) b.click(); }); await sleep(1500); await click("Saved"); await sleep(800);
   await click("Itineraries", true);
-  must(await waitFor(async () => /itinerar/i.test(await text()) && /Eldorado/.test(await text())), "Logbook > Saved lists it");
+  must(await waitFor(async () => /my itineraries\s+East Ridge \(Inspiration Glacier\)\s+1 day/i.test(await text())), "Logbook > Saved lists it");
   if (SHOTS) await page.screenshot({ path: path.join(SHOTS, "logbook.png") });
   must(!errors.length, "no page errors" + (errors.length ? ": " + errors[0] : ""));
 } catch (e) { bad++; console.error("ERROR " + (e && e.stack || e)); } finally {
