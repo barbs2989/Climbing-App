@@ -114,6 +114,9 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   under), counted by `challengeKeys`. Until 2026-12-25 it read the disciplines off the seed `ROUTES`, empty on the live app, so it said "3 / 0".
   The scope chips on the lists panel are only the scopes a list on it has. A Fifty Classics row whose catalog read is out or failed
   says *Loading…* or *Couldn’t load* (`_wait`), never *Not in the catalog yet*.
+  **A peak row opens its area page everywhere the lists are drawn** (`onOpenArea`): the Logbook, your Profile and another climber's sheet
+  (`FullProfile`; until 2026-12-25 the two profile screens passed none, so every peak row there was dead). While the area's row loads
+  `DbAreaBrowser` says so, and a failed read offers *Try again* (`jumpWaiting`, `jumpUnavailable`) instead of leaving the state picker up.
   `Challenges` (`src/components/Challenges.tsx`) has three parts: personal challenges, curated lists, badges.
   On a curated list's page each climb is its own box: a rounded `C.border` outline, the fill alternating `C.surface` / `C.rowAlt` row by row (owner, 2026-12-02; `rowAlt` added so the two shades are 1.3:1 apart — `card`/`surface` were 1.07:1, too faint to see). Each row carries `data-list-row`, which `check:challenge-rows` finds it by.
   **One heading, and the full list is a dropdown** (owner, 2026-12-25): one row reads *Challenges & Lists · 2026* (`MeH` in `Challenges`, on
