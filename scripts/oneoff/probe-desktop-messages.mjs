@@ -11,6 +11,7 @@
 //
 //   node scripts/oneoff/probe-desktop-messages.mjs [--shots DIR] [--width 1024,1440] [--url http://127.0.0.1:5412/Climbing-App/]
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
 import { STORAGE_KEY } from "../lib/ui-fixture.mjs";
 import { POLICY_VERSION } from "../../lib/policy.js";
 import { chromium } from "playwright-core";
@@ -19,6 +20,8 @@ import net from "node:net";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+assertQuietBox("probe-desktop-messages.mjs");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
