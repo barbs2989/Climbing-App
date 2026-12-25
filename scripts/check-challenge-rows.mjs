@@ -262,10 +262,14 @@ try {
     // A card's HEADER, not a row of an open list — rows are role=button too, and tapping one leaves the panel.
     return [...dlg.querySelectorAll('[role="button"]')].filter(b => !b.matches('[data-list-row]')).map(b => (b.textContent || "").trim())
       // Discipline Quiver is the one card with no route rows: it expands to discipline chips (`quiver:true`).
-      .filter(t => t && !/^(All|Your region|State|Regional|National|Global)$/.test(t) && !/^Discipline Quiver/.test(t));
+      .filter(t => t && !/^(All|Anywhere|State|Regional|National)$/.test(t) && !/^Discipline Quiver/.test(t));
   });
   await page.waitForTimeout(800);
   log(`  list cards: ${cardNames.map(n => n.slice(0, 22)).join(" | ")}`);
+  // A list counted out of ZERO: Discipline Quiver read its disciplines off the seed ROUTES, empty on the live app, so it said "3 / 0" (2026-12-25).
+  if (!cardNames.length) fail.push("no list card was read");
+  const ofZero = await page.evaluate(() => [...document.querySelectorAll('[role="dialog"] [role="button"]')].map(b => (b.textContent || "").trim()).filter(t => /\d\s*\/\s*0$/.test(t)));
+  for (const t of ofZero) fail.push(`a list counts out of zero: "${t.slice(0, 60)}"`);
   if (cardNames.length < 5) fail.push(`only ${cardNames.length} list card(s) found in the panel — the overlap scan measured almost nothing`);
   let fiftySeen = false;
   for (const width of [390, 320]) {

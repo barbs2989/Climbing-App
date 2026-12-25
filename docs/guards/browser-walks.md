@@ -1380,6 +1380,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       full sweep is 65 screens and an injection needs two runs of it; a flag that let a partial run
       look complete would be the exact false pass this file is built to refuse, so it prints
       `PARTIAL RUN … tabs and overlays SKIPPED` and says outright that it is not a pass.
+      `--only=tabs` is the same for the main tabs. `inject-glued-name-cases.mjs` names one of the two for
+      each case (`args` in `scripts/lib/planted-bugs.mjs`), instead of paying for a full sweep each time.
   - **Structural, not lexical, and that distinction is the whole check.** Scanning names for a
     digit beside a letter returns a haystack in a climbing app — `5.10a`, `V4`, `WI3`, `M6`,
     `Class 4` are all correct names. The defect is that the digit and the word come from

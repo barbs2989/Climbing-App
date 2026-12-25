@@ -13,6 +13,7 @@ import { nearbyPeaksLive, nearbyPeaksBounds, nearbyPeaksRows } from "./nearbyPea
 import { ClimberCtx } from "./climberCtx.js";
 import { getClimbsAreaPos, setClimbsAreaPos, climbsHandledJumps, getClimbsPendingJump, setClimbsPendingJump, scrollAppToTop } from "./climbsReturn.js";
 const HANDLED = climbsHandledJumps(); // the jump-request ids already handled; see lib/climbsReturn.js
+import LoadingRows from "../src/components/LoadingRows.tsx";
 import SummitBriefing from "../src/components/SummitBriefing.tsx";
 import ObjectivesPanel from "../src/components/ObjectivesPanel.tsx";
 import StatePicker from "../src/components/StatePicker.tsx";
@@ -178,6 +179,10 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
     HANDLED.area = jumpToAreaReq.id;
     jumpToArea(jumpAreaRowQ.data);
   }, [jumpToAreaReq, jumpAreaRowQ.data]); // eslint-disable-line react-hooks/exhaustive-deps -- fires once per new request id; pickState/jumpToArea are fresh each render and only call setters and the stable jumpSeq ref
+  // AN AREA STILL ON ITS WAY SAYS SO (owner 2026-12-25: "many don't open", tapping peaks in the curated lists). While its row loaded,
+  // and for good when the read failed, this screen showed the state picker or the last area, as if the tap had done nothing.
+  const jumpWaiting = !!jumpToAreaReq && HANDLED.area !== jumpToAreaReq.id;
+  const jumpUnavailable = jumpWaiting && !jumpAreaRowQ.data && (jumpAreaRowQ.isError || jumpAreaRowQ.isSuccess || jumpAreaRowQ.fetchStatus === "paused");
   // A search handed in from outside (the website header's typed search): go to the area it was
   // scoped to, then open the finder there with its words and filters.
   const finderLocQ = useArea(jumpToFinderReq && jumpToFinderReq.search.loc ? jumpToFinderReq.search.loc.id : null);
@@ -240,6 +245,14 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
       </nav>
     ),
   } : null;
+
+  if (jumpWaiting) return <div data-area-jump={jumpUnavailable ? "failed" : "loading"}>{jumpUnavailable ? <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: 16 }}>
+    <div style={{ fontSize: 14, color: C.amber, lineHeight: 1.5, marginBottom: 12 }}>{"Couldn’t open that page. Check your connection and try again."}</div>
+    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <button onClick={() => jumpAreaRowQ.refetch()} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "none", background: C.actionSolid, color: C.onSolid, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>{jumpAreaRowQ.isFetching ? "Trying…" : "Try again"}</button>
+      <button onClick={() => { HANDLED.area = jumpToAreaReq.id; jump(-1); }} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>All areas</button>
+    </div>
+  </div> : <LoadingRows C={C} label="Opening the page…" rows={4} style={{ padding: "20px 0" }} />}</div>;
 
   return (
     <ClimberCtx.Provider value={climber}>

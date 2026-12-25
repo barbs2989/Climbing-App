@@ -84,8 +84,9 @@ const TABS = ["today", "routes", "discover", "crew", "logbook", "ranks", "me", "
 // normal verdict -- a flag that makes a partial run look complete is exactly the false pass every
 // guard in this file is built to refuse. Not for CI, and the build does not pass it.
 const ONLY = (process.argv.find((x) => x.startsWith("--only=")) || "").slice(7);
-if (ONLY && ONLY !== "route") {
-  console.error(`--only=${ONLY} is not a thing; the only reduced walk is --only=route`);
+// --only=tabs is the other half of that: the main tabs, no route page and no overlays.
+if (ONLY && ONLY !== "route" && ONLY !== "tabs") {
+  console.error(`--only=${ONLY} is not a thing; the reduced walks are --only=route and --only=tabs`);
   process.exit(1);
 }
 const CHROME_ONLY = 90; // the wordmark + nav labels, and nothing else
@@ -447,7 +448,7 @@ async function sweep(label) {
 }
 
 // 1. Every main tab.
-for (const t of ONLY ? [] : TABS) {
+for (const t of ONLY === "route" ? [] : TABS) {
   await load(`?zt=${t}`, 2200, true);
   await sweep("tab:" + t);
 }
@@ -457,6 +458,7 @@ for (const t of ONLY ? [] : TABS) {
 //     defeat it. Wait on __routeOpen as WELL as on the text settling — `load` returns on
 //     __overlaysReady, which says nothing about whether the navigation has happened, and
 //     tying the two together is what check:overflow's first CI run got wrong.
+if (ONLY !== "tabs") {
 await load("?zr=1", 2200, true);
 const routeOpen = await page.waitForFunction(() => window.__routeOpen === true, null, { timeout: 20000 }).then(() => true).catch(() => false);
 if (!routeOpen) {
@@ -526,6 +528,7 @@ if (!routeOpen) {
       fail("route detail (pitched)", "the Plan sub-tab is not on a route that has a pitch table — the pitch rows were not walked");
     }
   }
+}
 }
 
 // 2. Every overlay the app declares. Discovered from source via the shared scaffold, so a
@@ -653,7 +656,7 @@ if (fails.length) {
 }
 
 if (ONLY) {
-  log(`\ncheck:a11y-badges: PARTIAL RUN (--only=${ONLY}) — ${screensWalked} screen(s) only, tabs and overlays SKIPPED.`);
+  log(`\ncheck:a11y-badges: PARTIAL RUN (--only=${ONLY}) — ${screensWalked} screen(s) only, ${ONLY === "route" ? "tabs" : "the route page"} and overlays SKIPPED.`);
   log(`  section 1: ${controlsScanned} control(s); section 2: ${boundariesExamined} boundar(ies). No findings.`);
   log("  This is not a pass. Run without --only before believing the app is clean.\n");
   process.exit(0);
