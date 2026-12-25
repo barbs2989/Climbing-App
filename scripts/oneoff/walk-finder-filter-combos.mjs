@@ -84,6 +84,8 @@ for (const root of AREAS) {
     if (root !== stateId) { await page.getByLabel("Search areas, crags, peaks").fill(area.name); await page.waitForTimeout(3500); await page.locator('[role="main"]').getByRole("button", { name: new RegExp("^" + area.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) }).first().click({ timeout: 15000 }); await page.waitForTimeout(4500); }
     await page.screenshot({ path: `${DIR}/${root}-${width}-0-area.png` });
     await page.getByRole("button", { name: /^Route finder/ }).first().click({ timeout: 15000 }); await page.waitForTimeout(4000);
+    // The website opens a small form under the button first; all types and Find climbs is the plain finder.
+    const find = page.getByRole("button", { name: "Find climbs", exact: true }); if (await find.count()) { await page.getByLabel("Type", { exact: true }).selectOption(""); await find.click(); await page.waitForTimeout(4000); }
     const readCount = async () => { for (let i = 0; i < 40; i++) { const t = await main(); if (/Couldn't search/.test(t)) return "failed"; const m = t.match(/(^|\n)\s*([\d,]+\+?) (routes?|problems?)\b/); if (m && !/Searching…/.test(t)) return m[2]; await page.waitForTimeout(500); } return "none"; };
     let n = 0;
     for (const c of combos) {
