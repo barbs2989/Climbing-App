@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Your next climb is no longer a box** (owner note, 2026-12-25): the day in large figures and the climb’s name sit straight on Home, and the row opens the crew. With no climb planned it moves below Find and Jump back in. `src/components/NextClimbCard.tsx`, `TodayTab.tsx`; see [logbook-crews-home.md](docs/features/logbook-crews-home.md).
 - **You choose who can invite you to a crew** (owner, 2026-12-25): Settings › Privacy & safety has Everyone, My friends or Nobody, enforced by the database (0687). It covers invites sent to your email too, where a climber you had blocked could still invite you.
 - **Approach, audited** (owner note, 2026-12-25: "Audit and review approach"): *Finding the base of the climbing* reads in paragraphs on 536 climbs and can be corrected from the edit sheet; the long description stays with the way in it describes when you switch ways in; "25 minutes" no longer prints as "25 hr minutes"; a crag that knows only the minutes on foot says them.
 - **Logbook: Objectives and Completed are a compact table** (owner note, 2026-12-24): each climb is one line (climb and area, grade, date) with a drop-down button for the rest, the trip report included. The website's *Table / Cards* switch is gone. `src/components/ClimbTableRow.tsx`; see [logbook-crews-home](docs/features/logbook-crews-home.md).
