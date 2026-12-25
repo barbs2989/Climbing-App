@@ -421,7 +421,15 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   const savedEl = area.area_type !== "world" && area.area_type !== "country" ? <SavedHereList area={area} onOpen={onOpenRoute} dense={wide} C={C} wrap={section} /> : null;
   // AREA FACTS sits directly under the description (owner, 2026-11-18: "area facts should go under description"),
   // in both page orders. It was below the photos and Getting there.
-  const factsEl = formation ? <AreaFactsCard area={area} C={C} uElev={uElev} onEdit={editOn} loggedMonths={wide && logged.data ? logged.data : null} cragParking={cragPark ? cragPark.name || "the crag" : null} /> : null;
+  // AN AREA ABOVE THE CRAGS THAT HOLDS FACTS OF ITS OWN shows them (audit, 2026-12-25): 240 regions store season months
+  // and 16 a facing, and their pages drew neither (the header said only "In season" or "Off season"). What is on file,
+  // and no "missing" tiles: these pages have no editor.
+  const ownFacts = !formation && area.area_type !== "state" && area.area_type !== "country" && area.area_type !== "world" && (!!season || !!(area.aspect && String(area.aspect).trim()));
+  const factsEl = formation ? <AreaFactsCard area={area} C={C} uElev={uElev} onEdit={editOn} loggedMonths={wide && logged.data ? logged.data : null} cragParking={cragPark ? cragPark.name || "the crag" : null} /> : ownFacts ? <AreaFactsCard area={area} C={C} uElev={uElev} onEdit={null} loggedMonths={null} storedOnly /> : null;
+  // ...and the same for the way in: 660 regions store a parking pin, 82 parking directions and 14 a walk in, and their
+  // pages drew none of it. Shown only when the area STORES one, and with its own centre left out, so the one place the
+  // drive links can lead is the stored parking pin, never the middle of a region.
+  const ownWay = !formation && area.area_type !== "state" && area.area_type !== "country" && area.area_type !== "world" && (!!(area.parking_note && String(area.parking_note).trim()) || !!(area.approach && String(area.approach).trim()) || (area.parking_lat != null && area.parking_lng != null));
   // THE CLIMBS LIST: the loading and error lines, the summit briefing and (on a crag or wall) the rows with their
   // Filters and sorts. On a crag or wall it is a card right under the Route finder row (listUp, below).
   // The red line carries its own Try again (audit, 2026-12-25: it said "try again" with nothing to tap, and on a state or
@@ -642,7 +650,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       {/* GETTING THERE -- the one drive control on the area page: the words first, then the map. ONLY where a
           destination is actionable: "Directions to Colorado" routes you to a state centroid. A crag, peak or
           wall has somewhere you can actually park (check:area-surfaces reads this gate). */}
-      {["crag", "peak", "wall"].includes(area.area_type) ? section(<AreaGettingThere area={area} C={C} onEdit={editOn} flat disc={pinDisc(routes)} trailRoute={(routes || []).find(r => String(r.area_id) === String(area.id)) || null} />) : null}
+      {["crag", "peak", "wall"].includes(area.area_type) ? section(<AreaGettingThere area={area} C={C} onEdit={editOn} flat disc={pinDisc(routes)} trailRoute={(routes || []).find(r => String(r.area_id) === String(area.id)) || null} />) : ownWay ? section(<AreaGettingThere area={{ ...area, lat: null, lng: null }} C={C} onEdit={null} flat />) : null}
 
       {wide ? null : partnersEl}
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 import { C } from "../../ClimbMatchCore.jsx";
-import { uploadGroupPhoto } from "../../lib/db";
+import { removeUnusedPhotoFiles, uploadGroupPhoto } from "../../lib/db";
 import { photoThumb, thumbFallback } from "../../lib/photoThumb";
 
 /** Which of a group's two pictures (0454). */
@@ -37,15 +37,17 @@ export default function GroupPhotoFields({ name, avatarUrl, coverUrl, uid, onCha
     const f = e.target.files && e.target.files[0];
     e.target.value = "";
     if (!f) return;
+    // An upload the form never saved has nothing else to take its file down; one the group still shows is kept (0688).
+    const was = slot === "avatar" ? avatarUrl : coverUrl;
     const put = (url: string) => onChange(slot === "avatar" ? { avatarUrl: url } : { coverUrl: url });
     if (!uid) { put(URL.createObjectURL(f)); showToast("Photo added on this device — sign in to keep it"); return; }
     setBusy(slot);
     onBusy(true);
     uploadGroupPhoto(f).then((url: string | null) => {
-      if (!here.current) return;
+      if (!here.current) { void removeUnusedPhotoFiles([url]); return; }
       setBusy(null);
       onBusy(false);
-      if (url) put(url);
+      if (url) { put(url); void removeUnusedPhotoFiles([was]); }
     }).catch((err: unknown) => {
       if (!here.current) return;
       setBusy(null);
@@ -61,7 +63,7 @@ export default function GroupPhotoFields({ name, avatarUrl, coverUrl, uid, onCha
         {up ? "Uploading…" : has ? "Change " + what : "Add " + what}
         <input type="file" accept="image/*" disabled={busy !== null} className="cm-file-input" aria-label={up ? "Uploading the group’s " + what : (has ? "Change" : "Add") + " the group’s " + what} onChange={pick(slot)} />
       </label>
-      {has && !up ? <button type="button" onClick={() => onChange(slot === "avatar" ? { avatarUrl: "" } : { coverUrl: "" })} aria-label={"Remove the group’s " + what} style={{ ...btn, border: "1px solid " + C.border, background: "transparent", color: C.textSub }}>Remove</button> : null}
+      {has && !up ? <button type="button" onClick={() => { void removeUnusedPhotoFiles([slot === "avatar" ? avatarUrl : coverUrl]); onChange(slot === "avatar" ? { avatarUrl: "" } : { coverUrl: "" }); }} aria-label={"Remove the group’s " + what} style={{ ...btn, border: "1px solid " + C.border, background: "transparent", color: C.textSub }}>Remove</button> : null}
     </div>;
   };
   return <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>

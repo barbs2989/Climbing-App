@@ -1,6 +1,5 @@
 import { noteBox } from "../../lib/accents.js";
-import { approachKeyOf } from "../../lib/approaches.js";
-import { primaryApproachIndex, longFormApproachIndex, approachHasCrossing } from "../../lib/approachIndex.js";
+import { approachCards, approachHours, approachHasCrossing } from "../../lib/approachIndex.js";
 import { renderProse, catOf, routeAscentFt, uDist, uElev, gainCoversWholeOuting, uDistMi, C, ROUTE_GAP, RSL as SL } from "../../ClimbMatchCore.jsx";
 import { effDistKm, effDistIsWholeTrip } from "../../lib/outing.js";
 import ActionIcon from "./ActionIcon.tsx";
@@ -31,7 +30,7 @@ export interface ApproachVariantsProps {
     /** The long-form `approach` paragraph. */
     approach?: string | null;
     /** The picked way in (lib/approaches.js), if any. */
-    _approach?: { key: string } | null;
+    _approach?: { key: string; stored?: boolean | null; lentProse?: boolean | null } | null;
     timing?: { approachTimeHrs?: string | number | null } | null;
   };
   /** Opens the editor at the approaches; none means the climber cannot edit them. */
@@ -68,9 +67,8 @@ export default function ApproachVariants({route,noHead,onEdit,onEditProse}: Appr
   const vars=Array.isArray(route.approachVariants)?route.approachVariants.filter(Boolean):[];
   const prose=route.approach?String(route.approach):"";
   if(!vars.length&&!prose)return null;
-  /* With a way in PICKED (lib/approaches.js), the paragraph and the route-level numbers are that
-     way in's — the overlay replaced them — so they hang under ITS card, and that card leads. */const _selIdx=route._approach?vars.findIndex(function(v,i){return approachKeyOf(v,i)===(route._approach as {key: string}).key;}):-1;const pIdx=_selIdx>=0?_selIdx:primaryApproachIndex(vars);const lfIdx=_selIdx>=0?_selIdx:(vars.length?longFormApproachIndex(vars):-1);const marked=vars.some(v=>v.primary===true);
-  const order=vars.length?[pIdx,...vars.map((_,i)=>i).filter(i=>i!==pIdx)]:[-1];
+  const {order:_ord,prose:proseIdx,nums:numIdx}=approachCards(route);const marked=vars.some(v=>v.primary===true);
+  const order=_ord.length?_ord:[-1];
   /* Route-level numbers backfill ONE card — the one the paragraph describes — because they measure
      the same approach the paragraph does, and
      888 of 1,001 variants carry no distance of their own. Each keeps the label TechStats gives it on
@@ -82,13 +80,8 @@ export default function ApproachVariants({route,noHead,onEdit,onEditProse}: Appr
     hours:rHrs!=null&&rHrs!==""?String(rHrs):null,
     dist:rKm!=null&&rKm>0?uDist(rKm)+(effDistIsWholeTrip(route)?" whole outing":" one way"):null,
     gain:rAsc!=null&&rAsc>0?"↑ "+uElev(rAsc)+(summitDisc||gainCoversWholeOuting(route)?" total ascent":" approach gain"):null};
-  /* `hours` is free text as often as a number: "Multi-day", "2 days", "4–5 from camp". Appending
-     " hr" to the END printed "Multi-day hr" and "4–5 from camp hr" (15 of 197 values). A value that
-     already names its unit is left alone; otherwise the unit goes after the FIRST number range
-     ("under 1" -> "under 1 hr"). The unit test is whole words: `\bh` matched "high camp". */
-  const hrsFmt=(hv: string|number)=>/\b(?:hrs?|hours?|days?)\b|\d\s*h\b/i.test(String(hv))?String(hv):String(hv).replace(/(~?\d+(?:\.\d+)?(?:\s*(?:[-–]|to)\s*\d+(?:\.\d+)?)?)/,"$1 hr");
   const card=(v: ApproachVariant,i: number,main: boolean)=>{
-    const own=i===lfIdx;
+    const own=i===numIdx;
     const haz=Array.isArray(v.hazards)?v.hazards.filter(Boolean):(v.hazards?[v.hazards]:[]);
     /* `season` on an approach variant is a WINDOW, and 534 of 801 variants (67%, across 470
        routes) hold a paragraph instead — up to 392 characters. It used to sit in a nowrap pill
@@ -96,7 +89,7 @@ export default function ApproachVariants({route,noHead,onEdit,onEditProse}: Appr
        pill squeezed the name into a sliver on the left, the cut read as a bug, and its first clause
        printed twice. Now the WHOLE window sits at the top of the card, full width, and wraps. */
     const seasonFull=String(v.season||"").trim().replace(/\s+/g," ");
-    const hrsTxt=v.hours?hrsFmt(v.hours):(own&&routeFacts.hours?hrsFmt(routeFacts.hours)+" approach":null);
+    const hrsTxt=v.hours?approachHours(v.hours):(own&&routeFacts.hours?approachHours(routeFacts.hours)+" approach":null);
     const distTxt=v.distMi!=null?uDistMi(v.distMi)+" one way":(own?routeFacts.dist:null);/* "one way" like the route's own figure beside it: a bare "4.8 mi" on one card and "4.8 mi one way" on the next read as two different measurements. */
     const gainTxt=v.gainFt!=null?uElev(v.gainFt)+" gain":(own?routeFacts.gain:null);
     const facts=[hrsTxt,distTxt,gainTxt].filter(Boolean);
@@ -116,13 +109,13 @@ export default function ApproachVariants({route,noHead,onEdit,onEditProse}: Appr
       {/* The full account renders IN FULL, never behind a "read more": check:field-renders proves
           this column reaches a screen by server-rendering the page, and a collapsed paragraph is
           not in that markup. It is labelled only when a summary sits above it. */}
-      {own&&prose?<div style={{marginTop:v.notes?9:0}}>
-        {v.notes?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:4}}><div style={{fontSize:9.5,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.5}}>Full description</div>{onEditProse?<EditIconButton onClick={onEditProse} title="Edit the full approach description"/>:null}</div>:null}
+      {i===proseIdx&&prose?<div style={{marginTop:v.notes?9:0}}>
+        {v.notes?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:4}}><div style={{fontSize:9.5,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.5}}>Full description</div>{onEditProse&&!(route._approach&&route._approach.lentProse)/* a paragraph lent by the route this way in follows is edited on that route's page; the pencil would open a different text */?<EditIconButton onClick={onEditProse} title="Edit the full approach description"/>:null}</div>:null}
         {renderProse(prose,{fontSize:13,color:C.textSub,lineHeight:1.7})}
       </div>:null}
       {v.baseFinding?<div style={{marginTop:7,background:C.greenBg,border:"1px solid "+C.greenDim,borderRadius:8,padding:"8px 12px"}}>
         <div style={{fontSize:9.5,fontWeight:800,color:C.green,textTransform:"uppercase",letterSpacing:0.5,marginBottom:3}}>Finding the base of the climbing</div>
-        <div style={{fontSize:12.5,color:C.text,lineHeight:1.55}}>{v.baseFinding}</div>
+        {renderProse(v.baseFinding,{fontSize:12.5,color:C.text,lineHeight:1.55})}
       </div>:null}
       {haz.length?<div style={{marginTop:7,display:"flex",flexDirection:"column",gap:4}}>{haz.map((h,hi)=><div key={hi} style={{display:"flex",gap:8,alignItems:"flex-start",background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:8,padding:"4px 8px"}}><span style={{flexShrink:0,marginTop:1}}><ActionIcon name="alert" size={12} color={C.amber}/></span><span style={{fontSize:11.5,color:C.text,lineHeight:1.45}}>{h}</span></div>)}</div>:null}
     </div>;

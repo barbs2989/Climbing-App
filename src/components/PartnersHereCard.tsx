@@ -1,13 +1,14 @@
 import type { AreaRow } from "../types/app.ts";
 import { tx } from "../../lib/tapWords.js";
-import { usePartnerAreaCount, removePartnerArea, addPartnerArea } from "../../lib/db";
+import { usePartnerAreaCount, removePartnerArea, addPartnerArea, useFullProfile } from "../../lib/db";
+import { okToUnlist } from "../../lib/listing-details.js";
 import { useState, useEffect } from "react";
 import Chevron from "./Chevron.tsx";
 import { BTN_LINK, BTN } from "../../lib/buttonStyles.js";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
 export interface PartnersHereCardArea extends Pick<AreaRow, "id" | "name" | "area_type"> { disciplines?: string[] | null }
-export interface PartnersHereCardListing { areaId?: string; [column: string]: unknown }
+export interface PartnersHereCardListing { areaId?: string; disciplines?: unknown; freeFrom?: unknown; note?: unknown; [column: string]: unknown }
 export interface PartnersHereCardProps {
   area: PartnersHereCardArea;
   C: typeof Palette;
@@ -43,10 +44,13 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
   const serverListed = !!(myListings || []).find((l: PartnersHereCardListing) => l && l.areaId === area.id);
   useEffect(() => { setOptListed(null); }, [serverListed]);
   const listed = optListed == null ? serverListed : optListed;
+  /* HIDDEN FROM PARTNER SEARCH (Settings): a listing is stored but shown to nobody, so the card may not say climbers can find you. */
+  const meQ = useFullProfile(uid || null), hidden = !!(meQ.data && meQ.data.discoverable === false);
   /* The count is of OTHER climbers (partner_area_counts leaves the caller out), so your own tap does not move it. It added one for your own listing, read "1 climber listed here" at an empty crag, then "Nobody listed here yet" beside "Listed ✓" once the refetch landed (review 2026-11-23). */
   const count = countQ.data;
   const toggle = async () => {
     if (!on || busy) return;
+    if (listed && !(await okToUnlist((myListings || []).find((l: PartnersHereCardListing) => l && l.areaId === area.id), area.name))) return;
     setBusy(true);
     setOptListed(!listed);
     try {
@@ -73,7 +77,7 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
       <button data-cm-fill="" onClick={toggle} disabled={busy} aria-pressed={listed} aria-label={listed ? "Listed at " + area.name + tx(" — tap to remove") : "List me at " + area.name} style={{ width: "100%", boxSizing: "border-box", minHeight: 44, padding: "0 12px", borderRadius: 8, border: "1px solid " + (listed ? C.green : C.blueDim), background: listed ? C.greenBg : C.blueBg, color: listed ? C.green : "#fff", fontSize: 13.5, fontWeight: 800, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 }}>{listed ? "Listed ✓" : "List me here"}</button>
       {/* SAVE vs LIST ME (owner 2026-11-14: "whats the difference between saved areas and my areas?"). The page's
           Save area button is private: it adds the place to YOUR partner searches (My climbs & areas) but never lists you; this listing is what other climbers can see. One line says so. */}
-      <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginTop: 6, marginBottom: 2 }}>{listed ? "Climbers searching for partners here can find you. Saving an area doesn’t list you — it only adds the place to your own partner searches." : "Listing makes you findable by climbers searching here. Saving an area doesn’t — it only adds the place to your own partner searches."}</div>
+      <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginTop: 6, marginBottom: 2 }}>{hidden ? "You’re hidden from partner search, so a listing here isn’t shown to anyone. Turn it on in Settings › Privacy & safety. Saving an area only adds the place to your own partner searches." : listed ? "Climbers searching for partners here can find you. Saving an area doesn’t list you — it only adds the place to your own partner searches." : "Listing makes you findable by climbers searching here. Saving an area doesn’t — it only adds the place to your own partner searches."}</div>
       {/* Once listed, the follow-up — when you can climb here and what — is a real, full-width control, not a bare word. */}
       {listed && onListMe ? (
         <button onClick={() => onListMe({ areaId: area.id, name: area.name, areaType: area.area_type, disciplines: (area.disciplines || []).filter((d: string) => CRAG_FAMILY.includes(d)) })} aria-label={"Add the dates and climbing types for your listing at " + area.name} style={{ width: "100%", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, marginTop: 8, marginBottom: 4, padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, cursor: "pointer", textAlign: "left" }}>

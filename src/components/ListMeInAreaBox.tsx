@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { SOLID_LEDGE } from "../../lib/buttonStyles.js";
-import { UNLISTABLE_AREA_TYPES, addPartnerArea, removePartnerArea } from "../../lib/db";
+import { UNLISTABLE_AREA_TYPES, addPartnerArea, removePartnerArea, useFullProfile } from "../../lib/db";
+import { okToUnlist } from "../../lib/listing-details.js";
 import { tx } from "../../lib/tapWords.js";
 import Chevron from "./Chevron.tsx";
 import { CARD, EYEBROW } from "../../lib/cardStyles.js";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
-export interface ListMeInAreaBoxListing { areaId?: string; [column: string]: unknown }
+export interface ListMeInAreaBoxListing { areaId?: string; disciplines?: unknown; freeFrom?: unknown; note?: unknown; [column: string]: unknown }
 export interface ListMeInAreaBoxProps {
   /** The place chosen in Partners › By Area: a crag, canyon, range, or a whole state/country (those two are searchable, not listable). */
   areaId: string;
@@ -36,6 +37,7 @@ const NO_LISTING = UNLISTABLE_AREA_TYPES;
 const AT_SPOT = new Set(["crag", "wall", "boulder", "sector", "peak"]);
 export default function ListMeInAreaBox({ areaId, areaName, areaType, C, uid, myListings, onListMe, notify }: ListMeInAreaBoxProps) {
   const [busy, setBusy] = useState(false);
+  const meQ = useFullProfile(uid || null), hidden = !!(meQ.data && meQ.data.discoverable === false);
   const [optListed, setOptListed] = useState<boolean | null>(null);
   const serverListed = !!(myListings || []).find((l) => l && l.areaId === areaId);
   useEffect(() => { setOptListed(null); }, [serverListed, areaId]);
@@ -48,6 +50,7 @@ export default function ListMeInAreaBox({ areaId, areaName, areaType, C, uid, my
   if (areaType && NO_LISTING.has(areaType)) return null;
   const toggle = async () => {
     if (busy) return;
+    if (listed && !(await okToUnlist((myListings || []).find((l) => l && l.areaId === areaId), name))) return;
     setBusy(true);
     setOptListed(!listed);
     try {
@@ -62,7 +65,7 @@ export default function ListMeInAreaBox({ areaId, areaName, areaType, C, uid, my
     <div role="region" aria-label={"List yourself " + prep + " " + name} style={{ ...CARD(C, listed ? C.green : C.blueDim), marginTop: 12 }}>
       <div style={EYEBROW(listed ? C.green : C.blue)}>Your listing</div>
       <div style={{ fontSize: 14.5, fontWeight: 800, color: C.text, marginBottom: 4, overflowWrap: "anywhere" }}>{listed ? "You’re listed " + prep + " " + name + " ✓" : "Climb " + prep + " " + name + "?"}</div>
-      <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginBottom: 10 }}>{listed ? "Climbers who search " + name + " can find you and reach out." : "List yourself here so climbers searching " + name + " can find you."}</div>
+      <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginBottom: 10 }}>{hidden ? "You’re hidden from partner search, so a listing here isn’t shown to anyone. Turn it on in Settings › Privacy & safety." : listed ? "Climbers who search " + name + " can find you and reach out." : "List yourself here so climbers searching " + name + " can find you."}</div>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <button type="button" onClick={toggle} disabled={busy} aria-pressed={listed} aria-label={listed ? "Listed " + prep + " " + name + tx(" — tap to remove") : "List me " + prep + " " + name} style={{ flex: listed ? "0 0 auto" : "1 1 auto", minHeight: 44, padding: "0 16px", borderRadius: 8, border: listed ? "1px solid " + C.border : "none", background: listed ? C.surface : C.actionSolid,boxShadow:(listed)?"none":SOLID_LEDGE(C), color: listed ? C.textSub : C.onSolid, fontSize: 13.5, fontWeight: 800, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1, overflowWrap: "anywhere" }}>{listed ? "Remove listing" : "List me " + prep + " " + name}</button>
         {listed && onListMe ? (

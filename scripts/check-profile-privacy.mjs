@@ -118,11 +118,11 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
   else ok("signed out: a name and photos the climber shows do come back");
   for (const col of ["name", "photos", "photo_alts", "location", "gender", "pronouns", "availability", "avail_week", "free_until", "climb_grades",
     "hiking_speed_ft_hr", "discoverable", "account_type", "primary_account_id", "terms_accepted_version", "terms_accepted_at",
-    "pinned_states", "requests_from", "mutuals_visible", "trip_reports_default", "cert_expiry", "certifications"]) {
+    "pinned_states", "requests_from", "crew_invites_from", "mutuals_visible", "trip_reports_default", "cert_expiry", "certifications"]) {
     const r = await as("anon", null, `select "${col}" from profiles limit 1`);
     if (!r.error) fail(`signed out can read profiles.${col}`);
   }
-  ok("signed out: none of the 21 private / signed-in-only columns is readable");
+  ok("signed out: none of the 22 private / signed-in-only columns is readable");
   const star = await as("anon", null, `select * from profiles limit 1`);
   if (!star.error) fail("signed out, select * on profiles still works"); else ok("signed out: select * is refused");
   const filt = await as("anon", null, `select id from profiles where name ilike '%Alice%'`);
@@ -142,11 +142,11 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
     else if (p.location !== "Bellingham, WA" || p.gender !== "genderqueer" || (p.pronouns || []).join() !== "she_her,they_them") fail("B cannot read A's partner-matching columns");
     else ok("B (signed in): A's hidden name and photos are null/empty; partner columns (location, gender, pronouns) read");
   }
-  for (const col of ["name", "photos", "photo_alts", "terms_accepted_version", "pinned_states", "requests_from", "mutuals_visible", "trip_reports_default", "account_type", "primary_account_id"]) {
+  for (const col of ["name", "photos", "photo_alts", "terms_accepted_version", "pinned_states", "requests_from", "crew_invites_from", "mutuals_visible", "trip_reports_default", "account_type", "primary_account_id"]) {
     const x = await as("authenticated", B, `select "${col}" from profiles where id = $1`, [A]);
     if (!x.error) fail(`B can read A's ${col}`);
   }
-  ok("B (signed in): none of the 10 owner-only columns is readable");
+  ok("B (signed in): none of the 11 owner-only columns is readable");
   const blocked = await as("authenticated", C, `select id from profiles where id = $1`, [A]);
   if (blocked.error || blocked.rows.length) fail(`C, blocked by A, still reads A's row: ${JSON.stringify(blocked)}`);
   else ok("C (blocked by A): A's row is still hidden");
@@ -403,10 +403,10 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
     const of = async (role, uid, who) => { const r = await as(role, uid, `select route_id from objectives_of_user($1) order by 1`, [who]); return r.error ? "ERROR " + r.error.split("\n")[0] : r.rows.map((x) => x.route_id).join(","); };
     await db.exec(`update profiles set discoverable = true where id = '${A}'; update profiles set discoverable = false where id = '${B}'`);
     if ((await of("authenticated", B, A)) !== "priv_r1") fail(`a discoverable climber's profile does not list their objectives to another climber: "${await of("authenticated", B, A)}"`);
-    if ((await of("anon", null, A)) !== "priv_r1") fail(`signed out, a discoverable climber's objectives do not load: "${await of("anon", null, A)}"`);
+    // The Privacy Policy says SIGNED-IN climbers see them, so a guest is refused (0685), not handed an empty list.
+    if (!(await of("anon", null, A)).startsWith("ERROR")) fail(`signed out, a climber's objectives are readable: "${await of("anon", null, A)}"`);
     if ((await of("authenticated", C, A)) !== "") fail(`a climber A blocked reads A's objectives through objectives_of_user: "${await of("authenticated", C, A)}"`);
     if ((await of("authenticated", A, B)) !== "") fail(`a NON-discoverable stranger's objectives are listed: "${await of("authenticated", A, B)}"`);
-    if ((await of("anon", null, B)) !== "") fail(`signed out, a non-discoverable climber's objectives are listed: "${await of("anon", null, B)}"`);
     if ((await of("authenticated", B, B)) !== "priv_r1,priv_r2") fail(`a climber does not get their own objectives from objectives_of_user: "${await of("authenticated", B, B)}"`);
     await db.exec(`insert into connections (requester, addressee, status) values ('${A}', '${B}', 'accepted')`);
     if ((await of("authenticated", A, B)) !== "priv_r1,priv_r2") fail(`a FRIEND who is not discoverable does not list their objectives to their friend: "${await of("authenticated", A, B)}"`);
@@ -527,6 +527,109 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
   if (readers.length < 7) fail(`only ${readers.length} function(s) read objectives; 0644 rewrote 7 — re-read this section's census`);
   if (failures === before) ok(`a logged objective is done, a bail or an older log is not, Still want it revives it; all ${readers.length} readers ask objective_live()`);
   await db.exec(`delete from climb_logs where route_id like 'done_%'; delete from objectives where route_id like 'done_%'; delete from routes where id = 'done_r1'`);
+}
+
+// ── 11. a hazard vote and a difficulty read never name the voter (0685) ─────────────────────────────
+// Both tables were readable by anyone, voter id and time included, while the screen drew only counts.
+{
+  const before = failures;
+  await db.exec(`insert into routes (id, name, discipline, area_id) select 'vote_r1', 'Vote Route', 'trad', min(a.id) from areas a where not exists (select 1 from areas c where c.parent_id = a.id);
+    insert into hazard_votes (route_id, hazard_label, user_id, vote) values ('vote_r1', 'Loose rock', '${A}', 'still'), ('vote_r1', 'Loose rock', '${B}', 'still'), ('vote_r1', 'Loose rock', '${C}', 'gone');
+    insert into route_difficulty_ratings (route_id, axis, user_id, rating) values ('vote_r1', 'technical', '${A}', 4), ('vote_r1', 'technical', '${B}', 4), ('vote_r1', 'technical', '${C}', 2);`);
+  for (const t of ["hazard_votes", "route_difficulty_ratings"]) {
+    const guest = await as("anon", null, `select user_id from ${t} where route_id = 'vote_r1'`);
+    if (!guest.error && guest.rows.length) fail(`signed out, ${t} names ${guest.rows.length} voter(s)`);
+    const other = await as("authenticated", B, `select user_id from ${t} where route_id = 'vote_r1'`);
+    if (other.error || other.rows.length !== 1 || other.rows[0].user_id !== B) fail(`${t}: B should read only their own vote, got ${JSON.stringify(other)}`);
+  }
+  const hz = async (role, uid) => { const r = await as(role, uid, `select * from route_hazard_votes('vote_r1')`); return r.error || JSON.stringify(r.rows); };
+  if ((await hz("anon", null)) !== '[{"hazard_label":"Loose rock","still":2,"gone":1,"mine":null}]') fail(`route_hazard_votes signed out: ${await hz("anon", null)}`);
+  if ((await hz("authenticated", C)) !== '[{"hazard_label":"Loose rock","still":2,"gone":1,"mine":"gone"}]') fail(`route_hazard_votes as C: ${await hz("authenticated", C)}`);
+  const df = async (role, uid) => { const r = await as(role, uid, `select axis, rating, n, mine from route_difficulty_votes('vote_r1') order by rating, mine`); return r.error || r.rows.map((x) => [x.axis, x.rating, x.n, x.mine].join(":")).join(" "); };
+  if ((await df("anon", null)) !== "technical:2:1:false technical:4:2:false") fail(`route_difficulty_votes signed out: ${await df("anon", null)}`);
+  if ((await df("authenticated", A)) !== "technical:2:1:false technical:4:1:false technical:4:1:true") fail(`route_difficulty_votes as A: ${await df("authenticated", A)}`);
+  for (const [role, uid] of [["anon", null], ["authenticated", B]]) if (!(await as(role, uid, `select * from data_request_queue('open')`)).error) fail(`${role} can read every climber's data requests through data_request_queue()`);
+  if (failures === before) ok("hazard votes and difficulty reads give counts to everyone, a voter's id to nobody; the data request queue refuses a non-admin");
+  await db.exec(`delete from hazard_votes where route_id = 'vote_r1'; delete from route_difficulty_ratings where route_id = 'vote_r1'; delete from routes where id = 'vote_r1'`);
+}
+
+// ── 11b. who may invite you to a crew (0687): the setting and a block hold for both ways an invite arrives ──
+{
+  const before = failures;
+  await db.exec(`insert into routes (id, name, discipline, area_id) select 'inv_r1', 'Invite Route', 'trad', min(a.id) from areas a where not exists (select 1 from areas c where c.parent_id = a.id)`);
+  const mk = async (by) => (await db.query(`insert into crews (route_id, created_by) values ('inv_r1', $1) returning id`, [by])).rows[0].id;
+  const byA = await mk(A), byC = await mk(C);
+  const setTo = (v) => db.query(`update profiles set crew_invites_from = $1 where id = $2`, [v, B]);
+  const invite = async () => { const r = await as("authenticated", A, `insert into crew_members (crew_id, user_id, status) values ($1, $2, 'invited')`, [byA, B]); return r.error || "sent"; };
+  const claim = async () => { const r = await as("authenticated", B, `select claim_my_crew_email_invites() as n`); return r.error || r.rows[0].n; };
+  await db.query(`insert into crew_email_invites (crew_id, email, invited_by) values ($1, 'B@example.test', $2)`, [byA, A]);
+  await db.exec(`update auth.users set email_confirmed_at = now() where id = '${B}'`);
+  const say = async (when, dm, n) => { const i = await invite(), c = await claim(); if (!i.includes(dm)) fail(`crew invite, ${when}: "${i}", expected "${dm}"`); if (c !== n) fail(`email crew invite, ${when}: ${c} claimed, expected ${n}`); };
+  await say("set to everyone", "sent", 1);
+  await setTo("friends"); await say("friends only, a stranger", "only takes crew invites from friends", 0);
+  await db.exec(`insert into connections (requester, addressee, status) values ('${A}', '${B}', 'accepted')`);
+  await say("friends only, a friend", "sent", 1);
+  await setTo("nobody"); await say("nobody, a friend", "taking crew invites", 0);
+  const ask = await as("authenticated", B, `insert into crew_members (crew_id, user_id, status) values ($1, $2, 'pending')`, [byC, B]);
+  if (ask.error) fail(`a climber who takes no invites can no longer ask to join a crew: ${ask.error}`);
+  await db.exec(`delete from connections where requester = '${A}' and addressee = '${B}'`);
+  await setTo("everyone"); await db.exec(`insert into blocked_users (blocker, blocked) values ('${B}', '${A}')`);
+  await say("a blocked climber", "cannot be added to your crew", 0);
+  if (!(await as("authenticated", A, `select private.crew_invite_allowed($1, $2)`, [A, B])).error) fail("a climber can ask private.crew_invite_allowed() about anybody");
+  if (failures === before) ok("crew invites: everyone / friends / nobody and a block hold for an invite in the app and by email; asking to join is untouched");
+  await db.exec(`delete from blocked_users where blocker = '${B}'; delete from crews where route_id = 'inv_r1'; delete from routes where id = 'inv_r1'`);
+}
+
+// ── 11c. a photo file is only called unused when nothing points at it (0688) ────────────────────────
+// The app DELETES what this answers, so a place it forgets to look is a live photo destroyed.
+{
+  const before = failures;
+  const k = (n) => `${A}/${n}.jpg`, url = (n) => `https://x.supabase.co/storage/v1/object/public/topo-photos/${k(n)}`;
+  await db.exec(`insert into routes (id, name, discipline, area_id) select 'unused_r1', 'Unused Route', 'trad', min(a.id) from areas a where not exists (select 1 from areas c where c.parent_id = a.id)`);
+  const PLACES = {
+    avatar: `update profiles set avatar = '${url("avatar")}' where id = '${A}'`,
+    strip: `update profiles set photos = array['${url("strip")}'] where id = '${A}'`,
+    log: `insert into climb_logs (user_id, route_id, discipline, date_climbed, photos) values ('${A}', 'unused_r1', 'trad', current_date, '[{"url":"${url("log")}"}]')`,
+    route_photo: `insert into contributions (route_id, kind, contributor, value) values ('unused_r1', 'photo', '${A}', '{"url":"${url("route_photo")}"}')`,
+    topo: `insert into topos (route_id, area_id, storage_path, created_by) select 'unused_r1', area_id, '${k("topo")}', '${A}' from routes where id = 'unused_r1'`,
+    group_avatar: `insert into groups (id, name, created_by, avatar_url) values ('00000000-0000-4000-8000-0000000000e1', 'Unused G', '${B}', '${url("group_avatar")}')`,
+    group_cover: `update groups set cover_url = '${url("group_cover")}' where id = '00000000-0000-4000-8000-0000000000e1'`,
+    group_post: `insert into group_posts (group_id, author, body, photos) values ('00000000-0000-4000-8000-0000000000e1', '${A}', 'hi', '["${url("group_post")}"]')`,
+    evidence: `insert into user_reports (reporter, reported_id, reported_name, reason, snapshot_media) values ('${B}', '${A}', 'A', 'other', '["${k("evidence")}"]')`,
+  };
+  await db.exec("begin; set local session_replication_role = replica");
+  for (const [n, sql] of Object.entries(PLACES)) { try { await db.exec(sql); } catch (e) { fail(`could not put a photo in ${n}: ${e.message}`); break; } }
+  await db.exec("commit").catch(() => {});
+  const asked = [...Object.keys(PLACES).map(k), k("loose"), `${B}/theirs.jpg`, `${A}/odd%20name.jpg`];
+  const ask = async (role, uid) => { const r = await as(role, uid, `select my_unused_photos(array[${asked.map((x) => `'${x}'`).join(",")}]) as k`); return r.error || r.rows.map((x) => x.k).join(" "); };
+  if ((await ask("authenticated", A)) !== k("loose")) fail(`my_unused_photos should answer only the loose file, got: ${await ask("authenticated", A)}`);
+  if (!/permission denied/.test(await ask("anon", null))) fail(`my_unused_photos answers a signed-out caller: ${await ask("anon", null)}`);
+  await db.exec(`delete from user_reports where reported_name = 'A' and snapshot_media::text like '%evidence.jpg%'; delete from group_posts where group_id = '00000000-0000-4000-8000-0000000000e1'; delete from groups where id = '00000000-0000-4000-8000-0000000000e1'; delete from topos where route_id = 'unused_r1'; delete from contributions where route_id = 'unused_r1'; delete from climb_logs where route_id = 'unused_r1'; delete from routes where id = 'unused_r1'; update profiles set avatar = null, photos = '{}' where id = '${A}'`);
+  if (failures === before) ok(`a photo file is called unused only when none of ${Object.keys(PLACES).length} places points at it, and only to its owner`);
+}
+
+// ── 12. "Download my data" reads every table that holds a climber's rows (2026-12-25) ────────────────
+{
+  const before = failures;
+  const { EXPORT_TABLES, EXPORT_FUNCTIONS, EXPORT_LEFT_OUT } = await import(pathToFileURL(path.join(ROOT, "lib", "dataExportTables.js")).href);
+  for (const [t, owner, sort, cols] of EXPORT_TABLES) {
+    const r = await as("authenticated", A, `select ${cols || "*"} from "${t}" where ${owner.map((c) => `"${c}" = $1`).join(" or ")} order by ${sort.map((c) => `"${c}"`).join(", ")} limit 1`, [A]);
+    if (r.error) fail(`the export cannot read ${t}: ${r.error}`);
+  }
+  for (const [, fn, arg] of EXPORT_FUNCTIONS) {
+    const r = await as("authenticated", A, `select * from "${fn}"(${arg ? `"${arg}" => $1::uuid` : ""})`, arg ? [A] : []);
+    if (r.error) fail(`the export cannot call ${fn}: ${r.error}`);
+  }
+  // A table holds a climber's rows when a column points at an account, or is one of the three that do so by name.
+  const holds = (await db.query(`select distinct c.relname as t from pg_constraint k join pg_class c on c.oid = k.conrelid join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and k.contype = 'f' and k.confrelid in ('public.profiles'::regclass, 'auth.users'::regclass)
+    union select table_name from information_schema.columns where table_schema = 'public' and column_name in ('user_id', 'contributor', 'climber_email')
+      and table_name in (select relname from pg_class where relkind = 'r')`)).rows.map((x) => x.t);
+  if (holds.length < 50) fail(`only ${holds.length} table(s) read as holding a climber's rows — the census broke`);
+  const listed = new Set(EXPORT_TABLES.map((x) => x[0]));
+  for (const t of holds) if (t !== "profiles" && !listed.has(t) && !EXPORT_LEFT_OUT[t]) fail(`${t} holds climbers' rows and "Download my data" does not read it — add it to EXPORT_TABLES, or to EXPORT_LEFT_OUT with the reason`);
+  for (const t of Object.keys(EXPORT_LEFT_OUT)) if (listed.has(t) || !holds.includes(t)) fail(`EXPORT_LEFT_OUT.${t} is stale`);
+  if (failures === before) ok(`"Download my data" reads ${listed.size} tables as the climber; ${Object.keys(EXPORT_LEFT_OUT).length} more are left out with a reason`);
 }
 
 if (failures) { console.error(`\ncheck:profile-privacy FAILED — ${failures} problem(s).`); process.exit(1); }

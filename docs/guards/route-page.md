@@ -75,6 +75,24 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   to anchor on; it accepts "Rock" or "Rock & drying", and FAILS if the standalone ROCK section is drawn beside it
   (injected by un-gating `cragFactsEl("cond")` in RouteDetail: trad and sport both failed).
   - **Reports owns the reports (2026-12-16).** For every crag and alpine discipline, a route with two reports must list both and *Been here lately?* on Reports (sub-tab `conditions`), show none of them on Conditions (`forecast`), and carry the tab bar's report count beside Reports. Added after the split from Conditions (#4472) shipped with the count still on Conditions: no guard looked, and a code review caught it. Injected back, the bug fails 9 assertions.
+- **`check:stored-facts-shown`** pins four readers added by the 2026-12-25 "stored but not shown" audit: the Location
+  row on a mountain, ice or mixed route (595 routes stored one; `TechStats` built the row only in its crag branch), the
+  when-to-go note (`best_season`) under a best window (819 routes held both and showed only the window), a rope note that
+  states none of ROPEWORK's three facts (the card said "No ropework notes yet" over it on 11 routes), and the facts and
+  way in a region stores (660 regions hold a parking pin; only a crag, peak or wall drew Getting there). It also runs
+  `lib/locationText.js`: a `location` that only names the route's area path ("Concord Tower, Liberty Bell Group,
+  Washington", about 1,200 mountain routes) is not printed.
+  **What it cannot see:** a column with no reader at all. For that, rerun the sweep it came from:
+  `node scripts/oneoff/sweep-stored-but-not-shown.mjs PICK.json OUT.json` draws real climbs from the nightly snapshot on
+  all seven tabs, closed and with every fold open, and lists each stored text path whose words never appear.
+  **Measured non-findings, do not re-derive:** a pitch's belay and anchor show when its row is tapped open (the row's open
+  state is an index, so the sweep's fold pass does not open it); `descent` and `descent_text` show the longer one
+  (`descentBeta`); `pro_needs` is the rack source only when `rack_items` and `detailed_rack` are empty; `turnaround`,
+  `bail`, `corrections`, `verif`, `data_quality` and `difficulty` have no reader by owner decision.
+  **Traps met building the sweep:** forcing every `useState(false)` open also mounts pop-ups, which call
+  `document.body` and crash the whole render, so every folded field read as "nowhere" until portals were stubbed; and
+  the panels App hands the page (`partnerReqPanel`, `condPanels`, `safetyPanels`, `crowdsPanel`) must be passed in or
+  their columns read as unshown.
 - **`check:approach-section`** renders the real `RouteDetail` and pins that the Plan tab has
   **one** APPROACH section. There used to be two: "APPROACHES · N ways in" (`approach_variants`)
   and, under it, a separate APPROACH box holding the `approach` paragraph, which read as a third
@@ -95,6 +113,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - **Route-level numbers backfill the MAIN card only, under Overview's own labels.** On a summit
     route `gain_ft` is the whole ascent — printing it as "approach gain" would claim the trail
     climbs 5,500 ft before the route starts. Section 7 pins that.
+  - **With a way in picked (2026-12-25, section 3d).** `approachCards` (`lib/approachIndex.js`) decides which card
+    leads, which carries the paragraph and which the numbers, for the page and the printed sheet. The row's numbers
+    stay with the way in the row stores; its paragraph stays with the one `longForm` marks, and that way in keeps it
+    when picked (`applyApproach` used to clear it, so the one long account vanished on the pick it described).
+    Three routes had the split: Hagan South, Glacier Peak Frostbite Ridge, Castle Peak The Drawbridge.
+  - **Finding the base is prose (3e).** 601 of 949 stored notes hold paragraph breaks (536 routes) and were drawn as
+    one block; it renders through `renderProse`. `approachHours` leaves "About 25 minutes from…" alone.
   - **Structurally blind to whether `primary` is TRUE on the ground.** That is research data; this
     proves only that the screen honours the column.
 - **`check:field-renders`** asks, for every enriched `routes` column, whether its value ever
@@ -1167,6 +1192,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     weeks or months old (never closed out), and the alert rule skipped the panel's own list test (`fireMatters`), so
     it alerted on fires of unknown size 5.7-9.5 mi off that the route page does not show. `fireAlertsFor` now needs
     `fireMatters && fireIsClose && fireIsCurrent`; 4 new fixtures, each injection-tested.
+  - **Still burning (2026-12-25).** The Fire map drew last summer's fires in December. `fireIsCurrent` used to pass any
+    fire reporting under 100% containment, whatever its age; it now needs a DATE (found within 14 days, or an ICS-209
+    within 7). Seven real records from that day's feed are fixtures, and the guard fails if the map's fires, its
+    perimeters or the route panel stop asking, or if hidden fires are not counted on screen. Do not date a fire by
+    `ModifiedOnDateTime`: clerical edits renew it, which is why NIFC's own fall-off rules leave them in.
   - **Objective fire PUSH (0592, 2026-12-09).** The data layer is now TWO files, `lib/fire.js` (hooks) and
     `supabase/functions/_shared/fireData.js` (readers + rules, no React, so the `send-push` edge function runs them);
     the guard reads them as ONE text and fails if `lib/fire.js` stops re-exporting the core. It runs `runFireScan`

@@ -3,12 +3,12 @@
 // the read of it failed. Every Supabase call is answered here, so it never touches the database.
 // Settings and the notch were added in the second pass: Privacy & safety read, failed and as a guest, the risk default, the
 // signed-out view of another climber, and every page's bar under a 47px notch.
-//   node scripts/oneoff/probe-profile-audit.mjs [own|edit|ok|slow|fail|privacy|privacyfail|risk|guest|notch]...
+//   node scripts/oneoff/probe-profile-audit.mjs [own|edit|ok|slow|fail|privacy|privacyfail|risk|export|guest|notch]...
 //   (all when none named; reuses a server already on 5411, so the parts can run side by side against one server)
 import { NPX, NPX_PRE } from "../lib/npx.mjs";
 import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { STORAGE_KEY } from "../lib/ui-fixture.mjs";
 import { openFromMenu } from "../lib/menu-screens.mjs";
 import { assertQuietBox } from "../lib/quiet-box.mjs";
@@ -29,7 +29,7 @@ const ROUTES = [route("r1", "Godzilla", "5.9", "trad"), route("r2", "Princely Am
 const lg = (id, u, r, tick, d) => ({ id, user_id: u, route_id: r, discipline: "trad", date_climbed: d, created_at: d + "T12:00:00Z", trip_report_visibility: "public", tick_type: tick, stars: 4, cond_tags: [], photos: [], partners: [] });
 const REPORT = "00000000-0000-4000-8000-0000000000d1";
 const logs = u => [lg("l1" + u, u, "r1", "Lead", "2026-09-12"), lg("l2" + u, u, "r2", "Onsight", "2026-08-02"), lg("l3" + u, u, "r3", "Follow", "2026-07-02")];
-let palMode = "ok", ownFails = false, browser, page;
+let palMode = "ok", ownFails = false, exportFails = false, browser, page;
 try {
   for (let i = 0; i < 90; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 1000)); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 120000 });
@@ -44,6 +44,7 @@ try {
     if (/\/auth\/v1\/user/.test(u)) return json(r, user);
     if (/rpc\/my_profile/.test(u) && ownFails) return json(r, { message: "timeout", code: "57014" }, 500);
     if (/rpc\/my_profile/.test(u)) return json(r, one ? mine : [mine]);
+    if (exportFails && /\/rest\/v1\/kudos/.test(u)) return json(r, { message: "timeout", code: "57014" }, 500);
     if (/rpc\/objectives_of_user/.test(u)) return json(r, [{ route_id: "r3" }]);
     if (/\/rest\/v1\/profiles\?/.test(u)) {
       if (m === "PATCH") { Object.assign(mine, q.postDataJSON()); return json(r, one ? mine : [mine]); }
@@ -107,6 +108,7 @@ try {
     want((await isOn("Show me on leaderboards")) === "false" && (await isOn("Show mutual friends")) === "false", "Privacy shows what the account has saved");
     want((await page.locator(PRIV).getByRole("radio", { name: "Just me" }).getAttribute("aria-checked")) === "true", "Privacy shows who can read your trip reports, as saved");
     await page.locator(PRIV).getByRole("switch", { name: "Show me on leaderboards" }).click(); await page.waitForTimeout(500); want(mine.show_on_ranks === true, "a switch writes the account");
+    const inv = page.locator(PRIV).getByRole("radiogroup", { name: "Who can invite you to a crew" }); want((await inv.getByRole("radio", { name: "Everyone" }).getAttribute("aria-checked")) === "true", "crew invites start at Everyone"); await inv.getByRole("radio", { name: "My friends" }).click(); await page.waitForTimeout(500); want(mine.crew_invites_from === "friends" && (await inv.getByRole("radio", { name: "My friends" }).getAttribute("aria-checked")) === "true", "who can invite you to a crew writes the account");
     await page.goBack().catch(() => {}); await page.waitForTimeout(600); want((await page.locator(PRIV).count()) === 0 && (await page.locator('[role="dialog"][aria-label="Settings"]').count()) === 1, "Back leaves Privacy for Settings");
   }
   if (run("privacyfail")) {
@@ -118,6 +120,17 @@ try {
     await open(); await settings("Your data & account"); await long("data", DATA + " > div"); await page.locator(DATA).getByRole("button", { name: /Conservative/ }).click(); await page.waitForTimeout(400);
     await open(); await settings("Your data & account"); want(await page.locator(DATA).getByRole("button", { name: /Conservative/ }).evaluate(b => b.getAttribute("aria-current") === "true" || b.getAttribute("aria-pressed") === "true"), "the risk tolerance picked in Settings is still picked after a reload");
   }
+  if (run("export")) {
+    // Export my data (privacy audit, 2026-12-25): one file from every table, and nothing at all when a read fails.
+    const REQ = '[role="dialog"][aria-label="Data request"]'; const openReq = async () => { await open(); await settings("Your data & account"); await page.locator(DATA).getByRole("button", { name: "Export my data" }).click(); await page.waitForSelector(REQ, { timeout: 20000 }); };
+    await openReq(); await shot("export");
+    want(await page.locator(REQ).getByRole("button", { name: "Send request" }).isDisabled(), "asking for something missing needs a word about what");
+    const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 60000 }), page.locator(REQ).getByRole("button", { name: "Download my data" }).click()]);
+    const file = JSON.parse(readFileSync(await dl.path(), "utf8")); log("--- export", dl.suggestedFilename(), Object.keys(file).join(" "));
+    want(file.account.id === UID && file.profile.username === "probeclimber" && file.climb_logs.length === 3 && file.objectives.length === 1, "the file holds the account, the profile, the climbs and the objectives");
+    exportFails = true; await openReq(); let got = false; page.once("download", () => { got = true; }); await page.locator(REQ).getByRole("button", { name: "Download my data" }).click(); await page.waitForTimeout(6000); await shot("export-fail");
+    want(!got && /nothing was downloaded/.test(await text(REQ)), "one failed read downloads nothing, and says so"); exportFails = false;
+  }
   if (run("guest")) {
     await open(); await asGuest(); await settings("Privacy & safety"); await shot("guest-privacy"); const g = await text(PRIV); log("--- guest privacy\n" + g); want(/Sign in/.test(g) && (await isOn("Show me on leaderboards")) === null, "a guest is not handed switches that save nothing");
     await open(); await settings("Your data & account"); await long("guest-data", DATA + " > div"); want(!/demo/i.test(await text(DATA)), "a guest's Settings does not call the app a demo");
@@ -125,6 +138,7 @@ try {
     await page.getByText(/Sam Rivers/).first().click({ timeout: 8000 }); await page.waitForSelector(DLG, { timeout: 20000 }); await page.waitForTimeout(2000);
     await long("guest-pal", DLG + " > div"); log("--- guest pal\n" + (await text(DLG))); await tabTo(DLG, "Skills"); const gs = await text(DLG); log("--- guest pal skills\n" + gs);
     want(/Sign in to see this/.test(gs) && !/None listed|Not shared yet/.test(gs), "signed out, their private fields read Sign in to see this");
+    await tabTo(DLG, "Objectives"); await shot("guest-objectives"); want(/Sign in to see the climbs/.test(await text(DLG)), "signed out, their objectives ask for a sign-in");
     for (const b of ["+ Friend", "Message", "Invite to crew", "Vouch"]) {
       await page.goto(base + "?report=" + REPORT, { waitUntil: "load" }); await page.getByText(/Sam Rivers/).first().click({ timeout: 30000 }); await page.waitForSelector(DLG, { timeout: 20000 }); await page.waitForTimeout(1200);
       await page.locator(DLG).getByRole("button", { name: b }).first().click(); await page.waitForTimeout(1500); const said = await page.evaluate(() => document.body.innerText); await shot("guest-tap-" + b.replace(/\W/g, ""));

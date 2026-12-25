@@ -16,7 +16,7 @@ strip are formation-only, so a region needs only `blurb`.
 - Verify: re-read `blurb` for every written id.
 
 ## Tier 50-99 climbs (started 2026-12-09)
-- Census of the 2026-12-09 snapshot: 9,887 regions still without a blurb (104 of them >=100 = the 102 skips + 2 held);
+- Census of the 2026-12-09 snapshot: 9,887 regions still without a blurb (104 of them >=100 = the 102 skips + 2 held, both WRITTEN 2026-12-25 from re-sourced pages: `batch-r1544-held-two.json`);
   50-99: 1,251 · 20-49: 2,573 · 10-19: 2,084 · 5-9: 1,681 · 1-4: 1,978 · 0: 216.
 - Snapshot: download `<pages>/states/index.json` + its parts into `tools/snap/` (git-ignored, 43 MB).
 - Inputs: `node tools/build-regions.cjs 50 99 t50.json`, split 6 per batch busiest first = r250-r458 (job tmp `inr/`).
@@ -118,7 +118,8 @@ strip are formation-only, so a region needs only `blurb`.
   nt_mt_sir_james_macbrien_peak), and 24 group pins. Plans: flag-fixes/plan-2026-12-25-region-pins.json and -parents.json; undo records/undo/region-pins-*;
   tools/evidence-region-pins.cjs gathers the evidence. Bluefield Boulders (62 areas) is at the East River Mountain overlook on the WV line, ~74 km from
   the Southwest Virginia pin it held.
-- OPEN: ky_the_oasis: 7 areas sit about 400 m from central Bowling Green, probably a region pin; no location found.
+- SETTLED 2026-12-25: ky_the_oasis and its 7 pinned areas now sit on the west edge of Mammoth Cave NP (37.243,-86.28), marked approximate. It is private land whose exact spot is shared only with coalition members: do not try to pin it closer. Parking Lot: pinned the same way later that day. (`flag-fixes/apply-oasis-pin.mjs`)
+- FIXED 2026-12-25: ky_pilot_rock was pinned about 39 km off; now on its summit (36.92101,-87.28636), with its four faces. (`flag-fixes/apply-pilot-rock-pin.mjs`)
 - REGION PINS were written in two runs (the database slowed after 50 rows), so there are two area undo files: the 08-02 one lists all 186 rows and undoes
   everything by itself; the 08-28 one repeats the last 136. All 186 were read back against the plan afterwards.
 - 2026-12-24: co_eldorado_canyon_state_park and co_beige_tube_area_the_narrows put back to our text (someone had added access text /
@@ -127,6 +128,14 @@ strip are formation-only, so a region needs only `blurb`.
   refuses the checker's browser user agent but serves plain curl, so save the page (htmlToText) and pass `review.source_texts`.
 - apply-regions.sh now REQUIRES `SLOT=<own name>`: a hard-coded name made two sessions share, and release, one slot.
 - NEXT: nothing queued. Only the 447 + ~1,200 minor places are left, expected yield well under 10%.
+
+## Second look at the 102 skipped regions of 100+ climbs (2026-12-25, branch `area-pages-last-gaps`)
+- 44 written = r1545-r1548, applied and VERIFIED 44 of 44 live. They had failed on fetching or on the two-page rule; the page itself plus its biggest sub-areas' pages load
+  with plain curl. Three (az_main_boulders, az_icecapades, az_upper_sullivan_s) hold a one-line automatic count, not researched text. The other 55 stay blank ON PURPOSE:
+  closed or permission-only climbing, wrappers round another region, or a page that says nothing about the place. Do not retry them.
+- These rest on one site plus our own counts, so the 8-word check was not enough: each sentence was also compared with the pages by shared
+  content words, and about 30 that tracked a page's sentence were rewritten. Do the same for any batch with a single source site.
+- ky_parking_lot now has the same approximate point as The Oasis (`flag-fixes/apply-oasis-parking-lot-pin.mjs`).
 
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
@@ -144,5 +153,5 @@ strip are formation-only, so a region needs only `blurb`.
 - STOPPED AGAIN 2026-12-02 ~18:30 (low memory, while QUEUED, no slot held): restart run reached r183; 112 of 178 done, 0 refusals. RESTART: `DONE=audits/area-pages/regions/reapply.done LOG=<log> bash audits/area-pages/regions/tools/apply-regions.sh $(seq -f "%03g" 184 249)`, then verify 1 249.
 - (older) STOPPED 2026-12-02 ~13:20 (Claude Code killed the driver for low system memory while it sat QUEUED, holding no slot): 71 of 178 batches done = all 57 re-apply batches + r129–r142 (list: `audits/area-pages/regions/reapply.done`). Refusals: only co_flatirons (already live) + the 2 HELD ids. RESTART from the worktree root: `DONE=audits/area-pages/regions/reapply.done LOG=<log> bash audits/area-pages/regions/tools/apply-regions.sh $(seq -f "%03g" 143 249)`, then verify 1 249.
 - DB writes NEXT (started 2026-12-02 08:55): ONE combined run = the 57 re-apply batches (reapply-list) + r129–r249 (all 640 prechecked clean): `DONE=$CLAUDE_JOB_DIR/tmp/reapply.done LOG=$CLAUDE_JOB_DIR/tmp/apply2.log bash audits/area-pages/regions/tools/apply-regions.sh <reapply batches> $(seq -f "%03g" 129 249)`. When it logs ALL DONE: grep ✗ (expect only the 2 HELD ids), then `node audits/area-pages/regions/tools/verify-regions.mjs 1 249` — expected differ = the 2 held ids + any new refusal.
-- REAPPLY LIST: the r001–r128 run refused 80 entries (ids in $CLAUDE_JOB_DIR/tmp/refused-ids.txt; 72 copy-check runs, 5 SHOUTS = initialisms like SEKI/PSOM, 2 unreadable sources, rest since clean). Reworded 2026-12-02 (agents + hand): precheck now clean for 78 of 80. HELD, not written: ma_western_ma (r045) and or_central_oregon_bouldering (r067) — their source sites (climbgneiss.org, bendmagazine.com) refuse this machine, so the copy check cannot run; re-try or re-source, never --unchecked-ok blind. Two initialisms (PSOM, AFPA) were dropped from sub-area lists rather than guessed; re-check with `node audits/area-pages/regions/tools/precheck-regions.mjs --ids <file> --out hits.json <batches>` (same checks as apply, no DB), then re-run apply on their batches (apply writes only empty columns).
+- REAPPLY LIST: the r001–r128 run refused 80 entries (ids in $CLAUDE_JOB_DIR/tmp/refused-ids.txt; 72 copy-check runs, 5 SHOUTS = initialisms like SEKI/PSOM, 2 unreadable sources, rest since clean). Reworded 2026-12-02 (agents + hand): precheck now clean for 78 of 80. HELD then, WRITTEN 2026-12-25 (r1544): ma_western_ma (r045) and or_central_oregon_bouldering (r067) — their source sites (climbgneiss.org, bendmagazine.com) refuse this machine, so the copy check cannot run; re-try or re-source, never --unchecked-ok blind. Two initialisms (PSOM, AFPA) were dropped from sub-area lists rather than guessed; re-check with `node audits/area-pages/regions/tools/precheck-regions.mjs --ids <file> --out hits.json <batches>` (same checks as apply, no DB), then re-run apply on their batches (apply writes only empty columns).
 - DB writes: r001–r007 APPLIED + verified live 2026-11-26 16:19 (41/41, 0 refused). r008–r011 applied 18:34 (22 written, 2 refused → REAPPLY LIST). r008–r128 run FINISHED 2026-11-27 02:04; verified 2026-12-02: 672 of 752 match live, the 80 that differ are exactly the refusals. (apply-regions.sh restarted 15:3x, DONE=$CLAUDE_JOB_DIR/tmp/regions.done; it backs off 10 min when the DB is slow). Earlier note: the chained driver was killed by Claude Code for low system memory (2026-11-26 ~14:20) while still queued, before any write. Restart from the worktree root: `DONE=<file listing 001..006> LOG=<log> bash audits/area-pages/regions/tools/apply-regions.sh $(seq -f "%03g" 7 128)`, then grep the log for ✗, reword, re-apply, and `node audits/area-pages/regions/tools/verify-regions.mjs 7 128`. Lint with INR=<input dir> also checks coverage.

@@ -72,7 +72,7 @@ async function arcgis(url, params, cap) {
 export async function fetchActiveFires(bbox) {
   const r = await arcgis(INCIDENTS, {
     where: "IncidentTypeCategory='WF'",
-    outFields: "IncidentName,IncidentSize,PercentContained,FireDiscoveryDateTime,POOCounty,POOState,POOProtectingAgency,IncidentShortDescription,IrwinID",
+    outFields: "IncidentName,IncidentSize,PercentContained,FireDiscoveryDateTime,POOCounty,POOState,POOProtectingAgency,IncidentShortDescription,ICS209ReportDateTime,IrwinID",
     geometry: bboxParam(bbox), geometryType: "esriGeometryEnvelope", spatialRel: "esriSpatialRelIntersects",
     // `resultRecordCount` WITHOUT an order is a silent lie. The server returns an
     // arbitrary (OBJECTID-order) slice, and the UI says it is showing "the largest"
@@ -90,6 +90,7 @@ export async function fetchActiveFires(bbox) {
       acres: numOrNull(p.IncidentSize),
       contained: numOrNull(p.PercentContained),
       discovered: p.FireDiscoveryDateTime || null,
+      reported: p.ICS209ReportDateTime || null,
       county: p.POOCounty || null,
       state: (p.POOState || "").replace(/^US-/, "") || null,
       agency: p.POOProtectingAgency || null,
@@ -156,7 +157,7 @@ export const NEAR_ROUTE_KM = 100;
 export async function fetchFiresNear(lat, lng, km = NEAR_ROUTE_KM) {
   const r = await arcgis(INCIDENTS, {
     where: "IncidentTypeCategory='WF'",
-    outFields: "IncidentName,IncidentSize,PercentContained,FireDiscoveryDateTime,POOCounty,POOState,IrwinID",
+    outFields: "IncidentName,IncidentSize,PercentContained,FireDiscoveryDateTime,POOCounty,POOState,POOProtectingAgency,IncidentShortDescription,ICS209ReportDateTime,IrwinID",
     geometry: lng + "," + lat, geometryType: "esriGeometryPoint",
     distance: String(km), units: "esriSRUnit_Kilometer",
     spatialRel: "esriSpatialRelIntersects",
@@ -170,8 +171,11 @@ export async function fetchFiresNear(lat, lng, km = NEAR_ROUTE_KM) {
       acres: numOrNull(p.IncidentSize),
       contained: numOrNull(p.PercentContained),
       discovered: p.FireDiscoveryDateTime || null,
+      reported: p.ICS209ReportDateTime || null,
       county: p.POOCounty || null,
       state: (p.POOState || "").replace(/^US-/, "") || null,
+      agency: p.POOProtectingAgency || null,
+      note: p.IncidentShortDescription || null,
       lat: c[1], lng: c[0],
     };
   }).filter(f => Number.isFinite(f.lat) && Number.isFinite(f.lng))
@@ -192,7 +196,7 @@ export async function fetchFirePerimeters(bbox) {
     // contradicting the exclusion the points query makes two functions up. Dormant
     // out of burn season, which is exactly why it would have gone unnoticed.
     where: "attr_IncidentTypeCategory='WF'",
-    outFields: "attr_IncidentName,attr_IncidentSize,attr_PercentContained,attr_FireDiscoveryDateTime,attr_IrwinID",
+    outFields: "attr_IncidentName,attr_IncidentSize,attr_PercentContained,attr_FireDiscoveryDateTime,attr_ICS209ReportDateTime,attr_IrwinID",
     geometry: bboxParam(bbox), geometryType: "esriGeometryEnvelope", spatialRel: "esriSpatialRelIntersects",
     maxAllowableOffset: String(OFFSET.perimeters),
     orderByFields: "attr_IncidentSize DESC", // see fetchActiveFires — a cap without an order picks arbitrarily
@@ -204,6 +208,8 @@ export async function fetchFirePerimeters(bbox) {
       name: titleish(p.attr_IncidentName),
       acres: numOrNull(p.attr_IncidentSize),
       contained: numOrNull(p.attr_PercentContained),
+      discovered: p.attr_FireDiscoveryDateTime || null,
+      reported: p.attr_ICS209ReportDateTime || null,
       geometry: f.geometry,
     };
   });
@@ -441,20 +447,33 @@ export function firePlaces(objectives) {
 // the federal "current incidents" layer keeps fires that were never closed out, and on that day all
 // 109 of its uncontained fires had NO containment figure, 75 of them discovered more than two weeks
 // earlier (51 over 60 days: July fires in the Sierra, a 0.3-acre Wisconsin fire from 19 days before).
-// The route panel still lists them, with their age ("burning 137 days"), because an unreported fire
-// must not be flattered there; but a bell row or a phone buzz claims "this is happening now", so it
-// waits for a fire discovered in the last FIRE_ALERT_FRESH_DAYS, or one whose crews still report a
-// containment figure under 100%.
+// A bell row or a phone buzz claims "this is happening now", so it
+// waits for a fire that is CURRENT (fireIsCurrent, below).
 // And it must be a fire the panel LISTS (fireMatters) as well as paints red (fireIsClose): the panel
 // tests red only among listed fires, and the first alert rule skipped that, so on the same live run
 // three of five alerts were for LA County fires of unknown size 5.7-9.5 mi off, which the route page
 // does not show at all.
+//
+// THE FIRE MAP AND THE ROUTE PANEL USE IT TOO since 2026-12-25 (owner: "i am seeing it show up even in
+// places where it's winter"). On Christmas Day the federal "current" layer held 64 wildfires; the North
+// Cascades drew three, all 100% contained and found in July and August. NIFC drops a record after 3, 8 or 14
+// days (by size) with no EDIT, and a clerical edit counts, so last summer's fires stay all winter.
+// "Reports containment under 100%" was not proof either: Garda Falls (WA) still read 0% at 123 days, its
+// last crew report 11 days old, with no satellite heat within 25 km. So the test is now DATED: found in the
+// last FIRE_ALERT_FRESH_DAYS, or a crew status report (ICS-209) in the last FIRE_REPORT_DAYS. A fire with
+// crews on it files that daily, a monitored one about weekly. A fully contained fire is never current (Watch
+// Duty takes a fire off its map at 100% too). NOT a season test: the Marshall Fire (Colorado) was 30 December.
 export const FIRE_ALERT_FRESH_DAYS = 14;
+export const FIRE_REPORT_DAYS = 7;
 export function fireIsCurrent(f, now = Date.now()) {
-  if (f && f.contained != null && f.contained < 100) return true;
-  const d = f && f.discovered != null ? (typeof f.discovered === "number" ? f.discovered : Date.parse(f.discovered)) : NaN;
-  return Number.isFinite(d) && now - d <= FIRE_ALERT_FRESH_DAYS * 86400000;
+  if (!f || fireLevel(f) === "contained") return false;
+  const within = (v, days) => { const t = v == null ? NaN : typeof v === "number" ? v : Date.parse(v); return Number.isFinite(t) && now - t <= days * 86400000; };
+  return within(f.discovered, FIRE_ALERT_FRESH_DAYS) || within(f.reported, FIRE_REPORT_DAYS);
 }
+// Is this fire close enough to a PLACE to matter to it: the route panel's own rule (fireMatters), measured
+// from the place's edge when the place is wide. A mountain range is one point in the catalog, so without
+// `spanMi` a fire inside its far end would count as far away.
+export function fireNearPlace(f, spanMi = 0) { return fireMatters({ ...f, originMi: Math.max(0, f.originMi - (spanMi || 0)) }); }
 
 // ONE alert per EVENT for a climber, not one per place (review 2026-12-09): a Red Flag Warning over
 // twelve saved peaks, or one fire near three, was twelve or three phone pushes and as many bell rows.
@@ -591,8 +610,15 @@ export function fmtDiscovered(iso) {
   const days = Math.floor((Date.now() - t) / 86400000);
   if (days < 0) return null;
   if (days === 0) return "started today";
-  if (days === 1) return "burning 1 day";
-  return "burning " + days + " days";
+  // "Started", never "burning N days": the feed says when a fire was found, not that it burned every day since.
+  return "started " + days + (days === 1 ? " day ago" : " days ago");
+}
+
+// How old the crews' last status report is, for a fire old enough that its age says little about today.
+export function fmtReported(f, now = Date.now()) {
+  if (!f || !f.reported || (f.discovered && now - f.discovered < 2 * 86400000)) return null;
+  const days = Math.floor((now - f.reported) / 86400000);
+  return !Number.isFinite(days) || days < 0 ? null : days === 0 ? "reported today" : "last report " + days + (days === 1 ? " day ago" : " days ago");
 }
 
 // "until 11:00 PM" for a product ending today, "until Sun 6:00 AM" otherwise —
