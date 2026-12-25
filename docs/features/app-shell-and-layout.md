@@ -203,8 +203,15 @@ room for side-panel ads later. The phone app keeps its own look.
   - **Route pages** (see route-page.md): breadcrumb, facts beside a photo, and at 1280px+ the route
     map takes the rail's place (`#cm-route-rail`) instead of the widgets.
   - **Messages are two panes**: the chat icon drops the inbox down under it (*Open messages* opens the
-    page); on the page the inbox is a 280px left pane (`Inbox pane="side"`) and the conversation you
+    page); on the page the inbox is a 380px left pane (`Inbox pane="side"`, `MSG_LIST_W`) and the conversation you
     pick opens to its right, the inbox staying open; *Choose a conversation* fills the right until then.
+    The two panes span the whole block, side panel and rail included (`wideMessages` in
+    `lib/wideLayout.js`; owner 2026-12-24, "you can't see what is what"): the panel, the rail, the footer and
+    the strip's ← step out, and a full-screen page opened there (Archived chats) covers the
+    conversation, not the list. The open chat's row is outlined in blue in the list, and a bubble is at most 560px
+    wide. Rows carry no hover Archive / Delete column: it held ~156px beside every row and left a name one
+    letter wide; each row's **⋯** does both. `scripts/oneoff/probe-desktop-messages.mjs` walks it signed in as
+    an invented climber with chats (no database).
   - **The Climbs tab shows its regions as a grid** of cards with their climb counts (the countries
     as buttons when there are two or more) instead of two dropdowns; **Groups** lists its group
     cards three across, each under a cover band (App's `groupBand`: a colour chosen from the group's name, and its initial — groups have no cover photo), and the *Your groups* view's rows two per row (its banded tiles went with For you in the 2026-12-02 Groups redesign). Partner and crew cards are long, so they stay one per row.
@@ -458,7 +465,7 @@ follows the page like the rail, and the wheel over it scrolls the page.
 - **The desktop website is walked** (2026-10-28): `check:overflow` takes `--width`, and CI runs it at 1280px as well as 390px, so a desktop screen that scrolls sideways fails a check.
 - **Small controls are easier to hit** (owner note 2026-10-28, "Some clicks links are small"): a touch that lands on nothing goes to the nearest small control within 44px (`lib/tapSlop.js`, installed in `main.jsx`); dropdowns are 44px tall, the waypoint map picker's layer buttons 34px, the fire map's layer chips and the Reports condition rows 36px, and sign-in's text links have a bigger touch box (`TEXT_TAP`). Measured with `scripts/oneoff/probe-tap-targets.mjs`.
 - **The sign-in look, app-wide** (owner, 2026-10-24): header glow, branded Home banner and Menu header, plain top-right icons, one chevron, one-line header text, Logbook sort & filter folded, Climbs regions as cards on a phone.
-- **Narrower desktop** (owner, 2026-10-22): 640px column, action buttons sized to their label, Messages pane 280px.
+- **Narrower desktop** (owner, 2026-10-22): 640px column, action buttons sized to their label, Messages pane 280px (380px since 2026-12-24).
 - **Desktop phase 4e**: chats in the right rail (`RailChats` in `lib/DesktopShell.jsx`).
 - **Desktop phase 4b**: the Calendar's month view (`MonthGrid`).
 - **Desktop phase 2c**: Climbs region grid, two-per-row Groups lists, two-pane Messages with a chat drop-down; the footer's Shortcuts column and the sidebar's Profile row removed (owner).
