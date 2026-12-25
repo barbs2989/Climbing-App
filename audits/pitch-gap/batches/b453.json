@@ -221,25 +221,6 @@
     "notes": "Go right and follow the left-facing corner to a ledge, which ends the steep climbing about 40 feet short of the top."
    }
   ],
-  "rappel_detail": [
-   {
-    "n": 1,
-    "lengthM": 38,
-    "anchor": "2 pitons and a stopper",
-    "station": "About 25 feet north along a flat ledge from where pitch 4 ends"
-   },
-   {
-    "n": 2,
-    "lengthM": 38,
-    "anchor": "slung horn",
-    "notes": "Down and a little to skier's right."
-   },
-   {
-    "n": 3,
-    "lengthM": 44,
-    "notes": "To the ground at the saddle."
-   }
-  ],
   "review": {
    "confidence": "high",
    "sources": [
@@ -248,7 +229,7 @@
    "source_texts": {
     "https://www.mountainproject.com/route/112100448": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_west_face_lewis_direen_variation.txt"
    },
-   "changed": "Four pitches in metres; rappel table from the three stated anchors.",
+   "changed": "Four pitches in metres; rappel table from the three stated anchors. Rappel table removed: 38, 38 and 44 m drops need more than one rope (one-rope rule).",
    "pitch_count_found": 4,
    "other_findings": "none"
   }
