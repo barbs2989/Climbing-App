@@ -1381,3 +1381,34 @@ Trap: the first version ended at the FIRST summit, so the Three Sisters traverse
 - The rule itself is `gainLossFindings` in `scripts/lib/itinerary-gain-loss.mjs`; the audit reads each plan's versions too,
   and `scripts/oneoff/apply-trip-plans-versions-2026-12-24.mjs` refuses to write a version that breaks it.
 - Selftest: `node scripts/audit-itinerary-gain-loss.mjs --selftest`.
+
+## Every section prints the same time, distance, gain and drop: `check:trip-figures-match` (2026-12-25)
+
+Owner, on Pervertical Sanctuary: TRIP PROFILE read *Walk to Chasm Lake, 4.2 mi, 2,355 ft, 3.3 hr* and Full trip time
+read Approach N/A with neither walk in its total. Then: "make it a rule that they always have to match ... anything
+with timing has to match ... for everything ... distance too ... elevation gain and loss too."
+
+**The rule.** A figure for one stretch of a route has ONE source, and every section reads it:
+- times come from `planTimes()`; TRIP PROFILE shares them out by leg, it does not time a second total;
+- distance, gain and drop come from the route's own figures (`tripLegGeometry()`), and the legs are a split of them;
+- where the only figures are the waypoints' own (a partial profile: the walk to a lake or the base), `planTimes()`
+  reads the profile's sum (`statedWalkH0()` in lib/tripProfile.js) as the floor of its approach and of its walk out.
+
+**What it pins**, on eleven synthetic routes at three pace/pack/party settings (186 assertions): an out and back's
+way up is the time to the summit and its way down the descent, with the route's own distance, gain and drop, and the
+leg card (which the route sheet reads) prints the same strings; a partial profile's walk in IS the Approach when no
+approach time is published and never exceeds it when one is, the walk back never exceeds the Descent, and Full trip
+time and the profile print the same hours with the place named; a loop's *Whole way up* is the time to the summit;
+Total trip is the sum of its tiles.
+
+**Measured before the fix** (catalog snapshot, 2026-12-25, no DB): 2,232 routes carry waypoints. 755 out-and-back
+profiles agreed on all four figures already. 906 of 939 partial profiles timed a walk Full trip time lacked. 16 of 19
+loops and traverses printed their own way-up time beside a different time to the summit. After: 0 on all three.
+
+**What it cannot see.** Numbers written inside PROSE (an approach paragraph saying "about 2,400 ft" beside pins that
+give 2,355) are not read; that is a data audit, not a render rule. A partial profile beside a PUBLISHED approach time
+longer than the walk (29 routes) is allowed: the approach runs past the last stated waypoint. The multi-day table
+reads the same `planTimes()` but is not asserted here.
+
+**Injection-tested** by hand: removing the floor in planTimes fails 36 of 186; turning off the loop's shared time
+fails 6.
