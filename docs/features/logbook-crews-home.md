@@ -110,6 +110,10 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   published list** since the same day: it had been derived from catalog elevations, which put 9 non-Bulgers on it and left 9 Bulgers
   off (`research-data/list-pages-2026-11-26/bulgers-reconciled.json`). `audit:list-pages` measures whether each list climb's route
   page is full.
+  **Discipline Quiver** (`quiver`) is one finished climb in each of `QUIVER_DISCS` (`ClimbMatchCore.jsx`: the ten disciplines the catalog files a climb
+  under), counted by `challengeKeys`. Until 2026-12-25 it read the disciplines off the seed `ROUTES`, empty on the live app, so it said "3 / 0".
+  The scope chips on the lists panel are only the scopes a list on it has. A Fifty Classics row whose catalog read is out or failed
+  says *Loading…* or *Couldn’t load* (`_wait`), never *Not in the catalog yet*.
   `Challenges` (`src/components/Challenges.tsx`) has three parts: personal challenges, curated lists, badges.
   On a curated list's page each climb is its own box: a rounded `C.border` outline, the fill alternating `C.surface` / `C.rowAlt` row by row (owner, 2026-12-02; `rowAlt` added so the two shades are 1.3:1 apart — `card`/`surface` were 1.07:1, too faint to see). Each row carries `data-list-row`, which `check:challenge-rows` finds it by.
   **One heading, and the full list is a dropdown** (owner, 2026-12-25): one row reads *Challenges & Lists · 2026* (`MeH` in `Challenges`, on
@@ -118,7 +122,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   (*Closest to done*, or *Start with these* when nothing is started); open, it lists every row by group in their place.
   **Personal challenges count THIS CALENDAR YEAR** (owner 2026-11-23, starting again on January 1; lists and badges count all time).
   Every count comes from ONE helper, `challengeStats(logs, routeById, {year})` over `challengeKeys(log, route)` in core, which `useBadges`
-  also reads, so a row and its badge cannot disagree. Each row is a LADDER showing its next unreached tier. Groups:
+  also reads, so a row and its badge cannot disagree. Each row is a LADDER showing its next unreached tier, with the tier just passed under it (*✓ 25 reached*). Groups:
   *Volume* (climbs 25/50/100/200, pitches 100/300/500/1,000, pitches in one day 5/10/20/30, problems in one day 5/10/20, days
   25/50/100, weekends 10/20/40, months 6/9/12, winter days (Dec-Feb) 5/10/25); *Disciplines* (different climbs 25/50/100, disciplines
   3/4/5, then one row per discipline the climber has EVER logged: sport, trad, top rope 25/50/100, problems 50/100/250, ice or mixed
@@ -144,7 +148,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   first step. The set: crag sends (sport, trad, top-rope, boulder, aid; different routes) 50/100/250/500; alpine summits (alpine,
   mountaineering, scrambling) 10/25/50/100, counting ONLY a log ticked *Summit*; ice & mixed 10/25/50; pitches 100/500/1,000;
   a 6/12/24-month logging streak (`monthRuns`); 50/100 climbs in one calendar year (`yearCounts`); Onsight ace (10 onsights or
-  flashes); All-rounder (5 disciplines); since 2026-11-23, on `challengeKeys` like the Challenges rows: problems 50/100/250/500,
+  flashes) and All-rounder (5 disciplines), both on `challengeKeys`, so an alpine climb counts once summited; since 2026-11-23, on `challengeKeys` like the Challenges rows: problems 50/100/250/500,
   sport 50/100/250, trad 25/50/100, multipitch 10/25/50, different climbs 100/250/500, days out 100/250/500, areas 25/50/100,
   states 5/10/25, partners 10/25/50; and one *finisher* badge per curated list. No badge for a
   first send, a single peak or a vouch. A PEAK list (Bulgers, 14ers, ADK 46, SPS…) counts a peak only when the climber stood on it:

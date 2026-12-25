@@ -2541,7 +2541,7 @@ function pitchesClimbed(logs,routeById){var NOPITCH={Attempt:1,"Turned around":1
    A ROUTE counts once it is finished: a Send-style tick (the same words as routeCompleted), or, for alpine, mountaineering and scrambling, a summit (summitedLog), the rule the summit badge uses (owner 2026-10-22).
    `fam` groups catOf's disciplines as the rows do: ice and mixed are one row; alpine, mountaineering and scrambling are the summit row. Grades are kept for the crag disciplines and ice / mixed, whose grade_num is one scale each (lib/grade.js). */
 const CH_FAM={sport:"sport",trad:"trad",toprope:"toprope","top-rope":"toprope",bouldering:"bouldering",ice:"icemixed",mixed:"icemixed",aid:"aid",alpine:"summit",mountaineering:"summit",scrambling:"summit"},CH_GRADED={sport:1,trad:1,toprope:1,bouldering:1,ice:1,mixed:1};
-function challengeKeys(l,r){if(!l||l.scoutOnly||l.tickType==="Conditions")return null;var pk=(l.partners&&l.partners.length)?l.partners.map(function(n){var s=String(n||"").trim().toLowerCase();return s?"n:"+s:null;}):(l.partnerIds||[]).map(function(id){return id!=null&&id!==""?"i:"+id:null;});var k={day:_logDay(l),partners:pk.filter(Boolean),area:null,state:null,fam:null,pitched:false,route:null,multi:null,grade:null,disc:null,style:null,led:false,long:false,classic:false,letter:null};if(!r)return k;k.area=r.mountainId!=null?String(r.mountainId):null;k.state=routeLoc(r).state||null;var c=catOf(r);k.fam=CH_FAM[c]||null;var p=parseInt(r.pitches,10)||0;k.pitched=p>=2;var fin=k.fam==="summit"?summitedLog(l):isCompletedTick(l.tickType,l.stars);if(!fin)return k;k.route=String(r.id);if(p>=2)k.multi=k.route;/* What the climb WAS (2026-12-25), for the style and variety challenges: an onsight or a flash; led (a Lead tick, or a style only a leader has -- a boulder is never led); 5 or more pitches; on a state's classics or the Fifty Classics; the first letter of its name, past a leading "The". */k.disc=c;k.style=l.tickType==="Onsight"||l.tickType==="Flash"?"onsight":null;k.led=c!=="bouldering"&&(l.tickType==="Lead"||l.tickType==="Onsight"||l.tickType==="Flash"||l.tickType==="Redpoint");k.long=p>=5;k.classic=routeInList(r,"state_classics")||routeInList(r,"fifty");var lt=String(r.name||"").replace(/^the\s+/i,"").normalize("NFD").charAt(0).toUpperCase();if(/[A-Z]/.test(lt))k.letter=lt;var gk=c==="top-rope"?"toprope":c;if(CH_GRADED[gk]){var n=gradeNumFor(r.grade,gk);if(n!=null)k.grade={disc:gk,n:n,grade:displayGrade(r)||String(r.grade)};}return k;}
+function challengeKeys(l,r){if(!l||l.scoutOnly||l.tickType==="Conditions")return null;var pk=(l.partners&&l.partners.length)?l.partners.map(function(n){var s=String(n||"").trim().toLowerCase();return s?"n:"+s:null;}):(l.partnerIds||[]).map(function(id){return id!=null&&id!==""?"i:"+id:null;});var k={day:_logDay(l),partners:pk.filter(Boolean),area:null,state:null,fam:null,pitched:false,route:null,multi:null,grade:null,disc:null,style:null,led:false,long:false,classic:false,letter:null};if(!r)return k;k.area=r.mountainId!=null?String(r.mountainId):null;k.state=routeLoc(r).state||null;var c=catOf(r);k.fam=CH_FAM[c]||null;var p=parseInt(r.pitches,10)||0;k.pitched=p>=2;var fin=k.fam==="summit"?summitedLog(l):isCompletedTick(l.tickType,l.stars);if(!fin)return k;k.route=String(r.id);if(p>=2)k.multi=k.route;/* What the climb WAS (2026-12-25), for the style and variety challenges: an onsight or a flash; led (a Lead tick, or a style only a leader has -- a boulder is never led); 5 or more pitches; on a state's classics or the Fifty Classics; the first letter of its name, past a leading "The". */k.disc=c;k.style=l.tickType==="Onsight"||l.tickType==="Flash"?"onsight":null;k.led=c!=="bouldering"&&(l.tickType==="Lead"||l.tickType==="Onsight"||l.tickType==="Flash"||l.tickType==="Redpoint"||l.tickType==="Pinkpoint");k.long=p>=5;k.classic=routeInList(r,"state_classics")||routeInList(r,"fifty");var lt=String(r.name||"").replace(/^the\s+/i,"").normalize("NFD").charAt(0).toUpperCase();if(/[A-Z]/.test(lt))k.letter=lt;var gk=c==="top-rope"?"toprope":c;if(CH_GRADED[gk]){var n=gradeNumFor(r.grade,gk);if(n!=null)k.grade={disc:gk,n:n,grade:displayGrade(r)||String(r.grade)};}return k;}
 /* The Saturday of the weekend a "YYYY-MM-DD" day falls on; null for a weekday. Worked in UTC, so the device's time zone cannot move the day. */
 function _weekendOf(day){var t=Date.parse(day+"T00:00:00Z");if(isNaN(t))return null;var w=new Date(t).getUTCDay();return w===6?day:w===0?new Date(t-864e5).toISOString().slice(0,10):null;}
 /* UNFINISHED BUSINESS: a climb logged and not finished, then finished on a LATER day. `done` counts the ones whose first finish falls in `year` (any year without one); `open` the climbs tried and never finished. */
@@ -2675,6 +2675,8 @@ function notifTarget(n){
 /* The tick lists' rosters load on their own, after the first screen (lib/lists.js). Asking for them starts the load; the screen redraws when they land. */
 /** @returns {"ready"|"loading"|"failed"} */
 function useRosters(){const st=useSyncExternalStore(onRosters,rostersState,rostersState);useEffect(()=>{loadRosters().catch(()=>{});},[]);return st;}
+/* Every discipline a climb can be filed under (hiking is not one), in the order the area page lists them. */
+const QUIVER_DISCS=["sport","trad","toprope","bouldering","aid","ice","mixed","alpine","mountaineering","scrambling"];const _discKey=d=>d==="top-rope"?"toprope":d;
 function useCuratedLists(logs,routeById){
   const rosters=useRosters();
   const listedQ=useRoutesWithLists();
@@ -2684,7 +2686,10 @@ function useCuratedLists(logs,routeById){
   const homeName=((statesQ.data||[]).find(s=>s.path===homePath)||{}).name||null;const stateClassicsQ=useStateClassics(homePath);
   const done=Array.from(new Set(logs.map(l=>l.routeId))).filter(id=>routeCompleted(id,logs));const got=id=>done.includes(id);
   const uniq=done.map(id=>routeById?routeById(id):ROUTES.find(r=>r.id===id)).filter(Boolean);
-  const discsSent=Array.from(new Set(uniq.map(r=>catOf(r))));const allDiscs=Array.from(new Set(ROUTES.map(r=>catOf(r))));
+  
+  /* THE QUIVER'S DISCIPLINES are the ones the catalog files a climb under (QUIVER_DISCS). They were read off the seed ROUTES, which is empty on
+     the live app, so the card read "3 / 0" to every real climber. Sent is challengeKeys' rule, the one the Disciplines challenge reads. */
+  const allDiscs=QUIVER_DISCS;const _sentD={};logs.forEach(l=>{const k=l&&challengeKeys(l,routeById?routeById(l.routeId):ROUTES.find(r=>r.id===l.routeId));if(k&&k.route&&k.disc)_sentD[_discKey(k.disc)]=1;});const discsSent=allDiscs.filter(d=>_sentD[d]);
   /* Membership is resolved through lib/lists.js, not by === on the key. The catalog spells these
      lists differently from the challenge keys — the Fifty Classics routes are tagged
      "fifty_classics" while this asks for "fifty", and the Bulger peaks carry whole sentences
@@ -2720,7 +2725,7 @@ function useCuratedLists(logs,routeById){
   /** @type {import("./src/components/Challenges.tsx").ChallengeList[]} — contextual typing keeps `quiver:true` a literal, so Challenges.tsx can tell the roster lists from the quiver one. */
   const lists=[
     {key:"classics",icon:"award",label:!homeName?"Regional Classics":"Classics of "+homeName,col:C.amber,scope:"State",blurb:!homeName?undefined:"The best-loved climbs in "+homeName+", every discipline",routes:classicRoutes},
-    {key:"quiver",icon:"target",label:"Discipline Quiver",col:C.blue,scope:"Your region",quiver:true},
+    {key:"quiver",icon:"target",label:"Discipline Quiver",col:C.blue,scope:"Anywhere",blurb:"One climb in every discipline",quiver:true},
     {key:"bulgers",icon:"mountain",label:"The Bulgers",col:C.teal,scope:"State",total:100,blurb:"Washington’s 100 highest peaks",routes:peakObjectives("bulgers")||inList("bulgers"),doneBy:peakDone},
     {key:"co14",icon:"mountain",label:"Colorado 14ers",col:C.red,scope:"State",total:52,blurb:"Colorado peaks over 14,000 ft",routes:peakObjectives("co14")||inList("co14"),doneBy:peakDone},
     {key:"co_cent",icon:"mountain",label:"Colorado Centennials",col:C.teal,scope:"State",total:99,blurb:"Colorado's 100 highest ranked peaks",routes:peakObjectives("co_cent")||inList("co_cent"),doneBy:peakDone},
@@ -2741,7 +2746,7 @@ function useCuratedLists(logs,routeById){
      "West Ridge" four times and "East Ridge" four times with no peak, printed "null" where a grade was missing, and
      sorted by a seed-only drive time. Each roster entry names its catalog row (lib/lists.js), so a row now reads
      "Liberty Ridge" over "Mount Rainier · Washington", numbered as Steck & Roper number it. */
-  const fiftyRoutes=()=>{const pool=listedRoutes.concat(uniq);return fiftyClassics().filter(e=>e.id&&!e.closed).map(e=>{const row=pool.find(r=>r.id===e.id);return Object.assign({},row||{discipline:null,grade:null},{id:e.id,name:e.route,_sub:e.peak+" · "+e.region,_n:e.n,_noOpen:!row});});};
+  const fiftyRoutes=()=>{const pool=listedRoutes.concat(uniq);return fiftyClassics().filter(e=>e.id&&!e.closed).map(e=>{const row=pool.find(r=>r.id===e.id);return Object.assign({},row||{discipline:null,grade:null},{id:e.id,name:e.route,_sub:e.peak+" · "+e.region,_n:e.n,_noOpen:!row,/* No row in hand is not "not in the catalog" while the read is out or has failed. */_wait:row?null:listedQ&&listedQ.isError?"failed":listedQ&&listedQ.isPending&&listedQ.fetchStatus!=="idle"?"loading":listedQ&&listedQ.fetchStatus==="paused"?"failed":null});});};
   const fiftyL=lists.find(L=>L.key==="fifty");if(fiftyL)fiftyL.routes=fiftyRoutes();
   /* d of t for one list, the same arithmetic the Logbook card draws. A peak list supplies its own test: `got(id)` matches a LOGGED ROUTE id, and a peak objective carries an AREA id, so the default would count zero forever. */
   const listProgress=L=>{const d=L.quiver?discsSent.length:L.routes.filter(L.doneBy||(r=>got(r.id))).length;const t=L.total||(L.quiver?allDiscs.length:L.routes.length);return {d:d,t:t,pct:t?Math.round(d/t*100):0,cpl:!!(t&&d>=t)};};
@@ -2773,18 +2778,17 @@ function useBadges(logs,routeById){
   /* Alpine, mountaineering and scrambling count only when the climber logged the SUMMIT (owner, 2026-10-22): an alpine route also takes Lead or Follow, which does not say they topped out. */
   const summit=firstBy((l,r)=>!!r&&summitedLog(l)&&!!SUMMIT_CATS[catOf(r)],l=>l.routeId);
   const ice=firstBy((l,r)=>!!r&&done(l)&&!!ICE_CATS[catOf(r)],l=>l.routeId);
-  const onsight=firstBy(l=>l.tickType==="Onsight"||l.tickType==="Flash",l=>l.routeId);
-  const discs=firstBy((l,r)=>!!r&&done(l),(l,r)=>catOf(r));
-  const months=monthRuns(logs),years=yearCounts(logs);
+      const months=monthRuns(logs),years=yearCounts(logs);
   const pitches=pitchesClimbed(logs,routeById);
   /* The earliest dated log per key, keys from challengeKeys: the same counting the Challenges rows use. */
   const firstKey=pick=>{const m={};logs.forEach(l=>{if(!l)return;const k=challengeKeys(l,rOf(l.routeId));if(!k)return;const d=_logDay(l);(pick(k)||[]).forEach(key=>{if(key==null)return;if(!(key in m)||(d&&(!m[key]||d<m[key])))m[key]=d;});});return m;};
+  /* The same rule as the Challenges rows: an alpine climb counts once summited. */const onsight=firstKey(k=>k.style==="onsight"?[k.route]:[]),discs=firstKey(k=>k.route&&k.disc?[_discKey(k.disc)]:[]);
   const pitchOn=tgt=>{let a=0;for(const l of logs.filter(_logDay).slice().sort((x,y)=>_logDay(x).localeCompare(_logDay(y)))){a+=pitchesClimbed([l],routeById);if(a>=tgt)return _logDay(l);}return null;};
   const vals=m=>Object.keys(m).map(k=>m[k]);
   const T=(key,fam,icon,label,desc,cur,tgt,on)=>({key,fam,icon,label,desc,cur,tgt,got:cur>=tgt,on:cur>=tgt?on(tgt):null});
   const ladder=(fam,icon,m,steps,label,desc)=>steps.map(t=>T(fam+t,fam,icon,label(t),desc(t),Object.keys(m).length,t,x=>_nthDate(vals(m),x)));
   const badges=[
-    ...ladder("crag","award",crag,[50,100,250,500],t=>t+" crag sends",t=>"Send "+t+" different sport, trad, top-rope or boulder climbs"),
+    ...ladder("crag","award",crag,[50,100,250,500],t=>t+" crag sends",t=>"Send "+t+" different sport, trad, top-rope, boulder or aid climbs"),
     ...ladder("summit","mountain",summit,[10,25,50,100],t=>t+" alpine summits",t=>"Summit "+t+" different alpine, mountaineering or scrambling routes"),
     ...ladder("ice","snowflake",ice,[10,25,50],t=>t+" ice & mixed",t=>"Climb "+t+" different ice or mixed routes"),
     ...[100,500,1000].map(t=>T("pitch"+t,"pitch","link",(t===1000?"1,000":t)+" pitches","Climb "+(t===1000?"1,000":t)+" pitches",pitches,t,pitchOn)),
