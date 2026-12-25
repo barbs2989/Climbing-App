@@ -91,7 +91,7 @@ try {
   const pSeesInv = rows(await p(`group_members?group_id=eq.${G}&user_id=eq.${X.id}&select=status`));
   ok("a plain member cannot see who was INVITED", pSeesInv.length === 0, JSON.stringify(pSeesInv));
   const anonSeesInv = rows(await anon(`group_members?group_id=eq.${G}&select=user_id,status`));
-  ok("signed-out, a public group's roster lists ACTIVE rows only", anonSeesInv.length === 3 && anonSeesInv.every((r) => r.status === "active"), JSON.stringify(anonSeesInv.map((r) => r.status)));
+  ok("signed-out, a public group's roster is not readable at all (members only since 0318)", anonSeesInv.length === 0, JSON.stringify(anonSeesInv.map((r) => r.status)));
   const mSeesInv = rows(await m(`group_members?group_id=eq.${G}&user_id=eq.${X.id}&select=status`));
   ok("a moderator sees the invitation they act on", mSeesInv.length === 1, JSON.stringify(mSeesInv));
   const undoInv = await m(`group_members?group_id=eq.${G}&user_id=eq.${X.id}&status=eq.invited`, { method: "DELETE" });

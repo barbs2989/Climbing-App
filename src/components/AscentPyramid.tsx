@@ -1,3 +1,4 @@
+import { SCALE_LABELS } from "../../lib/discLabels.js";
 import { NOT_A_COMPLETION } from "../../lib/ticks.js";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { C, CAT, ROUTES, catOf, rDiscs, routeGradeSystem } from "../../ClimbMatchCore.jsx";
@@ -35,7 +36,7 @@ export interface AscentPyramidProps {
 export default function AscentPyramid({logs,pyramid,routeById,emptyMsg}: AscentPyramidProps){
   /* `CAT` keyed by discipline. Read HERE, at render time, never at module scope: core imports this component back (FullProfile renders it). */
   const cats: Record<string, { label?: string; color?: string }>=CAT;
-  const SYSUMBR: Record<string, string>={yds:"Roped climbing",v:"Bouldering",class:"Peaks & scrambles",wi:"Ice",m:"Mixed",aid:"Aid"};
+  const SYSUMBR: Record<string, string>=SCALE_LABELS;
   const SORD=["yds","v","class","wi","m","aid"];
   const ord=(sys: string,g: string)=>{if(sys==="yds"){const mm=g&&g.match(/5\.(\d+)([a-d]?)/);return mm?parseInt(mm[1])+(mm[2]?("abcd".indexOf(mm[2])+1)/4:0.5):0;}const m=g&&g.match(/\d+/);return m?parseInt(m[0]):0;};
   /* One category per STYLE, not per rank. The bar used to take one colour from the best tick at a

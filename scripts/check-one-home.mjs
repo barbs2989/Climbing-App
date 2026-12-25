@@ -19,6 +19,13 @@ const RULES = [
   { what: "the month names", home: "lib/months.js", use: "MONTHS_SHORT / MONTHS_LONG", copy: /"January",\s*"February"|"Jan",\s*"Feb"/, allow: [] },
   { what: "how a stored day is written for a climber", home: "ClimbMatchCore.jsx", use: 'dayText(day, "day" | "weekday" | "full" | "long" | "dow" | "dowLong")',
     copy: /new Date\([^()]*\+ ?"T12:00(:00)?Z?"\)\.toLocaleDateString\(DLOCALE,/, holds: /function dayText\(/, allow: [] },
+  { what: "who is signed in", home: "lib/sessionUid.js", use: "sessionUid()",
+    copy: /auth\.get(Session|User)\(\)/,
+    // the session itself, a token, or a read that must fail loudly when the session cannot be read: not just the id
+    allow: ["lib/db-moderation.js", "lib/db-search.js", "lib/GpsSubmissionModal.jsx", "src/AuthContext.tsx", "lib/auth.js"] },
+  { what: "which season a month falls in", home: "lib/seasonName.js", use: "seasonOfMonth / seasonName", copy: /<= ?[45] ?\? ?"[sS]pring"/, allow: [] },
+  { what: "what a grade scale is called", home: "lib/discLabels.js", use: "SCALE_LABELS", copy: /yds: ?"Roped climbing"/, allow: [] },
+  { what: "who may be listed on the partner search (nobody blocked, never yourself)", home: "lib/PartnerSearch.jsx", use: "_mayList", copy: /_mayList=function/, allow: [], once: /_blockedIds\.has\(String\(p\.id\)\)/ },
 ];
 
 let bad = 0;
@@ -37,6 +44,9 @@ for (const f of files) {
 }
 // each rule still has its home, holding what it is home to
 for (const r of RULES) if (!(r.holds || r.copy).test(fs.readFileSync(r.home, "utf8"))) fail(r.home + " no longer holds " + r.what);
+
+// ...and inside its own file the rule is not written out a second time
+for (const r of RULES) if (r.once && r.once.test(fs.readFileSync(r.home, "utf8"))) fail(r.home + " writes out " + r.what + " again beside its own test. Use " + r.use + ".");
 
 // the distance itself: one degree of latitude, both ways of giving a point, and a known pair
 const near = (a, b, tol, what) => { if (!(Math.abs(a - b) <= tol)) fail(what + ": " + a + ", expected " + b); };

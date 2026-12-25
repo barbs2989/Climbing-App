@@ -26,6 +26,7 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
 5. Done 2026-12-24 (the retired scripts that could still write stop at their first line; the listed leftovers are gone).
 6. Done 2026-12-24 (the sample climbers, crews and groups are out of the code, with the switch that turned them on).
 7. Done 2026-12-24 (every save in `ClimbMatch.jsx` goes through one helper, `lib/save.js`; components still carry their own).
+8. Done 2026-12-24 (distance, unit factors, finished ticks, peak heights, dates, seasons and who is signed in each have one home; `check:one-home` holds them).
 9. Done 2026-12-24 (one command merges or deletes a climb or area and asks the database what points at it). A further
    step still needs your yes: a rule in the database that refuses such a delete while climbers' rows point at it.
 10. Done 2026-12-24 (one data-job helper, undo files in `records/undo/`, log files no longer committed). A further step
@@ -33,27 +34,11 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
 11. Done 2026-12-24 (`npm run gen:schema` also writes every live function and trigger into `SUPABASE_FUNCTIONS.sql`).
 13. Done 2026-12-24 (the 61 indexes were a real cost: 51 dropped, 10 kept because other audits need them).
 
-What is left is the projects, starting with one home for each rule. The largest job, breaking up `App`, is last and needs your decision.
+What is left is the guards' shared tools and the items under it. The largest job, breaking up `App`, is last and needs your decision.
 
 ---
 
 ## Group 2: worth a project each
-
-### 8. One home for each rule and fact
-
-The same rule is written out in several places, and the copies have started to differ:
-
-- **"Which season is this month"** is written three times; the discipline label four times over three tables.
-- **"Who is signed in":** a helper exists and is used 7 times; the long form is written out 23 times.
-- **"Not blocked, and not me"** (a safety rule) is repeated 9 times in the partner search.
-- **"Is this a crag climb?"** was decided twice on the route page, and the two disagreed (one test since 2026-12-24).
-- **The route finder's filter list** was typed in four places, one of them short (one list since 2026-12-24).
-
-**Why it matters:** two heights for one peak, or a distance that differs by screen, is what a climber sees
-when copies drift. **Done looks like:** one function or one table for each, imported everywhere; the guard for
-units (`check:units`) then has one place to watch. **Size:** medium, in small independent steps.
-**Risk:** low per step. **Can start now.**
-**Note item:** Give the season of a month, "who is signed in" and "not blocked, and not me" one home each.
 
 ### 12. The guards: shared tools, checks that can fail, and saying what was not checked
 
