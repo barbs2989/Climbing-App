@@ -1,3 +1,4 @@
+import { FT_PER_M } from "./unitFactors.js";
 import { useEffect, useRef, useState } from "react";
 import { SOLID_LEDGE } from "./buttonStyles.js";
 import { createPortal } from "react-dom";
@@ -62,7 +63,7 @@ export default function DrawRouteView({ route, mtn, onClose, onSuggest }) {
         if (e.length !== sp.length) throw new Error("elevation shape");
         let gain = 0, loss = 0;
         for (let i = 1; i < e.length; i++) { const d = e[i] - e[i - 1]; if (d > 0) gain += d; else loss -= d; }
-        if (live) setProf({ key: key, gain: gain * 3.28084, loss: loss * 3.28084 });
+        if (live) setProf({ key: key, gain: gain * FT_PER_M, loss: loss * FT_PER_M });
       }).catch(function () { if (live) setProf({ key: key, error: true }); });
     }, 600);
     return function () { live = false; clearTimeout(t); };

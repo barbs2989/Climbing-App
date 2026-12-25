@@ -4,7 +4,8 @@ import { C, WP_COLORS, WP_STYLE, WpIcon, uDistMi, uElev, wpDivIcon, wpIconHtml, 
 import { BaseLayerToggle, LocateButton, addTileCredit, useCreditLift, applyBaseLayer, baseTileLayer, fitZoomToLayer, layerSharpZoom, loadLeaflet, useFollowMe, useOverlays } from "../../lib/mapKit";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "../../lib/popupChrome.js";
 import { splitAtSummit, trackIsJustTheWaypoints } from "../../lib/track.js";
-import { mapAnchor, metres } from "../../lib/mapAnchor.js";
+import { mapAnchor } from "../../lib/mapAnchor.js";
+import { metresBetween } from "../../lib/geo.js";
 
 const Route3DView = lazy(() => import("../../lib/Route3DView.jsx"));
 
@@ -142,7 +143,7 @@ export default function GPXMap({pts,waypoints,peakCoord,emptyPinType,endpointLab
      of the peak. The Ptarmigan Traverse ends at a road and drew a summit there (2026-12-16 walk); anywhere else the
      end is where the recording stops, and the line shows that without a pin. */
   const trackEnd=track?track[track.length-1]:null;
-  const endAtSummit=!!trackEnd&&!!pk&&metres([Number(trackEnd[0]),Number(trackEnd[1])],[Number(pk.lat),Number(pk.lng)])<=300;
+  const endAtSummit=!!trackEnd&&!!pk&&metresBetween([Number(trackEnd[0]),Number(trackEnd[1])],[Number(pk.lat),Number(pk.lng)])<=300;
   const finishPin=!!trackEnd&&!anchorPt&&(ep.finishLabel!=="Summit"||endAtSummit)&&!nearWp(trackEnd)&&!hasWpType("Summit","Topout",ep.finishLabel);
   /* The point the Snow layer lists satellite passes for: the peak, else the track's start, else the first placed pin. */
   const snowAt=(()=>{if(pk)return {lat:pk.lat,lng:pk.lng};if(track)return {lat:track[0][0],lng:track[0][1]};const w=(waypoints||[]).find(placed);return w?{lat:w.lat,lng:w.lng}:null;})();

@@ -1,8 +1,10 @@
+import { KM_PER_MI } from "../../lib/unitFactors.js";
+import { metresBetween } from "../../lib/geo.js";
 import { uImp, wpPlaced, wpType, C, ROUTE_GAP, renderProse, proseHasMarkup } from "../../ClimbMatchCore.jsx";
 import { _shortDist } from "../../lib/shortDist.js";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { USE_DB } from "../../lib/supabase";
-import { pendingBaseCheckins, savePendingBaseCheckins, acquireBaseFix, distM, baseCheckinMessage, headingFromOrientation, smoothHeading, baseGuide, relativeBearing, bearingDeg, BASE_CONFIRM_MIN, BASE_CHECKIN_POINTS, turnWord } from "../../lib/baseCheckin";
+import { pendingBaseCheckins, savePendingBaseCheckins, acquireBaseFix, baseCheckinMessage, headingFromOrientation, smoothHeading, baseGuide, relativeBearing, bearingDeg, BASE_CONFIRM_MIN, BASE_CHECKIN_POINTS, turnWord } from "../../lib/baseCheckin";
 import { checkInAtRouteBase, withdrawBaseCheckin } from "../../lib/db";
 import { EMPTY_ARR } from "../../lib/emptyArr.js";
 import { declinationDeg } from "../../lib/declination";
@@ -63,7 +65,7 @@ export interface BaseCheckinPanelProps {
 }
 
 /* A distance in the climber's units, switching to mi/km past a kilometre so "1,998 m" reads as "1.2 mi". */
-function _baseDist(m: number){return m>=1000?(uImp()?((m/1609.34).toFixed(1)+" mi"):((m/1000).toFixed(1)+" km")):_shortDist(m);}
+function _baseDist(m: number){return m>=1000?(uImp()?((m/1000/KM_PER_MI).toFixed(1)+" mi"):((m/1000).toFixed(1)+" km")):_shortDist(m);}
 /* A request that never reached the server — the one failure worth keeping on the phone for later. */
 function _isNoSignal(e: {message?: string} | null | undefined){if(typeof navigator!=="undefined"&&navigator.onLine===false)return true;const m=String((e&&e.message)||e||"");return /failed to fetch|network|load failed|fetch failed/i.test(m);}
 /* "I'm at the base" (0188). The phone judges whether its own GPS fix is good, steady and still; the
@@ -112,7 +114,7 @@ export default function BaseCheckinPanel({route,who,spots,q,onLogClimb,logged}: 
   const busy=st.phase==="locating"||st.phase==="sending"||st.phase==="withdrawing";
   const top=clusters[0];const confirmed=!!(top&&top.confirmed);
   /* Held: a confirmed spot more than 200 m from the recorded pin is a different place, not a correction (0363), and on a route whose pins are locked anything past 25 m is the owner's call (0672). A confirmed spot that was NOT held has already moved the pin onto itself, so any gap past 25 m means held. */
-  const pinGap=confirmed&&baseWp?distM(top,{lat:+baseWp.lat,lng:+baseWp.lng}):null;const held=pinGap!=null&&pinGap>25;
+  const pinGap=confirmed&&baseWp?metresBetween(top,{lat:+baseWp.lat,lng:+baseWp.lng}):null;const held=pinGap!=null&&pinGap>25;
   const target=confirmed?{lat:top.lat,lng:top.lng,what:"the spot "+top.n+" climbers confirmed on-site"}:baseWp?{lat:+baseWp.lat,lng:+baseWp.lng,what:"the start this route records"}:top?{lat:top.lat,lng:top.lng,what:"the spot "+(top.n===1?"one climber":top.n+" climbers")+" checked in at — not confirmed yet"}
     /* Last, a CRAG's own coordinate: a base pin on a crag sits 0–1 m from it (measured for 0188), so it
        gets a climber to the wall. Never a PEAK's — that is the summit, kilometres from any start. An area with NO type counts as a

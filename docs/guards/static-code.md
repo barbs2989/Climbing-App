@@ -1430,6 +1430,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   read like Postgres itself; a constraint's name or a policy never reaches a climber. It cannot see a save made in a
   component under `src/components/`, or whether `undo` really reverses `apply`.
 
+- **`check:one-home`** (2026-12-24, in build) — a rule that was written out in several files, with copies that had started
+  to differ, now has one home, and a new copy fails. `RULES` in the script is the list: what the rule is, its home, and the
+  pattern a copy shows (comments blanked first). First entry: the distance between two points, `lib/geo.js`, which had
+  five values for the Earth's radius in 16 files. Second: the unit factors, `lib/unitFactors.js` (feet per metre was typed
+  89 times in 30 files, and miles to kilometres was spelled three ways). Third: which ticks are
+  a completed climb, `lib/ticks.js` (three lists in the app, one missing Pinkpoint, so a pinkpointed climb stayed unfinished). It recognises a copy by its constant, so one that hides it (a radius
+  worked out from another number) is missed. `lib/declination.js` is exempt: its radii belong to the magnetic model.
+  Scripts are not read.
+
 - **`check:page-trail`** (in build) — closing a popup returns to the page it was opened from (owner note, 2026-12-23: ✕ on
   the vouch sheet landed on the Profile tab). Popups that could not be stacked closed themselves before opening the next,
   and nothing remembered them. It walks `stepTrail()` in `lib/pageTrail.js` through 12 sequences (a swap, a chain, a cover

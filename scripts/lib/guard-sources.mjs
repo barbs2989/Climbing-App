@@ -348,6 +348,7 @@ export const MOVED = {
     "src/components/TopoVariantKey.tsx",
     "src/components/TopoPinKey.tsx",
     "src/components/TopoThumb.tsx",
+    "src/components/TopoSlide.tsx",
     "src/components/EmptySection.tsx",
     "src/components/PitchPhotos.tsx",
     "src/components/CopyCoordButton.tsx",

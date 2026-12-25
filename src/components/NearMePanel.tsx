@@ -9,7 +9,7 @@ import MapAreaClimbs from "./MapAreaClimbs.tsx";
 import type { RouteRowRoute } from "./RouteRow.tsx";
 import { applyBaseLayer, loadLeaflet, useFollowMe, searchPlaces, BaseLayerToggle, LocateButton, useOverlays, ViewToggle } from "../../lib/mapKit";
 import { discIconMarkup } from "../../lib/disciplines";
-import { haversineMi } from "../../lib/areaBrowserShared.js";
+import { M_PER_DEG, milesBetween } from "../../lib/geo.js";
 import { CHIP, BTN, SOLID_FILL } from "../../lib/buttonStyles.js";
 import { POP_CLOSE_MEDIA, POP_CLOSE, POP_BACK, POP_REMOVE } from "../../lib/popupChrome.js";
 import { clickable } from "../../lib/clickable";
@@ -310,7 +310,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
     if (!ready || !L || !map || !focusPath || ["world", "country", "state"].includes(areaType)) return;
     const pts = focusPt ? fpPts.concat([focusPt]) : fpPts;
     if (pts.length < 2 || pts.every(p => Math.abs(p.lat - pts[0].lat) < 3e-4 && Math.abs(p.lng - pts[0].lng) < 3e-4)) return;
-    const spanM = Math.hypot((Math.max(...pts.map(p => p.lat)) - Math.min(...pts.map(p => p.lat))) * 110540, (Math.max(...pts.map(p => p.lng)) - Math.min(...pts.map(p => p.lng))) * 111320 * Math.cos(pts[0].lat * Math.PI / 180));
+    const spanM = Math.hypot((Math.max(...pts.map(p => p.lat)) - Math.min(...pts.map(p => p.lat))) * M_PER_DEG, (Math.max(...pts.map(p => p.lng)) - Math.min(...pts.map(p => p.lng))) * M_PER_DEG * Math.cos(pts[0].lat * Math.PI / 180));
     let pg: LeafletAny = null;
     try {
       if (!map.getPane("cmOutline")) { const pane = map.createPane("cmOutline"); pane.style.zIndex = "440"; pane.style.pointerEvents = "none"; }
@@ -442,7 +442,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   const sorted = useMemo(() => {
     if (!nearby) return [];
     const from = here || viewCenter;
-    const withDist = nearby.map(a => ({ ...a, _key: from ? haversineMi(from, a) : 1e9, _mi: here ? haversineMi(here, a) : null }));
+    const withDist = nearby.map(a => ({ ...a, _key: from ? milesBetween(from, a) : 1e9, _mi: here ? milesBetween(here, a) : null }));
     return withDist.sort((a, b) => a._key - b._key).slice(0, 60);
   }, [nearby, viewCenter, here]);
   const discChip = (k: NearMePanelDisc | null, label: string, on: boolean) => <button key={k || "all"} onClick={() => setDisc(k)} aria-pressed={on} style={{ ...CHIP, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0 }}>{label}</button>;
@@ -479,7 +479,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
     </div>
   );
   // The tapped circle's areas, nearest the middle of the map first.
-  const pickRows = pick ? pick.areas.map(a => { const from = here || viewCenter; return { ...a, _key: from ? haversineMi(from, a) : 1e9, _mi: here ? haversineMi(here, a) : null }; }).sort((a, b) => a._key - b._key) : [];
+  const pickRows = pick ? pick.areas.map(a => { const from = here || viewCenter; return { ...a, _key: from ? milesBetween(from, a) : 1e9, _mi: here ? milesBetween(here, a) : null }; }).sort((a, b) => a._key - b._key) : [];
   const pickClimbs = pickRows.reduce((n, a) => n + (a.route_count || 0), 0);
   const pickUI = pick ? (
     <section aria-label={tx("Areas you tapped on the map")} style={{ marginTop: 8, flexShrink: 0, maxHeight: fullscreen ? "42%" : "none", display: "flex", flexDirection: "column", minHeight: 0, background: C.surface, border: "1px solid " + C.blue + "66", borderRadius: 12 }}>

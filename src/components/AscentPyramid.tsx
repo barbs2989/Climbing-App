@@ -1,5 +1,6 @@
+import { NOT_A_COMPLETION } from "../../lib/ticks.js";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { C, CAT, NONCOMPLETION_TICKS, ROUTES, catOf, rDiscs, routeGradeSystem } from "../../ClimbMatchCore.jsx";
+import { C, CAT, ROUTES, catOf, rDiscs, routeGradeSystem } from "../../ClimbMatchCore.jsx";
 import Chevron from "./Chevron.tsx";
 import DiscIcon from "./DiscIcon.tsx";
 
@@ -44,8 +45,8 @@ export default function AscentPyramid({logs,pyramid,routeById,emptyMsg}: AscentP
      (most to least committing). Hung/Fell/Attempt/Project are drawn as a faint "Not sent" segment
      and are NOT counted as sends -- the old header counted them in "N sends". */
   const STYLES: [string, string, string][]=[["onsight","Onsight",C.green],["flash","Flash",C.teal],["redpoint","Redpoint",C.blue],["pinkpoint","Pinkpoint",C.pink],["lead","Lead",C.indigo],["send","Send",C.cyan],["summit","Summit",C.lime],["follow","Follow",C.amber],["tr","Top-rope",C.orange],["none","Not sent",C.textMuted]];
-  const STYLE_OF: Record<string, string>={Onsight:"onsight",Flash:"flash",Redpoint:"redpoint",Pinkpoint:"pinkpoint",Lead:"lead",Send:"send",Sent:"send",Repeat:"send",Completed:"send",Summit:"summit",Follow:"follow","Top-rope":"tr","Top rope":"tr",Toprope:"tr",TR:"tr",Project:"none"};
-  const styleOf=(t?: string | null)=>STYLE_OF[t||""]||(NONCOMPLETION_TICKS.indexOf(t||"")>=0?"none":"send");
+  const STYLE_OF: Record<string, string>={Onsight:"onsight",Flash:"flash",Redpoint:"redpoint",Pinkpoint:"pinkpoint",Lead:"lead",Send:"send",Sent:"send",Repeat:"send",Completed:"send",Summit:"summit",Follow:"follow","Top-rope":"tr","Top rope":"tr",Toprope:"tr",TR:"tr"};
+  const styleOf=(t?: string | null)=>STYLE_OF[t||""]||(NOT_A_COMPLETION.indexOf(t||"")>=0?"none":"send");
   const useLogs=!!(logs&&logs.length);
   const [discF,setDiscF]=useState<string[]>([]);
   const [ddOpen,setDdOpen]=useState(false);

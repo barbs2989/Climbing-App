@@ -1,0 +1,520 @@
+{
+ "ca_mt_shasta_avalanche_gulch": {
+  "cal": "Single-day parties leave Bunny Flat in the very early hours and climb the whole route in one push.",
+  "days": [
+   {
+    "n": 1,
+    "note": "Hike from Bunny Flat to Horse Camp and up Olberman's Causeway into Avalanche Gulch, then continue on snow to Helen Lake at about 10,400 ft and set up high camp.",
+    "hours": 4.5,
+    "miles": 3.5,
+    "title": "Bunny Flat to Helen Lake",
+    "gainFt": 3474,
+    "lossFt": 0,
+    "packLb": 42,
+    "schedule": [
+     {
+      "time": "7:00 AM",
+      "label": "Leave Bunny Flat",
+      "detail": "A typical start time."
+     },
+     {
+      "time": "~11:30 AM",
+      "label": "Arrive at Helen Lake",
+      "detail": "The same party reached camp around lunchtime."
+     }
+    ],
+    "objective": "Set up high camp at Helen Lake"
+   },
+   {
+    "n": 2,
+    "note": "Make an alpine start from Helen Lake and climb through the Red Banks and over Misery Hill to the summit. Descend to camp, pack up, and walk out to Bunny Flat.",
+    "hours": 10,
+    "miles": 8.5,
+    "title": "Summit and walk out",
+    "gainFt": 3779,
+    "lossFt": 7253,
+    "packLb": 20,
+    "schedule": [
+     {
+      "time": "3:00 AM",
+      "label": "Leave Helen Lake",
+      "detail": "Alpine start."
+     }
+    ],
+    "objective": "Summit via the Red Banks and Misery Hill, then return to Bunny Flat"
+   }
+  ],
+  "totalNote": "A 2-day climb: hike from Bunny Flat to a high camp at Helen Lake, then summit via the Red Banks and Misery Hill and walk all the way out the next day."
+ },
+ "or_mt_hood_south_side_hogsback": null,
+ "wa_eldorado_peak_east_ridge": {
+  "cal": "The Eldorado/Inspiration Glacier zone is a high-occupancy North Cascades NP backcountry zone requiring an advance wilderness permit reservation.",
+  "days": [
+   {
+    "n": 1,
+    "note": "Cross the Cascade River, then climb steep forest and boulder-field trail up Eldorado Creek/Roush Creek basin onto the Eldorado Glacier. Camp on the glacier or moraine, typically 5,600-7,500 ft depending on season and snowline.",
+    "hours": 6,
+    "miles": 3,
+    "title": "Approach to glacier high camp",
+    "gainFt": 5400,
+    "lossFt": 0,
+    "packLb": 45,
+    "schedule": [],
+    "objective": "Reach high camp on the Eldorado/Inspiration Glacier"
+   },
+   {
+    "n": 2,
+    "note": "Pre-dawn alpine start across the Inspiration Glacier to the base of the East Ridge, then up the exposed, knife-edged summit snow arête to the top. Reverse the same line back to camp.",
+    "hours": 4.5,
+    "miles": 4,
+    "title": "Summit day via Inspiration Glacier",
+    "gainFt": 1300,
+    "lossFt": 1300,
+    "packLb": 18,
+    "schedule": [
+     {
+      "time": "3:30 AM",
+      "label": "Leave high camp",
+      "detail": "Pre-dawn alpine start."
+     },
+     {
+      "time": "4:00 AM",
+      "label": "Onto Inspiration Glacier",
+      "detail": "Rope up for glacier travel."
+     },
+     {
+      "time": "5:45 AM",
+      "label": "Base of summit ridge",
+      "detail": "Start of the knife-edge snow arête."
+     },
+     {
+      "time": "6:30 AM",
+      "label": "Summit",
+      "detail": "8,872 ft, exposed knife-edge finish."
+     },
+     {
+      "time": "8:00 AM",
+      "label": "Back at high camp",
+      "detail": "Reverse the glacier and ridge."
+     }
+    ],
+    "objective": "Reach the 8,872 ft summit via the Inspiration Glacier and knife-edge ridge"
+   },
+   {
+    "n": 3,
+    "note": "Break camp and descend back across the Cascade River to the trailhead.",
+    "hours": 4,
+    "miles": 3,
+    "title": "Hike out",
+    "gainFt": 0,
+    "lossFt": 5400,
+    "packLb": 35,
+    "schedule": [],
+    "objective": "Break camp and return to the trailhead"
+   }
+  ],
+  "totalNote": "The classic 3-day Eldorado itinerary: hike to a glacier high camp, a pre-dawn summit day across the Inspiration Glacier and knife-edge ridge to 8,872 ft, then hike out (~6,700 ft gain, ~10 mi round trip); strong parties sometimes compress this to 2 days, and very fit teams have done it car-to-car in an 11-21 hr single push."
+ },
+ "wa_mount_adams_south_climb": {
+  "cal": "Most parties do it in 2 days; strong parties climb it car-to-car in a single long day of roughly 10-14 hours total.",
+  "days": [
+   {
+    "n": 1,
+    "note": "Hike in from the South Climb trailhead and camp near Lunch Counter at about 9,000-9,400 ft.",
+    "hours": 4.5,
+    "miles": null,
+    "title": "Hike in to camp near Lunch Counter",
+    "gainFt": 3600,
+    "lossFt": 0,
+    "packLb": 42,
+    "schedule": [],
+    "objective": "Camp near Lunch Counter (~9,000-9,400 ft)"
+   },
+   {
+    "n": 2,
+    "note": "Make an alpine start for the summit push, then descend all the way to the car.",
+    "hours": 8.5,
+    "miles": null,
+    "title": "Summit push and descend to the car",
+    "gainFt": 3080,
+    "lossFt": 6680,
+    "packLb": 18,
+    "schedule": [],
+    "objective": "Summit Mount Adams and return to the trailhead"
+   }
+  ],
+  "totalNote": "Hike in and camp near Lunch Counter on day one, then make an alpine-start summit push and descend to the car on day two."
+ },
+ "wa_mount_baker_coleman_deming": {
+  "cal": "Late July-August the bergschrund and crevasses near the crater rim open up and route-finding gets trickier; check recent reports.",
+  "days": [
+   {
+    "n": 1,
+    "note": "A straightforward forested and moraine approach to the Hogsback camp around 5,800-6,000 ft, the standard staging point for Baker's most popular route.",
+    "hours": 3.5,
+    "miles": 2.9,
+    "title": "Approach to Hogsback camp",
+    "gainFt": 2200,
+    "lossFt": 0,
+    "packLb": 42,
+    "schedule": [],
+    "objective": "Heliotrope Ridge trailhead to Hogsback camp"
+   },
+   {
+    "n": 2,
+    "note": "Early alpine start, crampons on at camp, roped travel up the Coleman Glacier to the Colfax saddle and up the Roman Wall to the summit; descend the same way back to camp, break down camp, and hike out the same day.",
+    "hours": 10.5,
+    "miles": 8.4,
+    "title": "Summit and hike out",
+    "gainFt": 4700,
+    "lossFt": 6900,
+    "packLb": 18,
+    "schedule": [
+     {
+      "time": "4:30 AM",
+      "label": "Wake at camp",
+      "detail": ""
+     },
+     {
+      "time": "5:15 AM",
+      "label": "Leave camp on crampons",
+      "detail": ""
+     },
+     {
+      "time": "9:45 AM",
+      "label": "Summit",
+      "detail": "~4.5 hr push from camp in a reported June ascent."
+     },
+     {
+      "time": "10:15 AM",
+      "label": "Begin descent",
+      "detail": ""
+     },
+     {
+      "time": "2:00 PM",
+      "label": "Back at Hogsback camp",
+      "detail": ""
+     },
+     {
+      "time": "4:00 PM",
+      "label": "Back at trailhead",
+      "detail": ""
+     }
+    ],
+    "objective": "Climb the Coleman and Deming Glaciers to the summit, descend to the car"
+   }
+  ],
+  "totalNote": "The standard 2-day glacier climb on Baker: ~10-12 miles round trip and 6,900-7,300 ft gain, most parties camp one night at the Hogsback."
+ },
+ "wa_mount_baker_easton_glacier": {
+  "cal": "Best conditions are typically June-August before the Railroad Grade moraine gets too loose and before the glacier opens up late season.",
+  "days": [
+   {
+    "n": 1,
+    "note": "Hike the Railroad Grade moraine from Schriebers Meadow up to one of the established high camps near 5,900-6,500 ft, leaving a long summit day for tomorrow. Flat sandy tent sites are available at several spots along the ridge, but running water is unreliable, so plan to melt snow.",
+    "hours": 3.5,
+    "miles": 3.8,
+    "title": "Approach to high camp",
+    "gainFt": 2600,
+    "lossFt": 0,
+    "packLb": 40,
+    "schedule": [],
+    "objective": "Reach Railroad Grade / Sandy Camp high camp"
+   },
+   {
+    "n": 2,
+    "note": "Alpine start well before dawn to be off the upper glacier before the sun softens the snow. Rope up on the Easton Glacier, trend past Sherman Peak and along the base of the Roman Wall, then climb steep snow to the summit plateau and Grant Peak; reverse the route back to camp and continue out to the trailhead the same day.",
+    "hours": 10.5,
+    "miles": 10.2,
+    "title": "Summit push and hike out",
+    "gainFt": 5000,
+    "lossFt": 7600,
+    "packLb": 18,
+    "schedule": [
+     {
+      "time": "2:30 AM",
+      "label": "Leave high camp",
+      "detail": "Roped up for glacier travel."
+     },
+     {
+      "time": "4:15 AM",
+      "label": "Climbing steadily",
+      "detail": "Typical pace reported by parties on the lower Easton Glacier."
+     },
+     {
+      "time": "7:00 AM",
+      "label": "Saddle above the crater (~9,800 ft)",
+      "detail": ""
+     },
+     {
+      "time": "8:30-9:00 AM",
+      "label": "Summit (Grant Peak)",
+      "detail": ""
+     },
+     {
+      "time": "10:00 AM",
+      "label": "Begin descent",
+      "detail": "Aim to be off the glacier by mid-morning before the snow turns to slush."
+     },
+     {
+      "time": "1:00-3:00 PM",
+      "label": "Back at high camp, hike out",
+      "detail": ""
+     }
+    ],
+    "objective": "Climb the Easton Glacier to Grant Peak, then descend to the trailhead"
+   }
+  ],
+  "totalNote": "A classic 2-day glacier climb: ~14 miles round trip with about 7,400-7,600 ft of gain, camp-to-summit-to-car in one long second day."
+ },
+ "wa_mount_olympus_blue_glacier": {
+  "cal": "Best late June through August; snow bridges and the bergschrund/Fourth of July gully change year to year, so the exact summit-day line shifts with conditions.",
+  "days": [
+   {
+    "n": 1,
+    "note": "An easy, flat old-growth valley walk along the Hoh River. Most parties leave the trailhead by mid-morning and are in camp well before dark.",
+    "hours": 5,
+    "miles": 9,
+    "title": "Hoh River Trail to Olympus Guard Station",
+    "gainFt": 1600,
+    "lossFt": 1250,
+    "packLb": 42,
+    "schedule": [],
+    "objective": "Reach Lewis Meadow / Olympus Guard Station camp"
+   },
+   {
+    "n": 2,
+    "note": "The trail steepens above Elk Lake and works through the infamous washed-out ladder section before breaking into the open meadows below the Blue Glacier moraine. Rope/glacier gear gets sorted and rehearsed here.",
+    "hours": 6,
+    "miles": 8.3,
+    "title": "Guard Station to Glacier Meadows high camp",
+    "gainFt": 4500,
+    "lossFt": 1300,
+    "packLb": 40,
+    "schedule": [],
+    "objective": "Establish high camp at Glacier Meadows"
+   },
+   {
+    "n": 3,
+    "note": "An alpine-start round trip from camp: descend to and rope up on the Blue Glacier, climb Snow Dome, cross toward Crystal Pass around the Five Fingers, then scramble/short-rope the summit pyramid to the final block.",
+    "hours": 12,
+    "miles": 9.5,
+    "title": "Summit day via Blue Glacier, Snow Dome and Crystal Pass",
+    "gainFt": 3800,
+    "lossFt": 3800,
+    "packLb": 22,
+    "schedule": [
+     {
+      "time": "2:00-3:00 AM",
+      "label": "Leave Glacier Meadows",
+      "detail": "Alpine start to cross the glacier while it's firm and beat afternoon heat/rockfall."
+     },
+     {
+      "time": "+2 hr",
+      "label": "Onto the Blue Glacier",
+      "detail": "Descend the moraine, rope up, cross toward Snow Dome."
+     },
+     {
+      "time": "+4-5 hr",
+      "label": "Crest Snow Dome (6,600 ft)",
+      "detail": "Keep left of the big rock buttress, continue toward Crystal Pass."
+     },
+     {
+      "time": "+6-7 hr",
+      "label": "Crystal Pass / Five Fingers traverse",
+      "detail": "Wrap around the false summit; route varies year to year depending on the bergschrund/Fourth of July gully conditions."
+     },
+     {
+      "time": "9:00-11:00 AM",
+      "label": "Summit block",
+      "detail": "Short low-5th-class scramble/pitch to the true summit."
+     },
+     {
+      "time": "2:00-3:00 PM",
+      "label": "Back at Glacier Meadows",
+      "detail": "Reverse the route; softening snow makes the glacier crossing slower in the afternoon."
+     }
+    ],
+    "objective": "Summit and return to Glacier Meadows"
+   },
+   {
+    "n": 4,
+    "note": "Strong parties hike the full 17+ miles back to the car in one push; guided/slower groups split this into two days via Happy Four Camp.",
+    "hours": 8,
+    "miles": 17.3,
+    "title": "Hike out to trailhead",
+    "gainFt": 300,
+    "lossFt": 3900,
+    "packLb": 38,
+    "schedule": [],
+    "objective": "Return to the Hoh River trailhead"
+   }
+  ],
+  "totalNote": "A 4-day round trip (~41-44 mi, ~7,400 ft gain to the 7,980 ft summit): two days up the Hoh River to Glacier Meadows, one long summit day via the Blue Glacier/Snow Dome/Crystal Pass, one day to hike all the way out."
+ },
+ "wa_mount_rainier_disappointment_cleaver": {
+  "cal": "",
+  "days": [
+   {
+    "n": 1,
+    "note": "Hike the Muir Snowfield to Camp Muir, melt water, and rest early for an alpine start.",
+    "hours": 5,
+    "miles": 4.5,
+    "title": "Paradise to Camp Muir",
+    "gainFt": 4660,
+    "packLb": 50,
+    "objective": "Reach Camp Muir (10,080 ft)"
+   },
+   {
+    "n": 2,
+    "note": "Depart around 12:30 AM, reach the crater rim by 6-9 AM, tag the true summit on the SW rim, descend to Muir, pack, and continue to Paradise — a long car-to-car finish.",
+    "hours": 12,
+    "miles": 13.5,
+    "title": "Summit day",
+    "gainFt": 4330,
+    "lossFt": 8990,
+    "packLb": 30,
+    "schedule": [
+     {
+      "time": "12:30 AM",
+      "label": "Leave Camp Muir"
+     },
+     {
+      "label": "Cross the Cleaver",
+      "detail": "Fixed-line/ladder sections in a busy season"
+     },
+     {
+      "time": "6-9 AM",
+      "label": "Reach the crater rim"
+     },
+     {
+      "label": "Tag the true summit"
+     },
+     {
+      "label": "Descend to Muir, continue to Paradise"
+     }
+    ],
+    "objective": "Climb the Cleaver and summit"
+   }
+  ],
+  "totalNote": "The most-climbed route: a standard 2-day trip (~9,000 ft gain, ~18 mi round trip) done independently, though most guided trips stretch it to 3-4 days with a rest/school day at Muir."
+ },
+ "wa_mount_rainier_emmons_glacier": {
+  "cal": "",
+  "days": [
+   {
+    "n": 1,
+    "note": "Hike via Glacier Basin and up the Inter Glacier to Camp Curtis, then across to Camp Schurman on the Emmons Glacier.",
+    "hours": 6,
+    "miles": 6.5,
+    "title": "White River to Camp Schurman",
+    "gainFt": 5060,
+    "packLb": 50,
+    "objective": "Reach Camp Schurman (9,460 ft)"
+   },
+   {
+    "n": 2,
+    "note": "Depart around 12:30 AM, climb the Emmons-Winthrop to the crater rim by mid-morning, tag the true summit, then descend to Schurman, pack up, and hike all the way out to White River — a very long second day.",
+    "hours": 13,
+    "miles": 9.5,
+    "title": "Summit day and exit",
+    "gainFt": 4950,
+    "lossFt": 10010,
+    "packLb": 30,
+    "schedule": [
+     {
+      "time": "12:30 AM",
+      "label": "Leave Camp Schurman"
+     },
+     {
+      "time": "~5:00 AM",
+      "label": "Pass the upper Emmons Glacier"
+     },
+     {
+      "time": "7-9 AM",
+      "label": "Reach the crater rim",
+      "detail": "Cross to Columbia Crest, the true summit"
+     },
+     {
+      "time": "Midday",
+      "label": "Back at Camp Schurman",
+      "detail": "Pack camp"
+     },
+     {
+      "label": "Hike out to White River"
+     }
+    ],
+    "objective": "Summit and hike back to White River"
+   }
+  ],
+  "totalNote": "The classic 2-day plan (~10,350 ft gain): most parties go car-to-car in two days with a very long summit day; a 3-day version adds a rest/acclimatization night at Schurman."
+ },
+ "wa_mount_shuksan_sulphide_glacier": {
+  "cal": "Late July-August is prime season for stable glacier crossing and a straightforward rappel off the summit pyramid.",
+  "days": [
+   {
+    "n": 1,
+    "note": "A well-graded trail climbs through old growth and subalpine meadows onto Shannon Ridge, then across talus and heather to a flat camp near the toe of the glacier. Most parties budget 5-6 hours.",
+    "hours": 5,
+    "miles": 5,
+    "title": "Approach to high camp",
+    "gainFt": 3700,
+    "lossFt": 0,
+    "packLb": 42,
+    "schedule": [],
+    "objective": "Reach high camp on the Sulphide Glacier"
+   },
+   {
+    "n": 2,
+    "note": "Rope up before dawn and cross the glacier's crevasses to the base of the summit pyramid, then scramble and rappel to the true summit. Reverse the whole thing back to camp - a long but non-technical day for a roped/glacier-travel party.",
+    "hours": 9,
+    "miles": 6,
+    "title": "Summit day",
+    "gainFt": 2900,
+    "lossFt": 2900,
+    "packLb": 20,
+    "schedule": [
+     {
+      "time": "2:30 AM",
+      "label": "Wake, brew up",
+      "detail": ""
+     },
+     {
+      "time": "3:30 AM",
+      "label": "Rope up, leave camp",
+      "detail": "Cross onto the glacier while it's still firm."
+     },
+     {
+      "time": "7:00 AM",
+      "label": "Reach base of summit pyramid",
+      "detail": "Crevasse navigation on the upper glacier."
+     },
+     {
+      "time": "8:00 AM",
+      "label": "Summit",
+      "detail": "Scramble/short rappel off the pyramid."
+     },
+     {
+      "time": "1:00 PM",
+      "label": "Back at camp",
+      "detail": "Reverse rappel and glacier crossing."
+     }
+    ],
+    "objective": "Climb the Sulphide Glacier and summit pyramid, return to camp"
+   },
+   {
+    "n": 3,
+    "note": "Retrace Shannon Ridge back down to the car; a straightforward 4-hour descent.",
+    "hours": 4,
+    "miles": 5,
+    "title": "Hike out",
+    "gainFt": 0,
+    "lossFt": 3700,
+    "packLb": 42,
+    "schedule": [],
+    "objective": "Break camp and hike back to the trailhead"
+   }
+  ],
+  "totalNote": "A 3-day, 2-night standard trip: about 16 miles round trip and roughly 6,600 ft of total gain; fit independent parties sometimes compress it into a strong 2-day (hike-in-then-summit-and-out) trip instead."
+ }
+}

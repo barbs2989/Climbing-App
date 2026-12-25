@@ -16,6 +16,7 @@
 // sheet never claims a write it could not make (check:claims). It resolves to true when the
 // rows were written. `area` may be null while a guard walks the overlay by name; the sheet
 // then renders its fields with nothing to submit to.
+import { kmApart } from "./geo.js";
 import { tx } from "./tapWords.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -32,12 +33,6 @@ import { BTN, CHIP, INPUT, SOLID_FILL, SOLID_LEDGE } from "./buttonStyles.js";
 import { useSession } from "../src/AuthContext.tsx";
 import { useAreaContributions } from "./db";
 
-// Kilometres between two points (haversine) — only to warn when a parking pin lands far from the crag.
-function kmApart(a, b) {
-  const r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLn = (b.lng - a.lng) * r;
-  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLn / 2) ** 2;
-  return 12742 * Math.asin(Math.min(1, Math.sqrt(h)));
-}
 const FAR_KM = 15;
 
 // The words for the kind of place, as the group's heading says them.
