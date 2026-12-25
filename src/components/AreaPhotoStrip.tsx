@@ -1,13 +1,18 @@
 import { useState, useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { useAreaPhotoFeed, uploadAreaPhoto } from "../../lib/db";
-import { photoThumb } from "../../lib/photoThumb";
+import { useAreaPhotoFeed, uploadAreaPhoto, deleteTopoPhoto, updateTopoCaption, reportPhoto } from "../../lib/db";
+import { photoThumb, thumbFallback } from "../../lib/photoThumb";
+import { askConfirm } from "../../lib/ConfirmSheet.jsx";
+import { canReportContent, openContentReport } from "../../lib/reportBus.js";
+import { saveFailedText } from "../../lib/save.js";
+import { PHOTO_REPORT_REASONS } from "../../lib/photoReasons.js";
+import TopoCaptionBox from "./TopoCaptionBox.tsx";
 import { POP_CLOSE_MEDIA } from "../../lib/popupChrome.js";
 import PhotoSwiper from "./PhotoSwiper.tsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
 /** An area_photos row (0411, 0541) with its public URL: a topo (storage_path) or a Photos-tab route photo (url). */
-export interface AreaFeedPhoto { id: string; url: string | null; storage_path?: string | null; alt?: string | null; /** The uploader's caption (topos.caption 0362, a route photo's value->caption 0554). */ caption?: string | null; route_id?: string | null; route_name?: string | null; area_id: string; area_name?: string | null; created_at: string }
+export interface AreaFeedPhoto { id: string; url: string | null; storage_path?: string | null; alt?: string | null; /** The uploader's caption (topos.caption 0362, a route photo's value->caption 0554). */ caption?: string | null; route_id?: string | null; route_name?: string | null; area_id: string; area_name?: string | null; created_at: string; /** You posted it (0686). Never whose the others are. */ mine?: boolean }
 export interface AreaPhotoStripProps {
   area: { id: string; name: string };
   C: typeof Palette;
@@ -39,6 +44,11 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
   const [all, setAll] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  // The viewer's own line: what became of a report or a removal. It is about one photo, so moving on drops it.
+  const [note, setNote] = useState<{ id: string; ok: boolean; t: string } | null>(null);
+  const [asking, setAsking] = useState<string | null>(null);
+  const [capFor, setCapFor] = useState<string | null>(null);
+  const [acting, setActing] = useState(false);
   const fd = feed.data as { place: boolean; photos: AreaFeedPhoto[] } | undefined;
   const photos: AreaFeedPhoto[] = (fd ? fd.photos : []).filter(p => !!p.url);
   const n = photos.length;
@@ -46,6 +56,9 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
   useEffect(() => {
     if (view === null) return undefined;
     const onKey = (e: KeyboardEvent) => {
+      // The swiper has answered an arrow pressed inside it (two photos went by per press), and one typed in the
+      // caption box moves its cursor.
+      if (e.defaultPrevented || (e.target instanceof HTMLElement && /^(TEXTAREA|INPUT)$/.test(e.target.tagName))) return;
       if (e.key === "Escape") setView(null);
       else if (e.key === "ArrowRight") setView(v => v === null ? v : Math.min(n - 1, v + 1));
       else if (e.key === "ArrowLeft") setView(v => v === null ? v : Math.max(0, v - 1));
@@ -55,7 +68,24 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
   }, [view, n]);
   const add = (f: File) => {
     setBusy(true); setErr(null);
-    uploadAreaPhoto(area.id, f, null).then(() => feed.refetch(), (e: unknown) => setErr(e instanceof Error && e.message ? e.message : "Couldn't add the photo — try again.")).finally(() => setBusy(false));
+    uploadAreaPhoto(area.id, f, null).then(() => feed.refetch(), (e: unknown) => setErr(saveFailedText("add the photo", e))).finally(() => setBusy(false));
+  };
+  // YOUR OWN AREA PHOTO CAN BE CAPTIONED AND TAKEN DOWN, ANYBODY ELSE'S REPORTED (photos audit, 2026-12-25). An area
+  // photo shows on no route page, so this viewer is the only place either can happen. A photo posted on a climb is
+  // removed and captioned on that climb's page, one tap away.
+  const remove = (p: AreaFeedPhoto) => {
+    askConfirm({ title: "Remove your photo?", body: "It is removed for everyone and cannot be undone.", confirmLabel: "Remove photo" }).then((ok: boolean) => {
+      if (!ok) return;
+      setActing(true); setNote(null);
+      deleteTopoPhoto(p.id, p.storage_path).then(() => { setView(null); return feed.refetch(); }, (e: unknown) => setNote({ id: p.id, ok: false, t: saveFailedText("remove the photo", e) })).finally(() => setActing(false));
+    });
+  };
+  // A topo or an area photo is content (0263) and opens the same sheet as everywhere else; a Photos-tab photo is a
+  // contributions row with its own report (0156), filed under the same four reasons as on its climb.
+  const report = (p: AreaFeedPhoto) => { if (p.storage_path) openContentReport({ kind: "topo", id: p.id, label: "this photo" }); else setAsking(a => a === p.id ? null : p.id); };
+  const fileReport = (p: AreaFeedPhoto, why: string) => {
+    setAsking(null); setActing(true);
+    reportPhoto(p.id, p.route_id, why).then(() => setNote({ id: p.id, ok: true, t: "Reported — thanks. Someone will take a look." }), (e: unknown) => setNote({ id: p.id, ok: false, t: saveFailedText("send that report", e) })).finally(() => setActing(false));
   };
   if (fd ? !fd.place : !feed.error) return null;
   const where = (p: AreaFeedPhoto) => p.route_name || p.area_name || area.name;
@@ -68,11 +98,12 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
       </label>
     : <button onClick={onSignIn} aria-label="Sign in to add a photo" style={{ ...addTile, cursor: "pointer" }}>{plus}{"Add photo"}</button>;
   const card = (p: AreaFeedPhoto, i: number, grid: boolean) => <button key={p.id} onClick={() => setView(i)} aria-label={"Open photo " + (i + 1) + " of " + n + (p.route_name ? ", taken on " + p.route_name : p.area_name ? ", of " + p.area_name : "") + (p.alt ? ": " + p.alt : "")} style={{ flex: grid ? undefined : "0 0 " + CARD_W + "px", width: grid ? "100%" : CARD_W, padding: 0, border: "none", background: "none", color: C.text, textAlign: "left", cursor: "zoom-in", minWidth: 0 }}>
-    <img loading="lazy" decoding="async" src={photoThumb(p.url as string, grid ? 240 : CARD_W)} alt="" style={{ display: "block", width: "100%", height: grid ? undefined : CARD_H, aspectRatio: grid ? "3 / 4" : undefined, objectFit: "cover", borderRadius: 12, border: "1px solid " + C.border, background: C.card, boxSizing: "border-box" }} />
+    <img loading="lazy" decoding="async" src={photoThumb(p.url as string, grid ? 240 : CARD_W)} onError={thumbFallback} alt="" style={{ display: "block", width: "100%", height: grid ? undefined : CARD_H, aspectRatio: grid ? "3 / 4" : undefined, objectFit: "cover", borderRadius: 12, border: "1px solid " + C.border, background: C.card, boxSizing: "border-box" }} />
     <span style={{ display: "block", fontSize: 13, fontWeight: 600, marginTop: 6, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{where(p)}</span>
   </button>;
   const cur = view === null ? null : photos[Math.min(view, n - 1)] || null;
   const round = (off: boolean) => ({ width: 48, height: 48, flex: "none" as const, borderRadius: 24, border: "none", background: "rgba(255,255,255,0.14)", color: "#fff", cursor: off ? "default" : "pointer", opacity: off ? 0.3 : 1, display: "flex", alignItems: "center", justifyContent: "center" });
+  const act = (color: string) => ({ minHeight: 44, padding: 0, background: "none", border: "none", color, fontSize: 13, fontWeight: 700, cursor: "pointer" });
   const body = <div style={{ padding: "12px 0 14px", borderTop: "1px solid " + C.border }}>
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8, padding: "0 16px" }}>
       <h2 style={{ margin: 0, fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{"Photos" + (n ? " · " + n + (n >= 40 ? "+" : "") : "")}</h2>
@@ -96,8 +127,17 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
         <PhotoSwiper items={photos} index={view} onIndex={setView} label={"Photos of " + area.name} height="100%" render={(p, i) => <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", padding: "0 8px", boxSizing: "border-box" }}><img loading={Math.abs(i - view) <= 1 ? "eager" : "lazy"} decoding="async" src={p.url as string} alt={p.alt || "Photo of " + where(p)} style={{ maxWidth: "100%", maxHeight: "100%", borderRadius: 8, objectFit: "contain" }} /></div>} />
       </div>
       <div style={{ flexShrink: 0, padding: "12px 16px 18px", maxWidth: 520, width: "100%", margin: "0 auto", boxSizing: "border-box" }}>
-        {cur.caption ? <div style={{ maxHeight: "18vh", overflowY: "auto", overscrollBehavior: "contain", color: "#fff", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap", overflowWrap: "anywhere", marginBottom: 4 }}>{cur.caption}</div> : null}
-        <div style={{ color: C.textSub, fontSize: 12.5, marginBottom: 12 }}>{cur.route_name ? "Taken on " + cur.route_name + (cur.area_name ? " · " + cur.area_name : "") : cur.area_name || area.name}</div>
+        {capFor === cur.id ? <TopoCaptionBox key={cur.id} noun="photo" initial={cur.caption} onSave={t => updateTopoCaption(cur.id, t).then(() => feed.refetch())} style={{ marginBottom: 8 }} /> : cur.caption ? <div style={{ maxHeight: "18vh", overflowY: "auto", overscrollBehavior: "contain", color: "#fff", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap", overflowWrap: "anywhere", marginBottom: 4 }}>{cur.caption}</div> : null}
+        <div style={{ color: C.textSub, fontSize: 12.5, marginBottom: 4 }}>{cur.route_name ? "Taken on " + cur.route_name + (cur.area_name ? " · " + cur.area_name : "") : cur.area_name || area.name}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", marginBottom: 8 }}>
+          {cur.mine && !cur.route_id ? <>
+            <button onClick={() => setCapFor(c => c === cur.id ? null : cur.id)} style={act("#fff")}>{capFor === cur.id ? "Close caption" : cur.caption ? "Edit caption" : "+ Add a caption"}</button>
+            <button disabled={acting} onClick={() => remove(cur)} style={act(C.red)}>{acting ? "Removing…" : "Remove"}</button>
+          </> : null}
+          {!cur.mine && canReportContent() ? <button disabled={acting} onClick={() => report(cur)} aria-expanded={cur.storage_path ? undefined : asking === cur.id} style={act(C.textSub)}>{asking === cur.id ? "Cancel" : "Report"}</button> : null}
+          {note && note.id === cur.id ? <span role={note.ok ? "status" : "alert"} style={{ fontSize: 12.5, color: note.ok ? C.green : C.red, lineHeight: 1.4 }}>{note.t}</span> : null}
+        </div>
+        {asking === cur.id ? <div role="group" aria-label="Why are you reporting this photo?" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>{PHOTO_REPORT_REASONS.map(r => <button key={r[0]} disabled={acting} onClick={() => fileReport(cur, r[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 12.5, fontWeight: 600, cursor: "pointer" }}>{r[1]}</button>)}</div> : null}
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <button aria-label="Previous photo" disabled={view <= 0} onClick={() => setView(Math.max(0, view - 1))} style={round(view <= 0)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
           {cur.route_id && onOpenRoute ? <button onClick={() => { const r = { id: cur.route_id as string, name: cur.route_name || undefined }; setView(null); onOpenRoute(r); }} style={{ flex: 1, minHeight: 46, padding: "0 16px", borderRadius: 12, border: "1px solid " + C.actionEdge, background: C.actionSolid, color: C.onSolid, fontSize: 14, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{"Open " + (cur.route_name || "climb")}</button> : <div style={{ flex: 1 }} />}
