@@ -1,6 +1,8 @@
 import { metresBetween } from "../../lib/geo.js";
 import type { CSSProperties } from "react";
-import { wpIs, trailheadPoint, C, WP_STYLE, SUB_LABEL, WpIcon } from "../../ClimbMatchCore.jsx";
+import { wpIs, trailheadPoint, C, CRAG_CATS, WP_STYLE, SUB_LABEL, WpIcon, catOf } from "../../ClimbMatchCore.jsx";
+import { parkingOf } from "../../lib/areaInherit.js";
+import { roadHasRows } from "../../lib/road.js";
 import { trailheadDirectionProblem } from "../../lib/trailheadDirectionShape";
 import EditIconButton from "./EditIconButton.tsx";
 import CopyCoordButton from "./CopyCoordButton.tsx";
@@ -20,6 +22,8 @@ export interface TrailheadCardProps {
       trailheadFacilities?: string | null;
     } | null;
     waypoints?: Array<{ name?: string | null; type?: string | null }> | null;
+    /** Read only to know whether GETTING THERE already prints the drive above this card. */
+    road?: { name?: string | null; driveNote?: string | null; status?: string | null; seasonalGate?: string | null } | null;
   };
   /** Opens the approach editor; the pencil is hidden without it. */
   onEdit?: (() => void) | null;
@@ -79,7 +83,9 @@ export function trailheadInfo(route: TrailheadCardProps["route"]){
      walk is still on the page in the approach section. The rule refuses none of the 302 reviewed
      good values, which is what makes hiding safe (scripts/trailhead-directions-reviewed.json). */
   const dir=trailheadDirectionProblem(al.trailheadDirection)?null:al.trailheadDirection;
-  const dup=dir&&(route.approach||"").slice(0,80).indexOf(dir.slice(0,40))!==-1;
+  /* Hidden when APPROACH opens with the same words, but only while a road block above still says how to drive there:
+     without one, hiding it left GETTING THERE saying no directions were on file. */
+  const dup=dir&&roadHasRows(route.road)&&(route.approach||"").slice(0,80).indexOf(dir.slice(0,40))!==-1;
   /* WHAT A CLIMBER NEEDS TO KNOW AT THE CAR (owner note, 2026-11-26: "Add more detail to the
      trailhead"). The pass to leave on the dash, what the parking is like, and whether there is a
      toilet or water: the three facts every Forest Service trailhead page lists beside its name, and
@@ -89,7 +95,11 @@ export function trailheadInfo(route: TrailheadCardProps["route"]){
      check:trailhead-directions keeps TECH STATS' figures off this card, and none of these is one.
      A blank fact is simply left out; nothing is guessed. ACCESS & REGULATIONS keeps the pass's full
      terms (prices, what it covers); this row is its name, where the climber parks. */
-  const facts=([["Parking pass",al.trailheadPass],["Parking",al.trailheadParking],["Toilet and water",al.trailheadFacilities]] as [string,string|null|undefined][]).map(function(f): [string,string]{return [f[0],typeof f[1]==="string"?f[1].trim():""];}).filter(function(f){return !!f[1];});
+  /* The area's own parking note, on a peak or ice climb with no researched parking line: 601 climbs held one that no
+     screen printed (audit, 2026-12-25). A crag climb's card prints it already (CragLocationCard). */
+  const pk=al.trailheadParking||CRAG_CATS.includes(catOf(route))?null:parkingOf(route);
+  const areaNote=pk&&pk.note?(pk.from?pk.from+" parking: ":"")+pk.note:null;
+  const facts=([["Parking pass",al.trailheadPass],["Parking",al.trailheadParking||areaNote],["Toilet and water",al.trailheadFacilities]] as [string,string|null|undefined][]).map(function(f): [string,string]{return [f[0],typeof f[1]==="string"?f[1].trim():""];}).filter(function(f){return !!f[1];});
   return {al,name,dir,dup,dirIsOther:_dirIsOther,facts,lat,lng,hasCoord};
 }
 /* Moved verbatim from RouteDetail.jsx; only the types were added.
@@ -101,6 +111,9 @@ export function trailheadInfo(route: TrailheadCardProps["route"]){
    approach figures live in TECH STATS and are not repeated here. */
 export default function TrailheadCard({route,onEdit}: TrailheadCardProps){
   const {al,name,dir,dup,dirIsOther:_dirIsOther,facts,lat,lng,hasCoord}=trailheadInfo(route);
+  /* NOTHING AT ALL is known about the start on most peak and ice climbs (about 9,000). The card used to title itself
+     "Location on file" over "No trailhead coordinates on file yet". */
+  const nothing=!name&&!hasCoord&&!dir&&!facts.length;
   const thLink: CSSProperties={flex:"1 1 0",display:"flex",alignItems:"center",justifyContent:"center",boxSizing:"border-box",minHeight:44,padding:"8px 12px",borderRadius:8,border:"1px solid "+C.greenDim,background:C.greenBg,color:C.green,fontSize:12.5,fontWeight:700,textDecoration:"none",whiteSpace:"nowrap"};
   return <div style={{background:C.surface,borderRadius:12,padding:"12px 16px",border:"1px solid "+C.border,marginTop:12,marginBottom:12}}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8,marginBottom:10}}>
@@ -108,7 +121,7 @@ export default function TrailheadCard({route,onEdit}: TrailheadCardProps){
         <span aria-hidden="true" style={{color:WP_STYLE.Trailhead.color,lineHeight:1.35,flexShrink:0,paddingTop:2}}><WpIcon t="Trailhead" size={15}/></span>
         <div style={{minWidth:0}}>
           <div style={{...SUB_LABEL,marginBottom:2}}>TRAILHEAD</div>
-          <div style={{fontSize:13.5,fontWeight:700,color:C.text,lineHeight:1.4,wordBreak:"break-word"}}>{name||"Location on file"}</div>
+          <div style={{fontSize:13.5,fontWeight:700,color:C.text,lineHeight:1.4,wordBreak:"break-word"}}>{name||(hasCoord?"Location on file":nothing?"Not on file yet":"Name not on file yet")}</div>
         </div>
       </div>
       {onEdit?<EditIconButton onClick={onEdit} title="Edit trailhead and approach"/>:null}
@@ -122,8 +135,8 @@ export default function TrailheadCard({route,onEdit}: TrailheadCardProps){
         CragLocationCard already is: a full-width copy row, then two equal 44px buttons. */}
     {hasCoord?<><CopyCoordButton lat={lat as number} lng={lng as number} what="trailhead"/>
     <div style={{display:"flex",gap:8,marginTop:8}}>
-      <a href={safeHref("https://www.google.com/maps/dir/?api=1&destination="+lat+","+lng)} target="_blank" rel="noreferrer" aria-label="Driving directions to the trailhead in Google Maps" style={thLink}>Google Maps</a>
+      <a href={safeHref("https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+lat+","+lng)} target="_blank" rel="noreferrer" aria-label="Driving directions to the trailhead in Google Maps" style={thLink}>Google Maps</a>
       <a href={safeHref("https://maps.apple.com/?dirflg=d&daddr="+lat+","+lng)} target="_blank" rel="noreferrer" aria-label="Driving directions to the trailhead in Apple Maps" style={thLink}>Apple Maps</a>
-    </div></>:<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45}}>No trailhead coordinates on file yet.</div>}
+    </div></>:<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45}}>{nothing?"Nobody has written down where this climb starts yet.":"No trailhead coordinates on file yet."}{nothing&&onEdit?<button onClick={onEdit} style={{display:"block",minHeight:44,border:"none",background:"none",padding:0,color:C.blue,fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Add the trailhead</button>:null}</div>}
   </div>;
 }

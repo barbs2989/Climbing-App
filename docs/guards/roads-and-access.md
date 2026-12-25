@@ -803,6 +803,16 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `expiredanswered`/`pastreport` must report zero under `expired`. **Re-run all six after touching
     the output path** — `--json` routes every report line through `say()`, so a mistake there is
     silent on stdout and invisible in the exit code.
+- **Fire closures that ran to 31 October 2026, rewritten 2026-12-25** (`scripts/oneoff/lapsed-fire-closures/`, exact
+  before/after, 118 values on 63 WA climbs). A passed end date is NOT "reopened": Little Giant was renewed as
+  06-17-07-2026-48 and Three Queens as 06-17-03-2026-47, both 1 Nov 2026 to 30 Apr 2027 over a smaller area, while
+  White River Road, the Rachel Lake road and Salmon la Sac came off the lists. Ptarmigan ended with no later order
+  found. Electric's order ended but the forest still listed FR 1060 closed on 30 Nov. FR 12's repairs were due to end
+  1 Oct; no page confirms it reopened. fs.usda.gov refuses scripts; InciWeb carries the order texts. **Re-check these
+  after 30 April 2027.** The page now flags such a date itself (`lapsedClosureLine`, `check:trailhead-directions`
+  section 11); it reads only "through <full date>", so "until spring" or a bare month still needs `audit:expiring-closures`.
+- **`check:trailhead-directions` section 11** holds what GETTING THERE says with less than a full road block. Look at it
+  with `node scripts/oneoff/probe-getting-there.mjs OUT.png` (no database).
 - **Getting there, batch 1 (owner note 2026-10-25): 64 missing DRIVES filled, 7 walks replaced.**
   `scripts/oneoff/getting-there-directions/` holds the whole batch: `list-targets.mjs` (WA alpine
   routes with a trailhead card and >=200 chars of approach prose but no `trailheadDirection` — 76),
