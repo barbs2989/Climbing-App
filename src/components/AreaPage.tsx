@@ -467,13 +467,12 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
                       // SAVE FROM THE WALL'S LIST (owner note, 2026-11-25: "Add another save to objectives"): one tap puts the
                       // climb on My Objectives, or takes it off, without opening it. The route finder's rows already had a star;
                       // the wall's own list, where a crag is browsed, did not. Same toggle as the route page's header Save.
-                      // SMALLER (owner note, 2026-12-09: "make that star button save to objectives smaller"): a 32px square centred on
-                      // the row, where it was a 44px box as tall as the row. A touch just off it still lands (lib/tapSlop.js).
+                      // NO BOX OF ITS OWN (owner note, 2026-12-24): the star is a bare mark inside the climb's own card, after the
+                      // grade. Its touch area is 44px wide and the card's full height; only the star is drawn.
                       const onList = (wishlist || []).includes(r.id as string | number);
-                      out.push(onToggleWish && r.id != null ? <div key={r.id} style={{ display: "flex", gap: 8, alignItems: "stretch" }}>
-                        <RouteRow r={r} onOpen={onOpenRoute} C={C} savedMark={false} />
-                        <button onClick={() => onToggleWish(r.id as string | number)} aria-pressed={onList} aria-label={onList ? "Remove " + (r.name || "this climb") + " from My Objectives" : "Save " + (r.name || "this climb") + " to My Objectives"} title={onList ? "On My Objectives, tap to remove" : "Save to My Objectives"} style={{ ...CHIP, flexShrink: 0, alignSelf: "center", width: 32, height: 32, marginBottom: 8, padding: 0, borderRadius: 10, fontSize: 14, lineHeight: 1, cursor: "pointer", border: "1px solid " + (onList ? C.amber : C.border), background: onList ? C.amberBg : C.card, color: onList ? C.amber : C.textSub }}><span aria-hidden="true">{onList ? "★" : "☆"}</span></button>
-                      </div> : <RouteRow key={r.id} r={r} onOpen={onOpenRoute} C={C} />);
+                      out.push(onToggleWish && r.id != null ? <RouteRow key={r.id} r={r} onOpen={onOpenRoute} C={C} savedMark={false} action={
+                        <button onClick={() => onToggleWish(r.id as string | number)} aria-pressed={onList} aria-label={onList ? "Remove " + (r.name || "this climb") + " from My Objectives" : "Save " + (r.name || "this climb") + " to My Objectives"} title={onList ? "On My Objectives, tap to remove" : "Save to My Objectives"} style={{ ...CHIP, flexShrink: 0, width: 44, minHeight: 44, padding: 0, border: "none", borderRadius: 12, background: "transparent", fontSize: 16, lineHeight: 1, cursor: "pointer", color: onList ? C.amber : C.textSub }}><span aria-hidden="true">{onList ? "★" : "☆"}</span></button>
+                      } /> : <RouteRow key={r.id} r={r} onOpen={onOpenRoute} C={C} />);
                     });
                     return out;
                   })() : <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>{"No climb on this wall matches these filters. "}<button onClick={() => setWf(FINDER_DEF)} style={{ ...BTN, border: "none", background: "transparent", color: C.blue, padding: 0, fontWeight: 700, textDecoration: "underline" }}>Clear filters</button></div>}

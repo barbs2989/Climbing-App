@@ -4,7 +4,7 @@ import { clickable } from "../../lib/clickable";
 import { rowGrade } from "../../lib/areaBrowserShared.js";
 import { ClimberCtx } from "../../lib/climberCtx.js";
 import DiscIcon from "./DiscIcon.tsx";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { hlMatch, uElev } from "../../ClimbMatchCore.jsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
@@ -40,6 +40,9 @@ export interface RouteRowProps {
   savedMark?: boolean;
   /** A hairline-separated row with no card around it (Mountain Project's list; the Route finder). */
   flat?: boolean;
+  /** A control drawn INSIDE the row's card, at its right end (the area page's save star). It sits beside the part that
+      opens the climb, never within it, so a tap on one is not a tap on the other. The card layout only: not dense, not flat. */
+  action?: ReactNode;
   /** Off in a list of classics, where every row would carry the chip. */
   classicMark?: boolean;
   /** A search's text: the matching part of the name is drawn bold (hlMatch, as the seed search did). */
@@ -50,7 +53,7 @@ export interface RouteRowProps {
    glyph, a classic marker, and whether YOU have done or saved the climb. Done and saved come from
    ClimberCtx, which DbAreaBrowser already provides around every list that draws these rows (area page,
    finder, suggestions, objectives); outside it the defaults are empty and no marker shows. */
-export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = true, classicMark = true, highlight, flat }: RouteRowProps) {
+export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = true, classicMark = true, highlight, flat, action }: RouteRowProps) {
   const { completedIds, wishlist } = useContext(ClimberCtx);
   const name = highlight ? hlMatch(r.name || "", highlight) : r.name;
   const stars = r.stars ? Math.round(r.stars) : 0;
@@ -89,8 +92,9 @@ export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = tr
       <span style={{ fontSize: 12, color: C.textMuted, flexShrink: 0, fontWeight: 700 }}>{grade}</span>
     </div>
   );
-  return (
-    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer", flex: 1, minWidth: 0, ...(flat ? { padding: "10px 2px", borderBottom: "1px solid " + C.border } : { padding: "12px 12px", marginBottom: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12 }) }}>
+  const card: CSSProperties = { marginBottom: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12 };
+  const row = (
+    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer", flex: 1, minWidth: 0, ...(flat ? { padding: "10px 2px", borderBottom: "1px solid " + C.border } : action ? { padding: "12px 0 12px 12px" } : { padding: "12px 12px", ...card }) }}>
       {icon}
       <div style={{ flex: 1, minWidth: 0 }}>
         {/* The marks FOLLOW the name as inline text, so a long name wraps with its Classic chip at its end instead of the chip dropping to a line of its own. */}
@@ -106,4 +110,5 @@ export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = tr
       <span style={{ fontSize: 12, color: C.textMuted, flexShrink: 0, maxWidth: "38%", fontWeight: 700, overflowWrap: "anywhere" }}>{grade}</span>
     </div>
   );
+  return action && !flat ? <div style={{ display: "flex", alignItems: "stretch", ...card }}>{row}{action}</div> : row;
 }
