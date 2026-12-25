@@ -78,8 +78,8 @@ for (const root of AREAS) {
     await page.goto(URL, { waitUntil: "domcontentloaded", timeout: 60000 }); await page.waitForTimeout(5000);
     const guest = page.getByRole("button", { name: /View as guest/i }); if (await guest.count()) await guest.first().click();
     await page.waitForTimeout(1500); await page.getByRole("button", { name: "Climbs", exact: true }).first().click(); await page.waitForTimeout(2500);
-    if (width < 1024) { const sel = page.locator(`select:has(option[value="${stateId}"])`); await sel.first().waitFor({ timeout: 25000 }); await sel.first().selectOption(stateId); }
-    else await page.locator('[role="main"]').getByText(areas.get(stateId).name, { exact: true }).first().click({ timeout: 25000 });
+    if (width < 1024) { const sel = page.locator(`select:has(option[value="${stateId}"])`); await sel.first().waitFor({ timeout: 90000 }); await sel.first().selectOption(stateId); }
+    else await page.locator('[role="main"]').getByText(areas.get(stateId).name, { exact: true }).first().click({ timeout: 90000 });
     await page.waitForTimeout(4000);
     if (root !== stateId) { await page.getByLabel("Search areas, crags, peaks").fill(area.name); await page.waitForTimeout(3500); await page.locator('[role="main"]').getByRole("button", { name: new RegExp("^" + area.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) }).first().click({ timeout: 15000 }); await page.waitForTimeout(4500); }
     await page.screenshot({ path: `${DIR}/${root}-${width}-0-area.png` });
