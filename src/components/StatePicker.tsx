@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 import { getPickedCountry, setPickedCountry } from "../../lib/climbsReturn.js";
 import { useWideScreen } from "../../lib/wideLayout.js";
-import { subdivisionNoun, countryOfArea } from "../../lib/countries";
+import { subdivisionNoun, subdivisionNouns, countryOfArea } from "../../lib/countries";
 import LoadingRows from "./LoadingRows.tsx";
 import Chevron from "./Chevron.tsx";
 import { FONT_DISPLAY, FONT_MONO } from "../../lib/fonts.js";
@@ -47,7 +47,7 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
   // state when `country` is "", so the list below is correct as it stands.
   const noCountryStep = !!only || !!ec;
   const country = (countryId ?? usId) || only || "";
-  const noun = subdivisionNoun(country);
+  const noun = subdivisionNoun(country), nouns = subdivisionNouns(country);
   const inCountry = (states || []).filter((x: StatePickerState) => !country || countryOfArea(x) === country);
   // THE WEBSITE (lib/wideLayout.js) DRAWS THE PHONE'S LIST IN TWO COLUMNS (owner 2026-12-25, chosen from a mockup of
   // three looks: "desktop view of the states and provinces on climbs needs to look like the list of states on the app
@@ -65,15 +65,15 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
       <div style={{ marginBottom: 14 }}>
         {only || !(countries && countries.length > 1) ? <div role="heading" aria-level={2} style={{ ...H, color: C.text }}>{hereW ? hereW.name : `Pick a ${noun}`}</div>
           : <div role="radiogroup" aria-label="Country" style={{ display: "flex", flexWrap: "wrap", gap: "0 24px" }}>{countries.map(c => { const on = country === c.id; return <button key={c.id} role="radio" aria-checked={on} onClick={() => setCountryId(c.id)} style={{ ...H, ...under(on) }}>{c.name}</button>; })}</div>}
-        {lc ? <LoadingRows C={C} label="Loading countries…"/> : ec && !(countries && countries.length) ? <div style={{ color: C.red, fontSize: 12.5, marginTop: 6 }}>{"Couldn’t load countries — the " + noun + "s below are every one we have."}</div> : null}
+        {lc ? <LoadingRows C={C} label="Loading countries…"/> : ec && !(countries && countries.length) ? <div style={{ color: C.red, fontSize: 12.5, marginTop: 6 }}>{"Couldn’t load countries — the " + nouns + " below are every one we have."}</div> : null}
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0 16px", marginTop: 6 }}>
-          {hereW && hereW.route_count != null ? <div style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textMuted }}><span style={{ color: C.brand, fontWeight: 600 }}>{hereW.route_count.toLocaleString()}</span>{(hereW.route_count === 1 ? " climb" : " climbs") + (inCountry.length ? " in " + inCountry.length + " " + noun + (inCountry.length === 1 ? "" : "s") : "")}</div> : <span/>}
+          {hereW && hereW.route_count != null ? <div style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textMuted }}><span style={{ color: C.brand, fontWeight: 600 }}>{hereW.route_count.toLocaleString()}</span>{(hereW.route_count === 1 ? " climb" : " climbs") + (inCountry.length ? " in " + inCountry.length + " " + (inCountry.length === 1 ? noun : nouns) : "")}</div> : <span/>}
           {inCountry.length > 1 ? <div role="group" aria-label="Sort" style={{ display: "flex", gap: 18 }}>
             <button onClick={() => setSort("az")} aria-pressed={sort === "az"} style={{ ...under(sort === "az"), fontSize: TYPE.md, fontWeight: 700, fontFamily: "inherit" }}>A to Z</button>
             <button onClick={() => setSort("most")} aria-pressed={sort === "most"} style={{ ...under(sort === "most"), fontSize: TYPE.md, fontWeight: 700, fontFamily: "inherit" }}>Most climbs</button>
           </div> : null}
         </div>
-        {isLoading ? <LoadingRows C={C} label={`Loading ${noun}s…`} style={{ marginTop: 8 }}/>
+        {isLoading ? <LoadingRows C={C} label={`Loading ${nouns}…`} style={{ marginTop: 8 }}/>
           : inCountry.length ? <div style={{ marginTop: 8, borderTop: "1px solid " + C.borderLight, columnCount: 2, columnGap: 28 }}>{sorted.map((x: StatePickerState) => (
             <button key={x.id} onClick={() => onPick(x)} aria-label={x.name + (x.route_count != null ? ", " + x.route_count.toLocaleString() + (x.route_count === 1 ? " climb" : " climbs") : "")} style={r}>
               <span style={{ fontSize: TYPE.base, fontWeight: 700, overflowWrap: "break-word" }}>{x.name}</span>
@@ -82,8 +82,8 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
               <span aria-hidden="true" style={{ display: "flex" }}><Chevron size={14} color={C.textMuted}/></span>
             </button>
           ))}</div>
-          : error ? <div style={{ color: C.red, fontSize: 12.5, marginTop: 8 }}>{"Couldn't load " + noun + "s — check your connection and try again."}<button onClick={() => { void refetch(); }} style={{ display: "block", marginTop: 6, minHeight: 44, padding: "4px 0", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>
-          : <div style={{ color: C.textMuted, fontSize: 13, marginTop: 8 }}>{`No ${noun}s found`}</div>}
+          : error ? <div style={{ color: C.red, fontSize: 12.5, marginTop: 8 }}>{"Couldn't load " + nouns + " — check your connection and try again."}<button onClick={() => { void refetch(); }} style={{ display: "block", marginTop: 6, minHeight: 44, padding: "4px 0", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>
+          : <div style={{ color: C.textMuted, fontSize: 13, marginTop: 8 }}>{`No ${nouns} found`}</div>}
         {error && states && states.length ? <div style={{ color: C.textMuted, fontSize: 12.5, marginTop: 8 }}>Couldn't refresh just now — showing the list from your last load.</div> : null}
       </div>
     );
@@ -112,7 +112,7 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
   };
   const here = (countries || []).find(c => c.id === country);
   const countryHint = lc ? "Loading countries…" : (countries && countries.length) ? "Select a country…" : ec ? "Couldn’t load countries" : "No countries found";
-  const stateHint = !country && !noCountryStep ? "Choose a country first" : isLoading ? `Loading ${noun}s…` : inCountry.length ? `Select a ${noun}…` : error ? `Couldn’t load ${noun}s` : `No ${noun}s found`;
+  const stateHint = !country && !noCountryStep ? "Choose a country first" : isLoading ? `Loading ${nouns}…` : inCountry.length ? `Select a ${noun}…` : error ? `Couldn’t load ${nouns}` : `No ${nouns} found`;
   /* THE TWO DROPDOWNS SIT SIDE BY SIDE ONLY WHEN BOTH CAN SHOW THEIR TEXT WHOLE (mobile audit, 2026-12-23). They were
      always two equal columns, so on a 360px phone the box read "Select a state.." and on a 320px one "United Sta..";
      "Select a province…" or "Choose a country first" was cut on every phone. A dropdown never grows for its chosen
@@ -126,7 +126,7 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
   return (
     <div style={{ marginBottom: 14 }}>
       <div role="heading" aria-level={2} style={head}>{here ? here.name : `Pick a ${noun}`}</div>
-      {here && here.route_count != null ? <div style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textMuted, marginTop: 3 }}><span style={{ color: C.brand, fontWeight: 600 }}>{here.route_count.toLocaleString()}</span>{(here.route_count === 1 ? " climb" : " climbs") + (inCountry.length ? " in " + inCountry.length + " " + noun + (inCountry.length === 1 ? "" : "s") : "")}</div> : null}
+      {here && here.route_count != null ? <div style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textMuted, marginTop: 3 }}><span style={{ color: C.brand, fontWeight: 600 }}>{here.route_count.toLocaleString()}</span>{(here.route_count === 1 ? " climb" : " climbs") + (inCountry.length ? " in " + inCountry.length + " " + (inCountry.length === 1 ? noun : nouns) : "")}</div> : null}
       <div style={{ display: "grid", gridTemplateColumns: only ? "minmax(0,1fr)" : `repeat(auto-fit, minmax(min(100%, ${pairMin}px), 1fr))`, gap: 8, marginTop: 10 }}>
         {only ? null : (
           <select aria-label="Select a country" value={country} disabled={lc || !countries}
