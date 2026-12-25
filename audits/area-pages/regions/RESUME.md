@@ -76,7 +76,14 @@ strip are formation-only, so a region needs only `blurb`.
 - Flags for the owner (not acted on): ut_red_butte_canyon may be a closed research area; coordinates look wrong for
   va_jaybird_spur, co_watson_park_creek, ca_old_county, tn_trash_garden_area; ca_lonely_stones may merge two clusters;
   wy_loop_road_granite and wy_louis_lake_loop_granite look like duplicates; nc_hanging_rock_state_park's blurb is short.
-- Next tier: regions under 5 climbs, untouched; start only on the owner's word.
+- Flag follow-up 2026-12-24 (branch `area-pages-flag-fixes`, SQL + before-values in `flag-fixes/`), all applied live:
+  Lander WY: `Louis Lake Loop Granite` was a copy of `Loop Road Granite` (its page lists all 4 crags, 12 climbs); South
+  Source + Tombstone moved back, Loop Road Granite given its page coordinate, the emptied copy deleted (guarded).
+  Old County CA: region held its parent West Shore's coordinate; set to its boulders' (North Shore).
+  Blue Hole Falls TN: 17 rows held "best guess" coordinates 70-90 km west of the falls; set to the falls (36.43362,-82.07639).
+  No change needed: Jaybird Spur and Watson Park Creek (ours were right; the agents matched other places), Red Butte
+  Canyon (crags are at the canyon mouth; no access text allowed anyway). Both CA/TN regions could now get a blurb.
+- Regions under 5 climbs: taken by another session 2026-12-24 (batches r1488-r1617).
 
 ## Status
 - **FINISHED 2026-12-02 23:00.** All 178 batches of the combined run applied (third run r184–r249 logged ALL DONE 22:33, 0 refused). Verify 1 249: 1,390 of 1,392 live; the 2 that differ are the HELD ids (ma_western_ma, or_central_oregon_bouldering). nh_wm_franconia_notch (r097) still repeated a source clause after the first reword; reworded again, prechecked clean, applied and verified. Next tier: regions under 100 climbs (~9,800), untouched.
