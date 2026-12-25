@@ -76,6 +76,8 @@ try {
   const g2 = await stage("mate's group", () => add("groups", { created_by: mate, name: "Fixture Belay Club", blurb: "x", disciplines: ["sport"], visibility: "private" }));
   if (g2) await stage("group invite", () => add("group_members", { group_id: g2.id, user_id: me, status: "invited", invited_by: mate }));
   await stage("reported post", () => add("group_reports", { group_id: g, target_kind: "member", reported_user: mate, reporter: mate, reason: "Fixture reason" }));
+  const own2 = await stage("my second group", () => add("groups", { created_by: me, name: "Fixture Second Club", blurb: "x", disciplines: ["sport"], visibility: "private" }));
+  if (own2) await stage("asks to join it", () => add("group_members", { group_id: own2.id, user_id: mate, status: "pending", invited_by: null }));
   const g3 = await stage("a third group", () => add("groups", { created_by: mate, name: "Fixture Closed Club", blurb: "x", disciplines: ["sport"], visibility: "private" }));
   if (g3) await stage("declined request", () => add("group_join_declines", { group_id: g3.id, user_id: me, message: "Fixture: members only for now", declined_by: mate }));
   // Friend accepted: the fixture's connection, answered today. Joined my crew: the mate, after me.
@@ -111,6 +113,7 @@ try {
     ["event message", /in Fixture gym night: Fixture: bring a rope/, /bring a rope/],
     ["group invite", /invited you to join|You’re invited to join/, /Requests[^]*Fixture Belay Club/i],
     ["reported post", /was reported: Fixture reason/, /Fixture Alpine Club[^]*Fixture reason/],
+    ["asked to join my group", /asked to join Fixture Second Club/, /Fixture Second Club[^]*Member requests/i],
     ["declined request", /Fixture: members only for now/, /Fixture: members only for now/],
     ["friend accepted", /accepted your friend request/, /robin_[^]*(Overview|Vouches)/],
     ["joined my crew", /joined your .*crew/, /My crews[^]*Coleman/],
