@@ -243,7 +243,7 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
     : finderUnavailable ? { again: () => finderLocQ.refetch(), leave: () => { HANDLED.finder = jumpToFinderReq.id; jump(-1); }, busy: finderLocQ.isFetching }
     : !jumpWaiting && !finderWaiting && jumpFailed ? { again: () => jumpToArea(jumpFailed.area, jumpFailed.finder), leave: () => jump(-1), busy: false } : null;
 
-  const treeBtn = stateNode ? <button onClick={() => setTreeOpen(true)} aria-haspopup="dialog" aria-label={"Area tree of " + stateNode.name} style={{ ...POP_BACK, width: "auto", gap: 5, fontSize: 14, flexShrink: 0, padding: "0 13px", marginLeft: "auto" }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="6" height="5" rx="1" /><rect x="15" y="10" width="6" height="5" rx="1" /><rect x="15" y="17" width="6" height="5" rx="1" /><path d="M6 8v11h9M6 12.5h9" /></svg><span>Area tree</span></button> : null;
+  const treeBtn = stateNode ? <button onClick={() => setTreeOpen(true)} aria-haspopup="dialog" aria-label={"Area tree of " + stateNode.name} style={{ ...POP_BACK, width: "auto", gap: 4, fontSize: 14, flexShrink: 0, padding: "0 12px", marginLeft: "auto" }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="6" height="5" rx="1" /><rect x="15" y="10" width="6" height="5" rx="1" /><rect x="15" y="17" width="6" height="5" rx="1" /><path d="M6 8v11h9M6 12.5h9" /></svg><span>Area tree</span></button> : null;
   // THE AREA PAGE'S HEADER CARD draws these two (AreaPage headerNav): a Back that names where it goes, and the path
   // ABOVE the area (the card's title names the area itself). The Back is marked data-cm-step-back because it sits at
   // the foot of the card, past the 140px a page Back is looked for in: the phone's top bar takes it over wherever it
@@ -253,11 +253,11 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
     names: crumbs.map(c => c.name),
     back: <button data-cm-step-back="true" onClick={back} aria-label={"Back to " + (crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} title={"Back to " + (crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} style={POP_BACK}>{"←"}</button>,
     path: (
-      <nav aria-label="Area path" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", rowGap: 2, columnGap: 5, minWidth: 0 }}>
+      <nav aria-label="Area path" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", rowGap: 2, columnGap: 4, minWidth: 0 }}>
         {[null, ...crumbs.slice(0, -1)].map((c, i) => (
           <span key={c ? c.id : "root"} style={{ display: "inline-flex", alignItems: "center", gap: 4, minWidth: 0, maxWidth: "100%" }}>
             {i > 0 ? <span aria-hidden="true" style={{ color: C.textMuted, fontSize: 14, fontWeight: 700 }}>{"›"}</span> : null}
-            <button onClick={() => jump(c ? i - 1 : -1)} style={{ background: "transparent", border: "none", color: C.blue, fontSize: 13.5, cursor: "pointer", fontWeight: 700, padding: "3px 0", textAlign: "left", lineHeight: 1.3, overflowWrap: "anywhere" }}>{c ? c.name : "All areas"}</button>
+            <button onClick={() => jump(c ? i - 1 : -1)} style={{ background: "transparent", border: "none", color: C.blue, fontSize: 14, cursor: "pointer", fontWeight: 700, padding: "3px 0", textAlign: "left", lineHeight: 1.3, overflowWrap: "anywhere" }}>{c ? c.name : "All areas"}</button>
           </span>
         ))}
       </nav>
@@ -267,8 +267,8 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
   if (jumpWaiting || finderWaiting || failedJump) return <div data-area-jump={failedJump ? "failed" : "loading"}>{failedJump ? <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: 16 }}>
     <div style={{ fontSize: 14, color: C.amber, lineHeight: 1.5, marginBottom: 12 }}>{"Couldn’t open that page. Check your connection and try again."}</div>
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-      <button onClick={failedJump.again} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "none", background: C.actionSolid, color: C.onSolid, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>{failedJump.busy ? "Trying…" : "Try again"}</button>
-      <button onClick={failedJump.leave} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 13.5, fontWeight: 700, cursor: "pointer" }}>All areas</button>
+      <button onClick={failedJump.again} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "none", background: C.actionSolid, color: C.onSolid, fontSize: 14, fontWeight: 700, cursor: "pointer" }}>{failedJump.busy ? "Trying…" : "Try again"}</button>
+      <button onClick={failedJump.leave} style={{ minHeight: 44, padding: "8px 16px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 14, fontWeight: 700, cursor: "pointer" }}>All areas</button>
     </div>
   </div> : <LoadingRows C={C} label="Opening the page…" rows={4} style={{ padding: "20px 0" }} />}</div>;
 
@@ -298,21 +298,21 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
           {/* THE PATH SITS AT THE TOP OF THE HEADER BOX, wrapping, like the area page's card (owner, 2026-12-17: the Route
               finder's path was "chopping" down the left side beside the Area tree button; "make it look like the areas page").
               Same hero backdrop, same 13.5px links; Back and Area tree are the foot row under it. */}
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: 10, background: HERO_BG, boxShadow: HERO_SHEEN, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 14px" }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: 12, background: HERO_BG, boxShadow: HERO_SHEEN, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 16px" }}>
             {(() => {
               const path = screen === "areas" ? [null, ...crumbs.slice(0, -1)] : [null, ...crumbs];
               const here = screen === "areas" && current ? current : null;
               return path.length < 2 && !here ? null : (
-                <nav aria-label="Area path" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", rowGap: 2, columnGap: 5, minWidth: 0 }}>
+                <nav aria-label="Area path" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", rowGap: 2, columnGap: 4, minWidth: 0 }}>
                   {path.map((c, i) => (
                     <span key={c ? c.id : "root"} style={{ display: "inline-flex", alignItems: "center", gap: 4, minWidth: 0, maxWidth: "100%" }}>
                       {i > 0 ? <span aria-hidden="true" style={{ color: C.textMuted, fontSize: 14, fontWeight: 700 }}>{"›"}</span> : null}
-                      <button onClick={() => { setScreen("areas"); jump(c ? i - 1 : -1); }} style={{ background: "transparent", border: "none", color: C.blue, fontSize: 13.5, cursor: "pointer", fontWeight: 700, padding: "3px 0", textAlign: "left", lineHeight: 1.3, overflowWrap: "anywhere" }}>{c ? c.name : "All areas"}</button>
+                      <button onClick={() => { setScreen("areas"); jump(c ? i - 1 : -1); }} style={{ background: "transparent", border: "none", color: C.blue, fontSize: 14, cursor: "pointer", fontWeight: 700, padding: "3px 0", textAlign: "left", lineHeight: 1.3, overflowWrap: "anywhere" }}>{c ? c.name : "All areas"}</button>
                     </span>
                   ))}
                   {here ? <span style={{ display: "inline-flex", alignItems: "center", gap: 4, minWidth: 0, maxWidth: "100%" }}>
                     <span aria-hidden="true" style={{ color: C.textMuted, fontSize: 14, fontWeight: 700 }}>{"›"}</span>
-                    <span aria-current="page" style={{ color: C.text, fontSize: 13.5, fontWeight: 800, lineHeight: 1.3, overflowWrap: "anywhere" }}>{here.name}</span>
+                    <span aria-current="page" style={{ color: C.text, fontSize: 14, fontWeight: 800, lineHeight: 1.3, overflowWrap: "anywhere" }}>{here.name}</span>
                   </span> : null}
                 </nav>
               );

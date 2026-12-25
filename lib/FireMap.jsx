@@ -410,7 +410,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
 
   const chip = (key, label, color, n) => (
     <button onClick={() => setShow(s => ({ ...s, [key]: !s[key] }))} aria-pressed={show[key]}
-      style={{ display: "flex", alignItems: "center", gap: 4, padding: "9px 12px", minHeight: 36, borderRadius: 8, cursor: "pointer", fontSize: 11.5, fontWeight: 700, background: show[key] ? C.card : C.surface, color: show[key] ? C.text : C.textMuted, border: "1px solid " + (show[key] ? color : C.border), boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>
+      style={{ display: "flex", alignItems: "center", gap: 4, padding: "8px 12px", minHeight: 36, borderRadius: 8, cursor: "pointer", fontSize: 12, fontWeight: 700, background: show[key] ? C.card : C.surface, color: show[key] ? C.text : C.textMuted, border: "1px solid " + (show[key] ? color : C.border), boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>
       <span style={{ width: 9, height: 9, borderRadius: 2, background: show[key] ? color : "transparent", border: "1.5px solid " + color, flexShrink: 0 }} />
       {label}{n != null && show[key] ? " " + n : ""}
     </button>
@@ -424,7 +424,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
   // The feed is the United States only, and the catalog is not. True of any view that reaches the border.
   const v = focus ? { maxLat: focus.lat + 0.5, maxLng: focus.lng } : bbox;
   const byCanada = !!v && (v.maxLat > 49 || (v.maxLat > 41.7 && v.maxLng > -95)) && v.maxLng > -141;
-  const noCanada = byCanada ? <div style={{ color: C.textSub, fontSize: 11.5, marginTop: 4 }}>Fires in Canada are not on this map. <a href="https://cwfis.cfs.nrcan.gc.ca/interactive-map" target="_blank" rel="noopener noreferrer" style={{ color: C.blue, textDecoration: "none", fontWeight: 700, ...TEXT_TAP }}>Canadian fire map →</a></div> : null;
+  const noCanada = byCanada ? <div style={{ color: C.textSub, fontSize: 12, marginTop: 4 }}>Fires in Canada are not on this map. <a href="https://cwfis.cfs.nrcan.gc.ca/interactive-map" target="_blank" rel="noopener noreferrer" style={{ color: C.blue, textDecoration: "none", fontWeight: 700, ...TEXT_TAP }}>Canadian fire map →</a></div> : null;
 
   const hd = { fontSize: 11, fontWeight: 700, letterSpacing: 0.5, textTransform: "uppercase", color: C.label };
 
@@ -435,13 +435,13 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
           style={{ textAlign: "left", border: "1px solid " + (open ? color : C.border), background: open ? C.card : C.surface, borderRadius: 8, padding: "12px 12px", cursor: "pointer", display: "flex", flexDirection: "column", gap: 4, width: "100%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ width: 9, height: 9, borderRadius: "50%", background: color, flexShrink: 0 }} />
-            <span style={{ fontSize: 13.5, fontWeight: 700, color: C.text, flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{f.name}</span>
+            <span style={{ fontSize: 14, fontWeight: 700, color: C.text, flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{f.name}</span>
             {/* Formatted by the app's unit-aware formatter, and never suppressed:
                 the old `mi >= 1` guard hid the distance for the very nearest
                 fires, which is the one case where the number matters most. */}
             {mi != null ? <span style={{ fontSize: 11, color: C.textMuted, flexShrink: 0 }}>{uDistMi(Math.round(mi * 10) / 10)}</span> : null}
           </div>
-          <div style={{ fontSize: 11.5, color: C.textSub, lineHeight: 1.5 }}>
+          <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.5 }}>
             {/* Joined with a NO-BREAK space before each "·" so the separator can
                 only ever wrap forward with the text that follows it, never be
                 left stranded at the end of a line — the same defect check:zero
@@ -449,7 +449,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
             {[fmtAcres(f.acres), fmtContained(f.contained), fmtDiscovered(f.discovered), fmtReported(f)].filter(Boolean).join(" · ")}
           </div>
           {open ? (
-            <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.55, marginTop: 3, borderTop: "1px solid " + C.border, paddingTop: 8 }}>
+            <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.55, marginTop: 3, borderTop: "1px solid " + C.border, paddingTop: 8 }}>
               {f.county ? <div>{f.county} County{f.state ? ", " + f.state : ""}</div> : null}
               {f.agency ? <div>Protecting agency: {f.agency}</div> : null}
               {f.note ? <div style={{ marginTop: 3, color: C.textSub }}>{f.note}</div> : null}
@@ -468,7 +468,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
       <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "calc(env(safe-area-inset-top) + 12px) 16px 12px", borderBottom: "1px solid " + C.border, background: C.surface, flexShrink: 0 }}>
         <ActionIcon name="fire" size={19} color={C.red} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.2 }}>Fire map</div>
+          <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.2 }}>Fire map</div>
           <div style={{ fontSize: 11, color: C.textMuted, marginTop: 2, overflowWrap: "anywhere" }}>
             Active wildfires, smoke &amp; fire weather
           </div>
@@ -512,7 +512,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, padding: 20, textAlign: "center" }}>
             <ActionIcon name="map" size={22} color={C.textMuted} />
             <div style={{ fontSize: 13, fontWeight: 700, color: C.textSub }}>Map couldn&apos;t load</div>
-            <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.5, maxWidth: 300 }}>
+            <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.5, maxWidth: 300 }}>
               The map library is served from a CDN and didn&apos;t arrive. The fire list below still works.
             </div>
           </div>
@@ -558,7 +558,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
       {mapFail ? null : (
         <div style={{ flexShrink: 0, borderTop: "1px solid " + C.border, background: C.surface, fontSize: 11, color: C.textSub }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "0 12px", minHeight: 44, boxSizing: "border-box" }}>
-            <button onClick={() => setKeyOpen(o => !o)} aria-expanded={keyOpen} style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44, padding: "0 4px", border: "none", background: "none", color: C.text, fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Map key<Chevron open={keyOpen} size={13} color={C.textMuted} /></button>
+            <button onClick={() => setKeyOpen(o => !o)} aria-expanded={keyOpen} style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 44, padding: "0 4px", border: "none", background: "none", color: C.text, fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Map key<Chevron open={keyOpen} size={13} color={C.textMuted} /></button>
             {show.smoke ? (
               <div style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 8 }}>
                 <span style={{ minWidth: 0, textAlign: "right" }}>{smokeAt != null ? "Smoke forecast, " + fmtSmokeHour(smokeAt, locale) : "Smoke forecast"}</span>
@@ -573,7 +573,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
             <div style={{ padding: "0 12px 8px", color: C.amber, lineHeight: 1.45 }}>Couldn&apos;t load the smoke forecast, so smoke is not shown. This is not a clean-air reading.</div>
           ) : null}
           {keyOpen ? (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "5px 12px", padding: "4px 12px 10px", maxHeight: "34vh", overflowY: "auto", overscrollBehavior: "contain" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 12px", padding: "4px 12px 12px", maxHeight: "34vh", overflowY: "auto", overscrollBehavior: "contain" }}>
               {[[C.red, "Uncontained or not reported"], [C.orange, "50–99% contained"], ...(showOld ? [[C.textMuted, "Contained"]] : [])].map(([col, t]) => (
                 <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: "50%", background: col, flexShrink: 0 }} />{t}</span>
               ))}
@@ -582,7 +582,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 11, height: 8, borderRadius: 2, border: "1.5px dashed " + C.amber, flexShrink: 0 }} />Fire Weather Watch</span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", background: C.yellow, flexShrink: 0 }} />{"Heat seen by satellite, last " + HEAT_HOURS + " h (brighter = newer)"}</span>
               {show.smoke && !smokeFailed ? (
-                <div style={{ width: "100%", display: "flex", flexWrap: "wrap", gap: "5px 12px" }}>
+                <div style={{ width: "100%", display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>
                   {SMOKE_BANDS.map(([lo, col, word], i) => (
                     <span key={word} style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}><span aria-hidden="true" style={{ width: 11, height: 8, borderRadius: 2, background: col, opacity: 0.75, flexShrink: 0 }} />{word + " (" + (i + 1 < SMOKE_BANDS.length ? lo + "–" + (SMOKE_BANDS[i + 1][0] - 0.1).toFixed(1) : lo + " and up") + " µg/m³)"}</span>
                   ))}
@@ -613,7 +613,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
             </div>
             {/* Says what the mileage on each row is measured from — "750 mi" with no
                 stated reference is a number nobody can act on. */}
-            {ref && (focus ? near.length || far.length : fires.length) ? <div style={{ fontSize: 10.5, color: C.textMuted, marginTop: 3 }}>Distances {refLabel}</div> : null}
+            {ref && (focus ? near.length || far.length : fires.length) ? <div style={{ fontSize: 11, color: C.textMuted, marginTop: 3 }}>Distances {refLabel}</div> : null}
             {locateMsg ? <div style={{ fontSize: 11, color: C.amber, marginTop: 4 }}>{locateMsg}</div> : null}
           </div>
 
@@ -621,9 +621,9 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
               error and no loading state, and this section used to render a heading over
               nothing at all. Say which layer is off instead. */}
           {!show.fires ? (
-            <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55 }}>
+            <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55 }}>
               The Fires layer is turned off.
-              <div style={{ color: C.textMuted, fontSize: 11.5, marginTop: 4 }}>{tx("Tap “Fires” on the map to list active wildfires again.")}</div>
+              <div style={{ color: C.textMuted, fontSize: 12, marginTop: 4 }}>{tx("Tap “Fires” on the map to list active wildfires again.")}</div>
             </div>
           ) : null}
 
@@ -639,19 +639,19 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
                     : "The federal service didn't answer. This is not a report that nothing is burning."}
                 </div>
                 <button onClick={() => { firesQ.refetch(); if (focus) nearQ.refetch(); perimQ.refetch(); wxQ.refetch(); if (heatOn) heatQ.refetch(); if (show.smoke) smokeQ.refetch(); }}
-                  style={{ marginTop: 8, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>
+                  style={{ marginTop: 8, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Try again</button>
               </div>
             </div>
           ) : null}
 
           {heatOn && heatQ.data && heatQ.data.truncated ? (
-            <div style={{ fontSize: 11.5, color: C.amber, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 12, color: C.amber, lineHeight: 1.5 }}>
               Too much satellite heat to draw at this zoom — showing the newest. Zoom in for all of it.
             </div>
           ) : null}
 
           {truncated ? (
-            <div style={{ fontSize: 11.5, color: C.amber, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 12, color: C.amber, lineHeight: 1.5 }}>
               Too many to draw at this zoom — showing the largest. Zoom in for the full picture.
             </div>
           ) : null}
@@ -661,17 +661,17 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
               cached result for this key, so an ungated list would show stale rows under
               a heading claiming they are what is in view. */}
           {show.fires && !anyError && !focus && firesQ.data && fires.length === 0 ? (
-            <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55 }}>
+            <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55 }}>
               {byCanada ? "No active U.S. wildfires reported in this view." : "No active wildfires reported in this view."}
-              <div style={{ color: C.textMuted, fontSize: 11.5, marginTop: 4 }}>
+              <div style={{ color: C.textMuted, fontSize: 12, marginTop: 4 }}>
                 Pan or zoom out to widen the search. Prescribed burns are not shown.
               </div>
             </div>
           ) : null}
           {show.fires && !anyError && focus && nearQ.data && near.length === 0 ? (
-            <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55 }}>
+            <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55 }}>
               {(byCanada ? "No active U.S. wildfires near " : "No active wildfires near ") + place + "."}
-              <div style={{ color: C.textMuted, fontSize: 11.5, marginTop: 4 }}>
+              <div style={{ color: C.textMuted, fontSize: 12, marginTop: 4 }}>
                 Near means within {uDistMi(5)} of a new or small fire, up to {uDistMi(35)} of the largest. Prescribed burns are not shown.
               </div>
             </div>
@@ -686,7 +686,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
               than applied quietly — a list that stops at 60 while claiming to be
               "fires in view" is the same lie as an empty state over a failed query. */}
           {show.fires && !focus && fires.length > LIST_CAP ? (
-            <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.5 }}>
               Showing the {LIST_CAP} largest of {fires.length} in view. All {fires.length} are on the map — zoom in to narrow the list.
             </div>
           ) : null}
@@ -696,32 +696,32 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
               much ie when a fire is too far away?"). */}
           {show.fires && far.length ? (
             <button onClick={() => setFarOpen(o => !o)} aria-expanded={farOpen}
-              style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", minHeight: 44, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 12.5, fontWeight: 700, textAlign: "left", cursor: "pointer" }}>
+              style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", minHeight: 44, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 13, fontWeight: 700, textAlign: "left", cursor: "pointer" }}>
               <span style={{ flex: 1, minWidth: 0 }}>{far.length + (showOld ? " more on the map" : " more on the map, farther away")}</span>
               <Chevron open={farOpen} size={14} color={C.textMuted} />
             </button>
           ) : null}
           {show.fires && farOpen ? far.slice(0, LIST_CAP).map(fireRow) : null}
-          {show.fires && farOpen && far.length > LIST_CAP ? <div style={{ fontSize: 11.5, color: C.textMuted }}>Showing the {LIST_CAP} nearest of {far.length}.</div> : null}
+          {show.fires && farOpen && far.length > LIST_CAP ? <div style={{ fontSize: 12, color: C.textMuted }}>Showing the {LIST_CAP} nearest of {far.length}.</div> : null}
 
           {/* What was left out, said and reversible. */}
           {show.fires && oldCount ? (
-            <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.5 }}>
               {oldCount + (oldCount === 1 ? " older fire in view is " : " older fires in view are ") + (showOld ? "shown" : "hidden") + ": fully contained, or with no recent crew report."}{" "}
-              <button onClick={() => setShowOld(o => !o)} aria-pressed={showOld} style={{ border: "none", background: "none", padding: 0, color: C.blue, fontSize: 11.5, fontWeight: 700, cursor: "pointer", ...TEXT_TAP }}>{showOld ? "Hide" : "Show"}</button>
+              <button onClick={() => setShowOld(o => !o)} aria-pressed={showOld} style={{ border: "none", background: "none", padding: 0, color: C.blue, fontSize: 12, fontWeight: 700, cursor: "pointer", ...TEXT_TAP }}>{showOld ? "Hide" : "Show"}</button>
             </div>
           ) : null}
 
           {/* What this map does not know. Not a disclaimer for its own sake — a
               quiet map is exactly what would otherwise imply an open trailhead. */}
-          <div style={{ marginTop: 6, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", background: C.surface, display: "flex", gap: 8 }}>
+          <div style={{ marginTop: 8, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", background: C.surface, display: "flex", gap: 8 }}>
             <ActionIcon name="info" size={15} color={C.textMuted} />
-            <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.6 }}>
+            <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.6 }}>
               <b style={{ color: C.textSub }}>This map does not show closures.</b> Trail, road and area
               closures and fire restrictions are issued per-forest as written orders, and there is no
               national feed for them. A fire far from your route can still close its access road. Check
               the managing agency before you drive.
-              <div style={{ marginTop: 7, display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <div style={{ marginTop: 8, display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <a href="https://www.fs.usda.gov/alerts" target="_blank" rel="noopener noreferrer" style={{ color: C.blue, textDecoration: "none", fontWeight: 700, ...TEXT_TAP }}>Forest Service alerts →</a>
                 <a href="https://www.nps.gov/planyourvisit/alerts.htm" target="_blank" rel="noopener noreferrer" style={{ color: C.blue, textDecoration: "none", fontWeight: 700, ...TEXT_TAP }}>National Park alerts →</a>
                 <a href="https://inciweb.wildfire.gov/" target="_blank" rel="noopener noreferrer" style={{ color: C.blue, textDecoration: "none", fontWeight: 700, ...TEXT_TAP }}>InciWeb →</a>
@@ -729,7 +729,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
             </div>
           </div>
 
-          <div style={{ fontSize: 10.5, color: C.textMuted, lineHeight: 1.6, marginTop: 2 }}>
+          <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.6, marginTop: 2 }}>
             <div>Acreage and containment are as last reported by the managing agency, not live measurements.</div>
           </div>
         </div>

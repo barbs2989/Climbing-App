@@ -72,8 +72,8 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
   // one state, so the row reads "Index › Lower Town Wall › Main Wall, Washington".
   const { data: hitAreaTrails } = useAreaTrailsByIds(hitAreaIds);
   useEffect(() => { if (onModeChange) onModeChange(mode); }, [mode, onModeChange]);
-  const tab = (on: boolean): CSSProperties => ({ flex: 1, padding: "7px 0", textAlign: "center", fontSize: 12.5, fontWeight: 700, cursor: "pointer", borderRadius: 7, background: on ? C.actionSolid : "transparent", color: on ? C.onSolid : C.textSub });
-  const row = { display: "flex", alignItems: "center", gap: 12, padding: "9px 4px", cursor: "pointer", borderBottom: "1px solid " + C.borderLight };
+  const tab = (on: boolean): CSSProperties => ({ flex: 1, padding: "8px 0", textAlign: "center", fontSize: 13, fontWeight: 700, cursor: "pointer", borderRadius: 8, background: on ? C.actionSolid : "transparent", color: on ? C.onSolid : C.textSub });
+  const row = { display: "flex", alignItems: "center", gap: 12, padding: "8px 4px", cursor: "pointer", borderBottom: "1px solid " + C.borderLight };
   return (
     // A CARD OF ITS OWN on the area page (owner, 2026-11-18): headed like the page's other cards (Classic climbs,
     // Photos), with no outer margin -- the card's own gap spaces it -- and the bar painted with the page colour only
@@ -92,19 +92,19 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
       {qq ? (
         // No maxHeight/overflow: the hits used to scroll inside a 46vh box of their own, so most
         // of them were hidden behind a second scrollbar. They run down the page instead.
-        <div style={{ marginTop: 6, opacity: held ? 0.5 : 1, transition: "opacity 120ms" }} aria-busy={held || undefined}>
+        <div style={{ marginTop: 8, opacity: held ? 0.5 : 1, transition: "opacity 120ms" }} aria-busy={held || undefined}>
           {mode === "areas" ? (
             <ListState C={C} loading={!!la || (!!ha && !(areaHits && areaHits.length))} loadingLabel="Loading…" failed={!!ea} style={{padding: "16px 4px"}} whenFailed={<div style={{ fontSize: 13, color: C.red, padding: "16px 4px", textAlign: "center" }}>Couldn't search areas.</div>} empty={!areaHits || !areaHits.length} whenEmpty={<EmptyState C={C} icon="search" art={<EmptyDrawing kind="cairn" />} action={<RoutesInsteadHint C={C} onSearchRoutes={() => setMode("routes")} />}>No areas match.</EmptyState>}>{() => <>
               {areaHits.map((a: DbSearchSplitArea) => (
                 <div key={a.id} {...clickable(() => onJumpToArea(a))} style={row}>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 13.5, color: C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{hlMatch(a.name, qq)}</div>
+                    <div style={{ fontSize: 14, color: C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{hlMatch(a.name, qq)}</div>
                     <div style={{ fontSize: 11, color: C.textMuted, overflowWrap: "anywhere" }}>{(ATYPE[a.area_type] || a.area_type) + (a.parent_name ? " · " + a.parent_name : "") + (a.route_count > 0 ? " · " + a.route_count.toLocaleString() + " climb" + (a.route_count !== 1 ? "s" : "") : "")}</div>
                   </div>
                   <AreaRowArrow C={C} />
                 </div>
               ))}
-              {areaSearchTotal(areaHits) > areaHits.length ? <div style={{ fontSize: 11.5, color: C.textMuted, padding: "12px 4px", textAlign: "center" }}>{"Closest " + areaHits.length + " of " + areaSearchTotal(areaHits).toLocaleString() + " — keep typing to narrow."}</div> : null}
+              {areaSearchTotal(areaHits) > areaHits.length ? <div style={{ fontSize: 12, color: C.textMuted, padding: "12px 4px", textAlign: "center" }}>{"Closest " + areaHits.length + " of " + areaSearchTotal(areaHits).toLocaleString() + " — keep typing to narrow."}</div> : null}
             </>}</ListState>
           ) : <>
             {/* Which areas these words name, one tap from the Areas tab (owner note 2026-11-26): the Routes tab matches a
@@ -114,7 +114,7 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
               <RouteRow key={r.id} r={r as DbSearchSplitRoute & RouteRowRoute} onOpen={() => onOpenRoute(r)} C={C} highlight={qq} areaName={areaWhere(r.area_id, hitAreaNames, hitAreaTrails, scope.id)} />
             ))}
               {/* The list stops at ROUTE_HITS, and says so: "crack" in a state is hundreds, and the rest read as not there. */}
-              {routeHits.length >= ROUTE_HITS ? <div style={{ fontSize: 11.5, color: C.textMuted, padding: "12px 4px", textAlign: "center" }}>{"The first " + ROUTE_HITS + " — keep typing to narrow."}</div> : null}
+              {routeHits.length >= ROUTE_HITS ? <div style={{ fontSize: 12, color: C.textMuted, padding: "12px 4px", textAlign: "center" }}>{"The first " + ROUTE_HITS + " — keep typing to narrow."}</div> : null}
             </>}</ListState>
           </>}
         </div>

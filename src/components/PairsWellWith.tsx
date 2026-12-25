@@ -95,26 +95,26 @@ export default function PairsWellWith({route,onOpenRoute,notify,underLinkUps}: P
     finally{setBusy(false);}
   }
   if(!cards.length&&!uid&&!pairsUnavailable)return null;
-  const btn={padding:"8px 12px",borderRadius:9,fontSize:12.5,fontWeight:700,cursor:busy?"default":"pointer"};
+  const btn={padding:"8px 12px",borderRadius:8,fontSize:13,fontWeight:700,cursor:busy?"default":"pointer"};
   /* A section of its own, so it takes the route page's section header (RSL): the 30px gap and the rule every other section has. It used a card title 16px under the "Got beta?" box and read as part of it (owner, 2026-10-15). */
-  return <div style={{marginBottom:8}}>{underLinkUps?(cards.length||pairsUnavailable?<div style={{...SUB_LABEL,marginTop:12,marginBottom:6}}>Also suggested for this trip</div>:null):<SL>LINK-UPS</SL>}
-    {pairsUnavailable?<div style={{fontSize:12,color:C.amber,lineHeight:1.5,marginBottom:7}}>Couldn’t load the suggested pairings — this is not a claim that there are none. Check your connection and try again.</div>:null}
-    {!cards.length&&!pairsUnavailable?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginBottom:7}}>No link-ups yet. Know a peak worth climbing on the same trip? Suggest it and it shows here and on that peak.</div>:null}
+  return <div style={{marginBottom:8}}>{underLinkUps?(cards.length||pairsUnavailable?<div style={{...SUB_LABEL,marginTop:12,marginBottom:8}}>Also suggested for this trip</div>:null):<SL>LINK-UPS</SL>}
+    {pairsUnavailable?<div style={{fontSize:12,color:C.amber,lineHeight:1.5,marginBottom:8}}>Couldn’t load the suggested pairings — this is not a claim that there are none. Check your connection and try again.</div>:null}
+    {!cards.length&&!pairsUnavailable?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginBottom:8}}>No link-ups yet. Know a peak worth climbing on the same trip? Suggest it and it shows here and on that peak.</div>:null}
     {cards.map(function(o){return <div key={o.kind+o.id} {...clickable(function(){if(onOpenRoute)onOpenRoute(o.r2);})} style={{background:C.card,borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP,border:"1px solid "+C.border,cursor:"pointer"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><span style={{fontSize:14,fontWeight:700,minWidth:0,overflowWrap:"anywhere"}}>{pairTitle(o.r2)}</span><span style={{fontSize:12,color:C.blue,fontWeight:600,flexShrink:0,marginLeft:8,whiteSpace:"nowrap"}}>{(o.r2.grade?o.r2.grade+" ":"")+"→"}</span></div>
       {o.note?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginTop:3}}>{o.note}</div>:null}
-      {o.kind!=="seed"&&o.kind!=="known"?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,marginTop:5}}><span style={{fontSize:11.5,color:C.textMuted}}>{o.kind==="logged"?"Logged the same day by "+plural(o.n):"Suggested by "+(o.mine?(o.n>1?"you and "+plural(o.n-1):"you"):plural(o.n))}</span>{o.mine?<button onClick={function(e){e.stopPropagation();remove(o.mine);}} disabled={busy} aria-label={"Remove your suggestion to pair with "+o.r2.name} style={{fontSize:11.5,fontWeight:700,color:C.textSub,background:"none",border:"none",padding:"8px 12px",margin:"-4px -8px -4px 4px",cursor:busy?"default":"pointer"}}>Remove</button>:null}</div>:null}
+      {o.kind!=="seed"&&o.kind!=="known"?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,marginTop:4}}><span style={{fontSize:12,color:C.textMuted}}>{o.kind==="logged"?"Logged the same day by "+plural(o.n):"Suggested by "+(o.mine?(o.n>1?"you and "+plural(o.n-1):"you"):plural(o.n))}</span>{o.mine?<button onClick={function(e){e.stopPropagation();remove(o.mine);}} disabled={busy} aria-label={"Remove your suggestion to pair with "+o.r2.name} style={{fontSize:12,fontWeight:700,color:C.textSub,background:"none",border:"none",padding:"8px 12px",margin:"-4px -8px -4px 4px",cursor:busy?"default":"pointer"}}>Remove</button>:null}</div>:null}
     </div>;})}
-    {uid?(open?<div style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:7}}>
+    {uid?(open?<div style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:8}}>
       {pick?<div>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:8}}><span style={{fontSize:13.5,fontWeight:700,minWidth:0,overflowWrap:"anywhere"}}>{pick.name}</span><button onClick={function(){setPick(null);}} disabled={busy} style={Object.assign({},btn,{background:C.surface,color:C.textSub,border:"1px solid "+C.border,padding:"5px 12px"})}>Change</button></div>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:8}}><span style={{fontSize:14,fontWeight:700,minWidth:0,overflowWrap:"anywhere"}}>{pick.name}</span><button onClick={function(){setPick(null);}} disabled={busy} style={Object.assign({},btn,{background:C.surface,color:C.textSub,border:"1px solid "+C.border,padding:"4px 12px"})}>Change</button></div>
         <textarea value={note} onChange={function(e){setNote(e.target.value.slice(0,280));}} maxLength={280} rows={2} aria-label="Why these two climbs pair well" placeholder="Why do they pair well? (optional — e.g. same approach, both in the shade by noon)" style={{width:"100%",boxSizing:"border-box",background:C.surface,color:C.text,border:"1px solid "+C.field,borderRadius:8,padding:"8px 12px",fontSize:13,fontFamily:"inherit",resize:"vertical"}}/>
         <div style={{fontSize:11,color:C.textMuted,textAlign:"right",marginTop:2}}>{note.length+" / 280"}</div>
-      </div>:<div><div style={{fontSize:12.5,color:C.textSub,marginBottom:6}}>Pick the climb that pairs with this one.</div><DbClimbPicker onPickRoute={function(r){setPick(r);}}/></div>}
+      </div>:<div><div style={{fontSize:13,color:C.textSub,marginBottom:8}}>Pick the climb that pairs with this one.</div><DbClimbPicker onPickRoute={function(r){setPick(r);}}/></div>}
       <div style={{display:"flex",gap:12,marginTop:8}}>
         {pick?<button onClick={save} disabled={busy} aria-busy={busy?"true":undefined} style={Object.assign({},btn,{background:busy?C.border:C.actionSolid,boxShadow:busy?"none":SOLID_LEDGE(C),color:C.onSolid,border:"none"})}>{busy?"Saving…":"Add pairing"}</button>:null}
         <button onClick={function(){setOpen(false);setPick(null);setNote("");}} disabled={busy} style={Object.assign({},btn,{background:C.surface,color:C.textSub,border:"1px solid "+C.border})}>Cancel</button>
       </div>
-    </div>:<button onClick={function(){setOpen(true);}} style={Object.assign({},btn,{width:"100%",background:C.surface,color:C.blue,border:"1px solid "+C.border,marginBottom:7})}>+ Suggest a peak that links up with this</button>):null}
+    </div>:<button onClick={function(){setOpen(true);}} style={Object.assign({},btn,{width:"100%",background:C.surface,color:C.blue,border:"1px solid "+C.border,marginBottom:8})}>+ Suggest a peak that links up with this</button>):null}
   </div>;
 }

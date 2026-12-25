@@ -77,8 +77,8 @@ export interface TopoPhotoModalProps {
  */
 export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCaption,onEditLine,onDeleteLine,onDeletePhoto,onReport,onAppeal,onOpenRoute}: TopoPhotoModalProps){
   /* What ClimbMatch Safety did to the climber's OWN photo or line, in the words Comments and messages use, with the way to ask for another look. */
-  const modNote=function(kind: "topo"|"topo_line",id: string|number|undefined,state: string|null|undefined,what: string){if(!state||state==="visible")return null;return <div style={{fontSize:12,fontWeight:700,color:C.amber,lineHeight:1.45,marginBottom:10}}>{(state==="removed"?"This "+what+" was removed by ClimbMatch Safety — only you can see it.":"This "+what+" is hidden while ClimbMatch Safety reviews it — only you can see it.")}{(onAppeal&&id!=null)?<button onClick={function(){onAppeal(kind,id,"this "+what+"’s removal");}} style={{background:"none",border:"none",padding:"0 0 0 8px",color:C.amber,fontSize:12,fontWeight:700,textDecoration:"underline",cursor:"pointer"}}>Ask for another look</button>:null}</div>;};
-  const linkBtn={background:"none",border:"none",padding:"12px 16px 0 0",color:C.textMuted,fontSize:12.5,fontWeight:700,cursor:"pointer"} as const;
+  const modNote=function(kind: "topo"|"topo_line",id: string|number|undefined,state: string|null|undefined,what: string){if(!state||state==="visible")return null;return <div style={{fontSize:12,fontWeight:700,color:C.amber,lineHeight:1.45,marginBottom:12}}>{(state==="removed"?"This "+what+" was removed by ClimbMatch Safety — only you can see it.":"This "+what+" is hidden while ClimbMatch Safety reviews it — only you can see it.")}{(onAppeal&&id!=null)?<button onClick={function(){onAppeal(kind,id,"this "+what+"’s removal");}} style={{background:"none",border:"none",padding:"0 0 0 8px",color:C.amber,fontSize:12,fontWeight:700,textDecoration:"underline",cursor:"pointer"}}>Ask for another look</button>:null}</div>;};
+  const linkBtn={background:"none",border:"none",padding:"12px 16px 0 0",color:C.textMuted,fontSize:13,fontWeight:700,cursor:"pointer"} as const;
   const [altIdx,setAltIdx]=useState(0);const [editCap,setEditCap]=useState(false);
   const active=photo.lines[altIdx]||null;const [delBusy,setDelBusy]=useState(false);
   const del=function(fn: () => Promise<boolean>){if(delBusy)return;setDelBusy(true);fn().then(function(ok){setDelBusy(false);if(ok)setAltIdx(0);});};
@@ -106,31 +106,31 @@ export default function TopoPhotoModal({photo,pos,onClose,onDraw,onDescribe,onCa
         {modNote("topo",photo.id,photo.moderation,"photo")}
         {active?modNote("topo_line",active.id,active.moderation,"line"):null}
         {editCap&&onCaption?<TopoCaptionBox key={photo.id} initial={photo.caption} onSave={function(t){return onCaption(photo,t);}} style={{marginBottom:12}}/>:<TopoCaption key={photo.id} text={photo.caption}/>}
-        {(onCaption&&!editCap)?<button onClick={function(){setEditCap(true);}} style={{background:"none",border:"none",padding:"0 0 12px",color:C.blue,fontSize:12.5,fontWeight:700,cursor:"pointer"}}>{photo.caption?"Edit caption":"+ Add a caption"}</button>:null}
+        {(onCaption&&!editCap)?<button onClick={function(){setEditCap(true);}} style={{background:"none",border:"none",padding:"0 0 12px",color:C.blue,fontSize:13,fontWeight:700,cursor:"pointer"}}>{photo.caption?"Edit caption":"+ Add a caption"}</button>:null}
         {photo.saveEntry?<SaveOfflineChip key={photo.url} entry={photo.saveEntry} style={{marginBottom:12}}/>:null}
         {onDescribe?<PhotoDescribeBox key={photo.id} initial={photo.alt} onSave={function(d){return onDescribe(photo,d);}} style={{position:"static",left:"auto",right:"auto",margin:"0 0 12px",maxWidth:"none",background:C.surface}}/>:null}
         {active?<TopoVariantKey variants={active.variants} labels={active.variant_labels}/>:null}
         {active?<TopoPinKey pins={active.pins}/>:null}
-        {(active&&((active.pins&&active.pins.length)||(active.variants&&active.variants.length)))?<TopoPinLegend style={{paddingTop:9,marginBottom:12,borderTop:"1px solid "+C.border}}/>:null}
+        {(active&&((active.pins&&active.pins.length)||(active.variants&&active.variants.length)))?<TopoPinLegend style={{paddingTop:8,marginBottom:12,borderTop:"1px solid "+C.border}}/>:null}
         {/* ALSO ON THIS PHOTO (0578): the other climbs drawn on a shared wall photo, lettered as they are on it, each opening its own page. */}
-        {(photo.neighbours&&photo.neighbours.length)?<div style={{paddingTop:9,marginBottom:12,borderTop:"1px solid "+C.border}}>
-          <div style={{fontSize:11.5,fontWeight:700,color:C.label,letterSpacing:0.3,marginBottom:4}}>ALSO ON THIS PHOTO</div>
-          {photo.neighbours.map(function(nb){const row=<><span aria-hidden="true" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minWidth:18,height:18,padding:"0 4px",borderRadius:9,background:C.surface,color:C.text,border:"1px solid "+C.border,fontSize:10.5,fontWeight:800,boxSizing:"border-box",flexShrink:0}}>{nb.tag}</span><span style={{flex:1,minWidth:0,overflowWrap:"anywhere"}}>{nb.name}</span></>;
+        {(photo.neighbours&&photo.neighbours.length)?<div style={{paddingTop:8,marginBottom:12,borderTop:"1px solid "+C.border}}>
+          <div style={{fontSize:12,fontWeight:700,color:C.label,letterSpacing:0.3,marginBottom:4}}>ALSO ON THIS PHOTO</div>
+          {photo.neighbours.map(function(nb){const row=<><span aria-hidden="true" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minWidth:18,height:18,padding:"0 4px",borderRadius:9,background:C.surface,color:C.text,border:"1px solid "+C.border,fontSize:11,fontWeight:800,boxSizing:"border-box",flexShrink:0}}>{nb.tag}</span><span style={{flex:1,minWidth:0,overflowWrap:"anywhere"}}>{nb.name}</span></>;
             return onOpenRoute
-              ?<button key={nb.routeId} onClick={function(){onClose();onOpenRoute({id:nb.routeId,name:nb.name,_thin:true});}} aria-label={"Line "+nb.tag+": "+nb.name+", open its page"} style={{display:"flex",alignItems:"center",gap:9,width:"100%",minHeight:44,background:"none",border:"none",padding:"0",color:C.blue,fontSize:12.5,fontWeight:700,textAlign:"left",cursor:"pointer"}}>{row}</button>
-              :<div key={nb.routeId} style={{display:"flex",alignItems:"center",gap:9,minHeight:32,color:C.textSub,fontSize:12.5,fontWeight:600}}>{row}</div>;})}
+              ?<button key={nb.routeId} onClick={function(){onClose();onOpenRoute({id:nb.routeId,name:nb.name,_thin:true});}} aria-label={"Line "+nb.tag+": "+nb.name+", open its page"} style={{display:"flex",alignItems:"center",gap:8,width:"100%",minHeight:44,background:"none",border:"none",padding:"0",color:C.blue,fontSize:13,fontWeight:700,textAlign:"left",cursor:"pointer"}}>{row}</button>
+              :<div key={nb.routeId} style={{display:"flex",alignItems:"center",gap:8,minHeight:32,color:C.textSub,fontSize:13,fontWeight:600}}>{row}</div>;})}
         </div>:null}
-        {!photo.lines.length?<div style={{fontSize:12.5,color:C.textMuted,marginBottom:10}}>No one has drawn this route's line on this photo yet.</div>:null}
-        {photo.lines.length>1?<div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:10}}>{photo.lines.map(function(l,i){return <button key={l.id||i} onClick={function(){setAltIdx(i);}} aria-current={i===altIdx?"true":undefined} style={{...CHIP,border:"1px solid "+(i===altIdx?C.blue:C.border),background:i===altIdx?C.blueBg:C.surface,color:i===altIdx?C.onSolid:C.textSub}}>{l.label||(i===0?"Latest":"Alt "+i)}</button>;})}</div>:null}
-        {(active&&active.label&&photo.lines.length<2)?<div style={{fontSize:12.5,color:C.textSub,marginBottom:10}}>{active.label}</div>:null}
+        {!photo.lines.length?<div style={{fontSize:13,color:C.textMuted,marginBottom:12}}>No one has drawn this route's line on this photo yet.</div>:null}
+        {photo.lines.length>1?<div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:12}}>{photo.lines.map(function(l,i){return <button key={l.id||i} onClick={function(){setAltIdx(i);}} aria-current={i===altIdx?"true":undefined} style={{...CHIP,border:"1px solid "+(i===altIdx?C.blue:C.border),background:i===altIdx?C.blueBg:C.surface,color:i===altIdx?C.onSolid:C.textSub}}>{l.label||(i===0?"Latest":"Alt "+i)}</button>;})}</div>:null}
+        {(active&&active.label&&photo.lines.length<2)?<div style={{fontSize:13,color:C.textSub,marginBottom:12}}>{active.label}</div>:null}
         {(active&&active.mine&&onEditLine)?<div style={{display:"flex",gap:8,marginBottom:8}}>
           <button onClick={function(){onEditLine(photo,active);}} style={{...BTN,flex:2,border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid}}>Edit your line</button>
           {onDeleteLine?<button onClick={function(){del(function(){return onDeleteLine(photo,active);});}} disabled={delBusy} style={{...BTN,flex:1,border:"1px solid "+C.red+"66",background:C.surface,color:C.red}}>{delBusy?"Deleting…":"Delete line"}</button>:null}
         </div>:null}
         {(active&&active.mine&&onEditLine)?null:<button onClick={function(){onDraw(photo);}} style={{...BTN,width:"100%",border:"1px solid "+C.blueDim,background:C.blueBg,color:C.onSolid}}>{photo.lines.length?"Draw your own line":"Draw this route's line"}</button>}
         {onDeletePhoto?(photo.othersDrew
-          ?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:10}}>Other climbers have drawn their lines on this photo, so it stays up for them.</div>
-          :<button onClick={function(){del(function(){return onDeletePhoto(photo);});}} disabled={delBusy} style={{background:"none",border:"none",padding:"12px 0 0",color:C.red,fontSize:12.5,fontWeight:700,cursor:delBusy?"default":"pointer"}}>{delBusy?"Deleting…":"Delete this photo"}</button>):null}
+          ?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:12}}>Other climbers have drawn their lines on this photo, so it stays up for them.</div>
+          :<button onClick={function(){del(function(){return onDeletePhoto(photo);});}} disabled={delBusy} style={{background:"none",border:"none",padding:"12px 0 0",color:C.red,fontSize:13,fontWeight:700,cursor:delBusy?"default":"pointer"}}>{delBusy?"Deleting…":"Delete this photo"}</button>):null}
         {/* Never on your own: report_content refuses it, and Edit / Delete are what you have instead. */}
         {onReport?<div>{!photo.mine?<button onClick={function(){onReport("topo",photo.id,"this topo photo");}} style={linkBtn}>Report this photo</button>:null}{(active&&!active.mine&&active.id!=null)?<button onClick={function(){onReport("topo_line",active.id as string|number,"this line");}} style={linkBtn}>Report this line</button>:null}</div>:null}
       </div>

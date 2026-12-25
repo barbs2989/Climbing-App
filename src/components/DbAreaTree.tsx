@@ -92,8 +92,8 @@ function DbAreaTreeNode({ area, depth, currentId, pinIds, expanded, onToggle, on
             to be a separate 16px span and the name was cut to one line, so the only ways in
             were a sliver of truncated text or an arrow a thumb barely covers. Names wrap. */}
         <button onClick={() => onNavigate(area)} aria-label={"View " + area.name + (n > 0 ? ", " + n + " climb" + (n !== 1 ? "s" : "") : "")} style={{ flex: 1, minWidth: 0, minHeight: 44, display: "flex", alignItems: "center", gap: 8, textAlign: "left", background: "none", border: "none", cursor: "pointer", padding: "2px 0" }}>
-          <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: 14.5, lineHeight: 1.3, fontWeight: cur ? 800 : 700, color: cur ? C.blue : C.text, overflowWrap: "anywhere" }}>{area.name}{cur ? <span style={{ marginLeft: 7, fontSize: 10, fontWeight: 800, color: C.blue, background: C.bg, border: "1px solid " + C.blueDim, borderRadius: 20, padding: "1px 8px", whiteSpace: "nowrap", display: "inline-block" }}>You are here</span> : null}</div>
-          {n > 0 ? <div style={{ fontSize: 11.5, fontWeight: 600, color: C.textMuted, marginTop: 2 }}>{n.toLocaleString() + " climb" + (n !== 1 ? "s" : "")}</div> : null}</div>
+          <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: 14, lineHeight: 1.3, fontWeight: cur ? 800 : 700, color: cur ? C.blue : C.text, overflowWrap: "anywhere" }}>{area.name}{cur ? <span style={{ marginLeft: 8, fontSize: 10, fontWeight: 800, color: C.blue, background: C.bg, border: "1px solid " + C.blueDim, borderRadius: 20, padding: "1px 8px", whiteSpace: "nowrap", display: "inline-block" }}>You are here</span> : null}</div>
+          {n > 0 ? <div style={{ fontSize: 12, fontWeight: 600, color: C.textMuted, marginTop: 2 }}>{n.toLocaleString() + " climb" + (n !== 1 ? "s" : "")}</div> : null}</div>
           <AreaRowArrow C={C} />
         </button>
       </div>
@@ -127,7 +127,7 @@ function DbAreaTreeNode({ area, depth, currentId, pinIds, expanded, onToggle, on
 // areas and eagerly walking it has never been affordable.
 function DbAreaTreeRoots({ currentId, pinIds, expanded, onToggle, onNavigate, C }: DbAreaTreeRootsProps) {
   const { data: roots, isLoading, error } = useCountries();
-  const pad = { padding: "16px 16px", color: C.textMuted, fontSize: 12.5 };
+  const pad = { padding: "16px 16px", color: C.textMuted, fontSize: 13 };
   if (isLoading) return <div style={pad}>Loading…</div>;
   if (error) return <div style={{ ...pad, color: C.amber }}>Couldn’t load the area tree.</div>;
   if (!roots || !roots.length) return <div style={pad}>No areas.</div>;
@@ -180,7 +180,7 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
         <button title="Back" onClick={onClose} aria-label="Back" style={POP_BACK}>{"←"}</button>
         <div style={{ minWidth: 0, flex: 1 }}>
-          <div style={{ color: C.text, fontSize: 17, fontWeight: 800, ...knotHead(C.brand) }}>All areas</div>
+          <div style={{ color: C.text, fontSize: 18, fontWeight: 800, ...knotHead(C.brand) }}>All areas</div>
           {/* The subtitle used to read "<state> — tap a name to jump, ▸ to expand", which
               answers "what can I do here" and never "where am I". This screen is opened
               from an area page and covers it completely, so without naming the area you
@@ -195,28 +195,28 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button>
       </div>
       <div style={{ padding: "12px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
-        <input aria-label="Search areas, crags and peaks" value={q} onChange={e => setQ(e.target.value)} placeholder={"Search " + stateRoot.name + "’s areas, crags and peaks…"} style={{ width: "100%", padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 13.5, outline: "none", boxSizing: "border-box" }} />
+        <input aria-label="Search areas, crags and peaks" value={q} onChange={e => setQ(e.target.value)} placeholder={"Search " + stateRoot.name + "’s areas, crags and peaks…"} style={{ width: "100%", padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 14, outline: "none", boxSizing: "border-box" }} />
         {q.trim() && (
-          <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 7, lineHeight: 1.45 }}>
+          <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>
             {total > 0 ? tx("Best matches first — tap one to open it.") : "Searches every area under " + stateRoot.name + ", at any depth."}
           </div>
         )}
       </div>
       <div ref={scrollRef} style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", paddingBottom: 30 }}>
         {q.trim() ? (
-          searching || (held && !(results && results.length)) ? <LoadingRows C={C} label="Loading…" style={{padding: "26px 16px"}}/>
-          : searchError ? <div style={{ padding: "26px 16px", textAlign: "center", color: C.red, fontSize: 13 }}>Couldn't search areas — check your connection and try again.</div>
-          : !results || !results.length ? <div style={{ padding: "26px 16px", textAlign: "center", color: C.textMuted, fontSize: 13 }}>{'No areas match "' + q.trim() + '"'}</div>
+          searching || (held && !(results && results.length)) ? <LoadingRows C={C} label="Loading…" style={{padding: "24px 16px"}}/>
+          : searchError ? <div style={{ padding: "24px 16px", textAlign: "center", color: C.red, fontSize: 13 }}>Couldn't search areas — check your connection and try again.</div>
+          : !results || !results.length ? <div style={{ padding: "24px 16px", textAlign: "center", color: C.textMuted, fontSize: 13 }}>{'No areas match "' + q.trim() + '"'}</div>
           : <>
             {results.map((m: DbAreaTreeArea) => (
               <div key={m.id} {...clickable(() => onNavigate(m))} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderBottom: "1px solid " + C.borderLight, cursor: "pointer", background: m.id === current.id ? C.blueBg : "transparent" }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: m.id === current.id ? C.blue : C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{m.name}{m.id === current.id ? <span style={{ marginLeft: 7, fontSize: 10, fontWeight: 800, color: C.blue, background: C.bg, border: "1px solid " + C.blueDim, borderRadius: 20, padding: "1px 8px" }}>You are here</span> : null}</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: m.id === current.id ? C.blue : C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{m.name}{m.id === current.id ? <span style={{ marginLeft: 8, fontSize: 10, fontWeight: 800, color: C.blue, background: C.bg, border: "1px solid " + C.blueDim, borderRadius: 20, padding: "1px 8px" }}>You are here</span> : null}</div>
                   {/* The RPC has always returned area_type and this row threw it away, so a
                       hit read as a bare name with no way to tell a summit from a boulder —
                       while the in-page Areas search two screens over renders exactly this
                       line. Same data, same shape, so the two searches now agree. */}
-                  <div style={{ fontSize: 11.5, color: C.textMuted, overflowWrap: "anywhere" }}>{[ATYPE[m.area_type] || m.area_type, m.parent_name, m.route_count > 0 ? m.route_count.toLocaleString() + " climb" + (m.route_count !== 1 ? "s" : "") : null].filter(Boolean).join(" · ")}</div>
+                  <div style={{ fontSize: 12, color: C.textMuted, overflowWrap: "anywhere" }}>{[ATYPE[m.area_type] || m.area_type, m.parent_name, m.route_count > 0 ? m.route_count.toLocaleString() + " climb" + (m.route_count !== 1 ? "s" : "") : null].filter(Boolean).join(" · ")}</div>
                 </div>
                 <AreaRowArrow C={C} />
               </div>

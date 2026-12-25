@@ -1,0 +1,545 @@
+[
+ {
+  "table": "route_field_evidence",
+  "keep": "co_lincoln_lake_mothman_prophesies_submitted_as_crystal_seam",
+  "row": {
+   "route_id": "co_crystal_seam",
+   "field": "pads",
+   "value": 2,
+   "method": "single-source",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://www.mountainproject.com/route/121196833/mothman-prophesies-submitted-as-crystal-seam",
+     "fact": "Protection recommends one or two pads.",
+     "retrieved_at": "2026-12-21"
+    }
+   ],
+   "expires_at": null,
+   "history": [],
+   "batch": "co-eldorado-lincoln31_60batch-2026-12-21",
+   "set_at": "2026-12-21T18:05:03.02+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "ut_sparks_wall_best_in_show_airwolf",
+  "row": {
+   "route_id": "ut_airwolf",
+   "field": "access",
+   "value": {
+    "fees": "Hamburger Rock, Superbowl and Creek Pasture campgrounds are first come, first served at $15 per night with a 14-day stay limit. Reservable group sites hold up to 50 people at $65 per night. No climbing permit is listed.",
+    "rules": "Raptor closures run March through late summer and name The Wall, Far Side and Cat Wall; areas cleared by the surveys in late April or early May reopen, so check the closure notices before climbing. Wait 24-48 hours after rain before climbing on the sandstone. Pack out human waste. Cross private land on existing trails and leave gates as you found them. Protect cryptobiotic soil and archaeological sites.",
+    "land_manager": "The BLM Monticello Field Office manages the Indian Creek corridor; the office is at 365 N Main and the phone is 435-587-1500. Hwy 211 is the way in, 26 miles of it. Moab lies 40 miles to the north of the corridor, and Monticello is 15 miles to the south."
+   },
+   "method": "official-1",
+   "level": "locked",
+   "evidence": [
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "Indian Creek corridor is managed by BLM Monticello Field Office (Bears Ears National Monument unit); 26-mile stretch alo",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "Hamburger Rock, Superbowl, Creek Pasture: first-come first-served, $15/night, 14-day max stay; Scan & Pay via Recreation",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "Reservable group sites (Indian Creek Falls, Superbowl, Creek Pasture): up to 50 people, $65/night",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/creek-pasture-campground",
+     "fact": "Creek Pasture: $15/night, 14 days, each site 10 people and 2 vehicles, fire ring and vault toilet at sites, no water",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "Dispersed camping allowed up to 150 ft off designated routes in previously disturbed areas only; camp 300 ft from water;",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "No climbing or parking permit or fee is stated on the page (absence only; page silent on permits)",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    }
+   ],
+   "expires_at": "2027-11-23T00:00:00+00:00",
+   "history": [],
+   "batch": "batch-ic6-indian-creek.json",
+   "set_at": "2026-12-09T18:08:58.483+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "ut_sparks_wall_best_in_show_airwolf",
+  "row": {
+   "route_id": "ut_airwolf",
+   "field": "grade",
+   "value": "V6",
+   "method": "single-source",
+   "level": "locked-1src",
+   "evidence": [
+    {
+     "url": "https://www.mountainproject.com/route/114109154/best-in-show-airwolf",
+     "fact": "V6, Boulder, 20 ft (6 m)",
+     "retrieved_at": "2026-12-09"
+    }
+   ],
+   "expires_at": null,
+   "history": [],
+   "batch": "batch-ic6-indian-creek.json",
+   "set_at": "2026-12-09T18:08:58.483+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "ut_sparks_wall_best_in_show_airwolf",
+  "row": {
+   "route_id": "ut_airwolf",
+   "field": "length_m",
+   "value": 6,
+   "method": "single-source",
+   "level": "locked-1src",
+   "evidence": [
+    {
+     "url": "https://www.mountainproject.com/route/114109154/best-in-show-airwolf",
+     "fact": "Boulder, 20 ft (6 m)",
+     "retrieved_at": "2026-12-09"
+    }
+   ],
+   "expires_at": null,
+   "history": [],
+   "batch": "batch-ic6-indian-creek.json",
+   "set_at": "2026-12-09T18:08:58.483+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "ut_sparks_wall_best_in_show_airwolf",
+  "row": {
+   "route_id": "ut_airwolf",
+   "field": "overview",
+   "value": "A prominent boulder on a small mesa-top below Sparks Wall. A prominent prow is gently overhanging up high and calls for refrigerator-style hugging. Bring more pads than usual; a rope may help for descending, otherwise downclimb the back side of the boulder.",
+   "method": "single-source",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://www.mountainproject.com/route/114109154/best-in-show-airwolf",
+     "fact": "route description and location",
+     "retrieved_at": "2026-12-09"
+    }
+   ],
+   "expires_at": null,
+   "history": [],
+   "batch": "batch-ic6-indian-creek.json",
+   "set_at": "2026-12-09T18:08:58.483+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "wa_c_clearview_crag_more_human_than_human",
+  "row": {
+   "route_id": "wa_project",
+   "field": "road",
+   "value": {
+    "name": "Vantage Road SW",
+    "status": "Closed at Silica Road SW by Grant County after the May 15, 2026 rockslide, to drivers and to people on foot, with no reopening date (county update dated Sep 30, 2026)."
+   },
+   "method": "official-1",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://www.grantcountywa.gov/1335/Road-Closures-Advisories",
+     "fact": "Vantage Road SW at Silica Road SW closed indefinitely after May 15, 2026 rockslide; motorists and pedestrians; updated 9/30/2026",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    },
+    {
+     "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/quincy-lakes-wildlife-area-unit",
+     "fact": "Quincy Lakes Unit alert: rockslide caused a Grant County closure of Vantage Road SW",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": "2027-02-18T00:00:00+00:00",
+   "history": [],
+   "batch": "batch-h-vantage-closure-4.json",
+   "set_at": "2026-11-19T00:03:54.078+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "wa_g_m_m_wall_rough_justice",
+  "row": {
+   "route_id": "wa_unknown_3",
+   "field": "road",
+   "value": {
+    "name": "Vantage Road SW",
+    "status": "Closed at Silica Road SW by Grant County after the May 15, 2026 rockslide, to drivers and to people on foot, with no reopening date (county update dated Sep 30, 2026)."
+   },
+   "method": "official-1",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://www.grantcountywa.gov/1335/Road-Closures-Advisories",
+     "fact": "Vantage Road SW at Silica Road SW closed indefinitely after May 15, 2026 rockslide; motorists and pedestrians; updated 9/30/2026",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    },
+    {
+     "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/quincy-lakes-wildlife-area-unit",
+     "fact": "Quincy Lakes Unit alert: rockslide caused a Grant County closure of Vantage Road SW",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": "2027-02-18T00:00:00+00:00",
+   "history": [],
+   "batch": "batch-h-vantage-closure-5.json",
+   "set_at": "2026-11-19T00:06:59.424+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "wa_middle_east_wall_trundle_seat",
+  "row": {
+   "route_id": "wa_little_provocation",
+   "field": "road",
+   "value": {
+    "name": "Vantage Road SW",
+    "status": "Closed at Silica Road SW by Grant County after the May 15, 2026 rockslide, to drivers and to people on foot, with no reopening date (county update dated Sep 30, 2026)."
+   },
+   "method": "official-1",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://www.grantcountywa.gov/1335/Road-Closures-Advisories",
+     "fact": "Vantage Road SW at Silica Road SW closed indefinitely after May 15, 2026 rockslide; motorists and pedestrians; updated 9/30/2026",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    },
+    {
+     "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/quincy-lakes-wildlife-area-unit",
+     "fact": "Quincy Lakes Unit alert: rockslide caused a Grant County closure of Vantage Road SW",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": "2027-02-18T00:00:00+00:00",
+   "history": [],
+   "batch": "batch-h-vantage-closure-2.json",
+   "set_at": "2026-11-18T23:57:00.348+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "wa_middle_east_wall_emerald_city_aka_pwb",
+  "row": {
+   "route_id": "wa_peeing_with_a_boner",
+   "field": "road",
+   "value": {
+    "name": "Vantage Road SW",
+    "status": "Closed at Silica Road SW by Grant County after the May 15, 2026 rockslide, to drivers and to people on foot, with no reopening date (county update dated Sep 30, 2026)."
+   },
+   "method": "official-1",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://www.grantcountywa.gov/1335/Road-Closures-Advisories",
+     "fact": "Vantage Road SW at Silica Road SW closed indefinitely after May 15, 2026 rockslide; motorists and pedestrians; updated 9/30/2026",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    },
+    {
+     "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/quincy-lakes-wildlife-area-unit",
+     "fact": "Quincy Lakes Unit alert: rockslide caused a Grant County closure of Vantage Road SW",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": "2027-02-18T00:00:00+00:00",
+   "history": [],
+   "batch": "batch-h-vantage-closure-1.json",
+   "set_at": "2026-11-18T23:55:58.698+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "wa_c_tomato_wall_ute_whale_of_the_wanapum",
+  "row": {
+   "route_id": "wa_whale_of_the_wanapum",
+   "field": "road",
+   "value": {
+    "name": "Vantage Road SW",
+    "status": "Closed at Silica Road SW by Grant County after the May 15, 2026 rockslide, to drivers and to people on foot, with no reopening date (county update dated Sep 30, 2026)."
+   },
+   "method": "official-1",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://www.grantcountywa.gov/1335/Road-Closures-Advisories",
+     "fact": "Vantage Road SW at Silica Road SW closed indefinitely after May 15, 2026 rockslide; motorists and pedestrians; updated 9/30/2026",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    },
+    {
+     "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/quincy-lakes-wildlife-area-unit",
+     "fact": "Quincy Lakes Unit alert: rockslide caused a Grant County closure of Vantage Road SW",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": "2027-02-18T00:00:00+00:00",
+   "history": [],
+   "batch": "batch-h-vantage-closure-3.json",
+   "set_at": "2026-11-19T00:00:39.841+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "ut_4x4_4x4",
+  "row": {
+   "route_id": "ut_carbondale_short_bus",
+   "field": "access",
+   "value": {
+    "fees": "Hamburger Rock, Superbowl and Creek Pasture campgrounds are first come, first served at $15 per night with a 14-day stay limit. Reservable group sites hold up to 50 people at $65 per night. No climbing permit is listed.",
+    "rules": "Raptor closures run March through late summer and name The Wall, Far Side and Cat Wall; areas cleared by the surveys in late April or early May reopen, so check the closure notices before climbing. Wait 24-48 hours after rain before climbing on the sandstone. Pack out human waste. Cross private land on existing trails and leave gates as you found them. Protect cryptobiotic soil and archaeological sites.",
+    "land_manager": "The BLM Monticello Field Office manages the Indian Creek corridor; the office is at 365 N Main and the phone is 435-587-1500. Hwy 211 is the way in, 26 miles of it. Moab lies 40 miles to the north of the corridor, and Monticello is 15 miles to the south."
+   },
+   "method": "official-1",
+   "level": "locked",
+   "evidence": [
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "Indian Creek corridor is managed by BLM Monticello Field Office (Bears Ears National Monument unit); 26-mile stretch alo",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "Hamburger Rock, Superbowl, Creek Pasture: first-come first-served, $15/night, 14-day max stay; Scan & Pay via Recreation",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "Reservable group sites (Indian Creek Falls, Superbowl, Creek Pasture): up to 50 people, $65/night",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/creek-pasture-campground",
+     "fact": "Creek Pasture: $15/night, 14 days, each site 10 people and 2 vehicles, fire ring and vault toilet at sites, no water",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "Dispersed camping allowed up to 150 ft off designated routes in previously disturbed areas only; camp 300 ft from water;",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "No climbing or parking permit or fee is stated on the page (absence only; page silent on permits)",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    }
+   ],
+   "expires_at": "2027-11-23T00:00:00+00:00",
+   "history": [],
+   "batch": "batch-ic6-indian-creek.json",
+   "set_at": "2026-12-09T18:10:33.143+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "ut_supercrack_buttress_supercrack_buttress",
+  "row": {
+   "route_id": "ut_binge_and_purge",
+   "field": "access",
+   "value": {
+    "fees": "Hamburger Rock, Superbowl and Creek Pasture campgrounds are first come, first served at $15 per night with a 14-day stay limit. Reservable group sites hold up to 50 people at $65 per night. No climbing permit is listed.",
+    "rules": "Raptor closures run March through late summer and name The Wall, Far Side and Cat Wall; areas cleared by the surveys in late April or early May reopen, so check the closure notices before climbing. Wait 24-48 hours after rain before climbing on the sandstone. Pack out human waste. Cross private land on existing trails and leave gates as you found them. Protect cryptobiotic soil and archaeological sites.",
+    "land_manager": "The BLM Monticello Field Office manages the Indian Creek corridor; the office is at 365 N Main and the phone is 435-587-1500. Hwy 211 is the way in, 26 miles of it. Moab lies 40 miles to the north of the corridor, and Monticello is 15 miles to the south."
+   },
+   "method": "official-1",
+   "level": "locked",
+   "evidence": [
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "Indian Creek corridor is managed by BLM Monticello Field Office (Bears Ears National Monument unit); 26-mile stretch alo",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "Hamburger Rock, Superbowl, Creek Pasture: first-come first-served, $15/night, 14-day max stay; Scan & Pay via Recreation",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "Reservable group sites (Indian Creek Falls, Superbowl, Creek Pasture): up to 50 people, $65/night",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/creek-pasture-campground",
+     "fact": "Creek Pasture: $15/night, 14 days, each site 10 people and 2 vehicles, fire ring and vault toilet at sites, no water",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "Dispersed camping allowed up to 150 ft off designated routes in previously disturbed areas only; camp 300 ft from water;",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    },
+    {
+     "url": "https://www.blm.gov/visit/indian-creek-bears-ears-national-monument",
+     "fact": "No climbing or parking permit or fee is stated on the page (absence only; page silent on permits)",
+     "official": true,
+     "retrieved_at": "2026-11-23"
+    }
+   ],
+   "expires_at": "2027-11-23T00:00:00+00:00",
+   "history": [],
+   "batch": "batch-ic6-indian-creek.json",
+   "set_at": "2026-12-09T18:09:50.623+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "wa_north_side_the_the_north_side",
+  "row": {
+   "route_id": "wa_mandatory_suicide",
+   "field": "road",
+   "value": {
+    "name": "Vantage Road SW",
+    "status": "Closed at Silica Road SW by Grant County after the May 15, 2026 rockslide, to drivers and to people on foot, with no reopening date (county update dated Sep 30, 2026)."
+   },
+   "method": "official-1",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://www.grantcountywa.gov/1335/Road-Closures-Advisories",
+     "fact": "Vantage Road SW at Silica Road SW closed indefinitely after May 15, 2026 rockslide; motorists and pedestrians; updated 9/30/2026",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    },
+    {
+     "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/quincy-lakes-wildlife-area-unit",
+     "fact": "Quincy Lakes Unit alert: rockslide caused a Grant County closure of Vantage Road SW",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": "2027-02-18T00:00:00+00:00",
+   "history": [],
+   "batch": "batch-h-vantage-closure-2.json",
+   "set_at": "2026-11-18T23:56:48.238+00:00"
+  }
+ },
+ {
+  "table": "route_field_evidence",
+  "keep": "wa_a_west_alcove_saint_krisy",
+  "row": {
+   "route_id": "wa_saint_kristy",
+   "field": "road",
+   "value": {
+    "name": "Vantage Road SW",
+    "status": "Closed at Silica Road SW by Grant County after the May 15, 2026 rockslide, to drivers and to people on foot, with no reopening date (county update dated Sep 30, 2026)."
+   },
+   "method": "official-1",
+   "level": "unconfirmed",
+   "evidence": [
+    {
+     "url": "https://www.grantcountywa.gov/1335/Road-Closures-Advisories",
+     "fact": "Vantage Road SW at Silica Road SW closed indefinitely after May 15, 2026 rockslide; motorists and pedestrians; updated 9/30/2026",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    },
+    {
+     "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas/quincy-lakes-wildlife-area-unit",
+     "fact": "Quincy Lakes Unit alert: rockslide caused a Grant County closure of Vantage Road SW",
+     "official": true,
+     "retrieved_at": "2026-11-18"
+    }
+   ],
+   "expires_at": "2027-02-18T00:00:00+00:00",
+   "history": [],
+   "batch": "batch-h-vantage-closure-6.json",
+   "set_at": "2026-11-19T00:08:38.203+00:00"
+  }
+ },
+ {
+  "table": "route_field_confidence",
+  "keep": "ut_sparks_wall_best_in_show_airwolf",
+  "row": {
+   "route_id": "ut_airwolf",
+   "field": "access",
+   "level": "high",
+   "reason": "research: official-1",
+   "set_by": null,
+   "set_at": "2026-12-09T18:08:58.719918+00:00"
+  }
+ },
+ {
+  "table": "route_field_confidence",
+  "keep": "ut_sparks_wall_best_in_show_airwolf",
+  "row": {
+   "route_id": "ut_airwolf",
+   "field": "grade",
+   "level": "high",
+   "reason": "research: single-source",
+   "set_by": null,
+   "set_at": "2026-12-09T18:08:58.719918+00:00"
+  }
+ },
+ {
+  "table": "route_field_confidence",
+  "keep": "ut_sparks_wall_best_in_show_airwolf",
+  "row": {
+   "route_id": "ut_airwolf",
+   "field": "length",
+   "level": "high",
+   "reason": "research: single-source",
+   "set_by": null,
+   "set_at": "2026-12-09T18:08:58.719918+00:00"
+  }
+ },
+ {
+  "table": "route_field_confidence",
+  "keep": "ut_4x4_4x4",
+  "row": {
+   "route_id": "ut_carbondale_short_bus",
+   "field": "access",
+   "level": "high",
+   "reason": "research: official-1",
+   "set_by": null,
+   "set_at": "2026-12-09T18:10:33.24675+00:00"
+  }
+ },
+ {
+  "table": "route_field_confidence",
+  "keep": "ut_supercrack_buttress_supercrack_buttress",
+  "row": {
+   "route_id": "ut_binge_and_purge",
+   "field": "access",
+   "level": "high",
+   "reason": "research: official-1",
+   "set_by": null,
+   "set_at": "2026-12-09T18:09:50.724638+00:00"
+  }
+ }
+]

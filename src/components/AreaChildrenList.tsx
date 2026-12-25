@@ -83,13 +83,13 @@ export default function AreaChildrenList<T extends AreaChildRow>({ rows: given, 
   // THE ROW WRAPS (mobile audit, 2026-12-24): the sort shares the heading's line only while its widest choice fits there.
   // It used to shrink instead, so on a 320px phone "Name: A → Z" was cut, and a longer pick ("Most of my objectives") was cut
   // on wider ones. A dropdown is 44px tall like every other one: a native picker cannot be reached by lib/tapSlop.js.
-  const head = <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "4px 12px", marginBottom: side ? 6 : 4, minHeight: 40 }}>
+  const head = <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "4px 12px", marginBottom: side ? 8 : 4, minHeight: 40 }}>
     <h2 style={{ margin: 0, flexShrink: 0, fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{noun + " (" + given.length.toLocaleString() + ")"}</h2>
-    {side ? (onAllAreas ? <button onClick={onAllAreas} aria-haspopup="dialog" style={{ background: C.surface, border: "1px solid " + C.blue, borderRadius: 8, padding: "5px 12px", color: C.blue, fontSize: 12.5, fontWeight: 800, cursor: "pointer" }}>Area tree</button> : null) : select}
+    {side ? (onAllAreas ? <button onClick={onAllAreas} aria-haspopup="dialog" style={{ background: C.surface, border: "1px solid " + C.blue, borderRadius: 8, padding: "4px 12px", color: C.blue, fontSize: 13, fontWeight: 800, cursor: "pointer" }}>Area tree</button> : null) : select}
   </div>;
   const sortSel = <>
-    {side && select ? <div style={{ display: "flex", marginBottom: 6 }}>{select}</div> : null}
-    {locMsg ? <div role="status" style={{ fontSize: 11.5, color: locMsg === FINDING ? C.textMuted : C.amber, margin: "0 0 6px", lineHeight: 1.4 }}>{locMsg}</div> : null}
+    {side && select ? <div style={{ display: "flex", marginBottom: 8 }}>{select}</div> : null}
+    {locMsg ? <div role="status" style={{ fontSize: 12, color: locMsg === FINDING ? C.textMuted : C.amber, margin: "0 0 8px", lineHeight: 1.4 }}>{locMsg}</div> : null}
   </>;
 
   const badge = (id: string | number) => { const n = objectives ? objectives[String(id)] || 0 : 0; return n ? <span aria-label={n + " of your objectives"} title={n + " of your objectives"} style={{ flexShrink: 0, fontSize: 11, fontWeight: 800, color: C.amber }}>{"★" + n}</span> : null; };
@@ -105,25 +105,25 @@ export default function AreaChildrenList<T extends AreaChildRow>({ rows: given, 
   const figure = (a: T) => { const f = childSortFigure(a, key, { discCounts }); return f ? f.n : a.route_count; };
   const maxFigure = rows.reduce((m, a) => Math.max(m, figure(a) || 0), 0);
   return <div>
-    {side && map ? <div style={{ position: "relative", marginBottom: 10 }}>
+    {side && map ? <div style={{ position: "relative", marginBottom: 12 }}>
       <WalkInMap pts={[]} park={null} crag={map.pin ? { lat: map.lat, lng: map.lng } : null} center={{ lat: map.lat, lng: map.lng }} height={120} zoom={map.zoom} label={"Map of " + map.name} />
-      {onNear ? <button onClick={onNear} aria-label={"Open the map of " + map.name} style={{ position: "absolute", inset: 0, background: "transparent", border: "none", cursor: "pointer", borderRadius: 9, padding: 0, zIndex: 500 /* over Leaflet's own panes (400) */ }}>
+      {onNear ? <button onClick={onNear} aria-label={"Open the map of " + map.name} style={{ position: "absolute", inset: 0, background: "transparent", border: "none", cursor: "pointer", borderRadius: 8, padding: 0, zIndex: 500 /* over Leaflet's own panes (400) */ }}>
         {/* A visible EXPAND chip (owner, 2026-11-14): the whole thumbnail opens the map, but nothing said so. */}
         <span aria-hidden="true" style={{ position: "absolute", top: 6, right: 6, display: "inline-flex", alignItems: "center", gap: 4, background: C.card, color: C.text, border: "1px solid " + C.border, borderRadius: 8, padding: "4px 8px", fontSize: 12, fontWeight: 700, boxShadow: "0 1px 4px rgba(0,0,0,0.25)" }}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
           {"Expand"}
         </span>
       </button> : null}
-      {onNear ? <button onClick={onNear} style={{ display: "block", width: "100%", background: "none", border: "none", padding: "5px 0 0", color: C.blue, fontSize: 12, fontWeight: 700, cursor: "pointer", textAlign: "center" }}>Area map</button> : null}
+      {onNear ? <button onClick={onNear} style={{ display: "block", width: "100%", background: "none", border: "none", padding: "4px 0 0", color: C.blue, fontSize: 12, fontWeight: 700, cursor: "pointer", textAlign: "center" }}>Area map</button> : null}
     </div> : null}
     {head}
     {sortSel}
     <div>
       {rows.map((a, i) => {
         const g = grades ? grades[String(a.id)] : null;
-        return <div key={a.id} {...clickable(() => onDrill(a))} style={{ cursor: "pointer", padding: side ? "7px 2px" : "10px 0", minHeight: side ? 36 : 48, boxSizing: "border-box", borderTop: i ? "1px solid " + C.border : "none", display: "flex", flexDirection: "column", justifyContent: "center", gap: 4 }}>
+        return <div key={a.id} {...clickable(() => onDrill(a))} style={{ cursor: "pointer", padding: side ? "8px 2px" : "12px 0", minHeight: side ? 36 : 48, boxSizing: "border-box", borderTop: i ? "1px solid " + C.border : "none", display: "flex", flexDirection: "column", justifyContent: "center", gap: 4 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ flex: 1, minWidth: 0, fontSize: side ? 13 : 15, fontWeight: 700, color: side ? C.blue : C.text, overflowWrap: "anywhere", lineHeight: 1.3 }}>{a.name}</span>
+            <span style={{ flex: 1, minWidth: 0, fontSize: side ? 13 : 16, fontWeight: 700, color: side ? C.blue : C.text, overflowWrap: "anywhere", lineHeight: 1.3 }}>{a.name}</span>
             {badge(a.id)}
             {side || !maxFigure ? null : <span aria-hidden="true" style={{ flexShrink: 0, width: 48, height: 4, borderRadius: 2, background: C.borderLight, overflow: "hidden" }}>{figure(a) ? <span style={{ display: "block", height: "100%", width: Math.max(4, Math.round(figure(a) / maxFigure * 100)) + "%", background: C.brand, borderRadius: 2 }}/> : null}</span>}
             <span style={{ flexShrink: 0, minWidth: side ? undefined : 92, textAlign: "right", fontFamily: FONT_MONO, fontSize: 12, color: disc ? C.text : C.textSub, fontWeight: disc ? 600 : 500, whiteSpace: "nowrap" }}>{count(a)}</span>

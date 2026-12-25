@@ -15,5 +15,5 @@ export interface FoldPillProps {
  * is the button, and the pill lets taps fall through to it. Reads `C` at render time.
  */
 export default function FoldPill({ open, show = "Show details" }: FoldPillProps) {
-  return <span aria-hidden="true" style={{position:"relative",pointerEvents:"none",display:"inline-flex",alignItems:"center",gap:3,flexShrink:0,padding:"4px 8px 4px 12px",borderRadius:999,border:`1px solid ${C.blue}66`,background:C.blue+"14",color:C.blue,fontSize:12.5,fontWeight:700,lineHeight:1}}>{open?"Hide":show}<Chevron open={open} size={14} color={C.blue}/></span>;
+  return <span aria-hidden="true" style={{position:"relative",pointerEvents:"none",display:"inline-flex",alignItems:"center",gap:3,flexShrink:0,padding:"4px 8px 4px 12px",borderRadius:999,border:`1px solid ${C.blue}66`,background:C.blue+"14",color:C.blue,fontSize:13,fontWeight:700,lineHeight:1}}>{open?"Hide":show}<Chevron open={open} size={14} color={C.blue}/></span>;
 }

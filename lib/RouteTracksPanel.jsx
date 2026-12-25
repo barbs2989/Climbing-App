@@ -37,7 +37,7 @@ export function isScoutReport(a) { return a.tickType === "Conditions" || (!!a.sc
 // The rows the route page shows; the rest are on the full page, behind "See all".
 const FIRST = 3;
 const SEASON_TONE = { Winter: C.blue, Spring: C.green, Summer: C.amber, Fall: C.orange };
-export const TRACK_LINK = { background: "none", border: "none", padding: 0, color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", minHeight: 44 };
+export const TRACK_LINK = { background: "none", border: "none", padding: 0, color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", minHeight: 44 };
 export const trackChip = (on) => ({ ...CHIP, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : "transparent", color: on ? C.text : C.textSub });
 const btn = (on) => ({ ...trackChip(on), minHeight: 36, fontWeight: 700 });
 
@@ -96,9 +96,9 @@ export function useTrackRows({ reports, tracks, seedTracks, profiles, loggedOnly
    still loading, or there really are none. One answer for the route page and the full page. */
 /** @param {{ reportsFailed: boolean, tracksLoading: boolean, tracksFailed: boolean, loggedOnly?: boolean, onLog?: (() => void) | null }} p */
 export function TracksEmpty({ reportsFailed, tracksLoading, tracksFailed, loggedOnly, onLog }) {
-  if (reportsFailed) return <div style={{ fontSize: 12.5, color: C.amber, lineHeight: 1.5 }}>Trip reports couldn’t load. Pull to refresh, or try again later.</div>;
+  if (reportsFailed) return <div style={{ fontSize: 13, color: C.amber, lineHeight: 1.5 }}>Trip reports couldn’t load. Pull to refresh, or try again later.</div>;
   if (tracksLoading) return <LoadingRows C={C} label={loggedOnly ? "Loading recent logged climbs…" : "Loading recent tracks and trip reports…"}/>;
-  return <div style={{ fontSize: 12.5, color: C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "12px 12px" }}>{loggedOnly ? "No logged climbs yet. Log yours after you climb it." : "No recent tracks or trip reports yet — share one after you climb it."}{onLog ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}{tracksFailed ? <div style={{ color: C.amber, marginTop: 6 }}>GPS tracks couldn’t load, so there may be some.</div> : null}</div>;
+  return <div style={{ fontSize: 13, color: C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "12px 12px" }}>{loggedOnly ? "No logged climbs yet. Log yours after you climb it." : "No recent tracks or trip reports yet — share one after you climb it."}{onLog ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}{tracksFailed ? <div style={{ color: C.amber, marginTop: 8 }}>GPS tracks couldn’t load, so there may be some.</div> : null}</div>;
 }
 
 /* The failed-read lines above a list that still has rows. */
@@ -112,7 +112,7 @@ export function TracksFailedNotes({ reportsFailed, tracksFailed }) {
 /* ...and the line under one that holds a recording. */
 /** @param {{ crag?: boolean }} p */
 export function TrackFootnote({ crag }) {
-  return <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 4, lineHeight: 1.45 }}>{crag ? "Each GPS track is one climber's recording of the walk in." : "Each GPS track is one climber's own recording; its time includes stops."}</div>;
+  return <div style={{ fontSize: 12, color: C.textMuted, marginTop: 4, lineHeight: 1.45 }}>{crag ? "Each GPS track is one climber's recording of the walk in." : "Each GPS track is one climber's own recording; its time includes stops."}</div>;
 }
 
 /* ONE PARTY'S ROW, drawn the same on the route page and on the full page. */
@@ -157,14 +157,14 @@ export function TrackRow({ r, op, onOpen, shown, colorOf, onToggle, onOpenReport
         <span style={{ display: "flex" }}><Chevron open={op} size={15} color={C.textMuted}/></span>
       </div>
       {op ? <div style={{ borderTop: `1px solid ${C.borderLight}`, padding: "8px 12px" }}>
-        {a && a.text ? <div style={{ fontSize: 12.5, color: C.text, lineHeight: 1.55, fontStyle: "italic", marginBottom: 8, display: "-webkit-box", WebkitLineClamp: 6, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{"“" + a.text + "”"}</div>
-          : a ? (loggedOnly ? <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.4, marginBottom: 8 }}>No notes with this log.</div> : null) : <div style={{ fontSize: 12.5, color: C.textSub, marginBottom: 8 }}>Their trip report is not shared with you, only the track.</div>}
+        {a && a.text ? <div style={{ fontSize: 13, color: C.text, lineHeight: 1.55, fontStyle: "italic", marginBottom: 8, display: "-webkit-box", WebkitLineClamp: 6, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{"“" + a.text + "”"}</div>
+          : a ? (loggedOnly ? <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.4, marginBottom: 8 }}>No notes with this log.</div> : null) : <div style={{ fontSize: 13, color: C.textSub, marginBottom: 8 }}>Their trip report is not shared with you, only the track.</div>}
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
           {canRead ? <button onClick={() => onOpenReport(a)} style={btn(false)}>Read the full report</button> : null}
           {t ? <button onClick={() => onToggle(t.id)} disabled={!on && full} aria-pressed={on} aria-label={(on ? "Hide " : "Show ") + label + " on the map"} style={{ ...btn(on), opacity: !on && full ? 0.5 : 1, cursor: !on && full ? "default" : "pointer" }}>{on ? "On the map" : "Show on map"}</button> : null}
           {t || r.seedPts ? <button onClick={() => { const name = routeName + " — " + r.who + " " + r.date; saveFile(name, trackGpx(t ? t.gpx : { pts: r.seedPts }, name)); }} aria-label={"Download " + label + " (GPX)"} style={btn(false)}>Download GPX</button> : null}
         </div>
-        {t && !on && full ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 6 }}>Up to {MAX_SHOWN_TRACKS} tracks on the map at once.</div> : null}
+        {t && !on && full ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8 }}>Up to {MAX_SHOWN_TRACKS} tracks on the map at once.</div> : null}
       </div> : null}
     </div>
   );
@@ -188,7 +188,7 @@ export default function RouteTracksPanel({ reports, seedTracks, tracks, profiles
   const anyTrack = rows.some((r) => r.track || r.seedPts);
 
   /* RECORDED TRACKS only (Plan, since 2026-12-02): the rows are reports joined to their tracks, so a failed REPORTS read is said too, and the way to add one is the log form, offered here as TracksEmpty offers it (review of #4201). */
-  if (!rows.length && tracksOnly) return (tracksLoading || reportsLoading) ? <LoadingRows C={C} label="Loading recorded tracks…"/> : <div style={{ fontSize: 12.5, color: (tracksFailed || reportsFailed) ? C.amber : C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "12px 12px", lineHeight: 1.5 }}>{tracksFailed ? "Recorded tracks couldn’t load. Pull to refresh, or try again later." : reportsFailed ? "Trip reports couldn’t load, so recorded tracks may be missing. Pull to refresh, or try again later." : "No recorded tracks yet. Attach your GPS track when you log this climb."}{onLog && !tracksFailed && !reportsFailed ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}</div>;
+  if (!rows.length && tracksOnly) return (tracksLoading || reportsLoading) ? <LoadingRows C={C} label="Loading recorded tracks…"/> : <div style={{ fontSize: 13, color: (tracksFailed || reportsFailed) ? C.amber : C.textSub, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: "12px 12px", lineHeight: 1.5 }}>{tracksFailed ? "Recorded tracks couldn’t load. Pull to refresh, or try again later." : reportsFailed ? "Trip reports couldn’t load, so recorded tracks may be missing. Pull to refresh, or try again later." : "No recorded tracks yet. Attach your GPS track when you log this climb."}{onLog && !tracksFailed && !reportsFailed ? <> <button onClick={onLog} style={{ ...TRACK_LINK, minHeight: 0 }}>Log this climb</button></> : null}</div>;
   if (!rows.length) return <TracksEmpty reportsFailed={reportsFailed} tracksLoading={tracksLoading} tracksFailed={tracksFailed} loggedOnly={loggedOnly} onLog={onLog}/>;
   // The count is printed only when every row was read: at a read's limit (`atCap`) there are more than were counted.
   const what = tracksOnly ? "recorded tracks" : loggedOnly ? "logged climbs" : "tracks & trip reports";

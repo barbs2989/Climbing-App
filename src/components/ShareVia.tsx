@@ -17,7 +17,7 @@ export interface ShareViaProps {
 
 /** SEND IT ANOTHER WAY, to someone who may not have the app: Text, Email, Copy link, and the phone's own share sheet (More…) where there is one. AllTrails' trail Share offers the same four (Copy link · Text · Email · Embed); the message carries a link that opens the climb or list for anyone, signed in or not. */
 export default function ShareVia({ title, text, link, onToast, facebook }: ShareViaProps) {
-  const tile: CSSProperties = { flex: 1, minWidth: 0, minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center", padding: "9px 8px", borderRadius: 12, border: "1px solid " + C.border, background: C.surface, color: C.blue, fontSize: 12.5, fontWeight: 700, cursor: "pointer", textDecoration: "none", boxSizing: "border-box" };
+  const tile: CSSProperties = { flex: 1, minWidth: 0, minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center", padding: "8px 8px", borderRadius: 12, border: "1px solid " + C.border, background: C.surface, color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", textDecoration: "none", boxSizing: "border-box" };
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
   const copy = function () {
     const no = function () { onToast("Couldn’t copy — your browser blocked clipboard access"); };
@@ -33,7 +33,7 @@ export default function ShareVia({ title, text, link, onToast, facebook }: Share
     try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p) p.then(function () { onToast("Message copied — paste it into your Facebook post"); }, function () { /* the link still goes */ }); } catch (_e) { /* the link still goes */ }
   };
   return (
-    <div style={facebook ? { display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: 7 } : { display: "flex", gap: 7 }}>
+    <div style={facebook ? { display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: 8 } : { display: "flex", gap: 8 }}>
       {/* `sms:?&body=` is the form both iOS and Android Messages read. */}
       <a href={safeHref("sms:?&body=" + encodeURIComponent(text))} aria-label={"Send " + title + " by text message"} style={tile}>{"Text"}</a>
       <a href={safeHref("mailto:?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text))} aria-label={"Send " + title + " by email"} style={tile}>{"Email"}</a>

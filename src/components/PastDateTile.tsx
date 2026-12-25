@@ -11,6 +11,6 @@ export default function PastDateTile({ day }: PastDateTileProps) {
   const ok = !isNaN(d.getTime());
   return <div aria-hidden="true" style={{ width: 44, height: 44, flexShrink: 0, boxSizing: "border-box", borderRadius: 8, background: C.surface, border: "1px solid " + C.borderHi, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
     <span style={{ fontFamily: FONT_DISPLAY, fontSize: 22, fontWeight: 700, lineHeight: 1, color: C.text }}>{ok ? d.toLocaleDateString(DLOCALE, { day: "2-digit" }) : ""}</span>
-    <span style={{ fontFamily: FONT_MONO, fontSize: 10.5, fontWeight: 600, letterSpacing: 0.6, textTransform: "uppercase", color: C.textSub, maxWidth: 40, overflow: "hidden", whiteSpace: "nowrap" }}>{ok ? d.toLocaleDateString(DLOCALE, { weekday: "short" }) : ""}</span>
+    <span style={{ fontFamily: FONT_MONO, fontSize: 11, fontWeight: 600, letterSpacing: 0.6, textTransform: "uppercase", color: C.textSub, maxWidth: 40, overflow: "hidden", whiteSpace: "nowrap" }}>{ok ? d.toLocaleDateString(DLOCALE, { weekday: "short" }) : ""}</span>
   </div>;
 }

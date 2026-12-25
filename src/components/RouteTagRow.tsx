@@ -26,6 +26,6 @@ export default function RouteTagRow({route,lead,skip,tail}: RouteTagRowProps){co
   if(!tags.length)return lead||tail?<div style={{display:"flex",alignItems:"center",gap:4,flexWrap:"wrap"}}>{lead}{tail}</div>:null;
   const shown=open!=null?tags[open]:null;
   return <div>
-    <div style={{display:"flex",alignItems:"center",columnGap:lead?4:7,rowGap:lead?4:0,flexWrap:"wrap"}}>{lead}{tags.map(function(t,i){return <TagChip key={t.kind+":"+t.slug} t={t} open={open===i} onToggle={function(){setOpen(open===i?null:i);}}/>;})}{tail}</div>
+    <div style={{display:"flex",alignItems:"center",columnGap:lead?4:8,rowGap:lead?4:0,flexWrap:"wrap"}}>{lead}{tags.map(function(t,i){return <TagChip key={t.kind+":"+t.slug} t={t} open={open===i} onToggle={function(){setOpen(open===i?null:i);}}/>;})}{tail}</div>
     {shown&&shown.blurb?<div style={{marginTop:8,background:C.surface,border:"1px solid "+C.border,borderRadius:12,padding:"8px 12px",fontSize:12,color:C.textSub,lineHeight:1.5}}>{shown.blurb}</div>:null}
   </div>;}

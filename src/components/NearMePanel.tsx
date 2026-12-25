@@ -474,7 +474,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
     setPlaceQ(""); setPlace({ busy: false, err: "", alts: [] });
     if (placeMarkRef.current && mapRef.current) { try { mapRef.current.removeLayer(placeMarkRef.current); } catch (e) { /* the map is gone; nothing to remove */ } placeMarkRef.current = null; }
   };
-  const discChip = (k: NearMePanelDisc | null, label: string, on: boolean) => <button key={k || "all"} onClick={() => setDisc(k)} aria-pressed={on} style={{ ...CHIP, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0 }}>{label}</button>;
+  const discChip = (k: NearMePanelDisc | null, label: string, on: boolean) => <button key={k || "all"} onClick={() => setDisc(k)} aria-pressed={on} style={{ ...CHIP, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0 }}>{label}</button>;
 
   const searchUI = (
     <>
@@ -485,7 +485,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
         {place.err ? <div role="status" style={{ color: C.red, fontSize: 12, marginBottom: 8 }}>{place.err}</div> : null}
         {place.alts.length ? (
           <div role="group" aria-label="Other places with that name" style={{ display: "flex", gap: 8, overflowX: "auto", alignItems: "center", marginBottom: 8, paddingBottom: 2 }}>
-            <span style={{ fontSize: 11.5, color: C.textMuted, flexShrink: 0 }}>Not it?</span>
+            <span style={{ fontSize: 12, color: C.textMuted, flexShrink: 0 }}>Not it?</span>
             {place.alts.map((p, i) => <button key={i} onClick={() => { goToPlace(p); setPlace(s => ({ ...s, alts: s.alts.filter(x => x !== p) })); }} style={{ ...CHIP, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 12, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0 }}>{p.name + (p.sub ? ", " + p.sub.split(", ").slice(-1)[0] : "")}</button>)}
           </div>
         ) : null}
@@ -494,7 +494,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   const mapBox = (
     <div style={{ position: "relative", flex: fullscreen ? 1 : "none", minHeight: 0 }}>
       <div ref={mapDiv} style={{ width: "100%", height: fullscreen ? "100%" : 260, borderRadius: 12, overflow: "hidden", background: C.surface, opacity: shown ? 1 : 0 }} />
-      {!ready || !shown ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: C.textMuted, fontSize: 12.5, pointerEvents: "none", textAlign: "center", padding: 16, flexDirection: "column", gap: 8 }}>{mapFail && !ready ? <><span>{"Map couldn't load. Check your connection." + (center ? " The areas here are still listed below." : "")}</span><button type="button" onClick={() => { setMapFail(false); setTries(n => n + 1); }} style={{ ...BTN, border: "1px solid " + C.border, background: C.card, color: C.blue, pointerEvents: "auto" }}>Try again</button></> : "Loading map…"}</div> : null}
+      {!ready || !shown ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: C.textMuted, fontSize: 13, pointerEvents: "none", textAlign: "center", padding: 16, flexDirection: "column", gap: 8 }}>{mapFail && !ready ? <><span>{"Map couldn't load. Check your connection." + (center ? " The areas here are still listed below." : "")}</span><button type="button" onClick={() => { setMapFail(false); setTries(n => n + 1); }} style={{ ...BTN, border: "1px solid " + C.border, background: C.card, color: C.blue, pointerEvents: "auto" }}>Try again</button></> : "Loading map…"}</div> : null}
       {/* No map, no layers to pick and nothing to enlarge: over the message they covered its words. */}
       {mapFail && !ready ? null : <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} snow snowAt={snowAt} overlays={overlays} keyLeft={54 /* past the zoom buttons, bottom left here */} on3d={ready && bounds ? () => setView3d(true) : undefined} />}
       {/* ⤢ to go full screen and ✕ to leave it, in the SAME spot on the map, so the way out is where the
@@ -514,7 +514,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   const pickUI = pick ? (
     <section aria-label={tx("Areas you tapped on the map")} style={{ marginTop: 8, flexShrink: 0, maxHeight: fullscreen ? "42%" : "none", display: "flex", flexDirection: "column", minHeight: 0, background: C.surface, border: "1px solid " + C.blue + "66", borderRadius: 12 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 8px 8px 12px", borderBottom: "1px solid " + C.border }}>
-        <div style={{ flex: 1, minWidth: 0, fontSize: 13.5, fontWeight: 700, color: C.text }}>{(pickRows.length === 1 ? "1 area" : pickRows.length + " areas") + " · " + pickClimbs + " climb" + (pickClimbs !== 1 ? "s" : "")}</div>
+        <div style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700, color: C.text }}>{(pickRows.length === 1 ? "1 area" : pickRows.length + " areas") + " · " + pickClimbs + " climb" + (pickClimbs !== 1 ? "s" : "")}</div>
         <button onClick={() => setPick(null)} title="Close" aria-label={tx("Close the list of tapped areas")} style={POP_CLOSE}>✕</button>
       </div>
       <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", padding: "8px 8px 0" }}>
@@ -526,12 +526,12 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
           const openRoute = open && onOpenRoute ? (r: RouteRowRoute) => { setView3d(false); setFullscreen(false); onOpenRoute(r); } : undefined;
           const openArea = () => { setView3d(false); setFullscreen(false); onOpenArea(a); };
           const wl = wlByArea[a.id] || 0;
-          return <div key={a.id} style={{ marginBottom: 6 }}>
+          return <div key={a.id} style={{ marginBottom: 8 }}>
             <div style={{ display: "flex", alignItems: "stretch", gap: 8 }}>
               <div {...clickable(openArea)} style={{ flex: 1, minWidth: 0, background: C.card, border: "1px solid " + (wl ? C.amber : C.border), borderRadius: 12, padding: "12px 12px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
                 <span style={{ minWidth: 0 }}>
                   <span style={{ display: "block", fontWeight: 700, fontSize: 14, color: C.text, overflowWrap: "anywhere" }}>{a.name}</span>
-                  {wl ? <span style={{ display: "block", fontSize: 11.5, fontWeight: 700, color: C.amber }}>{onList(wl)}</span> : null}
+                  {wl ? <span style={{ display: "block", fontSize: 12, fontWeight: 700, color: C.amber }}>{onList(wl)}</span> : null}
                 </span>
                 <span style={{ color: C.textMuted, fontSize: 12, flexShrink: 0 }}>{a._mi != null ? fmtMi(a._mi) + " · " : ""}{a.route_count} climb{a.route_count !== 1 ? "s" : ""}</span>
               </div>
@@ -543,9 +543,9 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
       </div>
     </section>
   ) : null;
-  const errUI = geoErr ? <div role="status" style={{ color: me.asking ? C.textMuted : C.red, fontSize: 12, marginTop: 6 }}>{geoErr}</div> : null;
+  const errUI = geoErr ? <div role="status" style={{ color: me.asking ? C.textMuted : C.red, fontSize: 12, marginTop: 8 }}>{geoErr}</div> : null;
   const readErr = <div role="alert" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "4px 12px", marginBottom: 8 }}>
-    <span style={{ color: sorted.length ? C.textMuted : C.red, fontSize: 12.5, flex: "1 1 180px" }}>{sorted.length ? "Couldn't read this view just now. Showing the areas already loaded." : "Couldn't load the areas here. Check your connection."}</span>
+    <span style={{ color: sorted.length ? C.textMuted : C.red, fontSize: 13, flex: "1 1 180px" }}>{sorted.length ? "Couldn't read this view just now. Showing the areas already loaded." : "Couldn't load the areas here. Check your connection."}</span>
     <button type="button" onClick={() => { refetch(); }} style={{ ...BTN, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>Try again</button>
   </div>;
   // The areas in view, and whether that is all of them: past 500 the read is the busiest 500 (`capped`).
@@ -587,7 +587,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
               with a flat 12px it sat under the phone's status bar and the ✕ was hidden until you
               looked for it (owner, 2026-10-24). ← Back leads, as on every other screen. */}
           {fullscreen ? (
-            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 9 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
               <button title="Back" onClick={() => setFullscreen(false)} aria-label="Back" style={POP_BACK}>{"←"}</button>
               <span style={{ flex: 1, fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title}</span>
             </div>
@@ -597,12 +597,12 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
           {pickUI}
           {errUI}
           {/* Full screen hides the list, and with it every line that says a read failed or found nothing. */}
-          {fullscreen && !pick ? (error ? <div style={{ marginTop: 6 }}>{readErr}</div> : statusLine ? <div role="status" style={{ color: C.textMuted, fontSize: 12, marginTop: 6 }}>{statusLine}</div> : null) : null}
+          {fullscreen && !pick ? (error ? <div style={{ marginTop: 8 }}>{readErr}</div> : statusLine ? <div role="status" style={{ color: C.textMuted, fontSize: 12, marginTop: 8 }}>{statusLine}</div> : null) : null}
         </div>, hostRef.current) : null}
       {!fullscreen ? (
         <>
-          <div style={{ fontSize: 11.5, color: C.textMuted, marginBottom: 8 }}>{ready ? "Pan or zoom the map, or type a town above, to see areas anywhere else." + (me.acc != null ? " The green dot is you." : "") : ""}</div>
-          {!center && !bounds && ready ? <div style={{ color: C.textMuted, fontSize: 12.5, marginBottom: 8 }}>{tx('Tap "Me" on the map to find climbs near you.')}</div> : null}
+          <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 8 }}>{ready ? "Pan or zoom the map, or type a town above, to see areas anywhere else." + (me.acc != null ? " The green dot is you." : "") : ""}</div>
+          {!center && !bounds && ready ? <div style={{ color: C.textMuted, fontSize: 13, marginBottom: 8 }}>{tx('Tap "Me" on the map to find climbs near you.')}</div> : null}
           {error ? readErr : null}
           {isLoading && bounds && !sorted.length ? <LoadingRows C={C} label="Loading nearby climbs…"/> : null}
           {discsInView.length > 1 || disc ? (
@@ -614,17 +614,17 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
               <div style={{ fontSize: 11, color: C.textMuted, marginTop: 2 }}>Shows areas with at least one climb of that type — on the map too.</div>
             </div>
           ) : null}
-          {countLine ? <div style={{ color: C.textMuted, fontSize: 11.5, marginBottom: 8 }}>{countLine}</div> : null}
+          {countLine ? <div style={{ color: C.textMuted, fontSize: 12, marginBottom: 8 }}>{countLine}</div> : null}
           {sorted.map(a => (
             <div key={a.id} {...clickable(() => onOpenArea(a))} style={{ background: C.card, border: "1px solid " + (wlByArea[a.id] ? C.amber : C.border), borderRadius: 12, padding: "12px 12px", marginBottom: 8, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
               <span style={{ minWidth: 0 }}>
-                <span style={{ display: "block", fontWeight: 700, fontSize: 14.5, color: C.text }}>{a.name}</span>
-                {wlByArea[a.id] ? <span style={{ display: "block", fontSize: 11.5, fontWeight: 700, color: C.amber }}>{onList(wlByArea[a.id])}</span> : null}
+                <span style={{ display: "block", fontWeight: 700, fontSize: 14, color: C.text }}>{a.name}</span>
+                {wlByArea[a.id] ? <span style={{ display: "block", fontSize: 12, fontWeight: 700, color: C.amber }}>{onList(wlByArea[a.id])}</span> : null}
               </span>
               <span style={{ color: C.textMuted, fontSize: 12 }}>{a._mi != null ? fmtMi(a._mi) + " · " : ""}{a.route_count} climb{a.route_count !== 1 ? "s" : ""}</span>
             </div>
           ))}
-          {emptyLine ? <div style={{ color: C.textMuted, fontSize: 12.5 }}>{emptyLine}</div> : null}
+          {emptyLine ? <div style={{ color: C.textMuted, fontSize: 13 }}>{emptyLine}</div> : null}
         </>
       ) : null}
     </div>

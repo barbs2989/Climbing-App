@@ -25,16 +25,16 @@ export default function MenuSignposts({ groups, go, headStyle }: MenuSignpostsPr
   const still = typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return <>{groups.map(g => <div key={g[0]}>
     <div style={headStyle}>{g[0]}</div>
-    <div style={{ position: "relative", display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", columnGap: 12, rowGap: 8, padding: "4px 0", marginBottom: 18 }}>
+    <div style={{ position: "relative", display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", columnGap: 12, rowGap: 8, padding: "4px 0", marginBottom: 16 }}>
       <span aria-hidden="true" style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 4, marginLeft: -2, borderRadius: 2, background: C.border }} />
       {g[1].map((t, i) => {
         const left = i % 2 === 0, clip = left ? POINT_LEFT : POINT_RIGHT, on = pressed === g[0] + t[1];
         const release = () => setPressed(null);
-        return <button key={t[1]} type="button" onClick={t[4] ? t[2] : go(t[2])} onPointerDown={() => setPressed(g[0] + t[1])} onPointerUp={release} onPointerLeave={release} onPointerCancel={release} aria-label={t[3] ? t[1] + ", " + t[3] + " waiting" : undefined} style={{ position: "relative", minHeight: 52, padding: left ? "6px 6px 6px 19px" : "6px 19px 6px 10px", background: "transparent", border: "none", borderRadius: 4, cursor: "pointer", color: C.text, textAlign: "left", display: "flex", alignItems: "center", gap: 7, transform: on && !still ? "translateX(" + (left ? -5 : 5) + "px)" : "none", transition: still ? "none" : "transform .12s ease-out" }}>
+        return <button key={t[1]} type="button" onClick={t[4] ? t[2] : go(t[2])} onPointerDown={() => setPressed(g[0] + t[1])} onPointerUp={release} onPointerLeave={release} onPointerCancel={release} aria-label={t[3] ? t[1] + ", " + t[3] + " waiting" : undefined} style={{ position: "relative", minHeight: 52, padding: left ? "8px 8px 8px 20px" : "8px 20px 8px 12px", background: "transparent", border: "none", borderRadius: 4, cursor: "pointer", color: C.text, textAlign: "left", display: "flex", alignItems: "center", gap: 8, transform: on && !still ? "translateX(" + (left ? -5 : 5) + "px)" : "none", transition: still ? "none" : "transform .12s ease-out" }}>
           <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: C.borderHi, clipPath: clip }} />
           <span aria-hidden="true" style={{ position: "absolute", inset: 1, background: on ? C.surface : C.card, clipPath: clip }} />
           <span style={{ position: "relative", display: "flex", flexShrink: 0 }}><ActionIcon name={t[0]} size={18} color={C.textSub} /></span>
-          <span style={{ position: "relative", flex: 1, minWidth: 0, fontSize: 12.5, fontWeight: 700, lineHeight: 1.2, overflowWrap: "anywhere" }}>{t[1]}</span>
+          <span style={{ position: "relative", flex: 1, minWidth: 0, fontSize: 13, fontWeight: 700, lineHeight: 1.2, overflowWrap: "anywhere" }}>{t[1]}</span>
           {t[3] ? <span aria-hidden="true" style={{ position: "relative", flexShrink: 0, fontFamily: FONT_MONO, fontSize: 13, fontWeight: 600, color: C.brand }}>{t[3]}</span> : null}
         </button>;
       })}

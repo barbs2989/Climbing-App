@@ -9,3 +9,11 @@ Asked by the owner about Austera Peak. How pairs were found and what settles one
 - `merge-empty-walls.json`: walls left with no climbs, folded into the wall that replaced them.
 - `held*.json`: pairs NOT merged, and why.
 - `evidence-of-dropped-rows.json`: research records that went with the first 516.
+- `merge-conflicts.json`: 11 pairs where both rows held a research record for one field; `scripts/oneoff/evidence-conflicts-before-merge.mjs`
+  saved the twin's (`records/undo/evidence-conflicts-2026-12-25.json`) and cleared them first. `merge-alcove.json`: the wall one of them blocked.
+- `grades-raised.json`: 22 of the first 516 that had kept the lower of two grades.
+
+Result: 2,103 climbs merged (Austera and 14 other peak pairs among them) and 96 emptied walls gone. Then
+`scripts/oneoff/after-renamed-merges.mjs` carried the old names, unknown first ascents and list tags. The `"grade": "keep"`
+and `"base": "longer"` notes in `plan-*.json` were NOT followed: the higher grade stays (standing rule), and the longer
+text was mostly old filler.

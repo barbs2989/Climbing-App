@@ -22,7 +22,7 @@ const CASES = [
   { name: "render site removed", file: RD, expect: "fail",
     why: "the column would be populated and reach no screen — the descent_text defect",
     edit: (s) => s.replace(
-      `{checked?<div style={{marginTop:2,fontSize:11.5,color:C.textMuted,lineHeight:1.5}}>{checked}</div>:null}`, "") },
+      `{checked?<div style={{marginTop:2,fontSize:12,color:C.textMuted,lineHeight:1.5}}>{checked}</div>:null}`, "") },
 
   { name: "line returned even with no date", file: ROAD, expect: "fail",
     why: "an undated row would claim it had been checked — a fabricated verification on ~1,000 routes",
