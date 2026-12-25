@@ -33,7 +33,7 @@ const SPACER = 'const on = view === x[0];';
 
 const CASES = [
   ["1  THE REAL REVERT — reservation dropped, flag kept", "ClimbMatch.jsx",
-    ',paddingBottom:_needsPolicy&&policyH?policyH:undefined,', ',',
+    ',paddingBottom:_needsPolicy&&policyH?policyH:undefined}', '}',
     true, "reserves no space"],
   ["2  a second bottom-anchored fixed panel, undeclared", "src/components/CrewsViewSwitch.tsx",
     SPACER, SPACER + 'const _c2=<div style={{position:"fixed",left:0,right:0,bottom:0,height:40}}/>;void _c2;',
