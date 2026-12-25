@@ -334,7 +334,6 @@ try {
     await put("groups", [X, Y].map((id, i) => ({ id, name: ["Walk Quiet Club", "Walk Loud Club"][i], created_by: O.id, policy: "open", event_policy: "anyone", visibility: i ? "public" : "private", location: "Squamish, BC" })));
     await put("group_members", [X, Y].map((g) => ({ group_id: g, user_id: J.id, role: "member", status: "active" })));
     await put("group_posts", { group_id: X, author: O.id, body: "walk quiet post" });
-    const [area] = rows(await svc("areas?name=eq.Little%20Si&select=id&limit=1")); if (!area) dead("no Little Si in the catalog");
     const p = pages.member = await open(J, "none"); await sees(p, /Home|Climbs/, 120000);
     // SLOW READS: held until the screen has been read.
     let hold = true; const held = [];
