@@ -36,6 +36,6 @@ export default function RappelTable({route,onEdit}: RappelTableProps){
         rappel straight past; and anything else (`notes`). Every key is optional and each
         block is gated on its own value, so a route carrying only the old {lengthM, anchor,
         notes} shape renders exactly as it did before. */}
-    {raps.map((r,idx)=><RappelRow key={r._n+"-"+idx} r={r} first={idx===0}/>)}
+    {raps.map((r,idx)=><RappelRow key={r._n+"-"+idx} r={r}/>)}
   </div></>;
 }

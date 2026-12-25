@@ -71,7 +71,7 @@ try {
 /* Comments are stripped before every source test. Three checkers in this repo have been fooled by
  * the comment written to explain the fix they were checking, and this file's own prose names
  * every symbol below. Block comments only for the wiring tests: a `//` strip has already eaten
- * real code here once (check:dead-flag-gates) and these are single-expression matches. */
+ * real code here once (the retired check:dead-flag-gates) and these are single-expression matches. */
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, " ");
 const cmS = strip(cm), rdS = strip(rd), dbS = strip(db), offS = strip(off);
 

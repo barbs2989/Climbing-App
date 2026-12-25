@@ -19,6 +19,7 @@ import { EditIconButton } from "./areaChrome";
 import ActionIcon from "../src/components/ActionIcon.tsx";
 import EmptyState from "../src/components/EmptyState.tsx";
 import Chevron from "../src/components/Chevron.tsx";
+import { useWideScreen } from "./wideLayout.js";
 
 const card = C => ({ background: C.card, borderRadius: 12, padding: "12px 16px", border: "1px solid " + C.border, marginBottom: 12 });
 // THE AREA SHEET (owner, 2026-11-11: "create borders between each section so it reads nicely"): the area page's
@@ -113,7 +114,8 @@ function MissingFactTile({ label, field, onEdit, C }) {
   const [icon] = FACT_LOOK[label] || ["info"];
   const inner = <>
     <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: C.card, border: "1px dashed " + C.border }}><ActionIcon name={icon} size={17} color={C.textMuted} /></span>
-    <div style={{ minWidth: 0, flex: 1, textAlign: "left" }}><div style={factLbl(C)}>{label}</div><div style={{ fontSize: 13, fontStyle: "italic", color: C.textMuted, lineHeight: 1.3 }}>Not on file yet</div></div>
+    {/* The label is one word and stays on one line: in a half-width tile "WALK-IN" broke at its hyphen into "WALK-" over "IN" (mobile audit, 2026-12-24). */}
+    <div style={{ minWidth: 0, flex: 1, textAlign: "left" }}><div style={{ ...factLbl(C), whiteSpace: "nowrap" }}>{label}</div><div style={{ fontSize: 13, fontStyle: "italic", color: C.textMuted, lineHeight: 1.3 }}>Not on file yet</div></div>
     {onEdit ? <span aria-hidden="true" style={{ flexShrink: 0, fontSize: 12.5, fontWeight: 700, color: C.blue }}>+ Add</span> : null}
   </>;
   const st = { display: "flex", alignItems: "center", gap: 12, minWidth: 0, minHeight: 52, padding: "9px 12px", borderRadius: 12, background: C.surface, border: "1px dashed " + C.border, width: "100%", font: "inherit" };
@@ -176,7 +178,7 @@ export function ClimbsChart({ stats, loading, error, C, discOptions, onDisc, chi
         <span aria-hidden="true" style={{ flex: 1, minWidth: 0, height: 12, display: "flex", alignItems: "center" }}><span style={{ width: pct + "%", height: 12, borderRadius: "0 4px 4px 0", background: col }} /></span>
         <span style={{ width: 54, flexShrink: 0, fontSize: 12.5, fontWeight: 700, color: C.textSub, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{n.toLocaleString()}</span>
       </>;
-      const st = { display: "flex", alignItems: "center", gap: 8, width: "100%", minHeight: 30, padding: "2px 0", background: "none", border: "none", cursor: can(d.disc) ? "pointer" : "default", textAlign: "left" };
+      const st = { display: "flex", alignItems: "center", gap: 8, width: "100%", minHeight: 36, padding: "2px 0", background: "none", border: "none", cursor: can(d.disc) ? "pointer" : "default", textAlign: "left" };
       return can(d.disc)
         ? <button key={d.disc} onClick={() => onDisc(d.disc)} aria-label={label + " — " + n.toLocaleString() + " climb" + (n !== 1 ? "s" : "") + ", open in Route finder"} style={st}>{inner}</button>
         : <div key={d.disc} role="img" aria-label={label + " — " + n.toLocaleString() + " climb" + (n !== 1 ? "s" : "")} style={st}>{inner}</div>;
@@ -243,7 +245,12 @@ export function hasGradeSpread(stats) {
 // `bare`: no wrapper (the disclosure draws the section). `onGrade(sys, bucket, disc)`: each column is a button
 // that opens the Route finder on that grade and discipline -- the chart is the way into the finder, not a picture
 // beside it.
+// ON THE WEBSITE THE PICKERS ARE DROPDOWNS (owner note, 2026-12-23: "the disciplines of mountaineering and scrambling
+// are too low. Maybe we just need a dropdown to select?"). The phone's one scrolling row hides its scrollbar, so with a
+// mouse the last disciplines (mountaineering, scrambling) sat cut off past the card's edge. The phone keeps its row,
+// which a thumb swipes (owner, 2026-12-02 restyle).
 export function GradeSpread({ stats, C, standalone, bare, onGrade }) {
+  const wide = useWideScreen();
   const [picked, setPicked] = useState(null);
   const [pickedSys, setPickedSys] = useState(null);
   const rows = spreadRows(stats);
@@ -270,23 +277,30 @@ export function GradeSpread({ stats, C, standalone, bare, onGrade }) {
   for (let b = lo; b <= hi; b++) { const f = cols.find(c => c.b === b); full.push({ b, n: f ? f.n : 0 }); }
   const max = Math.max(...full.map(c => c.n));
   const axis = countAxis(max), top = axis[axis.length - 1];
-  const W = 100, H = 56, gap = 2, bw = (W - gap * (full.length - 1)) / full.length, every = full.length > 9 ? 2 : 1;
+  const W = 100, H = 56, gap = 2, bw = (W - gap * (full.length - 1)) / full.length;
   const label = c => bucketLabel(sys, c.b);
-  // Every other grade is named when there are many, and always the last. When the last is not on that stride the
-  // one before it stays blank: side by side on a phone the two ran together ("5.145.15", seen at 390 and 320px).
-  const last = full.length - 1, showLabel = i => i === last || (i % every === 0 && !(every > 1 && last % every !== 0 && i === last - 1));
+  // EVERY GRADE IS NAMED (owner note, 2026-12-23: "I would like to show all the grades or we don't show 5.3, 5.5, 5.7,
+  // 5.9, 5.11 or 5.13"). Sixteen labels do not fit side by side on a phone ("5.145.15" ran together at 390 and 320px),
+  // so with more than nine columns there every second one drops to a line of its own; the website has the width for one line.
+  const twoLines = !wide && full.length > 9;
   const desc = full.filter(c => c.n).map(c => label(c) + ": " + c.n).join(", ");
   const named = discs.some(k => k);
   // UNDERLINED TEXT, NOT OUTLINED PILLS (owner, 2026-12-02 restyle): the picked one is the text colour over an orange rule, the
   // look of the Climbs list's sort control. Still buttons that say aria-pressed, still one scrolling row.
-  const chip = on => ({ boxSizing: "border-box", flexShrink: 0, minHeight: 40, padding: "8px 2px", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, background: "none", color: on ? C.text : C.textMuted, fontSize: 13, fontWeight: 700, lineHeight: 1.25, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" });
+  const chip = on => ({ boxSizing: "border-box", flexShrink: 0, minHeight: 44, padding: "8px 10px", margin: "0 -8px", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, background: "none", color: on ? C.text : C.textMuted, fontSize: 13, fontWeight: 700, lineHeight: 1.25, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" });
+  /* The words stay 16px apart, and each tab reaches 8px into that space on both sides (its padding, handed back as margin), so two tabs meet and "Ice" and "Aid" are 42px targets, not 22px (mobile audit, 2026-12-23). */
   const chipRow = { display: "flex", gap: 16, overflowX: "auto", marginBottom: 8, borderBottom: "1px solid " + C.borderLight };
+  const pick = { flex: "0 1 auto", minWidth: 150, maxWidth: "100%", minHeight: 44, boxSizing: "border-box", padding: "10px 12px", borderRadius: 8, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 14, fontWeight: 700, cursor: "pointer" };
   return <div style={bare ? null : standalone ? card(C) : { marginTop: 12, paddingTop: 12, borderTop: "1px solid " + C.border }}>
     <div style={{ ...headRow, marginBottom: 6 }}><Head C={C}>Grade spread</Head>{scales.length > 1 ? null : <span style={{ fontSize: 11.5, color: C.textMuted }}>{SYS_NAME[sys] || sys}</span>}</div>
-    {named ? <div role="group" aria-label="Grade spread discipline" className="cm-hscroll" style={chipRow}>
+    {wide && (named || scales.length > 1) ? <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+      {named ? <select aria-label="Grade spread discipline" value={disc} onChange={e => { setPicked(e.target.value); setPickedSys(null); }} style={pick}>{discs.map(k => <option key={k || "none"} value={k}>{discName(k)}</option>)}</select> : null}
+      {scales.length > 1 ? <select aria-label="Grade spread grading scale" value={sys} onChange={e => setPickedSys(e.target.value)} style={pick}>{scales.map(k => <option key={k} value={k}>{SYS_PICK[k] || k}</option>)}</select> : null}
+    </div> : null}
+    {named && !wide ? <div role="group" aria-label="Grade spread discipline" className="cm-hscroll" style={chipRow}>
       {discs.map(k => <button key={k || "none"} onClick={() => { setPicked(k); setPickedSys(null); }} aria-pressed={k === disc} style={chip(k === disc)}>{discName(k)}</button>)}
     </div> : null}
-    {scales.length > 1 ? <div role="group" aria-label="Grade spread grading scale" className="cm-hscroll" style={chipRow}>
+    {scales.length > 1 && !wide ? <div role="group" aria-label="Grade spread grading scale" className="cm-hscroll" style={chipRow}>
       {scales.map(k => <button key={k} onClick={() => setPickedSys(k)} aria-pressed={k === sys} aria-label={SYS_NAME[k] || k} style={chip(k === sys)}>{SYS_PICK[k] || k}</button>)}
     </div> : null}
     <div style={{ display: "flex", gap: Y_GAP }}>
@@ -298,13 +312,17 @@ export function GradeSpread({ stats, C, standalone, bare, onGrade }) {
       {axis.map(t => t ? <line key={"t" + t} x1={0} x2={W} y1={H - t / top * H} y2={H - t / top * H} stroke={C.border} strokeWidth={1} vectorEffect="non-scaling-stroke" /> : null)}
       {full.map((c, i) => { const h = Math.max(c.n ? 1.5 : 0, c.n / top * H); return <rect key={c.b} x={i * (bw + gap)} y={H - h} width={bw} height={h} rx={0} fill={C.actionSolid} />; })}
     </svg>
-    {onGrade && gradeFinderRange(sys, lo) ? <div style={{ position: "absolute", inset: 0, display: "flex", gap: gap + "px" }}>
-      {full.map(c => c.n ? <button key={c.b} onClick={() => onGrade(sys, c.b, disc)} aria-label={label(c) + ": " + c.n.toLocaleString() + " climb" + (c.n !== 1 ? "s" : "") + ", open in Route finder"} style={{ flex: 1, minWidth: 0, background: "transparent", border: "none", padding: 0, cursor: "pointer" }} /> : <span key={c.b} aria-hidden="true" style={{ flex: 1, minWidth: 0 }} />)}
+    {/* THE TAP COLUMNS SIT ON THE BARS AND TOUCH EACH OTHER (mobile audit, 2026-12-23). They were spaced 2px apart while the
+        bars are spaced 2% apart, so the last column sat about 6px off its bar, and the 2px strip between two columns
+        reached neither: a thumb landing there opened nothing (measured: 17px of reach on a 17px column). The row now
+        uses the bars' own 2% gap and every column reaches half of it on each side. */}
+    {onGrade && gradeFinderRange(sys, lo) ? <div style={{ position: "absolute", inset: 0, display: "flex", gap: gap + "%" }}>
+      {full.map(c => c.n ? <button key={c.b} onClick={() => onGrade(sys, c.b, disc)} aria-label={label(c) + ": " + c.n.toLocaleString() + " climb" + (c.n !== 1 ? "s" : "") + ", open in Route finder"} style={{ flex: 1, minWidth: 0, margin: "0 -" + gap / 2 + "%", background: "transparent", border: "none", padding: 0, cursor: "pointer" }} /> : <span key={c.b} aria-hidden="true" style={{ flex: 1, minWidth: 0, margin: "0 -" + gap / 2 + "%" }} />)}
     </div> : null}
     </div>
     </div>
     <div style={{ display: "flex", gap: gap + "px", marginTop: 3, marginLeft: Y_AXIS_W + Y_GAP }}>
-      {full.map((c, i) => <div key={c.b} style={{ flex: 1, minWidth: 0, textAlign: "center", fontSize: 9.5, color: C.textMuted, whiteSpace: "nowrap", overflow: "visible" }}>{showLabel(i) ? label(c) : ""}</div>)}
+      {full.map((c, i) => <div key={c.b} style={{ flex: 1, minWidth: 0, display: "flex", justifyContent: "center", paddingTop: twoLines && i % 2 ? 12 : 0, fontSize: wide ? 11 : 9.5, lineHeight: 1.25, color: C.textMuted, whiteSpace: "nowrap" }}>{label(c)}</div>)}
     </div>
   </div>;
 }

@@ -1,0 +1,22 @@
+{
+ "sd_horsethief_spire": {
+  "_expect": { "name": "Horsethief Spire", "region": "South Dakota" },
+  "blurb": "Horsethief Spire is a rock spire in South Dakota's Needles of Rushmore, with Horsethief Lake roughly a quarter mile to its north. Climbing is split evenly between sport and trad, and 5.10 is the main grade. The routes are of high quality and sit on two opposite sides, so each face tends to be fully sunny or fully shaded. Horsethief Spire West Face holds the most climbs. It is shaded in the morning, takes the sun in the afternoon, and its terraces can be windy. Horsethief Spire East Face gets early sun and later shade.",
+  "review": { "sources": ["https://www.mountainproject.com/area/110884511/horsethief-spire", "https://www.mountainproject.com/area/110884526/horsethief-spire-west-face", "https://www.mountainproject.com/area/110900162/horsethief-spire-east-face"] }
+ },
+ "sd_pin_stripes": {
+  "_expect": { "name": "Pin Stripes", "region": "South Dakota" },
+  "blurb": "Pin Stripes is a sport climbing area in South Dakota's Spearfish Canyon, made up of several small walls spread across a very steep hillside, each with only a few lines. The grades that show up most are 5.10 and 5.11. Mean Streets wall holds the most climbs and gets sun in the morning before falling into shade for the afternoon. The Departed wall follows the same pattern, so the early part of the day is the sunny one. Scarface wall is a vertical face with fairly good rock.",
+  "review": { "sources": ["https://www.mountainproject.com/area/201064670/pin-stripes", "https://www.mountainproject.com/area/201680928/mean-streets-wall", "https://www.mountainproject.com/area/201064879/the-departed-wall", "https://www.mountainproject.com/area/201064857/scarface-wall"] }
+ },
+ "tn_percy_priest_dws": {
+  "_expect": { "name": "Percy Priest DWS", "region": "Tennessee" },
+  "blurb": "Percy Priest is a deep water soloing spot near Nashville, Tennessee, the only place for that style close to the city. The climbing is concentrated on Beer Crag, where grades reach into 5.12. The crag looks to the northeast, which puts it in shade during the afternoon and makes it a pleasant place to be in the middle of summer. Water temperatures begin to turn comfortable in April, and the zones for landing in the water are very good.",
+  "review": { "sources": ["https://www.mountainproject.com/area/116698643/percy-priest-dws", "https://www.mountainproject.com/area/116705637/beer-crag"] }
+ },
+ "_skipped": {
+  "sd_little_devils_tower_trail": "Only the thin area page and a summit hiking page about Little Devils Tower; too little climbing content from a second page to reach 60 words without approach or parking.",
+  "sd_marina_the": "A page says The Marina area is closed to climbing because of access issues (possible trespass on private property).",
+  "sd_victoria_canyon_boulders": "No readable pages about the boulders themselves: theCrag sector page refused the fetch and the others are about the parent sport climbing canyon."
+ }
+}

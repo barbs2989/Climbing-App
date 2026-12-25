@@ -173,11 +173,11 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
   };
 
   /* REPORT AND APPEAL (topo audit, 2026-11-23). report_content has taken 'topo' since 0263 and nothing in the app
-     opened the sheet for one; a line's words became reportable with 0492. The sheets live in App under the
-     viewer (z-index), so the viewer closes first. Offered only where App registered the opener: a signed-out
+     opened the sheet for one; a line's words became reportable with 0492. The sheets open over
+     the viewer, so closing one returns to the photo. Offered only where App registered the opener: a signed-out
      or seed session shows no control rather than one that fails. */
-  const report=(USE_DB&&canReportContent())?function(kind: "topo"|"topo_line",id: string|number,label: string){setViewerIdx(null);openContentReport({kind:kind,id:String(id),label:label});}:undefined;
-  const appeal=(USE_DB&&canAppeal())?function(kind: "topo"|"topo_line",id: string|number,label: string){setViewerIdx(null);openAppeal({kind:kind,id:String(id),label:label});}:undefined;
+  const report=(USE_DB&&canReportContent())?function(kind: "topo"|"topo_line",id: string|number,label: string){openContentReport({kind:kind,id:String(id),label:label});}:undefined;
+  const appeal=(USE_DB&&canAppeal())?function(kind: "topo"|"topo_line",id: string|number,label: string){openAppeal({kind:kind,id:String(id),label:label});}:undefined;
   const saveCaption=function(p: TopoModalPhoto,t: string){return updateTopoCaption(p.id,t).then(function(){return dbTopos.refetch();});};
   /* YOUR OWN TOPO CAN BE FIXED OR TAKEN DOWN (topo audit, 2026-10-24). updateTopoLine, deleteTopoLine
      and deleteTopoPhoto were written with their RLS (0026: own update / own delete) and never called, so
@@ -199,7 +199,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
     setErr(null);deleteTopoPhoto(d.id,d.storagePath).then(function(){return dbTopos.refetch();}).catch(function(e){setErr((e&&e.message)||"Couldn't remove that photo.");});
   };
   const closeDraw=function(){/* Mid-save, closing would take a new photo down while its line is being stored. */if(saving)return;const fresh=!!(drawFor&&drawFor.fresh&&drawFor.db);if(!drawDirty.current&&!fresh)return dropDraw();askConfirm(fresh?freshAsk:{title:"Discard this drawing?",body:"The points and markers you placed are not saved.",confirmLabel:"Discard"}).then(function(ok){if(ok)dropDraw();});};
-  const editLine=function(p: TopoModalPhoto,l: TopoModalLine){setViewerIdx(null);setDrawFor(Object.assign({},p,{editLine:l}) as TopoSectionPhoto);};
+  const editLine=function(p: TopoModalPhoto,l: TopoModalLine){setDrawFor(Object.assign({},p,{editLine:l}) as TopoSectionPhoto);};
   const removeLine=function(p: TopoModalPhoto,l: TopoModalLine){
     return askConfirm({title:"Delete your line?",body:"Your line and its markers come off this photo for everyone. The photo stays.",confirmLabel:"Delete line"}).then(function(ok){
       if(!ok)return false;setErr(null);
@@ -223,6 +223,10 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
         <div style={{marginBottom:6,opacity:0.75,display:"flex",justifyContent:"center"}}><ActionIcon name="camera" size={24} color={C.textMuted}/></div>
         <div style={{fontSize:12,fontWeight:700,color:C.label,marginBottom:4}}>{topoCopy.head}</div>
         <div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,marginBottom:11}}>{topoCopy.body}</div>
+        {/* THE TWO STEPS, SPELLED OUT (owner note, 2026-12-23: "make it clear that they are able to add a photo of the peak or wall, etc., and that they can draw it"). The sentence above said both, and read as one line of prose; Mountain Project's and theCrag's topo flows are likewise two named steps (upload a photo, then draw on it). Not on a failed read: that box must not invite the first topo (check:topo-outage-copy). */}
+        {toposUnavailable?null:<ol aria-label="How to add a topo" style={{listStyle:"none",margin:"0 auto 13px",padding:0,maxWidth:340,textAlign:"left",display:"flex",flexDirection:"column",gap:8}}>
+          {[["1","Add a photo",climbNoun(route)==="problem"?"One you took of the boulder.":"One you took of the peak, face or wall."],["2","Draw the line on it","Tap along the "+climbNoun(route)+" to trace it, then add markers for "+(climbNoun(route)==="problem"?"the crux and any hazard":"belays, bolts, the crux and rappels")+". You can also post the photo without a line."]].map(function(st){return <li key={st[0]} style={{display:"flex",gap:10,alignItems:"flex-start"}}><span aria-hidden="true" style={{flexShrink:0,width:22,height:22,borderRadius:11,background:C.blueBg,border:"1px solid "+C.blueDim,color:C.onSolid,fontSize:11.5,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center"}}>{st[0]}</span><span style={{fontSize:12,lineHeight:1.45,color:C.textSub}}><b style={{color:C.label}}>{st[1]}.</b> {st[2]}</span></li>;})}
+        </ol>}
         <button onClick={pickFile} disabled={busy} style={{padding:"8px 16px",borderRadius:8,border:"1px solid "+C.blueDim,background:busy?C.card:C.blueBg,color:busy?C.textMuted:"#fff",fontSize:12.5,fontWeight:700,cursor:busy?"default":"pointer"}}>{busy?"Uploading…":"Add a topo photo"}</button>
       </div>
     :<div style={{display:"flex",gap:8,overflowX:"auto",paddingBottom:2}}>
@@ -230,10 +234,13 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
         /* The caption's opening lines sit under the thumbnail, so a reader sees there IS context before opening it. */
         return <div key={p.id} style={{flexShrink:0,width:132}}><TopoThumb p={p} onOpen={function(){setViewerIdx(i);}}/>{(p.moderation&&p.moderation!=="visible")?<div style={{fontSize:11.5,fontWeight:700,color:C.amber,lineHeight:1.4,marginTop:5}}>{p.moderation==="removed"?"Removed by ClimbMatch Safety":"Under review — only you see it"}</div>:null}{p.caption?<div style={{fontSize:11.5,color:C.textSub,lineHeight:1.4,marginTop:5,overflowWrap:"anywhere"}}>{p.caption}</div>:null}</div>;
       })}
-      <div {...clickable(pickFile)} style={{flexShrink:0,width:132,height:132,borderRadius:12,border:"1px dashed "+C.border,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",cursor:"pointer",color:C.blue,fontSize:12,fontWeight:700,gap:8}}>
+      <div {...clickable(pickFile)} aria-label="Add a photo of the peak or wall, then draw on it" style={{flexShrink:0,width:132,height:132,borderRadius:12,border:"1px dashed "+C.border,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",cursor:"pointer",color:C.blue,fontSize:12,fontWeight:700,gap:8}}>
         <span style={{fontSize:22}}>+</span>Add photo
+        <span style={{fontSize:11,fontWeight:600,color:C.textMuted,textAlign:"center",lineHeight:1.35,padding:"0 8px"}}>of the peak or wall, then draw on it</span>
       </div>
     </div>}
+    {/* With photos up, the strip alone never said a photo can be DRAWN on (owner note, 2026-12-23): the Draw button lives inside the enlarged viewer. */}
+    {photos.length?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45,marginTop:7}}>{"Open a photo to draw this "+climbNoun(route)+"’s line on it, or add your own photo of the peak, face or wall and draw it there."}</div>:null}
     {toposSavedOnly?<div style={{fontSize:11.5,color:C.amber,lineHeight:1.45,marginTop:8}}>{"No signal. Showing the "+photos.length+" topo"+(photos.length!==1?"s":"")+" you saved on this device. Any others need a connection."}</div>:null}
     {photos.some(function(p){return p.lines[0]&&((p.lines[0].pins&&p.lines[0].pins.length)||(p.lines[0].variants&&p.lines[0].variants.length));})?<TopoPinLegend style={{marginTop:8}}/>:null}
     {(viewerIdx!=null&&photos[viewerIdx])?<TopoPhotoModal key={photos[viewerIdx].id} photo={photos[viewerIdx]} pos={{i:viewerIdx,n:photos.length,onPrev:function(){setViewerIdx((viewerIdx+photos.length-1)%photos.length);},onNext:function(){setViewerIdx((viewerIdx+1)%photos.length);}}} onClose={function(){setViewerIdx(null);}} onDraw={function(p){setDrawFor(p as TopoSectionPhoto);}} onDescribe={(USE_DB&&photos[viewerIdx].db&&photos[viewerIdx].mine)?function(p,d){return updateTopoAlt(p.id,d).then(function(){return dbTopos.refetch();});}:undefined} onCaption={(USE_DB&&photos[viewerIdx].db&&photos[viewerIdx].mine)?saveCaption:undefined} onEditLine={USE_DB?editLine:undefined} onDeleteLine={USE_DB?removeLine:undefined} onDeletePhoto={(USE_DB&&photos[viewerIdx].db&&photos[viewerIdx].mine)?removePhoto:undefined} onReport={photos[viewerIdx].db?report:undefined} onAppeal={photos[viewerIdx].db?appeal:undefined} onOpenRoute={onOpenRoute}/>:null}

@@ -19,7 +19,9 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   (`cm-fadein`, off under reduced motion) and never moves by itself. No knot when you are hidden from leaderboards,
   unranked, or already on a summit (that summit's ring is orange and reads *You*). It restates the table and adds no
   number of its own, so it is `aria-hidden`; it is not drawn on Top climbs (its rows are routes), while the board loads,
-  or when the board could not be read.
+  or when the board could not be read. A summit's label wraps and is never cut (mobile audit, 2026-12-24: a long name ended in "…"
+  on a phone), and its second line is the number and its unit alone (*3 days*, *1 day*; not *days out*, which read as "out of", owner 2026-12-24); the period is in the
+  table's heading right under the ridge (*days · 12mo*).
 - **By area is chosen the way a climb is found** (`RankAreaPicker`, owner 2026-11-18: "ranks by area on phone needs
   a better ui like how we would find a climb"). Over the board, a *Ranking in* card names the area (plain text with
   `aria-current`, its trail without the country under it) beside a 44px **Change** button. Change opens the
@@ -146,7 +148,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
   TOP CONTRIBUTORS (`area_top_contributors`, rendered by `TopContributors` in `src/components/TopContributors.tsx`) and the profile's
   ★ Top Contributor badge (`user_top_contributor_areas`). Only live work scores: an approved new climb 10, a photo of
   a route 5 (once per route), a topo 5 (once per area, while moderation leaves it visible), a line drawn on a topo 2
-  (once per route), an approved new area 2 (0360), an approved correction or area detail 2 (once per place and field), a sun vote, start location
+  (once per route), an approved new area 2 (0360), an approved correction or area detail 2 (once per place and field), a base check-in 2 (0672: once per route, only while its spot is confirmed and is the route's Base pin), a sun vote, start location
   or pairing 1 (once per route; a pairing per pair). Pending and rejected work scores 0. Each item sits in its area,
   and a board sums the points of its area and EVERY place inside it (`path <@`), so a route edit counts on the crag,
   the area, the state and the country. On Ranks By area only that area's points count, and a climber who

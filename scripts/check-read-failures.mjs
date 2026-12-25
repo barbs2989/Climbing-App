@@ -11,7 +11,7 @@
 // wording; the swallow made those branches UNREACHABLE.
 //
 // That rule now lives in CLAUDE.md as prose, and prose rots — the reason
-// check:correction-readers and check:crew-member-readers exist at all. This is the script.
+// check:correction-readers and the retired check:crew-member-readers exist at all. This is the script.
 //
 // WHAT IT CHECKS, and the narrowness is deliberate: an exported read that answers a PostgREST
 // `error` with an empty value must be declared, with a reason. It does NOT attempt the strong

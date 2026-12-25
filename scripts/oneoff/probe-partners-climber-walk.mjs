@@ -97,8 +97,8 @@ try {
   const look = (e) => { const c = getComputedStyle(e); return { r: c.borderTopLeftRadius, l: c.borderLeftWidth, pad: c.paddingTop }; };
   const real = page.locator("[data-real-climber-card]");
   if (await real.count()) { const r = await real.first().evaluate(look); ok(r.r === "16px" && r.l === "1px" && r.pad === "16px", "a real climber wears the example card, no left bar (radius " + r.r + ", left " + r.l + ", padding " + r.pad + ")");
-    ok(await real.first().locator("button", { hasText: /^Full profile & vouches$/ }).count() === 1, "a real climber card has Full profile & vouches"); } else note("no real climber cards on screen");
-  const ex = page.locator("button", { hasText: /^Full profile & vouches$/ });
+    ok(await real.first().locator("button", { hasText: /^Full profile$/ }).count() === 1, "a real climber card has Full profile"); } else note("no real climber cards on screen");
+  const ex = page.locator("button", { hasText: /^Full profile$/ });
   if (await ex.count()) { const l = await ex.last().evaluate((e) => { let x = e; while (x && getComputedStyle(x).borderTopLeftRadius !== "16px") x = x.parentElement; return x ? getComputedStyle(x).borderLeftWidth : null; }).catch(() => null); ok(l === "1px", "the example card has no left bar (left " + l + ")"); } else note("no example climber cards on screen");
   await shot(page, "2-everyone");
 

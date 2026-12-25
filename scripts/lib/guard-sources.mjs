@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 //
 // which preserves the exact failure it documents. A renamed or moved file does not fail
 // the guard; it silently drops out of the list and the guard reports green on whatever
-// is left. That is the same shape as check:dead-flag-gates printing ok having loaded no
+// is left. That is the same shape as the retired check:dead-flag-gates printing ok having loaded no
 // files, and check:overlay-scroll's anchor-lost case exiting 0 having verified nothing:
 // a guard you believe you have and do not.
 //
@@ -135,6 +135,7 @@ export const MOVED = {
     // reads "core" (overlay discovery, absence copy, real-profile rows, popup chrome) sees them.
     "lib/MyPartnerAreas.jsx", "lib/StartCrewSheet.jsx",
     "src/components/RiskBadge.tsx",
+    "src/components/FindJumpBar.tsx",
     "src/components/DiscBadge.tsx",
     "src/components/DiscBadges.tsx",
     "src/components/Lbl.tsx",
@@ -174,6 +175,8 @@ export const MOVED = {
     "src/components/ReportStats.tsx",
     "src/components/ItineraryEditor.tsx",
     "src/components/RealClimberRow.tsx",
+    // The searched discipline's skills on a climber's card in Find (2026-12-24).
+    "src/components/DisciplineSkills.tsx",
     // The match braid (2026-12-16): drawn by RealClimberRow and FullProfile, and as a mark on the Find page.
     "src/components/MatchBraid.tsx",
     "src/components/CommentMenu.tsx",

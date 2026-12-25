@@ -42,6 +42,8 @@ import { CRAG_SCORE_DISCIPLINES } from "../../lib/conditionsScore.js";
 import WallOrderSuggest from "./WallOrderSuggest.tsx";
 import DbSuggestedClimbs from "./DbSuggestedClimbs.tsx";
 import AreaLatestReports from "./AreaLatestReports.tsx";
+import AreaReportsLine from "./AreaReportsLine.tsx";
+import { scrollBelowPinned } from "../../lib/pinnedTop.js";
 import { showsLatestReports } from "../../lib/areaScope.js";
 import NearbyPeaks from "./NearbyPeaks.tsx";
 import type { ComponentType, ReactNode } from "react";
@@ -219,6 +221,10 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // ORDER WRONG? (0485): the sheet where a climber puts this wall's climbs in left-to-right order. A suggestion only.
   const [orderOpen, setOrderOpen] = useState(false);
   const listEndRef = useRef(null);
+  /** Latest from this area, where the reports line near the top jumps to. */
+  const latestRef = useRef<HTMLDivElement>(null);
+  /** Goes up by one each time the reports line near the top is tapped: the card opens its whole list. */
+  const [allReportsReq, setAllReportsReq] = useState(0);
   const [listSort, setListSort] = useState("lr");
   // Filters on a WALL's own climb list: since the owner's note of 2026-11-25 ("the filters button isn't showing all the
   // filters like we have on the route finder ... If so add it") the SAME sheet and the same test as the Route finder —
@@ -360,7 +366,10 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   const showAbout = formation || !!(area.blurb && String(area.blurb).trim());
   const childRows = !loading && children && children.length > 0 ? children : null;
   const mapPin = area.lat != null && area.lng != null && isFinite(Number(area.lat)) && isFinite(Number(area.lng)) ? { lat: Number(area.lat), lng: Number(area.lng), zoom: MAP_ZOOM[area.area_type] || 10, name: area.name, pin: area.area_type === "crag" || area.area_type === "wall" } : null;
-  const childList = (variant: "sidebar" | "section") => childRows ? <AreaChildrenList rows={childRows} noun={childNoun(children)} onDrill={onDrill} C={C} grades={wide && variant === "section" ? kidGrades.data || null : null} objectives={objByChild} variant={variant} onAllAreas={onAllAreas} map={variant === "sidebar" ? mapPin : null} onNear={onNear} discCounts={kidDiscs.data || null} /> : null;
+  // NO AREA MAP ON A PEAK (owner note, 2026-12-24: "We don't need this for peaks: Map"): a peak is one spot, which Getting
+  // there already maps, so its page has no Map button and no Area map thumbnail over the website's sub-area list.
+  const nearHere = area.area_type === "peak" ? undefined : onNear;
+  const childList = (variant: "sidebar" | "section") => childRows ? <AreaChildrenList rows={childRows} noun={childNoun(children)} onDrill={onDrill} C={C} grades={wide && variant === "section" ? kidGrades.data || null : null} objectives={objByChild} variant={variant} onAllAreas={onAllAreas} map={variant === "sidebar" && nearHere ? mapPin : null} onNear={nearHere} discCounts={kidDiscs.data || null} /> : null;
   // CLASSIC CLIMBS HERE. Above a wall: all of them across the subtree (ClassicsList: five, then a dropdown), each
   // row naming the wall it is on; a failed read says so; an area with no classics shows nothing rather than "none".
   // A wall: areaClassics over its own rows; with none, TOP RATED HERE -- the rows that carry a climber star rating
@@ -447,7 +456,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
                       order stored, where it asks for one. Never on a peak (its routes are not a line along a wall), and
                       a boulder problem is never part of it. The sheet holds every roped climb, whatever the filters hide: the placed ones in line, the rest waiting to be placed. */}
                   {area.area_type !== "peak" && (!placed || key === "lr" || key === "rl") && routes.filter(r => r.discipline !== "bouldering").length > 1 ? <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 6 }}>
-                    <button onClick={() => setOrderOpen(true)} style={{ ...BTN, border: "none", background: "transparent", color: C.blue, padding: "2px 0", fontSize: 12, fontWeight: 600 }}>{placed ? "Suggest a different order" : "Add the wall order"}</button>
+                    <button onClick={() => setOrderOpen(true)} style={{ ...BTN, border: "none", background: "transparent", color: C.blue, padding: "10px 6px", margin: "-6px -6px -4px", fontSize: 12, fontWeight: 600 }}>{/* A 35px touch box on a 15px line of text (mobile audit, 2026-12-24: it was 19px tall, between the sort chips and the first climb). */}{placed ? "Suggest a different order" : "Add the wall order"}</button>
                   </div> : null}
                   {shownAll.length ? (() => {
                     // By discipline: one heading per run of the same discipline, rows under it in name order.
@@ -476,6 +485,11 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           : !error ? <EmptyState C={C} icon="mountain" action={onAddClimb ? <button onClick={() => onAddClimb(area)} style={{ ...HEAD_BTN, background: C.blueBg, border: "1px solid " + C.blue, color: C.text }}>Add a climb</button> : null}>{onAddClimb ? "No climbs here yet. Know one? Add it so the next climber finds it." : "No climbs here yet."}</EmptyState> : null
       )}
   </>);
+  // Latest from this area is for a PLACE: not the world, a country, a state or a filing grouping such as Washington's
+  // Northwest Region (owner, 2026-12-02; lib/areaScope.js).
+  const latestEl = showsLatestReports(area) ? <AreaLatestReports area={area} openAllReq={allReportsReq} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} C={C} /> : null;
+  // Focus goes with the jump, so a keyboard or screen reader carries on from the card and not from the line up top.
+  const jumpToLatest = () => { setAllReportsReq(n => n + 1); const el = latestRef.current; if (!el) return; el.focus({ preventScroll: true }); scrollBelowPinned(el); };
   const main = (
     <div style={{ minWidth: 0 }}>
       {/* The area's box IS the Climbs tab's header once you are in an area: App's generic "Climbs"
@@ -559,6 +573,9 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       {/* AREA WARNINGS (0662): what climbers reported here or on any area above, while it runs, directly under the hero
           so it is read before the climbs. Its entry ("Raise a warning") sits in the foot beside "Wrong place?". */}
       <AreaWarningsBanner areaId={area.id} pageAreaId={area.id} C={C} mb={12} />
+      {/* Every report from this area, one tap from the top; red when climbers reported hazards lately. It opens the whole
+          list in Latest from this area (owner, 2026-12-24). */}
+      {latestEl ? <AreaReportsLine area={area} onJump={jumpToLatest} C={C} /> : null}
 
       {formation && areaEdits.data && areaEdits.data.length ? <PendingAreaEdits rows={areaEdits.data} C={C} myId={myId} /> : null}
 
@@ -567,11 +584,11 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           classics, the photos and Getting there were one bordered sheet split by hairlines. Each is drawn by
           section(), which clips the 1px top rule a section draws to divide itself inside a shared sheet. */}
       {/* A CRAG, PEAK OR WALL reads climb first (owner, 2026-11-18: "the list of actual climbs is too far down"): the
-          Route finder · Objectives · Map row, the climbs (or its search and walls), the description, Climbs here by
+          Route finder · Objectives · Map row (no Map on a peak), the climbs (or its search and walls), the description, Climbs here by
           type, the classics. The chart is
           left off under 3 climbs and the classics at 5 or fewer: there both only repeat the list right above them. */}
       {listUp ? <>
-        {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={onNear} />)}
+        {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={nearHere} />)}
         {childRows ? <>
           {searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
           {!leftEl ? section(<div style={{ padding: "12px 16px 4px" }}>{childList("section")}</div>) : null}
@@ -588,7 +605,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
         {phoneSearch ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
         {showAbout ? section(<AboutCard area={area} C={C} onEdit={editOn} flat first />) : null}
         {factsEl}
-        {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={onNear} />)}
+        {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={nearHere} />)}
         {/* DESKTOP: the area/route search sits directly under the Route finder · Objectives · Map row (owner,
             2026-11-14), not below the facts and Partners cards. The phone draws it under the grade spread above. */}
         {wide && searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
@@ -635,6 +652,11 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       </div> : <>
         <AddHereFooter area={area} onAddClimb={onAddClimb} onAddArea={onAddArea} C={C} />
 
+        {/* LATEST FROM THIS AREA directly under "Don't see a climb or area here?" (owner, 2026-12-24), not after the
+            edit, wrong place and warning buttons. The website's prompts are one row, so there it follows the row.
+            With no reports the card is null and this empty box's margin collapses into the one above. */}
+        <div ref={latestRef} tabIndex={-1} style={{ marginBottom: 14, outline: "none" }}>{latestEl}</div>
+
         {editOn ? (
           <button onClick={() => editOn(null)} style={{ ...BTN_LG, width: "100%", border: "1px dashed " + C.border, background: C.surface, color: C.blue, marginBottom: 14, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
             {"Know " + area.name + "? Suggest an edit"}<span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={14} color={"currentColor"}/></span>
@@ -662,9 +684,8 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       {/* Tail order is the owner's (2026-10-15): nearby peaks, then Top contributors LAST (Suggested climbs sat
           here until 2026-11-19; it is under Classic climbs now, suggestedEl) —
           App mounts the area Discussion directly after this component, so Discussion ends the page.
-          Latest from this area is for a PLACE: not the world, a country, a state or a filing grouping such as
-          Washington's Northwest Region (owner, 2026-12-02; lib/areaScope.js). */}
-      {showsLatestReports(area) ? <AreaLatestReports area={area} onOpenRoute={onOpenRoute} onOpenReport={onOpenReport} C={C} /> : null}
+          Latest from this area comes right before them on the website; the phone draws it higher (latestEl). */}
+      {wide ? <div ref={latestRef} tabIndex={-1} style={{ outline: "none" }}>{latestEl}</div> : null}
 
       <NearbyPeaks area={area} onJumpToArea={onJumpToArea} C={C} uDistMi={uDistMi} />
 

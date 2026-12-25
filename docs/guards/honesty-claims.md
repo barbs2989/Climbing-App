@@ -1,6 +1,6 @@
 # Honesty of what the screen claims
 
-Guards that hold copy to what the app can actually do: legal surfaces, the profile and résumé, offline promises, preview-only controls, the match %, the trust score and its factors, rendered sources.
+Guards that hold copy to what the app can actually do: legal surfaces, the profile and résumé, offline promises, preview-only controls, the match %, rendered sources.
 
 Part of the guard notes — see [README.md](README.md) for the full index.
 

@@ -49,7 +49,7 @@ is wired correctly, so the two zeros are a finding rather than a broken test.
 
 - `check:field-renders` asks whether a **routes column** reaches a screen. This is a component fed
   by React state, so it is out of scope by construction.
-- `check:dead-flag-gates` finds UI fed only by a constant a false flag empties. `selArea` is not
+- the retired `check:dead-flag-gates` finds UI fed only by a constant a false flag empties. `selArea` is not
   such a constant — it is legitimately written, just never on this path.
 - `check:ui` and `check:overflow` walk the **seed** demo, where `selArea` *is* set and the section
   renders correctly. Every browser guard sees the one configuration in which this works.

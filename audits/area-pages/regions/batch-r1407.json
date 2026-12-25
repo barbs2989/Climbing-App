@@ -1,0 +1,22 @@
+{
+ "ut_bull_mountain_boulders": {
+  "_expect": { "name": "Bull Mountain Boulders", "region": "Utah" },
+  "blurb": "Bull Mountain Boulders are groups of blocks on Bull Mountain, at the northeastern edge of Utah's Henry Mountains, south of Hanksville. Good boulders are strung along the road that heads into the range, and many of them appear to be still untouched. The established problems are easy, mostly V0 with some V1. Upper Bull Mountain Boulders holds the most climbs and is the highest of the clusters, up toward the pass. Middle Boulders gives ready access to plenty of unclimbed stone, including one huge block about 40 feet tall. Papa Muntz Outpost is another of the groups.",
+  "review": { "sources": ["https://www.mountainproject.com/area/119375929/bull-mountain-boulders", "https://www.mountainproject.com/area/119470143/upper-bull-mountain-boulders", "https://www.mountainproject.com/area/119470235/middle-boulders", "https://www.mountainproject.com/area/119375911/bull-mountain"] }
+ },
+ "ut_devils_playground": {
+  "_expect": { "name": "Devils Playground", "region": "Utah" },
+  "blurb": "Devils Playground is a granite area in far northwestern Utah, set just north of the Bovine Mountains where the Grouse Creek range reaches its southern limit. Alongside its roped crags, it has boulders scattered about with some worthwhile lines. The problems here lean hard, with V7 the most common grade. Main Wall holds the most climbs, and Tiger King is another of the bouldering spots. Spring and fall are the prime times, bringing dry and dependable weather. Summer turns hot, though climbing remains possible by following the shade around.",
+  "review": { "sources": ["https://www.mountainproject.com/area/126195909/devils-playground", "https://www.mountainproject.com/area/125713782/devils-playground-bouldering"] }
+ },
+ "ut_draper_area_crags": {
+  "_expect": { "name": "Draper Area Crags", "region": "Utah" },
+  "blurb": "Draper Area Crags is a small collection of climbing spots in Draper, Utah, on the Central Wasatch, with a few choices for a session after work. The climbing is mostly trad with some bouldering, and the roped grades are easy, roughly 5.7 and under. Traditional School holds the most climbs. It is a short wall split by several friendly cracks and serves as a venue for learning and teaching trad climbing. In the warmer months, direct sun does not arrive there before the afternoon. Bear Canyon Bridge Boulder supplies the bouldering, with a slabby face, a traverse across the front and room for more problems on the back.",
+  "review": { "sources": ["https://www.mountainproject.com/area/125101428/draper-area-crags", "https://www.mountainproject.com/area/124117760/traditional-school", "https://www.mountainproject.com/area/124110183/bear-canyon-bridge-boulder"] }
+ },
+ "_skipped": {
+  "tx_upper_canyon_trail_boulders": "Only the single area page exists; the other pages with climbing content are about the parent park.",
+  "ut_anasazi_boulders": "No page about this region beyond one aggregator-style listing that does not clearly match it.",
+  "ut_bull_mountain": "Wrapper region that holds only one other input region (Bull Mountain Boulders)."
+ }
+}

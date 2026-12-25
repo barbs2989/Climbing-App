@@ -1,7 +1,7 @@
 import { C, MeH } from "../../ClimbMatchCore.jsx";
 
 /** One thing the match % reads from your profile, and whether it is filled. `ok` null means the read that would say is out. */
-export interface MatchReadinessRow { k: string; label: string; ok: boolean | null; detail: string; action?: { label: string; /** The button's spoken name: two rows can both read "Edit". */ aria?: string; onClick: () => void } }
+export interface MatchReadinessRow { k: string; label: string; ok: boolean | null; detail: string; action?: { label: string; /** The button's spoken name. */ aria?: string; onClick: () => void } }
 
 export interface MatchReadinessCardProps { rows: ReadonlyArray<MatchReadinessRow> }
 

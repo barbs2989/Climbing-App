@@ -10,8 +10,10 @@ import ActionIcon from "../src/components/ActionIcon.tsx";
 // The ONE look for an Edit button beside a section heading -- route sections, area sections, the
 // Profile's sections and a pitch row. Outlined and quiet, with a blue pencil: a filled blue pill on
 // every section was the loudest thing on both pages (2026-10-24).
-export const editBtnStyle = (C) => ({ display: "inline-flex", alignItems: "center", gap: 5, minHeight: 32, padding: "5px 11px", borderRadius: 8, border: "1px solid " + C.border, background: "transparent", color: C.text, fontSize: 12, fontWeight: 700, cursor: "pointer", flexShrink: 0, whiteSpace: "nowrap" });
-export const EditPencil = ({ C }) => <span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="log" size={14} color={C.blue} /></span>;
+// Drawn 28px tall, 32 before (owner, 2026-12-24: "make the edit button slightly smaller"); lib/tapSlop.js
+// still gives it a 44px touch area.
+export const editBtnStyle = (C) => ({ display: "inline-flex", alignItems: "center", gap: 4, minHeight: 28, padding: "3px 9px", borderRadius: 8, border: "1px solid " + C.border, background: "transparent", color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer", flexShrink: 0, whiteSpace: "nowrap" });
+export const EditPencil = ({ C }) => <span aria-hidden="true" style={{ display: "inline-flex" }}><ActionIcon name="log" size={13} color={C.blue} /></span>;
 
 export const EditIconButton = ({ onClick, title, C }) => (
   <button onClick={onClick} title={title} aria-label={title && !/^edit\b/i.test(title) ? "Edit — " + title : title} style={editBtnStyle(C)}><EditPencil C={C} />Edit</button>

@@ -108,7 +108,7 @@ export default function Onboarding({hasZip,onFinish,onSkip,onSignOut,onUsernameS
   const next=()=>setSi(i=>Math.min(i+1,steps.length-1));const back=()=>setSi(i=>Math.max(i-1,0));
   const counted=steps.filter(s=>s!=="intro");const stepNo=counted.indexOf(step)+1;
   /* The grade boxes on screen: one per picked discipline that has a ladder. A grade already on file for a discipline no longer picked is kept, not shown. */
-  const gradeRows=[].concat(disc.includes("rock")?[["Sport",sg,setSg,YDSL],["Trad",tg,setTg,YDSL]]:[],disc.includes("bouldering")?[["Boulder",bg,setBg,VL]]:[],PROFILE_GRADES.filter(g=>!g.col&&disc.includes(g.k)).map(g=>[g.label,(cg[g.k]&&cg[g.k].grade)||"N/A",v=>setCgGrade(g.k,v),g.ladder]));
+  const gradeRows=[].concat(disc.includes("rock")?[["Sport",sg,setSg,YDSL],["Trad",tg,setTg,YDSL]]:[],PROFILE_GRADES.filter(g=>g.k==="boulder"?disc.includes("bouldering"):!g.col&&disc.includes(g.k)).map(g=>g.k==="boulder"?["Boulder",bg,setBg,VL]:[g.label,(cg[g.k]&&cg[g.k].grade)||"N/A",v=>setCgGrade(g.k,v),g.ladder]));
   /* One grade, when a picked discipline has a ladder: partner matching reads grades, and "N/A" everywhere matched nobody. */
   const gradeNeeded=disc.some(d=>GRADED_DISC.includes(d));
   const gradeOk=!gradeNeeded||gradeRows.some(r=>r[1]&&r[1]!=="N/A");

@@ -154,7 +154,7 @@ lists, and per-partner/conditions panels.
 ```
 users(id, username, name, avatar_url, location, lat, lng, level,
       disciplines text[], sport_grade, trad_grade, boulder_grade, bio,
-      trust_score, verified, hiking_speed, risk_tolerance, …)
+      verified, hiking_speed, risk_tolerance, …)
 
 objectives(user_id, route_id)                       -- the wishlist
 ticks(id, user_id, route_id, date, tick_type, stars, partner_ids uuid[], photo_urls text[])
@@ -237,8 +237,8 @@ everything the DB path doesn't cover yet, gated by the `USE_DB` flag (`lib/supab
   `submitContribution`, `dbRouteToCamel`), `lib/DbAreaBrowser.jsx` (area browsing wired into
   the Climbs tab), `lib/auth.js` + `lib/AuthModal.jsx` (real session, real login UI).
 - **Migrated since this list was written**: crews, messages, connections, vouches, the
-  belay-catch ledger and groups are all DB-backed. What still lives in React state is the
-  *seed* data behind `DEMO_FILLERS` and per-session UI state, not the feature.
+  belay-catch ledger and groups are all DB-backed. What still lives in React state is
+  per-session UI state, not the feature.
 - **Realtime**: **started.** `lib/db.js` opens `crews-messages:<crewId>` and
   `messages:<uid>:<partnerId>` channels, and `lib/presence.js` runs `route-presence:<routeId>`.
 - **Storage**: **partly started** — `guide-documents` and `topo-photos` buckets are live in

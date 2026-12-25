@@ -831,6 +831,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     use that sentence where the route's own text says *single rope*, *one rope* or *80 m* anywhere.
     Also check `rappels` is still empty on the LIVE row before writing (`enrich:apply` overwrites):
     `scripts/oneoff/rappel-gap-live-filter.mjs`.
+  - **Two false-hit sources are out of the count since 2026-12-24**: the stock sentence *"verify hardware
+    and rope length before lowering or rappelling"* (330-odd hits, describes no descent), and routes a
+    reader already left blank (any id in a `skips-NNN.json`, printed as its own number). The number
+    to act on is **never read**.
+  - **A vague line can hide a long drop (2026-12-24 sweep).** *"Rappel the route"* passes every check on a
+    climb with 50 m pitches. About 55 such lines were dropped: a line needs a length, a rope, or
+    pitches one rope reaches.
   - The render half is `descentMentionsRappel()` in `lib/rappelText.js`: the empty box now says the
     descent notes mention rappelling and that the breakdown is what is missing.
 - **`audit:rappel-one-rope`** — the RAPPELS section describes ONE rope only (owner note, 2026-11-26).
@@ -890,6 +897,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     say the figures *assume near-full-length double-rope rappels*, i.e. the lengths are derived from
     the two-rope conclusion rather than evidence for it — and each note renders directly beneath the
     warning, so the screen self-corrects. Do not "fix" these by dropping the number.
+  - **It also renders `RappelTable` and holds every row CLOSED at the start** (owner, 2026-12-24; R1 used
+    to open on its own): two `aria-expanded="false"` rows, none open, no station, hazard, pull or note text
+    before a tap, and the hazard count and anchor still on the closed row. Markup only: it cannot tap a row.
 - **`rappels` DENIED PER-STATION LENGTHS ITS OWN ROW STATED FIVE WAYS, on one panel.** The Plan
   tab's RAPPELS section read, in this order: *"4 stations · two ropes (longest 50 m) · 558 ft
   total"*, then *"the published descent is roughly 50 m, 50 m, 50 m and a short 20 m"*, then the
@@ -1256,43 +1266,6 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - Read-only, anon key, fails closed on an empty read. **Not a build gate** — a property of the DB,
     not the checkout, so no code change can cause or fix it; same reasoning as `check:counts`.
 
-- **`check:sun-times`** asserts that **`sunRiseSet()`'s sunrise and sunset match an ephemeris to the
-  minute** — sixteen reference instants (four Washington points by four dates, Open-Meteo's daily
-  sunrise/sunset) that `sunRiseSet()` in `lib/conditionsScore.js` must land within three minutes
-  of, plus the polar-day, polar-night and bad-input shapes, plus one source check: no app file declares a `sunTimes` of its own.
-  - **NO READER SINCE 2026-11-25.** The solver's one reader was the Calendar's Daylight line, inside the
-    *Plan the day* panel on each upcoming climb; the owner's note removed that panel ("Remove the plan
-    the day from your events feature on app for upcoming climbs"). The solver and its numeric check
-    stay for the next screen that prints a sunrise; the old source check that `lib/Calendar.jsx` calls
-    it went with the panel, and so did its injection case (5 cases now). Static, one
-  import, so it sits in `npm run build`.
-  - **WHY IT EXISTS.** Until 2026-10-07 the Calendar's Daylight line printed "solar noon ± half the
-    day length" as clock times — no longitude, no equation of time, no daylight saving, no disc or
-    refraction. Measured (`scripts/oneoff/probe-sun-times-vs-open-meteo.mjs`): **44–70 min early at
-    sunrise and 60–89 min early at sunset through the daylight-saving months**; within 6 min at
-    sunrise in December (no DST, near the zone's meridian) but still 6–13 min early at sunset; the
-    day 11–19 min short all year. A party setting a summer alpine start by it left camp an hour
-    before it needed to, and the line looked exactly like a correct one. A proper solar position
-    already existed twenty lines away (`sunPosition`, the crag conditions score's); the solver walks
-    it through the local day and bisects each horizon crossing.
-  - **IT IS THE ONLY GATE THAT EXECUTES THE FUNCTION.** Every other guard reads source. A rewrite
-    that drops the refraction term, reads longitude wrong, or scans the UTC day instead of the local
-    one is valid JS that renders a confident number — so the check is numeric, and the injection
-    suite (`scripts/oneoff/inject-sun-times-cases.mjs`) proves each of those is caught.
-  - **THE REFERENCE IS ABSOLUTE INSTANTS, NOT CLOCK TIMES — a trap met building it.** The first
-    capture asked Open-Meteo for local times and got Seattle's December sunrise as 08:54, an hour
-    late: the API stamps the whole response with the offset of the day it is *asked*, so a December
-    row fetched in October carried the summer offset. The solver was right and the reference wrong,
-    which a guard built on that table would have failed forever. `timeformat=unixtime` has no
-    offset to get wrong. Refresh the table with the probe above, never by hand.
-  - **TZ IS PINNED to `America/Los_Angeles` before any Date exists**, because the solver lays out
-    the *device's* local day, as the Calendar does. On a box in another zone the "local day" is a
-    different span of hours and a crossing can belong to a neighbouring date.
-  - **WHAT IT CANNOT SEE:** the Calendar renders the instants in the device's zone, which is the
-    climber's, not the route's. A Washington climber planning an Alaska route from home reads
-    Pacific clock times. That is the pre-existing behaviour, unchanged, and not what this guard
-    measures.
-
 ## The Plan card is FULL TRIP TIME: approach + climb + descent (2026-10-08)
 
 The Plan-tab card was headed "Time-to-Summit" (alpine/mountaineering/scramble), "Time Estimate" (rock, ice, mixed)
@@ -1382,3 +1355,14 @@ its legs up only, to the LAST stated summit (a traverse's earlier summits are le
 route's distance is the whole outing). It draws no partial legs, because a loop's farthest stated waypoint can lie on
 the way down: measured on the real 138, 18 draw; the rest have no waypoints (91) or no summit distance or trailhead.
 Trap: the first version ended at the FIRST summit, so the Three Sisters traverse stopped at South Sister.
+
+## `audit:itinerary-gain-loss` — per-day ascent and descent (2026-12-17)
+
+- Read-only, service key. Reads every stored trip plan (898 on 2026-12-17, 808 with gain/loss figures) and flags: **closure** (a plan that returns to its trailhead must climb what it drops: within 12% + 250 ft; traverses/loops/"to" routes exempt by NAME), **pace** (gain over 2,000 ft/hr or 2,500 ft/mi), **summit** (running height above the car beyond the high point), **whole** (days vs a whole-outing `gain_ft`).
+- **`whole` is a noisy flag, not a defect**: on multi-day plans `routes.gain_ft` is often the summit-day or one-way figure (see gain-ft-holds-two-conventions), so days summing higher is normal (Olympus Blue Glacier: days 10,200 vs 7,500 stored, both published by different sources). Use `closure` and `pace` as the findings.
+- First run: 27 routes flagged. Six corrected with published figures (`scripts/oneoff/apply-day-gain-loss-2026-12-17.mjs`, rollback JSON committed). Left open because no published per-day figure was found: Direct West Face, Icy Peak SW, Johannesburg NE Rib (miles on day 1), Barnes, Claywood, Meany (loss column missing on days 1-3), Old Guard (may be a legitimate traverse), Rimrock Ridge, South Ridge, South Spur; moderate-confidence reconstructions not applied: Forbidden N Ridge, Baker Park Glacier Headwall, Sherpa W Ridge.
+- **Round 2 (2026-12-23)**: five more plans corrected (`scripts/oneoff/apply-day-gain-loss-2026-12-23.mjs`): Forbidden N Ridge, Aiguille de l'M South Ridge (`wa_south_ridge_6`, its plan never walked out), Whatcom South Spur, Sherpa W Ridge, Mount Meany (its walk-out climbs were filed as losses). Day splits are arithmetic from published elevations, not a published per-day table.
+- **Route-level gain, same audit (2026-12-24)**: `audit:gain` flagged 18 WA routes, and the same rule run on the nightly snapshot (`--fixture`, no DB) flagged 2 elsewhere. Granite Mountain and Thielsen had two publishers each and were corrected (`research-data/leg-gain-2026-12-24/`, which lists what was found for the rest). Curtis Ridge and Mount Si are right as stored: they stop below the pin. The others have no published total, so they stay. **Do not fill `gain_ft`, `approach_loss_ft` or `return_gain_ft` with a sum of our own**: Sherpa W Ridge was filled that way in #4670 and put back a few hours later (`scripts/oneoff/revert-sherpa-leg-figures-2026-12-24.mjs`), because these columns take published figures only.
+- **`CHECKED` in the script** sets aside named finding kinds that were read by hand and are not defects: Barnes and Old Guard (one-way plans), Rimrock Ridge (deliberately partial), Johannesburg NE Rib (a published steep day). The output line counts them. Add a route there only after reading its plan.
+- Still open, no published per-day figure found: Baker Park Glacier Headwall, Direct West Face, Icy Peak SW. Live after the fixes: 917 plans read, 14 flagged, 3 of them `closure` (these three) and 11 `whole`. This replaces the "left open" list above.
+- Selftest: `node scripts/audit-itinerary-gain-loss.mjs --selftest`.

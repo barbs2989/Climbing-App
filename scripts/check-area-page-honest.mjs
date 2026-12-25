@@ -68,6 +68,12 @@ if (!/scales\.map\(k => <button.*aria-pressed=\{k === sys\}/.test(gradeBody)) fa
 // graded climb here, and the scale chips above are the picked discipline's own scales.
 if (!/const discs = \[\.\.\.DISC_ORDER\.filter\(k => byDisc\[k\]\), \.\.\.Object\.keys\(byDisc\)\.filter\(k => k && !DISC_ORDER\.includes\(k\)\), \.\.\.\(byDisc\[""\] \? \[""\] : \[\]\)\]/.test(gradeBody)) fail("GradeSpread's discipline chips drop a discipline (one not in DISC_ORDER, or the climbs filed with no type) — its climbs would be on no chart a climber can open");
 if (!/discs\.map\(k => <button.*aria-pressed=\{k === disc\}/.test(gradeBody)) fail("GradeSpread no longer offers every discipline as a chip that says which one is picked");
+// ON THE WEBSITE the pickers are dropdowns (owner, 2026-12-23): the phone's row hides its scrollbar, so mountaineering and
+// scrambling sat past the card's edge where a mouse could not reach them. The dropdown must offer the same whole list.
+if (!/<select aria-label="Grade spread discipline"[^\n]*\{discs\.map\(k => <option /.test(gradeBody)) fail("GradeSpread's website dropdown no longer lists every discipline the area has (`discs`)");
+if (!/<select aria-label="Grade spread grading scale"[^\n]*\{scales\.map\(k => <option /.test(gradeBody)) fail("GradeSpread's website dropdown no longer lists every scale the picked discipline is graded on (`scales`)");
+// EVERY GRADE UNDER THE CHART IS NAMED (owner, 2026-12-23: 5.3, 5.5, 5.7, 5.9, 5.11 and 5.13 were blank).
+if (!/\{full\.map\(\(c, i\) => <div key=\{c\.b\}[^\n]*\}\}>\{label\(c\)\}<\/div>\)\}/.test(gradeBody)) fail("GradeSpread no longer prints a label under EVERY column — a grade the chart draws would go unnamed");
 if (!/const mine = rows\.filter\(g => g\.disc === disc\)/.test(gradeBody)) fail("GradeSpread's columns are no longer the PICKED discipline's rows — a chip would draw another discipline's climbs");
 if (!/by_grade_disc/.test(sections)) fail("the grade spread no longer reads area_climb_stats.by_grade_disc (0476) — without it the chart cannot tell trad from sport");
 // A scale holding a sliver of the picked discipline's climbs gets no chip (owner, 2026-11-18). The bar may be
@@ -95,7 +101,8 @@ if (!/<PendingAreaEdits /.test(browser)) fail("the pending-edits banner is not m
 const before = fails;
 const mounts = browser.match(/<AreaLatestReports /g) || [];
 if (mounts.length !== 1) fail(`<AreaLatestReports is mounted ${mounts.length} times on the area page — expected ONE, gated by showsLatestReports`);
-else if (!/\{showsLatestReports\(area\) \? <AreaLatestReports /.test(browser)) fail("<AreaLatestReports is mounted without the showsLatestReports(area) gate — it would render on a state and on a filing grouping again");
+else if (!/showsLatestReports\(area\) \? <AreaLatestReports /.test(browser)) fail("<AreaLatestReports is mounted without the showsLatestReports(area) gate — it would render on a state and on a filing grouping again");
+if (!/\{latestEl \? <AreaReportsLine /.test(browser)) fail("<AreaReportsLine is not mounted behind latestEl — the reports line would jump to a card that is not on the page, or is gone");
 const { showsLatestReports } = await import(pathToFileURL(path.join(ROOT, "lib/areaScope.js")).href);
 for (const [a, want, what] of [
   [{ area_type: "state" }, false, "a state"], [{ area_type: "country" }, false, "a country"], [{ area_type: "world" }, false, "the world"],

@@ -147,7 +147,7 @@ export function ringHtml(color: string, total: number, look: RingLook): { html: 
   const svg = "<svg width='" + box + "' height='" + box + "' viewBox='0 0 " + box + " " + box + "' style='display:block;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.55))' aria-hidden='true'>" + band + hole + num + edge + star + "</svg>";
   const op = look.dim ? "opacity:0.5;" : "";
   if (!look.label) return { box, html: "<div style='" + op + "'>" + svg + "</div>" };
-  const L = look.label, safe = L.text.replace(/[<>&"']/g, "");
+  const L = look.label, safe = L.text.replace(/[<>&"']/g, ch => "&#" + ch.charCodeAt(0) + ";"); // escaped, not dropped: "Devil's Lake" keeps its apostrophe
   const left = L.box.x0 - L.x + c, top = L.box.y0 - L.y + c, w = L.box.x1 - L.box.x0;
   const align = L.side === "right" ? "left" : L.side === "left" ? "right" : "center";
   const tag = "<div aria-hidden='true' style='position:absolute;left:" + left.toFixed(1) + "px;top:" + top.toFixed(1) + "px;width:" + w.toFixed(0) + "px;max-width:" + LABEL_MAX + "px;text-align:" + align + ";white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:" + (look.focus ? 800 : 700) + " 11px/" + LABEL_H + "px system-ui,sans-serif;color:" + (look.focus ? "#9a0000" : "#1a1916") + ";text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none'>" + safe + "</div>";

@@ -7,13 +7,13 @@
 //   AppealsSection  — appeals against a contributing restriction or ban (decide_appeal)
 //   LocksSection    — the hand-set confidence levels, with Unlock (back to the computed level)
 //   WorklistSection — the data audits' findings (review_worklist, filled by scripts/review-worklist-load.mjs)
-//   BasePinsSection — base-of-the-climb check-in spots held because they are > 200 m from the route's Base pin (0547)
+//   BasePinsSection — base-of-the-climb check-ins: spots held for the owner (0547), pins check-ins moved, every climb checked in at (0672)
 //   WordDiff        — a word-level diff of the page's text against the climber's
 // Every write is an is_admin() / can_review() RPC in lib/db.js (0530). Nothing here writes a table directly.
 import { useMemo, useState } from "react";
 import {
   useModerationHistory, useFieldHistory, useDeskClimbers, useDeskClimber, setReviewer, withdrawApproval,
-  useContributingAppeals, decideAppeal, useFieldLocks, setRouteFieldConfidence, useReviewWorklist, resolveWorklistItem, useDeskHealth, useHeldBasePins, resolveBasePinHold, useRouteRowsByIds,
+  useContributingAppeals, decideAppeal, useFieldLocks, setRouteFieldConfidence, useReviewWorklist, resolveWorklistItem, useDeskHealth, useHeldBasePins, useBasePinMoves, useAdminBaseCheckins, resolveBasePinHold, useRouteRowsByIds,
 } from "../lib/db";
 import { ContributorStandingQueue } from "../lib/RouteQualityQueues";
 import { C, DLOCALE } from "../ClimbMatchCore";
@@ -277,28 +277,51 @@ export function WorklistSection() {
 // Base pin moves"; until 0547 nothing read the hold. Move re-reads the consensus and refuses if it changed.
 const mapsAt = (lat, lng) => "https://www.google.com/maps/search/?api=1&query=" + (+lat).toFixed(6) + "," + (+lng).toFixed(6);
 const ll = (lat, lng) => (+lat).toFixed(5) + ", " + (+lng).toFixed(5);
+const mapLink = (lat, lng) => <a href={safeHref(mapsAt(lat, lng))} target="_blank" rel="noopener noreferrer" style={{ color: C.blue }}>{ll(lat, lng)}</a>;
+const H3 = ({ children }) => <h3 style={{ fontSize: 14, color: C.text, margin: "18px 0 6px" }}>{children}</h3>;
 export function BasePinsSection({ notify }) {
   const q = useHeldBasePins(true);
   const rows = q.data || [];
-  const routesQ = useRouteRowsByIds([...new Set(rows.map((r) => r.route_id))]);
+  const movesQ = useBasePinMoves(true), allQ = useAdminBaseCheckins(true);
+  const moves = movesQ.data || [], all = allQ.data || [];
+  const routesQ = useRouteRowsByIds([...new Set([...rows, ...moves, ...all].map((r) => r.route_id))]);
   const byId = routesQ.data || {};
+  const rt = (id) => byId[id];
   const { busy, msg, act } = useAct();
   const decide = async (r, apply) => {
-    if (await act(r.id, () => resolveBasePinHold(r.id, apply), apply ? "Moved the Base pin to the spot climbers confirmed." : "Kept the Base pin on file.")) { q.refetch(); if (notify) notify(null); }
+    if (await act(r.id, () => resolveBasePinHold(r.id, apply), apply ? "Moved the Base pin to the spot climbers confirmed." : "Kept the Base pin on file.")) { q.refetch(); movesQ.refetch(); allQ.refetch(); if (notify) notify(null); }
   };
   return <div style={{ maxWidth: 760 }}>
-    <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Climbers checked in at the base of these climbs and agree on a spot (at least 3 of them, within 25 m, and most of everyone who checked in), but it is more than 200 m from the Base pin the route records, so the pin did not move on its own. Open both on a map. Move the pin when the climbers are right (a wrong pin, a different wall); keep it when the route is right (a popular belay ledge, another line’s start). Moving drops the pin’s stored height, which described the old spot; the change is logged with the pin as it was.</p>
+    <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>A climber standing at the start of a sport, trad or top-rope climb can check in. Once at least 3 of them agree on a spot (within 25 m, and most of everyone who checked in), it becomes the route’s Base pin and each of them earns 2 contribution points for that area.</p>
+    <H3>Needs your decision</H3>
+    <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Climbers agree on these spots, but the pin did not move on its own: the spot is more than 200 m from the Base pin on file, or the route’s pins are locked. Open both on a map. Move the pin when the climbers are right (a wrong pin, a different wall); keep it when the route is right (a popular belay ledge, another line’s start). Moving drops the pin’s stored height, which described the old spot; the change is logged with the pin as it was. Nobody earns points for a spot you turn down.</p>
     <Msg m={msg} /><Err e={q.error} what="held base pins" />
-    {q.isLoading ? <p style={{ color: C.textMuted }}>Loading…</p> : !rows.length ? <p style={{ color: C.textMuted }}>No held base pins. Every confirmed check-in spot is within 200 m of its route’s Base pin, and has moved it.</p>
+    {q.isLoading ? <p style={{ color: C.textMuted }}>Loading…</p> : q.error ? null : !rows.length ? <p style={{ color: C.textMuted }}>Nothing is waiting for you.</p>
       : <table className="rd-table"><thead><tr><th>HELD</th><th>CLIMB</th><th>CLIMBERS’ SPOT</th><th>PIN ON FILE</th><th></th></tr></thead><tbody>{rows.map((r) => {
-        const rt = byId[r.route_id], p = r.previous || {};
+        const rr = byId[r.route_id], p = r.previous || {};
         return <tr key={r.id}><td style={{ whiteSpace: "nowrap" }}>{day(r.created_at)}<div style={{ color: C.textMuted, fontSize: 11.5 }}>{ago(r.created_at)} ago</div></td>
-          <td><b>{rt ? rt.name : r.route_id}</b> {routeLink(r.route_id)}{rt && rt.location ? <div style={{ color: C.textSub, fontSize: 12 }}>{clip(rt.location, 200)}</div> : null}</td>
+          <td><b>{rr ? rr.name : r.route_id}</b> {routeLink(r.route_id)}{rr && rr.location ? <div style={{ color: C.textSub, fontSize: 12 }}>{clip(rr.location, 200)}</div> : null}</td>
           <td><a href={safeHref(mapsAt(r.lat, r.lng))} target="_blank" rel="noopener noreferrer" style={{ color: C.blue }}>{ll(r.lat, r.lng)}</a><div style={{ color: C.textSub, fontSize: 12 }}>{r.climbers} of {r.total} climber{r.total === 1 ? "" : "s"} who checked in</div></td>
           <td>{p.lat != null && p.lng != null ? <a href={safeHref(mapsAt(p.lat, p.lng))} target="_blank" rel="noopener noreferrer" style={{ color: C.blue }}>{ll(p.lat, p.lng)}</a> : "none"}<div style={{ color: C.textSub, fontSize: 12 }}>{r.moved_m != null ? Math.round(r.moved_m) + " m away" : ""}{p.name ? " · " + clip(p.name, 60) : ""}</div></td>
           <td style={{ minWidth: 170 }}><div style={{ display: "grid", gap: 4 }}>
             <button className="rd-btn rd-ok" disabled={!!busy} onClick={() => decide(r, true)}>{busy === r.id ? "Working…" : "Move the pin here"}</button>
             <button className="rd-btn" disabled={!!busy} onClick={() => decide(r, false)}>Keep the pin on file</button></div></td></tr>;
       })}</tbody></table>}
+    <H3>Pins moved by check-ins</H3>
+    <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>The last 50 Base pins set or moved, on their own or by your decision above. Nothing to do unless one looks wrong.</p>
+    <Err e={movesQ.error} what="moved base pins" />
+    {movesQ.isLoading ? <p style={{ color: C.textMuted }}>Loading…</p> : movesQ.error ? null : !moves.length ? <p style={{ color: C.textMuted }}>No check-in has moved a pin yet.</p>
+      : <table className="rd-table"><thead><tr><th>WHEN</th><th>CLIMB</th><th>PIN NOW</th><th>PIN BEFORE</th></tr></thead><tbody>{moves.map((r) => {
+        const p = r.previous || {};
+        return <tr key={r.id}><td style={{ whiteSpace: "nowrap" }}>{day(r.created_at)}</td><td><b>{rt(r.route_id) ? rt(r.route_id).name : r.route_id}</b> {routeLink(r.route_id)}{rt(r.route_id) && rt(r.route_id).location ? <div style={{ color: C.textSub, fontSize: 12 }}>{clip(rt(r.route_id).location, 120)}</div> : null}</td>
+          <td>{mapLink(r.lat, r.lng)}<div style={{ color: C.textSub, fontSize: 12 }}>{r.climbers} of {r.total} climbers who checked in</div></td>
+          <td>{p.lat != null && p.lng != null ? mapLink(p.lat, p.lng) : "none"}{r.moved_m != null ? <div style={{ color: C.textSub, fontSize: 12 }}>{Math.round(r.moved_m)} m away</div> : null}</td></tr>;
+      })}</tbody></table>}
+    <H3>Every climb checked in at</H3>
+    <p style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginTop: 0 }}>Newest first, up to 200. Who checked in is not shown: climbers are told nobody sees that.</p>
+    <Err e={allQ.error} what="base check-ins" />
+    {allQ.isLoading ? <p style={{ color: C.textMuted }}>Loading…</p> : allQ.error ? null : !all.length ? <p style={{ color: C.textMuted }}>Nobody has checked in at the base of a climb yet.</p>
+      : <table className="rd-table"><thead><tr><th>CLIMB</th><th>BEST SPOT</th><th>CLIMBERS</th><th>STATUS</th></tr></thead><tbody>{all.map((r) => <tr key={r.route_id}><td><b>{rt(r.route_id) ? rt(r.route_id).name : r.route_id}</b> {routeLink(r.route_id)}{rt(r.route_id) && rt(r.route_id).location ? <div style={{ color: C.textSub, fontSize: 12 }}>{clip(rt(r.route_id).location, 120)}</div> : null}</td>
+        <td>{mapLink(r.lat, r.lng)}</td><td>{r.climbers} there, {r.total} in all</td><td>{r.confirmed ? "Confirmed" : r.climbers < 3 ? "Needs " + (3 - r.climbers) + " more" : "Climbers split between spots"}</td></tr>)}</tbody></table>}
   </div>;
 }

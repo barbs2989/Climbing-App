@@ -302,7 +302,7 @@ for (const d of [...CRAG, "alpine"]) {
   for (const d of ["sport", "trad", "bouldering"]) {
     const base = d === "sport" ? sportBase : bare(d, d === "bouldering" ? "V4" : "5.9");
     const withItems = text(render({ ...base, rackItems: d === "bouldering" ? null : items, pads: d === "bouldering" ? 3 : undefined }, "planner")); // the RACK card is on the crag Plan tab since 2026-12-02
-    if (!/RACK/.test(withItems)) fail(`ANCHOR LOST: a ${d} route with a stated rack no longer renders the RACK card — this guard checked nothing`);
+    if (!(d === "bouldering" ? /PADS/ : /RACK/).test(withItems)) fail(`ANCHOR LOST: a ${d} route with a stated rack no longer renders the RACK card — this guard checked nothing`);
     else if (d !== "bouldering" && !(withItems.includes("quickdraws") && withItems.includes("\u00d712"))) fail(`rack: a ${d} route's rack items lose their quantity`);
     else if (d === "bouldering" && !(withItems.includes("crash pads") && withItems.includes("\u00d73"))) fail("rack: a boulder route's pads do not reach the RACK card");
     else ok(`rack: a ${d} route's own rack reaches the screen with its quantities`);
@@ -381,7 +381,8 @@ for (const d of [...CRAG, "alpine"]) {
 //    as "Not on file yet" with an "Add what you know" link — a placeholder for climbers to fill, never
 //    an "unknown" that reads as a fact, and never a value the route does not have. Facts the
 //    discipline does not have (bolts on a boulder, landing on a sport line) and facts that are not
-//    a discipline question (Reputation, Also called, Variations, FFA/FWA, Sun, Descent) stay absent.
+//    a discipline question (Also called, Variations, FFA/FWA, Sun, Descent) stay absent.
+//    REPUTATION (guide_stars) is on no route at all since 2026-12-24 (owner): the enriched case fails if it returns.
 //    Still: no "Season TBD", and a crag route's breakdown/climate render on Overview.
 {
   const FACT_LABELS = ["Reputation", "Bolts", "Descent", "Aspect", "Season", "Also called", "Variations", "First Free Ascent", "First Winter Ascent", "Sun", "Wet", "Rock quality", "Fixed gear"];
@@ -449,6 +450,20 @@ for (const d of [...CRAG, "alpine"]) {
       else if (off.length) fail(`bare ${d} route: the Conditions tab's rock section lacks a "+ <Fact>" for ${off.join(", ")}`);
       else ok(`bare ${d} route: ROCK (${COND_FACTS.join(", ")}) is in the Conditions tab's rock section, not Overview, and drawn once`);
     }
+    // THE PROTECTION RATING IS NOT RACK (owner note, 2026-12-23): it grades the lead, so it sits in ROUTE FACTS on
+    // Overview, filled or as its Add, and never on the Plan tab where RACK is. A rating stored on the grade
+    // ("5.9 R") counts as on file.
+    if (WANT.includes("Protection")) {
+      const at = (r, tab) => segs(render(r, tab));
+      const none = bare(d, "5.9"), own = { ...bare(d, "5.9"), protRating: "PG-13" }, welded = bare(d, "5.9 R");
+      const has = (s) => s.includes("Protection"), adds = (s) => s.includes("+ Protection");
+      const plan = [none, own, welded].map((r) => at(r, "planner"));
+      if (!plan.every((s) => s.includes("RACK"))) fail(`ANCHOR LOST: ${d} Plan tab draws no RACK card — the protection-rating check read nothing`);
+      else if (plan.some((s) => has(s) || adds(s))) fail(`${d} route: the protection rating is on the Plan tab (RACK) — it belongs in ROUTE FACTS`);
+      else if (!adds(at(none, "overview"))) fail(`bare ${d} route: ROUTE FACTS has no "+ Protection"`);
+      else if ([own, welded].some((r) => !has(at(r, "overview")) || adds(at(r, "overview")))) fail(`${d} route: a stated protection rating (own field, or on the grade) is missing from ROUTE FACTS or still offered as "+ Protection"`);
+      else ok(`${d} route: the protection rating is in ROUTE FACTS, not RACK, and one on the grade counts as on file`);
+    }
     if (t.includes("Season TBD")) fail(`bare ${d} route: header strap says "Season TBD" — a crag route states a season only when it has one`);
   }
   // CRAG-WIDE FACTS (owner, 2026-11-13: consolidate to the crag, sub-area or peak). A route with no season of its
@@ -488,12 +503,13 @@ for (const d of [...CRAG, "alpine"]) {
       altNames: ["ZZALTNAMEZZ"], variations: ["ZZVARIATIONZZ 5.11a"], fa: "A. Climber 1970", ffa: "B. Free 1980", fwa: "C. Winter 1990" };
     const html = factsHtml(r, d);
     const t = text(html), sg = segs(html);
-    const want = ["Reputation", "Bolts", "Descent", "Also called", "Variations", "First Free Ascent", "First Winter Ascent"].filter((l) => !sg.includes(l));
+    const want = ["Bolts", "Descent", "Also called", "Variations", "First Free Ascent", "First Winter Ascent"].filter((l) => !sg.includes(l));
     // Aspect and Season are NOT facts rows (2026-11-25): ASPECT & SUN and SEASON state them, once.
     const dupRows = ["Aspect", "Season", "Sun"].filter((l) => sg.includes(l));
     if (want.length) fail(`enriched ${d} route: ROUTE FACTS is missing ${want.join(", ")}`);
     else if (dupRows.length) fail(`enriched ${d} route: ${dupRows.join(", ")} is a facts row again — ASPECT & SUN / SEASON state it`);
-    else if (!t.includes("★★★☆") || !t.includes("ZZALTNAMEZZ") || !t.includes("ZZVARIATIONZZ 5.11a") || !t.includes("B. Free 1980") || !t.includes("C. Winter 1990"))
+    else if (sg.includes("Reputation") || t.includes("★★★☆")) fail(`enriched ${d} route: the guidebook stars are drawn again — the owner removed Reputation (2026-12-24)`);
+    else if (!t.includes("ZZALTNAMEZZ") || !t.includes("ZZVARIATIONZZ 5.11a") || !t.includes("B. Free 1980") || !t.includes("C. Winter 1990"))
       fail(`enriched ${d} route: a ROUTE FACTS label rendered without its value`);
     else ok(`enriched ${d} route: every ROUTE FACTS row renders with its value`);
     // Aid's SEASON moved to its Conditions tab with the merge (owner, 2026-12-02); it used to sit on Overview.

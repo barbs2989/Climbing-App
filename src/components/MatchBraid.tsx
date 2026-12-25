@@ -14,6 +14,8 @@ export interface MatchBraidProps {
   rows: MatchBraidRow[];
   width: number;
   height: number;
+  /** Stretch across the box it is in instead of stopping at `width` (the partner card). The line keeps its thickness. */
+  fill?: boolean;
 }
 
 /**
@@ -23,7 +25,7 @@ export interface MatchBraidProps {
  * too but DOTTED and faint, so a blank never reads as a mismatch. It restates the "How you match" lines and
  * the %, adds nothing of its own, and is hidden from a screen reader. Nothing here moves.
  */
-export default function MatchBraid({ you, them, rows, width, height }: MatchBraidProps) {
+export default function MatchBraid({ you, them, rows, width, height, fill }: MatchBraidProps) {
   const total = rows.reduce((s, r) => s + (r.max > 0 ? r.max : 0), 0);
   if (!total || width <= 0) return null;
   const top = 2.5, bot = height - 2.5, mid = height / 2;
@@ -51,11 +53,11 @@ export default function MatchBraid({ you, them, rows, width, height }: MatchBrai
     x = x1;
   });
   return (
-    <svg aria-hidden="true" data-cm-match-braid="" width={width} height={height} viewBox={"0 0 " + width + " " + height} style={{ display: "block", maxWidth: "100%" }}>
+    <svg aria-hidden="true" data-cm-match-braid="" width={fill ? "100%" : width} height={height} viewBox={"0 0 " + width + " " + height} preserveAspectRatio={fill ? "none" : undefined} style={{ display: "block", maxWidth: "100%" }}>
       {segs.map((s) => (
-        <g key={s.key} fill="none" strokeWidth="1.8" strokeLinecap="round" opacity={s.unk ? 0.45 : 1} strokeDasharray={s.unk ? "1 3.5" : undefined}>
-          <path d={s.b} stroke={them} />
-          <path d={s.a} stroke={you} />
+        <g key={s.key} fill="none" strokeWidth={fill ? 2.4 : 1.8} strokeLinecap="round" opacity={s.unk ? 0.45 : 1} strokeDasharray={s.unk ? "1 3.5" : undefined}>
+          <path d={s.b} stroke={them} vectorEffect={fill ? "non-scaling-stroke" : undefined} />
+          <path d={s.a} stroke={you} vectorEffect={fill ? "non-scaling-stroke" : undefined} />
         </g>
       ))}
     </svg>

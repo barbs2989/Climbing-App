@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useCatalogAreaSearch } from "../../lib/db.js";
 import { USE_DB } from "../../lib/supabase";
-import { MOUNTAINS, seedRoutesOn } from "../../ClimbMatchCore.jsx";
+import { MOUNTAINS } from "../../ClimbMatchCore.jsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
 /** A peak, as the pickers hand it on. */
@@ -21,14 +21,13 @@ export interface PeakPickerProps {
 
 /* PICK A PEAK — Partners › A peak and Join a crew › By Peak (owner 2026-11-18: "allow users to find partners and crews
    by peaks as well. So probably needs by peak tab"). The catalog search every area picker uses (useCatalogAreaSearch,
-   every state, the Climbs tab's spelling rules), kept to rows whose type is peak; saved peaks sit above it as chips.
-   While the demo content shows (signed out, seedRoutesOn) the demo's own peaks answer too, since its example crews sit on them. */
+   every state, the Climbs tab's spelling rules), kept to rows whose type is peak; saved peaks sit above it as chips. */
 const LIM = 40;
 export default function PeakPicker({ C, value, onPick, savedPeaks, label }: PeakPickerProps) {
   const [q, setQ] = useState("");
   const searchQ = useCatalogAreaSearch(USE_DB ? q : "", LIM);
   const dbHits: PeakHit[] = ((searchQ.data && searchQ.data.rows) || []).filter((a: PeakHit) => a && a.id && a.area_type === "peak");
-  const seedHits: PeakHit[] = (!USE_DB || seedRoutesOn()) && q.trim().length >= 2 ? MOUNTAINS.filter((m) => m.areaType === "peak" && (m.name || "").toLowerCase().includes(q.trim().toLowerCase())).slice(0, 12).map((m) => ({ id: String(m.id), name: m.name, area_type: "peak" })) : [];
+  const seedHits: PeakHit[] = !USE_DB && q.trim().length >= 2 ? MOUNTAINS.filter((m) => m.areaType === "peak" && (m.name || "").toLowerCase().includes(q.trim().toLowerCase())).slice(0, 12).map((m) => ({ id: String(m.id), name: m.name, area_type: "peak" })) : [];
   const hits = seedHits.concat(dbHits.filter((d) => !seedHits.some((x) => (x.name || "").toLowerCase() === (d.name || "").toLowerCase())));
   const chip = (on: boolean) => ({ minHeight: 36, padding: "7px 13px", borderRadius: 20, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer", maxWidth: "100%", overflowWrap: "anywhere" as const });
   if (value) return (

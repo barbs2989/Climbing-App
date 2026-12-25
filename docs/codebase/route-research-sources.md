@@ -15,6 +15,7 @@ Use sources according to the facts they can support. Keep URLs and evidence in t
 - TheCrag Arizona for area hierarchy and route inventory. Check each detail and date. https://www.thecrag.com/en/climbing/united-states/arizona
 - Mountain Project for route descriptions and area reports. Access varies. An area page may return a sign-in shell with no usable detail.
 - SummitPost for mountaineering context, outside the current crag-focused scope.
+- A page that refuses a script or draws its text with JavaScript (theCrag, SummitPost) can be read with `npm run scrape -- <url>`, which falls back to Firecrawl ([scraping.md](scraping.md)).
 - 27 Crags must be checked per destination. The attempted Arizona landing page returned a missing page.
 
 ## Guidebooks and archives

@@ -2,13 +2,13 @@
 
 The per-guard design notes: why each `check:` / `audit:` script exists, what it structurally
 cannot see, the measured non-findings not to re-derive, and the traps met while building it. They
-are deliberately NOT loaded into every session — `CLAUDE.md` keeps only the one-line command index,
+are deliberately NOT loaded into every session — [COMMANDS.md](COMMANDS.md) holds the one-line command index,
 grouped under the same headings as the files below.
 
 **Before changing, removing, or reasoning about a guard — or before building a new one — read its
 entry.** The fastest route is `grep -rn "check:NAME" docs/guards/`; the table below says which file
 each command belongs to. **New entries go in the matching file here**, and a new command goes under
-the matching heading in `CLAUDE.md`'s index (`check:guard-wiring` fails if a guard on disk is
+the matching heading in `COMMANDS.md` (`check:guard-wiring` fails if a guard on disk is
 missing from it). A genuinely new area gets its own file, a heading in the index, and a row below.
 
 `check:doc-paths` and section 5 of `check:guard-wiring` read every file here, discovered through
@@ -20,10 +20,10 @@ missing from it). A genuinely new area gets its own file, a heading in the index
 | [static-code.md](static-code.md) | Build-chain guards that read source with Babel or a directory walk: bindings, hooks, props, duplicate attributes, screen lists, NUL bytes, script roots, doc paths, injection anchors, clickables, fixed panels, overlay widths, icons, toasts. |
 | [browser-walks.md](browser-walks.md) | Guards that drive the real app in Chrome: the screen walks (ui, zero, signed-in), the two-account guards, overlay discovery and scrolling, accessibility names and selected state, overflow, anniversary. |
 | [outage-and-read-failures.md](outage-and-read-failures.md) | A failed read must never read as an empty account: `check:outage`, the outage-copy guards, `check:read-failures`, outage flag reach, overlay absence, and the reads that gate a write. |
-| [honesty-claims.md](honesty-claims.md) | Guards that hold copy to what the app can actually do: legal surfaces, the profile and résumé, offline promises, preview-only controls, the match %, the trust score and its factors, rendered sources. |
+| [honesty-claims.md](honesty-claims.md) | Guards that hold copy to what the app can actually do: legal surfaces, the profile and résumé, offline promises, preview-only controls, the match %, rendered sources. |
 | [settings-and-persistence.md](settings-and-persistence.md) | A control that claims to remember something must store it: float plans and planner forms, profile drafts, visibility and notification switches, counts against their lists, onboarding, photo removal. |
 | [units-and-formatting.md](units-and-formatting.md) | `check:units`, and the neighbouring display-format defects: dates against the climber's preference, machine tokens on screen, singular/plural stat chips. |
-| [seed-and-identity.md](seed-and-identity.md) | Seed history must never be attributed to a real account, and seed-only surfaces must be declared: seed-history, crew-member-readers, real-profile-rows, dead-flag-gates, sample-content-removable, seed-only-surfaces, DEMO_FILLERS. |
+| [seed-and-identity.md](seed-and-identity.md) | Seed history must never be attributed to a real account, and seed-only surfaces must be declared: no-sample-content, seed-history, real-profile-rows, seed-only-surfaces. |
 | [social-and-crews.md](social-and-crews.md) | Crews, groups, connections and presence: who is on a crew, how a climber is named, mutual friends, notifications that navigate, meetups, viewer counts, partner filters. |
 | [route-page.md](route-page.md) | Rendering of a route's own page: bare routes, enriched columns reaching a screen, token-shaped boxes, provenance, the summit briefing, route breakdown, trailhead directions, the access checked date, wildfire, gear. |
 | [camping.md](camping.md) | `check:camping` and the two camp audits: where CAMPING & BIVY renders, the merged stores, camp elevations and whether a camp fits its route. |
@@ -41,13 +41,13 @@ A name in **bold** has its own top-level entry in that file; the rest are discus
 passing or not yet written up.
 
 - **[Guard infrastructure](infrastructure.md)** — **`check:drift`**, **`check:ci-cancel`**, `check:quiet-box-wiring`, `check:guard-wiring`, `check:action-versions`, `check:portable-scripts`, `check:types` / `type-check`, **`lint`**
-- **[Static code guards](static-code.md)** — **`check:refs`**, **`check:double-submit`**, **`check:field-outline`**, `check:jsx-comments`, **`check:scroll-containment`**, **`check:no-nul`**, **`check:script-roots`**, **`check:dup-attrs`**, **`check:no-module-scope-core-reads`**, **`check:bottom-panels`**, **`check:hooks`**, **`check:dead-props`**, **`check:boot`**, **`check:screen-lists`**, **`check:icons`**, **`check:toast-reachable`**, **`check:clickable`**, `check:overlays`, **`check:overlay-width-cap`**, `check:disc-labels`, `check:a11y-names`, `check:flex-scroll`, `check:dialog-dismiss`, **`check:popup-chrome`**, **`check:doc-paths`**, **`check:injection-anchors`**, `check:zindex`
+- **[Static code guards](static-code.md)** — **`check:refs`**, **`check:double-submit`**, **`check:field-outline`**, `check:jsx-comments`, **`check:scroll-containment`**, **`check:no-nul`**, **`check:script-roots`**, **`check:dup-attrs`**, **`check:no-module-scope-core-reads`**, **`check:bottom-panels`**, **`check:dead-props`**, **`check:boot`**, **`check:screen-lists`**, **`check:icons`**, **`check:toast-reachable`**, **`check:clickable`**, `check:overlays`, **`check:overlay-width-cap`**, `check:disc-labels`, `check:a11y-names`, `check:flex-scroll`, `check:dialog-dismiss`, **`check:popup-chrome`**, **`check:doc-paths`**, **`check:injection-anchors`**, `check:zindex`
 - **[Browser walks](browser-walks.md)** — **`check:ui`**, **`check:overlay-discovery`**, **`check:zero`**, **`check:signed-in`**, **`check:message-delivery`**, **`check:block-guarantees`**, **`check:new-climber-journey`**, **`check:overlay-scroll`**, **`check:pinned-dismiss`**, **`check:overlay-fullscreen`**, **`check:a11y-badges`**, **`check:selected-state`**, **`check:control-names`**, **`check:axe`**, **`check:blue-on-blue`**, **`check:overflow`**, **`check:anniversary`**
 - **[Outages and failed reads](outage-and-read-failures.md)** — `check:verification-fallback`, **`check:profile-edit-gate`**, **`check:outage-copy`**, **`check:topo-outage-copy`**, `check:outage-landmark`, **`check:overlay-absence`**, **`check:outage`**, `check:read-failures`, **`check:outage-flag-reach`**
 - **[Honesty of what the screen claims](honesty-claims.md)** — `check:no-sources`, **`check:preview-claims`**, **`check:policy-claims`**, **`check:offline-claims`**, **`check:match-percent`**, **`check:profile-claims`**, `check:claims`, `check:writes`
 - **[Settings, forms and persistence](settings-and-persistence.md)** — **`check:photo-removal`**, **`check:onboarding-reach`**, **`check:profile-draft-persists`**, **`check:visibility-switches`**, **`check:notification-switches`**, **`check:count-matches-its-list`**, **`check:float-plan-persistence`**
 - **[Units and formatting](units-and-formatting.md)** — **`check:units`**
-- **[Seed data and identity](seed-and-identity.md)** — **`check:seed-history`**, **`check:dead-flag-gates`**, **`check:sample-content-removable`**, **`check:seed-only-surfaces`**, **`check:crew-member-readers`**, **`check:real-profile-rows`**
+- **[Seed data and identity](seed-and-identity.md)** — **`check:no-sample-content`**, **`check:seed-history`**, **`check:seed-only-surfaces`**, **`check:real-profile-rows`**
 - **[Social, crews and groups](social-and-crews.md)** — **`check:mutual-friends`**, `check:crew`, **`check:partner-areas`**, **`check:crew-place`**
 - **[The route page](route-page.md)** — **`check:bare`**, **`check:access-checked-line`**, **`check:trailhead-directions`**, **`check:trailhead-direction-shape`**, **`check:approach-section`**, `check:area-name-embed`, `check:area-surfaces`, `check:photo-contract`, **`check:fire`**, **`check:field-renders`**, **`check:summit-briefing`**, **`check:token-boxes`**, **`check:pitch-split`**, **`check:climber-hazards`**, **`check:approach-overlay`**, **`audit:next-door`**
 - **[Camping and bivy](camping.md)** — **`check:camping`**, **`audit:camp-elevations`**, **`audit:camp-route-fit`**

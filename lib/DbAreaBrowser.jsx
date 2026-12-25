@@ -8,7 +8,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { fetchArea, useArea, fetchAreaBreadcrumb } from "./db";
 import { POP_BACK } from "./popupChrome.js";
-import { useWideScreen } from "./wideLayout.js";
 import { ScreenHero, HERO_BG, HERO_SHEEN } from "./ScreenHero";
 import { nearbyPeaksLive, nearbyPeaksBounds, nearbyPeaksRows } from "./nearbyPeaks.js";
 import { ClimberCtx } from "./climberCtx.js";
@@ -57,7 +56,6 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
   const [finderDisc, setFinderDisc] = useState(saved ? saved.finderDisc : ""); // a chart bar presets the finder's discipline
   const [finderInit, setFinderInit] = useState(saved ? saved.finderInit : null); // a search handed in from outside: { id, q, filters }
   const [treeOpen, setTreeOpen] = useState(false);
-  const wide = useWideScreen();
   // A view handed in with a Near me request (Home's map: { lat, lng, zoom }), and whether to centre on the climber.
   const [nearLocate, setNearLocate] = useState(0);
   const climber = useMemo(() => ({ wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery: slotQuery || null, stated: statedGrades || null, lists: userLists || [] }), [wishlist, profile, completedIds, rankSuggested, discSlots, slotQuery, statedGrades, userLists]);
@@ -226,7 +224,7 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
   // THE AREA PAGE'S HEADER CARD draws these two (AreaPage headerNav): a Back that names where it goes, and the path
   // ABOVE the area (the card's title names the area itself). The Back is marked data-cm-step-back because it sits at
   // the foot of the card, past the 140px a page Back is looked for in: the phone's top bar takes it over wherever it
-  // is (lib/pageBack.js), and the website draws it where it stands.
+  // is (lib/pageBack.js), and so does the website's tab strip (2026-12-24).
   const onAreaPage = screen === "areas" && !!stateNode && !!current && crumbs.length > 0;
   const areaNav = onAreaPage ? {
     names: crumbs.map(c => c.name),
@@ -288,13 +286,14 @@ export default function DbAreaBrowser({ areaDiscussion, jumpToFinderReq, onSignI
                 </nav>
               );
             })()}
-            {/* ON A PHONE the Back is drawn in the top bar instead (lib/pageBack.js); Area tree stays in this row. */}
-            {wide || treeBtn ? (
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
-                {wide ? <button onClick={() => { if (screen !== "areas") setScreen("areas"); else back(); }} aria-label={"Back to " + (screen !== "areas" ? current.name : crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} title={"Back to " + (screen !== "areas" ? current.name : crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} style={POP_BACK}>{"←"}</button> : null}
-                {treeBtn}
-              </div>
-            ) : null}
+            {/* ALWAYS RENDER THIS BACK, phone included (owner, 2026-12-24: Objectives had no way back). The phone's top bar
+                does not draw a Back of its own: it finds THIS one, hides it and taps it (lib/pageBack.js). Drawn for `wide`
+                only from 2026-12-17, it left a phone with no Back on Objectives, the Route finder and Map. Marked
+                data-cm-step-back because a long path wraps and pushes it past the 140px a page Back is looked for in. */}
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+              <button data-cm-step-back="true" onClick={() => { if (screen !== "areas") setScreen("areas"); else back(); }} aria-label={"Back to " + (screen !== "areas" ? current.name : crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} title={"Back to " + (screen !== "areas" ? current.name : crumbs.length >= 2 ? crumbs[crumbs.length - 2].name : "All areas")} style={POP_BACK}>{"←"}</button>
+              {treeBtn}
+            </div>
           </div>
         </div>
       ) : null}

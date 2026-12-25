@@ -1,0 +1,60 @@
+{
+ "bc_chehalis_range": {
+  "_expect": {
+   "name": "Chehalis Range",
+   "region": "British Columbia"
+  },
+  "blurb": "The Chehalis Range is a group of granite peaks in the Coast Mountains of southwestern British Columbia, north of Chilliwack in the country between Stave Lake and Harrison Lake. The climbing here is mostly trad, with a little alpine, and the grades center on 5.8 and 5.10. Established lines follow north-facing walls, ridges and southern faces. Stonerabbit Peak holds the most climbs, followed by Viennese Peak, and Mount Bardean and Mount Clarke add further options. On Stonerabbit, winters bring heavy precipitation, much of it as snow, and can turn very cold.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106355968/chehalis-range",
+    "https://en.wikipedia.org/wiki/Stonerabbit_Peak"
+   ]
+  }
+ },
+ "bc_hermit_meadows_cragging": {
+  "_expect": {
+   "name": "Hermit Meadows Cragging",
+   "region": "British Columbia"
+  },
+  "blurb": "Hermit Meadows Cragging is a small trad area in an alpine setting at Rogers Pass, British Columbia, next to a well-used hiking trail. Grades center on 5.9 and 5.10. There are two parts. Hermit Bluff is a modest outcrop sitting a short way beyond where the maintained trail ends. Farther on, Hermit Narrows is a tight canyon that climbs uphill for a few hundred metres, with a waterfall marking its entrance. Below Mount Tupper, four distinct walls line the east side of the canyon, divided by grassy gullies and ranging from about 50 to 200 feet in height. The area still has plenty of room for new development.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/123000727/hermit-meadows-cragging",
+    "https://www.mountainproject.com/area/123001072/hermit-narrows"
+   ]
+  }
+ },
+ "bc_mount_sloan_and_vicinity": {
+  "_expect": {
+   "name": "Mount Sloan and Vicinity",
+   "region": "British Columbia"
+  },
+  "blurb": "This is a compact cluster of Coast Mountain peaks southwest of Gold Bridge, British Columbia, taking in Mount Sloan, Mount Land and Green Mountain along with their neighbors. The climbing is mainly trad, with some ice and mountaineering, and rock grades center on 5.6 and 5.8. Mount Land holds the most climbs. Mount Sloan is the high point of the group, a granite summit above the Bridge River Valley. Its options run from third class gully scrambling to technical buttresses, and one steep face is climbed on mixed ground. In the cold months, Pacific storms drop heavy snow and temperatures can fall far below freezing.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/119362066/mount-sloan-and-vicinity",
+    "https://www.mountainproject.com/area/119362073/mount-sloan",
+    "https://en.wikipedia.org/wiki/Mount_Sloan"
+   ]
+  }
+ },
+ "bc_scafe_hill": {
+  "_expect": {
+   "name": "Scafe Hill",
+   "region": "British Columbia"
+  },
+  "blurb": "Scafe Hill is a developing bouldering area near Victoria on Vancouver Island, near the north end of Thetis Lake. The rock is granodiorite, part of the same band of boulders found at Millstream. Blocks are scattered widely, with only a handful of clusters uncovered so far, so not everything under this name actually sits on the hill. Problems are concentrated around V2 and V3. Artifact Wall holds the most climbs. It faces mainly east to southeast, catches some sun and dries quickly. Velvet Knolls, farther along the main trail, is a tight collection of boulders with its own smaller set of problems.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/125980569/scafe-hill",
+    "https://www.mountainproject.com/area/125980966/artifact-wall",
+    "https://www.mountainproject.com/area/125981138/velvet-knolls"
+   ]
+  }
+ },
+ "_skipped": {
+  "bc_chist_creek_onion_lake": "Only one page could be fetched about the crag; theCrag refused and the other two sites did not load.",
+  "bc_gold_bridge_and_bralorne": "Wrapper region holding only one other input region (Mount Sloan and Vicinity)."
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "tn_backbone_boulders": {
+  "_expect": { "name": "Backbone Boulders", "region": "Tennessee" },
+  "blurb": "Backbone Boulders is a small bouldering spot next to Backbone Rock in Tennessee, made up of a couple of quality blocks close to the road. Problems run from V0 to V4, and V3 is the grade that comes up most. Death Tree Boulder holds the most climbs. It is a short block with a long horizontal crack that stretches the whole way across its climbable side, and it serves as a warmup for the harder climbing on Backbone Roof. Trees crowd around these rocks, so they are easy to overlook, especially when the summer leaves are out.",
+  "review": { "sources": ["https://www.mountainproject.com/area/108220666/backbone-boulders", "https://www.mountainproject.com/area/108220840/death-tree-boulder"] }
+ },
+ "tn_tweetsie_trail_railroad_cuts": {
+  "_expect": { "name": "Tweetsie Trail - Railroad Cuts", "region": "Tennessee" },
+  "blurb": "This bouldering area lies along the Tweetsie Trail out of Johnson City, Tennessee, where a series of long cuts made for the old Tweetsie rail line has left rock faces with a nice set of problems. The stone is mainly shale, with a few rice cracks, and the third cut also has some overhangs and cracks. V3 is the most common grade. Loose rock and moss can turn up on newer or rarely climbed lines. Rail cut #3 holds the most climbs.",
+  "review": { "sources": ["https://www.mountainproject.com/area/116688247/tweetsie-trail-railroad-cuts", "https://www.mountainproject.com/area/116688269/rail-cut-3-tweetsie-trail"] }
+ },
+ "_skipped": {
+  "tn_clarksville_greenway": "Wrapper region holding only one other input region (Zone B).",
+  "tn_short_mountain": "Land is owned by a Bible camp and flagged as an access issue; only one page about this Short Mountain describes climbing.",
+  "tn_the_hidden_area": "Stone Fort requires a signed waiver and fee to climb; no page describes the Hidden Area itself.",
+  "tn_trash_garden_area": "The Blue Hole Falls page places the area near Elizabethton (about 36.43, -82.08), which disagrees with our coordinates (36.32, -82.80)."
+ }
+}

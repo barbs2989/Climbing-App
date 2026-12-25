@@ -496,7 +496,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `CLIMBERS.find(c=>c.name===nm&&ascent.partnerIds.includes(c.id))` against seed **integer**
     ids, so feeding it uuids takes that branch and returns `null` for **every** partner —
     strictly worse than the name fallback it uses today. The class
-    `check:crew-member-readers` exists for.
+    the retired `check:crew-member-readers` exists for.
   - Scope trap worth knowing: `written` comes from the depth-1 keys of the payload **literal**,
     so the three columns `syncLogToDb` appends conditionally afterwards (`partners`,
     `belayed_by`, `gpx_track`) are not in it. They are tracked by `UNWRITTEN_OK` instead.
@@ -728,6 +728,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   including a scale missing from `SYS_ORDER`), the picked chip says `aria-pressed`, and the
   removed line may not come back. What it cannot see: climbs with NO parseable grade are on no
   scale and no chip; the CLIMBS HERE headline is still where the whole count is read.
+  **Dropdowns on the website, and every grade named (2026-12-23).** The website draws the two
+  pickers as `<select>`s, so the guard requires them to list `discs` and `scales` whole, as the
+  phone's chips do, and requires a label under every column (every other one used to be blank).
+  It reads source only: whether the labels FIT was measured in Chrome at 320, 390, 1023, 1024 and
+  1280px (16 rock grades, 19 V grades, no overlap), not here.
   **One chip per discipline (2026-11-18, later the same day).** The owner asked for trad, sport
   and top rope as their own chips, and every discipline the area has. The guard now also requires
   `const discs` to keep a discipline missing from `DISC_ORDER` and the climbs filed with no type,

@@ -16,6 +16,8 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { respondToLogTag } from "./db";
+import { newBox } from "./newAlerts.js";
+import NewTag from "../src/components/NewTag.tsx";
 import { C, DLOCALE, pubName } from "../ClimbMatchCore.jsx";
 
 /* WHAT FOLLOWS "I WAS THERE": App registers one handler (it offers "Vouch for <name>" in the toast).
@@ -59,15 +61,15 @@ function useAnswer(t, showToast) {
 /* One tag (a log_tags_for_me row), its line and its two answers. `compact` is the desktop rail's
    narrow card: a shorter line and smaller buttons. Answering refetches the tags, and every list
    that shows this row is derived from them, so the row leaves all of them at once. */
-/** @param {{ tag: any, showToast?: (t: string, d?: number) => void, compact?: boolean }} props */
-export function LogTagRow({ tag: t, showToast, compact = false }) {
+/** @param {{ tag: any, showToast?: (t: string, d?: number) => void, compact?: boolean, fresh?: boolean }} props */
+export function LogTagRow({ tag: t, showToast, compact = false, fresh = false }) {
   const { who, busy, answer } = useAnswer(t, showToast);
   const what = (t.route_name || "a climb") + (t.route_grade ? " (" + t.route_grade + ")" : "");
   const btn = { flex: 1, minHeight: compact ? 36 : 40, padding: compact ? "6px 8px" : "8px 10px", borderRadius: 12, fontSize: 12.5, fontWeight: 700, cursor: busy ? "default" : "pointer", opacity: busy ? 0.6 : 1 };
   return (
-    <div style={{ padding: compact ? "6px 0" : "9px 11px", background: compact ? "transparent" : C.card, border: compact ? "none" : "1px solid " + C.borderLight, borderRadius: 12, marginBottom: 6 }}>
+    <div style={{ padding: compact ? "6px 0" : "9px 11px", background: compact ? "transparent" : C.card, border: compact ? "none" : "1px solid " + C.borderLight, borderRadius: 12, marginBottom: 6, ...(compact ? null : newBox(fresh)) }}>
       <div style={{ fontSize: compact ? 13 : 12.5, color: C.text, lineHeight: 1.4 }}>
-        <b>{who}</b>{compact ? " tagged you on " + what : " tagged you on " + what + (t.date_climbed ? " · " + dayOf(t.date_climbed) : "") + (t.tick_type ? " · " + t.tick_type : "") + ". Were you there?"}
+        <NewTag on={fresh}/><b>{who}</b>{compact ? " tagged you on " + what : " tagged you on " + what + (t.date_climbed ? " · " + dayOf(t.date_climbed) : "") + (t.tick_type ? " · " + t.tick_type : "") + ". Were you there?"}
       </div>
       <div style={{ display: "flex", gap: 8, marginTop: 7 }}>
         <button disabled={busy} onClick={() => answer("confirmed")} aria-label={"Confirm you climbed " + what + " with " + who} style={{ ...btn, border: "none", background: C.greenChip, color: C.green }}>I was there</button>

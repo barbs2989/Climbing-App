@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// RETIRED 2026-12-24. Kept as the record of a finished job; run again it would put old text back over later corrections.
+console.error("retired: this finished job writes to the live database with no dry run and no undo file"); process.exit(1);
 // Usage: SUPABASE_SERVICE_KEY="<service_role key>" node update-goode-waypoints.mjs
 // The routes table only has a public-read RLS policy (see supabase/migrations/0001_areas_routes.sql) —
 // writes need the service_role key, which bypasses RLS. Never hardcode it; pass via env only.

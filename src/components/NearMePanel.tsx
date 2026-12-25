@@ -7,7 +7,7 @@ import type { Box } from "../ringLayout.ts";
 import { ClimberCtx } from "../../lib/climberCtx.js";
 import MapAreaClimbs from "./MapAreaClimbs.tsx";
 import type { RouteRowRoute } from "./RouteRow.tsx";
-import { applyBaseLayer, loadLeaflet, useFollowMe, searchPlaces, BaseLayerToggle, LocateButton, useSlopeOverlay, useLidarOverlay, ViewToggle } from "../../lib/mapKit";
+import { applyBaseLayer, loadLeaflet, useFollowMe, searchPlaces, BaseLayerToggle, LocateButton, useOverlays, ViewToggle } from "../../lib/mapKit";
 import { discIconMarkup } from "../../lib/disciplines";
 import { haversineMi } from "../../lib/areaBrowserShared.js";
 import { CHIP, BTN, SOLID_FILL } from "../../lib/buttonStyles.js";
@@ -390,13 +390,9 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
     if (map) setTimeout(() => readBounds(map), 350); // after the pan/zoom animation settles
   } });
   const geoErr = me.err;
-  // SLOPE (owner, 2026-12-02: "one map kit everywhere"): the route map's overlay, offered in FULL SCREEN, where there
-  // is room under the ⤢ for its key beside the Snow stepper and the map can be zoomed in far enough (zoom 11) to draw
-  // it. Inline, at 260px, the key and the stepper would run down onto the Me button.
-  const [slopeOn, setSlopeOn] = useState(false);
-  const [lidarOn, setLidarOn] = useState(false);
-  useSlopeOverlay(mapObj, slopeOn && fullscreen);
-  useLidarOverlay(mapObj, lidarOn && fullscreen);
+  // Slope and Relief, the route map's overlays (owner, 2026-12-02: "one map kit everywhere"). Inline as well as in
+  // full screen since 2026-12-23, when their key left the right edge, where it ran down onto the Me button.
+  const overlays = useOverlays(mapObj);
   // A list reads "44 mi", not "43.51 mi" (walkthrough 2026-11-18): whole numbers from 10 up, one
   // decimal below, in whichever unit the climber set (uDistMi picks it; this only rounds its number).
   const fmtMi = (mi: number) => (uDistMi ? uDistMi(mi) : mi.toFixed(1) + " mi").replace(/^\d+(?:\.\d+)?/, n => { const v = parseFloat(n); return String(v >= 10 ? Math.round(v) : Math.round(v * 10) / 10); });
@@ -470,7 +466,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
     <div style={{ position: "relative", flex: fullscreen ? 1 : "none", minHeight: 0 }}>
       <div ref={mapDiv} style={{ width: "100%", height: fullscreen ? "100%" : 260, borderRadius: 12, overflow: "hidden", background: C.surface, opacity: shown ? 1 : 0 }} />
       {!ready || !shown ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: C.textMuted, fontSize: 12.5, pointerEvents: "none", textAlign: "center", padding: 16 }}>{mapFail ? "Map couldn't load — the nearest areas are listed below." : "Loading map…"}</div> : null}
-      <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} snow snowAt={center} slope={fullscreen} slopeOn={slopeOn} setSlopeOn={setSlopeOn} lidarOn={lidarOn} setLidarOn={fullscreen ? setLidarOn : undefined} on3d={ready && bounds ? () => setView3d(true) : undefined} />
+      <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} snow snowAt={center} overlays={overlays} keyLeft={54 /* past the zoom buttons, bottom left here */} on3d={ready && bounds ? () => setView3d(true) : undefined} />
       {/* ⤢ to go full screen and ✕ to leave it, in the SAME spot on the map, so the way out is where the
           way in was (owner, 2026-10-24: "Exit full screen is a little hidden on the map"). Drawn OPAQUE, with a
           shadow: the translucent fill let the circles beneath show through it. Full screen also has

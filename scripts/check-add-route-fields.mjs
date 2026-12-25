@@ -317,7 +317,7 @@ for (let i = ckEnd; i < ar.length; i++) {
 // Block comments go too, and this is not hypothetical: the comment added beside the fix
 // EXPLAINS the bug by quoting `sf("loss")?!!loss:1`, which put a second occurrence outside
 // `checks` and made the input test pass on prose. Presence is not use — the same false pass
-// check:rappel-readers and check:crew-member-readers both record. Only `/* */` is stripped:
+// check:rappel-readers and the retired check:crew-member-readers both record. Only `/* */` is stripped:
 // the aggressive blanker other guards use eats real code when a string contains `//`.
 const arInputs = (ar.slice(0, ckStart) + ar.slice(ckEnd)).replace(/\/\*[\s\S]*?\*\//g, " ");
 

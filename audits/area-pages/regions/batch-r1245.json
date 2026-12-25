@@ -1,0 +1,46 @@
+{
+ "ny_west_ridge": {
+  "_expect": {
+   "name": "West Ridge",
+   "region": "New York"
+  },
+  "blurb": "West Ridge is part of West Mountain in the southern Adirondacks, lying south of the hiking trail ahead of the saddle that divides it from Hadley Mountain. The climbing is all trad, mainly in the 5.8 and 5.10 range. Most of it is at the Rods'n'Guns Wall, a short cliff at the far southern tip of the ridge with routes that are both pumpy and technical. Nearby is the Whaling Wall, which stands nearly 100 feet high. Outcrops on the eastern slopes remain undeveloped and are far looser than they appear from a distance.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/107931263/west-ridge",
+    "https://www.mountainproject.com/area/107931274/rodsnguns-wall"
+   ]
+  }
+ },
+ "nl_labrador": {
+  "_expect": {
+   "name": "Labrador",
+   "region": "Newfoundland and Labrador"
+  },
+  "blurb": "Labrador is the mainland part of Newfoundland and Labrador, a huge, rugged and barren land separated from the island by the Strait of Belle Isle. The climbing is a small, varied mix of mixed, trad, sport, top-rope and ice, with difficulties that reach 5.11 and M8. The Backside of Mount Shana has most of it, including roped rock climbs and drytool lines. That crag is reached from above. Dome Mountain and Saglek make up the other two spots, with sport and top-rope climbing respectively.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106950758/labrador",
+    "https://www.mountainproject.com/area/109011258/backside-of-mount-shana"
+   ]
+  }
+ },
+ "nc_lettered_rock_ridge": {
+  "_expect": {
+   "name": "Lettered Rock Ridge",
+   "region": "North Carolina"
+  },
+  "blurb": "Lettered Rock Ridge, in the northern mountains of North Carolina, carries a great deal of rock, including some very tall slabby cliffs and boulders still waiting to be developed. Climbing so far is mostly trad with a couple of sport routes, with grades ranging from 5.7 up to 5.12. The main spot is ET Wall, a small crag of excellent stone where the climbs are short, steep, sustained and generally well protected. It stays in the shade for most of the day. Lettered Rock Ridge Slabs is the other sector.",
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/106451802/lettered-rock-ridge",
+    "https://www.mountainproject.com/area/106451808/et-wall"
+   ]
+  }
+ },
+ "_skipped": {
+  "ny_the_boondocks": "parent reserve page says no official permission has been granted to climb on this land, which is largely private",
+  "ny_west_mountain": "wrapper region holding only one other input region (West Ridge)",
+  "nl_butter_pot_park": "reviewer: under 60 words once the provincial-park status and trail directions are cut"
+ }
+}
