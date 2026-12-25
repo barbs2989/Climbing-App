@@ -1,0 +1,778 @@
+[
+ {
+  "id": "ab_black_band_buffalohorn",
+  "area_id": "ab_black_band",
+  "name": "Buffalohorn",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 6,
+  "said": 7,
+  "correct": 7,
+  "evidence": "Mountain Project's header says 6 pitches, but its own breakdown runs P1 through P7, matching the text and the stored breakdown rows.",
+  "sources": [
+   "https://www.mountainproject.com/route/123339464/buffalohorn"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 7
+  }
+ },
+ {
+  "id": "az_transmission",
+  "area_id": "az_main_wall_north",
+  "name": "Transmission",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 3,
+  "said": 4,
+  "correct": 4,
+  "evidence": "Mountain Project's header says 3 pitches, but its description says 4 and lists P1-P4, matching the text and breakdown rows.",
+  "sources": [
+   "https://www.mountainproject.com/route/105816197/transmission"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 4
+  }
+ },
+ {
+  "id": "az_cinnamon_girl",
+  "area_id": "az_middle_section",
+  "name": "Cinnamon Girl",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 5,
+  "said": 4,
+  "correct": 4,
+  "evidence": "Mountain Project's header says 5, but its breakdown lists four pitches; a fifth comes only from splitting pitch 1, which the page advises against.",
+  "sources": [
+   "https://www.mountainproject.com/route/106538490/cinnamon-girl"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 4
+  }
+ },
+ {
+  "id": "az_warm_and_free",
+  "area_id": "az_neptune",
+  "name": "Warm and Free",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 2,
+  "said": 5,
+  "correct": 2,
+  "evidence": "Mountain Project gives 2 pitches (250 ft) for this route; its 4-5 pitches figure is for the link of Warm and Free into Rapture of the Steep to the summit.",
+  "sources": [
+   "https://www.mountainproject.com/route/106194999/warm-and-free"
+  ],
+  "action": "text",
+  "find": "An exposed, four-to-five-pitch route of cracks, face climbin",
+  "replace": "An exposed route of cracks, face climbin"
+ },
+ {
+  "id": "bc_cougar_wall_ape_index",
+  "area_id": "bc_cougar_wall",
+  "name": "Ape Index",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 1,
+  "said": 2,
+  "correct": 2,
+  "evidence": "Mountain Project lists P1 (mixed) and P2 (sport) finishing on the Mantle Breakdown anchor; Sendage's listing (seen in a search result only) also calls it two pitches.",
+  "sources": [
+   "https://www.mountainproject.com/route/127164746/ape-index",
+   "https://sendage.com/climb/ape-index-cougar-wall-cougar-canyon-bc-canada"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 2
+  }
+ },
+ {
+  "id": "bc_lydia_peak_east_buttress",
+  "area_id": "bc_lydia_peak",
+  "name": "East Buttress",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 1,
+  "said": 6,
+  "correct": 6,
+  "evidence": "Mountain Project's description gives a six-pitch breakdown of about 500 m, matching the text.",
+  "sources": [
+   "https://www.mountainproject.com/route/126862454/east-buttress"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 6
+  }
+ },
+ {
+  "id": "bc_lynch_bluffs_bring_bring",
+  "area_id": "bc_lynch_bluffs",
+  "name": "Bring Bring",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 1,
+  "said": 2,
+  "correct": 3,
+  "evidence": "Mountain Project describes mossy 5.7 climbing (pitch one, with a bolt belay) followed by 2 aid pitches above.",
+  "sources": [
+   "https://www.mountainproject.com/route/122449449/bring-bring"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 3
+  }
+ },
+ {
+  "id": "ca_edge_of_time_arete",
+  "area_id": "ca_citadel_the_2",
+  "name": "Edge of Time Arete",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 14,
+  "said": 13,
+  "correct": "13-14",
+  "evidence": "Mountain Project says 14 pitches (its breakdown is P1-P13 plus a 3.5); a trip report following the Moynier topo tops out on pitch 13.",
+  "sources": [
+   "https://www.mountainproject.com/route/105842793/edge-of-time-arete",
+   "https://nate-ricklin.squarespace.com/trip-reports/2012/06/14/almost-out-of-time-on-the-citadels-edge-of-time-arete"
+  ],
+  "action": "text",
+  "find": "nds the northeast arete in 13 pitches. The main obstacle is ",
+  "replace": "nds the northeast arete in 13 to 14 pitches. The main obstacle is "
+ },
+ {
+  "id": "ca_mount_lamarck_nicole",
+  "area_id": "ca_mount_lamarck",
+  "name": "Nicole",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 5,
+  "said": 6,
+  "correct": 6,
+  "evidence": "Mountain Project's header says 5 (pitches 1 and 2 can be linked), but its breakdown lists six pitches, matching the text and breakdown rows.",
+  "sources": [
+   "https://www.mountainproject.com/route/126613497/nicole"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 6
+  }
+ },
+ {
+  "id": "ca_the_one_that_got_away_2",
+  "area_id": "ca_spring_lake_wall",
+  "name": "The One That Got Away",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 12,
+  "said": 9,
+  "correct": 9,
+  "evidence": "Mountain Project's description and Alpinist's first-ascent report both say nine pitches (5.11b C1); only the Mountain Project header says 12.",
+  "sources": [
+   "https://www.mountainproject.com/route/112032600/the-one-that-got-away",
+   "https://alpinist.com/?p=50854"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 9
+  }
+ },
+ {
+  "id": "ca_tower_peak_over_the_hill",
+  "area_id": "ca_tower_peak",
+  "name": "Over the Hill",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 9,
+  "said": 8,
+  "correct": 9,
+  "evidence": "Mountain Project gives 9 pitches (1500 ft) and describes a crack system with three 5.8 pitches, so three is the number of 5.8 pitches and not the route's length.",
+  "sources": [
+   "https://www.mountainproject.com/route/120983772/over-the-hill"
+  ],
+  "action": "text",
+  "find": "Crack system in three 5.8 pitches.",
+  "replace": "Crack system with three 5.8 pitches."
+ },
+ {
+  "id": "co_central_chimney",
+  "area_id": "co_central_chimney_area",
+  "name": "Central Chimney",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 5,
+  "said": 3,
+  "correct": "3-5",
+  "evidence": "Mountain Project's header says 5 pitches, while its description names only a first, second and last pitch; no second full page with a count could be read.",
+  "sources": [
+   "https://www.mountainproject.com/route/105755974/central-chimney"
+  ],
+  "action": "text",
+  "find": "e face's left part, done in 3-4 pitches; the right-hand of th",
+  "replace": "e face's left part, done in 3-5 pitches; the right-hand of th"
+ },
+ {
+  "id": "co_ten_little_indians",
+  "area_id": "co_chiefshead_northeast_face",
+  "name": "Ten Little Indians",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 12,
+  "said": 11,
+  "correct": 11,
+  "evidence": "Mountain Project's header says 12, but its description says 11 pitches long and lists P1-P11, matching the text and breakdown rows.",
+  "sources": [
+   "https://www.mountainproject.com/route/107754017/ten-little-indians"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 11
+  }
+ },
+ {
+  "id": "co_d7",
+  "area_id": "co_diamond_the",
+  "name": "D7",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 5,
+  "said": 8,
+  "correct": "5-6",
+  "evidence": "Mountain Project gives 5 pitches and Steph Abegg's D7 page describes it as 5-6 pitches; nothing found supports eight.",
+  "sources": [
+   "https://www.mountainproject.com/route/105749662/d7",
+   "https://stephabegg.com/?p=11928"
+  ],
+  "action": "text",
+  "find": " thin dihedrals and cracks in eight pitches. The twin leaning cra",
+  "replace": " thin dihedrals and cracks in five to six pitches. The twin leaning cra"
+ },
+ {
+  "id": "co_independence_chimney",
+  "area_id": "co_independence_monument",
+  "name": "Independence Chimney",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 6,
+  "said": 4,
+  "correct": 6,
+  "evidence": "Mountain Project gives 6 pitches: P1-P4 to the big ledge, then the last two pitches of Otto's Route.",
+  "sources": [
+   "https://www.mountainproject.com/route/105753532/independence-chimney"
+  ],
+  "action": "text",
+  "find": "nch Box Ledge, then the final pitch of Otto's Route to the summit",
+  "replace": "nch Box Ledge, then the final two pitches of Otto's Route to the summit"
+ },
+ {
+  "id": "co_naked_lunch",
+  "area_id": "co_lost_angel",
+  "name": "Naked Lunch",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 5,
+  "said": 4,
+  "correct": 4,
+  "evidence": "Mountain Project's header says 5, but its description lists P1-P4 and calls the fourth the finishing roof, matching the text and breakdown rows.",
+  "sources": [
+   "https://www.mountainproject.com/route/105845009/naked-lunch"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 4
+  }
+ },
+ {
+  "id": "co_post_office_crack",
+  "area_id": "co_main_wall_5",
+  "name": "Post Office Crack",
+  "kind": "pitches",
+  "col": "beta",
+  "stored": 4,
+  "said": 6,
+  "correct": 4,
+  "evidence": "Mountain Project gives 4 pitches (500 ft) and breaks down all four.",
+  "sources": [
+   "https://www.mountainproject.com/route/105764970/post-office-crack"
+  ],
+  "action": "text",
+  "find": "wall's right edge that takes five or six pitches. Head toward the larg",
+  "replace": "wall's right edge that takes four pitches. Head toward the larg"
+ },
+ {
+  "id": "co_bushes",
+  "area_id": "co_sundance_buttress",
+  "name": "Bushes",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 4,
+  "said": 2,
+  "correct": 4,
+  "evidence": "Mountain Project gives 4 pitches (600 ft) with a full breakdown; Steph Abegg's Sundance list also shows Bushes as 4 pitches. The rest of the text may not match this route well and is worth a separate check.",
+  "sources": [
+   "https://www.mountainproject.com/route/105757852/bushes",
+   "https://stephabegg.com/?p=17385"
+  ],
+  "action": "text",
+  "find": "Two pitches up a conspicuous dihedral that f",
+  "replace": "Climbs a conspicuous dihedral that f"
+ },
+ {
+  "id": "co_the_crestones_ellingwood_ledges",
+  "area_id": "co_the_crestones",
+  "name": "Ellingwood Ledges",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 4,
+  "said": 2,
+  "correct": 4,
+  "evidence": "Mountain Project gives 4 pitches; its ten technical pitches were one party's climb with a six-pitch direct variation. Steph Abegg counts about three headwall pitches on the standard line.",
+  "sources": [
+   "https://www.mountainproject.com/route/105748714/ellingwood-ledges",
+   "https://stephabegg.com/?p=11874"
+  ],
+  "action": "text",
+  "find": "crambling reaches the summit. Around ten technical pitches make a full day: leave at first li",
+  "replace": "crambling reaches the summit. It makes a full day: leave at first li"
+ },
+ {
+  "id": "co_nightime_madness",
+  "area_id": "co_turkey_rock",
+  "name": "Nightime Madness",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 3,
+  "said": 4,
+  "correct": 4,
+  "evidence": "Mountain Project gives 4 pitches in the header and breaks down P1-P4, matching the text and breakdown rows.",
+  "sources": [
+   "https://www.mountainproject.com/route/105748828/nightime-madness"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 4
+  }
+ },
+ {
+  "id": "co_allosaur",
+  "area_id": "co_west_ridge_part_a_verschneidung_to_base",
+  "name": "Allosaur",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 3,
+  "said": 2,
+  "correct": 3,
+  "evidence": "Mountain Project lists 3 pitches and describes P1-P3, P1 starting at the juniper, matching the stored breakdown.",
+  "sources": [
+   "https://www.mountainproject.com/route/105754774/allosaur"
+  ],
+  "action": "text",
+  "find": "Two pitches start at a juniper on",
+  "replace": "Three pitches start at a juniper on"
+ },
+ {
+  "id": "id_manning_crevice_bridge_area_dance_into_the_fire",
+  "area_id": "id_manning_crevice_bridge_area",
+  "name": "Dance Into the Fire",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 4,
+  "said": 6,
+  "correct": 6,
+  "evidence": "Mountain Project describes six finished bolted pitches and an incomplete seventh (header counts 7); nothing supports 4.",
+  "sources": [
+   "https://www.mountainproject.com/route/124323268/dance-into-the-fire"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 6
+  }
+ },
+ {
+  "id": "nh_muir",
+  "area_id": "nh_whitney_gilman_area",
+  "name": "Muir",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 6,
+  "said": 8,
+  "correct": 8,
+  "evidence": "Both Mountain Project entries for Muir list eight numbered pitches, matching the stored breakdown; one entry's header says 8, the other's says 6.",
+  "sources": [
+   "https://www.mountainproject.com/route/121429380/muir",
+   "https://www.mountainproject.com/route/113715513/muir"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 8
+  }
+ },
+ {
+  "id": "nm_torreon_estrellada_a_k_a_mountain_momma",
+  "area_id": "nm_torreon",
+  "name": "Estrellada (a.k.a. Mountain Momma)",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 6,
+  "said": 7,
+  "correct": 6,
+  "evidence": "Mountain Project and SummitPost both give 6 pitches. The text's 'fourth pitch' bulge-above-a-pin sentence is pitch 3 on Mountain Project; left unchanged, worth a separate look.",
+  "sources": [
+   "https://www.mountainproject.com/route/105820636/estrellada-aka-mountain-momma",
+   "https://www.summitpost.org/mountain-momma-5-10c-6-pitches/1056059"
+  ],
+  "action": "text",
+  "find": "Mountain Momma is a seven-pitch 5.10c trad route on Tor",
+  "replace": "Mountain Momma is a six-pitch 5.10c trad route on Tor"
+ },
+ {
+  "id": "ny_d_closure_to_harvest_moon_bm",
+  "area_id": "ny_d_closure_to_harvest_moon",
+  "name": "BM",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 5,
+  "said": 3,
+  "correct": "3-5",
+  "evidence": "Mountain Project header says 5 pitches; its description says it can be done in 3-4 and lists P4 as optionally combined with P5.",
+  "sources": [
+   "https://www.mountainproject.com/route/112331466/bm"
+  ],
+  "action": "text",
+  "find": "Meandering, 3 to 4 pitches. P1 (5.7): corner, th",
+  "replace": "Meandering, 3 to 5 pitches. P1 (5.7): corner, th"
+ },
+ {
+  "id": "nc_shortoff_mountain_big_corner",
+  "area_id": "nc_shortoff_mountain",
+  "name": "Big Corner",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 4,
+  "said": 2,
+  "correct": 2,
+  "evidence": "Mountain Project's description gives only P1 and P2, ending with the top-out, matching the text and stored breakdown; its header field says 4.",
+  "sources": [
+   "https://www.mountainproject.com/route/201485385/big-corner"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 2
+  }
+ },
+ {
+  "id": "nc_south_face_funky_fibula",
+  "area_id": "nc_south_face",
+  "name": "Funky Fibula",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 6,
+  "said": 5,
+  "correct": 5,
+  "evidence": "Mountain Project breaks the route into P1-P5 then third-class scrambling, matching the text and stored breakdown; its header field says 6.",
+  "sources": [
+   "https://www.mountainproject.com/route/126521490/funky-fibula"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 5
+  }
+ },
+ {
+  "id": "nu_north_tower_british_american_route_scott_route",
+  "area_id": "nu_north_tower",
+  "name": "British/American Route ['Scott Route']",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 1,
+  "said": 25,
+  "correct": 25,
+  "evidence": "Mountain Project route page says modern ascents take about 25 pitches; its North Tower area page calls it 23 pitches. A count of 1 is wrong.",
+  "sources": [
+   "https://www.mountainproject.com/route/119065578/britishamerican-route-scott-route",
+   "https://www.mountainproject.com/area/117589297/north-tower"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 25
+  }
+ },
+ {
+  "id": "nu_thor_shelter_crag_aalaapi",
+  "area_id": "nu_thor_shelter_crag",
+  "name": "Aalaapi \u140b\u14db\u1431",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 7,
+  "said": 6,
+  "correct": 6,
+  "evidence": "Mountain Project's description lists six pitches and then the rappel descent; its header field says 7.",
+  "sources": [
+   "https://www.mountainproject.com/route/202265344/aalaapi"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 6
+  }
+ },
+ {
+  "id": "tn_upper_passes_right_upper_passes_right",
+  "area_id": "tn_upper_passes_right",
+  "name": "Upper Passes Right",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 4,
+  "said": 3,
+  "correct": 3,
+  "evidence": "Mountain Project's description gives P1-P3 topping out through the roof; its header field says 4.",
+  "sources": [
+   "https://www.mountainproject.com/route/106307372/upper-passes-right-7372"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 3
+  }
+ },
+ {
+  "id": "ut_hydrophobic_coyote",
+  "area_id": "ut_bridger_jack_butte",
+  "name": "Hydrophobic Coyote",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 3,
+  "said": 4,
+  "correct": 4,
+  "evidence": "Mountain Project lists 4 pitches and describes P1-P4 to the summit, matching the stored breakdown.",
+  "sources": [
+   "https://www.mountainproject.com/route/117853217/hydrophobic-coyote"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 4
+  }
+ },
+ {
+  "id": "wa_castle_peak_pasayten_scramble",
+  "area_id": "wa_castle_peak_pasayten",
+  "name": "Standard Scramble",
+  "kind": "gain",
+  "col": "approach",
+  "stored": 6000,
+  "said": "7000/8500",
+  "correct": 7000,
+  "evidence": "Lake start about 1,500 ft and summit 8,306-8,343 ft make at least about 6,800 ft of ascent, so 6000 is too low; Lemke records about 8,500 ft cumulative for the whole boat-access day. 7000 matches the text's one-way figure; loss_ft (6000) has the same problem.",
+  "sources": [
+   "https://www.lemkeclimbs.com/castle-peak.html",
+   "https://www.summitpost.org/castle-peak/295595"
+  ],
+  "action": "set",
+  "set": {
+   "gain_ft": 7000
+  }
+ },
+ {
+  "id": "wa_gilbert_peak_klickton_divide",
+  "area_id": "wa_gilbert_peak",
+  "name": "Klickton Divide (via Warm Lake)",
+  "kind": "gain",
+  "col": "approach",
+  "stored": 6000,
+  "said": "4600",
+  "correct": 4600,
+  "evidence": "WTA gives 4,600 ft for Conrad Meadows to Gilbert round trip and a trip report logged 4,531 ft, matching the text's 4,200-4,600. A 6,000 ft Mountaineers figure appeared only in a search summary (page not readable).",
+  "sources": [
+   "https://www.wta.org/go-hiking/hikes/gilbert-peak",
+   "https://northwestandup.com/gilbert-peak/"
+  ],
+  "action": "set",
+  "set": {
+   "gain_ft": 4600
+  }
+ },
+ {
+  "id": "wa_junior_s_farm",
+  "area_id": "wa_full_montey_the",
+  "name": "Junior's Farm",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 10,
+  "said": 8,
+  "correct": "8-10",
+  "evidence": "Mountain Project header says 8 pitches, its description says ten including two scramble pitches and places rappel pitches 9-10 above pitch 8.",
+  "sources": [
+   "https://www.mountainproject.com/route/111765317/juniors-farm"
+  ],
+  "action": "text",
+  "find": "Junior's Farm is an eight-pitch alpine climbing route on the Mossness Wall featuring a mix of sport and traditional climbing with pitches ranging from 5.6 to 5.8. The route includes traverse and scramble sections between pitches and concludes with scrambling above the eighth pitch to reach the summit plateau.",
+  "replace": "Junior's Farm is an eight- to ten-pitch alpine climbing route on the Mossness Wall featuring a mix of sport and traditional climbing with pitches ranging from 5.6 to 5.8. The route includes traverse and scramble sections between pitches."
+ },
+ {
+  "id": "wa_mount_thomson_west_ridge",
+  "area_id": "wa_mount_thomson",
+  "name": "West Ridge",
+  "kind": "pitches",
+  "col": "beta",
+  "stored": 6,
+  "said": 4,
+  "correct": "4-6",
+  "evidence": "Mountain Project breaks it into 6 pitches including the scramble to the false summit and the true-summit pitch; SummitPost says 4 or 5 to the summit (header 7).",
+  "sources": [
+   "https://www.mountainproject.com/route/110554093/west-ridge",
+   "https://summitpost.org/west-ridge/162848"
+  ],
+  "action": "text",
+  "find": "bjective. The route ascends 4-5 pitches of low to mid-fifth-c",
+  "replace": "bjective. The route ascends 4-6 pitches of low to mid-fifth-c"
+ },
+ {
+  "id": "wa_south_face",
+  "area_id": "wa_vasiliki_tower",
+  "name": "South Face",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 3,
+  "said": 2,
+  "correct": "2-3",
+  "evidence": "Mountain Project lists 3 pitches; the stored breakdown has two and a guide-service listing seen only in a search summary says 2.",
+  "sources": [
+   "https://www.mountainproject.com/route/114432444/south-face"
+  ],
+  "action": "text",
+  "find": "A friendly two-pitch alpine rock route on sol",
+  "replace": "A friendly two- to three-pitch alpine rock route on sol"
+ },
+ {
+  "id": "wa_south_face",
+  "area_id": "wa_vasiliki_tower",
+  "name": "South Face",
+  "kind": "pitches",
+  "col": "beta",
+  "stored": 3,
+  "said": 2,
+  "correct": "2-3",
+  "evidence": "Mountain Project lists 3 pitches; the stored breakdown has two and a guide-service listing seen only in a search summary says 2.",
+  "sources": [
+   "https://www.mountainproject.com/route/114432444/south-face"
+  ],
+  "action": "text",
+  "find": "Two-pitch technical rock climb on ",
+  "replace": "Two- to three-pitch technical rock climb on "
+ },
+ {
+  "id": "wa_wolf_peak_howling_ridge",
+  "area_id": "wa_wolf_peak",
+  "name": "Howling Ridge",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 1,
+  "said": 7,
+  "correct": "7-8",
+  "evidence": "Mountain Project says 7-8 pitches and the American Alpine Journal about 8-10; 8 fits both. A count of 1 is wrong.",
+  "sources": [
+   "https://www.mountainproject.com/route/126660110/howling-ridge",
+   "http://publications.americanalpineclub.org/articles/12198716802/North-America-United-States-Washington-Cascades-Wolf-Peak-Howling-Ridge"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 8
+  }
+ },
+ {
+  "id": "wy_cirque_of_the_moon_holding_out_for_a_hero",
+  "area_id": "wy_cirque_of_the_moon",
+  "name": "Holding Out for a Hero",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 1,
+  "said": 11,
+  "correct": 11,
+  "evidence": "Mountain Project describes pitches P1 through P11 to the summit.",
+  "sources": [
+   "https://www.mountainproject.com/route/201661106/holding-out-for-a-hero"
+  ],
+  "action": "set",
+  "set": {
+   "pitches": 11
+  }
+ },
+ {
+  "id": "wy_direct_north_ridge",
+  "area_id": "wy_teewinot",
+  "name": "Direct North Ridge",
+  "kind": "pitches",
+  "col": "overview",
+  "stored": 8,
+  "said": 9,
+  "correct": 8,
+  "evidence": "Mountain Project lists 8 pitches and says the first ascent climbed 8; a 2023 trip report also says eight.",
+  "sources": [
+   "https://www.mountainproject.com/route/114774892/direct-north-ridge",
+   "https://tenthousandtoofar.com/2023/08/23/raw-adventure-direct-north-ridge-5-8-iii-teewinot-mountain-gtnp-wy-08-12-23/"
+  ],
+  "action": "text",
+  "find": "west of it higher up. Roughly nine pitches of good rock carry yo",
+  "replace": "west of it higher up. Roughly eight pitches of good rock carry yo"
+ },
+ {
+  "id": "wa_mount_roosevelt_standard",
+  "area_id": "wa_mount_roosevelt",
+  "name": "Standard Scramble",
+  "kind": "total",
+  "col": "timing",
+  "action": "timing",
+  "stored": {
+   "totalHrs": 10.5,
+   "summitTimeHrs": 2,
+   "descentTimeHrs": 5,
+   "approachTimeHrs": 3.5,
+   "recommendedStart": "5:30 AM from the trailhead",
+   "sectionBreakdown": [
+    {
+     "hrs": 10.5,
+     "note": "This is a long single day, not a backpack \u2014 nearly all parties do it car-to-car from the Alpental trailhead. The trail is good to Gem Lake, then becomes faint social-trail/boot-pat\u2026",
+     "fromTo": "Car-to-car scramble via Snow Lake and Gem Lake",
+     "section": "Climb"
+    }
+   ]
+  },
+  "set_timing": {
+   "totalHrs": 7.5,
+   "recommendedStart": "5:30 AM from the trailhead",
+   "sectionBreakdown": [
+    {
+     "hrs": 7.5,
+     "note": "This is a long single day, not a backpack \u2014 nearly all parties do it car-to-car from the Alpental trailhead. The trail is good to Gem Lake, then becomes faint social-trail/boot-pat\u2026",
+     "fromTo": "Car-to-car scramble via Snow Lake and Gem Lake",
+     "section": "Climb"
+    }
+   ]
+  },
+  "correct": "7 to 8",
+  "evidence": "Trip reports from Snow Lake trailhead: about 13 miles in 7 hours, and 12.5 miles in 7:45; 10.5 h is well above them. Stat is car-to-car hours, so the set key is totalHrs. The stored 10.5 hr was split 3.5 + 2 + 5 with no published source for the legs, so the legs are dropped and the one car-to-car figure kept.",
+  "sources": [
+   "http://ericsbasecamp.net/trips/Roosevelt/Roosevelt.htm",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2023-08-18.7772722195"
+  ]
+ },
+ {
+  "id": "wa_mount_roosevelt_standard",
+  "area_id": "wa_mount_roosevelt",
+  "name": "Standard Scramble",
+  "kind": "total",
+  "col": "beta",
+  "action": "text",
+  "find": "commonly taking around 7 hours car-to-car",
+  "replace": "commonly taking around 7 to 8 hours car-to-car",
+  "stored": null,
+  "said": "7 hours",
+  "correct": "7 to 8",
+  "evidence": "Trip reports from Snow Lake trailhead: about 13 miles in 7 hours, and 12.5 miles in 7:45; 10.5 h is well above them. Stat is car-to-car hours, so the set key is totalHrs.",
+  "sources": [
+   "http://ericsbasecamp.net/trips/Roosevelt/Roosevelt.htm",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2023-08-18.7772722195"
+  ]
+ }
+]
