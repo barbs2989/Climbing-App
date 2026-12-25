@@ -1291,6 +1291,12 @@ their sources in `route_field_evidence` (0437). `publishedLegClimb()` in `lib/tr
   way in) and on some rows a gain filed as a loss; the audit is `research-data/gain-loss-audit-2026-11-14/`.
 - **A loop's stored gain is the whole outing**, so the TRAILHEAD TO SUMMIT leg prints no gain of its own
   (Goode NE Buttress read 10,700 ft to a summit 4,720 ft above its trailhead); the note states the outing's.
+- **The two legs line up** (section 7; owner note, 2026-12-24). It reads each leg's labels back out of the
+  markup and asserts the same columns in the same order, a dash for a missing pair, a Drop equal to the Gain to
+  the foot (metres and back made 483 of about 9,760 two-leg cards 1-3 ft off), a Drop wherever an out-and-back
+  prints a Gain, and a DESCENT strip that is the card's own leg. **Not a finding:** 57 WA out-and-backs store a
+  `loss_ft` larger than `gain_ft` (Old Guard 12,400 over 10,600); both are printed as stored, because which of
+  the two is wrong needs research per route, and a smaller Drop would understate the way down.
 - **Blind spot:** it renders synthetic routes; it cannot tell whether a stored figure is the one the source
   states. That is the ledger's job (`check:research-locks`, enrich:apply).
 
@@ -1311,6 +1317,9 @@ characters, with hours, miles or gain).
   apply script, which had its own checks but not the shared rule.
   - **Cannot see:** a writer that is not in those two places (a hand-pasted SQL update, the SQL
     Editor). Migration 0409 is what stops those.
+- **Versions (2026-12-24).** `itinerary.versions` (the other ways parties split a climb) goes through the same rule:
+  each needs a unique name of 40 characters or less, days that clear the COMPLETE bar, and no versions of its own.
+  It cannot tell a researched version from an invented one; the sources sit beside the plans in `research-data/`.
 - **`audit:itinerary-shape`** (hand-run, service key) reads every live plan. It FAILS on prose or a
   malformed plan and REPORTS gap days (a day with no hours, miles or gain), which are not failures:
   the page shows them as gaps with *+ Add*. First run, 2026-11-11: 842 plans, 310 prose, 0 otherwise
@@ -1365,4 +1374,6 @@ Trap: the first version ended at the FIRST summit, so the Three Sisters traverse
 - **Route-level gain, same audit (2026-12-24)**: `audit:gain` flagged 18 WA routes, and the same rule run on the nightly snapshot (`--fixture`, no DB) flagged 2 elsewhere. Granite Mountain and Thielsen had two publishers each and were corrected (`research-data/leg-gain-2026-12-24/`, which lists what was found for the rest). Curtis Ridge and Mount Si are right as stored: they stop below the pin. The others have no published total, so they stay. **Do not fill `gain_ft`, `approach_loss_ft` or `return_gain_ft` with a sum of our own**: Sherpa W Ridge was filled that way in #4670 and put back a few hours later (`scripts/oneoff/revert-sherpa-leg-figures-2026-12-24.mjs`), because these columns take published figures only.
 - **`CHECKED` in the script** sets aside named finding kinds that were read by hand and are not defects: Barnes and Old Guard (one-way plans), Rimrock Ridge (deliberately partial), Johannesburg NE Rib (a published steep day). The output line counts them. Add a route there only after reading its plan.
 - Still open, no published per-day figure found: Baker Park Glacier Headwall, Direct West Face, Icy Peak SW. Live after the fixes: 917 plans read, 14 flagged, 3 of them `closure` (these three) and 11 `whole`. This replaces the "left open" list above.
+- The rule itself is `gainLossFindings` in `scripts/lib/itinerary-gain-loss.mjs`; the audit reads each plan's versions too,
+  and `scripts/oneoff/apply-trip-plans-versions-2026-12-24.mjs` refuses to write a version that breaks it.
 - Selftest: `node scripts/audit-itinerary-gain-loss.mjs --selftest`.

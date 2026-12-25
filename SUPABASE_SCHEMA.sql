@@ -9,8 +9,9 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 103 tables, 1007 columns, 568 keyed/checked constraints (183 foreign keys), 320 RLS policies.
--- Not covered here: views, functions, triggers, standalone indexes (see supabase/migrations/).
+-- Counts: 103 tables, 1007 columns, 568 keyed/checked constraints (183 foreign keys), 319 RLS policies.
+-- Functions and triggers are in SUPABASE_FUNCTIONS.sql, written by the same command.
+-- Not covered: views, standalone indexes (see supabase/migrations/).
 
 -- ── Foreign keys ───────────────────────────────────────────────────────────────
 -- accessibility_reports (accessibility_reports_user_id_fkey): FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
@@ -2595,7 +2596,6 @@ CREATE POLICY "give vouches" ON public.vouches AS PERMISSIVE FOR INSERT TO publi
 CREATE POLICY "read own vouches" ON public.vouches AS PERMISSIVE FOR SELECT TO authenticated USING (((from_id = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid))));
 CREATE POLICY "restricted accounts cannot edit" ON public.vouches AS RESTRICTIVE FOR UPDATE TO public USING (true) WITH CHECK (is_active_user(auth.uid()));
 CREATE POLICY "restricted accounts cannot post" ON public.vouches AS RESTRICTIVE FOR INSERT TO public WITH CHECK (is_active_user(auth.uid()));
-CREATE POLICY "view vouches" ON public.vouches AS PERMISSIVE FOR SELECT TO public USING (((auth.uid() IS NULL) OR (auth.uid() = from_id) OR (auth.uid() = to_id) OR ((NOT profile_owner_blocked_me(from_id)) AND (NOT profile_owner_blocked_me(to_id)))));
 
 CREATE TABLE public.zip_centroids (
   zip text NOT NULL,

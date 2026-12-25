@@ -1,3 +1,4 @@
+import { FT_PER_M } from "../../lib/unitFactors.js";
 import { noteBox } from "../../lib/accents.js";
 import { useState, useEffect, useMemo } from "react";
 import { fetchAlpineForecast, fetchAlpineSpread, fetchCragAir, fetchPointAlerts } from "../../lib/forecast.js";
@@ -220,8 +221,8 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
       tm = setTimeout(function () {
         if (!live) return;
         const px = gridPx(grid, face.top.lat, face.top.lng), top = px && highestNear(T.E, grid.W, grid.H, px, Math.round(SUMMIT_SNAP_M / grid.pxM));
-        const b = top ? faceSunBands(T, grid, top, face.deg, face.top.lat, face.top.lng, rise, set, 10, face.fromFt / 3.28084) : null;
-        put(b ? { bands: b.map(function (x) { return { ft: x.e * 3.28084, at: Math.round(x.at / 1000) }; }), topFt: T.E[top.r * grid.W + top.c] * 3.28084, fromFt: face.fromFt } : { error: true });
+        const b = top ? faceSunBands(T, grid, top, face.deg, face.top.lat, face.top.lng, rise, set, 10, face.fromFt / FT_PER_M) : null;
+        put(b ? { bands: b.map(function (x) { return { ft: x.e * FT_PER_M, at: Math.round(x.at / 1000) }; }), topFt: T.E[top.r * grid.W + top.c] * FT_PER_M, fromFt: face.fromFt } : { error: true });
       }, 30);
     }, function () { if (live) put({ error: true }); });
     // eslint-disable-next-line @typescript-eslint/no-dynamic-delete -- the key is the selected date, dropped so a cancelled read can run again

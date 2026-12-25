@@ -1,4 +1,5 @@
-import { DLOCALE, NONCOMPLETION_TICKS, summitedLog } from "../../ClimbMatchCore.jsx";
+import { NOT_A_COMPLETION } from "../../lib/ticks.js";
+import { DLOCALE, summitedLog } from "../../ClimbMatchCore.jsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import { FONT_MONO } from "../../lib/fonts.js";
 
@@ -21,7 +22,7 @@ export interface LogMonthStripProps {
 /* THE MONTH STRIP (owner 2026-12-16, mock-up approved; "signature looks" round, third piece). The Logbook's
    Climbing days card as twelve months you can tap: the last twelve, this month on the right. Each climb is one
    mark stacked in its month, a triangle for a summit, a dot for a send and a ring for an attempt (a tick in
-   NONCOMPLETION_TICKS that did not reach the top), read off the log's own date and tick and nothing else.
+   NOT_A_COMPLETION that did not reach the top), read off the log's own date and tick and nothing else.
    Tapping a month narrows the Completed list under it to that month; tapping it again, or Show all, undoes it.
    A month with no climbs cannot be tapped. Month letters and names go through the climber's date preference
    (check:date-locale). The 52-week day grid (ClimbDaysHeatmap) stays on profiles and Year in Climbing.
@@ -46,7 +47,7 @@ export default function LogMonthStrip({ logs, C, month, onPick }: LogMonthStripP
     const k = String(l.date || "").slice(0, 7);
     const m = /^\d{4}-\d{2}$/.test(k) ? byKey[k] : undefined;
     if (!m) continue;
-    m.kinds.push(summitedLog(l) ? "summit" : NONCOMPLETION_TICKS.includes(String(l.tickType || "")) ? "attempt" : "sent");
+    m.kinds.push(summitedLog(l) ? "summit" : NOT_A_COMPLETION.includes(String(l.tickType || "")) ? "attempt" : "sent");
   }
   const rank = { summit: 0, sent: 1, attempt: 2 };
   months.forEach((m) => m.kinds.sort((a, b) => rank[a] - rank[b]));

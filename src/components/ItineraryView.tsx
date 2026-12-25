@@ -2,7 +2,7 @@ import { routeKw } from "../../lib/routeKw.js";
 import { useState } from "react";
 import { FONT_MONO } from "../../lib/fonts.js";
 import type { CSSProperties, ReactNode } from "react";
-import { getAvailableItineraries, itinDaysToDraft, blankItinDay, itinDraftToStructured, C, RSL as SL, catOf, ROUTE_GAP, uElev, uDistMi, uMass, SUB_LABEL, shareOrCopy, itinShareText, printSheet, itinSheetHtml, shortDate, hoursNum } from "../../ClimbMatchCore.jsx";
+import { getAvailableItineraries, itinVersions, itinDaysToDraft, blankItinDay, itinDraftToStructured, C, RSL as SL, catOf, ROUTE_GAP, uElev, uDistMi, uMass, SUB_LABEL, shareOrCopy, itinShareText, printSheet, itinSheetHtml, shortDate, hoursNum } from "../../ClimbMatchCore.jsx";
 import { clickable } from "../../lib/clickable";
 import { BTN, SOLID_LEDGE } from "../../lib/buttonStyles.js";
 import ItineraryEditor from "./ItineraryEditor.tsx";
@@ -63,6 +63,8 @@ interface StoredItin {
   days?: StoredDay[] | null;
   cal?: string | null;
   totalNote?: string | null;
+  /** The other ways parties split the climb (lib/itineraryShape.js). */
+  versions?: { name: string; totalNote?: string | null; days: StoredDay[] }[] | null;
 }
 
 export interface ItineraryViewProps {
@@ -165,7 +167,10 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
   // days. Saving that used to toast "Saved your plan — added to My Objectives", bump
   // the objectives count and store nothing. Refuse instead of reporting success.
   const saveDraft=function(){if(!draftContentDays())return;if(onSaveMyItin)onSaveMyItin(itinDraftToStructured(draft));setShowBuilder(false);setDraft(null);setPickedKey(null);};
-  const days: StoredDay[]=(it&&it.days&&it.days.length)?it.days:[];const proseIt=(typeof it==="string"&&(it as string).trim())?(it as string).trim():null;
+  /* VERSIONS: the usual plan and the other ways parties really split this climb. The pick is kept with the route's name, so another climb opens on its usual plan. */
+  const versions: {name: string; totalNote?: string|null; days: StoredDay[]}[]=itinVersions(it);const [picked,setPicked]=useState("");
+  const version=versions.find(v=>picked===route.name+"|"+v.name)||versions[0]||null;const note=version?version.totalNote:it&&it.totalNote;
+  const days: StoredDay[]=version?version.days:[];const proseIt=(typeof it==="string"&&(it as string).trim())?(it as string).trim():null;
   const parsed=(!days.length&&proseIt)?splitItineraryDays(proseIt):{days:[],multi:false};
   const sum=(f: keyof StoredDay)=>days.reduce((a: number,d: StoredDay)=>a+(Number(d[f])||0),0);
   const totG=sum("gainFt"),totL=sum("lossFt"),totMi=sum("miles"),totH=days.reduce((a: number,d: StoredDay)=>a+hoursNum(d.hours),0);
@@ -190,12 +195,13 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
   const caveat=flagged?<div style={{fontSize:11.5,color:C.amber,lineHeight:1.5,marginTop:2}}>{"Climbers have flagged "+flagged+" hazard"+(flagged!==1?"s":"")+" not in the official info. Check Safety."}</div>:null;
   return <div>
     <SL>Trip plan</SL>
+    {versions.length>1?<div role="group" aria-label="Versions of this plan" style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:ROUTE_GAP}}>{versions.map(v=>{const on=v===version;return <button key={v.name} aria-pressed={on} onClick={()=>setPicked(route.name+"|"+v.name)} style={{flex:"1 1 0",minWidth:104,minHeight:44,padding:"8px 8px",borderRadius:10,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:C.card,color:on?C.onSolid:C.text,cursor:"pointer",textAlign:"center"}}><div style={{fontSize:13.5,fontWeight:700,lineHeight:1.25}}>{v.days.length+(v.days.length===1?" day":" days")}</div><div style={{fontSize:11.5,color:on?C.onSolid:C.textSub,lineHeight:1.3,marginTop:2}}>{v.name}</div></button>;})}</div>:null}
     {showSummary?<div style={{...CARD,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
       <div style={{display:"flex",alignItems:"baseline",gap:8,marginBottom:4}}>
         <span style={{fontSize:20,fontWeight:800,color:C.text,lineHeight:1.1}}>{dayN?dayN+(dayN===1?" day":" days"):"Suggested plan"}</span>
         <span style={{fontSize:11.5,color:C.textMuted}}>{dayN===1?"car to car":dayN>1?"suggested itinerary":"how parties usually do it"}</span>
       </div>
-      {it&&it.totalNote?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5,marginBottom:10}}>{it.totalNote}</div>:null}
+      {note?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5,marginBottom:10}}>{note}</div>:null}
       {days.length&&(totG||totL||totMi||totH)?<div style={{display:"flex",gap:4,marginBottom:10}}>
         <Tile big label="Gain" value={totG?uElev(totG):null} color={C.green}/>
         <Tile big label="Loss" value={totL?uElev(totL):null} color={C.amber}/>
@@ -205,13 +211,14 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
       {chipRow}
     </div>:<div style={{marginBottom:ROUTE_GAP}}>{chipRow}</div>}
     {/* "Before you go": `cal` only since 2026-12-02 (the season sentence and When to go are SEASON's, on the Conditions tab) — what is left of the plan's note once its road and closure sentences moved to GETTING THERE (owner note 2026-10-28, scripts/oneoff/move-cal-road-notes.mjs). */}
-    {(it&&it.cal)?<div style={{display:"flex",gap:12,background:C.tealBg,border:"1px solid "+C.tealDim,borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
+    {(it&&it.cal)?<div data-fold-here="" style={{display:"flex",gap:12,background:C.tealBg,border:"1px solid "+C.tealDim,borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
       <span style={{flexShrink:0,paddingTop:1}}><ActionIcon name="info" size={16} color={C.teal}/></span>
       <div style={{minWidth:0,display:"flex",flexDirection:"column",gap:4}}>
         <div style={{...SUB_LABEL,color:C.teal}}>Before you go</div>
         {it&&it.cal?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5}}>{it.cal}</div>:null}
       </div>
     </div>:null}
+    {/* The section folds HERE (Capped, lib/foldCut.js; owner 2026-12-24: "right before the before you go part"): the at-a-glance card stays up, and "Before you go", or the first day when there is none, opens the rest. */(showSummary&&!(it&&it.cal))?<div data-fold-here=""/>:null}
     {days.map((d: StoredDay,i: number)=><DayCard key={i} n={d.n||i+1} title={d.title} objective={d.objective} figures={d} note={d.note} schedule={d.schedule} onContribute={onContribute} last={i===days.length-1&&!parsed.multi}/>)}
     {parsed.multi?parsed.days.map((d,i)=><DayCard key={i} n={d.n} figures={null} note={d.text} steps={splitItinerarySteps(d.text)} last={i===parsed.days.length-1}/>):null}
     {(!days.length&&!parsed.multi&&proseIt)?(()=>{const steps=splitItinerarySteps(parsed.days[0].text);return <div style={{...CARD,padding:"12px 16px",marginBottom:ROUTE_GAP}}>{steps.length>1?<ul style={{margin:0,paddingLeft:18,display:"flex",flexDirection:"column",gap:8}}>{steps.map((s: string,si: number)=><li key={si} style={{fontSize:12.5,color:C.textSub,lineHeight:1.55}}>{s}</li>)}</ul>:<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.6}}>{parsed.days[0].text}</div>}</div>;})():null}

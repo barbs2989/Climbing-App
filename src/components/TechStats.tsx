@@ -1,7 +1,8 @@
+import { FT_PER_M } from "../../lib/unitFactors.js";
 import { renderProse, proseHasMarkup, catOf, routeAscentFt, gainCoversWholeOuting, wpIs, uElev, shapeOf, uDist, uDistMi, C, CRAG_CATS, SUB_LABEL } from "../../ClimbMatchCore.jsx";
 import { effDistKm, recShapeOf, effDistIsWholeTrip, roadWalkMi } from "../../lib/outing.js";
 import { uLen } from "../../lib/uLen.js";
-import { cruxGrade, displayGrade, gradeConversions, gradeDetail, gradeRangeNote, headlineChip, singleGrade, splitProtection, withProtection } from "../../lib/grade";
+import { cruxGrade, displayGrade, gradeConversions, gradeDetail, gradeRangeNote, headlineChip, iceGradeTile, singleGrade, splitProtection, withProtection } from "../../lib/grade";
 import { routeRock } from "../../lib/rockType";
 import { pitchAnchorSummary } from "../../lib/pitchAnchors.js";
 import { fmtRopeLen, _ropeEdited, isNoRackClass, isNoRopeClass, rackRows, rackItemLine, routeRackFor, gearSafetyFacts } from "../../lib/rack";
@@ -123,14 +124,14 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
   const _cx=useContext(ConfidenceCtx);const _gradeLv=_cx&&_cx.levels?_cx.levels.grade||null:null;
   const disc=catOf(route);
   const hasElevPts=route.elevPts&&route.elevPts.length>0;
-  const maxEl=hasElevPts?Math.max(...(route.elevPts as number[])):(route.highPointFt||0),minEl=hasElevPts?Math.min(...(route.elevPts as number[])):0,relief=maxEl-minEl;
+  /* The STORED high point wins: a recorded track samples a sharp summit low (Forbidden's West Ridge read 8,754 for an 8,815 ft top). */const maxEl=route.highPointFt||(hasElevPts?Math.max(...(route.elevPts as number[])):0),minEl=hasElevPts?Math.min(...(route.elevPts as number[])):0,relief=maxEl-minEl;
   const rawAscent=routeAscentFt(route);
   const hasAscent=rawAscent!=null&&rawAscent>0;
   const totalAscentFt=rawAscent||0;const gainIsWholeOuting=gainCoversWholeOuting(route);
   const distKm=effDistKm(route);
   const hasDist=distKm!=null&&distKm>0;
   const roundTripKm=hasDist?distKm*2:null;
-  const avgGrade=(hasDist&&hasAscent)?((totalAscentFt/3.28084/(distKm*1000))*100):null;
+  const avgGrade=(hasDist&&hasAscent)?((totalAscentFt/FT_PER_M/(distKm*1000))*100):null;
   const waterCount=(route.waypoints||[]).filter(w=>wpIs(w,"Water")).length;
   const usePitchSumForLen=!route.routeFt&&route.pitchDetail&&route.pitchDetail.length;
   const climbLenRaw=route.routeFt||(route.pitchDetail&&route.pitchDetail.length?route.pitchDetail.reduce((a,pp)=>a+(pp.lengthM||0),0):null);
@@ -184,7 +185,9 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
     if((route.pitches as number)>0)stats.push(["Pitches",route.pitches,C.blue]);
     if(distTile)stats.push(distTile);
     if(route.maxAngle)stats.push(["Max slope",route.maxAngle+"°",C.orange]);
-    if(route.cruxGrade||route.grade)stats.push(["Crux grade",cruxGrade(route.cruxGrade||route.grade),C.amber]);
+    /* Alpine ice and mixed: a rock grade beside the header's ice grade is named "Rock grade", never the crux (iceGradeTile). */
+    const _gt=alpineIce?iceGradeTile(route):null;
+    if(_gt)stats.push([_gt[0],_gt[1],C.amber]);else if(route.cruxGrade||route.grade)stats.push(["Crux grade",cruxGrade(route.cruxGrade||route.grade),C.amber]);
     if(maxEl>0)stats.push(["High point",uElev(maxEl),C.teal]);
     if(route.peakMetadata&&route.peakMetadata.prominence)stats.push(["Prominence",uElev(route.peakMetadata.prominence),C.teal]);
     /* The Rappels tile used to sit here, at the top of Overview, while every other rappel
@@ -202,9 +205,9 @@ export default function TechStats({route,onEdit,part,onEditArea,onOpenPlan}: Tec
     const _asp=String(route.aspect||(route._dbArea&&route._dbArea.aspect)||"").trim();if(_asp)stats.push(["Aspect",_asp,C.amber]);
     if(route.highPointFt)stats.push(["Base elevation",uElev(route.highPointFt),C.teal]);
     if(distTile)stats.push(distTile);
-    /* The header already shows the WI/AI/M grade (displayGrade); a Crux grade tile only when the stored crux does not contain it ("5.6 M2-" is the headline M2- again). */
-    const _icx=(route.cruxGrade||route.grade)?cruxGrade(route.cruxGrade||route.grade):null;
-    const _ihd=splitProtection(displayGrade(route)).grade;if(_icx&&!(_ihd&&_icx.includes(_ihd)))stats.push(["Crux grade",_icx,C.amber]);
+    /* The header already shows the WI/AI/M grade (displayGrade); a second grade tile only when the stored grade does not contain it ("5.6 M2-" is the headline M2- again), named "Rock grade" when that is what it is (iceGradeTile). */
+    const _icx=iceGradeTile(route);
+    const _ihd=splitProtection(displayGrade(route)).grade;if(_icx&&!(_ihd&&_icx[1].includes(_ihd)))stats.push([_icx[0],_icx[1],C.amber]);
   }else{
     const climbLabel=disc==="aid"?"Wall height":disc==="scrambling"?"Scramble section":"Route length";
     stats=climbDisp?[[climbLabel,climbDisp,C.teal]]:[];

@@ -1,3 +1,4 @@
+import { FT_PER_M, KM_PER_MI } from "../../lib/unitFactors.js";
 import { C, wpPlaced, wpIs, ROUTE_GAP, RSL as SL, wpType, wpColor, wpGlyph, uElev, DLOCALE, uTemp, uWind, uPrecip, uSnowfall, uTempDelta } from "../../ClimbMatchCore.jsx";
 import { useState, useEffect } from "react";
 import type { CSSProperties } from "react";
@@ -335,13 +336,13 @@ export default function WeatherPanel({waypoints,showPlan,fallback,crag}: Weather
         /* ...and a point with no height of its own (every crag, cragWxPointOf) is the height Open-Meteo itself read it at
            (`elevation`, metres): with 0 there, a crag on a ridge above its NWS cell read "differs" on height alone
            (2026-11-26 audit: Snow Creek Wall at 3,832 ft against its cell's 2,060 ft, about 6 F of lapse). */
-        const omFt=typeof json.elevation==="number"&&isFinite(json.elevation)?json.elevation*3.28084:null;
+        const omFt=typeof json.elevation==="number"&&isFinite(json.elevation)?json.elevation*FT_PER_M:null;
         const nwsShift=nwsHeightShiftF(nwsJson,w.elev!=null?w.elev:omFt);
         if(nwsJson&&nwsJson.properties){
           const tvals=nwsJson.properties.temperature&&nwsJson.properties.temperature.values;
           if(tvals)tvals.forEach(function(v: NwsValue){if(typeof v.value!=="number")return;const day=toLocalDay(v.validTime.split("/")[0]);if(!nwsByDay[day])nwsByDay[day]=[];nwsByDay[day].push(v.value*9/5+32+nwsShift);});
           const wvals=nwsJson.properties.windSpeed&&nwsJson.properties.windSpeed.values;
-          if(wvals)wvals.forEach(function(v: NwsValue){if(typeof v.value!=="number")return;const day=toLocalDay(v.validTime.split("/")[0]);if(!nwsWindByDay[day])nwsWindByDay[day]=[];nwsWindByDay[day].push(v.value*0.621371);});
+          if(wvals)wvals.forEach(function(v: NwsValue){if(typeof v.value!=="number")return;const day=toLocalDay(v.validTime.split("/")[0]);if(!nwsWindByDay[day])nwsWindByDay[day]=[];nwsWindByDay[day].push(v.value/KM_PER_MI);});
           const xvals=nwsJson.properties.weather&&nwsJson.properties.weather.values;
           if(xvals)xvals.forEach(function(v: NwsWeatherValue){const w0=v.value&&v.value[0]&&v.value[0].weather;if(!w0)return;const day=toLocalDay(v.validTime.split("/")[0]);if(!nwsWxByDay[day])nwsWxByDay[day]=[];nwsWxByDay[day].push(w0);});
         }

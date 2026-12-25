@@ -1,3 +1,4 @@
+import { MM_PER_IN } from "../../lib/unitFactors.js";
 import { uImp, uTempN, uWindN, C, uTemp, uTempDelta, uWind, uPrecip } from "../../ClimbMatchCore.jsx";
 import { useState, useEffect } from "react";
 import { spanEnding, clockHr, HourStepper, Tile, NOT_MEASURED, compass } from "../../lib/HourTiles.jsx";
@@ -20,7 +21,7 @@ import { wxTempColor, wxWindColor, skyWord } from "../../lib/wxColors.js";
    hour; hours already gone are shaded. Rain and its chance are drawn over the hour BEFORE their
    time stamp, which is the hour they describe.
    Moved verbatim from RouteDetail.jsx; only the types were added. */
-const rainN=function(inch: number|null|undefined){return inch==null?null:uImp()?inch:inch*25.4;};
+const rainN=function(inch: number|null|undefined){return inch==null?null:uImp()?inch:inch*MM_PER_IN;};
 export default function HourlyChart({all,selUtc}: HourlyChartProps){
   const [pin,setPin]=useState<number|null>(null);useEffect(function(){setPin(null);},[selUtc]);
   const n=all?all.length:0;

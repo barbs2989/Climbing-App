@@ -102,8 +102,12 @@
   *Trad skills · self-reported* block (`src/components/DisciplineSkills.tsx`) showing up to three of the skills saved on their
   profile, and *+N more* opens the rest. Which skills belong to which discipline, and in what order, is `DISCIPLINE_SKILLS` in
   `lib/disciplineSkills.js`. They come from one read for the cards on screen (`usePartnerSkills`), made only once a discipline is
-  picked; unread draws nothing and a failed read says so, never *None listed yet*. It filters and scores nothing. A climber the search
+  picked; unread draws nothing and a failed read says so, never *None listed yet*. It scores nothing. A climber the search
   found who does not list the discipline and has none of its skills gets no block.
+- **Filter by skill** (owner, 2026-12-24, from a mockup): under *Filters*, after Experience, the picked discipline's skills are buttons
+  (`src/components/SkillFilter.tsx`; on a route's Find tab, that route's own). A climber must list EVERY one picked, and the panel says
+  climbers who haven't listed them are hidden. The picked ones lead each card's skills. Changing discipline clears the picks; *Any
+  discipline* has none to offer. Signed in only. A read still loading says *Checking skills…*, and a failed one leaves the list whole and says so.
 - **On a route's Find tab, the skills THAT route asks for** (owner, 2026-12-24): the same block reads *Skills for this route*, from the
   route's Partner requirements (`requiredSkillKeys` in `lib/requiredSkills.js`), shown without picking anything. A route that names
   fewer than two the app can read uses its discipline's list, and a different Discipline picked in the filters uses that one's.
@@ -222,7 +226,7 @@
 | `ClimbMatch.jsx` | `partnersMode` state, mounts `MyPartnerAreas`; `myAreasOpen`, `openMyAreas`, `onFindPartnersInArea`, `ME.matchObjectiveIds` |
 | `src/components/MatchBraid.tsx` | `MatchBraid` (two strands drawn from `compatWhy()` rows; also the Climbers mark on Find) |
 | `src/components/DiscoverTab.tsx` | `DiscoverTab`, the tab body (lifted from App, PR61): the mode switch, hero/help copy, mounts `PartnerSearch`, `CrewFinder` |
-| `ClimbMatchCore.jsx` | `compat`, `compatParts`, `compatWhy`, `compatSummary`, `CMAX_*`/`COMPAT_*`, `areaPathsOverlap`, `CRAG_CATS`, `AVAIL_OPTS`, `AVAIL_FILTER_OPTS`, `weekOf`, `availFits`, `availMatch`, `availOf`, `ME`, `distMiles`, `paceOf`, `PARTNER_NUMBERS` (also read by `lib/Help.jsx`) |
+| `ClimbMatchCore.jsx` | `compat`, `compatParts`, `compatWhy`, `compatSummary`, `CMAX_*`/`COMPAT_*`, `areaPathsOverlap`, `CRAG_CATS`, `AVAIL_OPTS`, `AVAIL_FILTER_OPTS`, `weekOf`, `availFits`, `availMatch`, `availOf`, `ME`, `paceOf`, `PARTNER_NUMBERS` (also read by `lib/Help.jsx`) |
 | `src/components/RealClimberRow.tsx` | `RealClimberRow` — THE partner card, for every climber (real, or an example one passed as `cand`): match % or its refusal, ✓ Verified, level/years, the listed-areas line, pace and discipline chips, bio, `extras`, climbs/vouches chips, `action`, + Add friend and Full profile |
 | `src/components/RoutePartnersTab.tsx` | The route page's *Find* sub-tab (id `partners`; labelled Partners until 2026-11-23). **Signed in, it is Crews › Find set to this climb** (owner 2026-12-02, PR 3 of the Crews redesign): your own crews here on top (*Your crews here*), then the partner heading (*Find a partner for this route*, or on a crag route *Climbers at <crag>*) with PARTNER REQUIREMENTS right under it (owner, 2026-12-16), the List me control (*List me for this route*, or on a crag route *List me at <crag>*), then `PlaceFind` — the same search as the Crews tab, locked (its `place` prop): **open crews**, then **climbers**, then *Start a crew here* (hidden when you already have a crew on this climb), with the same cards and the Discipline, Distance and Filters controls, and **See more in Crews** (Crews › Find on this climb, or on a crag route its crag). A crag route's search is its crag (By Area). The *Also climbing on <peak>* backup stays under it. A guest, and a crag route filed under no named crag, keep the older layout: *Current crews*, then the climber lists, then *Explore all partners in the finder*. |
 | `src/components/ListMeOnRouteBox.tsx` | `ListMeOnRouteBox` — the Find sub-tab's *List me for this route* box on every route that is not a crag route (optimistic `saveRouteListing` / `removeRouteListing`; once listed, optional free dates and a note; says so when *List me in partner browse* is off, and when its own read failed) |

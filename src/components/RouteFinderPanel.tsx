@@ -1,3 +1,4 @@
+import { FT_PER_M, KM_PER_MI } from "../../lib/unitFactors.js";
 import { useState, useEffect, useMemo, Fragment } from "react";
 import { usePinnedBar } from "../../lib/usePinnedBar.js";
 import { useSubtreeRoutes, useSubtreeRouteCount, useAreaChildren, useAreaNamesByIds, useAreaTrailsByIds, useAreaPeakElevationsByIds, useAreaSearch, areaSearchTotal } from "../../lib/db";
@@ -106,7 +107,6 @@ const lenLabel = (o: RouteFinderPanelLen, uElevN: RouteFinderPanelProps["uElevN"
 // in ROUND numbers of BOTH unit systems — [key, imperial [lo, hi], metric [lo, hi]] — rather than
 // one set converted, which would offer a metric climber "305–914 m". The key is shared, so a saved
 // search keeps its meaning when the unit setting changes. What each reads is 0369's header.
-const FT_PER_M = 3.28084, KM_PER_MI = 1.60934;
 const GAIN_BUCKETS: RouteFinderPanelRange[] = [["any"], ["g1", [null, 1000], [null, 300]], ["g2", [1000, 3000], [300, 900]], ["g3", [3000, 5000], [900, 1500]], ["g4", [5000, null], [1500, null]]];
 const TRIP_BUCKETS: RouteFinderPanelRange[] = [["any"], ["t1", [null, 5], [null, 8]], ["t2", [5, 10], [8, 16]], ["t3", [10, 15], [16, 25]], ["t4", [15, null], [25, null]]];
 const PEAK_ELEV_MINS: RouteFinderPanelMin[] = [["any"], ["e1", 5000, 1500], ["e2", 8000, 2500], ["e3", 10000, 3000], ["e4", 12000, 3500], ["e5", 14000, 4000]];

@@ -32,7 +32,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     - **EACH HAD A CORRECT SIBLING BESIDE IT**, which is what makes them misses rather than a
       missing convention: the partner card has always written `uDistMi(+dist.toFixed(1))+" away"`,
       and the fire panel converts **every individual fire's distance two lines above** the one it
-      did not. `dist` is `distMiles(ME, climber)`, so it really is miles and nothing converted it.
+      did not. `dist` is `milesBetween(ME, climber)`, so it really is miles and nothing converted it.
     - **The general rule is what earns the section**, rather than three hand-picked sites: *a value
       rendered immediately before a literal `mi`/`ft`/`lb` cannot convert, whatever the setting
       says.* Measured across all **17** app and `lib` sources — exactly these three, and **zero**
@@ -53,7 +53,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
       rounding, not a units defect, and firing on it would forbid a correct refactor.
     - **The probe's own non-vacuity check earned itself on its first run.** Its fixture picked the
       first seed climber with coordinates, several of whom share Salt Lake City with `ME`, so
-      `distMiles` returned **0** — which renders `"0.0 mi away"` and `"0.0 km away"`, identical
+      `milesBetween` returned **0** — which renders `"0.0 mi away"` and `"0.0 km away"`, identical
       strings, and would have failed the conversion assertion against a perfectly correct fix. It
       takes the FARTHEST seed climber now.
   - **AND AN EIGHTH, WHICH IS THE `variants` STORY ONE ROW UP THE SAME FORM.** #1671 made the

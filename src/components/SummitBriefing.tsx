@@ -1,3 +1,4 @@
+import { KM_PER_MI } from "../../lib/unitFactors.js";
 import { useMemo } from "react";
 import { DISC_LABELS as DL } from "../../lib/discLabels";
 import { gradeNumFrom, topGrade } from "../../lib/grade";
@@ -108,7 +109,7 @@ export default function SummitBriefing({ area, routes, uElev, uDistMi, C }: Summ
        conventions and must not be normalised in bulk is unaffected. */
     const ap = numericSpan(rs, effDistKm);
     if (ap) {
-      const mi = (km: number) => uDistMi ? uDistMi(km * 0.621371) : (Math.round(km * 10) / 10) + " km";
+      const mi = (km: number) => uDistMi ? uDistMi(km / KM_PER_MI) : (Math.round(km * 10) / 10) + " km";
       out.push(["Approach", ap.lo.v === ap.hi.v ? mi(ap.lo.v) : mi(ap.lo.v) + " to " + mi(ap.hi.v), "Shortest is " + ap.lo.r.name + (ap.said < ap.of ? " · " + ap.said + " of " + ap.of + " routes give a distance" : "")]);
     }
     const gain = numericSpan(rs, r => r.gain_ft);

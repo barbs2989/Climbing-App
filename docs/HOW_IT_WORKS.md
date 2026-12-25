@@ -62,7 +62,8 @@ consistent.
 ## 4. Files that handle the DATA
 
 - **Supabase** (online, not a file in this folder) is the real store. Its structure is
-  described by `SUPABASE_SCHEMA.sql`, a snapshot of every table. The main ones: `areas`
+  described by `SUPABASE_SCHEMA.sql`, a snapshot of every table, and `SUPABASE_FUNCTIONS.sql`,
+  a snapshot of every database function and trigger. The main ones: `areas`
   (places), `routes` (climbs, thousands of them), `contributions` (corrections and photos
   climbers submit), plus profiles, crews, messages, logs and groups.
 - `supabase/migrations/` — about 400 numbered change-orders ("add this column", "add this

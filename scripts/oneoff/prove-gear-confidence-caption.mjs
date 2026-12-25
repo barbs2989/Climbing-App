@@ -53,12 +53,12 @@ const { render } = require_(out);
 // under test never renders. Set detailedRack or this proof silently tests nothing.
 const withRack = (gearConfidence) => ({
   id: "probe_rack", name: "Probe Route", grade: "5.9", gradeSystem: "yds",
-  discipline: "trad", pitches: 4, mountainId: "probe_area",
+  discipline: "alpine", pitches: 4, mountainId: "probe_area",
   detailedRack: "Single rack of cams 0.3-3in, small-to-mid stoppers, 4 alpine draws",
   rack: ["Single rack of cams 0.3-3in", "Small-to-mid stopper set", "4 alpine draws"],
   gear: ["Rock shoes & harness", "Light trad rack", "Helmet"],
   gearConfidence,
-  _dbArea: { id: "probe_area", name: "Probe Area", areaType: "crag", region: "Washington" },
+  _dbArea: { id: "probe_area", name: "Probe Area", areaType: "peak", region: "Washington" },
 });
 
 // Stop BEFORE the apostrophe: renderToStaticMarkup escapes it to &#x27;, so matching
@@ -73,9 +73,11 @@ const check = (label, cond, detail) => {
   if (!cond) failed++;
 };
 
-// The caption lives on the planner sub-tab for a crag discipline (RouteGearCheck is cragOnly
-// for some, so render planner where the RACK box is mounted).
-for (const tab of ["planner", "overview"]) {
+// The RACK card mounts ONLY on the Plan sub-tab, and only for a discipline outside CRAG_CATS
+// (RoutePlanTab's gearEl: crag lines carry their gear elsewhere). This proof used a trad fixture
+// on planner + overview, so after the card left crag routes and Overview it failed on both tabs
+// and checked nothing (found 2026-12-24); the fixture is alpine on a peak now.
+for (const tab of ["planner"]) {
   const inferred = render(withRack("inferred"), tab);
   const verified = render(withRack("verified"), tab);
   const missing = render(withRack(null), tab);

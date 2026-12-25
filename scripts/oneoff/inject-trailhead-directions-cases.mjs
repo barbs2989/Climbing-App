@@ -160,8 +160,8 @@ const CASES = [
        fixture, and the one that found the control was too small to separate the two. */
     name: "13. effDistKm halves regardless of the recorded trip shape",
     file: path.join(ROOT, "lib", "outing.js"),
-    find: "return effDistIsWholeTrip(route) ? totMi * 1.60934 : (totMi * 1.60934) / 2;",
-    repl: "return (totMi * 1.60934) / 2;",
+    find: "return effDistIsWholeTrip(route) ? totMi * KM_PER_MI : (totMi * KM_PER_MI) / 2;",
+    repl: "return (totMi * KM_PER_MI) / 2;",
     expect: "fail",
     expectText: "a recorded point-to-point route did not get a longer estimate",
   },

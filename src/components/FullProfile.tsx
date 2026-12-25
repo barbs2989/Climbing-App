@@ -1,3 +1,5 @@
+import { NOT_A_COMPLETION } from "../../lib/ticks.js";
+import { milesBetween } from "../../lib/geo.js";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { BTN_SECONDARY, SOLID_FILL } from "../../lib/buttonStyles.js";
 import { tx } from "../../lib/tapWords.js";
@@ -5,7 +7,7 @@ import { useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { usePaneTop } from "../../lib/usePaneTop.js";
-import { AVAIL_SLOT_OPTS, C, CAT, DB_UID, relRecordOf, reliabilityText, LEVEL_DESC, LVL, ME, MOUNTAINS, ROUTES, SKILLS, SL, profileSkills, skillKeyOf, SZ6, VOUCH_RATING_LABEL, VOUCH_RATING_ORDER, availSlotOn, belayLabel, catOf, certExpiryInfo, compat, compatSummary, compatUnknown, compatWhy, crewPlace, distMiles, genderPronouns, mutualCount, mutualFirstNames, mutualLabel, profileGradeRows, pubFirst, pubName, realProfileId, seedHistoryFor, trophies, uApproxDist, uDistMi, useBadges, sortVouches, vouchAvg, vouchRowsFrom, weekOf, yearsSince } from "../../ClimbMatchCore.jsx";
+import { AVAIL_SLOT_OPTS, C, CAT, DB_UID, relRecordOf, reliabilityText, LEVEL_DESC, LVL, ME, MOUNTAINS, ROUTES, SKILLS, SL, profileSkills, skillKeyOf, SZ6, VOUCH_RATING_LABEL, VOUCH_RATING_ORDER, availSlotOn, belayLabel, catOf, certExpiryInfo, compat, compatSummary, compatUnknown, compatWhy, crewPlace, genderPronouns, mutualCount, mutualFirstNames, mutualLabel, profileGradeRows, pubFirst, pubName, realProfileId, seedHistoryFor, trophies, uApproxDist, uDistMi, useBadges, sortVouches, vouchAvg, vouchRowsFrom, weekOf, yearsSince } from "../../ClimbMatchCore.jsx";
 import { HERO_BG, HERO_SHEEN } from "../../lib/ScreenHero";
 import { POP_CLOSE_MEDIA } from "../../lib/popupChrome.js";
 import { askConfirm } from "../../lib/ConfirmSheet.jsx";
@@ -137,12 +139,11 @@ export interface ProfileClimber {
    grade does not parse, adds nothing -- so this can only understate. Mountaineering and scrambling are walk-ups graded by
    class, which says nothing about a climber's level, so they are left out. */
 const LOGGED_CATS=["sport","trad","toprope","bouldering","alpine","ice","mixed","aid"];
-const NOT_LED: Record<string, 1>={Attempt:1,"Turned around":1,Fell:1,Hung:1,Project:1,Conditions:1,Follow:1};
 export interface LoggedHardest { k: string; label: string; grade: string; n: number }
 export function loggedHardest(logs: ReadonlyArray<LogRow>, routeById?: (id: string | number) => ProfileRoute | null | undefined): LoggedHardest[] {
   const by: Record<string, { best: number; grade: string; ids: Record<string, 1> }> = {};
   (logs||[]).forEach(l=>{
-    const t=String(l.tickType||"");if(NOT_LED[t])return;
+    const t=String(l.tickType||"");if(t==="Follow"||NOT_A_COMPLETION.includes(t))return;
     const r=routeById?routeById(l.routeId):null;if(!r)return;
     const c=catOf(r);if(LOGGED_CATS.indexOf(c)<0)return;
     if(t==="Top-rope"&&c!=="toprope")return;
@@ -295,7 +296,7 @@ export default function FullProfile({restricted,onRestrict,notify,climber,onClos
   const _unkN=climber._real?compatUnknown(_meM,_them):0;
   /* THE MATCH IN ONE SENTENCE (2026-11-23), over the checklist: the same pair the score reads, and their listed-area names when the read has them. */
   const _sumNames: Record<string, string>={};((_realId&&partnerAreasQ.data)?((partnerAreasQ.data as Record<string, Array<{path?: string | null; name?: string | null}>>)[_realId]||[]):[]).forEach(l=>{if(l.path&&l.name)_sumNames[l.path]=l.name;});const _sum: string | null=compatSummary(_meM,_them,_sumNames);
-  const score=climber._real?((_scoreReady&&_unkN<3)?compat(_meM,_them):null):compat(_meM,_them),dist=climber._real?(climber._distMi!=null?Number(climber._distMi):null):distMiles(ME,climber),_ratedVouches=climber.vouches.filter(v=>vouchAvg(v)!=null),avgVouch=_ratedVouches.length?_ratedVouches.reduce((s,v)=>s+(vouchAvg(v)||0),0)/_ratedVouches.length:null,_vouchCats=VOUCH_RATING_ORDER.map((k: string): [string, number] | null=>{const xs=climber.vouches.map(v=>Number(v.ratings?v.ratings[k]:undefined)).filter(n=>n>=1&&n<=5);return xs.length?[k,xs.reduce((s,x)=>s+x,0)/xs.length]:null;}).filter((x): x is [string, number]=>!!x),_vouchSkills=Object.entries(climber.vouches.reduce<Record<string, number>>((m,v)=>{(v.skills||[]).forEach(k=>{m[k]=(m[k]||0)+1;});return m;},{})).sort((a,b)=>b[1]-a[1]);/* Each category averages only the vouches that RATED it. Dividing by every vouch counted a category someone left blank as a zero, which a blank-by-default form would have made the norm. */const tcol=C.border;
+  const score=climber._real?((_scoreReady&&_unkN<3)?compat(_meM,_them):null):compat(_meM,_them),dist=climber._real?(climber._distMi!=null?Number(climber._distMi):null):milesBetween(ME,climber),_ratedVouches=climber.vouches.filter(v=>vouchAvg(v)!=null),avgVouch=_ratedVouches.length?_ratedVouches.reduce((s,v)=>s+(vouchAvg(v)||0),0)/_ratedVouches.length:null,_vouchCats=VOUCH_RATING_ORDER.map((k: string): [string, number] | null=>{const xs=climber.vouches.map(v=>Number(v.ratings?v.ratings[k]:undefined)).filter(n=>n>=1&&n<=5);return xs.length?[k,xs.reduce((s,x)=>s+x,0)/xs.length]:null;}).filter((x): x is [string, number]=>!!x),_vouchSkills=Object.entries(climber.vouches.reduce<Record<string, number>>((m,v)=>{(v.skills||[]).forEach(k=>{m[k]=(m[k]||0)+1;});return m;},{})).sort((a,b)=>b[1]-a[1]);/* Each category averages only the vouches that RATED it. Dividing by every vouch counted a category someone left blank as a zero, which a blank-by-default form would have made the norm. */const tcol=C.border;
   /* The card is overflow CLIP, not hidden: `hidden` makes it a scroll container, and a sticky child then sticks to a box that never scrolls -- the ✕ scrolled away with the profile, so leaving a long one meant scrolling back up to find it. The ✕ rides in a zero-height sticky row, dark-filled so it reads over the text it floats above; the hero keeps a same-sized gap where it rests. */
   /* THE BODY, drawn in one of two frames. Your own Profile tab (own) draws it in place. Everyone else gets the popup, and there the CARD is the dialog's ONLY child: index.html's phone rule stretches every direct child div of a dialog to the full height and makes it the scroller, and usePaneTop resets that first child -- a second child (a ✕ row beside the card, 2026-12-02 review) became a full-screen layer over the card that swallowed every tap. So the ✕ rides inside the card, in a zero-height sticky row, as it always did. The card is overflow CLIP, not hidden: `hidden` makes it a scroll container. */
   const _body=<>

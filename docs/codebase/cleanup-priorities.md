@@ -25,46 +25,24 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
 4. Done 2026-12-24 (the instructions every session starts from).
 5. Done 2026-12-24 (the retired scripts that could still write stop at their first line; the listed leftovers are gone).
 6. Done 2026-12-24 (the sample climbers, crews and groups are out of the code, with the switch that turned them on).
+7. Done 2026-12-24 (every save in `ClimbMatch.jsx` goes through one helper, `lib/save.js`; components still carry their own).
+9. Done 2026-12-24 (one command merges or deletes a climb or area and asks the database what points at it). A further
+   step still needs your yes: a rule in the database that refuses such a delete while climbers' rows point at it.
+10. Done 2026-12-24 (one data-job helper, undo files in `records/undo/`, log files no longer committed). A further step
+   still needs your yes: moving job records older than a few months into a second repository.
+11. Done 2026-12-24 (`npm run gen:schema` also writes every live function and trigger into `SUPABASE_FUNCTIONS.sql`).
+13. Done 2026-12-24 (the 61 indexes were a real cost: 51 dropped, 10 kept because other audits need them).
 
-What is left is the projects: one way to save, one home for each rule, one tool for deleting or merging a
-place, one skeleton for a data job. The largest job, breaking up `App`, is last and needs your decision.
+What is left is the projects, starting with one home for each rule. The largest job, breaking up `App`, is last and needs your decision.
 
 ---
 
 ## Group 2: worth a project each
 
-### 7. One way to save, and one way to say a save failed
-
-Almost every button that saves something is written by hand: change the screen, send to the server, and if
-that fails put the screen back and show a message. In `ClimbMatch.jsx` alone there are 160 failure handlers;
-30 of them do nothing at all, and the "Couldn't…" messages come in 78 different wordings (94 messages in all).
-Across the app, 71 failure handlers do nothing (only 6 say why) and 79 empty catch blocks carry no
-explanation. The copies do not agree on how a failure is detected: the pace save on the profile checks for a
-returned error but not a thrown one, while most handlers in `App` do the reverse.
-
-**Why it matters:** this is where "I saved it and it's gone" comes from. Most copies are right; the problem is
-that each new one has to be right again by hand. Two that were not were fixed on 2026-12-24.
-**Done looks like:** one small helper that every save goes through: it applies the change, sends it, undoes it
-on failure, and shows one consistent message. `lib/inflight.js` (added 2026-12-17 to stop double-taps filing
-twice) shows the shape: one wrapper at the place the write is made, used by 25 inserts.
-**Size:** medium; one screen at a time. **Risk:** medium (touches every save). **Can start now.**
-**Note item:** Give the app one save helper (apply the change, send it, undo and say so if it fails) and move
-the saves in `ClimbMatch.jsx` onto it one screen at a time, starting with crews.
-
 ### 8. One home for each rule and fact
 
 The same rule is written out in several places, and the copies have started to differ:
 
-- **Distance between two points:** written in at least 15 app files with five different values for the
-  Earth's radius. The database has it 13 more times: three separate distance helpers, each with its own
-  radius, and nine functions that write the formula inline.
-- **Unit conversions:** the feet-per-metre factor is typed inline 89 times in 30 files (plus a rounded 3.28 in
-  7 places); miles-to-kilometres is spelled three ways. Units mistakes are a known repeat problem here.
-- **Which logged climbs count as done:** the list of ticks that are not a completed climb (attempt, turned
-  around, fell, hung, project) is typed in 7 places as 3 different lists: four database functions in two
-  spellings, and three lists in the app, one of which lacks two entries, so the résumé and the sends chart
-  added this week each put one back by hand.
-- **Peak heights:** typed once per tick list, which is how eleven peaks came to show two heights (fixed 2026-12-24; `check:list-summit-audit` now holds it).
 - **Dates:** a "format this day" helper is defined in 7 files; the one that ignored the climber's setting was fixed on 2026-12-24.
   Month names are typed as a table in 13 files.
 - **"Which season is this month"** is written three times; the discipline label four times over three tables.
@@ -77,112 +55,7 @@ The same rule is written out in several places, and the copies have started to d
 when copies drift. **Done looks like:** one function or one table for each, imported everywhere; the guard for
 units (`check:units`) then has one place to watch. **Size:** medium, in small independent steps.
 **Risk:** low per step. **Can start now.**
-**Note item:** Give each repeated rule one home, one rule per pull request, in this order: distance between
-two points, feet and miles conversions, "which ticks count as a completed climb", peak heights, day and
-month formatting.
-
-### 9. One tool for deleting or merging a place
-
-Merging a duplicate climb or area means: fill the keeper's blanks from the twin, move what points at the
-twin, delete the twin. Deleting a climb or area also deletes what hangs off it: 23 kinds of row go with it
-automatically, including climbers' star ratings, saved areas, listed partner areas, check-ins and submitted
-photos.
-
-- The merge recipe was pasted into 27 migrations (0221 to 0400). Each copy lists the columns to carry over,
-  and the tables to check, as they stood on the day it was pasted, so a column or table added later is
-  silently skipped.
-- Eight job scripts that delete a climb or area each typed their own list of tables to check first. The
-  lists are 4, 9, 10, 10, 11, 11, 15 and 21 tables long. Five of the seven written for climbs do not include
-  star ratings, which are deleted with the climb. One of the eight treats a failed read as "nothing there"
-  and goes on to delete.
-- Nothing in the database itself refuses a delete that would take climbers' rows with it; the protection is a
-  check each job writes for itself, plus the rule each session is given.
-- The newest merge script, `scripts/pipeline/merge-next-door-twins.mjs`, does it properly: it asks the
-  database which tables point at a climb and which columns exist, so nothing is frozen. It handles climbs only.
-
-**Why it matters:** this is the one clean-up mistake that cannot be undone from our side: once the delete runs,
-whatever hung off the row is gone with it. Your standing rule (count what points at the row first) exists
-for that reason; today each job carries the rule out in its own way.
-**Done looks like:** that script becomes the one tool for merging or deleting, for climbs and areas, and job
-scripts call it instead of typing a list. **A further step needs your yes** because it changes what the
-database will refuse: a rule in the database that blocks deleting a climb or area while climbers' rows point
-at it, unless the job switches it off for that one transaction (the pattern already used for duplicate
-checks). **Size:** medium. **Risk:** medium (database).
-**Note item:** Turn `scripts/pipeline/merge-next-door-twins.mjs` into the one tool for merging or deleting a
-climb or an area (it already asks the database what points at the row), and make new job scripts use it
-instead of a hand-typed list of tables.
-
-### 10. One skeleton for a data job, and its records out of the code folders
-
-Every data job (fill a column, repair pins, import a batch) gets a new script, and 1,797 finished job files
-are kept as the record. About 400 of them can write to the live database. Most do it carefully: 92% go
-through the shared helper, and nearly all the `fix-` and `apply-` scripts take a dry-run flag or save an
-undo file. The trouble is that the careful part is typed again in every script, and each copy gets a
-different step wrong:
-
-- 18 save their undo file under a fixed name, so running a finished repair a second time replaces the saved
-  "before" values with nothing.
-- The same switch means opposite things: in 191 of them a bare run only previews and `--apply` writes; in 94
-  a bare run writes and `--dry` previews; 113 have no switch at all.
-- A few save the undo file only after writing, or report success when the re-read after writing failed.
-- One writes five rows at a time at once; the shared helper now queues them one a second.
-- The Ptarmigan Traverse lost its Cascade Pass pin this way (put back 2026-12-24): a 55-line script with its own lookup rule, and nothing that compared the pin
-  list before and after.
-- Whole families are near-copies of one script: 108 `fix-…` review scripts for area pages, about 40 "apply"
-  scripts, 9 copies of the pin-repair engine, 16 copies of one research runner that differ only in the list
-  of peaks.
-
-The records also pile up beside the code. The repository is 417 MB and 23,073 files; the app itself is about
-10 MB of that. It grew by 679 files in the six days this review took.
-
-- The `scripts` folder holds 2,616 files at its top level. 319 are scripts. **2,257 are undo ("rollback")
-  files**, 1,725 of them written by one tool (`scripts/enrich/area-page-apply.mjs`), which saves there by
-  default. 139 scripts each build their own undo-file path.
-- 486 log files are committed (448 in one audit folder).
-- This Mac's disk is 86% full, with 100 working copies of the repository on it.
-
-On 2026-11-26 you decided undo files and one-off scripts stay as the record of data work. This item keeps
-them; it gives them a home and stops the next one being typed from scratch.
-
-**Done looks like:** one small "data job" helper in the shared script folder. A new job hands it a plan
-(row, column, new value). The helper prints the plan and stops unless told to apply; saves a time-stamped
-undo file in one records folder, outside `scripts`, before the first write; writes one row at a time through
-the limit; then re-reads every row and fails loudly if what is stored is not what was planned. Pins go
-through one checker first (no pin twice, none dropped unless the plan says so), the way trip plans already go
-through `lib/itineraryShape.js`. Logs are not committed. Old scripts stay as they are.
-**A further step needs your yes:** moving job records older than a few months into a second "records"
-repository, which would shrink every working copy by most of its size.
-**Size:** medium (27 lines in 16 docs name the undo-file paths and must move with them). **Risk:** low.
-**Note item:** Add one shared "data job" helper for scripts that write to the database (dry run by default,
-time-stamped undo file in one records folder outside `scripts`, one paced write at a time, re-read and
-compare), make `scripts/enrich/area-page-apply.mjs` save its undo files there, and stop committing log files.
-
-### 11. Database functions: show what is live, and stop re-sending whole functions
-
-To change a database function you must send the whole function again. That has been done 371 times, and 85%
-of the lines re-sent were unchanged copies. The Ranks calculation (`leaderboard`) has been re-sent 13 times;
-the latest one re-sent 231 lines to change one. Of the 45 re-sends of 100 lines or more, 31 changed ten lines
-or fewer.
-
-Checking a paste that size for its one real change is where mistakes get through. Three times a re-paste
-quietly undid an earlier fix: the search fix of migration 0190 (undone by 0196, restored by 0200), signed-out
-reads (broken by 0269, undone by 0273), and the time order of same-day group events (dropped by 0591).
-
-There is also no one place to read what is live. The generated schema file (`SUPABASE_SCHEMA.sql`) covers
-tables and access rules but, by its own header, not functions or triggers. About 425 functions are spread
-over 796 definitions in 586 files, and close to two thirds of that text is superseded history. One reviewer reported a
-"climbers can make themselves admin" hole that is not one, because the trigger that prevents it is invisible
-from there.
-
-**Done looks like:** `npm run gen:schema` also writes the live functions and triggers, one current copy each,
-so a pull request shows exactly which lines of a function changed. `check:function-drift` already knows how
-to find the newest definition, so most of the work exists. Then share the two blocks that are written out more than
-once in every migration that touches them: the route finder's filter (four times: twice in the finder,
-twice in its counter) and the counting inside the Ranks board and its breakdown.
-**Size:** small to medium for the generated file; medium for the two shared blocks. **Risk:** low for the
-file (generated, read-only); medium for the functions. **Can start now.**
-**Note item:** Make `npm run gen:schema` also write every live database function and trigger into a generated
-file, one current copy each, so a pull request that changes a function shows only the lines that changed.
+**Note item:** Give each repeated rule one home, one rule per pull request, in this order: day and month formatting.
 
 ### 12. The guards: shared tools, checks that can fail, and saying what was not checked
 
@@ -228,34 +101,6 @@ many-in-one guards only when one is next touched. Good models already in the rep
 back, make `check:injection-anchors` list and fail on the suites it cannot read, and fix the guard checks
 that cannot fail (named in item 12 of `docs/codebase/cleanup-priorities.md`).
 
-### 13. Find out what 61 indexes kept for one guard cost
-
-An index is a lookup list the database keeps so a search is fast; every index has to be kept up to date when
-a row changes. The climbs table carries 75 of them. Sixty-one were added on 2026-10-28
-(`supabase/migrations/0387_routes_sparse_column_partial_indexes.sql`) so that one guard, `check:field-renders`,
-can fetch 8 sample rows per column quickly. At the time that guard ran on every push; since 2026-11-14 it
-runs on a timer, about six times a day.
-
-Postgres can update a row cheaply only when the update touches no column that any index mentions, including
-a column that appears only in an index's condition. Each of the 61 names one of the detail columns that the
-fill jobs write, so every such write now has to enter the new row into every index that covers it, two of
-which are heavy text-search indexes. The migration's own note reasoned that 99% of climbs leave these columns
-empty, so writes would rarely touch them; the fill runs since have written many thousands of values into
-exactly these columns.
-
-Whether that is a real cost here has never been measured, and I did not measure it: it takes one read-only
-statistics query, and the database's health check answered slowly all afternoon on 2026-12-23.
-
-**Why it matters:** the database is the scarcest thing this app has; it has stalled under bulk work more than
-once and your throttling rule exists because of it.
-**Done looks like:** first the measurement (what share of updates to the climbs table took the cheap path;
-the size and use count of each index). If the cost is real, the guard takes its samples from the public
-nightly snapshot instead, which already carries all 61 columns, and the 61 indexes are dropped.
-**Size:** small to measure; medium to change. **Risk:** low to measure. **Can start now (the measurement).**
-**Note item:** When the database is healthy, measure what the 61 `routes_…_nn_idx` indexes cost (share of
-cheap updates on `routes`, size and scan count per index). If it is significant, make `check:field-renders`
-sample from the nightly snapshot and drop them.
-
 ### 14. Shared pop-up frame, switch and "loading / empty / failed" blocks
 
 - A full-screen pop-up layer is written by hand 115 times in 90 files, with 58 different stacking numbers.
@@ -298,6 +143,10 @@ and the offline store only when a screen first needs them, and report the before
 
 ### 17. Smaller tidy-ups, when someone is in the area
 
+- **Two blocks of database code are written out more than once** in every migration that touches them: the route
+  finder's filter (four times: twice in the finder, twice in its counter) and the counting inside the Ranks
+  board and its breakdown. Share each one the next time its function changes; read the live copy in
+  `SUPABASE_FUNCTIONS.sql` first.
 - **Catalog importers:** the function that turns a source climb into a database row is written three times in
   `scripts/pipeline` (56, 49 and 49 columns); seven columns are filled by only one of them.
 - **Two ways to load data:** 211 reads go through the shared data layer; 28 are hand-written fetches with

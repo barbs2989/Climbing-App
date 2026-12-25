@@ -1,0 +1,492 @@
+[
+ {
+  "id": "wa_mount_rainier_disappointment_cleaver",
+  "versions": [
+   {
+    "name": "Extra night at Ingraham Flats",
+    "totalNote": "Three days with a short middle day: one night at Camp Muir, one at Ingraham Flats. It gives you more time to adjust to the height and a shorter climb on summit day.",
+    "days": [
+     {
+      "title": "Paradise to Camp Muir",
+      "objective": "Reach Camp Muir (10,080 ft)",
+      "gainFt": 4660,
+      "lossFt": 0,
+      "hours": 5,
+      "miles": 4.5,
+      "packLb": 50,
+      "note": "Climb the Muir Snowfield to Camp Muir, melt water and rest.",
+      "schedule": []
+     },
+     {
+      "title": "Camp Muir to Ingraham Flats",
+      "objective": "Move camp to about 11,100 ft",
+      "gainFt": 1020,
+      "lossFt": 0,
+      "hours": "1.5-2",
+      "miles": 1,
+      "packLb": 45,
+      "note": "Rope up, cross the Cowlitz Glacier and go through Cathedral Gap. Settle in early and sleep before the alpine start.",
+      "schedule": []
+     },
+     {
+      "title": "Summit and out",
+      "objective": "Climb the Cleaver, summit, and walk out to Paradise",
+      "gainFt": 3310,
+      "lossFt": 8990,
+      "hours": "10-12",
+      "miles": 12.5,
+      "packLb": 30,
+      "note": "Leave in the dark, climb the Cleaver and the upper mountain, then pick up camp on the way down. The snowfield comes at the end of a long day.",
+      "schedule": []
+     }
+    ]
+   }
+  ],
+  "sources": [
+   "https://www.mountainguides.com/rnr-dc3-itin.shtml",
+   "https://www.backtrackmaps.com/explore/map/185328277335835318"
+  ]
+ },
+ {
+  "id": "wa_mount_rainier_emmons_glacier",
+  "versions": [
+   {
+    "name": "Night at Glacier Basin",
+    "totalNote": "Three days with the approach cut in two: an easy trail day to Glacier Basin, then the Inter Glacier to Camp Schurman, then the summit and the walk out.",
+    "days": [
+     {
+      "title": "White River to Glacier Basin",
+      "objective": "Camp at Glacier Basin (about 5,935 ft)",
+      "gainFt": 1535,
+      "lossFt": 0,
+      "hours": 2.5,
+      "miles": 3.5,
+      "packLb": 50,
+      "note": "Trail all the way, so a late start works. This is the last camp below the snow.",
+      "schedule": []
+     },
+     {
+      "title": "Glacier Basin to Camp Schurman",
+      "objective": "Reach Camp Schurman (about 9,460 ft)",
+      "gainFt": 3525,
+      "lossFt": 0,
+      "hours": "5-6",
+      "miles": 3,
+      "packLb": 50,
+      "note": "Climb the Inter Glacier, cross near Camp Curtis and drop onto the Emmons Glacier for the last stretch to camp. Rope up: both glaciers have crevasses.",
+      "schedule": []
+     },
+     {
+      "title": "Summit and out",
+      "objective": "Summit and walk out to White River",
+      "gainFt": 4950,
+      "lossFt": 10010,
+      "hours": 13,
+      "miles": 9.5,
+      "packLb": 30,
+      "note": "Leave Schurman soon after midnight, summit in the morning, then pack up camp and walk all the way out. Stay another night at Schurman if the day runs late.",
+      "schedule": []
+     }
+    ]
+   }
+  ],
+  "sources": [
+   "https://proguiding.com/trips/mount-rainier-climb/",
+   "https://www.alpineascents.com/climbs/mount-rainier-climb-emmons/itinerary/",
+   "https://www.mountaineers.org/activities/routes-places/mount-rainier-emmons-glacier"
+  ]
+ },
+ {
+  "id": "wa_mount_baker_easton_glacier",
+  "versions": [
+   {
+    "name": "Second night at camp",
+    "totalNote": "Three days with two nights at the same high camp. You come back to your tent after the summit and walk out rested the next morning.",
+    "days": [
+     {
+      "title": "Approach to high camp",
+      "objective": "Reach Sandy Camp, at the top of the Railroad Grade",
+      "gainFt": 2600,
+      "lossFt": 0,
+      "hours": "3-4",
+      "miles": 3.8,
+      "packLb": 40,
+      "note": "Walk through Schriebers Meadow and up the moraine crest to camp.",
+      "schedule": []
+     },
+     {
+      "title": "Summit day",
+      "objective": "Summit Grant Peak and return to camp",
+      "gainFt": 5000,
+      "lossFt": 5000,
+      "hours": "8-9",
+      "miles": 6.4,
+      "packLb": 18,
+      "note": "Start before dawn, climb past the crater to the Roman Wall and the summit plateau, and be back in camp before the snow gets soft.",
+      "schedule": []
+     },
+     {
+      "title": "Hike out",
+      "objective": "Return to the trailhead",
+      "gainFt": 0,
+      "lossFt": 2600,
+      "hours": 2,
+      "miles": 3.8,
+      "packLb": 38,
+      "note": "Pack up and follow the moraine and trail back to the car.",
+      "schedule": []
+     }
+    ]
+   }
+  ],
+  "sources": [
+   "https://cascademountainascents.com/trips/mount-baker-easton-glacier/",
+   "https://mtn-sol.com/guided-mount-baker-climb-3-day/"
+  ]
+ },
+ {
+  "id": "wa_mount_baker_coleman_deming",
+  "versions": [
+   {
+    "name": "Second night at camp",
+    "totalNote": "Three days with two nights at the Hogsback. The summit day ends at your tent, and the third day is only the walk out.",
+    "days": [
+     {
+      "title": "Approach to Hogsback camp",
+      "objective": "Camp near 6,000 ft",
+      "gainFt": 2200,
+      "lossFt": 0,
+      "hours": "3-4",
+      "miles": 2.9,
+      "packLb": 42,
+      "note": "Forest trail, then moraine, to the Hogsback.",
+      "schedule": []
+     },
+     {
+      "title": "Summit day",
+      "objective": "Summit and return to camp",
+      "gainFt": 4700,
+      "lossFt": 4700,
+      "hours": "8-9",
+      "miles": 5.5,
+      "packLb": 18,
+      "note": "Climb the Coleman Glacier to the col below Colfax Peak, then the Roman Wall. Most parties are back at the tents by early afternoon.",
+      "schedule": []
+     },
+     {
+      "title": "Hike out",
+      "objective": "Return to the trailhead",
+      "gainFt": 0,
+      "lossFt": 2200,
+      "hours": 2,
+      "miles": 2.9,
+      "packLb": 38,
+      "note": "An easy morning down the trail.",
+      "schedule": []
+     }
+    ]
+   }
+  ],
+  "sources": [
+   "https://proguiding.com/trips/3-day-mount-baker-summit-climb/",
+   "https://www.northwestalpineguides.com/northwest-climbs/mount-baker-north-ridge/ (same camp and descent)"
+  ]
+ },
+ {
+  "id": "wa_mount_adams_south_climb",
+  "versions": [
+   {
+    "name": "Car to car",
+    "totalNote": "One very long day with a light pack and no camp. The height is the hard part: you go from the car to over 12,000 ft without a night to adjust.",
+    "days": [
+     {
+      "title": "South Climb, car to car",
+      "objective": "Summit and return in one push",
+      "gainFt": 6680,
+      "lossFt": 6680,
+      "hours": "12-15",
+      "miles": 12,
+      "packLb": 18,
+      "note": "Start in the dark so you reach the steep snow below Piker's Peak while it is firm. Set a turnaround time before you leave the car.",
+      "schedule": [
+       {
+        "time": "2:00-3:00 AM",
+        "label": "Leave the trailhead",
+        "detail": ""
+       },
+       {
+        "time": "7:00 AM",
+        "label": "Lunch Counter",
+        "detail": ""
+       },
+       {
+        "time": "11:00 AM",
+        "label": "Summit",
+        "detail": ""
+       },
+       {
+        "time": "4:00 PM",
+        "label": "Back at the trailhead",
+        "detail": ""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "sources": [
+   "https://truenorthunbounded.com/mount-adams-c2c-south-climb-to-summit-in-one-day/",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2019-08-14.1389373446",
+   "https://gabriel.nagmay.com/2020/08/mt-adams-car-to-car/"
+  ]
+ },
+ {
+  "id": "wa_mount_shuksan_sulphide_glacier",
+  "versions": [
+   {
+    "name": "Summit and out",
+    "totalNote": "Two days with one night at high camp. Day two is the summit, back to camp to pack, and the whole way out: a full day for a fit party.",
+    "days": [
+     {
+      "title": "Approach to high camp",
+      "objective": "Reach camp near 6,400 ft",
+      "gainFt": 3700,
+      "lossFt": 0,
+      "hours": 5,
+      "miles": 5,
+      "packLb": 42,
+      "note": "Shannon Ridge trail to the notch, then up to camp near the edge of the glacier.",
+      "schedule": []
+     },
+     {
+      "title": "Summit and out",
+      "objective": "Summit, pack up camp, and walk out",
+      "gainFt": 2900,
+      "lossFt": 6600,
+      "hours": "12-14",
+      "miles": 11,
+      "packLb": 20,
+      "note": "Leave camp by about 4 AM so there is time for the summit pyramid, the rappels and the long walk down. Expect to share the pyramid with other parties.",
+      "schedule": [
+       {
+        "time": "3:00 AM",
+        "label": "Wake",
+        "detail": ""
+       },
+       {
+        "time": "4:00 AM",
+        "label": "Leave camp",
+        "detail": ""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "sources": [
+   "https://www.mountaineers.org/activities/trip-reports/basic-glacier-climb-mount-shuksan-sulphide-glacier-11",
+   "the route's own reviewed plan (2-day note)"
+  ]
+ },
+ {
+  "id": "wa_eldorado_peak_east_ridge",
+  "versions": [
+   {
+    "name": "Summit and out",
+    "totalNote": "Two days with one night at high camp. The summit is close to camp, so you can climb it early, pack up and be at the car the same afternoon.",
+    "days": [
+     {
+      "title": "Approach to glacier high camp",
+      "objective": "Reach high camp near 7,500 ft",
+      "gainFt": 5400,
+      "lossFt": 0,
+      "hours": "6-7",
+      "miles": 3,
+      "packLb": 45,
+      "note": "Steep forest, then the boulder field, then snow to camp below the East Ridge.",
+      "schedule": []
+     },
+     {
+      "title": "Summit and out",
+      "objective": "Summit, pack up camp, and walk out",
+      "gainFt": 1300,
+      "lossFt": 6700,
+      "hours": "8.5-9.5",
+      "miles": 7,
+      "packLb": 20,
+      "note": "Climb the ridge in the early morning, pack up camp, and leave time for the boulder field and the steep trail.",
+      "schedule": [
+       {
+        "time": "6:00 AM",
+        "label": "Leave high camp",
+        "detail": ""
+       },
+       {
+        "time": "9:15 AM",
+        "label": "Back at camp to pack",
+        "detail": ""
+       },
+       {
+        "time": "3:30 PM",
+        "label": "Back at the trailhead",
+        "detail": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Car to car",
+    "totalNote": "One very long day with a light pack and no camp. You climb and descend about 6,700 ft, much of it on steep trail and boulders.",
+    "days": [
+     {
+      "title": "Eldorado, car to car",
+      "objective": "Summit and return in one push",
+      "gainFt": 6700,
+      "lossFt": 6700,
+      "hours": "14-17",
+      "miles": 10,
+      "packLb": 18,
+      "note": "Start well before dawn. Look at the river crossing in daylight the evening before, and cross the boulder field on the way down before dark.",
+      "schedule": [
+       {
+        "time": "12:00-4:00 AM",
+        "label": "Leave the trailhead",
+        "detail": ""
+       },
+       {
+        "time": "9:00-10:00 AM",
+        "label": "Summit",
+        "detail": ""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "sources": [
+   "https://www.summitpost.org/eldorado/813485",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report-2020-08-25-7366259952",
+   "https://www.wta.org/go-hiking/trip-reports/trip_report.2018-05-29.0787688814",
+   "https://www.mountaineers.org/activities/trip-reports/eldorado-peak-inspiration-glacier-19"
+  ]
+ },
+ {
+  "id": "ca_mt_shasta_avalanche_gulch",
+  "versions": [
+   {
+    "name": "Car to car",
+    "totalNote": "One long night and morning from Bunny Flat with a light pack and no camp, for fit parties already used to the height.",
+    "days": [
+     {
+      "title": "Bunny Flat to the summit and back",
+      "objective": "Summit and return in one push",
+      "gainFt": 7253,
+      "lossFt": 7253,
+      "hours": "10-12",
+      "miles": 12,
+      "packLb": 18,
+      "note": "Leave around midnight so you are through the Red Banks and heading down before the sun loosens rock and softens the snow.",
+      "schedule": [
+       {
+        "time": "12:00-1:00 AM",
+        "label": "Leave Bunny Flat",
+        "detail": ""
+       },
+       {
+        "time": "7:00-9:00 AM",
+        "label": "Summit",
+        "detail": ""
+       },
+       {
+        "time": "By 1:00 PM",
+        "label": "Back at Bunny Flat",
+        "detail": ""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "sources": [
+   "https://www.14ers.com/php14ers/tripreport.php?trip=12105",
+   "https://summitborn.com/mount-shasta-avalanche-gulch-route-guide/",
+   "https://www.summitpost.org/avalanche-gulch/155406"
+  ]
+ },
+ {
+  "id": "wa_mount_olympus_blue_glacier",
+  "versions": [
+   {
+    "name": "Two days out",
+    "totalNote": "Five days: the usual two days in and the summit day, then the long walk out cut in two with a night on the Hoh River.",
+    "days": [
+     "@1",
+     "@2",
+     "@3",
+     {
+      "title": "Glacier Meadows to the Hoh River",
+      "objective": "Camp near the Olympus Guard Station",
+      "gainFt": 0,
+      "lossFt": 3300,
+      "hours": "4-6",
+      "miles": 8.2,
+      "packLb": 38,
+      "note": "Sleep in after the summit, then walk down past Elk Lake to the valley floor.",
+      "schedule": []
+     },
+     {
+      "title": "Out to the trailhead",
+      "objective": "Return to the Hoh River trailhead",
+      "gainFt": 0,
+      "lossFt": 400,
+      "hours": "4-6",
+      "miles": 9.1,
+      "packLb": 36,
+      "note": "Flat rainforest trail back to the car.",
+      "schedule": []
+     }
+    ]
+   }
+  ],
+  "sources": [
+   "https://www.northwestalpineguides.com/northwest-climbs/mount-olympus/",
+   "https://www.pacificalpineguides.com/climb-mt-olympus"
+  ]
+ },
+ {
+  "id": "or_mt_hood_south_side_hogsback",
+  "main": {
+   "totalNote": "One long night and morning from Timberline Lodge: about 7 miles round trip and 5,300 ft of gain. There is no camp; almost everyone climbs it in a single push.",
+   "days": [
+    {
+     "title": "Timberline Lodge, car to car",
+     "objective": "Summit by early morning and be off the steep snow before it warms",
+     "gainFt": 5300,
+     "lossFt": 5300,
+     "hours": "8-12",
+     "miles": 7.1,
+     "packLb": 18,
+     "note": "Climb beside the ski area, pass Crater Rock to the Hogsback, then take the chute that is in the best shape to the summit ridge. Start early: ice and rock fall from above once the sun reaches the upper slopes.",
+     "schedule": [
+      {
+       "time": "12:00-3:00 AM",
+       "label": "Leave Timberline Lodge",
+       "detail": ""
+      },
+      {
+       "time": "Around sunrise",
+       "label": "Summit",
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://stephabegg.com/trip-reports/oregon/hood/",
+   "https://www.mountaineers.org/activities/trip-reports/mount-hood-south-side-1",
+   "https://prominenceregistry.com/mount-hood/"
+  ]
+ }
+]

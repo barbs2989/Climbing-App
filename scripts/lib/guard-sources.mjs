@@ -177,6 +177,7 @@ export const MOVED = {
     "src/components/RealClimberRow.tsx",
     // The searched discipline's skills on a climber's card in Find (2026-12-24).
     "src/components/DisciplineSkills.tsx",
+    "src/components/SkillFilter.tsx",
     // The match braid (2026-12-16): drawn by RealClimberRow and FullProfile, and as a mark on the Find page.
     "src/components/MatchBraid.tsx",
     "src/components/CommentMenu.tsx",
@@ -209,6 +210,8 @@ export const MOVED = {
     "src/components/FloatPlan.tsx",
     "src/components/Comments.tsx",
     "src/components/Challenges.tsx",
+    // This year's challenge rows, out of Challenges.tsx (itself moved from core).
+    "src/components/YearChallenges.tsx",
     "src/components/Resume.tsx",
     "src/components/FullProfile.tsx",
     "src/components/PolicyUpdateNotice.tsx",
@@ -230,6 +233,7 @@ export const MOVED = {
     "src/components/AirSection.tsx",
     "src/components/AlertsSection.tsx",
     "src/components/AvalancheSection.tsx",
+    "src/components/BackupPeaks.tsx",
     "src/components/DayByDay.tsx",
     "src/components/DayHead.tsx",
     "src/components/ForecastBox.tsx",
@@ -344,6 +348,7 @@ export const MOVED = {
     "src/components/TopoVariantKey.tsx",
     "src/components/TopoPinKey.tsx",
     "src/components/TopoThumb.tsx",
+    "src/components/TopoSlide.tsx",
     "src/components/EmptySection.tsx",
     "src/components/PitchPhotos.tsx",
     "src/components/CopyCoordButton.tsx",

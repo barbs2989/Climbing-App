@@ -3,6 +3,7 @@
 // Zero imports from ClimbMatch.jsx — same "leaf module" pattern as lib/db.js —
 // so both files can import this without a circular dependency (ClimbMatch.jsx
 // lazy-loads lib/DbAreaBrowser.jsx).
+import { FT_PER_M } from "./unitFactors.js";
 import { useEffect, useRef, useState } from "react";
 import { loadUnits } from "./units-pref";
 import { currentDateLocale } from "./date-pref";
@@ -716,7 +717,7 @@ export function useFollowMe(mapRef, { C, zoom = 15, onFix } = {}) {
 // "a little off" is something the screen states rather than something you discover at the crag.
 export function fmtFixAcc(m) {
   if (!Number.isFinite(m)) return "";
-  return loadUnits() === "metric" ? Math.round(m) + " m" : Math.round(m * 3.28084).toLocaleString() + " ft";
+  return loadUnits() === "metric" ? Math.round(m) + " m" : Math.round(m * FT_PER_M).toLocaleString() + " ft";
 }
 export function locateLabel(st, idle) {
   if (st.locating) return st.asking ? "Allow location" : "Locating…";

@@ -1,5 +1,7 @@
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
+import { isCompletedTick } from "./ticks.js";
+import { milesBetween } from "./geo.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { tx } from "./tapWords.js";
 import { DISC_LABELS as DL } from "./discLabels";
@@ -7,7 +9,7 @@ import { clickable } from "./clickable";
 import { useState } from "react";
 import { useWideScreen } from "./wideLayout.js";
 import { useLeaderboard, useTopClimbs, useAreaPath, dbRouteToCamel, useVerifiedUsers, useCragRegular, useMyZip, usePartnerRowsByIds, useMatchObjectivesOfUsers, usePartnerAreasOfUsers, useReliabilityOf } from "./db";
-import { C, CAT, summitedLog, ME, MOUNTAINS, NONCOMPLETION_TICKS, ROUTES, catOf, distMiles, haveMyLoc, inArea, lbRowName, pubName, routeAscentFt, seedHistoryFor, uDistMi, uDistMiUnitLong, uElev } from "../ClimbMatchCore.jsx";
+import { C, CAT, summitedLog, ME, MOUNTAINS, ROUTES, catOf, haveMyLoc, inArea, lbRowName, pubName, routeAscentFt, seedHistoryFor, uDistMi, uDistMiUnitLong, uElev } from "../ClimbMatchCore.jsx";
 import Av from "../src/components/Av.tsx";
 import ActionIcon from "../src/components/ActionIcon.tsx";
 import EmptyDrawing from "../src/components/EmptyDrawing.tsx";
@@ -45,13 +47,12 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   const PEAK=["mountaineering","alpine","scrambling"];
   // Mirrors leaderboard() (0323) for the signed-out demo board: a conditions report is not a climb,
   // a Project is not a send, vert counts the climbs you finished, and a route scores its best log.
-  const NOT_SENT=NONCOMPLETION_TICKS.concat(["Project"]);
   const meStats=(()=>{
     const oneYrAgo=Date.now()-365*86400000;
     const rOf=l=>(routeById?routeById(l.routeId):ROUTES.find(x=>x.id===l.routeId));
     const climbs=(logs||[]).filter(l=>l.tickType!=="Conditions");
     const yrLogs=climbs.filter(l=>l.date&&new Date(l.date).getTime()>=oneYrAgo);
-    const vertYr=yrLogs.filter(l=>NOT_SENT.indexOf(l.tickType)<0).reduce((s,l)=>{const r=rOf(l);return s+(r?(routeAscentFt(r)||r.routeFt||0):0);},0);
+    const vertYr=yrLogs.filter(l=>isCompletedTick(l.tickType,l.stars)).reduce((s,l)=>{const r=rOf(l);return s+(r?(routeAscentFt(r)||r.routeFt||0):0);},0);
     const daysYr=new Set(yrLogs.map(l=>l.date)).size;
     const onsightRock={life:0,yr:0},onsightBoulder={life:0,yr:0};const onsightSplit={sport:{life:0,yr:0},trad:{life:0,yr:0}};
     const peaks={life:0,yr:0};const sends={};const classicIds=new Set();
@@ -70,7 +71,7 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
         // combined `rock` one the "All" board and the legacy `rock` scope still read.
         if(cat==="trad"||cat==="sport"){const ob=onsightSplit[cat];ob.life++;if(recent)ob.yr++;}
       }
-      if(NOT_SENT.indexOf(l.tickType)>=0)return;
+      if(!isCompletedTick(l.tickType,l.stars))return;
       if(r.classic)classicIds.add(r.id);
       if(summitedLog(l)&&PEAK.includes(r.discipline)){peaks.life++;if(recent)peaks.yr++;}
       const cat=catOf(r);const bucketKey=(cat==="trad"||cat==="sport")?"rock":cat;
@@ -103,7 +104,7 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   const acount=id=>ROUTES.filter(r=>inArea(r.mountainId,id)).length;const aCur=real?((areaPathQ.data||[]).slice(-1)[0]||{}):(MOUNTAINS.find(m=>m.id===areaId)||{});const aChain=real?(areaPathQ.data||[]):(()=>{const out=[];let cur=MOUNTAINS.find(m=>m.id===areaId);let g=0;while(cur&&g++<10){out.unshift(cur);if(cur.id==="usa"||!cur.parentId||cur.parentId==="world")break;cur=MOUNTAINS.find(m=>m.id===cur.parentId);}return out;})();/* The names above the ranked area, the country left off, as the search’s hits print it. */const aTrail=aChain.slice(1,-1).map(a=>a.name);
   const personInArea=(pp,aid)=>!!(pp.objectiveIds&&pp.objectiveIds.some(id=>{const r=ROUTES.find(x=>x.id===id);return r&&inArea(r.mountainId,aid);}));
   const friendIdSet=new Set([0,...(connections||[]).map(c=>c.id)]);
-  const withinRadius=pp=>radiusMi>=9000||!haveMyLoc()||distMiles(ME,pp)<=radiusMi;
+  const withinRadius=pp=>radiusMi>=9000||!haveMyLoc()||milesBetween(ME,pp)<=radiusMi;
   // The server already scoped the real population; the demo pool is scoped here.
   const scopePeople=real?ALL:ALL.filter(pp=>scope==="near"?withinRadius(pp):scope==="friends"?friendIdSet.has(pp.id):scope==="area"?personInArea(pp,areaId):true);
   // Empty means nobody BUT you. Real friends are uuids the demo pool never held, so the old

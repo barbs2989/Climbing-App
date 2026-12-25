@@ -109,7 +109,7 @@ Crews, messages, connections, vouches, climb logs and profiles are DB-backed too
 
 Read it in four bands:
 
-1. **`ClimbMatchCore.jsx`, top: constants + pure helpers.** The `C` object is the shared dark-theme color palette used everywhere via inline styles (there are no CSS files or Tailwind). Domain helpers live here: `catOf`/`tripOf` (discipline categorization), `compat` (partner compatibility scoring), `scarfHrs`/`techHrs` (time estimates), `sunReadout`/`aspectDirs` (sun/shade by wall aspect and time of day), `buildConsensus` (aggregates trip reports into a conditions consensus), `gpxDownload`, `passesFilters`, `distMiles`, `fuzzyMatch`.
+1. **`ClimbMatchCore.jsx`, top: constants + pure helpers.** The `C` object is the shared dark-theme color palette used everywhere via inline styles (there are no CSS files or Tailwind). Domain helpers live here: `catOf`/`tripOf` (discipline categorization), `compat` (partner compatibility scoring), `scarfHrs`/`techHrs` (time estimates), `sunReadout`/`aspectDirs` (sun/shade by wall aspect and time of day), `buildConsensus` (aggregates trip reports into a conditions consensus), `gpxDownload`, `passesFilters`, `fuzzyMatch`.
 2. **`ClimbMatchCore.jsx`, bottom: presentational components** — `OverviewMap` and the other larger panels. Most of the small ones and the route map (`GPXMap`) have moved to band 4; `ls src/components` lists them.
 3. **`ClimbMatch.jsx`: `App`** — all stateful screen logic (state, data reads, handlers) and the render switch, gated by `tab===...` and `selRoute`. Since PR61–63 each screen and overlay body is its own component in `src/components/` (`TodayTab`, `CrewListView`, `SettingsPrivacySheet`…), handed App's values as props of the same name.
 4. **`src/components/<Name>.tsx`: single-job components being extracted from the three files above** (since 2026-10; first: `RiskBadge`). Strict TypeScript, one `export default function` each, props declared as an `interface`. The guards still see each one as its parent file's code — every move is registered in `MOVED` in `scripts/lib/guard-sources.mjs`, or the text-reading guards go blind to it. Conventions and the per-PR procedure: [docs/refactor-progress.md](docs/refactor-progress.md). A JS function's destructured params are inferred as REQUIRED props; type the seam with a JSDoc `@param` on the JS side (as `Pill` has), not with casts in the component.
@@ -142,7 +142,7 @@ Four functions do the real work; everything else is UI around them. The code is 
   `eslint-suppressions.json`, and lint fails if one reappears.
 - When adding a feature, follow the existing pattern: read and write through `lib/db.js`, add `useState` in `App`, and add a `tab===...`/sub-view branch in the render tree. Match the dense, inline-style formatting of surrounding code.
 - Styling is always inline `style={{...}}` referencing the `C` palette — do not introduce CSS files or a styling library.
-- To persist anything, use the existing `lib/db.js`/`lib/supabase.js` patterns (e.g. `submitContribution`) rather than writing new ad-hoc persistence.
+- To persist anything, use the existing `lib/db.js`/`lib/supabase.js` patterns (e.g. `submitContribution`) rather than writing new ad-hoc persistence, and make the call from `save({ apply, send, done, undo, couldnt })` in `App` (`saveChange` in `lib/save.js` elsewhere), which undoes it and says so when it fails.
 
 ### Data work: the rules that apply every time
 
@@ -162,10 +162,14 @@ Each rule below is a summary; the linked file has the incidents behind it and th
   has not RECORDED. So when you apply a migration by hand, record its version in
   `supabase_migrations.schema_migrations` in the same step, or the merge applies it twice; and run
   `npm run check:migration-replay` before pushing one. → [README-numbering.md](supabase/migrations/README-numbering.md)
-- **After any change to the database structure, run `npm run gen:schema` and commit `SUPABASE_SCHEMA.sql`.** It is generated from the live catalog; `npm run gen:schema -- --check` says when it has drifted. → [supabase-scripts.md](docs/codebase/supabase-scripts.md)
+- **After any change to the database structure, run `npm run gen:schema` and commit `SUPABASE_SCHEMA.sql` and `SUPABASE_FUNCTIONS.sql`.** Both are generated from the live catalog; `npm run gen:schema -- --check` says when they have drifted. To see what a function or trigger does today, read `SUPABASE_FUNCTIONS.sql`, not the migrations. → [supabase-scripts.md](docs/codebase/supabase-scripts.md)
 - **Run `npm run check:sql -- fix.sql` before handing over any SQL.** The SQL Editor reports
   success for an UPDATE or DELETE that matched zero rows; a wrong id has already destroyed the only
   copy of a route. → [hand-written-sql.md](docs/codebase/hand-written-sql.md)
+- **A new data job uses the shared tools, never its own copy of the careful part.** Changing columns:
+  `runDataJob` in `scripts/lib/data-job.mjs` (previews unless `--apply`, undo file in `records/undo/`, re-read and
+  compared). Merging or deleting a climb or area: `scripts/pipeline/merge-or-delete.mjs`, which asks the database what
+  points at the row. → [supabase-scripts.md](docs/codebase/supabase-scripts.md)
 - **~91% of route ids are derived from the route NAME, not the peak.** Resolve ids through
   `areas` and assert the row's `area_id` before writing; never trust a name-shaped id. `dist_km`
   holds two conventions at once — never normalise it in bulk — and re-importing a legacy state

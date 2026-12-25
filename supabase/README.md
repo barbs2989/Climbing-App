@@ -10,7 +10,7 @@ is not just a staging area anymore.
 ## Files
 - `migrations/` — every schema change, applied in filename order. Read
   [README-numbering.md](migrations/README-numbering.md) before adding one: a merge to `main` applies it to production.
-- What the live schema looks like NOW is `SUPABASE_SCHEMA.sql` at the repo root (`npm run gen:schema`), not any one migration.
+- What the live schema looks like NOW is `SUPABASE_SCHEMA.sql` (tables, access rules) and `SUPABASE_FUNCTIONS.sql` (functions, triggers) at the repo root, both written by `npm run gen:schema`, not any one migration.
 - `seed.sql` — 24 areas and 14 routes for a local or preview database; the migration replay loads it. It was generated
   once from the in-memory data and is edited by hand if it ever must change.
 
