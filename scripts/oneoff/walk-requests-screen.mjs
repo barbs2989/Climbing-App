@@ -68,10 +68,12 @@ try {
   must(await svc("connections", post({ requester: V, addressee: H })), "request"); must(await svc(`connections?requester=eq.${V}`, { method: "PATCH", body: JSON.stringify({ status: "declined", created_at: new Date(Date.now() - 100 * 864e5).toISOString() }) }), "decline");
   must(await svc("blocked_users", post({ blocker: V, blocked: B })), "block");
   await up; browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 180000 });
-  const requests = async () => { await btn("vera", "Crews").last().click(); await quiet("vera"); await btn("vera", /waiting on you/).first().click(); await waitText("vera", /What’s waiting on you/); };
+  // The reads land a few seconds after the page: tap Crews, as a climber would, until it answers.
+  const crews = async (re) => { for (let i = 0; i < 12; i++) { await quiet("vera"); await btn("vera", "Home").last().click(); await btn("vera", "Crews").last().click(); if (await waitText("vera", re, 3000)) return true; } return false; };
+  const requests = async () => { await crews(/waiting on you/); await btn("vera", /waiting on you/).first().click(); await waitText("vera", /What’s waiting on you/); };
 
-  await phone("vera"); await btn("vera", "Crews").last().click();
-  ok("the count is the three that can be answered", await waitText("vera", /3 requests are waiting on you/), await text("vera"));
+  await phone("vera");
+  ok("Crews, with no crew yet, opens on the three that can be answered", await crews(/3 requests are waiting on you/), await text("vera"));
   await requests(); ok("the crew invite ahead and both of Hugo's groups are listed", await waitText("vera", /Crew invites \(1\)[\s\S]*Group invites \(2\)/i), await text("vera"));
   let t = await text("vera"); await shot("vera", "1-requests");
   ok("nothing from the climber Vera blocked", !/Bart|Blocked Club/.test(t), t);
@@ -87,12 +89,12 @@ try {
   let seat = null; for (let i = 0; i < 20 && !(seat && seat.status === "active"); i++) { seat = must(await svc(`group_members?group_id=eq.${open}&user_id=eq.${V}&select=status`), "seat")[0]; await sleep(500); }
   ok("accepting on an open group's page joins it", seat && seat.status === "active", JSON.stringify(seat));
 
-  await P.vera.goto(base, { waitUntil: "domcontentloaded" }); await btn("vera", "Crews").last().click({ timeout: 120000 }); await waitText("vera", /2 requests are waiting on you/); await requests(); await waitText("vera", /Group invites \(1\)/i);
+  await P.vera.goto(base, { waitUntil: "domcontentloaded" }); await btn("vera", "Crews").last().waitFor({ timeout: 120000 }); await crews(/2 requests are waiting on you/); await requests(); await waitText("vera", /Group invites \(1\)/i);
   await btn("vera", "Decline").last().click(); ok("declining takes the group invite off at once", await waitText("vera", /^(?![\s\S]*Walk Private Club)/), await text("vera"));
   await sleep(1500); ok("...and removes the row", must(await svc(`group_members?user_id=eq.${V}&status=eq.invited&select=group_id`), "left").length === 1);  // the blocked club's stays
 
   await P.vera.route(/rest\/v1\/(group_members|group_event_invites)\?/, (r) => r.fulfill({ status: 500, contentType: "application/json", body: '{"message":"walk outage"}' }));
-  await P.vera.goto(base, { waitUntil: "domcontentloaded" }); await requests();
+  await P.vera.goto(base, { waitUntil: "domcontentloaded" }); await btn("vera", "Crews").last().waitFor({ timeout: 120000 }); await requests();
   ok("a failed read is named", await waitText("vera", /Couldn’t load your group invites and requests, event invites\./, 60000), await text("vera")); await shot("vera", "3-outage");
   ok("no page error", !errs.length, errs.join(" | "));
 } catch (e) {
