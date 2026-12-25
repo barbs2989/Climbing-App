@@ -15,6 +15,8 @@ import type { C as Palette } from "../../ClimbMatchCore.jsx";
 // The subdivision noun and the country an area sits in come from ./countries, shared with
 // the add-a-climb and list/log pickers so the three cannot drift.
 
+const LOOK = typeof location !== "undefined" ? new URLSearchParams(location.search).get("look") : null;
+const PINS = typeof location !== "undefined" ? new URLSearchParams(location.search).get("pins") || "" : "";
 export interface StatePickerState { id: string; name: string; route_count?: number | null }
 export interface StatePickerProps {
   onPick: (state: StatePickerState) => void;
@@ -54,6 +56,47 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
   // them in a select, the way Mountain Project's location directory does — the countries as
   // buttons (only when there are two or more) and every region as a card with its climb count.
   // Same data, same onPick, same loading and failure wording as the phone selects below.
+  /* MOCKUP ONLY (2026-12-25): ?look=a|b|c draws a proposed website list so each can be photographed. */
+  const look = LOOK;
+  if (wide && look) {
+    const H: CSSProperties = { fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 600, lineHeight: 1.15, letterSpacing: 0.7, textTransform: "uppercase" };
+    const tab = (on: boolean): CSSProperties => ({ ...H, minHeight: 44, padding: "0 2px", background: "none", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, color: on ? C.text : C.textMuted, cursor: "pointer" });
+    const sBtn = (on: boolean): CSSProperties => ({ minHeight: 44, padding: "0 2px", background: "none", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, color: on ? C.text : C.textMuted, fontSize: TYPE.md, fontWeight: 700, fontFamily: "inherit", cursor: "pointer" });
+    const hereW = (countries || []).find(c => c.id === country);
+    const max = inCountry.reduce((m: number, x: StatePickerState) => Math.max(m, x.route_count || 0), 0);
+    const sorted = sort === "most" ? inCountry.slice().sort((x: StatePickerState, y: StatePickerState) => (y.route_count || 0) - (x.route_count || 0) || x.name.localeCompare(y.name)) : inCountry;
+    const cols = look === "b" ? 1 : 2;
+    const r: CSSProperties = { width: "100%", minHeight: 48, display: "grid", gridTemplateColumns: cols === 1 ? "minmax(0,1fr) 180px 60px 14px" : "minmax(0,1fr) 36px 50px 12px", alignItems: "center", gap: cols === 1 ? 14 : 8, padding: "10px 2px", background: "none", border: "none", borderBottom: "1px solid " + C.borderLight, borderRadius: 0, cursor: "pointer", color: C.text, textAlign: "left", fontFamily: "inherit", breakInside: "avoid" };
+    const one = (x: StatePickerState) => (
+      <button key={x.id} onClick={() => onPick(x)} aria-label={x.name + (x.route_count != null ? ", " + x.route_count.toLocaleString() + (x.route_count === 1 ? " climb" : " climbs") : "")} style={r}>
+        <span style={{ fontSize: TYPE.base, fontWeight: 700, overflowWrap: "break-word" }}>{x.name}</span>
+        <span aria-hidden="true" style={{ height: 4, borderRadius: 2, background: C.borderLight, overflow: "hidden" }}>{max && x.route_count ? <span style={{ display: "block", height: "100%", width: Math.max(3, Math.round(x.route_count / max * 100)) + "%", background: C.brand, borderRadius: 2 }}/> : null}</span>
+        <span style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textSub, textAlign: "right", whiteSpace: "nowrap" }}>{x.route_count != null ? x.route_count.toLocaleString() : ""}</span>
+        <span aria-hidden="true" style={{ display: "flex" }}><Chevron size={14} color={C.textMuted}/></span>
+      </button>
+    );
+    const list = (xs: StatePickerState[]) => <div style={{ borderTop: "1px solid " + C.borderLight, columnCount: cols, columnGap: 28 }}>{xs.map(one)}</div>;
+    const pins = look === "c" ? PINS.split(",").filter(Boolean) : [];
+    const yours = sorted.filter((x: StatePickerState) => pins.indexOf(x.name) >= 0);
+    const sub: CSSProperties = { fontSize: TYPE.xs, fontWeight: 700, letterSpacing: 0.8, textTransform: "uppercase", color: C.brand, margin: "18px 0 8px" };
+    return (
+      <div style={{ marginBottom: 14 }}>
+        {only || !(countries && countries.length) ? <div role="heading" aria-level={2} style={{ ...H, color: C.text }}>{hereW ? hereW.name : `Pick a ${noun}`}</div>
+          : <div role="radiogroup" aria-label="Country" style={{ display: "flex", gap: 24 }}>{countries.map(c => { const on = country === c.id; return <button key={c.id} role="radio" aria-checked={on} onClick={() => setCountryId(c.id)} style={tab(on)}>{c.name}</button>; })}</div>}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, marginTop: 6 }}>
+          {hereW && hereW.route_count != null ? <div style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textMuted }}><span style={{ color: C.brand, fontWeight: 600 }}>{hereW.route_count.toLocaleString()}</span>{(hereW.route_count === 1 ? " climb" : " climbs") + (inCountry.length ? " in " + inCountry.length + " " + noun + (inCountry.length === 1 ? "" : "s") : "")}</div> : <span/>}
+          <div role="group" aria-label="Sort" style={{ display: "flex", gap: 18 }}>
+            <button onClick={() => setSort("az")} aria-pressed={sort === "az"} style={sBtn(sort === "az")}>A to Z</button>
+            <button onClick={() => setSort("most")} aria-pressed={sort === "most"} style={sBtn(sort === "most")}>Most climbs</button>
+          </div>
+        </div>
+        {isLoading ? <LoadingRows C={C} label={`Loading ${noun}s…`} style={{ marginTop: 8 }}/>
+          : inCountry.length ? <div style={{ marginTop: 8 }}>{yours.length ? <><div style={{ ...sub, marginTop: 6 }}>{"Your " + noun + "s"}</div>{list(yours)}<div style={sub}>{"Every " + noun}</div></> : null}{list(sorted)}</div>
+          : error ? <div style={{ color: C.red, fontSize: 12.5, marginTop: 8 }}>{"Couldn't load " + noun + "s — check your connection and try again."}</div>
+          : <div style={{ color: C.textMuted, fontSize: 13, marginTop: 8 }}>{`No ${noun}s found`}</div>}
+      </div>
+    );
+  }
   if (wide) {
     const card: CSSProperties = { textAlign: "left", background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 16px", cursor: "pointer", color: C.text };
     return (
