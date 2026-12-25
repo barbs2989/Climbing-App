@@ -1,3 +1,4 @@
+import { KM_PER_MI } from "../../lib/unitFactors.js";
 import { metresBetween } from "../../lib/geo.js";
 import { uImp, wpPlaced, wpType, C, ROUTE_GAP, renderProse, proseHasMarkup } from "../../ClimbMatchCore.jsx";
 import { _shortDist } from "../../lib/shortDist.js";
@@ -64,7 +65,7 @@ export interface BaseCheckinPanelProps {
 }
 
 /* A distance in the climber's units, switching to mi/km past a kilometre so "1,998 m" reads as "1.2 mi". */
-function _baseDist(m: number){return m>=1000?(uImp()?((m/1609.34).toFixed(1)+" mi"):((m/1000).toFixed(1)+" km")):_shortDist(m);}
+function _baseDist(m: number){return m>=1000?(uImp()?((m/1000/KM_PER_MI).toFixed(1)+" mi"):((m/1000).toFixed(1)+" km")):_shortDist(m);}
 /* A request that never reached the server — the one failure worth keeping on the phone for later. */
 function _isNoSignal(e: {message?: string} | null | undefined){if(typeof navigator!=="undefined"&&navigator.onLine===false)return true;const m=String((e&&e.message)||e||"");return /failed to fetch|network|load failed|fetch failed/i.test(m);}
 /* "I'm at the base" (0188). The phone judges whether its own GPS fix is good, steady and still; the

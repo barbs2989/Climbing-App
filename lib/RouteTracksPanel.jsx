@@ -12,6 +12,7 @@
 // list (useTrackRows). Show draws a track over the route on the map and in the 3D view, in the colour
 // of its row's swatch, up to MAX_SHOWN_TRACKS at once. On a CRAG (`crag`) a recording is the walk in, so
 // there is no Fastest and no row prints a time: a walk-in time is not a send time.
+import { KM_PER_MI } from "./unitFactors.js";
 import { useMemo, useState } from "react";
 import { C, pubName, shortDate, uDistMi, uElev } from "../ClimbMatchCore.jsx";
 import { CHIP } from "./buttonStyles.js";
@@ -123,7 +124,7 @@ export function TrackRow({ r, op, onOpen, shown, colorOf, onToggle, onOpenReport
   const sn = seasonName(r.date), sc = SEASON_TONE[sn] || C.textSub;
   const outcome = outcomeOf(a);
   const c2c = !crag && r.c2cText ? r.c2cText + " car to car" : null;
-  const trackFacts = t ? ["GPS track", uDistMi(t.stats.km * 0.621371), t.stats.gainFt != null ? uElev(t.stats.gainFt) + " up" : null, !crag && t.stats.secs != null && t.stats.timed ? fmtDuration(t.stats.secs) : null].filter(Boolean).join(" · ") : r.seedPts ? "GPS track" : null;
+  const trackFacts = t ? ["GPS track", uDistMi(t.stats.km / KM_PER_MI), t.stats.gainFt != null ? uElev(t.stats.gainFt) + " up" : null, !crag && t.stats.secs != null && t.stats.timed ? fmtDuration(t.stats.secs) : null].filter(Boolean).join(" · ") : r.seedPts ? "GPS track" : null;
   const label = r.who + "'s" + (t || r.seedPts ? " track" : " report") + " from " + shortDate(r.date);
   // THE ROW IS NAMED BY WHAT IT SHOWS (WCAG 2.5.3, check:axe label-content-name-mismatch): the same
   // fragments, in the order drawn, joined once. It read "<who>'s report from <date>, show details",

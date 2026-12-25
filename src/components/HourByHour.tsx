@@ -1,3 +1,4 @@
+import { MM_PER_IN } from "../../lib/unitFactors.js";
 import { localDays, localHour, LIMITS, windChillF } from "../../lib/alpineConditions.js";
 import { useState } from "react";
 import { C, uElev, uTemp, uWind, uSnowfall, uPrecip, uImp, uTempDelta, uTempN, uWindN } from "../../ClimbMatchCore.jsx";
@@ -92,7 +93,7 @@ export default function HourByHour({ fc, day, dayLabel, nav, pt, floor, legs, sn
   const num = function (x: number | null) { return x != null; };
   const TS = idx.map(function (i: number) { return uTempN(at(i).t); }), WC = idx.map(function (i: number) { const a = at(i); return a.chilled ? uTempN(a.wc) : null; });
   const WS = idx.map(function (i: number) { return uWindN(at(i).w); }), GS = idx.map(function (i: number) { return uWindN(at(i).g); }), FA = idx.map(function (i: number) { return uWindN(at(i).fa); });
-  const PR = idx.map(function (i: number) { const p = at(i).pr; return p == null ? null : uImp() ? p : p * 25.4; });
+  const PR = idx.map(function (i: number) { const p = at(i).pr; return p == null ? null : uImp() ? p : p * MM_PER_IN; });
   const tv = TS.concat(WC).filter(num) as number[], wv = WS.concat(GS, FA).filter(num) as number[], prMax = Math.max.apply(null, PR.map(function (x: number | null) { return x || 0; }));
   // A dry day draws no empty rain chart: its one box joins the sky's. A one-hour day draws no chart: its boxes stand alone.
   const selIdx = idx.indexOf(cur), anyFa = FA.some(num), anyWc = WC.some(num);

@@ -2,6 +2,8 @@
 // components — everything that used to sit above App in ClimbMatch.jsx (see
 // CLAUDE.md). Mechanically extracted; module-level bindings that App reassigns
 // are written through __set_* shims because ESM import bindings are read-only.
+import { NONCOMPLETION_TICKS, isCompletedTick } from "./lib/ticks.js";
+import { FT_PER_M, KM_PER_MI, MM_PER_IN } from "./lib/unitFactors.js";
 import { milesBetween } from "./lib/geo.js";
 import { knotHead, noteBox } from "./lib/accents.js";
 import { tx } from "./lib/tapWords.js";
@@ -218,17 +220,17 @@ export function vouchRowsFrom(rows,authors){
 // choice changes every screen. `uImp()` asks whether the climber reads imperial.
 //
 const uImp=()=>UNITS!=="metric";
-const uRateN=v=>uImp()?Math.round(v):Math.round(v/3.28084);
+const uRateN=v=>uImp()?Math.round(v):Math.round(v/FT_PER_M);
 const uRateUnit=()=>uImp()?"ft/hr":"m/hr";
 const uRate=v=>uRateN(v).toLocaleString()+" "+uRateUnit();
 
 const NOVAL="—";
 const _uNum=v=>(v===null||v===undefined||v===""||isNaN(+v))?null:+v;
 const intOnly=v=>String(v==null?"":v).replace(/[^0-9.]/g,"").split(".")[0];
-const uElev=ft=>{const n=_uNum(ft);return n===null?NOVAL:(uImp()?Math.round(n).toLocaleString()+" ft":Math.round(n/3.28084).toLocaleString()+" m");};
+const uElev=ft=>{const n=_uNum(ft);return n===null?NOVAL:(uImp()?Math.round(n).toLocaleString()+" ft":Math.round(n/FT_PER_M).toLocaleString()+" m");};
 /* One decimal in BOTH units, and two under 1 so a short walk-in is not rounded to "0.1 mi". Metric
    used to print the raw number, so a doubled or converted distance read "7.564 km" or "9.65604 km". */
-const uDist=km=>{const n=_uNum(km);if(n===null)return NOVAL;const v=uImp()?n*0.621371:n;return (v>0&&v<1?String(Math.round(v*100)/100):v.toFixed(1))+(uImp()?" mi":" km");};
+const uDist=km=>{const n=_uNum(km);if(n===null)return NOVAL;const v=uImp()?n/KM_PER_MI:n;return (v>0&&v<1?String(Math.round(v*100)/100):v.toFixed(1))+(uImp()?" mi":" km");};
 
 /* WEATHER UNITS. The forecast is FETCHED in imperial and stays that way internally --
    temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch -- and these convert
@@ -243,10 +245,10 @@ const uDist=km=>{const n=_uNum(km);if(n===null)return NOVAL;const v=uImp()?n*0.6
 const uTempN=f=>{const n=_uNum(f);return n===null?null:(uImp()?Math.round(n):Math.round((n-32)*5/9));};
 const uTemp=f=>{const n=uTempN(f);return n===null?NOVAL:n+"\u00b0";};
 const uTempDelta=d=>{const n=_uNum(d);return n===null?null:(uImp()?Math.round(n):Math.round(n*5/9));};
-const uWindN=mph=>{const n=_uNum(mph);return n===null?null:(uImp()?Math.round(n):Math.round(n*1.60934));};
+const uWindN=mph=>{const n=_uNum(mph);return n===null?null:(uImp()?Math.round(n):Math.round(n*KM_PER_MI));};
 const uWind=mph=>{const n=uWindN(mph);return n===null?NOVAL:n+(uImp()?" mph":" km/h");};
 /* A real but tiny amount (a 0.1 mm drizzle the score counts as rain) must not round to "0.00\"", which reads as none. */
-const uPrecip=inch=>{const n=_uNum(inch);if(n===null)return NOVAL;if(uImp())return n>0&&n<0.005?"under 0.01\"":n.toFixed(2)+"\"";const mm=n*25.4;return mm>0&&mm<0.05?"under 0.1 mm":mm.toFixed(1)+" mm";};
+const uPrecip=inch=>{const n=_uNum(inch);if(n===null)return NOVAL;if(uImp())return n>0&&n<0.005?"under 0.01\"":n.toFixed(2)+"\"";const mm=n*MM_PER_IN;return mm>0&&mm<0.05?"under 0.1 mm":mm.toFixed(1)+" mm";};
 /* The forecast is a PROVIDER reading; the two below are a CLIMBER's own. uTempU keeps the
    scale letter because its chip is labelled only "Temp" -- dropping it would lose something
    the imperial reader has today. uTempIn is the INVERSE, and the only one of these that runs
@@ -255,19 +257,19 @@ const uPrecip=inch=>{const n=_uNum(inch);if(n===null)return NOVAL;if(uImp())retu
    metric climber re-saves untouched moves by at most 1F -- measured, not assumed. */
 const uTempU=f=>{const n=uTempN(f);return n===null?NOVAL:n+"\u00b0"+(uImp()?"F":"C");};
 const uTempIn=v=>{const n=_uNum(v);return n===null?null:(uImp()?n:Math.round(n*9/5+32));};
-const uElevN=ft=>{const n=_uNum(ft);return n===null?null:Math.round(uImp()?n:n/3.28084);};
-const uElevIn=v=>{const n=_uNum(v);return n===null?null:Math.round(uImp()?n:n*3.28084);};
+const uElevN=ft=>{const n=_uNum(ft);return n===null?null:Math.round(uImp()?n:n/FT_PER_M);};
+const uElevIn=v=>{const n=_uNum(v);return n===null?null:Math.round(uImp()?n:n*FT_PER_M);};
 /* The LENGTH pair, and it is the MIRROR of the two above: a pitch length's canonical unit is
    METRES where an elevation's is feet. N: canonical -> what a draft box shows. In: what was typed
    -> canonical. Measured before relying on it: every length 1-200 m round-trips m->ft->m exactly,
    so a box seeded from a stored length and saved untouched cannot drift, which is why the pitch
    editor needs no `_orig` guard where itinStoreVal does. */
 const uLenUnit=()=>uImp()?"ft":"m";
-const uLenN=m=>{const n=_uNum(m);return n===null?null:Math.round(uImp()?n*3.28084:n);};
-const uLenIn=v=>{const n=_uNum(v);return n===null?null:Math.round(uImp()?n/3.28084:n);};
+const uLenN=m=>{const n=_uNum(m);return n===null?null:Math.round(uImp()?n*FT_PER_M:n);};
+const uLenIn=v=>{const n=_uNum(v);return n===null?null:Math.round(uImp()?n/FT_PER_M:n);};
 const uElevUnit=()=>uImp()?"ft":"m";
-const uDistMiN=mi=>{const n=_uNum(mi);return n===null?null:Math.round((uImp()?n:n*1.60934)*100)/100;};
-const uDistMiIn=v=>{const n=_uNum(v);return n===null?null:Math.round((uImp()?n:n/1.60934)*100)/100;};
+const uDistMiN=mi=>{const n=_uNum(mi);return n===null?null:Math.round((uImp()?n:n*KM_PER_MI)*100)/100;};
+const uDistMiIn=v=>{const n=_uNum(v);return n===null?null:Math.round((uImp()?n:n/KM_PER_MI)*100)/100;};
 const uDistMiUnit=()=>uImp()?"mi":"km"; const uDistMiUnitLong=()=>uImp()?"miles":"kilometres";
 /* A ROUTE-LENGTH BUCKET IS ONE DEFINITION, RENDERED IN THE CLIMBER'S UNITS.
    Two things were wrong and one map fixes both.
@@ -285,14 +287,14 @@ const routeLengthLabel=k=>{const b=ROUTE_LENGTHS.find(x=>x[0]===k);if(!b)return 
 const uMassN=lb=>{const n=_uNum(lb);return n===null?null:Math.round(uImp()?n:n*0.4536);};
 const uMassIn=v=>{const n=_uNum(v);return n===null?null:Math.round(uImp()?n:n/0.4536);};
 const uMassUnit=()=>uImp()?"lb":"kg";
-const uSnowfall=inch=>{const n=_uNum(inch);return n===null?NOVAL:(uImp()?n.toFixed(1)+"\"":(n*2.54).toFixed(1)+" cm");};
+const uSnowfall=inch=>{const n=_uNum(inch);return n===null?NOVAL:(uImp()?n.toFixed(1)+"\"":(n*(MM_PER_IN/10)).toFixed(1)+" cm");};
 
 /* Under 1 km, two decimals, as uDist does: a 0.05 mi scramble-off printed "0.1 km" in metric while the same figure read "0.05 mi" in imperial. */
-const uDistMi=mi=>{const n=_uNum(mi);if(n===null)return NOVAL;const k=n*1.60934;return uImp()?(Math.round(n*100)/100)+" mi":(k>0&&k<1?String(Math.round(k*100)/100):k.toFixed(1))+" km";};
+const uDistMi=mi=>{const n=_uNum(mi);if(n===null)return NOVAL;const k=n*KM_PER_MI;return uImp()?(Math.round(n*100)/100)+" mi":(k>0&&k<1?String(Math.round(k*100)/100):k.toFixed(1))+" km";};
 /* A distance that is ALREADY approximate (partner search rounds to 5 mi) is shown whole: "16.1 km" would print a precision the number does not have. */
-const uApproxDist=mi=>{const n=_uNum(mi);return n===null?NOVAL:(uImp()?Math.round(n)+" mi":Math.round(n*1.60934)+" km");};
+const uApproxDist=mi=>{const n=_uNum(mi);return n===null?NOVAL:(uImp()?Math.round(n)+" mi":Math.round(n*KM_PER_MI)+" km");};
 
-const gainCoversWholeOuting=route=>{if(!route)return false;const g=route.gainFt!=null?route.gainFt:(route.gainM!=null?Math.round(route.gainM*3.28084):null);const l=route.lossFt!=null?route.lossFt:(route.lossM!=null?Math.round(route.lossM*3.28084):null);return g>0&&l>0&&Math.abs(l-g)/g<=0.03;};
+const gainCoversWholeOuting=route=>{if(!route)return false;const g=route.gainFt!=null?route.gainFt:(route.gainM!=null?Math.round(route.gainM*FT_PER_M):null);const l=route.lossFt!=null?route.lossFt:(route.lossM!=null?Math.round(route.lossM*FT_PER_M):null);return g>0&&l>0&&Math.abs(l-g)/g<=0.03;};
 /* A gain the route's OWN PINS say is impossible.
 
    A party standing on the summit having started at the trailhead has gained at least
@@ -317,7 +319,7 @@ const _wpElevFt=w=>{if(!w)return null;return _uNum(w.elev);};
 const gainBelowOwnPins=route=>{
   if(!route)return null;
   const gm=route.gainFt!=null?_uNum(route.gainFt):null;
-  const g=gm!==null?gm:(route.gainM!=null&&_uNum(route.gainM)!==null?Math.round(_uNum(route.gainM)*3.28084):null);
+  const g=gm!==null?gm:(route.gainM!=null&&_uNum(route.gainM)!==null?Math.round(_uNum(route.gainM)*FT_PER_M):null);
   if(g===null||!(g>0))return null;
   const wps=Array.isArray(route.waypoints)?route.waypoints:null;
   if(!wps||!wps.length)return null;
@@ -336,7 +338,7 @@ const gainBelowOwnPins=route=>{
      ones where the pitch count alone could explain the gap. A route with no pitch count subtracts
      nothing, which matches what the app credits it for time. */
   const _p=_uNum(route.pitches);
-  const climbFt=(_p&&_p>0)?_p*35*3.28084:0;
+  const climbFt=(_p&&_p>0)?_p*35*FT_PER_M:0;
   const walkRise=rise-climbFt;
   if(!(rise>0)||!(walkRise>0)||g>=walkRise-300)return null;
   /* A row that RECORDS something at the height the stored gain implies is using the documented
@@ -620,7 +622,6 @@ const TICKTYPES={roped:["Onsight","Flash","Redpoint","Pinkpoint","Lead","Follow"
 /* HOW YOU CLIMBED IT, for a past climb added by hand to the résumé, per discipline. It used to be one list for every discipline, so a scramble offered Lead and Top rope. Mountain Project's own tick styles (Lead / Onsight / Flash / Redpoint / Follow / TR / Solo on routes, Send / Flash on boulders) plus "Swapped leads", which is how a guide résumé (AMGA) records a shared lead. Completions only: a résumé lists climbs done, not attempts. Mountaineering is a walk-up or a glacier slog (the owner's rule, and catOf's), so like scrambling it offers no Lead or Follow, as the logbook's walk ticks do not. The first entry is the default. */
 /** @type {Record<string, string[]>} — indexed by the discipline a climber picks in Resume.tsx's add-a-climb form; typed here so the lookup needs no cast. */
 const RESUME_STYLES={sport:["Lead","Onsight","Flash","Redpoint","Pinkpoint","Follow","Top-rope"],trad:["Lead","Onsight","Flash","Redpoint","Pinkpoint","Follow","Top-rope","Solo"],bouldering:["Send","Flash"],alpine:["Lead","Onsight","Swapped leads","Follow","Summit","Solo"],mountaineering:["Summit","Completed","Solo"],ice:["Lead","Onsight","Swapped leads","Follow","Top-rope","Solo"],scrambling:["Summit","Completed","Solo"]};
-const NONCOMPLETION_TICKS=["Attempt","Turned around","Fell","Hung"];
 const OUTCOME_REASONS=["Conditions","Route-finding","Weather","Ran out of time","Fitness","Gear/equipment","Partner turned back","Other"];
 function tickTypesFor(r){const c=catOf(r);if(c==="bouldering")return TICKTYPES.boulder;/* Each roped discipline offers only the words it can use. Alpine, ice and mixed may top out a peak, so Summit leads, and they take the style and fall words a rope team uses there. Flash, Redpoint and Pinkpoint (a redpoint on gear or draws placed beforehand; theCrag audit, owner 2026-12-09) describe a pre-inspected crag climb, so they are not offered on alpine, ice, mixed, top rope or aid. Onsight IS offered on alpine, ice and mixed (owner, 2026-12-25), not on top rope or aid. Top rope has no lead or follow to record. Aid has no onsight or flash. */if(c==="alpine")return ["Summit","Turned around","Onsight","Lead","Follow","Hung","Fell"];if(c==="ice"||c==="mixed")return ["Summit","Turned around","Onsight","Lead","Follow","Top-rope","Hung","Fell"];if(c==="toprope")return ["Top-rope","Hung","Attempt"];if(c==="aid")return ["Lead","Follow","Top-rope","Hung","Fell","Attempt"];if(c==="sport"||c==="trad")return TICKTYPES.roped;return TICKTYPES.walk;}
 /* A SUMMIT IS ITS OWN FLAG (0373). The style a climber used (Lead, Follow, Top-rope, Hung, Fell) and whether they reached the top are two facts. summitedLog() reads either one, so a Lead that topped out counts as a summit wherever a Summit tick did. */
@@ -845,7 +846,7 @@ function buildGpx(r,overridePts,overrideName){/* The file carries a RECORDED tra
   /* ONLY THE ROUTE'S OWN LINE CARRIES THESE. With overridePts the export is somebody's recorded
      track, whose provenance is different and about which none of these sentences is true. */
   const own=!(overridePts&&overridePts.length);
-  const _d=m=>uImp()?(m<160.9?(Math.round(m*3.28084)+" ft"):((Math.round(m/1609.344*10)/10)+" mi")):(m<500?(Math.round(m)+" m"):((Math.round(m/100)/10)+" km"));
+  const _d=m=>uImp()?(m<KM_PER_MI*100?(Math.round(m*FT_PER_M)+" ft"):((Math.round(m/(KM_PER_MI*1000)*10)/10)+" mi")):(m<500?(Math.round(m)+" m"):((Math.round(m/100)/10)+" km"));
   const notes=own?exportedTrackNotes(r,_d):[];
   const wpNote=own?waypointCaveat(r&&r.id,r&&r.waypoints):null;
   const seg=pts.map(pt=>{const lat=Array.isArray(pt)?pt[0]:pt.lat,lon=Array.isArray(pt)?pt[1]:pt.lon,ele=Array.isArray(pt)?pt[2]:pt.ele;return `<trkpt lat="${lat}" lon="${lon}">${ele!=null?`<ele>${ele}</ele>`:""}</trkpt>`;}).join("");const wpts=((r&&r.waypoints)||[]).map(w=>{const lat=(wpPlaced(w))?w.lat:(Array.isArray(w)?w[0]:null),lon=(w&&w.lng!=null)?w.lng:(Array.isArray(w)?w[1]:null),nm=((w&&(w.name||w.label))||"").replace(/[<>&]/g,"");return (lat!=null&&lon!=null)?`<wpt lat="${lat}" lon="${lon}"><name>${nm}</name></wpt>`:"";}).join("");const trkName=overrideName||((r&&r.name)||"Route");
@@ -1143,7 +1144,7 @@ function trailheadPoint(route){
   return pk&&wpPlaced({lat:pk.lat,lng:pk.lng})?{lat:Number(pk.lat),lng:Number(pk.lng),name:pk.pinName||"Parking",derived:false,parking:true,alt:null}:null;
 }
 function guessWpType(name){const n=(name||"").toLowerCase();if(/trail\s*head|\bth\b|parking|gate/.test(n))return "Trailhead";if(/camp|bivy/.test(n))return "Campsite";if(/summit|peak|\btop\b/.test(n))return "Summit";if(/water|creek|spring|stream|lake/.test(n))return "Water";if(/junction|fork|split|trail/.test(n))return "Junction";if(/hazard|danger|crevasse|rockfall/.test(n))return "Hazard";if(/topout|top-out/.test(n))return "Topout";return "Junction";}
-function parseGpxText(text){try{const doc=new DOMParser().parseFromString(text,"application/xml");if(doc.getElementsByTagName("parsererror").length)return null;const num=function(v){const n=parseFloat(v);return isNaN(n)?null:n;};const wpts=Array.from(doc.getElementsByTagName("wpt")).map(function(el){const lat=num(el.getAttribute("lat")),lon=num(el.getAttribute("lon"));if(lat==null||lon==null)return null;const nameEl=el.getElementsByTagName("name")[0];const eleEl=el.getElementsByTagName("ele")[0];const nm=nameEl?nameEl.textContent.trim():"";const elev=eleEl?num(eleEl.textContent):null;return {lat:lat,lng:lon,name:nm,elev:elev!=null?Math.round(elev*3.28084):null,type:guessWpType(nm)};}).filter(Boolean);const trkpts=Array.from(doc.getElementsByTagName("trkpt")).map(function(el){const lat=num(el.getAttribute("lat")),lon=num(el.getAttribute("lon"));if(lat==null||lon==null)return null;const eleEl=el.getElementsByTagName("ele")[0];const elev=eleEl?num(eleEl.textContent):null;return [lat,lon,elev!=null?Math.round(elev*3.28084):null];}).filter(Boolean);if(!wpts.length&&!trkpts.length)return null;const _t0=(function(){const el=doc.getElementsByTagName("trkpt")[0];const te=el&&el.getElementsByTagName("time")[0];const v=te&&te.textContent?te.textContent.trim():"";return v&&!isNaN(Date.parse(v))?v:null;})();const _times=Array.from(doc.getElementsByTagName("trkpt")).filter(function(el){return num(el.getAttribute("lat"))!=null&&num(el.getAttribute("lon"))!=null;}).map(function(el){const te=el.getElementsByTagName("time")[0];const v=te&&te.textContent?Date.parse(te.textContent.trim()):NaN;return isNaN(v)?null:v;});return {waypoints:wpts,track:trkpts,startedAt:_t0,times:_times.length===trkpts.length?_times:null};}catch(e){return null;}}
+function parseGpxText(text){try{const doc=new DOMParser().parseFromString(text,"application/xml");if(doc.getElementsByTagName("parsererror").length)return null;const num=function(v){const n=parseFloat(v);return isNaN(n)?null:n;};const wpts=Array.from(doc.getElementsByTagName("wpt")).map(function(el){const lat=num(el.getAttribute("lat")),lon=num(el.getAttribute("lon"));if(lat==null||lon==null)return null;const nameEl=el.getElementsByTagName("name")[0];const eleEl=el.getElementsByTagName("ele")[0];const nm=nameEl?nameEl.textContent.trim():"";const elev=eleEl?num(eleEl.textContent):null;return {lat:lat,lng:lon,name:nm,elev:elev!=null?Math.round(elev*FT_PER_M):null,type:guessWpType(nm)};}).filter(Boolean);const trkpts=Array.from(doc.getElementsByTagName("trkpt")).map(function(el){const lat=num(el.getAttribute("lat")),lon=num(el.getAttribute("lon"));if(lat==null||lon==null)return null;const eleEl=el.getElementsByTagName("ele")[0];const elev=eleEl?num(eleEl.textContent):null;return [lat,lon,elev!=null?Math.round(elev*FT_PER_M):null];}).filter(Boolean);if(!wpts.length&&!trkpts.length)return null;const _t0=(function(){const el=doc.getElementsByTagName("trkpt")[0];const te=el&&el.getElementsByTagName("time")[0];const v=te&&te.textContent?te.textContent.trim():"";return v&&!isNaN(Date.parse(v))?v:null;})();const _times=Array.from(doc.getElementsByTagName("trkpt")).filter(function(el){return num(el.getAttribute("lat"))!=null&&num(el.getAttribute("lon"))!=null;}).map(function(el){const te=el.getElementsByTagName("time")[0];const v=te&&te.textContent?Date.parse(te.textContent.trim()):NaN;return isNaN(v)?null:v;});return {waypoints:wpts,track:trkpts,startedAt:_t0,times:_times.length===trkpts.length?_times:null};}catch(e){return null;}}
 const _ASPECT_TOK={N:"N",S:"S",E:"E",W:"W",NE:"NE",NW:"NW",SE:"SE",SW:"SW",NNE:"NE",ENE:"NE",ESE:"SE",SSE:"SE",SSW:"SW",WSW:"SW",WNW:"NW",NNW:"NW",NORTH:"N",SOUTH:"S",EAST:"E",WEST:"W",NORTHEAST:"NE",NORTHWEST:"NW",SOUTHEAST:"SE",SOUTHWEST:"SW",NORTHEASTERLY:"NE",NORTHWESTERLY:"NW",SOUTHEASTERLY:"SE",SOUTHWESTERLY:"SW",NORTHERLY:"N",SOUTHERLY:"S",EASTERLY:"E",WESTERLY:"W",NORTHERN:"N",SOUTHERN:"S",EASTERN:"E",WESTERN:"W"};
 //
 // SECTION: SUN, ASPECT AND ROUTE FILTERS.
@@ -2524,8 +2525,8 @@ function topContributors(areaId,contribs,sunReports,limit){limit=limit||3;var rs
    seed ROUTES by display name — which is how a real climber who shared a seed author's name used to be handed that author's badge. */
 /* `routes` is a resolver (App's routeById) or an array. It was ROUTES, so a real climber's attempt on a catalog route never
    reached Unfinished business or the Logbook badge. A catalog route carries no trip reports, so its `season` window stands in. */
-function unfinishedRoutes(logs,routes){var ND={Attempt:1,"Turned around":1,Fell:1,Hung:1,Project:1},DN={Summit:1,Send:1,Onsight:1,Flash:1,Redpoint:1,Lead:1,Follow:1,"Top-rope":1,Repeat:1};var cur=MONTHS[new Date().getMonth()],byR={};(logs||[]).forEach(function(l){if(l&&l.routeId!=null)(byR[l.routeId]=byR[l.routeId]||[]).push(l);});var u=[];Object.keys(byR).forEach(function(k){var ls=byR[k];if(!ls.some(function(l){return DN[l.tickType];})&&ls.some(function(l){return ND[l.tickType];})){var r=typeof routes==="function"?routes(k):(routes||[]).find(function(x){return String(x.id)===String(k);});if(r){var bm=(buildConsensus(r.activity||[])||{}).bestMonths||[];if(!bm.length&&r.season){var sm=seasonMonths(r.season);if(sm.size<12)bm=MONTHS.filter(function(m,i){return sm.has(i);});}u.push({r:r,inSeason:bm.indexOf(cur)>=0,bm:bm});}}});return u;}
-function routeCompleted(routeId,logs){var DN={Summit:1,Send:1,Onsight:1,Flash:1,Redpoint:1,Lead:1,Follow:1,"Top-rope":1,Repeat:1};return (logs||[]).some(function(l){return l.routeId===routeId&&DN[l.tickType];});}
+function unfinishedRoutes(logs,routes){var cur=MONTHS[new Date().getMonth()],byR={};(logs||[]).forEach(function(l){if(l&&l.routeId!=null)(byR[l.routeId]=byR[l.routeId]||[]).push(l);});var u=[];Object.keys(byR).forEach(function(k){var ls=byR[k];if(!ls.some(function(l){return isCompletedTick(l.tickType,l.stars);})&&ls.some(function(l){return l.tickType&&l.tickType!=="Conditions";})){var r=typeof routes==="function"?routes(k):(routes||[]).find(function(x){return String(x.id)===String(k);});if(r){var bm=(buildConsensus(r.activity||[])||{}).bestMonths||[];if(!bm.length&&r.season){var sm=seasonMonths(r.season);if(sm.size<12)bm=MONTHS.filter(function(m,i){return sm.has(i);});}u.push({r:r,inSeason:bm.indexOf(cur)>=0,bm:bm});}}});return u;}
+function routeCompleted(routeId,logs){return (logs||[]).some(function(l){return l.routeId===routeId&&!l.scoutOnly&&isCompletedTick(l.tickType,l.stars);});}
 /* PITCHES CLIMBED, for the "Climb 100 pitches" challenge and the "50 pitches" badge. Both used to add `route.pitches||1` for EVERY log: a turned-around attempt, a boulder problem and a walk-up each counted as a pitch, and a log whose route had not loaded yet counted 1 too. Mountain Project's tick stats count each tick's own pitches, repeats included; so does this, with three rules: an Attempt / Turned around / Project climbed no whole pitch and adds 0 (Fell and Hung did climb it, roped); the route's own pitch count wins; a route with no count is ONE pitch only when it is a roped crag climb, and 0 for a boulder, scramble, hike or alpine/mountaineering line whose pitches nobody recorded. A route we cannot resolve adds nothing rather than a guess. */
 /* A climb the party did not finish can say how far it got (owner 2026-11-23, 0500): `pitchesClimbed` on an Attempt, Turned around, Fell or Hung log of a 2+ pitch route counts that many, capped at the route's own count -- three of five pitches before turning back adds 3, not 0. Unstated, the rule above holds. */
 function pitchesClimbed(logs,routeById){var NOPITCH={Attempt:1,"Turned around":1,Project:1,Conditions:1},ROPED={rock:1,trad:1,sport:1,toprope:1,aid:1,ice:1,mixed:1};return (logs||[]).reduce(function(a,l){if(!l||l.scoutOnly||l.tickType==="Project"||l.tickType==="Conditions")return a;var r=routeById?routeById(l.routeId):ROUTES.find(function(x){return x.id===l.routeId;});if(!r)return a;var p=parseInt(r.pitches,10);var said=parseInt(l.pitchesClimbed,10);if(said>0&&p>=2)return a+Math.min(said,p);if(NOPITCH[l.tickType])return a;return a+(p>0?p:(ROPED[catOf(r)]?1:0));},0);}
@@ -2533,8 +2534,8 @@ function pitchesClimbed(logs,routeById){var NOPITCH={Attempt:1,"Turned around":1
    A log counts when it is a climb: never a Conditions-only report. A day, an area, a state and a partner count on any climb, an attempt included -- you were out climbing there.
    A ROUTE counts once it is finished: a Send-style tick (the same words as routeCompleted), or, for alpine, mountaineering and scrambling, a summit (summitedLog), the rule the summit badge uses (owner 2026-10-22).
    `fam` groups catOf's disciplines as the rows do: ice and mixed are one row; alpine, mountaineering and scrambling are the summit row. Grades are kept for the crag disciplines and ice / mixed, whose grade_num is one scale each (lib/grade.js). */
-const CH_FAM={sport:"sport",trad:"trad",toprope:"toprope","top-rope":"toprope",bouldering:"bouldering",ice:"icemixed",mixed:"icemixed",aid:"aid",alpine:"summit",mountaineering:"summit",scrambling:"summit"},CH_DONE={Summit:1,Send:1,Onsight:1,Flash:1,Redpoint:1,Lead:1,Follow:1,"Top-rope":1,Repeat:1},CH_GRADED={sport:1,trad:1,toprope:1,bouldering:1,ice:1,mixed:1};
-function challengeKeys(l,r){if(!l||l.scoutOnly||l.tickType==="Conditions")return null;var pk=(l.partners&&l.partners.length)?l.partners.map(function(n){var s=String(n||"").trim().toLowerCase();return s?"n:"+s:null;}):(l.partnerIds||[]).map(function(id){return id!=null&&id!==""?"i:"+id:null;});var k={day:_logDay(l),partners:pk.filter(Boolean),area:null,state:null,fam:null,pitched:false,route:null,multi:null,grade:null,disc:null,style:null,led:false,long:false,classic:false,letter:null};if(!r)return k;k.area=r.mountainId!=null?String(r.mountainId):null;k.state=routeLoc(r).state||null;var c=catOf(r);k.fam=CH_FAM[c]||null;var p=parseInt(r.pitches,10)||0;k.pitched=p>=2;var fin=k.fam==="summit"?summitedLog(l):!!CH_DONE[l.tickType];if(!fin)return k;k.route=String(r.id);if(p>=2)k.multi=k.route;/* What the climb WAS (2026-12-25), for the style and variety challenges: an onsight or a flash; led (a Lead tick, or a style only a leader has -- a boulder is never led); 5 or more pitches; on a state's classics or the Fifty Classics; the first letter of its name, past a leading "The". */k.disc=c;k.style=l.tickType==="Onsight"||l.tickType==="Flash"?"onsight":null;k.led=c!=="bouldering"&&(l.tickType==="Lead"||l.tickType==="Onsight"||l.tickType==="Flash"||l.tickType==="Redpoint");k.long=p>=5;k.classic=routeInList(r,"state_classics")||routeInList(r,"fifty");var lt=String(r.name||"").replace(/^the\s+/i,"").normalize("NFD").charAt(0).toUpperCase();if(/[A-Z]/.test(lt))k.letter=lt;var gk=c==="top-rope"?"toprope":c;if(CH_GRADED[gk]){var n=gradeNumFor(r.grade,gk);if(n!=null)k.grade={disc:gk,n:n,grade:displayGrade(r)||String(r.grade)};}return k;}
+const CH_FAM={sport:"sport",trad:"trad",toprope:"toprope","top-rope":"toprope",bouldering:"bouldering",ice:"icemixed",mixed:"icemixed",aid:"aid",alpine:"summit",mountaineering:"summit",scrambling:"summit"},CH_GRADED={sport:1,trad:1,toprope:1,bouldering:1,ice:1,mixed:1};
+function challengeKeys(l,r){if(!l||l.scoutOnly||l.tickType==="Conditions")return null;var pk=(l.partners&&l.partners.length)?l.partners.map(function(n){var s=String(n||"").trim().toLowerCase();return s?"n:"+s:null;}):(l.partnerIds||[]).map(function(id){return id!=null&&id!==""?"i:"+id:null;});var k={day:_logDay(l),partners:pk.filter(Boolean),area:null,state:null,fam:null,pitched:false,route:null,multi:null,grade:null,disc:null,style:null,led:false,long:false,classic:false,letter:null};if(!r)return k;k.area=r.mountainId!=null?String(r.mountainId):null;k.state=routeLoc(r).state||null;var c=catOf(r);k.fam=CH_FAM[c]||null;var p=parseInt(r.pitches,10)||0;k.pitched=p>=2;var fin=k.fam==="summit"?summitedLog(l):isCompletedTick(l.tickType,l.stars);if(!fin)return k;k.route=String(r.id);if(p>=2)k.multi=k.route;/* What the climb WAS (2026-12-25), for the style and variety challenges: an onsight or a flash; led (a Lead tick, or a style only a leader has -- a boulder is never led); 5 or more pitches; on a state's classics or the Fifty Classics; the first letter of its name, past a leading "The". */k.disc=c;k.style=l.tickType==="Onsight"||l.tickType==="Flash"?"onsight":null;k.led=c!=="bouldering"&&(l.tickType==="Lead"||l.tickType==="Onsight"||l.tickType==="Flash"||l.tickType==="Redpoint");k.long=p>=5;k.classic=routeInList(r,"state_classics")||routeInList(r,"fifty");var lt=String(r.name||"").replace(/^the\s+/i,"").normalize("NFD").charAt(0).toUpperCase();if(/[A-Z]/.test(lt))k.letter=lt;var gk=c==="top-rope"?"toprope":c;if(CH_GRADED[gk]){var n=gradeNumFor(r.grade,gk);if(n!=null)k.grade={disc:gk,n:n,grade:displayGrade(r)||String(r.grade)};}return k;}
 /* The Saturday of the weekend a "YYYY-MM-DD" day falls on; null for a weekday. Worked in UTC, so the device's time zone cannot move the day. */
 function _weekendOf(day){var t=Date.parse(day+"T00:00:00Z");if(isNaN(t))return null;var w=new Date(t).getUTCDay();return w===6?day:w===0?new Date(t-864e5).toISOString().slice(0,10):null;}
 /* UNFINISHED BUSINESS: a climb logged and not finished, then finished on a LATER day. `done` counts the ones whose first finish falls in `year` (any year without one); `open` the climbs tried and never finished. */

@@ -1,5 +1,6 @@
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
+import { isCompletedTick } from "./ticks.js";
 import { milesBetween } from "./geo.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { tx } from "./tapWords.js";
@@ -8,7 +9,7 @@ import { clickable } from "./clickable";
 import { useState } from "react";
 import { useWideScreen } from "./wideLayout.js";
 import { useLeaderboard, useTopClimbs, useAreaPath, dbRouteToCamel, useVerifiedUsers, useCragRegular, useMyZip, usePartnerRowsByIds, useMatchObjectivesOfUsers, usePartnerAreasOfUsers, useReliabilityOf } from "./db";
-import { C, CAT, summitedLog, ME, MOUNTAINS, NONCOMPLETION_TICKS, ROUTES, catOf, haveMyLoc, inArea, lbRowName, pubName, routeAscentFt, seedHistoryFor, uDistMi, uDistMiUnitLong, uElev } from "../ClimbMatchCore.jsx";
+import { C, CAT, summitedLog, ME, MOUNTAINS, ROUTES, catOf, haveMyLoc, inArea, lbRowName, pubName, routeAscentFt, seedHistoryFor, uDistMi, uDistMiUnitLong, uElev } from "../ClimbMatchCore.jsx";
 import Av from "../src/components/Av.tsx";
 import ActionIcon from "../src/components/ActionIcon.tsx";
 import EmptyDrawing from "../src/components/EmptyDrawing.tsx";
@@ -46,13 +47,12 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
   const PEAK=["mountaineering","alpine","scrambling"];
   // Mirrors leaderboard() (0323) for the signed-out demo board: a conditions report is not a climb,
   // a Project is not a send, vert counts the climbs you finished, and a route scores its best log.
-  const NOT_SENT=NONCOMPLETION_TICKS.concat(["Project"]);
   const meStats=(()=>{
     const oneYrAgo=Date.now()-365*86400000;
     const rOf=l=>(routeById?routeById(l.routeId):ROUTES.find(x=>x.id===l.routeId));
     const climbs=(logs||[]).filter(l=>l.tickType!=="Conditions");
     const yrLogs=climbs.filter(l=>l.date&&new Date(l.date).getTime()>=oneYrAgo);
-    const vertYr=yrLogs.filter(l=>NOT_SENT.indexOf(l.tickType)<0).reduce((s,l)=>{const r=rOf(l);return s+(r?(routeAscentFt(r)||r.routeFt||0):0);},0);
+    const vertYr=yrLogs.filter(l=>isCompletedTick(l.tickType,l.stars)).reduce((s,l)=>{const r=rOf(l);return s+(r?(routeAscentFt(r)||r.routeFt||0):0);},0);
     const daysYr=new Set(yrLogs.map(l=>l.date)).size;
     const onsightRock={life:0,yr:0},onsightBoulder={life:0,yr:0};const onsightSplit={sport:{life:0,yr:0},trad:{life:0,yr:0}};
     const peaks={life:0,yr:0};const sends={};const classicIds=new Set();
@@ -71,7 +71,7 @@ export default function Leaderboards({meLive,onView,onClimb,logs,connections,sho
         // combined `rock` one the "All" board and the legacy `rock` scope still read.
         if(cat==="trad"||cat==="sport"){const ob=onsightSplit[cat];ob.life++;if(recent)ob.yr++;}
       }
-      if(NOT_SENT.indexOf(l.tickType)>=0)return;
+      if(!isCompletedTick(l.tickType,l.stars))return;
       if(r.classic)classicIds.add(r.id);
       if(summitedLog(l)&&PEAK.includes(r.discipline)){peaks.life++;if(recent)peaks.yr++;}
       const cat=catOf(r);const bucketKey=(cat==="trad"||cat==="sport")?"rock":cat;

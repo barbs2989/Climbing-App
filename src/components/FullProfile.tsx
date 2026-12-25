@@ -1,3 +1,4 @@
+import { NOT_A_COMPLETION } from "../../lib/ticks.js";
 import { milesBetween } from "../../lib/geo.js";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { BTN_SECONDARY, SOLID_FILL } from "../../lib/buttonStyles.js";
@@ -138,12 +139,11 @@ export interface ProfileClimber {
    grade does not parse, adds nothing -- so this can only understate. Mountaineering and scrambling are walk-ups graded by
    class, which says nothing about a climber's level, so they are left out. */
 const LOGGED_CATS=["sport","trad","toprope","bouldering","alpine","ice","mixed","aid"];
-const NOT_LED: Record<string, 1>={Attempt:1,"Turned around":1,Fell:1,Hung:1,Project:1,Conditions:1,Follow:1};
 export interface LoggedHardest { k: string; label: string; grade: string; n: number }
 export function loggedHardest(logs: ReadonlyArray<LogRow>, routeById?: (id: string | number) => ProfileRoute | null | undefined): LoggedHardest[] {
   const by: Record<string, { best: number; grade: string; ids: Record<string, 1> }> = {};
   (logs||[]).forEach(l=>{
-    const t=String(l.tickType||"");if(NOT_LED[t])return;
+    const t=String(l.tickType||"");if(t==="Follow"||NOT_A_COMPLETION.includes(t))return;
     const r=routeById?routeById(l.routeId):null;if(!r)return;
     const c=catOf(r);if(LOGGED_CATS.indexOf(c)<0)return;
     if(t==="Top-rope"&&c!=="toprope")return;
