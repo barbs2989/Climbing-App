@@ -142,7 +142,7 @@ Four functions do the real work; everything else is UI around them. The code is 
   `eslint-suppressions.json`, and lint fails if one reappears.
 - When adding a feature, follow the existing pattern: read and write through `lib/db.js`, add `useState` in `App`, and add a `tab===...`/sub-view branch in the render tree. Match the dense, inline-style formatting of surrounding code.
 - Styling is always inline `style={{...}}` referencing the `C` palette — do not introduce CSS files or a styling library.
-- To persist anything, use the existing `lib/db.js`/`lib/supabase.js` patterns (e.g. `submitContribution`) rather than writing new ad-hoc persistence.
+- To persist anything, use the existing `lib/db.js`/`lib/supabase.js` patterns (e.g. `submitContribution`) rather than writing new ad-hoc persistence, and make the call from `save({ apply, send, done, undo, couldnt })` in `App` (`saveChange` in `lib/save.js` elsewhere), which undoes it and says so when it fails.
 
 ### Data work: the rules that apply every time
 

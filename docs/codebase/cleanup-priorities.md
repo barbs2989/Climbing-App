@@ -25,31 +25,14 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
 4. Done 2026-12-24 (the instructions every session starts from).
 5. Done 2026-12-24 (the retired scripts that could still write stop at their first line; the listed leftovers are gone).
 6. Done 2026-12-24 (the sample climbers, crews and groups are out of the code, with the switch that turned them on).
+7. Done 2026-12-24 (every save in `ClimbMatch.jsx` goes through one helper, `lib/save.js`; components still carry their own).
 
-What is left is the projects: one way to save, one home for each rule, one tool for deleting or merging a
+What is left is the projects: one home for each rule, one tool for deleting or merging a
 place, one skeleton for a data job. The largest job, breaking up `App`, is last and needs your decision.
 
 ---
 
 ## Group 2: worth a project each
-
-### 7. One way to save, and one way to say a save failed
-
-Almost every button that saves something is written by hand: change the screen, send to the server, and if
-that fails put the screen back and show a message. In `ClimbMatch.jsx` alone there are 160 failure handlers;
-30 of them do nothing at all, and the "Couldn't…" messages come in 78 different wordings (94 messages in all).
-Across the app, 71 failure handlers do nothing (only 6 say why) and 79 empty catch blocks carry no
-explanation. The copies do not agree on how a failure is detected: the pace save on the profile checks for a
-returned error but not a thrown one, while most handlers in `App` do the reverse.
-
-**Why it matters:** this is where "I saved it and it's gone" comes from. Most copies are right; the problem is
-that each new one has to be right again by hand. Two that were not were fixed on 2026-12-24.
-**Done looks like:** one small helper that every save goes through: it applies the change, sends it, undoes it
-on failure, and shows one consistent message. `lib/inflight.js` (added 2026-12-17 to stop double-taps filing
-twice) shows the shape: one wrapper at the place the write is made, used by 25 inserts.
-**Size:** medium; one screen at a time. **Risk:** medium (touches every save). **Can start now.**
-**Note item:** Give the app one save helper (apply the change, send it, undo and say so if it fails) and move
-the saves in `ClimbMatch.jsx` onto it one screen at a time, starting with crews.
 
 ### 8. One home for each rule and fact
 

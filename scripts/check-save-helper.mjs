@@ -41,7 +41,7 @@ eq(saveFailedText("save that", null), "Couldn’t save that — try again.", "a 
 }
 
 const MUST = ["createCrew", "dbAddCrewMember", "removeCrewMember", "updateCrewMemberStatus", "deleteCrewRow", "updateCrewRow", "ackCrewDay", "unackCrewDay", "rankCrewDay", "proposeCrewDay", "unproposeCrewDay", "setMyFloatFiling", "setPastCrewState", "markCrewSafetyReady", "handOverCrew", "withdrawCrewInvite", "withdrawCrewJoinRequest", "voteRemoveCrewMember", "unvoteRemoveCrewMember", "shareCrewItinerary", "saveItineraryRow", "sendCrewMessage", "sendDirectMessage", "sendConnectionRequest", "respondToConnection", "withdrawConnectionRequest"];
-const BY_HAND_MAX = 83;
+const BY_HAND_MAX = 17;
 const src = fs.readFileSync("ClimbMatch.jsx", "utf8");
 const seen = new Map(MUST.map((n) => [n, 0]));
 const byHand = [];

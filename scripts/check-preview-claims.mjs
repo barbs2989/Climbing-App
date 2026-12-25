@@ -12,13 +12,14 @@
 // this device until they sign in: both are true in the finished app. What it may not do is describe
 // the app itself as unfinished -- "this preview", "(simulated)", "Demo crew", "only for now".
 //
-// HOW IT READS A TOAST. Every call to showToast / notify / toast / onToast / say in the app sources,
+// HOW IT READS A TOAST. Every call to showToast / notify / toast / onToast / say / save (lib/save.js) in the app sources,
 // its argument read by STRING-AWARE paren balancing, never a character window: these files pack
 // whole screens onto one physical line of 20,000+ characters.
 //
 // THE JOIN-REQUESTS HEADING check is kept from the previous rule, because it is not about preview
 // wording: since 0178 the section lists real requests (which write) beside seed ones (which do
 // not), so the heading must state what the section holds rather than promise what approving does.
+import { blankComments } from "./lib/blank-comments.mjs";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -36,7 +37,7 @@ const dead = (m) => { console.error("\ncheck:preview-claims BROKEN — " + m + "
 // true signed-out caveat -- and not "demo" alone, which is also a climbing word ("demo day").
 const PREVIEW_TALK = /\bthis preview\b|\bin preview\b|\bpreview mode\b|\bsimulat(ed|ion)\b|\(demo\)|\bdemo (crew|profile|mode|account)\b|\bleft the demo\b|\bonly for now\b|\b(isn|aren)[’']t live\b|\bswitched on yet\b|\bexample climbers?\b|\bnot (wired|hooked) up\b/i;
 
-const CALL = /\b(showToast|notify|toast|onToast|say)\s*\(/g;
+const CALL = /\b(showToast|notify|toast|onToast|say|save|saveChange)\s*\(/g;
 const argAt = (s, from) => {
   let d = 1, i = from, q = null;
   for (; i < s.length && d > 0; i++) {
@@ -52,7 +53,8 @@ const perFile = {};
 let calls = 0;
 let mainSrc = "";
 for (const rel of APP) {
-  const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
+  // comments blanked: an apostrophe in one ("0257's") reads as an open quote to argAt, which then runs on
+  const src = blankComments(fs.readFileSync(path.join(ROOT, rel), "utf8"));
   // The join-requests heading moved into CrewRequestsView (PR61): the anchor reads App stitched.
   if (rel === "ClimbMatch.jsx") mainSrc = readAppFile(path.join(ROOT, rel));
   let m, n = 0;
