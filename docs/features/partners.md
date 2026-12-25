@@ -102,8 +102,12 @@
   *Trad skills · self-reported* block (`src/components/DisciplineSkills.tsx`) showing up to three of the skills saved on their
   profile, and *+N more* opens the rest. Which skills belong to which discipline, and in what order, is `DISCIPLINE_SKILLS` in
   `lib/disciplineSkills.js`. They come from one read for the cards on screen (`usePartnerSkills`), made only once a discipline is
-  picked; unread draws nothing and a failed read says so, never *None listed yet*. It filters and scores nothing. A climber the search
+  picked; unread draws nothing and a failed read says so, never *None listed yet*. It scores nothing. A climber the search
   found who does not list the discipline and has none of its skills gets no block.
+- **Filter by skill** (owner, 2026-12-24, from a mockup): under *Filters*, after Experience, the picked discipline's skills are buttons
+  (`src/components/SkillFilter.tsx`; on a route's Find tab, that route's own). A climber must list EVERY one picked, and the panel says
+  climbers who haven't listed them are hidden. The picked ones lead each card's skills. Changing discipline clears the picks; *Any
+  discipline* has none to offer. Signed in only. A read still loading says *Checking skills…*, and a failed one leaves the list whole and says so.
 - **On a route's Find tab, the skills THAT route asks for** (owner, 2026-12-24): the same block reads *Skills for this route*, from the
   route's Partner requirements (`requiredSkillKeys` in `lib/requiredSkills.js`), shown without picking anything. A route that names
   fewer than two the app can read uses its discipline's list, and a different Discipline picked in the filters uses that one's.
