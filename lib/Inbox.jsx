@@ -3,7 +3,7 @@
 import { tx } from "./tapWords.js";
 import { clickable } from "./clickable";
 import { searchMatches } from "./search";
-import { useProfilesByIds, useMessageSearch } from "./db";
+import { useProfilesByIds, useMessageSearch, useCrewLastMessages } from "./db";
 import { useEffect, useRef, useState } from "react";
 import { dayText, C, DLOCALE, FALLBACK_AV, ME, ROUTES, SZ5, crewPlace, crewSize, localYmd, onImgErr, pubFirst, pubName } from "../ClimbMatchCore.jsx";
 import { photoThumb } from "./photoThumb";
@@ -87,7 +87,13 @@ export default function Inbox({restrictedIds,dmUnavailable,crewUnavailable,dmLoa
      loading, and a failed names read is a failed read, not an empty inbox. */
   const _dmUnnamed=_realDmIds.some(id=>!(dmProfilesQ.data||[]).some(p=>p.id===id));
   const dmNamesLoading=_dmUnnamed&&dmProfilesQ.isLoading;const dmNamesUnavailable=_dmUnnamed&&dmProfilesQ.isError;
-  const dmThreads=dmIds.map(id=>{const c=/^\d+$/.test(id)?(+id===0?ME:null):((dmProfilesQ.data||[]).find(p=>p.id===id));const arr=msgs[id]||[];return c?{c:c,last:arr[arr.length-1]}:null;}).filter(Boolean).sort((a,b)=>((b.last&&b.last.ts)||0)-((a.last&&a.last.ts)||0));  const crewThreads=(crews||[]).map(cr=>{/* ONE place, a route or an area (0302): the thread is named for either. */const r=(placeOf?placeOf(cr):crewPlace(cr,{}))||{};const arr=(crewMsgs&&crewMsgs[cr.id])||[];const st=stageOf?stageOf(cr):null;return {cr:cr,r:r,last:arr.length?arr[arr.length-1]:null,count:arr.length,un:(crewUnread&&crewUnread[cr.id])||0,active:_activeSet.has(cr),st:st,date:(st&&st.agreed)||null};}).filter(t=>t.count||t.un||(t.active&&!(t.date&&t.date<today))).sort((a,b)=>(b.un-a.un)||(((b.last&&b.last.ts)||0)-((a.last&&a.last.ts)||0)));
+  const dmThreads=dmIds.map(id=>{const c=/^\d+$/.test(id)?(+id===0?ME:null):((dmProfilesQ.data||[]).find(p=>p.id===id));const arr=msgs[id]||[];return c?{c:c,last:arr[arr.length-1]}:null;}).filter(Boolean).sort((a,b)=>((b.last&&b.last.ts)||0)-((a.last&&a.last.ts)||0));
+  /* A CREW'S LAST MESSAGE, READ FROM THE DATABASE when its chat has not been opened this visit (walk 2026-12-25): without it a past
+     crew left this list the moment its chat was read, so the one place to write to people you had climbed with was gone. A message
+     loaded on this device wins; one at or before a Delete stays deleted. */
+  const crewLastQ=useCrewLastMessages(uid?(crews||[]).map(cr=>cr._dbId):[]);
+  const crewLastOf=function(cr){const m=cr._dbId&&crewLastQ.data?crewLastQ.data[cr._dbId]:null;if(!m)return null;const ts=+new Date(m.created_at);if(convo.clearedBefore&&ts<=convo.clearedBefore(crewKey(cr.id)))return null;return {from:m.user_id===uid?"me":m.user_id,text:m.body||"",image:m.image_url||undefined,videoPath:m.video_path||undefined,ts};};
+  const crewThreads=(crews||[]).map(cr=>{/* ONE place, a route or an area (0302): the thread is named for either. */const r=(placeOf?placeOf(cr):crewPlace(cr,{}))||{};const arr=(crewMsgs&&crewMsgs[cr.id])||[];const st=stageOf?stageOf(cr):null;return {cr:cr,r:r,last:arr.length?arr[arr.length-1]:crewLastOf(cr),count:arr.length,un:(crewUnread&&crewUnread[cr.id])||0,active:_activeSet.has(cr),st:st,date:(st&&st.agreed)||null};}).filter(t=>t.count||t.last||t.un||(t.active&&!(t.date&&t.date<today))).sort((a,b)=>(b.un-a.un)||(((b.last&&b.last.ts)||0)-((a.last&&a.last.ts)||0)));
   /* What onAct needs to know about a thread: which one (key), whose (name, c / dbId) and its newest message's
      time — Delete hides up to exactly that message, Archive lasts until a newer one. */
   /* COMING UP: a crew still ahead -- not past its day, not filed away (activeCrews). */
@@ -177,11 +183,11 @@ export default function Inbox({restrictedIds,dmUnavailable,crewUnavailable,dmLoa
         const draw=x=>x.kind==="dm"?dmRow(x.t):x.kind==="crew"?crewRow(x.t):eventRow(x.ev);
         const archL=[].concat(showDm?dmArch.filter(dmShown).map(t=>({kind:"dm",t:t})):[],showCrew?crewArch.filter(crewShown).map(t=>({kind:"crew",t:t})):[]).sort((a,b)=>lastTs(b.t)-lastTs(a.t));
         const reqShown=showDm&&reqT.length;const startShown=showDm&&friendsNoDM.length&&!msgQ.trim();
-        const dmBad=showDm&&(dmUnavailable||dmNamesUnavailable),dmWait=showDm&&(dmLoading||dmNamesLoading)&&!dmBad;
+        const dmBad=showDm&&(dmUnavailable||dmNamesUnavailable),dmWait=((showDm&&(dmLoading||dmNamesLoading))||(showCrew&&crewLastQ.isLoading))&&!dmBad;/* a failed read of the crews' last messages is not "No chats yet" either */const crewLastUnavailable=showCrew&&crewLastQ.isError;
         return <div>
           {reqShown?<button type="button" aria-haspopup="dialog" onClick={()=>setReqOpen(true)} aria-label={"Message requests, "+reqT.length} style={{display:"flex",alignItems:"center",gap:12,width:"100%",minHeight:52,marginBottom:12,padding:"8px 12px",background:C.card,border:"1px solid "+C.border,borderRadius:8,color:C.text,cursor:"pointer",textAlign:"left"}}><ActionIcon name="chat" size={20} color={C.blue}/><span style={{flex:1,fontSize:14,fontWeight:700}}>Message requests</span><span style={{minWidth:20,height:20,borderRadius:10,background:C.actionSolid,color:C.onSolid,fontSize:11.5,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center",padding:"0 8px"}}>{reqT.length}</span><span aria-hidden="true" style={{color:C.textMuted,fontSize:16}}>›</span></button>:null}
           {reqOpen&&reqT.length?<ListPage zIndex={1150} title={"Message requests ("+reqT.length+")"} onClose={()=>setReqOpen(false)} intro={<div style={{fontSize:12.5,color:C.textMuted,lineHeight:1.5,marginBottom:10}}>{"From climbers you aren’t friends with. Open one to read it, then accept it into your chats or decline it. Settings › Privacy & safety chooses who lands here."}</div>}>{reqT.map(reqRow)}</ListPage>:null}
-          {showCrew&&crewUnavailable?<div style={{fontSize:12.5,color:C.textMuted,lineHeight:1.6,padding:"8px 0 12px"}}>Couldn’t check your crew chats for new messages — the counts here may be behind until the connection returns.</div>:null}
+          {showCrew&&(crewUnavailable||crewLastUnavailable)?<div style={{fontSize:12.5,color:C.textMuted,lineHeight:1.6,padding:"8px 0 12px"}}>Couldn’t check your crew chats for new messages — the counts here may be behind until the connection returns.</div>:null}
           {(soon.length||rest.length)?hint:null}
           {soon.length&&!msgQ.trim()?<section aria-label="Coming up" style={{marginBottom:14}}><div style={lbl}>Coming up</div><div className="cm-stagger" style={{display:"flex",flexDirection:"column",gap:8}}>{soon.map(draw)}</div></section>:null}
           {(msgQ.trim()?soon.length+rest.length:rest.length)?<section aria-label="Chats">{(soon.length||msgQ.trim())?<div style={lbl}>Chats</div>:null}<div className="cm-stagger" style={{display:"flex",flexDirection:"column",gap:8}}>{(msgQ.trim()?soon.concat(rest):rest).map(draw)}</div></section>:null}
