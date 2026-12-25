@@ -3,7 +3,7 @@ import { C, CRAG_CATS, shortDate } from "../ClimbMatchCore.jsx";
 import { useGpsSubmissionQueue, reviewGpsSubmission } from "./db.js";
 import WalkInMap, { walkInPts } from "./WalkInMap";
 import { fmtTrailLen, trailLenM } from "./TrailDrawMap";
-import LoadingRows from "../src/components/LoadingRows.tsx";
+import ListState from "../src/components/ListState.tsx";
 
 // THE OWNER'S GPS QUEUE (0397). A recorded track or a traced trail to a crag (Add the trail, #2532)
 // was filed to gps_submissions and then waited for an approver that no screen offered, so none ever
@@ -60,8 +60,9 @@ function SubmissionCard({ r, notify, onOpenRoute }) {
 // Gated on useIsAdmin by the caller, as the other queues are; the functions refuse a non-admin by themselves.
 export function GpsSubmissionQueue({ notify, onOpenRoute }) {
   const { data, isLoading, error } = useGpsSubmissionQueue(true);
-  if (isLoading) return <LoadingRows C={C} label="Loading trails…" style={{ padding: "12px 2px" }} />;
-  if (error) return <div style={{ fontSize: 12.5, color: C.red, padding: "12px 2px" }}>{"Couldn't load the trails — " + ((error && error.message) || "try again") + ". Do not read this as 'nothing waiting'."}</div>;
-  if (!data || !data.length) return <div style={{ fontSize: 12.5, color: C.textMuted, padding: "12px 2px" }}>No trails or tracks waiting.</div>;
-  return <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>{data.map((r) => <SubmissionCard key={r.id} r={r} notify={notify} onOpenRoute={onOpenRoute} />)}</div>;
+  return <ListState C={C} loading={isLoading} loadingLabel="Loading trails…" style={{ padding: "12px 2px" }}
+    failed={!!error} whenFailed={<div style={{ fontSize: 12.5, color: C.red, padding: "12px 2px" }}>{"Couldn't load the trails — " + ((error && error.message) || "try again") + ". Do not read this as 'nothing waiting'."}</div>}
+    empty={!data || !data.length} whenEmpty={<div style={{ fontSize: 12.5, color: C.textMuted, padding: "12px 2px" }}>No trails or tracks waiting.</div>}>
+    {() => <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>{data.map((r) => <SubmissionCard key={r.id} r={r} notify={notify} onOpenRoute={onOpenRoute} />)}</div>}
+  </ListState>;
 }

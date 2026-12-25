@@ -1,3 +1,4 @@
+import ListState from "./ListState.tsx";
 import { noteBox } from "../../lib/accents.js";
 import { tx } from "../../lib/tapWords.js";
 import { dayText, C, catOf, ROUTE_GAP, DLOCALE, uTemp, uPrecip, uWind, RSL as SL, uTempN, uWindN, uImp } from "../../ClimbMatchCore.jsx";
@@ -330,15 +331,15 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
     {sec("Shade map",<div style={condBox}>{shadeAt!=null?<ShadeMap lat={lat} lng={lng} rise={day.sun.rise} set={day.sun.set} at0={shadeAt} dayKey={day.date} clock={function(u){return clockAt(score,u);}} C={C}/>:<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.5}}>The forecast has no sunrise and sunset for this day, so the shade can’t be drawn.</div>}</div>)}
     {/* ASPECT & SUN right under the shade map (owner, 2026-12-16: "Aspect and sun needs to be near shade map"): which way the wall faces, beside the shade the terrain casts on it. */}{aspectEl?<div style={{marginTop:ROUTE_GAP}}>{aspectEl}</div>:null}
     {sec("Air quality",<div style={condBox}>
-      {!aq?<LoadingRows C={C} label="Loading air quality…"/>:aq.error?<div><div style={{fontSize:12.5,color:C.amber,lineHeight:1.5,marginBottom:8}}>Couldn’t load air quality, so smoke is not measured. This is not a clean-air reading.</div><button onClick={function(){setAqTries(aqTries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>:<div>
+      <ListState C={C} loading={!aq} loadingLabel="Loading air quality…" failed={!!aq && !!aq.error} failedStyle={{ marginBottom: 8 }} whenFailed="Couldn’t load air quality, so smoke is not measured. This is not a clean-air reading." onRetry={function(){setAqTries(aqTries+1);}} retryStyle={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}} empty={false} whenEmpty={null}>{() => <div>
         {condRow("Now",aqNow!=null?"AQI "+Math.round(aqNow)+" · "+(aqCat as {label: string}).label:"Not measured",aqNow!=null?aqiTone(aqNow):C.textMuted)}
         {condRow(dayI===0?"Worst today":"Worst "+dayName(day,dayI),day.aqiMax!=null?"AQI "+Math.round(day.aqiMax)+" · "+(dayAqCat as {label: string}).label:"No air-quality forecast this far ahead",day.aqiMax!=null?aqiTone(day.aqiMax):C.textMuted)}
         {cur&&cur.pm25!=null?condRow("Fine smoke",Math.round(cur.pm25)+" µg/m³ of PM2.5 now"):null}
         <div style={condNote}>{"Above AQI "+score.aqLimits[0]+" the score is held to 2 ★, above "+score.aqLimits[1]+" to 1 ★ — smoke makes hard breathing the day’s real hazard."+(cp.aq?" (Your air-quality setting.)":"")}</div>
-      </div>}
+      </div>}</ListState>
     </div>)}
     {/* "Climate by month", not "Season": this is the climber's OWN best months from five years of weather, and the route's stated season has its one SEASON section right under it (owner note 2026-11-25; beside it since owner, 2026-12-16: "Climate by month needs to be near season"). */}{sec("Climate by month",<div style={condBox}>
-      {!clim?<LoadingRows C={C} label="Loading the climate history…"/>:clim.error?<div><div style={{fontSize:12.5,color:C.amber,lineHeight:1.5,marginBottom:8}}>Couldn’t load the climate history for this crag. This says nothing about its season.</div><button onClick={function(){setClimTries(climTries+1);}} style={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Try again</button></div>:<SeasonChart clim={clim.data as ScoreClimate} band={score.band}/>}
+      <ListState C={C} loading={!clim} loadingLabel="Loading the climate history…" failed={!!clim && !!clim.error} failedStyle={{ marginBottom: 8 }} whenFailed="Couldn’t load the climate history for this crag. This says nothing about its season." onRetry={function(){setClimTries(climTries+1);}} retryStyle={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:12.5,fontWeight:700,cursor:"pointer"}} empty={false} whenEmpty={null}>{() => clim && <SeasonChart clim={clim.data as ScoreClimate} band={score.band}/>}</ListState>
     </div>)}
     {seasonEl?<div style={{marginTop:ROUTE_GAP}}>{seasonEl}</div>:null}
   </div>;

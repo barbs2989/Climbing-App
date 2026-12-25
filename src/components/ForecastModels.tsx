@@ -1,3 +1,4 @@
+import ListState from "./ListState.tsx";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { C, uTemp, uWind, uPrecip, uElev, uSnowfall } from "../../ClimbMatchCore.jsx";
@@ -5,7 +6,6 @@ import { BOX, MUTED, RETRY } from "../../lib/alpineConditionsShared.js";
 import { MODEL_LABELS } from "../../lib/forecast.js";
 import { LIMITS, modelMiddle, spreadOfRows } from "../../lib/alpineConditions.js";
 import { clockHr } from "../../lib/HourTiles.jsx";
-import LoadingRows from "./LoadingRows.tsx";
 import Chevron from "./Chevron.tsx";
 import ActionIcon from "./ActionIcon.tsx";
 import ReadAtSwitch from "./ReadAtSwitch.tsx";
@@ -181,10 +181,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
     {head}
     {pick}
     {whereLine}
-    {state === "loading" ? <LoadingRows C={C} label="Loading the other forecast models…"/>
-      : state === "error" ? <div><div style={MUTED}>Couldn’t load the other forecast models, so this says nothing about whether they agree.</div><button onClick={onRetry} style={RETRY}>Try again</button></div>
-      : !rows.length ? <div style={MUTED}>The other forecast models don’t reach this day, so there is nothing to compare it with.</div>
-      : <div>
+    <ListState C={C} loading={state === "loading"} loadingLabel="Loading the other forecast models…" failed={state === "error"} whenFailed={<div style={MUTED}>Couldn’t load the other forecast models, so this says nothing about whether they agree.</div>} onRetry={onRetry} retryStyle={RETRY} empty={!rows.length} whenEmpty={<div style={MUTED}>The other forecast models don’t reach this day, so there is nothing to compare it with.</div>}>{() => <div>
         {ens ? <Confidence e={ens} shown={shown} split={split} mSplit={mSplit} /> : null}
         <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
           <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model’s day, read at " + where}</caption>
@@ -216,6 +213,6 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
         {showFl ? <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 6 }}>
           {(atMid ? "Read partway up, not at the top: the flags above are still read at the top, and so is the card’s printed forecast, so the “This forecast” row is left out here. " : "") + "Close together: the forecast is likely to hold. Split: plan for the worse one." + (anyOut ? " Dimmed: outside the middle row." : "") + (noGust || noFl ? " A dash: that model does not publish " + (noGust && noFl ? "gusts or a freezing level" : noGust ? "gusts" : "a freezing level") + "." : "")}
         </div> : null}
-      </div>}
+      </div>}</ListState>
   </div>;
 }
