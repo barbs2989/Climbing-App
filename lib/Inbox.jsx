@@ -16,19 +16,19 @@ import ActionIcon from "../src/components/ActionIcon.tsx";
 import EmptyDrawing from "../src/components/EmptyDrawing.tsx";
 import { POP_BACK } from "./popupChrome.js";
 import ListPage, { ListPageEmpty } from "../src/components/ListPage.tsx";
-import { HEAD_H, ZOOM } from "./wideLayout.js";
+import { HEAD_H, MSG_LIST_W, ZOOM } from "./wideLayout.js";
 import { dmKey, crewKey, MUTE_CHOICES } from "./conversationState.js";
 import { usePaneTop } from "./usePaneTop.js";
 import { previewText, PREVIEW_LINE, isMessageRequest } from "./chatPreview.js";
 
 /* `pane` is the desktop website's placement (lib/wideLayout.js): "side" is the LEFT PANE of the
-   two-pane Messages page — a 280px column at the page column's left edge, the open conversation
+   two-pane Messages page — a MSG_LIST_W column at the page block's left edge, the open conversation
    drawn to its right — and "drop" is the drop-down under the top bar's chat icon, whose header
    opens the two-pane page (onExpand). Absent on a phone: the full-screen view, as before.
    Both are drawn at the website's ZOOM (owner 2026-11-04) like the page beside them; being fixed,
    each zooms ITSELF, so its own top/left/width are written divided by ZOOM. */
 const PANE_STYLE={
-  side:{zoom:ZOOM,position:"fixed",top:HEAD_H/ZOOM,bottom:0,left:"calc(var(--cm-col-left) / "+ZOOM+")",width:280/ZOOM,background:C.bg,zIndex:35,overflowY:"auto",overscrollBehavior:"contain",borderRight:"1px solid "+C.border,borderLeft:"1px solid "+C.border,boxSizing:"border-box"},
+  side:{zoom:ZOOM,position:"fixed",top:HEAD_H/ZOOM,bottom:0,left:"calc(var(--cm-wide-left) / "+ZOOM+")",width:MSG_LIST_W/ZOOM,background:C.bg,zIndex:35,overflowY:"auto",overscrollBehavior:"contain",borderRight:"1px solid "+C.border,borderLeft:"1px solid "+C.border,boxSizing:"border-box"},
   drop:{zoom:ZOOM,position:"fixed",top:70/ZOOM,right:"calc(var(--cm-shell-right) / "+ZOOM+")",width:400/ZOOM,maxHeight:"calc((100vh - 90px) / "+ZOOM+")",background:C.surface,zIndex:1450,overflowY:"auto",overscrollBehavior:"contain",border:"1px solid "+C.border,borderRadius:14,boxShadow:"0 18px 50px rgba(0,0,0,0.6)",boxSizing:"border-box"},
 };
 /* MANAGING A CONVERSATION (0422, owner 2026-11-14: "audit what Facebook does — blocking, mute, mark as unread,
@@ -58,7 +58,7 @@ function ThreadMenu({d,convo,onAct,unreadish,restricted,onDone}){
 }
 /* No conversation state given (a guard rendering the inbox alone): every thread is plain, and the actions do nothing. */
 const NO_CONVO={isArchived:()=>false,isMuted:()=>false,isMarkedUnread:()=>false,isAccepted:()=>false};
-export default function Inbox({restrictedIds,dmUnavailable,crewUnavailable,dmLoading,msgs,crews,crewMsgs,connections,onOpenDM,onOpenCrew,onClose,onAct:_onAct,convo:_convo,msgFrom,crewUnread,dmUnread,placeOf,routeById,pane,onExpand,onDismiss,activeCrews,stageOf,memberOf,events,onOpenEvent,uid,hiddenIds,onOpenSearchHit}){
+export default function Inbox({restrictedIds,dmUnavailable,crewUnavailable,dmLoading,msgs,crews,crewMsgs,connections,onOpenDM,onOpenCrew,onClose,onAct:_onAct,convo:_convo,msgFrom,crewUnread,dmUnread,placeOf,routeById,pane,onExpand,onDismiss,activeCrews,stageOf,memberOf,events,onOpenEvent,uid,hiddenIds,onOpenSearchHit,openKey}){
   /* The drop-down leaves on a click outside it or Esc, as a website's menus do. The chat icon that
      opens it is not "outside": it toggles the drop-down itself. */
   const rootRef=useRef(null);
@@ -116,7 +116,10 @@ export default function Inbox({restrictedIds,dmUnavailable,crewUnavailable,dmLoa
      a dot and counts once, until the thread is opened. */
   const Thread=function(d,nu,open,body,restricted){
     const muted=convo.isMuted(d.key),marked=convo.isMarkedUnread(d.key),unreadish=nu>0||marked;
-    return <SwipeRow hover key={d.key} onDelete={()=>onAct("delete",d)} onArchive={d.archived?undefined:()=>onAct("archive",d)}><div style={row}><div style={rowTop}>
+    /* No `hover` on the SwipeRow: its Archive / Delete column kept ~156px beside every row on the website, which left a
+       name one letter wide (owner 2026-12-24, "you can't see what is what"). The row's own ⋯ does both. */
+    const here=openKey!=null&&d.key===openKey;/* the chat open beside the list on the website: outlined, not filled, since its climb line is blue text */
+    return <SwipeRow key={d.key} onDelete={()=>onAct("delete",d)} onArchive={d.archived?undefined:()=>onAct("archive",d)}><div aria-current={here?"true":undefined} style={here?{...row,border:"1px solid "+C.blue,boxShadow:"inset 0 0 0 1px "+C.blue}:row}><div style={rowTop}>
       <div {...clickable(function(){/* a chat opened from the Archived chats page lands under it otherwise */setArchOpen(false);open();})} style={SZ5}>{body(unreadish)}</div>
       {muted?<span role="img" aria-label="Muted" style={{display:"inline-flex",flexShrink:0}}><ActionIcon name="bell-off" size={14} color={C.textMuted}/></span>:null}
       {nu>0?<span aria-label={nu+" unread"} style={{flexShrink:0,minWidth:18,height:18,borderRadius:9,background:muted?C.border:C.actionSolid,color:muted?C.textSub:C.onSolid,fontSize:11,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center",padding:"0 4px"}}>{nu}</span>:marked?<span role="img" aria-label="Marked unread" style={{flexShrink:0,width:10,height:10,borderRadius:5,background:muted?C.textMuted:C.actionSolid}}/>:null}
