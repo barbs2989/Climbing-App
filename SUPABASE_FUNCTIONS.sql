@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 395 functions, 149 triggers.
+-- Counts: 399 functions, 152 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -65,6 +65,7 @@ CREATE TRIGGER crew_day_acks_default_rank BEFORE INSERT ON public.crew_day_acks 
 CREATE TRIGGER crew_day_acks_settle_day AFTER INSERT OR DELETE OR UPDATE OF date, rank ON public.crew_day_acks FOR EACH ROW EXECUTE FUNCTION crew_settle_day_after_change();
 CREATE TRIGGER crew_email_invites_respect_cap BEFORE INSERT ON public.crew_email_invites FOR EACH ROW EXECUTE FUNCTION crew_email_invites_respect_cap();
 CREATE TRIGGER crew_float_filings_drop_on_leave AFTER DELETE ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_float_filings_drop_on_leave();
+CREATE TRIGGER crew_member_gone AFTER DELETE ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_member_gone();
 CREATE TRIGGER crew_members_demoted AFTER UPDATE OF status ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_member_demoted();
 CREATE TRIGGER crew_members_departed AFTER DELETE ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_member_departed();
 CREATE TRIGGER crew_members_guard_blocked BEFORE INSERT ON public.crew_members FOR EACH ROW EXECUTE FUNCTION guard_crew_invite_not_blocked();
@@ -78,7 +79,9 @@ CREATE TRIGGER crew_removal_votes_drop_stale AFTER DELETE OR UPDATE OF status ON
 CREATE TRIGGER crew_rides_drop_on_leave AFTER DELETE ON public.crew_members FOR EACH ROW EXECUTE FUNCTION crew_rides_drop_on_leave();
 CREATE TRIGGER push_on_crew_member AFTER INSERT OR UPDATE OF status ON public.crew_members FOR EACH ROW EXECUTE FUNCTION push_on_crew_member();
 CREATE TRIGGER crew_reads_server_time BEFORE INSERT OR UPDATE ON public.crew_reads FOR EACH ROW EXECUTE FUNCTION crew_reads_server_time();
+CREATE TRIGGER crew_safety_touched AFTER INSERT OR DELETE OR UPDATE ON public.crew_safety_answers FOR EACH ROW EXECUTE FUNCTION crew_safety_touched();
 CREATE TRIGGER crew_trip_reports_trip_key BEFORE INSERT ON public.crew_trip_reports FOR EACH ROW EXECUTE FUNCTION crew_trip_report_trip_key();
+CREATE TRIGGER crew_disbanded_notice BEFORE DELETE ON public.crews FOR EACH ROW EXECUTE FUNCTION crew_disbanded_notice();
 CREATE TRIGGER crews_a_settle_day BEFORE UPDATE OF dates, agreed_date, date_forced, date_auto ON public.crews FOR EACH ROW EXECUTE FUNCTION crew_settle_day_on_row();
 CREATE TRIGGER crews_creator_joins AFTER INSERT OR UPDATE OF created_by ON public.crews FOR EACH ROW EXECUTE FUNCTION crew_creator_joins();
 CREATE TRIGGER crews_keep_day_while_reportable BEFORE UPDATE OF agreed_date ON public.crews FOR EACH ROW EXECUTE FUNCTION crew_keep_day_while_reportable();
@@ -3431,6 +3434,25 @@ CREATE OR REPLACE FUNCTION public.crew_day_has_come(p_crew uuid, p_day text)
  SET search_path TO 'public', 'pg_temp'
 AS $function$ select case when p_day ~ '^\d{4}-\d{2}-\d{2}$' then public.crew_trip_local_today(p_crew) >= p_day::date else false end $function$;
 
+-- crew_disbanded_notice() · may call: service_role
+CREATE OR REPLACE FUNCTION public.crew_disbanded_notice()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+begin
+  if coalesce(old.agreed_date::text, (select max(d::text) from unnest(old.dates) d), '9999') < (current_date - 1)::text then return old; end if;
+  perform _notify(m.user_id, 'crew_disbanded', 'The ' || push_crew_place(old.id) || ' crew was disbanded',
+                  'The organizer ended it, so this trip is off unless you start your own crew.',
+                  case when old.agreed_date is null then null else jsonb_build_object('date', old.agreed_date) end)
+     from crew_members m where m.crew_id = old.id and m.status = 'confirmed' and m.user_id is distinct from old.created_by;
+  return old;
+exception when others then  -- telling them must never refuse the delete itself
+  raise warning 'crew_disbanded_notice: %', sqlerrm;
+  return old;
+end $function$;
+
 -- crew_email_invites_respect_cap() · may call: service_role
 CREATE OR REPLACE FUNCTION public.crew_email_invites_respect_cap()
  RETURNS trigger
@@ -3570,6 +3592,50 @@ begin
   if old.status is distinct from 'confirmed' then return old; end if;
   perform public.crew_record_departure(old.crew_id, old.user_id);
   return old;
+end $function$;
+
+-- crew_member_gone() · may call: service_role
+CREATE OR REPLACE FUNCTION public.crew_member_gone()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  me uuid := auth.uid();
+  c crews%rowtype;
+  v_items text[];
+begin
+  if old.status is distinct from 'confirmed' then return null; end if;
+  select * into c from crews where id = old.crew_id;
+  if not found then return null; end if;  -- the crew itself went; crew_disbanded_notice tells everyone
+
+  -- The list belongs to the crew: what they added stays, on the organizer's row. What they were BRINGING goes with them.
+  select coalesce(array_agg(g order by i), '{}') into v_items
+    from unnest(old.gear_extras) with ordinality u(g, i)
+   where not exists (select 1 from crew_members m, unnest(m.gear_extras) x where m.crew_id = old.crew_id and lower(x) = lower(g));
+  if cardinality(v_items) > 0 then
+    update crew_members m
+       set gear_extras = m.gear_extras || v_items,
+           gear_wanted = coalesce((select jsonb_object_agg(w.key, w.value) from jsonb_each(old.gear_wanted) w
+                                    where w.key = any (select lower(v) from unnest(v_items) v)), '{}'::jsonb) || m.gear_wanted
+     where m.crew_id = old.crew_id and m.user_id = c.created_by;
+  end if;
+
+  -- A trip that is over is not news.
+  if coalesce(c.agreed_date::text, (select max(d::text) from unnest(c.dates) d), '9999') < (current_date - 1)::text then return null; end if;
+  if me is not null and me <> old.user_id then
+    perform _notify(old.user_id, 'crew_removed', 'You’re no longer on the ' || push_crew_place(c.id) || ' crew',
+                    'Most of the crew agreed to the change.', null);
+  else
+    perform _notify(m.user_id, 'crew_member_left', push_name(old.user_id) || ' left your ' || push_crew_place(c.id) || ' crew',
+                    'Check your party size, gear and rides.', jsonb_build_object('crew', c.id))
+       from crew_members m where m.crew_id = c.id and m.status = 'confirmed' and m.user_id <> old.user_id;
+  end if;
+  return null;
+exception when others then  -- telling the crew must never stop somebody leaving it
+  raise warning 'crew_member_gone: %', sqlerrm;
+  return null;
 end $function$;
 
 -- crew_member_rejoined() · may call: service_role
@@ -3869,6 +3935,48 @@ begin
   on conflict (crew_id, user_id, agreed_date) do update set left_at = now(), removed_by_other = excluded.removed_by_other;
 end $function$;
 
+-- crew_remind_invitee(p_crew uuid, p_user uuid) · may call: authenticated, service_role
+CREATE OR REPLACE FUNCTION public.crew_remind_invitee(p_crew uuid, p_user uuid)
+ RETURNS boolean
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  me uuid := auth.uid();
+  v_place text;
+begin
+  if me is null then raise exception 'sign in to send a reminder' using errcode = '42501'; end if;
+  if not public.is_active_user(me) then
+    raise exception 'This account cannot post right now.' using errcode = '42501';
+  end if;
+  if not exists (select 1 from crew_members m where m.crew_id = p_crew and m.user_id = me and m.status = 'confirmed') then
+    raise exception 'only someone in the crew can send a reminder' using errcode = '42501';
+  end if;
+  -- Locked, so two members reminding at once send one.
+  perform 1 from crew_members m where m.crew_id = p_crew and m.user_id = p_user and m.status = 'invited' for update;
+  if not found then
+    raise exception 'They have already answered this invite.' using errcode = '22023';
+  end if;
+  if exists (select 1 from user_notices n where n.user_id = p_user and n.kind = 'crew_reminder'
+               and n.link ->> 'crew' = p_crew::text and n.created_at > now() - interval '1 day') then
+    return false;
+  end if;
+  -- Somebody they blocked or restricted (0270) reaches them quietly, and is not told so.
+  if exists (select 1 from blocked_users b where (b.blocker = p_user and b.blocked = me) or (b.blocker = me and b.blocked = p_user))
+     or exists (select 1 from restricted_users r where r.restrictor = p_user and r.restricted = me) then
+    return true;
+  end if;
+  v_place := push_crew_place(p_crew);
+  perform _notify(p_user, 'crew_reminder', push_name(me) || ' is waiting for your answer',
+                  'You’re invited to the ' || v_place || ' crew. Accept or decline it in Requests.', jsonb_build_object('crew', p_crew));
+  if not push_sent_lately(p_user, 'cremind-' || p_crew) then
+    perform push_enqueue(p_user, 'crew', me, push_name(me), 'Is waiting for your answer on the ' || v_place || ' crew',
+                         '?push=requests', 'cremind-' || p_crew);
+  end if;
+  return true;
+end $function$;
+
 -- crew_removal_votes_drop_stale() · may call: service_role
 CREATE OR REPLACE FUNCTION public.crew_removal_votes_drop_stale()
  RETURNS trigger
@@ -3897,6 +4005,18 @@ begin
   return old;
 end;
 $function$;
+
+-- crew_safety_touched() · may call: service_role
+CREATE OR REPLACE FUNCTION public.crew_safety_touched()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+begin
+  update crews set safety_rev = safety_rev + 1 where id = coalesce(new.crew_id, old.crew_id);
+  return null;
+end $function$;
 
 -- crew_settle_day_after_change() · may call: service_role
 CREATE OR REPLACE FUNCTION public.crew_settle_day_after_change()
@@ -6208,9 +6328,12 @@ CREATE OR REPLACE FUNCTION public.log_tag_eligible(author uuid)
 AS $function$
   select auth.uid() is not null
      and author <> auth.uid()
-     and exists (select 1 from connections c where c.status = 'accepted'
-                  and ((c.requester = auth.uid() and c.addressee = author)
-                    or (c.addressee = auth.uid() and c.requester = author)))
+     and (exists (select 1 from connections c where c.status = 'accepted'
+                   and ((c.requester = auth.uid() and c.addressee = author)
+                     or (c.addressee = auth.uid() and c.requester = author)))
+          or exists (select 1 from crew_members a join crew_members b on b.crew_id = a.crew_id
+                      where a.user_id = auth.uid() and a.status = 'confirmed'
+                        and b.user_id = author and b.status = 'confirmed'))
      and not exists (select 1 from blocked_users b
                       where (b.blocker = auth.uid() and b.blocked = author)
                          or (b.blocker = author and b.blocked = auth.uid()));
