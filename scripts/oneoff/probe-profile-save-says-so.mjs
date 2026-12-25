@@ -7,6 +7,8 @@ import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
 import { STORAGE_KEY } from "../lib/ui-fixture.mjs";
 import { openFromMenu } from "../lib/menu-screens.mjs";
+import { assertQuietBox } from "../lib/quiet-box.mjs";
+assertQuietBox("probe-profile-save-says-so.mjs");
 const port = 5397, base = `http://127.0.0.1:${port}/Climbing-App/`, log = console.log;
 const SHOT = (process.env.CLAUDE_JOB_DIR ? process.env.CLAUDE_JOB_DIR + "/tmp" : "/tmp") + "/saving.png";
 let bad = 0; const want = (ok, what) => { if (!ok) bad++; log(ok ? "ok   " : "FAIL ", what); };
