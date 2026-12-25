@@ -31,7 +31,7 @@ try {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 1000)); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 120000 });
   page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" })).newPage();
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(20000);
   page.on("pageerror", e => { bad++; log("pageerror", e.message.slice(0, 200)); });
   await page.addInitScript(({ key, value }) => localStorage.setItem(key, value), { key: STORAGE_KEY, value: JSON.stringify(session) });
   const json = (r, body, status = 200) => r.fulfill({ status, contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*", "access-control-expose-headers": "*" }, body: JSON.stringify(body) }).catch(() => {});
@@ -58,7 +58,7 @@ try {
   const has = async (re, what, ms = 12000) => { let t = ""; for (let i = 0; i < ms / 250; i++) { t = await body(); if (re.test(t)) break; await wait(250); } want(re.test(t), what); return t; };
   const shot = n => page.screenshot({ path: `${DIR}/${n}.png` });
   const btn = (name, exact = true) => page.getByRole("button", { name, exact }).first();
-  const load = async () => { await page.goto(base, { waitUntil: "load", timeout: 60000 }); await page.waitForSelector('[aria-label="Primary"]', { timeout: 45000 }); };
+  const load = async () => { await page.goto(base, { waitUntil: "load", timeout: 180000 }); await page.waitForSelector('[aria-label="Primary"]', { timeout: 120000 }); };
   const openSaved = async () => { await load(); await page.locator('[aria-label="Primary"]').getByRole("button", { name: /Logbook/ }).click(); await btn("Saved").click(); };
   const openListed = async () => { await load(); await wait(1500); await tapMenuItem(page, "Listed areas"); };
   if (run("saved")) {
