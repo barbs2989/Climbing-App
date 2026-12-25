@@ -9,6 +9,24 @@ for a member, About · Discussion · Events · Members for anyone else. There is
 (owner 2026-11-23: a photo someone posts already shows in the Discussion).
 
 ## 1. What it does today
+- **A member's day, audited** (owner note "Audit and review groups", 2026-12-25). The moderator, joiner, settings and create
+  passes had not covered posting, slow reads or repeating events:
+  - **A draft belongs to its group** (`groupDrafts`, keyed by group id). One app-wide draft, with its photos and topic, used to
+    follow you into the next group you opened. A post on its way reads *Posting…*; one that fails goes back into the box of
+    the group it was written for, ahead of anything typed since. A failed edit reopens with your words.
+  - **A read still on its way says *Loading…***, never *No posts yet*, *No events scheduled yet* or *You haven’t joined a
+    group yet* (`feedPending`, `eventsPending`, `groupsPending`).
+  - **The tab a member lands on is settled once**, when the events are read. It was worked out on every draw, so an event
+    somebody added moved you off the tab you were typing in.
+  - **Create event takes one tap** (*Creating…*), and a host's RSVP that fails no longer reads as a failed event, which
+    invited a duplicate. *Add N more* on a series keeps its catalog place.
+  - **Event cards name the catalog place** beside the meeting spot, and say *Waitlisted* when you are; the shared message
+    names the place too. A time typed "7am" sorts as 7:00.
+  - **Big calendars and feeds**: `useGroupEventsFor` keeps the newest 500 dates (it kept the oldest, so upcoming ones would
+    have dropped out first), and once the shared feed is full (`GROUP_FEED_MAX`) the open group gets its own read.
+  - *Last post … ago* counts in your own days, not UTC's.
+  - Names of who is going stay the host's only (owner, Step 6); the line under them now says the group sees a few photos.
+  - Probe: `walk-group-as-moderator-and-joiner.mjs --member`.
 - **An invited climber can accept on the group's own page** (Requests audit, 2026-12-25): its button reads *✓ Accept invite*
   (`groupInviteFor`), and answers the invite, rules first when the group has them. It read *Invite only* on a private group,
   and on an open one *Join* tried to write a second row beside the invite and failed. Requests answers through the same two
