@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 403 functions, 154 triggers.
+-- Counts: 405 functions, 154 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -2024,7 +2024,8 @@ AS $function$
   ok as (select area_takes_photos(p_area_id) as place),
   pics as (
     select t.id::text as id, t.storage_path, null::text as url, t.alt, nullif(btrim(coalesce(t.caption, '')), '') as caption,
-           t.route_id, r.name as route_name, t.area_id, a.name as area_name, t.created_at
+           t.route_id, r.name as route_name, t.area_id, a.name as area_name, t.created_at,
+           coalesce(t.created_by = auth.uid(), false) as mine
       from topos t
       join areas a on a.id = t.area_id
       left join routes r on r.id = t.route_id
@@ -2032,7 +2033,8 @@ AS $function$
        and (t.route_id is not null or t.area_photo)
     union all
     select c.id::text, null, c.value ->> 'url', nullif(c.value ->> 'alt', ''), nullif(btrim(coalesce(c.value ->> 'caption', '')), ''),
-           c.route_id, r.name, r.area_id, a.name, c.created_at
+           c.route_id, r.name, r.area_id, a.name, c.created_at,
+           coalesce(c.contributor = auth.uid()::text, false)
       from contributions c
       join routes r on r.id = c.route_id
       join areas a on a.id = r.area_id
@@ -2937,12 +2939,14 @@ begin
     from public.crew_email_invites i
    where lower(i.email) = v_email
      and i.claimed_by is null
+     and private.crew_invite_allowed(i.invited_by, v_uid)
   on conflict (crew_id, user_id) do nothing;
 
-  update public.crew_email_invites
+  update public.crew_email_invites i
      set claimed_by = v_uid, claimed_at = now()
-   where lower(email) = v_email
-     and claimed_by is null;
+   where lower(i.email) = v_email
+     and i.claimed_by is null
+     and private.crew_invite_allowed(i.invited_by, v_uid);
 
   get diagnostics v_n = row_count;
   return v_n;
@@ -5464,14 +5468,23 @@ CREATE OR REPLACE FUNCTION public.guard_crew_invite_not_blocked()
  SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
 AS $function$
+declare
+  v_from text;
 begin
   -- Someone else did the adding: the invitee must not have blocked the inviter (0094).
-  if new.invited_by is not null and new.invited_by <> new.user_id and exists (
-    select 1 from blocked_users
-    where blocker = new.user_id and blocked = new.invited_by
-  ) then
-    -- Says nothing about a block, exactly as the message guard does not.
-    raise exception 'this climber cannot be added to your crew';
+  if new.invited_by is not null and new.invited_by <> new.user_id then
+    if exists (select 1 from blocked_users where blocker = new.user_id and blocked = new.invited_by) then
+      -- Says nothing about a block, exactly as the message guard does not.
+      raise exception 'this climber cannot be added to your crew';
+    end if;
+    -- ...and must take invites from them (0687).
+    if not private.crew_invite_allowed(new.invited_by, new.user_id) then
+      select crew_invites_from into v_from from profiles where id = new.user_id;
+      if v_from = 'friends' then
+        raise exception 'This climber only takes crew invites from friends.';
+      end if;
+      raise exception 'This climber isn’t taking crew invites.';
+    end if;
   end if;
   -- The climber added themselves (a request to join): the crew's organizer must not have blocked them.
   if (new.invited_by is null or new.invited_by = new.user_id) and exists (
@@ -6672,6 +6685,30 @@ AS $function$
    limit 200;
 $function$;
 
+-- my_unused_photos(p_keys text[]) · may call: authenticated, service_role
+CREATE OR REPLACE FUNCTION public.my_unused_photos(p_keys text[])
+ RETURNS SETOF text
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  select k
+    from (select distinct unnest(p_keys[1:100]) as k) named
+   where auth.uid() is not null
+     and k like auth.uid()::text || '/%'
+     and k ~ '^[A-Za-z0-9/_.-]+$'
+     and not exists (select 1 from profiles p where p.id = auth.uid()
+                      and (strpos(coalesce(p.avatar, ''), k) > 0 or strpos(array_to_string(p.photos, ' '), k) > 0))
+     and not exists (select 1 from climb_logs l where l.user_id = auth.uid() and strpos(coalesce(l.photos::text, ''), k) > 0)
+     and not exists (select 1 from group_posts g where g.author = auth.uid() and strpos(g.photos::text, k) > 0)
+     and not exists (select 1 from groups g where strpos(coalesce(g.avatar_url, ''), k) > 0 or strpos(coalesce(g.cover_url, ''), k) > 0)
+     and not exists (select 1 from topos t where t.created_by = auth.uid() and t.storage_path = k)
+     and not exists (select 1 from contributions c where c.contributor = auth.uid()::text and c.kind = 'photo' and strpos(coalesce(c.value::text, ''), k) > 0)
+     and not exists (select 1 from messages m where m.sender_id = auth.uid() and m.image_url like 'https://%' and strpos(m.image_url, k) > 0)
+     and not exists (select 1 from crews_messages m where m.user_id = auth.uid() and m.image_url like 'https://%' and strpos(m.image_url, k) > 0)
+     and not exists (select 1 from user_reports r where strpos(coalesce(r.snapshot_media::text, ''), k) > 0);
+$function$;
+
 -- objective_counts(p_route_ids text[]) · may call: anon, authenticated, service_role
 CREATE OR REPLACE FUNCTION public.objective_counts(p_route_ids text[])
  RETURNS TABLE(route_id text, n integer)
@@ -7169,6 +7206,19 @@ AS $function$
           and o.photo_hash ~ '^[0-9a-f]{16}$'
           and bit_count(('x' || o.photo_hash)::bit(64) # ('x' || p_hash)::bit(64)) <= 8
           and (o.created_at, o.id) < (mine.created_at, mine.id));
+$function$;
+
+-- photo_likes_for(p_route text, p_urls text[]) · may call: anon, authenticated, service_role
+CREATE OR REPLACE FUNCTION public.photo_likes_for(p_route text, p_urls text[])
+ RETURNS TABLE(photo_url text, likes integer, mine boolean)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  select l.photo_url, count(*)::integer, coalesce(bool_or(l.user_id = auth.uid()), false)
+    from photo_likes l
+   where l.route_id = p_route and l.photo_url = any (p_urls[1:300])
+   group by l.photo_url;
 $function$;
 
 -- picker_grade_num(p text, OUT sys text, OUT num numeric) · may call: anon, authenticated, public, service_role

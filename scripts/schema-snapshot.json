@@ -1,6 +1,6 @@
 {
   "note": "Generated from the live database by scripts/refresh-schema-snapshot.mjs. Do not hand-edit.",
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-25",
   "tables": {
     "accessibility_reports": [
       "assistive",
@@ -457,6 +457,7 @@
       "open_note",
       "private",
       "route_id",
+      "safety_rev",
       "share_on",
       "share_token"
     ],
@@ -739,6 +740,12 @@
       "id",
       "note",
       "updated_at",
+      "user_id"
+    ],
+    "photo_likes": [
+      "created_at",
+      "photo_url",
+      "route_id",
       "user_id"
     ],
     "places": [

@@ -58,6 +58,12 @@ const rt = { ...route, timing: { approachTimeHrs: 5, summitTimeHrs: 9, totalHrs:
 const bt = applyApproach(rt, { key: "b", index: 1, variant: { name: "B", trip: { approachLogistics: { trailhead: "B" } } } }, null);
 check(bt.timing && bt.timing.summitTimeHrs === 9 && bt.timing.approachTimeHrs === undefined && bt.timing.totalHrs === undefined && bt.timing.recommendedStart === undefined && bt.timing.sectionBreakdown === undefined, "a trailhead way in with no times must drop the stored way's approach hours, total, start and legs — and keep the climb's own time");
 check(b.pitches === 3 && b.grade === "5.3", "the climb itself must be untouched");
+// The row's paragraph goes with the way in `longForm` says it describes, and with no other picked trailhead.
+const lp = { ...route, approach: "ROW paragraph" }, tripB = { approachLogistics: { trailhead: "B" } };
+const lfOf = (v) => applyApproach(lp, { key: "b", index: 1, variant: { name: "B", ...v } }, null);
+check(lfOf({ trip: tripB, longForm: true }).approach === "ROW paragraph" && lfOf({ trip: tripB, longForm: true })._approach.lentProse === false, "the way in the row's paragraph describes must keep it when picked");
+check(!lfOf({ trip: tripB }).approach, "a way in the paragraph does not describe must not show it");
+check(lfOf({ trip: { ...tripB, approach: "B own" }, longForm: true }).approach === "B own", "a way in's own paragraph wins");
 /* KNOWN HAZARDS follow the pick: a way in with its own hazard lists replaces the row's, a way in with
    none keeps the row's, and the stored main way in keeps its own. Sulphide's crevasses never show
    under a Fisher Chimneys pick (the Shuksan SE Ridge defect). */

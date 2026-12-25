@@ -108,6 +108,7 @@ try {
     want((await isOn("Show me on leaderboards")) === "false" && (await isOn("Show mutual friends")) === "false", "Privacy shows what the account has saved");
     want((await page.locator(PRIV).getByRole("radio", { name: "Just me" }).getAttribute("aria-checked")) === "true", "Privacy shows who can read your trip reports, as saved");
     await page.locator(PRIV).getByRole("switch", { name: "Show me on leaderboards" }).click(); await page.waitForTimeout(500); want(mine.show_on_ranks === true, "a switch writes the account");
+    const inv = page.locator(PRIV).getByRole("radiogroup", { name: "Who can invite you to a crew" }); want((await inv.getByRole("radio", { name: "Everyone" }).getAttribute("aria-checked")) === "true", "crew invites start at Everyone"); await inv.getByRole("radio", { name: "My friends" }).click(); await page.waitForTimeout(500); want(mine.crew_invites_from === "friends" && (await inv.getByRole("radio", { name: "My friends" }).getAttribute("aria-checked")) === "true", "who can invite you to a crew writes the account");
     await page.goBack().catch(() => {}); await page.waitForTimeout(600); want((await page.locator(PRIV).count()) === 0 && (await page.locator('[role="dialog"][aria-label="Settings"]').count()) === 1, "Back leaves Privacy for Settings");
   }
   if (run("privacyfail")) {
