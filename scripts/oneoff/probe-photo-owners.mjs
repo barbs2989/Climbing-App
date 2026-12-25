@@ -19,7 +19,7 @@ const PIC = fs.readFileSync("public/" + fs.readdirSync("public").find((f) => /\.
 const pub = (k) => `${SB}/storage/v1/object/public/topo-photos/${k}`;
 const me = { id: ME, username: "probe", name: "Probe Climber", show_name: true, avatar: pub(`${ME}/old-face.jpg`), photos: [pub(`${ME}/strip-a.jpg`)], photos_public: true, disciplines: ["trad"], created_at: "2026-01-01T00:00:00Z", terms_accepted_version: POLICY, terms_accepted_at: "2026-12-24T00:00:00Z", onboarded_at: "2026-01-01T00:00:00Z" };
 const pal = { id: PAL, username: "pal", name: "Pal", public_name: "Pal", show_name: true, avatar: "" };
-const group = { id: GID, name: "Probe Group", blurb: "", location: "", disciplines: ["trad"], avatar_url: null, cover_url: pub(`${ME}/old-cover.jpg`), policy: "open", event_policy: "anyone", visibility: "public", join_questions: [], rules: [], invite_policy: "members", links: [], created_by: ME, created_at: "2026-01-01T00:00:00Z" };
+const group = { id: GID, name: "Probe Group", blurb: "", location: "Index", region: "Washington", area_id: "probe_wall", home_area: { name: "Index" }, disciplines: ["trad"], avatar_url: null, cover_url: pub(`${ME}/old-cover.jpg`), policy: "open", event_policy: "anyone", visibility: "public", join_questions: [], rules: [], invite_policy: "members", links: [], created_by: ME, created_at: "2026-01-01T00:00:00Z" };
 let posts = [], dms = [{ id: "eeeeeeee-0000-4000-8000-000000000001", sender_id: PAL, recipient_id: ME, body: "The crux", image_url: "data:image/png;base64," + PIC.toString("base64"), created_at: "2026-12-24T10:00:00Z", read_at: null, sender: pal, recipient: me }];
 const removed = []; let uploads = 0; const mode = { failPost: false };
 const unused = (keys) => { const held = JSON.stringify([me.avatar, me.photos, group.avatar_url, group.cover_url, posts]); return keys.filter((k) => !held.includes(k)); };
@@ -85,19 +85,19 @@ try {
 
   await step("group", async () => {
     await openFromMenu(page, "Groups"); await page.getByText("Probe Group").first().click({ timeout: T });
-    const box = page.getByRole("dialog").last(), pics = page.locator('input[type=file][multiple]');
+    const pics = page.locator('input[type=file][multiple]');
     const ta = page.locator("textarea").first(); if (!(await ta.isVisible().catch(() => false))) await page.getByText(/Write something|Share|Start a post|New post|Post something/).first().click({ timeout: T });
     await ta.fill("Look at this"); await pics.first().setInputFiles([file("a"), file("b")]); await page.getByText("Photos · 2 of").waitFor({ timeout: T }); await shot("group-composer");
     mode.failPost = true; const n0 = removed.length; await page.getByRole("button", { name: "Post", exact: true }).click(); ok("a refused post keeps the draft and its photos, and takes the files down", await until(async () => removed.length === n0 + 2 && (await page.getByText("Photos · 2 of").count()) > 0), removed.length - n0);
     mode.failPost = false; await page.getByRole("button", { name: "Post", exact: true }).click(); ok("posting again works", await until(() => posts.length === 1 && posts[0].photos.length === 2)); await page.waitForTimeout(900); await shot("group-post");
-    void box;
-    await page.getByRole("button", { name: /settings|Manage|Edit group|options/i }).first().click({ timeout: T }); await page.waitForTimeout(500);
-    const cover = page.getByLabel(/the group’s cover photo/).first(); if (!(await cover.count())) await page.getByText(/Group settings|Edit group|Settings/).last().click();
+    const pics2 = posts[0].photos.slice(); await page.getByRole("button", { name: /options/i }).first().click({ timeout: T }); await page.getByText("Delete post").click(); await page.getByRole("button", { name: "Delete post" }).last().click({ timeout: T });
+    ok("deleting the post deletes its files", await until(() => posts.length === 0 && pics2.every((x) => removed.some((k) => x.endsWith(k)))));
+    await page.getByText("About", { exact: true }).first().click(); await page.getByRole("button", { name: /Edit|settings/i }).first().click({ timeout: T }); await page.getByRole("dialog", { name: "Group settings" }).waitFor({ timeout: T });
     await page.locator('input[type=file][aria-label*="cover photo"]').setInputFiles(file("c1")); const busy = () => page.getByText("Uploading…").count(); await until(async () => !(await busy())); await page.waitForTimeout(400);
     ok("a picture not yet saved leaves the one the group shows alone", !removed.includes(`${ME}/old-cover.jpg`)); const n1 = removed.length;
     await page.locator('input[type=file][aria-label*="cover photo"]').setInputFiles(file("c2")); ok("changing your mind takes the unsaved one down", await until(() => removed.length === n1 + 1)); await shot("group-form");
     await page.getByRole("dialog", { name: "Group settings" }).getByRole("button", { name: /^Save/ }).click(); ok("saving swaps the cover and the OLD file goes", await until(() => !group.cover_url.includes("old-cover") && removed.includes(`${ME}/old-cover.jpg`)));
-    ok("the cover now showing keeps its file", !removed.some((k) => group.cover_url.endsWith(k)));
+    await shot("group-after-save"); ok("the cover now showing keeps its file", !group.cover_url.includes("old-cover") && !removed.some((k) => group.cover_url.endsWith(k)));
   });
 
   await step("dm", async () => {
