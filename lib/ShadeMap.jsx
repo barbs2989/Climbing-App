@@ -7,7 +7,7 @@
 // The terrain loads only when the map scrolls near the screen: sixteen height tiles (~1.5 MB) are
 // not worth fetching for a climber who never scrolls down to it.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { loadLeaflet, applyBaseLayer, BaseLayerToggle } from "./mapKit";
+import { loadLeaflet, applyBaseLayer, tipText, BaseLayerToggle } from "./mapKit";
 import { sunPosition } from "./conditionsScore.js";
 import { shadeGrid, decodeTerrarium, shadeMask, pointShaded, pinSunSpans, terrainCredits, gridPx, steepMask, STEEP_DEG, highestNear, SUMMIT_SNAP_M, TERRAIN_TILE_URL } from "./terrainShade.js";
 
@@ -112,7 +112,7 @@ export default function ShadeMap({ lat, lng, rise, set, at0, dayKey, clock, C, p
       new Ov("", b, { interactive: false }).addTo(map);
       pts.forEach(function (p) {
         const mk = L.circleMarker([p.lat, p.lng], { radius: named ? 6 : 7, color: "#ffffff", weight: 3, fillColor: C.blue, fillOpacity: 1, interactive: false }).addTo(map);
-        if (p.label) mk.bindTooltip(p.label, { permanent: true, direction: "top", offset: [0, -7] });
+        if (p.label) mk.bindTooltip(tipText(p.label), { permanent: true, direction: "top", offset: [0, -7] });
       });
       if (named && pts.length > 1) { try { map.fitBounds(L.latLngBounds(pts.map(function (p) { return [p.lat, p.lng]; })).pad(0.35), { maxZoom: 15 }); } catch (e) {} }
       mapRef.current = map; creditRef.current = [];

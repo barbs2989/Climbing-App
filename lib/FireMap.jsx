@@ -28,7 +28,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
 import { TEXT_TAP } from "./buttonStyles.js";
-import { loadLeaflet, applyBaseLayer, BaseLayerToggle, useFollowMe, LocateButton } from "./mapKit";
+import { loadLeaflet, applyBaseLayer, BaseLayerToggle, tipText, useFollowMe, LocateButton } from "./mapKit";
 import { useActiveFires, useFirePerimeters, useFireWeather, useHeat, HEAT_MIN_ZOOM, HEAT_HOURS, fmtHoursAgo, useSmokeWindow, smokeHours, smokeTileUrl, fmtSmokeHour, SMOKE_BANDS, SMOKE_MAX_NATIVE_ZOOM, fireColor, fireLevel, fmtAcres, fmtContained, fmtDiscovered, fmtEnds, fmtStarts, zoneInEffect, topFireZone, fireDistMi } from "./fire";
 import FireAlertSheet from "./FireAlertSheet";
 
@@ -194,7 +194,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
         try {
           L.circleMarker([vLat, vLng], { radius: 7, color: "#ffffff", weight: 3, fillColor: C.blue, fillOpacity: 1, interactive: false })
             .addTo(map)
-            .bindTooltip(focus.pinLabel || focus.name, { permanent: true, direction: "top", offset: [0, -8] });
+            .bindTooltip(tipText(focus.pinLabel || focus.name), { permanent: true, direction: "top", offset: [0, -8] });
         } catch (e) {}
       }
       mapRef.current = map;
@@ -237,7 +237,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
     perims.forEach(p => {
       const color = fireColor(p, C);
       L.geoJSON(p.geometry, { style: { color, weight: 1.5, opacity: 0.9, fillColor: color, fillOpacity: fireLevel(p) === "contained" ? 0.12 : 0.28 } })
-        .bindTooltip(p.name + " — " + fmtAcres(p.acres), { sticky: true })
+        .bindTooltip(tipText(p.name) + " — " + fmtAcres(p.acres), { sticky: true })
         .addTo(grp);
     });
   }, [ready, perims, show.perims, C]);
@@ -256,7 +256,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
       const color = z.kind === "warning" ? C.orange : C.amber;
       const when = live ? fmtEnds(z.ends, locale) : fmtStarts(z.starts, locale);
       L.geoJSON(z.geometry, { style: { color, weight: live ? 1.5 : 1, opacity: live ? 0.75 : 0.4, dashArray: live ? "5 4" : "2 6", fillColor: color, fillOpacity: live ? 0.08 : 0 } })
-        .bindTooltip(z.label + (live ? "" : " (issued for later)") + (when ? " " + when : ""), { sticky: true })
+        .bindTooltip(tipText(z.label) + (live ? "" : " (issued for later)") + (when ? " " + when : ""), { sticky: true })
         .on("click", () => setWxOpen(z))
         .addTo(grp);
     });
@@ -315,7 +315,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
     fires.forEach(f => {
       const color = fireColor(f, C);
       L.circleMarker([f.lat, f.lng], { radius: radiusFor(f.acres), color: "#12110f", weight: 1.5, fillColor: color, fillOpacity: 0.95 })
-        .bindTooltip(f.name + " — " + fmtAcres(f.acres), { direction: "top" })
+        .bindTooltip(tipText(f.name) + " — " + fmtAcres(f.acres), { direction: "top" })
         .on("click", () => setSel(f.id))
         .addTo(grp);
     });
@@ -399,11 +399,11 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
   const hd = { fontSize: 11, fontWeight: 700, letterSpacing: 0.5, textTransform: "uppercase", color: C.label };
 
   return createPortal(
-    <div role="dialog" aria-label="Fire map" onClick={e => { if (e.target === e.currentTarget) onClose(); }}
-      style={{ position: "fixed", inset: 0, zIndex: Z, background: C.bg, display: "flex", flexDirection: "column" }}>
+    <div role="dialog" aria-label="Fire map" onClick={e => { if (e.target !== e.currentTarget) return; if (fullscreen) setFullscreen(false); else onClose(); }}
+      style={{ position: "fixed", inset: 0, zIndex: Z, background: C.bg, display: "flex", flexDirection: "column", boxSizing: "border-box", paddingBottom: "env(safe-area-inset-bottom)" }}>
 
       {/* header */}
-      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderBottom: "1px solid " + C.border, background: C.surface, flexShrink: 0 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "calc(env(safe-area-inset-top) + 12px) 16px 12px", borderBottom: "1px solid " + C.border, background: C.surface, flexShrink: 0 }}>
         <ActionIcon name="fire" size={19} color={C.red} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 15, fontWeight: 800, lineHeight: 1.2 }}>Fire map</div>
@@ -481,6 +481,14 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
           </>
         )}
       </div>
+
+      {/* In the map-only view the list is away, and with it the lines that say a read failed or where you are is not
+          known: a map with nothing on it must not pass for a quiet day. */}
+      {fullscreen && (anyError || locateMsg) ? (
+        <div role="alert" style={{ flexShrink: 0, padding: "8px 16px", fontSize: 12, lineHeight: 1.45, color: C.amber, background: C.surface, borderTop: "1px solid " + C.border }}>
+          {anyError ? "Couldn't load all the fire data. This is not a report that nothing is burning." : locateMsg}
+        </div>
+      ) : null}
 
       {/* The legend, under the map: every colour the map draws, the grey of a contained
           fire included — it was only ever named in a comment in lib/fire.js. */}
@@ -561,7 +569,7 @@ export default function FireMap({ onClose, C, ActionIcon, uDistMi = mi => Math.r
                     ? "You're offline — this map needs a connection, and there is no downloaded copy of it."
                     : "The federal service didn't answer. This is not a report that nothing is burning."}
                 </div>
-                <button onClick={() => { firesQ.refetch(); perimQ.refetch(); wxQ.refetch(); if (heatOn) heatQ.refetch(); }}
+                <button onClick={() => { firesQ.refetch(); perimQ.refetch(); wxQ.refetch(); if (heatOn) heatQ.refetch(); if (show.smoke) smokeQ.refetch(); }}
                   style={{ marginTop: 8, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.card, color: C.text, fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Try again</button>
               </div>
             </div>

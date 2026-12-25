@@ -17,7 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { C, WP_COLORS, WP_STYLE, wpType, wpIconHtml, wpInk } from "../ClimbMatchCore.jsx";
 import { MAP_TILE_URLS, TILE_CREDIT } from "./mapKit";
-import { POP_CLOSE } from "./popupChrome.js";
+import { FULL_PAD, POP_CLOSE } from "./popupChrome.js";
 
 const MAPLIBRE = {
   css: { url: "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css", sri: "sha512-6AYkNPc8EvA9WwC0CvbRQHWpK1zV1+QeW+lVBfYqN2zTfG9IfWMRMyUDOw6GdF5US0poI/C/pz8tkiL+nfmYHg==" },
@@ -67,7 +67,10 @@ export default function Route3DView({ line, waypoints, tracks, title, view, kind
   }, [onClose]);
   useEffect(() => {
     let cancelled = false;
+    // A download that neither arrives nor fails (a captive portal) said "Loading" for ever.
+    const slow = setTimeout(() => { if (!cancelled && !mapRef.current) setState("fail"); }, 25000);
     loadMaplibre(() => {
+      clearTimeout(slow);
       if (cancelled || !div.current) return;
       const ml = window.maplibregl;
       if (ml.supported && !ml.supported()) { setState("nogl"); return; }
@@ -165,13 +168,13 @@ export default function Route3DView({ line, waypoints, tracks, title, view, kind
         map.fitBounds(b, { padding: view ? 20 : 60, pitch: 62, bearing: -20, maxZoom, duration: 0 });
         setState("ready");
       });
-    }, () => { if (!cancelled) setState("fail"); });
-    return () => { cancelled = true; try { if (mapRef.current) mapRef.current.remove(); } catch { /* the map is already gone */ } mapRef.current = null; };
+    }, () => { clearTimeout(slow); if (!cancelled) setState("fail"); });
+    return () => { cancelled = true; clearTimeout(slow); try { if (mapRef.current) mapRef.current.remove(); } catch { /* the map is already gone */ } mapRef.current = null; };
   // eslint-disable-next-line react-hooks/exhaustive-deps -- built once per opening; the view is closed and reopened to show a different selection
   }, []);
   const msg = state === "loading" ? "Loading 3D map…" : state === "fail" ? "The 3D map couldn’t load. Check your connection, or use the flat map." : state === "nogl" ? "This device can’t draw 3D maps. The flat map still works." : state === "empty" ? "This route has nothing to draw in 3D yet." : null;
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={"3D " + kind} style={{ position: "fixed", inset: 0, zIndex: 9700, background: C.bg, padding: 12, display: "flex", flexDirection: "column" }}>
+    <div role="dialog" aria-modal="true" aria-label={"3D " + kind} style={{ position: "fixed", inset: 0, zIndex: 9700, background: C.bg, padding: FULL_PAD, display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 9, gap: 12 }}>
         <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title ? title + " · 3D" : "3D " + kind}</span>
         <button onClick={onClose} aria-label="Close 3D map" style={POP_CLOSE}>✕</button>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { C, WpIcon, wpColor, wpDivIcon, wpInk } from "../ClimbMatchCore.jsx";
 import { loadLeaflet, applyBaseLayer, BaseLayerToggle, LocateButton, useFollowMe, useOverlays } from "./mapKit";
-import { POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
+import { FULL_PAD, POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
 
 // A small map of a crag's walk in (0397): the line over the parking pin and the crag pin, on Topo, which draws the mapped footpaths. Used on the crag's own page (Getting there) and in
 // the owner's trail queue. `pts` is [[lat,lng],...]; `park` and `crag` are {lat,lng} or null.
@@ -36,12 +36,18 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
   const [mapObj, setMapObj] = useState(null);
   const me = useFollowMe(mapRef, { C, zoom: 16 });
   const overlays = useOverlays(mapObj);
-  // Each build reads these; the map is rebuilt only when it moves into or out of full screen (its box changes).
-  const init = useRef({ pts, park, crag, center, zoom, destType, disc });
+  // Each build reads these; the map is rebuilt when it moves into or out of full screen (its box changes) and when what
+  // it draws changes (`sig`): a parking pin that arrived after the map opened, or was just moved, was never drawn.
+  const init = useRef(null);
+  init.current = { pts, park, crag, center, zoom, destType, disc };
+  const ll = (p) => (p ? p.lat + "," + p.lng : "");
+  const sig = [ll(park), ll(crag), ll(center), zoom, destType, disc, pts.length, pts[0], pts[pts.length - 1]].join("|");
+  const keep = useRef(null); // the view the climber had moved to, carried through full screen for the same pins
   const layerNow = useRef(baseLayer);
   layerNow.current = baseLayer;
   useEffect(() => {
-    let cancelled = false;
+    let cancelled = false, touched = false;
+    setFail(false);
     loadLeaflet(() => {
       if (cancelled || !div.current || mapRef.current || !window.L) return;
       const L = window.L, map = L.map(div.current, { attributionControl: false, zoomControl: fullscreen });
@@ -60,18 +66,20 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
       // where the two pins fit at 17, so they sat 17px apart and the C covered the P. The view is re-framed on every
       // real change of the box until the climber moves the map, the same ResizeObserver rule the area Map uses.
       const frame = () => { if (bounds.length === 1 && z0) map.setView(bounds[0], z0, { animate: false }); else if (bounds.length) map.fitBounds(L.latLngBounds(bounds).pad(0.25), { maxZoom: 17, animate: false }); };
-      frame();
-      let touched = false;
+      const k = keep.current;
+      if (k && k.sig === sig) { touched = true; map.setView(k.center, k.zoom, { animate: false }); } else frame();
       ["pointerdown", "wheel", "keydown"].forEach((ev) => map.getContainer().addEventListener(ev, () => { touched = true; }, { once: true, passive: true }));
       let last = "";
       const refit = () => { const el = div.current; if (!el || !mapRef.current) return; const k = el.clientWidth + "x" + el.clientHeight; if (k === last || !el.clientWidth || !el.clientHeight) return; last = k; try { map.invalidateSize(); if (!touched) frame(); } catch (e) { /* the map was removed first */ } };
       if (typeof ResizeObserver !== "undefined") { roRef.current = new ResizeObserver(refit); roRef.current.observe(div.current); }
       mapRef.current = map;
-      setMapObj(map);
+      setMapObj(map); setFail(false);
       setTimeout(refit, 150);
-    }, () => setFail(true));
-    return () => { cancelled = true; tileRef.current = null; if (roRef.current) { roRef.current.disconnect(); roRef.current = null; } if (mapRef.current) { try { mapRef.current.remove(); } catch (e) { /* already gone */ } mapRef.current = null; } setMapObj(null); };
-  }, [fullscreen]);
+    }, () => { if (!cancelled) setFail(true); });
+    // A download that neither arrives nor fails left an empty box; the other maps give up at 9 s too.
+    const slow = setTimeout(() => { if (!cancelled && !mapRef.current) setFail(true); }, 9000);
+    return () => { cancelled = true; clearTimeout(slow); keep.current = null; if (touched && mapRef.current) { try { keep.current = { sig, center: mapRef.current.getCenter(), zoom: mapRef.current.getZoom() }; } catch (e) { /* never laid out */ } } tileRef.current = null; if (roRef.current) { roRef.current.disconnect(); roRef.current = null; } if (mapRef.current) { try { mapRef.current.remove(); } catch (e) { /* already gone */ } mapRef.current = null; } setMapObj(null); };
+  }, [fullscreen, sig]);
   // A layer picked on the open map swaps its tiles in place.
   useEffect(() => { if (mapRef.current) applyBaseLayer(mapRef.current, tileRef, baseLayer); }, [baseLayer]);
   // Full screen takes focus, so Escape and a screen reader start inside it; leaving hands it back to the ⤢.
@@ -82,13 +90,13 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
   const layers = expandable && !fail ? <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} on3d={on3d} overlays={overlays} /> : null;
   const locateBtn = expandable && !fail ? <LocateButton me={me} C={C} /> : null;
   const geoErr = expandable && me.err ? <div style={{ fontSize: 11.5, color: me.asking ? C.textSub : C.amber, marginTop: 6 }}>{me.err}</div> : null;
-  const failEl = fail ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: C.textMuted }}>The map couldn't load.</div> : null;
+  const failEl = fail ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: C.textMuted }}>The map couldn't load.</div> : !mapObj ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: C.textMuted, pointerEvents: "none" }}>Loading map…</div> : null;
   // A KEY UNDER THE MAP (owner note 2026-11-25: "does the C mean crag? It's unclear"): each pin named beside a copy of it.
   const dot = (t) => <span aria-hidden="true" style={{ width: 18, height: 18, borderRadius: 9, background: wpColor(t), border: "2px solid #fff", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxSizing: "border-box" }}><WpIcon t={t} size={11} color={wpInk(wpColor(t))} disc={disc} /></span>;
   const keyItem = (t, words) => <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>{dot(t)}{words}</span>;
   const legend = park || crag ? <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", marginTop: 6, fontSize: 11.5, color: C.textSub, lineHeight: 1.4 }}>{park ? keyItem("Trailhead", "Parking") : null}{crag ? keyItem(destType, destWords) : null}</div> : null;
   if (fullscreen) {
-    return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Map"} onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); exitFullscreen(); } }} style={{ position: "fixed", inset: 0, zIndex: 9700, background: C.bg, padding: 12, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain", outline: "none" }}>
+    return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Map"} onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); exitFullscreen(); } }} style={{ position: "fixed", inset: 0, zIndex: 9700, background: C.bg, padding: FULL_PAD, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain", outline: "none" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 9 }}>
         <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title || "Map"}</span>
         <button type="button" onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
