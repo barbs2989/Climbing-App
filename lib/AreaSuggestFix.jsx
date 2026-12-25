@@ -16,12 +16,14 @@
 // sheet never claims a write it could not make (check:claims). It resolves to true when the
 // rows were written. `area` may be null while a guard walks the overlay by name; the sheet
 // then renders its fields with nothing to submit to.
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { kmApart } from "./geo.js";
 import { tx } from "./tapWords.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AREA_EDIT_FIELDS, MONTH_ABBR, PIN_NAME_MAX, areaDraftLabel, areaEditsFrom, myPendingAreaEdits, monthsLabel } from "./areaFields";
-import { uImp, uElev, SUB_LABEL } from "../ClimbMatchCore.jsx";
+import { KM_PER_MI } from "./unitFactors.js";
+import { uImp, uElev, uDistMi, SUB_LABEL } from "../ClimbMatchCore.jsx";
 import Chevron from "../src/components/Chevron.tsx";
 import CardHead from "../src/components/CardHead.tsx";
 import { clickable } from "./clickable";
@@ -102,7 +104,7 @@ export function AreaFieldRows({ area, rows, myId, C, vals, setVals, problems, fo
           </div>
           <input value={pin.name} onChange={e => setPin({ name: e.target.value })} maxLength={PIN_NAME_MAX} placeholder={hasPin && a.parking_name && a.parking_name !== "Trailhead" ? "Name (now: " + a.parking_name + ")" : "Name, if it has one (e.g. Main lot)"} aria-label="Parking name (optional)" style={input} />
           <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginTop: 5 }}>{tx(f.hint)}</div>
-          {pinFar > FAR_KM ? <div role="status" style={{ fontSize: 11.5, color: C.amber, lineHeight: 1.45, marginTop: 5 }}>{"This pin is " + Math.round(pinFar) + " km from the crag — check it is the right spot before sending."}</div> : null}
+          {pinFar > FAR_KM ? <div role="status" style={{ fontSize: 11.5, color: C.amber, lineHeight: 1.45, marginTop: 5 }}>{"This pin is " + uDistMi(Math.round(pinFar / KM_PER_MI)) + " from the " + (a.area_type === "peak" ? "summit" : "crag") + " — check it is the right spot before sending."}</div> : null}
         </div> : null}
         {problems && problems[f.k] ? <div role="alert" style={{ fontSize: 11.5, color: C.amber, marginTop: 5 }}>{problems[f.k]}</div> : null}
       </div> : null}
@@ -163,7 +165,7 @@ export default function AreaSuggestFix({ area, field, C, onClose, onSubmit, onWi
   // beside Submit never scrolls; Escape closes; and opening at a field scrolls only the form body (above).
   // The frame, title, intro, footer and thanks screen are the route sheet's own (src/components/SuggestFix.tsx).
   const onKey = (e) => { if (e.key === "Escape" && !busy) onClose(); };
-  return createPortal(<div role="dialog" aria-modal="true" onKeyDown={onKey} aria-label={"Add or fix info for " + (a.name || "this area")} style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 100000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "72px 12px 32px", overflowY: "auto", overscrollBehavior: "contain" }}>
+  return createPortal(<PopupFrame C={C} kind="card" z={100000} padding="72px 12px 32px" role="dialog" aria-modal="true" onKeyDown={onKey} aria-label={"Add or fix info for " + (a.name || "this area")}>
     <div style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 460, border: "1px solid " + C.border, overflowY: "auto", overscrollBehavior: "contain", maxHeight: "calc(100dvh - 106px)" /* the padding above and below: the card never runs past the window */, display: "flex", flexDirection: "column" }}>
       <div style={{ position: "sticky", top: 0, zIndex: 1000 /* over the Leaflet panes of the map picker (400-700) */, background: C.surface, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
         <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{sent ? "Thanks for contributing" : "Add or fix info"}</div>
@@ -187,5 +189,5 @@ export default function AreaSuggestFix({ area, field, C, onClose, onSubmit, onWi
         </div>
       </div></div>}
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

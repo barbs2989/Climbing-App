@@ -60,7 +60,20 @@ for (const [id, list] of rows) for (const row of list) {
   const t = notifTarget(row);
   if (IN_PLACE[id]) { ok(true, `${id} ${IN_PLACE[id]}`); continue; }
   ok(!!t, `${id} ${t ? (t.kind === "profile" ? "opens the climber" : "opens its screen") : "goes NOWHERE: the tap would do nothing. Give notifTarget a field for it"}`);
-  if (t && t.kind === "profile") ok(!Object.keys(row).some((k) => !["id", "icon", "text", "sub", "read", "cat", "climberId", "act"].includes(k)), `${id} carries no other destination that the profile would hide`);
+  if (t && t.kind === "profile") ok(!Object.keys(row).some((k) => !["id", "icon", "text", "sub", "read", "cat", "climberId", "act", /* when it happened, or is due: not a destination */ "ts", "due"].includes(k)), `${id} carries no other destination that the profile would hide`);
+}
+
+// One branch builds a row for seven kinds of crew notice, and they do not all open the same screen: run it. A merge once
+// dropped `view` here and the reminder opened Mine, where an unanswered invite has no card (#4765).
+let crewSrc = null;
+walk(appTree, (n) => { if (n.type === "IfStatement" && app.slice(n.test.start, n.test.end) === "/^crew_/.test(n.kind)") crewSrc = app.slice(n.start, n.end); });
+if (!crewSrc) dead("the crew_ branch of _noticeNotifs is not in ClimbMatch.jsx");
+const crewRow = new Function("n", "shortDate", crewSrc);
+for (const [kind, want] of [["crew_reminder", "requests"], ["crew_request_declined", "find"], ["crew_joined", "card"], ["crew_invite_declined", "card"], ["crew_member_left", "card"], ["crew_removed", "mine"], ["crew_disbanded", "mine"]]) {
+  const link = kind === "crew_removed" ? null : kind === "crew_disbanded" ? { date: "2026-01-02" } : { crew: "1" };
+  const t = notifTarget(crewRow({ id: 1, kind, link, title: "t", body: "b" }, String)), to = (t && t.to) || {};
+  const got = to.crew ? "card" : to.tab === "discover" ? "find" : to.tab === "crew" ? (to.view === "requests" ? "requests" : "mine") : "nowhere";
+  ok(got === want, `${kind} opens ${got}${got === want ? "" : ", want " + want}`);
 }
 
 console.log("\n2. every field the rule sends somewhere is handled by the opener");

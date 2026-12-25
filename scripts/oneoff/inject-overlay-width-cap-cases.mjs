@@ -38,10 +38,10 @@ const CASES = [
   },
   {
     name: "nobordersizing",
-    file: "lib/Calendar.jsx", // was lib/DbGuideDashboard.jsx, removed with the guide feature 2026-11-14
+    file: "src/components/PopupFrame.tsx", // the shared layer: one edit here is every page-shaped pop-up
     why: "keeps maxWidth+margin but drops box-sizing — measured at 552px in Chrome, and a scan " +
          "checking only the first two reported it as capped",
-    edit: (s) => s.replace(',boxSizing:"border-box"', ""),
+    edit: (s) => s.replace(', boxSizing: "border-box" });\nconst column', ' });\nconst column'),
     expect: "fail",
     must: /missing boxSizing/,
   },
@@ -65,7 +65,7 @@ const CASES = [
          "fails. Must report a BROKEN SCAN.",
     edit: (s) => s.split("style={{").join("style = {{"),
     expect: "fail",
-    must: /NOT a clean result/,
+    must: /NOT a clean result|STALE exemption/, // the reformat hides an exempt view too, and that is named first
   },
   {
     name: "innerbracereformat",

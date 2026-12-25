@@ -8,6 +8,7 @@ import { BTN, SOLID_LEDGE } from "../../lib/buttonStyles.js";
 import ItineraryEditor from "./ItineraryEditor.tsx";
 import type { Itinerary } from "./ItineraryEditor.tsx";
 import Chevron from "./Chevron.tsx";
+import EditIconButton from "./EditIconButton.tsx";
 import ActionIcon from "./ActionIcon.tsx";
 
 /* TRIP PLAN, the day-by-day plan on the Plan tab (owner note 2026-11-11: "make the whole trip plan
@@ -194,7 +195,8 @@ export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,s
       </div>;
   const caveat=flagged?<div style={{fontSize:11.5,color:C.amber,lineHeight:1.5,marginTop:2}}>{"Climbers have flagged "+flagged+" hazard"+(flagged!==1?"s":"")+" not in the official info. Check Safety."}</div>:null;
   return <div>
-    <SL>Trip plan</SL>
+    {/* THE PENCIL every other Plan section has (owner note, 2026-12-24: "Why doesn't trip plan section have an edit button?"). The only ways in were *Add a trip plan*, drawn when there was none, and *+ Add* on a day with no figures, so a full plan could not be corrected from here. With no plan the empty card's own button is the way in. */}
+    <SL action={showSummary&&onContribute?<EditIconButton onClick={onContribute} title="Edit the trip plan"/>:undefined}>Trip plan</SL>
     {versions.length>1?<div role="group" aria-label="Versions of this plan" style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:ROUTE_GAP}}>{versions.map(v=>{const on=v===version;return <button key={v.name} aria-pressed={on} onClick={()=>setPicked(route.name+"|"+v.name)} style={{flex:"1 1 0",minWidth:104,minHeight:44,padding:"8px 8px",borderRadius:10,border:"1px solid "+(on?C.blue:C.border),background:on?C.blueBg:C.card,color:on?C.onSolid:C.text,cursor:"pointer",textAlign:"center"}}><div style={{fontSize:13.5,fontWeight:700,lineHeight:1.25}}>{v.days.length+(v.days.length===1?" day":" days")}</div><div style={{fontSize:11.5,color:on?C.onSolid:C.textSub,lineHeight:1.3,marginTop:2}}>{v.name}</div></button>;})}</div>:null}
     {showSummary?<div style={{...CARD,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
       <div style={{display:"flex",alignItems:"baseline",gap:8,marginBottom:4}}>

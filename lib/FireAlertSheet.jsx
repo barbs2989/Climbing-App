@@ -1,6 +1,7 @@
 // The full text of one fire-weather product (Red Flag Warning, Fire Weather Watch), read in
 // the app. Opened from the Fire map's banner and from a route's Fire & smoke panel, so it
 // lives in its own file: the route page must not pull Leaflet in with FireMap to show it.
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { POP_CLOSE } from "./popupChrome.js";
@@ -24,8 +25,7 @@ export default function FireAlertSheet({ zone, onClose, C, locale, zIndex = 3100
   // Portalled to document.body: opened from the route page it would otherwise sit inside
   // #appscroll, where a fixed overlay is clipped and scrolls with the page (check:overlays).
   return createPortal(
-    <div role="dialog" aria-label={zone.label}
-      style={{ position: "fixed", inset: 0, zIndex, background:C.scrim, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
+    <PopupFrame C={C} kind="sheet" z={zIndex} role="dialog" aria-label={zone.label}>
       <div style={{ width: "100%", maxWidth: 520, maxHeight: "85%", background: C.surface, borderTop: "1px solid " + C.border, borderRadius: "16px 16px 0 0", display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -50,7 +50,7 @@ export default function FireAlertSheet({ zone, onClose, C, locale, zIndex = 3100
           <a href={safeHref(nwsPointPage(zone.pt))} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, fontWeight: 700, color: C.blue, textDecoration: "none", marginTop: 4 }}>Forecast and alerts for this area on weather.gov →</a>
         </div>
       </div>
-    </div>,
+    </PopupFrame>,
     document.body
   );
 }

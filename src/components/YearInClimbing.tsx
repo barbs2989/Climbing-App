@@ -1,3 +1,4 @@
+import type { Climb, LogEntry } from "../types/app.ts";
 import { useMemo, useState } from "react";
 import { C, CAT, DLOCALE, ME, MOUNTAINS, catOf, challengeStats, pubFirst } from "../../ClimbMatchCore.jsx";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
@@ -15,22 +16,13 @@ import ClimbDaysHeatmap from "./ClimbDaysHeatmap.tsx";
    Every count now comes from challengeStats(), the one engine the Challenges block reads, so the two cannot disagree. */
 
 /** A log row as the recap reads it: App's `logs`. */
-export interface RecapLog {
-  routeId: string | number;
-  date?: string | null;
-  tickType?: string | null;
-  scoutOnly?: boolean | null;
-  summited?: boolean | null;
-  partners?: ReadonlyArray<string> | null;
+export interface RecapLog extends Pick<LogEntry, "routeId" | "date" | "tickType" | "scoutOnly" | "summited" | "partners"> {
   [k: string]: unknown;
 }
 /** A route as `routeById` resolves it (seed or DB, via dbRouteToCamel). */
-export interface RecapRoute {
-  id: string | number;
+export interface RecapRoute extends Pick<Climb, "id" | "grade" | "_dbArea"> {
   name?: string | null;
-  grade?: string | null;
   mountainId?: string | number | null;
-  _dbArea?: { name?: string | null } | null;
   [k: string]: unknown;
 }
 export interface YearInClimbingProps {
@@ -45,7 +37,7 @@ export interface YearInClimbingProps {
 }
 
 /** The three fields that date a log and say whether it is a climb. */
-interface DatedLog { date?: string | null; tickType?: string | null; scoutOnly?: boolean | null }
+type DatedLog = Pick<LogEntry, "date" | "tickType" | "scoutOnly">;
 /** A log the stats count: what challengeStats counts (not a conditions-only report). */
 const recapCounted = <T extends DatedLog>(l: T | null | undefined): l is T => !!l && !l.scoutOnly && l.tickType !== "Conditions";
 const yearOf = (l: DatedLog) => String(l.date || "").slice(0, 4);

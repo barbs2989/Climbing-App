@@ -5,6 +5,7 @@
 // rules: the reasons are a closed list the reviewer can sort by, and "Also block" is offered only
 // when the report is about the reporter's own safety -- never for a child at risk or a threat to
 // somebody else, where cutting contact is not what the reporter is asking for.
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { C, pubFirst } from "../ClimbMatchCore.jsx";
@@ -38,7 +39,7 @@ export default function ReportContentSheet({ target, alreadyBlocked, onClose, on
   const what = (target && target.label) || "this";
   // Portalled, and over every page it opens from: at 1150 it drew UNDER a trip report (9900), a profile (9800)
   // and the topo viewer (9400), so Report there seemed to do nothing until that page was closed.
-  return createPortal(<div onClick={busy ? undefined : onClose} tabIndex={-1} onKeyDown={e => { if (e.key === "Escape" && !busy) onClose(); }} role="dialog" aria-label={"Report " + what} aria-modal="true" style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 100002, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "16px 12px", overflowY: "auto", overscrollBehavior: "contain" }}>
+  return createPortal(<PopupFrame C={C} kind="card" z={100002} padding="16px 12px" onClick={busy ? undefined : onClose} tabIndex={-1} onKeyDown={e => { if (e.key === "Escape" && !busy) onClose(); }} role="dialog" aria-label={"Report " + what} aria-modal="true">
     <div onClick={e => e.stopPropagation()} style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 420, border: "1px solid " + C.border, overflow: "hidden" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border }}>
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -57,5 +58,5 @@ export default function ReportContentSheet({ target, alreadyBlocked, onClose, on
       </div>
       <div style={{ padding: "12px 16px", borderTop: "1px solid " + C.border }}><button disabled={!reason || busy} onClick={() => onSubmit(reason, detail, willBlock)} style={{ width: "100%", padding: 12, background: reason && !busy ? C.redSolid : C.border, color: reason && !busy ? C.onSolid : C.textSub, border: "1px solid rgba(0,0,0,0.22)", boxSizing: "border-box", borderRadius: 8, fontSize: 15, cursor: reason && !busy ? "pointer" : "default", fontWeight: 700 }}>{busy ? "Sending…" : willBlock ? "Report and block" : "Send report"}</button></div>
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

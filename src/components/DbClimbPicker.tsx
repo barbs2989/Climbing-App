@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import { useState, type CSSProperties } from "react";
 import { C, hlMatch } from "../../ClimbMatchCore.jsx";
 import { dbRouteToCamel, useAreaChildren, useAreaNamesByIds, useAreaRoutes, useAreaSearch, useAreaTrailsByIds, useCatalogAreaSearch, useCountries, useDeviceSearch, useRouteSearch, useStates, useSubtreeRoutes } from "../../lib/db.js";
@@ -14,13 +15,7 @@ import LoadingRows from "./LoadingRows.tsx";
 import EmptyState from "./EmptyState.tsx";
 
 /** An `areas` row as the drill-down stacks them: a country, a state, a crag — or a search hit. */
-export interface PickArea {
-  id: string;
-  name: string;
-  area_type?: string | null;
-  route_count?: number | null;
-  parent_name?: string | null;
-}
+export type PickArea = Pick<AreaRow, "id" | "name" | "area_type" | "route_count" | "parent_name">;
 /** A whole-catalog area hit (`useCatalogAreaSearch`): a PickArea plus the names from its state down to its parent. */
 interface CatalogHit extends PickArea { trail?: ReadonlyArray<string> | null; path?: string | null; /** A device hit's place, already written out ("Liberty Bell Group, Washington"). */ where?: string | null }
 /** A `routes` row as `useAreaRoutes({full:true})` and `useSubtreeRoutes` return it; `dbRouteToCamel` takes the whole row. */

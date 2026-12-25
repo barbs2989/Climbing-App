@@ -76,3 +76,15 @@ fault — it passes `r.id` straight through from `catalog/`.
 > `--allow-duplicate-names` overrides it, and should only be used once you have confirmed
 > the rows really are distinct climbs. Before re-importing any state loaded under the old
 > scheme, migrate its ids first.
+
+## One climb under two names (2026-12-25)
+
+About 2,100 climbs were in the catalog twice under different names, because Mountain Project renamed or moved them
+between our first load and the later imports, and every check compared names. To ask whether two rows are one
+climb, compare the Mountain Project page each came from; the method and what does NOT work are in
+[docs/guards/database-and-history.md](../guards/database-and-history.md) under `check:catalog-duplicates`.
+
+Merge a pair with `scripts/pipeline/merge-or-delete.mjs`, like any other. It fills blanks and keeps the higher grade; what
+it does not do is carry the old name into `alt_names` or unite `lists`, and the Fifty Classics tag can sit on the row
+that goes. `scripts/oneoff/after-renamed-merges.mjs` did both here. Then search `lib/` for the id that went:
+`lib/rosters.js` names the Fifty Classics by route id.

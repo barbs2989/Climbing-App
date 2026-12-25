@@ -1,3 +1,5 @@
+import type { AreaRow } from "../types/app.ts";
+import PopupFrame from "./PopupFrame.tsx";
 import { knotHead } from "../../lib/accents.js";
 import { tx } from "../../lib/tapWords.js";
 import { useAreaChildren, useCountries, useAreaSearch, areaSearchTotal } from "../../lib/db";
@@ -11,11 +13,8 @@ import { clickable } from "../../lib/clickable";
 import { ATYPE } from "../../lib/areaBrowserShared.js";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
-export interface DbAreaTreeArea {
-  id: string;
-  name: string;
+export interface DbAreaTreeArea extends Pick<AreaRow, "id" | "name" | "parent_name"> {
   parent_id: string;
-  parent_name?: string | null;
   area_type: keyof typeof ATYPE;
   route_count: number;
 }
@@ -177,7 +176,7 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
   // position:fixed child under the app's own sticky top nav despite a higher
   // z-index. Escaping to <body> sidesteps that entirely.
   return createPortal(
-    <div style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 400, display: "flex", flexDirection: "column" ,maxWidth:520,margin:"0 auto",boxSizing:"border-box"}}>
+    <PopupFrame C={C} kind="column" z={400}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
         <button title="Back" onClick={onClose} aria-label="Back" style={POP_BACK}>{"←"}</button>
         <div style={{ minWidth: 0, flex: 1 }}>
@@ -236,7 +235,7 @@ export default function DbAreaTree({ stateRoot, current, ancestorIds, onNavigate
           <DbAreaTreeRoots currentId={current.id} pinIds={pathIds} expanded={expanded} onToggle={toggle} onNavigate={onNavigate} C={C} />
         )}
       </div>
-    </div>,
+    </PopupFrame>,
     document.body
   );
 }

@@ -1,0 +1,1151 @@
+{
+ "new_areas": [
+  "al_the_grotto_bouldering",
+  "al_the_whipping_post",
+  "az_east_face_5",
+  "az_the_north_face",
+  "az_north_face_2",
+  "az_peak_4920",
+  "az_billy_goat_bluff",
+  "az_west_face_4",
+  "az_west_face_5",
+  "az_upper_sky_valley",
+  "az_lower_sky_valley",
+  "az_the_south_face",
+  "ca_behind_the_monolith",
+  "ca_screamer_rocks_south",
+  "ca_upper_ledge",
+  "ca_cool_dome_pinnacle",
+  "ca_poon_dome",
+  "ca_morpheus_boulder",
+  "ca_west_face_19",
+  "ca_crystal_lake_boulders"
+ ],
+ "routes": [
+  {
+   "id": "al_that_one_bolt_boulder",
+   "area_id": "al_grotto",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "al_the_grotto_bouldering_a_fin_problem",
+   "area_id": "al_grotto",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "al_the_grotto_bouldering_aircraft_carrier",
+   "area_id": "al_grotto",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "al_the_grotto_bouldering_cormany_slab",
+   "area_id": "al_grotto",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "al_the_grotto_bouldering_squatter",
+   "area_id": "al_grotto",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "al_the_grotto_bouldering_switchback",
+   "area_id": "al_grotto",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "al_the_grotto_bouldering_trump_hands",
+   "area_id": "al_grotto",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "al_lichen_this",
+   "area_id": "al_sun_wall",
+   "sort_order": 44,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "al_tarzan",
+   "area_id": "al_sun_wall",
+   "sort_order": 43,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "al_x",
+   "area_id": "al_sun_wall",
+   "sort_order": 45,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "al_abandoned_ship",
+   "area_id": "al_sun_wall",
+   "sort_order": 55,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ar_chica_bonita",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 153,
+   "overview": null,
+   "approach": null,
+   "location": "Just left of Chico Bonito and just right of the arete.",
+   "rock": null
+  },
+  {
+   "id": "ar_chica_bonito",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 154,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ar_class_clown",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 150,
+   "overview": null,
+   "approach": null,
+   "location": "Directly right of Little Miss Giggles on Kindergarten Boulder.",
+   "rock": null
+  },
+  {
+   "id": "ar_crab_louse",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 151,
+   "overview": null,
+   "approach": null,
+   "location": "On the steep, downhill edge of the Kindergarten Boulder.",
+   "rock": null
+  },
+  {
+   "id": "ar_e_kat",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 147,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ar_hangs_a_little_to_the_left",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 160,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ar_jewell_always_smiles",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 145,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ar_legacy_26",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 152,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ar_little_miss_giggles",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 148,
+   "overview": null,
+   "approach": null,
+   "location": "Kindergarten Boulder west face",
+   "rock": null
+  },
+  {
+   "id": "ar_marek_s_golden_way",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 159,
+   "overview": null,
+   "approach": null,
+   "location": "Backside of Kindergarten Boulder",
+   "rock": null
+  },
+  {
+   "id": "ar_mossy_revelations",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 163,
+   "overview": null,
+   "approach": null,
+   "location": "Just to the left of Poison Ivy crack.",
+   "rock": null
+  },
+  {
+   "id": "ar_ojos_locos",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 155,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ar_owen_s_best_buddy",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 146,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ar_roman_s_empire",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 157,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ar_sonrisa_loco",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 156,
+   "overview": null,
+   "approach": null,
+   "location": "Kindergarten Boulder",
+   "rock": null
+  },
+  {
+   "id": "ar_swiss_family_pancakes",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 149,
+   "overview": null,
+   "approach": null,
+   "location": "Between Little Miss Giggles and Class Clown.",
+   "rock": null
+  },
+  {
+   "id": "ar_the_accident",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 162,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ar_the_hurricane",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 161,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ar_the_poison_ivy_route",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 164,
+   "overview": null,
+   "approach": null,
+   "location": "North face of the Kindergarten Boulder, right side, obvious crack.",
+   "rock": null
+  },
+  {
+   "id": "ar_the_romaniac",
+   "area_id": "ar_north_forty_routes",
+   "sort_order": 158,
+   "overview": null,
+   "approach": null,
+   "location": "Between Roman's Empire and Marek's Golden Way.",
+   "rock": null
+  },
+  {
+   "id": "az_east_face_4_beat_the_drummond_slowly",
+   "area_id": "az_east_face_4",
+   "sort_order": null,
+   "overview": "The first pitch follows the central corner system to a ledge beneath an overhanging corner. Pitch two crosses amber rock to a horizontal break, then traverses right to a bolted belay. The final pitch moves left past four bolts to the roof; aid or a hard free sequence gains the steep corner, then a hand crack and broad groove lead to the summit.",
+   "approach": null,
+   "location": "Left of Fractured Fairy Tales; start in the central corner system at the base of the East Face amphitheater.",
+   "rock": null
+  },
+  {
+   "id": "az_east_face_4_breathairian",
+   "area_id": "az_east_face_4",
+   "sort_order": null,
+   "overview": "The first pitch climbs two poorly protected chutes to a gray granite shield and left-facing arch. Runout climbing reaches a stance midway up; exit right on a thin finger crack and continue over the face to a high single-bolt shelf belay. The next pitch mantles onto an awkward landing, follows a right-leaning corner to steep jugs, and reaches a ramp; the final pitch is fourth class.",
+   "approach": null,
+   "location": "About 25 feet right of Fractured Fairy Tales, below the gray shield and left-facing arch.",
+   "rock": null
+  },
+  {
+   "id": "az_east_face_4_bury_a_friend",
+   "area_id": "az_east_face_4",
+   "sort_order": null,
+   "overview": "From the East Face ledge, cross the amber face to the horizontal break, then climb the overhanging dihedral beneath Beat the Drummond Slowly\u2019s roof. Three bolts protect the corner. After pulling the roof, traverse right to the steep boulder finish, then exit left onto the quartz-speckled face and top out among chickenheads.",
+   "approach": null,
+   "location": "Starts from the East Face ledge beneath the large dihedral and roof, just below Beat the Drummond Slowly\u2019s crux.",
+   "rock": null
+  },
+  {
+   "id": "az_east_face_4_fractured_fairy_tales",
+   "area_id": "az_east_face_4",
+   "sort_order": null,
+   "overview": "Pitch one climbs the weakness just right of center, over a bulge and up a vegetated, right-leaning crack to a one-bolt stance below the orange corner system. The second pitch mantles past loose blocks and follows the blocky corner to a two-bolt belay. Pitch three begins with a left-leaning undercling flake and continues up a steep trad headwall to a chickenhead summit.",
+   "approach": null,
+   "location": "Right-of-center weakness; the corner finishes just left of the prominent right-trending ramp about 200 feet up.",
+   "rock": null
+  },
+  {
+   "id": "az_east_face_4_soft_hackles",
+   "area_id": "az_east_face_4",
+   "sort_order": null,
+   "overview": "Approach by way of the first pitch of Fractured Fairy Tales. Leave its vegetated, low-angle weakness and climb into the detached block on a thin hand crack. Make difficult moves past a bolt into the clean corner, then follow its finger crack over slick rock.",
+   "approach": null,
+   "location": "The leftmost corner, parallel to the second pitch of Fractured Fairy Tales.",
+   "rock": null
+  },
+  {
+   "id": "az_north_face_the_it_s_a_shanda",
+   "area_id": "az_north_face_the",
+   "sort_order": 1,
+   "overview": null,
+   "approach": null,
+   "location": "The first crack of three is the start, on a steep face with a bush to its left.",
+   "rock": null
+  },
+  {
+   "id": "az_north_face_the_kvetching",
+   "area_id": "az_north_face_the",
+   "sort_order": 2,
+   "overview": null,
+   "approach": null,
+   "location": "Left of Twin Crack Buttress from the climber's view: the rightmost crack on that face.",
+   "rock": null
+  },
+  {
+   "id": "az_north_face_the_little_crack_left",
+   "area_id": "az_north_face_the",
+   "sort_order": 3,
+   "overview": null,
+   "approach": null,
+   "location": "Of the obvious twin cracks (20'), the right one.",
+   "rock": null
+  },
+  {
+   "id": "az_north_face_the_little_crack_right",
+   "area_id": "az_north_face_the",
+   "sort_order": 4,
+   "overview": null,
+   "approach": null,
+   "location": "Of the Twin Cracks, the right hand one.",
+   "rock": null
+  },
+  {
+   "id": "az_north_face_the_arid_alpinist",
+   "area_id": "az_north_face_the",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "az_northeast_chimney",
+   "area_id": "az_o_neill_butte",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "az_billy_goat",
+   "area_id": "az_ranger_danger_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "az_ram_s_way",
+   "area_id": "az_ranger_danger_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "az_on_a_wing_and_a_prayer",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": null,
+   "overview": "The lower cruxes are substantially harder than the rest of the climb; above them, the face offers enjoyable climbing.",
+   "approach": null,
+   "location": "Starts on a white streak just before the hole leading to the west side of the towers; approach as for If You Bolt It They Will Come.",
+   "rock": null
+  },
+  {
+   "id": "az_rantin_raven",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": null,
+   "overview": "A short but technical face route with devious sequences and several possible rests. The rock between the second and third bolt shows a damaged-hold area; the climb remains possible but may feel harder than the listed grade.",
+   "approach": null,
+   "location": "Immediately left of If You Bolt It They Will Come on Raven C; reach it by scrambling through the passage between Raven C and Raven D from the northeast side.",
+   "rock": null
+  },
+  {
+   "id": "az_el_curvo",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": null,
+   "overview": "Stem into the chimney, then follow the bolt line nearest the chimney through crystal holds and sustained face climbing. The line finishes with exposed stemming.",
+   "approach": null,
+   "location": "Downhill side of Raven C, on the bolt line closest to the chimney.",
+   "rock": null
+  },
+  {
+   "id": "az_epic_commander",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": null,
+   "overview": "Start with two bolts across thin holds, then climb a difficult hand crack to another bolt. Technical moves lead into a left-leaning corner with steep, juggy climbing; finish on chickenheads at the chains.",
+   "approach": null,
+   "location": "On the large west-side ledge of Raven C, second route left of If You Bolt It They Will Come.",
+   "rock": null
+  },
+  {
+   "id": "az_if_you_bolt_it_they_will_come",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": null,
+   "overview": "Follow the wandering bolt line through steep terrain, moving between bolts as the easiest climbing dictates. The cruxes are protected, while some easier sections have wider spacing.",
+   "approach": null,
+   "location": "At the left-facing dihedral just beyond the chimney that separates Raven C from Raven D, on the right as you exit the passage.",
+   "rock": null
+  },
+  {
+   "id": "az_lightning_streaks",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": null,
+   "overview": "The first pitch is a chimney crux past overlaps, traversing left to a cluster of chockstones for the belay. The next pitch climbs the chimney\u2019s outer edge onto Raven C, then follows an easy ramp to a tree. Continue up the groove to the summit.",
+   "approach": null,
+   "location": "Starts in the chimney between Raven C and Raven D, reached by descending the east side of the towers.",
+   "rock": null
+  },
+  {
+   "id": "az_little_birds",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": null,
+   "overview": "A difficult opening boulder problem reaches a rest after the third bolt. A second boulder sequence leads into powerful, steep climbing and a long move to the chains.",
+   "approach": null,
+   "location": "On the large ramp boulder across from Swing Set and Raven Maniac, on the orange-streaked feature.",
+   "rock": null
+  },
+  {
+   "id": "az_luke_slingwalker",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": null,
+   "overview": "The first pitch climbs chickenheads to a large ledge. Step across the chimney for the second pitch and continue over the easiest ground to the tower top.",
+   "approach": null,
+   "location": "Starts above the main ledge at the far left of the cliff face; the approach is the same as If You Bolt It They Will Come.",
+   "rock": null
+  },
+  {
+   "id": "az_hails_bails",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": 3,
+   "overview": "Climb the steep center of the buttress through two roofs, then join Rumple Stiltkin above the plated face near the top.",
+   "approach": null,
+   "location": "West side of Raven A, between Ichabod Crane and Rumple Stiltkin.",
+   "rock": null
+  },
+  {
+   "id": "az_layer_cake",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": 1,
+   "overview": "Climb three successive, slightly overhanging headwalls, each with a harder technical sequence than the one below.",
+   "approach": null,
+   "location": "Northwest side of Raven A, between Bird Food and Rumple Stiltkin; the start is on top of the large chockstone above the gully between Murray Wall and Raven A.",
+   "rock": null
+  },
+  {
+   "id": "az_lemmon_meringue",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": 2,
+   "overview": "Climb steep jugs to a thin crux near the top; the movement stays engaging throughout.",
+   "approach": null,
+   "location": "On Raven A\u2019s northwest side, right of Layer Cake; both climbs start atop the large chockstone in the gully behind Murray Wall.",
+   "rock": null
+  },
+  {
+   "id": "az_momo_buttress",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": null,
+   "overview": "Climb about 10 feet of easy bouldering to a belay ledge, then move right across the face on bolts and quartz-crystal knobs. The route is long enough that the belay is made from above.",
+   "approach": null,
+   "location": "Starts from a ledge about 10 feet above and behind If You Bolt It They Will Come.",
+   "rock": null
+  },
+  {
+   "id": "az_ravenous",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": null,
+   "overview": "Two-pitch mixed climbing on the west face, with gear and some fixed protection. The second pitch has older quarter-inch hangers that should be inspected before relying on them.",
+   "approach": null,
+   "location": "Immediately left of MoMo Buttress on Raven D\u2019s west face.",
+   "rock": null
+  },
+  {
+   "id": "az_hotshot",
+   "area_id": "az_ravens_the_climbs",
+   "sort_order": null,
+   "overview": "The first pitch follows a short face to an arete and bulge. The next reaches a large ledge; shift the belay up and left of the chimney before continuing to the summit on the third pitch and an easy scramble.",
+   "approach": null,
+   "location": "Starts at the base of the chimneys that provide west-side access to the ledge for Luke Slingwalker and If You Bolt It They Will Come.",
+   "rock": null
+  },
+  {
+   "id": "az_a_change_is_gonna_come",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport climb in the Sky Valley area. Its individual route page did not provide a specific location or protection note, so those details remain unspecified here.",
+   "approach": null,
+   "location": "At Sky Valley; the specific start location is not described in the available route details.",
+   "rock": null
+  },
+  {
+   "id": "az_climb_it_change_sides",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport route at the far right end of Upper Sky Valley, finishing at a chain anchor.",
+   "approach": null,
+   "location": "Furthest route right on the Upper Sky Valley wall.",
+   "rock": null
+  },
+  {
+   "id": "az_double_play",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A six-bolt sport climb leading to an anchor. The route page gives no further location or anchor hardware details.",
+   "approach": null,
+   "location": "At Sky Valley; route-specific placement is not described in the available details.",
+   "rock": null
+  },
+  {
+   "id": "az_exposure_in_the_making",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "An airy, easier sport climb on the left of the two cliffs, with open views across San Pedro Valley. It serves as a warm-up option.",
+   "approach": null,
+   "location": "On the left cliff, third route down past two short 5.10 routes that share an anchor.",
+   "rock": null
+  },
+  {
+   "id": "az_footwork_forensics",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport climb right of Thunderbolts, ending at anchors fitted with mussy hooks.",
+   "approach": null,
+   "location": "To the right of Thunderbolts.",
+   "rock": null
+  },
+  {
+   "id": "az_hunger_for_the_time",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport route on the left cliff, reached beyond Exposure in the Making. Check the grade carefully at the wall: the first route beyond Exposure is a substantially harder 5.10.",
+   "approach": null,
+   "location": "Second route past Exposure in the Making; the first route past it is a harder 5.10.",
+   "rock": null
+  },
+  {
+   "id": "az_sky_diamond",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport climb at the top of the hill, leftmost among the pair of routes sharing an anchor.",
+   "approach": null,
+   "location": "Leftmost route at the top of the hill, past Exposure in the Making.",
+   "rock": null
+  },
+  {
+   "id": "az_the_fire_inside",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport climb at the top of the hill, immediately right of Sky Diamond. The two routes share an anchor.",
+   "approach": null,
+   "location": "Second route from the left at the top of the hill, past Exposure in the Making.",
+   "rock": null
+  },
+  {
+   "id": "az_thunderbolts",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport route on the left cliff, reached by going all the way down and around to the left. It is the last bolted line encountered in that direction.",
+   "approach": null,
+   "location": "On the left cliff; descend and circle all the way around left to the last bolted route.",
+   "rock": null
+  },
+  {
+   "id": "az_valley_girl",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport route near the right end of Upper Sky Valley, finishing at mussy-hook anchors.",
+   "approach": null,
+   "location": "Next-to-last climb on Upper Sky Valley.",
+   "rock": null
+  },
+  {
+   "id": "az_chain_lightning",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A traditional route protected by a small rack, with gear to about 2 inches. It starts in the same area as Two Steps Forward One Step Back.",
+   "approach": null,
+   "location": "Shares a starting area with Two Steps Forward One Step Back.",
+   "rock": null
+  },
+  {
+   "id": "az_dia_de_los_muertos",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport route a few feet uphill from Serial Filler. It has about seven or eight bolts and a bolted anchor with biners.",
+   "approach": null,
+   "location": "A few feet uphill from Serial Filler.",
+   "rock": null
+  },
+  {
+   "id": "az_driller_on_the_loose",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport route on the orange face at the right of the two Sky Valley cliffs. Reach it by descending the rappel gully, passing three other sport climbs, then circling left.",
+   "approach": null,
+   "location": "On the obvious orange face at the right-hand cliff; descend the gully, pass three sport routes, then walk around left.",
+   "rock": null
+  },
+  {
+   "id": "az_jimnastics",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A seven-bolt sport route on the west side of Lower Sky Valley. Its start shares the uppermost bolts on that side with Thunderbirds.",
+   "approach": null,
+   "location": "About 15 ft uphill from Dia De Los Muertos; start at the uppermost west-side bolts of Lower Sky Valley, shared with Thunderbirds.",
+   "rock": null
+  },
+  {
+   "id": "az_serial_driller",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport route protected by 13 bolts. No more specific route location or anchor information is provided.",
+   "approach": null,
+   "location": "At Sky Valley; route-specific placement is not described in the available details.",
+   "rock": null
+  },
+  {
+   "id": "az_serial_filler",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport climb on the west face of Lower Sky Valley, first up the west gully from Wind Dance.",
+   "approach": null,
+   "location": "On the west face of Lower Sky Valley, first climb up the west gully from Wind Dance.",
+   "rock": null
+  },
+  {
+   "id": "az_thunderbirds",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A six-bolt sport route on the west side of Lower Sky Valley. A straightforward scramble down the west side reaches its base.",
+   "approach": null,
+   "location": "Uppermost route on the west side of Lower Sky Valley; scramble down the west side to the base.",
+   "rock": null
+  },
+  {
+   "id": "az_two_steps_forward_one_step_back",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport route that starts in the same area as Chain Lightning, second down the gully.",
+   "approach": null,
+   "location": "Second route down the gully; shares its starting area with Chain Lightning.",
+   "rock": null
+  },
+  {
+   "id": "az_wind_dance",
+   "area_id": "az_sky_valley",
+   "sort_order": null,
+   "overview": "A sport route reached by descending or rappelling the gully, then walking down from the alcove and around left. Look for the sharp arete; its first bolt marks the line.",
+   "approach": null,
+   "location": "After the gully, descend from the alcove and circle left; locate the sharp arete and first bolt. Avoid continuing uphill toward Thunderbirds.",
+   "rock": null
+  },
+  {
+   "id": "az_south_face_the_desolation_row",
+   "area_id": "az_south_face_the",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "az_south_face_the_heel_good_feel_good",
+   "area_id": "az_south_face_the",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": "At the wall's far right; the route skirts the first roof's right side into the crack.",
+   "rock": null
+  },
+  {
+   "id": "az_south_face_the_magnolia_electric",
+   "area_id": "az_south_face_the",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": "Takes the obvious arete a little left of Desolation Row and Surprise Party.",
+   "rock": null
+  },
+  {
+   "id": "az_south_face_the_roof_party",
+   "area_id": "az_south_face_the",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "az_south_face_the_surprise_party",
+   "area_id": "az_south_face_the",
+   "sort_order": null,
+   "overview": "A gritty crack with bolt protection begins the climbing, and the 5.10 is sustained, then it heads left. Adventurous, from the 80s, put up on lead.",
+   "approach": null,
+   "location": "Up the face to reach the crack, then moves left.",
+   "rock": null
+  },
+  {
+   "id": "ca_amoeba_boulder_amoebic_dysentery",
+   "area_id": "ca_amoeba_boulder",
+   "sort_order": 2,
+   "overview": "Leave The Amoeba's start and trend right via a system of left-facing flakes that peters out beneath the top; slabby face to finish. Loose flakes and grainy rock are in plentiful supply.",
+   "approach": null,
+   "location": "Neighbours The Amoeba on its right side.",
+   "rock": null
+  },
+  {
+   "id": "ca_fringe_dweller",
+   "area_id": "ca_back_door_the",
+   "sort_order": 6,
+   "overview": "Harder than it looks, and on exceptionally good rock, in a narrow corridor shared with The Druid.",
+   "approach": null,
+   "location": "Within the slim passage opposite the Ranger Bolts area, beside The Druid.",
+   "rock": null
+  },
+  {
+   "id": "ca_the_druid",
+   "area_id": "ca_back_door_the",
+   "sort_order": 7,
+   "overview": null,
+   "approach": null,
+   "location": "Within the slim passage opposite the Ranger Bolts area, beside Fringe Dweller.",
+   "rock": null
+  },
+  {
+   "id": "ca_butt_nugget_2000",
+   "area_id": "ca_brit_corridor",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_like_it_or_lump_it",
+   "area_id": "ca_brit_corridor",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_lucas_palucas",
+   "area_id": "ca_brit_corridor",
+   "sort_order": null,
+   "overview": "Buckets trend rightward toward one bolt, after which the line curves left, clipping another three.",
+   "approach": null,
+   "location": "wall on the right in the valley next to the Brit Corridor entrance",
+   "rock": null
+  },
+  {
+   "id": "ca_sabina",
+   "area_id": "ca_brit_corridor",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_takis",
+   "area_id": "ca_brit_corridor",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_aqualung",
+   "area_id": "ca_buttress_of_cracks_left_side",
+   "sort_order": 26,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_aqualung_direct",
+   "area_id": "ca_buttress_of_cracks_left_side",
+   "sort_order": 25,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_bocomaru",
+   "area_id": "ca_buttress_of_cracks_left_side",
+   "sort_order": 19,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_when_you_re_sap",
+   "area_id": "ca_buttress_of_cracks_left_side",
+   "sort_order": 16,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_anniversary_special",
+   "area_id": "ca_cap_rock_north_face",
+   "sort_order": 18,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_circus_2",
+   "area_id": "ca_cap_rock_north_face",
+   "sort_order": 17,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_circus_circus",
+   "area_id": "ca_cap_rock_north_face",
+   "sort_order": 16,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_horror_zontal_terror_verse",
+   "area_id": "ca_cap_rock_north_face",
+   "sort_order": 14,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_lil_squirt_2",
+   "area_id": "ca_cap_rock_north_face",
+   "sort_order": 13,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_the_ayatollah",
+   "area_id": "ca_cap_rock_north_face",
+   "sort_order": 15,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_cool_dome_pinnacle",
+   "area_id": "ca_cool_dome",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_too_far_from_water",
+   "area_id": "ca_cool_dome",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_poon",
+   "area_id": "ca_cool_dome",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_push_the_bush",
+   "area_id": "ca_cool_dome",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_spoonful",
+   "area_id": "ca_cool_dome",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_tang_2",
+   "area_id": "ca_cool_dome",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_the_astronauts_drink_it",
+   "area_id": "ca_cool_dome",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_claws_on_fire",
+   "area_id": "ca_corpse_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_cobble_me_a_climb",
+   "area_id": "ca_corpse_wall",
+   "sort_order": 1,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_morpheus_2",
+   "area_id": "ca_corpse_wall",
+   "sort_order": 2,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_the_outsider",
+   "area_id": "ca_corpse_wall",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_and_i_m_okay",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_blood_pact",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_carbonite",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_the_fett_arete",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_kawabatake",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_manny_boffins",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_muto_ryu",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_salacious_crumb",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_sanjuro",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_seams_legit",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_tk421",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_trench_run",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_tusken_raider",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  },
+  {
+   "id": "ca_zip_zap_rap",
+   "area_id": "ca_crystal_lake_crag",
+   "sort_order": null,
+   "overview": null,
+   "approach": null,
+   "location": null,
+   "rock": null
+  }
+ ]
+}

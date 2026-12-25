@@ -1,3 +1,4 @@
+import type { Crew } from "../types/app.ts";
 import { tx } from "../../lib/tapWords.js";
 import { dayText, C, FALLBACK_AV, pubName, CAT, RSL as SL, catOf, agreedDate, enrichRoute } from "../../ClimbMatchCore.jsx";
 import CardHead from "./CardHead.tsx";
@@ -23,10 +24,7 @@ interface PartnersTabPerson { id: string | number }
 /** A live read, as the hooks hand it back; only the flags and rows this tab reads. */
 interface PartnersTabQuery<T> { data?: T | null; isLoading?: boolean; isError?: boolean; error?: unknown }
 /** An open crew, from the demo list or the database. */
-interface PartnersTabCrew {
-  id: string | number;
-  routeId?: string | number | null;
-  areaId?: string | null;
+interface PartnersTabCrew extends Pick<Crew, "id" | "routeId" | "areaId"> {
   spots: number;
   date?: string | null;
   organizer?: string | number | null;
@@ -35,7 +33,7 @@ interface PartnersTabCrew {
   _org?: { name: string; avatar?: string | null } | null;
 }
 /** One of the climber's OWN active crews on this route or at its crag. */
-interface PartnersTabMyCrew { id: string | number; routeId?: string | number | null; areaId?: string | null; discipline?: string | null; dates?: string[] | null }
+interface PartnersTabMyCrew extends Pick<Crew, "id" | "routeId" | "areaId" | "discipline"> { dates?: string[] | null }
 
 export interface RoutePartnersTabProps {
   /** The climber has listed themselves at this route’s crag, peak or area. */

@@ -1,3 +1,4 @@
+import ListState from "./ListState.tsx";
 import { FT_PER_M, KM_PER_MI } from "../../lib/unitFactors.js";
 import { uImp, C, uDistMi } from "../../ClimbMatchCore.jsx";
 import { useState, useEffect } from "react";
@@ -5,7 +6,6 @@ import { fetchGaugeSites, fetchGaugeFlow } from "../../lib/forecast.js";
 import { nearestGauge, parseSites, flowReading, gaugeName, STEADY_STAGE_FT, STEADY_PCT } from "../../lib/streams.js";
 import CardHead from "./CardHead.tsx";
 import { HEAD, RETRY, MUTED } from "../../lib/alpineConditionsShared.js";
-import LoadingRows from "./LoadingRows.tsx";
 import { TileGrid, Tile, NOT_MEASURED } from "../../lib/HourTiles.jsx";
 
 // Stream flow in the climber's units (discharge ft³/s <-> m³/s; stage ft <-> m).
@@ -44,10 +44,7 @@ export default function StreamsSection({ pt, base }: StreamsSectionProps) {
   const sgn = function (d: number) { return d > 0 ? "+" : d < 0 ? "−" : "±"; };
   return <div>
     <CardHead style={HEAD}>Stream flow near the approach</CardHead>
-    {!st ? <LoadingRows C={C} label="Loading stream flow…"/>
-      : st.error ? <div><div style={{ fontSize: 12.5, color: C.amber, lineHeight: 1.5 }}>Couldn’t load stream gauges, so stream flow is not measured. This is not a report that streams are low.</div><button onClick={function () { setTries(tries + 1); }} style={RETRY}>Try again</button></div>
-      : st.none ? <div style={MUTED}>{"No stream gauge within " + uDistMi(25 / KM_PER_MI) + " of " + where + ", so stream flow is not measured here. This is not a report that streams are low."}</div>
-      : !f ? <div style={MUTED}>{"The nearest gauge, " + gaugeName(st.g.name) + " (" + uDistMi(st.g.km / KM_PER_MI) + " away), has no current reading."}</div>
+    <ListState C={C} loading={!st} loadingLabel="Loading stream flow…" failed={!!st && !!st.error} whenFailed="Couldn’t load stream gauges, so stream flow is not measured. This is not a report that streams are low." onRetry={function () { setTries(tries + 1); }} retryStyle={RETRY} empty={!!st && !!st.none} whenEmpty={<div style={MUTED}>{"No stream gauge within " + uDistMi(25 / KM_PER_MI) + " of " + where + ", so stream flow is not measured here. This is not a report that streams are low."}</div>}>{() => !st || !st.g ? null : !f ? <div style={MUTED}>{"The nearest gauge, " + gaugeName(st.g.name) + " (" + uDistMi(st.g.km / KM_PER_MI) + " away), has no current reading."}</div>
       : <div>
         <div style={{ fontSize: 12.5, color: C.text, marginBottom: 6 }}>{gaugeName(st.g.name) + " · " + uDistMi(st.g.km / KM_PER_MI) + " from " + where}</div>
         {f.flags.length ? <div style={{ fontSize: 12.5, color: C.amber, lineHeight: 1.5 }}>{"The gauge marks its current reading as " + f.flags.join(", ") + ", so no number is shown."}</div>
@@ -57,7 +54,7 @@ export default function StreamsSection({ pt, base }: StreamsSectionProps) {
             <Tile label="Highest, last 24 h" when={f.hi.day + " at " + f.hi.clock} value={flowText(f.hi.v, f.kind)} />
             <Tile label="Lowest, last 24 h" when={f.lo.day + " at " + f.lo.clock} value={flowText(f.lo.v, f.kind)} />
           </TileGrid>}
-      </div>}
+      </div>}</ListState>
     <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 8 }}>{"A gauge reads the stream at the gauge, which may be a different stream from the one you cross, and it cannot see the depth or speed at your crossing. Whether a person can stand in water depends on depth times speed: adults lose their footing at about " + (uImp() ? "10 to 20 ft²/s" : "0.9 to 1.9 m²/s") + ", and no flow figure is safe for every crossing. Streams fed by snow melt rise in the warm hours and drop overnight, so cross early, and check it yourself before you commit."}</div>
   </div>;
 }

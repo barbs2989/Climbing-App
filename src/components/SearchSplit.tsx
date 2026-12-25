@@ -1,3 +1,4 @@
+import type { Climb } from "../types/app.ts";
 import { useMemo, useState, type CSSProperties } from "react";
 import { ATYPE, C, MOUNTAINS, ROUTES, areaPathNames, fuzzyMatch, fuzzyMatchAny, inArea, routePlace } from "../../ClimbMatchCore.jsx";
 import { clickable } from "../../lib/clickable";
@@ -7,10 +8,7 @@ import EmptyState from "./EmptyState.tsx";
 import EmptyDrawing from "./EmptyDrawing.tsx";
 
 /** A seed route (`ROUTES` row) as the results list names it. */
-export interface SeedRoute {
-  id: string | number;
-  name: string;
-  grade?: string | null;
+export interface SeedRoute extends Pick<Climb, "id" | "name" | "grade"> {
   mountainId?: string | number | null;
 }
 export interface SearchSplitProps {

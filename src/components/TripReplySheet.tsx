@@ -1,3 +1,5 @@
+import type { Climber } from "../types/app.ts";
+import PopupFrame from "./PopupFrame.tsx";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { C, pubNameRow, shortDate } from "../../ClimbMatchCore.jsx";
@@ -25,7 +27,7 @@ export interface TripReplySheetProps {
   showToast: (msg: string) => void;
 }
 
-interface ProfileRow { id: string; name?: string | null; username?: string | null; show_name?: boolean; avatar?: string | null }
+interface ProfileRow extends Pick<Climber, "name" | "username" | "avatar"> { id: string; show_name?: boolean; }
 
 /** Your side of a trip report about you: "I was there" (a report you dispute doesn't count), or a note your crewmate
  *  reads on their recap (context; it still counts). */
@@ -47,7 +49,7 @@ export default function TripReplySheet({ report, placeName, onClose, showToast }
       .finally(() => setBusy(false));
   };
 
-  return createPortal(<div role="dialog" aria-modal="true" aria-label="Your side of a trip report" style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1300, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto", boxSizing: "border-box" }}>
+  return createPortal(<PopupFrame C={C} kind="page" z={1300} role="dialog" aria-modal="true" aria-label="Your side of a trip report">
     <div style={{ minHeight: "100%" }}>
       <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}>
         <button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button>
@@ -80,5 +82,5 @@ export default function TripReplySheet({ report, placeName, onClose, showToast }
         </div>
       </div>
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

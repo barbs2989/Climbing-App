@@ -20,7 +20,9 @@
 // chip and a challenge answer from the same call.
 
 import { routeTags, hasTag, LIST_TAGS } from "../lib/routeTags.js";
-import { LIST_ALIASES, routeInList } from "../lib/lists.js";
+import { LIST_ALIASES, routeInList, loadRosters } from "../lib/lists.js";
+
+await loadRosters();   // the peak lists load on their own; until then no route is on one
 
 let fail = 0;
 const t = [];

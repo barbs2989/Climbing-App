@@ -1,10 +1,12 @@
+import type { Climber } from "../types/app.ts";
 import { useReliabilityOf } from "../../lib/db.js";
-import { dayText, C, DB_UID, ME, availOf, profileDiscGrades, compat, compatSummary, compatUnknown, compatWhy, localYmd, pubNameRow, uApproxDist, uRate, availSlotLabels } from "../../ClimbMatchCore.jsx";
+import { dayText, C, DB_UID, ME, PROFILE_GRADES, availOf, profileDiscGrades, compat, compatSummary, compatUnknown, compatWhy, localYmd, pubNameRow, uApproxDist, uRate, availSlotLabels } from "../../ClimbMatchCore.jsx";
 import { clickable } from "../../lib/clickable";
 import { liveWindow } from "../../lib/listingWindow.js";
 import { discLabel } from "../../lib/discLabels.js";
 import { tx } from "../../lib/tapWords.js";
 import { FONT_DISPLAY, FONT_MONO } from "../../lib/fonts.js";
+import { SR_ONLY } from "../../lib/srOnly.js";
 import { SOLID_LEDGE } from "../../lib/buttonStyles.js";
 import type { ReactNode } from "react";
 import Av from "./Av.tsx";
@@ -16,15 +18,10 @@ import DisciplineSkills from "./DisciplineSkills.tsx";
 import type { SkillNeed } from "../../lib/disciplineSkills.js";
 
 /** A `profiles` row as PARTNER_COLS returns it (snake_case), plus the `listed_*`/`dist_mi`/`free_until` columns a near or area search adds. */
-export interface PartnerRow {
+export interface PartnerRow extends Pick<Climber, "name" | "username" | "avatar" | "bio" | "location"> {
   id: string;
-  name?: string | null;
-  username?: string | null;
   show_name?: boolean | null;
   resume_public?: boolean | null;
-  avatar?: string | null;
-  bio?: string | null;
-  location?: string | null;
   disciplines?: string[] | null;
   sport_grade?: string | null;
   trad_grade?: string | null;
@@ -65,19 +62,12 @@ export interface PartnerListing {
   above?: boolean | null;
 }
 /** The row's projection of a real profile into the shape `compat()` scores and `FullProfile` opens. */
-export interface RealClimberCand {
+export interface RealClimberCand extends Pick<Climber, "username" | "avatar" | "bio" | "location" | "sportGrade" | "tradGrade" | "boulderGrade"> {
   id: string;
   name: string;
-  username?: string | null;
   showName: boolean;
   resumePublic: boolean;
-  avatar?: string | null;
-  bio?: string | null;
-  location?: string | null;
   disciplines: string[];
-  sportGrade?: string | null;
-  tradGrade?: string | null;
-  boulderGrade?: string | null;
   climbGrades?: Record<string, { grade?: string; role?: string; follow?: string }>;
   gender?: string;
   pronouns?: string[];
@@ -202,7 +192,8 @@ export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified
   const _where=[p.dist_mi!=null?(p.dist_mi<=5?"under "+uApproxDist(5):"~"+uApproxDist(p.dist_mi))+(distFrom?" from "+distFrom:" away"):null,_c.hikingSpeedFtHr?uRate(_c.hikingSpeedFtHr)+" pace":null].filter(Boolean) as string[];
   const _sc=_pct,_scored=_objReady&&_unk<3;
   const _open=onOpen?function(){onOpen(_c);}:null;
-  const _gs=profileDiscGrades(_c) as [string, string][];const _gk=_gs.map(function(g){return g[0];});const _rest=(_c.disciplines||[]).filter(function(d){return _gk.indexOf(d)<0;});
+  /* EVERY DISCIPLINE THAT CAN CARRY A GRADE SITS IN THE SAME COLUMNS, in ladder order, with a dash where they gave none (owner note 2026-12-24: "Alpine ... isn’t aligned with the other disciplines"): Alpine, the grade most climbers have not filled in, was a small chip floating beside the figures, and a second row of figures started wherever it fell. A discipline the profile has no grade for (scrambling, mountaineering) stays a chip, on its own row under them; so does everything when they gave no grade at all. */
+  const _gBy=new Map(profileDiscGrades(_c) as [string, string][]),_ds=_c.disciplines||[];const _gs: [string, string][]=_gBy.size?PROFILE_GRADES.map(function(g: {k: string}){return g.k==="boulder"?"bouldering":g.k;}).filter(function(k: string){return _gBy.has(k)||_ds.indexOf(k)>=0;}).map(function(k: string): [string, string]{return [k,_gBy.get(k)||""];}):[];const _gk=_gs.map(function(g){return g[0];});const _rest=_ds.filter(function(d){return _gk.indexOf(d)<0;});
   const _av=availSlotLabels(_c) as string[];
   const fst=friendState?friendState(p.id):null;const _fs=fst==="friends"?{bg:C.greenBg,fg:C.green,bd:C.greenDim}:fst==="out"?{bg:C.amberBg,fg:C.amber,bd:C.amber}:fst==="in"?{bg:C.green,fg:C.onBright,bd:C.green}:{bg:C.actionSolid,fg:C.onSolid,bd:C.actionSolid};
   const _tagOn=!!(_tagLine&&(p.listed||!_lstLine));
@@ -221,7 +212,8 @@ export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified
     </div>
     {/* THE ROPE (the braid, owner 2026-12-16): the same terms the % blends, drawn across the card; hidden from a screen reader, and only where the % itself shows. The sentence under it is the match in words. */(_scored||_sum)?<div style={{background:C.surface,borderTop:"1px solid "+C.borderLight,borderBottom:"1px solid "+C.borderLight,padding:"10px 16px"}}>{_scored?<MatchBraid you={C.brand} them={C.text} rows={compatWhy(_me,_c)} width={320} height={20} fill/>:null}{_sum?<div data-match-summary="" style={{fontSize:13.5,color:C.text,lineHeight:1.45,marginTop:_scored?7:0,overflowWrap:"anywhere"}}>{_sum}</div>:null}</div>:null}
     <div style={{padding:"12px 16px 16px",borderTop:_scored||_sum?"none":"1px solid "+C.borderLight}}>
-      {/* GRADES AS FIGURES: the number first, in the number face, the discipline under it. A discipline with no grade stays a chip, on the same row. */(_gs.length||_rest.length)?<div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:"8px 18px",marginBottom:12}}>{_gs.map(function(g){return <div key={g[0]} style={{minWidth:0}}><div style={{fontFamily:FONT_MONO,fontSize:18,fontWeight:600,lineHeight:1.15,color:C.text}}>{g[1]}</div><div style={{display:"flex",alignItems:"center",gap:4,fontSize:12,color:C.text,marginTop:2}}><DiscIcon d={g[0]} size={12}/>{discLabel(g[0])}</div></div>;})}{_rest.length?<div style={{display:"flex",gap:4,flexWrap:"wrap"}}>{_rest.map(function(d){return <DiscBadge key={d} id={d} sm/>;})}</div>:null}</div>:null}
+      {/* GRADES AS FIGURES: the number first, in the number face, the discipline under it, in equal columns so a second row lines up under the first. */_gs.length?<div data-grade-figures="" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(76px,1fr))",gap:"10px 6px",marginBottom:_rest.length?10:12}}>{_gs.map(function(g){return <div key={g[0]} style={{minWidth:0}}><div style={{fontFamily:FONT_MONO,fontSize:18,fontWeight:600,lineHeight:1.15,color:g[1]?C.text:C.textMuted}}>{g[1]||<><span aria-hidden="true">–</span><span style={SR_ONLY}>No grade given</span></>}</div><div style={{display:"flex",alignItems:"center",gap:4,fontSize:12,color:C.text,marginTop:2,whiteSpace:"nowrap"}}><DiscIcon d={g[0]} size={12}/>{discLabel(g[0])}</div></div>;})}</div>:null}
+      {_rest.length?<div style={{display:"flex",gap:4,flexWrap:"wrap",marginBottom:12}}>{_rest.map(function(d){return <DiscBadge key={d} id={d} sm/>;})}</div>:null}
       {(_tagOn||_lstLine||_lstNote||p.location||_where.length||_overlap||_av.length)?<div style={{display:"grid",gap:6,marginBottom:12}}>
         {/* A route listing that found them is said first, with its dates; their area listings follow. Without one, the tag stands in only when they list no area (as before). */(_tagOn||_lstLine||_lstNote)?_fact("flag",<>{_tagOn?<div data-listing-line="" style={{fontWeight:700}}>{_tagLine}</div>:null}{_lstLine?<div data-listing-line="" style={{fontWeight:700}}>{_lstLine}</div>:null}{_lstNote?<div data-listing-note="" style={{fontStyle:"italic",marginTop:2}}>{"“"+_lstNote+"”"}</div>:null}</>):null}
         {(p.location||_where.length)?_fact("pin",[p.location||null].concat(_where).filter(Boolean).join(" · ")):null}

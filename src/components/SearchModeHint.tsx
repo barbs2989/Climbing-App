@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import type { CSSProperties } from "react";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import ActionIcon from "./ActionIcon.tsx";
@@ -15,7 +16,7 @@ import { ATYPE } from "../../lib/areaBrowserShared.js";
 export const AREAS_PLACEHOLDER = "Search peaks, crags and areas…";
 export const ROUTES_PLACEHOLDER = "Route names — for a peak, use Areas";
 
-export interface SearchModeHintArea { id: string; name: string; area_type?: string | null }
+export type SearchModeHintArea = Pick<AreaRow, "id" | "name" | "area_type">;
 export interface SearchModeHintProps {
   C: typeof Palette;
   /** The words typed in the Routes box. */

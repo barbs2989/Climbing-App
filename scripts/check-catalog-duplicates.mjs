@@ -21,6 +21,12 @@ import { fileURLToPath } from "node:url";
 //      and any group — or any extra row in a listed group — that is not on it fails. A LIST, not
 //      a count: a count stays level when one duplicate is fixed and another lands.
 //
+//   3. IS ONE CLIMB HERE TWICE UNDER TWO NAMES? (2026-12-25) A name that gives two ("Babel (a.k.a. Faux
+//      Bro)") beside a row in the same area called either one. about 2,100 climbs were in twice because MP
+//      renamed them between our imports; most give no sign in their names, so the importers now hold a
+//      climb that may be a rename (scripts/lib/renamed-climb.mjs) and this half catches what says so.
+//      Pairs read and found to be two climbs are in scripts/data/two-names-read-as-different.json.
+//
 // The key is recomputed HERE in JS: in SQL it costs past the gateway's ~100 s over 211k routes
 // (measured: 57014, then a 524). lib/search.js searchCanon is the same table as SQL search_canon —
 // check:search-norm pins that — and routeNameKey below is 0219's route_name_key, rule for rule.
@@ -42,12 +48,13 @@ import path from "path";
 import { execFileSync } from "child_process";
 import { selectAll } from "./lib/supabase-env.mjs";
 import { searchCanon } from "../lib/search.js";
+import { bothNames, selfTest } from "./lib/renamed-climb.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const BASELINE = path.join(ROOT, "scripts/data/catalog-duplicates-baseline.json");
 const WRITE = process.argv.includes("--write-baseline");
 const ROWS_ONLY = process.argv.includes("--rows-only");   // CI: no management token, so half 2 only
-const fails = [];
+const fails = selfTest().map(b => `scripts/lib/renamed-climb.mjs no longer reads a known name — ${b}`);
 
 // ── 1. the triggers ──
 if (!ROWS_ONLY) {
@@ -98,6 +105,23 @@ for (const r of routes) {
   (groups.get(g) || groups.set(g, []).get(g)).push(r.id);
 }
 const dups = Object.fromEntries([...groups].filter(([, ids]) => ids.length > 1).map(([g, ids]) => [g, ids.sort()]).sort());
+
+// ── 3. one climb under two names ──
+const READ = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/data/two-names-read-as-different.json"), "utf8")).pairs;
+const isRead = new Set(READ.map(p => [p.a, p.b].sort().join("|")));
+let twoNamed = 0;
+for (const r of routes) {
+  const names = bothNames(r.name);
+  if (names.length < 2) continue;
+  twoNamed++;
+  for (const n of names) {
+    if (isPlaceholder(n)) continue;
+    for (const id of groups.get(`${r.area_id}|${routeNameKey(n)}`) || []) {
+      if (id !== r.id && !isRead.has([id, r.id].sort().join("|"))) fails.push(`ONE CLIMB TWICE? in ${r.area_id}: ${r.id} ("${r.name}") gives the name of ${id}`);
+    }
+  }
+}
+if (twoNamed < 1000) fails.push(`only ${twoNamed} names give a second name — the pattern has stopped matching, so half 3 checked nothing`);
 
 if (WRITE) {
   fs.mkdirSync(path.dirname(BASELINE), { recursive: true });

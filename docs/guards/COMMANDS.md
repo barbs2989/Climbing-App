@@ -36,7 +36,7 @@ npm run check:no-left-stripes # no box wears a thick coloured line down its LEFT
 npm run check:no-purple-text # the app draws NO purple text: C has no purple token, and the few purple MAP marks are an allow-list (owner, 2026-11-25) (in build)
 npm run check:no-nul  # no source file git would treat as BINARY, so diffs stay readable (in build)
 npm run check:double-submit # a button tapped twice writes ONCE: every non-idempotent insert exported from lib/db.js is wrapped by lib/inflight.js `once` (in build)
-npm run check:save-helper # one way to save (lib/save.js): a failed write undoes the change and says so in one wording; the crew, friend and chat writes in ClimbMatch.jsx go through it (in build)
+npm run check:save-helper # one way to save (lib/save.js): a failed write undoes the change and says so in one wording; the crew, friend and chat writes in ClimbMatch.jsx go through it; Edit profile says it is saving, then that it saved (in build)
 npm run check:one-home # a rule stated in one place stays there: the distance between two points (lib/geo.js), the unit factors (lib/unitFactors.js), which ticks are a completed climb (lib/ticks.js), month names (lib/months.js), how a day is written (core dayText), who is signed in (lib/sessionUid.js), seasons, scale names (in build)
 npm run check:no-secrets # no Supabase service key, service_role JWT, or literal anon key / project URL in source (in build)
 npm run check:safe-href # no link can run script: every dynamic href goes through safeHref(), and both builds carry the CSP (in build)
@@ -48,7 +48,7 @@ npm run check:bottom-panels # a fixed panel at the bottom must RESERVE the space
 npm run check:back-button # the phone's Back button steps back inside the app (lib/backButton.js), and NO sideways swipe changes the page — removed 2026-11-18 (in build)
 npm run check:page-trail # closing a popup returns to the page it was opened from, never the tab underneath — lib/pageTrail.js (in build)
 npm run check:fix-filter # the "you are here" dot on every map (lib/fixFilter.js): which readings count, the dot smooths jitter standing still but keeps up walking, a coarse first fix frames its ring instead of zooming in (in build)
-npm run check:dead-props # props passed or declared but never read (runs in build + CI)
+npm run check:dead-props # props passed or declared but never read, or required by a .tsx component and left out by its .jsx caller (runs in build + CI)
 npm run check:boot # index.html's boot placeholder AND the Help tour still match the real nav
 npm run check:screen-lists # every guard walks EVERY tab the app has, and no tab it hasn't (in build)
 npm run check:icons # the app declares an icon, and every icon it names exists (in build)
@@ -140,6 +140,7 @@ npm run check:mutual-friends # a mutual friend is real, named as they asked, and
 npm run check:crew  # guards the crew "Ready" calculation (in build)
 npm run check:target-ask # "Did you climb it?" asks only about a target day the ACCOUNT holds, that has passed, with nothing logged since (lib/targetAsk.js); App goes through it, behind its three reads (in build)
 npm run check:notif-targets # every kind of notification App builds has somewhere to go, and the bell, Home and the rail open it through one function (in build)
+npm run check:notifications-steady # the notification list does not come and go by itself: two devices' read/archived state merges, newest first, and every read behind the list is asked again while the app is open (in build)
 npm run check:partner-areas # crag partners are found by AREA both ways up the tree, and a crag-route objective is a tick list, not a match signal (in build)
 npm run check:crew-place # a crew has ONE place, a route or an area, and every surface that names it resolves it through crewPlace() (in build)
 npm run check:rank-breakdown # the climbs behind a Ranks number ADD UP to it: leaderboard() and rank_breakdown() count the same way, and the sheet's sentences state the SQL's constants (in build)
@@ -270,6 +271,8 @@ npm run check:log  # BOTH climb_logs hydrations keep every column worth showing 
 npm run check:log-import # IMPORT CLIMBS reads a Mountain Project / theCrag / 8a CSV as meant: quoted cells, the date order, tick words our log form uses, and two climbs of one name are a CHOICE, never a guess (in build)
 npm run check:area-warnings # a climber's AREA WARNING (0662) is live at once, never names who raised it, ends within 180 days, 5 a day; a failed read says it could not check; the area page and a climb's Overview both draw it (in build)
 npm run check:grade-votes # CLIMBERS' GRADE (0661): one vote a climber, in the LADDER's order, the middle vote only from 5, a vote off the ladder never counted; the log form, App, the own-logs read and the newest route_stats keep grade_vote (in build)
+npm run check:unsent-logs # a climb logged with no signal is kept on the device and sent once; Remove track reaches the account; the form's date and number limits match the database; logbooks read past 1000 rows
+npm run check:crowds-solitude # the log form's Crowds answers reach the Solitude rating: every answer has a score, 3 answers replace the stored rating, private reports count, conditions-only reports are not climbs (in build)
 npm run check:challenge-rows # tick-list rows say something true, the tick matches the row, and no row's text overlaps at 390 or 320px
 npm run check:route-tags # real list prose still reaches a list key, and each key renders (in build)
 npm run check:list-summit-audit # a peak list ticks only from a route that reaches the SUMMIT; every list peak was audited (in build)
@@ -294,7 +297,7 @@ npm run audit:grade-num-drift # ...and does the STORED grade_num still agree wit
 npm run check:search-norm # "mt baker" finds Mount Baker — the JS and SQL spelling rules are ONE table (in build)
 npm run check:approve-route-columns # nothing may fork approve_new_route again (in build)
 npm run check:counts# does every areas.route_count still match the truth?
-npm run check:catalog-duplicates # can a duplicate route land again (triggers live on INSERT+UPDATE), and has one?
+npm run check:catalog-duplicates # can a duplicate route land again (triggers live on INSERT+UPDATE), and has one, under one name or two?
 npm run check:area-duplicates # is any PLACE filed twice? (same-name areas < 3 km, vs a READ list; daily)
 npm run check:area-sort-labels # no area is named with the source's sort label ("a1. The Uberfall"); daily
 npm run check:generic-area-names # no area is named only by discipline ("Bouldering", "CO Ice & Mixed") or by the source's placeholder ("New Sub-Area 1"); daily

@@ -1,5 +1,6 @@
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { useState } from "react";
 import { SOLID_FILL } from "./buttonStyles.js";
 import { C, HERO_BG, HERO_SHEEN, profileGradeRows, pubName } from "../ClimbMatchCore.jsx";
@@ -25,7 +26,7 @@ export default function ShareCard({climber,selfUid,onClose,logsUnavailable}){
   const mailto="mailto:?subject="+encodeURIComponent(_nm+" — ClimbMatch profile")+"&body="+encodeURIComponent(summary);
   const sms="sms:?&body="+encodeURIComponent(summary);
   const tweet="https://twitter.com/intent/tweet?text="+encodeURIComponent(summary);
-  return <div onClick={onClose} role="dialog" aria-label="Share your climbing profile" aria-modal="true" style={{position:"fixed",inset:0,background:C.scrimStrong,zIndex:850,display:"flex",alignItems:"flex-start",justifyContent:"center",padding:"16px 12px",overflowY:"auto",overscrollBehavior:"contain"}}>
+  return <PopupFrame C={C} kind="card" z={850} padding="16px 12px" onClick={onClose} role="dialog" aria-label="Share your climbing profile" aria-modal="true">
     <div onClick={e=>e.stopPropagation()} style={{background:C.surface,borderRadius:18,width:"100%",maxWidth:420,border:`1px solid ${C.border}`,overflow:"hidden"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"16px 16px",borderBottom:`1px solid ${C.border}`}}><div style={{fontSize:16,fontWeight:700}}>Share your climbing profile</div><button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button></div>
       <div style={{padding:16}}>
@@ -45,5 +46,5 @@ export default function ShareCard({climber,selfUid,onClose,logsUnavailable}){
         <button onClick={()=>copy(summary,"summary")} style={{width:"100%",marginTop:8,padding:12,...SOLID_FILL(C),color:C.onSolid,border:"1px solid rgba(0,0,0,0.22)",boxSizing:"border-box",borderRadius:11,fontSize:14,cursor:"pointer",fontWeight:700}}>{copied==="summary"?"✓ Copied to clipboard":copied==="fail:summary"?"Couldn’t copy — your browser blocked it":"Copy summary"}</button>
       </div>
     </div>
-  </div>;
+  </PopupFrame>;
 }

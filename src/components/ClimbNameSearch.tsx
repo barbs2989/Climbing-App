@@ -1,3 +1,4 @@
+import type { Climb } from "../types/app.ts";
 import { useState } from "react";
 import { C, MOUNTAINS, ROUTES, catOf, fuzzyMatchAny, routePlace } from "../../ClimbMatchCore.jsx";
 import { ROUTE_PICK_LIM, useRouteSearch } from "../../lib/db.js";
@@ -9,7 +10,7 @@ import ClimbBrowseByArea from "./ClimbBrowseByArea.tsx";
 import type { PickedRoute } from "./DbClimbPicker.tsx";
 
 /** A climb as this search hands it back: a seed route or a `dbRouteToCamel` row. */
-export interface FoundClimb { id: string | number; name: string; grade?: string | null; mountainId?: string | null; _dbArea?: { name?: string } | null; _placeHint?: string | null; }
+export interface FoundClimb extends Pick<Climb, "id" | "name" | "grade" | "mountainId"> { _dbArea?: { name?: string } | null; _placeHint?: string | null; }
 /** The slice of a `useRouteSearch` result this component reads. */
 interface RouteSearchQuery { data?: FoundClimb[] | null; isFetching?: boolean; isError?: boolean; }
 

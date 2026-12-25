@@ -1,3 +1,4 @@
+import type { Climber } from "../types/app.ts";
 import { useState } from "react";
 import { C, DB_UID, ME, pubName, seedAuthor, topContributors } from "../../ClimbMatchCore.jsx";
 import { useAreaTopContributors, useProfilesByIds } from "../../lib/db.js";
@@ -14,7 +15,7 @@ interface TopRow { contributor: string; n: number; }
 /** The slice of a `useAreaTopContributors` result this component reads. */
 interface TopQuery { data?: TopRow[] | null; isLoading?: boolean; isError?: boolean; }
 /** A `profiles` row as `fetchProfilesByIds` maps it (snake_case kept, `showName` added). */
-interface ProfileRow { id: string; name?: string | null; username?: string | null; showName?: boolean; avatar?: string | null; }
+interface ProfileRow extends Pick<Climber, "name" | "username" | "avatar"> { id: string; showName?: boolean; }
 interface ProfilesQuery { data?: ProfileRow[] | null; }
 /** One board entry: a resolved real profile (`_real`, `count` is points) or a seed name (`count` is a tally). */
 interface TopEntry { id?: string; name: string; username?: string; showName?: boolean; avatar?: string; count: number; _real?: boolean; }

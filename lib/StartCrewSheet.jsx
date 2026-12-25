@@ -6,6 +6,7 @@
 // area half: the area page's "Start a crew here", the Crews tab's "At an area…", a past crew's "…or an
 // area". It collects what the database demands of an area crew (the area and the session's discipline)
 // and what a session needs to be joinable (a day, a size), then hands `formCrew` a place.
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { knotHead } from "./accents.js";
 import { createPortal } from "react-dom";
 import { SOLID_LEDGE } from "./buttonStyles.js";
@@ -13,7 +14,7 @@ import { useState } from "react";
 import { POP_CLOSE } from "./popupChrome.js";
 import { discLabel } from "./discLabels.js";
 import { partySizeHint } from "./partySize.js";
-import { C, CRAG_CATS, SL, crewMax, pubName } from "../ClimbMatchCore.jsx";
+import { C, CRAG_CATS, SL, crewMax, localYmd, pubName } from "../ClimbMatchCore.jsx";
 import AreaPlacePicker, { crewAreaRefusal } from "../src/components/AreaPlacePicker.tsx";
 import Av from "../src/components/Av.tsx";
 
@@ -36,12 +37,14 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
   const setPlace = (a) => { setArea(a ? { ...a, disciplines: [] } : null); const d = a ? firstDisc(a) : ""; if (d) { setDisc(d); setCap(crewMax({ discipline: d })); } };
   const pickDisc = (d) => { setDisc(d); setCap(crewMax({ discipline: d })); };
   const areaNo = area ? crewAreaRefusal(area.areaType) : null;
-  const canStart = !!(area && area.id && !areaNo && disc);
+  // A day already gone files the crew under Past crews the moment it is made (2026-12-24 walk).
+  const today = localYmd(), dayGone = !!date && date < today;
+  const canStart = !!(area && area.id && !areaNo && disc && !dayGone);
   const start = () => {
     if (!canStart) { notify && notify(!area ? "Pick an area first" : areaNo ? "Pick a crag, canyon or range — " + area.name + " is " + (area.areaType === "peak" ? "a peak; start its crew from one of its climbs" : "too broad to meet at") : "Pick what the session is — sport, trad, bouldering…"); return; }
     onStart && onStart({ kind: "area", id: area.id, disc, name: area.name }, partners, { date: date || null, note: note.trim(), cap: Math.max(2, Math.min(12, Math.round(Number(cap)) || 4)), private: priv });
   };
-  return createPortal(<div onClick={onClose} role="dialog" aria-label="Start a crew" aria-modal="true" style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 1200, overflowY: "auto", overscrollBehavior: "contain", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "12px 8px" }}>
+  return createPortal(<PopupFrame C={C} kind="card" z={1200} padding="12px 8px" onClick={onClose} role="dialog" aria-label="Start a crew" aria-modal="true">
     <div onClick={(e) => e.stopPropagation()} style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 440, border: "1px solid " + C.border, overflow: "hidden" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 16px", borderBottom: "1px solid " + C.border }}><div style={{ color: C.text, fontSize: 17, fontWeight: 700, ...knotHead(C.brand) }}>{area ? "Start a crew at " + area.name : "Start a crew at an area"}</div><button onClick={onClose} style={POP_CLOSE} aria-label="Close">✕</button></div>
       <div style={{ padding: "12px 16px", maxHeight: "76vh", overflowY: "auto", overscrollBehavior: "contain" }}>
@@ -51,7 +54,7 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
         <SL>What you’re climbing</SL>
         <div role="group" aria-label="Session type" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>{CRAG_CATS.map((d) => <button key={d} aria-pressed={disc === d} onClick={() => pickDisc(d)} style={chip(disc === d)}>{discLabel(d)}</button>)}</div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
-          <div><SL>Day (optional)</SL><input type="date" aria-label="Session day" value={date} onChange={(e) => setDate(e.target.value)} style={field} /></div>
+          <div><SL>Day (optional)</SL><input type="date" aria-label="Session day" min={today} aria-invalid={dayGone || undefined} value={date} onChange={(e) => setDate(e.target.value)} style={field} />{dayGone ? <div role="alert" style={{ fontSize: 11.5, color: C.red, marginTop: 4 }}>That day has passed. Pick today or later.</div> : null}</div>
           <div><SL>Crew size</SL><input type="number" min={2} max={12} aria-label="Crew size" value={cap} onChange={(e) => setCap(e.target.value)} style={field} />{(Number(cap) < 2 || Number(cap) > 12 || !Number.isInteger(Number(cap))) ? <div role="alert" style={{ fontSize: 11.5, color: C.red, marginTop: 4 }}>Pick a crew size from 2 to 12 — we’ll use {Math.max(2, Math.min(12, Math.round(Number(cap)) || 4))}.</div> : null}</div>
           {partySizeHint(disc) ? <div data-party-size="" style={{ gridColumn: "1 / -1", marginTop: -4, fontSize: 12, color: C.textMuted, lineHeight: 1.45 }}>{partySizeHint(disc)}</div> : null}
         </div>
@@ -63,5 +66,5 @@ export default function StartCrewSheet({ payload, uid, onClose, onStart, notify 
         {!uid ? <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 8, lineHeight: 1.5 }}>Signed out, the crew is kept on this device only — sign in to let others find it.</div> : null}
       </div>
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

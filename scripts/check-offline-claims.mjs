@@ -64,7 +64,7 @@ let cm, rd, core, help, db, off, snap;
 try {
   cm = readAppFile(path.join(ROOT, "ClimbMatch.jsx")); rd = readAppFile(path.join(ROOT, "RouteDetail.jsx")); core = read("ClimbMatchCore.jsx");
   help = read("lib/Help.jsx");
-  db = readDbSource(ROOT); off = read("lib/offline.js");
+  db = readDbSource(ROOT); off = read("lib/offlineStore.js") + "\n" + read("lib/offlineRows.js");
   snap = read("scripts/build-state-snapshots.mjs");
 } catch (e) { dead("could not read a source file — nothing was checked. " + e.message); }
 

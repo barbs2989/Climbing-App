@@ -1,3 +1,4 @@
+import type { Climb, LogEntry } from "../types/app.ts";
 import { foldKeepingPlace } from "../../lib/keepPlace.js";
 import { useState } from "react";
 import { C, CAT, ME, MOUNTAINS, ROUTES, catOf, seedHistoryFor, shortDate } from "../../ClimbMatchCore.jsx";
@@ -10,50 +11,25 @@ import EmptyState from "./EmptyState.tsx";
 import { withProtection } from "../../lib/grade";
 
 /** A route as a tick row needs it: the seed `ROUTES` shape or a `dbRouteToCamel` row (`_dbArea` stands in for the seed area). */
-export interface TickRoute {
-  id: string | number;
-  name: string;
-  grade?: string | null;
+export interface TickRoute extends Pick<Climb, "id" | "name" | "grade" | "_dbArea"> {
   mountainId?: string | number | null;
-  _dbArea?: { name?: string | null } | null;
 }
 /** One logged climb as `climb_logs` hydrates it (`logs` prop); another climber's rows carry their own `user`. */
-export interface LogRow {
-  routeId: string | number;
-  date?: string | null;
-  tickType?: string | null;
-  stars?: number | null;
-  user?: string | null;
-  avatar?: string | null;
-  _dbId?: string | null;
-  _authorId?: string | null;
-  condTags?: string[] | null;
-  text?: string | null;
+export interface LogRow extends Pick<LogEntry, "routeId" | "date" | "tickType" | "stars" | "user" | "avatar" | "_dbId" | "_authorId" | "condTags" | "text" | "gpxName"> {
   notes?: string | null;
   partners?: string[] | null;
   cond?: unknown;
   photos?: unknown;
   photoAlts?: unknown;
-  gpxName?: string | null;
 }
 /** A row of the list: the route, its area, and what the climber logged; `onOpen` receives it whole. */
-export interface Tick {
+export interface Tick extends Pick<LogEntry, "date" | "tickType" | "stars" | "user" | "avatar" | "_dbId" | "_authorId" | "condTags" | "text" | "gpxName"> {
   route: TickRoute;
   mtn: { name?: string | null };
-  date?: string | null;
-  tickType?: string | null;
-  stars?: number | null;
-  user?: string | null;
-  avatar?: string | null;
-  _dbId?: string | null;
-  _authorId?: string | null;
-  condTags?: string[] | null;
-  text?: string | null;
   partners?: string[] | null;
   cond?: unknown;
   photos?: unknown;
   photoAlts?: unknown;
-  gpxName?: string | null;
 }
 export interface TickListProps {
   /** Whose list: `seedHistoryFor` adds the seed history ONLY for a seed identity (check:seed-history). */

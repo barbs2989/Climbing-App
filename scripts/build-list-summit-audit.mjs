@@ -12,7 +12,7 @@
 // verdicts-zz-<name>.json rather than an edit to a reviewer's output.
 import fs from "node:fs";
 import path from "node:path";
-import { PEAK_ROSTERS } from "../lib/lists.js";
+import { PEAK_ROSTERS } from "../lib/rosters.js";
 
 const DIR = "research-data/list-summit-audit";
 const census = JSON.parse(fs.readFileSync(path.join(DIR, "census.json"), "utf8"));

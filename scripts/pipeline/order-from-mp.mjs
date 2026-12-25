@@ -45,6 +45,7 @@ import { SUPABASE_URL, requireServiceKey, headers, patchRow } from "../lib/supab
 import { mpGet } from "../lib/paced-fetch.mjs";
 import { stripRouteTopoLabel } from "../lib/route-topo-label.mjs";
 import { gradeNumFrom } from "../../lib/grade.js";
+import { renamedTwin } from "../lib/renamed-climb.mjs";
 
 const arg = k => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : null; };
 const AREA = arg("area"), MP = arg("mp"), STATE = arg("state"), APPLY = process.argv.includes("--apply"), FACTS = process.argv.includes("--facts");
@@ -153,6 +154,9 @@ async function planWall({ html, area, ours, idMap, elsewhere, usedIds, wallName 
     const nn = loose(p.name);
     const near = ours.find(r => !taken.has(r.id) && nn.length >= 4 && loose(r.name).length >= 4 && (loose(r.name).includes(nn) || nn.includes(loose(r.name))));
     if (near) { p.kind = "REVIEW"; p.why = "may be our " + JSON.stringify(near.name) + " (" + near.id + ")"; continue; }
+    // Ours, same grade, and no longer on MP's list for this wall: MP may only have RENAMED it (1,600 came in twice).
+    const renamed = renamedTwin(p.yds, ours, r => taken.has(r.id));
+    if (renamed) { p.kind = "REVIEW"; p.why = "may be our " + JSON.stringify(renamed.name) + " (" + renamed.id + ") under a new name"; continue; }
     if (seenNew.has(key(p.name))) { p.kind = "REVIEW"; p.why = "MP lists this name twice on the wall"; continue; }
     if (wallName && key(p.name).includes(key(wallName))) { p.kind = "REVIEW"; p.why = "named for the wall itself, not a climb"; continue; }
     seenNew.add(key(p.name));

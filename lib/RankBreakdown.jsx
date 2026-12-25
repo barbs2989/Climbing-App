@@ -5,12 +5,13 @@
 // number and what those lines add, from the same snapshot. A private log never reaches this file: what private climbs
 // add is the summary's total minus its vis, shown as one line and never named. Each opening reads afresh. Following 8a.nu's scorecard (the ascents a score is summed from) and theCrag's
 // CPR timeline (the ascent list under a column).
+import PopupFrame from "../src/components/PopupFrame.tsx";
+import ListState from "../src/components/ListState.tsx";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { C, shortDate, uElev } from "../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "./popupChrome.js";
 import { useRankBreakdown } from "./db";
-import LoadingRows from "../src/components/LoadingRows.tsx";
 import EmptyState from "../src/components/EmptyState.tsx";
 
 // What backs a climb on Send and Onsight points (0568): a partner or a GPS recording, in full; nothing else.
@@ -110,7 +111,7 @@ export default function RankBreakdown({ target, onClose, boardBehind }) {
       {valText(x.val) ? <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.blue, fontVariantNumeric: "tabular-nums" }}>{valText(x.val)}</div> : null}
     </div>;
   };
-  return createPortal(<div onClick={onClose} tabIndex={-1} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }} role="dialog" aria-modal="true" aria-label={title} style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 100001, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "72px 12px 32px", overflowY: "auto", overscrollBehavior: "contain" }}>
+  return createPortal(<PopupFrame C={C} kind="card" z={100001} padding="72px 12px 32px" onClick={onClose} tabIndex={-1} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }} role="dialog" aria-modal="true" aria-label={title}>
     <div onClick={(e) => e.stopPropagation()} style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 460, border: "1px solid " + C.border, overflow: "hidden" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border }}>
         <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{title}</div>
@@ -119,16 +120,13 @@ export default function RankBreakdown({ target, onClose, boardBehind }) {
       <div style={{ padding: "12px 16px 16px" }}>
         {HOW[board] ? <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.55, marginBottom: 6 }}>{HOW[board]}</div> : null}
         {rowBehind ? <div style={{ fontSize: 12, color: C.amber, lineHeight: 1.45, marginBottom: 6 }}>This number has changed since the board loaded, and the board couldn’t refresh: its row may be behind.</div> : null}
-        {q.isError && !q.data && !q.isFetching ? <div style={{ fontSize: 13, color: C.amber, padding: "16px 0" }}>Couldn’t load the climbs behind this number.{" "}<button onClick={() => q.refetch()} style={{ minHeight: 44, padding: "0 4px", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>
-          : !fresh ? <LoadingRows C={C} label="Loading climbs…" style={{padding: "16px 0"}}/>
-          : !items.length && !unscored.length && !showPriv ? <EmptyState C={C} icon="chart">No logged climb counts toward this board yet.</EmptyState>
-          : <div>
+        <ListState C={C} loading={!fresh} loadingLabel="Loading climbs…" failed={!!(q.isError && !q.data && !q.isFetching)} style={{padding: "16px 0"}} whenFailed={<div style={{ fontSize: 13, color: C.amber, padding: "16px 0" }}>Couldn’t load the climbs behind this number.{" "}<button onClick={() => q.refetch()} style={{ minHeight: 44, padding: "0 4px", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>} empty={!items.length && !unscored.length && !showPriv} whenEmpty={<EmptyState C={C} icon="chart">No logged climb counts toward this board yet.</EmptyState>}>{() => <div>
             {items.map(line)}
             {showPriv ? <div style={{ display: "flex", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ flex: 1, fontSize: 13, color: C.textMuted, lineHeight: 1.45 }}>{countBoard ? privAdd + " more " + (board === "days" || board === "daysMo" ? (privAdd === 1 ? "day" : "days") : (privAdd === 1 ? "climb" : "climbs")) + (isMe ? " you keep private." : " they keep private — counted, but not shown to you.") : (isMe ? "Climbs you keep private add the rest." : "Climbs they keep private add the rest — counted, but not shown to you.")}</div>{countBoard ? null : <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.textMuted, fontVariantNumeric: "tabular-nums" }}>{valText(privAdd)}</div>}</div> : null}
             <div style={{ display: "flex", justifyContent: "space-between", padding: "12px 0 0", borderTop: "2px solid " + C.border, fontSize: 14, fontWeight: 800, color: C.text }}><span>Total</span><span style={{ fontVariantNumeric: "tabular-nums" }}>{totalFmt}</span></div>
             {unscored.length ? <div style={{ marginTop: 16 }}><div style={{ fontSize: 11, fontWeight: 700, color: C.label, letterSpacing: 0.4, textTransform: "uppercase" }}>Not counted here</div><div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginTop: 3 }}>No partner confirmed these logs and no GPS track backs them, so they score nothing on Send points. They still count on the other boards.</div>{unscored.map((r) => line({ key: "u" + r.log_id, r, val: null, hidden: false }))}</div> : null}
-          </div>}
+          </div>}</ListState>
       </div>
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

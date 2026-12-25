@@ -1,3 +1,4 @@
+import type { Climb, LogEntry } from "../types/app.ts";
 import { C, SUB_LABEL, renderProse, RSL as SL, ROUTE_GAP, ago, rxOf, rappelReportsOf, uLenN, uLenUnit, uElev, isRecent, catOf, BASE_CHECKIN_CATS, CRAG_CATS } from "../../ClimbMatchCore.jsx";
 import type { ReactNode, Ref } from "react";
 import { Fragment } from "react";
@@ -78,28 +79,19 @@ interface PlanAccess {
   notes?: string | null;
 }
 /** One merged trip report, as the Plan body and the cards under it read it. */
-export interface PlanActivity {
-  date?: string | null;
-  user?: string | null;
-  avatar?: string | null;
-  text?: string | null;
-  tickType?: string | null;
+export interface PlanActivity extends Pick<LogEntry, "date" | "user" | "avatar" | "text" | "tickType"> {
   scoutOnly?: boolean;
   cond?: { camps?: string[] | null } | null;
 }
 /** What the Plan body itself reads off the route; the children's own route types are intersected below. */
-interface PlanOwnRoute {
+interface PlanOwnRoute extends Pick<Climb, "name" | "discipline" | "pitches" | "descentText"> {
   id: string;
-  name: string;
-  discipline?: string | null;
-  pitches?: number | null;
   road?: PlanRoad | null;
   driveMinSLC?: number | null;
   access?: PlanAccess | null;
   permits?: string | null;
   permitUrl?: string | null;
   descent?: unknown;
-  descentText?: string | null;
   gpxPts?: unknown[] | null;
   /** Set when the line is the crag's shared walk in (areas.walkin_gpx, 0397), not this climb's own. */
   _walkIn?: "recorded" | "traced" | null;

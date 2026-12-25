@@ -31,7 +31,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { scoreForecast, WEIGHTS, CRAG_SCORE_DISCIPLINES, aspectBearing, sunPosition, starsLabel, frictionOf, aqiCategory, seepRisk, WET_BANDS, DRY_RATE, mergeMeasuredRain, monthFit, TEMP_BANDS } from "../lib/conditionsScore.js";
-import { routeRock, DRY_HOURS } from "../lib/rockType.js";
+import { routeRock, rockName, DRY_HOURS } from "../lib/rockType.js";
 import { readAppFile } from "./lib/guard-sources.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -190,6 +190,14 @@ console.log("check:conditions-score");
   const own = routeRock({ rock: "Granite", _dbArea: { rock: "gneiss", rockBasis: "mapped" } });
   if (r && r.basis === "mapped" && own && own.basis === "route" && own.label === "Granite") ok("a route's own rock outranks its crag's; a crag's mapped rock is marked mapped");
   else fail(`routeRock precedence is wrong: ${JSON.stringify(r)} / ${JSON.stringify(own)}`);
+  // The slot holds the rock type and nothing else (owner, 2026-12-24).
+  const names = [["Meta-volcanic rock with slab and roof features.", "metavolcanic rock"], ["Granite with cracks, faces, and knobs.", "granite"],
+    ["Fractured andesite and basalt with loose rock.", "andesite and basalt"], ["Face climbing.", null], ["Granite.", "Granite"],
+    ["Navajo sandstone", "Navajo sandstone"], ["quartz-cemented sandstone", "quartz-cemented sandstone"], ["", null]];
+  const badName = names.filter(([t, want]) => rockName(t) !== want);
+  const fallsBack = routeRock({ rock: "Face climbing.", _dbArea: { rock: "gneiss", rockBasis: "stated" } });
+  if (!badName.length && fallsBack && fallsBack.rock === "gneiss") ok(`a rock description prints as its rock type alone, and one naming no rock gives way to the crag's (${names.length} cases)`);
+  else fail(`the rock slot prints more than a rock type: ${JSON.stringify(badName.map(([t]) => [t, rockName(t)]))} / ${JSON.stringify(fallsBack)}`);
   const src = readAppFile(path.join(ROOT, "RouteDetail.jsx"));
   const sites = src.match(/routeRock\(route\)/g) || [];
   const marked = (src.match(/\(mapped\)/g) || []).length;
@@ -454,13 +462,16 @@ console.log("check:conditions-score");
   else fail(`the disciplines offered a range (${offered}) differ from the ones the conditions score covers (${covered})`);
   if (/saveMyCondPrefs\(/.test(prefs) && /useMyCondPrefs\(/.test(prefs) && /useCondPrefsAccount\(uid\)/.test(app)) ok("Your conditions is saved to the account and read back on sign-in");
   else fail("Your conditions no longer reaches the account");
+  // A change made offline, or with the app closed inside the save pause, was undone by the account's older copy on the next load (2026-12-25).
+  if (/if \(acct\) \{ setDirty\(/.test(prefs) && /setDirty\(null\); setSync\("saved"\)/.test(prefs) && /addEventListener\("visibilitychange", flush\)/.test(prefs) && /if \(!uid \|\| accountRead !== uid\) return;/.test(prefs) && /onClick=\{retryCondSave\}/.test(prefs)) ok("an unsaved change survives a reload, is sent when the app is hidden, never lands over an unread account copy, and a failed save offers Try again");
+  else fail("a change to Your conditions can be lost before it reaches the account");
   if (/useCondPrefs\(\)/.test(card) && !/BAND_PREF\.load\(\)/.test(card) && /updateCondPrefs\(/.test(prefs) && /useSyncExternalStore/.test(prefs)) ok("the route card reads ONE prefs store that broadcasts changes");
   else fail("a prefs reader loads storage on its own again, so the card can go stale after a change in Settings");
   /* The controls may carry props (onSignIn since 2026-11-05), so match the tag, not a bare `<CondPrefsControls/>`. */
-  if (/<SL>Your conditions<\/SL>[\s\S]{0,400}<CondPrefsControls\b[^<]{0,160}?\/>/.test(app) && /\["snowflake","Your conditions",\(\)=>setCondsOpen\(true\)\]/.test(app) && /\{condsOpen&&<div[\s\S]{0,260}aria-label="Your conditions"[\s\S]{0,1400}<CondPrefsControls\b[^<]{0,160}?\/>/.test(app)) ok("Your conditions is in Settings and in the Menu");
+  if (/<SL>Your conditions<\/SL>[\s\S]{0,400}<CondPrefsControls\b[^<]{0,160}?\/>/.test(app) && /\["snowflake","Your conditions",\(\)=>setCondsOpen\(true\)\]/.test(app) && /\{condsOpen&&<(?:div|PopupFrame)[\s\S]{0,260}aria-label="Your conditions"[\s\S]{0,1400}<CondPrefsControls\b[^<]{0,160}?\/>/.test(app)) ok("Your conditions is in Settings and in the Menu");
   else fail("Your conditions is no longer reachable from Settings (menu and profile)");
   /* Signed out, the save line offers sign-in where the caller can open it (owner 2026-11-05): it used to say "Sign in to keep it on your account" with nothing to tap. */
-  if (/<SL>Your conditions<\/SL>[\s\S]{0,400}<CondPrefsControls onSignIn=\{/.test(app) && /\{condsOpen&&<div[\s\S]{0,260}aria-label="Your conditions"[\s\S]{0,1400}<CondPrefsControls onSignIn=\{/.test(app) && /sync === "local" && onSignIn \? <button onClick=\{onSignIn\}/.test(prefs)) ok("signed out, Your conditions offers a sign-in button in Settings and in the Menu");
+  if (/<SL>Your conditions<\/SL>[\s\S]{0,400}<CondPrefsControls onSignIn=\{/.test(app) && /\{condsOpen&&<(?:div|PopupFrame)[\s\S]{0,260}aria-label="Your conditions"[\s\S]{0,1400}<CondPrefsControls onSignIn=\{/.test(app) && /sync === "local" && onSignIn \? <button onClick=\{onSignIn\}/.test(prefs)) ok("signed out, Your conditions offers a sign-in button in Settings and in the Menu");
   else fail("signed out, Your conditions says to sign in but offers nothing to tap (Settings or the Menu lost onSignIn)");
 }
 

@@ -1,14 +1,11 @@
+import type { LogEntry } from "../types/app.ts";
 import { NOT_A_COMPLETION } from "../../lib/ticks.js";
 import { DLOCALE, summitedLog } from "../../ClimbMatchCore.jsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import { FONT_MONO } from "../../lib/fonts.js";
 
 /** What the strip reads off a logged climb: its day, and how it ended. */
-export interface LogMonthStripLog {
-  date?: string | null;
-  tickType?: string | null;
-  summited?: boolean | null;
-}
+export type LogMonthStripLog = Pick<LogEntry, "date" | "tickType" | "summited">;
 
 export interface LogMonthStripProps {
   /** The climbs the Completed list can show (a log whose climb did not load is left out by the caller). */
@@ -74,7 +71,7 @@ export default function LogMonthStrip({ logs, C, month, onPick }: LogMonthStripP
       {([["summit", "Summit"], ["sent", "Sent"], ["attempt", "Attempt"]] as const).map((x) => <span key={x[0]} style={{ display: "flex", alignItems: "center", gap: 6 }}>{mark(x[0], 9)}{x[1]}</span>)}
     </div>
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginTop: 6, minHeight: 32, fontSize: 12.5, color: C.textSub }}>
-      <span>{picked ? "Showing " + picked.name + "." : "Tap a month to see only its climbs."}</span>
+      <span>{picked ? "Showing " + picked.name + "." : months.some((m) => m.kinds.length) ? "Tap a month to see only its climbs." : "No climbs in the last 12 months."}</span>
       {picked ? <button type="button" onClick={() => onPick(null)} style={{ minHeight: 32, padding: "5px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 12.5, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Show all</button> : null}
     </div>
   </div>;

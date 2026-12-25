@@ -16,6 +16,7 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   | A direct message, **once until you read that conversation** (0660) | `messages` insert | Crew updates | the chat |
   | A crew chat message, **once until you open that chat** (an `@username` mention always pushes) | `crews_messages` insert | Crew updates | the crew chat |
   | A friend request | `connections` → pending | Requests & vouches | Requests |
+  | **Send reminder** on an invite you have not answered, at most once a day per crew (0682) | `crew_remind_invitee()` | Crew updates | Requests |
   | A crew invite / a request to join your crew | `crew_members` → invited / pending | Crew updates | Requests / the crew |
   | A day proposed in your crew (not once it has its day), **at most once a day per crew** (0660) | `crews.dates` gains a day | Crew updates | the crew |
   | A group invite / a join request to a group you run | `group_members` → invited / pending | Requests & vouches | Requests |
@@ -31,6 +32,7 @@ rail) is a separate feature described in [logbook-crews-home.md](logbook-crews-h
   the bell still shows everything. A fire alert is exempt (a safety warning, sent once per event). The two numbers are
   `app_settings` `push_cap_hour` / `push_cap_day` when set, so they can be tuned without a migration. Re-sent friend
   and join requests push once a day (0635); the phone itself buzzes at most once a minute per chat (`public/sw.js`).
+- **An open app hears about it too** (2026-12-24): on every push `public/sw.js` posts `cm-push-arrived` to this app's windows, and App asks its notification reads again, so the row is in the in-app list when the climber looks.
 - **The ask** (decision 4): a browser shows its permission prompt once, so the app asks first in its own card,
   `PushAskCard` — *Get a buzz when someone replies?* — right after a climber sends a friend request, starts a crew,
   asks to join one, sends a message or proposes a day (`maybeAskPush` in `ClimbMatch.jsx`). Only its **Turn on** calls

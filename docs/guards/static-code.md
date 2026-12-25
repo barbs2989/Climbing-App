@@ -358,6 +358,11 @@ Part of the guard notes — see [README.md](README.md) for the full index.
 - **Rules of hooks** are ESLint's (`react-hooks/rules-of-hooks`, in `npm run lint`, run by the build). `check:hooks` did the
   same job until 2026-12-24 and was removed once ESLint was shown to report the four mistakes it existed for, the #377
   hook-in-a-click-handler included.
+- **`check:dead-props` also asks whether a `.jsx` caller leaves out a REQUIRED prop** (2026-12-25), read from the component's
+  `<Name>Props` interface. Type-check cannot: it does not type the `.jsx` caller. #4770 read `myCrewInvitesQ.isPending` in
+  `CrewRequestsView` and App never passed it, so Crews › Requests crashed for everyone with no crew invite; that walk's climber
+  had invites. It judges only `src/components/<Name>.tsx` with an interface of that name, skips spreads, and fails if it judges
+  under 200 calls. It cannot see a prop passed as `undefined`.
 - **`check:dead-props`** asks two questions of every component: does it destructure a prop
   it never references, and does a call site pass a prop it never destructures? The second
   is the runtime bug — `<Foo onSave={…}/>` where `Foo` reads `onSubmit` looks correct at
@@ -660,6 +665,10 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     40 parsed symbols or 4 docs.
   - **Wildcards and expressions are skipped on purpose** (`CMAX_*`, `profile.zip`): only a plain
     identifier is checked, so a doc can still describe a family of names in prose.
+- **A `<PopupFrame>` is written back out for the guards** (`scripts/lib/popup-frame.mjs`, 2026-12-24): `check:overlay-portals`,
+  `check:overlay-width-cap`, `check:zindex`, `check:clickable` and `check:scroll-containment` find a pop-up by the style on its
+  `<div>`, which now lives in `src/components/PopupFrame.tsx`. A new guard that reads pop-up styles calls `expandPopupFrames(src, file)`
+  first. Measured when 64 layers moved: 111 overlays, 35 full-screen views, 191 z-indexes and 243 clickables, before and after.
 - **`check:planted-bugs`** drops small suites into `scripts/lib/planted-bugs.mjs`, the net every suite in
   `scripts/oneoff/inject-*` imports first: one that throws, one stopped, one killed outright, one killed over a file
   somebody then edited, two at once. The net saves a file the first time the suite writes over it (in this checkout's
@@ -1440,7 +1449,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   (`BY_HAND_MAX`, a `.catch` or `then`'s second function that toasts) may only go down. What decides that a server
   message is shown is `refusalText()`: our own `new Error("…")`, or one raised with P0001, 22023 or 42501 that does not
   read like Postgres itself; a constraint's name or a policy never reaches a climber. It cannot see a save made in a
-  component under `src/components/`, or whether `undo` really reverses `apply`.
+  component under `src/components/`, or whether `undo` really reverses `apply`. It also reads `saveEdit` (Edit profile): the
+  editor closes on the tap, so its toasts must say it is saving, that it saved, and, signed out, that the edit stays on this device.
 
 - **`check:one-home`** (2026-12-24, in build) — a rule that was written out in several files, with copies that had started
   to differ, now has one home, and a new copy fails. `RULES` in the script is the list: what the rule is, its home, and the

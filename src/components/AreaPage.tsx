@@ -1,7 +1,7 @@
 import { DISCIPLINES, ATYPE } from "../../lib/areaBrowserShared.js";
 import { useState, useRef, useContext, useEffect, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { useArea, useAreaClimbStats, useAreaContributions, useAreaChildren, useAreaChildrenGradeCounts, useAreaChildrenDiscCounts, useAreaRoutes, useAreaClassics, useAreaLoggedMonths, useAreaNamesByIds, useScopedWishlistRoutes, submitAreaPlacementClaim, submitWallOrderSuggestion, submitAreaWarning } from "../../lib/db";
+import { useArea, useAreaClimbStats, useAreaContributions, useAreaChildren, useAreaChildrenGradeCounts, useAreaChildrenDiscCounts, useAreaRoutes, useAreaClassics, useAreaLoggedMonths, useAreaNamesByIds, useCragParkingAbove, useScopedWishlistRoutes, submitAreaPlacementClaim, submitWallOrderSuggestion, submitAreaWarning } from "../../lib/db";
 import type { WallGradeRow } from "./WallGradeBars.tsx";
 import AreaActionRow from "./AreaActionRow.tsx";
 import AreaChildrenList from "./AreaChildrenList.tsx";
@@ -93,7 +93,7 @@ export interface AreaPageArea extends Omit<AreaGettingThereArea, "area_type" | "
   [column: string]: unknown;
 }
 /** The fields of a react-query result this page reads. */
-interface AreaPageQuery<T> { data?: T | null; isLoading?: boolean; error?: unknown }
+interface AreaPageQuery<T> { data?: T | null; isLoading?: boolean; isFetching?: boolean; error?: unknown; refetch?: () => unknown }
 /** An area_classics row: a list row plus the whole count the read was capped from. */
 interface AreaPageClassic extends ClassicsListRow { total?: number | null }
 /** What a row of the page's lists or the nearby peaks hands to the jump. */
@@ -238,6 +238,8 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   const { data: liveArea }: AreaPageQuery<AreaPageArea> = useArea(areaRow.id);
   const area = liveArea && liveArea.id === areaRow.id ? liveArea : areaRow;
   const formation = ["crag", "peak", "wall"].includes(area.area_type);
+  // A wall's parking when its crag holds it, as Getting there reads it (one shared read).
+  const { data: cragPark }: AreaPageQuery<{ name: string | null; note: string | null; lat: number | null; lng: number | null; pinName: string | null }> = useCragParkingAbove(area);
   // PRINT GUIDE (theCrag audit item 3): a crag or wall, its walls and every climb on one printable page. The window
   // opens INSIDE the tap, before the reads, or the browser blocks it as an unasked pop-up; it says what it is doing
   // while the reads run, and closes again if they fail.
@@ -251,6 +253,9 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
     setGuideBusy(true);
     try {
       const g = await fetchCragGuide(area.id, uid || null);
+      // The paper guide to a wall carries its crag's parking too, or it said nothing about where to leave the car.
+      const root = g.areas[0];
+      if (cragPark && root && root.parking_lat == null && !root.parking_note) g.areas[0] = { ...root, parking_lat: cragPark.lat, parking_lng: cragPark.lng, parking_name: cragPark.pinName, parking_note: cragPark.note };
       printSheet(area.name + " — crag guide", cragGuideHtml({ area, crumbs: headerNav ? headerNav.names : [], ...g }), notify, w);
     } catch {
       try { w.close(); } catch { /* already closed by the climber */ }
@@ -263,9 +268,14 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   const stats = useAreaClimbStats(chartable ? area.id : null);
   const areaEdits = useAreaContributions(formation && onSuggestAreaEdit ? area.id : null);
   const editOn = formation && onSuggestAreaEdit ? (k: string | null) => onSuggestAreaEdit(area, k) : null;
-  const { data: children, isLoading: lc, error: ec }: AreaPageQuery<AreaPageArea[]> = useAreaChildren(area.id);
-  const { data: routes, isLoading: lr, error: er }: AreaPageQuery<AreaPageRoute[]> = useAreaRoutes(area.id);
-  const isLeaf = Array.isArray(children) && children.length === 0;
+  const kidsQ: AreaPageQuery<AreaPageArea[]> = useAreaChildren(area.id);
+  const { data: children, isLoading: lc, error: ec } = kidsQ;
+  const routesQ: AreaPageQuery<AreaPageRoute[]> = useAreaRoutes(area.id);
+  const { data: routes, isLoading: lr, error: er } = routesQ;
+  // A LEAF holds climbs and no areas. When only the list of areas failed, the climbs that did load are still shown: an
+  // area holds sub-areas OR climbs, so climbs filed here mean there are no areas (audit, 2026-12-25: the page said
+  // "showing what loaded last" over nothing).
+  const isLeaf = Array.isArray(children) ? children.length === 0 : !!ec && !!routes && routes.length > 0;
   /* START THE CONDITIONS SCORE'S READ HERE (owner, 2026-11-25: "Conditions score is slow still"). Every climb listed on
      this page is filed on THIS area, so its score is read at this area's coordinate: the same read RouteDetail starts
      when a crag climb opens and the card then joins (lib/forecast.js fetchCragForecastMeasured, one per crag for ten
@@ -276,7 +286,9 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // A state, region or range always has areas under it, so its subtree reads (classics, the wall cards'
   // grade bars) start with the page instead of waiting a round trip for the children list. Anything
   // else waits for the list: a crag or peak can be a leaf.
-  const aboveLeaf = isLeaf === false || (!Array.isArray(children) && ["state", "region", "range"].includes(area.area_type || ""));
+  // It read `isLeaf === false`, which is also what an UNKNOWN list gives, so every crag and peak drew a search box while
+  // it loaded and took it away again, and asked for its (empty) subtree classics and counts (audit, 2026-12-25).
+  const aboveLeaf = Array.isArray(children) ? children.length > 0 : !isLeaf && ["state", "region", "range"].includes(area.area_type || "");
   // Each child's climbs by discipline (0455), for the sub-area list's "Most sport / trad…" sorts and its type line.
   const kidDiscs: AreaPageQuery<ChildDiscCounts> = useAreaChildrenDiscCounts(area.id, { enabled: aboveLeaf });
   // The website's arrangement (competitor review item 15, 2026-11-04): CLIMBS HERE and GRADE SPREAD side by
@@ -340,9 +352,12 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   const parentPeak = !rawParent ? null : parentIsId ? (parentNames && parentNames[rawParent]) || null : String(rawParent).split(" — ")[0].trim();
   // YOUR OBJECTIVES HERE (the action row's count, and the ★N on each sub-area): the wishlist rows under this area,
   // read by id as the My objectives screen reads them (useScopedWishlistRoutes), then bucketed by child path.
-  const { wishlist } = useContext(ClimberCtx);
+  const climberCtx = useContext(ClimberCtx);
+  const { wishlist } = climberCtx;
+  // Set while the saved climbs are still loading or could not be read: an empty list is then unknown, not none.
+  const wishlistState = (climberCtx as { wishlistState?: "loading" | "failed" | "ready" }).wishlistState;
   const scoped: AreaPageQuery<{ areas?: { path?: string | null } | null }[]> = useScopedWishlistRoutes(area, wishlist);
-  const objectivesHere = wishlist && wishlist.length ? (scoped.data ? scoped.data.length : null) : 0;
+  const objectivesHere = wishlist && wishlist.length ? (scoped.data ? scoped.data.length : null) : wishlistState && wishlistState !== "ready" ? null : 0;
   const objByChild: Record<string, number> = {};
   if (scoped.data && children) for (const c of children) {
     const p = c.path ? String(c.path) : "";
@@ -374,7 +389,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // row naming the wall it is on; a failed read says so; an area with no classics shows nothing rather than "none".
   // A wall: areaClassics over its own rows; with none, TOP RATED HERE -- the rows that carry a climber star rating
   // (routes.stars, kept by 0294), best first. An area with neither shows nothing rather than "no ratings yet".
-  const classicsEl = isLeaf === false && chartable
+  const classicsEl = !isLeaf && chartable
     ? (classicsUp.error ? <div role="status" style={{ fontSize: 12, color: C.textMuted, padding: "12px 16px", borderTop: "1px solid " + C.border }}>Couldn't load the classic climbs here.</div>
       : classicsUp.data && classicsUp.data.length ? <ClassicsList rows={classicsUp.data} total={classicsUp.data[0].total} withWall dense={wide} onOpen={onOpenRoute} C={C} /> : null)
     : !loading && isLeaf && routes && routes.length > 1 ? (() => { const cl = areaClassics(routes); if (cl.length) return <ClassicsList rows={cl} dense={wide} onOpen={onOpenRoute} C={C} />; const top = routes.filter(r => r.stars > 0).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name)).slice(0, 5); return top.length ? <ClassicsList rows={top} title="Top rated here" dense={wide} onOpen={onOpenRoute} C={C} /> : null; })() : null;
@@ -406,16 +421,22 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   const savedEl = area.area_type !== "world" && area.area_type !== "country" ? <SavedHereList area={area} onOpen={onOpenRoute} dense={wide} C={C} wrap={section} /> : null;
   // AREA FACTS sits directly under the description (owner, 2026-11-18: "area facts should go under description"),
   // in both page orders. It was below the photos and Getting there.
-  const factsEl = formation ? <AreaFactsCard area={area} C={C} uElev={uElev} onEdit={editOn} loggedMonths={wide && logged.data ? logged.data : null} /> : null;
+  const factsEl = formation ? <AreaFactsCard area={area} C={C} uElev={uElev} onEdit={editOn} loggedMonths={wide && logged.data ? logged.data : null} cragParking={cragPark ? cragPark.name || "the crag" : null} /> : null;
   // THE CLIMBS LIST: the loading and error lines, the summit briefing and (on a crag or wall) the rows with their
   // Filters and sorts. On a crag or wall it is a card right under the Route finder row (listUp, below).
+  // The red line carries its own Try again (audit, 2026-12-25: it said "try again" with nothing to tap, and on a state or
+  // region it sat at the foot of the page, far under the place the list belongs).
+  const failedEl = error && !((children && children.length) || (routes && routes.length)) ? <div role="alert" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 12, padding: "8px 0", color: C.red, fontSize: 12.5, lineHeight: 1.5 }}>
+    <span style={{ flex: "1 1 200px", minWidth: 0 }}>Couldn't load this area — check your connection and try again.</span>
+    <button onClick={() => { if (ec) kidsQ.refetch?.(); if (er) routesQ.refetch?.(); }} disabled={!!(kidsQ.isFetching || routesQ.isFetching)} style={{ ...BTN, minHeight: 44, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>{kidsQ.isFetching || routesQ.isFetching ? "Trying…" : "Try again"}</button>
+  </div> : null;
   const listBlock = (<>
       {/* Sits directly above the route rows it summarises. It renders nothing unless the routes support it. */}
       {!loading && routes && routes.length ? <SummitBriefing area={area} routes={routes} uElev={uElev} uDistMi={uDistMi} C={C} /> : null}
-      {loading && <LoadingRows C={C} label="Loading…"/>}
+      {listUp && loading ? <LoadingRows C={C} label="Loading…"/> : null}
       {/* Data outranks error: a failed REFETCH leaves the previous children/routes intact. Red stays for
           "there is nothing here"; a surviving list gets a muted staleness note instead. */}
-      {error && !((children && children.length) || (routes && routes.length)) ? <div style={{ color: C.red, fontSize: 12.5, lineHeight: 1.5 }}>Couldn't load this area — check your connection and try again.</div> : null}
+      {listUp ? failedEl : null}
       {error && ((children && children.length) || (routes && routes.length)) ? <div style={{ color: C.textMuted, fontSize: 12.5, lineHeight: 1.5 }}>Couldn't refresh just now — showing what loaded last.</div> : null}
 
       {!loading && isLeaf && (
@@ -475,7 +496,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
                       } /> : <RouteRow key={r.id} r={r} onOpen={onOpenRoute} C={C} />);
                     });
                     return out;
-                  })() : <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>{"No climb on this wall matches these filters. "}<button onClick={() => setWf(FINDER_DEF)} style={{ ...BTN, border: "none", background: "transparent", color: C.blue, padding: 0, fontWeight: 700, textDecoration: "underline" }}>Clear filters</button></div>}
+                  })() : <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>{"No climb here matches these filters. "}<button onClick={() => setWf(FINDER_DEF)} style={{ ...BTN, border: "none", background: "transparent", color: C.blue, padding: 0, fontWeight: 700, textDecoration: "underline" }}>Clear filters</button></div>}
                 </>;
               })()}
             </>
@@ -576,7 +597,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           list in Latest from this area (owner, 2026-12-24). */}
       {latestEl ? <AreaReportsLine area={area} onJump={jumpToLatest} C={C} /> : null}
 
-      {formation && areaEdits.data && areaEdits.data.length ? <PendingAreaEdits rows={areaEdits.data} C={C} myId={myId} /> : null}
+      {formation && areaEdits.data && areaEdits.data.length ? <PendingAreaEdits rows={areaEdits.data} C={C} myId={myId} uElev={uElev} /> : null}
 
       {/* EVERY SECTION ITS OWN CARD, with space between (owner, 2026-11-18: "every section needs to be it's own
           with spacing"): the grade spread, the search, the description, the Route finder row, the sub-areas, the
@@ -609,6 +630,8 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
             2026-11-14), not below the facts and Partners cards. The phone draws it under the grade spread above. */}
         {wide && searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
         {!leftEl && childRows ? section(<div style={{ padding: "12px 16px 4px" }}>{childList("section")}</div>) : null}
+        {/* The list's own loading and failed lines, where the list goes: they sat at the foot of the page (audit, 2026-12-25). */}
+        {loading || failedEl ? section(<div style={{ padding: "4px 16px" }}>{loading ? <LoadingRows C={C} label="Loading…"/> : failedEl}</div>) : null}
         {classicsEl ? section(classicsEl) : null}
         {savedEl}
         {suggestedEl}

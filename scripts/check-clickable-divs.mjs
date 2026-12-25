@@ -40,6 +40,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { appSources } from "./lib/guard-sources.mjs";
+import { expandPopupFrames } from "./lib/popup-frame.mjs";
 
 const traverse = _traverse.default || _traverse;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -67,7 +68,7 @@ const offenders = [];
 let candidates = 0;
 
 for (const rel of files) {
-  const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
+  const src = expandPopupFrames(fs.readFileSync(path.join(ROOT, rel), "utf8"), rel);
   let ast;
   try { ast = parse(src, { sourceType: "module", plugins: ["jsx", "typescript"] }); }
   catch (e) { console.error(`\ncheck:clickable FAILED — could not parse ${rel}: ${e.message}\n`); process.exit(1); }

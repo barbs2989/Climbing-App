@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import { tx } from "../../lib/tapWords.js";
 import { usePartnerAreaCount, removePartnerArea, addPartnerArea } from "../../lib/db";
 import { useState, useEffect } from "react";
@@ -5,7 +6,7 @@ import Chevron from "./Chevron.tsx";
 import { BTN_LINK, BTN } from "../../lib/buttonStyles.js";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
-export interface PartnersHereCardArea { id: string; name: string; area_type?: string | null; disciplines?: string[] | null }
+export interface PartnersHereCardArea extends Pick<AreaRow, "id" | "name" | "area_type"> { disciplines?: string[] | null }
 export interface PartnersHereCardListing { areaId?: string; [column: string]: unknown }
 export interface PartnersHereCardProps {
   area: PartnersHereCardArea;

@@ -6,6 +6,7 @@
 // event the group. One timeline under day headers, from today on, read from lib/calendarAgenda.js;
 // the month grid above it (website AND phone) reads the same list. Nothing is created here: the
 // "+ Create an event" button left with this redesign (events are a group's, made on its Events tab).
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { MONTHS_SHORT } from "./months.js";
 import { useEffect, useState } from "react";
 import { glowCard } from "./accents.js";
@@ -125,5 +126,5 @@ export default function Calendar({ items, unavailable, targetsUnavailable, loadi
     </div>
   </>;
   if (wide) return <div data-cm-calendar-page="" style={{ zoom: ZOOM, background: C.bg }}>{page}</div>;
-  return (<div style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1100, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto",boxSizing:"border-box" }}>{page}</div>);
+  return (<PopupFrame C={C} kind="page" z={1100}>{page}</PopupFrame>);
 }

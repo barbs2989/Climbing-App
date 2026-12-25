@@ -37,52 +37,18 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
    Left for whenever a guard is next touched: its own comment stripper, printer and Chrome starter give way to the
    shared ones in `scripts/lib/`, and the moved-components table in `guard-sources.mjs` is still typed by hand.
 13. Done 2026-12-24 (the 61 indexes were a real cost: 51 dropped, 10 kept because other audits need them).
+14. Done 2026-12-24 (`ListState`, `Switch` and `PopupFrame` in `src/components/`; 64 of 115 pop-up layers and 13 lists use
+    them, the rest as each screen is next touched).
+15. Done 2026-12-24 (`src/types/app.ts` describes a climb, an area, a crew, a logged climb and a climber; 69 descriptions in
+    53 files draw on it, and the rest join as they are touched).
+16. Done 2026-12-24 (the tick-list rosters, the rescue county table and the offline store left the first download: 1,853 kB
+    to 1,735 kB, 567 to 534 kB compressed). What is left in it is mostly `App` itself, item 18.
 
-What is left is the shared loading and pop-up blocks, the shared types and the smaller first download. The largest job, breaking up `App`, is last and needs your decision.
+What is left is the smaller tidy-ups, and the largest job, breaking up `App`, which needs your decision.
 
 ---
 
 ## Group 2: worth a project each
-
-### 14. Shared pop-up frame, switch and "loading / empty / failed" blocks
-
-- A full-screen pop-up layer is written by hand 115 times in 90 files, with 58 different stacking numbers.
-- The desktop layout finds pop-ups by matching the text of their inline styles (63 such rules in
-  `lib/wideLayout.js`), so a pop-up spelled slightly differently is silently missed.
-- An on/off switch is written out in 9 files; there is no shared one.
-- "Still loading", "nothing here" and "could not load" are decided screen by screen; "Your contributions" (fixed 2026-12-24) is what happens
-  when one screen forgets.
-
-**Done looks like:** one pop-up frame, one switch, and one small block that every list uses to say
-loading / empty / failed, with no change to how anything looks. Button looks are out of scope: you ruled in
-August that a button system is a design decision.
-**Size:** medium to large, a few screens at a time. **Risk:** medium. **Can start now.**
-**Note item:** Add one shared "loading / nothing here / could not load" block and move the lists onto it a
-few screens at a time, with no visual change; then do the same for the full-screen pop-up frame.
-
-### 15. Shared descriptions of a climb, a crew, an area, a profile
-
-There is no shared definition of the app's main things. A `Route` is described separately in 71 files, a
-`Crew` in 61, an `Area` in 41. Of the 2,609 values handed from `App` to the screens, 159 are typed "unknown",
-which tells the type checker to stop checking them.
-
-**Why it matters:** the type checker is the cheapest guard there is, and at the seam between `App` and the
-screens it is partly switched off. **Done looks like:** one file of shared descriptions, adopted screen by
-screen. **Size:** medium. **Risk:** low. **Can start now.**
-**Note item:** Add one file of shared TypeScript descriptions for a climb, an area, a crew, a log and a
-profile, and replace the per-file copies a few components at a time.
-
-### 16. First-open download size
-
-The first file a phone downloads is 1,858 kB (565 kB compressed), and 305 of the app's 587 modules load
-before anything shows. Some of that is reference data nobody needs on the first screen: the tick-list rosters
-(75 KB), the search-and-rescue county table (53 KB), the offline store (92 KB).
-
-**Why it matters:** load time at a trailhead on one bar of signal. **Done looks like:** reference tables and
-rarely opened screens load when first needed; 41 screens already do. **Size:** medium. **Risk:** low to
-medium. **Can start now.**
-**Note item:** Cut the first-open download: load the tick-list rosters, the search-and-rescue county table
-and the offline store only when a screen first needs them, and report the before and after sizes.
 
 ### 17. Smaller tidy-ups, when someone is in the area
 

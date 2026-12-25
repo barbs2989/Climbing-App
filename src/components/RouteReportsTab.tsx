@@ -1,4 +1,6 @@
+import type { LogEntry } from "../types/app.ts";
 import { ROUTE_GAP, C, RSL as SL, RECENT_DAYS, MOUNTAINS, realAuthor, seedAuthor, shortDate, isRoadTag, renderMD } from "../../ClimbMatchCore.jsx";
+import { logHasReport } from "../../lib/logReport.js";
 import { climbNoun } from "../../lib/discLabels.js";
 import { useState } from "react";
 import { BTN_SM, BTN_LINK } from "../../lib/buttonStyles.js";
@@ -19,21 +21,17 @@ import { scrollBelowPinned } from "../../lib/pinnedTop.js";
 import { photoThumb } from "../../lib/photoThumb";
 
 /** One trip report row as the list reads it. */
-interface ReportsTabRow {
+interface ReportsTabRow extends Pick<LogEntry, "avatar" | "date" | "tickType" | "condTags"> {
   /** The stored report's id (a database row) or the seed record's; keys the card. */
   _dbId?: string | number | null;
   id?: string | number | null;
-  avatar?: string | null;
   user?: string | null;
   /** The reporter's account id, when the report is a stored one. */
   _authorId?: string | null;
-  date?: string | null;
   stars: number;
-  tickType?: string | null;
   outcomeReasons?: string[] | null;
   outcomeNote?: string | null;
   cond?: ReportCond | null;
-  condTags?: string[] | null;
   text?: string | null;
   /** The log form's HOW DID THE GRADE FEEL answer: soft, right or stiff. */
   gradeFeel?: string | null;
@@ -90,7 +88,7 @@ export default function RouteReportsTab({typicalEl,activity,climberN,condActivit
   /* FILTER BY HOW IT WAS CLIMBED (theCrag lists ascents by tick type): chips for each tick the reports carry, shown only when there are two kinds to tell apart. */
   const [tick,setTick]=useState("all");
   const noun=cragOnly?"send":"trip";
-  const hasBody=(a: ReportsTabRow)=>!!(a.text||(a.condTags||[]).some(t=>!isRoadTag(t))||a.cond||(a.outcomeReasons&&a.outcomeReasons.length)||(a.photos&&a.photos.length)||a.beta||a.gearBeta);
+  /* the one rule for "is there a report in here" (lib/logReport.js): this list had its own, which missed a day-by-day plan, a sun note and the road */const hasBody=(a: ReportsTabRow)=>logHasReport(a);
   const tripRow=(a: (typeof trips)[number],i: number)=><div key={a._dbId!=null?"d"+a._dbId:a.id!=null?"s"+a.id:"i"+i} /* Hand TripReport the WHOLE row. This used to copy thirteen keys by hand, and TripReport
    renders nine more that were not on the list — beta, gearBeta, sunVote, sunNote, fa,
    developed, itinerary, outcomeReasons, outcomeNote. So the send beta and the rack beta a

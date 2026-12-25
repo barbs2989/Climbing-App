@@ -95,9 +95,32 @@ strip are formation-only, so a region needs only `blurb`.
 - PINS FIXED live 2026-12-24 (owner's go; script + before-values in `flag-fixes/`): Tam O'Shanter AZ (+ Burn Zone, Red Wall),
   Thompson Creek Trail AL (+ Journey, Will Robinson), Granite Creek Towers WY (+ Snafflehound, Whistlepig). Cause: Mountain Project gives a
   page without coordinates a per-state placeholder point, and the import kept it. A child with only a placeholder took its parent's pin.
-- NOT fixed, same cause: exact points shared by areas in 4+ different parts of a state = 74 points, 535 areas in the 12-23 snapshot (candidates to
+- The 12-23 census (all read since, next bullet): exact points shared by areas in 4+ different parts of a state = 74 points, 535 areas in the 12-23 snapshot (candidates to
   read, not proof). On the three points above alone: Eagletail Mountains ×2, Fool's Gold Wall, Hinterland, Top of the World, Waugh Wall (AZ);
   Ship Rock, Sipsey Picnic Area, Home Crag Boulders (AL); Beef Trail Towers, Brindle Falls, T-Rex Boulders (WY).
+- ALL 535 CANDIDATES READ 2026-12-24 (owner said yes): 326 changed, 200 already right, 9 fixed earlier. Plan with a reason per area:
+  flag-fixes/plan-2026-12-24-placeholder-pins-all.json, run by flag-fixes/apply-placeholder-pins-all.mjs, undo in records/undo/placeholder-pins-all-*.
+  The cause: a page with no pin shows its nearest PARENT that has one, up to the whole state; parents were later re-pinned and our copy kept the old
+  point. The whole page tree with coordinates is local (~/dev/mp-data/_mp/_tree), so compare against that, not the web.
+  `coords_approx` = true marks every pin that is a landmark, a road distance or a wide parent's pin (the area page then says so).
+  Cleared, cannot be placed: wi_bank_buildering, al_home_crag_boulders_a_k_a_sherriff_boulders, ct_lemon_boulder.
+  Coyote Rocks (Vedauwoo): two published pins 9.6 km apart, nothing independent settles it; left in place, marked approximate.
+- PARENT PINS 2026-12-24 (owner said yes): 37 parents pinned at an average that fell outside their own contents moved to the page's pin or the
+  federal name (flag-fixes/plan-2026-12-24-parent-pins.json; undo records/undo/parent-pins-*). Every averaged parent (2,950) was tested with
+  tools/census-averaged-parents.cjs. The rest are genuinely wide regions, or their page and contents disagree: left alone.
+- FAR PINS 2026-12-24 (owner said yes): the 47 inner areas pinned >50 km from tightly grouped siblings (tools/census-far-children.cjs) all read.
+  34 moved, 1 cleared (ky_parking_lot), 12 were right. Where the NEIGHBOURS were wrong instead they were fixed too (19 areas, plus vt_red_light_district):
+  flag-fixes/plan-2026-12-24-far-pins.json. Then 16 group pins those had dragged off: plan-2026-12-24-far-pins-parents.json. Undo: records/undo/far-pins-*.
+  Right as they are, do not "fix": the 4 Mooner's Hollow boulders (St. Francois State Park) in mo_em_closed; their siblings are at Lost Hill Lake.
+- REGION PINS 2026-12-25 (owner said ok): the 204 inner areas on a wide region's or state's pin all read (9 were already fixed by FAR PINS, 195 left):
+  176 moved, 3 cleared (ct_beach_rock, nm_leopold_s_needle, ok_quarry_the), 3 kept but marked approximate (co_shambala, tn_southern_weight_loss_center,
+  tx_back_country_boulders), 13 already right. 4 wrong neighbours fixed as well (al_winter_wall, nb_second_tier, ok_little_wedge,
+  nt_mt_sir_james_macbrien_peak), and 24 group pins. Plans: flag-fixes/plan-2026-12-25-region-pins.json and -parents.json; undo records/undo/region-pins-*;
+  tools/evidence-region-pins.cjs gathers the evidence. Bluefield Boulders (62 areas) is at the East River Mountain overlook on the WV line, ~74 km from
+  the Southwest Virginia pin it held.
+- OPEN: ky_the_oasis: 7 areas sit about 400 m from central Bowling Green, probably a region pin; no location found.
+- REGION PINS were written in two runs (the database slowed after 50 rows), so there are two area undo files: the 08-02 one lists all 186 rows and undoes
+  everything by itself; the 08-28 one repeats the last 136. All 186 were read back against the plan afterwards.
 - 2026-12-24: co_eldorado_canyon_state_park and co_beige_tube_area_the_narrows put back to our text (someone had added access text /
   a named source; no ledger row says who). Undo file: rollbacks/rollback-two-restore-2026-12-24.json.
 - DB write DONE 2026-12-24: 86 written, VERIFIED 86 of 86 live. Three SummitPost-sourced entries were first refused as unread: SummitPost

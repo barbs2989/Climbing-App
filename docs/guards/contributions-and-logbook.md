@@ -676,6 +676,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     NEIGHBOURING line on the same peak, or a rock-feature chip on a Class 2-4 scramble. Six
     more, where the text disagrees with itself, were left alone. No guard can see this class.
 
+- `check:area-edit-fields` also holds the area page's *Awaiting review* banner (`PendingAreaEdits`) to `areaValueLabel()` since 2026-12-25: it was the one
+  reader of a held value the guard did not look at, and it printed a parking pin as "[object Object]" and an elevation with no unit.
 - **`check:area-edit-fields`** asserts that the eight AREA fields a climber may suggest an edit to
   are **one list, read five ways**. **Since 0378** (the crag's parking pin, `parking_pin`) each SQL
   anchor is read from the NEWEST migration that defines it, not pinned to 0304/0319: a later
@@ -804,3 +806,16 @@ Part of the guard notes — see [README.md](README.md) for the full index.
 
 
 **List pages round 3 (2026-12-17).** Fifty Classics, Desert Towers, California 14ers leftovers, Idaho 12ers and Cascade volcano worklists (`research-data/list-pages-2026-11-26/ctx3/`, 91 routes): only 6 routes had a field a page for THIS line supported (`batch3-apply.json`, rollback-apply6.json); 3 agents opened pages for 36 routes and the rest returned nothing usable (SummitPost-only descriptions, shared-trailhead figures belonging to another line, season never stated). Do not rerun without a new source such as a licensed guidebook.
+- **`check:crowds-solitude`** (2026-12-25) guards how the log form's Crowds answer reaches CROWDS & SOLITUDE
+  (`lib/crowds.js`). Until then the answers filled only the *Climbers report* box: the Solitude stars were the
+  stored `crowds.solitudeRating` whatever climbers said, private reports were left out, and a conditions-only
+  report counted as a climb in *Busiest days*. It reads the form's own answers from `COND_ENUMS.crowds`, so a
+  renamed answer fails instead of silently no longer counting. It cannot see whether the panel is mounted
+  (`check:field-renders` renders it).
+- **`check:unsent-logs`** (2026-12-25) guards the log form's saves. It runs `lib/unsentLogs.js` against the in-memory
+  IndexedDB (`scripts/lib/idb-shim.mjs`): newest copy wins, an older save's drop or refusal leaves a newer copy alone,
+  each account sees its own, photos return. It compares `lib/logLimits.js` with the schema's checks, and reads the
+  seams from the source: kept before sent, the insert carries its own id, a repeat of that id is an update, *Remove
+  track* sends null (`merged.gpxTrack` is tested against `undefined`: testing for any empty value put the removed track
+  back), and the three logbook reads page past PostgREST's 1000 rows. **Cannot see:** the flow in a browser. For that
+  run `node scripts/oneoff/probe-log-save-queue.mjs` (sections F to I), which answers the network itself and needs no database.

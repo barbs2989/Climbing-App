@@ -1,3 +1,4 @@
+import type { AreaRow } from "../types/app.ts";
 import { C } from "../../ClimbMatchCore.jsx";
 import DbClimbPicker from "./DbClimbPicker.tsx";
 import { usePlaceSearch } from "../../lib/db.js";
@@ -11,13 +12,10 @@ export interface PickedRoute {
 }
 
 /** One place-search hit: an `areas` row plus the `where` line `usePlaceSearch` composes. */
-export interface PlaceHit {
-  id: string;
-  name: string;
+export interface PlaceHit extends Pick<AreaRow, "id" | "name" | "route_count"> {
   where?: string;
   parent?: { name?: string } | null;
   via?: unknown;
-  route_count?: number | null;
 }
 
 interface PlaceSearchData {

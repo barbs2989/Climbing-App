@@ -12,7 +12,7 @@
 //     the discipline's graded climbs is a filing stray and gets no chip, see SCALE_MIN_SHARE).
 import { foldKeepingPlace } from "./keepPlace.js";
 import { useState } from "react";
-import { AREA_EDIT_FIELDS, MONTH_ABBR, monthsLabel, myPendingAreaEdits } from "./areaFields";
+import { AREA_EDIT_FIELDS, MONTH_ABBR, areaValueLabel, monthsLabel, myPendingAreaEdits } from "./areaFields";
 import { DISC_COLORS } from "./disciplines";
 import { DISC_LABELS as DL, DISC_SHORT as DS } from "./discLabels";
 import { EditIconButton } from "./areaChrome";
@@ -110,22 +110,27 @@ function MonthBlock({ title, summary, tone, first, children, C }) {
 // area, a button that opens the editor AT that field (owner note 2026-11-25: "It should show all even if there's no
 // data for it so that we can allow users to add that information via the edit"). Mountain Project and theCrag both
 // print an area's empty fields as an invitation to add them rather than hiding the row.
-function MissingFactTile({ label, field, onEdit, C }) {
+// `instead`: what the tile says when the fact is known from elsewhere (a wall under a crag that holds the parking).
+function MissingFactTile({ label, field, onEdit, C, instead }) {
   const [icon] = FACT_LOOK[label] || ["info"];
   const inner = <>
     <span aria-hidden="true" style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: C.card, border: "1px dashed " + C.border }}><ActionIcon name={icon} size={17} color={C.textMuted} /></span>
     {/* The label is one word and stays on one line: in a half-width tile "WALK-IN" broke at its hyphen into "WALK-" over "IN" (mobile audit, 2026-12-24). */}
-    <div style={{ minWidth: 0, flex: 1, textAlign: "left" }}><div style={{ ...factLbl(C), whiteSpace: "nowrap" }}>{label}</div><div style={{ fontSize: 13, fontStyle: "italic", color: C.textMuted, lineHeight: 1.3 }}>Not on file yet</div></div>
-    {onEdit ? <span aria-hidden="true" style={{ flexShrink: 0, fontSize: 12.5, fontWeight: 700, color: C.blue }}>+ Add</span> : null}
+    <div style={{ minWidth: 0, flex: 1, textAlign: "left" }}><div style={{ ...factLbl(C), whiteSpace: "nowrap" }}>{label}</div><div style={{ fontSize: 13, fontStyle: "italic", color: C.textMuted, lineHeight: 1.3, overflowWrap: "anywhere" }}>{instead || "Not on file yet"}</div>
+      {/* + Add sits UNDER the words, not beside them: in a phone's half-width tile it left 47px, and "Not on file yet" broke over three lines (audit, 2026-12-25). */}
+      {onEdit ? <div aria-hidden="true" style={{ fontSize: 12.5, fontWeight: 700, lineHeight: 1.3, marginTop: 2, color: C.blue }}>{instead ? "+ Add its own" : "+ Add"}</div> : null}</div>
   </>;
-  const st = { display: "flex", alignItems: "center", gap: 12, minWidth: 0, minHeight: 52, padding: "9px 12px", borderRadius: 12, background: C.surface, border: "1px dashed " + C.border, width: "100%", font: "inherit" };
+  const st = { gridColumn: instead ? "1 / -1" : undefined, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12, minWidth: 0, minHeight: 52, padding: "9px 12px", borderRadius: 12, background: C.surface, border: "1px dashed " + C.border, width: "100%", font: "inherit" };
   return onEdit
-    ? <button type="button" onClick={() => onEdit(field)} aria-label={"Add " + label.toLowerCase() + " — not on file yet"} style={{ ...st, cursor: "pointer" }}>{inner}</button>
+    ? <button type="button" onClick={() => onEdit(field)} aria-label={"Add " + label.toLowerCase() + " — " + (instead || "not on file yet")} style={{ ...st, cursor: "pointer" }}>{inner}</button>
     : <div style={st}>{inner}</div>;
 }
 // Parking names that are the import's placeholders, not a name: a pin under one of these reads as "pinned".
 const PLACEHOLDER_PARKING = ["Trailhead", "Parking"];
-export function AreaFactsCard({ area, C, uElev, onEdit, loggedMonths }) {
+// `cragParking`: the name of the crag above whose parking this wall uses (Getting there draws it), or null. Without it the
+// card said a wall's parking was "Not on file yet" while Getting there, on the same page, named the lot (audit, 2026-12-25).
+/** @param {{ area: any, C: any, uElev?: any, onEdit?: any, loggedMonths?: number[] | null, cragParking?: string | null }} props */
+export function AreaFactsCard({ area, C, uElev, onEdit, loggedMonths, cragParking = null }) {
   // facts: [label, value, field] on file. missing: [label, field] -- EVERY fact the card knows is listed, on file or
   // not (owner, 2026-11-25), each with the AREA_EDIT_FIELDS key its Add opens. check:area-page-honest reads both.
   const facts = [], missing = [];
@@ -150,7 +155,8 @@ export function AreaFactsCard({ area, C, uElev, onEdit, loggedMonths }) {
     {logged ? <MonthBlock title="Most logged here" summary={monthsLabel(loggedTopMonths(logged)) + " · " + loggedTotal.toLocaleString() + " log" + (loggedTotal !== 1 ? "s" : "")} tone="blue" first={!facts.length && !season} C={C}><LoggedMonthStrip counts={logged} C={C} /></MonthBlock> : null}
     {/* What is on file comes first; the facts still missing follow it, each one an Add. */}
     {missing.length ? <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 8, marginTop: facts.length || season || logged ? 10 : 0 }}>
-      {missing.map(([l, k]) => <MissingFactTile key={l} label={l} field={k} onEdit={onEdit} C={C} />)}
+      {missing.map(([l, k]) => ({ l, k, instead: k === "parking_pin" && cragParking ? "Same parking as " + cragParking : null })).sort((a, b) => Number(!!a.instead) - Number(!!b.instead)) /* the full-width tile last, so it leaves no hole in the grid */
+        .map(({ l, k, instead }) => <MissingFactTile key={l} label={l} field={k} onEdit={onEdit} C={C} instead={instead} />)}
     </div> : null}
   </div>;
 }
@@ -396,7 +402,8 @@ export function GradeSpreadDisclosure({ stats, loading, error, C, discOptions, o
 // The caller's OWN edits that the owner has not checked yet (0319): "Awaiting review: Rock —
 // limestone". Other climbers' pending rows are not shown; approved rows are already in the
 // columns and rejected ones reach the climber through their notices.
-export function PendingAreaEdits({ rows, C, myId }) {
+/** @param {{ rows: any, C: any, myId?: string | null, uElev?: ((ft: number) => string) | null }} props */
+export function PendingAreaEdits({ rows, C, myId, uElev = null }) {
   const mine = myPendingAreaEdits(rows, myId);
   if (!mine.length) return null;
   const latest = new Map();
@@ -405,7 +412,9 @@ export function PendingAreaEdits({ rows, C, myId }) {
   return <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 12, padding: "8px 12px", marginBottom: 12 }}>
     {[...latest.values()].map(r => {
       const f = AREA_EDIT_FIELDS.find(x => x.k === r.field);
-      const shown = f.type === "months" ? monthsLabel(r.value) : f.type === "int" ? String(r.value) + " min" : String(r.value);
+      // Each field prints through its own fmt(), as the edit sheet and the Review desk do. A parking pin (a stored
+      // {lat,lng,name}) read "[object Object]" here and an elevation had no unit (audit, 2026-12-25). Elevation is in the climber's units.
+      const shown = f.type === "elev" && uElev ? uElev(Number(r.value)) : areaValueLabel(r.field, r.value) || String(r.value);
       return <div key={r.id || r.field} style={{ fontSize: 12, color: C.text, lineHeight: 1.4, minHeight: 24, display: "flex", alignItems: "center" }}>
         <span style={{ minWidth: 0 }}>{"Awaiting review: " + f.label.toLowerCase() + " — "}<b style={{ overflowWrap: "anywhere" }}>{shown}</b></span>
       </div>;

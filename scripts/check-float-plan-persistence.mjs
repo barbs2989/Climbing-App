@@ -280,7 +280,7 @@ else fail("Calculator still declares its own pack/party/depart state — the lif
 // rendering dialog that simply throws work away, so no render assertion can see it. check:dialog-
 // dismiss is satisfied either way — the ✕ and Cancel are untouched, which is what makes gating the
 // backdrop safe rather than a way of trapping somebody.
-const fixTag = rd.match(/createPortal\(<div onClick=\{[^}]*\} role="dialog" aria-modal="true" aria-label="Contribute info"/);
+const fixTag = rd.match(/createPortal\(<(?:div|PopupFrame)[^>]*? onClick=\{[^}]*\} role="dialog" aria-modal="true" aria-label="Contribute info"/);
 if (!fixTag) fail("ANCHOR LOST: SuggestFix's backdrop tag moved — the contribute form's dismissal is unchecked");
 // The condition is `totalUpdates>0`, not `canSubmit` (2026-12-09): canSubmit is false while a REQUIRED Why is
 // still empty (a removal, or a correction to a locked detail since 0641), so with it a stray tap threw away a

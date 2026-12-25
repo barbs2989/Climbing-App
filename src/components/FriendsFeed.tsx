@@ -1,3 +1,4 @@
+import type { Climb, Climber } from "../types/app.ts";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { tx } from "../../lib/tapWords.js";
 import { useState, type CSSProperties } from "react";
@@ -12,20 +13,11 @@ import { feedVerbCap } from "../../lib/feedVerb.js";
 import { withProtection } from "../../lib/grade";
 
 /** A connection as the Friends list holds it: a seed climber (integer id) or a real profile (uuid). */
-export interface FeedFriend {
-  id: string | number;
-  name?: string | null;
-  username?: string | null;
-  showName?: boolean | null;
-  avatar?: string | null;
+export interface FeedFriend extends Pick<Climber, "id" | "name" | "username" | "showName" | "avatar"> {
   vouches?: ReadonlyArray<{ from?: string | null; date?: string | null }> | null;
 }
 /** The climb a feed row names; the seed `ROUTES` shape or a `dbRouteToCamel` row. */
-export interface FeedRoute {
-  id: string | number;
-  name: string;
-  grade?: string | null;
-}
+export type FeedRoute = Pick<Climb, "id" | "name" | "grade">;
 /** A real friend's shared log, as App's `realFriendFeed` carries it. */
 export interface RealLog {
   date?: string | null;

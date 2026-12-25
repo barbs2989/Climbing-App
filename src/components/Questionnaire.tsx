@@ -13,14 +13,16 @@ export interface QuestionnaireAnswers {
 }
 export interface QuestionnaireProps {
   onComplete: (answers: QuestionnaireAnswers) => void;
+  /** The risk tolerance picked in Settings, already chosen on the first step and still theirs to change. */
+  startRisk?: string | null;
 }
 
 /** The PRE-CLIMB QUESTIONNAIRE on the safety plan: risk tolerance first, then one `PRE_QS` question per step, with a progress bar; answers are shared with the crew only as group-level flags. */
-export default function Questionnaire({onComplete}: QuestionnaireProps){
+export default function Questionnaire({onComplete,startRisk}: QuestionnaireProps){
   /* `RISK_LEVELS` ids to their icons. Built HERE, at render time: an object literal indexed by a string is an implicit any,
      and a hoisted copy would be a module-scope read if it ever named a core export. */
   const RISK_ICON: Record<string, string>={conservative:"shield",moderate:"balance",aggressive:"fire"};
-  const [step,setStep]=useState(0),[risk,setRisk]=useState<string | null>(null),[ans,setAns]=useState<Record<string, number>>({});
+  const [step,setStep]=useState(0),[risk,setRisk]=useState<string | null>(startRisk||null),[ans,setAns]=useState<Record<string, number>>({});
   usePaneTop(null,step);
   const total=PRE_QS.length+1,pct=Math.round((step/total)*100);
   if(step===0)return <div>

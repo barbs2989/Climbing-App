@@ -17,6 +17,7 @@
 //
 // Writes reflect by the list updating (the hooks invalidate every reader), so there is no success
 // toast; a refused write toasts the server's reason.
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { tx } from "./tapWords.js";
 import { createPortal } from "react-dom";
 import { BTN_LG, SOLID_FILL } from "./buttonStyles.js";
@@ -168,7 +169,7 @@ export default function MyPartnerAreas({ uid, listings, listingsError, prefill, 
   const listingsN = (listings || []).length;
   const editing = draft && listed.has(draft.areaId);
   const title = draft ? (editing ? "Edit listing" : "List me here") : "Listed areas";
-  return createPortal(<div onKeyDown={(e) => { if (e.key === "Escape") { if (draft) leaveDraft(); else onClose(); } }} tabIndex={-1} role="dialog" aria-label="My listed areas" aria-modal="true" style={{ position: "fixed", inset: 0, background: C.bg, zIndex: 1200, overflowY: "auto", overscrollBehavior: "contain", maxWidth: 520, margin: "0 auto", boxSizing: "border-box" }}>
+  return createPortal(<PopupFrame C={C} kind="page" z={1200} onKeyDown={(e) => { if (e.key === "Escape") { if (draft) leaveDraft(); else onClose(); } }} tabIndex={-1} role="dialog" aria-label="My listed areas" aria-modal="true">
     <div style={{ minHeight: "100%" }}>
       <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(env(safe-area-inset-top) + 12px) 16px 12px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}>
         {draft ? <button title="Back" aria-label="Back" onClick={leaveDraft} style={POP_BACK}>{"←"}</button> : <button onClick={onClose} style={POP_CLOSE} aria-label="Close">✕</button>}
@@ -257,5 +258,5 @@ export default function MyPartnerAreas({ uid, listings, listingsError, prefill, 
         </div>}
       </div>
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

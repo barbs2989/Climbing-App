@@ -315,6 +315,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   - Verified by reading the LIVE policy text back out of `pg_policies` afterwards, not by trusting the
     apply: *existence is not agreement*, the rule `check:function-drift` exists for. `check:rls` green
     (127 policies checked).
+- **`check:crew` also holds what a passed day may say** (2026-12-25): `crewStage` never calls an unlogged day *Climbed*, says when every
+  proposed day has passed, and does not count a pick on a passed day as an answer. It cannot see `CrewCard`; the browser half is
+  `scripts/oneoff/probe-crews-review.mjs`.
+- **`check:crew` also holds who may invite** (2026-12-24): `crewMayInvite` is true for a crew's organizer only, and the four places that offer an
+  invite (`PartnerSearch`, `ClimberProfileSheet`, `CrewFriendsView`, App's invite dialog) each call it. It counts calls, so a fifth place
+  added without it is not seen. It also asserts that a day only its organizer can make does not read *Locked in*. The name `crewCanInvite`
+  belongs to `lib/crewFit.js` (does this climber fit this crew): a second function of that name was a parse error only lint reported.
 - **A CLIMBER WHO HAD ONLY ASKED TO JOIN COUNTED AS A CREW MEMBER, AND HELD A SPOT.** `#1554`
   introduced the third crew status and the comment beside `allConfirmed` states the rule outright
   — *"Someone who has asked to join is not in the crew yet"* — and **enumerates the four readers it
@@ -455,6 +462,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     wants its own change with the migration cited. And the **"Crew ready!" celebration** is a second
     derivation of readiness sitting beside `isReady` with different guards; only its pending
     blindness is fixed here, because consolidating it would change WHEN the celebration fires.
+    **Consolidated 2026-12-25:** it fired over a card reading *safety check (0 of 3)*, so it now reads `crewStage`
+    and marks only a change from not ready to ready; `isReady` takes `backcountry` and wants the safety checks too.
   - `scripts/oneoff/probe-a-requester-is-not-on-the-crew.mjs` — 26 assertions, no browser, no DB. It
     **lifts the three helpers from source** by balancing braces (a retyped copy would agree with
     itself whatever the app did, which is the whole question), executes the rule, and asserts all
@@ -1101,6 +1110,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   `check:new-climber-journey` opens an area crew as the owner and the mate must find "World Wall" under
   Any Crew. Both walk the second shape of a crew through the real app, which no static guard can.
 
+- **`check:notifications-steady`** asserts that **the notification list does not come and go by itself**: it drives the pure rules in `lib/alertState.js` (two devices' read, archived and switch state merged three ways; the 300-id limit; newest first) and pins App to them, and resolves every query in App's `_alertReads` to its key and fails when `lib/alertRefresh.js` never asks that key again.
+  Why it exists: the owner found notifications "so random" (2026-12-24). Most of the ~20 reads ran once per app start, archived rows flashed before the account's archived ids arrived, a device wrote its whole state over another's, and rows were undated and in source order. None is a build error or shows in a walk.
+  What it cannot see: a source missing from `_alertReads` itself, and whether a row renders.
 - **`check:target-ask`** asserts that **the *Did you climb it?* notification asks only about a target day the account holds, that has passed, with nothing logged since** (`lib/targetAsk.js`, a pure function), and that App builds the rows from it behind three gates: the logs read, the done list (`my_done_objectives`) and the account's target days must each have ANSWERED.
   Why it exists: on 2026-12-09 the rule was inline in App and wrong three times in one day, each by reading something that had not arrived: `logs` while that read was out (it asked about climbs already in Completed, and counted in the bell), this device's copy of the days (a day moved on another phone), and then the account's days off the wrong shape (`useMyTargetDays` answers `{ days, startedAt }`, so it would never have asked). No browser walk stages a signed-in account with a passed day and no log, which is why it is a function and a guard and not a walk.
   What it pins besides the rule: the bail ticks are ONE list, `lib/ticks.js` `NOT_A_COMPLETION`, matching the database (migration `*_a_logged_objective_is_done.sql` `private.objective_live`, and every list of them in `SUPABASE_FUNCTIONS.sql`), and a scout report (no tick, no stars: `isScoutRow`) is not a completed climb in any of them.
@@ -1108,5 +1120,5 @@ Part of the guard notes — see [README.md](README.md) for the full index.
 
 - **`check:notif-targets`** asserts that **every kind of notification App builds has somewhere to go, and that the bell, Home and the desktop rail all open it through App's `openNotif`** (2026-12-24, owner: "when I clicked on it wouldn't allow me to").
   Why it exists: the three lists each kept their own chain of fields. `notifTarget` lacked `targetAsk` (*Did you climb it?* was a dead row in the bell) and `commentAlert` (a reply opened its author's profile), and dropped `view` (a crew or group invite never reached Requests); Home sent a friend's *accepted* or kudos row to the bell for a second tap; the rail never opened anything but the list.
-  How: it reads the rows out of App's syntax tree (object literals with a string `id`, `text` and `read`), so a new kind is checked unregistered, and runs the real `notifTarget` over each. The older hand-run probe and its injection suite pinned the wiring this replaced (*Home's third chain is left alone*), so they are deleted.
-  What it cannot see: whether the opened screen has anything on it. `scripts/oneoff/probe-every-notification-opens.mjs` (hand-run, two throwaway accounts) raises 19 kinds, taps each and reads the screen; `check:trip-reports` case (f) holds the *Who showed up?* rule in the database. Fire alerts take their id from `lib/fire.js`, so they are not counted here; they carry `route`.
+  How: it reads the rows out of App's syntax tree (object literals with a string `id`, `text` and `read`), so a new kind is checked unregistered, and runs the real `notifTarget` over each. The seven `crew_*` notices share one row builder, so that branch is run once per kind and must land on Requests, Find, the crew's card or Mine (2026-12-25: a merge dropped `view`, and a reminder opened Mine). The older hand-run probe and its injection suite pinned the wiring this replaced (*Home's third chain is left alone*), so they are deleted.
+  What it cannot see: whether the opened screen has anything on it. `scripts/oneoff/probe-every-notification-opens.mjs` (hand-run, two throwaway accounts) raises 33 kinds, taps each and reads the screen; `check:trip-reports` case (f) holds the *Who showed up?* rule in the database. Fire alerts take their id from `lib/fire.js`, so they are not counted here; they carry `route`.

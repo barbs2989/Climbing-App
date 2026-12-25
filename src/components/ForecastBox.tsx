@@ -5,6 +5,7 @@ import { fetchAlpineForecast, fetchAlpineSpread, fetchCragAir, fetchPointAlerts 
 import { planTimes } from "../../lib/planTimes.js";
 import { isMultiDayOuting } from "../../lib/outing.js";
 import { wholeDayLegs, hasSnowLegs, bridgeWord, snowFloorFt, localDays, todayOf, dayFlags, modelSpread, modelDays, modelHours, ensembleDay, daySummary, alertsForDay, normAlerts, alertLevel, fogHours, airDay, smokeFlag, localAt, LIMITS } from "../../lib/alpineConditions.js";
+import { limitFacts } from "../../lib/condLimitReads.js";
 import { sunFace, groundFt, windowLabel, clockOf, floorQ, KIND_LABEL, flagText } from "../../lib/alpineConditionsShared.js";
 import { dayText, catOf, C, ROUTE_GAP, uElev, uTemp, uWind, uSnowfall } from "../../ClimbMatchCore.jsx";
 import { shadeGrid, gridPx, highestNear, SUMMIT_SNAP_M, faceSunBands } from "../../lib/terrainShade.js";
@@ -41,6 +42,8 @@ export interface ForecastBoxDay {
   softAt: number;
   noFreeze?: boolean;
   thunder?: { at: number; likely?: boolean } | null;
+  /** What the forecast says for each of the climber's own limits (lib/condLimitReads.js). Never read by a flag. */
+  facts: ReturnType<typeof limitFacts>;
   sun?: { ft: number; sunAt: number } | null;
   sunCold?: boolean;
 }
@@ -204,7 +207,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
          key times both read it, and two counts let the hour strip say "Start by 7 PM (the night before)" under
          a box that said the push is too long for one day (#2342). */
       const daysEarly = (r.start ? Math.round((Date.parse(d.date) - Date.parse(localAt(fc, floorQ(r.start.at)).date)) / 864e5) : null) as number;
-      out.push(Object.assign({ date: d.date, sum: ds, sunrise: d.sunrise, sunset: d.sunset, aqi: aq }, r, { daysEarly: daysEarly }));
+      out.push(Object.assign({ date: d.date, sum: ds, sunrise: d.sunrise, sunset: d.sunset, aqi: aq }, r, { daysEarly: daysEarly, facts: limitFacts(fc, days, k, { wind: r.read.wind, newSnow: r.read.newSnow, thunder: r.thunder, aqi: aq, snowLegs, snowFt: floor ? floor.ft : null }) }));
     });
     return { fc, days: out.slice(0, 7) };
   }, [wx, sp, air, alerts, kind, ck, floor && floor.ft, legs.up, legs.down, legs.floor, legs.fromCamp, legs.tech, legs.hike, faceSun, terrain && terrain.glacierTravel, terrain && terrain.snowInSeason]); // eslint-disable-line react-hooks/exhaustive-deps -- legs is rebuilt every render, so its fields are listed; route/terrain/pt.elevFt are covered by ck, kind and the weather reads
@@ -338,7 +341,7 @@ export default function ForecastBox({ route, calc, kind, terrain, pt, mid }: For
       {day.flags.length ? day.flags.map(function (f: ForecastBoxFlag, i: number) { const col = f.level === "warn" ? C.red : C.amber; return <div key={f.key + i} style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 12.5, color: C.text, lineHeight: 1.45 }}><span aria-hidden="true" style={{ flexShrink: 0, marginTop: 5, width: 8, height: 8, borderRadius: "50%", background: col }} /><span><b style={{ color: col }}>{f.level === "warn" ? "Warning: " : "Caution: "}</b>{flagText(f, fc)}</span></div>; })
         : <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5 }}>Nothing in the forecast flags this day.</div>}
     </div>
-    <RangeLine route={route} sum={day.sum} />
+    <RangeLine route={route} sum={day.sum} days={days} dayI={di} dayName={dayName} />
     {atSw ? <ReadAtSwitch label="Where this day is read" {...atSw} /> : null}
     {atMid && !midSum ? (wxMid && wxMid.error ? <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginBottom: 8 }}>{"Couldn’t load the forecast at mid-mountain. "}<button onClick={function () { setWxMidTries(wxMidTries + 1); }} style={{ minHeight: 44, background: "none", border: "none", color: C.blue, fontSize: 12.5, fontWeight: 700, padding: 0, cursor: "pointer" }}>Try again</button></div>
       : wxMid && wxMid.data ? <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginBottom: 8 }}>The forecast at mid-mountain doesn’t reach this day.</div>

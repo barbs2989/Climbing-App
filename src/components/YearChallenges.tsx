@@ -7,7 +7,7 @@ import CountUp from "./CountUp.tsx";
 import type { ChallengeLog, ChallengesProps } from "./Challenges.tsx";
 
 /** One challenge: progress toward a target. */
-interface ChallengeRow { group: string; icon: string; label: string; cur: number; tgt: number; col: string; /** A yes-or-no goal: reads "Not yet" rather than 0 / 1. */ binary?: boolean }
+interface ChallengeRow { group: string; icon: string; label: string; cur: number; tgt: number; col: string; /** A yes-or-no goal: reads "Not yet" rather than 0 / 1. */ binary?: boolean; /** The last tier of a ladder already passed. */ past?: number }
 /** The order the groups are drawn in. */
 const CH_GROUPS = ["Volume", "Disciplines", "Grade", "Style", "Places & people", "Community"];
 /** How many of the nearest challenges show while the full list is closed. */
@@ -28,7 +28,7 @@ function monthStreak(logs: ReadonlyArray<ChallengeLog>): number {
 /** A LADDER shows its next tier not yet reached; with every tier reached, the top one, done. */
 function ladder(group: string, icon: string, steps: number[], cur: number, label: (t: number) => string, col: string): ChallengeRow {
   const tgt = steps.find(s => cur < s) ?? steps[steps.length - 1];
-  return { group, icon, label: label(tgt), cur, tgt, col };
+  return { group, icon, label: label(tgt), cur, tgt, col, past: cur < tgt ? steps.filter(s => s <= cur).pop() : undefined };
 }
 
 type YearChallengesProps = Pick<ChallengesProps, "logs" | "condReports" | "givenVouches" | "routeById"> & { mine: boolean };
@@ -131,6 +131,8 @@ function Row({ c }: { c: ChallengeRow }) {
       <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 600, color: C.text }}>{c.label}</span>
       <span style={{ fontSize: 12, fontWeight: 700, color: cpl ? c.col : C.textMuted, whiteSpace: "nowrap" }}>{cpl ? "✓ Done" : c.binary ? "Not yet" : c.cur + " / " + c.tgt}</span>
     </div>
+    {/* A ladder moves its goal on, so the tier just reached is said here; else the 25th climb only turned "24 / 25" into "25 / 50". */}
+    {c.past ? <div style={{ fontSize: 12, fontWeight: 600, color: c.col, margin: "-5px 0 9px 28px" }}>{"✓ " + c.past.toLocaleString("en-US") + " reached"}</div> : null}
     <div style={{ height: 8, background: C.surface, borderRadius: 5, overflow: "hidden" }}><div style={{ width: Math.max(pct, 3) + "%", height: "100%", background: c.col, borderRadius: 4 }}/></div>
   </div>;
 }

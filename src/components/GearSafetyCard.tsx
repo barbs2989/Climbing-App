@@ -1,14 +1,10 @@
+import type { Climb } from "../types/app.ts";
 import { C } from "../../ClimbMatchCore.jsx";
 import { gearSafetyFacts } from "../../lib/rack";
 import CardHead from "./CardHead.tsx";
 
 /** The route fields the card reads (gearSafetyFacts reads the rack columns too). */
-export interface GearSafetyRoute {
-  discipline?: string | null;
-  bolts?: number | string | null;
-  anchor?: string | null;
-  fixedGear?: string | null;
-}
+export type GearSafetyRoute = Pick<Climb, "discipline" | "bolts" | "anchor" | "fixedGear">;
 
 /** GEAR & SAFETY off the crags (alpine, ice, mixed, mountaineering, scrambling, and a sport or trad line on a peak): what
  * is already on the climb and how it protects, under the RACK card that says what to carry. A crag route draws the same

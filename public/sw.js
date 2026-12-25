@@ -271,6 +271,8 @@ self.addEventListener("push", (event) => {
     data: { url: typeof m.url === "string" ? m.url : "", at: Date.now() },
   };
   event.waitUntil((async () => {
+    // An open app asks for its notification list again now, so the row is there when the climber looks (2026-12-24).
+    try { (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).forEach((w) => { if (w.url.startsWith(self.registration.scope)) w.postMessage({ type: "cm-push-arrived" }); }); } catch (_e) { /* the push itself still shows */ }
     if (!isWebKit && /^\?push=(dm|crewchat)&/.test(opts.data.url)) {
       const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
       // Only a window of THIS app counts: barbs2989.github.io serves other projects too (review 2026-12-09).

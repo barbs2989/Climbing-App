@@ -1,0 +1,750 @@
+[
+ {
+  "id": "co_the_vault",
+  "why": "minus sign missing from the longitude",
+  "expect": {
+   "name": "The Vault",
+   "lat": 38.81132,
+   "lng": 106.73506
+  },
+  "set": {
+   "lat": 38.81132,
+   "lng": -106.73506
+  }
+ },
+ {
+  "id": "co_dihedrals",
+  "why": "its group's pin; its directions put it there",
+  "expect": {
+   "name": "Dihedrals",
+   "lat": 37.76057,
+   "lng": -122.41259
+  },
+  "set": {
+   "lat": 37.31105,
+   "lng": -107.86121,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "ca_buttress_of_cracks",
+  "why": "its group's pin, same longitude; latitude was wrong",
+  "expect": {
+   "name": "Buttress of Cracks",
+   "lat": 39.46312,
+   "lng": -116.0788
+  },
+  "set": {
+   "lat": 32.631,
+   "lng": -116.0788,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "az_knuckles_the",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Knuckles, The",
+   "lat": 35.70128,
+   "lng": -115.64133
+  },
+  "set": {
+   "lat": 31.92054,
+   "lng": -110.0023
+  }
+ },
+ {
+  "id": "co_sunset_boulder_2",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Sunset Boulder",
+   "lat": 36.81999,
+   "lng": -102.95114
+  },
+  "set": {
+   "lat": 40.3073,
+   "lng": -105.53993
+  }
+ },
+ {
+  "id": "ca_freedom_boulder",
+  "why": "its group's pin; its directions put it there",
+  "expect": {
+   "name": "Freedom Boulder",
+   "lat": 35.54741,
+   "lng": -116.22544
+  },
+  "set": {
+   "lat": 37.74002,
+   "lng": -119.57915,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "ut_eclipse_buttress",
+  "why": "road distance: mile 13, from the Castle Valley turn",
+  "expect": {
+   "name": "Eclipse Buttress",
+   "lat": 36.10893,
+   "lng": -106.57041
+  },
+  "set": {
+   "lat": 38.68002,
+   "lng": -109.45261,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "ok_lichen_wall",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Lichen Wall",
+   "lat": 32.7992,
+   "lng": -97.27743
+  },
+  "set": {
+   "lat": 34.69598,
+   "lng": -98.66703
+  }
+ },
+ {
+  "id": "ut_red_monster_the",
+  "why": "directly behind The Cow, which has a pin",
+  "expect": {
+   "name": "Red Monster, The",
+   "lat": 40.72623,
+   "lng": -111.85767
+  },
+  "set": {
+   "lat": 38.9923,
+   "lng": -113.3883,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "ca_dark_angel_buttress_the",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Dark Angel Buttress, The",
+   "lat": 32.26613,
+   "lng": -116.32559
+  },
+  "set": {
+   "lat": 33.76058,
+   "lng": -116.6745
+  }
+ },
+ {
+  "id": "nm_main_area_the",
+  "why": "on the walk to Glass House, which has a pin",
+  "expect": {
+   "name": "main area, The",
+   "lat": 36.00491,
+   "lng": -105.1222
+  },
+  "set": {
+   "lat": 35.076,
+   "lng": -106.4406,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "nm_crack_cliff",
+  "why": "15 minutes from Phishbowl, which has a pin",
+  "expect": {
+   "name": "Crack Cliff",
+   "lat": 36.25082,
+   "lng": -104.06553
+  },
+  "set": {
+   "lat": 36.18538,
+   "lng": -105.61235,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "co_devil_s_slide",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Devil's Slide",
+   "lat": 39.93074,
+   "lng": -105.28382
+  },
+  "set": {
+   "lat": 38.73391,
+   "lng": -104.92572
+  }
+ },
+ {
+  "id": "mn_diagonals_wall",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Diagonals Wall",
+   "lat": 45.89,
+   "lng": -94.5703
+  },
+  "set": {
+   "lat": 46.13669,
+   "lng": -92.85958
+  }
+ },
+ {
+  "id": "mn_drill_hole",
+  "why": "its group's pin",
+  "expect": {
+   "name": "Drill Hole",
+   "lat": 45.89,
+   "lng": -94.5703
+  },
+  "set": {
+   "lat": 46.13481,
+   "lng": -92.85924,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "mn_sax_wall",
+  "why": "its group's pin",
+  "expect": {
+   "name": "Sax Wall",
+   "lat": 45.89,
+   "lng": -94.5703
+  },
+  "set": {
+   "lat": 46.13481,
+   "lng": -92.85924,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "nc_lower_tier_4",
+  "why": "its group's pin; its directions put it there",
+  "expect": {
+   "name": "Lower Tier",
+   "lat": 35.3121,
+   "lng": -82.66799
+  },
+  "set": {
+   "lat": 36.09911,
+   "lng": -81.8013,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "co_narrows_redstone_mcclure_pass",
+  "why": "the Redstone group's pin; covers a stretch of valley",
+  "expect": {
+   "name": "Narrows, Redstone, McClure Pass",
+   "lat": 38.96694,
+   "lng": -105.95469
+  },
+  "set": {
+   "lat": 39.18075,
+   "lng": -107.24134,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "co_the_man_cave",
+  "why": "road distance: 3 miles up Coal Basin Road",
+  "expect": {
+   "name": "The Man Cave",
+   "lat": 38.95694,
+   "lng": -105.96469
+  },
+  "set": {
+   "lat": 39.19245,
+   "lng": -107.28453,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "tx_debridement_wall",
+  "why": "between Old Testament and Metro Wall, which have pins",
+  "expect": {
+   "name": "Debridement Wall",
+   "lat": 30.2875,
+   "lng": -97.7261
+  },
+  "set": {
+   "lat": 29.60348,
+   "lng": -98.55398,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "ky_parking_lot",
+  "why": "held the whole region's pin; no location found",
+  "expect": {
+   "name": "Parking Lot",
+   "lat": 37.10559,
+   "lng": -87.65659
+  },
+  "set": {
+   "lat": null,
+   "lng": null
+  }
+ },
+ {
+  "id": "ut_stretchmarks",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Stretchmarks",
+   "lat": 39.58832,
+   "lng": -111.94561
+  },
+  "set": {
+   "lat": 40.44556,
+   "lng": -111.70189
+  }
+ },
+ {
+  "id": "tn_point_trail_boulders",
+  "why": "one digit wrong in the longitude (85 for 84)",
+  "expect": {
+   "name": "Point Trail Boulders",
+   "lat": 36.10084,
+   "lng": -85.71919
+  },
+  "set": {
+   "lat": 36.10084,
+   "lng": -84.71919
+  }
+ },
+ {
+  "id": "id_liberator_of_baghdad_rock",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Liberator of Baghdad Rock",
+   "lat": 42.34381,
+   "lng": -112.64555
+  },
+  "set": {
+   "lat": 42.12384,
+   "lng": -113.67045
+  }
+ },
+ {
+  "id": "az_unknown",
+  "why": "its group's pin; its directions put it there",
+  "expect": {
+   "name": "Unknown",
+   "lat": 34.49513,
+   "lng": -112.01963
+  },
+  "set": {
+   "lat": 33.77406,
+   "lng": -111.80164,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "sd_third_world_assassin_boulder",
+  "why": "its group's pin; its directions put it there",
+  "expect": {
+   "name": "Third World Assassin Boulder",
+   "lat": 43.89692,
+   "lng": -102.54278
+  },
+  "set": {
+   "lat": 43.8894,
+   "lng": -103.4741,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "tx_backside_of_main_canyon",
+  "why": "beside Main Canyon, which has a pin",
+  "expect": {
+   "name": "Backside of Main Canyon",
+   "lat": 33.02407,
+   "lng": -97.30061
+  },
+  "set": {
+   "lat": 32.82086,
+   "lng": -98.02713,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "vt_red_light_district_climbs",
+  "why": "its group's page pin; held the state's",
+  "expect": {
+   "name": "Red Light District Bouldering",
+   "lat": 44.24716,
+   "lng": -72.57846
+  },
+  "set": {
+   "lat": 44.70994,
+   "lng": -72.04559
+  }
+ },
+ {
+  "id": "tx_diamond_boulder",
+  "why": "its group's pin; its directions put it there",
+  "expect": {
+   "name": "Diamond Boulder",
+   "lat": 29.3503,
+   "lng": -98.42258
+  },
+  "set": {
+   "lat": 29.6659,
+   "lng": -98.967,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "tx_martini_roof_area",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Martini Roof area",
+   "lat": 32.46711,
+   "lng": -106.08704
+  },
+  "set": {
+   "lat": 31.92168,
+   "lng": -106.04317
+  }
+ },
+ {
+  "id": "id_cryin_shame_boulder",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Cryin Shame Boulder",
+   "lat": 42.47967,
+   "lng": -114.19215
+  },
+  "set": {
+   "lat": 42.12318,
+   "lng": -113.67088
+  }
+ },
+ {
+  "id": "tx_suicide_zone",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "suicide zone",
+   "lat": 31.5424,
+   "lng": -97.11643
+  },
+  "set": {
+   "lat": 31.16025,
+   "lng": -97.48835
+  }
+ },
+ {
+  "id": "mn_kanaranzi_buttress_east_face",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Kanaranzi Buttress (East Face)",
+   "lat": 43.56016,
+   "lng": -96.83175
+  },
+  "set": {
+   "lat": 43.69643,
+   "lng": -96.18609
+  }
+ },
+ {
+  "id": "ak_gorilla_s_head",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Gorilla's Head",
+   "lat": 65.35648,
+   "lng": -147.01109
+  },
+  "set": {
+   "lat": 65.29169,
+   "lng": -148.16206
+  }
+ },
+ {
+  "id": "ut_sheep_creek",
+  "why": "its own page's pin, beside its neighbours",
+  "expect": {
+   "name": "Sheep Creek",
+   "lat": 40.45625,
+   "lng": -109.5237
+  },
+  "set": {
+   "lat": 40.90297,
+   "lng": -109.79297
+  }
+ },
+ {
+  "id": "vt_red_light_district",
+  "why": "group pin held the state's; its page's pin",
+  "expect": {
+   "name": "Red Light District",
+   "lat": 44.24716,
+   "lng": -72.57846
+  },
+  "set": {
+   "lat": 44.70994,
+   "lng": -72.04559
+  }
+ },
+ {
+  "id": "ar_lust_wall",
+  "why": "a neighbour's mistake: latitude typed 38 for 35",
+  "expect": {
+   "name": "Lust Wall",
+   "lat": 38.88233,
+   "lng": -93.11506
+  },
+  "set": {
+   "lat": 35.88233,
+   "lng": -93.11506,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "ar_spring_wall",
+  "why": "a neighbour's mistake: latitude typed 38 for 35",
+  "expect": {
+   "name": "Spring Wall",
+   "lat": 38.88233,
+   "lng": -93.11506
+  },
+  "set": {
+   "lat": 35.88233,
+   "lng": -93.11506,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "ar_wrath_wall",
+  "why": "a neighbour's mistake: latitude typed 38 for 35",
+  "expect": {
+   "name": "Wrath Wall",
+   "lat": 38.88233,
+   "lng": -93.11506
+  },
+  "set": {
+   "lat": 35.88233,
+   "lng": -93.11506,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "va_mile_marker_0_25",
+  "why": "a neighbour's mistake: held Charlottesville's; the falls' pin",
+  "expect": {
+   "name": "Mile Marker 0.25",
+   "lat": 38.05671,
+   "lng": -78.46161
+  },
+  "set": {
+   "lat": 37.850833,
+   "lng": -79.078333,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "va_mile_marker_0_5",
+  "why": "a neighbour's mistake: held Charlottesville's; the falls' pin",
+  "expect": {
+   "name": "Mile Marker 0.5",
+   "lat": 38.05671,
+   "lng": -78.46161
+  },
+  "set": {
+   "lat": 37.850833,
+   "lng": -79.078333,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "va_mile_marker_0_75",
+  "why": "a neighbour's mistake: held Charlottesville's; the falls' pin",
+  "expect": {
+   "name": "Mile Marker 0.75",
+   "lat": 38.05671,
+   "lng": -78.46161
+  },
+  "set": {
+   "lat": 37.850833,
+   "lng": -79.078333,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "va_mile_marker_1_38",
+  "why": "a neighbour's mistake: held Charlottesville's; the falls' pin",
+  "expect": {
+   "name": "Mile Marker 1.38",
+   "lat": 38.05671,
+   "lng": -78.46161
+  },
+  "set": {
+   "lat": 37.850833,
+   "lng": -79.078333,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "va_mile_marker_1_72",
+  "why": "a neighbour's mistake: held Charlottesville's; the falls' pin",
+  "expect": {
+   "name": "Mile Marker 1.72",
+   "lat": 38.05671,
+   "lng": -78.46161
+  },
+  "set": {
+   "lat": 37.850833,
+   "lng": -79.078333,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "va_cube_boulder_the",
+  "why": "a neighbour's mistake: held a wider area's; same overlook as The Seance",
+  "expect": {
+   "name": "Cube Boulder, The",
+   "lat": 37.86878,
+   "lng": -79.05932
+  },
+  "set": {
+   "lat": 37.53545,
+   "lng": -79.49932,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "va_fontaineblueridege_area_the",
+  "why": "a neighbour's mistake: held a wider area's; same overlook as The Seance",
+  "expect": {
+   "name": "Fontaineblueridege Area, The",
+   "lat": 37.86878,
+   "lng": -79.05932
+  },
+  "set": {
+   "lat": 37.53545,
+   "lng": -79.49932,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "va_overlook",
+  "why": "a neighbour's mistake: held a wider area's; same overlook as The Seance",
+  "expect": {
+   "name": "Overlook",
+   "lat": 37.86878,
+   "lng": -79.05932
+  },
+  "set": {
+   "lat": 37.53545,
+   "lng": -79.49932,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "nc_desperado_wall",
+  "why": "a neighbour's mistake: held the state's; same cliff as Cougar Crag",
+  "expect": {
+   "name": "Desperado Wall",
+   "lat": 35.6037,
+   "lng": -79.2773
+  },
+  "set": {
+   "lat": 35.46033,
+   "lng": -82.21642,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "nc_main_wall_the",
+  "why": "a neighbour's mistake: held the state's; same cliff as Cougar Crag",
+  "expect": {
+   "name": "Main Wall, The",
+   "lat": 35.6037,
+   "lng": -79.2773
+  },
+  "set": {
+   "lat": 35.46033,
+   "lng": -82.21642,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "nc_mini_cougar_the",
+  "why": "a neighbour's mistake: held the state's; same cliff as Cougar Crag",
+  "expect": {
+   "name": "Mini Cougar, The",
+   "lat": 35.6037,
+   "lng": -79.2773
+  },
+  "set": {
+   "lat": 35.46033,
+   "lng": -82.21642,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "nc_survivor_wall_the",
+  "why": "a neighbour's mistake: held the state's; same cliff as Cougar Crag",
+  "expect": {
+   "name": "Survivor Wall, The",
+   "lat": 35.6037,
+   "lng": -79.2773
+  },
+  "set": {
+   "lat": 35.46033,
+   "lng": -82.21642,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "nc_un_named_wall_right_of_desperado_middle_wall",
+  "why": "a neighbour's mistake: held the state's; same cliff as Cougar Crag",
+  "expect": {
+   "name": "Un-named wall - - Right of Desperado (middle wall)",
+   "lat": 35.6037,
+   "lng": -79.2773
+  },
+  "set": {
+   "lat": 35.46033,
+   "lng": -82.21642,
+   "coords_approx": true
+  }
+ },
+ {
+  "id": "ak_mt_balchen",
+  "why": "a neighbour's mistake: federal place name",
+  "expect": {
+   "name": "Mt. Balchen",
+   "lat": 63.3718,
+   "lng": -145.2283
+  },
+  "set": {
+   "lat": 63.62361,
+   "lng": -146.85244
+  }
+ },
+ {
+  "id": "ak_mt_geist",
+  "why": "a neighbour's mistake: federal place name",
+  "expect": {
+   "name": "Mt. Geist",
+   "lat": 63.3718,
+   "lng": -145.2283
+  },
+  "set": {
+   "lat": 63.6418,
+   "lng": -146.86999
+  }
+ },
+ {
+  "id": "ak_mt_skarland",
+  "why": "a neighbour's mistake: federal place name",
+  "expect": {
+   "name": "Mt Skarland",
+   "lat": 63.3718,
+   "lng": -145.2283
+  },
+  "set": {
+   "lat": 63.67143,
+   "lng": -146.84089
+  }
+ }
+]

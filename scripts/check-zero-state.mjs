@@ -317,7 +317,9 @@ for (const t of TABS) {
 // here: the honest line is "Couldn’t load this just now" (2026-12-09), never "None listed yet" (the walk waits
 // out "Loading…" first). So this walk CANNOT catch a change to the brand-new account's
 // own Skills copy; check:signed-in's real account, whose read succeeds, is where that belongs.
-for (const [mt, mark] of [["skills", /None listed yet|Couldn’t load this just now/], ["vouches", /No vouches yet|Couldn’t load your vouches/], ["objectives", /No objectives listed yet/]]) {
+// Objectives is the same (2026-12-25): that read is refused without a session too, and once it gives up the tab says
+// "Couldn’t load your objectives". Every branch went red on it that day while the screen was right.
+for (const [mt, mark] of [["skills", /None listed yet|Couldn’t load this just now/], ["vouches", /No vouches yet|Couldn’t load your vouches/], ["objectives", /No objectives listed yet|Couldn’t load your objectives/]]) {
   const key = "tab:me:" + mt;
   let lines = await load(`?zt=me&mt=${mt}`, 2600, true);
   // The profile read takes a few seconds to answer (or give up): wait it out rather than accept "Loading…",

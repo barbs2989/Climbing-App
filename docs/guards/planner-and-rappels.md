@@ -1317,6 +1317,10 @@ characters, with hours, miles or gain).
   apply script, which had its own checks but not the shared rule.
   - **Cannot see:** a writer that is not in those two places (a hand-pasted SQL update, the SQL
     Editor). Migration 0409 is what stops those.
+- **The edit path (2026-12-24, section 3).** The Trip plan heading has a pencil, the edit sheet opens on the stored days,
+  summary and note, an untouched or emptied plan is not an edit, and the hours box keeps the dash of a range. An approved
+  plan replaces the whole column, and the sheet used to open on one blank day. These are source patterns: they cannot see
+  a seed that is right in the code and wrong on screen.
 - **Versions (2026-12-24).** `itinerary.versions` (the other ways parties split a climb) goes through the same rule:
   each needs a unique name of 40 characters or less, days that clear the COMPLETE bar, and no versions of its own.
   It cannot tell a researched version from an invented one; the sources sit beside the plans in `research-data/`.

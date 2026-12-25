@@ -6,6 +6,7 @@
 // never touches a high one, so it cannot be used to unlock a detail. One open flag per climber per
 // detail; sending again replaces the note. Refusals come from the database with a sentence written
 // for the climber (not signed in, banned from contributing, five a day).
+import PopupFrame from "../src/components/PopupFrame.tsx";
 import { useState } from "react";
 import { SOLID_LEDGE } from "./buttonStyles.js";
 import { createPortal } from "react-dom";
@@ -19,7 +20,7 @@ export default function FlagRouteSheet({ target, busy, onClose, onSubmit }) {
   if (!target) return null;
   const what = target.field ? (target.label || humanize(target.field)) : "this route";
   const can = text.trim().length >= 5 && !busy;
-  return createPortal(<div onClick={busy ? undefined : onClose} tabIndex={-1} onKeyDown={(e) => { if (e.key === "Escape" && !busy) onClose(); }} role="dialog" aria-modal="true" aria-label={"Flag " + what} style={{ position: "fixed", inset: 0, background:C.scrimStrong, zIndex: 100001, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "72px 12px 32px", overflowY: "auto", overscrollBehavior: "contain" }}>
+  return createPortal(<PopupFrame C={C} kind="card" z={100001} padding="72px 12px 32px" onClick={busy ? undefined : onClose} tabIndex={-1} onKeyDown={(e) => { if (e.key === "Escape" && !busy) onClose(); }} role="dialog" aria-modal="true" aria-label={"Flag " + what}>
     <div onClick={(e) => e.stopPropagation()} style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 460, border: "1px solid " + C.border, overflow: "hidden" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border }}>
         <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{"Flag " + what}</div>
@@ -35,5 +36,5 @@ export default function FlagRouteSheet({ target, busy, onClose, onSubmit }) {
         <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 8 }}>A flag never changes the page by itself. If you know the right value, use Edit instead: a locked detail takes a correction when you say why. The name and the discipline can only be flagged.</div>
       </div>
     </div>
-  </div>, document.body);
+  </PopupFrame>, document.body);
 }

@@ -130,6 +130,9 @@ else {
   const mine = mod.myPendingAreaEdits([{ kind: "field", field: "rock", status: "pending", contributor: "a" }, { kind: "field", field: "rock", status: "pending", contributor: "b" }, { kind: "field", field: "rock", status: "approved", contributor: "a" }], "a");
   if (mine.length !== 1) fail(`myPendingAreaEdits returned ${mine.length} rows for one climber's single pending edit — another climber's suggestion or an approved row would show as "awaiting review"`);
 }
+// The area page's own "Awaiting review" banner printed a parking pin as "[object Object]" until 2026-12-25.
+const banner = (read("lib/AreaPageSections.jsx").match(/export function PendingAreaEdits[\s\S]*?\n\}/) || [""])[0];
+if (!/areaValueLabel\(r\.field, r\.value\)/.test(banner)) fail("PendingAreaEdits no longer prints a held value through areaValueLabel() — a parking pin would read [object Object] on the area page");
 if (!fails) ok("summary strings are strings, and a climber sees only their own held edits");
 
 if (fails) { console.log(`\ncheck:area-edit-fields FAILED — ${fails} finding(s).`); process.exit(1); }
