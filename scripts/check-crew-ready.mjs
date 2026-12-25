@@ -291,7 +291,7 @@ console.log(`  ${crew.members.length === 2 ? "ok  " : "FAIL"}  hydration carries
     ["the Day sheet offers as many places as the days you can make (not two fixed chips)", /Array\.from\(\{length:myDayN\}/.test(card) && /dayRankLabel\(n\)/.test(card) && !/\[\[1,"1st choice"\],\[2,"Backup"\]\]/.test(card)],
     ["the card reads the order through dayRankPos, never crew.dayRanks raw", /dayRankPos\(crew\)/.test(card) && !/crew\.dayRanks/.test(card)],
     ["lib/db.js writes the order through crew_rank_day", /rpc\("crew_rank_day",\s*\{\s*p_crew:\s*crewId,\s*p_date:\s*day,\s*p_rank:\s*rank\s*\}\)/.test(db)],
-    ["App's meRankDate sends the order to the database and reverts a refused write", /const meRankDate=[^\n]*rankCrewDay\(_cc\._dbId,day,at\)[^\n]*\.catch\([^\n]*dayRanks:prev\.dayRanks/.test(SRC)],
+    ["App's meRankDate sends the order to the database and reverts a refused write", /const meRankDate=[^\n]*rankCrewDay\(_cc\._dbId,day,at\)[^\n]*undo:[^\n]*dayRanks:prev\.dayRanks/.test(SRC)],
   ];
   for (const [name, ok] of wired) {
     if (!ok) failures.push(`backup days: ${name}`);

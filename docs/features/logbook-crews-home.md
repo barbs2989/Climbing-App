@@ -422,6 +422,10 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
 6. **Logs**: a log can name partners (`saveLogPartnerNames`, `useMyLogPartnerNames`); tagged climbers answer with `respondToLogTag` (RPC `respond_to_log_tag`, `useLogTagsForMe`).
 7. **Vouches**: `giveVouch`, `updateVouch`, `revokeVouch`; read with `useClimberVouches`, `useUserVouches`.
 
+- **Saves** (2026-12-24): every crew, crew-invite, friend-request and chat write in `App` goes through `save({ apply, send, done,
+  undo, couldnt, say })` (`lib/save.js`). A failed one always puts the screen back and reads *Couldn’t … — try again*, *check your
+  connection* when nothing was sent, or the reason when the database gave one meant for the climber.
+
 ## 3. Files
 | File | Key symbols |
 |---|---|

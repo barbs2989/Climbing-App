@@ -1419,6 +1419,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   an `await` or an Enter-plus-tap still slipped two writes through. It cannot see a NEW insert function: add it to the list in
   the script and to the wrapper block at the bottom of `lib/db.js`.
 
+- **`check:save-helper`** (2026-12-24, in build) — one way to save, and one way to say a save failed. It runs
+  `saveChange()` (`lib/save.js`) through every way a write can fail (rejected, thrown before it was sent, a RETURNED
+  `{ error }`, no signal, a refusal with a reason) and a write that landed; then reads `ClimbMatch.jsx` with the parser:
+  each write in `MUST` is only called from a `save({ send })`, and the number of failure messages still written by hand
+  (`BY_HAND_MAX`, a `.catch` or `then`'s second function that toasts) may only go down. What decides that a server
+  message is shown is `refusalText()`: our own `new Error("…")`, or one raised with P0001, 22023 or 42501 that does not
+  read like Postgres itself; a constraint's name or a policy never reaches a climber. It cannot see a save made in a
+  component under `src/components/`, or whether `undo` really reverses `apply`.
+
 - **`check:page-trail`** (in build) — closing a popup returns to the page it was opened from (owner note, 2026-12-23: ✕ on
   the vouch sheet landed on the Profile tab). Popups that could not be stacked closed themselves before opening the next,
   and nothing remembered them. It walks `stepTrail()` in `lib/pageTrail.js` through 12 sequences (a swap, a chain, a cover
