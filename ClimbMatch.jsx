@@ -227,7 +227,7 @@ export default function App(){
     const t=a.areaType||a.area_type||"";
     if(t==="world")return null; // a global centroid is not a place; open on the default view instead
     const zoom=t==="country"?4:t==="state"?6:t==="range"?8:t==="canyon"?10:9;
-    return {lat:a.lat,lng:a.lng,name:a.name,zoom:zoom};
+    /* a range is one point in the catalog: spanMi is about how far its climbs reach from it, so a fire inside the range counts as near it */return {lat:a.lat,lng:a.lng,name:a.name,zoom:zoom,spanMi:t==="range"?25:t==="canyon"?5:0};
   },[]);
   const scrollAppTop=()=>{try{const el=typeof document!=="undefined"?document.getElementById("appscroll"):null;if(el)el.scrollTop=0;/* A popup pins <body> (lib/dialogA11y.js) and restores body.top on close, so a scroll-to-top asked for from inside one is recorded there. */if(document.body&&document.body.style.position==="fixed")document.body.style.top="0px";if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo(0,0);}catch(e){}};const reactTimer=useRef(null);const readyFired=useRef(new Set());useEffect(()=>{scrollAppTop();},[tab,selRoute,selArea,routeView]);
   const selAreaId=selArea&&selArea.id;useEffect(()=>{setCragSort("grade");setCragFilter("all");},[selAreaId]);
