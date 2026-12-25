@@ -14,6 +14,7 @@
 //
 // Each case proves its edit LANDED by checksum — a checksum that did not move means the harness
 // is broken, not the guard — and the file is restored byte-identically afterwards.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import crypto from "node:crypto";

@@ -2,6 +2,7 @@
 // "Scarf's Rule" (removed from the UI) to the estimator's FITNESS control, and an anchor
 // swap is exactly where a guard quietly goes vacuous — so prove each assertion can still
 // fail, and prove the edit LANDED before believing what the guard says about it.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import { execSync } from "child_process";
 

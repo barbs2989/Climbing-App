@@ -6,6 +6,7 @@
 // key, discarding both errors and skipping orOffline.
 // CASE 2 MUST STAY SILENT — two call sites on one key with the SAME body are not a fork, and
 // flagging them would tell an author to break a legitimate shared query.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

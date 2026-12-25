@@ -12,6 +12,7 @@
 //
 //   node scripts/oneoff/inject-dup-attr-cases.mjs
 
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -32,25 +33,25 @@ function runGuard() {
 
 // (label, file, find, replace, mustFail, needleInMessage)
 const CASES = [
-  ["1  the real ClimbMatchCore aria-current duplicate", "ClimbMatchCore.jsx",
-    'onClick={()=>setSection(x[0])} aria-current={on?"true":undefined}',
-    'onClick={()=>setSection(x[0])} aria-current={on?"true":undefined} aria-current={on?"true":undefined}',
+  ["1  the real ClimbMatchCore aria-current duplicate, now on the Crews switch", "src/components/CrewsViewSwitch.tsx",
+    'onClick={() => onPick(x[0])} aria-current={on ? "true" : undefined}',
+    'onClick={() => onPick(x[0])} aria-current={on ? "true" : undefined} aria-current={on ? "true" : undefined}',
     true, "aria-current"],
-  ["2  the real ClimbMatchCore border duplicate (CrewCard, since moved to lib/)", "lib/CrewCard.jsx",
-    'fontWeight:700,color:C.onSolid,background:C.blueBg,borderRadius:10,padding:"11px 10px",border:"1.5px solid "+C.blueDim',
-    'fontWeight:700,color:C.onSolid,background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:10,padding:"11px 10px",border:"1.5px solid "+C.blueDim',
+  ["2  a border written twice in one style, the shape first found on the crew card", "lib/CrewCard.jsx",
+    'style={{background:C.card,border:"1px solid "+C.border,borderRadius:11,padding:"12px 12px"}}',
+    'style={{background:C.card,border:"1px solid "+C.blueDim,borderRadius:11,padding:"12px 12px",border:"1px solid "+C.border}}',
     true, '"border"'],
-  ["3  a spread BETWEEN two same-named attributes changes nothing", "ClimbMatchCore.jsx",
-    'onClick={()=>setSection(x[0])} aria-current={on?"true":undefined}',
-    'onClick={()=>setSection(x[0])} aria-current={on?"true":undefined} {...{}} aria-current={"page"}',
+  ["3  a spread BETWEEN two same-named attributes changes nothing", "src/components/CrewsViewSwitch.tsx",
+    'onClick={() => onPick(x[0])} aria-current={on ? "true" : undefined}',
+    'onClick={() => onPick(x[0])} aria-current={on ? "true" : undefined} {...{}} aria-current={"page"}',
     true, "aria-current"],
-  ["4  MUST PASS — a spread and a key are not two keys", "ClimbMatchCore.jsx",
-    'const on=section===x[0];',
-    'const on=section===x[0];const _dupcase={...{color:"blue"},color:"red"};void _dupcase;',
+  ["4  MUST PASS — a spread and a key are not two keys", "src/components/CrewsViewSwitch.tsx",
+    'const on = view === x[0];',
+    'const on = view === x[0];const _dupcase={...{color:"blue"},color:"red"};void _dupcase;',
     false, null],
-  ["5  MUST PASS — two computed keys are not knowably the same", "ClimbMatchCore.jsx",
-    'const on=section===x[0];',
-    'const on=section===x[0];const _k="a",_dupcase2={[_k]:1,[_k]:2};void _dupcase2;',
+  ["5  MUST PASS — two computed keys are not knowably the same", "src/components/CrewsViewSwitch.tsx",
+    'const on = view === x[0];',
+    'const on = view === x[0];const _k="a",_dupcase2={[_k]:1,[_k]:2};void _dupcase2;',
     false, null],
 ];
 

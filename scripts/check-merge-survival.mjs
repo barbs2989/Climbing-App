@@ -40,6 +40,10 @@ const ALLOW_DROPPED = [
   // { token: "someName", commit: "abc1234", why: "renamed to otherName in the same merge" },
 ];
 
+// An entry excuses ONE merge, the one it names: a token excused for ever would hide the next real loss of it.
+const used = new Set();
+const forThis = (a) => { const at = merge ? git("rev-parse", merge).trim() : parents[1]; return !!a.commit && at.startsWith(a.commit); };
+
 const arg = (flag) => { const i = process.argv.indexOf(flag); return i > -1 ? process.argv[i + 1] : null; };
 
 let merge = arg("--commit");
@@ -133,8 +137,8 @@ for (const parent of parents) {
       tokensChecked++;
       const re = tokenRe(t);
       if (!re.test(inMerge)) {
-        const ex = ALLOW_DROPPED.find((a) => a.token === t);
-        if (!ex) findings.push({ file: f, token: t, parent: parent.slice(0, 7) });
+        const ex = ALLOW_DROPPED.find((a) => a.token === t && forThis(a));
+        if (ex) used.add(ex); else findings.push({ file: f, token: t, parent: parent.slice(0, 7) });
       }
     }
   }
@@ -164,12 +168,12 @@ if (tokensChecked === 0) {
   process.exit(0);
 }
 
-// a stale exemption describes a merge that no longer exists
-const stale = ALLOW_DROPPED.filter((a) => !findings.some((f) => f.token === a.token)
-  && !(merge && tokenRe(a.token).test(contentOf(merge, a.file || "") || "")));
-if (ALLOW_DROPPED.length && stale.length === ALLOW_DROPPED.length && findings.length === 0) {
-  console.error(`FAIL: ${stale.length} ALLOW_DROPPED entr(ies) match nothing — stale bookkeeping.`);
-  for (const s of stale) console.error(`  ${s.token} (${s.why})`);
+// An entry with no commit excuses nothing, and one for THIS merge that excused nothing names a token that was never
+// dropped. Entries for other merges cannot be judged from here.
+const badEntries = ALLOW_DROPPED.filter((a) => !a.token || !a.commit || !a.why || (forThis(a) && !used.has(a)));
+if (badEntries.length) {
+  console.error(`FAIL: ${badEntries.length} ALLOW_DROPPED entr(ies) are incomplete or match nothing in this merge.`);
+  for (const a of badEntries) console.error(`  ${JSON.stringify(a)}`);
   process.exit(1);
 }
 

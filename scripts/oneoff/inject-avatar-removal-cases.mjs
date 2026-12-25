@@ -10,6 +10,7 @@
 // cases against a guard firing perfectly — the mistake CLAUDE.md already records twice, made a
 // third time. The harness below refuses any expectation that appears in the CLEAN run, so it
 // cannot happen again in this file.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";

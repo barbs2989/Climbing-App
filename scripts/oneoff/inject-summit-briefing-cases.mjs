@@ -10,6 +10,7 @@
 // always-agrees, never-agrees, shows-the-thinnest) and its two SILENT companions were deleted
 // with that block on 2026-10-04 — the owner removed Access & permits from the peak overview,
 // so there is no rule left for them to break. What the guard proves now is the block's ABSENCE.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";

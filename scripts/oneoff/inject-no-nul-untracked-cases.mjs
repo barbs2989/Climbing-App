@@ -14,6 +14,7 @@
 // The defect is reproduced by REVERTING the fix, the way every injection harness here works, so
 // the suite keeps meaning something on a fixed tree. Each case proves its edit landed BY CHECKSUM
 // and restores the guard byte-identically.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import { writeFileSync, rmSync, existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";

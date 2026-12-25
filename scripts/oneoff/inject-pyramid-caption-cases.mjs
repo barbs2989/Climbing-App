@@ -16,6 +16,7 @@
  * when it PASSES reports MISSED against a guard that is firing correctly, which this repo has
  * recorded making three times.
  */
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";

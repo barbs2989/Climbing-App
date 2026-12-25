@@ -8,6 +8,7 @@
 // Two cases must stay SILENT. A guard proven only to FIRE is satisfied by one that flags
 // everything, and the two silent cases are the ones that would make this guard argue with
 // correct work: a real path, and a path outside the scoped roots.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "child_process";
 import crypto from "crypto";
 import fs from "fs";

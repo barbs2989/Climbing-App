@@ -12,6 +12,7 @@
 // CASE 7 MUST PASS TOO, and it is the subtler one: 0.621371 CONTAINS the digits "0.621", so a
 // regex over source text flags the canonical constant as the low-precision one. Matching on
 // the parsed VALUE cannot. That was a real defect in the first version of this scan.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

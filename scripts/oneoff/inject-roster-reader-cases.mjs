@@ -8,6 +8,7 @@
 // Two cases must stay SILENT: sweeping a deliberate `roster` reader onto `inCrew` is over-reach
 // rather than a fix, and section 5 exists to say so -- but a comment naming the old expression is
 // documentation, and a probe that fired on it would forbid its own explanation.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

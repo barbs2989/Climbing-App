@@ -12,6 +12,7 @@
 // would reach for. A loose rule does not under-report: a cluster of three WINS, so it publishes a
 // value nobody agreed on, and it would also make a reversed waypoint sequence compare equal.
 
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";

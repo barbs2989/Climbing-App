@@ -29,6 +29,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "@babel/parser";
 import _traverse from "@babel/traverse";
+import { abandoned } from "./lib/planted-bugs.mjs";
 const traverse = _traverse.default || _traverse;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -44,6 +45,18 @@ if (files.length < 50) {
 const PATHISH = /\.(jsx?|tsx?|mjs|json|sql|md)$/;
 const ANCHOR_KEYS = new Set(["find", "from"]);          // a literal anchor
 const EDIT_KEYS = new Set(["edit", "then", "also"]);     // an arrow doing the edit itself
+// Suites that plant nothing in a source file, so there is no anchor to rot. Each says what it feeds its guard
+// instead. A suite this guard cannot read and that is not listed here FAILS: until 2026-12-24 it was skipped without
+// a word, and the clean line was printed over 25 unread suites, two of them holding dead anchors.
+const FEEDS_FIXTURES = {
+  "inject-column-drift-cases.mjs": "edited copies of the schema snapshot",
+  "inject-gain-credit-cases.mjs": "made-up route rows",
+  "inject-pin-elev-prose-cases.mjs": "a made-up catalog and ground heights",
+  "inject-screen-count-cases.mjs": "edited screen captures",
+  "inject-strip-subquery-cases.mjs": "SQL strings",
+  "inject-trailhead-direction-shape-cases.mjs": "rows added to a labelled JSON file",
+  "inject-trailhead-road-agreement-cases.mjs": "made-up route rows",
+};
 const REPLACERS = new Set(["replace", "replaceAll", "split"]);
 
 const lit = (n) => {
@@ -80,11 +93,20 @@ const walk = (node, cb) => {
   }
 };
 
-const rotted = [], ambiguous = [], unparsed = [], noAnchor = [];
+// A killed suite leaves its planted bug in the real source file, where it reads as somebody's work.
+const left = abandoned();
+if (left.length) {
+  for (const j of left) console.error(`FAIL: ${j.suite} was killed and may have left a planted bug in: ${Object.keys(j.files).join(", ")}`);
+  console.error("  Put it back with: node scripts/lib/planted-bugs.mjs --restore");
+  process.exit(1);
+}
+
+const rotted = [], ambiguous = [], unparsed = [], noAnchor = [], unread = [], unsafe = [];
 let suites = 0, cases = 0, anchors = 0;
 
 for (const f of files) {
   const src = fs.readFileSync(path.join(DIR, f), "utf8");
+  if (/\b(writeFileSync|copyFileSync|appendFileSync|rmSync|unlinkSync|renameSync)\b/.test(src) && !/^import [^\n]*"\.\.\/lib\/planted-bugs\.mjs"/m.test(src)) unsafe.push(f);
   let ast;
   try {
     ast = parse(src, { sourceType: "module", plugins: ["jsx", "typescript"] });
@@ -183,6 +205,19 @@ for (const f of files) {
       }
       const anchorKeys = Object.keys(props).filter((k) => ANCHOR_KEYS.has(k));
       const editKeys = Object.keys(props).filter((k) => EDIT_KEYS.has(k));
+      // `edits: [[find, repl], ...]` or `[[FILE, find, repl], ...]`; a null find appends to the file.
+      if (props.edits && props.edits.type === "ArrayExpression") {
+        for (const e of props.edits.elements) {
+          if (e && e.type === "ObjectExpression") continue;   // { find, repl }: this same visitor reads it as a case
+          if (!e || e.type !== "ArrayExpression") { unparsed.push(`${f}:${p.node.loc.start.line} — an edit is not a list`); continue; }
+          const first = unroot(resolve(e.elements[0]));
+          const filed = first !== null && PATHISH.test(first) && e.elements.length > 2;
+          const node = e.elements[filed ? 1 : 0];
+          if (node && node.type === "NullLiteral") { noAnchor.push(`${f}:${e.loc.start.line}`); continue; }
+          const str = resolve(node);
+          found.push({ name: lit(props.name) || "(an edit)", line: e.loc.start.line, file: filed ? first : null, list: [str === null ? { bad: node ? node.type : "hole" } : { str }] });
+        }
+      }
       if (!anchorKeys.length && !editKeys.length) return;
 
       const list = [];
@@ -245,7 +280,38 @@ for (const f of files) {
     },
   });
 
-  if (!found.length) continue;
+  // `for (const [name, file, find, repl] of CASES)`: the loop's own names say which position holds what.
+  traverse(ast, {
+    ForOfStatement(p) {
+      const d = p.node.left.type === "VariableDeclaration" ? p.node.left.declarations[0].id : null;
+      if (!d || d.type !== "ArrayPattern") return;
+      const names = d.elements.map((e) => (e && e.type === "Identifier" ? e.name : ""));
+      const fi = names.indexOf("find"), wi = names.findIndex((n) => ["file", "key", "rel"].includes(n));
+      const list = p.node.right.type === "Identifier" ? cnodes[p.node.right.name] : p.node.right;
+      if (fi < 0 || !list || list.type !== "ArrayExpression") return;
+      for (const e of list.elements) {
+        if (!e || e.type !== "ArrayExpression" || !e.elements[fi] || e.elements[fi].type === "NullLiteral") continue;
+        let file = wi < 0 ? null : unroot(resolve(e.elements[wi]));
+        if (file !== null && !PATHISH.test(file)) file = lookupKey(file);
+        const str = resolve(e.elements[fi]);
+        found.push({ name: lit(e.elements[0]) || "(a case)", line: e.loc.start.line, file, list: [str === null ? { bad: e.elements[fi].type } : { str }] });
+      }
+    },
+  });
+  // A one-case suite: `before.replace(LIVE, BROKEN)` with both named at the top of the file.
+  if (!found.length) walk(ast.program, (n) => {
+    if (n.type !== "CallExpression" || n.callee.type !== "MemberExpression" || !n.callee.property || !REPLACERS.has(n.callee.property.name)) return;
+    const a0 = n.arguments[0];
+    if (!a0 || a0.type !== "Identifier" || !(a0.name in cnodes)) return;
+    const str = resolve(a0);
+    if (str !== null) found.push({ name: a0.name, line: n.loc.start.line, file: null, list: [{ str }] });
+  });
+
+  if (f in FEEDS_FIXTURES) {
+    if (found.length) unparsed.push(`${f} — listed as feeding fixtures, but it plants text in a file. Take it off FEEDS_FIXTURES.`);
+    continue;
+  }
+  if (!found.length) { unread.push(f); continue; }
   suites++;
 
   for (const c of found) {
@@ -279,6 +345,8 @@ if (cases < 250 || anchors < 300) {
   process.exit(1);
 }
 
+for (const f of Object.keys(FEEDS_FIXTURES)) if (!files.includes(f)) unparsed.push(`${f} — listed in FEEDS_FIXTURES but gone from scripts/oneoff`);
+
 if (ambiguous.length) {
   console.log(`${ambiguous.length} anchor(s) matching MORE THAN ONCE — a reading list, not a defect:`);
   console.log(`  (harmless where any match serves the case; a first-match replace can edit the wrong line)`);
@@ -286,11 +354,17 @@ if (ambiguous.length) {
   console.log("");
 }
 
-if (rotted.length || unparsed.length) {
+if (unsafe.length) {
+  for (const f of unsafe) console.error(`FAIL: ${f} writes files without \`import "../lib/planted-bugs.mjs";\`, so a killed run would leave its bug in the source.`);
+  process.exit(1);
+}
+
+if (rotted.length || unparsed.length || unread.length) {
   for (const r of rotted) console.log(`ROTTED    ${r}`);
   for (const u of unparsed) console.log(`UNPARSED  ${u}`);
+  for (const u of unread) console.log(`UNREAD    ${u}\n      -> no case in a shape this guard knows (find / edits / edit, a [name, file, find, repl] list, or one named anchor), and not listed in FEEDS_FIXTURES`);
   console.error(
-    `\nFAIL: ${rotted.length} injection anchor(s) can no longer land and ${unparsed.length} could not be read.\n` +
+    `\nFAIL: ${rotted.length} injection anchor(s) can no longer land and ${unparsed.length + unread.length} could not be read.\n` +
     `  An anchor that matches nothing proves NOTHING — its guard still prints ok with that rule unexercised.\n` +
     `  Three causes, in likelihood order:\n` +
     `    1. the code MOVED (a fold into a shared module is the recorded one) — repoint the case, or\n` +
@@ -305,4 +379,5 @@ if (rotted.length || unparsed.length) {
 
 console.log(`ok — every injection anchor still lands.`);
 console.log(`  ${anchors} anchors across ${cases} cases in ${suites} suite(s); ${ambiguous.length} match more than once.`);
+console.log(`  ${Object.keys(FEEDS_FIXTURES).length} more suite(s) feed their guard made-up input and plant nothing in a source file.`);
 console.log(`  ${noAnchor.length} case(s) replace a whole file and have no anchor to rot.`);

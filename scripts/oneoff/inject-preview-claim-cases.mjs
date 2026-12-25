@@ -10,6 +10,7 @@
 //
 // Every case proves its edit LANDED by checksum and restores the file byte-identically. Do not
 // commit while this runs: it edits an app source in place.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

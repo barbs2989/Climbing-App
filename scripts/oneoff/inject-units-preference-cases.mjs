@@ -5,6 +5,7 @@
 // defect — a run that dies for another reason is not a catch.
 //
 // Every case proves its edit LANDED by checksum and restores the file byte-identically.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

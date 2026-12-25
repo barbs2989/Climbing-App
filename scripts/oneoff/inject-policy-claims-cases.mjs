@@ -8,6 +8,7 @@
 //
 // Every case proves its edit LANDED by checksum before the guard is believed, and restores the
 // file byte-identically afterwards. Do not commit while this runs: it edits app sources in place.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";

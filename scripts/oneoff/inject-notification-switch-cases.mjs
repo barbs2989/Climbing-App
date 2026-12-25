@@ -6,6 +6,7 @@
 // code — an edit that trips a different assertion, or a fail-closed branch, is not a catch.
 //
 // Every file is restored byte-identically. Do not commit while this is running.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";

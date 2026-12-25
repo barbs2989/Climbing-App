@@ -7,6 +7,7 @@
 //
 // Case 1 is the real historical rule, restored verbatim.
 // Case 4 must stay SILENT: the same rule written a different way is not a change.
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";

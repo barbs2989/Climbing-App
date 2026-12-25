@@ -12,6 +12,7 @@
 //
 //   node scripts/oneoff/inject-match-percent-cases.mjs
 
+import "../lib/planted-bugs.mjs"; // puts the source back however this ends
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -159,7 +160,7 @@ const cases = [
   {
     name: "SILENT: a comment naming the old wording",
     file: REAL_ROW,
-    edits: [['export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified,reliability,listing,action,friendState,onConnect,cand,online,level,years,climbs,vouches,climbsPrivate,onClimbs,onVouches,extras,tag}: RealClimberRowProps){', '/* this used to read "New profile — …score a match yet" */\nexport default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified,reliability,listing,action,friendState,onConnect,cand,online,level,years,climbs,vouches,climbsPrivate,onClimbs,onVouches,extras,tag}: RealClimberRowProps){']],
+    edits: [['export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified,reliability,relLoading,listing,action,friendState,onConnect,cand,online,level,years,climbs,vouches,climbsPrivate,onClimbs,onVouches,extras,tag,skillNeed,skills,skillsFailed}: RealClimberRowProps){', '/* this used to read "New profile — …score a match yet" */\nexport default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified,reliability,relLoading,listing,action,friendState,onConnect,cand,online,level,years,climbs,vouches,climbsPrivate,onClimbs,onVouches,extras,tag,skillNeed,skills,skillsFailed}: RealClimberRowProps){']],
     expect: null,
   },
   {
