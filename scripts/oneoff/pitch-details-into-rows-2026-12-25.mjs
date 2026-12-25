@@ -83,5 +83,5 @@ for (const id of ids) {
 }
 console.log(`${plan.length} routes: ${log.notes} notes added, ${log.grades} grades and ${log.lengths} lengths filled, ${log.beta} beta texts trimmed (${log.betaDone || 0} already were)`);
 for (const d of log.dropped) console.log("  dropped  " + d);
-fs.writeFileSync(dir + "plan.json", JSON.stringify(plan.map((p) => ({ id: p.id, set: p.set })), null, 1));
+if (plan.length && !fs.existsSync(dir + "plan.json")) fs.writeFileSync(dir + "plan.json", JSON.stringify(plan.map((p) => ({ id: p.id, set: p.set })), null, 1)); // the first run's plan is the record
 if (plan.length) await runDataJob({ job: "pitch-details-into-rows", plan });
