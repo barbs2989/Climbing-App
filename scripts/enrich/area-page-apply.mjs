@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Write researched AREA-PAGE fields (0304): blurb, parking_note, approach, approach_min,
 // season_months, rock (+ rock_basis 'researched'), aspect — from a batch file, through patchRow,
-// with a rollback file. The same seven fields a climber can edit (lib/areaFields.js), so a
+// with a rollback file in records/undo/. The same seven fields a climber can edit (lib/areaFields.js), so a
 // research pass and a contribution land in the same columns and render in the same sections.
 //
-//   node scripts/enrich/area-page-apply.mjs --from audits/area-pages/<batch>.json [--dry] [--overwrite] [--unchecked-ok]
+//   node scripts/enrich/area-page-apply.mjs --from audits/area-pages/<batch>.json [--dry] [--overwrite] [--unchecked-ok] [--rollback-dir <dir>]
 //
 // Batch shape: { "<area id>": { "_expect": { "name": "...", "region": "..." }, "blurb": "...",
 //   "parking_note": "...", "approach": "...", "approach_min": 60, "season_months": [3,4,5],
@@ -27,6 +27,8 @@
 //   * patchRow throws unless exactly one row changed; the row is re-read and reconciled, and
 //     a 200 is never taken as evidence that the data changed.
 import fs from "fs";
+import path from "path";
+import { undoPath } from "../lib/undo-file.mjs";
 import { patchRow, SUPABASE_URL, headers, requireServiceKey } from "../lib/supabase-env.mjs";
 import { shoutedStrings } from "../lib/shouted-prose.mjs";
 import { checkEntry } from "../lib/source-overlap.mjs";
@@ -57,8 +59,9 @@ function validate(id, e) {
 }
 
 const key = requireServiceKey();
-const RBDIR = (() => { const i = args.indexOf("--rollback-dir"); return i >= 0 ? args[i + 1] : "scripts"; })();
-const ROLLBACK = `${RBDIR}/rollback-area-page-${Date.now()}.json`;
+// records/undo/ unless a campaign keeps its own beside its batches (--rollback-dir audits/...)
+const RBDIR = (() => { const i = args.indexOf("--rollback-dir"); return i >= 0 ? args[i + 1] : undefined; })();
+const ROLLBACK = DRY ? null : undoPath("rollback-area-page", RBDIR);
 const rollback = {};
 let wrote = 0, skipped = 0, failed = 0;
 // Paced (owner's rule for bulk writes to production): at least 1000 ms between writes, so a long batch cannot spend
@@ -98,5 +101,5 @@ for (const [id, e] of Object.entries(batch)) {
   // Production writes are paced (owner rule: at least 1 s per write; a season pass runs to thousands).
   await new Promise(res => setTimeout(res, 1100));
 }
-console.log(`\n${DRY ? "dry run" : "done"}: ${wrote} written, ${skipped} unchanged, ${failed} refused${wrote ? ` · rollback: ${ROLLBACK}` : ""}`);
+console.log(`\n${DRY ? "dry run" : "done"}: ${wrote} written, ${skipped} unchanged, ${failed} refused${wrote ? ` · rollback: ${path.relative(process.cwd(), ROLLBACK)}` : ""}`);
 process.exit(failed ? 1 : 0);
