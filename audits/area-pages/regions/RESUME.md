@@ -89,6 +89,10 @@ strip are formation-only, so a region needs only `blurb`.
   the Sipsey page of that name (34.33, -87.46); wy_granite_creek_towers pin (43.0046, -107.842) should be near 44.59, -107.56.
 - 2026-12-24: co_eldorado_canyon_state_park and co_beige_tube_area_the_narrows put back to our text (someone had added access text /
   a named source; no ledger row says who). Undo file: rollbacks/rollback-two-restore-2026-12-24.json.
+- DB write DONE 2026-12-24: 86 written, VERIFIED 86 of 86 live. Three SummitPost-sourced entries were first refused as unread: SummitPost
+  refuses the checker's browser user agent but serves plain curl, so save the page (htmlToText) and pass `review.source_texts`.
+- apply-regions.sh now REQUIRES `SLOT=<own name>`: a hard-coded name made two sessions share, and release, one slot.
+- NEXT: nothing queued. Only the 447 + ~1,200 minor places are left, expected yield well under 10%.
 - Tier 5-9 session is fixing coordinates/parents of the Blue Hole Falls subtree, wy_loop_road_granite, wy_louis_lake_loop_granite,
   wy_south_source, wy_tombstone, ca_old_county: do not write those rows.
 
