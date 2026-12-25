@@ -8,7 +8,8 @@
 //      no walk explains (a car, a wrong first fix) resets it;
 //   3. the hook still uses both, and frames a coarse first fix instead of zooming in on it.
 import { readFileSync } from "node:fs";
-import { acceptFix, smoothFix, fixDistM, FIX_STALE_MS, FIX_GOOD_M } from "../lib/fixFilter.js";
+import { metresBetween } from "../lib/geo.js";
+import { acceptFix, smoothFix, FIX_STALE_MS, FIX_GOOD_M } from "../lib/fixFilter.js";
 
 let bad = 0;
 const ok = (cond, what) => { if (!cond) { bad++; console.error("✗ " + what); } else console.log("✓ " + what); };
@@ -37,8 +38,8 @@ for (let i = 0; i < 60; i++) {
   const f = at(rnd() * 30, rnd() * 30, 10, 20_000 + i * 1000);
   est = smoothFix(est, f);
   if (i >= 10) {
-    rawErr += fixDistM(home, f); estErr += fixDistM(home, est);
-    rawHop += fixDistM(prevRaw, f); estHop += fixDistM(prevEst, est);
+    rawErr += metresBetween(home, f); estErr += metresBetween(home, est);
+    rawHop += metresBetween(prevRaw, f); estHop += metresBetween(prevEst, est);
   }
   prevRaw = f; prevEst = est;
 }
@@ -48,27 +49,27 @@ ok(estHop < rawHop * 0.5, "standing still, the dot hops less than half as far be
 // Walking north at 1.4 m/s for a minute with clean readings: the dot keeps up.
 est = null;
 for (let i = 0; i <= 60; i++) est = smoothFix(est, at(i * 1.4, 0, 8, 100_000 + i * 1000));
-ok(fixDistM(est, at(60 * 1.4, 0, 8, 0)) < 15, "walking, the dot stays within 15 m of you (" + fixDistM(est, at(84, 0, 8, 0)).toFixed(1) + " m behind)");
+ok(metresBetween(est, at(60 * 1.4, 0, 8, 0)) < 15, "walking, the dot stays within 15 m of you (" + metresBetween(est, at(84, 0, 8, 0)).toFixed(1) + " m behind)");
 
 // A coarse reading after a GPS-grade estimate barely moves it.
 est = smoothFix(null, at(0, 0, 6, 200_000));
 const nudged = smoothFix(est, at(200, 0, 500, 200_000 + FIX_STALE_MS + 1000));
-ok(fixDistM(est, nudged) < 25, "a stale-time tower fix 200 m off moves a GPS estimate under 25 m (" + fixDistM(est, nudged).toFixed(1) + " m)");
+ok(metresBetween(est, nudged) < 25, "a stale-time tower fix 200 m off moves a GPS estimate under 25 m (" + metresBetween(est, nudged).toFixed(1) + " m)");
 
 // A coarse FIRST fix, then GPS: the dot goes to the GPS reading.
 est = smoothFix(null, at(600, 400, 900, 300_000));
 est = smoothFix(est, at(0, 0, 8, 302_000));
-ok(fixDistM(home, est) < 5, "after a coarse first fix, the first GPS reading takes over (" + fixDistM(home, est).toFixed(1) + " m off)");
+ok(metresBetween(home, est) < 5, "after a coarse first fix, the first GPS reading takes over (" + metresBetween(home, est).toFixed(1) + " m off)");
 
 // Driving: a jump no walk explains resets to the new reading.
 est = smoothFix(null, at(0, 0, 8, 400_000));
 est = smoothFix(est, at(0, 500, 8, 402_000));
-ok(fixDistM(at(0, 500, 8, 0), est) < 1, "a 500 m jump in 2 s resets the dot to the new reading");
+ok(metresBetween(at(0, 500, 8, 0), est) < 1, "a 500 m jump in 2 s resets the dot to the new reading");
 
 // A reading with no accuracy figure is loose, not exact.
 est = smoothFix(null, at(0, 0, 6, 500_000));
 const noAcc = smoothFix(est, { ...at(40, 0, NaN, 501_000) });
-ok(fixDistM(est, noAcc) < 5, "a reading with no accuracy figure barely moves a GPS estimate");
+ok(metresBetween(est, noAcc) < 5, "a reading with no accuracy figure barely moves a GPS estimate");
 
 ok(FIX_GOOD_M >= 50 && FIX_GOOD_M <= 150, "FIX_GOOD_M is a GPS-grade threshold (" + FIX_GOOD_M + " m)");
 

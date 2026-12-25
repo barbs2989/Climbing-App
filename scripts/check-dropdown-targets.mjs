@@ -81,7 +81,9 @@ for (const f of files) {
 let chevrons = 0;
 for (const f of files) {
   const s = fs.readFileSync(path.join(ROOT, f), "utf8");
-  for (const m of s.matchAll(/<Chevron\b[^>]*\bopen=\{([^}]*)\}/g)) {
+  // FoldPill ("Show details" / "Hide") draws the Chevron for a whole-card dropdown, so its USES are asked instead of its own file.
+  if (f === "src/components/FoldPill.tsx") continue;
+  for (const m of s.matchAll(/<(?:Chevron|FoldPill)\b[^>]*\bopen=\{([^}]*)\}/g)) {
     if (/^\s*(true|false)\s*$/.test(m[1])) continue;
     chevrons++;
     const w = s.slice(Math.max(0, m.index - 4000), m.index);

@@ -13,6 +13,7 @@
 //      again, so no ring is ever drawn without its name. Zooming in pulls them apart again.
 //   Rings inside the area the map was opened from never share one with rings outside it (`side`), so the
 //   area's own rings carry its own names.
+import { M_PER_DEG } from "../lib/geo.js";
 
 // `side` keeps rings apart that must never share one: inside the area the map was opened from, and outside it.
 export interface RingPoint<A> { a: A; x: number; y: number; climbs: number; path: string; name: string; side?: number }
@@ -168,7 +169,7 @@ export const LOCATOR_HTML = "<svg width='44' height='44' viewBox='0 0 44 44' ari
 // earth's curve to matter at this scale).
 export function areaOutline(pts: { lat: number; lng: number }[], padM: number): [number, number][] {
   if (!pts.length) return [];
-  const lat0 = pts.reduce((s, p) => s + p.lat, 0) / pts.length, kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110540;
+  const lat0 = pts.reduce((s, p) => s + p.lat, 0) / pts.length, kx = M_PER_DEG * Math.cos(lat0 * Math.PI / 180), ky = M_PER_DEG;
   const xy: [number, number][] = [];
   pts.forEach(p => { for (let k = 0; k < 12; k++) { const t = k * Math.PI / 6; xy.push([p.lng * kx + padM * Math.cos(t), p.lat * ky + padM * Math.sin(t)]); } });
   xy.sort((a, b) => a[0] - b[0] || a[1] - b[1]);

@@ -1291,6 +1291,12 @@ their sources in `route_field_evidence` (0437). `publishedLegClimb()` in `lib/tr
   way in) and on some rows a gain filed as a loss; the audit is `research-data/gain-loss-audit-2026-11-14/`.
 - **A loop's stored gain is the whole outing**, so the TRAILHEAD TO SUMMIT leg prints no gain of its own
   (Goode NE Buttress read 10,700 ft to a summit 4,720 ft above its trailhead); the note states the outing's.
+- **The two legs line up** (section 7; owner note, 2026-12-24). It reads each leg's labels back out of the
+  markup and asserts the same columns in the same order, a dash for a missing pair, a Drop equal to the Gain to
+  the foot (metres and back made 483 of about 9,760 two-leg cards 1-3 ft off), a Drop wherever an out-and-back
+  prints a Gain, and a DESCENT strip that is the card's own leg. **Not a finding:** 57 WA out-and-backs store a
+  `loss_ft` larger than `gain_ft` (Old Guard 12,400 over 10,600); both are printed as stored, because which of
+  the two is wrong needs research per route, and a smaller Drop would understate the way down.
 - **Blind spot:** it renders synthetic routes; it cannot tell whether a stored figure is the one the source
   states. That is the ledger's job (`check:research-locks`, enrich:apply).
 

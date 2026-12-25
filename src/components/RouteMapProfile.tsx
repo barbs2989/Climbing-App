@@ -1,3 +1,4 @@
+import { kmApart } from "../../lib/geo.js";
 import { useMemo, useState } from "react";
 import GPXMap, { type GPXMapProps } from "./GPXMap.tsx";
 import ElevChart from "./ElevChart.tsx";
@@ -10,13 +11,9 @@ export interface RouteMapProfileProps extends GPXMapProps {
 
 /** Distance in km from the first sample to each sample along the track (great-circle, per leg). */
 function cumulativeKm(line: ReadonlyArray<readonly number[]>): number[] {
-  const R = 6371, r = Math.PI / 180;
   const out = [0];
   for (let i = 1; i < line.length; i++) {
-    const [la1, lo1] = line[i - 1], [la2, lo2] = line[i];
-    const dLat = (la2 - la1) * r, dLng = (lo2 - lo1) * r;
-    const h = Math.sin(dLat / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin(dLng / 2) ** 2;
-    out.push(out[i - 1] + 2 * R * Math.asin(Math.min(1, Math.sqrt(h))));
+    out.push(out[i - 1] + kmApart(line[i - 1], line[i]));
   }
   return out;
 }

@@ -1373,6 +1373,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     not say it is one escapes rule 1, and the 19 found were the smallest drawn (Calendar's "Plan the
     day", since removed, the area tree's 38px expanders, the crew-member chip, a list's state groups, the hourly
     forecast, "Show N earlier comments"). A literal `open={true|false}` is a go-there arrow.
+    `<FoldPill open=…>` (2026-12-24) draws the Chevron for a whole-card dropdown, so rule 2 asks its USES and skips
+    `FoldPill.tsx` itself; injection-tested by dropping `aria-expanded` from `AccessFold`.
   - **Why the drawing and not only #2909's slop**: the slop widens a small control's touch area only
     where nothing else is nearer, and a tap between two stacked toggles TIES and goes to nobody;
     ROUTE BREAKDOWN's rows (35-38px, stacked 9px apart) are exactly that. Apple asks 44pt of a
@@ -1427,6 +1429,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   message is shown is `refusalText()`: our own `new Error("…")`, or one raised with P0001, 22023 or 42501 that does not
   read like Postgres itself; a constraint's name or a policy never reaches a climber. It cannot see a save made in a
   component under `src/components/`, or whether `undo` really reverses `apply`.
+
+- **`check:one-home`** (2026-12-24, in build) — a rule that was written out in several files, with copies that had started
+  to differ, now has one home, and a new copy fails. `RULES` in the script is the list: what the rule is, its home, and the
+  pattern a copy shows (comments blanked first). First entry: the distance between two points, `lib/geo.js`, which had
+  five values for the Earth's radius in 16 files. It recognises a copy by its constant, so one that hides it (a radius
+  worked out from another number) is missed. `lib/declination.js` is exempt: its radii belong to the magnetic model.
+  Scripts are not read.
 
 - **`check:page-trail`** (in build) — closing a popup returns to the page it was opened from (owner note, 2026-12-23: ✕ on
   the vouch sheet landed on the Profile tab). Popups that could not be stacked closed themselves before opening the next,

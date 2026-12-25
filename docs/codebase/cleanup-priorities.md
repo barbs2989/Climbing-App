@@ -43,9 +43,6 @@ What is left is the projects, starting with one home for each rule. The largest 
 
 The same rule is written out in several places, and the copies have started to differ:
 
-- **Distance between two points:** written in at least 15 app files with five different values for the
-  Earth's radius. The database has it 13 more times: three separate distance helpers, each with its own
-  radius, and nine functions that write the formula inline.
 - **Unit conversions:** the feet-per-metre factor is typed inline 89 times in 30 files (plus a rounded 3.28 in
   7 places); miles-to-kilometres is spelled three ways. Units mistakes are a known repeat problem here.
 - **Which logged climbs count as done:** the list of ticks that are not a completed climb (attempt, turned
@@ -65,8 +62,8 @@ The same rule is written out in several places, and the copies have started to d
 when copies drift. **Done looks like:** one function or one table for each, imported everywhere; the guard for
 units (`check:units`) then has one place to watch. **Size:** medium, in small independent steps.
 **Risk:** low per step. **Can start now.**
-**Note item:** Give each repeated rule one home, one rule per pull request, in this order: distance between
-two points, feet and miles conversions, "which ticks count as a completed climb", peak heights, day and
+**Note item:** Give each repeated rule one home, one rule per pull request, in this order: feet and miles
+conversions, "which ticks count as a completed climb", peak heights, day and
 month formatting.
 
 ### 12. The guards: shared tools, checks that can fail, and saying what was not checked
