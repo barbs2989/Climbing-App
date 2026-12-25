@@ -81,9 +81,14 @@ strip are formation-only, so a region needs only `blurb`.
 ## Tier 1-4 climbs (started 2026-12-24, branch `area-pages-regions-tier1`)
 - Census (12-23 snapshot): 1,978 regions without a blurb. SHORTLIST of 778 = real places (parks, canyons, peaks, broad regions);
   the other 1,200 (single boulders, walls, corners of one crag, deep sub-areas, buildering) were NOT researched.
-- Batches r1488-r1617, 6 per batch, shallowest breadcrumb first (job 98f51c95 tmp `inr/`, prompts `prompts/`). Sonnet agents, 3 batches each.
+- Batches r1488-r1523 = the first 216 of the shortlist, shallowest breadcrumb first: 41 written. Yield fell from 25% to 6%, so the
+  other 562 were cut to 115 hand-picked named ranges, parks, peaks and crags = r1524-r1543: 45 written (39%). The remaining 447 were
+  NOT researched. Totals: 331 researched, 86 written, 245 skipped. Sonnet agents, 3 batches each.
 - Reviewer cuts: `tools/fix-tier1-w*.cjs` (never re-run one). Same skip rules as 5-9, plus mostly-private land.
-- Pilot r1488-r1505: 27 written, 81 skipped (25%). Copy check clean except ca_white_mountains (sources unread; retry).
+- Data flags: az_tam_o_shanter pin is in Phoenix, the crags are near Kearny; al_bankhead_forest_thompson_creek_trail pin is ~80 km off
+  the Sipsey page of that name (34.33, -87.46); wy_granite_creek_towers pin (43.0046, -107.842) should be near 44.59, -107.56.
+- 2026-12-24: co_eldorado_canyon_state_park and co_beige_tube_area_the_narrows put back to our text (someone had added access text /
+  a named source; no ledger row says who). Undo file: rollbacks/rollback-two-restore-2026-12-24.json.
 - Tier 5-9 session is fixing coordinates/parents of the Blue Hole Falls subtree, wy_loop_road_granite, wy_louis_lake_loop_granite,
   wy_south_source, wy_tombstone, ca_old_county: do not write those rows.
 
