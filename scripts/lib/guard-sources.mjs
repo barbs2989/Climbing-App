@@ -210,6 +210,8 @@ export const MOVED = {
     "src/components/FloatPlan.tsx",
     "src/components/Comments.tsx",
     "src/components/Challenges.tsx",
+    // This year's challenge rows, out of Challenges.tsx (itself moved from core).
+    "src/components/YearChallenges.tsx",
     "src/components/Resume.tsx",
     "src/components/FullProfile.tsx",
     "src/components/PolicyUpdateNotice.tsx",
