@@ -25,9 +25,12 @@ now or needs your yes. Each ends with a line you can paste into the note as its 
 4. Done 2026-12-24 (the instructions every session starts from).
 5. Done 2026-12-24 (the retired scripts that could still write stop at their first line; the listed leftovers are gone).
 6. Done 2026-12-24 (the sample climbers, crews and groups are out of the code, with the switch that turned them on).
+9. Done 2026-12-24 (one command merges or deletes a climb or area and asks the database what points at it). A further
+   step still needs your yes: a rule in the database that refuses such a delete while climbers' rows point at it.
+10. Done 2026-12-24 (one data-job helper, undo files in `records/undo/`, log files no longer committed). A further step
+   still needs your yes: moving job records older than a few months into a second repository.
 
-What is left is the projects: one way to save, one home for each rule, one tool for deleting or merging a
-place, one skeleton for a data job. The largest job, breaking up `App`, is last and needs your decision.
+What is left is the projects, starting with one way to save and one home for each rule. The largest job, breaking up `App`, is last and needs your decision.
 
 ---
 
@@ -80,82 +83,6 @@ units (`check:units`) then has one place to watch. **Size:** medium, in small in
 **Note item:** Give each repeated rule one home, one rule per pull request, in this order: distance between
 two points, feet and miles conversions, "which ticks count as a completed climb", peak heights, day and
 month formatting.
-
-### 9. One tool for deleting or merging a place
-
-Merging a duplicate climb or area means: fill the keeper's blanks from the twin, move what points at the
-twin, delete the twin. Deleting a climb or area also deletes what hangs off it: 23 kinds of row go with it
-automatically, including climbers' star ratings, saved areas, listed partner areas, check-ins and submitted
-photos.
-
-- The merge recipe was pasted into 27 migrations (0221 to 0400). Each copy lists the columns to carry over,
-  and the tables to check, as they stood on the day it was pasted, so a column or table added later is
-  silently skipped.
-- Eight job scripts that delete a climb or area each typed their own list of tables to check first. The
-  lists are 4, 9, 10, 10, 11, 11, 15 and 21 tables long. Five of the seven written for climbs do not include
-  star ratings, which are deleted with the climb. One of the eight treats a failed read as "nothing there"
-  and goes on to delete.
-- Nothing in the database itself refuses a delete that would take climbers' rows with it; the protection is a
-  check each job writes for itself, plus the rule each session is given.
-- The newest merge script, `scripts/pipeline/merge-next-door-twins.mjs`, does it properly: it asks the
-  database which tables point at a climb and which columns exist, so nothing is frozen. It handles climbs only.
-
-**Why it matters:** this is the one clean-up mistake that cannot be undone from our side: once the delete runs,
-whatever hung off the row is gone with it. Your standing rule (count what points at the row first) exists
-for that reason; today each job carries the rule out in its own way.
-**Done looks like:** that script becomes the one tool for merging or deleting, for climbs and areas, and job
-scripts call it instead of typing a list. **A further step needs your yes** because it changes what the
-database will refuse: a rule in the database that blocks deleting a climb or area while climbers' rows point
-at it, unless the job switches it off for that one transaction (the pattern already used for duplicate
-checks). **Size:** medium. **Risk:** medium (database).
-**Note item:** Turn `scripts/pipeline/merge-next-door-twins.mjs` into the one tool for merging or deleting a
-climb or an area (it already asks the database what points at the row), and make new job scripts use it
-instead of a hand-typed list of tables.
-
-### 10. One skeleton for a data job, and its records out of the code folders
-
-Every data job (fill a column, repair pins, import a batch) gets a new script, and 1,797 finished job files
-are kept as the record. About 400 of them can write to the live database. Most do it carefully: 92% go
-through the shared helper, and nearly all the `fix-` and `apply-` scripts take a dry-run flag or save an
-undo file. The trouble is that the careful part is typed again in every script, and each copy gets a
-different step wrong:
-
-- 18 save their undo file under a fixed name, so running a finished repair a second time replaces the saved
-  "before" values with nothing.
-- The same switch means opposite things: in 191 of them a bare run only previews and `--apply` writes; in 94
-  a bare run writes and `--dry` previews; 113 have no switch at all.
-- A few save the undo file only after writing, or report success when the re-read after writing failed.
-- One writes five rows at a time at once; the shared helper now queues them one a second.
-- The Ptarmigan Traverse lost its Cascade Pass pin this way (put back 2026-12-24): a 55-line script with its own lookup rule, and nothing that compared the pin
-  list before and after.
-- Whole families are near-copies of one script: 108 `fix-…` review scripts for area pages, about 40 "apply"
-  scripts, 9 copies of the pin-repair engine, 16 copies of one research runner that differ only in the list
-  of peaks.
-
-The records also pile up beside the code. The repository is 417 MB and 23,073 files; the app itself is about
-10 MB of that. It grew by 679 files in the six days this review took.
-
-- The `scripts` folder holds 2,616 files at its top level. 319 are scripts. **2,257 are undo ("rollback")
-  files**, 1,725 of them written by one tool (`scripts/enrich/area-page-apply.mjs`), which saves there by
-  default. 139 scripts each build their own undo-file path.
-- 486 log files are committed (448 in one audit folder).
-- This Mac's disk is 86% full, with 100 working copies of the repository on it.
-
-On 2026-11-26 you decided undo files and one-off scripts stay as the record of data work. This item keeps
-them; it gives them a home and stops the next one being typed from scratch.
-
-**Done looks like:** one small "data job" helper in the shared script folder. A new job hands it a plan
-(row, column, new value). The helper prints the plan and stops unless told to apply; saves a time-stamped
-undo file in one records folder, outside `scripts`, before the first write; writes one row at a time through
-the limit; then re-reads every row and fails loudly if what is stored is not what was planned. Pins go
-through one checker first (no pin twice, none dropped unless the plan says so), the way trip plans already go
-through `lib/itineraryShape.js`. Logs are not committed. Old scripts stay as they are.
-**A further step needs your yes:** moving job records older than a few months into a second "records"
-repository, which would shrink every working copy by most of its size.
-**Size:** medium (27 lines in 16 docs name the undo-file paths and must move with them). **Risk:** low.
-**Note item:** Add one shared "data job" helper for scripts that write to the database (dry run by default,
-time-stamped undo file in one records folder outside `scripts`, one paced write at a time, re-read and
-compare), make `scripts/enrich/area-page-apply.mjs` save its undo files there, and stop committing log files.
 
 ### 11. Database functions: show what is live, and stop re-sending whole functions
 

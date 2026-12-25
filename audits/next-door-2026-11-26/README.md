@@ -9,7 +9,7 @@ Owner note: *"Are routes next door correct? Audit all"*. Tool: `npm run audit:ne
 | `verdict-A.json`, `verdict-B.json` | two Sonnet reviewers' SAME / DIFFERENT / UNSURE per pair (`n`) |
 | `plan-all.json` | the 195 pairs merged (every reviewer SAME re-read by hand; #9, #60, #498 overridden to kept-apart) |
 | `plan-renames.json` | 6 full renames (no shared words) found next to a climb the wall-order run ADDED |
-| `merge-log.jsonl` | what `merge-next-door-twins.mjs` did with each pair (201 merged) |
+| `merge-log.jsonl` | what `merge-next-door-twins.mjs` (now `merge-or-delete.mjs`) did with each pair (201 merged) |
 | `walls.json` | 5 walls re-ordered to MP's current page (`reorder-walls.mjs`) |
 
 Rollback rows (the full rows before each write) are in the main checkout's `scripts/rollback-next-door-*.json`

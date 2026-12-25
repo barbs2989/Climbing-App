@@ -1401,7 +1401,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     *[L] Webelo*), so NEXT DOOR named a climb as its own neighbour. 557 name-alike pairs among the 2,075 placed
     climbs MP no longer lists; each was read against OpenBeta's OLDER copy of MP's list (a rename shows the old
     name there and the new name on MP, never both) by two Sonnet reviewers, then every SAME read again by hand.
-    **201 merged** (`scripts/pipeline/merge-next-door-twins.mjs`: the MP-listed row keeps its name and position,
+    **201 merged** (the script that is now `scripts/pipeline/merge-or-delete.mjs`: the MP-listed row keeps its name and position,
     fills each blank column from its twin, keeps the higher grade; a twin anything points at is SKIPPED, never
     cascaded — 4 were, each one duplicate `route_field_evidence` row its keeper already held). Record, verdicts
     and merge log: `audits/next-door-2026-11-26/`.
