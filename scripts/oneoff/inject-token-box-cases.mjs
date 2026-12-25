@@ -75,7 +75,9 @@ const CASES = [
     // Logged/To do status pill; since 2026-11-19 there is no To do pill (only a logged climb is marked), so a
     // row that is still to do draws no pill at all. The chip every row always draws is its NUMBER BADGE, so
     // the case puts the raw grade there to prove the screen is inspected.
-    edit: (s) => s.replace('{dn?"✓":(ri+1)}</span>', '{r.grade}</span>'),
+    // 2026-12-25: the list became a table (ClimbTableRow) and the number badge went with it. The chip a
+    // to-do row always draws now is its LOG pill, beside the drop-down, so the raw grade goes there.
+    edit: (s) => s.replace('actionLabel="Log"', 'actionLabel={r.grade}'),
     want: /box\(es\) hold text too long for their shape/,
   },
 ];
