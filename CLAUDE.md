@@ -11,6 +11,7 @@ the architecture, and the working rules. The detail lives in `docs/`:
 | [docs/codebase/supabase-scripts.md](docs/codebase/supabase-scripts.md) | write a script that reads or writes Supabase, or run a DB guard from a worktree |
 | [docs/codebase/hand-written-sql.md](docs/codebase/hand-written-sql.md) | hand the user SQL to paste into the Supabase SQL Editor |
 | [docs/codebase/route-identity.md](docs/codebase/route-identity.md) | resolve, dedupe, import or write to route rows by id |
+| [docs/codebase/section-rules.md](docs/codebase/section-rules.md) | research a route, write into any route or area column, or audit what is stored: what each section and field holds, what moves out, what is never allowed, and the audit roadmap |
 | [docs/codebase/enrichment-prose.md](docs/codebase/enrichment-prose.md) | write researched text into any existing `routes` column |
 | [docs/codebase/scraping.md](docs/codebase/scraping.md) | fetch a web page from a script or research agent (Firecrawl fallback, its key and limits) |
 | [docs/codebase/research-ledger.md](docs/codebase/research-ledger.md) | research or verify route facts, or touch `route_field_evidence` / the lock rules (skills: `.claude/skills/route-research/`) |
@@ -48,6 +49,9 @@ Standing rules those guards enforce, worth knowing before you write the code:
 - A failed read must never look like an empty account, and no success message before a write that can fail unseen.
 - Rappels describe ONE rope only. A Class 1-3 route or a hike has no RACK card, and no rope unless it crosses a glacier.
 - Mountaineering is only a walk-up and a scramble is never roped: a 5.x grade makes it alpine.
+- A time, distance, gain or drop for one stretch of a route has ONE source (`planTimes()`, the route's own figures),
+  and every section prints it: no card times or measures its own second total (`check:trip-figures-match`).
+- A pitch-by-pitch list goes in the route breakdown (`pitch_detail`), never in a description.
 
 There is no unit test suite; `check:types` type-checks `src/` (strict TypeScript), `lint` runs
 ESLint (`eslint.config.js`), and the other `check:` scripts stand in for the rest. They target the failure mode this codebase

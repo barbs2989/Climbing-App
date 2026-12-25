@@ -12,6 +12,11 @@ interface ChallengeRow { group: string; icon: string; label: string; cur: number
 const CH_GROUPS = ["Volume", "Disciplines", "Grade", "Style", "Places & people", "Community"];
 /** How many of the nearest challenges show while the full list is closed. */
 const NEAREST = 3;
+/** What the open list shows and how it is ordered: a view preference, kept while the app is open so it survives leaving the tab. */
+let _show = "all", _sort = "group";
+const SORTS: ReadonlyArray<readonly [string, string]> = [["group", "By group"], ["near", "Closest to done"], ["name", "Name (A to Z)"]];
+const statusOf = (r: { cur: number; tgt: number }) => r.cur >= r.tgt ? "done" : r.cur > 0 ? "going" : "new";
+const nearFirst = (a: { cur: number; tgt: number }, b: { cur: number; tgt: number }) => (a.cur >= a.tgt ? 1 : 0) - (b.cur >= b.tgt ? 1 : 0) || b.cur / b.tgt - a.cur / a.tgt;
 /** A grade LEVEL for the pyramid: the whole number of a grade_num (lib/grade.js), as the discipline writes it. */
 function gradeLevel(disc: string, n: number): string { return disc === "bouldering" ? (n < 0 ? "VB" : "V" + n) : disc === "ice" ? "WI" + n : disc === "mixed" ? "M" + n : "5." + n; }
 
@@ -143,11 +148,22 @@ function Row({ c }: { c: ChallengeRow }) {
  */
 export default function YearChallenges(props: YearChallengesProps) {
   const [open, setOpen] = useState(false);
+  const [show, setShowV] = useState(_show), [sort, setSortV] = useState(_sort);
+  const setShow = (v: string) => { _show = v; setShowV(v); }, setSort = (v: string) => { _sort = v; setSortV(v); };
   const yr = String(new Date().getFullYear());
   const rows = buildRows(props, yr), streak = monthStreak(props.logs);
   const done = rows.filter(r => r.cur >= r.tgt).length;
   /* Nearest first; the sort is stable, so with nothing logged this is the first few in the list's own order. */
   const near = rows.filter(r => r.cur < r.tgt).sort((a, b) => b.cur / b.tgt - a.cur / a.tgt).slice(0, NEAREST);
+  /* SHOW AND SORT (owner 2026-12-25: "sorting and viewing"): the open list ran to forty rows in one fixed order. A chip is offered only
+     when it has rows, so no pick can empty the list; a pick that has since emptied falls back to All. */
+  const counts: Record<string, number> = { all: rows.length, going: 0, new: 0, done: 0 };
+  rows.forEach(r => { counts[statusOf(r)]++; });
+  const SHOWS = ([["all", "All"], ["going", "In progress"], ["new", "Not started"], ["done", "Done"]] as const).filter(o => counts[o[0]] > 0);
+  const showOn = counts[show] > 0 ? show : "all";
+  const shown = rows.filter(r => showOn === "all" || statusOf(r) === showOn);
+  const flat = sort === "near" ? shown.slice().sort(nearFirst) : sort === "name" ? shown.slice().sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: "base", numeric: true })) : null;
+  const field = { minWidth: 0, height: 44, boxSizing: "border-box" as const, borderRadius: 12, border: "1px solid " + C.field, background: C.surface, color: C.text, fontFamily: "inherit" };
   const sub = { fontSize: 11.5, fontWeight: 700, color: C.label, textTransform: "uppercase", letterSpacing: 0.4, margin: "4px 2px 7px" } as const;
   return <div style={{ marginBottom: 11 }}>
     {streak >= 2 ? <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.amberBg, border: "1px solid " + C.amber, borderRadius: 20, padding: "8px 12px", marginBottom: 11, fontSize: 12.5, fontWeight: 700, color: C.amber }}><span><CountUp value={streak}/>-mo logging streak</span></div> : null}
@@ -155,8 +171,16 @@ export default function YearChallenges(props: YearChallengesProps) {
     <button onClick={() => setOpen(!open)} aria-expanded={open} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, width: "100%", minHeight: 44, boxSizing: "border-box", marginBottom: 12, padding: "8px 12px", background: C.surface, border: "1px solid " + C.border, borderRadius: 12, color: C.text, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
       <span>{"All challenges · " + done + " of " + rows.length + " done"}</span><Chevron size={14} color={C.textMuted} open={open}/>
     </button>
-    {open ? CH_GROUPS.map(g => {
-      const rs = rows.filter(c => c.group === g);
+    {open ? <>
+      <label style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, fontSize: 12.5, fontWeight: 700, color: C.textSub }}>Sort
+        <select aria-label="Sort challenges" value={sort} onChange={e => setSort(e.target.value)} style={{ ...field, flex: 1, padding: "0 12px", fontSize: 13, cursor: "pointer" }}>{SORTS.map(o => <option key={o[0]} value={o[0]}>{o[1]}</option>)}</select>
+      </label>
+      {SHOWS.length > 2 ? <div role="group" aria-label="Show challenges" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
+        {SHOWS.map(o => { const on = showOn === o[0]; return <button key={o[0]} type="button" aria-pressed={on} onClick={() => setShow(o[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 22, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 12.5, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" }}>{o[1] + " · " + counts[o[0]]}</button>; })}
+      </div> : null}
+    </> : null}
+    {open && flat ? <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 12 }}>{flat.map(c => <Row key={c.label} c={c}/>)}</div> : open ? CH_GROUPS.map(g => {
+      const rs = shown.filter(c => c.group === g);
       return rs.length ? <div key={g} style={{ marginBottom: 12 }}><div style={sub}>{g}</div><div style={{ display: "flex", flexDirection: "column", gap: 12 }}>{rs.map(c => <Row key={c.label} c={c}/>)}</div></div> : null;
     }) : near.length ? <div style={{ marginBottom: 12 }}><div style={sub}>{near[0].cur > 0 ? "Closest to done" : "Start with these"}</div><div style={{ display: "flex", flexDirection: "column", gap: 12 }}>{near.map(c => <Row key={c.label} c={c}/>)}</div></div> : null}
   </div>;

@@ -26,6 +26,8 @@ Short, imperative, numbers first, the climber's next decision first.
 
 - No source names, no "according to", no pipeline voice ("verify", "TBD", "data shows").
 - No ALL CAPS. Units per `docs/guards/units-and-formatting.md`.
+- **No pitch-by-pitch list in an overview or description** (owner, 2026-12-25). "P1: ... P2: ..." goes in
+  `pitch_detail`, one row per pitch; `enrich:apply` refuses an overview that carries one.
 - **Opinion words** (classic, stunning, chossy, sandbagged, loose) only when 2 independent
   sources say it — treat them as facts.
 

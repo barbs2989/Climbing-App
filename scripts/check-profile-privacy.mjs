@@ -580,6 +580,34 @@ const sqlCols = (list) => list.split(",").map((c) => c.trim()).filter(Boolean).m
   await db.exec(`delete from blocked_users where blocker = '${B}'; delete from crews where route_id = 'inv_r1'; delete from routes where id = 'inv_r1'`);
 }
 
+// ── 11c. a photo file is only called unused when nothing points at it (0688) ────────────────────────
+// The app DELETES what this answers, so a place it forgets to look is a live photo destroyed.
+{
+  const before = failures;
+  const k = (n) => `${A}/${n}.jpg`, url = (n) => `https://x.supabase.co/storage/v1/object/public/topo-photos/${k(n)}`;
+  await db.exec(`insert into routes (id, name, discipline, area_id) select 'unused_r1', 'Unused Route', 'trad', min(a.id) from areas a where not exists (select 1 from areas c where c.parent_id = a.id)`);
+  const PLACES = {
+    avatar: `update profiles set avatar = '${url("avatar")}' where id = '${A}'`,
+    strip: `update profiles set photos = array['${url("strip")}'] where id = '${A}'`,
+    log: `insert into climb_logs (user_id, route_id, discipline, date_climbed, photos) values ('${A}', 'unused_r1', 'trad', current_date, '[{"url":"${url("log")}"}]')`,
+    route_photo: `insert into contributions (route_id, kind, contributor, value) values ('unused_r1', 'photo', '${A}', '{"url":"${url("route_photo")}"}')`,
+    topo: `insert into topos (route_id, area_id, storage_path, created_by) select 'unused_r1', area_id, '${k("topo")}', '${A}' from routes where id = 'unused_r1'`,
+    group_avatar: `insert into groups (id, name, created_by, avatar_url) values ('00000000-0000-4000-8000-0000000000e1', 'Unused G', '${B}', '${url("group_avatar")}')`,
+    group_cover: `update groups set cover_url = '${url("group_cover")}' where id = '00000000-0000-4000-8000-0000000000e1'`,
+    group_post: `insert into group_posts (group_id, author, body, photos) values ('00000000-0000-4000-8000-0000000000e1', '${A}', 'hi', '["${url("group_post")}"]')`,
+    evidence: `insert into user_reports (reporter, reported_id, reported_name, reason, snapshot_media) values ('${B}', '${A}', 'A', 'other', '["${k("evidence")}"]')`,
+  };
+  await db.exec("begin; set local session_replication_role = replica");
+  for (const [n, sql] of Object.entries(PLACES)) { try { await db.exec(sql); } catch (e) { fail(`could not put a photo in ${n}: ${e.message}`); break; } }
+  await db.exec("commit").catch(() => {});
+  const asked = [...Object.keys(PLACES).map(k), k("loose"), `${B}/theirs.jpg`, `${A}/odd%20name.jpg`];
+  const ask = async (role, uid) => { const r = await as(role, uid, `select my_unused_photos(array[${asked.map((x) => `'${x}'`).join(",")}]) as k`); return r.error || r.rows.map((x) => x.k).join(" "); };
+  if ((await ask("authenticated", A)) !== k("loose")) fail(`my_unused_photos should answer only the loose file, got: ${await ask("authenticated", A)}`);
+  if (!/permission denied/.test(await ask("anon", null))) fail(`my_unused_photos answers a signed-out caller: ${await ask("anon", null)}`);
+  await db.exec(`delete from user_reports where reported_name = 'A' and snapshot_media::text like '%evidence.jpg%'; delete from group_posts where group_id = '00000000-0000-4000-8000-0000000000e1'; delete from groups where id = '00000000-0000-4000-8000-0000000000e1'; delete from topos where route_id = 'unused_r1'; delete from contributions where route_id = 'unused_r1'; delete from climb_logs where route_id = 'unused_r1'; delete from routes where id = 'unused_r1'; update profiles set avatar = null, photos = '{}' where id = '${A}'`);
+  if (failures === before) ok(`a photo file is called unused only when none of ${Object.keys(PLACES).length} places points at it, and only to its owner`);
+}
+
 // ── 12. "Download my data" reads every table that holds a climber's rows (2026-12-25) ────────────────
 {
   const before = failures;

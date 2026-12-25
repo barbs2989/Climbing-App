@@ -154,6 +154,7 @@ npm run audit:gear-fit # how many stored rack lines per discipline are wall fact
 npm run check:no-rack-class-1-3 # RULE: a Class 1-3 route (headline grade, any discipline) or a hike has NO RACK card; its own rack items go to GEAR & ESSENTIALS; and NO ROPE (ROPEWORK, harness, rope fields) unless it crosses a glacier (in build)
 npm run check:trailhead-directions # ONE way to drive there, coordinates with it, labels that match (in build)
 npm run check:trailhead-direction-shape # ...and those directions END AT THE TRAILHEAD, not a hike narrative (in build; --live daily)
+npm run check:stored-facts-shown # Location on mountain routes, the when-to-go note, the rope note and a region's own facts reach the page (in build)
 npm run check:approach-section # ONE approach section; the most-used way in is first, marked, and carries the paragraph (in build)
 npm run check:area-name-embed # an areas() embed missing `name` prints "undefined" at a climber (in build)
 npm run check:area-surfaces # a climber can DISCUSS an area and NAVIGATE to a crag (in build)
@@ -191,6 +192,7 @@ npm run check:itinerary-shape # a trip plan is day by day or NOTHING, never pros
 npm run audit:itinerary-shape # does every LIVE trip plan follow that rule? fails on prose; reports gap days (service key)
 npm run audit:itinerary-gain-loss # do a trip plan's per-DAY gain and loss close (out-and-back climbs what it drops), keep a sane pace, and agree with the route? read-only, service key
 npm run check:return-leg      # the walk is split at the summit, a route's stored legs win, the descent is the longer of stored and walked, and each red warning names the DAY it lands on (in build)
+npm run check:trip-figures-match # trip profile, the leg cards and Full trip time print the SAME time, distance, gain and drop on every profile kind (in build)
 npm run check:trip-profile # every route walked to a summit draws TRIP PROFILE, empty or not, and its legs split the route's own figures (in build)
 npm run check:leg-loss-regain # the leg cards print the downhill on the way up (Loss) and the uphill on the way back (Regain) from PUBLISHED figures only (0449), never measured; a loop's whole-outing gain is not printed as a leg; the two legs share one set of columns and the DESCENT strip repeats the leg (in build)
 npm run audit:gain         # is a route gaining LESS than its own waypoints demand?
