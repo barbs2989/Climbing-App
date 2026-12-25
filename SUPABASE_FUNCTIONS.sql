@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 404 functions, 154 triggers.
+-- Counts: 405 functions, 154 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -2939,12 +2939,14 @@ begin
     from public.crew_email_invites i
    where lower(i.email) = v_email
      and i.claimed_by is null
+     and private.crew_invite_allowed(i.invited_by, v_uid)
   on conflict (crew_id, user_id) do nothing;
 
-  update public.crew_email_invites
+  update public.crew_email_invites i
      set claimed_by = v_uid, claimed_at = now()
-   where lower(email) = v_email
-     and claimed_by is null;
+   where lower(i.email) = v_email
+     and i.claimed_by is null
+     and private.crew_invite_allowed(i.invited_by, v_uid);
 
   get diagnostics v_n = row_count;
   return v_n;
@@ -5466,14 +5468,23 @@ CREATE OR REPLACE FUNCTION public.guard_crew_invite_not_blocked()
  SECURITY DEFINER
  SET search_path TO 'public', 'pg_temp'
 AS $function$
+declare
+  v_from text;
 begin
   -- Someone else did the adding: the invitee must not have blocked the inviter (0094).
-  if new.invited_by is not null and new.invited_by <> new.user_id and exists (
-    select 1 from blocked_users
-    where blocker = new.user_id and blocked = new.invited_by
-  ) then
-    -- Says nothing about a block, exactly as the message guard does not.
-    raise exception 'this climber cannot be added to your crew';
+  if new.invited_by is not null and new.invited_by <> new.user_id then
+    if exists (select 1 from blocked_users where blocker = new.user_id and blocked = new.invited_by) then
+      -- Says nothing about a block, exactly as the message guard does not.
+      raise exception 'this climber cannot be added to your crew';
+    end if;
+    -- ...and must take invites from them (0687).
+    if not private.crew_invite_allowed(new.invited_by, new.user_id) then
+      select crew_invites_from into v_from from profiles where id = new.user_id;
+      if v_from = 'friends' then
+        raise exception 'This climber only takes crew invites from friends.';
+      end if;
+      raise exception 'This climber isn’t taking crew invites.';
+    end if;
   end if;
   -- The climber added themselves (a request to join): the crew's organizer must not have blocked them.
   if (new.invited_by is null or new.invited_by = new.user_id) and exists (
@@ -6672,6 +6683,30 @@ AS $function$
    where auth.uid() is not null and r.about_id = auth.uid() and public.crew_trip_report_revealed(r)
    order by r.trip_date desc, r.updated_at desc
    limit 200;
+$function$;
+
+-- my_unused_photos(p_keys text[]) · may call: authenticated, service_role
+CREATE OR REPLACE FUNCTION public.my_unused_photos(p_keys text[])
+ RETURNS SETOF text
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+  select k
+    from (select distinct unnest(p_keys[1:100]) as k) named
+   where auth.uid() is not null
+     and k like auth.uid()::text || '/%'
+     and k ~ '^[A-Za-z0-9/_.-]+$'
+     and not exists (select 1 from profiles p where p.id = auth.uid()
+                      and (strpos(coalesce(p.avatar, ''), k) > 0 or strpos(array_to_string(p.photos, ' '), k) > 0))
+     and not exists (select 1 from climb_logs l where l.user_id = auth.uid() and strpos(coalesce(l.photos::text, ''), k) > 0)
+     and not exists (select 1 from group_posts g where g.author = auth.uid() and strpos(g.photos::text, k) > 0)
+     and not exists (select 1 from groups g where strpos(coalesce(g.avatar_url, ''), k) > 0 or strpos(coalesce(g.cover_url, ''), k) > 0)
+     and not exists (select 1 from topos t where t.created_by = auth.uid() and t.storage_path = k)
+     and not exists (select 1 from contributions c where c.contributor = auth.uid()::text and c.kind = 'photo' and strpos(coalesce(c.value::text, ''), k) > 0)
+     and not exists (select 1 from messages m where m.sender_id = auth.uid() and m.image_url like 'https://%' and strpos(m.image_url, k) > 0)
+     and not exists (select 1 from crews_messages m where m.user_id = auth.uid() and m.image_url like 'https://%' and strpos(m.image_url, k) > 0)
+     and not exists (select 1 from user_reports r where strpos(coalesce(r.snapshot_media::text, ''), k) > 0);
 $function$;
 
 -- objective_counts(p_route_ids text[]) · may call: anon, authenticated, service_role
