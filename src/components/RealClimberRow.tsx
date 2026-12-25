@@ -1,5 +1,5 @@
 import { useReliabilityOf } from "../../lib/db.js";
-import { C, DB_UID, DLOCALE, ME, availOf, profileDiscGrades, compat, compatSummary, compatUnknown, compatWhy, localYmd, pubNameRow, uApproxDist, uRate, availSlotLabels } from "../../ClimbMatchCore.jsx";
+import { dayText, C, DB_UID, ME, availOf, profileDiscGrades, compat, compatSummary, compatUnknown, compatWhy, localYmd, pubNameRow, uApproxDist, uRate, availSlotLabels } from "../../ClimbMatchCore.jsx";
 import { clickable } from "../../lib/clickable";
 import { liveWindow } from "../../lib/listingWindow.js";
 import { discLabel } from "../../lib/discLabels.js";
@@ -187,7 +187,7 @@ export default function RealClimberRow({p,distFrom,onOpen,objIds,objErr,verified
   const _hit=Array.isArray(p.listed_area_ids)?p.listed_area_ids:[];
   const _lst: PartnerListing[] | null=_lst0&&_hit.length?_lst0.filter(function(l){return !!l.areaId&&_hit.indexOf(l.areaId)>=0;}).concat(_lst0.filter(function(l){return !l.areaId||_hit.indexOf(l.areaId)<0;})):_lst0;
   const _today=localYmd();
-  const _fmtDay=function(d: string){try{return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{month:"short",day:"numeric"});}catch{return d;}};
+  const _fmtDay=function(d: string){return dayText(d,"day");};
   const _winWords=function(from: string | null | undefined,to: string | null | undefined){const w=liveWindow(from,to,_today);return w?"free "+(w.from===w.to?_fmtDay(w.from):_fmtDay(w.from)+"–"+_fmtDay(w.to)):"";};
   const _lstLine=(function(){if(!_lst||!_lst.length)return null;const first=_lst[0];const names=_lst.slice(0,2).map(function(l){return l.name;}).filter(Boolean);const more=_lst.length>2?" +"+(_lst.length-2):"";const ds=(first.disciplines||[]).map(function(d){return discLabel(d);});const win=_winWords(first.freeFrom,first.freeTo);return (first.above?"Listed across ":"Listed at ")+names.join(", ")+more+(ds.length?" · "+ds.join(", "):"")+(win?" · "+win:"");})();
   /* Their line for partners: the route listing's when a route search found them by it (0489), else the area listing the line above leads with. */

@@ -13,17 +13,16 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const RD = "src/components/ConditionsScoreCard.tsx", ALP = "src/components/SeasonSection.tsx", CAL = "lib/Calendar.jsx";
+const CORE = "ClimbMatchCore.jsx", ALP = "src/components/SeasonSection.tsx", CAL = "lib/MonthGrid.jsx";
 const sum = (f) => crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex");
 
 const CASES = [
-  // PR57 moved the day label to src/components/ConditionsScoreCard.tsx.
-  // The route page's day label back on the device default — the shape found on 2026-10-07 (then on the
-  // week chart's `wkDay`, removed 2026-10-14 with the "All 7 days" view; now the hourly day picker's date).
-  { name: "weekday-back-to-device-default", file: RD, expect: "fail",
-    find: 'const dayDate=function(d: {date: string}){return new Date(d.date+"T12:00:00Z").toLocaleDateString(DLOCALE,{month:"short",day:"numeric",timeZone:"UTC"});};',
-    repl: 'const dayDate=function(d: {date: string}){return new Date(d.date+"T12:00:00Z").toLocaleDateString(undefined,{month:"short",day:"numeric",timeZone:"UTC"});};',
-    says: /ConditionsScoreCard\.tsx:\d+: \.toLocaleDateString\(undefined/ },
+  // Every stored day is written by core's dayText (cleanup item 8), so this one edit is every day label back on the
+  // device default, the shape found on 2026-10-07.
+  { name: "weekday-back-to-device-default", file: CORE, expect: "fail",
+    find: 'return dt.toLocaleDateString(DLOCALE,/** @type {any} */(DAY_STYLES[style]));',
+    repl: 'return dt.toLocaleDateString(undefined,/** @type {any} */(DAY_STYLES[style]));',
+    says: /ClimbMatchCore\.jsx:\d+: \.toLocaleDateString\(undefined/ },
   // A hard-coded locale is the other way to ignore the preference.
   { name: "alpine-card-hardcodes-us", file: ALP, expect: "fail",
     find: 'return new Date(Date.UTC(2026, i, 15)).toLocaleDateString(DLOCALE, { month: "short", timeZone: "UTC" });',
@@ -31,18 +30,18 @@ const CASES = [
     says: /SeasonSection\.tsx:\d+: \.toLocaleDateString\("en-US"/ },
   // No argument at all.
   { name: "no-argument-at-all", file: CAL, expect: "fail",
-    find: 'return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{weekday:"long",month:"short",day:"numeric"});',
-    repl: 'return new Date(d+"T12:00:00").toLocaleDateString();',
-    says: /Calendar\.jsx:\d+: \.toLocaleDateString\(no argument/ },
+    find: 'const title = first.toLocaleDateString(DLOCALE, { month: "long", year: "numeric" });',
+    repl: 'const title = first.toLocaleDateString();',
+    says: /MonthGrid\.jsx:\d+: \.toLocaleDateString\(no argument/ },
   // MUST STAY SILENT — the fallback spelling core uses at one site.
   { name: "fallback-spelling", file: CAL, expect: "pass",
-    find: 'return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{weekday:"long",month:"short",day:"numeric"});',
-    repl: 'return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE||undefined,{weekday:"long",month:"short",day:"numeric"});',
+    find: 'const title = first.toLocaleDateString(DLOCALE, { month: "long", year: "numeric" });',
+    repl: 'const title = first.toLocaleDateString(DLOCALE||undefined, { month: "long", year: "numeric" });',
     says: null },
   // MUST STAY SILENT — a number's thousands separator is not the date preference.
   { name: "number-formatting-is-not-a-date", file: CAL, expect: "pass",
-    find: 'return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{weekday:"long",month:"short",day:"numeric"});',
-    repl: 'var _n=(1234).toLocaleString();return new Date(d+"T12:00:00").toLocaleDateString(DLOCALE,{weekday:"long",month:"short",day:"numeric"});',
+    find: 'const title = first.toLocaleDateString(DLOCALE, { month: "long", year: "numeric" });',
+    repl: 'const _n=(1234).toLocaleString();const title = first.toLocaleDateString(DLOCALE, { month: "long", year: "numeric" });',
     says: null },
 ];
 

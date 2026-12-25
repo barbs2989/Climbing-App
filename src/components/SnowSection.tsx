@@ -4,7 +4,7 @@ import { fetchSnotelStations, nearestStation, fetchSnotelDepth, snowReading } fr
 import CardHead from "./CardHead.tsx";
 import { HEAD, MUTED, RETRY } from "../../lib/alpineConditionsShared.js";
 import LoadingRows from "./LoadingRows.tsx";
-import { C, uImp, uElev, uSnowfall, DLOCALE } from "../../ClimbMatchCore.jsx";
+import { dayText, C, uImp, uElev, uSnowfall } from "../../ClimbMatchCore.jsx";
 
 /* SNOW ON THE GROUND at the nearest snow station within 30 km. One point, usually far below the
    route -- the section says how far away and how much lower, every time. */
@@ -36,6 +36,6 @@ export default function SnowSection({ pt }: SnowSectionProps) {
   const stale = Date.now() - Date.parse(r.date + "T12:00:00Z") > 2.5 * 864e5;
   return <div>{head}
     <div style={{ fontSize: 12.5, color: C.text, lineHeight: 1.5 }}><b>{uSnowfall(r.depth) + " on the ground"}</b>{[ch(r.d24, "in a day"), ch(r.d7, "in a week")].filter(Boolean).map(function (x) { return " · " + x; }).join("")}</div>
-    <div style={MUTED}>{where + "." + (stale ? " Last reported " + new Date(r.date + "T12:00:00Z").toLocaleDateString(DLOCALE, { month: "short", day: "numeric", timeZone: "UTC" }) + "." : "")}</div>
+    <div style={MUTED}>{where + "." + (stale ? " Last reported " + dayText(r.date,"day") + "." : "")}</div>
   </div>;
 }
