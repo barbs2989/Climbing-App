@@ -15,7 +15,8 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const { targetAsks, isCompletedTick, NOT_A_COMPLETION } = await import(pathToFileURL(path.join(ROOT, "lib/targetAsk.js")).href);
+const { targetAsks } = await import(pathToFileURL(path.join(ROOT, "lib/targetAsk.js")).href);
+const { isCompletedTick, NOT_A_COMPLETION, NONCOMPLETION_TICKS } = await import(pathToFileURL(path.join(ROOT, "lib/ticks.js")).href);
 
 let failures = 0, ran = 0;
 const ok = (cond, msg) => { ran++; if (!cond) failures++; console.log((cond ? "  ok    " : "  FAIL  ") + msg); };
@@ -55,9 +56,16 @@ else {
   ok(/not \(coalesce\(l\.tick_type, ''\) = '' and l\.stars is null\)/.test(sql), `${mig[0]}: a scout report (no tick, no stars) does not end an objective`);
 }
 const logsJs = fs.readFileSync(path.join(ROOT, "lib/db-logs.js"), "utf8");
-const lm = logsJs.match(/const NOT_A_COMPLETION = \[([^\]]*)\]/);
-ok(!!lm && JSON.stringify(lm[1].split(",").map((x) => x.trim().replace(/^"|"$/g, ""))) === JSON.stringify(NOT_A_COMPLETION), "lib/db-logs.js marks a log done at once by the same ticks");
-ok(/\(!row\.tick_type && row\.stars == null\)/.test(logsJs), "lib/db-logs.js does not mark a scout report done");
+ok(/!isCompletedTick\(row\.tick_type, row\.stars\) \? null/.test(logsJs), "lib/db-logs.js marks a log done at once by the same rule");
+ok(isCompletedTick("Pinkpoint", 4) && isCompletedTick("Follow", null) && !isCompletedTick("Project", 4), "a Pinkpoint and a Follow finish the climb, a Project does not");
+ok(NONCOMPLETION_TICKS.every((t) => NOT_A_COMPLETION.includes(t)), "every tick the log form asks why on is one that does not count as done");
+// The live database functions: any list of ticks naming a fall is this rule, in either case. Ranks and its breakdown
+// leave Conditions out of the list because they drop those logs a step earlier.
+const fns = fs.readFileSync(path.join(ROOT, "SUPABASE_FUNCTIONS.sql"), "utf8");
+const lists = [...fns.matchAll(/not in \(((?:'[^']*',?\s*)+)\)/gi)].map((x) => x[1].split(",").map((t) => t.trim().replace(/^'|'$/g, "").toLowerCase())).filter((l) => l.includes("fell"));
+const want = NOT_A_COMPLETION.map((t) => t.toLowerCase());
+ok(lists.length >= 3, `the live functions hold the list (${lists.length} found, 3 or more expected; objective_live is private and read from its migration above)`);
+ok(lists.every((l) => JSON.stringify(l) === JSON.stringify(want) || JSON.stringify(l) === JSON.stringify(want.slice(0, 5))), "every live database function uses the app's list of ticks that are not a completed climb");
 const app = fs.readFileSync(path.join(ROOT, "ClimbMatch.jsx"), "utf8");
 const at = app.indexOf("_targetAskNotifs=useMemo(function(){");
 const memo = at < 0 ? "" : app.slice(at, app.indexOf("const _kudosNotifs=useMemo", at));
