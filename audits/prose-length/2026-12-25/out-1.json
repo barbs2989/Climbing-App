@@ -1,0 +1,97 @@
+[
+ {
+  "id": "ak_unknown_420",
+  "pitches": null,
+  "confidence": "one-source",
+  "evidence": "Mountain Project header says 4 pitches and its text walks through 4 (a 5.7? scrambling start, then three crack and chimney pitches). No independent source found; our overview matches that reading.",
+  "sources": [
+   "https://www.mountainproject.com/route/110758508/unknown-420"
+  ]
+ },
+ {
+  "id": "ab_black_band_buffalohorn",
+  "pitches": null,
+  "confidence": "unclear",
+  "evidence": "Mountain Project header says 6 pitches but its own list runs to 7. No independent source found.",
+  "sources": [
+   "https://www.mountainproject.com/route/123339464/buffalohorn"
+  ]
+ },
+ {
+  "id": "az_cinnamon_girl",
+  "pitches": null,
+  "confidence": "unclear",
+  "evidence": "Mountain Project header says 5 pitches but its text describes only 4. No independent source found.",
+  "sources": [
+   "https://www.mountainproject.com/route/106538490/cinnamon-girl"
+  ]
+ },
+ {
+  "id": "az_waterfall_area_hannah_barbeara_meets_charlie_brown_s_christmas",
+  "pitches": null,
+  "confidence": "unclear",
+  "evidence": "Mountain Project header says 3 pitches but its text gives only two (5.10d, 10 bolts; 5.11b, 11 bolts). No independent source found.",
+  "sources": [
+   "https://www.mountainproject.com/route/124611008/hannah-barbeara-meets-charlie-browns-christmas"
+  ]
+ },
+ {
+  "id": "ca_west_face_14_things_shouldn_t_be_so_hard",
+  "pitches": null,
+  "confidence": "unclear",
+  "evidence": "Mountain Project header says 6 pitches but its text describes 5, followed by unnumbered hiking, scrambling or climbing to leave the summit ridge. No independent source found.",
+  "sources": [
+   "https://www.mountainproject.com/route/126708686/things-shouldnt-be-so-hard"
+  ]
+ },
+ {
+  "id": "co_naked_lunch",
+  "pitches": null,
+  "confidence": "unclear",
+  "evidence": "Mountain Project header says 5 pitches and a theCrag search snippet repeats 5 (page itself refused the fetch, and it may copy the header). The Mountain Project text describes only 4, and another listing snippet gave 4.",
+  "sources": [
+   "https://www.mountainproject.com/route/105845009/naked-lunch",
+   "https://www.thecrag.com/en/climbing/united-states/boulder-canyon/area/16612195"
+  ]
+ },
+ {
+  "id": "co_nightime_madness",
+  "pitches": null,
+  "confidence": "one-source",
+  "evidence": "Mountain Project header and text both give 4 pitches. The one other page found (a climber's trip report) mentions only pitch 1, so it does not confirm the total. Our stored figure of 3 looks wrong.",
+  "sources": [
+   "https://www.mountainproject.com/route/105748828/nightime-madness",
+   "https://stephabegg.com/trip-reports/colorado/turkey-rocks/"
+  ]
+ },
+ {
+  "id": "co_allosaur",
+  "pitches": 3,
+  "confidence": "two-sources",
+  "evidence": "Mountain Project header and pitch list give 3 pitches. A climber's trip report also lists 3 (5.7 R, 5.8+, 5.9). Our overview's 'Two pitches' is wrong.",
+  "sources": [
+   "https://www.mountainproject.com/route/105754774/allosaur",
+   "https://stephabegg.com/trip-reports/colorado/eldo/"
+  ]
+ },
+ {
+  "id": "id_manning_crevice_bridge_area_dance_into_the_fire",
+  "pitches": null,
+  "confidence": "one-source",
+  "evidence": "The Mountain Project page as fetched says 7 pitches and describes six finished ones plus an unfinished seventh; the local export of the same site says 4. No independent source found. Six climbable pitches is the reading of the text.",
+  "sources": [
+   "https://www.mountainproject.com/route/124323268/dance-into-the-fire",
+   "~/dev/mp-data/_mp (route CSV export)"
+  ]
+ },
+ {
+  "id": "nm_torreon_estrellada_a_k_a_mountain_momma",
+  "pitches": 6,
+  "confidence": "two-sources",
+  "evidence": "Mountain Project header and pitch list give 6 pitches. A climber's trip report also gives 6, pitch by pitch. Our overview's 'seven-pitch' is wrong.",
+  "sources": [
+   "https://www.mountainproject.com/route/105820636/estrellada-aka-mountain-momma",
+   "https://stephabegg.com/trip-reports/new-mexico/estrellada/"
+  ]
+ }
+]
