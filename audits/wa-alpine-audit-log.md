@@ -44098,3 +44098,19 @@ Network notes: mountainproject.com was unreachable by direct fetch from this ses
 No DB fixes this batch (0 statements) — see `wa-alpine-audit-progress.json` batch 656 for the full route list.
 
 Next batch continues id-ascending from `wa_chiwawa_mountain_southwest`.
+
+## Batch 657 — 2026-12-25 (pass 10)
+
+Routes: wa_chockstone_route (North Early Winters Spire), wa_clark_mountain_west_ridge (Clark Mountain), wa_classic_route_2 (Unicorn Peak), wa_colchuck_balanced_rock_east_route, wa_colchuck_balanced_rock_south_route, wa_colchuck_balanced_rock_the_foot_of_faith_west_face_p3_variation, wa_colchuck_balanced_rock_west_face (all four Colchuck Balanced Rock).
+
+**Clean (5):** wa_chockstone_route's FA (Wesley Grande, Pete Schoening, Dick Widrig, May 28 1950) and elevation (7,760 ft) both match Wikipedia and SummitPost for North Early Winters Spire; the row's own hedge that this line is "historically also referenced as the Southwest Face Route" matches a genuine ambiguity in the sources themselves. wa_classic_route_2 (Unicorn Peak) confirmed clean: elevation 6,971 ft and grade 5.4 both match Mountain Project/SummitPost exactly, independently re-confirming a prior pass's own corrections note. wa_colchuck_balanced_rock_west_face confirmed clean: FA "Tom Boley, Jack Lewis (1980)" matches Mountain Project exactly — a Mark Twight/Mark Johnston ascent found in the 1984 AAJ (Grade IV, 5.10, A2) is a later, differently-graded second ascent of a related line, not a conflicting FA. Elevation 8,240 ft matches Wikipedia and ListsOfJohn (LiDAR) exactly, and the 9-pitch count matches Mountain Project. wa_colchuck_balanced_rock_east_route and wa_colchuck_balanced_rock_south_route are already-hedged stub rows (nearly every field reads "not recorded"/"verify conditions"); their one checkable fact, the shared 8,240 ft peak elevation, matches the confirmed figure above — nothing else to check.
+
+**Flagged for human review (2):**
+- wa_clark_mountain_west_ridge is the *only* route row Clark Mountain has in the database, but its id carries a "west_ridge" suffix while its name ("Walrus Glacier"), `face` field ("Walrus Glacier (east side)"), and entire overview/approach/waypoints describe the glacier route via Boulder Pass on the mountain's **east** side — no west-ridge content appears anywhere in the row, and no source found names a distinct "West Ridge" route on Clark Mountain (the closest match, a trip report's informal mention of descending scree down "the West 'Ridge'" in scare quotes, is a descent note, not a named route). Reads as an id/name mismatch rather than a stored-fact error, which is outside this audit's column-value-fix scope — flagged for a human to resolve via the route-identity procedure. (For the record, the row's elevation, 8,602 ft, is itself correct: confirmed by both Wikipedia and SummitPost against a lower, map-based 8,549 ft outlier from TopoQuest.)
+- wa_colchuck_balanced_rock_the_foot_of_faith_west_face_p3_variation: its claimed distinct named pitch-3 variation ("The Foot of Faith"), separate from this database's own "West Face P3 1984 Variation" route, could not be confirmed or contradicted by any reachable source. Nothing to fix — left as stored.
+
+Network notes: mountainproject.com, stephabegg.com, and open-tacos's Vercel mirror were all unreachable by direct fetch from this session (DNS resolution blocked); corroboration above came from web search result snippets rather than reading those pages directly.
+
+No DB fixes this batch (0 statements).
+
+Next batch continues id-ascending from `wa_colchuck_balanced_rock_west_face`.
