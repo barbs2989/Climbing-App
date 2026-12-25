@@ -42,7 +42,7 @@ try {
   const dist = path.join(OUT, "dist");
   if (!process.argv.includes("--reuse-build")) { const b = spawnSync(NPX, [...NPX_PRE, "vite", "build", "--outDir", dist, "--emptyOutDir"], { cwd: ROOT, encoding: "utf8", env: { ...process.env, VITE_DEMO_AUTOLOGIN: "false" } }); if (b.status) throw new Error("vite build failed: " + (b.stderr || "").slice(-800)); }
   server = spawn(NPX, [...NPX_PRE, "vite", "preview", "--outDir", dist, "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"], { cwd: ROOT, stdio: "ignore" });
-  server.on("exit", (code) => { if (code) console.log("  FAIL  the preview server stopped (" + code + "): another process may hold port " + PORT); });
+  server.on("exit", (code) => { if (code && code !== 143 /* our own stop, at the end */) console.log("  FAIL  the preview server stopped (" + code + "): another process may hold port " + PORT); });
   for (let i = 0; i < 120; i++) { try { if ((await fetch(base)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 1000)); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 180000 });
   fx = await createFixture((m) => console.log(m));
