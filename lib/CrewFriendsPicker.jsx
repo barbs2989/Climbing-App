@@ -16,7 +16,7 @@ import ActionIcon from "../src/components/ActionIcon.tsx";
 
 // `room`: how many more the crew's size limit allows (null = no limit). Ticks stop there, and Select all picks only
 // that many -- the database refuses an invite past the limit (0415), so ticking more only promised invites that fail.
-export default function CrewFriendsPicker({ friends, allAlreadyIn, disc, placeName, placeSub, grade, place = null, onInvite, room = null }) {
+export default function CrewFriendsPicker({ friends, allAlreadyIn, disc, placeName, placeSub, grade, place = null, onInvite, room = null, unavailable = false, loading = false }) {
   const [picked, setPicked] = useState([]);
   const [note, setNote] = useState("");
   const [showNote, setShowNote] = useState(false);
@@ -24,6 +24,10 @@ export default function CrewFriendsPicker({ friends, allAlreadyIn, disc, placeNa
   const fitOf = f => place ? crewGradeFit(profileGradeRows(f), place) : null;
   const rankOf = f => (disc && f.disciplines && f.disciplines.indexOf(disc) >= 0 ? 0 : 10) + (function () { const x = fitOf(f); return x ? FIT_RANK[x.fit] : FIT_RANK.unknown; })();
   const list = (friends || []).map((f, i) => [f, i]).sort((a, b) => (rankOf(a[0]) - rankOf(b[0])) || (a[1] - b[1])).map(x => x[0]);
+  // A friends read that is out or failed is not "no friends" (audit 2026-12-25).
+  if (!list.length && (unavailable || loading) && !allAlreadyIn) {
+    return <div role="status" style={{ background: C.card, border: "1px dashed " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 10, fontSize: 12.5, lineHeight: 1.45, color: unavailable ? C.amber : C.textMuted }}>{unavailable ? "Couldn’t load your friends. Check your connection, or search for a climber below." : "Loading your friends…"}</div>;
+  }
   if (!list.length) {
     return <div style={{ background: C.card, border: "1px dashed " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 10 }}>
       <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 3 }}>{allAlreadyIn ? "All your friends are on this crew" : "No friends to invite yet"}</div>
