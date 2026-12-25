@@ -1,5 +1,6 @@
 import type { LogEntry } from "../types/app.ts";
 import { ROUTE_GAP, C, RSL as SL, RECENT_DAYS, MOUNTAINS, realAuthor, seedAuthor, shortDate, isRoadTag, renderMD } from "../../ClimbMatchCore.jsx";
+import { logHasReport } from "../../lib/logReport.js";
 import { climbNoun } from "../../lib/discLabels.js";
 import { useState } from "react";
 import { BTN_SM, BTN_LINK } from "../../lib/buttonStyles.js";
@@ -87,7 +88,7 @@ export default function RouteReportsTab({typicalEl,activity,climberN,condActivit
   /* FILTER BY HOW IT WAS CLIMBED (theCrag lists ascents by tick type): chips for each tick the reports carry, shown only when there are two kinds to tell apart. */
   const [tick,setTick]=useState("all");
   const noun=cragOnly?"send":"trip";
-  const hasBody=(a: ReportsTabRow)=>!!(a.text||(a.condTags||[]).some(t=>!isRoadTag(t))||a.cond||(a.outcomeReasons&&a.outcomeReasons.length)||(a.photos&&a.photos.length)||a.beta||a.gearBeta);
+  /* the one rule for "is there a report in here" (lib/logReport.js): this list had its own, which missed a day-by-day plan, a sun note and the road */const hasBody=(a: ReportsTabRow)=>logHasReport(a);
   const tripRow=(a: (typeof trips)[number],i: number)=><div key={a._dbId!=null?"d"+a._dbId:a.id!=null?"s"+a.id:"i"+i} /* Hand TripReport the WHOLE row. This used to copy thirteen keys by hand, and TripReport
    renders nine more that were not on the list — beta, gearBeta, sunVote, sunNote, fa,
    developed, itinerary, outcomeReasons, outcomeNote. So the send beta and the rack beta a
