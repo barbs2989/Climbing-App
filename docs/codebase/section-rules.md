@@ -74,6 +74,10 @@ Each entry: the columns, what belongs, what to move out, what is not allowed.
 - Move out: statistics (the tiles hold them), driving and trail directions, the rack list, permit rules, the
   descent.
 - Not allowed: one party's trip story, dated conditions, how the page was researched.
+- **No pitch-by-pitch list** (owner, 2026-12-25: "make that standing rule"). "P1: ... P2: ..." goes in
+  `pitch_detail`, one row per pitch; the overview may say how many pitches and which is the crux. `hasPitchList()`
+  (`lib/pitchListInProse.js`) is the test, `enrich:apply` refuses a `set.overview` that fails it, and the 936
+  routes that held one were sorted on 2026-12-25 (`audits/pitch-lists-out-of-descriptions/`).
 
 ### Beta and route breakdown
 
