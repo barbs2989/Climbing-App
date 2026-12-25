@@ -54,14 +54,19 @@ export default function RouteFinderInline({ discs, myGrades, onFind, C }: RouteF
         <div role="heading" aria-level={3} style={{ fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>Find climbs here</div>
         {presetNote ? <span style={{ fontSize: 11.5, color: C.textMuted }}>{presetNote}</span> : null}
       </div>
-      {/* FOUR FIELDS IN A ROW, THE BUTTON UNDER THEM: every select is drawn at 16px (index.html, so iOS does not zoom),
-          and five columns cut "Left → right" to "Left → ri" (2026-11-18). */}
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr)", gap: 12, alignItems: "end" }}>
+      {/* TWO BY TWO (Type · Sort, then From · To), THE BUTTON UNDER THEM: every select is drawn at 16px (index.html, so iOS does
+          not zoom), and four in a row still cut "Left → right" to "Left → righ" (2026-12-25). */}
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 12, alignItems: "end" }}>
         <label style={lab}>Type
           <select aria-label="Type" value={p.disc} onChange={e => setP(init(e.target.value))} style={selSt(true)}>
             {discs.map(d => <option key={d} value={d}>{dl[d] || d}</option>)}
             {/* Every climb here, as the Route finder button opens it; no grade range, since grades share no scale across types. */}
             <option value="">All types</option>
+          </select>
+        </label>
+        <label style={lab}>Sort
+          <select aria-label="Sort" value={p.sortBy} onChange={e => setP(x => ({ ...x, sortBy: e.target.value }))} style={selSt(false)}>
+            {SORTS.map(s => <option key={s[0]} value={s[0]}>{s[0] === "lr" && WALL_SORT_WORD[p.disc] ? WALL_SORT_WORD[p.disc] : s[1]}</option>)}
           </select>
         </label>
         <label style={lab}>From
@@ -74,11 +79,6 @@ export default function RouteFinderInline({ discs, myGrades, onFind, C }: RouteF
           <select aria-label="To grade" value={p.gHi} onChange={e => setP(x => ({ ...x, gHi: e.target.value }))} disabled={!opts.length} style={selSt(!!p.gHi)}>
             <option value="">Any</option>
             {opts.map((o, i) => <option key={o[0]} value={o[0]} disabled={iLo >= 0 && i < iLo}>{o[0]}</option>)}
-          </select>
-        </label>
-        <label style={lab}>Sort
-          <select aria-label="Sort" value={p.sortBy} onChange={e => setP(x => ({ ...x, sortBy: e.target.value }))} style={selSt(false)}>
-            {SORTS.map(s => <option key={s[0]} value={s[0]}>{s[0] === "lr" && WALL_SORT_WORD[p.disc] ? WALL_SORT_WORD[p.disc] : s[1]}</option>)}
           </select>
         </label>
         <button onClick={() => onFind({ discs: p.disc ? [p.disc] : [], gSys: scale, gLo: p.gLo, gHi: p.gHi, sortBy: p.sortBy })} style={{ ...BTN_LG, gridColumn: "1 / -1", border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, whiteSpace: "nowrap" }}>Find climbs</button>
