@@ -112,8 +112,8 @@ ok("...and it returns rather than falling through", /return(?: false)?;\}setEdit
 
 // ---- 4. the stake, executed rather than asserted -------------------------------------------------
 console.log("\n— the stake: what Save would PATCH if that gate were removed —");
-const payAt = anchor(app, "if(uid){var f={bio:d.bio", "saveEdit's PATCH payload");
-const paySrc = balanced(app, app.indexOf("{", payAt + "if(uid){var f=".length), "{", "}");
+const payAt = anchor(app, "return;}var f={bio:d.bio", "saveEdit's PATCH payload");
+const paySrc = balanced(app, app.indexOf("{", payAt + "return;}var f=".length), "{", "}");
 const draftSrc = balanced(app, app.indexOf("{", draftAt + oeAt + "setEditDraft(".length), "{", "}");
 if (!paySrc || !draftSrc) { console.error("FAIL — could not balance a lifted expression; refusing to report."); process.exit(1); }
 

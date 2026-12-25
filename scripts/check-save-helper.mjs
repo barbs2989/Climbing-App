@@ -41,11 +41,25 @@ eq(saveFailedText("save that", null), "Couldn’t save that — try again.", "a 
 }
 
 const MUST = ["createCrew", "dbAddCrewMember", "removeCrewMember", "updateCrewMemberStatus", "deleteCrewRow", "updateCrewRow", "ackCrewDay", "unackCrewDay", "rankCrewDay", "proposeCrewDay", "unproposeCrewDay", "setMyFloatFiling", "setPastCrewState", "markCrewSafetyReady", "handOverCrew", "withdrawCrewInvite", "withdrawCrewJoinRequest", "voteRemoveCrewMember", "unvoteRemoveCrewMember", "shareCrewItinerary", "saveItineraryRow", "sendCrewMessage", "sendDirectMessage", "sendConnectionRequest", "respondToConnection", "withdrawConnectionRequest"];
+// 4) Edit profile's Save closes the editor on the tap, so the words are the only sign it worked: it says it is saving,
+//    then that it saved, and signed out it says where the edit went. It said nothing on success until 2026-12-24.
+const EDIT_SAYS = { "Saving your profile…": "nothing says the profile is saving", "Profile saved": "a profile that saved says nothing", "Profile updated on this device — sign in to keep it": "a signed-out edit does not say it stays on this device" };
+let saveEditSeen = 0;
 const BY_HAND_MAX = 17;
 const src = fs.readFileSync("ClimbMatch.jsx", "utf8");
 const seen = new Map(MUST.map((n) => [n, 0]));
 const byHand = [];
 traverse(parse(src, { sourceType: "module", plugins: ["jsx"] }), {
+  VariableDeclarator(p) {
+    if (p.node.id.name !== "saveEdit" || !p.node.init) return;
+    saveEditSeen++;
+    const said = new Set();
+    p.traverse({ CallExpression(q) {
+      if (q.node.callee.name === "showToast") q.get("arguments.0").traverse({ StringLiteral(l) { said.add(l.node.value); } });
+      if (q.node.callee.name === "showToast" && q.node.arguments[0].type === "StringLiteral") said.add(q.node.arguments[0].value);
+    } });
+    for (const [words, why] of Object.entries(EDIT_SAYS)) if (!said.has(words)) fail("ClimbMatch.jsx:" + p.node.loc.start.line + " saveEdit never shows “" + words + "”: " + why);
+  },
   CallExpression(p) {
     const c = p.node.callee;
     if (c.type === "Identifier" && seen.has(c.name)) {
@@ -61,5 +75,6 @@ traverse(parse(src, { sourceType: "module", plugins: ["jsx"] }), {
 });
 for (const [n, k] of seen) if (!k) fail(n + "() is not called in ClimbMatch.jsx any more: take it off MUST, or follow it to where it went");
 if (byHand.length > BY_HAND_MAX) fail(byHand.length + " failure messages are written by hand in ClimbMatch.jsx (at most " + BY_HAND_MAX + "). Use save({ send, undo, couldnt }) from lib/save.js. Lines: " + byHand.join(", "));
+if (saveEditSeen !== 1) fail("found " + saveEditSeen + " saveEdit in ClimbMatch.jsx, expected 1: if it moved, follow it");
 if (bad) process.exit(1);
 console.log("save-helper OK: " + (CASES.length + 3) + " behaviours, " + MUST.length + " writes only through save(), " + byHand.length + " failure messages still by hand");

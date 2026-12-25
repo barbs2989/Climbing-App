@@ -655,6 +655,9 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `process.env.TZ` INSIDE node before importing the guard — a `TZ=` prefix is ignored there.
   - **WHAT IT CANNOT SEE:** a vote cast on the live database (guests cannot vote), and the ring and scroll
     of the landing (a browser walk).
+  - **Section 6 pins `countyPlace` (2026-12-25)**: 185 WA climbs store a sentence as `emergency.county`; the card printed
+    it title-cased with "County" on the end and found no dispatch line. Two counties are named together and match no
+    single line, and a sentence that does not open with a county gives null so the coordinate decides.
 - **`check:pitch-split`** asserts that every `pitch_detail` entry is a row of **ROUTE BREAKDOWN**,
   in the record's own order, drawn as the kind of ground it actually is. Static SSR, in the build.
   - **IT USED TO READ THE VERDICT OFF THE HEADING**, because there were two: roped pitches under
