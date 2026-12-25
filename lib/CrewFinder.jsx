@@ -1,5 +1,6 @@
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
+import { milesBetween } from "./geo.js";
 import { FONT_DISPLAY } from "./fonts.js";
 import { SOLID_LEDGE } from "./buttonStyles.js";
 import { tx } from "./tapWords.js";
@@ -8,7 +9,7 @@ import { clickable } from "./clickable";
 import { useAreaPathsBatch } from "./db";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { C, CAT, DLOCALE, FALLBACK_COVER, ME, MOUNTAINS, catOf, climberLine, crewPlace, profileGradeRows, distMiles, inArea, onImgErr, placeSub, placeTrip, pubFirst, uDistMi, uImp } from "../ClimbMatchCore.jsx";
+import { C, CAT, DLOCALE, FALLBACK_COVER, ME, MOUNTAINS, catOf, climberLine, crewPlace, profileGradeRows, inArea, onImgErr, placeSub, placeTrip, pubFirst, uDistMi, uImp } from "../ClimbMatchCore.jsx";
 import { crewGradeFit } from "./crewFit.js";
 import Av from "../src/components/Av.tsx";
 import DiscIcon from "../src/components/DiscIcon.tsx";
@@ -52,7 +53,7 @@ export default function CrewFinder({embed,onRequestJoin,requested,onViewProfile,
   const onPeak=(pl,pk)=>{if(!pl||!pl.areaId||!pk)return false;if(String(pl.areaId)===String(pk))return true;const p=_crewPaths[pl.areaId];if(p)return p.some(a=>String(a.id)===String(pk));return MOUNTAINS.some(m=>m.id===pl.areaId)&&inArea(pl.areaId,pk);};
   /* Distance is PartnerSearch's pill: a radius of the zip or of where you are now, or none. Places picked under My climbs & areas (Your places) narrow crews as they narrow climbers. */
   const _org=E.origin||null;const _rad=E.radiusMi||99999;const _areaReg=E.areaReg;const _pickSet=E.placeIds&&E.placeIds.length?new Set(E.placeIds.map(String)):null;
-  const distOf=oc=>{const mt=mtOf(oc);return (_org&&mt&&mt.lat!=null&&mt.lng!=null)?distMiles(_org,mt):null;};
+  const distOf=oc=>{const mt=mtOf(oc);return (_org&&mt&&mt.lat!=null&&mt.lng!=null)?milesBetween(_org,mt):null;};
   const now=new Date();const today0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const within=(d,months)=>{if(!d)return false;const dt=new Date(d+"T12:00:00");const lim=new Date(now);lim.setMonth(lim.getMonth()+months);return dt>=today0&&dt<=lim;};
   const withinDays=(d,days)=>{if(!d)return false;const dt=new Date(d+"T12:00:00");const lim=new Date(now);lim.setDate(lim.getDate()+days);return dt>=today0&&dt<=lim;};
