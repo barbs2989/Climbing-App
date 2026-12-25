@@ -206,6 +206,15 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   `boulder` only, so `crux` is demanded of every non-boulder type. Measured when written: every one
   of the ten types had gaps, 3–17 keys each; also found the gear steppers wrote only `routes.gear`,
   an object `gearArr()` reads as empty — no guard asked whether that column reaches a screen.
+- **`check:edit-rows`** (static, no DB; in build) runs `lib/editRows.js` on the row shapes the catalog stores and
+  asserts all five row editors of the edit sheet (waypoints, pitches, rappels, camps, ways in) read what they have no
+  box for (`_x: carriedKeys(row, field)`) and send it back. Written 2026-12-25: an approved list replaces the column,
+  and the waypoint editor never read `directions`, so any waypoint edit wiped the way to every pin (3,376 rows in WA,
+  CO and WY); chips replaced the hazard list; a pin sent with `lat:null` was refused by `_field_value_problem` and took
+  the whole list with it. A NEW stored key is carried by itself; a key given its own box must join `ROW_KEYS`, with
+  every older spelling its reader accepts, or a cleared value comes back. It cannot see what the page does with a row.
+  `scripts/oneoff/probe-edit-sheet.mjs` drives the real sheet in a browser with no database (36 checks); rerun it after
+  a change to `SuggestFix.tsx`.
 - **`check:edit-removes`** (static, no DB; in build) runs `lib/editRemoves.js` — the JS copy of the
   database's `_edit_removes` (0351) — over ten cases, including the STALE one (a 3-waypoint edit sent onto a
   page of 2, judged after the page grew to 4: a removal), and asserts the wiring: the Review desk's
