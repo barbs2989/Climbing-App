@@ -1,0 +1,149 @@
+{
+ "co_mount_wilson_east_face": {
+  "area": "co_mount_wilson",
+  "set": {
+   "gain_ft": 4900,
+   "dist_km": 9.66
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4900,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=mwil7",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,900 ft total gain, Cross Mountain TH"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 9.66,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=mwil7",
+      "retrieved_at": "2026-12-25",
+      "fact": "12 miles round trip, so 6 mi one way = 9.66 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=mwil7"
+   ],
+   "confidence": "medium",
+   "notes": "14ers.com East Face snow-only route from Cross Mountain trailhead (10,040 ft). Our row names no trailhead."
+  }
+ },
+ "co_mount_wilson_north_slopes": {
+  "area": "co_mount_wilson",
+  "set": {
+   "gain_ft": 5100,
+   "dist_km": 12.87
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5100,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=mwil2",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,100 ft gain from Navajo Lake TH"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 12.87,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=mwil2",
+      "retrieved_at": "2026-12-25",
+      "fact": "16 mi round trip from Navajo Lake TH, so 8 mi one way = 12.87 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=mwil2"
+   ],
+   "confidence": "medium",
+   "notes": "Navajo Lake trailhead, the first listed. The same page also gives Rock of Ages TH: 11.5 mi round trip, 5,300 ft. Our row names no trailhead."
+  }
+ },
+ "co_megamydal_traverse": {
+  "area": "co_pyramid_peak",
+  "set": {
+   "gain_ft": 7300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7300,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/109375627",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 7,300 ft gain for the whole route from Maroon Lake TH"
+     },
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=14361",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,260 feet elevation gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/109375627",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=14361"
+   ],
+   "confidence": "medium",
+   "notes": "Gain of the whole traverse outing. Distance left blank: published totals (about 16 mi, 15.4 mi) are for a traverse ending back at the trailhead, not one way to the summit."
+  }
+ },
+ "co_nw_ridge": {
+  "area": "co_wilson_peak",
+  "set": {
+   "gain_ft": 3900
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3900,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=wils1",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,900 ft gain from Rock of Ages TH (Southwest Ridge, same summit)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=wils1",
+    "https://summitpost.org/northwest-ridge/158836"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the Southwest Ridge figure from the same trailhead (technical-climb rule). No distance published for the NW Ridge."
+  }
+ }
+}

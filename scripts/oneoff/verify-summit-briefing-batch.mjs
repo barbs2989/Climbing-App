@@ -14,7 +14,7 @@ const cache = new Map();
 async function page(url) {
   if (cache.has(url)) return cache.get(url);
   let text = null;
-  for (const u of [url, "https://r.jina.ai/" + url]) {
+  for (const u of [url]) { // a plain fetch only: a page that refuses is reported unread, never read another way
     try {
       const res = await fetch(u, { headers: { "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 12_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0 Safari/537.36", accept: "text/html,*/*" }, signal: AbortSignal.timeout(25000) });
       if (res.ok) { const t = (await res.text()).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/&#8217;|&rsquo;/g, "'"); if (t.length > 400) { text = t; break; } }
