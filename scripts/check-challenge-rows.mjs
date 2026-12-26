@@ -100,19 +100,19 @@ try {
   if (!reached) fail.push("could not reach the Challenges sub-tab within 60s — this guard verified nothing");
   await page.waitForTimeout(1500);
 
-  // Open the full list panel. Every list chip sets the same `showLists` state, so any one will do;
-  // prefer a ROSTER-backed list because those are the rows this guard is about.
+  // Open the full list panel through the ONE button that leads to every list. Until 2026-12-25 every list
+  // had a chip and any chip opened this panel; a chip is now drawn only for a list the climber has STARTED and
+  // opens that list's own page, so an account with no ticks has no chip at all.
   const opened = await page.evaluate(() => {
-    // The CHIP itself, never the strip that wraps every chip: that strip's text also starts "The Bulgers", and
-    // taking the first match clicked it, opened nothing, and blinded every check below (red on main to 2026-12-02).
-    const els = [...document.querySelectorAll('[role="button"],button')];
-    const hit = els.filter(e => /^(The Bulgers|Desert Towers|Cascade Volcanoes|Colorado 14ers)\b/.test((e.textContent || "").trim()) && e.getBoundingClientRect().width > 0)
-      .sort((a, b) => (a.textContent || "").length - (b.textContent || "").length)[0];
+    const hit = [...document.querySelectorAll("button")].find(e => /^Browse all \d+ curated lists/.test((e.textContent || "").trim()) && e.getBoundingClientRect().width > 0);
     if (hit) { hit.click(); return (hit.textContent || "").trim().slice(0, 40); }
     return null;
   });
-  if (!opened) fail.push("no roster-backed list chip on screen — nothing to open");
-  else log(`  opened via chip: ${opened}`);
+  if (!opened) fail.push("no Browse all curated lists button on screen — nothing to open");
+  else log(`  opened via: ${opened}`);
+  // A list nobody has started must not have a chip: sixteen of them filled the screen (owner, 2026-12-25).
+  const idleChips = await page.evaluate(() => [...document.querySelectorAll("[data-list-chip]")].filter(e => /\b0\/\d+\s*$/.test((e.textContent || "").trim())).length);
+  if (idleChips) fail.push(`${idleChips} list chip(s) drawn for a list with nothing ticked — only a started list has a chip`);
   await page.waitForTimeout(2000);
 
   // OPENING THE PANEL IS NOT ENOUGH, and the first draft of this guard got that wrong — it read
@@ -186,9 +186,13 @@ try {
     if (/fills in as the catalog grows/i.test(t2)) {
       fail.push('the Colorado card says the missing peak "fills in as the catalog grows" — Mount Bross is closed to the public and is never being added');
     }
-    if (/\/\s*53\b/.test(t2)) fail.push("the Colorado card advertises 53, a total only 52 achievable peaks can reach");
-    if (!/Mount Bross/i.test(t2)) fail.push("the Colorado card does not name Mount Bross, so its 52 is unexplained");
-    if (!/closed to the public/i.test(t2)) fail.push("the Colorado card does not say why Mount Bross is excluded");
+    /* Since 2026-12-25 (owner: "50 classic climbs only has 49") a closed climb is DRAWN in its place and the card
+       prints the list's whole length, 53. What must still hold: Bross is on screen, marked closed and not counted,
+       and the page says the list is complete at 52, so the 53 is never a promise. */
+    if (!/Mount Bross/i.test(t2)) fail.push("the Colorado list does not show Mount Bross");
+    if (!/closed to the public/i.test(t2)) fail.push("the Colorado list does not say why Mount Bross cannot be ticked");
+    if (!/not counted/i.test(t2)) fail.push("the Mount Bross row is not marked as not counted");
+    if (!/complete at 52/i.test(t2)) fail.push("the Colorado list prints 53 without saying it is complete at 52");
   }
 
   /* NO ROW'S TEXT MAY RUN INTO ANOTHER'S, IN ANY LIST, ON A PHONE. The owner saw Liberty Crack and

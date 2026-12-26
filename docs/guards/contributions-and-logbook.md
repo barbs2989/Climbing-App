@@ -294,6 +294,13 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     shortest and was never guaranteed to be this one — *a guard that might look at the right card
     is not a guard.* `scripts/oneoff/probe-colorado-14ers-ceiling-copy.mjs` is the before/after
     measurement, and it fails closed on a card that never expanded.
+  - **2026-12-25: the closed peak is SHOWN, and the card prints the list's whole length** (owner: "50 classic
+    climbs only has 49"). Mount Bross is drawn as number 22, marked *Summit closed to the public · not counted*, and
+    the card reads `d / 53`; `total` is still 52, so *Complete* is reachable and no route was added. The guard now
+    fails when Bross is missing, when its row is not marked *not counted*, or when the page does not say
+    *complete at 52*; it no longer refuses `/ 53`. The same day it stopped opening the panel through a list chip:
+    a chip is drawn only for a STARTED list and opens that list directly, so it taps *Browse all N curated lists*
+    and fails if a list with nothing ticked has a chip. Shiprock on the Fifty Classics follows the same rule.
 - **No list row's text may run into another's, on a phone (`check:challenge-rows`, 2026-10-22).**
   The owner saw Liberty Crack and Liberty Ridge print over their own facts in the Fifty Classics
   list. #2575 had already let the name and the facts column both wrap (facts capped at 45%); this
@@ -813,6 +820,8 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     database's to prove (`check:migration-replay` only proves the migration applies); the banner rendering is the
     browser walks'. The Review desk queue is not covered here.
 
+
+**List pages round 4 (2026-12-25).** Round 3's note below is wrong about the Fifty Classics: its worklists `ctx3/ctx-04..08` (43 Fifty Classics routes, 12 Desert Towers) were never opened by an agent, so "source-dry" described three files, not eight. Round 4 (`research-data/list-pages-2026-12-25/`, brief in `BRIEF.md`) researched those and the lists never worked before (New England 4000-Footers, the rest of the Idaho 12ers and California 14ers): 149 routes in worklists, 13 agent runs. `scripts/oneoff/list-pages-round4-merge.mjs` merges the batch files into `apply-fifty.json` and `apply-peaks.json` and holds every review drop with its reason (a first-ascent party's story, a figure from another variation or trailhead, a sum of legs, a season no page fixed). What stays empty after it: trailhead-to-summit gain and distance on expedition and big-wall lines (no page states one), and season on most New England trails (no page fixes months).
 
 **List pages round 3 (2026-12-17).** Fifty Classics, Desert Towers, California 14ers leftovers, Idaho 12ers and Cascade volcano worklists (`research-data/list-pages-2026-11-26/ctx3/`, 91 routes): only 6 routes had a field a page for THIS line supported (`batch3-apply.json`, rollback-apply6.json); 3 agents opened pages for 36 routes and the rest returned nothing usable (SummitPost-only descriptions, shared-trailhead figures belonging to another line, season never stated). Do not rerun without a new source such as a licensed guidebook.
 - **`check:crowds-solitude`** (2026-12-25) guards how the log form's Crowds answer reaches CROWDS & SOLITUDE
