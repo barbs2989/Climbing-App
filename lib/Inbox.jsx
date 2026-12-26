@@ -1,6 +1,7 @@
 import FirstFew from "../src/components/FirstFew.tsx";
 import { knotHead } from "./accents.js";
 import { FONT_DISPLAY } from "./fonts.js";
+import { VIEW_TAB } from "./buttonStyles.js";
 // Moved out of ClimbMatchCore.jsx verbatim so it can load lazily, off the first-paint
 // bundle. It is rendered only from App (ClimbMatch.jsx) behind React.lazy + Suspense.
 import { tx } from "./tapWords.js";
@@ -173,7 +174,8 @@ export default function Inbox({restrictedIds,dmUnavailable,crewUnavailable,dmLoa
     </div>
     <div style={{maxWidth:560,margin:"0 auto",padding:"16px 16px 40px",color:C.text}}>
       {/* ONE LIST (owner 2026-12-02): Coming up -- crews still ahead and events you are going to, soonest first -- then every other chat, newest first. The chips narrow it; they replaced the Friends / Crews tabs. */}
-      <div role="group" aria-label="Show" style={{display:"flex",gap:8,marginBottom:16}}>{[["all","All"],["crews","Crews"],["direct","Direct"]].map(z=><button key={z[0]} onClick={()=>{setItab(z[0]);setMenuFor(null);}} aria-pressed={itab===z[0]} style={{flex:1,minHeight:44,padding:"0 4px",borderRadius:8,border:"1px solid "+(itab===z[0]?C.brand:C.border),cursor:"pointer",background:itab===z[0]?"transparent":C.card,color:itab===z[0]?C.text:C.textSub,fontSize:13,fontWeight:700}}>{z[1]}</button>)}</div>
+      {/* THE SWITCH IS WORDS, ON HOME'S BAND (2026-12-26, the more-branding pass carried to Messages): All · Crews · Direct are orange-underlined words (VIEW_TAB), as on every main page, not three boxes; on a phone the contour lines sit behind them. The website's panes draw the words without the band. */}
+      <div style={pane?undefined:{background:HOME_GLOW,margin:"-16px -16px 12px",padding:"8px 16px 0"}}><div role="group" aria-label="Show" style={{display:"flex",gap:24,marginBottom:pane?12:0}}>{[["all","All"],["crews","Crews"],["direct","Direct"]].map(z=><button key={z[0]} onClick={()=>{setItab(z[0]);setMenuFor(null);}} aria-pressed={itab===z[0]} style={VIEW_TAB(C,itab===z[0])}>{z[1]}</button>)}</div></div>
       {(dmThreads.length||crewThreads.length)?<div style={{display:"flex",alignItems:"center",gap:8,background:C.card,border:"1px solid "+C.border,borderRadius:8,padding:"0 12px",marginBottom:12}}><span style={{display:"inline-flex",color:C.textMuted}}><ActionIcon name="search" size={13} color={C.textMuted}/></span><input aria-label="Search messages" value={msgQ} onChange={e=>setMsgQ(e.target.value)} placeholder="Search messages…" style={{flex:1,padding:"9px 0",border:"none",background:"transparent",color:C.text,fontSize:14,outline:"none"}}/></div>:null}
       {(()=>{
         const showDm=itab!=="crews",showCrew=itab!=="direct";
