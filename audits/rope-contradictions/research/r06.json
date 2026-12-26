@@ -1,0 +1,206 @@
+[
+ {
+  "id": "wa_chair_peak_northwest_ridge",
+  "answer": "Not settled. No page found says whether a 50 m rope is enough or a 70 m is needed; one party used a 70 m, and a guide service lists a 60 m for its ridge climb on this peak.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/117683574/northwest-ridge",
+    "says": "We climbed with a 70m rope.",
+    "kind": "page"
+   },
+   {
+    "url": "https://proguiding.com/blog/chair-peak-west-ridge-climb/",
+    "says": "60 meter rope, medium size alpine rack.",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Neither source states a requirement. The guide page calls its route the West Ridge and it may not be the same line. No source mentions 50 m; what_to_bring '50m rope' is the outlier against gear, detailed_rack, pro_tips and bail."
+ },
+ {
+  "id": "wa_chair_peak_voie_de_chaise",
+  "answer": "A single 60 m rope makes every rappel since two stations were added in 2023; several leave under 5 ft spare, so knot the ends.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/123412608/voie-de-chaise",
+    "says": "added in the early summer of 2023 to make it safer to rap the route with a 60m rope",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/routes-places/chair-peak-voie-de-chaise",
+    "says": "60m rope which now makes it on all of the rappels",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/trip-reports/chair-peak-voie-de-chaise-3",
+    "says": "A 60M rope would have done the job just fine.",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [
+   {
+    "field": "gear",
+    "find": "60m lead rope + rappel rope (for double-rope rappel)",
+    "replace": "60 m rope (reaches every rappel)"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "A single 60m rope plus a second rope (or a 70m+ tag line) for the double-rope rappel descent;",
+    "replace": "A single 60 m rope, which reaches every rappel on the descent;"
+   },
+   {
+    "field": "descent",
+    "find": "Rappel the route with two joined 60m ropes, or descend via the East Gully",
+    "replace": "Rappel the route on a single 60 m rope, or descend via the East Gully"
+   }
+  ],
+  "note": "Pitch 8 is downclimbed on belay, not rappelled. The last rappel must go straight down to reach the ground on 60 m. partner_requirements and descent_text already agree."
+ },
+ {
+  "id": "wa_chianti_spire_east_face",
+  "answer": "Two ropes are not mandatory: a separate single-rope rappel line with its own anchors was installed in 2022. A 60 m rope is a stretch on it and the last rappel ends about 15 ft short (easy fifth class); a 70 m avoids that. The original stations need two ropes (4 rappels).",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/106256230/east-face-rebel-yell?print=1",
+    "says": "installed a new single rope rap route using stainless double ring rap anchors",
+    "kind": "page"
+   },
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/chianti-rebel-yell/",
+    "says": "We did 4 double-rope rappels.",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "a single 60 m rope may work, but the number of rappels on one rope is not published",
+    "replace": "a separate single-rope rappel line is fixed; a 60 m rope is a stretch on it, and the last rappel ends about 5 m short, leaving easy fifth class to downclimb"
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "A single 60 m rope is reported as possible, and a lower anchor has been added at one station for single-rope rappelling, but no station list, count or lengths for one rope have been found.",
+    "replace": "A separate single-rope rappel line has its own anchors. A 60 m rope is a stretch on it and the last rappel ends short; a 70 m rope reaches. Station count and lengths are not confirmed."
+   },
+   {
+    "field": "gear",
+    "find": "two ropes for descent",
+    "replace": "two ropes for the original rappel stations, or one (70 m preferred) for the single-rope line"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "Single rack of cams to #4 Camalot with doubles in the offwidth-prone sizes (#0.75, #1, #2, #3 or equivalent), a set of nuts, 12-16 slings, and two 60m ropes for the rappels.",
+    "replace": "Single rack of cams to #4 Camalot with doubles in the offwidth-prone sizes (#0.75, #1, #2, #3 or equivalent), a set of nuts, 12-16 slings, and two 60 m ropes for the original rappel stations, or one rope (70 m preferred) for the single-rope line."
+   },
+   {
+    "field": "what_to_bring",
+    "find": "two 60m ropes",
+    "replace": "two 60 m ropes, or one 70 m rope for the single-rope rappel line"
+   },
+   {
+    "field": "pro_tips",
+    "find": "Two 60m ropes are mandatory for the 4 double-rope rappels down the route",
+    "replace": "Two 60 m ropes serve the 4 double-rope rappels on the original stations; a separate single-rope line is the other choice, and it is a stretch on a 60 m rope"
+   },
+   {
+    "field": "descent_text",
+    "find": "its stations are spaced for longer rappels than one 60 m rope reaches, and no single-rope sequence is documented.",
+    "replace": "its original stations are spaced for longer rappels than one 60 m rope reaches, but a separate single-rope line with its own anchors is also fixed; a 60 m rope is a stretch on it and the last rappel ends short."
+   },
+   {
+    "field": "beta",
+    "find": "Descent via 4 double-rope rappels on fixed anchors.",
+    "replace": "Descent via 4 double-rope rappels on fixed anchors, or by the separate single-rope rappel line."
+   }
+  ],
+  "note": "Single-rope beta comes from comments on one Mountain Project page (installer 2022; later users 2025-2026 confirm the new stations, one warns one is a rope stretcher on 60 m). Summit anchor reported in 2026 as bolts with tat."
+ },
+ {
+  "id": "wa_chianti_spire_lichen_bouquet",
+  "answer": "Two 60 m ropes are not essential for the rappel descent: the Rebel Yell side has a separate single-rope line (2022). A 60 m rope is a stretch on it and the last rappel ends short; a 70 m avoids that. The original stations need two ropes.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/106256230/east-face-rebel-yell?print=1",
+    "says": "the final rap to the ground came up a little short, leaving about 15'",
+    "kind": "page"
+   },
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/chianti-rebel-yell/",
+    "says": "Two 60m ropes (need 2 for rappels)",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "a single 60 m rope may work;",
+    "replace": "a separate single-rope line is fixed, a stretch on a 60 m rope with the last rappel ending short;"
+   },
+   {
+    "field": "rappels",
+    "find": "the count on one rope is not published);",
+    "replace": "the station count on it is not confirmed);"
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "A single 60 m rope is reported as possible and a lower anchor has been added at one station for single-rope rappelling, but no station list, count or lengths for one rope have been found.",
+    "replace": "A separate single-rope rappel line has its own anchors. A 60 m rope is a stretch on it and the last rappel ends short; a 70 m rope reaches. Station count and lengths are not confirmed."
+   },
+   {
+    "field": "gear",
+    "find": "Two 60 m ropes",
+    "replace": "Two 60 m ropes, or one 70 m rope for the single-rope rappel line"
+   },
+   {
+    "field": "descent",
+    "find": "or rappel the neighbouring Rebel Yell line with two 60 m ropes,",
+    "replace": "or rappel the neighbouring Rebel Yell line (two 60 m ropes on the original stations, or one rope on the single-rope line),"
+   },
+   {
+    "field": "descent_text",
+    "find": "using a single 60 m rope (reported as workable, though the number of rappels on one rope is not published),",
+    "replace": "using the separate single-rope line if carrying one rope (a 60 m rope is a stretch and the last rappel ends short),"
+   },
+   {
+    "field": "descent_text",
+    "find": "Two 60 m ropes are essential for the descent, and for the option of escaping onto the Rebel Yell rappel line.",
+    "replace": "Two 60 m ropes cover the original Rebel Yell stations; with one rope, use the separate single-rope line."
+   }
+  ],
+  "note": "No page found about Lichen Bouquet's own descent or retreat; this rests on the Rebel Yell line. bail ('two 60 m ropes') left unchanged: retreat from mid-route on one rope is not documented."
+ },
+ {
+  "id": "wa_chockstone_route",
+  "answer": "A single 60 m rope reaches the rappel stations, but only just on at least one of them; keep knots in the ends.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "http://www.supertopo.com/rock-climbing/Washington-Pass-North-Early-Winters-Spire-Chockstone-Route",
+    "says": "a 60m rope barely makes it!",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://gethighonaltitude.com/2022/07/01/north-early-winter-spire-chockstone-route/",
+    "says": "The raps were definitely rope stretchers!",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/111959715/chockstone-route",
+    "says": "4 bolted rap stations with 60m rope",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": "every station is reached on a single 60 m rope.",
+    "replace": "every station is reached on a single 60 m rope, though at least one rappel only just makes it, so knot the ends."
+   }
+  ],
+  "note": "Sources disagree on which rappel is the tight one (one says the second off the summit; the row says third), so rappel_detail is left as is. Its 'Commonly reported as...' wording refers to reports and may want rewording. A separate bolted West Face rappel line also exists; North Early Winters Spire had a fatal anchor failure in May 2025."
+ }
+]

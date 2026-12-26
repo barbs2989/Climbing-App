@@ -1,0 +1,793 @@
+{
+ "job": "rope-contradictions-plan-04",
+ "table": "routes",
+ "at": "2026-12-26T04:21:15.726Z",
+ "rows": [
+  {
+   "id": "wa_goode_mountain_northeast_face",
+   "before": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "A single 60m rope does every station on this descent; a 70m is not required. Roughly 30m rappels.",
+      "notes": "First rappel from the summit ridge, running close to straight down the ridgeline toward Black Tooth Notch.",
+      "anchor": "natural/fixed sling on horn or block",
+      "hazards": [
+       "this rappel is the one repeatedly named for pulling rock down onto the person below",
+       "a doubled 50m rope will not reach the next station"
+      ],
+      "lengthM": 30,
+      "station": "Reached by downclimbing roughly 100 ft from the summit to the first slings. These are the same anchors you climb past on the final pitches up and right — note where they are on the ascent, because they are much harder to spot on the way down."
+     },
+     {
+      "n": 2,
+      "pull": "Extending the rings out from the anchor is specifically recommended here to keep the pull clean.",
+      "notes": "Second rappel, notably traversing (trending skier's right/rappeller's left).",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the sideways line offers the rope many places to catch and is the station most often named in stuck-rope accounts",
+       "enough swing that parties describe hooking a horn on the way across to stop the pendulum"
+      ],
+      "lengthM": 30,
+      "station": "Distinctly traversing, trending skier's right and rappeller's left rather than down the fall line."
+     },
+     {
+      "n": 3,
+      "notes": "Third rappel, also traversing, reaching Black Tooth Notch; from there scramble/simul-climb an exposed 4th-class connecting ledge.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the last few feet often need to be scrambled off rappel; setting an intermediate anchor is optional",
+       "the connecting ledge to the notch is a short loose Class 4 to low-5th traverse with one exposed move, usually simul-climbed or short-roped",
+       "the rope pulls with real drag off the slab at the bottom of this one"
+      ],
+      "lengthM": 30,
+      "station": "The second traversing rappel, ending on or just above the long sidewalk ledge that leads around to Black Tooth Notch. A cairn marks the notch and can be seen on the way up, so note its position before you need it."
+     },
+     {
+      "n": 4,
+      "notes": "First of three further rappels down into the Southwest Couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the next station is out of sight from this one; accounts disagree on whether it lies on a hidden ledge to rappeller's left or straight down at the very end of a 60m rope, so be ready for either before you commit",
+       "some parties skip this station and scramble about 15 m down to the next"
+      ],
+      "lengthM": 30,
+      "station": "Ten to thirty feet down the southwest side of the notch on fixed slings, at the top of the Southwest Couloir. From here the line runs down the fall line, so you are hunting tat rather than a landmark."
+     },
+     {
+      "n": 5,
+      "notes": "Continues down the couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the rock through the couloir is thoroughly loose and the second person down is directly beneath whatever the first dislodges",
+       "one rappel in this section uses nearly the full length of a 60 m rope, which does reach"
+      ],
+      "lengthM": 30,
+      "station": "Straight down the couloir on fixed slings."
+     },
+     {
+      "n": 6,
+      "notes": "Final rappel into the Southwest Couloir, from which the descent continues toward North Fork Bridge Creek.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the couloir ends in cliffs and a waterfall band below; exit left onto easier terrain and traverse back into the basin rather than following the fall line, which cliffs out",
+       "the exit ledges are crumbly, and there is still several thousand feet of off-trail ground below before the valley — parties get benighted on it"
+      ],
+      "lengthM": 30,
+      "station": "The final rappel takes you off technical rock into the open couloir, landing on Class 3 ground or snow depending on season."
+     }
+    ]
+   },
+   "wrote": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "A single 60m rope does every station on this descent; a 70m is not required. Roughly 30m rappels.",
+      "notes": "First rappel from the summit ridge, running close to straight down the ridgeline toward Black Tooth Notch.",
+      "anchor": "natural/fixed sling on horn or block",
+      "hazards": [
+       "this rappel is the one repeatedly named for pulling rock down onto the person below",
+       "a doubled 50m rope will not reach the next station"
+      ],
+      "lengthM": 30,
+      "station": "Reached by downclimbing roughly 100 ft from the summit to the first slings. These are the same anchors you climb past on the final pitches up and right — note where they are on the ascent, because they are much harder to spot on the way down."
+     },
+     {
+      "n": 2,
+      "pull": "Extending the rings out from the anchor is specifically recommended here to keep the pull clean.",
+      "notes": "Second rappel, notably traversing (trending skier's right/rappeller's left).",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the sideways line offers the rope many places to catch and is the station most often named in stuck-rope accounts",
+       "enough swing that parties describe hooking a horn on the way across to stop the pendulum"
+      ],
+      "lengthM": 30,
+      "station": "Distinctly traversing, trending skier's right and rappeller's left rather than down the fall line."
+     },
+     {
+      "n": 3,
+      "notes": "Third rappel, also traversing, reaching Black Tooth Notch; from there scramble/simul-climb an exposed 4th-class connecting ledge.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the last few feet often need to be scrambled off rappel; setting an intermediate anchor is optional",
+       "the connecting ledge to the notch is a short loose Class 4 to low-5th traverse with one exposed move, usually simul-climbed or short-roped",
+       "the rope pulls with real drag off the slab at the bottom of this one"
+      ],
+      "lengthM": 30,
+      "station": "The second traversing rappel, ending on or just above the long sidewalk ledge that leads around to Black Tooth Notch. A cairn marks the notch and can be seen on the way up, so note its position before you need it."
+     },
+     {
+      "n": 4,
+      "notes": "First of three further rappels down into the Southwest Couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the next station is out of sight from this one; it may be on a hidden ledge to rappeller's left or straight down at the very end of a 60 m rope, so be ready for either before you commit",
+       "some parties skip this station and scramble about 15 m down to the next"
+      ],
+      "lengthM": 30,
+      "station": "Ten to thirty feet down the southwest side of the notch on fixed slings, at the top of the Southwest Couloir. From here the line runs down the fall line, so you are hunting tat rather than a landmark."
+     },
+     {
+      "n": 5,
+      "notes": "Continues down the couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the rock through the couloir is thoroughly loose and the second person down is directly beneath whatever the first dislodges",
+       "one rappel in this section uses nearly the full length of a 60 m rope, which does reach"
+      ],
+      "lengthM": 30,
+      "station": "Straight down the couloir on fixed slings."
+     },
+     {
+      "n": 6,
+      "notes": "Final rappel into the Southwest Couloir, from which the descent continues toward North Fork Bridge Creek.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the couloir ends in cliffs and a waterfall band below; exit left onto easier terrain and traverse back into the basin rather than following the fall line, which cliffs out",
+       "the exit ledges are crumbly, and there is still several thousand feet of off-trail ground below before the valley — parties get benighted on it"
+      ],
+      "lengthM": 30,
+      "station": "The final rappel takes you off technical rock into the open couloir, landing on Class 3 ground or snow depending on season."
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_goode_mountain_southwest_couloir",
+   "before": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "A single 60m rope does every station on this descent; a 70m is not required. Roughly 30m rappels.",
+      "notes": "First rappel from the summit ridge, running close to straight down the ridgeline toward Black Tooth Notch.",
+      "anchor": "natural/fixed sling on horn or block",
+      "hazards": [
+       "this rappel is the one repeatedly named for pulling rock down onto the person below",
+       "a doubled 50m rope will not reach the next station"
+      ],
+      "lengthM": 30,
+      "station": "Reached by downclimbing roughly 100 ft from the summit to the first slings. These are the same anchors you climb past on the final pitches up and right — note where they are on the ascent, because they are much harder to spot on the way down."
+     },
+     {
+      "n": 2,
+      "pull": "Extending the rings out from the anchor is specifically recommended here to keep the pull clean.",
+      "notes": "Second rappel, notably traversing (trending skier's right/rappeller's left).",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the sideways line offers the rope many places to catch and is the station most often named in stuck-rope accounts",
+       "enough swing that parties describe hooking a horn on the way across to stop the pendulum"
+      ],
+      "lengthM": 30,
+      "station": "Distinctly traversing, trending skier's right and rappeller's left rather than down the fall line."
+     },
+     {
+      "n": 3,
+      "notes": "Third rappel, also traversing, reaching Black Tooth Notch; from there scramble/simul-climb an exposed 4th-class connecting ledge.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the last few feet often need to be scrambled off rappel; setting an intermediate anchor is optional",
+       "the connecting ledge to the notch is a short loose Class 4 to low-5th traverse with one exposed move, usually simul-climbed or short-roped",
+       "the rope pulls with real drag off the slab at the bottom of this one"
+      ],
+      "lengthM": 30,
+      "station": "The second traversing rappel, ending on or just above the long sidewalk ledge that leads around to Black Tooth Notch. A cairn marks the notch and can be seen on the way up, so note its position before you need it."
+     },
+     {
+      "n": 4,
+      "notes": "First of three further rappels down into the Southwest Couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the next station is out of sight from this one; accounts disagree on whether it lies on a hidden ledge to rappeller's left or straight down at the very end of a 60m rope, so be ready for either before you commit",
+       "some parties skip this station and scramble about 15 m down to the next"
+      ],
+      "lengthM": 30,
+      "station": "Ten to thirty feet down the southwest side of the notch on fixed slings, at the top of the Southwest Couloir. From here the line runs down the fall line, so you are hunting tat rather than a landmark."
+     },
+     {
+      "n": 5,
+      "notes": "Continues down the couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the rock through the couloir is thoroughly loose and the second person down is directly beneath whatever the first dislodges",
+       "one rappel in this section uses nearly the full length of a 60 m rope, which does reach"
+      ],
+      "lengthM": 30,
+      "station": "Straight down the couloir on fixed slings."
+     },
+     {
+      "n": 6,
+      "notes": "Final rappel into the Southwest Couloir, from which the descent continues toward North Fork Bridge Creek.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the couloir ends in cliffs and a waterfall band below; exit left onto easier terrain and traverse back into the basin rather than following the fall line, which cliffs out",
+       "the exit ledges are crumbly, and there is still several thousand feet of off-trail ground below before the valley — parties get benighted on it"
+      ],
+      "lengthM": 30,
+      "station": "The final rappel takes you off technical rock into the open couloir, landing on Class 3 ground or snow depending on season."
+     }
+    ]
+   },
+   "wrote": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "A single 60m rope does every station on this descent; a 70m is not required. Roughly 30m rappels.",
+      "notes": "First rappel from the summit ridge, running close to straight down the ridgeline toward Black Tooth Notch.",
+      "anchor": "natural/fixed sling on horn or block",
+      "hazards": [
+       "this rappel is the one repeatedly named for pulling rock down onto the person below",
+       "a doubled 50m rope will not reach the next station"
+      ],
+      "lengthM": 30,
+      "station": "Reached by downclimbing roughly 100 ft from the summit to the first slings. These are the same anchors you climb past on the final pitches up and right — note where they are on the ascent, because they are much harder to spot on the way down."
+     },
+     {
+      "n": 2,
+      "pull": "Extending the rings out from the anchor is specifically recommended here to keep the pull clean.",
+      "notes": "Second rappel, notably traversing (trending skier's right/rappeller's left).",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the sideways line offers the rope many places to catch and is the station most often named in stuck-rope accounts",
+       "enough swing that parties describe hooking a horn on the way across to stop the pendulum"
+      ],
+      "lengthM": 30,
+      "station": "Distinctly traversing, trending skier's right and rappeller's left rather than down the fall line."
+     },
+     {
+      "n": 3,
+      "notes": "Third rappel, also traversing, reaching Black Tooth Notch; from there scramble/simul-climb an exposed 4th-class connecting ledge.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the last few feet often need to be scrambled off rappel; setting an intermediate anchor is optional",
+       "the connecting ledge to the notch is a short loose Class 4 to low-5th traverse with one exposed move, usually simul-climbed or short-roped",
+       "the rope pulls with real drag off the slab at the bottom of this one"
+      ],
+      "lengthM": 30,
+      "station": "The second traversing rappel, ending on or just above the long sidewalk ledge that leads around to Black Tooth Notch. A cairn marks the notch and can be seen on the way up, so note its position before you need it."
+     },
+     {
+      "n": 4,
+      "notes": "First of three further rappels down into the Southwest Couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the next station is out of sight from this one; it may be on a hidden ledge to rappeller's left or straight down at the very end of a 60 m rope, so be ready for either before you commit",
+       "some parties skip this station and scramble about 15 m down to the next"
+      ],
+      "lengthM": 30,
+      "station": "Ten to thirty feet down the southwest side of the notch on fixed slings, at the top of the Southwest Couloir. From here the line runs down the fall line, so you are hunting tat rather than a landmark."
+     },
+     {
+      "n": 5,
+      "notes": "Continues down the couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the rock through the couloir is thoroughly loose and the second person down is directly beneath whatever the first dislodges",
+       "one rappel in this section uses nearly the full length of a 60 m rope, which does reach"
+      ],
+      "lengthM": 30,
+      "station": "Straight down the couloir on fixed slings."
+     },
+     {
+      "n": 6,
+      "notes": "Final rappel into the Southwest Couloir, from which the descent continues toward North Fork Bridge Creek.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the couloir ends in cliffs and a waterfall band below; exit left onto easier terrain and traverse back into the basin rather than following the fall line, which cliffs out",
+       "the exit ledges are crumbly, and there is still several thousand feet of off-trail ground below before the valley — parties get benighted on it"
+      ],
+      "lengthM": 30,
+      "station": "The final rappel takes you off technical rock into the open couloir, landing on Class 3 ground or snow depending on season."
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_gunrunner",
+   "before": {
+    "descent_text": "The traverse climbs the north faces of the four Gunsight summits and rappels their south sides. From South Peak, a rappel descent leads to the Blue Glacier; the last rappel is free-hanging over a gaping moat onto the glacier, so look for the line that clears it. Check every rappel anchor on the granite thoroughly before trusting it. Parties often finish this descent in darkness. The rappels land on the east side of the range: a party camped below the Blue Glacier walks down to camp, while one based at the Dome-Chickamin col must work south below the peaks, cross the Blizzard-Gunsight col back onto the Chickamin Glacier, and recross the glacier to the col. Allow 3-4 hours, depending on snow and crevasse conditions on the glacier. Carry two ropes for the rappel descent.",
+    "pro_tips": [
+     "Scout the notch between North and Middle peaks before dark to identify crevasse crossings and rappel locations.",
+     "Mark rappel anchors clearly and double-check all anchors before rappelling.",
+     "The dead-end fist crack near North Peak is the only place where aid is necessary; move through it quickly.",
+     "Travel on glaciers in early morning before sun softens snow bridges.",
+     "Use two ropes for rappels to maintain safety margin and enable quick evacuation if needed.",
+     "Coordinate timing to reach major rappel points before darkness; plan for slow descents.",
+     "The five-mile traverse is deceptively long; don't underestimate time needed between peaks."
+    ],
+    "gear": [
+     "Full rock climbing rack (cams, stoppers, hexes)",
+     "Ice axes (2)",
+     "Crampons",
+     "Ice tools (if early season)",
+     "6 quickdraws minimum",
+     "50-60m rope (double recommended)",
+     "Harness",
+     "Helmet",
+     "Belay device",
+     "Prussiks and carabiners",
+     "Slings (various sizes)"
+    ],
+    "rappel_count_note": "The first-ascent party describes climbing the north faces of the four summits and rappelling their south sides, then rappelling from South Peak to the Blue Glacier, but gives no count or rope length for any of it. Expect to find or build your own anchors on the granite, and check every one.",
+    "rope_type": "single dynamic"
+   },
+   "wrote": {
+    "descent_text": "The traverse climbs the north faces of the four Gunsight summits and rappels their south sides. From South Peak, a rappel descent leads to the Blue Glacier; the last rappel is free-hanging over a gaping moat onto the glacier, so look for the line that clears it. Check every rappel anchor on the granite thoroughly before trusting it. Parties often finish this descent in darkness. The rappels land on the east side of the range: a party camped below the Blue Glacier walks down to camp, while one based at the Dome-Chickamin col must work south below the peaks, cross the Blizzard-Gunsight col back onto the Chickamin Glacier, and recross the glacier to the col. Allow 3-4 hours, depending on snow and crevasse conditions on the glacier. The rappels can be done on a single 60 m rope; none is longer than 30 m.",
+    "pro_tips": [
+     "Scout the notch between North and Middle peaks before dark to identify crevasse crossings and rappel locations.",
+     "Mark rappel anchors clearly and double-check all anchors before rappelling.",
+     "The dead-end fist crack near North Peak is the only place where aid is necessary; move through it quickly.",
+     "Travel on glaciers in early morning before sun softens snow bridges.",
+     "A single 60 m rope covers the rappels; many anchors have to be built or replaced, so carry spare cord and slings.",
+     "Coordinate timing to reach major rappel points before darkness; plan for slow descents.",
+     "The five-mile traverse is deceptively long; don't underestimate time needed between peaks."
+    ],
+    "gear": [
+     "Full rock climbing rack (cams, stoppers, hexes)",
+     "Ice axes (2)",
+     "Crampons",
+     "Ice tools (if early season)",
+     "6 quickdraws minimum",
+     "Single 60 m rope",
+     "Harness",
+     "Helmet",
+     "Belay device",
+     "Prussiks and carabiners",
+     "Slings (various sizes)"
+    ],
+    "rappel_count_note": "Climb the north faces of the four summits and rappel their south sides, then rappel from South Peak to the Blue Glacier, all on a single 60 m rope. Expect to find or build your own anchors on the granite, and check every one.",
+    "rope_type": "single"
+   }
+  },
+  {
+   "id": "wa_half_moon_southwest_slopes",
+   "before": {
+    "rappel_count_note": "The top pitch has been descended on a single-rope rappel, and the last rappel from the first-pitch ledge drops straight to the ground. How many stations lie between, and their lengths, are not documented, so plan on stations short enough for one 60 m rope (about 30 m or less) and downclimb the easy ledges where they are not."
+   },
+   "wrote": {
+    "rappel_count_note": "The top pitch has been descended on a single-rope rappel, and the last rappel from the first-pitch ledge drops straight to the ground. The lengths of the stations between are not documented, and it is not established that one 60 m rope reaches them all."
+   }
+  },
+  {
+   "id": "wa_horseshoe_peak_scramble",
+   "before": {
+    "descent_text": "Reverse the approach. From the base of the gully/ledge leading to Horseshoe's summit, scramble about 10 ft of Class 3/4 to a ledge that angles diagonally up the south face to an obvious cleft just below the true summit, exiting on a loose Class 3/4 ledge to the highpoint — a small, roughly one-meter-square notch atop Ripsaw Ridge. There is a solid rock horn on the east side of the notch that serves as the natural rappel anchor (parties also build a small gear anchor from a few cams if a horn sling is absent or worn). One rappel of roughly 100 ft (about 30 m) down the south-face ledge system returns you to the notch/gully below the summit: a 30 m rope reaches close to the bottom, with maybe the last 10 ft needing an easy downclimb, while a 60 m rope (doubled) or a single-strand 60 m lower reaches with rope to spare for a clean single rappel. There is no fixed/bolted hardware here — it's a natural horn and/or gear anchor, so carry a few cams as backup. From the base of the rappel, reverse whichever approach line was used: descend the loose gully/ledge back into Horseshoe Basin, re-cross the ~6,600-ft snowfield, and either regain Sahale Peak's ridge and the Sahale Arm Trail back to Cascade Pass, or climb back out of Pelton Basin over Cascade Pass to the trailhead. Loose, exposed rock on the summit ledges is the main descent hazard (helmet recommended, and manage rope carefully to avoid dislodging blocks); the long snow/scree/slab travel back to camp or the trailhead is otherwise straightforward but sustained.",
+    "pitch_detail": [
+     {
+      "kind": "section",
+      "grade": "Class 3",
+      "notes": "From the stance in Horseshoe Basin, gain the snowfield at the base of the peak, then work left across scree and scramble easy blocky ground before dropping into a gully and following it up to the crest of the ridge linking Horseshoe with the Lick of Flame. Two variations of this section are described and both go at 3rd class; the terrain is loose throughout, so parties should stay off one another's fall line and avoid stacking up in the gully. Early in the season the snowfield at the base can be firm enough to want crampons as well as an axe.",
+      "pitch": "Snowfield and scree to the ridge crest"
+     },
+     {
+      "grade": "5.2",
+      "notes": "The full summit ramp climbed as one continuous roped pitch; begins as 3rd-class scrambling and steepens to 5.2 in the final section just below the top; belay/anchor at a horn on the summit. From the crest a narrow ramp leads up and climbers' left toward the summit. It begins as exposed 3rd-class ledge travel on scree-covered rock with a long drop below; the ramp is the only reasonable line to the top, and stepping off it puts you on steeper broken ground. Route-finding trap: the historical Horseshoe is the twin-spired formation with the U-shaped notch on Ripsaw Ridge, and neighbouring towers on the same ridge look plausible from below. The ramp turns 5th class just under the top, a short steep move gains the roughly metre-square notch that is the summit. It is an easy Grade II, 5.2, usually climbed as a single pitch of about 100 ft; a 60 m rope and a light rack of cams protect it, with an anchor built at the base of the step. Aged webbing has been found on the summit and parties commonly make one single-rope rappel back down the ledge before reversing the scramble. This is a long day to carry a rope for a few metres of 5th class, but the exposure at the step is real and the rock is only moderately trustworthy.",
+      "pitch": "1",
+      "lengthM": 30
+     }
+    ],
+    "rope_type": "optional single"
+   },
+   "wrote": {
+    "descent_text": "Reverse the approach. From the base of the gully/ledge leading to Horseshoe's summit, scramble about 10 ft of Class 3/4 to a ledge that angles diagonally up the south face to an obvious cleft just below the true summit, exiting on a loose Class 3/4 ledge to the highpoint — a small, roughly one-meter-square notch atop Ripsaw Ridge. There is a solid rock horn on the east side of the notch that serves as the natural rappel anchor (parties also build a small gear anchor from a few cams if a horn sling is absent or worn). Rappel back down the south-face ledge to the notch below the summit: with a 30 m rope this is more of a roped walk backwards down the ledge, with maybe the last 10 ft an easy downclimb, while a 60 m rope reaches all the way to the gully below. There is no fixed/bolted hardware here — it's a natural horn and/or gear anchor, so carry a few cams as backup. From the base of the rappel, reverse whichever approach line was used: descend the loose gully/ledge back into Horseshoe Basin, re-cross the ~6,600-ft snowfield, and either regain Sahale Peak's ridge and the Sahale Arm Trail back to Cascade Pass, or climb back out of Pelton Basin over Cascade Pass to the trailhead. Loose, exposed rock on the summit ledges is the main descent hazard (helmet recommended, and manage rope carefully to avoid dislodging blocks); the long snow/scree/slab travel back to camp or the trailhead is otherwise straightforward but sustained.",
+    "pitch_detail": [
+     {
+      "kind": "section",
+      "grade": "Class 3",
+      "notes": "From the stance in Horseshoe Basin, gain the snowfield at the base of the peak, then work left across scree and scramble easy blocky ground before dropping into a gully and following it up to the crest of the ridge linking Horseshoe with the Lick of Flame. Two variations of this section are described and both go at 3rd class; the terrain is loose throughout, so parties should stay off one another's fall line and avoid stacking up in the gully. Early in the season the snowfield at the base can be firm enough to want crampons as well as an axe.",
+      "pitch": "Snowfield and scree to the ridge crest"
+     },
+     {
+      "grade": "5.2",
+      "notes": "The full summit ramp climbed as one continuous roped pitch; begins as 3rd-class scrambling and steepens to 5.2 in the final section just below the top; belay/anchor at a horn on the summit. From the crest a narrow ramp leads up and climbers' left toward the summit. It begins as exposed 3rd-class ledge travel on scree-covered rock with a long drop below; the ramp is the only reasonable line to the top, and stepping off it puts you on steeper broken ground. Route-finding trap: the historical Horseshoe is the twin-spired formation with the U-shaped notch on Ripsaw Ridge, and neighbouring towers on the same ridge look plausible from below. The ramp turns 5th class just under the top, a short steep move gains the roughly metre-square notch that is the summit. It is an easy Grade II, 5.2, usually climbed as a single pitch of about 100 ft; a rope and a light rack of cams protect it, with an anchor built at the base of the step. Aged webbing has been found on the summit and parties commonly make one single-rope rappel back down the ledge before reversing the scramble. This is a long day to carry a rope for a few metres of 5th class, but the exposure at the step is real and the rock is only moderately trustworthy.",
+      "pitch": "1",
+      "lengthM": 30
+     }
+    ],
+    "rope_type": "single"
+   }
+  },
+  {
+   "id": "wa_hourglass_gully_winter",
+   "before": {
+    "gear": [
+     "Ice axe",
+     "Crampons",
+     "Helmet",
+     "2×30m ropes",
+     "Rappel device (ATC)",
+     "Slings for tree anchors",
+     "Pickets/deadman (optional snow anchor)",
+     "Quickdraws (2-3)",
+     "Carabiners (6-8)",
+     "Prussik cord"
+    ],
+    "descent": "Descend via the same route. The East Ridge section is often rappelled on descent, requiring two 30-meter ropes to navigate the steep, forested terrain. Climbers typically boot-ski or downclimb the Hourglass Gully in spring snow conditions, with small wet slides common. The final descent returns via the Lake Serene trail.",
+    "descent_text": "The descent mirrors the ascent route but is significantly more technical. On the upper East Ridge, climbers set up two 30-meter rappels using existing rap slings in trees. Descending the Hourglass Gully in spring conditions often involves boot-skiing down 40-50 degree slopes with small wet slides. The steep constriction requires careful down-climbing or short rappels. The ridge traverse back to the lake saddle is exposed with 1,000-foot drops to the northeast side. Return to Lake Serene via the approach slope and descend the 4.1-mile trail by headlamp if a very early start was not made. Two 30 m (about 100 ft) ropes are used for single-rope rappels, doubled for security, with dynamic belay anchors or pickets at the rap stations. Two 30 m (about 100 ft) ropes are needed for the rappels.",
+    "pitch_detail": [
+     {
+      "grade": "Class 2 hiking",
+      "notes": "4.1 miles, 2,000 ft gain, well-maintained trail through forest, may be snow-covered in early season requiring microspikes",
+      "pitch": "Approach via Lake Serene trail"
+     },
+     {
+      "grade": "Class 2-3 snow/scramble",
+      "notes": "Rough terrain: ascend right (west) around Lake Serene, cross avalanche debris and old snow, navigate through trees and brush to reach saddle",
+      "pitch": "Approach slope to East Ridge saddle"
+     },
+     {
+      "grade": "Class 4-5, low 5th",
+      "notes": "Steep brushy ridge with intermittent cliffs, approximately 500-600 ft; crux of ridge; dense brush in summer, snow-covered in winter/spring",
+      "pitch": "East Ridge lower section"
+     },
+     {
+      "grade": "AI 2-3 (WI 2-3 in ice conditions)",
+      "notes": "Short steep rock/snow section, approximately 40-60 feet, sometimes snow-covered, sometimes wet rock depending on season; rappel station at top",
+      "pitch": "East Ridge crux: 60-degree pitch"
+     },
+     {
+      "grade": "Class 3-4 snow, 40-45 degrees",
+      "notes": "Approximately 300-400 ft gain, consistent 40-45 degree snow slope; avalanche terrain; wide and open",
+      "pitch": "Hourglass Gully lower section"
+     },
+     {
+      "grade": "Class 4-5, WI 2-3, 45-60 degrees",
+      "notes": "The route narrows dramatically and steepens to 45-60 degrees; sections approach near-vertical ice exit; technical climbing or chopping/step-cutting; approximately 200-300 ft; crux of the entire route",
+      "pitch": "Hourglass Gully constriction"
+     },
+     {
+      "grade": "Class 3 snow, 35-40 degrees",
+      "notes": "Exit gully onto upper ridge, 150-200 ft of moderate snow slope, less technical than constriction but still steep and exposed",
+      "pitch": "Hourglass Gully upper section to ridge"
+     },
+     {
+      "grade": "Class 3-4, exposed",
+      "notes": "Final 100-150 ft to summit, knife-edged on exposed ridge with 1,000-foot drops to NE; cornices possible; grand exposure",
+      "pitch": "Summit ridge traverse"
+     },
+     {
+      "grade": "Class 3-4 rappel",
+      "notes": "First rappel from anchors at top of crux pitch, 30m × 2 ropes; descent of steep snow/ice",
+      "pitch": "Descent: Upper ridge to gully"
+     },
+     {
+      "grade": "Class 3 boot-skiing/downclimbing",
+      "notes": "Descend gully via boot-skiing or careful downclimbing; small wet slides common in spring; 400-600 ft descent",
+      "pitch": "Descent: Hourglass Gully"
+     },
+     {
+      "grade": "Class 3-4 rappel or downclimb",
+      "notes": "Final rappel(s) or downclimbing through forested ridge section back to saddle; use existing slings on trees for anchors; 500-600 ft",
+      "pitch": "Descent: Lower ridge to saddle"
+     },
+     {
+      "grade": "Class 2-3 downclimbing/skiing",
+      "notes": "Descend rocky/snowy slope back to lake; may be icy; caution for avalanche terrain",
+      "pitch": "Descent: Approach slope to Lake Serene"
+     }
+    ],
+    "rope_type": "double ropes"
+   },
+   "wrote": {
+    "gear": [
+     "Ice axe",
+     "Crampons",
+     "Helmet",
+     "One 60 m rope (or two 30 m ropes)",
+     "Rappel device (ATC)",
+     "Slings for tree anchors",
+     "Pickets/deadman (optional snow anchor)",
+     "Quickdraws (2-3)",
+     "Carabiners (6-8)",
+     "Prussik cord"
+    ],
+    "descent": "Descend via the same route. The East Ridge section is often rappelled on descent, on one 60 m rope or two 30 m ropes, through steep, forested terrain. Climbers typically boot-ski or downclimb the Hourglass Gully in spring snow conditions, with small wet slides common. The final descent returns via the Lake Serene trail.",
+    "descent_text": "The descent mirrors the ascent route but is significantly more technical. On the upper East Ridge, climbers set up two 30-meter rappels using existing rap slings in trees. Descending the Hourglass Gully in spring conditions often involves boot-skiing down 40-50 degree slopes with small wet slides. The steep constriction requires careful down-climbing or short rappels. The ridge traverse back to the lake saddle is exposed with 1,000-foot drops to the northeast side. Return to Lake Serene via the approach slope and descend the 4.1-mile trail by headlamp if a very early start was not made. A single 60 m rope, or two 30 m ropes, serves for the rappels, with dynamic belay anchors or pickets at the rap stations. A shorter rope, at least 30 m, also works if you downclimb where it runs out.",
+    "pitch_detail": [
+     {
+      "grade": "Class 2 hiking",
+      "notes": "4.1 miles, 2,000 ft gain, well-maintained trail through forest, may be snow-covered in early season requiring microspikes",
+      "pitch": "Approach via Lake Serene trail"
+     },
+     {
+      "grade": "Class 2-3 snow/scramble",
+      "notes": "Rough terrain: ascend right (west) around Lake Serene, cross avalanche debris and old snow, navigate through trees and brush to reach saddle",
+      "pitch": "Approach slope to East Ridge saddle"
+     },
+     {
+      "grade": "Class 4-5, low 5th",
+      "notes": "Steep brushy ridge with intermittent cliffs, approximately 500-600 ft; crux of ridge; dense brush in summer, snow-covered in winter/spring",
+      "pitch": "East Ridge lower section"
+     },
+     {
+      "grade": "AI 2-3 (WI 2-3 in ice conditions)",
+      "notes": "Short steep rock/snow section, approximately 40-60 feet, sometimes snow-covered, sometimes wet rock depending on season; rappel station at top",
+      "pitch": "East Ridge crux: 60-degree pitch"
+     },
+     {
+      "grade": "Class 3-4 snow, 40-45 degrees",
+      "notes": "Approximately 300-400 ft gain, consistent 40-45 degree snow slope; avalanche terrain; wide and open",
+      "pitch": "Hourglass Gully lower section"
+     },
+     {
+      "grade": "Class 4-5, WI 2-3, 45-60 degrees",
+      "notes": "The route narrows dramatically and steepens to 45-60 degrees; sections approach near-vertical ice exit; technical climbing or chopping/step-cutting; approximately 200-300 ft; crux of the entire route",
+      "pitch": "Hourglass Gully constriction"
+     },
+     {
+      "grade": "Class 3 snow, 35-40 degrees",
+      "notes": "Exit gully onto upper ridge, 150-200 ft of moderate snow slope, less technical than constriction but still steep and exposed",
+      "pitch": "Hourglass Gully upper section to ridge"
+     },
+     {
+      "grade": "Class 3-4, exposed",
+      "notes": "Final 100-150 ft to summit, knife-edged on exposed ridge with 1,000-foot drops to NE; cornices possible; grand exposure",
+      "pitch": "Summit ridge traverse"
+     },
+     {
+      "grade": "Class 3-4 rappel",
+      "notes": "First rappel from anchors at top of crux pitch, on one 60 m rope or two 30 m ropes; descent of steep snow/ice",
+      "pitch": "Descent: Upper ridge to gully"
+     },
+     {
+      "grade": "Class 3 boot-skiing/downclimbing",
+      "notes": "Descend gully via boot-skiing or careful downclimbing; small wet slides common in spring; 400-600 ft descent",
+      "pitch": "Descent: Hourglass Gully"
+     },
+     {
+      "grade": "Class 3-4 rappel or downclimb",
+      "notes": "Final rappel(s) or downclimbing through forested ridge section back to saddle; use existing slings on trees for anchors; 500-600 ft",
+      "pitch": "Descent: Lower ridge to saddle"
+     },
+     {
+      "grade": "Class 2-3 downclimbing/skiing",
+      "notes": "Descend rocky/snowy slope back to lake; may be icy; caution for avalanche terrain",
+      "pitch": "Descent: Approach slope to Lake Serene"
+     }
+    ],
+    "rope_type": "single"
+   }
+  },
+  {
+   "id": "wa_johannesburg_mountain_northeast_buttress",
+   "before": {
+    "gear": [
+     "single to double rack of cams to 3 inches",
+     "set of nuts",
+     "alpine draws",
+     "two ropes",
+     "ice axe and crampons",
+     "helmet"
+    ],
+    "what_to_bring": [
+     "helmet",
+     "rock shoes and approach shoes",
+     "ice axe and crampons",
+     "two ropes",
+     "single to double rack plus nuts",
+     "bivy gear",
+     "ample water and food",
+     "headlamp",
+     "satellite communicator"
+    ],
+    "descent_text": "Descend via the long East Ridge, not a walk-off — it is a sustained, loose, exposed ridge traverse in its own right. From the summit, work east along the ridge, connecting loose 3rd/4th-class ledges roughly 75 ft below the actual crest to bypass a series of gendarmes. As the ridge steepens into more of a buttress dropping toward the C-J col (the saddle between Johannesburg and Cascade Peak), you have two options: rappel a series of anchors along the crest, or downclimb a loose gully just to climber's right of the rap line. Most parties rappel this section — parties describe on the order of 6–8 raps to reach the col (one recent party made two full 60m raps in a gully with natural rock anchors partway and atop the gully; another describes roughly 7 shorter raps off slings/tat on the crest), so bring a 60m rope and a small rack of slings/cord for building or backing up anchors — these are natural anchors (horns, blocks, sometimes fixed webbing) rather than bolted stations, and existing tat should be inspected before trusting it. From the C-J col, the standard descent (locally called \"Doug's Direct\") traverses beneath the Triplets buttress, sidehills across steep meadows, climbs to the north ridge of Mixup Peak, drops via 3rd/4th-class slabs and blocks to the Cache Glacier, then follows a climber's trail along Mixup Arm back down toward the Cascade Pass Trail and the road — roughly 5 hours from the col to the car. Watch for loose rock throughout the ridge and gully sections, and for the same cold Cascade River ford on the final approach back to the trailhead. Bring two ropes for the rappels."
+   },
+   "wrote": {
+    "gear": [
+     "single to double rack of cams to 3 inches",
+     "set of nuts",
+     "alpine draws",
+     "one 60 m rope",
+     "ice axe and crampons",
+     "helmet"
+    ],
+    "what_to_bring": [
+     "helmet",
+     "rock shoes and approach shoes",
+     "ice axe and crampons",
+     "one 60 m rope",
+     "single to double rack plus nuts",
+     "bivy gear",
+     "ample water and food",
+     "headlamp",
+     "satellite communicator"
+    ],
+    "descent_text": "Descend via the long East Ridge, not a walk-off — it is a sustained, loose, exposed ridge traverse in its own right. From the summit, work east along the ridge, connecting loose 3rd/4th-class ledges roughly 75 ft below the actual crest to bypass a series of gendarmes. As the ridge steepens into more of a buttress dropping toward the C-J col (the saddle between Johannesburg and Cascade Peak), you have two options: rappel a series of anchors along the crest, or downclimb a loose gully just to climber's right of the rap line. Most parties rappel this section — parties describe on the order of 6–8 raps to reach the col (one recent party made two full 60m raps in a gully with natural rock anchors partway and atop the gully; another describes roughly 7 shorter raps off slings/tat on the crest), so bring a 60m rope and a small rack of slings/cord for building or backing up anchors — these are natural anchors (horns, blocks, sometimes fixed webbing) rather than bolted stations, and existing tat should be inspected before trusting it. From the C-J col, the standard descent (locally called \"Doug's Direct\") traverses beneath the Triplets buttress, sidehills across steep meadows, climbs to the north ridge of Mixup Peak, drops via 3rd/4th-class slabs and blocks to the Cache Glacier, then follows a climber's trail along Mixup Arm back down toward the Cascade Pass Trail and the road — roughly 5 hours from the col to the car. Watch for loose rock throughout the ridge and gully sections, and for the same cold Cascade River ford on the final approach back to the trailhead. One 60 m rope is enough for the rappels."
+   }
+  },
+  {
+   "id": "wa_junior_s_farm",
+   "before": {
+    "rappel_count_note": "Seven or more rappels on a 60 m rope (one fewer on a 70 m): first down the climbing line to where the descent diverges, then five on a dedicated rappel route to the ground. A single 60 m rope does the whole thing provided you use every anchor station - below the divergence you must not skip anchors or try to link rappels on a 60 or a 70, and parties confirm the last two are only just within reach of a 60. A 70 m buys exactly one thing: it links the top two rappels into a single rope-stretching 35 m shot and skips a semi-hanging belay. It does not let you skip anything lower. Note a numbering discrepancy that is not a disagreement about the route: the current numbering puts the divergence at the bottom of pitch 8 while an older numbering says the bottom of pitch 6 - the same spot, counted with and without the traverse pitches. A walk-off exists from the top of pitch 4 by way of a fixed line, but is not recommended in climbing shoes.",
+    "gear": [
+     "Quickdraws (10-15)",
+     "Sling set (60cm, 120cm)",
+     "Climbing nuts (BD.3-3 carabiners recommended)",
+     "Single rope 60-70m (consider double rope for rappels)",
+     "Harness",
+     "Belay device",
+     "Helmet",
+     "Chalk bag",
+     "Approach shoes or boots",
+     "Headlamp (emergency)",
+     "First aid kit"
+    ],
+    "rope_note": "Published descriptions list this as an 8-pitch Sport/Alpine route at Tyler Peak Crags (The Full Montey); a 70m rope suits typical Olympic Peninsula sport-alpine pitch lengths, though exact pitch lengths weren't published."
+   },
+   "wrote": {
+    "rappel_count_note": "Seven or more rappels on a 60 m rope (one fewer on a 70 m): first down the climbing line to where the descent diverges, then five on a dedicated rappel route to the ground. A single 60 m rope does the whole thing provided you use every anchor station - below the divergence you must not skip anchors or try to link rappels on a 60 or a 70; some anchors are only just within reach of a 60 m rope. A 70 m buys exactly one thing: it links the top two rappels into a single rope-stretching 35 m shot and skips a semi-hanging belay. It does not let you skip anything lower. Note a numbering discrepancy that is not a disagreement about the route: the current numbering puts the divergence at the bottom of pitch 8 while an older numbering says the bottom of pitch 6 - the same spot, counted with and without the traverse pitches. A walk-off exists from the top of pitch 4 by way of a fixed line, but is not recommended in climbing shoes.",
+    "gear": [
+     "Quickdraws (10-15)",
+     "Sling set (60cm, 120cm)",
+     "Climbing nuts (BD.3-3 carabiners recommended)",
+     "Single rope 60-70m",
+     "Harness",
+     "Belay device",
+     "Helmet",
+     "Chalk bag",
+     "Approach shoes or boots",
+     "Headlamp (emergency)",
+     "First aid kit"
+    ],
+    "rope_note": "Published descriptions list this as an 8-pitch Sport/Alpine route at Tyler Peak Crags (The Full Montey); a 60 m rope is enough if every anchor station is used, and a 70 m gives some spare length."
+   }
+  },
+  {
+   "id": "wa_labor_pains",
+   "before": {
+    "what_to_bring": [
+     "Single rope (double-rope rappels on descent)",
+     "Approach shoes for the trail/scramble"
+    ]
+   },
+   "wrote": {
+    "what_to_bring": [
+     "Single rope for the descent (two ropes to retreat from high on the route)",
+     "Approach shoes for the trail/scramble"
+    ]
+   }
+  },
+  {
+   "id": "wa_lane_peak_r1",
+   "before": {
+    "rope_note": "30m sufficient for the ascent if comfortable with running belays/simul-climbing on the couloir, but too short for the rappel descent, which needs two ropes; many parties still bring a standard 60m single for flexibility.",
+    "gear": [
+     "Ice axe — a single tool is standard; carrying a second is worth it if the ~20 ft-wide, ~45° narrows are icy that day",
+     "Crampons — firm morning neve is the typical condition",
+     "2-4 pickets and a couple of short ice screws — placed sparingly in the narrows; in good neve many parties place only one picket, or none",
+     "Small rock rack (nuts, small cams, a tricam or two) — the couloir doesn't take gear bigger than ~2 in, and the flanking rock fills in where snow runs thin",
+     "30-60m rope — a 30m is enough for a running belay/simul-climbing on the way up, but rappelling the couloir needs two ropes; some experienced parties solo it in good conditions",
+     "Helmet — narrow couloir funnels rock and ice fall"
+    ],
+    "detailed_rack": "A rope (30-60 m for a running belay; two ropes to rappel the couloir), 2-4 pickets and a couple of short ice screws placed sparingly in the narrows — in good neve many parties place one picket or none — plus a small rock rack (nuts, small cams to about 2 in, a tricam or two) for the flanking rock and belays."
+   },
+   "wrote": {
+    "rope_note": "30m sufficient for the ascent if comfortable with running belays/simul-climbing on the couloir, but too short for the rappel descent, which takes two ropes unless deep snow lets a single 70 m rope reach; many parties still bring a standard 60m single for flexibility.",
+    "gear": [
+     "Ice axe — a single tool is standard; carrying a second is worth it if the ~20 ft-wide, ~45° narrows are icy that day",
+     "Crampons — firm morning neve is the typical condition",
+     "2-4 pickets and a couple of short ice screws — placed sparingly in the narrows; in good neve many parties place only one picket, or none",
+     "Small rock rack (nuts, small cams, a tricam or two) — the couloir doesn't take gear bigger than ~2 in, and the flanking rock fills in where snow runs thin",
+     "30-60m rope — a 30m is enough for a running belay/simul-climbing on the way up, but rappelling the couloir takes two ropes unless deep snow lets a single 70 m rope reach; some experienced parties solo it in good conditions",
+     "Helmet — narrow couloir funnels rock and ice fall"
+    ],
+    "detailed_rack": "A rope (30-60 m for a running belay; two ropes to rappel the couloir, or a single 70 m in high snow), 2-4 pickets and a couple of short ice screws placed sparingly in the narrows — in good neve many parties place one picket or none — plus a small rock rack (nuts, small cams to about 2 in, a tricam or two) for the flanking rock and belays."
+   }
+  },
+  {
+   "id": "wa_lane_peak_r3",
+   "before": {
+    "rappels": "One roughly 100+ ft rappel from the ridge top into the adjacent Zipper couloir, made on the way up and best done on a single 70 m rope; on the descent, a rappel from a tree just below the summit is used unless the snow allows downclimbing",
+    "rappel_detail": [
+     {
+      "n": 1,
+      "notes": "Made on the ascent, not the descent: a rappel of 100+ ft into the adjacent Zipper couloir. A single 70 m rope folded in half allows some downclimbing on moderate snow first.",
+      "anchor": "not described; bring slings",
+      "lengthM": null,
+      "station": "The ridge top between Lover's Lane and the Zipper couloir, reached on the way up."
+     },
+     {
+      "n": 2,
+      "notes": "Rappel from the tree unless the snow is good enough to downclimb, then plunge-step toward the Lane-Denman saddle and descend the steep gully on its far left side.",
+      "anchor": "a big tree just under the summit",
+      "lengthM": null,
+      "station": "Just below the summit, on the descent."
+     }
+    ],
+    "rappel_count_note": "Two rappels in all: one of 100+ ft into the Zipper couloir on the way up, and one from a tree just below the summit on the way down, which good snow lets parties skip. A single 70 m rope is the one to carry for the first rappel, since a 60 m rope folded in half falls short of 100+ ft; moderate snow lets a party downclimb part of it first.",
+    "descent_text": "From the summit, downclimb to a large tree a few feet below it and rappel from the tree unless the snow is good enough to downclimb. Then plunge-step down moderate slopes toward the Lane–Denman saddle; at the saddle, go to its far left side and descend a steep gully, then retrace the approach. The 100+ ft rappel from the ridge top into the adjacent Zipper couloir (best on a single 70 m rope, which allows some downclimbing on moderate snow first) is part of the ascent, not the descent."
+   },
+   "wrote": {
+    "rappels": "One roughly 100+ ft rappel from the ridge top into the adjacent Zipper couloir, made on the way up; a single 70 m rope reaches only when the snow is high; on the descent, a rappel from a tree just below the summit is used unless the snow allows downclimbing",
+    "rappel_detail": [
+     {
+      "n": 1,
+      "notes": "Made on the ascent, not the descent: a rappel of 100+ ft into the adjacent Zipper couloir. A single 70 m rope folded in half may reach when the snow is high, with some downclimbing on moderate snow.",
+      "anchor": "not described; bring slings",
+      "lengthM": null,
+      "station": "The ridge top between Lover's Lane and the Zipper couloir, reached on the way up."
+     },
+     {
+      "n": 2,
+      "notes": "Rappel from the tree unless the snow is good enough to downclimb, then plunge-step toward the Lane-Denman saddle and descend the steep gully on its far left side.",
+      "anchor": "a big tree just under the summit",
+      "lengthM": null,
+      "station": "Just below the summit, on the descent."
+     }
+    ],
+    "rappel_count_note": "Two rappels in all: one of 100+ ft into the Zipper couloir on the way up, and one from a tree just below the summit on the way down, which good snow lets parties skip. On a single rope the first rappel needs a 70 m and high snow to reach, with some downclimbing, and a 60 m rope folded in half falls short of 100+ ft; moderate snow lets a party downclimb part of it first.",
+    "descent_text": "From the summit, downclimb to a large tree a few feet below it and rappel from the tree unless the snow is good enough to downclimb. Then plunge-step down moderate slopes toward the Lane–Denman saddle; at the saddle, go to its far left side and descend a steep gully, then retrace the approach. The 100+ ft rappel from the ridge top into the adjacent Zipper couloir (usually done on two ropes; a single 70 m rope may reach when the snow is high, with some downclimbing on moderate snow) is part of the ascent, not the descent."
+   }
+  },
+  {
+   "id": "wa_liberty_and_injustice_for_all",
+   "before": {
+    "rack": [
+     "A few stoppers",
+     "14 alpine quickdraws",
+     "Single 60 m rope."
+    ],
+    "descent_text": "Rappel the route from the two-bolt anchors with fixed biners; the descent is straightforward. From the top of pitch 5, where the route joins the top of pitch 7 on Thin Red Line, rappel to the pitch-4 anchor and then to pitch 3, and continue down through the pitch-1 anchor to the ground. Rappel lengths are not published, so check that your single rope reaches the next station before committing. Parties who stop after pitch 3 start the descent from that anchor. Alternatively, continue climbing on Thin Red Line from the top of pitch 5. Bring two ropes to rappel the route."
+   },
+   "wrote": {
+    "rack": [
+     "A few stoppers",
+     "14 alpine quickdraws",
+     "Two ropes to rappel the route."
+    ],
+    "descent_text": "Rappel the route from the two-bolt anchors with fixed biners; the descent is straightforward. From the top of pitch 5, where the route joins the top of pitch 7 on Thin Red Line, rappel to the pitch-4 anchor and then to pitch 3, and continue down through the pitch-1 anchor to the ground. Rappel lengths are not known, so check that your ropes reach the next station before committing. Parties who stop after pitch 3 start the descent from that anchor. Alternatively, continue climbing on Thin Red Line from the top of pitch 5. Bring two ropes to rappel the route."
+   }
+  },
+  {
+   "id": "wa_liberty_bell_independence_route",
+   "before": {
+    "rappel_count_note": "This route finishes on Liberty Bell and takes the standard descent. Three rappels on a single 60 m rope, which is the rope this route recommends and the configuration these three stations describe. The count of two comes from the same station set rather than a different one: the first rappel, off the trees, is optional and replaces a downclimb of the ridge and the 5.6 boulder problem, so a party that downclimbs that section starts at the second station and reaches the ground in two single-rope rappels. Accounts recording two and accounts recording three are describing the same anchors. The two lower rappels are reported at about 25 m each, and a single 60 m rope reaches the first ledge with room to spare. This is the standard descent line shared with the East Face and Northwest Face routes. Parties who stop at the top of pitch 8 can instead rappel the route itself on a single 70 m rope."
+   },
+   "wrote": {
+    "rappel_count_note": "This route finishes on Liberty Bell and takes the standard descent. Three rappels on a single 60 m rope from the summit, which is the descent these three stations describe; rappelling the route itself calls for a 70 m. The count of two comes from the same station set rather than a different one: the first rappel, off the trees, is optional and replaces a downclimb of the ridge and the 5.6 boulder problem, so a party that downclimbs that section starts at the second station and reaches the ground in two single-rope rappels. Accounts recording two and accounts recording three are describing the same anchors. The two lower rappels are reported at about 25 m each, and a single 60 m rope reaches the first ledge with room to spare. This is the standard descent line shared with the East Face and Northwest Face routes. Parties who stop at the top of pitch 8 can instead rappel the route itself on a single 70 m rope."
+   }
+  },
+  {
+   "id": "wa_liberty_bell_serpentine_crack",
+   "before": {
+    "gear": [
+     "Cams: doubles from small sizes through #3 — trip reports call for doubling up through hand sizes",
+     "One #4 cam for the bulge on the second pitch",
+     "A full set of nuts",
+     "Two ropes — the standard Beckey Route descent needs a double-rope rappel to reach the Liberty Bell-Concord notch",
+     "Watch the pull below the second rappel station: ropes have caught on blocks there",
+     "Helmet"
+    ]
+   },
+   "wrote": {
+    "gear": [
+     "Cams: doubles from small sizes through #3 — trip reports call for doubling up through hand sizes",
+     "One #4 cam for the bulge on the second pitch",
+     "A full set of nuts",
+     "One 60 m rope — the standard Beckey Route descent can be done on single-rope rappels all the way to the Liberty Bell-Concord notch",
+     "Watch the pull below the second rappel station: ropes have caught on blocks there",
+     "Helmet"
+    ]
+   }
+  }
+ ]
+}

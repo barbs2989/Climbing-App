@@ -1,0 +1,158 @@
+[
+ {
+  "id": "wa_ragged_ridge",
+  "answer": "rule B: The gear line asks for a rope without the 30 m length, which stood against the 60 m in the header and rack and had no backing.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "30m rope for glacier travel/short technical sections",
+    "replace": "Rope for glacier travel/short technical sections"
+   }
+  ]
+ },
+ {
+  "id": "wa_sahale_mountain_r1",
+  "answer": "rule A: The descent text now asks for a 60 m rope for the summit block rappel and says a 30 m rope may come up short.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "a single 30m rope is generally sufficient for this short rappel, though confident parties without rope sometimes downclimb the class 3-4 moves in reverse instead.",
+    "replace": "bring a 60 m rope for this rappel; a 30 m rope reaches only 15 m doubled and may come up short. Confident parties without a rope sometimes downclimb the class 3-4 moves in reverse instead."
+   }
+  ]
+ },
+ {
+  "id": "wa_sinister_peak_southwest_route",
+  "answer": "rule D: left: research rests on one source, and no quoted source contradicts the stored 50 m wording.",
+  "confidence": "none",
+  "edits": []
+ },
+ {
+  "id": "wa_smears_jugs_and_rock_roll",
+  "answer": "rule B: The rack lines no longer ask for two 60 m ropes, which stood against the one-rope wording elsewhere and had no backing.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rack",
+    "find": "Two 60m ropes (or set as top-rope)",
+    "replace": "Rope (or set as top-rope)"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "For top-rope setup: two 60m ropes or two shorter ropes (single rope climbing via natural anchor).",
+    "replace": "For top-rope setup: a rope (single rope climbing via natural anchor)."
+   }
+  ]
+ },
+ {
+  "id": "wa_south_face_5",
+  "answer": "rule A: Every field now asks for a single 70 m rope, and the descent line says a 60 m can come up short on the last rappel.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "About 14 rappels on a single 60-70 m rope:",
+    "replace": "About 14 rappels on a single 70 m rope:"
+   },
+   {
+    "field": "rappel_detail",
+    "find": "West Ridge rappel 1 of 5 on a single 60-70 m rope.",
+    "replace": "West Ridge rappel 1 of 5 on a single 70 m rope."
+   },
+   {
+    "field": "rappel_detail",
+    "find": "West Ridge rappel 2 of 5 on a single 60-70 m rope.",
+    "replace": "West Ridge rappel 2 of 5 on a single 70 m rope."
+   },
+   {
+    "field": "rappel_detail",
+    "find": "West Ridge rappel 3 of 5 on a single 60-70 m rope.",
+    "replace": "West Ridge rappel 3 of 5 on a single 70 m rope."
+   },
+   {
+    "field": "rappel_detail",
+    "find": "West Ridge rappel 4 of 5 on a single 60-70 m rope.",
+    "replace": "West Ridge rappel 4 of 5 on a single 70 m rope."
+   },
+   {
+    "field": "rappel_detail",
+    "find": "West Ridge rappel 5 of 5 on a single 60-70 m rope.",
+    "replace": "West Ridge rappel 5 of 5 on a single 70 m rope."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "Counted for one 60-70 m rope, which is what most parties now carry:",
+    "replace": "Counted for one 70 m rope:"
+   },
+   {
+    "field": "descent",
+    "find": "about 14 rappels on a single 60-70 m rope.",
+    "replace": "about 14 rappels on a single 70 m rope; a 60 m can come up short on the last rappel to the glacier."
+   }
+  ]
+ },
+ {
+  "id": "wa_south_ridge",
+  "answer": "rule B: The gear line asks for a rope without the 50 m length, which could not cover the 35 m first rappel and had no backing.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "Rope (50m+)",
+    "replace": "Rope"
+   }
+  ]
+ },
+ {
+  "id": "wa_spontaneous_distraction",
+  "answer": "rule A: Every field now warns that a 70 m rope does not reach from the trees above pitch 3 and that an intermediate station or another way down is needed.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_note",
+    "find": "One 70m rope is sufficient to rappel the entire route.",
+    "replace": "A 70 m rope rappels pitches 1 and 2 but does not reach from the trees above pitch 3, so that rappel needs an intermediate station or another way down."
+   },
+   {
+    "field": "pro_tips",
+    "find": "A single 70m rope is sufficient for the rappel descent.",
+    "replace": "A single 70 m rope does not reach from the trees above pitch 3, so plan on an intermediate station or another way down there."
+   },
+   {
+    "field": "descent",
+    "find": "a single 70m rope is sufficient.",
+    "replace": "a single 70 m rope comes up short from the trees above pitch 3, so plan on an intermediate station or another way down there."
+   },
+   {
+    "field": "descent_text",
+    "find": "The whole route can be rappelled on a single 70 m (230 ft) rope.",
+    "replace": "Do not count on a single 70 m (230 ft) rope to clear pitch 3 in one rappel."
+   }
+  ]
+ },
+ {
+  "id": "wa_the_horn_scramble",
+  "answer": "rule B: The header no longer shows a single 60 m rope, which had no backing and disagreed with the two ropes in the gear and rappel text.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_length_m",
+    "value": null
+   }
+  ]
+ },
+ {
+  "id": "wa_the_tempest",
+  "answer": "rule B: The bail text no longer says two 60 m ropes are mandatory and instead says to check that the rope reaches each anchor.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "bail",
+    "find": "Two 60 m ropes are effectively mandatory if you want a workable retreat.",
+    "replace": "Check that your rope reaches each anchor before committing to a retreat."
+   }
+  ]
+ }
+]

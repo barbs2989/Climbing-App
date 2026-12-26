@@ -208,6 +208,7 @@ try {
     if (doing("route")) {
       await go("?route=r1"); want(await until(/Godzilla/) && await until(/Log|Save/, 60000), `route at ${width}: drawn`); for (let i = 0; i < 120 && /Loading climb/.test(await text()); i++) await page.waitForTimeout(500); await shot("route-" + width); await census("route-" + width);
       const find = page.locator("[data-cm-route-tabs] button", { hasText: /^Find/ }); if (await find.count()) { await find.first().click(); await page.waitForTimeout(1500); await shot("route-find-" + width); await census("route-find-" + width); }
+      for (const [re, nm] of [[/^Plan/, "plan"], [/^Conditions/, "cond"], [/^Safet/, "safety"]]) { const t = page.locator("[data-cm-route-tabs] button", { hasText: re }); if (await t.count()) { await t.first().click(); await page.waitForTimeout(2500); await shot("route-" + nm + "-" + width); } }
     }
     await ctx.close();
   }

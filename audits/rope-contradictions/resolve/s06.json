@@ -1,0 +1,13 @@
+[
+ {
+  "id": "wa_three_fingers_r1",
+  "answer": "rule B: The header no longer shows a 30 m rope, which had no backing and stood against the single 60 m rope in the rappel text.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_length_m",
+    "value": null
+   }
+  ]
+ }
+]

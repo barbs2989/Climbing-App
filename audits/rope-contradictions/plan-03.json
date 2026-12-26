@@ -1,0 +1,73 @@
+[
+ {
+  "id": "wa_east_face",
+  "name": "East Face",
+  "area_id": "wa_middle_peak",
+  "answer": "Plan on two ropes: the one recorded descent used a double-rope rappel from just below the summit to the notch, then one more into the moat. No single-rope line on a 60 m is documented.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "descent",
+    "find": "(2 double-rope rappels, or about 4 on a single 60 m rope)",
+    "replace": "(2 rappels on two ropes)"
+   },
+   {
+    "field": "gear",
+    "find": "60m rope (doubled recommended for rappels)",
+    "replace": "60 m rope, plus a second rope for the rappels"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "and a single 50-60 m rope for climbing.",
+    "replace": "and a 50-60 m rope for climbing, plus a second rope for the rappels."
+   },
+   {
+    "field": "rack",
+    "find": "50-60 m rope for climbing",
+    "replace": "50-60 m rope for climbing, plus a second for the rappels"
+   }
+  ]
+ },
+ {
+  "id": "wa_eldorado_peak_eldorado_glacier_nw",
+  "name": "Northwest Ice Couloir",
+  "area_id": "wa_main_peak",
+  "answer": "The rappels are on the way in, from the notch down to the couloir side, not on the summit descent (East Ridge walk-off). A 60 m rope gets parties down; a 70 m may save a rappel.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "70m rope for full-length rappels on descent (a 60m works but needs an extra rappel)",
+    "replace": "60 m rope for the rappels on the way in to the couloir (a 70 m may save a rappel)"
+   }
+  ]
+ },
+ {
+  "id": "wa_flycatcher_buttress",
+  "name": "Flycatcher Buttress",
+  "area_id": "wa_north_early_winters_spire",
+  "answer": "A single 60 m rope reaches the Chockstone Route descent stations, but with little to spare on the longest rappel; a 70 m rope gives comfortable margin and is the rope advised for the full bolted West Face line.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rappel_detail",
+    "find": "Commonly reported as the third rappel of the bolted sequence, and the tight one: on a 60 m rope parties describe reaching down to clip a tether to the anchor and then feeding rope through the device to close the last bit.",
+    "replace": "The third rappel of the bolted sequence is the tight one: a 60 m rope reaches, but only just, so expect to reach down to clip a tether to the anchor and then feed rope through the device to close the last bit."
+   }
+  ]
+ },
+ {
+  "id": "wa_forbidden_peak_northeast_face",
+  "name": "Northeast Face",
+  "area_id": "wa_forbidden_peak",
+  "answer": "Two ropes are not required: one 60 m rope manages the Sharkfin Col rappel into the glacier (using the intermediate station when the drop is long) as well as the single-rope rappels on the descent.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "Two ropes: the approach crosses Sharkfin Col on two rappels",
+    "replace": "One 60 m rope: the approach crosses Sharkfin Col by rappel on a single rope"
+   }
+  ]
+ }
+]

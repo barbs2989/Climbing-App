@@ -1,0 +1,105 @@
+[
+ {
+  "id": "wa_gato_negro",
+  "answer": "rule C: The bail note no longer requires double ropes and says retreating high up means leaving gear, with less left behind if there is a second rope.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "bail",
+    "find": "The route can be descended from most belay stances by rappelling the line of the route on double ropes, using existing anchors/gear belays where present;",
+    "replace": "The route can be descended from most belay stances by rappelling the line of the route, using existing anchors/gear belays where present, though high up this means leaving gear and a second rope means leaving less of it;"
+   }
+  ]
+ },
+ {
+  "id": "wa_heinous_thing",
+  "answer": "rule B: The unsupported 70 m header length is removed, leaving the text's 60 m rope.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_length_m",
+    "value": null
+   }
+  ]
+ },
+ {
+  "id": "wa_idiot_s_delight",
+  "answer": "rule D: left: no source states the rope needed to get down this route, though '50 or 60 m rope' looks unsafe for lowering a 40 m pitch and needs the owner's call.",
+  "confidence": "none",
+  "edits": []
+ },
+ {
+  "id": "wa_incoming",
+  "answer": "rule B: The unsupported 70 m header length is removed, leaving the text's 60 m rope.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_length_m",
+    "value": null
+   }
+  ]
+ },
+ {
+  "id": "wa_liberty_crack",
+  "answer": "rule A: The East Face rappel line is still described, but the page now only says it takes two ropes.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "A rappel line down the east face that returns you directly to your packs at the base of the route has been reported - a bolted line of six stations on the right side of the wall, where a single 60 m rope reaches each station but is tight at a couple of them, so plan a short downclimb where it falls short.",
+    "replace": "A bolted rappel line of six stations on the right side of the east face returns you directly to your packs at the base of the route."
+   }
+  ]
+ },
+ {
+  "id": "wa_lincoln_peak_standard",
+  "answer": "rule A: The descent text now says to bring two 60 m ropes, matching the rest of the page.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "Bring a single 60 m rope plus spare cord/webbing",
+    "replace": "Bring two 60 m ropes plus spare cord/webbing"
+   }
+  ]
+ },
+ {
+  "id": "wa_lower_castle_lower_castle",
+  "answer": "rule D: left: no source settles the rope for this route, though '50 or 60 m rope' looks unsafe for lowering a 27 m pitch and needs the owner's call.",
+  "confidence": "none",
+  "edits": []
+ },
+ {
+  "id": "wa_monkey_on_a_woodpile",
+  "answer": "rule B: The unsupported 70 m header length is removed, leaving the text's 60 m rope.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rope_length_m",
+    "value": null
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_challenger_challenger_glacier",
+  "answer": "rule A: Every rope statement now says to carry a 40 m rope, as a 30 m can be barely long enough.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "rope (30-40m is enough for the single rappel)",
+    "replace": "40 m rope for the single rappel"
+   },
+   {
+    "field": "pro_tips",
+    "find": "a 30-40m rope is enough for the single rappel off the summit with rope to spare — a full 60m isn't necessary",
+    "replace": "carry a 40 m rope for the single rappel off the summit; a 30 m rope can be barely long enough"
+   },
+   {
+    "field": "descent_text",
+    "find": "A 30m rope is sufficient for this rappel with a few feet to spare (some parties carry a 40m rope for margin, which is more than enough).",
+    "replace": "Carry a 40 m rope for this rappel; a 30 m rope can be barely long enough."
+   }
+  ]
+ }
+]

@@ -1,0 +1,104 @@
+[
+ {
+  "id": "wa_west_face",
+  "answer": "Nothing found on the rappel lengths or rope choice for this route (South Gunsight Peak, West Face).",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://mountainproject.com/area/106324291/south-peak",
+    "says": "West Face 5.9+ listed; no description, rope or rappel notes",
+    "kind": "page"
+   },
+   {
+    "url": "http://chriswinter.blogspot.com/2011/08/reflections-on-gunsight-range.html",
+    "says": "One double rope rap brought us to the notch between Middle and South Gunsight",
+    "kind": "page"
+   },
+   {
+    "url": "https://cascadeclimbers.com/forum/topic/108169-tr-gunsight-e-and-sw-faces-of-middle-s-ridge-of-south-07132025/",
+    "says": "double rope rap from a higher anchor got us to the notch",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [],
+  "note": "The stored figures (about 35 m to the notch; 60 m single falls short, 70 m reaches) have no published backing that I could find. The two double-rope notch rappels found are on neighbouring lines of the Gunsight Peaks, so they neither confirm nor refute it."
+ },
+ {
+  "id": "wa_west_face_2",
+  "answer": "Yes: the standard descent is four double-rope rappels (about 50, 50, 50 and 20 m), so two ropes are needed.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/north-gunsight-wf/",
+    "says": "Make 4 double rope rappels back to the base of the route",
+    "kind": "page"
+   },
+   {
+    "url": "https://cascadeclimbers.com/forum/topic/52989-tr-gunsight-range-west-face-north-peak-7252007/",
+    "says": "two double rap rappells down the North Ridge then two more down the west side",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [
+   {
+    "field": "detailed_rack",
+    "find": "Bring a 60m single dynamic rope and basic alpine rock climbing gear.",
+    "replace": "Bring two 60 m ropes and basic alpine rock climbing gear."
+   },
+   {
+    "field": "rack",
+    "find": "Single 60m dynamic rope",
+    "replace": "Two 60 m dynamic ropes"
+   }
+  ],
+  "note": "The single-rope wording in detailed_rack and rack is the odd one out. One 2007 party reports rope about 6 m short of 60 m reaching each station 'just far enough' (same forum thread, snippet), without saying whether it was one or two ropes."
+ },
+ {
+  "id": "wa_west_twin_needle_south_route",
+  "answer": "Parties who report their ropes carried two 60 m and rappelled doubled. Nothing states whether a single 60 m reaches every station.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://onehikeaweek.com/2023/08/28/west-twin-needle/",
+    "says": "rock & rope (60m x 2); two ropes let us bypass many vertical slabs",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.nwhikers.net/forums/viewtopic.php?t=8036053",
+    "says": "Since we had 2 60m ropes; double 60m rope rap back to the snow",
+    "kind": "page"
+   },
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/pickets/twin-needles/",
+    "says": "usual amount of tedious downclimbing and rappelling (no rope length)",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "The stored fields are not really at odds: two 60 m ropes is what parties carry, and the descent text only says a single rope is unverified."
+ },
+ {
+  "id": "wa_winter_spring_ice_snow_mixed_2_northeast_slabs",
+  "answer": "A single 60 m rope does the South Face rappel line; the third-pitch rappel can finish a few metres short (a short down-scramble or the extra anchor covers it), and a 70 m gives margin there.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://rocknropenw.com/2015/05/22/the-tooth/",
+    "says": "60-meter single rope; 3rd pitch rappel about 30 m, then short unroped down-scramble",
+    "kind": "page"
+   },
+   {
+    "url": "http://cwillett.imathas.com/local/tooth2/index.html",
+    "says": "Bring a 60 m rope",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/photo/119135567/added-p3-rap-anchor-to-avoid-unnecessary-down-scramble-exposure-with-a-60m-rope-",
+    "says": "with a 60m you can't make it from summit to start of P3; 70m might",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "No edit needed: the confident copies and the caveats are all true together (the four-rappel line works on 60 m, with the one short finish already described)."
+ }
+]

@@ -1,0 +1,264 @@
+{
+ "job": "rope-contradictions-plan-06",
+ "table": "routes",
+ "at": "2026-12-26T04:37:11.589Z",
+ "rows": [
+  {
+   "id": "wa_north_face_of_the_mole",
+   "before": {
+    "gear": [
+     "Rock shoes or climbing boots",
+     "Trad climbing rack (cams 0.5-3 in, nuts)",
+     "Two 60m dynamic ropes",
+     "Climbing helmet",
+     "Slings and cord for anchors",
+     "Carabiners",
+     "Belay/rappel device",
+     "Harness",
+     "Rappel backup device"
+    ]
+   },
+   "wrote": {
+    "gear": [
+     "Rock shoes or climbing boots",
+     "Trad climbing rack (cams 0.5-3 in, nuts)",
+     "One 60 m dynamic rope",
+     "Climbing helmet",
+     "Slings and cord for anchors",
+     "Carabiners",
+     "Belay/rappel device",
+     "Harness",
+     "Rappel backup device"
+    ]
+   }
+  },
+  {
+   "id": "wa_northwest_face_2",
+   "before": {
+    "gear": [
+     "Single rack cams 0.3-3\"",
+     "Full set of nuts",
+     "50m or 60m rope",
+     "Helmet"
+    ]
+   },
+   "wrote": {
+    "gear": [
+     "Single rack cams 0.3-3\"",
+     "Full set of nuts",
+     "60 m rope (a 50 m only just reaches, using three shorter rappels)",
+     "Helmet"
+    ]
+   }
+  },
+  {
+   "id": "wa_poltergeist_pinnacle",
+   "before": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "Short and plumb. Reports differ on the rope: some found a 30 m rope just enough, another needed most of a 40 m rope. Carry 40 m for margin.",
+      "notes": "One rappel down the summit pitch to the top of the 3rd-class scramble. Parties who prefer to downclimb the pitch skip it.",
+      "anchor": "old pitons plus a fixed cam or sling; check and back up",
+      "hazards": [
+       "The anchor is weathered alpine hardware, not bolts. Inspect the slings before weighting them.",
+       "A moat just below the summit rocks may need a snow bridge to cross."
+      ],
+      "lengthM": null,
+      "station": "Mount Challenger's summit block, at the top of the short 5.5-5.7 summit pitch."
+     }
+    ],
+    "rappel_count_note": "One short rappel off the summit block is the only rappel on the descent; many parties downclimb it instead. Reports differ on rope length, from a 30 m rope being just enough to a 40 m rope being needed, so carry 40 m. The length of the rappel is not published."
+   },
+   "wrote": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "Short and plumb. This is the rappel off Mount Challenger's summit: a 30 m rope has only just reached, so the 60 m rope carried for the climb is ample. Carry 40 m for margin.",
+      "notes": "One rappel down the summit pitch to the top of the 3rd-class scramble. Parties who prefer to downclimb the pitch skip it.",
+      "anchor": "old pitons plus a fixed cam or sling; check and back up",
+      "hazards": [
+       "The anchor is weathered alpine hardware, not bolts. Inspect the slings before weighting them.",
+       "A moat just below the summit rocks may need a snow bridge to cross."
+      ],
+      "lengthM": null,
+      "station": "Mount Challenger's summit block, at the top of the short 5.5-5.7 summit pitch."
+     }
+    ],
+    "rappel_count_note": "One short rappel off the summit block is the only rappel on the descent; many parties downclimb it instead. The rappel off Mount Challenger's summit has been done on a 30 m rope with nothing to spare, so the 60 m rope carried for the climb is ample. The length of the rappel is not published."
+   }
+  },
+  {
+   "id": "wa_poltergeist_pinnacle_north_route",
+   "before": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "Short and plumb. Reports differ on the rope: some found a 30 m rope just enough, another needed most of a 40 m rope. Carry 40 m for margin.",
+      "notes": "One rappel down the summit pitch to the top of the 3rd-class scramble. Parties who prefer to downclimb the pitch skip it.",
+      "anchor": "old pitons plus a fixed cam or sling; check and back up",
+      "hazards": [
+       "The anchor is weathered alpine hardware, not bolts. Inspect the slings before weighting them.",
+       "A moat just below the summit rocks may need a snow bridge to cross."
+      ],
+      "lengthM": null,
+      "station": "Mount Challenger's summit block, at the top of the short 5.5-5.7 summit pitch."
+     }
+    ],
+    "rappel_count_note": "One short rappel off the summit block is the only rappel on the descent; many parties downclimb it instead. Reports differ on rope length, from a 30 m rope being just enough to a 40 m rope being needed, so carry 40 m. The length of the rappel is not published.",
+    "descent_text": "From the top of the route's ridge pitch, continue simulclimbing or belaying easy 5th-class terrain along the connecting ridge crest to the true summit of Mt. Challenger. This ridge traverse, not a rappel down the face just climbed, is the standard way off Poltergeist Pinnacle. From Challenger's summit, descend the mountain's standard Challenger Glacier route: downclimb or make one rappel down the short summit rock step (a compact, well-protected 5.5-5.6 wall) from fixed slings at the top. Reports differ on the rope this needs, from a 30 m rope being just enough to a 40 m rope with a few feet to spare, so carry 40 m. From the base of that rappel, rope up for glacier travel and descend the Challenger Glacier (crevasse hazard, worse late-season or in low-snow years), retracing the approach around Challenger Arm back toward Perfect Pass or a Luna Cirque camp."
+   },
+   "wrote": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "Short and plumb. This is the rappel off Mount Challenger's summit: a 30 m rope has only just reached, so the 60 m rope carried for the climb is ample. Carry 40 m for margin.",
+      "notes": "One rappel down the summit pitch to the top of the 3rd-class scramble. Parties who prefer to downclimb the pitch skip it.",
+      "anchor": "old pitons plus a fixed cam or sling; check and back up",
+      "hazards": [
+       "The anchor is weathered alpine hardware, not bolts. Inspect the slings before weighting them.",
+       "A moat just below the summit rocks may need a snow bridge to cross."
+      ],
+      "lengthM": null,
+      "station": "Mount Challenger's summit block, at the top of the short 5.5-5.7 summit pitch."
+     }
+    ],
+    "rappel_count_note": "One short rappel off the summit block is the only rappel on the descent; many parties downclimb it instead. The rappel off Mount Challenger's summit has been done on a 30 m rope with nothing to spare, so the 60 m rope carried for the climb is ample. The length of the rappel is not published.",
+    "descent_text": "From the top of the route's ridge pitch, continue simulclimbing or belaying easy 5th-class terrain along the connecting ridge crest to the true summit of Mt. Challenger. This ridge traverse, not a rappel down the face just climbed, is the standard way off Poltergeist Pinnacle. From Challenger's summit, descend the mountain's standard Challenger Glacier route: downclimb or make one rappel down the short summit rock step (a compact, well-protected 5.5-5.6 wall) from fixed slings at the top. The summit rappel has been done on a 30 m rope with nothing to spare, so the 60 m rope carried for the climb is ample. From the base of that rappel, rope up for glacier travel and descend the Challenger Glacier (crevasse hazard, worse late-season or in low-snow years), retracing the approach around Challenger Arm back toward Perfect Pass or a Luna Cirque camp."
+   }
+  },
+  {
+   "id": "wa_prusik_peak_solid_gold",
+   "before": {
+    "partner_requirements": {
+     "fitnessSpec": {
+      "hiking": "Strenuous — same long Enchantments approach as the West Ridge, carrying a fuller rock rack and doubled ropes for the steep face",
+      "packWeight": "Moderate-heavy on approach day (rack, double ropes, overnight gear if camping); light for the climb itself"
+     },
+     "approachTime": "Same long Enchantments approach as the West Ridge (Aasgard Pass or Snow Lakes), plus additional scrambling/routefinding to the base of the south face",
+     "requiredSkills": [
+      "Sustained 5.11 crack and face leading, comfortable being pumped above gear",
+      "Efficient multi-pitch systems on steep, exposed terrain",
+      "Placing/trusting gear anchors on featured granite",
+      "Rope management on steep, exposed rappels",
+      "Route-finding on a less-traveled, less-polished line"
+     ],
+     "experienceLevel": "Advanced free climber — a solid, confident 5.11 trad leader with prior multi-pitch alpine rock experience"
+    }
+   },
+   "wrote": {
+    "partner_requirements": {
+     "fitnessSpec": {
+      "hiking": "Strenuous — same long Enchantments approach as the West Ridge, carrying a fuller rock rack for the steep face and a single 60 m rope",
+      "packWeight": "Moderate-heavy on approach day (rack, rope, overnight gear if camping); light for the climb itself"
+     },
+     "approachTime": "Same long Enchantments approach as the West Ridge (Aasgard Pass or Snow Lakes), plus additional scrambling/routefinding to the base of the south face",
+     "requiredSkills": [
+      "Sustained 5.11 crack and face leading, comfortable being pumped above gear",
+      "Efficient multi-pitch systems on steep, exposed terrain",
+      "Placing/trusting gear anchors on featured granite",
+      "Rope management on steep, exposed rappels",
+      "Route-finding on a less-traveled, less-polished line"
+     ],
+     "experienceLevel": "Advanced free climber — a solid, confident 5.11 trad leader with prior multi-pitch alpine rock experience"
+    }
+   }
+  },
+  {
+   "id": "wa_roan_wall_center_stage",
+   "before": {
+    "rappels": "Rappel the route on bolted anchors; no single-rope station list is documented",
+    "rappel_count_note": "Every belay on the route carries a new double-ring stainless anchor, so the descent reverses the route's own stations. No source gives the number of rappels or any station length, so it is not known whether a single 60 m rope reaches each belay from the one above on this 10-pitch wall. Check each pitch length before committing. The two disconnected approach pitches below the wall are normally scrambled or downclimbed rather than rappelled.",
+    "descent_text": "Descend by rappelling the route itself, using the new double-ring stainless-steel bolted anchors present at each belay station; verify that a single 60 m rope reaches each one."
+   },
+   "wrote": {
+    "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+    "rappel_count_note": "Every belay on the route carries a new double-ring stainless anchor, so the descent reverses the route's own stations. The number of rappels is not recorded, and a single 60 m rope is not enough to rappel this 10-pitch wall. Check each pitch length before committing. The two disconnected approach pitches below the wall are normally scrambled or downclimbed rather than rappelled.",
+    "descent_text": "Descend by rappelling the route itself, using the new double-ring stainless-steel bolted anchors present at each belay station; plan on two 60 m ropes, since a single 60 m rope does not reach between them."
+   }
+  },
+  {
+   "id": "wa_roan_wall_stage_right",
+   "before": {
+    "rappels": "Traverse to the top of Center Stage, then rappel that route's bolted anchors; no single-rope station list is documented",
+    "rappel_count_note": "Stage Right tops out onto a narrow ledge that leads left and slightly down to the top of Center Stage, and the descent from there is Center Stage's own bolted double-ring anchors. That initial traverse is a walk and a downclimb, not a rappel. No source gives a rappel count or station lengths, so it is not known whether a single 60 m rope reaches each of those stations; check each one before committing to it.",
+    "descent_text": "From the top of Stage Right, find a narrow ledge and work left and slightly downward to reach the top of the Center Stage route. From there, rappel Center Stage's bolted double-ring anchors (the face is described as clean and open), confirming a single 60 m rope reaches each station."
+   },
+   "wrote": {
+    "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.",
+    "rappel_count_note": "Stage Right tops out onto a narrow ledge that leads left and slightly down to the top of Center Stage, and the descent from there is Center Stage's own bolted double-ring anchors. That initial traverse is a walk and a downclimb, not a rappel. A single 60 m rope is not enough for these rappels; check each one before committing to it.",
+    "descent_text": "From the top of Stage Right, find a narrow ledge and work left and slightly downward to reach the top of the Center Stage route. From there, rappel Center Stage's bolted double-ring anchors (the face is described as clean and open) with two 60 m ropes; a single 60 m rope does not reach."
+   }
+  },
+  {
+   "id": "wa_se_ridge_aka_shield_wall",
+   "before": {
+    "detailed_rack": "[\"Single alpine rack: cams roughly #0.3-#3\", \"Set of stoppers/wires (~sizes 4-10)\", \"Alpine draws and extra shoulder slings (few horns/blocks to sling on this route)\", \"60m rope minimum recommended; some parties prefer a 40m lead line plus a separate 30m rappel line\"]"
+   },
+   "wrote": {
+    "detailed_rack": "[\"Single alpine rack: cams roughly #0.3-#3\", \"Set of stoppers/wires (~sizes 4-10)\", \"Alpine draws and extra shoulder slings (few horns/blocks to sling on this route)\", \"60 m rope, or a 40 m lead rope with a 30 m rappel line; some parties prefer a 40m lead line plus a separate 30m rappel line\"]"
+   }
+  },
+  {
+   "id": "wa_sheep_gap_mountain_scramble",
+   "before": {
+    "rack": [
+     "30m rope (100-150ft sufficient) for the short roped pitch/rappel",
+     "1-2 long slings/webbing for tree rap anchor (bring your own, don't reuse old tat)"
+    ]
+   },
+   "wrote": {
+    "rack": [
+     "45 m (150 ft) rope for the short roped pitch and rappel",
+     "1-2 long slings/webbing for tree rap anchor (bring your own, don't reuse old tat)"
+    ]
+   }
+  },
+  {
+   "id": "wa_sherpa_peak_east_ridge",
+   "before": {
+    "gear": [
+     "Helmet",
+     "Light rock rack plus a few slings",
+     "Single 30-40 m rope covers the technical sections and the Balanced Rock; the stored West Ridge descent needs two ropes for its final ~50 m double-rope rappel to the west notch"
+    ],
+    "descent_text": "Most parties do not reverse the East Ridge; the accepted descent is to finish near the summit, traverse to the top of the West Ridge, and go down using the West Ridge's established rappel line (two rappels past the crux, a short scramble, another single, then a longer final rappel to the west notch that can be done as two single-rope rappels - see the West Ridge descent for full detail) before dropping back to the basin and Ingalls Creek. Some parties do reverse the East Ridge directly, especially when combining the climb with the nearby Balanced Rock feature: this involves downclimbing/rappelling a vertical chimney using chained-together fixed rappel slings, then a rappel down a steep gully to an exposed slab, then another rappel after crossing the slab, finishing with class 3 downclimbing to the 8,000-ft notch. Expect roughly 2-4 short single-rope rappels off existing (sometimes weathered) fixed slings and chains rather than full ropelength raps; a 50m rope was reported as sufficient. Back up any suspect fixed anchors with your own gear. From the notch/basin, reverse the approach: descend to Ingalls Creek Trail, cross the creek, and climb back over Longs Pass to the trailhead.",
+    "approach": "Access is the same Esmeralda Basin/Longs Pass Trailhead used for the West Ridge: follow the Longs Pass Trail (#1229) over Longs Pass (~6,200 ft) and down to Ingalls Creek Trail, crossing Ingalls Creek and continuing on the climbers' boot path up into the Sherpa-Argonaut basin (see West Ridge approach for that shared section). From the basin, rather than aiming for the West Ridge notch, angle climber's-left (east), traversing a grassy slope and ascending a talus/scree gully to reach the prominent notch at roughly 8,000 ft, about 600 vertical feet below and east of the true summit. Gain the ridge crest about 100 ft above (east of) the notch via class 2 terrain. This line is longer and more circuitous through loose talus than the direct West Ridge approach, and picking the correct gully/notch is the main route-finding crux; a 50m rope is worth carrying from here since the route above uses fixed rappel slings at several obstacles."
+   },
+   "wrote": {
+    "gear": [
+     "Helmet",
+     "Light rock rack plus a few slings",
+     "A single 30-40 m rope covers the ascent's technical sections and the Balanced Rock; the West Ridge rappel descent goes on a single 60 m rope, with its long last rappel to the west notch split in two"
+    ],
+    "descent_text": "Most parties do not reverse the East Ridge; the accepted descent is to finish near the summit, traverse to the top of the West Ridge, and go down using the West Ridge's established rappel line (two rappels past the crux, a short scramble, another single, then a longer final rappel to the west notch that can be done as two single-rope rappels - see the West Ridge descent for full detail) before dropping back to the basin and Ingalls Creek. Some parties do reverse the East Ridge directly, especially when combining the climb with the nearby Balanced Rock feature: this involves downclimbing/rappelling a vertical chimney using chained-together fixed rappel slings, then a rappel down a steep gully to an exposed slab, then another rappel after crossing the slab, finishing with class 3 downclimbing to the 8,000-ft notch. Expect roughly 2-4 short single-rope rappels off existing (sometimes weathered) fixed slings and chains rather than full ropelength raps; a 60 m rope covers the West Ridge line. Back up any suspect fixed anchors with your own gear. From the notch/basin, reverse the approach: descend to Ingalls Creek Trail, cross the creek, and climb back over Longs Pass to the trailhead.",
+    "approach": "Access is the same Esmeralda Basin/Longs Pass Trailhead used for the West Ridge: follow the Longs Pass Trail (#1229) over Longs Pass (~6,200 ft) and down to Ingalls Creek Trail, crossing Ingalls Creek and continuing on the climbers' boot path up into the Sherpa-Argonaut basin (see West Ridge approach for that shared section). From the basin, rather than aiming for the West Ridge notch, angle climber's-left (east), traversing a grassy slope and ascending a talus/scree gully to reach the prominent notch at roughly 8,000 ft, about 600 vertical feet below and east of the true summit. Gain the ridge crest about 100 ft above (east of) the notch via class 2 terrain. This line is longer and more circuitous through loose talus than the direct West Ridge approach, and picking the correct gully/notch is the main route-finding crux; a 60 m rope is worth carrying from here since the route above uses fixed rappel slings at several obstacles."
+   }
+  },
+  {
+   "id": "wa_sherpa_peak_west_ridge",
+   "before": {
+    "descent": "Reverse the route by rappel (about four rappels, the last a double-rope rappel), then descend the approach slopes.",
+    "pro_tips": [
+     "Bivy in the basin to shorten summit day.",
+     "Weave the easiest line up the ridge.",
+     "Save rope work for the summit block.",
+     "Set an early turnaround given the long exit.",
+     "The 5.4 crux above the cave belay goes either right via a finger/hand crack into a chimney, or left on face holds with a mantle into a gully — both reach the summit ridge.",
+     "The rock pitches are short, so a 50 m rope is enough; one set of nuts and small cams is plenty for them (July-August)."
+    ]
+   },
+   "wrote": {
+    "descent": "Reverse the route by rappel (about four rappels on a single 60 m rope; the long last one can be split in two), then descend the approach slopes.",
+    "pro_tips": [
+     "Bivy in the basin to shorten summit day.",
+     "Weave the easiest line up the ridge.",
+     "Save rope work for the summit block.",
+     "Set an early turnaround given the long exit.",
+     "The 5.4 crux above the cave belay goes either right via a finger/hand crack into a chimney, or left on face holds with a mantle into a gully — both reach the summit ridge.",
+     "The rock pitches are short, but bring a 60 m rope to reach the first belay; one set of nuts and small cams is plenty for them (July-August)."
+    ]
+   }
+  }
+ ]
+}

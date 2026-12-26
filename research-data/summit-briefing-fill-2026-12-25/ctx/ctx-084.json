@@ -1,0 +1,451 @@
+[
+ {
+  "area_id": "wy_grand_teton",
+  "peak": "Grand Teton",
+  "path": "usa.wyoming.wy_grand_teton_national_park.wy_grand_teton",
+  "lat": 43.74092,
+  "lng": -110.80253,
+  "summit_ft": 13775,
+  "siblings_with_figures": [
+   {
+    "name": "Exum Ridge",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": 11.91,
+    "gain_ft": 7000
+   },
+   {
+    "name": "Owen Spalding",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "one_way_km": null,
+    "gain_ft": 7000
+   }
+  ],
+  "routes": [
+   {
+    "id": "wy_beyer_east_face_i",
+    "name": "Beyer East Face I",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 7,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Lupine Meadows trailhead, reached by Lupine Meadows Road just south of Jenny Lake, the Garnet Canyon trail climbs roughly 6.5 to 7 miles and about 5,000 ft to the Lower Saddle between the Grand and Middle Teton, passing the Platforms, Meadows and Caves camping zones on the way. The trail vanishes briefly across boulder fields, so take the path of least resistance and look for it again beyond. From the Lower Saddle walk the Owen-Spalding trail for about ten minutes until a faint trail branches right (hard to find in the dark, so scout it or wait for light). It runs beneath the Exum, Petzoldt and Underhill ridges and over the base of the Stettner Couloir to Teepe Col. From the col des",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 7000,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Trailhead tie is via the area page ('most approaches'). No distance to the base published.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 7,000 ft gain, Lupine Meadows to summit (Owen-Spalding, Owen Chimney variation)"
+       },
+       {
+        "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+        "retrieved_at": "2026-12-25",
+        "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/105843454/beyer-east-face-i",
+        "retrieved_at": "2026-12-25",
+        "fact": "starts from the Lower Saddle; scramble to the summit"
+       },
+       {
+        "url": "https://mountainproject.com/area/105803123/grand-teton",
+        "retrieved_at": "2026-12-25",
+        "fact": "most approaches start at Lupine Meadows to the Lower Saddle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wy_grand_teton_petzoldt_ridge",
+    "name": "Petzoldt Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 6,
+    "length_m": 244,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Lupine Meadows trailhead, reached by Lupine Meadows Road just south of Jenny Lake, the Garnet Canyon trail climbs roughly 6.5 to 7 miles and about 5,000 ft to the Lower Saddle between the Grand and Middle Teton, passing the Platforms, Meadows and Caves camping zones on the way. The trail vanishes briefly across boulder fields, so take the path of least resistance and look for it again beyond. From the Lower Saddle follow the faint Black Dike trail east beneath the Lower Exum Ridge to the foot of the Petzoldt buttress. The original start up the Stettner Couloir is no longer favoured because of rockfall; instead start at the base of the buttress, climb up and traverse right for two sh",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 7000,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Trailhead tie is via the area page; summit reached only by continuing up the Exum.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 7,000 ft gain, Lupine Meadows to summit (Owen-Spalding, Owen Chimney variation)"
+       },
+       {
+        "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+        "retrieved_at": "2026-12-25",
+        "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/123019817/petzoldt-ridge",
+        "retrieved_at": "2026-12-25",
+        "fact": "black dike approach; joins the Exum Ridge above the Golden Stair"
+       },
+       {
+        "url": "https://mountainproject.com/area/105803123/grand-teton",
+        "retrieved_at": "2026-12-25",
+        "fact": "most approaches start at Lupine Meadows to the Lower Saddle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wy_lower_exum_ridge",
+    "name": "Lower Exum Ridge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 6,
+    "length_m": 244,
+    "high_point_ft": 13775,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Lupine Meadows trailhead, reached by Lupine Meadows Road just south of Jenny Lake, the Garnet Canyon trail climbs roughly 6.5 to 7 miles and about 5,000 ft to the Lower Saddle between the Grand and Middle Teton, passing the Platforms, Meadows and Caves camping zones on the way. The trail vanishes briefly across boulder fields, so take the path of least resistance and look for it again beyond. From the Lower Saddle go north toward the peak, but rather than gaining the ridge, contour down the saddle's east side and scramble east until you meet a black band of rock running east-west. Follow the foot of the band over a small saddle whose two halves are different colours, drop slightly, ",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 7000,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Trailhead tie is via the area page. Lower Saddle distance is not the base, so no distance set.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 7,000 ft gain, Lupine Meadows to summit (Owen-Spalding, Owen Chimney variation)"
+       },
+       {
+        "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+        "retrieved_at": "2026-12-25",
+        "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+       },
+       {
+        "url": "https://www.summitpost.org/direct-exum/157644",
+        "retrieved_at": "2026-12-25",
+        "fact": "from the Lower Saddle to the Lower Exum, then Upper Exum to the summit"
+       },
+       {
+        "url": "https://mountainproject.com/area/105803123/grand-teton",
+        "retrieved_at": "2026-12-25",
+        "fact": "most approaches start at Lupine Meadows to the Lower Saddle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wy_owen_spalding",
+    "name": "Owen Spalding",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 3,
+    "length_m": 475,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the Lupine Meadows trailhead, reached by Lupine Meadows Road just south of Jenny Lake, the Garnet Canyon trail climbs roughly 6.5 to 7 miles and about 5,000 ft to the Lower Saddle between the Grand and Middle Teton, passing the Platforms, Meadows and Caves camping zones on the way. The trail vanishes briefly across boulder fields, so take the path of least resistance and look for it again beyond. From the Lower Saddle, pass left of the smooth pinnacle called the Needle and climb the gully close beside it (the tunnel known as the Eye of the Needle is optional); the scramble of roughly 1,400 ft to the Upper Saddle at about 13,160 ft is a serious undertaking in its own right. From the sadd",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 11.91,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Lupine Meadows. The Outbound prints 16.3 miles round trip (8.15 mi one way), more than 10% above the others.",
+      "evidence": [
+       {
+        "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+        "retrieved_at": "2026-12-25",
+        "fact": "7.4 mi to the 13,775 ft summit = 11.91 km"
+       },
+       {
+        "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 7 miles trailhead to summit = 11.27 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wy_pownall_gilkey",
+    "name": "Pownall-Gilkey",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 3,
+    "length_m": 152,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the Lupine Meadows trailhead, reached by Lupine Meadows Road just south of Jenny Lake, the Garnet Canyon trail climbs roughly 6.5 to 7 miles and about 5,000 ft to the Lower Saddle between the Grand and Middle Teton, passing the Platforms, Meadows and Caves camping zones on the way. The trail vanishes briefly across boulder fields, so take the path of least resistance and look for it again beyond. Follow the Owen-Spalding approach up to the Upper Saddle. The Owen-Spalding rope-up point is to the left; for this route traverse right (south) along a ledge that steadily narrows after about 100 ft, to where a thin crack in a steep corner begins.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 11.59,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Distance is approach to the Upper Saddle, taken from the Owen-Spalding page.",
+      "evidence": [
+       {
+        "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+        "retrieved_at": "2026-12-25",
+        "fact": "Upper Saddle 7.2 mi = 11.59 km (approach to base)"
+       },
+       {
+        "url": "https://www.summitpost.org/pownall-gilkey/162574",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach same as Owen-Spalding to the Upper Saddle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wy_underhill_ridge_original_direct",
+    "name": "Underhill Ridge Original/Direct",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 4,
+    "length_m": 244,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "The usual plan is to camp at the Lower Saddle and take the Black Dike traverse east to Glencoe Col; that crosses Stettner Col, which can be badly hit by rockfall, particularly late in the year. The alternative is to camp at the foot of the Teepe Glacier and climb up from there, which usually needs an ice axe and sometimes crampons for an early start. Glencoe Col can also be bivied, with snow for water. Climbing starts on the ridge's east flank, up a wide ramp of fourth to easy fifth class that runs 400 ft or more.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 7000,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Trailhead tie is via the area page; a Teepe Glacier approach also exists. No distance to the base published.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 7,000 ft gain, Lupine Meadows to summit (Owen-Spalding, Owen Chimney variation)"
+       },
+       {
+        "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+        "retrieved_at": "2026-12-25",
+        "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/106526616/underhill-ridge-originaldirect",
+        "retrieved_at": "2026-12-25",
+        "fact": "from the Lower Saddle via Black Dike; continues to the summit"
+       },
+       {
+        "url": "https://mountainproject.com/area/105803123/grand-teton",
+        "retrieved_at": "2026-12-25",
+        "fact": "most approaches start at Lupine Meadows to the Lower Saddle"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wy_middle_teton",
+  "peak": "Middle Teton",
+  "path": "usa.wyoming.wy_grand_teton_national_park.wy_middle_teton",
+  "lat": 43.72992,
+  "lng": -110.81132,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Southwest Couloir",
+    "discipline": "alpine",
+    "grade": "3rd",
+    "one_way_km": null,
+    "gain_ft": 6000
+   }
+  ],
+  "routes": [
+   {
+    "id": "wy_dike_route",
+    "name": "Dike route",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 3,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Lupine Meadows trailhead, on the road just south of Jenny Lake, the Garnet Canyon trail climbs into the canyon and breaks down across boulder fields, so pick it up again on the far side and stay on the north side of the creek. At the Meadows camping zone the trail divides: the south fork heads for the saddle between Middle and South Teton, and the way to the Lower Saddle stays on the creek's north side. The route follows the obvious black dike on the east face of the Dike Pinnacle, the eastern sub-peak of Middle Teton, which can be studied from the meadows. Snow on the dike and the face can be scouted from there before committing.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 6000,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Lupine Meadows TH. Gain is the peak-level figure from the MP area page, not stated for this line. Many parties bail from Dike Pinnacle without the summit. Distance: no published distance from the trailhead to the base of this line.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/area/105933112/middle-teton",
+        "retrieved_at": "2026-12-25",
+        "fact": "6000 feet of elevation gain (one-day ascents); standard approach from Lupine Meadows"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/107216078/dike-route",
+        "retrieved_at": "2026-12-25",
+        "fact": "Continues from Dike Pinnacle to the true summit; many parties stop at the pinnacle"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wy_ellingwood_couloir",
+    "name": "Ellingwood Couloir",
+    "discipline": "ice",
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Lupine Meadows trailhead, on the road just south of Jenny Lake, the Garnet Canyon trail climbs into the canyon and breaks down across boulder fields, so pick it up again on the far side and stay on the north side of the creek. At the Meadows camping zone the trail divides: the south fork heads for the saddle between Middle and South Teton, and the way to the Lower Saddle stays on the creek's north side. Take the south fork of the canyon to the south side of the peak. From the trailhead to the summit the day involves about 6,000 ft of gain, of which roughly 2,000 ft is climbing. The couloir holds snow up to about 45 degrees; it joins the Middle Teton Glacier route higher up.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 6000,
+      "why_held": "the cited page does not call the figure a gain",
+      "researcher_notes": "Lupine Meadows TH. Page does not use the word gain, but 6,000 ft with 2,000 ft of climbing reads as vertical. Distance: no published distance from the trailhead to the base of this line.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/route/108626679/ellingwood-couloir",
+        "retrieved_at": "2026-12-25",
+        "fact": "From the TH to the summit is about 6,000ft, with 2,000ft of climbing"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wy_northwest_ice_couloir",
+    "name": "Northwest Ice Couloir",
+    "discipline": "ice",
+    "grade": "5.6",
+    "pitches": 3,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Follow the Garnet Canyon trail from the Lupine Meadows trailhead to the Lower Saddle between the Grand and Middle Teton, roughly 6.5 to 7 miles and about 5,000 ft. From the saddle, head up toward the north ridge. Pass the lower pinnacle, Pinocchio Pinnacle, on its west side and the higher one, Bonney's Pinnacle, on its east side to reach a notch below the main wall. Climb out of the notch and traverse right on loose ledges to the start of the ice and snow couloir.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 6000,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Lupine Meadows TH. Gain is the peak-level figure from the MP area page, not stated for this line. Tops out just short of the summit. Distance: no published distance from the trailhead to the base of this line.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/area/105933112/middle-teton",
+        "retrieved_at": "2026-12-25",
+        "fact": "6000 feet of elevation gain (one-day ascents); standard approach from Lupine Meadows"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/106875717/northwest-ice-couloir",
+        "retrieved_at": "2026-12-25",
+        "fact": "Approached from the Lower Saddle; tops out a hex toss from the summit"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wy_teewinot",
+  "peak": "Teewinot",
+  "path": "usa.wyoming.wy_grand_teton_national_park.wy_teewinot",
+  "lat": 43.74705,
+  "lng": -110.78022,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "East Face",
+    "discipline": "alpine",
+    "grade": "4th",
+    "one_way_km": null,
+    "gain_ft": 5600
+   }
+  ],
+  "routes": [
+   {
+    "id": "wy_direct_north_ridge",
+    "name": "Direct North Ridge",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 8,
+    "length_m": 183,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 5550,
+      "why_held": "another face's figure; this line adds a traverse",
+      "researcher_notes": "Gain is the East Face figure to the same summit from Lupine Meadows; the Direct North Ridge page says to follow the East Face trail. Crooked Thumb traverse may add some up and down. Distance not set.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/east-face/165438",
+        "retrieved_at": "2026-12-25",
+        "fact": "East Face: Elevation Gain is 5,550 feet (from Lupine Meadows trailhead)"
+       },
+       {
+        "url": "https://fastestknowntime.com/route/teewinot-mountain-east-face-wy",
+        "retrieved_at": "2026-12-25",
+        "fact": "East Face from Lupine Meadows trailhead: 5,930 ft vertical gain"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/114774892/direct-north-ridge",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach follows the standard East Face trail"
+       },
+       {
+        "url": "https://www.mountainproject.com/area/105843608/teewinot",
+        "retrieved_at": "2026-12-25",
+        "fact": "East Face ascents start at the Lupine Meadows parking lot"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

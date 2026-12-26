@@ -1,0 +1,425 @@
+{
+ "co_stettner_s_ledges": {
+  "area": "co_lower_east_face",
+  "set": {
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/105762720/stettners-ledges",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 5 mi in to the climb (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105762720/stettners-ledges",
+    "https://www.denvergazette.com/2016/09/14/chasm-lake-9d5bf376-8b51-56ef-bb76-1ec023cb65dd/"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: a second publisher's mileage to Chasm Lake (short of the base) is 10% under the route page's figure. Longs Peak TH, approach to base. NPS gives 4.2 mi to the lake. Lead: kept as one publisher (the route's own page); the second page measures only to Chasm Lake, short of the base."
+  }
+ },
+ "co_mt_alice_northeast_ridge": {
+  "area": "co_mt_alice",
+  "set": {
+   "dist_km": 14.48
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 14.48,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=11746",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 9 mi from Wild Basin TH to the east face (approach to base)"
+     },
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=23544",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 17 mi round trip from Wild Basin TH (Central Ramp, east face), so 8.5 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=11746",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=23544",
+    "https://www.mountainproject.com/route/114520129/northeast-ridge",
+    "https://www.mountainproject.com/area/105746042/mt-alice"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: a second east-face report from Wild Basin is within 6%. Approach to base."
+  }
+ },
+ "co_mt_audubon_crooked_couloir": {
+  "area": "co_mt_audubon",
+  "set": {
+   "gain_ft": 2730
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2730,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://5280.com/2016/08/hike-we-like-mount-audubon-trail/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 2,900 ft gain to the summit from the Mitchell Lake lot"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105815230/mt-audubon",
+    "https://5280.com/2016/08/hike-we-like-mount-audubon-trail/",
+    "https://www.mountainproject.com/route/105815987/crooked-couloir",
+    "https://summitpost.org/mt-audubon-couloirs/1085702",
+    "https://explorewithalec.com/mitchell-lake-blue-lake-hike-colorado/"
+   ],
+   "confidence": "high",
+   "notes": "Doubt answered: the couloir's own publisher gives 2,730 ft from the same trailhead (close to the sibling's 2,663), and the line is continued to the summit."
+  }
+ },
+ "co_diamond_couloir": {
+  "area": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+  "set": {
+   "gain_ft": 1500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=evan8",
+      "retrieved_at": "2026-12-25",
+      "fact": "Summit Lake TH (12,850 ft) to the summit: 1,500 ft gain (another north face couloir)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=evan8",
+    "https://frontrangeskimo.squarespace.com/evans/",
+    "https://www.mountainproject.com/route/109063752"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: pages confirm the same trailhead and that the line is continued to the summit, so the same-summit gain applies. gain_ft only."
+  }
+ },
+ "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_the_snave": {
+  "area": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+  "set": {
+   "gain_ft": 1500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=evan8",
+      "retrieved_at": "2026-12-25",
+      "fact": "Summit Lake TH (12,850 ft) to the summit: 1,500 ft gain (north face couloir)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=evan8",
+    "https://www.mountainproject.com/route/106469554/the-snave"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: the route page says The Snave starts from Summit Lake and finishes on the summit, so the same-summit gain applies whether or not the 14ers line is the same couloir."
+  }
+ },
+ "co_mt_evans_summit_sawtooth_traverse_from_mount_bierstadt": {
+  "area": "co_mt_evans_summit",
+  "set": {
+   "gain_ft": 3900
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3900,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=bier4",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,900 ft gain, Guanella Pass loop over Bierstadt, Sawtooth and Blue Sky, gully return"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=bier4",
+    "https://summitpost.org/the-sawtooth-on-a-perfect-day/217205"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: this is the whole outing's published gain as the route is normally done, which the brief allows for gain."
+  }
+ },
+ "co_pacific_peak_north_face_couloirs": {
+  "area": "co_pacific_peak",
+  "set": {
+   "gain_ft": 2870
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2870,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/northeast-slopes-via-spruce-creek/165896",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,870 ft gain to the summit from the upper (4WD) Spruce Creek TH; 3,570 ft from 2WD parking"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/northeast-slopes-via-spruce-creek/165896",
+    "https://www.mountainproject.com/route/105756508/north-face-couloirs",
+    "https://www.mountainproject.com/area/105745921/pacific-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: route finishes on the summit and our text says to park as high as the road allows, which is the upper trailhead figure."
+  }
+ },
+ "co_neathawk_collett": {
+  "area": "co_petit_grepon",
+  "set": {
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=12206",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.5 mi from Glacier Gorge TH to the Petit Grepon (approach to base)"
+     },
+     {
+      "url": "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.2 mi one way, Glacier Gorge TH to Sky Pond, just below the spire"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=12206",
+    "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052",
+    "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm",
+    "https://www.mountainproject.com/route/107808875/neathawk-collett",
+    "https://www.mountainproject.com/approach-trail/114578154/approach-to-petit-grepon"
+   ],
+   "confidence": "high",
+   "notes": "Doubt answered: two climbing pages agree within 6% and NPS mileage to Sky Pond supports the lower end; the 5 to 5.3 mi figures are the outliers. Glacier Gorge TH, approach to base."
+  }
+ },
+ "co_petit_grepon_davis_fowler": {
+  "area": "co_petit_grepon",
+  "set": {
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=12206",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.5 mi from Glacier Gorge TH to the Petit Grepon (approach to base)"
+     },
+     {
+      "url": "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.2 mi one way, Glacier Gorge TH to Sky Pond, just below the spire"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=12206",
+    "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052",
+    "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm",
+    "https://www.mountainproject.com/route/107808875/neathawk-collett",
+    "https://www.mountainproject.com/approach-trail/114578154/approach-to-petit-grepon"
+   ],
+   "confidence": "high",
+   "notes": "Doubt answered: two climbing pages agree within 6% and NPS mileage to Sky Pond supports the lower end; the 5 to 5.3 mi figures are the outliers. Glacier Gorge TH, approach to base."
+  }
+ },
+ "co_south_face_variation_la_porte_de_l_enfer": {
+  "area": "co_petit_grepon",
+  "set": {
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=12206",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.5 mi from Glacier Gorge TH to the Petit Grepon (approach to base)"
+     },
+     {
+      "url": "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.2 mi one way, Glacier Gorge TH to Sky Pond, just below the spire"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=12206",
+    "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052",
+    "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm",
+    "https://www.mountainproject.com/area/105745980/petit-grepon",
+    "https://www.mountainproject.com/approach-trail/114578154/approach-to-petit-grepon"
+   ],
+   "confidence": "high",
+   "notes": "Doubt answered: two climbing pages agree within 6% and NPS mileage to Sky Pond supports the lower end; the 5 to 5.3 mi figures are the outliers. Glacier Gorge TH, approach to base."
+  }
+ },
+ "co_southwest_corner_2": {
+  "area": "co_petit_grepon",
+  "set": {
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=12206",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.5 mi from Glacier Gorge TH to the Petit Grepon (approach to base)"
+     },
+     {
+      "url": "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.2 mi one way, Glacier Gorge TH to Sky Pond, just below the spire"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=12206",
+    "https://summitpost.org/petit-grepon-south-face-5-8-09-11-10/662052",
+    "https://www.nps.gov/romo/planyourvisit/exploring-the-bear-lake-road-corridor.htm",
+    "https://www.mountainproject.com/area/105745980/petit-grepon",
+    "https://www.mountainproject.com/approach-trail/114578154/approach-to-petit-grepon"
+   ],
+   "confidence": "high",
+   "notes": "Doubt answered: two climbing pages agree within 6% and NPS mileage to Sky Pond supports the lower end; the 5 to 5.3 mi figures are the outliers. Glacier Gorge TH, approach to base."
+  }
+ },
+ "co_uncompahgre_peak_matterhorn_creek": {
+  "area": "co_uncompahgre_peak",
+  "set": {
+   "dist_km": 10.66,
+   "gain_ft": 4460
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 10.66,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/d7861e27ozlm/uncompahgre-peak-from-matterhorn-creek",
+      "retrieved_at": "2026-12-25",
+      "fact": "13.25 mi there and back, so 6.625 mi one way"
+     },
+     {
+      "url": "https://summitborn.com/uncompahgre-peak-mountain-guide/",
+      "retrieved_at": "2026-12-25",
+      "fact": "roughly 14 mi round trip from the lower parking area"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4460,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/d7861e27ozlm/uncompahgre-peak-from-matterhorn-creek",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,460 ft gain"
+     },
+     {
+      "url": "https://summitborn.com/uncompahgre-peak-mountain-guide/",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,300 ft gain from the lower parking area"
+     },
+     {
+      "url": "https://www.14ers.com/php14ers/tripreport.php?trip=7920",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,300 ft gain from Matterhorn Creek 2WD parking"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/d7861e27ozlm/uncompahgre-peak-from-matterhorn-creek",
+    "https://14ers.com/forum/viewtopic.php?t=44089",
+    "https://summitborn.com/uncompahgre-peak-mountain-guide/",
+    "https://www.14ers.com/php14ers/tripreport.php?trip=7920"
+   ],
+   "confidence": "medium",
+   "notes": "Doubt answered: independent pages agree within 4% on both figures (app's own 14.5 mi text would still be within 10% of the GPS 6.7 mi). Matterhorn Creek trailhead; start point shifts with how far a car gets."
+  }
+ }
+}
