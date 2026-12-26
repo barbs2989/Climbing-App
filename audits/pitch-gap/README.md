@@ -289,3 +289,32 @@ a wall, link-ups, crux flags the text does not give to one pitch (the most commo
 where the text does not show one rope reaches, a "None" walk-off line beside a normal rappel, a two-rope sentence
 resting on a retreat option. A stated 31-35 m drop names the 70 m rope it takes. Stored grades, lengths and pitch
 counts the texts contradict are in each entry's `review.other_findings`; nothing stored was changed for them.
+
+**Second part (same day): b537-b576, then the crawled pages, b628-b684.** 97 more lists applied (`node
+audits/pitch-gap/tally.mjs b537 b689`): 1,534 pitch tables (5,337 pitch entries), 25 rappel tables, 644 `rappels`
+lines and 611 descent notes, over 1,736 routes; 688 routes read and skipped. The saved-text lists thin out fast after
+b576 (tier 3: a pitch word, no numbering), so `b577`..`b627` are left for last. The crawled pages are far richer:
+about 21 tables per 25 routes. As the crawl saves pages, `mptext.py` re-extracts the text, the new routes are ranked
+(tiers 1-2 only: numbered pitches, or belays named in order) and `build-list-ctx.mjs` makes the next lists
+(`b628`..`b689` from the first 1,500 pages, `b690`..`b729` from the next 1,200).
+
+The agents' standing task is now two files, `AGENT-draft.md` and `AGENT-review.md`, so each one gets the whole rule
+set. What this part added to it, each from a line a reviewer or the last read before `go.sh` took out:
+
+- A `rappels` line or rappel table needs the rope reach FROM THE TEXT: a rope length ("one 60 m rope", "a single
+  rope") or a stated drop of 30 m / 100 ft or less. "Rappel the route" with neither gets nothing.
+- No line or table for a rappel that reaches only with rope stretch or "only barely" (on a 60 m or a 70 m rope), one
+  off an anchor the text calls doubtful, a descent where a second rope is advised, or one described only part-way down.
+- The fixed two-rope sentence only where the text says outright the descent needs two ropes: double ropes offered as a
+  way to climb it, or listed in the gear, do not count.
+- A descent note only where the text clearly gives it as this route's way down, first-hand: never a bare pointer to
+  another route, and never from a writer who did not top out.
+- A "None." line only where the text offers no rappel at all, even a short optional one, and says you walk or climb down.
+- No table for a text with a "pitch 0", two numberings ("pitch 2 or 3"), little beyond bolt counts, or a writer who
+  did not climb all of it. A route whose text says the feature is closed is skipped.
+- When every pitch would carry the route's own grade, the per-pitch grades are left out.
+
+`fix-b684.mjs` is a one-off: b684 was reviewed twice by mistake (a restart left two copies of the job running for a
+few minutes), and the stricter read took out five descent lines the first had kept and corrected one table's notes.
+The script cleared each line only where the row still held exactly what b684 wrote (`records-fix-b684-undo.json`);
+`b684-second-review.json` is the stricter file, and the totals above are net of it.

@@ -1,0 +1,242 @@
+{
+ "ut_the_toad": {
+  "area": "ut_red_sentinel",
+  "set": {
+   "descent_text": "Walk a short way off the back of the summit, then scramble east down into a big couloir that forms the left edge of the face. Seven rappels and further scrambling reach the ground."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106415361"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106415361": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_toad.txt"
+   },
+   "changed": "Added the descent text only. No pitch table (running account of the line, no belays). No rappels line: rope reach not stated.",
+   "unsure": "The descent comes from a quoted account of an early ascent and states no rope length."
+  }
+ },
+ "ut_dancin_with_the_devil": {
+  "area": "ut_angel_s_landing",
+  "set": {
+   "rappels": "None. Walk down the Angels Landing trail to the Grotto.",
+   "descent_text": "From the summit, hike down the Angels Landing trail, which leads to the Grotto."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120132080"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120132080": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_dancin_with_the_devil.txt"
+   },
+   "changed": "Added the descent lines only. No pitch table: the first three pitches are only the start of another route.",
+   "unsure": "Pitches 4 to 12 are listed one by one; the table was left out solely because pitches 1 to 3 belong to another line."
+  }
+ },
+ "nv_centerfold": {
+  "area": "nv_east_face_3",
+  "set": {
+   "descent_text": "From the top of Mescalito, scramble northwest down into Pine Creek, making a few rappels on the way. Allow 1 to 2 hours."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105732440"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732440": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_centerfold.txt"
+   },
+   "changed": "Added the descent text only. No pitch table (pitches not described one by one). No rappels line: rope reach not stated."
+  }
+ },
+ "nv_deangelo_duncan_route_aka_double_d": {
+  "area": "nv_horseshoe_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1-4",
+    "notes": "Start in a good 4 inch crack right of a wide chimney slot. Follow the crack system past a bush for about 400 ft, at 4th class to 5.7, and where it fades angle left to a sloping ledge. All anchors on the route are natural."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8+",
+    "lengthM": 61,
+    "notes": "Climb thin cracks and face holds left of a wide dihedral. Protection is tricky and there are runouts."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "notes": "Continue until the buttress narrows to a point, then step around the corner to the right and belay on a good ledge."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.8",
+    "notes": "Return left to the crack and follow it briefly to easier terrain. Rope drag can be a problem."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.9",
+    "notes": "Follow the arete past big blocks and pass a very exposed large roof on its left side. The belay is on top of the buttress."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.6",
+    "notes": "Drop down and left into the gully and go up it to the brush thicket."
+   },
+   {
+    "pitch": "10",
+    "grade": "4th class",
+    "notes": "Push through brush to reach the main wall, where a big chimney is easy to spot."
+   },
+   {
+    "pitch": "11",
+    "grade": "5.10",
+    "lengthM": 58,
+    "notes": "A short offwidth on the chimney's left wall gains a ledge, then move right back into the dirty chimney. Higher up, leave it by a crack slanting right and follow that to a good stance in a small corner."
+   },
+   {
+    "pitch": "12",
+    "grade": "5.10+",
+    "lengthM": 58,
+    "anchor": "Tree",
+    "notes": "Go up the corner on several cracks, exit onto face holds and traverse up and left, with poor or no protection, back to the main crack. Belay off a tree in the crack."
+   },
+   {
+    "pitch": "13",
+    "grade": "5.8",
+    "notes": "A squeeze chimney leads up into a wide gully. Above it, follow the gully to the top; expect some 4th class, a fixed line and plenty of loose material."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk and scramble down the slabs into First Creek.",
+   "descent_text": "Head down the slabs into First Creek, generally staying left, until they funnel to a drop with a big dead tree below it. Pass it on the right, carry on down the gully bearing left, find a red tongue of rock that juts west from the main wall and descend it, then follow the gully out."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106046364"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106046364": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_deangelo_duncan_route_aka_double_d.txt"
+   },
+   "changed": "Wrote 13 pitches (1-4 kept as one group) and the descent lines.",
+   "pitch_count_found": 13,
+   "unsure": "The text numbers 13 pitches against a stored 12, and the None line rests on a slab and gully descent that mentions no rappel.",
+   "other_findings": "Stored pitch count is 12; the text numbers 13 pitches."
+  }
+ },
+ "ca_blood_coin": {
+  "area": "ca_o_lost_brother",
+  "set": {
+   "rappels": "From Yeti Mating Ledge, rappel the neighboring line Wayward Son with a 70 m rope.",
+   "descent_text": "Get down from Yeti Mating Ledge by rappelling Wayward Son with a 70 m rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109405831"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109405831": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_blood_coin.txt"
+   },
+   "changed": "Added the descent lines only. The pitch descriptions are not yet written, so no table.",
+   "unsure": "The descent uses the rappels of Wayward Son from Yeti Mating Ledge, and the text does not say how that ledge relates to the top of this route."
+  }
+ },
+ "co_pound_town_2": {
+  "area": "co_aretes",
+  "pitch_detail": [
+   {
+    "pitch": "1-3",
+    "notes": "Begin in cracks on a smooth slab below a big column, looking for a hemp rope anchor about 30 ft up and slightly left. Two pitches of 5.10 cracks and an arching roof lead to a large left-facing corner at 5.10+, climbed as one 80 m lead or split."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10-",
+    "notes": "A short handcrack leads among loose flakes to gear under a roof; exit left around it and continue to a rail where the old traverse begins, trending rightward. Head up and hard right on good edges with sparse small cams to a sloping stance that takes hand-sized gear."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11",
+    "notes": "Climb a featured, smooth left-facing corner, pulling a small roof higher up, then make a big move to a good rail. Traverse right to the arete, step slightly up, and go straight right 25 to 30 ft without gear to the next left-facing corner. Run up it, protecting the second, and belay at its top."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.12-",
+    "notes": "Stay with the discontinuous finger crack as it thins to a seam, then run it out to a thin mantel and a very delicate rightward traverse past an old, poor bolt to a slab under a roof. Pull the roof and belay at a good stance, or continue up a corner to a small one. The original line instead moves left and lower from a corner and may not go."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.11",
+    "notes": "Climb the corner, then broken crack and face trending slightly left, onto runout face with friable edges and marginal gear. This is a dangerous lead. Belay as high as halfway up a chimney left of a pillar, or earlier."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.10+",
+    "notes": "Climb the chimney and place gear before the pillar top, then take an unprotected band up and left at about 5.10+. Gear returns after some 60 to 70 ft; wander up and left and belay at the first solid crack."
+   },
+   {
+    "pitch": "9",
+    "notes": "Go up a band into a corner system of around 5.10, moving left early to better rock. Clean cracks and handcracks, easing from about 5.9 to 5.7, continue near the prow until the rope runs out."
+   },
+   {
+    "pitch": "10",
+    "notes": "Simul-climb a couple of rope lengths of moderate ground, 5.9 or easier, to a cleft at the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk out by the North Vista Trail.",
+   "descent_text": "From the top, hike a couple of miles on the North Vista Trail back to the ranger station. Take care not to be drawn onto the loop above the Russian Arete."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112182251"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112182251": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_pound_town_2.txt"
+   },
+   "changed": "Wrote pitches 1-3 as one group and 4 to 10, with the direct variation as pitch 6, plus the descent lines. Protection ratings dropped; no pitch flagged as crux.",
+   "pitch_count_found": 10,
+   "unsure": "Pitch 6 follows the direct variation the writer climbed, which matches the stored grade; the original line is only mentioned in the notes."
+  }
+ },
+ "ut_surf_s_up": {
+  "area": "ut_watchman_the",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116926092"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116926092": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_surf_s_up.txt"
+   },
+   "changed": "Added the fixed rappels sentence: the text says the route is rappelled with two ropes. No pitch table (pitches not described one by one)."
+  }
+ },
+ "skip_reasons": {
+  "ut_back_where_it_all_begins": "no per-pitch text; rappels on rope-stretching 60 m pitches are not a single-rope descent",
+  "ut_eye_shadow": "no per-pitch text (grouped and scrambled sections without a clear count); no descent given",
+  "ca_off_route_direct": "no per-pitch text; descent only points at another route's rappels",
+  "co_rosy_arete_tourist_route": "no per-pitch text; no descent given",
+  "ca_scarface_3": "no per-pitch text; no descent given",
+  "co_great_white_wall": "belays not placed clearly enough to number leads (linked and simul-climbed); no descent given",
+  "ut_day_of_endless_chocolate": "link-up of separate climbs",
+  "ca_electric_ladyland": "no per-pitch text; no descent given",
+  "ca_grape_race": "starts with another route's pitches, nothing of its own for pitch 1; no descent given",
+  "ca_sugarloaf_dome_south_face": "no per-pitch text; descent is quoted from an old guide by a writer who has not climbed it",
+  "ca_the_twisted_road": "no per-pitch text; rappel equipment noted without rope reach",
+  "co_eighth_voyage_of_sinbad": "first two pitches are only another route's start; top not finished by the writer",
+  "co_movable_stoned_voyage": "link-up with no per-pitch text; no descent given",
+  "co_sendero_luminoso_aka_mountaineer_s_route": "writer did not climb all of it; rappel was from part way and states no rope",
+  "nv_pagan_sacrifice": "first six pitches are another route's; descent only points at that route",
+  "nv_worried_wives_club": "no per-pitch text (several pitches unnumbered); no descent given",
+  "ut_super_senior": "no per-pitch text; no descent given",
+  "az_plural_pleasures": "variation whose pitch 1 and finish are only another route; descent only points at it"
+ }
+}
