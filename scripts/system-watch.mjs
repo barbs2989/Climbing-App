@@ -63,7 +63,8 @@ const sha = (s) => crypto.createHash("sha1").update(String(s)).digest("hex");
 const G = graphOf(MAP);
 
 // ── the rules that are code, not judgment ──────────────────────────────────────────────────────────────────────
-/** A fix that touches one of these waits for the owner, whoever wrote it and whatever the Reviewer said. */
+/** A fix that touches one of these waits for the owner, whoever wrote it and whatever the Reviewer said.
+ *  (Sign-in and legal text are lib/auth.js, lib/policy.js, lib/captcha.js, lib/LegalView.jsx and lib/AuthModal.jsx.) */
 export const OWNER_PATHS = [
   /^supabase\//, /^SUPABASE_(SCHEMA|FUNCTIONS)\.sql$/,                                   // the live database and background functions
   /^lib\/(auth|policy|captcha)\.[a-z]+$/, /^lib\/(LegalView|AuthModal)\.jsx$/, /^src\/AuthContext\.tsx$/, // sign-in, legal text
