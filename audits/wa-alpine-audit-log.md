@@ -44358,3 +44358,44 @@ from this session for direct fetch; WebSearch snippets only, which were enough t
 refute every claim checked this batch.
 
 Next batch continues id-ascending from `wa_fortress_mountain_southwest_face`.
+
+## Batch 670 (2026-12-26) -- Fortune Peak (2 routes), Four Brothers, Free Mojo, Frenzel Spitz, Full Tilt (Tempest Wall), Garfield Mountain (East Rib, Infinite Bliss)
+
+Checked: `wa_fortune_peak_east_slope`, `wa_fortune_peak_standard_route`, `wa_four_brothers_southwest_route`,
+`wa_free_mojo`, `wa_frenzel_spitz_south_route`, `wa_full_tilt_tempest_wall_free_version`,
+`wa_garfield_mountain_east_rib`, `wa_garfield_mountain_infinite_bliss`.
+
+0 fixes, 0 flagged, 8 clean:
+
+- **wa_fortune_peak_east_slope**, **wa_fortune_peak_standard_route** -- shared `high_point_ft`
+  (7,382) matches Wikipedia's figure for Fortune Peak exactly.
+- **wa_four_brothers_southwest_route** -- `high_point_ft` (6,485) matches Wikipedia/Komoot exactly
+  for the Four Brothers summit on Chikamin Ridge; a trip report's class-4-move note on the summit
+  block doesn't contradict the row's overall Class 2 grade or its "confusing summit cluster"
+  watch_out.
+- **wa_free_mojo** -- FA (Blake Herrington and Graham Zimmerman) and ~5.11 grade confirmed by
+  Herrington's own June 2013 blog post on the first free ascent of this direct start to Mojo Rising.
+- **wa_frenzel_spitz_south_route** -- FA (the full five-person party: Ed Cooper, Glen Denny, Joan
+  Firey, Joe Firey, George Whitmore) and exact date (September 10, 1961) confirmed word-for-word by
+  the AAC's 1962 AAJ article "First Ascents in the Southern Pickets."
+- **wa_full_tilt_tempest_wall_free_version** -- the nine-climber FA list matches Mountain Project's
+  listing for the route name and grade (Trad, III, 5 pitches, 364 m) exactly, name-for-name.
+- **wa_garfield_mountain_infinite_bliss** -- grade (5.10c), pitch count (23) and length (792 m /
+  2,600 ft) match Mountain Project and Steph Abegg's trip report closely; a single older/secondary
+  source (washingtonclimbers.org) gives 5.10b, normal single-source variance against two
+  independent sources agreeing on 5.10c -- not fixed.
+
+Not an audit finding: `wa_garfield_mountain_east_rib` is boilerplate/placeholder content (generic
+"verify current trail and road conditions" approach text, generic gear/watch_out fields) rather than
+route-specific research. A Mountain Project search snippet for a route called `Regular Route
+("East Rib")` could not be confirmed as the same Garfield Mountain, WA route -- no location given,
+and its 5.4/sport/400ft profile looks inconsistent with this row's 3-pitch serious alpine rib;
+mountainproject.com is DNS-blocked from this session for direct fetch. Nothing found contradicts or
+confirms the route-specific detail, so left as-is -- a content-depth gap for a future enrichment
+pass, same treatment as prior boilerplate rows (e.g. Elephant Head, batch 667).
+
+Network note: `mountainproject.com`, `summitpost.org` and `cascadeclimbers.com` remain DNS-blocked
+from this session for direct fetch; WebSearch snippets plus blog/AAJ sources were enough to confirm
+or refute every claim checked this batch.
+
+Next batch continues id-ascending from `wa_garfield_mountain_infinite_bliss`.
