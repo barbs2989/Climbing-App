@@ -1,0 +1,344 @@
+{
+ "co_that_s_all_i_m_asking_for": {
+  "area": "co_get_away_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107265842"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107265842": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_that_s_all_i_m_asking_for.txt"
+   },
+   "changed": "Descent is by double-rope rappels with no single-rope option, so the fixed line; descent_text left out."
+  }
+ },
+ "co_the_black_sheep": {
+  "area": "co_north_chasm_view_wall",
+  "set": {
+   "rappels": "None. Cross a brushy ledge from the top and scramble up a fourth-class chimney to the rim.",
+   "descent_text": "From the finish, traverse a brushy ledge and climb a fourth-class chimney up to the rim."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107838607"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107838607": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_black_sheep.txt"
+   },
+   "changed": "Walk-off and scramble to the rim."
+  }
+ },
+ "co_the_far_west": {
+  "area": "co_mount_royal_near_frisco",
+  "set": {
+   "rappels": "None. Hike down on the Mount Royal trail."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108220029"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108220029": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_far_west.txt"
+   },
+   "changed": "Walk-off by trail; descent_text already set."
+  }
+ },
+ "co_the_life_aquatic": {
+  "area": "co_guppy_gully",
+  "set": {
+   "rappels": "None. Unrope at the top, scramble left on fourth-class ground to the rim and pick up the North Vista Trail.",
+   "descent_text": "At the top, unrope and head left up a short fourth-class scramble to the rim, then return by the North Vista Trail."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107194693"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107194693": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_life_aquatic.txt"
+   },
+   "changed": "Walk-off from the rim; the fixed rappel on the approach is not written."
+  }
+ },
+ "co_the_ridge": {
+  "area": "co_west_northwest_face",
+  "set": {
+   "rappels": "None. Scramble off the summit plateau, follow the ridge crest to hiking ground, then head left down talus.",
+   "descent_text": "Downclimb easy rock off the summit plateau and follow the ridge crest to walking terrain. Then scramble left down talus beside the mossy north face to the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105756928"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105756928": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_ridge.txt"
+   },
+   "changed": "Walk-off described in the last pitch."
+  }
+ },
+ "co_tradding_water": {
+  "area": "co_4_boulder_wall",
+  "set": {
+   "rappels": "None. Hike to the summit, then descend the gully on the left side.",
+   "descent_text": "From the top, hike up to the summit and descend the gully to the left."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117606344"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117606344": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_tradding_water.txt"
+   },
+   "changed": "First descent option is on foot; the alternative rappel off a neighbouring route is left out."
+  }
+ },
+ "co_trojan_horse": {
+  "area": "co_quartzite_palace",
+  "set": {
+   "rappels": "Three rappels on a single 70 m rope: 30 m to where pitch 8 ends, 33 m to where pitch 6 ends, then 35 m to the old pine below the quartzite.",
+   "descent_text": "Make three rappels to the old pine at the foot of the quartzite, then walk south (looker's left) down a small gully onto a granite slab. Keep trending left over dirt, scree and talus to the road."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111440425"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111440425": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_trojan_horse.txt"
+   },
+   "changed": "Rappel lengths and the walk out from the text; 70 m single rope stated."
+  }
+ },
+ "co_type_a_woodpecker": {
+  "area": "co_devil_s_head_rock",
+  "set": {
+   "rappels": "7 rappels down Paradise in Purgatory with a single 70 m rope (a 60 m will not do), or hike off on the Emerald Trail instead.",
+   "descent_text": "Either rappel the line of Paradise in Purgatory with a 70 m rope, or scramble up the hill to meet the Emerald Trail and hike down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114970868"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114970868": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_type_a_woodpecker.txt"
+   },
+   "changed": "Both options the text gives."
+  }
+ },
+ "co_user_friendly": {
+  "area": "co_bush_league_buttress",
+  "set": {
+   "rappels": "None. Head left from the top to the gully that splits this buttress from Rock Island and follow it down.",
+   "descent_text": "From the top, bear left to the gully separating Bush League Buttress from Rock Island and follow it back to the start."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105756322"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105756322": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_user_friendly.txt"
+   },
+   "changed": "Gully walk-off."
+  }
+ },
+ "co_way_of_the_ancients_2": {
+  "area": "co_south_rim_routes",
+  "set": {
+   "rappels": "None. From the last island, downclimb exposed fourth class into a gully, cross the slope and hike briefly up to the rim.",
+   "descent_text": "Cross the top of the final island and make an exposed fourth-class downclimb into a gully. Traverse the hillside and hike a short way up to the rim."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119558534"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119558534": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_way_of_the_ancients_2.txt"
+   },
+   "changed": "Exit on foot to the rim; the approach rappel is not written."
+  }
+ },
+ "co_yellow_submarine": {
+  "area": "co_guppy_gully",
+  "set": {
+   "rappels": "None. The climb finishes on the rim; walk back to the North Vista Trail.",
+   "descent_text": "The route ends at the high point of the rim, from where a few minutes of walking regains the North Vista Trail."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107194739"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107194739": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_yellow_submarine.txt"
+   },
+   "changed": "Tops out on the rim."
+  }
+ },
+ "id_howe_the_west_was_won": {
+  "area": "id_saddle_s_horn_the",
+  "set": {
+   "rappels": "Two rappels with a 70 m rope: 115 ft from the top anchors into the sub-summit notch, then 115 ft from a single bolt lower in the gully.",
+   "descent_text": "Rappel from the top anchors into the notch below the sub-summit and work about 20 ft down the gully to climber's left to a single bolt. Rappel again through bushes until the rest can be downclimbed."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117056852"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117056852": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_howe_the_west_was_won.txt"
+   },
+   "changed": "Both rappel lengths are 115 ft; 70 m rope stated."
+  }
+ },
+ "mt_honey_bee_ridge": {
+  "area": "mt_evening_rock_2",
+  "set": {
+   "rappels": "None. Walk off the formation to the north.",
+   "descent_text": "Walk off to the north from the top; the way down is fairly straightforward."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111921385"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111921385": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_honey_bee_ridge.txt"
+   },
+   "changed": "Walk-off."
+  }
+ },
+ "mt_southeast_chimneys": {
+  "area": "mt_wedge_the",
+  "set": {
+   "rappels": "A single 70 m rope only just gets you down from the bolted anchor at the top, so knot the ends.",
+   "descent_text": "Rappel from the bolted anchor at the top using a 70 m rope, which barely reaches, so tie knots in the ends."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108199673"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108199673": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_southeast_chimneys.txt"
+   },
+   "changed": "Text says a 70 m barely gets down; number of rappels not given. Ridge continuation to the true summit left out."
+  }
+ },
+ "mt_standard_route": {
+  "area": "mt_drip_buttress",
+  "set": {
+   "rappels": "None. Walk across the boulder field and go down the gully separating Drip from Prow.",
+   "descent_text": "Cross the boulder field toward the gully separating Drip from Prow, taking care on the class 3 to 4 slabs on the way, which are worse when wet or icy. Follow the gully down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108401251"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108401251": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_standard_route.txt"
+   },
+   "changed": "Walk-off."
+  }
+ },
+ "nc_bouffant_curl": {
+  "area": "nc_sun_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121927834"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121927834": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_bouffant_curl.txt"
+   },
+   "changed": "Descent is rappelling Prey in double-rope lengths, no single-rope option; descent_text left out."
+  }
+ },
+ "nc_esoteric": {
+  "area": "nc_left_of_main_southeast_face",
+  "set": {
+   "rappels": "None. Push through the trees to the main trail and hike off.",
+   "descent_text": "Bushwhack through the trees at the top and walk off on the main trail."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118877288"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118877288": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_esoteric.txt"
+   },
+   "changed": "Walk-off."
+  }
+ },
+ "nc_glass_eye": {
+  "area": "nc_north_side",
+  "set": {
+   "rappels": "One 70 m rope is enough to rappel back down this line.",
+   "descent_text": "Rappel back down the route with one 70 m rope; the anchors are pairs of bolts with rap rings."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112339729"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112339729": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_glass_eye.txt"
+   },
+   "changed": "Single 70 stated."
+  }
+ },
+ "nc_hard_tellin_not_knowing": {
+  "area": "nc_hidden_wall",
+  "set": {
+   "descent_text": "From the top, work off to the right to reach the descent gully."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107445199"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107445199": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_hard_tellin_not_knowing.txt"
+   },
+   "changed": "Only the walk-off alternative is written. The other rappel lines need doubled ropes or give no lengths, and the gully is not clearly the usual way, so no rappels line."
+  }
+ },
+ "skip_reasons": {
+  "co_the_casual_route": "Only a mid-route walk-off that is advised against; nothing about getting down from the top.",
+  "co_the_cavity": "Text says nothing about getting down from the top.",
+  "co_the_world_according_to_guppy": "Text says nothing about getting down from the top.",
+  "co_theodore": "Text says nothing about getting down from the top.",
+  "co_woke_up_trump": "Text says nothing about getting down from the top.",
+  "ct_hanging_high": "Text says nothing about getting down from the top.",
+  "ct_out_of_orbit": "Text says nothing about getting down from the top.",
+  "ct_warehouse_run": "Text says nothing about getting down from the top.",
+  "nc_crown_of_thorns": "Text says nothing about getting down from the top.",
+  "nc_dirty_dikes_ddc": "Text says nothing about getting down from the top.",
+  "nc_fight_the_power_drill": "Text says nothing about getting down from the top.",
+  "nc_holy_moses": "Text says nothing about getting down from the top.",
+  "co_the_night_is_dark_and_full_of_terrors": "Route ends at the anchor where another rappel line begins (used to reach the climbs); no way down or out from the top is described.",
+  "co_thundercats_are_go": "Descends another route's rappels with no lengths; two 70s only said to make them nicer.",
+  "co_weak_and_the_weary": "Only names another line that was used to get down; no description or lengths.",
+  "co_winter_sun": "Only says to rappel a neighbouring route; no rope or rappel lengths.",
+  "id_bastille_wall": "Points at another route's rappels without describing them.",
+  "md_nemacolin_s_highline": "Traverse; only an optional early exit by fixed line, nothing on getting down from the finish.",
+  "me_c_monster": "Mentions rap slings and rap rings only; no descent or rope lengths.",
+  "mt_a_modern_home_environment": "Only says same descent as another route.",
+  "nc_blue_steel_throbber": "Says it can be rappelled or walked, with no lengths or description."
+ }
+}
