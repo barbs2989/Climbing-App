@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { sunPins, BOX, clockOf } from "../../lib/alpineConditionsShared.js";
-import { hasSnowLegs } from "../../lib/alpineConditions.js";
+import { hasSnowLegs, localAt } from "../../lib/alpineConditions.js";
 import DayHead from "./DayHead.tsx";
 import type { DayHeadNav } from "./DayHead.tsx";
 import ShadeMap from "../../lib/ShadeMap.jsx";
@@ -28,6 +28,6 @@ export default function SunShadeSection({ route, kind, terrain, pt, fc, day, isT
   const steep = kind === "glacier" || kind === "alpineice" || kind === "waterfall" || kind === "cragmixed" || hasSnowLegs(kind, terrain);
   return <div style={BOX}>
     <DayHead title="SUN AND SHADE" dayLabel={dayLabel} nav={nav} />
-    <ShadeMap lat={ctr.lat} lng={ctr.lng} pins={pins.length ? pins : null} steep={steep} place={pins.length ? "climb" : "area"} rise={rise} set={set} at0={at0} dayKey={day.date} clock={function (u) { return clockOf(fc, Math.round(u / 1000)); }} C={C} />
+    <ShadeMap lat={ctr.lat} lng={ctr.lng} pins={pins.length ? pins : null} steep={steep} place={pins.length ? "climb" : "area"} rise={rise} set={set} at0={at0} dayKey={day.date} clock={function (u) { return clockOf(fc, Math.round(u / 1000)); }} local={function (u) { return localAt(fc, u / 1000); }} C={C} />
   </div>;
 }
