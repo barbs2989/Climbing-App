@@ -124,6 +124,7 @@
       @keyframes cm-tie { 0%{transform:scale(.4)} 60%{transform:scale(1.35)} 100%{transform:scale(1)} }
       @keyframes cm-draw { from{stroke-dashoffset:700} to{stroke-dashoffset:0} }
       @keyframes cm-chalk { from{transform:translate(0,0) scale(.4);opacity:.55} to{transform:translate(var(--x),var(--y)) scale(1.7);opacity:0} }
+      @keyframes cm-drop { 0%{transform:translateY(-150px);opacity:0} 55%{transform:translateY(0);opacity:1} 72%{transform:translateY(-9px)} 100%{transform:translateY(0)} }
       @keyframes cm-write { from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0 0 0)} }
       .cm-nudge { animation: cm-nudge .34s cubic-bezier(.2,.8,.2,1); }
       /* Placeholder text is text (WCAG 1.4.3): #a69d90 (C.textMuted; #8b949e before 2026-11-04) is >= 4.5:1 on every surface the app
