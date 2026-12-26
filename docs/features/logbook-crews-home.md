@@ -122,6 +122,12 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   **A peak row opens its area page everywhere the lists are drawn** (`onOpenArea`): the Logbook, your Profile and another climber's sheet
   (`FullProfile`; until 2026-12-25 the two profile screens passed none, so every peak row there was dead). While the area's row loads
   `DbAreaBrowser` says so, and a failed read offers *Try again* (`jumpWaiting`, `jumpUnavailable`) instead of leaving the state picker up.
+  **What a tap on a list row opens** (walked 2026-12-25, owner note: "make sure they can click the route to go to its page"): a
+  Fifty Classics row opens its route page; a peak row opens the peak's page on Climbs (`onOpenArea`), whose climbs each open their
+  route page. Seventeen roster peaks hold no climb of their own, only areas (a side, or a *Standard Route* area): the roster names
+  those in `also`, `listPeakFaces(areaId)` in `lib/lists.js` returns them, and the area page reads their climbs (`useAreasRoutes`)
+  and leads with **Climbs to the summit**: only climbs that reach the top (`reachesSummit`), walk-ups first, each naming its face.
+  `check:challenge-rows` taps Mount Hood, a climb on its page, and a Fifty Classics row, and fails on any row that is not a button.
   `Challenges` (`src/components/Challenges.tsx`) has three parts: personal challenges, curated lists, badges.
   On a curated list's page each climb is its own box: a rounded `C.border` outline, the fill alternating `C.surface` / `C.rowAlt` row by row (owner, 2026-12-02; `rowAlt` added so the two shades are 1.3:1 apart — `card`/`surface` were 1.07:1, too faint to see). Each row carries `data-list-row`, which `check:challenge-rows` finds it by.
   **One heading, and the full list is a dropdown** (owner, 2026-12-25): one row reads *Challenges & Lists · 2026* (`MeH` in `Challenges`, on

@@ -1,7 +1,7 @@
 import { DISCIPLINES, ATYPE } from "../../lib/areaBrowserShared.js";
 import { useState, useRef, useContext, useEffect, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { useArea, useAreaClimbStats, useAreaContributions, useAreaChildren, useAreaChildrenGradeCounts, useAreaChildrenDiscCounts, useAreaRoutes, useAreaClassics, useAreaLoggedMonths, useAreaNamesByIds, useCragParkingAbove, useScopedWishlistRoutes, submitAreaPlacementClaim, submitWallOrderSuggestion, submitAreaWarning } from "../../lib/db";
+import { useArea, useAreaClimbStats, useAreaContributions, useAreaChildren, useAreaChildrenGradeCounts, useAreaChildrenDiscCounts, useAreaRoutes, useAreasRoutes, useAreaClassics, useAreaLoggedMonths, useAreaNamesByIds, useCragParkingAbove, useScopedWishlistRoutes, submitAreaPlacementClaim, submitWallOrderSuggestion, submitAreaWarning } from "../../lib/db";
 import type { WallGradeRow } from "./WallGradeBars.tsx";
 import AreaActionRow from "./AreaActionRow.tsx";
 import AreaChildrenList from "./AreaChildrenList.tsx";
@@ -15,6 +15,8 @@ import { useWideScreen, useFullWidth } from "../../lib/wideLayout.js";
 import { ClimberCtx } from "../../lib/climberCtx.js";
 import { headerValue } from "../../lib/headerValue.js";
 import ClassicsList from "./ClassicsList.tsx";
+import { usePeakFaces } from "../../lib/usePeakFaces.js";
+import { reachesSummit } from "../../lib/listSummit.js";
 import SavedHereList from "./SavedHereList.tsx";
 import { BTN_LG, CHIP, BTN } from "../../lib/buttonStyles.js";
 import { FONT_MONO } from "../../lib/fonts.js";
@@ -276,6 +278,17 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // area holds sub-areas OR climbs, so climbs filed here mean there are no areas (audit, 2026-12-25: the page said
   // "showing what loaded last" over nothing).
   const isLeaf = Array.isArray(children) ? children.length === 0 : !!ec && !!routes && routes.length > 0;
+  /* A LIST PEAK WHOSE CLIMBS ARE FILED ON ITS FACES lists them here (owner note, 2026-12-25: "Check all the lists and
+     the full list of routes for all of them and make sure they can click the route to go to its page"). Seventeen
+     peaks on the curated lists (Mount Hood, Half Dome, Mount Bierstadt...) hold only areas, a side or a "Standard
+     Route" each, so the page a list row opened had no climb on it to tap. The roster names the faces (lib/lists.js);
+     only climbs that reach the top are listed, the walk-ups first, each naming its face. */
+  const faceIds = usePeakFaces(area.id);
+  const facesQ: AreaPageQuery<AreaPageRoute[]> = useAreasRoutes(Array.isArray(children) && children.length > 0 ? faceIds : null);
+  const SUMMIT_ORDER = ["scrambling", "hiking", "mountaineering", "alpine"];
+  const summitRank = (r: AreaPageRoute) => { const i = SUMMIT_ORDER.indexOf(String(r.discipline || "")); return i < 0 ? SUMMIT_ORDER.length : i; };
+  const summitRows: ClassicsListRow[] = (facesQ.data || []).filter(reachesSummit).map(r => ({ ...r, area_name: ((children || []).find(k => k.id === r.area_id) || { name: null }).name }))
+    .sort((a, b) => summitRank(a) - summitRank(b) || Number(!!b.classic) - Number(!!a.classic) || (Number(b.stars) || 0) - (Number(a.stars) || 0) || String(a.name || "").localeCompare(String(b.name || "")));
   /* START THE CONDITIONS SCORE'S READ HERE (owner, 2026-11-25: "Conditions score is slow still"). Every climb listed on
      this page is filed on THIS area, so its score is read at this area's coordinate: the same read RouteDetail starts
      when a crag climb opens and the card then joins (lib/forecast.js fetchCragForecastMeasured, one per crag for ten
@@ -393,6 +406,9 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
     ? (classicsUp.error ? <div role="status" style={{ fontSize: 12, color: C.textMuted, padding: "12px 16px", borderTop: "1px solid " + C.border }}>Couldn't load the classic climbs here.</div>
       : classicsUp.data && classicsUp.data.length ? <ClassicsList rows={classicsUp.data} total={classicsUp.data[0].total} withWall dense={wide} onOpen={onOpenRoute} C={C} /> : null)
     : !loading && isLeaf && routes && routes.length > 1 ? (() => { const cl = areaClassics(routes); if (cl.length) return <ClassicsList rows={cl} dense={wide} onOpen={onOpenRoute} C={C} />; const top = routes.filter(r => r.stars > 0).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name)).slice(0, 5); return top.length ? <ClassicsList rows={top} title="Top rated here" dense={wide} onOpen={onOpenRoute} C={C} /> : null; })() : null;
+  const summitEl = !faceIds || !Array.isArray(children) || !children.length ? null
+    : facesQ.error && !facesQ.data ? <div role="status" style={{ fontSize: 12, color: C.textMuted, padding: "12px 16px", borderTop: "1px solid " + C.border }}>Couldn't load the climbs to the summit.</div>
+    : summitRows.length ? <ClassicsList rows={summitRows} withWall dense={wide} onOpen={onOpenRoute} C={C} title="Climbs to the summit" /> : null;
   const metaParts = [area.region && area.region !== area.name && !(headerNav && headerNav.names.includes(area.region)) ? area.region : null, area.elevation_ft ? (uElev ? uElev(area.elevation_ft) : area.elevation_ft.toLocaleString() + " ft") : null, area.prominence_ft ? ((uElev ? uElev(area.prominence_ft) : area.prominence_ft.toLocaleString() + " ft") + " prom") : null, area.rock ? String(area.rock).replace(/^./, (x: string) => x.toUpperCase()) : null, area.approach_min != null && Number(area.approach_min) > 0 ? Number(area.approach_min) + " min walk" : null].filter(Boolean);
 
   // Partners here and the area/route search are placed differently on the website and the phone (see their sites below).
@@ -617,6 +633,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           left off under 3 climbs and the classics at 5 or fewer: there both only repeat the list right above them. */}
       {listUp ? <>
         {section(<AreaActionRow C={C} first routeCount={typeof area.route_count === "number" ? area.route_count : null} onFinder={() => onFinder()} inlineDiscs={wide && chartable ? inlineDiscs : []} myGrades={myGrades} onFindInline={fl => onFinder(fl)} objectivesHere={objectivesHere} onObjectives={onObjectives} onNear={nearHere} />)}
+        {summitEl ? section(summitEl) : null}
         {childRows ? <>
           {searchEl ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
           {!leftEl ? section(<div style={{ padding: "12px 16px 4px" }}>{childList("section")}</div>) : null}
@@ -629,6 +646,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
         {savedEl}
         {suggestedEl}
       </> : <>
+        {summitEl ? section(summitEl) : null}
         {chartable ? section(<GradeSpreadDisclosure first stats={stats.data} loading={stats.isLoading} error={stats.error} C={C} discOptions={discOptions} onDisc={onFinder} onGrade={onGrade} />) : null}
         {phoneSearch ? section(<div style={{ padding: "12px 16px 4px" }}>{searchEl}</div>) : null}
         {showAbout ? section(<AboutCard area={area} C={C} onEdit={editOn} flat first />) : null}

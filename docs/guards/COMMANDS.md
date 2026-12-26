@@ -276,7 +276,7 @@ npm run check:area-warnings # a climber's AREA WARNING (0662) is live at once, n
 npm run check:grade-votes # CLIMBERS' GRADE (0661): one vote a climber, in the LADDER's order, the middle vote only from 5, a vote off the ladder never counted; the log form, App, the own-logs read and the newest route_stats keep grade_vote (in build)
 npm run check:unsent-logs # a climb logged with no signal is kept on the device and sent once; Remove track reaches the account; the form's date and number limits match the database; logbooks read past 1000 rows
 npm run check:crowds-solitude # the log form's Crowds answers reach the Solitude rating: every answer has a score, 3 answers replace the stored rating, private reports count, conditions-only reports are not climbs (in build)
-npm run check:challenge-rows # tick-list rows say something true, the tick matches the row, and no row's text overlaps at 390 or 320px
+npm run check:challenge-rows # tick-list rows say something true, the tick matches the row, and no row's text overlaps at 390 or 320; every row is tappable, and a peak, a climb on its page and a Fifty Classics row open when tappedpx
 npm run check:route-tags # real list prose still reaches a list key, and each key renders (in build)
 npm run check:list-summit-audit # a peak list ticks only from a route that reaches the SUMMIT; every list peak was audited (in build)
 npm run check:contrib-shapes # what the contribute form SUBMITS is the shape its readers READ (in build)
