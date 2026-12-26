@@ -3,7 +3,9 @@
   "wa_gato_negro": "one publisher seen only as a search snippet; pitches run long, so the two-rope retreat advice stays",
   "wa_mount_goode_northeast_buttress": "already fixed by goode.json before this research ran",
   "wa_sinister_peak_southwest_route": "one 2014 account whose wording may mean the drop, not the rope; too thin to drop the 50 m option",
-  "co_green_dihedral": "the proposed sentence is arithmetic on the page’s own 90 ft figure, and the single 50 m rope is what the route page states"
+  "co_green_dihedral": "the proposed sentence is arithmetic on the page’s own 90 ft figure, and the single 50 m rope is what the route page states",
+  "wa_the_tempest": "the proposed replacement is filler and the retreat field is not shown; left as is",
+  "wy_durrance": "the route page and the land manager say the rappels need two ropes; the single 70 m descent runs to the rope ends, so the two-rope wording stays"
  },
  "drop": {
   "wa_goode_mountain_northeast_face": [
@@ -24,13 +26,22 @@
    0
   ]
  },
- "replace": {},
+ "replace": {
+  "wa_sahale_mountain_r1": [
+   {
+    "field": "descent_text",
+    "find": "a single 30m rope is generally sufficient for this short rappel, though confident parties without rope sometimes downclimb the class 3-4 moves in reverse instead.",
+    "replace": "bring a 60 m rope for this rappel, as a 30 m rope may come up short. Confident parties without a rope sometimes downclimb the class 3-4 moves in reverse instead."
+   }
+  ]
+ },
  "add": {},
  "why": {
   "wa_goode_mountain_northeast_face": "already harmonised with the Northeast Buttress (goode.json); only the wording about accounts is taken",
   "wa_goode_mountain_southwest_couloir": "same",
   "wa_half_moon_southwest_slopes": "rope_type double names a technique, not two ropes",
   "wa_hourglass_gully_winter": "no source states 60 m, so the header length is not set",
-  "wa_crooked_thumb_peak_south_route": "the replacement sentence was arithmetic, not a sourced fact; only the unsupported header length is cleared"
+  "wa_crooked_thumb_peak_south_route": "the replacement sentence was arithmetic, not a sourced fact; only the unsupported header length is cleared",
+  "wa_sahale_mountain_r1": "the proposed sentence carried arithmetic; reworded to the sourced caution only"
  }
 }

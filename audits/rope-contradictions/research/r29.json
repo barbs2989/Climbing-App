@@ -1,0 +1,50 @@
+[
+ {
+  "id": "wy_3_stringer_slow_turning_area_desperate_for_lovin",
+  "answer": "Plan on two ropes: they are advised to clear both the final curtain and the step below it on the descent. A V-thread from the top of the first pitch and a walk-off option also exist.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/106359202/desperate-for-lovin",
+    "says": "probably want to have 2 ropes to clear both the curtain and the step below",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Every stored copy already points to two ropes. The only page words it as 'probably', which is weaker than the rappels sentence 'A single rope does not reach the stations on this descent, and no single-rope stations are recorded.'; nothing states a single rope was tried and failed."
+ },
+ {
+  "id": "wy_durrance",
+  "answer": "One 70 m rope is enough for the usual descent (one rappel to the Meadows, three down the Bowling Alley), with a short unroped downclimb at the bottom. Two ropes are the other common way down.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/area/105714267/devils-tower",
+    "says": "Descent from the summit is possible with a single 70 meter rope (or two 60's)",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.multi-pitch.com/climbs/durance-on-the-devils-tower/",
+    "says": "meadows rappels can be done with a single 70 m rope",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/forum/topic/114572030/devils-tower-rappels",
+    "says": "done it twice; others say not recommended unless familiar, raps near rope ends",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "detailed_rack",
+    "find": "Standard rack with a #4 Camalot, slings and two ropes.",
+    "replace": "Standard rack with a #4 Camalot, slings and a 70 m rope for the rappels."
+   },
+   {
+    "field": "rope_length_m",
+    "value": 70
+   }
+  ],
+  "note": "Older or general pages say otherwise for their own setups: the route page itself says all raps require 2 ropes, the land manager says many rappels on the tower require two ropes, and older write-ups use two 50 m ropes. The single 70 m rappels finish close to the rope ends, so knotting them matters."
+ }
+]

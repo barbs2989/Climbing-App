@@ -1,0 +1,72 @@
+[
+ {
+  "id": "wa_tooth_and_claw",
+  "name": "Tooth and Claw",
+  "area_id": "wa_lexington_tower",
+  "answer": "Two 60 m ropes can get a party down, but not straight from the top anchor: that rappel needs two 70 m ropes to reach the anchor above pitch 5. With 60 m ropes, split it at an old nut-and-sling anchor about halfway up pitch 6, or turn around just above pitch 5.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "pro_tips",
+    "find": "Carry a 70 m rope — standard 60 m ropes will leave you short both on route and on the rappel descent.",
+    "replace": "A 70 m rope and 70 m tagline are best — two 60 m ropes do not reach from the top rappel anchor to the anchor above pitch 5, so that rappel has to be split at an old nut-and-sling anchor about halfway up pitch 6."
+   },
+   {
+    "field": "descent_text",
+    "find": "two 60 m ropes work if you stop the rappels above pitch 5.",
+    "replace": "two 60 m ropes work if you split the top rappel at an old nut-and-sling anchor about halfway up pitch 6, or turn around just above pitch 5."
+   }
+  ]
+ },
+ {
+  "id": "wa_vanishing_point",
+  "name": "Vanishing Point",
+  "area_id": "wa_dolomite_tower",
+  "answer": "A 70 m single rope is what makes reversing the approach (turning around) safe. A 60 m rope is described as fine for the climbing itself, but no page says it reverses the approach.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "60-meter single rope",
+    "replace": "70-meter single rope to be able to reverse the approach (a 60 m is enough for the climbing itself)"
+   },
+   {
+    "field": "rope_length_m",
+    "value": 70
+   }
+  ]
+ },
+ {
+  "id": "wa_waterfall_buttress",
+  "name": "Waterfall Buttress",
+  "area_id": "wa_waterfall_basin",
+  "answer": "Rappel the route with two 60 m ropes. Nothing found shows that a single 60 m reaches the stations.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "Descend by rappelling the route on a single 60 m rope where each station is within reach.",
+    "replace": "Descend by rappelling the route with two 60 m ropes."
+   }
+  ]
+ },
+ {
+  "id": "wa_west_face_2",
+  "name": "West Face",
+  "area_id": "wa_north_peak",
+  "answer": "Yes: the standard descent is four double-rope rappels (about 50, 50, 50 and 20 m), so two ropes are needed.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "detailed_rack",
+    "find": "Bring a 60m single dynamic rope and basic alpine rock climbing gear.",
+    "replace": "Bring two 60 m ropes and basic alpine rock climbing gear."
+   },
+   {
+    "field": "rack",
+    "find": "Single 60m dynamic rope",
+    "replace": "Two 60 m dynamic ropes"
+   }
+  ]
+ }
+]
