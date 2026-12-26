@@ -209,7 +209,43 @@ older rows, which are not from this job).
 Trip profile: only 12 of the 312 routes are alpine, and their texts give an approach time at most (no distance or
 height for a named point), so nothing could be written to a trip profile from this source.
 
-**Descent lines for round 4 (lists b487-b500): 96 of 261 routes written and re-read** (`descent/batches/d487.json` ..
+### Round 4 results: lists b487-b500 applied (2026-12-26)
+
+All 14 lists were drafted (one agent per list, two at a time), reviewed line by line and applied with `apply-one.sh`
+at one write a second. Re-read afterwards against the batch files: **193 routes, 745 pitch entries, 5 rappel tables,
+0 mismatches.** 68 of the 261 listed routes were skipped or dropped, each with its reason in the batch's
+`skip_reasons` (or, for the ones dropped at review, in the list below).
+
+The review was stricter than in round 3, because these texts are prose and not numbered lists. A route was dropped
+when:
+
+- the table would not be a continuous run from pitch 1, or its numbering rested on an assumption or an offset;
+- fewer than half of the stored pitches could be written;
+- the writer had not climbed the pitches, or the upper pitches no longer exist (`nh_achille_s_heel`, rockfall);
+- the first pitches only point at another route (`co_sheryl_s_peryl`, `wa_e_the_velvet_pumpkin_toadlet`).
+
+Kept on purpose: variations whose own pitches are all described (for example `nv_bourbon_hangover`, labelled 3-6).
+`ca_mean_streak` was applied and then set back to no table (2 of 5 pitches was not enough to show). A crux flag
+stayed only where the text uses the word for one pitch; three were removed at review. An optional scramble written as
+a third pitch was removed from `md_sign_wall_hawk_s_aerie_d_route`.
+
+Rappel tables (one rope only, stations as the text lists them): `tn_5_the_wasteland_circus_circus` (70 m rope noted),
+`me_story_of_o`, `ak_right_side_walls_catch_of_fire`, `on_bancroft_eagle_s_nest_migizi_wazoson`,
+`az_south_end_area_summer_adventure`. No table where the text hints at a second rope, gives no stations, or offers
+the rappel only as an alternative to walking off.
+
+Where a text disagrees with what is stored (a grade, a pitch count, a descent line) nothing stored was changed; the
+disagreement is in that route's `review.other_findings` in the batch file. Worth a look: `ut_promised_land_cold_hard_cache`
+(pitch 2 is given 5.13b, the route is stored 5.12a), and `ab_golf_course_wall_house_mountain_lower`, which may be the
+same climb as `ab_northwest_low_wall_house_mountain` under a different grade (not written, not merged).
+
+**What is left.** The saved text is now used up: every route whose saved page describes its pitches one by one has
+been through a list. About 5,000 gap routes have saved text that never divides the climb into pitches, and about
+6,900 have no saved text. Each of those needs its own research (a guidebook or a published page per route), which is
+the `route-research` job and not this pipeline.
+### Descent lines for round 4 (2026-12-26)
+
+**Lists b487-b500: 96 of 261 routes written and re-read** (`descent/batches/d487.json` ..
 `d499.json`): 86 `rappels` lines and 69 descent notes, same brief, same checks; none is among `audit:rappel-one-rope`'s
 findings. With that, every route in rounds 3 and 4 has had its saved text read for all three sections.
 
