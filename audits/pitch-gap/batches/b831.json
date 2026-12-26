@@ -1,0 +1,564 @@
+{
+ "wv_lower_skyline_direct_lsd": {
+  "area": "wv_south_end",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Scramble over shattered, slanting ground to a big pine, go by it on its left side and carry on upward to a roomy flat spot with loose rock beneath the clear corner that faces left. Sling a block there with a cordelette to belay. An alternate 5.3 start from the east side, by way of a brief corner, reaches the same spot."
+   },
+   {
+    "pitch": "2",
+    "notes": "Step left under the La Bella Vista fin and enter the chimney, which has a ramp off to its left. Follow both upward to the two-bolt anchor of Skyline Traverse. Protection is thin at the start, so small nuts help, and a large piece or two helps. A 5.7 variation instead follows the inside corner over two bulges, and a 5.3 one traverses right around a huge flake to Skyline Traverse."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107333048"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107333048": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_lower_skyline_direct_lsd.txt"
+   },
+   "changed": "Two pitches with variations in notes; no descent line (rappel mentioned without rope length). Review: large gear no longer placed higher on the pitch.",
+   "pitch_count_found": 2,
+   "unsure": "Variation markers in the text are tangled; the original line is taken as pitches 1 and 2."
+  }
+ },
+ "wv_midway": {
+  "area": "wv_lower_broadway",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "notes": "The line rises directly, with A Christian Delight on one side and Up And Coming on the other. Aim for a pine rooted in steep rock under a stubby left-facing corner. Pass the tree on its left, continue to a large ledge, then step right and climb to a second ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7-",
+    "anchor": "fixed anchor",
+    "notes": "Move right to a slanted corner that faces right, trending slightly left to the foot of Humphrey's Head. Climb directly up it to a crack holding old pins and pull straight over the top, where there is a fixed anchor. At 5.8, a narrow crack for the fingers out on the face can replace the opening corner."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107233591"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107233591": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_midway.txt"
+   },
+   "changed": "Two pitches; no descent line.",
+   "pitch_count_found": 2
+  }
+ },
+ "wv_moderato": {
+  "area": "wv_crescendo_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "On the Crescendo ledge, take the largest of the corners, starting at the small tree at its base. Gear is good if you make creative use of the whole flake, but be wary of poor rock near the fixed pin. Stop at the anchors, or link both pitches and accept severe rope drag and hard communication."
+   },
+   {
+    "pitch": "2",
+    "notes": "Considerably easier climbing to another anchor. Cams, nuts, hexes and tricams are all especially handy here."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107199718"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107199718": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_moderato.txt"
+   },
+   "changed": "Two pitches, second only briefly described; no descent line (the rappel given is a rope stretcher). Review: added cams to the pitch 2 gear.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 2 is described only as easier."
+  }
+ },
+ "wv_nestle_krunch_roof": {
+  "area": "wv_h_hellbound_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin beneath the large roof and climb the left-facing corner up to it. Traverse left under the roof to the foot of the next corner, the junction with the Voyeur Variation, and set up the belay there."
+   },
+   {
+    "pitch": "2",
+    "notes": "Lieback up the fine corner above the belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114299680"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114299680": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_nestle_krunch_roof.txt"
+   },
+   "changed": "Two pitches; no grades per pitch given.",
+   "pitch_count_found": 2
+  }
+ },
+ "wv_old_ladies_excitement": {
+  "area": "wv_cockscomb_east_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.3",
+    "lengthM": 12,
+    "anchor": "2 bolts",
+    "notes": "Begin by the oak at the north end of the traverse ledge. Gain a little height, then head rightward over the east side by narrow ledges to roomier ledges that top out Dirty Old Man and also Frosted Flake. Easy but lightly protected. Belay at a two-bolt anchor shared with those climbs."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 23,
+    "anchor": "2 bolts",
+    "notes": "Easy, poorly protected ground leads into a tight, steep corner that faces right, and stay with it until it ends at a pair of anchor bolts. A number 4 cam is useful, and watch for blocks that move up high."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120472517"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120472517": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_old_ladies_excitement.txt"
+   },
+   "changed": "Two pitches with grades and lengths.",
+   "pitch_count_found": 2
+  }
+ },
+ "wv_sojourners": {
+  "area": "wv_8_ram_s_head",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the wide crack to a big ledge on the right, roughly 30 to 40 ft up. Bring hand-sized to wide gear."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse about 50 ft right and belay below the corner that faces left. Climb the corner crack to the first roof, move a bit right and pull it on a thin crack to a second roof, then shift slightly left and finish at the anchors by way of a brief crack. Mostly larger stoppers and mid-size cams protect it."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106270977"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106270977": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_sojourners.txt"
+   },
+   "changed": "Two pitches; no descent line (no way down given).",
+   "pitch_count_found": 2
+  }
+ },
+ "wv_soler": {
+  "area": "wv_upper_broadway",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow the wide corner and flake system to a ramp that trends left. The first 30 ft can feel runout without very large gear, though searching the flake with modern cams turns up placements."
+   },
+   {
+    "pitch": "2",
+    "notes": "From the large ledge, climb into an overhanging crack system and follow it to the top. Protection is plentiful for almost any size of gear."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106061731"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106061731": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_soler.txt"
+   },
+   "changed": "Two pitches; no descent line (one-rope reach to the intermediate anchors not stated).",
+   "pitch_count_found": 2
+  }
+ },
+ "wv_t_t": {
+  "area": "wv_southeast_corner",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "cold shuts",
+    "notes": "Climb a face on good holds past many bolts to cold shuts set some 20 ft under the ledge used by Kauffman-Cardon. For the full pitch, pass them and trend up and right along cracks that slant leftward to a stance on that ledge, then shift 5 to 10 ft rightward to more cold shuts, roughly 10 ft to the right side of the pine. Some gear may be wanted near the end."
+   },
+   {
+    "pitch": "2",
+    "anchor": "tree",
+    "notes": "Continue up the face a little left of the belay, where a little gear fits below the lowest bolt. Beyond it head for the small overhang, clip two more bolts and finish up to the Lower Broadway ledge, belaying from a tree. The hardest moves are near the overhang."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the top, walk off along the Lower Broadway ledge."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108402665"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108402665": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_t_t.txt"
+   },
+   "changed": "Two pitches; descent_text gives the walk-off only; rappel alternative omitted (no rope length).",
+   "pitch_count_found": 2,
+   "other_findings": "Stored grade 5.8+; text implies stopping at the first shuts is easier than 5.9."
+  }
+ },
+ "wv_the_burn": {
+  "area": "wv_southwest_corner",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin on the treed block and follow cracks up the face, then surmount the roof to reach the belay ledge of Ecstasy Junior. Many parties finish here."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the face on the right side of a corner."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105910394"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105910394": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_the_burn.txt"
+   },
+   "changed": "Two pitches; second only briefly described.",
+   "pitch_count_found": 2
+  }
+ },
+ "wv_the_fragmatist": {
+  "area": "wv_southern_pillar_east_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "tree",
+    "notes": "Climb clean cracks to a ledge with an excellent tree for the belay. The lower hand crack may be overgrown and can be bypassed by scrambling exposed ledges on the left, where a rope is advised."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head up and out to the left over face and crack, crossing some suspect rock. Stopping and retreating after the first pitch is the safer choice. Above and right of the tree, the arched corner with its crack is the second lead of Mystical Membrane (5.9), not this route."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120705966"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120705966": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_the_fragmatist.txt"
+   },
+   "changed": "Two pitches; no descent line (no rope length). Review: restated the retreat advice as the text gives it.",
+   "pitch_count_found": 2
+  }
+ },
+ "wv_the_hall_effect": {
+  "area": "wv_1_overlook_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the corner up to the roof and set the belay on a ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head up the face, trending right."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106155558"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106155558": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_the_hall_effect.txt"
+   },
+   "changed": "Two pitches, very brief text. Review: removed quality opinion.",
+   "pitch_count_found": 2,
+   "unsure": "Text is only one short line per pitch."
+  }
+ },
+ "wv_tony_s_nightmare": {
+  "area": "wv_south_end",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 21,
+    "notes": "Begin immediately rightward of Totem Buttress under the A-shaped chimney. Ramp and corner lead to a slanting shelf under a brief wall; surmount the wall and belay beneath the overhang made by a large chockstone."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 15,
+    "notes": "Get past the chockstone into the big chimney and go up it until you can exit right onto a good ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106446033"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106446033": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_tony_s_nightmare.txt"
+   },
+   "changed": "Pitches 1 and 2; the third lead is Skyline Traverse, so not written.",
+   "pitch_count_found": 2,
+   "other_findings": "Text lists a third pitch finishing on Skyline Traverse; stored count is 2."
+  }
+ },
+ "wv_wolery": {
+  "area": "wv_north_peak_east_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "Start up the little pillar; on its crown, a large cam helps with a slight runout. Step left and follow a groove upward. A minor corner, slanted and facing right, then delivers you to the principal crack in the enormous corner that faces left, and place big gear while topping the flake to a good ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.3",
+    "notes": "Head rightward on the ledge; a simple corner facing right then finishes the pitch at a big pine tree. Linking both pitches is possible but causes bad drag where the line crosses the ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116743339"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116743339": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_wolery.txt"
+   },
+   "changed": "Two pitches; rappel line and descent text. Review: removed rappels and descent_text (the rap ring anchor is hedged; walk-off is only the fallback).",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_36_views_of_lone_mountain": {
+  "area": "wy_main_moonstone",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "rappel rings",
+    "notes": "The pitch opens on clean slab rock beneath where the capping roofs end on the left. A 5.10a crux at the fourth bolt steps up and left; continue straight to the roof, get over it and bear a touch rightward to a shallow scoop, where a somewhat harder stretch of slick smearing waits."
+   },
+   {
+    "pitch": "2",
+    "anchor": "rappel rings",
+    "notes": "Much easier climbing, in the 5.7 to 5.8 range, on good positive holds throughout."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106379315"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106379315": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_36_views_of_lone_mountain.txt"
+   },
+   "changed": "Two pitches; two-rope sentence since the text says two 60 m ropes are needed to rappel.",
+   "pitch_count_found": 2,
+   "unsure": "The text mentions a 60 m rope as required and then says two 60 m ropes are needed to rappel.",
+   "other_findings": "Stored length 122 m seems long for two pitches; stored grade 5.10a while the second crux is called slightly harder."
+  }
+ },
+ "wy_alice_in_wonderland": {
+  "area": "wy_neverland_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "An absorbing opening pitch from the middle of Neverland Wall up to the headwall."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12a",
+    "crux": true,
+    "notes": "Climb the exposed headwall. The crux comes near the start, followed by long, easier climbing around 5.11."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118762955"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118762955": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_alice_in_wonderland.txt"
+   },
+   "changed": "Two pitches from running prose.",
+   "pitch_count_found": 2,
+   "unsure": "The second pitch grade and crux flag rest on the 12a crux sitting at the start of the headwall."
+  }
+ },
+ "wy_american_crawl": {
+  "area": "wy_old_folks_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "At the leftmost end, clamber over blocks of coarse grit to gain the shelf, about 15 ft up, that runs along the foot of the cliff. Crawl right until you can stand at the vertical offwidth and belay there to avoid rope drag. A 5.8 direct start climbs the dirty groove, which has a bolt, under the upper crack."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the offwidth, which gets much easier above the hand-sized part, belaying where the crack ends."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "One 70 ft rappel from the anchors atop The Bunny, a short way northeast.",
+   "descent_text": "Go a little northeast to the anchors atop The Bunny and rappel 70 ft."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106930118"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106930118": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_american_crawl.txt"
+   },
+   "changed": "Two pitches; rappel line and descent text. Review: shelf height and single bolt wording.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_approaching_lavender": {
+  "area": "wy_west_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11c",
+    "lengthM": 43,
+    "anchor": "bolted, hanging",
+    "notes": "Follow One Way Sunset for about 40 ft, then, below two sketchy jutting pins, traverse left on good holds to reach the principal crack where it swells a little. Off-balance climbing leads to a rest at two-thirds height, then a punchy crux and a bolted hanging stance out on the right-hand wall. A 5.10d direct start tackles the steep dihedral that faces right."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "lengthM": 24,
+    "notes": "Sustained stemming leads up to a subtle yellow roof, with the anchors to the left."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/115189899"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115189899": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_approaching_lavender.txt"
+   },
+   "changed": "Two pitches with grades and lengths.",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_belladonna": {
+  "area": "wy_grade_ii_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted belay",
+    "notes": "Reach the limestone band by any of several crack and face lines, or come across from the left side. Then layback the corner (it faces right) up to ledge number two, where the belay is bolted."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Move right and take on the roof above, which is the crux of the climb. The last belay station on top can be hard to find."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107761887"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107761887": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_belladonna.txt"
+   },
+   "changed": "Two pitches; no descent line (rappel via another route, no rope length).",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_belle_fourche_buttress": {
+  "area": "wy_east_and_northeast_buttress_approach",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolts",
+    "notes": "A brief lead that passes a little block on its left and ends on a comfortable ledge."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolts",
+    "notes": "Leaving the ledge at its right-hand end, downclimb a few feet around the corner and traverse right a little to a splitter finger crack. The crux is the first 20 feet or so of finger locks, leading to thin hands, then steep but easier hand jamming to a ledge. Cross to its far side for the bolted anchor on top of Burning Daylight."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105715499"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105715499": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_belle_fourche_buttress.txt"
+   },
+   "changed": "Two pitches; no descent line (none given).",
+   "pitch_count_found": 2
+  }
+ },
+ "wy_blame_it_on_el_nino": {
+  "area": "wy_5_el_nino_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 9,
+    "notes": "The crux is about three quarters of the way up, where the rock blanks out and only scattered crimps and pockets help. Belay at the lower anchors."
+   },
+   {
+    "pitch": "2",
+    "bolts": 10,
+    "notes": "Holds are bigger here. The crux is a bulge right of the roof, just under the top anchors. With a 70 or 80 m rope both pitches can be climbed as one."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "With a 60 m rope, rappel in stages using both the top anchors and the lower anchors.",
+   "descent_text": "With a 60 m rope, rappel from the top anchors to the lower anchors, then rappel again to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111152997"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111152997": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_blame_it_on_el_nino.txt"
+   },
+   "changed": "Two pitches, both 5.10a so no per-pitch grade; rappel line and descent text.",
+   "pitch_count_found": 2,
+   "unsure": "The stated total of 20 bolts for a linked lead does not quite match 9 plus 10."
+  }
+ },
+ "skip_reasons": {
+  "wv_la_bella_vista_lotus_variation": "variation only; no per-pitch text",
+  "wv_the_burn_variation_traverse_pitch": "first pitch is only the start of The Burn or Ecstasy",
+  "wy_across_the_globe": "first pitch is another route's; two-rope rappel applies to the direct finish",
+  "wy_agent_orange": "writer did not climb the second pitch",
+  "wy_bittersweet": "writer did not climb the second pitch"
+ }
+}
