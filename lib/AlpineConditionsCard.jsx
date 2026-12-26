@@ -72,15 +72,13 @@ export default function AlpineConditionsCard({ route, mtn, calc, activity, repor
     {forecastEl ? <div style={{ marginTop: ROUTE_GAP }}>{forecastEl}</div> : null}
     {aspectEl ? <div style={{ marginTop: ROUTE_GAP }}>{aspectEl}</div> : null}
     {/* A backup for a wet week, on a climb that goes up a mountain (an ice or mixed crag is picked for its ice, not a dry day). */}
-    {pt && kind !== "waterfall" && kind !== "cragmixed" ? <div style={{ ...BOX, marginTop: ROUTE_GAP }}><BackupPeaks pt={pt} onOpenArea={onOpenArea} /></div> : null}
-    {pt ? <div style={BOX}>
-      {avyOn ? <AvalancheSection pt={pt} /> : null}
-      <div style={{ marginTop: avyOn ? ROUTE_GAP : 0 }}><SnowSection pt={pt} /></div>
-      {kind !== "waterfall" && kind !== "cragmixed" ? <div style={{ marginTop: ROUTE_GAP, marginBottom: ROUTE_GAP }}><StreamsSection pt={pt} base={trailhead} /></div> : null}
-      <OutcomesSection activity={activity} />
-      <ReportFreshness activity={activity} unavailable={reportsUnavailable} />
-      <div style={{ marginTop: 16 }}><SeasonSection pt={pt} /></div>
-    </div> : null}
+    {pt && kind !== "waterfall" && kind !== "cragmixed" ? <div style={BOX}><BackupPeaks pt={pt} onOpenArea={onOpenArea} /></div> : null}
+    {/* Each of these is its own open section (they shared one box until 2026-12-25, five headings deep with no rule between them). Recent outcomes and How recent the reports are stay together: both read the reports. */}
+    {pt && avyOn ? <div style={BOX}><AvalancheSection pt={pt} /></div> : null}
+    {pt ? <div style={BOX}><SnowSection pt={pt} /></div> : null}
+    {pt && kind !== "waterfall" && kind !== "cragmixed" ? <div style={BOX}><StreamsSection pt={pt} base={trailhead} /></div> : null}
+    {pt ? <div style={BOX}><OutcomesSection activity={activity} /><ReportFreshness activity={activity} unavailable={reportsUnavailable} /></div> : null}
+    {pt ? <div style={BOX}><SeasonSection pt={pt} /></div> : null}
     {seasonEl ? <div style={{ marginTop: ROUTE_GAP }}>{seasonEl}</div> : null}
   </div>;
 }

@@ -176,6 +176,8 @@ export const MOVED = {
     "src/components/ReportStats.tsx",
     "src/components/ItineraryEditor.tsx",
     "src/components/RealClimberRow.tsx",
+    // The rest of a Find card behind View more, and the stepper from one card to the next (2026-12-25).
+    "src/components/FindCardMore.tsx",
     // The searched discipline's skills on a climber's card in Find (2026-12-24).
     "src/components/DisciplineSkills.tsx",
     "src/components/SkillFilter.tsx",

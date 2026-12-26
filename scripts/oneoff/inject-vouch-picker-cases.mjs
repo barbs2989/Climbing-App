@@ -5,7 +5,7 @@
 import { runPlantedBugs } from "../lib/planted-bugs.mjs";
 
 const SHEET = "lib/GiveVouch.jsx";
-const SIG = "export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLoading,climbsError,onLogClimb}){";
+const SIG = "export default function GiveVouch({friend,onClose,onSave,initial,climbs,climbsLoading,climbsError,onLogClimb,prefer}){";
 
 runPlantedBugs({
   guard: "scripts/check-seed-history.mjs",
