@@ -1,0 +1,70 @@
+{
+ "wa_silver_peak_standard_scramble_route": {
+  "area": "wa_silver_peak",
+  "set": {
+   "gain_ft": 1945
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 1945,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://besthikesbc.ca/hiking-silver-peak-near-snoqualmie-pass/",
+      "retrieved_at": "2026-12-25",
+      "fact": "593m (1,945 Ft.)"
+     },
+     {
+      "url": "http://www.willhiteweb.com/snoqualmie_pass/silver_peak/pacific_crest_trail_210.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,000 feet elevation gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://besthikesbc.ca/hiking-silver-peak-near-snoqualmie-pass/",
+    "http://www.willhiteweb.com/snoqualmie_pass/silver_peak/pacific_crest_trail_210.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Both start at Windy Pass (PCT / FR 9070, about 3,800 ft), the trailhead our approach text describes, and use the Silver-Tinkham saddle."
+  }
+ },
+ "wa_vesper_peak_north_face": {
+  "area": "wa_vesper_peak",
+  "set": {
+   "gain_ft": 4100
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4100,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/trip-reports/washington/vesper-nf/",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,100 ft"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/111130491/vesper-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation gain from trailhead to summit is 4115'."
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/trip-reports/washington/vesper-nf/",
+    "https://www.mountainproject.com/area/111130491/vesper-peak"
+   ],
+   "confidence": "high",
+   "notes": "Sunrise Mine trailhead. First page is for the North Face itself; the Mountain Project figure is the area page's trailhead-to-summit gain."
+  }
+ }
+}
