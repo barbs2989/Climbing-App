@@ -1,0 +1,584 @@
+{
+ "az_pastie_whitie": {
+  "area": "az_girlie_man_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Low-angle face leads to a vertical rail and the first bolt, where the crux is. Go up about 15 feet to a second bolt and on to the anchor. Easier ground is run out."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Continue past a single bolt toward the top of the low-angle dihedral on the climber's left. The two anchor bolts there are hard to spot until you are almost on them. This can be linked with the first pitch."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Rappel the route: a 70 m rope gets down in one, while a 60 m rope takes two rappels using the middle belay. Scrambling off is possible but long."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107845015"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107845015": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_pastie_whitie.txt"
+   },
+   "changed": "Two leads split at the middle anchor; descent line added. Rappel line already stored.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored length is 35 m, which a 70 m rope only just covers."
+  }
+ },
+ "az_pinnacle": {
+  "area": "az_main_wall_left",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107357877"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107357877": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_pinnacle.txt"
+   },
+   "changed": "Rappel line only. No table: the text does not say clearly where the first pitch ends."
+  }
+ },
+ "az_ripples_of_rock_flow_state": {
+  "area": "az_ripples_of_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "A finger crack with the crux right at the start takes nuts and cams. Belay on a good ledge with a few small oaks."
+   },
+   {
+    "pitch": "2",
+    "bolts": 2,
+    "notes": "Low-angle slab leads to the top, protected by 2 bolts and one piton. A crack up there serves as the belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202570092"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202570092": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_ripples_of_rock_flow_state.txt"
+   },
+   "changed": "Two leads written. The rappel mentioned is the way in to the base, so no descent line.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_rusty_baillie_route": {
+  "area": "az_kofa_mountains",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "fixed anchor",
+    "notes": "Start below a large dark hueco, by an oak. A left-facing corner of crumbly white rock leads roughly eight feet up to a ledge. Traverse leftward to a drilled angle, make a 5.3 move left onto better rock and climb to the anchor at the lower left of the hueco."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.4",
+    "anchor": "fixed anchor",
+    "notes": "Steeper rock rises leftward above the hueco. Two drilled angles and a small slot for a small cam protect it on the way, to the next anchor. It is poorly protected. With a long rope the two leads can be linked and continued up the easy watercourse to an oak."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Walk down the hiking route northeast through Indian Canyon to Kofa Queen Canyon Road, then loop west and south back to the Palm Canyon trailhead."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109628681"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109628681": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_rusty_baillie_route.txt"
+   },
+   "changed": "Two leads between the fixed anchors; descent lines added. Review: removed the rappel line and the rappel option in the descent text, since rope reach is not given.",
+   "pitch_count_found": 2,
+   "other_findings": "Above the rock pitches there is a long stretch of scrambling to the summit."
+  }
+ },
+ "az_sassy": {
+  "area": "az_girlie_man_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 21,
+    "notes": "Climb the low-angle right-facing dihedral straight up to a tree. Belay at the tree or at a pair of bolts out on the face."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Follow the dihedral to its top. The anchor bolts are hard to see until you are right at them."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "One rappel down the face with a 70 m rope, or two rappels with a 60 m rope.",
+   "descent_text": "Rappel down the face, once with a 70 m rope or twice with a 60 m rope. Scrambling off is also possible."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107845042"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107845042": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_sassy.txt"
+   },
+   "changed": "Two leads written; descent lines added.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_sinbad_variation": {
+  "area": "az_morrell_s_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Share the first two bolts of Sinbad, then head up and right on crimps and edges to a small roof. Mantle and continue past three crux bolts on precise edges, with a slight runout between the second and third. Easier climbing leads left to a large flake with an optional gear belay taking 4 inch gear."
+   },
+   {
+    "pitch": "2",
+    "anchor": "chains",
+    "notes": "From the flake, join the last two bolts of Sinbad and finish at the chains. It can be linked with the first pitch with careful use of runners."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108419479"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108419479": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_sinbad_variation.txt"
+   },
+   "changed": "Two leads split at the flake belay; rappel line added. Review: kept the flake belay, which the text says was used to split the pitches.",
+   "pitch_count_found": 2,
+   "unsure": "The split at the flake is an optional gear belay that the writer used."
+  }
+ },
+ "az_south_fin_rappel_welch": {
+  "area": "az_south_fin",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "Start on the right arete and work up the face, with marginal protection, to the right side of the first headwall, where two bolts guard the crux. A few thin moves gain the ledge and the anchor just beyond. Going left before the headwall gives a 10+ variation."
+   },
+   {
+    "pitch": "2",
+    "anchor": "3 bolts",
+    "notes": "Continue up the face to the next headwall, whose crux may have no bolts, so a fall there would be serious. Top out the ledge to the anchor at the top of the wall. The two pitches can be linked."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/127398409"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127398409": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_south_fin_rappel_welch.txt"
+   },
+   "changed": "Two leads written.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_standard_route_3": {
+  "area": "az_matterhorn",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Start in the chimney behind a giant detached flake and head up and left onto the flake's main face. At a stance atop it there is one bolt. Step rightward and take the easy face to the belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Hike up chickenheads to the top, where the rappel anchor sits near the summit in hollow-sounding but solid rock."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105830237"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105830237": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_standard_route_3.txt"
+   },
+   "changed": "Two leads and both descent lines. Review: removed both descent lines, since rope reach for these rappels is not given.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_thick_as_a_brick": {
+  "area": "az_jungle_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Climb the corner to the roof and pull around it, which is the crux and can be tricky to protect. Extend the gear well: with short runners the drag is severe and forces a belay on the slopes above the roof."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue to the top, thought to be about 5.8. Beware of loose rock, including fist-sized pieces. Lower-angle ramps off to the right are another way up."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109490198"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109490198": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_thick_as_a_brick.txt"
+   },
+   "changed": "Two leads; the second is only thinly described. Review: kept both leads (the text calls it a two-pitch route with a belay above the roof); reworded the grade hedge.",
+   "pitch_count_found": 2,
+   "unsure": "The route can also be led as one pitch, and the second pitch is recalled only vaguely."
+  }
+ },
+ "az_woods_canyon_ice_big_tone_s_tears_of_joy": {
+  "area": "az_woods_canyon_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 35,
+    "notes": "Climb vertical ice to a ledge, then the curtain above until you can traverse right over an overhang onto rock. Take an optional gear anchor there or carry on up a short technical section to the next ledge and belay on finger-size cams, nuts or screws. The pitch can be broken up."
+   },
+   {
+    "pitch": "2",
+    "anchor": "tree",
+    "notes": "Choose one of three lines: go left on ice back to the main flow and a short steep pillar that gets sketchy in thaw; take the ice corner and go straight out the rock roof, perhaps about M6; or take the corner and a hand crack around the roof on the right. All reach a big terrace, with a last 20 feet of technical ice to the top. Belay off a tree."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123717179"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123717179": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_woods_canyon_ice_big_tone_s_tears_of_joy.txt"
+   },
+   "changed": "Two leads written.",
+   "pitch_count_found": 2
+  }
+ },
+ "bc_bulletheads_south_fiesta_daze": {
+  "area": "bc_bulletheads_south",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "A thin flake on the right edge of Manana slab gains the bolts. Smear and micro-edge up to the intermediate anchor, which has no chains."
+   },
+   {
+    "pitch": "2",
+    "bolts": 6,
+    "anchor": "chains",
+    "notes": "Step right and continue friction climbing past occasional cracks and grooves to the top anchor. Both pitches are easily led as one."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/123303303"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123303303": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_bulletheads_south_fiesta_daze.txt"
+   },
+   "changed": "Two leads split at the intermediate anchor; descent lines added. Review: removed both descent lines, since rope reach for these rappels is not given.",
+   "pitch_count_found": 2
+  }
+ },
+ "bc_campground_wall_sunshine_chimney": {
+  "area": "bc_campground_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "gear",
+    "notes": "Pass a cedar at the base of the slab, go straight up without protection or left around some trees, and follow a crack right to the main crack. Either climb the awkward, unprotected chimney from the wide crack on the left, or take the 3 to 4 inch crack at the back of the alcove until it narrows and squirm left into the open. Belay on gear where there is rappel webbing."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted anchor",
+    "notes": "Squeeze up the chimney and exit left through the roof to a bolted anchor. The alternative goes right over large loose blocks, across an exposed face and under a roof to a gear belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107763151"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107763151": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_campground_wall_sunshine_chimney.txt"
+   },
+   "changed": "Two leads written.",
+   "pitch_count_found": 2
+  }
+ },
+ "bc_great_white_2_dryathlon": {
+  "area": "bc_great_white_2",
+  "set": {
+   "rappels": "One rappel from the big ledge to the ground with a 70 m rope, or two with a 60 m rope by way of the Overedger anchor.",
+   "descent_text": "From the big ledge, rappel straight to the ground with a 70 m rope. With a 60 m rope, go to the Overedger anchor and make a second rappel."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117910416"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117910416": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_great_white_2_dryathlon.txt"
+   },
+   "changed": "Descent lines only. No table: the point where the two pitches split is not clear."
+  }
+ },
+ "bc_snootli_amphitheatre_oblivion": {
+  "area": "bc_snootli_amphitheatre",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12+",
+    "lengthM": 35,
+    "bolts": 10,
+    "notes": "Hard moves off the ground past four bolts lead to a still harder sequence into a small corner with good gear. The wall steepens and gets harder past six more bolts, on positive flakes and face holds, to a roomy ledge. Gear to 2 inches."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11+",
+    "lengthM": 30,
+    "bolts": 7,
+    "notes": "Pull three stepped roofs on mixed bolts and gear, with several cruxes and good rests between. A final mantle and an airy step across gain an easy corner to the anchor. Gear to 2 inches."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203877305"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203877305": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_snootli_amphitheatre_oblivion.txt"
+   },
+   "changed": "Two leads and rappel line.",
+   "pitch_count_found": 2
+  }
+ },
+ "bc_the_closet_jade_warrior": {
+  "area": "bc_the_closet",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI5",
+    "anchor": "bolted chain anchor",
+    "notes": "Climb the apron ice as it steepens to the cave belay and its bolted chain anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "ice screws",
+    "crux": true,
+    "notes": "Follow bolts left and up the overhanging rock to the big hanging daggers, with two cruxes, the harder just before the dagger. Stem onto the ice and climb it to the top. Belay on screws; a bolted rappel station is a little higher on the right. Carry draws for 12 to 14 bolts."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200779868"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200779868": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_closet_jade_warrior.txt"
+   },
+   "changed": "Two leads written. No descent line: the text does not say how far the rappel goes.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_1_main_left_kindergarten_slab": {
+  "area": "ca_1_main_left",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "crux": true,
+    "notes": "Scramble from the trail to a low-angle crack holding assorted rocks, which branches about 20 feet up. Go right into steeper ground and a widening crack, through an awkward bulge, and belay about 15 feet above it."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.3",
+    "notes": "Pick a line over the slabs, using cracks for protection, such as left of a small tree onto the face. Belay on a large platform above the slab."
+   },
+   {
+    "pitch": "3",
+    "notes": "A short pitch goes up slab to a rock face and a large ledge, with a fine flake belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off the summit.",
+   "descent_text": "Walk off from the summit."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109566311"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109566311": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_1_main_left_kindergarten_slab.txt"
+   },
+   "changed": "Three leads as numbered in the text; descent lines added.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored pitch count is 2; the text numbers 3."
+  }
+ },
+ "ca_aoxomoxoa": {
+  "area": "ca_stately_pleasure_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 60,
+    "notes": "Start on the right side of the slab and climb past several bolts to a belay station. The bolts appeared to have been chopped as of October 2024, so do not count on them."
+   },
+   {
+    "pitch": "2",
+    "notes": "A shorter pitch passes another bolt and joins the anchor of Jabberwalky."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121360417"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121360417": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_aoxomoxoa.txt"
+   },
+   "changed": "Two leads written. No descent text: the rappel needs two ropes. Review: kept the table; the text does not call the route closed and pitch 1 carries the chopped-bolt warning.",
+   "pitch_count_found": 2,
+   "unsure": "A dated note says the bolts appear chopped, which may make the route unclimbable as described.",
+   "other_findings": "Bolts on this route and Jabberwalky reported apparently chopped, October 2024."
+  }
+ },
+ "ca_au_five_and_dime_cliff_mark_of_the_shark": {
+  "area": "ca_au_five_and_dime_cliff",
+  "set": {
+   "rappels": "2 single rope rappels, from rap rings 15 feet to the right of the top belay.",
+   "descent_text": "Move 15 feet right from the top belay to the rappel rings and make two single-rope rappels to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122273177"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122273177": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_au_five_and_dime_cliff_mark_of_the_shark.txt"
+   },
+   "changed": "Descent lines only. No table: the first pitch is another route, Markery."
+  }
+ },
+ "ca_bald_mountain_outrageous_fortune": {
+  "area": "ca_bald_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 40,
+    "anchor": "2 bolts",
+    "notes": "Follow a right-leaning ramp or flake, then bolts up the face to the belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go up and right to a bolt and continue up the steep-looking headwall. The first two bolts are far apart, but the climbing is moderate and a chickenhead can be slung between them."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125137429"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125137429": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_bald_mountain_outrageous_fortune.txt"
+   },
+   "changed": "Two leads written. No descent line: where the rappel starts and its length are unclear. Review: kept the table; both leads are numbered in the text despite its age.",
+   "pitch_count_found": 2,
+   "unsure": "The account is from old notes, so the bolts may be aged or changed."
+  }
+ },
+ "ca_camelot_castle_farcical_aquatic_ceremony": {
+  "area": "ca_camelot_castle",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Start in the chimney between a big detached boulder and the castle; it goes either way. Climb to the slab and a small ledge, then take the crux hand crack to a belay at its top. This can be linked with the next pitch."
+   },
+   {
+    "pitch": "2",
+    "notes": "Walk along the ledge to the right-most bolt line and follow knobby features to the blocky summit. Use long slings if setting up a top rope."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121448261"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121448261": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_camelot_castle_farcical_aquatic_ceremony.txt"
+   },
+   "changed": "Two leads written.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_crystal_lake_wall_2_admin_censorship_is_wack": {
+  "area": "ca_crystal_lake_wall_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb an easy face with unusual protection placements up to the right, near a good ledge, and belay there to stay within earshot."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse left about a car length across easy, unprotected face, then climb a crack, using long runners. The better finish follows the crack onto a ledge on the right and walks along it to a sparse tree rappel station; the other wanders up and left over loose ground, with heavy drag, to a large oak with webbing. Loose rock remains, including sharp flakes."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110489006"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110489006": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_crystal_lake_wall_2_admin_censorship_is_wack.txt"
+   },
+   "changed": "Two leads and descent lines. Review: removed both descent lines, since rope reach for these rappels is not given.",
+   "pitch_count_found": 2,
+   "unsure": "The writer is not certain of rappel reaches; only the skip past the lower tree with a 70 m rope is openly hedged."
+  }
+ },
+ "skip_reasons": {
+  "bc_progression_obsession_progression_obsession": "no per-pitch text; descent not described",
+  "bc_the_big_wall_thugs": "first pitch is another route used as approach; descent not described",
+  "ca_aerobics": "no per-pitch text; no belay split given",
+  "ca_cwm_du_aka_black_couloir_cwm_du_dde": "the only first pitch is a separately named high-water approach traverse; descent not described"
+ }
+}
