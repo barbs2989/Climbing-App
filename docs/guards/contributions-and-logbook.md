@@ -858,6 +858,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   track* sends null (`merged.gpxTrack` is tested against `undefined`: testing for any empty value put the removed track
   back), and the three logbook reads page past PostgREST's 1000 rows. **Cannot see:** the flow in a browser. For that
   run `node scripts/oneoff/probe-log-save-queue.mjs` (sections F to I), which answers the network itself and needs no database.
+  Since 2026-12-26 it also reads the seams of the topo photo kept on the device (`lib/unsentTopos.js`: kept before sent, its own id, kept on a connection failure) and of the track taken back from review (`withdrawMyWaitingTrack`). It reads source text only for these; that the photo really waits and is sent is `scripts/oneoff/probe-log-form-sections-and-attachments.mjs`, section F.
 - **`check:report-leads`** (2026-12-25) guards two things from the owner's log-form note. (1) `lib/reportLeads.js`,
   bundled with the app's own functions and run over made-up reports: a lead is raised only where the page is blank on
   that fact; a camp name, a plan, gear notes and a write-up come only from a PUBLIC report, while a private one counts
