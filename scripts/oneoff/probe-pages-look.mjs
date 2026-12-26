@@ -203,15 +203,12 @@ try {
   await pop("remove-member", groups, /Cascade Alpine Starts/, /^Members/, /^Remove River/);
   // ---- THIRD PASS (2026-12-26): the pop-ups the second pass could not open. Their boxes were read from the source
   // (list-boxes-in-source.mjs); these steps photograph the ones sample data can reach.
+  // Tried and NOT reached on the 2026-12-26 run: the Create crew sheet, a shared list (?list=), the full tracks page (needs more
+  // rows than the Plan tab shows), Your places (needs two places) and the wall order sheet. Trip recap and Your side need a real crew.
   const mineCrews = async () => { await go(""); const tab = page.getByRole("button", { name: "Crews", exact: true }).last(); for (let i = 0; i < 8; i++) { await tab.click(); const m = page.getByRole("button", { name: /^Mine/ }); await m.first().waitFor(); await m.first().click(); if (await until(/Godzilla/, 6000)) break; } };
   await pop("past-crews", mineCrews, /^Past crews/);
   await pop("all-crews", mineCrews, /All crews/);
-  await pop("create-crew", mineCrews, /^Start a crew|^Create a crew|^New crew|^\+ Crew/);
-  await pop("shared-list", async () => { await go("?list=" + id("l1")); await until(/Climbing list/); });
   await step("tracks-plan", async () => { await route("r1", "Plan"); await until(/River Walker/, 8000); await shot("tracks-plan"); });
-  await pop("tracks", async () => { await route("r1", "Plan"); await until(/River Walker/, 8000); }, /See all|Show all|All tracks/);
-  await pop("your-places", async () => { await go(""); await until(/Find partners/); await page.getByRole("button", { name: /Find partners/ }).first().click(); await page.waitForTimeout(4000); await tap(/My climbs & areas/); await page.waitForTimeout(2500); }, /^Change$|^Pick places$/);
-  await pop("wall-order2", areaPg, /wall order|different order|Left to right/i);
   // ---- WEBSITE WIDTH: the same screens at 1440px, pictures only (the boxes are the phone's own components).
   if (!ONLY || ONLY.includes("wide")) {
     await page.setViewportSize({ width: 1440, height: 900 }); const wide = (name, fn) => step("wide-" + name, async () => { await fn(); await page.waitForTimeout(1500); await page.screenshot({ path: `${DIR}/wide-${name}.png`, fullPage: true }); log("shot ", "wide-" + name); });
