@@ -294,6 +294,17 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     shortest and was never guaranteed to be this one — *a guard that might look at the right card
     is not a guard.* `scripts/oneoff/probe-colorado-14ers-ceiling-copy.mjs` is the before/after
     measurement, and it fails closed on a card that never expanded.
+- **A tap on a list row must arrive (`check:challenge-rows`, 2026-12-25).** Owner note: "I'm not able to click on the
+  peaks for lists of cascade volcanoes ... make sure they can click the route to go to its page". Until then the guard
+  only READ rows, so #4761's dead peak rows on the two profile screens were found by the owner, not by a check. It now
+  (1) fails on any row in any list that is not a button, unless the row says why (*Loading…*, *Couldn't load*, *Not in
+  the catalog yet*: a Fifty Classics climb not read yet); (2) taps **Mount Hood** on Cascade Volcanoes with a real
+  pointer click, waits for the list to leave and the page to land, requires *Climbs to the summit* on it and taps the
+  first climb through to a route page (`[data-cm-route-tabs]`); (3) reopens the panel and taps the first Fifty Classics
+  row through to its route page. Mount Hood on purpose: all its climbs are filed on its four sides, the hard case.
+  Cannot see: the other 700 rows' destinations. Those are data, measured by `audit:list-coverage` (an area and a
+  route exist for every entry). Trap met: the classics card further down the page draws `[data-route-id]` rows before
+  the summit list's own read returns, so wait for the heading, not for the first climb row.
 - **No list row's text may run into another's, on a phone (`check:challenge-rows`, 2026-10-22).**
   The owner saw Liberty Crack and Liberty Ridge print over their own facts in the Fifty Classics
   list. #2575 had already let the name and the facts column both wrap (facts capped at 45%); this
