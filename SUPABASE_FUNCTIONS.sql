@@ -5850,6 +5850,15 @@ CREATE OR REPLACE FUNCTION public.guard_vouch_not_blocked()
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 begin
+  if tg_op = 'UPDATE'
+     and new.reason is not distinct from old.reason
+     and new.from_id is not distinct from old.from_id
+     and new.to_id is not distinct from old.to_id
+     and (new.log_id is null or new.log_id is not distinct from old.log_id)
+     and (new.trip_crew is null or new.trip_crew is not distinct from old.trip_crew)
+     and (new.trip_date is null or new.trip_date is not distinct from old.trip_date) then
+    return new;
+  end if;
   if exists (select 1 from blocked_users where blocker = new.to_id and blocked = new.from_id) then
     raise exception 'you cannot vouch for this climber';
   end if;
