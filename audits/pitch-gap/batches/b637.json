@@ -1,0 +1,694 @@
+{
+ "co_deserted_cities_of_the_heart": {
+  "area": "co_goose_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The opening lead goes up to a large ledge, where you belay."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "The hardest moves come straight away with a mantel over a small roof. Easier climbing then leads to the summit; a #2 Friend is handy on this lead."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "One rappel from rings on the neighbouring route down to the first-pitch ledge on a single 50 m rope, then downclimb off the ledge.",
+   "descent_text": "From the summit, traverse down to the right (facing the rock) to the rings on the next route. Rappel on one 50 m rope to the first-pitch ledge, then downclimb from it to the left (facing the rock)."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105748756"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105748756": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_deserted_cities_of_the_heart.txt"
+   },
+   "changed": "Two pitches and descent lines. No per-pitch grades or lengths given.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_desolation_angels": {
+  "area": "co_rock_of_ages",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "anchor": "2 bolts",
+    "notes": "Climb out right and up a loose corner with no worthwhile protection; small cams and very small nuts help a little. It is rated lower than it feels, closer to 5.9, so it suits a solid leader. Belay at two bolts."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the corner and pull a reachy roof, using a concealed crack on the left wall beneath it for gear. Protection above the roof is good but strenuous to place, and the upper crack may feel harder than the roof. Finish with a mantel onto the summit, where there is no fixed anchor; take small to medium cams and double the small sizes."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Hike down the slabs on the east side."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105758437"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105758437": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_desolation_angels.txt"
+   },
+   "changed": "Two pitches and descent_text. The tree rappel option is left out because the stored rappel line says one rope does not reach. Review: pitch 1 grade kept, it is the grade the text states, with the harder feel in the notes.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_east_face_right_finger_flatiron": {
+  "area": "co_finger_flatiron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 60,
+    "notes": "Start near the Mallory Cave placard and climb through a notch in an overhang about 40 to 50 feet up. Angle rightward up to where the unbroken face ends, keeping the left-facing dihedral on your right, then over broken rock to belay on a shelf or in the dish just left of a thin rock rib."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 70,
+    "notes": "Move rightward past a feature that faces left to gain a slim rib facing east, with some lichen and loose bits. Protect in a vertical crack higher on the left and take whatever else offers, since gear is scarce, then continue to the shoulder and up left to a belay bowl just under the summit. A 70 m rope should just reach; with a 60 m rope plan on an extra belay or some simul-climbing. The 5.7 grade is uncertain."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105759315"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105759315": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_east_face_right_finger_flatiron.txt"
+   },
+   "changed": "Two pitches. No descent line: the summit rappel has no stated length or rope reach. Review: pitch 2 grade kept, stated in the text, and the notes say it is uncertain.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_east_face_tiny_tower": {
+  "area": "co_tiny_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "notes": "Start at or just north of the low point of the rock and work up and left over easy, thinly protected slabs with a few 5.4 moves. Below the large rock fin, move right into the dihedral and belay about halfway up at a stump or bush."
+   },
+   {
+    "pitch": "2",
+    "notes": "Leave the dihedral on its south side by one of two weak spots: the lower is easier to pull but leads onto a 5.7 slab with no gear for 15 to 20 feet, while the upper is harder (5.6) and reaches easier ground. Head up the slab to a wide crack, exit it leftward, and belay at a horizontal crack about 15 feet below the summit, which has no protection."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Follow the horizontal crack back north to broken rock and scramble down 30 feet of fourth class on the west side.",
+   "descent_text": "Retrace the horizontal crack north (to the right) to a broken area, exit west, and scramble down the tower's west side, roughly 30 feet at fourth class."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105756007"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105756007": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_east_face_tiny_tower.txt"
+   },
+   "changed": "Two pitches and descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_electricity": {
+  "area": "co_bitty_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.12a",
+    "notes": "Moderate, dirty rock leads to a nut placement well under the first bolt. Follow bolts up steep, sometimes friable stone and make an awkward move into a corner, which takes thin gear to the anchor. The moves are powerful and awkward."
+   },
+   {
+    "pitch": "2",
+    "notes": "Step right past a bolt into a sharp, friable sequence; a #2 Friend or Camalot is needed here and fills the only good handhold slot. Follow the crack leftward on good rock that becomes suspect near the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. After both pitches, walk off the top by way of a short third-class scramble.",
+   "descent_text": "After both pitches, walk off from the top; this involves a short third-class scramble."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105761691"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105761691": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_electricity.txt"
+   },
+   "changed": "Two pitches and descent lines for the full route. The option to rappel after pitch 1 only is not in the descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_extraterrestrial": {
+  "area": "co_fi",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the middle of the east face, find a mid-sized tree some 25 feet off the ground. Climb past it with fair gear for the first 100 feet; a belay ledge at about 100 to 110 feet is optional. Above, the face turns smooth with very little protection: angle left, then far right, then briefly left to a narrow ledge with a tiny tree and a horizontal crack at about 190 to 200 feet, easiest to reach from the right."
+   },
+   {
+    "pitch": "2",
+    "notes": "Either continue up the smooth, sparsely protected face about 40 feet to the ridge, or traverse straight right to the groove system and follow it to the ridge. Finger to wide-hand cracks on top take anchor gear."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the slings with rings at the summit, rappel 80 feet west into the slot between Fi and Fo, then squeeze through a tight gap and go down the gully on the east side, said to be around 5.2."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105759528"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105759528": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_extraterrestrial.txt"
+   },
+   "changed": "Two pitches and descent_text. Alternate descents via Fo and Fum left out.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_eye_of_the_storm": {
+  "area": "co_dike_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start just down and right of Wounded Knee at an obvious vertical crack and climb it to the downward-pointing spike where Bearcat Goes To Hollywood begins, with a 5.8 move at a bolt. Head right across an airy, sloping traverse (about 5.8), and a last athletic move reaches the Radlands anchor. Mostly quickdraws, plus a few small nuts and cams."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go straight up the thin crack above the belay for a few feet, then move right past an underclinging flake and continue to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Get down with 2 rappels on one rope, or walk off instead.",
+   "descent_text": "Either walk off or rappel twice with a single rope to reach the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105758638"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105758638": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_eye_of_the_storm.txt"
+   },
+   "changed": "Two pitches and descent lines. No pitch grade given for either lead. Review: no grade or crux flag is fine; rappel line kept, the text states single-rope rappels to the ground.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_fear_of_flying": {
+  "area": "co_jamcrack_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Head up the corner that faces left; its trees and ledges are less awkward than they look. Continue to a band of broken, blocky rock below the slot. Finding a comfortable belay with good gear on that ledge takes some work; a 70 m rope, and probably a 60 m with drag managed, lets you skip this belay."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Stay right and follow the finger to thin-hand crack that almost splits the strong arete. The crux is a bulge where the good footholds vanish and the jams are off-fingers, protected well by medium stoppers or small to medium cams. The climb ends just south of the South Summit, with a short third-class section to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106951580"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106951580": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_fear_of_flying.txt"
+   },
+   "changed": "Two pitches. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_fender_route_water_music": {
+  "area": "co_chair_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "On the northeast corner of the north face, just east of the large tree, climb the single wide crack for about 170 feet. It starts with decent foot and hand jams, then deepens, widens and flares, with no fixed gear; stay in the main crack, the only place that takes protection. The hard part ends at a jug, leaving 20 feet or more of about 5.4 to a small ledge with a pothole below the bolts. Bring doubles or triples of #3, #4 and #5 cams."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "anchor": "4 bolts",
+    "notes": "A short thin section of about 10 feet ends in an awkward mantel, with a bolt missing where it once protected the move. Continue over sharp crystals to the summit block, cross the fourth-class offwidth below onto the main summit and clip the four bolts there."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105941877"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105941877": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_fender_route_water_music.txt"
+   },
+   "changed": "Two pitches and the rappel line. No descent_text: the rappel off the north face is over 35 m. Review: removed pitch 1 length, only given as approximate (moved to notes). Fixed sentence kept: both stated drops exceed 35 m. Review: unsure settled.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_great_dihedral_2": {
+  "area": "co_eagle_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Climb slabby, sparsely protected rock that steepens and grows polished. Below the large roof with a fixed pin, do not go up to it; traverse left on a scary ledge to a slab leading up left into the dihedral, with exposed moves above awkward gear. Climb the face just left of the 6 to 10 inch crack for a long way and turn the roof high up to a ledge with two new bolts. It is long, needs careful protection (large cams help) and feels like sustained 5.7."
+   },
+   {
+    "pitch": "2",
+    "notes": "Stay on the face to the left of the giant dihedral, where it is steep with large holds. It is much easier than the first lead but still not one for a beginner."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105749698"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105749698": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_great_dihedral_2.txt"
+   },
+   "changed": "Two pitches. No pitch grades: the listed 5.5 is disputed in the text. No descent given.",
+   "pitch_count_found": 2,
+   "other_findings": "Text calls the climbing 5.5 by rating and more like 5.7; stored grade is 5.6."
+  }
+ },
+ "co_hand_jive_2": {
+  "area": "co_batman_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "slings with a link",
+    "notes": "Lieback and jam the right-facing dihedral until it pushes you onto the face, then move left when a perfect hand crack appears and the climbing eases. Take a semi-hanging belay from slings about 150 feet above the ground. Ratings for this lead vary between 5.8 and 5.9."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Lieback the obvious finger crack until you can move left over the roof onto the west face and easy ground. Ratings vary between 5.8 and 5.9."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105760236"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105760236": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_hand_jive_2.txt"
+   },
+   "changed": "Two pitches. No descent given. Review: removed pitch 1 length, the text gives an approximate height off the ground.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_hand_over_hand_2": {
+  "area": "co_batman_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 43,
+    "notes": "Start on a ledge with a juniper about 30 feet up and left of Bat Crack, with the belayer anchored. Climb the knobby face to the bottom of an obvious flake, with no gear for about 25 feet, then follow a hand crack up the slab to where it bends leftward beneath a roof. Hand traverse beneath the roof and around its left end to a small grassy ledge; small gear makes the anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "The easier 5.6 line goes left around a corner. The alternative works up and right to an overlap with a marginal nut in a crumbly flaring crack, pulls one 5.8 move onto the face, then slings a big flake and follows easy knobs to the top, with no gear for the last 30 to 40 feet."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off to the northeast and pick up a trail that leads back around to the base of Batman Rock.",
+   "descent_text": "Walk off to the northeast and pick up a path that loops to the foot of the formation."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105751246"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105751246": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_hand_over_hand_2.txt"
+   },
+   "changed": "Two pitches and descent lines. Pitch 2 has two options, so no single grade.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_hatch": {
+  "area": "co_southern_dinosaur_egg",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the south end of the rock, climb a wide, low-angle chimney and belay at a huge chockstone."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Climb the steeper face above to the summit. This is the harder lead."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105748753"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105748753": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_hatch.txt"
+   },
+   "changed": "Two pitches and descent_text. Review: removed praise; removed descent_text, its 70 ft drop conflicts with the stored 15 m rappel line.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored rappels says a 15 m rappel; the text says 70 feet (about 21 m)."
+  }
+ },
+ "co_hubris": {
+  "area": "co_boulder_falls_east",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "A hard, slabby section right off the ground gains an obvious horizontal. Easier knobby climbing continues to the ledge."
+   },
+   {
+    "pitch": "2-3",
+    "grade": "5.8",
+    "notes": "Traverse left above the anchors of Dari Design and climb the arete to the summit. An alternative from the first ledge goes straight up Into Temptation at 5.9+."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105976487"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105976487": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_hubris.txt"
+   },
+   "changed": "Pitch 1 and a combined 2-3 as the text groups them. No descent given.",
+   "pitch_count_found": 2,
+   "other_findings": "Text counts three pitches; stored count is 2."
+  }
+ },
+ "co_iron_cross": {
+  "area": "co_east_ridge_3",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "The line is a short corner immediately left of where Super Guide begins; an awkward move of about 5.10a comes as it switches from left-facing to right-facing; the upper corner is easier. Two fixed pins sit in the upper half, the second only half driven. Use a light rack of medium nuts and small cams and belay at two bolts on a good stance."
+   },
+   {
+    "pitch": "2",
+    "bolts": 7,
+    "crux": true,
+    "notes": "Traverse straight left past the first bolt to a stance under a tiny overhang, then angle right and back up left to the third bolt and a jug. The crux is the bulge at the fourth bolt; after it, move right to a good pocket and finish on pebbles, angling left to the anchors above Lightning Bolt Arete. A small cam protects the traverse, and a #1 Camalot on a long sling helps the second above the last bolt."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106317672"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106317672": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_iron_cross.txt"
+   },
+   "changed": "Two pitches. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_joint_venture": {
+  "area": "co_lower_animal_world",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 4,
+    "anchor": "2 bolts",
+    "notes": "Start below a large roof about 30 feet up, pass it on the left, and follow easy climbing to a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "bolts": 4,
+    "notes": "Climb the bulging bolted arete to the anchors at the top of the cliff. The start is runout, so some gear may be welcome."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105749782"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105749782": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_joint_venture.txt"
+   },
+   "changed": "Two pitches and descent_text. No rappels line since the text does not say whether you rappel or lower. Review: removed descent_text: the text gives a rope length but not how you get down. Review: unsure settled by removal.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_long_dong_dihedral": {
+  "area": "co_lost_angel",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Follow the left-leaning dihedral and ramp over easy but exposed ground to a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Climb a short, steep corner, which is the hardest part, then a long easy corner to the top of the wall between the South Summit and the main summit. Sling a huge boulder for the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105748580"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105748580": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_long_dong_dihedral.txt"
+   },
+   "changed": "Two pitches.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_mere_wall": {
+  "area": "co_finger_flatiron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 34,
+    "notes": "Start on the east side of a big chockstone and gain the slanting seam and ramp, which leads leftward. Stop to belay at the point where a second crack branches off rightward. Falls on this diagonal line can be nasty for the follower too."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Continue up the ramp and make the crux, an awkward traverse back left, then pick the easiest line near the left edge, somewhat runout, to a large ledge under the summit. From there either do a short pitch or unroped scramble east through a hole, or stay with the crack through an overhang (5.8 to 5.9, well protected) to belay on the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappel 60 feet northwest from slings to the ground.",
+   "descent_text": "From the slings at the top, rappel 60 feet to the northwest to reach the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105752764"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105752764": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_mere_wall.txt"
+   },
+   "changed": "Two pitches and descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_midway_2": {
+  "area": "co_pages_wall_area_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start about 25 feet right of the right-facing dihedral system called the Box and climb a left-facing dihedral with thin but good gear, using small pieces, onto a low-angle slab."
+   },
+   {
+    "pitch": "2",
+    "notes": "The original finish heads up and left. To link into Outlander instead, turn sharply right."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107162562"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107162562": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_midway_2.txt"
+   },
+   "changed": "Two pitches; the second is described only briefly. No descent given. Review: pitch 2 kept, brief but supported by the text.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_north_face_left_2": {
+  "area": "co_cob_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin as for North Face Center and go left where a steep finger crack leads onto the face, away from the big dihedral on the right. Traverse left along a shallow ledge, then climb tricky, steep finger cracks to a blocky belay ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow steep but easier cracks to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off the back of the formation.",
+   "descent_text": "Walk off the back of the formation."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105748148"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105748148": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_north_face_left_2.txt"
+   },
+   "changed": "Two pitches and descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_pentaprance": {
+  "area": "co_third_flatiron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the obvious dihedral to a fixed pin, then somewhat runout 5.9+ ground to the first bulge. Pull over it and continue up the sustained, sometimes hard to protect corner through a second roof to a belay. It is a long, varied lead."
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse straight left across the steep face along the horizontal crack, past about two fixed pieces, on poor feet and sloping handholds. Short but very sustained and technical, somewhere from 5.10d to 5.11a or a bit harder, it eases onto the big ledge where Friday's Folly ends its opening lead."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105761385"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105761385": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_pentaprance.txt"
+   },
+   "changed": "Two pitches. No descent line: it only refers to the standard Third Flatiron descent.",
+   "pitch_count_found": 2,
+   "other_findings": "Text notes a guidebook shows three pitches; stored count is 2."
+  }
+ },
+ "co_personal_space_hammer": {
+  "area": "co_rib_rock_north_upper_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Scramble about 20 feet up rock that takes no gear to a hand crack, a little overhung, on the right side of the chimneys. It goes through several bulges to a stance under the squeeze."
+   },
+   {
+    "pitch": "2",
+    "notes": "Choose between the squeeze chimney on the left (5.8, needing 6 to 8 inch gear) and the left-facing dihedral on the right (5.9), which protects well with thin-hand pieces. Both finish on the summit ridge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. From the summit ridge, follow third-class rock to an easy walk-off.",
+   "descent_text": "From the summit ridge, follow third-class rock to an easy walk-off."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106865432"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106865432": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_personal_space_hammer.txt"
+   },
+   "changed": "Two pitches and descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_rite_of_spring": {
+  "area": "co_third_flatiron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 18,
+    "notes": "Climb the left side of the blunt arete toward the bolt, then set gear and belay, or keep going with the second simul-climbing."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8+",
+    "lengthM": 55,
+    "crux": true,
+    "notes": "Clip the bolt and pull onto the climbing above, then head up and slightly right, avoiding the dirty, brittle ramp that goes up left. A shallow left-leaning corner leads to the top and holds the crux, with fair gear and some loose holds. Continue on easier solid rock and belay back from the edge with hand-sized or larger cams."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Climb down into the South Chimney and downclimb it, at about 5.3."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105884358"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105884358": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_rite_of_spring.txt"
+   },
+   "changed": "Two pitches and descent lines. The eyebolt rappel option needs two ropes and is left out. Review: removed the None line (the text also offers rappel and other descents); cut the pointer to the standard descent.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_route_902": {
+  "area": "co_turkey_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 40,
+    "anchor": "fixed rappel anchor",
+    "notes": "Start in the clear chimney to the right of Southern Comfort, surmount a steeper step and gain a good hand crack, passing the first fixed anchor and staying left of the big roof. A short offwidth gains a big flat ledge, an optional sunny belay; otherwise continue about 20 feet up the easy chimney to a fixed rappel anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7+",
+    "lengthM": 37,
+    "crux": true,
+    "notes": "Climb the chimney and fight through about ten feet of overhanging squeeze, the crux. Follow the easy gully to a cave-like overhang, pull through, and step right into a thin finger crack and face climbing with small cams and nuts to a flat spot just below the summit. The wide crack reaches the same spot."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106145193"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106145193": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_route_902.txt"
+   },
+   "changed": "Two pitches. Descent fields already stored.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "co_rainy_day_woman": "pitch 1 belay is not stated in the text; no descent given"
+ }
+}

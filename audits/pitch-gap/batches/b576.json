@@ -1,0 +1,112 @@
+{
+ "co_narrows_redstone_mcclure_pass_bulldog_creek_dog_walk": {
+  "area": "co_narrows_redstone_mcclure_pass",
+  "set": {
+   "descent_text": "Rappel the main ice flows and downclimb the short steps between them. Trees near the top of each big flow serve as most anchors, some needing a short scramble to reach; for the last drop to the base, sling the large boulder in mid-river."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112404833"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112404833": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_narrows_redstone_mcclure_pass_bulldog_creek_dog_walk.txt"
+   },
+   "changed": "Descent lines only; the text has no pitch-by-pitch account.",
+   "pitch_count_found": 0,
+   "unsure": "A 70 m rope is stated as just reaching on the final rappel; the text also calls 70 m or double ropes useful and does not give the other drop lengths."
+  }
+ },
+ "co_the_tao_previously_known_as_d4": {
+  "area": "co_davis_face",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109364756"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109364756": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_tao_previously_known_as_d4.txt"
+   },
+   "changed": "Two-rope rappel line only; the pitch list is bare bolt counts, so no table.",
+   "pitch_count_found": 0
+  }
+ },
+ "mt_skyline_arete": {
+  "area": "mt_skyline_north",
+  "set": {
+   "rappels": "One 80 ft rappel to a big ledge, then follow the trail back to the bottom.",
+   "descent_text": "At the end of the climb, make an 80 ft rappel to a large ledge and pick up the trail back down to the base."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106396564"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106396564": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_skyline_arete.txt"
+   },
+   "changed": "Descent lines only; belays can be placed many ways, so no table. Review: the text does not fix the rappel start at the summit, so 'From the top' became 'At the end of the climb'; the 80 ft rappel is stated as the way down, both lines kept.",
+   "pitch_count_found": 0,
+   "unsure": "The text's order of scrambling off the north side versus the 80 ft rappel is loosely worded."
+  }
+ },
+ "az_dreamscape_buttress": {
+  "area": "az_westworld_dome",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106370315"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106370315": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_dreamscape_buttress.txt"
+   },
+   "changed": "Two-rope line only; no per-pitch account.",
+   "pitch_count_found": 0
+  }
+ },
+ "bc_slhanay_the_white_feather": {
+  "area": "bc_slhanay",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106593938"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106593938": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_slhanay_the_white_feather.txt"
+   },
+   "changed": "Two-rope line only; no per-pitch account.",
+   "pitch_count_found": 0
+  }
+ },
+ "skip_reasons": {
+  "ca_western_front": "no per-pitch text",
+  "ca_winter_chimney": "no per-pitch text",
+  "co_arrowhead_2_the_hourglass_couloir": "no per-pitch text",
+  "id_alpine_simulator": "no per-pitch text",
+  "ut_upper_provo_falls_fmr_f_k_me_raw": "no per-pitch text",
+  "ab_cascade_mountain_ice_cascade_falls": "no per-pitch text",
+  "az_2_legit_2_quit_2": "no per-pitch text; rope recommendation is not a descent statement",
+  "az_the_labyrinth": "no per-pitch text",
+  "bc_bulletheads_central_retrospect": "no per-pitch text",
+  "bc_mt_habrich_life_on_earth": "no per-pitch text",
+  "ca_evolution_traverse": "no per-pitch text",
+  "ca_main_buttress_deadman_arete": "no per-pitch text",
+  "ca_roofer_madness": "only the first two leads to Main Ledge are described, under half of 5 pitches; no descent given",
+  "ca_third_stone_from_the_sun_2": "under half the pitches described; no descent given",
+  "ca_west_pillar_direct": "no per-pitch text",
+  "co_arrowhead_2_deborah": "no per-pitch text",
+  "co_red_dihedral": "only the two dihedral pitches high on the wall are described; no descent given",
+  "nv_sandstone_samurai": "no per-pitch text",
+  "az_the_groover": "descent is another route's rappel line",
+  "ca_eagle_buttress_right_side": "descent only points at another descent"
+ }
+}

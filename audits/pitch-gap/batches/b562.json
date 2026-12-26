@@ -1,0 +1,287 @@
+{
+ "ca_mount_gilbert_west_face": {
+  "area": "ca_mt_gilbert",
+  "pitch_detail": [
+   {
+    "pitch": "1-3",
+    "notes": "The line begins at the face's right-hand edge in fractured cracks. The rock soon turns more solid, and the cracks become cleaner with height, with big holds on slab. All three leads are a full 60 m, with good ledges to belay from, and finish on top of the feature."
+   },
+   {
+    "pitch": "4",
+    "notes": "A shorter lead runs across the knife-edge crest to the climber's left side of the wall."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203449028"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203449028": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_mount_gilbert_west_face.txt"
+   },
+   "changed": "Pitch table with the first three leads grouped, and a descent line. The loose lead used to reach the face is approach and is left out. The rappel option is left out of the descent line because one rope may not reach. Review: descent line removed; it reaches only the notch and summit, not the base.",
+   "pitch_count_found": 4
+  }
+ },
+ "ca_north_slab": {
+  "area": "ca_trapezoid_peak",
+  "set": {
+   "descent_text": "Descend by way of the North Gully, beside the toe of the slab."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105816947"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105816947": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_north_slab.txt"
+   },
+   "changed": "Descent line only. No table: the second lead is not described. Review: dropped the left/right reading from the descent line."
+  }
+ },
+ "ca_peeler_pillar_standard_route": {
+  "area": "ca_peeler_pillar",
+  "set": {
+   "rappels": "None. Traverse the easy, exposed summit ridge to the top and walk off.",
+   "descent_text": "The climbing ends on the summit ridge. Traverse along it over easy but exposed ground to the top, then walk off."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122752380"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122752380": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_peeler_pillar_standard_route.txt"
+   },
+   "changed": "Walk-off lines only. No table: the pitch count and belays are uncertain."
+  }
+ },
+ "co_index_by_fa_route": {
+  "area": "co_index_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "notes": "Step about 7 feet up from the base of the tower to a ledge, then climb a hand crack of about 15 feet that is less than vertical and takes a #3 Camalot. Belay off boulders just above it."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 18,
+    "notes": "Begin by skirting the first tower's foot for some 50 feet, then downclimb or rappel about 30 feet (5.2) into the gully between the first and second towers, belaying there with medium stoppers. Then climb easy finger to hand cracks and blocks to the top of the second tower, and belay from a slung boulder with an old piton."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Rappel about 30 feet off a slung block to the saddle below the Index. About 25 feet of easily protected climbing at roughly 5.6 leads to a small alcove. Above it, a vertical offwidth of about 25 feet, around 5.9 and wanting #5 or larger cams, gains the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107245124"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107245124": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_index_by_fa_route.txt"
+   },
+   "changed": "Three leads written from the ground up; the gully and saddle crossings are noted inside them. No rappel or descent line: the party used a rope plus a tag line and drop lengths are not given. Review: pitch 1 length moved to notes (the figure is for the crack only); belays for all three leads are stated or are the summit, so the table stays.",
+   "pitch_count_found": 3,
+   "other_findings": "The stored length of 61 m and count of 4 pitches may not match the three leads described."
+  }
+ },
+ "co_judy_s_jaunt": {
+  "area": "co_southeast_face_2",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "grade": "5.7",
+    "lengthM": 61,
+    "notes": "Begin on a boulder 30 feet left of Central Chimney and follow the hand crack pitches of Barfy's Favorite to a bushy ledge bounded on the left by a large right-facing corner. Belay at the right side of the ledge, or at a stance roughly 20 feet higher. The stretch can be led as one pitch or two."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 61,
+    "notes": "Go straight up on clean face holds and broken cracks, with some slight runouts, moving leftward where the large corner ends, as drifting right gets much more runout. A steep finger crack leads to more face climbing, then move left again past a roof on good holds and gear. Run the rope out to a belay on easier-angled rock."
+   },
+   {
+    "pitch": "4",
+    "notes": "Easy terrain leads to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106712925"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106712925": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_judy_s_jaunt.txt"
+   },
+   "changed": "Full table, with the first two pitches grouped as the text treats them.",
+   "pitch_count_found": 4
+  }
+ },
+ "co_slip_and_slide_1st_apron": {
+  "area": "co_aprons_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the snowfield left of the Apron to about a third of its height and pick whichever ledge on the right is easiest to reach. From it, head up and left over slippery slabs, mossy and lichen-covered in places, to a long, gently sloping ledge about 100 feet up and belay."
+   },
+   {
+    "pitch": "2-4",
+    "notes": "Keep going up and left for three more slab pitches with sections of crack, on the order of 150 feet. The rock quality falls off and protection gets sparse, with very little solid gear on the fourth pitch. The line has no clear features or fixed gear, so variations are possible, and wet conditions are likely."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105755230"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105755230": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_slip_and_slide_1st_apron.txt"
+   },
+   "changed": "Table with the upper three pitches grouped, and a descent line. No rappel line. Review: descent line removed (a bail, not an established way down); approximate length of pitch 1 kept in notes only.",
+   "pitch_count_found": 4
+  }
+ },
+ "id_north_face_hakuna_matata": {
+  "area": "id_north_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "lengthM": 35,
+    "notes": "From the middle of the face below the big left-facing corner, leave the thin aid seam and work up and right on broken cracks and face holds to a bulge and short left-facing corner; gear is adequate but sparse on easy ground. Above, follow a slab and shallow dihedral about 20 feet, traverse up and right on good edges, and trace the large flake system back right to a bolted belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11b",
+    "lengthM": 35,
+    "crux": true,
+    "notes": "Steep laybacking with decent stemming rests reaches a change of corner. Step left onto small face holds, reach far left to a big sidepull flake, then follow mostly finger cracks in the right-facing corner until it eases into a stemming corner about 30 feet short of a great ledge with a bolted belay. The difficulty is sustained rather than one hard move, and nuts are very useful."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 20,
+    "notes": "Stem off the belay, then commit to the right wall and climb hand and fist cracks through a short steep section to a stance. Continue up, take easy ledges on the left face to the arete, step around into the next corner and follow a hand crack to easier ground and the bolted belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10+",
+    "lengthM": 45,
+    "notes": "Climb up and left into a stemming chimney and stay in it to the top, then use the crack as a sidepull to reach horizontal rails. A smeary bolted traverse, a small bulge and a shallow dihedral lead to a ledge with a tree. Continue through a corner to a big roof, traverse right around an arete, climb the roof on good holds, and hand traverse up and right around the corner to a large ledge and bolted anchor. Bring plenty of long draws; some find the bolted slab the crux."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203652952"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203652952": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_north_face_hakuna_matata.txt"
+   },
+   "changed": "Four pitches written. The two further pitches on Lion Tamer are a continuation and are left out. No descent is given.",
+   "pitch_count_found": 4
+  }
+ },
+ "id_west_ridge": {
+  "area": "id_silver_dollar_peak",
+  "set": {
+   "rappels": "None. Walk off and follow the crest back to Chimney Rock.",
+   "descent_text": "The way down is an easy walk off, then back along the crest to Chimney Rock."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119470349"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119470349": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_west_ridge.txt"
+   },
+   "changed": "Walk-off lines only. No pitch-by-pitch text."
+  }
+ },
+ "nv_seraphim_wall_fools_rush_in_where_angels_fear_to_tread": {
+  "area": "nv_seraphim_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin beside the gully, on its right, below Foolish Man, Foolish Woman. Follow an easy crack into a cave and belay by the little tree there."
+   },
+   {
+    "pitch": "2",
+    "notes": "Leave the cave on its right side, follow a crack back to the left and pull over a ledge and varnished block to belay beside another tree."
+   },
+   {
+    "pitch": "3",
+    "notes": "Head directly up the corner and by a big roof to reach a wide crack that pinches tightly near its top. If you cannot squeeze through, move right to a possible belay, then go up and left on varnished holds back into the crack where it widens. Pass the overhang and take the thin crack to a comfortable ledge, the junction with Ride the Wind arriving from the right."
+   },
+   {
+    "pitch": "4",
+    "notes": "A short pitch up the flared chimney reaches a belay ledge shared with Foolish Other."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122848457"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122848457": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_seraphim_wall_fools_rush_in_where_angels_fear_to_tread.txt"
+   },
+   "changed": "Four leads written from the belays named in order, plus the rappel and descent lines. Review: rappel and descent lines removed (no drop or rope length given). Third lead ends at the ledge, since the next is called another pitch above it.",
+   "pitch_count_found": 4
+  }
+ },
+ "on_main_area_inferior_icefall": {
+  "area": "on_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "WI3+",
+    "notes": "Choose a pillar at the base that gets you onto a wide ledge, and climb about 75 feet to a comfortable belay."
+   },
+   {
+    "pitch": "2-4",
+    "notes": "Weave up the remaining 400 to 500 feet of slabby ice, about WI2 to 2+, with some steeper and thinner patches. Belay at comfortable stances."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108503757"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108503757": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_main_area_inferior_icefall.txt"
+   },
+   "changed": "Full table, with pitches 2 to 4 grouped as the text treats them. No descent is given. Review: approximate length of pitch 1 kept in notes only.",
+   "pitch_count_found": 4
+  }
+ },
+ "skip_reasons": {
+  "ca_hetch_hetchy_dome_lunar_landscape_aka_moon_tower_5_11": "no per-pitch text; no descent given",
+  "ca_light_bender": "only the first of four pitches is described; no descent given",
+  "ca_mt_langley_grayscale": "only pitches 3 and 4 are described; the two-rope need is only a maybe, so no rappel line (descent already stored)",
+  "co_adaptive_methods": "starts up another route's pitches, so no table from pitch 1; no descent given",
+  "co_dh1": "no per-pitch text; no descent given",
+  "co_full_dunn_westbay_aka_dunn_westbay_direct_or_the_direct": "no per-pitch text; descent already stored",
+  "co_loch_vale_uphill_northwest_buttress_of_powell": "route is described as unfinished short of the top; four rappels with no rope length, so no descent line",
+  "id_manning_crevice_bridge_area_callisto": "variation whose first two pitches belong to another route; descent only points to that route",
+  "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_the_diamond": "no per-pitch text; no descent given",
+  "nm_bear_necessities": "no per-pitch text; one-rope reach of the rappel is not established",
+  "wa_north_ridge_7": "stored table and descent are filled; text gives nothing better (it calls the ridge 3rd class and the crux and summit pitches 4th class, against stored Class 4 and 5.5)",
+  "wa_rapple_grapple": "stored table, rappels and descent are already as full as the text allows",
+  "wy_1_lower_bench_joy_after_pain": "no per-pitch text beyond an opening two-pitch section; no descent given",
+  "ca_south_east_buttress": "belays not clear; rope reach of the descent rappels is not given",
+  "co_mt_belford_mt_belford_falls": "text describes tiers of ice with no clear leads or belays; descent already stored"
+ }
+}

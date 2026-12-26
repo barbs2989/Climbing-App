@@ -1,0 +1,288 @@
+{
+ "ab_mount_alberta_northeast_ridge": {
+  "area": "ab_mount_alberta",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122956126"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122956126": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mount_alberta_northeast_ridge.txt"
+   },
+   "changed": "set.rappels only: the descent uses full 60 m rappels. No pitch table, because the leads cannot be told apart reliably."
+  }
+ },
+ "ab_the_ship_s_prow_ship_s_prow": {
+  "area": "ab_the_ship_s_prow",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 45,
+    "notes": "Before roping up for this lead, scramble 25 m from a start roughly 100 m left of the prow, under a broad water-worn scoop. Go up the scoop to a bay over a ledge, make hard moves to a thin ledge, and follow it left into broken grooves. Easier ground then leads up and left to a poor belay."
+   },
+   {
+    "pitch": "2-3",
+    "lengthM": 90,
+    "notes": "Two pitches of scrambling. Head up and right to an edge, cross a broad gully, and climb into a bowl on the left flank of a minor buttress, below and left of a conspicuous roof."
+   },
+   {
+    "pitch": "4-5",
+    "grade": "5.1",
+    "lengthM": 90,
+    "notes": "Two pitches. Go up the right-hand side of the bowl and carry on along a ridge to a big ledge that extends rightward toward the prow."
+   },
+   {
+    "pitch": "6",
+    "lengthM": 25,
+    "notes": "Traverse rightward along the ledge and set the belay at a flake, about 20 m short of the prow."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.5",
+    "lengthM": 35,
+    "notes": "Angle up and right onto the prow, then follow it on good holds to a ledge."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.8",
+    "lengthM": 40,
+    "notes": "A line of grooves immediately right of the prow takes you up to a small ledge."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.6",
+    "lengthM": 45,
+    "notes": "Reach an easy corner higher up and follow it to a stance with a piton on the ridge crest, at the far right side of the steep grey headwall."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.10b",
+    "lengthM": 30,
+    "notes": "Above the belay piton, climb for 4 m, then step left onto a poorly protected sloping slab and continue to an old peg fixed in a level crack; a few aid moves up a thin crack left of the belay also reach it. From the peg, work left, either free or on tension, into vertical cracks that rise to a wide slot through the upper overhangs, where there is another piton. The pitch goes free at 5.10b, or at 5.7 with A2."
+   },
+   {
+    "pitch": "11",
+    "grade": "5.9",
+    "lengthM": 40,
+    "notes": "Fight out of the slot and follow the crack above until small holds let you move right onto clean slabs. Climb these to a delicately balanced flake off to the right."
+   },
+   {
+    "pitch": "12",
+    "grade": "5.4",
+    "lengthM": 30,
+    "notes": "Loose chimneys lead to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111789580"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111789580": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_the_ship_s_prow_ship_s_prow.txt"
+   },
+   "changed": "Pitch table for all 12 pitches, with 2-3 and 4-5 kept grouped. No descent information in the text. Review: removed crux flag on pitch 10; the text names no crux.",
+   "pitch_count_found": 12
+  }
+ },
+ "wy_gash_peak_golden_dihedral": {
+  "area": "wy_ambush_peak",
+  "set": {
+   "descent_text": "Follow the ridge line down to the saddle immediately south of Ambush Peak, then drop back into the East Fork Valley."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106533227"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106533227": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_gash_peak_golden_dihedral.txt"
+   },
+   "changed": "descent_text only; no per-pitch text. Review: dropped the commitment sentence, which is not descent information.",
+   "other_findings": "The text reports 9 long pitches against a stored count of 12."
+  }
+ },
+ "wy_sulphur_peak_north_face": {
+  "area": "wy_peak_lake",
+  "set": {
+   "descent_text": "Head down to the west until you find an easy gully, and take it back to the valley floor."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114185748"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114185748": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_sulphur_peak_north_face.txt"
+   },
+   "changed": "descent_text only; no per-pitch text."
+  }
+ },
+ "ca_charlotte_dome_stop_that_train": {
+  "area": "ca_charlotte_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "4th class",
+    "lengthM": 15,
+    "notes": "Scramble into the small bowl and onto the ramp on its right side."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 55,
+    "notes": "Head right, then up, then up and to the right over somewhat lichen-covered rock. The pitch ends roughly 50 ft under a bolt."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Climb mainly straight up, trending slightly right, and pass the bolt. Protection is spaced."
+   },
+   {
+    "pitch": "4",
+    "notes": "Follow cracks at about 5.7, staying in the right-hand crack where another bolt shows about 30 ft to the left. Continue to the headwall and belay on a comfortable ledge at the foot of a prominent left-facing dihedral."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10a",
+    "notes": "Climb the easy dihedral for about 50 ft to where it ends, then go up and right into a hard groove with face moves and little protection. About 30 ft higher is a tiny sitting ledge with a block that has been slung for rappel."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.7",
+    "notes": "A long pitch going up and left, keeping just left of the whitish rock."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.8",
+    "notes": "Go straight up, mostly in cracks, for around 110 ft to where the face turns blanker."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.8",
+    "notes": "A serious, runout lead. Place a nut 5 ft up, climb 20 ft of face until you can move left, and get a 1 in cam at foot level; one more doubtful nut goes in about 35 ft above the belay. Move right to a small ledge with no protection, then take friction face up and right for 80 ft unprotected to a 2 in slot, and face climb another 45 ft to a belay in a vertical crack."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.6",
+    "notes": "Face climbing past some cracks with good gear leads to the foot of a steep, broken headwall, where the line joins the regular route. Belay on a large ledge about 20 ft up the headwall."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.5",
+    "notes": "Carry on up the headwall to a very large ledge with a bivouac spot, and belay in an alcove about 45 ft above it."
+   },
+   {
+    "pitch": "11",
+    "grade": "5.5",
+    "notes": "Continue toward the top of the wall."
+   },
+   {
+    "pitch": "12",
+    "grade": "3rd class",
+    "notes": "Follow the ridge to the summit. Before descending, traverse north a long way; the going is exposed for around 500 ft and then eases."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123699858"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123699858": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_charlotte_dome_stop_that_train.txt"
+   },
+   "changed": "Pitch table for the 12 leads as numbered; protection ratings dropped. No rappels line, since the text does not state that the descent is free of them. Review: removed crux flag on pitch 5 (no crux named) and the pitch 4 grade field (only approximate; kept in notes). Kept the other grades as the numbers the text gives.",
+   "pitch_count_found": 12,
+   "other_findings": "The text numbers 12 pitches, the last a third-class ridge, against a stored count of 11.",
+   "unsure": "Grades are described as approximate, and the account follows a line taken from a topo photo."
+  }
+ },
+ "ab_mt_earnest_ross_starstruck": {
+  "area": "ab_mt_earnest_ross",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "grade": "5.7",
+    "notes": "Two easy pitches of ramp and slab."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "The pitch opens with two bulges, each a single move of true 5.9. This is probably the hardest part of the route."
+   },
+   {
+    "pitch": "4",
+    "notes": "There are anchors at 30 m and again at 40 m; stopping at the lower one cuts rope drag. The hard moves come around the third or fourth bolt, where you go up and left while the next bolt is still out of sight."
+   },
+   {
+    "pitch": "5",
+    "notes": "Easy ramp climbing. It runs about 45 m if the previous pitch was ended early, without much drag."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.7",
+    "notes": "One move at the start, then easy climbing."
+   },
+   {
+    "pitch": "7",
+    "notes": "The line trends up and left again, with a step across a bulge on friction that is likely the third hardest move of the climb."
+   },
+   {
+    "pitch": "8",
+    "notes": "Gentle ramp climbing with ledges and good friction."
+   },
+   {
+    "pitch": "9",
+    "bolts": 2,
+    "notes": "Barely a pitch: two bolts on what is basically 4th class ground, with about 30 m of walking through scrub to the foot of the waterfall. It can be added to pitch 8 with a belay at a tree near the top, or you can simply carry the rope across."
+   },
+   {
+    "pitch": "10",
+    "notes": "Begin just right of the waterfall groove, cross it, and finish up the ramp and the face on the left to the trees. Belay off a tree next to the exit trail."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "The last pitch finishes in the trees, where you belay off a tree beside the exit trail and leave by it."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201499714"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201499714": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mt_earnest_ross_starstruck.txt"
+   },
+   "changed": "Pitch table for all 10 pitches with 1-2 grouped, plus descent_text from the exit trail at the top. Review: removed the pitch 3 crux flag (only probably the crux) and the pitch 9 grade field (hedged; kept in notes). Descent line kept: the text names an exit trail at the top.",
+   "pitch_count_found": 10,
+   "unsure": "The pitch 3 crux is only described as probably the hardest, and the exit trail is mentioned without further descent detail."
+  }
+ },
+ "skip_reasons": {
+  "wa_garfield_mountain_preiss_route": "stored table and descent fields are already as full as the text allows",
+  "wa_se_ridge_aka_shield_wall": "no per-pitch text",
+  "wa_sherpa_peak_north_ridge": "no per-pitch text",
+  "ak_the_throne_oxidado_express": "only the first 3 of 12 pitches are described individually; descent already stored",
+  "ca_madirjian_s_banana": "no per-pitch text",
+  "ca_pressure_drop_2": "no per-pitch text",
+  "ca_wapama_wall_solaris_v_5_10_a3": "no per-pitch text",
+  "nt_bustle_tower_club_international": "no per-pitch text",
+  "ca_angel_wings_just_a_rock_in_the_park": "prose does not show clearly where each lead ends; no descent information",
+  "ca_north_dome_a_tall_cool_one": "no per-pitch text",
+  "wy_east_face_left_side_cracks": "no per-pitch text; descent fields already stored",
+  "wy_super_fortress": "grades only for the pitches; descent is a rappel of the route with two ropes listed for the climb, so one-rope reach is unknown",
+  "ak_new_mother_nature": "no per-pitch text; rappels stored, and one-rope reach of the long rappels is unknown",
+  "az_the_fellowship": "no per-pitch text",
+  "bc_1_north_faces_from_fairy_meadow_mt_austerity_east_face": "no per-pitch text; descent fields already stored",
+  "bc_cayoosh_wall_the_further_adventures_of_trogdor_the_burninator": "no per-pitch text",
+  "ca_moon_shadows": "no per-pitch text; the only descent information points at other routes, with no rappel count or rope reach",
+  "co_upper_tiers": "no per-pitch text; descent is one party's simul-rappel and downclimb, one-rope reach not clear",
+  "ut_timber_top_mountain_the_avalon_valley_club": "no per-pitch text; descent anchors mentioned but one-rope reach not stated"
+ }
+}

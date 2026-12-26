@@ -1,0 +1,465 @@
+{
+ "nh_6_standard_route_area_standard_route": {
+  "area": "nh_6_standard_route_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Take the easiest line up the big ice flow and run it out to the top of the bulge, skipping the bolted cave on the right. Some bulges are steeper if taken head on. A 60 m rope makes this lead work; protect with screws."
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on up easy bulges to the trees. A short WI4 curtain on the right near the top is an optional harder finish."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk right from the top and follow the trail down and back to the base.",
+   "descent_text": "From the top, head right on the trail, passing the gully above Dracula. The path eventually drops and doubles back, leading along the foot of the cliff to the start."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106118043"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106118043": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_6_standard_route_area_standard_route.txt"
+   },
+   "changed": "Two pitches split at the top of the bulge; walk-off lines. No pitch grades given.",
+   "pitch_count_found": 2
+  }
+ },
+ "nh_stewart_s_crack": {
+  "area": "nh_main_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+",
+    "anchor": "Bolted rap station with quicklinks",
+    "notes": "Hand jam up the crack in the left-facing stem corner to a large belay ledge. Cams to #3 Camalot with doubles in the red and gold sizes; a small offset cam protects the opening moves. Bolted belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "Bolted anchor",
+    "notes": "The crack slants and widens up to a pod with a rest, then a few chimney moves lead back to finger and hand jams. At the pine tree, step left into a clean crack that ends at a bolted anchor. Bring #4 and #5 Camalots, used low on the pitch, and a light set of nuts."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A lower and a rappel from the bolted stations; a single 60 m rope is enough."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106190002"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106190002": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_stewart_s_crack.txt"
+   },
+   "changed": "Both pitches and the rappel line written.",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_holthouse_to_hell": {
+  "area": "nm_mosaic_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start direct just right of Serpentine Crack, face climbing past two bolts (5.11) to an easy runout, or traverse in from Serpentine Crack. Follow the middle of three bolt lines through a roof, a wild mantel onto a chickenhead and a second roof, then slab to a ledge with small oaks. Bolts cover the hard moves; supplement with nuts and cams to 2 inches."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.2",
+    "notes": "A short, easy but poorly protected pitch leads to the top. A 60 m rope will not reach the top in one lead from the ground."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106518748"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106518748": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_holthouse_to_hell.txt"
+   },
+   "changed": "Two pitches written; no descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "nm_super_hero": {
+  "area": "nm_super_hero_wall_grey_wall",
+  "set": {
+   "descent_text": "Lower off. From the top anchor use a 70 m rope, or come down in stages by way of the middle anchor."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106636759"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106636759": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_super_hero.txt"
+   },
+   "changed": "Two pitches split at the mid lowering anchor; descent line. 13 bolts is a total so no per-pitch bolt counts. Review: table removed, the middle anchor is only a lowering point and no belay is stated; lowering line kept."
+  }
+ },
+ "nm_serpentine_crack": {
+  "area": "nm_mosaic_rock",
+  "set": {
+   "rappels": "None. Walk off the top of the formation to the east.",
+   "descent_text": "From the top of the rock, walk off to the east."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106175266"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106175266": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_serpentine_crack.txt"
+   },
+   "changed": "No table: the text advises climbing it as one long pitch. Walk-off written."
+  }
+ },
+ "nm_tarantula": {
+  "area": "nm_mexican_breakfast_formation",
+  "set": {
+   "rappels": "None. Downclimb off the back of the rock; a short 3rd class section may be needed to get there.",
+   "descent_text": "A short 3rd class section may be needed to reach the downclimb on the back side of the rock."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106523650"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106523650": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_tarantula.txt"
+   },
+   "changed": "Single continuous lead in the text, so no table. Downclimb written. Review: removed the unstated direction of the scramble."
+  }
+ },
+ "ns_railway_crag_ozymandeus": {
+  "area": "ns_railway_crag",
+  "set": {
+   "descent_text": "Lower from the chain anchor at the top; a 60 m rope is long enough to lower and clean."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201848082"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201848082": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ns_railway_crag_ozymandeus.txt"
+   },
+   "changed": "Split is only optional, so no table. Lowering line written."
+  }
+ },
+ "nv_desert_gold": {
+  "area": "nv_the_monument",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 27,
+    "anchor": "Bolted belay",
+    "notes": "On the left wall under the big roof, either traverse right along a thin foot ledge toward loose blocks or go up a large hollow flake and move right where a sloping stance has a bolted belay. Clipper or West Edge Lane also reach this belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.13a",
+    "notes": "With a long runner on a bolt, step left around the arete into a poor corner, go back onto the arete and reach right to a short, steep finger crack that runs from tips to hands. Rest under the horizontal roof, skip the lowering bolt and jam out it; the cracks widen from #2 to #3 Camalot size at the lip, where a jug helps the pull over."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Lower from the lowering bolt back to the belay, then rappel from there.",
+   "descent_text": "Most parties aid back down across the roof to the fixed lowering bolt, lower to the belay and rappel."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105934919"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105934919": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_desert_gold.txt"
+   },
+   "changed": "Approach pitch and crack-and-roof pitch written, with descent. Review: kept pitch 1 as the route's own opening pitch (the text says to begin with it, stored count 2); the other ways to the belay are alternatives.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_chapel_pond_chouinard_s_gully": {
+  "area": "ny_chapel_pond",
+  "set": {
+   "descent_text": "Walk off along a ledge system through the woods to the climber's left."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106644184"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106644184": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_chapel_pond_chouinard_s_gully.txt"
+   },
+   "changed": "No table: pitch breaks not described. Walk-off written, rappel noted as the alternative. Review: removed the None line and the rappel sentence: rappelling is also given as a way down and its reach is not stated."
+  }
+ },
+ "ny_eighteen_wheeler": {
+  "area": "ny_highway_blues_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "anchor": "Fixed anchor",
+    "notes": "Go up past horizontal breaks onto the slab face, where two bolts protect a crux that reaches a horizontal break. Move right to a fixed anchor; belaying here is optional."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "anchor": "Fixed anchor",
+    "notes": "Climb past a bolt and a horizontal crack through the harder crux to the fixed anchor on top. A rack to #1 Camalot is enough."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111908236"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111908236": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_eighteen_wheeler.txt"
+   },
+   "changed": "Two pitches split at the optional fixed anchor; two-rope sentence. Review: crux flag removed, the text calls both halves cruxes. Middle belay kept: it is stated (optional) and noted as such. Fixed sentence kept: an 80 m single rope means drops over 35 m.",
+   "pitch_count_found": 2
+  }
+ },
+ "ny_gothics_2_north_face": {
+  "area": "ny_gothics",
+  "set": {
+   "rappels": "None. Hike down by trail from the top of Gothics.",
+   "descent_text": "From the summit of Gothics, hike down the Orebed Trail, or take the trail over Armstrong or Pyramid; the Pyramid option finishes at a different parking lot. The lower-angle True North slide, left of the face, can be skied or snowshoed."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107506193"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107506193": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_gothics_2_north_face.txt"
+   },
+   "changed": "No table: simul-climbed face without set pitches. Walk-off written."
+  }
+ },
+ "ny_labatt_ami": {
+  "area": "ny_upper_beer_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 12,
+    "notes": "Climb a blocky right-facing corner to a large ledge about 40 feet up. The second can be belayed up here, or the lead can be continued."
+   },
+   {
+    "pitch": "2",
+    "anchor": "Chains",
+    "notes": "Follow the steepening corner to a big crack under the huge roof. Protect with a #4 Camalot, traverse left and pull around the roof on big holds, then fight up a sustained crack to a roomy ledge with chains. Carry a large rack with a couple of #3 Camalots."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106055069"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106055069": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_labatt_ami.txt"
+   },
+   "changed": "Two pitches split at the low ledge. No descent given. Review: kept the split, the ledge belay is stated and the notes say the lead can continue.",
+   "pitch_count_found": 2
+  }
+ },
+ "or_north_side_ravine": {
+  "area": "or_north_side",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "anchor": "Snow pickets",
+    "notes": "Easy ice builds to a steep, slightly overhanging bulge that may have poor footholds, then more ice to the snow couloir. Screws are the main protection, with occasional spots for a #1 Camalot or #3 Metolius. Belay from pickets in the couloir. The pitch is about 50 m."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the snow couloir rightward. Solo, simul-climb or belay from above, then join the North Face route to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107618470"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107618470": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_north_side_ravine.txt"
+   },
+   "changed": "Ice pitch and couloir written. No descent given. Review: approximate length moved into the notes.",
+   "pitch_count_found": 2
+  }
+ },
+ "pa_nose_the": {
+  "area": "pa_4_50_cemetery_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "Semi-hanging belay",
+    "notes": "Begin just left of the nose, climb to a high first bolt and on to the third, then pull over the nose. After the fourth bolt move up and right, clipping one bolt of Chutes and Ladders, and follow bolts to a semi-hanging belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "notes": "Step right off the belay and climb past two bolts, then follow the rest while keeping to the left side of the nose. A finger crack over a bulge appears on the left and leads to the anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108837916"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108837916": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_nose_the.txt"
+   },
+   "changed": "Both pitches written with stated grades.",
+   "pitch_count_found": 2
+  }
+ },
+ "qc_3_droite_macaque_attaque": {
+  "area": "qc_3_droite",
+  "set": {
+   "rappels": "None. From the top anchor, follow the fixed rope to the right onto the descent path.",
+   "descent_text": "At the final anchor, follow the fixed rope rightward to reach the descent trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120726976"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120726976": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_3_droite_macaque_attaque.txt"
+   },
+   "changed": "Two numbered pitches written, with the walk-off. Review: table removed, the route is numbered from a belay part-way up a wall (seven pitches of another route below); walk-off lines kept.",
+   "other_findings": "Pitch lengths in the text total 50 m against a stored length of 46 m."
+  }
+ },
+ "qc_3_imp_riale_chim_re": {
+  "area": "qc_3_imp_riale",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Boulder up to the first bolts, placing gear on the way, then get through the overhang, regain your feet on a ledge and clip a bolt. The neighbouring line, Grande Randonnée Fédérale, supplies the belay here. Few bolts; gear to #1 Camalot."
+   },
+   {
+    "pitch": "2",
+    "notes": "Clip a bolt to the right of the belay, gain the horizontal crack, clip another and head right toward a homemade bolt. Following the bolts left instead leads into Cat's Ass, a somewhat runout 5.10c."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111779274"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111779274": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_3_imp_riale_chim_re.txt"
+   },
+   "changed": "Two pitches written using the recommended intermediate anchor. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "sd_deja_vu_prophecy": {
+  "area": "sd_middle_marker_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Angle up and left along a band of schist into a groove, pull out the top of it and continue to where the wall gets steeper. Set up the belay there."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow bolts up the very exposed prow to anchors next to those of Weird Water."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105715013"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105715013": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_deja_vu_prophecy.txt"
+   },
+   "changed": "Both pitches written. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "sd_eyetooth": {
+  "area": "sd_eyetooth",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Enter the chimney on the southeast side, between the main spire and the big outer flake, and climb it easily. Belay on the southwest shoulder at the foot of a crack leading up and left."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Follow the clear crack up and left onto the southwest side; there may be a fixed pin high in it. Exit right onto the south face, clip a large bolt, then friction and smear up easing small-crystal rock to the anchor. Standard rack."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105715232"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105715232": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_eyetooth.txt"
+   },
+   "changed": "Both pitches written; two-rope sentence.",
+   "pitch_count_found": 2
+  }
+ },
+ "sd_hang_a_right_at_fourth_avenue": {
+  "area": "sd_spire_four",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Chain anchors, hanging belay",
+    "notes": "On the south to southeast side of Spire Four, climb cracks and flakes to a small roof about halfway up. Exit right at the roof to a hanging belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Move right from the anchor to a thin seam that steadily widens into a bigger crack, and follow it to the top. There is a high bolt in an offwidth section. Gear runs from small brass nuts to #4 Friends."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105714932"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105714932": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_hang_a_right_at_fourth_avenue.txt"
+   },
+   "changed": "Both pitches written. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "nh_06_echo_roof_echo_roof": "first pitch is another route used as the start; descent wording unclear for one rope",
+  "nm_intelligent_design": "pitch 1 is only the start of another route; descent not clearly stated",
+  "nv_cognitive_overload": "one pitch starting from a ledge part-way up another route",
+  "nv_eurydice": "direct finish numbered from part-way up another route; descent only points at another descent",
+  "pa_the_streak_second_anchors": "no per-pitch text (extension with no stated belay)",
+  "qc_mont_de_l_ours_astro": "terse grade list only"
+ }
+}

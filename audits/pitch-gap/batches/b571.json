@@ -1,0 +1,357 @@
+{
+ "ny_panther_gorge_2_chimaera": {
+  "area": "ny_panther_gorge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Gain the ice smear and climb it to a belay roughly 175 to 200 ft up. The slab faces southeast, so this lower ice is often thin; it is probably the hardest part, and rock gear helps. A belay can be made from a slung rock horn backed up with tools in frozen turf, and thin conditions may call for improvising."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue up thicker ice on an evident line to a sturdy tree set about 30 ft back from the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112505728"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112505728": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_panther_gorge_2_chimaera.txt"
+   },
+   "changed": "Two pitches from prose belays; descent lines left out.",
+   "pitch_count_found": 2,
+   "unsure": "Two rappels are described (a spruce, then a short one from a gully on climber's left) but no drop lengths or rope, so no rappel line was written."
+  }
+ },
+ "on_6_north_end_compulsion_andromeda_weeps_area_road_to_nowhere": {
+  "area": "on_6_north_end_compulsion_andromeda_weeps_area",
+  "set": {
+   "descent_text": "Lower off the route from the top anchors; a 70 m rope is needed."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108043551"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108043551": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_6_north_end_compulsion_andromeda_weeps_area_road_to_nowhere.txt"
+   },
+   "changed": "No table: the first pitch is another ice climb. Added descent line.",
+   "unsure": "The lower-off reaches the start of the mixed pitch above the ice climb; getting down the ice below is not stated."
+  }
+ },
+ "on_central_agawa_canyon_flying_circus": {
+  "area": "on_central_agawa_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb 25 m to a big ledge with trees on its left side. Tackle the short steep wall of ice above, then take either the free-standing pillar or the ice wall on the left to a belay at the back of a cave. The climb as a whole has sustained ice of about 75 to 80 degrees."
+   },
+   {
+    "pitch": "2",
+    "notes": "Leave the cave by the steep pillar that forms it, or move left onto the ice wall, and finish at a belay on a tree."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202212593"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202212593": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_central_agawa_canyon_flying_circus.txt"
+   },
+   "changed": "Two pitches from prose belays; two-rope rappel sentence. Review: removed rappel line; the text does not say two ropes are needed or give any drop.",
+   "pitch_count_found": 2,
+   "other_findings": "Text says the climb can be done as one pitch or two."
+  }
+ },
+ "on_cummings_lake_welcome_to_canada": {
+  "area": "on_cummings_lake",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin in the chimney that splits the tall detached tower from the main wall. Shimmy up easy fifth-class ground, possibly about 5.4, to a belay and rappel station on a very large chockstone.",
+    "lengthM": 18,
+    "bolts": 2
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on straight up the chimney above the chockstone to chains, at around 5.7+ to 5.8. A short, easy trad lead can be added from here to the summit of the spire, but it has to be downclimbed back to this anchor.",
+    "lengthM": 27,
+    "bolts": 6,
+    "anchor": "Bolted anchor with chains"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Two rappels reach the ground with a single 60 m rope.",
+   "descent_text": "From the chained anchor, make two rappels to the ground; a single 60 m rope is enough."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117123486"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117123486": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_cummings_lake_welcome_to_canada.txt"
+   },
+   "changed": "Two pitches and descent lines; optional trad finish mentioned in pitch 2.",
+   "pitch_count_found": 2,
+   "other_findings": "Stored length 137 m; the two pitches in the text total about 46 m."
+  }
+ },
+ "or_south_ridge_route": {
+  "area": "or_three_fingered_jack",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Rope up about 250 vertical feet below the summit for an exposed, very easy fifth-class traverse with air on the east side. Two fixed pins can be clipped and slung horns serve for the belays; the rock is gritty and protection is poor. A 70 m rope is needed to lead it in one, otherwise break it in two, and a short scree slope follows."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the steep short chimney or water runnel below the summit block to a belay on a slung horn.",
+    "grade": "5.2"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106266547"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106266547": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_south_ridge_route.txt"
+   },
+   "changed": "Traverse and chimney pitches; optional summit lead noted in pitch 2; rappel line added. Review: removed rappel line; no drop or rope reach given.",
+   "pitch_count_found": 2,
+   "unsure": "The traverse may be split in two with a shorter rope, which would shift the chimney to pitch 3; above the chimney an easy scramble or an optional short roped lead reaches the summit and was not given its own pitch."
+  }
+ },
+ "pa_8_castellan_vertical_vineyard": {
+  "area": "pa_8_castellan",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Take the overhanging off-width on the left side of the Terrarium Wall, protecting with large cams and hexes, and follow the crack up to a ledge holding two big trees. Belay there."
+   },
+   {
+    "pitch": "2",
+    "notes": "Above the ledge, up and to the right, a vertical crack accepts large cams or hexes. Traverse left through the overhang using a big horizontal hold, set a solid piece such as a #1 Camalot, then swing onto the exposed arete and finish straight up on easier rock. Extend the early placements if linking both pitches."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124047864"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124047864": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_8_castellan_vertical_vineyard.txt"
+   },
+   "changed": "Two pitches split at the tree ledge.",
+   "pitch_count_found": 2
+  }
+ },
+ "pa_d_cat_wall_tom_cat": {
+  "area": "pa_d_cat_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start at a large tree just around the corner from the practice face and climb directly up clean rock past some small trees on the right-hand prow of the wall. At a hang around mid-height, move right at a crack and follow the prow up to a big roof, then step left to a bolted belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go straight through the crack in the roof over the belay, trend sharply right to a corner capped by two roofs, and finish over them to a bolted anchor.",
+    "anchor": "Bolts"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125308684"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125308684": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/pa_d_cat_wall_tom_cat.txt"
+   },
+   "changed": "Two pitches split at the bolted belay under the big roof.",
+   "pitch_count_found": 2
+  }
+ },
+ "qc_a_principal_cruxie_cruxa": {
+  "area": "qc_a_principal",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb a slightly overhanging corner and pull an interesting, somewhat dirty roof to reach a ledge with a pine tree, where the first belay goes."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue to the top and finish at the anchor of Tu m'embêtes; about three bolts from that route can be clipped near the end. A #4 cam is handy on this lead. With long slings the two pitches can be linked."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117070870"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117070870": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_a_principal_cruxie_cruxa.txt"
+   },
+   "changed": "Two pitches, split at the pine ledge. Review: \"pin\" is a pine, not a piton.",
+   "pitch_count_found": 2
+  }
+ },
+ "qc_a_principal_easy_rider": {
+  "area": "qc_a_principal",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start on the somewhat dirty slab and follow its cracks to the first anchor, roughly 10 m up."
+   },
+   {
+    "pitch": "2",
+    "notes": "Use the crack left of the anchor to gain a big flake, then climb the flake to an anchor on a ledge. Linking both pitches is easy."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119592743"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119592743": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_a_principal_easy_rider.txt"
+   },
+   "changed": "Two pitches. Review: removed praise.",
+   "pitch_count_found": 2
+  }
+ },
+ "qc_b_l_auditorium_la_voie_de_guano": {
+  "area": "qc_b_l_auditorium",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin as for Les deux dièdres, and before reaching that route's middle anchor, head left to a belay anchor beside a tree."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb a face and a corner with a roof, then a dihedral broken by a roof, to finish on the ledge at the top anchor shared with Les deux dièdres."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122721875"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122721875": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_b_l_auditorium_la_voie_de_guano.txt"
+   },
+   "changed": "Two pitches split at the anchor by the tree.",
+   "pitch_count_found": 2
+  }
+ },
+ "sd_pack_rat_peak_pack_rat_peak_conn_route_aka_cider_jug": {
+  "area": "sd_pack_rat_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the notch, follow the splitter crack on the right up toward the big tree growing out of the formation. Belay in a sheltered alcove at the top of the crack section, just under the chimney."
+   },
+   {
+    "pitch": "2",
+    "notes": "Above the alcove, go up the chimney. At the top, bear right around the summit block rather than taking the tempting left-hand crack, and finish up the face with an airy crux move to the summit.",
+    "crux": true
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120058071"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120058071": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_pack_rat_peak_pack_rat_peak_conn_route_aka_cider_jug.txt"
+   },
+   "changed": "Two pitches split at the alcove.",
+   "pitch_count_found": 2,
+   "unsure": "The route can also be led as one pitch with some drag; the alcove belay is the climber's suggested split."
+  }
+ },
+ "ut_confluence_the_2_the_battered_wright": {
+  "area": "ut_confluence_the_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Choose between a bolted slab at 5.6, with a few pieces for the runout near the top, and a curving low-angle hand crack at 5.8. Both arrive at the same shelf with an anchor. You can also carry on about 30 ft up the 5.4 corner to a good stance with a bolted belay.",
+    "lengthM": 24
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb hollow cracks to the first bolt, stay low at the second to reach the third, and put a long sling on the third to limit drag. Sustained crimping and edging on a well-bolted, exposed brown patina face follows.",
+    "grade": "5.10+",
+    "bolts": 13
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200660623"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200660623": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_confluence_the_2_the_battered_wright.txt"
+   },
+   "changed": "Two pitches: either start to the shelf, then the face; descent line added. Review: removed crux flag (word not used) and descent line (method of getting down not stated).",
+   "pitch_count_found": 2,
+   "unsure": "The descent wording does not say whether it is a rappel or a lower, or how many stages."
+  }
+ },
+ "ut_engels_and_demons_west_face_hot_moment": {
+  "area": "ut_engels_and_demons_west_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the opening section to an intermediate belay. The route trends up and to the right.",
+    "grade": "5.8"
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue to the harder finish. With a lot of rope out there is potential to hit a shelf, and the belayer may lose sight of you, so think about a gear belay below the final moves. Take care coming down, as the rightward angle can produce a big swing.",
+    "grade": "5.9"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126415769"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126415769": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_engels_and_demons_west_face_hot_moment.txt"
+   },
+   "changed": "Two pitches split at the intermediate belay.",
+   "pitch_count_found": 2,
+   "unsure": "The text gives little detail about the climbing itself."
+  }
+ },
+ "skip_reasons": {
+  "or_bridge_group_the_electric_ladyland": "no per-pitch text: described as one lead with no split point",
+  "pa_garden_of_eden_the_serpent": "first pitch is another route with nothing of its own described",
+  "pa_main_wall_4_the_great_roof_aka_inverted_v": "first pitch is any other route, nothing of its own described",
+  "qc_1_amphitheatre_r_teau_de_ch_vre": "first pitch is the start of another route with nothing of its own described",
+  "tx_english_rose": "first pitch is another route; descent only points at another route",
+  "ut_engels_and_demons_west_face_the_has_been": "no per-pitch text",
+  "ut_just_barely": "belay split is ambiguous; descent already stored",
+  "ut_ramp_routes_kitchen_pass": "no per-pitch text: only bolt counts; descent already stored",
+  "qc_a_grandioso_gauche_sumac_volant": "no per-pitch table (numbered from part way up another route); rappel drops and rope reach unclear",
+  "tn_c_joe_s_ladder_the_last_crux_ade": "described as one long lead; the ledge belay is only an option",
+  "tn_the_camp_plate_lunch": "middle belay optional; rappels given without any drop or rope reach",
+  "ut_east_battle_ship_unknown_crack_s": "a short optional extension above a mid anchor, not a second pitch"
+ }
+}

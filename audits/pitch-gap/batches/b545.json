@@ -1,0 +1,530 @@
+{
+ "co_art_s_spar": {
+  "area": "co_redgarden_tower_one",
+  "set": {
+   "descent_text": "Plan to get down by way of the East Slabs. Rappelling off Tower One is a hassle and is advised against."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105750730"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105750730": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_art_s_spar.txt"
+   },
+   "changed": "Descent only. No table: the lower pitches are another route's with only grades, and the upper headwall is open choice. Review: wrote Tower One for the abbreviation."
+  }
+ },
+ "co_center_dihedral_2": {
+  "area": "co_pangborn_s_pinnacle",
+  "set": {
+   "rappels": "None. Scramble north along the summit ridge, then drop east down a drainage to the hiking trail.",
+   "descent_text": "Follow the ridge northward on foot until an obvious way leads down to the right, on the east side, past some large twisted trees. A drainage with a small creek, which goes underground in places, takes you to the hiking trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106529100"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106529100": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_center_dihedral_2.txt"
+   },
+   "changed": "Descent only. No table: belays are not marked well enough to divide the climb."
+  }
+ },
+ "co_cosmic_wave": {
+  "area": "co_rincon_center_route_r",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 21,
+    "notes": "Take Five Eight Crack or Five Ten Crack (5.8 or 5.10a), then carry on up and right roughly 20 feet. Build a gear belay just under the spot where the wall gets steeper."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12a",
+    "lengthM": 55,
+    "bolts": 11,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Thin face climbing with 6 bolts gains a shelf under a band of rotten rock; 2 more bolts lead up to a big roof with a triangular hole, the second hard spot (5.11, one bolt). Angle up and right through a tough bulge (5.11, 2 bolts) and follow a shallow slanting crack on gear to the ledges under the Reef."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11c",
+    "lengthM": 37,
+    "bolts": 7,
+    "anchor": "2 bolts",
+    "notes": "Start a few feet up the left ramp by a small pine and trend a little right through the Reef. Three hidden bolts protect the steep blocky wall to a clean rectangular face with 3 bolts, the hardest part of this lead. An easier slab with one bolt and a bulge at a yellow crack (gear) end on a sloping ledge."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.6",
+    "lengthM": 30,
+    "notes": "Go up the grooved slab, then angle up and left beneath a big roof to an easy crack. Belay on the crest of Rincon buttress."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Scramble down the far side of the ridge, going by the foot of Shirt Tail Peak.",
+   "descent_text": "An easy scramble drops off the back side of the ridge. Continue down, passing below Shirt Tail Peak."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118160627"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118160627": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_cosmic_wave.txt"
+   },
+   "changed": "Four pitches and the walk-off written.",
+   "pitch_count_found": 4
+  }
+ },
+ "co_family_values": {
+  "area": "co_family_values",
+  "set": {
+   "rappels": "Rappel back down the line of the climb.",
+   "descent_text": "Return to the base by rappelling the route."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105983537"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105983537": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_family_values.txt"
+   },
+   "changed": "Descent only. No table: the pitches are listed only as grades and bolt counts."
+  }
+ },
+ "co_green_sleeves": {
+  "area": "co_redgarden_lumpe_to_the_top",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "grade": "5.9+",
+    "lengthM": 59,
+    "notes": "Take The Green Spur as far as the crux dihedral, then exit left and link broken cracks up to the Red Ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.3",
+    "lengthM": 37,
+    "notes": "Scramble left along the ledge and round the corner, watching for loose rock. Set the belay on the ledge below where the third pitch of Green Slab Direct begins."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10c",
+    "lengthM": 46,
+    "crux": true,
+    "notes": "Head up and left to the arete and take face and cracks to a bolt that guards face moves going right. A finger crack with a few tricky moves then leads to the belay stance used by Green Slab Direct. Bring doubled small cams and very small wired nuts."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6",
+    "lengthM": 46,
+    "notes": "Easy cracks finish the climb, with a pair of possible variations."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106972258"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106972258": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_green_sleeves.txt"
+   },
+   "changed": "Pitches 1-2 (grouped), 3, 4 and 5 written. Review: praise removed.",
+   "pitch_count_found": 5,
+   "other_findings": "Stored pitch count is 4; the text numbers five pitches."
+  }
+ },
+ "co_minoan_maze": {
+  "area": "co_land_that_time_forgot",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105926196"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105926196": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_minoan_maze.txt"
+   },
+   "changed": "Rappel sentence only. No table: the first two pitches are just those of Knossos."
+  }
+ },
+ "id_big_time": {
+  "area": "id_castle_rock_south_face",
+  "set": {
+   "rappels": "Rappel the route from the bolted belay anchors; a single 60 m rope works.",
+   "descent_text": "Rappel back down the climb, using the bolted anchors at the belays. One 60 m rope is enough."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105742169"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105742169": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_big_time.txt"
+   },
+   "changed": "Descent only. No table: no pitch is described on its own."
+  }
+ },
+ "nc_zen_canyon_waxed_woodpecker": {
+  "area": "nc_zen_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "notes": "About 40 feet left of Galax Crack, an easy, well protected ramp rises to the right. A few rightward traverse moves near the end, with somewhat hidden gear, reach the ledge shared with Galax Crack, marked by a large dead hemlock that may not last."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "Climb the clean triangular corner on the left by its finger crack, which widens to hands near the top, to a big ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7+",
+    "notes": "Continue up the obvious hand crack for a few moves, then weave through dirty ledges and edges, keeping somewhat left. Come out on the lower-angled left face at a big flake hold left of a huge loose flake, where there is a roomy gear belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "notes": "Break right onto a steep white face with horizontal cracks, good holds and gear; take care with a suspect flake. Belay at a stance where the angle changes, or keep going to the top."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.4",
+    "notes": "Near the top, move out left onto easier ground to reach Zen Point."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk down from Zen Point on the trail into Zen Canyon, with a short downclimb on the way.",
+   "descent_text": "From Zen Point, backtrack slightly and pick up the trail into Zen Canyon; it includes a short traverse to skier's left and a two-move boulder problem downward. Then stay close to the cliff to get back to the base. Storm tree fall has made the trail split harder to spot."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125836452"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125836452": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_zen_canyon_waxed_woodpecker.txt"
+   },
+   "changed": "Five leads as described, plus the walk-down. Review: praise removed; one downclimb section. Kept five leads: the text names the stance after the fourth first and grades the last stretch on its own.",
+   "pitch_count_found": 5,
+   "unsure": "The stance after the fourth lead is optional (one can continue to the top), so the last 5.4 section may really belong to pitch 4, matching the stored count of 4.",
+   "other_findings": "Stored pitch count is 4."
+  }
+ },
+ "ny_out_with_the_boys_again": {
+  "area": "ny_wallface",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "notes": "Follow the zigzag crack, straight up at first, then slanting right, then hand traversing left. Where it ends, cross a steep slab leftward to a belay among trees under an overhang."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "notes": "Get past the overhang, take a hand crack and traverse an area of very large blocks. Belay on a ledge to the right."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "notes": "Go up the straight hand crack over the ledge into a right-facing corner and follow it to a belay in the trees."
+   },
+   {
+    "pitch": "4",
+    "notes": "Move left through the trees and climb a knobby face to more trees. From here either rappel or continue up moderate, partly brushy slabs to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106445365"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106445365": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_out_with_the_boys_again.txt"
+   },
+   "changed": "Four leads written from the named belays. No descent line: finishing by slabs or rappel is left open. Review: praise removed.",
+   "pitch_count_found": 4
+  }
+ },
+ "ut_main_hellgate_bone_collector": {
+  "area": "ut_main_hellgate",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 1,
+    "anchor": "bolted anchor",
+    "notes": "An obvious ice pillar, usually fairly narrow, with one bolt and a bolted anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "M5",
+    "anchor": "bolted anchor",
+    "notes": "A corner that involves digging through snow mushrooms and loose rock, ending at a bolted anchor. The rock is poor."
+   },
+   {
+    "pitch": "3",
+    "notes": "Mostly snow, broken by one short rock step."
+   },
+   {
+    "pitch": "4",
+    "grade": "WI3 M4",
+    "notes": "Thin flowing ice, only a couple of inches thick, with mixed moves. No belay anchor was found, though there is a tree at the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123108551"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123108551": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_main_hellgate_bone_collector.txt"
+   },
+   "changed": "Four pitches written. No descent line: rope reach is not stated. Review: gear remark applied to the whole route, not this pitch. WI3 M4 is written WI3/M4 in the text. No descent line: rope reach unknown.",
+   "pitch_count_found": 4,
+   "unsure": "The party rappelled from a tree at the top, but the text does not say whether one rope reaches, so no descent line was written."
+  }
+ },
+ "ab_lake_louise_ice_louise_falls": {
+  "area": "ab_louise_falls_area",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "lengthM": 70,
+    "notes": "Climb from the ground to the central belay cave, in one long lead if you can; some parties split it and build a belay wherever looks safest. Watch for hazards hanging overhead. There are bolted anchors far left and far right on the first pitch, and screw or tree anchors higher."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 30,
+    "crux": true,
+    "notes": "Step around the ice curtain out of the cave and go straight up the final pillar, which can be anything from easy-going WI4 to vertical, hard WI5 depending on the line. Trees at the top serve as anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off to climber's right and slide back down to the base.",
+   "descent_text": "Head off to climber's right, usually on a well beaten path, and slide down to the base."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107474510"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107474510": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_lake_louise_ice_louise_falls.txt"
+   },
+   "changed": "Pitches 1-2 (grouped) and 3, and the walk-off. Review: rappel alternative removed from the descent.",
+   "pitch_count_found": 3
+  }
+ },
+ "ab_north_ghost_hydrophobia": {
+  "area": "ab_north_ghost",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 24,
+    "notes": "Easy ice apron up to the foot of the steep pillar, where most parties belay. No fixed anchors exist, so build from screws or use existing V-threads."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Climb the pillar and stretch the rope up steep, sustained ice until a hanging belay can be set."
+   },
+   {
+    "pitch": "3",
+    "notes": "Carry on up fine steep ice to the top; it gets quite hooked out later in the season."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107329157"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107329157": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_north_ghost_hydrophobia.txt"
+   },
+   "changed": "Three leads written; stored descent left alone.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored rappels and descent_text rely on 70 m or long ropes, which may conflict with the one-rope rule."
+  }
+ },
+ "az_pitfalls_of_hesitation": {
+  "area": "az_hawk_s_bill_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin up an unprotected 5.8 slab for about 20 feet to the first gear and continue to a horizontal break; a traverse in from the left may avoid the runout. The roof above is easier than it looks and is turned on its left. Protect the second under the roof so a fall does not swing them into the left wall."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go up a little, then choose: the left line may be about 5.9, up and slightly right about 5.10. Continue to a big horizontal overlap and traverse left to the belay, easy or slightly awkward depending on the path taken."
+   },
+   {
+    "pitch": "3",
+    "notes": "Move left and up from the belay, below Children of the Revolution, to an old rusty pin of doubtful strength. A short face with no other gear follows, very exposed if the pin fails, then well protected underclings and a small traverse right to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105813311"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105813311": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_pitfalls_of_hesitation.txt"
+   },
+   "changed": "Three leads written from the described belays. No descent line. Review: hedges reworded, praise removed. No descent line: double rappel is ambiguous.",
+   "pitch_count_found": 3,
+   "unsure": "The text calls the west-side descent a double rappel, which could mean two rappels or two ropes, so no descent line was written."
+  }
+ },
+ "ca_bard_harrington_wall_2_bard_harrington": {
+  "area": "ca_bard_harrington_wall",
+  "set": {
+   "rappels": "None. Walk off to the right, past Chouinard Falls.",
+   "descent_text": "From the top, walk off to the right and pass Chouinard Falls on the way down."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107058198"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107058198": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_bard_harrington_wall_2_bard_harrington.txt"
+   },
+   "changed": "Descent only. No table: pitches are given only as lengths."
+  }
+ },
+ "ca_being_there": {
+  "area": "ca_eagles_roost_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 9,
+    "anchor": "3 bolts",
+    "notes": "After scrambling up the gully to a stance on big blocks, climb the slab up and left on rounded holds and edges, with no protection, to an anchor. This lead can be run straight into the next."
+   },
+   {
+    "pitch": "2",
+    "bolts": 11,
+    "anchor": "cold shuts",
+    "notes": "Follow the airy, exposed arete to a stance on the crest of the buttress."
+   },
+   {
+    "pitch": "3",
+    "bolts": 3,
+    "anchor": "bolted anchor",
+    "notes": "A short lead heading up and left over a bulge. The anchor beyond can be hard to find."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off from the top; it is a long way back to the base.",
+   "descent_text": "Walk off from the top of the buttress. The way back to the base is long."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107501164"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107501164": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_being_there.txt"
+   },
+   "changed": "Three pitches and the walk-off. Review: optional first anchor is already in the pitch 1 note.",
+   "pitch_count_found": 3,
+   "unsure": "The first anchor can be skipped by clipping a bolt and continuing up the arete."
+  }
+ },
+ "ca_le_toit": {
+  "area": "ca_upper_bulge_routes",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "3 bolts",
+    "notes": "Start up left-facing flakes to a mantle rated 5.8 X, clip a bolt and make several 5.10 moves to a belay just below the roof."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "notes": "Pull over the big roof, clipping a few fixed pieces, then climb a short 5.10 slab."
+   },
+   {
+    "pitch": "3",
+    "notes": "Undercling beneath a roof roughly 20 feet to the right, then take a crack with big holds to meet Super Pooper and work over to the bolted anchor on Flakes. The harder Pooper Scooper (5.11c) instead heads straight up, over a little roof into a pin-protected seam."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112102450"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112102450": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_le_toit.txt"
+   },
+   "changed": "Three pitches. Review: removed both descent lines (one party's rappel, not said to reach the ground, rappel after pitch 2 also floated); small-cam advice was route-wide. Third pitch kept: climbed and described, ending at the Flakes anchor.",
+   "pitch_count_found": 3,
+   "unsure": "The third pitch and the rappel from the Flakes anchor follow what one party did; rapping from the top of pitch 2 is suggested as possibly better."
+  }
+ },
+ "ca_shake_n_bake": {
+  "area": "ca_balconies_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 3,
+    "anchor": "3 bolts",
+    "notes": "Traversing on fair but not great rock leads to the first anchor; a decent nut can be placed before moving out to the first bolt. It is serious for the second as well as the leader, and runout."
+   },
+   {
+    "pitch": "2",
+    "bolts": 7,
+    "notes": "Steep stemming in a chute-like water streak, on rock that is good for Pinnacles. Protection is runout."
+   },
+   {
+    "pitch": "3",
+    "bolts": 3,
+    "anchor": "bolted anchor",
+    "notes": "More stemming up the streak, still runout, finishing leftward at an anchor shared with Electric Blue."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107403215"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107403215": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_shake_n_bake.txt"
+   },
+   "changed": "Three pitches and the one-rope sentence.",
+   "pitch_count_found": 3
+  }
+ },
+ "skip_reasons": {
+  "nh_last_temptation": "route starts part way up via other routes; only one own pitch described",
+  "ab_icefields_parkway_north_ice_kerkeslin_falls": "no per-pitch description of the climbing; descent not stated",
+  "bc_north_apron_the_july_column_right": "pitches 1-2 are another route; own pitches numbered from part way up",
+  "bc_slhanay_chicken_hawk": "numbered 4-6, starting atop another route",
+  "ca_errett_out": "mostly grades and bolt counts per pitch; descent is an unspecified rappel or walk-off",
+  "ca_moderator": "only the third pitch above another route is described; descent note is not a clear way down",
+  "co_camp_bird_road_racing_stripe_right": "route rappel mentioned with 70 m pitches and no stations or rope; one-rope reach unclear",
+  "bc_mount_rexford_west_ridge": "first two pitches are only counted, not described; stored descent already present"
+ }
+}
