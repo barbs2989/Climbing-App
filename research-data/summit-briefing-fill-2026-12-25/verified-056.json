@@ -1,0 +1,59 @@
+{
+ "ut_mt_timpanogos_moist_and_juicy": {
+  "area": "ut_mt_timpanogos",
+  "set": {
+   "dist_km": 8.85
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.85,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/202081840/moist-and-juicy",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach ~5.5 miles = 8.85 km (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/202081840/moist-and-juicy"
+   ],
+   "confidence": "medium",
+   "notes": "Aspen Grove start; approximate approach-to-base figure."
+  }
+ },
+ "ut_mt_timpanogos_twin_daggers": {
+  "area": "ut_mt_timpanogos",
+  "set": {
+   "dist_km": 8.85
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.85,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/202081840/moist-and-juicy",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach ~5.5 miles = 8.85 km (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/202082009/twin-daggers",
+    "https://www.mountainproject.com/route/202081840/moist-and-juicy"
+   ],
+   "confidence": "medium",
+   "notes": "Figure is printed on the Moist and Juicy page; the Twin Daggers page says the approach is the same."
+  }
+ }
+}
