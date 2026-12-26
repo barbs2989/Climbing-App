@@ -730,3 +730,12 @@ Real climbers, batch 4 (0314): a real crew's safety questionnaire and safety-rea
 
 - **Crew step 2 (the day) and chat quick replies** (owner note, 2026-12-17): each proposed day in `renderDay` (`lib/CrewCard.jsx`) is one card — who is in, your pick, then one row with *I can make it* beside the organiser's *Make it the trip day* / *Lock this day anyway* (they used to be two stacked full-width buttons that read alike). `ChatComposer` quick replies are ONE line that scrolls sideways, fading at the right edge, with 15 crew and 13 direct replies.
 - **Trip day no longer looks like I can make it** (owner note, 2026-12-17: "I can make it and trip day look too similar on crews"): on each proposed day in `renderDay` (`lib/CrewCard.jsx`) *I can make it* stays the solid button; the organiser's *Make it the trip day* / *Lock this day anyway* is now its own full-width row below it, with a dashed outline, a calendar icon and no solid fill (picked: green tint and text, *Trip day (tap to undo)*), so a pick and a lock can no longer be mistaken for each other.
+
+## Ways out (2026-12-26)
+
+- **The log form closes whatever its save does** (owner's note: “X out button didn’t work on edit trip report”). ✕, the backdrop and *Done* all go through `commit(true)` in `lib/LogAscent.jsx`, which hands the log to the topo, the track, the save and the vouches before it closes; a throw in any of them used to stop short of `onClose` and leave every way out dead. It now closes in a `finally`, and what threw is filed with `reportError`. The same for a delete that throws, and for the *Discard this conditions report?* check.
+- **A crew step sheet** (`lib/CrewCard.jsx`) saves its drafts on the way out (`keepDrafts`); a throw there no longer keeps the sheet open.
+- **New custom list**: a tap outside the sheet with a name or description typed asks *Discard this list?* (it used to do nothing).
+- **Challenges and lists** sit at layer 9870 and one list at 9880 (they were 97000 / 97010), so a row's *Report* button opens the trip report (9900) ON TOP of the list. It used to open underneath, and the button looked dead.
+- **The after-climb sheet closes** before *Log a climb with …* opens the climb picker, which draws below it.
+

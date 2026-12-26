@@ -204,6 +204,54 @@ const scan = () => page.evaluate(async () => {
   return { roots: roots.length, rows: out };
 });
 
+// DOES THE WAY OUT WORK? (owner, 2026-12-26: "X out button didn't work on edit trip report. Do any other buttons
+// don't work?") Being on screen and tappable is not closing. After the scan, the same control is PRESSED with a real
+// pointer at its centre, and the popup must answer: its layer is gone, another layer opened over it (a "Discard?"
+// sheet), or what it shows changed (a ← Back inside a stepped flow). A press that changes nothing is a dead control.
+// It is read twice (0.7 s, then 2.5 s more) because a close that waits on a save or an animation is slow, not dead.
+const pressDismiss = async () => {
+  const at = await page.evaluate(() => {
+    const isOverlayRoot = (el) => { const cs = getComputedStyle(el); if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") return false; const r = el.getBoundingClientRect(); return r.width >= innerWidth * 0.5 && r.height >= innerHeight * 0.25; };
+    const isDismiss = (b) => { const a = (b.getAttribute("aria-label") || "").trim(), t = (b.textContent || "").trim(); if (/^(remove|delete|dismiss|clear)\b/i.test(a)) return false; return /^(close|back)\b/i.test(a) || t === "✕" || /^← ?Back\b/.test(t); };
+    const visible = (b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(b).visibility !== "hidden"; };
+    const roots = [...document.querySelectorAll("div")].filter(isOverlayRoot);
+    const root = roots[roots.length - 1];
+    if (!root) return null;
+    const ctl = [...root.querySelectorAll("button")].filter(isDismiss).filter(visible)[0];
+    if (!ctl || ctl.disabled) return null;
+    ctl.scrollIntoView({ block: "nearest" });
+    const r = ctl.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const hit = document.elementFromPoint(x, y);
+    if (!(hit && (hit === ctl || ctl.contains(hit)))) return null; // covered: the scan above already fails that
+    root.setAttribute("data-cm-walk-root", "");
+    window.__walkBefore = { layers: roots.length, text: (root.innerText || "").replace(/\d/g, ""), url: location.href };
+    return { x, y, ctl: (ctl.getAttribute("aria-label") || ctl.textContent || "").trim().slice(0, 30) };
+  });
+  if (!at) return null;
+  await page.mouse.click(at.x, at.y);
+  const read = () => page.evaluate(() => {
+    const isOverlayRoot = (el) => { const cs = getComputedStyle(el); if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") return false; const r = el.getBoundingClientRect(); return r.width >= innerWidth * 0.5 && r.height >= innerHeight * 0.25; };
+    const root = document.querySelector("[data-cm-walk-root]"), b = window.__walkBefore;
+    if (!root || !isOverlayRoot(root)) return "closed";
+    if ([...document.querySelectorAll("div")].filter(isOverlayRoot).length > b.layers) return "asked";
+    if ((root.innerText || "").replace(/\d/g, "") !== b.text || location.href !== b.url) return "changed";
+    return "";
+  });
+  await page.waitForTimeout(700);
+  let did = await read();
+  if (!did) { await page.waitForTimeout(2500); did = await read(); }
+  await page.evaluate(() => { const r = document.querySelector("[data-cm-walk-root]"); if (r) r.removeAttribute("data-cm-walk-root"); });
+  return { ctl: at.ctl, did };
+};
+let pressed = 0;
+const pressAndJudge = async (name) => {
+  const errsBefore = pageErrors.length;
+  const p = await pressDismiss();
+  if (!p) return;
+  pressed++;
+  if (!p.did) fail(name, `pressing "${p.ctl}" did NOTHING: the popup is still open, showing the same thing, with nothing opened over it${pageErrors.length > errsBefore ? " (it threw: " + pageErrors[pageErrors.length - 1] + ")" : ""}. A way out that runs a save, a check or a hand-off first must still close when that step has nothing to do or fails.`);
+};
+
 const load = async (qs, settle) => {
   await page.goto(base + qs, { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForTimeout(settle);
@@ -305,6 +353,7 @@ for (const name of overlays) {
     continue;
   }
   judge(name, landed);
+  await pressAndJudge(name);
 }
 
 function judge(name, landed) {
@@ -338,6 +387,7 @@ for (const name of overlays.filter((n) => EXTRA_STATE_OPENERS[n])) {
   if (x.viewport) await page.setViewportSize({ width: 390, height: 844 });
   if (err || !r.roots) { fail(name, err ? `its opener threw: ${err}` : "its EXTRA_STATE_OPENERS entry opened nothing — the gate it builds has changed"); continue; }
   judge(name, { tab: "routes" + (x.viewport ? ` @${x.viewport.width}px` : ""), ...r });
+  if (!x.viewport) await pressAndJudge(name);
 }
 
 // Where the openings no flag alone builds land (TOP_PROBES): at the top, or — the control — on their field.
@@ -353,6 +403,7 @@ for (const [name, p] of Object.entries(TOP_PROBES)) {
   if (p.expect === "top" && down > 1) fail(name, `${p.what}: opens scrolled ${down}px down, not at its top`);
   else if (p.expect === "target" && down <= 1) fail(name, `${p.what}: opened at the top. Either the landing was removed, or this probe can no longer see a scrolled pane — in which case every "top" verdict above is unproven`);
   else log(`  ${name}`.padEnd(26) + `ok  (${p.expect === "top" ? "opens at its top" : `lands ${down}px down, on its field`}: ${p.what})`);
+  await pressAndJudge(name);
 }
 
 if (pageErrors.length) fail("page", `uncaught error(s): ${[...new Set(pageErrors)].join(" | ")}`);
@@ -382,10 +433,10 @@ if (notReached.length) {
 if (noControl.length) log(`\n  ${noControl.length} overlay(s) have no ✕ / ← Back at all (a menu, an alert, a stepped flow, a Cancel/Save bar), so nothing here was tested: ${noControl.join(", ")}`);
 
 if (!fails.length) {
-  log(`\ncheck:pinned-dismiss: ok — across ${checkedOverlays} overlay(s), ${pinned} ✕/Back stay on screen scrolled to the end, ${outside} sit outside the pane that scrolls; ${atTop} open at their top, and ${probed} asked-for opening(s) land where they should.\n`);
+  log(`\ncheck:pinned-dismiss: ok — across ${checkedOverlays} overlay(s), ${pinned} ✕/Back stay on screen scrolled to the end, ${outside} sit outside the pane that scrolls; ${atTop} open at their top, ${probed} asked-for opening(s) land where they should, and ${pressed} ✕/Back did something when pressed.\n`);
   process.exit(0);
 }
-console.error(`\ncheck:pinned-dismiss: ${fails.length} popup(s) whose way out leaves the screen or cannot be tapped, or that do not open where they should:\n`);
+console.error(`\ncheck:pinned-dismiss: ${fails.length} popup(s) whose way out leaves the screen, cannot be tapped or does nothing, or that do not open where they should:\n`);
 for (const f of fails) console.error("  " + f);
 console.error("");
 process.exit(1);

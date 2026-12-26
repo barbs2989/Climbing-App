@@ -33,6 +33,7 @@ import GradeFeelLadder from "../src/components/GradeFeelLadder.tsx";
 import { gradeVoteScale, cleanGradeVote } from "./gradeVotes.js";
 import { localToday, okLogDate, outOfRange } from "./logLimits.js";
 import { knotHead } from "./accents.js";
+import { reportError } from "./errorReport.js";
 /* The route page's topo drawer, loaded only when a climber taps Add topo photo: RouteDetail.jsx is the largest chunk
    in the app, and the log form must not carry it for a control most logs never use. */
 const TopoDrawer=lazy(function(){return import("../RouteDetail.jsx").then(function(m){return {default:m.TopoDrawer};});});
@@ -168,22 +169,28 @@ export default function LogAscent({route,onClose,onSave,connections,crewMates,me
      Nothing is sent when nothing changed. A topo and a recorded track are added to the CLIMB's page for everyone, so
      they go once, when the climber finishes. Returns false only when there is no style or outcome to save yet. */
   const commit=function(close){
-    if(gone.current)return true;
+    /* deleted here: nothing is saved, and a way out still closes (a delete that threw used to leave the form open with every way out dead) */if(gone.current){if(close)onClose();return true;}
     /* Only the FIRST save needs a style or outcome. An older stored climb can have none; it must still close, and its other answers still save (review, 2026-12-09: ✕, the backdrop and Done all did nothing on one). */
     if(!scout&&!tick&&savedIdx==null){setNeedTick(true);var _o=document.getElementById("log-outcome");if(_o&&_o.scrollIntoView)_o.scrollIntoView({behavior:"smooth",block:"center"});return false;}
+    /* THE WAY OUT ALWAYS WORKS (owner, 2026-12-26: "X out button didn't work on edit trip report"). Closing hands the log to four
+       other pieces first (the topo, the track, the track taken back, the save and its vouches); a throw in any of them used to
+       stop before onClose, and ✕, the backdrop and Done all went dead with nothing said. The form now closes whatever they do: the
+       log was already saved as it was typed, and what threw goes to the error log instead of being lost. */
+    try{
     var e=buildEntry(close),snap=snapOf(e),first=savedIdx==null;
     /* a conditions report with nothing in it is not filed */
-    if(first&&scout&&!logHasReport(e)){if(close)onClose();return true;}
+    if(first&&scout&&!logHasReport(e))return true;
     if(close){if(topoDraft&&onAddTopo&&sentTopo.current!==topoDraft){sentTopo.current=topoDraft;onAddTopo(topoDraft);}/* A track is offered for the CLIMB'S page only from a report everyone can read: an edit is public once accepted, and a report kept to yourself, your friends or your crew must not put its track there (the sun vote has the same rule). */if(gpxParsed&&gpxParsed.track&&gpxParsed.track.length&&onAddGpxTrack&&visibility==="public"&&sentTrack.current!==gpxParsed){sentTrack.current=gpxParsed;onAddGpxTrack(gpxParsed.track);}/* THE TRACK THIS LOG ALREADY SENT is taken back when the log stops offering it: it was removed or replaced here, or the report is no longer public. It sat on the Review desk with nothing behind it (audit, 2026-12-25). */var _old=x.gpxTrack&&x.gpxTrack.pts;if(_old&&_old.length>1&&onWithdrawGpxTrack&&withdrawn.current!==_old&&(!keepTrack||visibility!=="public")){withdrawn.current=_old;onWithdrawGpxTrack(_old);}}
     /* a vouch ticked since the form opened is not in the snapshot (it is sent only now), so finishing with one is a change */var _newVouch=close&&e.vouchFor.length!==buildEntry(false).vouchFor.length;
     if(first||snap!==lastSnap.current||_newVouch){if(retryT.current){clearTimeout(retryT.current);retryT.current=null;}var _signed=!!(USE_DB&&meId);if(!close)setSaveState(_signed?"saving":"device");var at=onSave(e,{stay:!close,onResult:(close||!_signed)?undefined:function(ok,why){if(!alive.current||gone.current)return;if(ok){setSaveState(function(st){return st==="saving"?"saved":st;});return;}/* NOT SAVED: forget that this snapshot was sent, so the next save (a change, Done, or the retry below) sends it again */if(lastSnap.current===snap)lastSnap.current="failed";if(why==="refused"){/* the account turned an answer down: sending the same thing again cannot help */setSaveState("refused");return;}setSaveState("failed");retryT.current=setTimeout(function(){retryT.current=null;if(alive.current&&commitRef.current)commitRef.current(false);},8000);}});lastSnap.current=snap;if(first){setSavedIdx(typeof at==="number"?at:0);if(!scout){setJustLogged(true);if(tick==="Summit"||e.summited===true)setMoment(true);else if(countsAsSend(tick,_cat))setSent(true);}if(focus==="report")setOpenSec("writeup");}}
-    if(close)onClose();
+    }catch(err){if(!close)throw err;reportError("error",err,null,"closing the log form");}
+    finally{if(close)onClose();}
     return true;
   };
   /* A SECTION OPENS AT ITS OWN TOP (owner, 2026-12-25): only one is open at a time, so opening one below a tall open one closed that one, the page slid up by its height, and the climber landed in the middle or at the foot of the section they had just opened and had to scroll back up to its first question. Every open now brings the section's heading to the top of the sheet, once the one above has closed. */
   const toggleSec=function(id,force){if(savedIdx!=null)commit(false);var opening=force||openSec!==id;setOpenSec(function(cur){return (cur===id&&!force)?null:id;});if(opening)setTimeout(function(){var el=document.getElementById("log-sec-"+id);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:force?"smooth":"auto",block:"start"});},0);};
   /* Closing never loses a saved log's changes. A conditions report not yet sent is the one thing closing would drop, so it asks. */
-  const closeForm=function(){if(savedIdx!=null){commit(true);return;}if(scout&&logHasReport(buildEntry(false))){askConfirm({title:"Discard this conditions report?",body:"You haven’t sent it yet. Closing now loses what you entered.",confirmLabel:"Discard"}).then(function(ok){if(ok)onClose();});return;}onClose();};
+  const closeForm=function(){if(savedIdx!=null){commit(true);return;}/* a report that cannot be read back is asked about too, never left with a dead way out */var _has=true;try{_has=scout&&logHasReport(buildEntry(false));}catch(err){reportError("error",err,null,"closing the log form");_has=scout;}if(_has){askConfirm({title:"Discard this conditions report?",body:"You haven’t sent it yet. Closing now loses what you entered.",confirmLabel:"Discard"}).then(function(ok){if(ok)onClose();});return;}onClose();};
   const stage=(scout||savedIdx!=null)?"more":"tick";
   /* Where the save stands, in one line: the Logged band and the summit moment both print it. */
   const _saveLine=!(USE_DB&&meId)?"Logged on this device. Sign in to keep it.":saveState==="refused"?"Your account wouldn’t take one of the answers. Check the date and any numbers.":saveState==="failed"?"It hasn’t reached your account yet. It’s kept on this device and goes up when there’s a signal.":saveState==="saving"?"Saving to your logbook…":"It’s in your logbook.";
@@ -335,7 +342,7 @@ export default function LogAscent({route,onClose,onSave,connections,crewMates,me
           var fixRow=_mf.length?<button key="fix" onClick={function(){if(commit(true))onSuggestFix(route);}} style={{width:"100%",minHeight:44,display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,padding:"8px 12px",marginBottom:12,background:"transparent",border:"1px dashed "+C.border,borderRadius:8,color:C.textSub,fontSize:13,fontWeight:600,cursor:"pointer",textAlign:"left",lineHeight:1.4,fontFamily:"inherit"}}><span>{"This "+climbNoun(route)+"’s page is still missing "+_mf.join(", ")+". Add what you know"}</span><span aria-hidden="true">›</span></button>:null;
           /* THE PINNED FOOT HOLDS ONE BUTTON (Done): on a phone three stacked there left a few rows of the page showing. The delete ends the page; the flag link is a small link under the route name in the header. */
           var flagBtn=null;
-          var delBtn=savedIdx!=null?<button key="del" onClick={()=>{const _rep=logHasReport(buildEntry(false))||scout;askConfirm(_rep?{title:"Delete this trip report?",body:scout?"This can't be undone.":"The logged climb is deleted with it and comes off your Completed list. This can't be undone.",confirmLabel:"Delete trip report"}:{title:"Delete this logged climb?",body:"It comes off your Completed list. This can't be undone.",confirmLabel:"Delete log"}).then(function(ok){if(!ok)return;gone.current=true;onDelete&&onDelete(savedIdx,scout,logId,x._dbId);onClose();});}} style={{display:"block",margin:"4px auto 8px",minHeight:36,padding:"8px 16px",background:"transparent",color:C.red,border:"1px solid "+C.red,boxSizing:"border-box",borderRadius:8,fontSize:13,cursor:"pointer",fontWeight:600}}>{logHasReport(buildEntry(false))||scout?"Delete trip report":"Delete this log"}</button>:null;
+          var delBtn=savedIdx!=null?<button key="del" onClick={()=>{const _rep=logHasReport(buildEntry(false))||scout;askConfirm(_rep?{title:"Delete this trip report?",body:scout?"This can't be undone.":"The logged climb is deleted with it and comes off your Completed list. This can't be undone.",confirmLabel:"Delete trip report"}:{title:"Delete this logged climb?",body:"It comes off your Completed list. This can't be undone.",confirmLabel:"Delete log"}).then(function(ok){if(!ok)return;gone.current=true;try{onDelete&&onDelete(savedIdx,scout,logId,x._dbId);}finally{onClose();}});}} style={{display:"block",margin:"4px auto 8px",minHeight:36,padding:"8px 16px",background:"transparent",color:C.red,border:"1px solid "+C.red,boxSizing:"border-box",borderRadius:8,fontSize:13,cursor:"pointer",fontWeight:600}}>{logHasReport(buildEntry(false))||scout?"Delete trip report":"Delete this log"}</button>:null;
           return [band,visLine,card].concat(defs.map(secRow),[fixRow,flagBtn,delBtn]);
         })()}
       </div>
