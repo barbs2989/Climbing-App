@@ -1,0 +1,370 @@
+[
+ {
+  "area_id": "bc_mount_seymour",
+  "peak": "Mount Seymour",
+  "path": "canada.bc.bc_vancouver.bc_north_shore_mountains.bc_mount_seymour",
+  "lat": 49.39347,
+  "lng": -122.94489,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Seymour Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 4,
+    "gain_ft": 1476
+   }
+  ],
+  "routes": [
+   {
+    "id": "bc_mount_seymour_coldwell_creek_couloir",
+    "name": "Coldwell Creek Couloir",
+    "discipline": "ice",
+    "grade": "AI1 Steep Snow",
+    "pitches": 1,
+    "length_m": 411,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Follow the standard route toward Pump Peak. Where the Elsay Lake trail branches off, drop down it until it reaches a broad talus slope northeast of Pump Peak. Cross the talus to the base of the narrow couloir, then swap skis for ice tools. The couloir lies in avalanche terrain; check the avalanche forecast.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ca_dragon_peak",
+  "peak": "Dragon Peak",
+  "path": "usa.california.ca_high_sierra.ca_12_kearsarge_pass_to_cedar_grove.ca_dragon_peak",
+  "lat": 36.79138,
+  "lng": -118.3777,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "South Ridge via South Chute",
+    "discipline": "alpine",
+    "grade": "3rd",
+    "one_way_km": 6.84,
+    "gain_ft": 3800
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_dragon_peak_north_arete",
+    "name": "North Arete",
+    "discipline": "alpine",
+    "grade": "5.5 PG13",
+    "pitches": 6,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Onion Valley parking loop, take the trail that splits from the Kearsarge Pass trail and runs north into the basins holding Golden Trout Lake and the Dragon Peak lakes. Pass the waterfall on its right, cross the creek where the trail does, and climb to a meadow with large towers to the north. Camping is at the two lakes under the peak. At the last lake, aim for the chute on the climbers' right (north) side of the peak, not the south chute used by the scramble route. The climb starts in the big dihedral and chimney system reached from the col between Dragon Peak and Dragon's Tooth.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ca_finger_peak",
+  "peak": "Finger Peak",
+  "path": "usa.california.ca_western_sierra.ca_courtright_reservoir.ca_blackcap_basin_area.ca_finger_peak",
+  "lat": 37.02998,
+  "lng": -118.73035,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Standard route",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": null,
+    "gain_ft": 7485
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_finger_peak_affirmation_of_life",
+    "name": "Affirmation of Life",
+    "discipline": "trad",
+    "grade": "5.11-",
+    "pitches": 8,
+    "length_m": 244,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_finger_peak_standard_route",
+    "name": "Standard route",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 12404,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ca_middle_palisade",
+  "peak": "Middle Palisade",
+  "path": "usa.california.ca_high_sierra.ca_09_palisades_surrounding_peaks.ca_middle_palisade",
+  "lat": 37.07,
+  "lng": -118.47,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Face",
+    "discipline": "alpine",
+    "grade": "3rd",
+    "one_way_km": 11.51,
+    "gain_ft": 6800
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_middle_palisade_farquhar_route",
+    "name": "Farquhar Route",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "The line begins in a steep couloir on the west side. Some choked spots low down give way to a fork; the left branch is the one to take.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ca_mount_cotter",
+  "peak": "Mount Cotter",
+  "path": "usa.california.ca_high_sierra.ca_12_kearsarge_pass_to_cedar_grove.ca_mount_cotter",
+  "lat": 36.81873,
+  "lng": -118.44176,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Standard route",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": null,
+    "gain_ft": 6255
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_mount_cotter_standard_route",
+    "name": "Standard route",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 12721,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_northeast_buttress_2",
+    "name": "Northeast Buttress",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From Sixty Lake Basin, work onto the ledges along the right (north) side of the buttress's lower section and follow them to a notch on the crest.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ca_mount_dana_2",
+  "peak": "Mount Dana",
+  "path": "usa.california.ca_sierra_eastside.ca_lee_vining_canyon_tioga_road.ca_mount_dana_2",
+  "lat": 37.89996,
+  "lng": -119.221,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Standard route",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "one_way_km": null,
+    "gain_ft": 3440
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_mount_dana_2_dana_couloir",
+    "name": "Dana Couloir",
+    "discipline": "ice",
+    "grade": "AI2 Mod. Snow",
+    "pitches": 1,
+    "length_m": 366,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the trailhead on the Tioga Lake end of the road and follow the unmaintained trail through Glacier Canyon up to Dana Lake. The steep northeast face lies right of the couloir. Cross the glacier to reach the small bergschrund at the couloir's foot.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_mount_dana_2_standard_route",
+    "name": "Standard route",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ca_mount_mills",
+  "peak": "Mount Mills",
+  "path": "usa.california.ca_high_sierra.ca_06_little_lakes_valley_mono_recesses.ca_mount_mills",
+  "lat": 37.39253,
+  "lng": -118.78903,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "East Couloir",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 6.4,
+    "gain_ft": 2000
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_mount_mills_north_face",
+    "name": "North Face",
+    "discipline": "ice",
+    "grade": "4th AI1",
+    "pitches": 1,
+    "length_m": 213,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at Mosquito Flat and hike the trail toward Mono Pass. From the pass go left (west) up an easy slope to the ridge top and scramble down the far side into the Fourth Recess, the trickiest part of the approach. Descend a broad, low-angle scree chute, turn south and go up the recess, passing Snow Lakes, to reach the glacier under the north face.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ca_shastina",
+  "peak": "Shastina",
+  "path": "usa.california.ca_northeast_california.ca_mount_shasta_area.ca_shastina",
+  "lat": 41.40731,
+  "lng": -122.22507,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Cascade Gulch",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 3.6,
+    "gain_ft": 5400
+   },
+   {
+    "name": "Lightning couloir",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "one_way_km": null,
+    "gain_ft": 5400
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_shastina_lightning_couloir",
+    "name": "Lightning couloir",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "co_castle_peak",
+  "peak": "Castle Peak",
+  "path": "usa.colorado.co_elk_mountains.co_castle_peak",
+  "lat": 39.0097,
+  "lng": -106.8614,
+  "summit_ft": 14274,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": null,
+    "gain_ft": 4600
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_castle_peak_north_face_couloir",
+    "name": "North Face Couloir",
+    "discipline": "mountaineering",
+    "grade": "Class 3 Snow",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the 12,800 ft basin parking spot, climb the roughly 500 ft headwall into the upper basin, and reach the couloir base below 13,600 ft.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_castle_peak_northeast_ridge",
+    "name": "Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 14265,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the roundabout west of Aspen, drive about 12.5 paved miles up Castle Creek Road, then onto Forest Road 102, where passenger cars can go about a mile to dispersed camping. Walk or drive the road to a footbridge crossing near 10,200 feet, stay right at the Pearl Pass junction near 11,150 feet, and continue up Montezuma Basin to the road end at about 12,800 feet past the Montezuma Mine.",
+    "our_trailhead": null
+   }
+  ]
+ }
+]

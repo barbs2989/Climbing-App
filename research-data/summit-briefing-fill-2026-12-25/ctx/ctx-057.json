@@ -1,0 +1,231 @@
+[
+ {
+  "area_id": "wa_mount_baker",
+  "peak": "Mount Baker",
+  "path": "usa.washington.wa_northwest.wa_shuksan_baker_neighbors.wa_mount_baker",
+  "lat": 48.776797,
+  "lng": -121.814467,
+  "summit_ft": 10781,
+  "siblings_with_figures": [
+   {
+    "name": "Boulder Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 12.87,
+    "gain_ft": 8100
+   },
+   {
+    "name": "Boulder–Park Cleaver",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": null,
+    "gain_ft": 8081
+   },
+   {
+    "name": "Cockscomb Ridge",
+    "discipline": "mountaineering",
+    "grade": "AI3",
+    "one_way_km": 9.66,
+    "gain_ft": 7201
+   },
+   {
+    "name": "Coleman–Deming Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 9.09,
+    "gain_ft": 7000
+   },
+   {
+    "name": "Coleman Headwall",
+    "discipline": "alpine",
+    "grade": "AI4",
+    "one_way_km": 10.46,
+    "gain_ft": 7000
+   },
+   {
+    "name": "Coleman Ski Descent",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow PG13",
+    "one_way_km": 8.85,
+    "gain_ft": null
+   },
+   {
+    "name": "Easton Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 11.27,
+    "gain_ft": 7600
+   },
+   {
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "WI3",
+    "one_way_km": 9.9,
+    "gain_ft": 7100
+   },
+   {
+    "name": "Park Glacier Headwall",
+    "discipline": "alpine",
+    "grade": "Class 3",
+    "one_way_km": 22.53,
+    "gain_ft": 6800
+   },
+   {
+    "name": "Squak Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 8.05,
+    "gain_ft": 7500
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_baker_boulder_park_cleaver",
+    "name": "Boulder–Park Cleaver",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": 1585,
+    "high_point_ft": 10781,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Drive Baker Lake Highway to FR1130, then FR1131 to its end at the Boulder Ridge Trailhead (~2,700 ft). Hike the Boulder Ridge Trail #605 — nearly flat through an old clear-cut and timber for about 2 miles to a boggy clearing at the Mount Baker Wilderness boundary — then continue on a rougher user path up steep heather, including a class 3 rock step often protected with a fixed line, to a campsite around 5,700 ft where the ridge meets snow and ice.",
+    "our_trailhead": "Boulder Ridge Trailhead (Trail #605, FR-1131)"
+   },
+   {
+    "id": "wa_mount_baker_coleman_ski_descent",
+    "name": "Coleman Ski Descent",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow PG13",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the Heliotrope Ridge trailhead (about 3,700 ft) at the end of Glacier Creek Road (FR 39) and follow Trail 677 through old growth, crossing several creeks that run higher in the afternoon than the morning. At about two miles and 4,700 ft you pass the former Kulshan Cabin site, then a signed junction: the left fork goes to the Coleman Glacier overlook and the right fork is the climbers' trail. Take the climbers' trail steeply up the Hogsback moraine ridge to the edge of the Coleman Glacier near 6,000 ft, where most parties camp. In winter and spring the road may be gated miles short of the trailhead, which adds distance, and the glacier is skinned from there toward the Deming.",
+    "our_trailhead": "Heliotrope Ridge Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mount_shuksan_climbs",
+  "peak": "Mount Shuksan Routes",
+  "path": "usa.washington.wa_northwest.wa_shuksan_baker_neighbors.wa_mount_shuksan.wa_mount_shuksan_climbs",
+  "lat": 48.8315,
+  "lng": -121.6032,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Fisher Chimneys",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 12.87,
+    "gain_ft": 5100
+   },
+   {
+    "name": "Hanging Glacier",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 10.06,
+    "gain_ft": 6000
+   },
+   {
+    "name": "North Face",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 10.46,
+    "gain_ft": 6100
+   },
+   {
+    "name": "Northwest Arete",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": null,
+    "gain_ft": 6980
+   },
+   {
+    "name": "Price Glacier",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 12.47,
+    "gain_ft": 6000
+   },
+   {
+    "name": "Sulphide Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 12.87,
+    "gain_ft": 6500
+   },
+   {
+    "name": "White Salmon Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 8.05,
+    "gain_ft": 7500
+   },
+   {
+    "name": "Southeast Ridge (SE Corner)",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "one_way_km": 11.3,
+    "gain_ft": 6627
+   },
+   {
+    "name": "SW Couloir and Face",
+    "discipline": "ice",
+    "grade": "WI3",
+    "one_way_km": 10.46,
+    "gain_ft": 6600
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_main_peak_5_northwest_couloir",
+    "name": "Northwest Couloir",
+    "discipline": "ice",
+    "grade": "AI3",
+    "pitches": 5,
+    "length_m": 610,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Mount Shuksan Routes; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_mount_shuksan_northeast_ridge",
+    "name": "Northeast Ridge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 9131,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Typically reached after climbing the North Face or Hanging Glacier route to the upper mountain, or via the NW Rib between the White Salmon and Hanging Glaciers.",
+    "our_trailhead": "White Salmon Day-Lodge area (FR-3075, Mt. Baker Ski Area)"
+   },
+   {
+    "id": "wa_mount_shuksan_northwest_arete",
+    "name": "Northwest Arete",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Both realistic approach options begin at the lower White Salmon lodge on SR 542 (White Salmon Road, FR-3075), where you park, then walk a dirt road along the White Salmon Creek drainage for less than a mile. The more direct option leaves the trail across White Salmon Creek and climbs to the ridgecrest straight across from the ski area, then follows it to the base of the mountain's north side. The alternative continues up the road as far as it goes, then travels off-trail up the valley until open slopes allow access to the lower White Salmon Glacier. From there, gain the crest of the northwest arête itself -- a long, remote line combining bushwhacking, complex route-finding, runout and loose ",
+    "our_trailhead": "White Salmon Road (hairpin) TH / Lower White Salmon Lodge"
+   }
+  ]
+ }
+]

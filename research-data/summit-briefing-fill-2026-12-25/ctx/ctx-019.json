@@ -1,0 +1,305 @@
+[
+ {
+  "area_id": "wa_table_mountain",
+  "peak": "Table Mountain",
+  "path": "usa.washington.wa_northwest.wa_shuksan_baker_neighbors.wa_table_mountain",
+  "lat": 48.8477,
+  "lng": -121.7137,
+  "summit_ft": 5744,
+  "siblings_with_figures": [
+   {
+    "name": "Table Mountain Trail (Standard)",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 2.09,
+    "gain_ft": 725
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_table_mountain_ice_death_picnic",
+    "name": "Death Picnic",
+    "discipline": "ice",
+    "grade": "WI5",
+    "pitches": 2,
+    "length_m": 61,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Reach this climb on skis from the Mt. Baker Ski Area upper lot (Bagley Lakes Trailhead). Skin up to Herman Saddle, then traverse out beneath the west face of Table Mountain across a steep slope that can slide. The climb starts about halfway along the face, in a shallow cleft where patches of ice link up.",
+    "our_trailhead": "Mt. Baker Ski Area upper lot (Bagley Lakes Trailhead)"
+   },
+   {
+    "id": "wa_table_mountain_ice_east_face",
+    "name": "East Face",
+    "discipline": "ice",
+    "grade": "WI2",
+    "pitches": 2,
+    "length_m": 61,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Mt. Baker Ski Area upper lot (Bagley Lakes Trailhead), ski across to the foot of the east face of Table Mountain, where an obvious cleft splits the face. The climb begins by entering that cleft on steep snow.",
+    "our_trailhead": "Mt. Baker Ski Area upper lot (Bagley Lakes Trailhead)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_the_chopping_block",
+  "peak": "The Chopping Block",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_southern_pickets.wa_the_chopping_block",
+  "lat": 48.7549246,
+  "lng": -121.3079051,
+  "summit_ft": 6819,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Ridge",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": null,
+    "gain_ft": 6209
+   },
+   {
+    "name": "Southeast Face",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": 12.87,
+    "gain_ft": 6209
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_the_chopping_block_northeast_ridge",
+    "name": "Northeast Ridge",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "pitches": 4,
+    "length_m": 152,
+    "high_point_ft": 6819,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Via the multi-day Goodell Creek approach to a camp on the Chopping Block ridge (~6,400 ft) or the col separating the peak from the main Picket Range; from there, walk and scramble (some exposed 3rd class) southwest to the base of the ridge.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_the_chopping_block_northwest_route",
+    "name": "Northwest Route",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 6819,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Via the multi-day Goodell Creek approach to a camp on the Chopping Block ridge (~6,400 ft); the route starts up the lower NE Ridge before diverging onto the north face traverse.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_vasiliki_tower",
+  "peak": "Vasiliki Tower",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_silver_star_and_wine_spires.wa_vasiliki_tower",
+  "lat": 48.55552,
+  "lng": -120.59304,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Mountaineers' Northwest Face",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "one_way_km": 4.8,
+    "gain_ft": 3850
+   },
+   {
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 4.83,
+    "gain_ft": 3700
+   },
+   {
+    "name": "South Face Direct",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "one_way_km": 4.8,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_south_face_direct",
+    "name": "South Face Direct",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 2,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Same general approach as the tower's other routes (SR-20 mile marker 166 to Burgundy Col), starting specifically from the col between Vasiliki Tower and Burgundy Spire rather than the standard South Face start.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_whatcom_peak",
+  "peak": "Whatcom Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_northern_pickets.wa_whatcom_peak",
+  "lat": 48.8576357,
+  "lng": -121.373549,
+  "summit_ft": 7574,
+  "siblings_with_figures": [
+   {
+    "name": "North Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 28.97,
+    "gain_ft": 7700
+   },
+   {
+    "name": "South Spur",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 28.97,
+    "gain_ft": 11000
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_castle_in_the_sky",
+    "name": "Castle in the Sky",
+    "discipline": "alpine",
+    "grade": "5.10b",
+    "pitches": 12,
+    "length_m": 610,
+    "high_point_ft": 7574,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Hannegan Trailhead up Hannegan Pass Trail, down to the Chilliwack River, then via Easy Ridge and Easy Peak, crossing the Imperfect Impasse to the Perfect Pass area, and across (or below) the Challenger Glacier to the base of the south buttress — roughly 45 minutes from a high camp to the start of climbing. A three-day itinerary with a bivy on Easy Peak is recommended given the length of the approach.",
+    "our_trailhead": "Hannegan Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_windy_peak",
+  "peak": "Windy Peak",
+  "path": "usa.washington.wa_okanogan.wa_pasayten.wa_windy_peak",
+  "lat": 48.928205,
+  "lng": -119.970556,
+  "summit_ft": 8335,
+  "siblings_with_figures": [
+   {
+    "name": "Windy Peak via Iron Gate Trailhead (Boundary Trail / Sunny Pass Approach)",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "one_way_km": 11.91,
+    "gain_ft": null
+   },
+   {
+    "name": "Windy Peak Trail (Standard Walk-up)",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "one_way_km": 17.7,
+    "gain_ft": 4285
+   },
+   {
+    "name": "Windy Peak via Windy Creek Trail (Cathedral Driveway Approach)",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "one_way_km": 8.85,
+    "gain_ft": 3000
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_windy_peak_iron_gate_trail",
+    "name": "Windy Peak via Iron Gate Trailhead (Boundary Trail / Sunny Pass Approach)",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "pitches": null,
+    "length_m": 70,
+    "high_point_ft": 8335,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From Loomis, take County Road #9425 north 2 miles to County Road #4066/FR-39; follow FR-39 about 14 miles, then turn onto FR-3900-500 and follow it about 6 miles (high-clearance vehicle recommended, not advised for passenger cars) to the Iron Gate Trailhead. Hike north on the Boundary Trail toward Sunny Pass.",
+    "our_trailhead": "Iron Gate Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "ak_mt_juneau_ice_climbing",
+  "peak": "Mt. Juneau",
+  "path": "usa.alaska.ak_southeastern_alaska_coastal_range.ak_juneau.ak_mt_juneau_ice_climbing",
+  "lat": 58.3095,
+  "lng": -134.56049,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Mount Juneau Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 4.8,
+    "gain_ft": 3576
+   }
+  ],
+  "routes": [
+   {
+    "id": "ak_mt_juneau_ice_climbing_chop_gully",
+    "name": "Chop Gully",
+    "discipline": "ice",
+    "grade": "WI3+",
+    "pitches": 4,
+    "length_m": 213,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ak_mt_juneau_ice_climbing_green_weenie",
+    "name": "Green Weenie",
+    "discipline": "ice",
+    "grade": "WI5-",
+    "pitches": 5,
+    "length_m": 213,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ak_mt_juneau_ice_climbing_sunshine_falls",
+    "name": "Sunshine Falls",
+    "discipline": "ice",
+    "grade": "WI2+",
+    "pitches": 3,
+    "length_m": 152,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ }
+]

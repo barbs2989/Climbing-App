@@ -1,0 +1,195 @@
+[
+ {
+  "area_id": "wa_summer_fall_rock_2",
+  "peak": "Summer-Fall (rock)",
+  "path": "usa.washington.wa_centralwest.wa_snoqualmie_pass_area.wa_the_tooth.wa_summer_fall_rock_2",
+  "lat": 47.4459,
+  "lng": -121.45444,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Southwest Face",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": 4.83,
+    "gain_ft": 2500
+   },
+   {
+    "name": "The Tooth Fairy",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "one_way_km": 4.83,
+    "gain_ft": 2500
+   },
+   {
+    "name": "Indentured Servant",
+    "discipline": "alpine",
+    "grade": "5.10b",
+    "one_way_km": 4.83,
+    "gain_ft": 2700
+   },
+   {
+    "name": "Tooth - Chair Traverse",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "one_way_km": 4.02,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_summer_fall_rock_2_east_face",
+    "name": "East Face",
+    "discipline": "alpine",
+    "grade": "5.8- PG13",
+    "pitches": 5,
+    "length_m": 152,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Summer-Fall (rock); verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_the_tooth_north_ridge",
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Alpental lot, hike the Snow Lake Trail to the signed split onto the Source Lake Overlook trail, and take it. Past Source Lake the path crosses talus, then a cairned climbers' path leaves left and skirts beneath the cliffs into the basin below Bryant, Hemlock and The Tooth, with Pineapple Pass (about 5,280 ft) at the head of the basin. The North Ridge starts on the north side of the peak: from the basin drop about 100 ft and traverse northwest to reach the ridge crest.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_tooth_chair_traverse",
+    "name": "Tooth - Chair Traverse",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 8,
+    "length_m": 274,
+    "high_point_ft": 6238,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Begin via any Tooth route (historically the South Face) from the Alpental/Source Lake approach (~3,100 ft trailhead), then follow the crest toward Chair Peak: a short forested walking section right after the Tooth, exposed 4th/low-5th-class ridge travel, and a mandatory rappel off Bryant.",
+    "our_trailhead": "Alpental / Snow Lake Trailhead (I-90 Exit 52)"
+   }
+  ]
+ },
+ {
+  "area_id": "bc_mt_stephen",
+  "peak": "Mt. Stephen",
+  "path": "canada.bc.bc_rockies_2.bc_yoho.bc_mt_stephen",
+  "lat": 51.41378,
+  "lng": -116.43554,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Mount Stephen Scramble",
+    "discipline": "scrambling",
+    "grade": null,
+    "one_way_km": 6.2,
+    "gain_ft": 6300
+   }
+  ],
+  "routes": [
+   {
+    "id": "bc_mt_stephen_great_western",
+    "name": "Great Western",
+    "discipline": "mixed",
+    "grade": "WI5 M7 R",
+    "pitches": null,
+    "length_m": 1900,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "bc_mt_stephen_home_brew",
+    "name": "Home Brew",
+    "discipline": "ice",
+    "grade": "WI5 M6 R",
+    "pitches": 1,
+    "length_m": 61,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "bc_mt_stephen_massey_s",
+    "name": "Massey's",
+    "discipline": "ice",
+    "grade": "WI4 Easy Snow",
+    "pitches": 3,
+    "length_m": 125,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "bc_mt_stephen_north_ridge",
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Field side, a pre-dawn hike goes up a steep moraine, with a cable near its top, to reach the start below the seracs of the north glacier. Wrong-moraine detours cost time in the dark.",
+    "our_trailhead": null
+   },
+   {
+    "id": "bc_mt_stephen_super_bock",
+    "name": "Super Bock",
+    "discipline": "ice",
+    "grade": "WI5",
+    "pitches": 3,
+    "length_m": 183,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "bc_mt_stephen_twisted",
+    "name": "Twisted",
+    "discipline": "ice",
+    "grade": "WI4+ M6",
+    "pitches": 3,
+    "length_m": 122,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ }
+]

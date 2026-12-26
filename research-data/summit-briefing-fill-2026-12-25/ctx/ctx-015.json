@@ -1,0 +1,349 @@
+[
+ {
+  "area_id": "wa_bryant_peak",
+  "peak": "Bryant Peak",
+  "path": "usa.washington.wa_centralwest.wa_snoqualmie_pass_area.wa_bryant_peak",
+  "lat": 47.451132,
+  "lng": -121.4608365,
+  "summit_ft": 5801,
+  "siblings_with_figures": [
+   {
+    "name": "Southwest Ridge (Hemlock Pass)",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 7.24,
+    "gain_ft": 3600
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_bryant_peak_hot_tubbs",
+    "name": "Hot Tubbs",
+    "discipline": "ice",
+    "grade": "WI4-",
+    "pitches": 4,
+    "length_m": 183,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Denny Creek Trailhead (I-90 Exit 47), follow the Denny Creek trail past the water slide and Keekwulee Falls up to Hemlock Pass, 3.8 miles in, then drop to Melakwa Lake at 4.2 miles. The west face of Bryant Peak is in view from the lake; walk directly west toward it to the fattest ice flow in the middle of the face, where the climb begins.",
+    "our_trailhead": "Denny Creek Trailhead (I-90 Exit 47)"
+   },
+   {
+    "id": "wa_bryant_peak_my_condolences",
+    "name": "My Condolences",
+    "discipline": "ice",
+    "grade": "WI2+",
+    "pitches": 1,
+    "length_m": 30,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_cannon_mountain",
+  "peak": "Cannon Mountain",
+  "path": "usa.washington.wa_centraleast.wa_stuart_range.wa_cannon_mountain",
+  "lat": 47.502801,
+  "lng": -120.802476,
+  "summit_ft": 8652,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 24.14,
+    "gain_ft": null
+   },
+   {
+    "name": "South Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 22.13,
+    "gain_ft": 8600
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_cannon_mountain_northeast_ridge",
+    "name": "Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": 1533,
+    "high_point_ft": 8638,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From US-2 at the west end of Leavenworth, follow Icicle Road (Forest Road 7600) about 8 miles, then turn left onto the signed, gravel Eightmile Road. Cross Icicle Creek and climb about 1,100 ft to the large parking area at the road's end (passing the Eightmile Creek Trailhead en route). Northwest Forest Pass required.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_cannon_mountain_northwest_ridge",
+    "name": "Northwest Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8638,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Stuart Lake trailhead (about 3,400 ft; Northwest Forest Pass) take the Stuart Lake trail about 1.25 miles to just before the Mountaineer Creek bridge, then leave the trail and go up west and south through open forest.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_cashmere_mountain",
+  "peak": "Cashmere Mountain",
+  "path": "usa.washington.wa_centraleast.wa_stuart_range.wa_cashmere_mountain",
+  "lat": 47.558611,
+  "lng": -120.847222,
+  "summit_ft": 8514,
+  "siblings_with_figures": [
+   {
+    "name": "SE Route",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 5.63,
+    "gain_ft": null
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 13.68,
+    "gain_ft": 5500
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_cashmere_mountain_northeast_ridge",
+    "name": "Northeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": 76,
+    "high_point_ft": 8514,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Approached from the mountain's north side; traverse in below the summit pyramid to reach the low point on the northeast ridge before climbing the ridge itself.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_cashmere_mountain_se_route",
+    "name": "SE Route",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": 111,
+    "high_point_ft": 8514,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Leave the Eightmile Trail onto an old logging road, then boot up an ashen, deadfall-choked burn-zone hillside for about 1,000 ft of gain. Above the burn, continue cross-country up and left toward the SE gullies, crossing a snowfield before reaching the base of the S/SE gully; expect some brief bushwhacking, loose steep dirt, and side-hilling/boulder-hopping en route.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_davis_peak_nc",
+  "peak": "Davis Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_davis_peak_nc",
+  "lat": 48.729454,
+  "lng": -121.202814,
+  "summit_ft": 7054,
+  "siblings_with_figures": [
+   {
+    "name": "South Slope and Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 4.99,
+    "gain_ft": 5955
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_davis_peak_nc_north_face",
+    "name": "Northeast Face Couloir",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 7054,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From Diablo, take the Stetattle Creek trail about 2 mi, drop about 200 ft to ford the creek opposite Davis Peak, then bushwhack and scramble a Class 3-4 rib, roping up for slabby sections, through slide alder above the cliffs to flat ground at the toe of the glacier, about 4,000 ft. Expect roughly eight or nine hours from the road. The whole Stetattle Creek Trail has been closed until further notice for post-fire hazards (falling dead trees and unstable ground); check its status with North Cascades National Park before a trip.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_davis_peak_nc_north_face_burdo_cairns",
+    "name": "North Face",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "pitches": 7,
+    "length_m": null,
+    "high_point_ft": 7054,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Approached through Davis Peak's northern cirque from the Stetattle Creek side, north of the peak; no detailed trailhead-to-base mileage is recorded.",
+    "our_trailhead": "Stetattle Creek Trailhead, Diablo"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_east_twin_needle",
+  "peak": "East Twin Needle",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_southern_pickets.wa_east_twin_needle",
+  "lat": 48.7767,
+  "lng": -121.3115,
+  "summit_ft": 7868,
+  "siblings_with_figures": [
+   {
+    "name": "South Route",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 12.87,
+    "gain_ft": 7268
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_east_twin_needle_north_buttress",
+    "name": "North Buttress (Thread of Gneiss)",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 9,
+    "length_m": 610,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Lower Goodell Creek trailhead, day one covers more than six miles and 6,000 feet of elevation gain to a col near the Chopping Block. Day two crosses snow, slabs, and talus through Crescent Creek Basin, then crampons up to the Ottohorn-Himmelhorn col, followed by one rappel down onto the Mustard Glacier to reach the base of the North Buttress.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_east_twin_needle_thread_of_ice",
+    "name": "Thread of Ice",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "pitches": null,
+    "length_m": 366,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From a camp on the Chopping Block ridge, traverse Crescent Creek Basin and climb to the Ottohorn-Himmelhorn col, then descend its north side onto the Mustard Glacier; the couloir starts roughly 1,000 ft below the col and tops out at the Eye Col between the two Needles. The usual way down is by the gullies on the south side of the Eye Col back into Crescent Creek Basin.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_fortress_mountain",
+  "peak": "Fortress Mountain",
+  "path": "usa.washington.wa_centraleast.wa_chiwawa_entiat_region.wa_fortress_mountain",
+  "lat": 48.159764,
+  "lng": -120.933182,
+  "summit_ft": 8679,
+  "siblings_with_figures": [
+   {
+    "name": "East Ridge",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 22.55,
+    "gain_ft": 5884
+   },
+   {
+    "name": "Southwest Face",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 22.53,
+    "gain_ft": 5884
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_fortress_mountain_northeast_face",
+    "name": "Northeast Face",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": null,
+    "length_m": 452,
+    "high_point_ft": 8679,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Same Trinity Trailhead approach as the East Ridge (via Buck Creek/Chiwawa River Trails); this line is normally climbed or descended as part of a link-up with the East Ridge or Southwest Slope rather than approached independently.",
+    "our_trailhead": "Trinity Trailhead (end of Chiwawa River Road)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_granite_mountain",
+  "peak": "Granite Mountain",
+  "path": "usa.washington.wa_centralwest.wa_snoqualmie_pass_area.wa_granite_mountain",
+  "lat": 47.4177,
+  "lng": -121.4814,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Standard scramble route",
+    "discipline": "scrambling",
+    "grade": null,
+    "one_way_km": 6.92,
+    "gain_ft": 3800
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_granite_mountain_beargrass_rib",
+    "name": "Beargrass Rib",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "pitches": 1,
+    "length_m": 12,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Granite Mountain; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_granite_mountain_winter_route_first_south_rib",
+    "name": "Winter Route First South Rib",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "pitches": 1,
+    "length_m": 12,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Granite Mountain; verify current trail and road conditions.",
+    "our_trailhead": null
+   }
+  ]
+ }
+]
