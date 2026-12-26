@@ -174,8 +174,8 @@ for (const alt of ALTS) {
 // alternative is that bare word or the old vacuous phrase. Since 2026-10-15 the header's line is
 // per sub-tab and the Saved one reads "Everything you've saved — routes, peaks, …": it sits in the
 // header, OUTSIDE the lists region, so a bare "saved" landmark would still match it there.
-// Since 2026-12-26 the header holds three figures and no sentence (owner picked look C of the more-branding
-// mock-up), so "you’ve saved" is gone from it. The trap is unchanged: the switch in the header still prints the
+// Since 2026-12-26 the header holds no sentence about the tab (owner picked look C of the more-branding
+// mock-up; its three figures were removed the same day), so "you’ve saved" is gone from it. The trap is unchanged: the switch in the header still prints the
 // word Saved on EVERY sub-tab, outside the lists region. Either form keeps a bare "saved" landmark vacuous.
 const SWITCH_SAYS_SAVED = REST.includes('["lists","saved"]');
 if (REST.includes("you\u2019ve saved") || REST.includes("you've saved") || SWITCH_SAYS_SAVED) {
