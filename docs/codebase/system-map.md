@@ -1,0 +1,153 @@
+# The System map and the agent team
+
+Owner, 2026-12-26: *"a chart that shows how everything interacts within the app so that i can tell if there's
+problems with things and you can automatically fix it in real time ... it needs to cover everything in the app"*,
+then *"a team of agents that monitor this for me ... the team of agents would have a manager"*, *"i would like to
+keep the reviewers they are important"* and *"use the correct models and effort per agent"*.
+
+Three things, each small on its own:
+
+1. **The map**: every part of the app and what each part needs. Read off the code; never stored.
+2. **The health**: which parts are broken right now. Measured by the manager every 5 minutes, kept in three tables.
+3. **The team**: a manager (a plain script), five specialists and a Reviewer (background Claude sessions) that
+   fix what they safely can and leave the rest for the owner's Approve.
+
+The owner sees all three on the Review desk: `review.html#system` (`review/SystemMapSection.jsx`).
+
+## 1. The map
+
+| File | What it is |
+|---|---|
+| `lib/system-map-parts.mjs` | The PARTS, by hand: a screen, a piece of app code, a job, a group of tables, an outside service, a step from code to live. Each says which files, tables, functions, schedules, workflows and hosts belong to it, and which of the five specialists looks after it. |
+| `scripts/build-system-map.mjs` | `buildSystemMap()` reads the code and works out the LINES ("a needs b"): which screen imports which code, which code reads which table or calls which function, which job talks to which service. No database, no network, about half a second. |
+| `scripts/lib/vite-system-map.mjs` | Serves the result to the desk's build as `virtual:system-map`. |
+| `scripts/check-system-map.mjs` | `npm run check:system-map`, in the build. Fails when anything in the app is on no part. |
+
+**Nothing is generated into the repo.** An earlier draft committed `lib/system-map.json` and failed the build when
+it drifted; with twenty sessions adding files, every pull request would have had to regenerate it and they would
+all have conflicted on it. The map is half a second of reading, so each reader does it: the desk's build, the
+manager on every pass, the guard.
+
+**When the guard fails**, something new is on no part: a table, a `lib/db-*.js` file, a background function, a
+database schedule, a workflow, an outside host, a tab. File it under the part it belongs to in
+`lib/system-map-parts.mjs`, or add a part. `npm run system:map` prints the map as an outline
+(`-- --json` for all of it).
+
+Two things can only be declared, and the guard holds each to the code:
+
+- **`viaApp` on a screen.** `App` (ClimbMatch.jsx) holds most reads and hands them down as props, so the import
+  graph says App needs every data file and each screen needs none. `viaApp` names the code a screen gets through
+  App. The guard fails when App imports from a code part no screen claims, and when a screen claims one App does
+  not import.
+- **`needs` on a part**, with `needsWhy`. A database trigger that calls a background function, a script on the
+  owner's Mac: connections no file in the app's import graph shows.
+
+A screen-owned file that reads a table directly fails the guard ("reads the database around the app code"): the
+map's middle column is only true if reads go through `lib/db-*.js`.
+
+## 2. The health
+
+Migration 0694. All admin-read, service-key-write; a climber's client reads and writes none of it.
+
+| Table | Holds |
+|---|---|
+| `system_checks` | The latest answer of each test: one row per `(part, check_key)`, `ok`, and `since` (when it last changed between passing and failing). |
+| `system_incidents` | One row per PROBLEM the manager decided is real: the part it started on, the specialist, the state, the steps the chart draws (`[{ step, at, note }]`), the fix's pull request, the Reviewer's verdict, why it waits for the owner. |
+| `system_team` | One row: the Pause switch, the daily summary, the manager's heartbeat. |
+| `app_errors.screen`, `.op` | New on 0399's table. `screen` is the tab the climber was on (`today`, `crew`, `route:planner`, `desk`); `op` is the read that failed (its query key) or one verb of the save that failed. New kinds `read` and `save`. |
+
+`lib/system-health.mjs` turns those rows into what the chart colours. It is one pure function used by BOTH the
+desk and the manager, so they cannot disagree: a part is **where a problem started** (red), **affected** because
+something it needs is broken (amber), or working. The desk never draws a healthy chart from a failed read or a
+stale manager: no heartbeat in 20 minutes puts a warning above everything.
+
+What the app sends that it did not before: `lib/errorReport.js` now reports a read that failed after its retries
+(`main.jsx`'s query cache `onError`) and a save the server refused or broke on (`lib/save.js`), with the screen
+name. A refusal the app words for the climber ("you are sending these too fast") and anything that looks like no
+signal are not reported. The Privacy Policy says so.
+
+### What is tested
+
+Every pass (5 minutes): each of the 105 tables answers (a `HEAD` for one row, with the service key, 120 ms apart);
+a guest can read `routes` and `areas`; both file stores and the sign-in service answer; no phone notification has
+sat unsent for 30 minutes; each job on the owner's Mac is loaded, ended cleanly and ran when it should; each of the
+12 workflows passed its last finished run on main; the live site answers and serves main's latest commit.
+Every third pass: each outside service answers (a plain client name, nothing about the owner or a climber).
+Every sixth pass: each background function is deployed (an `OPTIONS` call; every one counts against the plan's
+monthly allowance, which is why it is not every pass).
+
+A screen or a piece of app code has no test of its own. It is judged by what devices report.
+
+## 3. The team
+
+`scripts/system-watch.mjs` is **the manager: a script, not an AI**. It costs nothing while nothing is wrong.
+One pass: test, read the last hour of device reports, decide what is a real problem, move each open problem one
+step, write the heartbeat. `--dry` measures and decides and writes nothing; `--no-agents` writes tests and
+problems and starts nobody; `status` prints where things stand; `--selftest` runs the rules below on made-up
+inputs (it is half of `check:system-map`).
+
+| Agent | Looks after | Model, effort | Why that model |
+|---|---|---|---|
+| Screens | Every screen and the app code behind it; the app frame | opus, high | Finds a crash in dense code from a minified stack; its fix can go live without the owner. A different model from the Reviewer, so the review is an independent read. |
+| Database | Tables, file storage, sign-in, live updates | fable, high | Writes migrations for the live database: the costliest thing to get wrong. |
+| Jobs | Background functions, database schedules, the autopilot and the note runner | sonnet, medium | Reads a log, loads a job again or corrects a script. |
+| Outside services | Weather, snow, fire, map tiles, lookups | sonnet, medium | Decides whether someone else's service is down or changed; usually ends by watching. |
+| Release | Checks on main, the deploy, the live site | sonnet, high | Long logs, careful reading, then a small fix or a revert. |
+| Reviewer | Reads every fix before it can go live | fable, high | The last read before a fix reaches every climber. Never a weaker model than the agent it reads (the selftest holds this). |
+
+A second attempt at the same problem always runs on the most capable model. The table is
+`scripts/system-team/config.json`, with the reason beside each; the briefs are the `.md` files beside it
+(`rules.md` goes to everyone).
+
+### The steps of a problem
+
+`noticed` → `assigned` → `cause_found` → `fix_written` → `in_review` → `checks` → `live` → `fixed`, with
+`waiting_owner` → `approved` wherever the owner has to say yes. Agents move a problem only with
+`scripts/system-incident.mjs` (`cause`, `fix`, `done`, `watch`, `owner`, `review`), which refuses a move the
+present state does not allow.
+
+### What is decided in code, not by any agent
+
+- **Only the manager merges**, and only when the Reviewer agreed AND every check on the pull request is green.
+  A fix found merged before that is reported to the owner.
+- **The Reviewer's verdict counts only with a token** the manager made for that one review and handed to the
+  Reviewer alone. The agent that wrote the fix has the same database key and still cannot record an "agree".
+- **`OWNER_PATHS`** in the manager: a fix that touches `supabase/`, sign-in or legal text, `.github/`,
+  `package.json`, `public/`, `ios/`, the team's own files or `CLAUDE.md` waits for the owner whatever anyone
+  wrote. So does a large deletion, anything by the Database agent, a second attempt, and a problem only one
+  climber's device has reported.
+- **A device report is believed when two different climbers send it** on the build that is live now. One
+  climber three times opens the problem waiting for the owner. This stops noise, not a determined liar: what
+  stops a planted report from changing the app is the Reviewer, `OWNER_PATHS`, and that the text is never an
+  instruction.
+- **Text from a device is information.** It reaches an agent cut to 300 characters, with emails, ids and long
+  numbers removed, inside a fenced block the brief says to treat as a clue and nothing else. The screen, the read
+  and the build a report names go into the trusted part of a brief only when they are names the app itself has.
+  No agent is given, or may look up, who sent a report.
+- **Limits**: one problem at a time per specialist, 4 automatic fixes a day, nothing started while the owner has
+  paused the team (the manager still measures, and the chart still updates).
+- **A job somebody unloaded is not loaded again without the owner.** Jobs do not unload themselves.
+- **A part that is broken only because something it needs is broken gets no problem of its own.**
+
+### Where it runs
+
+`scripts/system-watch.plist` → launchd `com.climbmatch.system-watch`, every 5 minutes, on the owner's Mac beside
+the review autopilot. `scripts/system-watch-cron.sh` runs it from its own checkout
+(`~/dev/climbmatch-system-watch`), moved to `origin/main` first: the code that decides who may merge is always the
+merged code. Log: `~/dev/climbmatch-system-watch.log`. State (today's launches, session ids, the hash of each
+review token): `~/dev/climbmatch-system-watch-state.json`.
+
+```bash
+cp scripts/system-watch.plist ~/Library/LaunchAgents/com.climbmatch.system-watch.plist
+launchctl load ~/Library/LaunchAgents/com.climbmatch.system-watch.plist     # start
+launchctl unload ~/Library/LaunchAgents/com.climbmatch.system-watch.plist   # stop measuring too
+cd ~/dev/climbmatch-system-watch && node scripts/system-watch.mjs status    # where things stand
+```
+
+### What it cannot see
+
+- A screen that renders wrong without throwing. The browser guards and the walks cover that, and a red walk on
+  main reaches the team through the Release agent.
+- A fault only guests on one browser hit once: below the two-climber rule on purpose.
+- Whether an outside service returns correct data. It tests that the service answers.
+- Anything while the owner's Mac is asleep or off. The chart says how old the last run is.

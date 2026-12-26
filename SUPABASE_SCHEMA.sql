@@ -9,7 +9,7 @@
 -- and commit the result in the same PR. `npm run gen:schema -- --check` exits 1 when this
 -- file has drifted from the live database.
 --
--- Counts: 105 tables, 1023 columns, 580 keyed/checked constraints (186 foreign keys), 325 RLS policies.
+-- Counts: 108 tables, 1062 columns, 605 keyed/checked constraints (189 foreign keys), 328 RLS policies.
 -- Functions and triggers are in SUPABASE_FUNCTIONS.sql, written by the same command.
 -- Not covered: views, standalone indexes (see supabase/migrations/).
 
@@ -183,6 +183,9 @@
 -- safety_ai_suggestions (safety_ai_suggestions_report_id_fkey): FOREIGN KEY (report_id) REFERENCES user_reports(id) ON DELETE CASCADE
 -- saved_areas (saved_areas_area_id_fkey): FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 -- saved_areas (saved_areas_user_id_fkey): FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+-- system_incidents (system_incidents_approved_by_fkey): FOREIGN KEY (approved_by) REFERENCES profiles(id) ON DELETE SET NULL
+-- system_incidents (system_incidents_take_back_by_fkey): FOREIGN KEY (take_back_by) REFERENCES profiles(id) ON DELETE SET NULL
+-- system_team (system_team_paused_by_fkey): FOREIGN KEY (paused_by) REFERENCES profiles(id) ON DELETE SET NULL
 -- topo_lines (topo_lines_created_by_fkey): FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE CASCADE
 -- topo_lines (topo_lines_route_id_fkey): FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE CASCADE
 -- topo_lines (topo_lines_topo_id_fkey): FOREIGN KEY (topo_id) REFERENCES topos(id) ON DELETE CASCADE
@@ -252,12 +255,16 @@ CREATE TABLE public.app_errors (
   build text,
   user_agent text,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
+  screen text,
+  op text,
   CONSTRAINT app_errors_pkey PRIMARY KEY (id),
   CONSTRAINT app_errors_build_check CHECK (((build IS NULL) OR (char_length(build) <= 80))),
   CONSTRAINT app_errors_component_stack_check CHECK (((component_stack IS NULL) OR (char_length(component_stack) <= 4000))),
-  CONSTRAINT app_errors_kind_check CHECK ((kind = ANY (ARRAY['render'::text, 'error'::text, 'rejection'::text]))),
+  CONSTRAINT app_errors_kind_check CHECK ((kind = ANY (ARRAY['render'::text, 'error'::text, 'rejection'::text, 'read'::text, 'save'::text]))),
   CONSTRAINT app_errors_message_check CHECK (((char_length(message) >= 1) AND (char_length(message) <= 1000))),
+  CONSTRAINT app_errors_op_check CHECK (((op IS NULL) OR (char_length(op) <= 120))),
   CONSTRAINT app_errors_path_check CHECK (((path IS NULL) OR (char_length(path) <= 300))),
+  CONSTRAINT app_errors_screen_check CHECK (((screen IS NULL) OR (char_length(screen) <= 40))),
   CONSTRAINT app_errors_stack_check CHECK (((stack IS NULL) OR (char_length(stack) <= 4000))),
   CONSTRAINT app_errors_user_agent_check CHECK (((user_agent IS NULL) OR (char_length(user_agent) <= 300))),
   CONSTRAINT app_errors_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
@@ -2431,6 +2438,81 @@ CREATE TABLE public.screening_terms (
 );
 ALTER TABLE public.screening_terms ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "admins manage screening terms" ON public.screening_terms AS PERMISSIVE FOR ALL TO public USING (is_admin(( SELECT auth.uid() AS uid))) WITH CHECK (is_admin(( SELECT auth.uid() AS uid)));
+
+CREATE TABLE public.system_checks (
+  part text NOT NULL,
+  check_key text NOT NULL,
+  label text NOT NULL,
+  ok boolean NOT NULL,
+  detail text,
+  checked_at timestamp with time zone NOT NULL DEFAULT now(),
+  since timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT system_checks_pkey PRIMARY KEY (part, check_key),
+  CONSTRAINT system_checks_check_key_check CHECK (((char_length(check_key) >= 1) AND (char_length(check_key) <= 80))),
+  CONSTRAINT system_checks_detail_check CHECK (((detail IS NULL) OR (char_length(detail) <= 400))),
+  CONSTRAINT system_checks_label_check CHECK (((char_length(label) >= 1) AND (char_length(label) <= 160))),
+  CONSTRAINT system_checks_part_check CHECK (((char_length(part) >= 1) AND (char_length(part) <= 40)))
+);
+ALTER TABLE public.system_checks ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "system checks read by admin" ON public.system_checks AS PERMISSIVE FOR SELECT TO public USING (is_admin(( SELECT auth.uid() AS uid)));
+
+CREATE TABLE public.system_incidents (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  fingerprint text NOT NULL,
+  part text NOT NULL,
+  agent text NOT NULL,
+  title text NOT NULL,
+  detail text NOT NULL,
+  evidence jsonb NOT NULL DEFAULT '{}'::jsonb,
+  state text NOT NULL DEFAULT 'noticed'::text,
+  steps jsonb NOT NULL DEFAULT '[]'::jsonb,
+  owner_reason text,
+  fix_url text,
+  review_verdict text,
+  review_note text,
+  attempts integer NOT NULL DEFAULT 0,
+  session_name text,
+  opened_at timestamp with time zone NOT NULL DEFAULT now(),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  resolved_at timestamp with time zone,
+  approved_at timestamp with time zone,
+  approved_by uuid,
+  take_back_at timestamp with time zone,
+  take_back_by uuid,
+  taken_back_at timestamp with time zone,
+  CONSTRAINT system_incidents_pkey PRIMARY KEY (id),
+  CONSTRAINT system_incidents_agent_check CHECK ((agent = ANY (ARRAY['screens'::text, 'database'::text, 'jobs'::text, 'services'::text, 'release'::text]))),
+  CONSTRAINT system_incidents_detail_check CHECK (((char_length(detail) >= 1) AND (char_length(detail) <= 1200))),
+  CONSTRAINT system_incidents_fingerprint_check CHECK (((char_length(fingerprint) >= 1) AND (char_length(fingerprint) <= 200))),
+  CONSTRAINT system_incidents_fix_url_check CHECK (((fix_url IS NULL) OR ((char_length(fix_url) <= 300) AND (fix_url ~~ 'https://github.com/%'::text)))),
+  CONSTRAINT system_incidents_owner_reason_check CHECK (((owner_reason IS NULL) OR (char_length(owner_reason) <= 600))),
+  CONSTRAINT system_incidents_part_check CHECK (((char_length(part) >= 1) AND (char_length(part) <= 40))),
+  CONSTRAINT system_incidents_review_note_check CHECK (((review_note IS NULL) OR (char_length(review_note) <= 1200))),
+  CONSTRAINT system_incidents_review_verdict_check CHECK (((review_verdict IS NULL) OR (review_verdict = ANY (ARRAY['agree'::text, 'block'::text])))),
+  CONSTRAINT system_incidents_session_name_check CHECK (((session_name IS NULL) OR (char_length(session_name) <= 120))),
+  CONSTRAINT system_incidents_state_check CHECK ((state = ANY (ARRAY['noticed'::text, 'assigned'::text, 'cause_found'::text, 'fix_written'::text, 'in_review'::text, 'checks'::text, 'live'::text, 'waiting_owner'::text, 'approved'::text, 'fixed'::text, 'closed'::text]))),
+  CONSTRAINT system_incidents_title_check CHECK (((char_length(title) >= 1) AND (char_length(title) <= 160))),
+  CONSTRAINT system_incidents_approved_by_fkey FOREIGN KEY (approved_by) REFERENCES profiles(id) ON DELETE SET NULL,
+  CONSTRAINT system_incidents_take_back_by_fkey FOREIGN KEY (take_back_by) REFERENCES profiles(id) ON DELETE SET NULL
+);
+ALTER TABLE public.system_incidents ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "system incidents read by admin" ON public.system_incidents AS PERMISSIVE FOR SELECT TO public USING (is_admin(( SELECT auth.uid() AS uid)));
+
+CREATE TABLE public.system_team (
+  id boolean NOT NULL DEFAULT true,
+  paused boolean NOT NULL DEFAULT false,
+  paused_at timestamp with time zone,
+  paused_by uuid,
+  summary text,
+  summary_at timestamp with time zone,
+  heartbeat_at timestamp with time zone,
+  CONSTRAINT system_team_pkey PRIMARY KEY (id),
+  CONSTRAINT system_team_id_check CHECK (id),
+  CONSTRAINT system_team_summary_check CHECK (((summary IS NULL) OR (char_length(summary) <= 2000))),
+  CONSTRAINT system_team_paused_by_fkey FOREIGN KEY (paused_by) REFERENCES profiles(id) ON DELETE SET NULL
+);
+ALTER TABLE public.system_team ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "system team read by admin" ON public.system_team AS PERMISSIVE FOR SELECT TO public USING (is_admin(( SELECT auth.uid() AS uid)));
 
 CREATE TABLE public.topo_lines (
   id uuid NOT NULL DEFAULT gen_random_uuid(),

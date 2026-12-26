@@ -68,6 +68,8 @@ const cap = { fontSize: 11, fontWeight: 700, color: C.textMuted, letterSpacing: 
 const ago = (ms) => { if (ms == null) return "never"; const m = Math.max(0, (Date.now() - ms) / 60000); return m < 1 ? "under a minute ago" : m < 90 ? Math.round(m) + " min ago" : m < 48 * 60 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
 const clock = (iso) => { try { const d = new Date(iso); return d.toLocaleDateString(DLOCALE, { month: "short", day: "numeric" }) + ", " + d.toLocaleTimeString(DLOCALE, { hour: "numeric", minute: "2-digit" }); } catch (_e) { return String(iso || "").slice(0, 16); } };
 const names = (ids) => ids.map((id) => (MAP.parts.find((p) => p.id === id) || {}).label).filter(Boolean);
+// a long list of names, shortened: the chart marks every one of them
+const few = (list) => (list.length <= 6 ? list.join(", ") : list.slice(0, 5).join(", ") + " and " + (list.length - 5) + " more (marked on the chart)");
 const AGENT = { screens: "Screens agent", database: "Database agent", jobs: "Jobs agent", services: "Outside services agent", release: "Release agent" };
 
 function Dot({ col }) { return <span aria-hidden="true" style={{ flexShrink: 0, width: 8, height: 8, borderRadius: 4, background: col, display: "inline-block" }} />; }
@@ -81,6 +83,7 @@ function Incident({ inc, health, onPick }) {
     : waiting ? [C.amber, C.amberBg, "Waiting for you"] : [C.red, C.redBg, "The team is fixing this"];
   const hitIds = open && health ? Object.keys(reach(inc.part, health.graph.users)).filter((id) => health.status[id] && health.status[id].state === "hit") : [];
   const screens = names(hitIds.filter((id) => health.graph.byId[id].col === "screen")), between = names(hitIds.filter((id) => health.graph.byId[id].col !== "screen"));
+  const notBack = ((inc.steps || []).filter((x) => x && x.step === "take_back_failed").pop() || {}).note || "";
   const act = async (fn) => { setBusy(true); setErr(null); try { await fn(inc.id); } catch (e) { setErr(e.message || String(e)); } setBusy(false); };
   const stepLook = { done: [C.green, C.greenDim, C.greenBg], now: [C.blue, C.blue, C.blueBg], wait: [C.amber, C.amber, C.amberBg], todo: [C.textMuted, C.borderLight, "transparent"] };
   const part = health ? health.graph.byId[inc.part] : null;
@@ -92,7 +95,7 @@ function Incident({ inc, health, onPick }) {
     <p style={{ fontSize: 13, lineHeight: 1.5, color: C.textSub, margin: "8px 0 0", maxWidth: 900, overflowWrap: "anywhere" }}>{inc.detail}</p>
     <p style={{ fontSize: 13, lineHeight: 1.5, color: C.text, margin: "6px 0 0", maxWidth: 900 }}>
       Started in: {part ? <button className="rd-btn" style={{ minHeight: 0, padding: "2px 8px" }} onClick={() => onPick(inc.part)}>{part.label}</button> : inc.part}, handed to the {AGENT[inc.agent] || inc.agent}.
-      {open ? (screens.length ? " Screens affected: " + screens.join(", ") + "." : " No screen is affected.") + (between.length ? " On the way there: " + between.join(", ") + "." : "") : ""}
+      {open ? (screens.length ? " Screens affected: " + few(screens) + "." : " No screen is affected.") + (between.length ? " On the way there: " + few(between) + "." : "") : ""}
     </p>
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>{stepsOf(inc).map((s) => { const k = stepLook[s.state]; return (
       <div key={s.k} title={s.note || ""} style={{ flex: "1 1 120px", border: "1px solid " + k[1], background: k[2], borderRadius: 8, padding: "8px 10px" }}>
@@ -102,11 +105,11 @@ function Incident({ inc, health, onPick }) {
     {inc.review_verdict ? <p style={{ fontSize: 12.5, lineHeight: 1.5, color: C.textSub, margin: "10px 0 0", overflowWrap: "anywhere" }}><b style={{ color: inc.review_verdict === "agree" ? C.green : C.amber }}>Reviewer {inc.review_verdict === "agree" ? "agreed" : "blocked it"}.</b> {inc.review_note || ""}</p> : null}
     <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
       <span style={{ flex: "1 1 320px", fontSize: 12.5, lineHeight: 1.5, color: C.textSub, overflowWrap: "anywhere" }}>
-        {waiting ? (inc.owner_reason || "This fix waits for you.") : open ? "Nothing for you to do. The fix goes through the Reviewer and every check before it goes live." : inc.taken_back_at ? "Taken back " + clock(inc.taken_back_at) + "." : inc.take_back_at ? "Take-back asked " + clock(inc.take_back_at) + ". The team reverts it on its next run." : "Settled " + clock(inc.resolved_at) + "."}
+        {waiting ? (inc.owner_reason || "This fix waits for you.") : open ? "Nothing for you to do. The fix goes through the Reviewer and every check before it goes live." : inc.taken_back_at ? "Taken back " + clock(inc.taken_back_at) + "." : inc.take_back_at ? "Take-back asked " + clock(inc.take_back_at) + ". The team reverts it on its next run." : "Settled " + clock(inc.resolved_at) + "." + (notBack ? " It could not be taken back: " + notBack : "") + (inc.agent === "database" && inc.fix_url ? " A database change is undone with a new change, not a revert: ask for one." : "")}
       </span>
       {inc.fix_url ? <a className="rd-btn" href={safeHref(inc.fix_url)} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Read the fix</a> : null}
       {waiting ? <button className="rd-btn rd-ok" disabled={busy} onClick={() => act(approveSystemIncident)}>{busy ? "Approving…" : "Approve and apply"}</button> : null}
-      {!open && inc.fix_url && !inc.take_back_at && inc.state === "fixed" ? <button className="rd-btn" disabled={busy} onClick={() => act(takeBackSystemFix)}>{busy ? "Asking…" : "Take back"}</button> : null}
+      {!open && inc.fix_url && !inc.take_back_at && inc.state === "fixed" && inc.agent !== "database" ? <button className="rd-btn" disabled={busy} onClick={() => act(takeBackSystemFix)}>{busy ? "Asking…" : "Take back"}</button> : null}
     </div>
     {err ? <div role="alert" style={{ color: C.red, fontSize: 12.5, marginTop: 8 }}>That did not go through — {err}</div> : null}
   </section>;
@@ -266,8 +269,8 @@ export default function SystemMapSection() {
         </div>
         <div style={{ position: "relative", width: CHART_W, height: LAYOUT.height }}>
           <svg aria-hidden="true" width={CHART_W} height={LAYOUT.height} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", fill: "none" }}>
-            <path d={paths.faint || "M0 0"} stroke={C.borderLight} strokeWidth="1" opacity="0.45" />
-            <path d={paths.idle || "M0 0"} stroke={C.borderHi} strokeWidth="1" opacity="0.8" />
+            <path d={paths.faint || "M0 0"} stroke={C.textMuted} strokeWidth="1" opacity="0.07" />
+            <path d={paths.idle || "M0 0"} stroke={C.textMuted} strokeWidth="1" opacity="0.22" />
             <path d={paths.hot || "M0 0"} stroke={C.text} strokeWidth="1.75" />
             <path d={paths.bad || "M0 0"} stroke={C.amber} strokeWidth="2" />
           </svg>

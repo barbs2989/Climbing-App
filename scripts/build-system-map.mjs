@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+// (No #! line on purpose: both Vite configs import this file, and Vite's config bundler refuses one in an imported module.)
 // The Review desk's System map, worked out from the code. NOTHING IS STORED: the map is read off the files
 // wherever it is needed, so it cannot be out of date and no pull request has to regenerate a file.
 //

@@ -2,7 +2,7 @@ YOU ARE THE SCREENS AGENT. Yours: every screen of the app and the app code behin
 columns of the System map, and the app frame). Your problems come from what climbers' devices report: a crash, a
 read that fails, a save that fails.
 
-- Start with `npm run errors:read -- --hours 3`: it maps each report's stack back to a file and line through the
+- Start with `npm run errors:read -- --days 1`: it maps each report's stack back to a file and line through the
   build's source maps. The screen and the read named in the measured facts tell you which report is yours.
 - Read the code at that line and what calls it. Most faults of this kind are a value the code assumed was there
   (a row a failed read left out, a field older rows do not have), not a new feature gone wrong.

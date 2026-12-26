@@ -7,6 +7,8 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
 
 ## 1. What it does today
 
+- **The desk has a System map (owner, 2026-12-26; `review.html#system`, admin only).** Every part of the app on one chart in three columns (screens; app code and jobs; database and outside services) with the steps from code to live above it, and a line wherever one part needs another. A part where a problem STARTED is red, a part that only needs a broken part is amber (*Affected*), and tapping any part traces everything it needs and everything that needs it; the side panel lists both, what is tested about it and what devices reported in the last day. Above the chart: how many parts are working, each open problem with the steps of its fix (*Noticed, Cause found, Fix written, Reviewed, Checks, Live, Confirmed fixed*), **Approve and apply** on a fix that waits for the owner, **Read the fix**, **Take back** on one settled in the last day, **Pause the team**, and the manager's daily summary. The parts and lines are read off the code when the desk is built (`virtual:system-map`); the colours come from `lib/system-health.mjs` over what the agent team's manager wrote (`useSystemHealth`, refetched every minute). With no report from the manager in 20 minutes, or none ever, the page says so above everything and draws the parts untested: never a healthy chart from a failed or stale read. Everything about the map, the tests and the team: [docs/codebase/system-map.md](../codebase/system-map.md).
+
 - **Every field edit is held for review — on routes and, since 0319, on areas.** An area edit (About, Walk in, Walk-in time, Drive & park, Rock, Faces, Season; `lib/areaFields.js`) is a `contributions` row with `area_id` and no `route_id`; the same queue, approve/reject functions, notices and strikes apply. An approved AREA value is written to its `areas` column by `apply_approved_area_field` (there is no client overlay for area pages), and area rows get no confidence lock; since 0642 an approved ROUTE value is written to its `routes` column too (below), and the route page's overlay stays on top.
 - **The desk prints an area value as the app does (2026-12-16).** `areaValueLabel(field, value)` in `lib/areaFields.js` runs the field's own `fmt`: a held Season reads *Apr–May* (it read *4, 5*), elevation *6,500 ft*, walk-in time *45 min*, a parking pin its coordinates and name. `review/ReviewDesk.jsx` (`rowVal`) and `review/DeskSections.jsx` (`showFor`) use it for display only; the Edit value box and what an approval writes keep the stored shape.
 - **One sheet for every pencil on a route page (owner, 2026-12-16).** A climb's page shows facts that belong to its crag, wall or peak (season, facing, rock, the walk in, parking, elevation, the About text). Their pencils used to open the area page's editor: another title (*Suggest an edit*), a flat list of nine boxes, and none of the climb's fields. Now:
@@ -640,6 +642,10 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 | `ClimbMatch.jsx` | `onContribute` (submit + toast), the route memo's approved-only merge (`_contribFields`, `_pendingEdits`), `mergedNotifs` with notices |
 | `src/components/SuggestFix.tsx` | `SuggestFix`: the edit sheet, `FIELDS`, the "Awaiting review" line, the standing notice (moved out of RouteDetail.jsx, PR59) |
 | `RouteDetail.jsx` | `openFix`, which opens the edit sheet |
+| `review/SystemMapSection.jsx` | The desk's System map: the chart, the side panel, each problem's steps, Approve / Take back / Pause |
+| `lib/system-health.mjs` | `healthOf`, `errorsByPart`, `stepsOf`: what the chart colours and the manager decides from, one copy |
+| `lib/system-map-parts.mjs`, `scripts/build-system-map.mjs` | The map's parts, and `buildSystemMap()`, which reads the lines off the code |
+| `scripts/system-watch.mjs`, `scripts/system-incident.mjs`, `scripts/system-team/` | The agent team's manager, the tool its agents report with, and their briefs and models |
 | `review.html`, `review/main.jsx`, `review/ReviewDesk.jsx`, `vite.review.config.js` | The owner's standalone Review desk (its own build, written beside the app; the service worker leaves it alone) |
 | `scripts/review-queue-export.mjs`, `scripts/review-verdicts-write.mjs`, `.claude/workflows/review-flags-nightly.js` | The nightly AI checker: export → research + verify → write verdicts |
 | `supabase/migrations/0436_review_ai_verdicts.sql`, `scripts/oneoff/verify-0436-review-ai-verdicts-pglite.mjs` | The verdicts table (admin read, service-key write) and its RLS check |
@@ -683,6 +689,9 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 
 - **`contributions`** (0002 … 0307): `status` pending | approved | rejected, `review_note`,
   `reviewed_by/at`, **`applied_value`** (owner-edited value). Value cap 20000 characters.
+- **`system_checks`, `system_incidents`, `system_team`** (0694): the System map's health. Admin read; the
+  service key writes; the owner approves, takes back and pauses through `approve_system_incident`,
+  `take_back_system_fix` and `set_system_team_paused` (`is_owner()`). `app_errors` gained `screen` and `op`.
 - **`contribution_fields`**: form key → `routes` column, `is_prose`, `is_gear`, `label`. Static;
   76 rows; public read.
 - **`route_field_confidence`**: overrides only (`route_id`, `field`, `level`, `reason`, `set_by`).
@@ -709,7 +718,8 @@ Deferred by the owner (2026-10-15): CAPTCHA on sign-up.
 
 `check:contrib-field-columns` (the DB field list = the form), `check:contrib-fields`,
 `check:contrib-shapes`, `check:consensus-clustering` (clusters now serve the queue),
-`check:correction-readers`, `check:rls`, `check:function-columns`, `check:migration-replay`.
+`check:correction-readers`, `check:rls`, `check:function-columns`, `check:migration-replay`,
+`check:system-map` (everything in the app is on the System map; the agent team's rules).
 
 ## 7. Last significant change
 

@@ -48,6 +48,8 @@ WHAT YOU NEVER DO
   one exception, and it only moves this problem's own row).
 - Force-push, push to main, delete or edit another session's branch or worktree, change a secret or an .env file.
 - Start other background sessions, or change a scheduled job other than the one your problem is about.
+- Find out WHO sent an error report. No user ids, names or emails from app_errors or anywhere else: you do not
+  need them to fix a fault, and the Privacy Policy tells climbers the AI is not given them.
 - Heavy database reads. Diagnose with one-row reads through scripts/lib/supabase-env.mjs; anything larger goes
   through ~/dev/db-throttle/dbslot.mjs, as CLAUDE.md says.
 

@@ -101,6 +101,10 @@ export function fingerprintOf(kind, part, message) {
 // declares, one lowercase verb, a file name. Anything else is left out (the database drops most of it already, 0694).
 const cleanOp = (e) => (e.kind === "read" ? (MAP.queryKeys[e.op] ? e.op : null) : /^[a-z]{1,20}$/.test(e.op || "") ? e.op : null);
 const cleanBuild = (b) => (/^[A-Za-z0-9_.-]{1,80}$/.test(b || "") ? b : null);
+/** The device's own words, as an agent may see them: 300 characters, and nothing that names a person. A database
+ *  error can quote what a climber typed ('invalid input syntax for type date: "..."'), so emails, ids and long
+ *  numbers are taken out. The names of fields and tables, which are the clue, stay. */
+export const redact = (m) => String(m || "").replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[email]").replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, "[id]").replace(/\+?\d[\d\s().-]{6,}\d/g, "[number]").slice(0, 300);
 /** Device reports of the last hour -> the faults worth an incident. `liveBuilds`: null = unknown, accept any build. */
 export function errorProblems(errors, liveBuilds) {
   /** @type {Record<string, any>} */ const by = {};
@@ -152,6 +156,8 @@ if (args.includes("--selftest")) {
   must(rootParts(["c_crews", "t_crews"], []).join() === "t_crews", "code that fails because its table fails is not the root");
   must(rootParts(["s_home"], ["c_logs"]).length === 0, "a screen whose data part already has a problem gets none of its own");
   must(rootParts(["o_weather", "t_logs"], []).length === 2, "two unrelated faults are two roots");
+  must(redact('invalid input syntax for type uuid: "3f2b8c1e-aaaa-4bbb-8ccc-1234567890ab" for sam@example.com, call 206 555 0100') === 'invalid input syntax for type uuid: "[id]" for [email], call [number]', "an email, an id and a phone number are taken out of what an agent reads");
+  must(redact("Cannot read properties of undefined (reading 'dates')") === "Cannot read properties of undefined (reading 'dates')", "the name of the field that broke stays");
   const roles = ["screens", "database", "jobs", "services", "release", "reviewer"];
   must(roles.every((r) => CFG.agents[r] && MODEL_RANK.includes(CFG.agents[r].model) && EFFORT_RANK.includes(CFG.agents[r].effort) && CFG.agents[r].why), "every agent has a model, an effort and the reason for them");
   must(new Set(MAP.parts.map((p) => p.agent)).size === 5 && MAP.parts.every((p) => roles.includes(p.agent)), "every part of the map belongs to one of the five specialists");
@@ -529,7 +535,7 @@ for (const pr of errorProblems(errors, liveBuilds)) {
   const p = G.byId[pr.part], what = pr.kind === "read" ? "A read is failing" : pr.kind === "save" ? "A save is failing" : "A crash";
   const inc = await openIncident({ fingerprint: pr.fingerprint, part: pr.part, title: (what + " on " + p.label).slice(0, 160),
     detail: `${pr.count} report${pr.count === 1 ? "" : "s"} from ${pr.people.size} ${pr.people.size === 1 ? "climber" : "climbers"} between ${pr.first.slice(11, 16)} and ${pr.last.slice(11, 16)} UTC, on build ${cleanBuild(pr.sample.build) || "unknown"}.` + (pr.ops.size ? " It names: " + [...pr.ops].join(", ") + "." : "") + " The device’s own words are kept with the problem and are shown to the agent as information only.",
-    evidence: { kind: pr.kind, count: pr.count, people: pr.people.size, build: cleanBuild(pr.sample.build), screens: [...pr.screens], ops: [...pr.ops], first: pr.first, last: pr.last, untrusted: String(pr.sample.message).slice(0, 300) },
+    evidence: { kind: pr.kind, count: pr.count, people: pr.people.size, build: cleanBuild(pr.sample.build), screens: [...pr.screens], ops: [...pr.ops], first: pr.first, last: pr.last, untrusted: redact(pr.sample.message) },
     owner: pr.owner ? "Only one climber’s device has reported this, so the team has not started on its own. Approve to have the " + ROLE[p.agent] + " look into it." : null });
   if (inc) incidents.push(inc);
 }
