@@ -13,6 +13,7 @@ import { useRef, useEffect } from "react";
 import { C } from "../ClimbMatchCore.jsx";
 import { FONT_MONO } from "./fonts.js";
 import { boxZoom } from "./wideLayout.js";
+import { FONT_DISPLAY } from "./fonts.js";
 
 const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
 // The direction the wind blows FROM, as 16-point compass text; null when there is no direction.

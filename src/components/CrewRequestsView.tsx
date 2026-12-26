@@ -16,6 +16,7 @@ import { BTN_GO, BTN_QUIET, BTN_GOES } from "../../lib/buttonStyles.js";
 import { rsvpGroupEvent, declineGroupEventInvite } from "../../lib/db";
 import { patchQueries } from "../../lib/queryClientRef";
 import type { ReactNode } from "react";
+import { FONT_DISPLAY } from "../../lib/fonts.js";
 
 type CrewRequestsViewId = string | number;
 /** A climber as a request names them: a seed climber (integer id) or a real profile (uuid). */

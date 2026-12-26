@@ -1,6 +1,7 @@
 import { noteBox } from "../../lib/accents.js";
 import { paceBandOf } from "../../lib/paceBands.js";
 import { C, uRateN, uRateUnit } from "../../ClimbMatchCore.jsx";
+import { FONT_DISPLAY } from "../../lib/fonts.js";
 
 export interface SpeedProfileProps {
   /** Whose pace: `hikingSpeedFtHr` in ft/hr as stored. */

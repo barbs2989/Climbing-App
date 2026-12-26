@@ -15,6 +15,7 @@ import AreaRowArrow from "./AreaRowArrow.tsx";
 import SearchModeHint, { AREAS_PLACEHOLDER, ROUTES_PLACEHOLDER, RoutesInsteadHint, AreasInsteadHint } from "./SearchModeHint.tsx";
 import type { RouteRowRoute } from "./RouteRow.tsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
+import { FONT_DISPLAY } from "../../lib/fonts.js";
 
 /** Climbs one search lists; a full list says there may be more. */
 const ROUTE_HITS = 40;
