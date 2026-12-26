@@ -114,20 +114,20 @@ export default function TrailheadCard({route,onEdit}: TrailheadCardProps){
   /* NOTHING AT ALL is known about the start on most peak and ice climbs (about 9,000). The card used to title itself
      "Location on file" over "No trailhead coordinates on file yet". */
   const nothing=!name&&!hasCoord&&!dir&&!facts.length;
-  const thLink: CSSProperties={flex:"1 1 0",display:"flex",alignItems:"center",justifyContent:"center",boxSizing:"border-box",minHeight:44,padding:"8px 12px",borderRadius:8,border:"1px solid "+C.greenDim,background:C.greenBg,color:C.green,fontSize:12.5,fontWeight:700,textDecoration:"none",whiteSpace:"nowrap"};
+  const thLink: CSSProperties={flex:"1 1 0",display:"flex",alignItems:"center",justifyContent:"center",boxSizing:"border-box",minHeight:44,padding:"8px 12px",borderRadius:8,border:"1px solid "+C.greenDim,background:C.greenBg,color:C.green,fontSize:13,fontWeight:700,textDecoration:"none",whiteSpace:"nowrap"};
   return <div style={{background:C.surface,borderRadius:12,padding:"12px 16px",border:"1px solid "+C.border,marginTop:12,marginBottom:12}}>
-    <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8,marginBottom:10}}>
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8,marginBottom:12}}>
       <div style={{display:"flex",gap:8,minWidth:0,alignItems:"flex-start"}}>
         <span aria-hidden="true" style={{color:WP_STYLE.Trailhead.color,lineHeight:1.35,flexShrink:0,paddingTop:2}}><WpIcon t="Trailhead" size={15}/></span>
         <div style={{minWidth:0}}>
           <div style={{...SUB_LABEL,marginBottom:2}}>TRAILHEAD</div>
-          <div style={{fontSize:13.5,fontWeight:700,color:C.text,lineHeight:1.4,wordBreak:"break-word"}}>{name||(hasCoord?"Location on file":nothing?"Not on file yet":"Name not on file yet")}</div>
+          <div style={{fontSize:14,fontWeight:700,color:C.text,lineHeight:1.4,wordBreak:"break-word"}}>{name||(hasCoord?"Location on file":nothing?"Not on file yet":"Name not on file yet")}</div>
         </div>
       </div>
       {onEdit?<EditIconButton onClick={onEdit} title="Edit trailhead and approach"/>:null}
     </div>
-    {(dir&&!dup)?<div style={{fontSize:12.5,color:C.textSub,lineHeight:1.55,marginBottom:12}}>{_dirIsOther?<span style={{color:C.textMuted}}>{"Directions on file describe a different start \u2014 "+al.trailhead+": "}</span>:null}{dir}</div>:null}
-    {facts.length?<dl style={{margin:"0 0 12px",padding:0}}>{facts.map(function(f,i){return <div key={f[0]} style={{display:"flex",gap:12,padding:"8px 0",borderTop:i?"1px solid "+C.borderLight:"none"}}><dt style={{...SUB_LABEL,flex:"0 0 92px",margin:0,lineHeight:1.5}}>{f[0]}</dt><dd style={{margin:0,flex:1,minWidth:0,fontSize:12.5,color:C.text,lineHeight:1.5,overflowWrap:"anywhere"}}>{f[1]}</dd></div>;})}</dl>:null}
+    {(dir&&!dup)?<div style={{fontSize:13,color:C.textSub,lineHeight:1.55,marginBottom:12}}>{_dirIsOther?<span style={{color:C.textMuted}}>{"Directions on file describe a different start \u2014 "+al.trailhead+": "}</span>:null}{dir}</div>:null}
+    {facts.length?<dl style={{margin:"0 0 12px",padding:0}}>{facts.map(function(f,i){return <div key={f[0]} style={{display:"flex",gap:12,padding:"8px 0",borderTop:i?"1px solid "+C.borderLight:"none"}}><dt style={{...SUB_LABEL,flex:"0 0 92px",margin:0,lineHeight:1.5}}>{f[0]}</dt><dd style={{margin:0,flex:1,minWidth:0,fontSize:13,color:C.text,lineHeight:1.5,overflowWrap:"anywhere"}}>{f[1]}</dd></div>;})}</dl>:null}
     {/* THE COORDINATES GET THEIR OWN ROW, the two maps apps the row under it (owner note, 2026-10-25:
         "Directions to trailhead box doesn't have proper spacing"). With Apple Maps added beside Google
         Maps (#2831) the three controls shared one line, and at 390px the coordinate shrank to
@@ -137,6 +137,6 @@ export default function TrailheadCard({route,onEdit}: TrailheadCardProps){
     <div style={{display:"flex",gap:8,marginTop:8}}>
       <a href={safeHref("https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+lat+","+lng)} target="_blank" rel="noreferrer" aria-label="Driving directions to the trailhead in Google Maps" style={thLink}>Google Maps</a>
       <a href={safeHref("https://maps.apple.com/?dirflg=d&daddr="+lat+","+lng)} target="_blank" rel="noreferrer" aria-label="Driving directions to the trailhead in Apple Maps" style={thLink}>Apple Maps</a>
-    </div></>:<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.45}}>{nothing?"Nobody has written down where this climb starts yet.":"No trailhead coordinates on file yet."}{nothing&&onEdit?<button onClick={onEdit} style={{display:"block",minHeight:44,border:"none",background:"none",padding:0,color:C.blue,fontSize:12.5,fontWeight:700,cursor:"pointer"}}>Add the trailhead</button>:null}</div>}
+    </div></>:<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45}}>{nothing?"Nobody has written down where this climb starts yet.":"No trailhead coordinates on file yet."}{nothing&&onEdit?<button onClick={onEdit} style={{display:"block",minHeight:44,border:"none",background:"none",padding:0,color:C.blue,fontSize:13,fontWeight:700,cursor:"pointer"}}>Add the trailhead</button>:null}</div>}
   </div>;
 }

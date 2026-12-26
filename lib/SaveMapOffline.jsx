@@ -79,7 +79,7 @@ function savedMessage(res) {
   return "Saved on this device — the way in and this page open with no signal." + pics;
 }
 
-const btn = { padding: "7px 12px", borderRadius: 9, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 12.5, fontWeight: 700, cursor: "pointer", minHeight: 36 };
+const btn = { padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 13, fontWeight: 700, cursor: "pointer", minHeight: 36 };
 
 /* `extra` rides in the same row, after the save controls — the desktop rail puts Draw approach there. */
 /* `lead` is the route's Download GPX button: it comes first in this row, so the ways to take the map away sit side by side (owner, 2026-11-13). */
@@ -102,13 +102,13 @@ export function SaveMapOffline({ routeId, notify, lead, extra }) {
   if (info === undefined) return lead || extra ? <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 8 }}>{lead || null}{extra || null}</div> : null;
   const note = info ? mapNote(info) : "";
   // Beside Draw approach in the 300px desktop rail, both buttons have to fit one row.
-  const saveBtn = extra ? { ...btn, padding: "7px 8px", fontSize: 12, whiteSpace: "nowrap", flex: "1 1 auto" } : btn;
+  const saveBtn = extra ? { ...btn, padding: "8px 8px", fontSize: 12, whiteSpace: "nowrap", flex: "1 1 auto" } : btn;
   return <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
     {lead || null}
-    {busy ? <span role="status" style={{ fontSize: 12.5, color: C.textSub, fontWeight: 600 }}>{"Saving… " + (prog && prog.total ? Math.round(100 * prog.done / prog.total) + "%" : "")}</span>
+    {busy ? <span role="status" style={{ fontSize: 13, color: C.textSub, fontWeight: 600 }}>{"Saving… " + (prog && prog.total ? Math.round(100 * prog.done / prog.total) + "%" : "")}</span>
       : info ? <>
         {/* In the 300px rail (`extra`) the status takes its own line: beside Remove and Draw approach it was squeezed to one word a line. */}
-        <span style={{ fontSize: 12.5, color: note ? C.amber : C.green, fontWeight: 700, flex: extra ? "1 1 100%" : 1, minWidth: 0 }}>{note ? "Saved offline · " + note : "✓ Saved offline · " + savedAgo(info.updatedAt)}</span>
+        <span style={{ fontSize: 13, color: note ? C.amber : C.green, fontWeight: 700, flex: extra ? "1 1 100%" : 1, minWidth: 0 }}>{note ? "Saved offline · " + note : "✓ Saved offline · " + savedAgo(info.updatedAt)}</span>
         {note ? <button onClick={save} aria-label="Retry saving the map" style={btn}>Retry</button> : null}
         <button onClick={remove} aria-label="Remove this saved climb from this device" style={{ ...btn, color: C.textSub }}>Remove</button>
       </>
@@ -132,9 +132,9 @@ export function SavedRouteMaps({ onOpen, notify, card }) {
   const rowsQ = useRoutesByIds(metas.map(function (m) { return m.id; }));
   const say = function (m) { if (notify) notify(m); };
   const head = function (n) { const t = "Saved offline" + (n ? " · " + n : ""); return card ? <MeH>{t}</MeH> : <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.5, textTransform: "uppercase", color: C.label, marginBottom: 8 }}>{t}</div>; };
-  const box = { background: C.surface, border: "1px solid " + C.border, borderRadius: 13, padding: "12px 13px", fontSize: 13, lineHeight: 1.5 };
-  if (metaQ.isError) return card ? <section aria-label="Saved offline" style={{ marginBottom: 14 }}>{head(0)}<div style={{ ...box, color: C.amber }}>{"Couldn’t read what is saved on this device — this is not an empty list. Close and reopen the app and try again."}</div></section> : null;
-  if (!metas.length) return card && !metaQ.isLoading ? <section aria-label="Saved offline" style={{ marginBottom: 14 }}>{head(0)}<div style={{ ...box, color: C.textMuted }}>{tx("Nothing saved offline yet — open a climb and tap")} <b style={{ color: C.amber }}>Save offline</b> under its map. The page then opens with no service.</div></section> : null;
+  const box = { background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", fontSize: 13, lineHeight: 1.5 };
+  if (metaQ.isError) return card ? <section aria-label="Saved offline" style={{ marginBottom: 16 }}>{head(0)}<div style={{ ...box, color: C.amber }}>{"Couldn’t read what is saved on this device — this is not an empty list. Close and reopen the app and try again."}</div></section> : null;
+  if (!metas.length) return card && !metaQ.isLoading ? <section aria-label="Saved offline" style={{ marginBottom: 16 }}>{head(0)}<div style={{ ...box, color: C.textMuted }}>{tx("Nothing saved offline yet — open a climb and tap")} <b style={{ color: C.amber }}>Save offline</b> under its map. The page then opens with no service.</div></section> : null;
   const byId = {}; (rowsQ.data || []).forEach(function (r) { byId[r.id] = r; });
   const done = function () { qc.invalidateQueries({ queryKey: ["pack-meta"] }); };
   const remove = function (id) {
@@ -146,7 +146,7 @@ export function SavedRouteMaps({ onOpen, notify, card }) {
     packRouteWithSnapshot(id).then(function (res) { say(savedMessage(res)); }, function (e) { say("Couldn’t update this climb — " + ((e && e.message) || "check your connection") + ". The copy already saved is still here."); })
       .finally(function () { setBusyId(null); done(); });
   };
-  return <section aria-label="Saved offline" style={card ? { marginBottom: 14 } : { marginTop: 18 }}>
+  return <section aria-label="Saved offline" style={card ? { marginBottom: 16 } : { marginTop: 16 }}>
     {head(metas.length)}
     {metas.map(function (m) {
       const r = byId[m.id];
@@ -157,14 +157,14 @@ export function SavedRouteMaps({ onOpen, notify, card }) {
         <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 12px", background: C.card, border: "1px solid " + C.border, borderRadius: 12 }}>
           <button onClick={function () { if (r && onOpen) onOpen(dbRouteToCamel(r)); }} disabled={!r} style={{ flex: 1, minWidth: 0, textAlign: "left", background: "none", border: "none", padding: 0, cursor: r ? "pointer" : "default", color: C.text }}>
             <div style={{ fontSize: 14, fontWeight: 700, overflowWrap: "anywhere" }}>{name}</div>
-            {where ? <div style={{ fontSize: 11.5, color: C.textSub, overflowWrap: "anywhere" }}>{where}</div> : null}
-            <div style={{ fontSize: 11.5, color: note ? C.amber : C.textMuted }}>{"Saved " + savedAgo(m.updatedAt) + (note ? " · " + note : " · with its map")}</div>
-            {pics ? <div style={{ fontSize: 11.5, color: C.textMuted }}>{pics}</div> : null}
+            {where ? <div style={{ fontSize: 12, color: C.textSub, overflowWrap: "anywhere" }}>{where}</div> : null}
+            <div style={{ fontSize: 12, color: note ? C.amber : C.textMuted }}>{"Saved " + savedAgo(m.updatedAt) + (note ? " · " + note : " · with its map")}</div>
+            {pics ? <div style={{ fontSize: 12, color: C.textMuted }}>{pics}</div> : null}
           </button>
           <button onClick={function () { update(m.id); }} disabled={!!busyId} aria-label={(busy ? "Updating " : "Update the saved copy of ") + name} style={{ ...btn, color: busyId && !busy ? C.textMuted : C.blue, flexShrink: 0 }}>{busy ? "Updating…" : "Update"}</button>
         </div>
       </SwipeRow>;
     })}
-    {wide ? null : <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2 }}>Swipe a climb left to remove it from this device.</div>}
+    {wide ? null : <div style={{ fontSize: 12, color: C.textMuted, marginTop: 2 }}>Swipe a climb left to remove it from this device.</div>}
   </section>;
 }

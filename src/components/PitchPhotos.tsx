@@ -13,7 +13,7 @@ export interface PitchPhotosProps {
 /** A pitch's photos and its Add a photo of this pitch button (several at once). Reads `C` at render time. Moved verbatim from RouteDetail.jsx; only the types were added. */
 export default function PitchPhotos({items,onAdd}: PitchPhotosProps){
   const [busy,setBusy]=useState(false);const inp=useRef<HTMLInputElement>(null);
-  return <div style={{marginBottom:9}}>
+  return <div style={{marginBottom:8}}>
     {items.length?<PhotoRow items={items} w={160} h={108}/>:null}
     {onAdd?<div style={{marginTop:items.length?8:0}}>
       <button disabled={busy} onClick={function(){if(inp.current)inp.current.click();}} style={{...BTN_SM,background:C.surface,color:C.blue,border:"1px solid "+C.border,display:"inline-flex",alignItems:"center",gap:8,opacity:busy?0.6:1,cursor:busy?"default":"pointer"}}><ActionIcon name="camera" size={14} color={C.blue}/>{busy?"Adding…":(items.length?"Add another photo of this pitch":"Add a photo of this pitch")}</button>

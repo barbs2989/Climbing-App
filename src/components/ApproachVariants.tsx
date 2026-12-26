@@ -37,6 +37,8 @@ export interface ApproachVariantsProps {
   onEdit?: (() => void) | null;
   /** Opens the editor at the long-form paragraph. */
   onEditProse?: (() => void) | null;
+  /** The edit sheet offers ways in on this route (lib/fieldScope.js): the main card then lists what it lacks as add buttons. */
+  canAdd?: boolean;
 }
 
 /* APPROACH — ONE section, holding every way in. It used to be two: "APPROACHES · N ways in"
@@ -63,7 +65,7 @@ export interface ApproachVariantsProps {
    answer to "how do I know I'm at the start of the climbing", which is the question that actually
    gets parties lost, and burying it mid-paragraph is exactly how it got lost before.
    Moved verbatim from RouteDetail.jsx; only the types were added. */
-export default function ApproachVariants({route,noHead,onEdit,onEditProse}: ApproachVariantsProps){
+export default function ApproachVariants({route,noHead,onEdit,onEditProse,canAdd}: ApproachVariantsProps){
   const vars=Array.isArray(route.approachVariants)?route.approachVariants.filter(Boolean):[];
   const prose=route.approach?String(route.approach):"";
   if(!vars.length&&!prose)return null;
@@ -95,35 +97,40 @@ export default function ApproachVariants({route,noHead,onEdit,onEditProse}: Appr
     const facts=[hrsTxt,distTxt,gainTxt].filter(Boolean);
     const crossing=approachHasCrossing(haz);
     const why=v.primary!==true&&marked&&vars.length>1?String(v.whyThisWay||"").trim():"";
+    const lacks=[hrsTxt?null:"Time",v.baseFinding?null:"Finding the base",haz.length?null:"Hazards on the way in"].filter((x): x is string=>!!x);
     const badge=v.primary===true&&marked&&vars.length>1;/* the primary card, not the first one: with a way in picked, the picked card leads and must not inherit MOST USED */
     return <div key={i} data-approach-card={main?"main":"other"} style={{background:C.card,border:"1px solid "+(badge?C.greenDim:C.border),borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
-      {seasonFull?<div data-approach-window="1" style={{fontSize:12.5,fontWeight:700,color:C.onSolid,background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:12,padding:"8px 12px",lineHeight:1.5,marginBottom:9,overflowWrap:"anywhere"}}>{seasonFull}</div>:null}
+      {seasonFull?<div data-approach-window="1" style={{fontSize:13,fontWeight:700,color:C.onSolid,background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:12,padding:"8px 12px",lineHeight:1.5,marginBottom:8,overflowWrap:"anywhere"}}>{seasonFull}</div>:null}
       {badge?<div style={{fontSize:9.5,fontWeight:800,color:C.green,textTransform:"uppercase",letterSpacing:0.5,marginBottom:2}}>Most used</div>:null}
-      {vars.length?<div style={{fontSize:13.5,fontWeight:800,color:C.text,wordBreak:"break-word",marginBottom:6}}>{v.name||("Approach "+(i+1))}</div>:null}
+      {vars.length?<div style={{fontSize:14,fontWeight:800,color:C.text,wordBreak:"break-word",marginBottom:8}}>{v.name||("Approach "+(i+1))}</div>:null}
       {why?<div data-approach-why="1" style={{...noteBox(C.blue,C.surface),marginBottom:8}}>
         <div style={{fontSize:9.5,fontWeight:800,color:C.blue,textTransform:"uppercase",letterSpacing:0.5,marginBottom:2}}>Why go this way</div>
-        <div style={{fontSize:12.5,color:C.text,lineHeight:1.55}}>{why}</div>
+        <div style={{fontSize:13,color:C.text,lineHeight:1.55}}>{why}</div>
       </div>:null}
-      {facts.length||crossing?<div style={{display:"flex",flexWrap:"wrap",gap:12,alignItems:"center",marginBottom:7}}>{facts.map((f,fi)=><span key={fi} style={{fontSize:11.5,color:C.textSub}}>{f}</span>)}{crossing?<span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:11,fontWeight:700,color:C.amber,background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:20,padding:"1px 8px"}}><ActionIcon name="alert" size={11} color={C.amber}/>Stream crossing</span>:null}</div>:null}
-      {v.notes?renderProse(v.notes,{fontSize:12.5,color:C.textSub,lineHeight:1.6}):null}
+      {facts.length||crossing?<div style={{display:"flex",flexWrap:"wrap",gap:12,alignItems:"center",marginBottom:8}}>{facts.map((f,fi)=><span key={fi} style={{fontSize:12,color:C.textSub}}>{f}</span>)}{crossing?<span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:11,fontWeight:700,color:C.amber,background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:20,padding:"1px 8px"}}><ActionIcon name="alert" size={11} color={C.amber}/>Stream crossing</span>:null}</div>:null}
+      {v.notes?renderProse(v.notes,{fontSize:13,color:C.textSub,lineHeight:1.6}):null}
       {/* The full account renders IN FULL, never behind a "read more": check:field-renders proves
           this column reaches a screen by server-rendering the page, and a collapsed paragraph is
           not in that markup. It is labelled only when a summary sits above it. */}
-      {i===proseIdx&&prose?<div style={{marginTop:v.notes?9:0}}>
+      {i===proseIdx&&prose?<div style={{marginTop:v.notes?8:0}}>
         {v.notes?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:4}}><div style={{fontSize:9.5,fontWeight:800,color:C.label,textTransform:"uppercase",letterSpacing:0.5}}>Full description</div>{onEditProse&&!(route._approach&&route._approach.lentProse)/* a paragraph lent by the route this way in follows is edited on that route's page; the pencil would open a different text */?<EditIconButton onClick={onEditProse} title="Edit the full approach description"/>:null}</div>:null}
         {renderProse(prose,{fontSize:13,color:C.textSub,lineHeight:1.7})}
       </div>:null}
-      {v.baseFinding?<div style={{marginTop:7,background:C.greenBg,border:"1px solid "+C.greenDim,borderRadius:8,padding:"8px 12px"}}>
+      {v.baseFinding?<div style={{marginTop:8,background:C.greenBg,border:"1px solid "+C.greenDim,borderRadius:8,padding:"8px 12px"}}>
         <div style={{fontSize:9.5,fontWeight:800,color:C.green,textTransform:"uppercase",letterSpacing:0.5,marginBottom:3}}>Finding the base of the climbing</div>
-        {renderProse(v.baseFinding,{fontSize:12.5,color:C.text,lineHeight:1.55})}
+        {renderProse(v.baseFinding,{fontSize:13,color:C.text,lineHeight:1.55})}
       </div>:null}
-      {haz.length?<div style={{marginTop:7,display:"flex",flexDirection:"column",gap:4}}>{haz.map((h,hi)=><div key={hi} style={{display:"flex",gap:8,alignItems:"flex-start",background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:8,padding:"4px 8px"}}><span style={{flexShrink:0,marginTop:1}}><ActionIcon name="alert" size={12} color={C.amber}/></span><span style={{fontSize:11.5,color:C.text,lineHeight:1.45}}>{h}</span></div>)}</div>:null}
+      {haz.length?<div style={{marginTop:8,display:"flex",flexDirection:"column",gap:4}}>{haz.map((h,hi)=><div key={hi} style={{display:"flex",gap:8,alignItems:"flex-start",background:C.amberBg,border:"1px solid "+C.amber+"55",borderRadius:8,padding:"4px 8px"}}><span style={{flexShrink:0,marginTop:1}}><ActionIcon name="alert" size={12} color={C.amber}/></span><span style={{fontSize:12,color:C.text,lineHeight:1.45}}>{h}</span></div>)}</div>:null}
+      {/* WHAT THIS CARD LACKS, as add buttons (owner note 2026-12-25: "when we don't have data ... we still need to show the
+          sections so users can add the missing info"). The card drew only what was stored, so a way in with no time
+          and no word on finding the start looked complete. Same line TECHNICAL STATS ends with; main card only. */}
+      {main&&canAdd&&onEdit&&lacks.length?<div data-approach-lacks="1" style={{marginTop:8,display:"flex",flexWrap:"wrap",alignItems:"center",gap:8}}><span style={{fontSize:12,color:C.textMuted}}>Not on file yet</span>{lacks.map(l=><button key={l} onClick={onEdit} style={{border:"1px solid "+C.border,background:"none",color:C.blue,fontSize:12,fontWeight:700,borderRadius:20,padding:"3px 12px",cursor:"pointer"}}>{"+ "+l}</button>)}</div>:null}
     </div>;
   };
   const editFn=vars.length?onEdit:onEditProse;
   return <div style={{marginBottom:12}}>
     {noHead?null:<SL action={editFn?<EditIconButton onClick={editFn} title={vars.length?"Edit the approaches":"Edit approach information"}/>:null} wp="Approach">APPROACH</SL>}
-    {vars.length>1?<div style={{fontSize:11.5,color:C.textMuted,lineHeight:1.5,margin:"-4px 0 9px"}}>{vars.length+" ways in."+(marked?" Most parties take the one marked Most used"+(vars.every(v=>v.primary===true||String(v.whyThisWay||"").trim())?"; each other one says when to take it instead.":"."):" Read the season window on each before you pick.")}</div>:null}
+    {vars.length>1?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.5,margin:"-4px 0 8px"}}>{vars.length+" ways in."+(marked?" Most parties take the one marked Most used"+(vars.every(v=>v.primary===true||String(v.whyThisWay||"").trim())?"; each other one says when to take it instead.":"."):" Read the season window on each before you pick.")}</div>:null}
     {order.map((i,k)=>card(i<0?{}:vars[i],i<0?-1:i,k===0))}
   </div>;
 }

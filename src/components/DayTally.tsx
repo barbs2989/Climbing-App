@@ -23,7 +23,7 @@ export default function DayTally({ total, filled, mine, full }: DayTallyProps) {
   const on = Math.min(Math.max(0, filled), n);
   const still = typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
-    <div aria-hidden="true" style={{ display: "flex", gap: 4, marginTop: 9 }}>
+    <div aria-hidden="true" style={{ display: "flex", gap: 4, marginTop: 8 }}>
       {Array.from({ length: n }, (_x, i) => {
         const lit = i < on;
         const bg = !lit ? "transparent" : full ? C.green : mine && i === 0 ? C.brand : C.textSub;

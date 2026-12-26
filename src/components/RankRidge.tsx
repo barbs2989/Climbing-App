@@ -77,7 +77,7 @@ export default function RankRidge({ C, peaks, myRank, boardN, redrawKey }: RankR
            between two summits (88 of 320), so two never share a column, and it grows upward from its summit. */
         <div key={i} style={{ position: "absolute", left: (s.x / RIDGE_W) * 100 + "%", bottom: ((RIDGE_H - s.y) / RIDGE_H) * 100 + "%", transform: "translate(-50%,-9px)", width: "27.5%", textAlign: "center", lineHeight: 1.2 }}>
           <div style={{ fontSize: 12, fontWeight: 700, color: s.p.isMe ? C.brand : C.text, overflowWrap: "anywhere" }}>{s.p.isMe ? "You" : s.p.name}</div>
-          <div style={{ fontSize: 10.5, color: C.textSub, fontFamily: FONT_MONO, overflowWrap: "anywhere" }}>{s.p.value}</div>
+          <div style={{ fontSize: 11, color: C.textSub, fontFamily: FONT_MONO, overflowWrap: "anywhere" }}>{s.p.value}</div>
         </div>
       ))}
     </div>

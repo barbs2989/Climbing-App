@@ -53,6 +53,6 @@ export default function AccessFold({summary,onEdit,children}: AccessFoldProps){c
         <FoldPill open={open}/>
       </div>
     </div>
-    <div hidden={!open} style={{marginTop:9}}>{children}</div>
+    <div hidden={!open} style={{marginTop:8}}>{children}</div>
   </div>;
 }

@@ -79,7 +79,7 @@ export default function AlpineConditionsCard({ route, mtn, calc, activity, repor
       {kind !== "waterfall" && kind !== "cragmixed" ? <div style={{ marginTop: ROUTE_GAP, marginBottom: ROUTE_GAP }}><StreamsSection pt={pt} base={trailhead} /></div> : null}
       <OutcomesSection activity={activity} />
       <ReportFreshness activity={activity} unavailable={reportsUnavailable} />
-      <div style={{ marginTop: 14 }}><SeasonSection pt={pt} /></div>
+      <div style={{ marginTop: 16 }}><SeasonSection pt={pt} /></div>
     </div> : null}
     {seasonEl ? <div style={{ marginTop: ROUTE_GAP }}>{seasonEl}</div> : null}
   </div>;

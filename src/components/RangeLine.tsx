@@ -53,12 +53,12 @@ export default function RangeLine({ route, sum, days, dayI, dayName }: RangeLine
   const week = days.map(function (d) { return limitDay(limitReads(p.mtn, scope, d.facts)); });
   const names = function (s: string) { return week.map(function (w, i) { return w === s ? dayName(days[i] as never, i) : ""; }).filter(Boolean).join(", "); };
   const fits = names("in"), unsure = names("unknown");
-  return <div style={{ marginBottom: 10 }}>
+  return <div style={{ marginBottom: 12 }}>
     {text || reads.length ? <div style={{ fontSize: 12, fontWeight: 800, color: C.text, marginBottom: 4 }}>{"Your " + name + " conditions"}</div> : null}
-    {text ? <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginBottom: 4 }}>{text}</div> : null}
-    {reads.map(function (x: Read) { return <div key={x.key} style={{ display: "flex", gap: 8, fontSize: 12.5, color: C.textSub, lineHeight: 1.5, marginBottom: 2 }}><b style={{ flex: "0 0 66px", color: C.text }}>{STATE[x.state]}</b>{" "}<span style={{ minWidth: 0 }}>{limitName(x.key, scope) + ": " + said(x)}</span></div>; })}
+    {text ? <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, marginBottom: 4 }}>{text}</div> : null}
+    {reads.map(function (x: Read) { return <div key={x.key} style={{ display: "flex", gap: 8, fontSize: 13, color: C.textSub, lineHeight: 1.5, marginBottom: 2 }}><b style={{ flex: "0 0 66px", color: C.text }}>{STATE[x.state]}</b>{" "}<span style={{ minWidth: 0 }}>{limitName(x.key, scope) + ": " + said(x)}</span></div>; })}
     {week.some(Boolean) ? <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{(fits ? "Days inside all your limits: " + fits + "." : "No day here is known to be inside all your limits.") + (unsure ? " Can’t be judged in full: " + unsure + "." : "") + " Your own preferences, not a safety check."}</div> : null}
     <button onClick={function () { setOpen(!open); }} aria-expanded={open} style={{ background: "none", border: "none", padding: "4px 0", minHeight: 44, color: C.blue, fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{open ? "Hide your " + name + " conditions" : (text || reads.length ? "Change" : "Set") + " your " + name + " conditions"}</button>
-    {open ? <div style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginTop: 6 }}><CondPrefsControls disc={scope} /></div> : null}
+    {open ? <div style={{ background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginTop: 8 }}><CondPrefsControls disc={scope} /></div> : null}
   </div>;
 }

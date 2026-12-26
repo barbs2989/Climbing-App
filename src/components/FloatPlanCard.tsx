@@ -44,8 +44,8 @@ export default function FloatPlanCard({ plan, mine, onSave }: FloatPlanCardProps
   return (
     <div>
       <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.6, color: C.amber, marginBottom: 3 }}>FLOAT PLAN</div>
-      <div style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.3, marginBottom: 8, wordBreak: "break-word" }}>{plan.route || "A climb"}</div>
-      <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "4px 10px", fontSize: 13, lineHeight: 1.4 }}>
+      <div style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.3, marginBottom: 8, wordBreak: "break-word" }}>{plan.route || "A climb"}</div>
+      <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "4px 12px", fontSize: 13, lineHeight: 1.4 }}>
         {rows
           .filter((r) => r[1])
           .map((r) => [
@@ -54,16 +54,16 @@ export default function FloatPlanCard({ plan, mine, onSave }: FloatPlanCardProps
           ])}
       </div>
       {plan.notes ? (
-        <div style={{ marginTop: 7, fontSize: 12.5, color: C.textSub, lineHeight: 1.45, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{plan.notes}</div>
+        <div style={{ marginTop: 8, fontSize: 13, color: C.textSub, lineHeight: 1.45, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{plan.notes}</div>
       ) : null}
       {plan.coords ? (
-        <div style={{ marginTop: 7, fontSize: 12, color: C.textMuted }}>{<Lbl s={"📍 " + plan.coords.lat.toFixed(4) + ", " + plan.coords.lng.toFixed(4)} />}</div>
+        <div style={{ marginTop: 8, fontSize: 12, color: C.textMuted }}>{<Lbl s={"📍 " + plan.coords.lat.toFixed(4) + ", " + plan.coords.lng.toFixed(4)} />}</div>
       ) : null}
       {!mine && onSave ? (
         <button
           onClick={onSave}
           aria-label={"Save " + (plan.route || "this float plan") + " to my float plans"}
-          style={{ width: "100%", marginTop: 10, padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.amber, background: C.amberBg, color: C.amber, fontSize: 13, fontWeight: 700, cursor: "pointer" }}
+          style={{ width: "100%", marginTop: 12, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.amber, background: C.amberBg, color: C.amber, fontSize: 13, fontWeight: 700, cursor: "pointer" }}
         >
           Save to my float plans
         </button>

@@ -11,7 +11,7 @@ interface DayTagProps {
    so the list reads soonest first at a glance. A crew with no day yet shows a dashed tag, "PICK ? A DAY".
    It is decoration: the row says its day in words for a screen reader (lib/Inbox.jsx), so the tag is hidden. */
 export default function DayTag({ date }: DayTagProps) {
-  const small = { fontFamily: FONT_MONO, fontSize: 10.5, fontWeight: 600, letterSpacing: 0.6, lineHeight: 1.25, color: C.textSub, textTransform: "uppercase" as const, whiteSpace: "nowrap" as const };
+  const small = { fontFamily: FONT_MONO, fontSize: 11, fontWeight: 600, letterSpacing: 0.6, lineHeight: 1.25, color: C.textSub, textTransform: "uppercase" as const, whiteSpace: "nowrap" as const };
   let dow = "", day = "", mon = "";
   if (date) {
     const d = new Date(date + "T12:00:00");

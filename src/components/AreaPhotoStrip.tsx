@@ -89,7 +89,7 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
   };
   if (fd ? !fd.place : !feed.error) return null;
   const where = (p: AreaFeedPhoto) => p.route_name || p.area_name || area.name;
-  const addTile = { flex: "0 0 112px", width: 112, height: all ? 120 : CARD_H, borderRadius: 12, boxSizing: "border-box" as const, border: "1.5px dashed " + C.field, background: C.bg, color: busy ? C.blue : C.textSub, fontSize: 13, fontWeight: 700, display: "flex", flexDirection: "column" as const, alignItems: "center", justifyContent: "center", gap: 6 };
+  const addTile = { flex: "0 0 112px", width: 112, height: all ? 120 : CARD_H, borderRadius: 12, boxSizing: "border-box" as const, border: "1.5px dashed " + C.field, background: C.bg, color: busy ? C.blue : C.textSub, fontSize: 13, fontWeight: 700, display: "flex", flexDirection: "column" as const, alignItems: "center", justifyContent: "center", gap: 8 };
   const plus = <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>;
   const adder = signedIn
     ? <label aria-label={"Add a photo of " + area.name} style={{ ...addTile, cursor: busy ? "default" : "pointer" }}>
@@ -99,21 +99,21 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
     : <button onClick={onSignIn} aria-label="Sign in to add a photo" style={{ ...addTile, cursor: "pointer" }}>{plus}{"Add photo"}</button>;
   const card = (p: AreaFeedPhoto, i: number, grid: boolean) => <button key={p.id} onClick={() => setView(i)} aria-label={"Open photo " + (i + 1) + " of " + n + (p.route_name ? ", taken on " + p.route_name : p.area_name ? ", of " + p.area_name : "") + (p.alt ? ": " + p.alt : "")} style={{ flex: grid ? undefined : "0 0 " + CARD_W + "px", width: grid ? "100%" : CARD_W, padding: 0, border: "none", background: "none", color: C.text, textAlign: "left", cursor: "zoom-in", minWidth: 0 }}>
     <img loading="lazy" decoding="async" src={photoThumb(p.url as string, grid ? 240 : CARD_W)} onError={thumbFallback} alt="" style={{ display: "block", width: "100%", height: grid ? undefined : CARD_H, aspectRatio: grid ? "3 / 4" : undefined, objectFit: "cover", borderRadius: 12, border: "1px solid " + C.border, background: C.card, boxSizing: "border-box" }} />
-    <span style={{ display: "block", fontSize: 13, fontWeight: 600, marginTop: 6, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{where(p)}</span>
+    <span style={{ display: "block", fontSize: 13, fontWeight: 600, marginTop: 8, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{where(p)}</span>
   </button>;
   const cur = view === null ? null : photos[Math.min(view, n - 1)] || null;
   const round = (off: boolean) => ({ width: 48, height: 48, flex: "none" as const, borderRadius: 24, border: "none", background: "rgba(255,255,255,0.14)", color: "#fff", cursor: off ? "default" : "pointer", opacity: off ? 0.3 : 1, display: "flex", alignItems: "center", justifyContent: "center" });
   const act = (color: string) => ({ minHeight: 44, padding: 0, background: "none", border: "none", color, fontSize: 13, fontWeight: 700, cursor: "pointer" });
-  const body = <div style={{ padding: "12px 0 14px", borderTop: "1px solid " + C.border }}>
+  const body = <div style={{ padding: "12px 0 16px", borderTop: "1px solid " + C.border }}>
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8, padding: "0 16px" }}>
       <h2 style={{ margin: 0, fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{"Photos" + (n ? " · " + n + (n >= 40 ? "+" : "") : "")}</h2>
-      {feed.error && !fd ? <span style={{ fontSize: 11.5, color: C.textMuted }}>{"Couldn't load photos"}</span> : null}
+      {feed.error && !fd ? <span style={{ fontSize: 12, color: C.textMuted }}>{"Couldn't load photos"}</span> : null}
       {n > 2 ? <button onClick={() => setAll(a => !a)} aria-expanded={all} style={{ minHeight: 44, display: "inline-flex", alignItems: "center", padding: "0 4px", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{all ? "Show less" : "See all"}</button> : null}
     </div>
-    {err ? <div role="alert" style={{ fontSize: 12, color: C.red, marginBottom: 6, lineHeight: 1.4, padding: "0 16px" }}>{err}</div> : null}
+    {err ? <div role="alert" style={{ fontSize: 12, color: C.red, marginBottom: 8, lineHeight: 1.4, padding: "0 16px" }}>{err}</div> : null}
     {all
-      ? <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10, padding: "0 16px" }}>{photos.map((p, i) => card(p, i, true))}{adder}</div>
-      : <div className="cm-hscroll" style={{ display: "flex", gap: 10, overflowX: "auto", overscrollBehaviorX: "contain", scrollbarWidth: "none", scrollSnapType: "x proximity", scrollPaddingLeft: 16, padding: "0 16px 2px" }}>
+      ? <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12, padding: "0 16px" }}>{photos.map((p, i) => card(p, i, true))}{adder}</div>
+      : <div className="cm-hscroll" style={{ display: "flex", gap: 12, overflowX: "auto", overscrollBehaviorX: "contain", scrollbarWidth: "none", scrollSnapType: "x proximity", scrollPaddingLeft: 16, padding: "0 16px 2px" }}>
           {photos.map((p, i) => card(p, i, false))}
           {adder}
           {fd && !n ? <div style={{ alignSelf: "center", fontSize: 12, color: C.textMuted, paddingLeft: 4 }}>{"No photos here yet."}</div> : null}
@@ -126,18 +126,18 @@ export default function AreaPhotoStrip({ area, C, signedIn, onSignIn, onOpenRout
       <div style={{ flex: 1, minHeight: 0 }}>
         <PhotoSwiper items={photos} index={view} onIndex={setView} label={"Photos of " + area.name} height="100%" render={(p, i) => <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", padding: "0 8px", boxSizing: "border-box" }}><img loading={Math.abs(i - view) <= 1 ? "eager" : "lazy"} decoding="async" src={p.url as string} alt={p.alt || "Photo of " + where(p)} style={{ maxWidth: "100%", maxHeight: "100%", borderRadius: 8, objectFit: "contain" }} /></div>} />
       </div>
-      <div style={{ flexShrink: 0, padding: "12px 16px 18px", maxWidth: 520, width: "100%", margin: "0 auto", boxSizing: "border-box" }}>
+      <div style={{ flexShrink: 0, padding: "12px 16px 16px", maxWidth: 520, width: "100%", margin: "0 auto", boxSizing: "border-box" }}>
         {capFor === cur.id ? <TopoCaptionBox key={cur.id} noun="photo" initial={cur.caption} onSave={t => updateTopoCaption(cur.id, t).then(() => feed.refetch())} style={{ marginBottom: 8 }} /> : cur.caption ? <div style={{ maxHeight: "18vh", overflowY: "auto", overscrollBehavior: "contain", color: "#fff", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap", overflowWrap: "anywhere", marginBottom: 4 }}>{cur.caption}</div> : null}
-        <div style={{ color: C.textSub, fontSize: 12.5, marginBottom: 4 }}>{cur.route_name ? "Taken on " + cur.route_name + (cur.area_name ? " · " + cur.area_name : "") : cur.area_name || area.name}</div>
+        <div style={{ color: C.textSub, fontSize: 13, marginBottom: 4 }}>{cur.route_name ? "Taken on " + cur.route_name + (cur.area_name ? " · " + cur.area_name : "") : cur.area_name || area.name}</div>
         <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", marginBottom: 8 }}>
           {cur.mine && !cur.route_id ? <>
             <button onClick={() => setCapFor(c => c === cur.id ? null : cur.id)} style={act("#fff")}>{capFor === cur.id ? "Close caption" : cur.caption ? "Edit caption" : "+ Add a caption"}</button>
             <button disabled={acting} onClick={() => remove(cur)} style={act(C.red)}>{acting ? "Removing…" : "Remove"}</button>
           </> : null}
           {!cur.mine && canReportContent() ? <button disabled={acting} onClick={() => report(cur)} aria-expanded={cur.storage_path ? undefined : asking === cur.id} style={{ ...act(C.textSub), minHeight: 44 }}>{asking === cur.id ? "Cancel" : "Report"}</button> : null}
-          {note && note.id === cur.id ? <span role={note.ok ? "status" : "alert"} style={{ fontSize: 12.5, color: note.ok ? C.green : C.red, lineHeight: 1.4 }}>{note.t}</span> : null}
+          {note && note.id === cur.id ? <span role={note.ok ? "status" : "alert"} style={{ fontSize: 13, color: note.ok ? C.green : C.red, lineHeight: 1.4 }}>{note.t}</span> : null}
         </div>
-        {asking === cur.id ? <div role="group" aria-label="Why are you reporting this photo?" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>{PHOTO_REPORT_REASONS.map(r => <button key={r[0]} disabled={acting} onClick={() => fileReport(cur, r[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 12.5, fontWeight: 600, cursor: "pointer" }}>{r[1]}</button>)}</div> : null}
+        {asking === cur.id ? <div role="group" aria-label="Why are you reporting this photo?" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>{PHOTO_REPORT_REASONS.map(r => <button key={r[0]} disabled={acting} onClick={() => fileReport(cur, r[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.textSub, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>{r[1]}</button>)}</div> : null}
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <button aria-label="Previous photo" disabled={view <= 0} onClick={() => setView(Math.max(0, view - 1))} style={round(view <= 0)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
           {cur.route_id && onOpenRoute ? <button onClick={() => { const r = { id: cur.route_id as string, name: cur.route_name || undefined }; setView(null); onOpenRoute(r); }} style={{ flex: 1, minHeight: 46, padding: "0 16px", borderRadius: 12, border: "1px solid " + C.actionEdge, background: C.actionSolid, color: C.onSolid, fontSize: 14, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{"Open " + (cur.route_name || "climb")}</button> : <div style={{ flex: 1 }} />}

@@ -45,7 +45,7 @@ export default function RouteMapProfile({ elevPts, ...mapProps }: RouteMapProfil
     <>
       <GPXMap {...mapProps} cursor={on ? [on[0], on[1]] : null} />
       {hasElev && elevPts ? (
-        <div style={{ marginTop: 10 }}>
+        <div style={{ marginTop: 12 }}>
           <ElevChart pts={elevPts} km={km} index={on ? idx : null} onIndex={km ? setIdx : undefined} partial={partial} />
         </div>
       ) : null}

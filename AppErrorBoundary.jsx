@@ -22,9 +22,9 @@ const WRAP = { minHeight: "100vh", background: "#12110f", color: "#f1ede6", disp
   alignItems: "center", justifyContent: "center", padding: 24,
   font: "15px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" };
 const CARD = { maxWidth: 420, width: "100%", background: "#1a1916", border: "1px solid #514a41",
-  borderRadius: 14, padding: "20px 18px" };
+  borderRadius: 16, padding: "20px 16px" };
 const BTN = { width: "100%", marginTop: 16, padding: "12px 16px", borderRadius: 12, border: "none",
-  background: "#62aee8", color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer" };
+  background: "#62aee8", color: "#fff", fontSize: 16, fontWeight: 700, cursor: "pointer" };
 
 // swallowedChunk: a deploy's missing file that main.jsx is already reloading for (lib/chunkReload.js).
 export default class AppErrorBoundary extends Component {
@@ -48,8 +48,8 @@ export default class AppErrorBoundary extends Component {
     return (
       <div style={WRAP} role="alert">
         <div style={CARD}>
-          <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 8 }}>{chunk ? "This screen couldn’t be downloaded" : "This screen hit a bug"}</div>
-          <div style={{ fontSize: 13.5, color: "#c9c1b5", lineHeight: 1.55 }}>
+          <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>{chunk ? "This screen couldn’t be downloaded" : "This screen hit a bug"}</div>
+          <div style={{ fontSize: 14, color: "#c9c1b5", lineHeight: 1.55 }}>
             {chunk ? "Either the connection dropped or ClimbMatch was just updated. Reload once you have signal. " : "Reloading usually clears it. "}
             Nothing you had saved to your account is affected — anything
             entered on this screen and not yet saved is lost.

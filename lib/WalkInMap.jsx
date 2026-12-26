@@ -86,25 +86,25 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
   useEffect(() => { if (fullscreen) { try { dialogRef.current && dialogRef.current.focus({ preventScroll: true }); } catch (e) { /* not focusable yet */ } } }, [fullscreen]);
   const exitFullscreen = () => { setFullscreen(false); setTimeout(() => { try { expandBtn.current && expandBtn.current.focus({ preventScroll: true }); } catch (e) { /* the page moved on */ } }, 0); };
   const name = label || "Map of the walk in from the parking to the " + (summit ? "summit" : "crag");
-  const mapDiv = <div ref={div} role="img" aria-label={name} style={fullscreen ? { flex: "1 1 auto", minHeight: 160, borderRadius: 9, border: "1px solid " + C.border, overflow: "hidden", background: C.surface } : { height, borderRadius: 9, border: "1px solid " + C.border, overflow: "hidden", background: C.surface }} />;
+  const mapDiv = <div ref={div} role="img" aria-label={name} style={fullscreen ? { flex: "1 1 auto", minHeight: 160, borderRadius: 8, border: "1px solid " + C.border, overflow: "hidden", background: C.surface } : { height, borderRadius: 8, border: "1px solid " + C.border, overflow: "hidden", background: C.surface }} />;
   const layers = expandable && !fail ? <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} on3d={on3d} overlays={overlays} /> : null;
   const locateBtn = expandable && !fail ? <LocateButton me={me} C={C} /> : null;
-  const geoErr = expandable && me.err ? <div style={{ fontSize: 11.5, color: me.asking ? C.textSub : C.amber, marginTop: 6 }}>{me.err}</div> : null;
+  const geoErr = expandable && me.err ? <div style={{ fontSize: 12, color: me.asking ? C.textSub : C.amber, marginTop: 8 }}>{me.err}</div> : null;
   const failEl = fail ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: C.textMuted }}>The map couldn't load.</div> : !mapObj ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: C.textMuted, pointerEvents: "none" }}>Loading map…</div> : null;
   // A KEY UNDER THE MAP (owner note 2026-11-25: "does the C mean crag? It's unclear"): each pin named beside a copy of it.
   const dot = (t) => <span aria-hidden="true" style={{ width: 18, height: 18, borderRadius: 9, background: wpColor(t), border: "2px solid #fff", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, boxSizing: "border-box" }}><WpIcon t={t} size={11} color={wpInk(wpColor(t))} disc={disc} /></span>;
   const keyItem = (t, words) => <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>{dot(t)}{words}</span>;
-  const legend = park || crag ? <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", marginTop: 6, fontSize: 11.5, color: C.textSub, lineHeight: 1.4 }}>{park ? keyItem("Trailhead", "Parking") : null}{crag ? keyItem(destType, destWords) : null}</div> : null;
+  const legend = park || crag ? <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", marginTop: 8, fontSize: 12, color: C.textSub, lineHeight: 1.4 }}>{park ? keyItem("Trailhead", "Parking") : null}{crag ? keyItem(destType, destWords) : null}</div> : null;
   if (fullscreen) {
     return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Map"} onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); exitFullscreen(); } }} style={{ position: "fixed", inset: 0, zIndex: 9700, background: C.bg, padding: FULL_PAD, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain", outline: "none" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 9 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 8 }}>
         <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title || "Map"}</span>
         <button type="button" onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
       </div>
       <div style={{ position: "relative", flex: "1 1 auto", display: "flex", flexDirection: "column", minHeight: 0 }}>{mapDiv}{layers}{locateBtn}{failEl}</div>
       {geoErr}
       {legend}
-      <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginTop: 8 }}>Zoom in on Topo to see the mapped trails; Satellite shows the ones that aren't mapped.</div>
+      <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginTop: 8 }}>Zoom in on Topo to see the mapped trails; Satellite shows the ones that aren't mapped.</div>
     </div>, document.body);
   }
   // The map's own box is the one the controls are placed in: the key under it is outside, or a control set from the
@@ -114,7 +114,7 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
     {mapDiv}
     {layers}
     {expandable && !fail ? <button type="button" ref={expandBtn} onClick={() => setFullscreen(true)} aria-label="Full screen" title="Full screen" style={{ ...POP_CLOSE_MEDIA, position: "absolute", top: 10, right: 10, zIndex: 1000 }}>⤢</button> : null}
-    {!expandable && on3d && !fail ? <button type="button" onClick={on3d} aria-label="View in 3D" style={{ position: "absolute", top: 10, left: 10, zIndex: 1000, padding: "9px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>3D</button> : null}
+    {!expandable && on3d && !fail ? <button type="button" onClick={on3d} aria-label="View in 3D" style={{ position: "absolute", top: 10, left: 10, zIndex: 1000, padding: "8px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>3D</button> : null}
     {locateBtn}
     {failEl}
     </div>

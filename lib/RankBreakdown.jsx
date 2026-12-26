@@ -100,29 +100,29 @@ export default function RankBreakdown({ target, onClose, boardBehind }) {
 
   const title = "How " + (isMe ? "you got " : name + " got ") + totalText + " " + label.toLowerCase();
   const line = (x) => {
-    if (x.day) { const rs = x.day.rs; return <div key={x.key} style={{ padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ fontSize: 13.5, fontWeight: 700, color: C.text }}>{shortDate(rs[0].date_climbed)}</div><div style={{ fontSize: 12, color: C.textMuted, marginTop: 2 }}>{rs.map((r) => r.route_name).join(" · ")}</div></div>; }
+    if (x.day) { const rs = x.day.rs; return <div key={x.key} style={{ padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ fontSize: 14, fontWeight: 700, color: C.text }}>{shortDate(rs[0].date_climbed)}</div><div style={{ fontSize: 12, color: C.textMuted, marginTop: 2 }}>{rs.map((r) => r.route_name).join(" · ")}</div></div>; }
     const r = x.r;
     return <div key={x.key} style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight }}>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: 13.5, fontWeight: 700, color: C.text }}>{r.route_name}{r.grade ? <span style={{ fontWeight: 600, color: C.textSub }}>{" · " + r.grade}</span> : null}</div>
+        <div style={{ fontSize: 14, fontWeight: 700, color: C.text }}>{r.route_name}{r.grade ? <span style={{ fontWeight: 600, color: C.textSub }}>{" · " + r.grade}</span> : null}</div>
         <div style={{ fontSize: 12, color: C.textMuted, marginTop: 2, lineHeight: 1.4 }}>{[r.date_climbed ? shortDate(r.date_climbed) : "", r.tick_type, r.area_name].filter(Boolean).join(" · ")}</div>
-        {(board === "points" || board === "onsight") ? <div style={{ fontSize: 11.5, color: (r.tier === "confirmed" || r.tier === "gps") ? C.green : C.amber, marginTop: 2 }}>{TIER[r.tier] || ""}</div> : null}
+        {(board === "points" || board === "onsight") ? <div style={{ fontSize: 12, color: (r.tier === "confirmed" || r.tier === "gps") ? C.green : C.amber, marginTop: 2 }}>{TIER[r.tier] || ""}</div> : null}
       </div>
-      {valText(x.val) ? <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.blue, fontVariantNumeric: "tabular-nums" }}>{valText(x.val)}</div> : null}
+      {valText(x.val) ? <div style={{ flexShrink: 0, fontSize: 14, fontWeight: 700, color: C.blue, fontVariantNumeric: "tabular-nums" }}>{valText(x.val)}</div> : null}
     </div>;
   };
   return createPortal(<PopupFrame C={C} kind="card" z={100001} padding="72px 12px 32px" onClick={onClose} tabIndex={-1} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }} role="dialog" aria-modal="true" aria-label={title}>
-    <div onClick={(e) => e.stopPropagation()} style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 460, border: "1px solid " + C.border, overflow: "hidden" }}>
+    <div onClick={(e) => e.stopPropagation()} style={{ background: C.surface, borderRadius: 16, width: "100%", maxWidth: 460, border: "1px solid " + C.border, overflow: "hidden" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border }}>
         <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{title}</div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button>
       </div>
       <div style={{ padding: "12px 16px 16px" }}>
-        {HOW[board] ? <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.55, marginBottom: 6 }}>{HOW[board]}</div> : null}
-        {rowBehind ? <div style={{ fontSize: 12, color: C.amber, lineHeight: 1.45, marginBottom: 6 }}>This number has changed since the board loaded, and the board couldn’t refresh: its row may be behind.</div> : null}
+        {HOW[board] ? <div style={{ fontSize: 12, color: C.textSub, lineHeight: 1.55, marginBottom: 8 }}>{HOW[board]}</div> : null}
+        {rowBehind ? <div style={{ fontSize: 12, color: C.amber, lineHeight: 1.45, marginBottom: 8 }}>This number has changed since the board loaded, and the board couldn’t refresh: its row may be behind.</div> : null}
         <ListState C={C} loading={!fresh} loadingLabel="Loading climbs…" failed={!!(q.isError && !q.data && !q.isFetching)} style={{padding: "16px 0"}} whenFailed={<div style={{ fontSize: 13, color: C.amber, padding: "16px 0" }}>Couldn’t load the climbs behind this number.{" "}<button onClick={() => q.refetch()} style={{ minHeight: 44, padding: "0 4px", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>} empty={!items.length && !unscored.length && !showPriv} whenEmpty={<EmptyState C={C} icon="chart">No logged climb counts toward this board yet.</EmptyState>}>{() => <div>
             {items.map(line)}
-            {showPriv ? <div style={{ display: "flex", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ flex: 1, fontSize: 13, color: C.textMuted, lineHeight: 1.45 }}>{countBoard ? privAdd + " more " + (board === "days" || board === "daysMo" ? (privAdd === 1 ? "day" : "days") : (privAdd === 1 ? "climb" : "climbs")) + (isMe ? " you keep private." : " they keep private — counted, but not shown to you.") : (isMe ? "Climbs you keep private add the rest." : "Climbs they keep private add the rest — counted, but not shown to you.")}</div>{countBoard ? null : <div style={{ flexShrink: 0, fontSize: 13.5, fontWeight: 700, color: C.textMuted, fontVariantNumeric: "tabular-nums" }}>{valText(privAdd)}</div>}</div> : null}
+            {showPriv ? <div style={{ display: "flex", gap: 12, padding: "8px 0", borderTop: "1px solid " + C.borderLight }}><div style={{ flex: 1, fontSize: 13, color: C.textMuted, lineHeight: 1.45 }}>{countBoard ? privAdd + " more " + (board === "days" || board === "daysMo" ? (privAdd === 1 ? "day" : "days") : (privAdd === 1 ? "climb" : "climbs")) + (isMe ? " you keep private." : " they keep private — counted, but not shown to you.") : (isMe ? "Climbs you keep private add the rest." : "Climbs they keep private add the rest — counted, but not shown to you.")}</div>{countBoard ? null : <div style={{ flexShrink: 0, fontSize: 14, fontWeight: 700, color: C.textMuted, fontVariantNumeric: "tabular-nums" }}>{valText(privAdd)}</div>}</div> : null}
             <div style={{ display: "flex", justifyContent: "space-between", padding: "12px 0 0", borderTop: "2px solid " + C.border, fontSize: 14, fontWeight: 800, color: C.text }}><span>Total</span><span style={{ fontVariantNumeric: "tabular-nums" }}>{totalFmt}</span></div>
             {unscored.length ? <div style={{ marginTop: 16 }}><div style={{ fontSize: 11, fontWeight: 700, color: C.label, letterSpacing: 0.4, textTransform: "uppercase" }}>Not counted here</div><div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginTop: 3 }}>No partner confirmed these logs and no GPS track backs them, so they score nothing on Send points. They still count on the other boards.</div>{unscored.map((r) => line({ key: "u" + r.log_id, r, val: null, hidden: false }))}</div> : null}
           </div>}</ListState>

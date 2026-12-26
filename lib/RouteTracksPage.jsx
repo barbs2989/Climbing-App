@@ -14,7 +14,7 @@ import { BTN_PRIMARY, BTN_SECONDARY } from "./buttonStyles.js";
 import { SEASONS, TRACK_OUTCOMES, TRACK_SORTS, filterTrackRows, sortTracks, trackYears } from "./routeTracks.js";
 import { TRACK_LINK, TrackFootnote, TrackRow, TracksEmpty, TracksFailedNotes, trackChip, useTrackRows } from "./RouteTracksPanel.jsx";
 
-const SEL = { width: "100%", boxSizing: "border-box", minWidth: 0, minHeight: 44, padding: "8px 11px", borderRadius: 9, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 12.5, cursor: "pointer" };
+const SEL = { width: "100%", boxSizing: "border-box", minWidth: 0, minHeight: 44, padding: "8px 12px", borderRadius: 9, border: "1px solid " + C.field, background: C.surface, color: C.text, fontSize: 13, cursor: "pointer" };
 const GROUP = { display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 };
 
 /**
@@ -57,16 +57,16 @@ export default function RouteTracksPage({ gpsFirst, reports, seedTracks, tracks,
           {SEASONS.map((s) => <button key={s.id} onClick={() => setSeason(s.id)} aria-pressed={season === s.id} style={trackChip(season === s.id)}>{s.label}</button>)}
           {anyTrack ? <button onClick={() => setGpsOnly(!gpsOnly)} aria-pressed={gpsOnly} style={trackChip(gpsOnly)}>GPS track only</button> : null}
         </div>
-        {!loggedOnly || years.length > 1 ? <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 8, marginBottom: 10 }}>
+        {!loggedOnly || years.length > 1 ? <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 8, marginBottom: 12 }}>
           {!loggedOnly ? <select aria-label="Filter by outcome" value={outcome} onChange={(e) => setOutcome(e.target.value)} style={SEL}>{TRACK_OUTCOMES.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}</select> : null}
           {years.length > 1 ? <select aria-label="Filter by year" value={f.year} onChange={(e) => setYear(e.target.value)} style={SEL}><option value="all">Any year</option>{years.map((y) => <option key={y} value={y}>{y}</option>)}</select> : null}
         </div> : null}
         <div aria-live="polite" style={{ fontSize: 12, color: C.textMuted, marginBottom: 8 }}>{filtered ? list.length + " of " + rows.length + " match" : rows.length + " " + what}{filtered ? <> · <button onClick={clearFilters} style={{ ...TRACK_LINK, minHeight: 0 }}>Clear filters</button></> : null}</div>
-        {!list.length ? <div style={{ fontSize: 12.5, color: C.textSub, marginBottom: 8 }}>Nothing matches these filters.</div> : null}
+        {!list.length ? <div style={{ fontSize: 13, color: C.textSub, marginBottom: 8 }}>Nothing matches these filters.</div> : null}
         {list.map((r) => <TrackRow key={r.key} r={r} op={openKey === r.key} onOpen={() => setOpenKey(openKey === r.key ? null : r.key)} shown={shown} colorOf={colorOf} onToggle={onToggle} onOpenReport={onOpenReport} routeName={routeName} crag={crag} loggedOnly={loggedOnly}/>)}
         {canLoadMore ? <div style={{ marginTop: 4 }}>
           <button onClick={onLoadMore} disabled={loadingMore} style={{ ...BTN_SECONDARY(C), minHeight: 44, opacity: loadingMore ? 0.6 : 1 }}>{loadingMore ? "Loading…" : "Load more"}</button>
-          <div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 6, lineHeight: 1.45 }}>These are the most recent {rows.length}. The sort and filters work on what is loaded.</div>
+          <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8, lineHeight: 1.45 }}>These are the most recent {rows.length}. The sort and filters work on what is loaded.</div>
         </div> : null}
         {anyTrack ? <TrackFootnote crag={crag}/> : null}
       </>}

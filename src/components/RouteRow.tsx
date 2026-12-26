@@ -1,4 +1,4 @@
-import { FT_PER_M } from "../../lib/unitFactors.js";
+import { ftFromWholeMetres } from "../../lib/unitFactors.js";
 import { useContext } from "react";
 import { DISC_LABELS as DL } from "../../lib/discLabels";
 import { clickable } from "../../lib/clickable";
@@ -68,12 +68,12 @@ export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = tr
   const grade = rowGrade(r);
   // The LENGTH follows the pitches ("Trad · 5 pitches · 600 ft", owner 2026-11-23: show it when searching for climbs),
   // in the climber's units through uElev, exactly as the route page's Height stat. No stored length, no text.
-  const length = r.length_m != null && r.length_m > 0 ? uElev(r.length_m * FT_PER_M) : null;
+  const length = r.length_m != null && r.length_m > 0 ? uElev(ftFromWholeMetres(r.length_m)) : null;
   const sub = [areaName || null, r.discipline ? (DL[r.discipline] || r.discipline) : null, pitches, length].filter(Boolean).join(" · ");
   const id = r.id == null ? null : String(r.id);
   const done = id != null && !!completedIds && (completedIds.has(id) || completedIds.has(r.id as string | number));
   const saved = savedMark && !done && id != null && (wishlist || []).some(w => String(w) === id);
-  const chip = (col: string, bg: string): CSSProperties => ({ fontSize: 10.5, fontWeight: 800, color: col, background: bg, borderRadius: 999, padding: "1px 7px", flexShrink: 0, whiteSpace: "nowrap", lineHeight: 1.5 });
+  const chip = (col: string, bg: string): CSSProperties => ({ fontSize: 11, fontWeight: 800, color: col, background: bg, borderRadius: 999, padding: "1px 8px", flexShrink: 0, whiteSpace: "nowrap", lineHeight: 1.5 });
   const marks = <>
     {classicMark && r.classic ? <span style={chip(C.amber, C.amberBg)}>Classic</span> : null}
     {done ? <span style={chip(C.green, C.greenBg)}>✓ Done</span> : saved ? <span style={chip(C.amber, C.amberBg)}>★ Saved</span> : null}
@@ -85,9 +85,9 @@ export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = tr
       {/* One line when it fits; when it does not, the name and its subline flow on as a paragraph and wrap, so nothing is
           cut off with "…" and the grade keeps its place at the right (owner, 2026-11-13: never cut text off). */}
       <div style={{ flex: 1, minWidth: 0, lineHeight: 1.35, overflowWrap: "anywhere" }}>
-        <span style={{ fontSize: 13, fontWeight: 700, color: C.text, marginRight: 6 }}>{name}</span>
-        {stars ? <span style={{ color: C.amber, fontWeight: 700, fontSize: 11, marginRight: 6 }}>{"★".repeat(stars)}</span> : null}
-        {classicMark && r.classic || done || saved ? <span style={{ display: "inline-flex", gap: 4, marginRight: 6, verticalAlign: "1px" }}>{marks}</span> : null}
+        <span style={{ fontSize: 13, fontWeight: 700, color: C.text, marginRight: 8 }}>{name}</span>
+        {stars ? <span style={{ color: C.amber, fontWeight: 700, fontSize: 11, marginRight: 8 }}>{"★".repeat(stars)}</span> : null}
+        {classicMark && r.classic || done || saved ? <span style={{ display: "inline-flex", gap: 4, marginRight: 8, verticalAlign: "1px" }}>{marks}</span> : null}
         <span style={{ fontSize: 11, color: C.textMuted }}>{sub}</span>
       </div>
       <span style={{ fontSize: 12, color: C.textMuted, flexShrink: 0, fontWeight: 700 }}>{grade}</span>
@@ -95,13 +95,13 @@ export default function RouteRow({ r, onOpen, C, areaName, dense, savedMark = tr
   );
   const card: CSSProperties = { marginBottom: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12 };
   const row = (
-    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer", flex: 1, minWidth: 0, ...(flat ? { padding: "10px 2px", borderBottom: "1px solid " + C.border } : action ? { padding: "12px 0 12px 12px" } : { padding: "12px 12px", ...card }) }}>
+    <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer", flex: 1, minWidth: 0, ...(flat ? { padding: "12px 2px", borderBottom: "1px solid " + C.border } : action ? { padding: "12px 0 12px 12px" } : { padding: "12px 12px", ...card }) }}>
       {icon}
       <div style={{ flex: 1, minWidth: 0 }}>
         {/* The marks FOLLOW the name as inline text, so a long name wraps with its Classic chip at its end instead of the chip dropping to a line of its own. */}
         <div style={{ minWidth: 0, lineHeight: 1.35 }}>
-          <span style={{ fontSize: 13.5, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{name}</span>
-          {classicMark && r.classic || done || saved ? <span style={{ display: "inline-flex", gap: 4, marginLeft: 6, verticalAlign: "1px" }}>{marks}</span> : null}
+          <span style={{ fontSize: 14, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{name}</span>
+          {classicMark && r.classic || done || saved ? <span style={{ display: "inline-flex", gap: 4, marginLeft: 8, verticalAlign: "1px" }}>{marks}</span> : null}
         </div>
         <div style={{ fontSize: 11, color: C.textMuted, display: "flex", alignItems: "center", gap: 4 }}>
           {stars ? <span style={{ color: C.amber, fontWeight: 700, flexShrink: 0 }}>{"★".repeat(stars)}</span> : null}

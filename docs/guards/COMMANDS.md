@@ -34,6 +34,7 @@ npm run check:jsx-comments # a comment in JSX children position renders to the U
 npm run check:no-emoji # the app draws NO emoji — an ActionIcon or the words alone (owner, 2026-10-25); the one exception is the REACTIONS table (owner, 2026-11-05) (in build)
 npm run check:no-left-stripes # no box wears a thick coloured line down its LEFT side — a knot, a corner glow or a tinted panel instead (owner, 2026-11-25) (in build)
 npm run check:no-purple-text # the app draws NO purple text: C has no purple token, and the few purple MAP marks are an allow-list (owner, 2026-11-25) (in build)
+npm run check:design-scales # every inline style picks its text size, corner and spacing from ONE scale (lib/scale.js); recorded exceptions may fall, never rise (owner note, 2026-12-25) (in build)
 npm run check:no-nul  # no source file git would treat as BINARY, so diffs stay readable (in build)
 npm run check:double-submit # a button tapped twice writes ONCE: every non-idempotent insert exported from lib/db.js is wrapped by lib/inflight.js `once` (in build)
 npm run check:save-helper # one way to save (lib/save.js): a failed write undoes the change and says so in one wording; the crew, friend and chat writes in ClimbMatch.jsx go through it; Edit profile says it is saving, then that it saved (in build)

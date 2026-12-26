@@ -57,7 +57,7 @@ export default function RichEditor({value,onChange,elRef,ariaLabel,placeholder,m
   const keep=function(e: SyntheticEvent){e.preventDefault();};
   const sep=<div style={{width:1,alignSelf:"stretch",background:C.border,margin:"3px 1px"}}/>;
   return <div>
-    <div role="toolbar" aria-label="Text formatting" style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:4,marginBottom:6}}>
+    <div role="toolbar" aria-label="Text formatting" style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:4,marginBottom:8}}>
       <button type="button" title="Bold (Ctrl+B)" aria-label="Bold" aria-pressed={!!act.b} onMouseDown={keep} onClick={function(){cmd("bold");}} style={Object.assign({},btn,{fontWeight:800},onB(act.b))}>B</button>
       <button type="button" title="Italic (Ctrl+I)" aria-label="Italic" aria-pressed={!!act.i} onMouseDown={keep} onClick={function(){cmd("italic");}} style={Object.assign({},btn,{fontStyle:"italic",fontWeight:600},onB(act.i))}>I</button>
       {sep}
@@ -75,11 +75,11 @@ export default function RichEditor({value,onChange,elRef,ariaLabel,placeholder,m
         <svg {...svg}><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
       </button>}
     </div>
-    {linkOpen&&!noLink?<div style={{marginBottom:6}}><div style={{display:"flex",alignItems:"center",gap:8}}>
+    {linkOpen&&!noLink?<div style={{marginBottom:8}}><div style={{display:"flex",alignItems:"center",gap:8}}>
       <input ref={urlRef} type="url" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} aria-label="Link address" aria-invalid={linkErr} placeholder="Paste a web address" value={url} onChange={function(e){setUrl(e.target.value);setLinkErr(false);}} onKeyDown={function(e){if(e.key==="Enter"){e.preventDefault();addLink();}}} style={{flex:1,minWidth:0,boxSizing:"border-box",padding:"8px 12px",borderRadius:8,border:"1px solid "+(linkErr?C.red:C.field),background:C.card,color:C.text,fontSize:16,outline:"none"}}/>
       <button type="button" onClick={addLink} style={{flexShrink:0,padding:"8px 12px",borderRadius:8,border:"none",...SOLID_FILL(C),color:C.onSolid,fontSize:12,fontWeight:700,cursor:"pointer"}}>Add link</button>
       <button type="button" onClick={function(){setLinkOpen(false);}} style={{flexShrink:0,padding:"8px 12px",borderRadius:8,border:"1px solid "+C.border,background:C.card,color:C.textSub,fontSize:12,fontWeight:700,cursor:"pointer"}}>Cancel</button>
-    </div>{linkErr?<div role="alert" style={{fontSize:11.5,color:C.red,marginTop:4}}>That doesn’t look like a web address.</div>:null}</div>:null}
+    </div>{linkErr?<div role="alert" style={{fontSize:12,color:C.red,marginTop:4}}>That doesn’t look like a web address.</div>:null}</div>:null}
     <div style={{position:"relative"}}>
       {/* The box scrolls its own text past half a screen, and then HANDS THE REST OF A DRAG ON
           (overscrollBehavior "auto"): it always sits inside something that scrolls, a sheet or the

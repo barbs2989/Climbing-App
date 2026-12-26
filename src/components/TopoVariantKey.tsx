@@ -14,5 +14,5 @@ export interface TopoVariantKeyProps {
 export default function TopoVariantKey({variants,labels}: TopoVariantKeyProps){
   const vs: number[]=[];(variants||[]).forEach(function(v,i){if(v&&v.length>=2)vs.push(i);});
   if(!vs.length)return null;
-  return <div style={{marginBottom:10}}>{vs.map(function(vi,k){const t=String((labels||[])[vi]||"").trim();return <div key={k} style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:5,fontSize:12.5,lineHeight:1.4}}><VarTag text={varTag(k,vs.length)} style={{marginTop:2}}/><span style={{marginTop:7,lineHeight:0}}><TopoSwatch color={TOPO_VAR} dashed/></span><div style={{minWidth:0,overflowWrap:"anywhere"}}><span style={{fontWeight:600,color:C.text}}>Variation</span>{t?<span style={{color:C.textSub}}>{" — "+t}</span>:null}</div></div>;})}</div>;
+  return <div style={{marginBottom:12}}>{vs.map(function(vi,k){const t=String((labels||[])[vi]||"").trim();return <div key={k} style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:4,fontSize:13,lineHeight:1.4}}><VarTag text={varTag(k,vs.length)} style={{marginTop:2}}/><span style={{marginTop:8,lineHeight:0}}><TopoSwatch color={TOPO_VAR} dashed/></span><div style={{minWidth:0,overflowWrap:"anywhere"}}><span style={{fontWeight:600,color:C.text}}>Variation</span>{t?<span style={{color:C.textSub}}>{" — "+t}</span>:null}</div></div>;})}</div>;
 }

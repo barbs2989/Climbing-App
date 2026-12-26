@@ -60,15 +60,15 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
     const hereW = (countries || []).find(c => c.id === country);
     const max = inCountry.reduce((m: number, x: StatePickerState) => Math.max(m, x.route_count || 0), 0);
     const sorted = sort === "most" ? inCountry.slice().sort((x: StatePickerState, y: StatePickerState) => (y.route_count || 0) - (x.route_count || 0) || x.name.localeCompare(y.name)) : inCountry;
-    const r: CSSProperties = { width: "100%", minHeight: 44, display: "grid", gridTemplateColumns: "minmax(0,1fr) 36px 50px 12px", alignItems: "center", gap: 8, padding: "10px 2px", background: "none", border: "none", borderBottom: "1px solid " + C.borderLight, borderRadius: 0, cursor: "pointer", color: C.text, textAlign: "left", fontFamily: "inherit", breakInside: "avoid" };
+    const r: CSSProperties = { width: "100%", minHeight: 44, display: "grid", gridTemplateColumns: "minmax(0,1fr) 36px 50px 12px", alignItems: "center", gap: 8, padding: "12px 2px", background: "none", border: "none", borderBottom: "1px solid " + C.borderLight, borderRadius: 0, cursor: "pointer", color: C.text, textAlign: "left", fontFamily: "inherit", breakInside: "avoid" };
     return (
-      <div style={{ marginBottom: 14 }}>
+      <div style={{ marginBottom: 16 }}>
         {only || !(countries && countries.length > 1) ? <div role="heading" aria-level={2} style={{ ...H, color: C.text }}>{hereW ? hereW.name : `Pick a ${noun}`}</div>
           : <div role="radiogroup" aria-label="Country" style={{ display: "flex", flexWrap: "wrap", gap: "0 24px" }}>{countries.map(c => { const on = country === c.id; return <button key={c.id} role="radio" aria-checked={on} onClick={() => setCountryId(c.id)} style={{ ...H, ...under(on) }}>{c.name}</button>; })}</div>}
-        {lc ? <LoadingRows C={C} label="Loading countries…"/> : ec && !(countries && countries.length) ? <div style={{ color: C.red, fontSize: 12.5, marginTop: 6 }}>{"Couldn’t load countries — the " + nouns + " below are every one we have."}</div> : null}
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0 16px", marginTop: 6 }}>
+        {lc ? <LoadingRows C={C} label="Loading countries…"/> : ec && !(countries && countries.length) ? <div style={{ color: C.red, fontSize: 13, marginTop: 8 }}>{"Couldn’t load countries — the " + nouns + " below are every one we have."}</div> : null}
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0 16px", marginTop: 8 }}>
           {hereW && hereW.route_count != null ? <div style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textMuted }}><span style={{ color: C.brand, fontWeight: 600 }}>{hereW.route_count.toLocaleString()}</span>{(hereW.route_count === 1 ? " climb" : " climbs") + (inCountry.length ? " in " + inCountry.length + " " + (inCountry.length === 1 ? noun : nouns) : "")}</div> : <span/>}
-          {inCountry.length > 1 ? <div role="group" aria-label="Sort" style={{ display: "flex", gap: 18 }}>
+          {inCountry.length > 1 ? <div role="group" aria-label="Sort" style={{ display: "flex", gap: 16 }}>
             <button onClick={() => setSort("az")} aria-pressed={sort === "az"} style={{ ...under(sort === "az"), fontSize: TYPE.md, fontWeight: 700, fontFamily: "inherit" }}>A to Z</button>
             <button onClick={() => setSort("most")} aria-pressed={sort === "most"} style={{ ...under(sort === "most"), fontSize: TYPE.md, fontWeight: 700, fontFamily: "inherit" }}>Most climbs</button>
           </div> : null}
@@ -82,9 +82,9 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
               <span aria-hidden="true" style={{ display: "flex" }}><Chevron size={14} color={C.textMuted}/></span>
             </button>
           ))}</div>
-          : error ? <div style={{ color: C.red, fontSize: 12.5, marginTop: 8 }}>{"Couldn't load " + nouns + " — check your connection and try again."}<button onClick={() => { void refetch(); }} style={{ display: "block", marginTop: 6, minHeight: 44, padding: "4px 0", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>
+          : error ? <div style={{ color: C.red, fontSize: 13, marginTop: 8 }}>{"Couldn't load " + nouns + " — check your connection and try again."}<button onClick={() => { void refetch(); }} style={{ display: "block", marginTop: 8, minHeight: 44, padding: "4px 0", background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div>
           : <div style={{ color: C.textMuted, fontSize: 13, marginTop: 8 }}>{`No ${nouns} found`}</div>}
-        {error && states && states.length ? <div style={{ color: C.textMuted, fontSize: 12.5, marginTop: 8 }}>Couldn't refresh just now — showing the list from your last load.</div> : null}
+        {error && states && states.length ? <div style={{ color: C.textMuted, fontSize: 13, marginTop: 8 }}>Couldn't refresh just now — showing the list from your last load.</div> : null}
       </div>
     );
   }
@@ -94,9 +94,9 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
   // count in the mono face and a chevron. A to Z or Most climbs, the climber's pick. The two selects
   // stay, because check:ui drives them and the country one is the only way to another country, but
   // as one compact row instead of two headed blocks.
-  const selStyle: CSSProperties = { width: "100%", minWidth: 0, minHeight: 44, WebkitAppearance: "none", appearance: "none", background: C.card, color: C.text, border: "1px solid " + C.field, borderRadius: RADIUS.md, padding: "10px 28px 10px 12px", fontSize: TYPE.base, fontWeight: 600, fontFamily: "inherit" };
+  const selStyle: CSSProperties = { width: "100%", minWidth: 0, minHeight: 44, WebkitAppearance: "none", appearance: "none", background: C.card, color: C.text, border: "1px solid " + C.field, borderRadius: RADIUS.md, padding: "12px 28px 12px 12px", fontSize: TYPE.base, fontWeight: 600, fontFamily: "inherit" };
   const head: CSSProperties = { fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 600, lineHeight: 1.15, letterSpacing: 0.7, textTransform: "uppercase", color: C.text };
-  const rowStyle: CSSProperties = { width: "100%", minHeight: 48, display: "grid", gridTemplateColumns: "minmax(0,1fr) 72px 58px 14px", alignItems: "center", gap: 10, padding: "10px 2px", background: "none", border: "none", borderBottom: "1px solid " + C.borderLight, borderRadius: 0, cursor: "pointer", color: C.text, textAlign: "left", fontFamily: "inherit" };
+  const rowStyle: CSSProperties = { width: "100%", minHeight: 48, display: "grid", gridTemplateColumns: "minmax(0,1fr) 72px 58px 14px", alignItems: "center", gap: 12, padding: "12px 2px", background: "none", border: "none", borderBottom: "1px solid " + C.borderLight, borderRadius: 0, cursor: "pointer", color: C.text, textAlign: "left", fontFamily: "inherit" };
   const sortBtn = (on: boolean): CSSProperties => ({ minHeight: 44, padding: "0 2px", background: "none", border: "none", borderBottom: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, color: on ? C.text : C.textMuted, fontSize: TYPE.md, fontWeight: 700, fontFamily: "inherit", cursor: "pointer" });
   const rows = (list: StatePickerState[], pick: (x: StatePickerState) => void) => {
     const max = list.reduce((m, x) => Math.max(m, x.route_count || 0), 0);
@@ -119,15 +119,15 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
      option, so the column's floor is the longer of the two texts (about 8.2px a character at the 16px these are
      drawn in, plus the 12px + 34px the box keeps for its edge and chevron); below that the pair stacks. */
   const pairMin = Math.round(Math.max((here ? here.name : countryHint).length, stateHint.length) * 8.2) + 50;
-  const sortRow = <div role="group" aria-label="Sort" style={{ display: "flex", gap: 18, marginTop: 6 }}>
+  const sortRow = <div role="group" aria-label="Sort" style={{ display: "flex", gap: 16, marginTop: 8 }}>
     <button onClick={() => setSort("az")} aria-pressed={sort === "az"} style={sortBtn(sort === "az")}>A to Z</button>
     <button onClick={() => setSort("most")} aria-pressed={sort === "most"} style={sortBtn(sort === "most")}>Most climbs</button>
   </div>;
   return (
-    <div style={{ marginBottom: 14 }}>
+    <div style={{ marginBottom: 16 }}>
       <div role="heading" aria-level={2} style={head}>{here ? here.name : `Pick a ${noun}`}</div>
       {here && here.route_count != null ? <div style={{ fontFamily: FONT_MONO, fontSize: TYPE.sm, color: C.textMuted, marginTop: 3 }}><span style={{ color: C.brand, fontWeight: 600 }}>{here.route_count.toLocaleString()}</span>{(here.route_count === 1 ? " climb" : " climbs") + (inCountry.length ? " in " + inCountry.length + " " + (inCountry.length === 1 ? noun : nouns) : "")}</div> : null}
-      <div style={{ display: "grid", gridTemplateColumns: only ? "minmax(0,1fr)" : `repeat(auto-fit, minmax(min(100%, ${pairMin}px), 1fr))`, gap: 8, marginTop: 10 }}>
+      <div style={{ display: "grid", gridTemplateColumns: only ? "minmax(0,1fr)" : `repeat(auto-fit, minmax(min(100%, ${pairMin}px), 1fr))`, gap: 8, marginTop: 12 }}>
         {only ? null : (
           <select aria-label="Select a country" value={country} disabled={lc || !countries}
             onChange={e => setCountryId(e.target.value)}
@@ -147,13 +147,13 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
         </select>
       </div>
       {!country && !noCountryStep && countries && countries.length > 1 ? (
-        <div style={{ marginTop: 14 }}>
+        <div style={{ marginTop: 16 }}>
           {sortRow}
           {rows(countries, c => setCountryId(c.id))}
         </div>
       ) : null}
       {(country || noCountryStep) && inCountry.length ? (
-        <div style={{ marginTop: 14 }}>
+        <div style={{ marginTop: 16 }}>
           {sortRow}
           {rows(inCountry, onPick)}
         </div>
@@ -162,8 +162,8 @@ export default function StatePicker({ onPick, C }: StatePickerProps) {
       {/* Same split: red is for "you have nothing", muted is for "this may be out of date".
           Telling someone to check their connection is useless advice when the list they
           asked for is already on screen and working. */}
-      {error && !(states && states.length) ? <div style={{ color: C.red, fontSize: 12.5, marginTop: 8 }}>Couldn't load states — check your connection and try again.<button onClick={() => { void refetch(); }} style={{ display: "block", marginTop: 9, minHeight: 44, padding: "8px 14px", background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div> : null}
-      {error && states && states.length ? <div style={{ color: C.textMuted, fontSize: 12.5, marginTop: 8 }}>Couldn't refresh just now — showing the list from your last load.</div> : null}
+      {error && !(states && states.length) ? <div style={{ color: C.red, fontSize: 13, marginTop: 8 }}>Couldn't load states — check your connection and try again.<button onClick={() => { void refetch(); }} style={{ display: "block", marginTop: 8, minHeight: 44, padding: "8px 16px", background: C.surface, color: C.blue, border: "1px solid " + C.border, borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Try again</button></div> : null}
+      {error && states && states.length ? <div style={{ color: C.textMuted, fontSize: 13, marginTop: 8 }}>Couldn't refresh just now — showing the list from your last load.</div> : null}
     </div>
   );
 }

@@ -68,14 +68,14 @@ export default function FindJumpBar({ crewCount, crewsFocus }: FindJumpBarProps)
     return () => clearTimeout(t);
   }, [crewsFocus]); // eslint-disable-line react-hooks/exhaustive-deps -- once per hand-off; `go` is remade each render
   const opts: [FindHalf, string][] = [["crews", "Open crews"], ["climbers", "Climbers"]];
-  return <div ref={wrapRef} data-cm-find-jump={half} style={{ height: 66, marginBottom: 10 }}>
-    <div ref={barRef} style={pin ? { position: "fixed", top: pin.top, left: pin.left - 14, width: pin.width + 28, padding: "6px 14px", background: C.bg, borderBottom: "1px solid " + C.border, boxSizing: "border-box", zIndex: 6 } : { padding: "6px 0" }}>
+  return <div ref={wrapRef} data-cm-find-jump={half} style={{ height: 66, marginBottom: 12 }}>
+    <div ref={barRef} style={pin ? { position: "fixed", top: pin.top, left: pin.left - 14, width: pin.width + 28, padding: "8px 16px", background: C.bg, borderBottom: "1px solid " + C.border, boxSizing: "border-box", zIndex: 6 } : { padding: "8px 0" }}>
       <div role="group" aria-label="Jump to" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", border: "1px solid " + C.borderHi, borderRadius: 12, overflow: "hidden", background: C.surface }}>{opts.map(([h, label]) => {
         const on = half === h, n = h === "crews" ? crewCount : null;
-        return <button key={h} type="button" onClick={() => go(h)} aria-current={on ? "true" : undefined} aria-label={n != null ? label + ", " + n : undefined} style={{ minHeight: 52, minWidth: 0, display: "flex", alignItems: "center", gap: 8, padding: "0 12px", background: on ? C.blueBg : "none", border: "none", boxShadow: on ? "inset 0 0 0 1.5px " + C.blue + ", inset 0 -4px 0 " + C.blue : "none", borderRadius: h === "crews" ? "11px 0 0 11px" : "0 11px 11px 0", color: on ? "#fff" : C.textSub, fontSize: 14, fontWeight: on ? 800 : 500, fontFamily: "inherit", cursor: "pointer", textAlign: "left" }}>
+        return <button key={h} type="button" onClick={() => go(h)} aria-current={on ? "true" : undefined} aria-label={n != null ? label + ", " + n : undefined} style={{ minHeight: 52, minWidth: 0, display: "flex", alignItems: "center", gap: 8, padding: "0 12px", background: on ? C.blueBg : "none", border: "none", boxShadow: on ? "inset 0 0 0 1.5px " + C.blue + ", inset 0 -4px 0 " + C.blue : "none", borderRadius: h === "crews" ? "11px 0 0 11px" : "0 11px 11px 0", color: on ? C.onSolid : C.textSub, fontSize: 14, fontWeight: on ? 800 : 500, fontFamily: "inherit", cursor: "pointer", textAlign: "left" }}>
           <span style={{ display: "inline-flex", flexShrink: 0, opacity: on ? 1 : 0.6 }}>{h === "crews" ? <ActionIcon name="crews" size={18} color={C.brand} /> : <MatchBraid you={C.brand} them={C.text} rows={BRAID} width={26} height={12} />}</span>
           <span style={{ flex: 1, minWidth: 0 }}>{label}</span>
-          {n != null ? <span style={{ fontFamily: FONT_MONO, fontSize: 15, fontWeight: 600, flexShrink: 0 }}>{n}</span> : null}
+          {n != null ? <span style={{ fontFamily: FONT_MONO, fontSize: 16, fontWeight: 600, flexShrink: 0 }}>{n}</span> : null}
         </button>;
       })}</div>
     </div>

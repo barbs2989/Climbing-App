@@ -28,10 +28,10 @@ const fD = (d) => dayText(d, "longDay");
 const fShort = (d) => { return dayText(d,"weekday"); };
 const fT = (t) => { if (!t) return ""; const s = String(t); if (s.indexOf(":") < 0) return s; const p = s.split(":"); let H = +p[0]; if (isNaN(H)) return s; const ap = H >= 12 ? "PM" : "AM"; H = H % 12 || 12; return H + ":" + (p[1] || "00") + " " + ap; };
 const rel = (d) => { const n = daysUntil(d); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : "In " + n + " days"; };
-const addBtn = { flexShrink: 0, margin: "3px 0 3px auto", minHeight: 44, padding: "0 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8 };
+const addBtn = { flexShrink: 0, margin: "3px 0 3px auto", minHeight: 44, padding: "0 12px", borderRadius: 12, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 13, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8 };
 
 function StatusPill({ color, bg, children }) {
-  return <span style={{ marginLeft: "auto", flexShrink: 0, fontSize: 11.5, fontWeight: 700, color, background: bg, padding: "1px 8px", borderRadius: 20 }}>{children}</span>;
+  return <span style={{ marginLeft: "auto", flexShrink: 0, fontSize: 12, fontWeight: 700, color, background: bg, padding: "1px 8px", borderRadius: 20 }}>{children}</span>;
 }
 
 function EventDate({ e, date }) {
@@ -73,26 +73,26 @@ export default function Calendar({ items, unavailable, targetsUnavailable, loadi
     if (x.kind === "crew") {
       const c = x.crew, r = x.route;
       const who = ["You"].concat((c.members || []).filter((m) => m.status === "confirmed" && m.climberId !== 0).map((m) => nm(m.climberId)).filter(Boolean));
-      return <div key={x.key} style={{ background: C.card, ...glowCard(C.green, C.card), borderRadius: 12, marginBottom: 10, display: "flex", alignItems: "center", gap: 8, padding: "4px 12px 4px 0", flexWrap: "wrap" }}>
+      return <div key={x.key} style={{ background: C.card, ...glowCard(C.green, C.card), borderRadius: 12, marginBottom: 12, display: "flex", alignItems: "center", gap: 8, padding: "4px 12px 4px 0", flexWrap: "wrap" }}>
         <div {...clickable(() => onOpenCrew(c))} style={{ cursor: "pointer", padding: "8px 4px 8px 16px", flex: "1 1 220px", minWidth: 0 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{r.name}</span><DiscBadges route={r} sm /><StatusPill color={C.green} bg={C.greenBg}>{x.locked ? "Locked in" : "Day agreed"}</StatusPill></div>
-          <div style={{ fontSize: 12, color: C.textMuted, marginTop: 6, display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>{c.meetTime ? <span>{fT(c.meetTime)}</span> : null}{c.meetPlace ? <span><Lbl s={"📍 " + c.meetPlace} /></span> : null}<span>{who.join(", ")}</span></div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 16, fontWeight: 700 }}>{r.name}</span><DiscBadges route={r} sm /><StatusPill color={C.green} bg={C.greenBg}>{x.locked ? "Locked in" : "Day agreed"}</StatusPill></div>
+          <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8, display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>{c.meetTime ? <span>{fT(c.meetTime)}</span> : null}{c.meetPlace ? <span><Lbl s={"📍 " + c.meetPlace} /></span> : null}<span>{who.join(", ")}</span></div>
         </div>
         <button onClick={() => downloadIcs({ title: "Climb " + r.name, date: x.date, location: r.name, description: (c.meetPlace ? "Meet at " + c.meetPlace + (c.meetTime ? " at " + fT(c.meetTime) : "") + ". " : "") + "Your ClimbMatch crew day.", uid: "crew-" + c.id + "-" + x.date })} aria-label={"Add " + r.name + " on " + fD(x.date) + " to your calendar"} style={addBtn}><ActionIcon name="download" size={14} color={C.text} />Add to calendar</button>
       </div>;
     }
     if (x.kind === "tentative") {
       const c = x.crew, r = x.route;
-      return <div key={x.key} {...clickable(() => onOpenCrew(c))} style={{ background: C.bg, border: "1px dashed " + C.borderHi, borderRadius: 12, marginBottom: 10, padding: "12px 16px", cursor: "pointer" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15, fontWeight: 700 }}>{r.name}</span><DiscBadges route={r} sm />{x.waitingOnMe ? <StatusPill color={C.amber} bg={C.amberBg}>Pick a day</StatusPill> : <StatusPill color={C.textMuted} bg={C.surface}>Not settled</StatusPill>}</div>
-        <div style={{ fontSize: 12, color: C.textMuted, marginTop: 6, display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>{(x.also || []).length ? <span>{"Proposed · or " + x.also.map(fShort).join(", ")}</span> : <span>Proposed</span>}<span>{x.confirmedN + "/" + x.rosterN + " confirmed"}</span></div>
+      return <div key={x.key} {...clickable(() => onOpenCrew(c))} style={{ background: C.bg, border: "1px dashed " + C.borderHi, borderRadius: 12, marginBottom: 12, padding: "12px 16px", cursor: "pointer" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 16, fontWeight: 700 }}>{r.name}</span><DiscBadges route={r} sm />{x.waitingOnMe ? <StatusPill color={C.amber} bg={C.amberBg}>Pick a day</StatusPill> : <StatusPill color={C.textMuted} bg={C.surface}>Not settled</StatusPill>}</div>
+        <div style={{ fontSize: 12, color: C.textMuted, marginTop: 8, display: "flex", flexWrap: "wrap", gap: "4px 12px" }}>{(x.also || []).length ? <span>{"Proposed · or " + x.also.map(fShort).join(", ")}</span> : <span>Proposed</span>}<span>{x.confirmedN + "/" + x.rosterN + " confirmed"}</span></div>
       </div>;
     }
     if (x.kind === "target") {
       const r = x.route;
-      return <div key={x.key} {...clickable(() => onOpenRoute && onOpenRoute(r))} style={{ display: "flex", alignItems: "center", gap: 12, background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: 10, padding: "12px 12px", cursor: "pointer" }}>
+      return <div key={x.key} {...clickable(() => onOpenRoute && onOpenRoute(r))} style={{ display: "flex", alignItems: "center", gap: 12, background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: 12, padding: "12px 12px", cursor: "pointer" }}>
         <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><ActionIcon name="target" size={18} color={C.textMuted} /></span>
-        <div style={{ flex: 1, minWidth: 0 }}><div style={SZ2}>{r.name}</div><div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2 }}>{(r.grade ? r.grade + " · " : "") + "Your target day"}</div></div>
+        <div style={{ flex: 1, minWidth: 0 }}><div style={SZ2}>{r.name}</div><div style={{ fontSize: 12, color: C.textMuted, marginTop: 2 }}>{(r.grade ? r.grade + " · " : "") + "Your target day"}</div></div>
         <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron size={16} color={C.textMuted} /></span>
       </div>;
     }
@@ -101,10 +101,10 @@ export default function Calendar({ items, unavailable, targetsUnavailable, loadi
 
   const eventRow = (x, going) => {
     const e = x.event, gc = (e.going || []).length, cap = e.capacity || 0;
-    return <div key={x.key} style={{ display: "flex", alignItems: "center", gap: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: 10, padding: "4px 12px 4px 0", flexWrap: "wrap" }}>
+    return <div key={x.key} style={{ display: "flex", alignItems: "center", gap: 8, background: C.card, border: "1px solid " + C.border, borderRadius: 12, marginBottom: 12, padding: "4px 12px 4px 0", flexWrap: "wrap" }}>
       <div {...clickable(() => onOpenEvent && onOpenEvent(e.groupId, e.id))} style={{ display: "flex", gap: 12, alignItems: "center", flex: "1 1 220px", minWidth: 0, padding: "8px 4px 8px 12px", cursor: "pointer" }}>
         <EventDate e={e} date={x.date} />
-        <div style={{ flex: 1, minWidth: 0 }}><div style={SZ2}>{e.title}</div><div style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2, overflowWrap: "anywhere" }}>{(going ? "You’re going · " : "") + e.groupName + (e.time ? " · " + e.time : "") + " · " + gc + (cap ? " / " + cap : "") + " going"}</div></div>
+        <div style={{ flex: 1, minWidth: 0 }}><div style={SZ2}>{e.title}</div><div style={{ fontSize: 12, color: C.textMuted, marginTop: 2, overflowWrap: "anywhere" }}>{(going ? "You’re going · " : "") + e.groupName + (e.time ? " · " + e.time : "") + " · " + gc + (cap ? " / " + cap : "") + " going"}</div></div>
         {going ? null : <span aria-hidden="true" style={{ display: "flex", flexShrink: 0 }}><Chevron size={16} color={C.textMuted} /></span>}
       </div>
       {going ? <button onClick={() => downloadIcs({ title: e.title || "Group event", date: e.date, location: e.place || e.location || "", description: e.groupName + (e.time ? " · " + e.time : ""), uid: "event-" + e.groupId + "-" + e.id })} aria-label={"Add " + (e.title || "this event") + " to your calendar"} style={addBtn}><ActionIcon name="download" size={14} color={C.text} />Add to calendar</button> : null}
@@ -112,17 +112,17 @@ export default function Calendar({ items, unavailable, targetsUnavailable, loadi
   };
 
   const page = <>
-    <div style={{ position: "sticky", top: wide ? HEAD_H / ZOOM : 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(12px + env(safe-area-inset-top)) 16px 12px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}><button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button><div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Calendar</div></div>
+    <div style={{ position: "sticky", top: wide ? HEAD_H / ZOOM : 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "calc(12px + env(safe-area-inset-top)) 16px 12px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}><button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button><div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>Calendar</div></div>
     <div style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 40px", color: C.text }}>
-      {/* A failed crews read is NOT an empty calendar (review 2026-12-09): say so above whatever did load, in the rail's words. */(unavailable || targetsUnavailable) ? <div role="status" style={{ marginBottom: 14, padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.amber, background: C.amberBg, color: C.amber, fontSize: 13, lineHeight: 1.45 }}>{unavailable && targetsUnavailable ? "Couldn’t load your crew days or target days just now. Some may be missing below." : unavailable ? "Couldn’t load your crew days just now. Crew climbs may be missing below." : "Couldn’t load your target days just now. Target days may be missing below."}</div> : null}
+      {/* A failed crews read is NOT an empty calendar (review 2026-12-09): say so above whatever did load, in the rail's words. */(unavailable || targetsUnavailable) ? <div role="status" style={{ marginBottom: 16, padding: "12px 12px", borderRadius: 12, border: "1px solid " + C.amber, background: C.amberBg, color: C.amber, fontSize: 13, lineHeight: 1.45 }}>{unavailable && targetsUnavailable ? "Couldn’t load your crew days or target days just now. Some may be missing below." : unavailable ? "Couldn’t load your crew days just now. Crew climbs may be missing below." : "Couldn’t load your target days just now. Target days may be missing below."}</div> : null}
       {all.length ? <MonthGrid items={all} compact={!wide} day={day} onPickDay={setDay} onOpenCrew={onOpenCrew} onOpenEvent={onOpenEvent} onOpenRoute={onOpenRoute} /> : null}
-      {day ? <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}><span style={{ fontSize: 13, fontWeight: 700, flex: 1 }}>{fD(day)}</span><button onClick={() => setDay(null)} aria-label="Show every day" style={{ minHeight: 44, padding: "0 16px", borderRadius: 20, border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Show all</button></div> : null}
+      {day ? <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}><span style={{ fontSize: 13, fontWeight: 700, flex: 1 }}>{fD(day)}</span><button onClick={() => setDay(null)} aria-label="Show every day" style={{ minHeight: 44, padding: "0 16px", borderRadius: 20, border: "1px solid " + C.blue, background: C.blueBg, color: C.onSolid, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Show all</button></div> : null}
       {days.length ? days.map((k) => <section key={k} aria-label={fD(k)} style={{ marginBottom: 8 }}>
-        {day ? null : <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}><span style={{ fontFamily: FONT_DISPLAY, fontSize: 16, lineHeight: 1.15, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.6 }}>{fD(k)}</span><span style={{ fontSize: 11.5, fontWeight: 700, color: daysUntil(k) <= 1 ? C.red : C.textMuted }}>{rel(k)}</span></div>}
+        {day ? null : <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}><span style={{ fontFamily: FONT_DISPLAY, fontSize: 16, lineHeight: 1.15, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.6 }}>{fD(k)}</span><span style={{ fontSize: 12, fontWeight: 700, color: daysUntil(k) <= 1 ? C.red : C.textMuted }}>{rel(k)}</span></div>}
         {byDay[k].map(row)}
-      </section>) : (unavailable || targetsUnavailable) ? null : <div role="status">{/* ONE live region around both lines, so a screen reader hears loading END (review of #4363). A read still on its way is not an empty calendar (owner, 2026-12-09: on a slow database it said "Nothing on the calendar yet" for a climber with a crew day and a target day) */}{loading ? <EmptyState C={C} icon="calendar" style={{ marginBottom: 18 }}>Loading your calendar…</EmptyState> : <EmptyState C={C} icon="calendar" style={{ marginBottom: 18 }}>{day ? "Nothing of yours on this day." : (all.length ? "Nothing planned yet." : "Nothing on the calendar yet.") + " Agree a day with a crew, set a target day on an objective, or join a group event."}</EmptyState>}</div>}
-      {others.length ? <div style={{ marginTop: 10 }}><div style={{ fontFamily: FONT_DISPLAY, fontSize: 16, lineHeight: 1.15, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 8 }}>Other events</div>{others.map((x) => eventRow(x, false))}</div> : null}
-      {anyFirm ? <div style={{ marginTop: 8, fontSize: 11.5, color: C.textMuted, display: "flex", alignItems: "center", gap: 8 }}><span style={{ flexShrink: 0, display: "inline-flex" }}><ActionIcon name="info" size={15} color={C.textMuted} /></span><span>ClimbMatch doesn’t send reminders.</span></div> : null}
+      </section>) : (unavailable || targetsUnavailable) ? null : <div role="status">{/* ONE live region around both lines, so a screen reader hears loading END (review of #4363). A read still on its way is not an empty calendar (owner, 2026-12-09: on a slow database it said "Nothing on the calendar yet" for a climber with a crew day and a target day) */}{loading ? <EmptyState C={C} icon="calendar" style={{ marginBottom: 16 }}>Loading your calendar…</EmptyState> : <EmptyState C={C} icon="calendar" style={{ marginBottom: 16 }}>{day ? "Nothing of yours on this day." : (all.length ? "Nothing planned yet." : "Nothing on the calendar yet.") + " Agree a day with a crew, set a target day on an objective, or join a group event."}</EmptyState>}</div>}
+      {others.length ? <div style={{ marginTop: 12 }}><div style={{ fontFamily: FONT_DISPLAY, fontSize: 16, lineHeight: 1.15, fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 8 }}>Other events</div>{others.map((x) => eventRow(x, false))}</div> : null}
+      {anyFirm ? <div style={{ marginTop: 8, fontSize: 12, color: C.textMuted, display: "flex", alignItems: "center", gap: 8 }}><span style={{ flexShrink: 0, display: "inline-flex" }}><ActionIcon name="info" size={15} color={C.textMuted} /></span><span>ClimbMatch doesn’t send reminders.</span></div> : null}
     </div>
   </>;
   if (wide) return <div data-cm-calendar-page="" style={{ zoom: ZOOM, background: C.bg }}>{page}</div>;

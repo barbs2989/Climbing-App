@@ -214,7 +214,7 @@ export interface AreaPageProps {
 }
 // THE HEADER CARD'S BUTTONS: Save area, Area tree and Fire map are ONE size (owner, 2026-11-18: "fire map needs to be
 // the same size as save area") -- 34px, the height Save was given on 2026-11-14 -- and one width; only the colour differs.
-const HEAD_BTN: CSSProperties = { flex: "1 1 auto", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5, height: 34, minWidth: 0, padding: "0 9px", borderRadius: 9, fontSize: 12, fontWeight: 800, cursor: "pointer", lineHeight: 1, whiteSpace: "nowrap" };
+const HEAD_BTN: CSSProperties = { flex: "1 1 auto", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 4, height: 34, minWidth: 0, padding: "0 8px", borderRadius: 9, fontSize: 12, fontWeight: 800, cursor: "pointer", lineHeight: 1, whiteSpace: "nowrap" };
 export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElevUnit, uDistMi, booked, onToggleSave, onToggleWish, onLog, onDrill, onFinder, onNear, onObjectives, onAllAreas, onOpenRoute, onOpenReport, onJumpToArea, C, onAddClimb, onAddArea, TopContributors, onViewContributor, onFireMap, onSuggestAreaEdit, myId, uid, myListings, onListMe, onFindPartnersInArea, notify, onGroupsHere, openCrewCountAt, headerNav}: AreaPageProps) {
   const [wrongOpen, setWrongOpen] = useState(false);
   // RAISE A WARNING (0662): the sheet where a signed-in climber files a time-limited access or hazard warning here.
@@ -341,7 +341,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   const warnable = USE_DB && !["world", "country", "state"].includes(area.area_type) && (signedIn || !!onSignIn);
   const raiseWarning = () => { if (signedIn) setWarnOpen(true); else if (onSignIn) onSignIn(); };
   const cellBox: CSSProperties = { flex: "1 1 180px", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "space-between" };
-  const cellQ: CSSProperties = { fontSize: 13.5, fontWeight: 700, color: C.text, marginBottom: 8, overflowWrap: "anywhere" };
+  const cellQ: CSSProperties = { fontSize: 14, fontWeight: 700, color: C.text, marginBottom: 8, overflowWrap: "anywhere" };
   const cellBtn: CSSProperties = { ...BTN_LG, background: C.surface, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 };
   const kidGrades: AreaPageQuery<Record<string, WallGradeRow[]>> = useAreaChildrenGradeCounts(wide && !full && chartable && aboveLeaf ? area.id : null); // not in the left panel (owner, 2026-11-13: "remove the grade spread from the left panel"), so not read there
   // Above a wall the classics come from the whole subtree (0390); a wall ranks its own loaded rows (areaClassics).
@@ -450,7 +450,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
   // Filters and sorts. On a crag or wall it is a card right under the Route finder row (listUp, below).
   // The red line carries its own Try again (audit, 2026-12-25: it said "try again" with nothing to tap, and on a state or
   // region it sat at the foot of the page, far under the place the list belongs).
-  const failedEl = error && !((children && children.length) || (routes && routes.length)) ? <div role="alert" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 12, padding: "8px 0", color: C.red, fontSize: 12.5, lineHeight: 1.5 }}>
+  const failedEl = error && !((children && children.length) || (routes && routes.length)) ? <div role="alert" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 12, padding: "8px 0", color: C.red, fontSize: 13, lineHeight: 1.5 }}>
     <span style={{ flex: "1 1 200px", minWidth: 0 }}>Couldn't load this area — check your connection and try again.</span>
     <button onClick={() => { if (ec) kidsQ.refetch?.(); if (er) routesQ.refetch?.(); }} disabled={!!(kidsQ.isFetching || routesQ.isFetching)} style={{ ...BTN, minHeight: 44, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>{kidsQ.isFetching || routesQ.isFetching ? "Trying…" : "Try again"}</button>
   </div> : null;
@@ -461,7 +461,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
       {/* Data outranks error: a failed REFETCH leaves the previous children/routes intact. Red stays for
           "there is nothing here"; a surviving list gets a muted staleness note instead. */}
       {listUp ? failedEl : null}
-      {error && ((children && children.length) || (routes && routes.length)) ? <div style={{ color: C.textMuted, fontSize: 12.5, lineHeight: 1.5 }}>Couldn't refresh just now — showing what loaded last.</div> : null}
+      {error && ((children && children.length) || (routes && routes.length)) ? <div style={{ color: C.textMuted, fontSize: 13, lineHeight: 1.5 }}>Couldn't refresh just now — showing what loaded last.</div> : null}
 
       {!loading && isLeaf && (
         routes && routes.length > 0
@@ -492,16 +492,16 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
                         size and shade as the sort chips under it, and the owner could not find it (2026-11-05). */}
                     <button onClick={() => setWd(wf)} aria-haspopup="dialog" style={{ ...BTN_LG, width: "100%", minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, border: "1px solid " + (filtersOn ? C.blue : C.border), background: filtersOn ? C.blueBg : C.surface, color: filtersOn ? C.onSolid : C.text }}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M4 6h16M7 12h10M10 18h4" /></svg>{"Filters" + (filtersOn ? " (" + filtersOn + ")" : "")}</button>
                     {wallChips.length ? <div style={{ marginTop: 8 }}><FinderChipLine chips={wallChips} onClearAll={() => setWf(FINDER_DEF)} C={C} /></div> : null}
-                    {filtersOn ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45 }}>{shownAll.length + " of " + routes.length + noun(routes.length) + " match" + (wf.minStars ? ". Climbs nobody has rated yet stay in." : ".")}</div> : null}
+                    {filtersOn ? <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45 }}>{shownAll.length + " of " + routes.length + noun(routes.length) + " match" + (wf.minStars ? ". Climbs nobody has rated yet stay in." : ".")}</div> : null}
                     {wd ? <FinderFilterSheet title={"Filter " + (area.name || "climbs")} df={wd} setDf={fn => setWd(d => d && fn(d))} onClose={() => setWd(null)} onApply={() => { setWf(dropUnfit(wd)); setWd(null); }} showLabel={"Show " + draftN + noun(draftN)} discOptions={discsHere} onePlace uElevN={uElevN} uElevUnit={uElevUnit} C={C} /> : null}
                   </div> : null}
-                  {routes.length > 1 ? <div role="group" aria-label="Sort climbs" className="cm-hscroll" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 3, marginBottom: 8 }}>{opts.map(o => <button key={o[0]} onClick={() => setListSort(o[0])} aria-pressed={key === o[0]} style={{ ...CHIP, flexShrink: 0, border: "1px solid " + (key === o[0] ? C.blue : C.border), background: key === o[0] ? C.blueBg : C.surface, color: key === o[0] ? "#fff" : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{o[1]}</button>)}</div> : null}
-                  {unplaced ? <div style={{ fontSize: 11.5, color: C.textMuted, marginBottom: 8, lineHeight: 1.45 }}>{unplaced + (unplaced !== 1 ? " climbs have" : " climb has") + " no position on the wall yet, so " + (unplaced !== 1 ? "they are" : "it is") + " listed last, by name."}</div> : null}
+                  {routes.length > 1 ? <div role="group" aria-label="Sort climbs" className="cm-hscroll" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 3, marginBottom: 8 }}>{opts.map(o => <button key={o[0]} onClick={() => setListSort(o[0])} aria-pressed={key === o[0]} style={{ ...CHIP, flexShrink: 0, border: "1px solid " + (key === o[0] ? C.blue : C.border), background: key === o[0] ? C.blueBg : C.surface, color: key === o[0] ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{o[1]}</button>)}</div> : null}
+                  {unplaced ? <div style={{ fontSize: 12, color: C.textMuted, marginBottom: 8, lineHeight: 1.45 }}>{unplaced + (unplaced !== 1 ? " climbs have" : " climb has") + " no position on the wall yet, so " + (unplaced !== 1 ? "they are" : "it is") + " listed last, by name."}</div> : null}
                   {/* ORDER WRONG? (owner, 2026-11-19): offered beside the wall orders it corrects, and on a wall with no
                       order stored, where it asks for one. Never on a peak (its routes are not a line along a wall), and
                       a boulder problem is never part of it. The sheet holds every roped climb, whatever the filters hide: the placed ones in line, the rest waiting to be placed. */}
-                  {area.area_type !== "peak" && (!placed || key === "lr" || key === "rl") && routes.filter(r => r.discipline !== "bouldering").length > 1 ? <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 6 }}>
-                    <button onClick={() => setOrderOpen(true)} style={{ ...BTN, border: "none", background: "transparent", color: C.blue, padding: "10px 6px", margin: "-6px -6px -4px", fontSize: 12, fontWeight: 600 }}>{/* A 35px touch box on a 15px line of text (mobile audit, 2026-12-24: it was 19px tall, between the sort chips and the first climb). */}{placed ? "Suggest a different order" : "Add the wall order"}</button>
+                  {area.area_type !== "peak" && (!placed || key === "lr" || key === "rl") && routes.filter(r => r.discipline !== "bouldering").length > 1 ? <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 8 }}>
+                    <button onClick={() => setOrderOpen(true)} style={{ ...BTN, border: "none", background: "transparent", color: C.blue, padding: "12px 8px", margin: "-8px -8px -4px", fontSize: 12, fontWeight: 600 }}>{/* A 35px touch box on a 15px line of text (mobile audit, 2026-12-24: it was 19px tall, between the sort chips and the first climb). */}{placed ? "Suggest a different order" : "Add the wall order"}</button>
                   </div> : null}
                   {shownAll.length ? (() => {
                     // By discipline: one heading per run of the same discipline, rows under it in name order.
@@ -520,7 +520,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
                       } /> : <RouteRow key={r.id} r={r} onOpen={onOpenRoute} C={C} />);
                     });
                     return out;
-                  })() : <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5 }}>{"No climb here matches these filters. "}<button onClick={() => setWf(FINDER_DEF)} style={{ ...BTN, border: "none", background: "transparent", color: C.blue, padding: 0, fontWeight: 700, textDecoration: "underline" }}>Clear filters</button></div>}
+                  })() : <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5 }}>{"No climb here matches these filters. "}<button onClick={() => setWf(FINDER_DEF)} style={{ ...BTN, border: "none", background: "transparent", color: C.blue, padding: 0, fontWeight: 700, textDecoration: "underline" }}>Clear filters</button></div>}
                 </>;
               })()}
             </>
@@ -545,13 +545,13 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           (owner, 2026-11-25: "move save area to the left of area tree. That would give us more space for the area
           name"): the title row is the name alone, full width, so a long name wraps less. */}
       <ScreenHero C={C} title={area.name} bleed={!wide}>
-        {headerNav ? <div style={{ marginTop: 6 }}>{headerNav.path}</div> : null}
-        <div style={{ marginTop: 10, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+        {headerNav ? <div style={{ marginTop: 8 }}>{headerNav.path}</div> : null}
+        <div style={{ marginTop: 12, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           <Pill label={ATYPE[area.area_type] || "Area"} color={C.blue} bg={C.blueBg} sm />
           {inSeason != null ? <Pill label={inSeason ? "In season" : "Off season"} color={inSeason ? C.green : C.textMuted} bg={inSeason ? C.greenBg : "rgba(255,255,255,0.06)"} sm /> : null}
-          {chips.map((t, i) => <span key={i} style={{ fontSize: 11.5, fontWeight: 600, color: C.text, background: "rgba(255,255,255,0.12)", border: "1px solid " + C.border, borderRadius: 8, padding: "3px 8px" }}>{t}</span>)}
+          {chips.map((t, i) => <span key={i} style={{ fontSize: 12, fontWeight: 600, color: C.text, background: "rgba(255,255,255,0.12)", border: "1px solid " + C.border, borderRadius: 8, padding: "3px 8px" }}>{t}</span>)}
         </div>
-        <div style={{ fontSize: 13, color: C.textSub, marginTop: 9, lineHeight: 1.45 }}>
+        <div style={{ fontSize: 13, color: C.textSub, marginTop: 8, lineHeight: 1.45 }}>
           {/* A jump from the Route finder's wall heading hands over { id, name } and hydrates the full row first; when
               that read FAILS the narrow row arrives with no route_count, and this line threw ("This section hit a bug",
               2026-11-26). An unknown count is left out, never printed as 0. */}
@@ -560,7 +560,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           {metaParts.length ? " · " + metaParts.join(" · ") : null}
         </div>
         {parentPeak ? <div style={{ fontSize: 12, color: C.textMuted, marginTop: 3 }}>{"Parent peak — " + parentPeak}</div> : null}
-        {area.coords_approx ? <div style={{ fontSize: 11.5, color: C.amber, marginTop: 4, lineHeight: 1.45 }}>Coordinates are approximate — the map pin, any distance shown, and the Directions link are rough.</div> : null}
+        {area.coords_approx ? <div style={{ fontSize: 12, color: C.amber, marginTop: 4, lineHeight: 1.45 }}>Coordinates are approximate — the map pin, any distance shown, and the Directions link are rough.</div> : null}
         {/* The Fire map entry, on the area it opens focused on. Not drawn on a country or state page (owner,
             2026-10-24): far too broad a place to ask "is anything burning near here?". */}
         {(() => {
@@ -581,7 +581,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           // grey rim, the one button of the row with no colour and no icon. Unsaved it is now the amber of Saved, as an
           // outline with a bookmark; saved, the solid amber it always was.
           const save = area.area_type !== "country" && area.area_type !== "state" ? (
-            <button onClick={onToggleSave} aria-label={booked ? "Remove from Saved" : area.area_type === "peak" ? "Save this peak" : "Save this area"} style={{ ...HEAD_BTN, background: booked ? C.amber : C.amberBg, border: (booked ? "1px solid " : "1.5px solid ") + C.amber, color: booked ? "#1a1200" : C.text }}>
+            <button onClick={onToggleSave} aria-label={booked ? "Remove from Saved" : area.area_type === "peak" ? "Save this peak" : "Save this area"} style={{ ...HEAD_BTN, background: booked ? C.amber : C.amberBg, border: (booked ? "1px solid " : "1.5px solid ") + C.amber, color: booked ? C.onBright : C.text }}>
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill={booked ? "currentColor" : "none"} stroke={booked ? "currentColor" : C.amber} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z" /></svg>
               {booked ? "Saved" : area.area_type === "peak" ? "Save peak" : "Save area"}
             </button>
@@ -608,7 +608,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           return (
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 12, paddingTop: 12, borderTop: "1px solid " + C.border }}>
               {headerNav ? headerNav.back : null}
-              <div style={{ marginLeft: "auto", flex: "1 1 0", display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 6, minWidth: 0 }}>{save}{log}{tree}{guide}{fire}</div>
+              <div style={{ marginLeft: "auto", flex: "1 1 0", display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 8, minWidth: 0 }}>{save}{log}{tree}{guide}{fire}</div>
             </div>
           );
         })()}
@@ -682,8 +682,8 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           as label-wide buttons down the left of the column; side by side, each is its question with its button
           under it. The phone keeps the stack: a 360px screen has no room for three. */}
       {/* DESKTOP: Partners here / Crews here sits directly above "Don't see a climb or area here?" (owner, 2026-11-14). */}
-      {wide && partnersEl ? <div style={{ marginTop: 10 }}>{partnersEl}</div> : null}
-      {wide ? <div style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch", gap: "12px 14px", marginTop: 10, marginBottom: 16 }}>
+      {wide && partnersEl ? <div style={{ marginTop: 12 }}>{partnersEl}</div> : null}
+      {wide ? <div style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch", gap: "12px 16px", marginTop: 12, marginBottom: 16 }}>
         <AddHereFooter area={area} onAddClimb={onAddClimb} onAddArea={onAddArea} cell C={C} />
         {editOn ? <div style={cellBox}>
           <div style={cellQ}>{"Know " + area.name + "?"}</div>
@@ -703,10 +703,10 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
         {/* LATEST FROM THIS AREA directly under "Don't see a climb or area here?" (owner, 2026-12-24), not after the
             edit, wrong place and warning buttons. The website's prompts are one row, so there it follows the row.
             With no reports the card is null and this empty box's margin collapses into the one above. */}
-        <div ref={latestRef} tabIndex={-1} style={{ marginBottom: 14, outline: "none" }}>{latestEl}</div>
+        <div ref={latestRef} tabIndex={-1} style={{ marginBottom: 16, outline: "none" }}>{latestEl}</div>
 
         {editOn ? (
-          <button onClick={() => editOn(null)} style={{ ...BTN_LG, width: "100%", border: "1px dashed " + C.border, background: C.surface, color: C.blue, marginBottom: 14, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+          <button onClick={() => editOn(null)} style={{ ...BTN_LG, width: "100%", border: "1px dashed " + C.border, background: C.surface, color: C.blue, marginBottom: 16, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
             {"Know " + area.name + "? Suggest an edit"}<span aria-hidden="true" style={{display:"flex",flexShrink:0}}><Chevron size={14} color={"currentColor"}/></span>
           </button>
         ) : null}
@@ -715,13 +715,13 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
             Not on a state/province, country or the world (owner, 2026-11-11): their place is fixed by the map,
             so "Tell us where Alabama belongs" made no sense. Nor on a state's top-level region or range
             (owner, 2026-11-19; see fixedPlace). */}
-        {!fixedPlace ? <button onClick={() => setWrongOpen(true)} style={{ ...BTN_LG, width: "100%", border: "1px solid " + C.border, background: C.surface, color: C.textSub, marginBottom: 14 }}>
+        {!fixedPlace ? <button onClick={() => setWrongOpen(true)} style={{ ...BTN_LG, width: "100%", border: "1px solid " + C.border, background: C.surface, color: C.textSub, marginBottom: 16 }}>
           {"Wrong place? Tell us where " + area.name + " belongs"}
         </button> : null}
 
         {/* RAISE A WARNING (0662): beside the page's other "tell us" entries, not in the header's locked button row. A
             signed-out climber gets a sign-in button and no sheet. */}
-        {warnable ? <button onClick={raiseWarning} aria-label={signedIn ? "Raise an access or hazard warning on " + area.name : "Sign in to raise a warning on " + area.name} style={{ ...BTN_LG, width: "100%", border: "1px solid " + C.amber, background: C.surface, color: C.text, marginBottom: 14 }}>
+        {warnable ? <button onClick={raiseWarning} aria-label={signedIn ? "Raise an access or hazard warning on " + area.name : "Sign in to raise a warning on " + area.name} style={{ ...BTN_LG, width: "100%", border: "1px solid " + C.amber, background: C.surface, color: C.text, marginBottom: 16 }}>
           {signedIn ? "Closure or hazard here? Raise a warning" : "Closure or hazard here? Sign in to raise a warning"}
         </button> : null}
       </>}
@@ -742,7 +742,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
           Nearby peaks shown the gap is 14, not 14 + its own 10. Below it, 20: the Discussion App mounts next opens
           with a divider line (marginTop 10, collapsing with this), and at 8 that line sat ~11px under the box and read
           as part of it (owner, 2026-11-18: "needs spacing"). */}
-      {TopContributors ? <div style={{ marginTop: 14 }}><TopContributors areaId={area.id} mb={20} onViewProfile={onViewContributor}/></div> : null}
+      {TopContributors ? <div style={{ marginTop: 16 }}><TopContributors areaId={area.id} mb={20} onViewProfile={onViewContributor}/></div> : null}
     </div>
   );
   // The website: the map and the sub-areas in the left panel beside the page (owner chose "Sidebar on web, early on

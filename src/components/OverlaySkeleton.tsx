@@ -18,7 +18,7 @@ export interface OverlaySkeletonProps {
 export default function OverlaySkeleton({ C, label }: OverlaySkeletonProps) {
   return createPortal(
     <div role="status" aria-live="polite" style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", zIndex: 300, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 18px", color: C.textMuted, fontSize: 13 }}>{label}</div>
+      <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 16px", color: C.textMuted, fontSize: 13 }}>{label}</div>
     </div>,
     document.body,
   );

@@ -67,7 +67,7 @@ export default function WallOrderSuggest({ area, routes, unplaced, C, onClose, o
   const changed = order.length !== start.length || order.some((id, i) => id !== start[i]);
   const canSend = changed && order.length > 1 && note.length <= MAX_NOTE && !busy;
   const lbl: CSSProperties = { fontSize: 11, fontWeight: 700, color: C.label, letterSpacing: 0.3, textTransform: "uppercase", marginBottom: 4 };
-  const stepBtn = (on: boolean): CSSProperties => ({ flexShrink: 0, boxSizing: "border-box", width: 44, height: 44, borderRadius: 12, border: "1px solid " + C.border, background: C.surface, color: on ? C.text : C.textMuted, fontSize: 17, fontWeight: 800, lineHeight: 1, padding: 0, cursor: on ? "pointer" : "default", opacity: on ? 1 : 0.45 });
+  const stepBtn = (on: boolean): CSSProperties => ({ flexShrink: 0, boxSizing: "border-box", width: 44, height: 44, borderRadius: 12, border: "1px solid " + C.border, background: C.surface, color: on ? C.text : C.textMuted, fontSize: 18, fontWeight: 800, lineHeight: 1, padding: 0, cursor: on ? "pointer" : "default", opacity: on ? 1 : 0.45 });
 
   // EVERY change goes through here: a place still being typed is applied FIRST, then the change, in one update.
   // Committing it on the box's blur alone reordered the rows between a button's press and its release, so the
@@ -96,22 +96,22 @@ export default function WallOrderSuggest({ area, routes, unplaced, C, onClose, o
   };
 
   return createPortal(<PopupFrame C={C} kind="card" z={100000} padding="72px 12px 32px" role="dialog" aria-modal="true" aria-label={"Order of the climbs on " + name}>
-    <div style={{ background: C.surface, borderRadius: 18, width: "100%", maxWidth: 460, border: "1px solid " + C.border, maxHeight: "92vh", display: "flex", flexDirection: "column", overflowY: "auto", overscrollBehavior: "contain" }}>
+    <div style={{ background: C.surface, borderRadius: 16, width: "100%", maxWidth: 460, border: "1px solid " + C.border, maxHeight: "92vh", display: "flex", flexDirection: "column", overflowY: "auto", overscrollBehavior: "contain" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0, position: "sticky", top: 0, background: C.surface, zIndex: 1 }}>
         <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{sent ? "Thanks — sent" : hasOrder ? "Suggest a different order" : "Add the wall order"}</div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button>
       </div>
       {sent ? <div style={{ padding: 16 }}>
-        <div style={{ textAlign: "center", fontWeight: 700, fontSize: 15, color: C.text, marginBottom: 12 }}>{"Sent to ClimbMatch for review"}</div>
-        <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, marginBottom: 12 }}>{"Nothing on the page has changed. ClimbMatch checks each suggested order, and you get a notification either way."}</div>
+        <div style={{ textAlign: "center", fontWeight: 700, fontSize: 16, color: C.text, marginBottom: 12 }}>{"Sent to ClimbMatch for review"}</div>
+        <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, marginBottom: 12 }}>{"Nothing on the page has changed. ClimbMatch checks each suggested order, and you get a notification either way."}</div>
         <button onClick={onClose} style={{ ...BTN, width: "100%", ...SOLID_FILL(C), color: C.onSolid, border: "none" }}>Done</button>
       </div> : <div style={{ padding: 16 }}>
-        <div style={{ fontSize: 12.5, color: C.textSub, lineHeight: 1.55, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 12 }}>
+        <div style={{ fontSize: 13, color: C.textSub, lineHeight: 1.55, background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 12 }}>
           {"Put the climbs on "}<b>{name}</b>{" in the order they sit on the wall as you face it: 1 is the climb furthest left. Nothing on the page changes until ClimbMatch has checked it."}
         </div>
         {order.length > 1 ? <button {...hold} onClick={() => act(o => o.slice().reverse())} style={{ ...BTN, width: "100%", minHeight: 44, background: C.surface, color: C.text, border: "1px solid " + C.border, marginBottom: 12 }}>{"Listed backwards? Reverse the whole order"}</button> : null}
         <div style={lbl}>Left to right</div>
-        {order.length ? <ol style={{ listStyle: "none", margin: "0 0 14px", padding: 0 }}>{order.map((id, i) => {
+        {order.length ? <ol style={{ listStyle: "none", margin: "0 0 16px", padding: 0 }}>{order.map((id, i) => {
           const r = wall.byId.get(id);
           if (!r) return null;
           const grade = rowGrade(r);
@@ -121,40 +121,40 @@ export default function WallOrderSuggest({ area, routes, unplaced, C, onClose, o
           return <li key={id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 0", borderTop: i ? "1px solid " + C.border : "none" }}>
             <input inputMode="numeric" value={typing && typing.id === id ? typing.text : String(i + 1)} onFocus={e => { setTyping({ id, text: String(i + 1) }); e.target.select(); }} onChange={e => setTyping({ id, text: e.target.value.replace(/[^0-9]/g, "").slice(0, 4) })} onBlur={() => act(o => o)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); act(o => o); } }} aria-label={"Place of " + r.name + ", counted from the left, of " + order.length} style={{ ...INPUT(C), width: 50, flexShrink: 0, height: 44, padding: "0 4px", textAlign: "center", fontWeight: 700, borderColor: shifted ? C.blue : C.field }} />
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 13.5, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{r.name}</div>
+              <div style={{ fontSize: 14, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{r.name}</div>
               {grade && grade !== "—" ? <div style={{ fontSize: 11, color: C.textMuted }}>{grade}</div> : null}
               {isNew ? <button {...hold} onClick={() => act(o => o.filter(x => x !== id))} aria-label={"Take " + r.name + " back out of the line"} style={{ ...BTN_SM, marginTop: 4, border: "1px solid " + C.border, background: C.surface, color: C.textSub }}>{"Take out"}</button> : null}
             </div>
             <button {...hold} onClick={() => act(o => moved(o, id, o.indexOf(id) - 1))} disabled={first} aria-label={"Move " + r.name + " one place left"} style={stepBtn(!first)}>{"↑"}</button>
             <button {...hold} onClick={() => act(o => moved(o, id, o.indexOf(id) + 1))} disabled={last} aria-label={"Move " + r.name + " one place right"} style={stepBtn(!last)}>{"↓"}</button>
           </li>;
-        })}</ol> : <div style={{ fontSize: 12.5, color: C.textMuted, lineHeight: 1.5, marginBottom: 14 }}>{"No climb is in the line yet. Place the climbs below, starting with the one furthest left."}</div>}
+        })}</ol> : <div style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.5, marginBottom: 16 }}>{"No climb is in the line yet. Place the climbs below, starting with the one furthest left."}</div>}
         {waiting.length ? <>
           <div style={lbl}>{"No place on the wall yet (" + waiting.length + ")"}</div>
-          <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginBottom: 6 }}>{"Place the ones you know. A climb goes in at the right-hand end of the line; move it from there. The rest stay as they are."}</div>
-          <ul style={{ listStyle: "none", margin: "0 0 14px", padding: 0 }}>{waiting.map((id, i) => {
+          <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginBottom: 8 }}>{"Place the ones you know. A climb goes in at the right-hand end of the line; move it from there. The rest stay as they are."}</div>
+          <ul style={{ listStyle: "none", margin: "0 0 16px", padding: 0 }}>{waiting.map((id, i) => {
             const r = wall.byId.get(id);
             if (!r) return null;
             const grade = rowGrade(r);
             return <li key={id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 0", borderTop: i ? "1px solid " + C.border : "none" }}>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 13.5, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{r.name}</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: C.text, overflowWrap: "anywhere" }}>{r.name}</div>
                 {grade && grade !== "—" ? <div style={{ fontSize: 11, color: C.textMuted }}>{grade}</div> : null}
               </div>
               <button {...hold} onClick={() => act(o => o.includes(id) ? o : [...o, id])} aria-label={"Place " + r.name + " at the right-hand end of the line"} style={{ ...BTN, flexShrink: 0, minHeight: 44, border: "1px solid " + C.border, background: C.surface, color: C.blue }}>{"Place"}</button>
             </li>;
           })}</ul>
         </> : null}
-        <div style={{ marginBottom: 14 }}>
+        <div style={{ marginBottom: 16 }}>
           <div style={lbl}>Anything we should know? (optional)</div>
           <textarea value={note} onChange={e => setNote(e.target.value)} rows={2} maxLength={MAX_NOTE} aria-label="A note about this order, optional" placeholder="e.g. The two routes right of the arete were swapped." style={{ ...INPUT(C), resize: "vertical", minHeight: 60 }} />
         </div>
-        {needSignIn ? <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 12, padding: "12px 12px", fontSize: 12.5, color: C.text, lineHeight: 1.5, marginBottom: 12 }}>
+        {needSignIn ? <div style={{ background: C.amberBg, border: "1px solid " + C.amber + "55", borderRadius: 12, padding: "12px 12px", fontSize: 13, color: C.text, lineHeight: 1.5, marginBottom: 12 }}>
           {"Sign in to send this. Nothing was sent."}
           {onSignIn ? <button onClick={onSignIn} style={{ ...BTN, width: "100%", marginTop: 8, ...SOLID_FILL(C), color: C.onSolid, border: "none" }}>Sign in</button> : null}
         </div> : null}
-        {err ? <div role="alert" style={{ fontSize: 12.5, color: C.red, lineHeight: 1.45, marginBottom: 10 }}>{err}</div> : null}
-        {!canSend && !busy ? <div style={{ fontSize: 11.5, color: C.textMuted, lineHeight: 1.45, marginBottom: 8 }}>{order.length < 2 ? "Place at least two climbs to send an order." : !changed ? "Move or place a climb to send a new order." : ""}</div> : null}
+        {err ? <div role="alert" style={{ fontSize: 13, color: C.red, lineHeight: 1.45, marginBottom: 12 }}>{err}</div> : null}
+        {!canSend && !busy ? <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45, marginBottom: 8 }}>{order.length < 2 ? "Place at least two climbs to send an order." : !changed ? "Move or place a climb to send a new order." : ""}</div> : null}
         <button onClick={send} disabled={!canSend} style={{ ...BTN, width: "100%", background: canSend ? C.actionSolid : C.card,boxShadow:(canSend)?SOLID_LEDGE(C):"none", color: canSend ? C.onSolid : C.textMuted, border: "1px solid " + (canSend ? C.actionSolid : C.border), cursor: canSend ? "pointer" : "default" }}>{busy ? "Sending…" : "Send"}</button>
       </div>}
     </div>

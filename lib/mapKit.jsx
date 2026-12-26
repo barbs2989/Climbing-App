@@ -440,7 +440,7 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, over
   // EVERY BUTTON ON THE MAP'S LAYER ROW IS 36px TALL (mobile audit, 2026-12-24; they were 32px): lib/tapSlop.js never acts
   // inside a map, so a layer button is reached only where it is drawn. 36px is the height of ⤢ Full screen beside them and
   // of the fire map's layer chips.
-  const sw = (label, title, on, set) => <button key={label} type="button" className="cm-lyr-btn" title={title} onClick={() => set(!on)} aria-pressed={on} style={{ padding: "11px 12px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto" }}>{label}</button>;
+  const sw = (label, title, on, set) => <button key={label} type="button" className="cm-lyr-btn" title={title} onClick={() => set(!on)} aria-pressed={on} style={{ padding: "12px 12px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto" }}>{label}</button>;
   const switches = overlays ? [
     sw("Slope", "Shade steep ground by its angle", overlays.slopeOn, overlays.setSlopeOn),
     sw("Relief", "Shade the shape of the ground, from lidar where it has been surveyed", overlays.reliefOn, overlays.setReliefOn),
@@ -462,7 +462,7 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, over
   const newer = pick && pick.p && list ? list.filter((x) => x.date > pick.date).pop() : null;
   const cur = pick && pick.p && list ? list.find((x) => x.date === pick.date && x.p === pick.p) : null;
   const opts = [["street", "Street"], ["sat", "Satellite"], ["topo", "Topo"]].concat(snow ? [["snow", "Snow"]] : []);
-  const step = { width: 30, height: 30, borderRadius: 7, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 15, fontWeight: 800, lineHeight: 1, padding: 0, cursor: "pointer" };
+  const step = { width: 30, height: 30, borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 16, fontWeight: 800, lineHeight: 1, padding: 0, cursor: "pointer" };
   const off = { opacity: 0.35, cursor: "default" };
   // The climber's date preference, read from its store: this file is imported BY core, so it
   // cannot read core's DLOCALE, and five callers hand this toggle no locale.
@@ -476,9 +476,9 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, over
       <div ref={rowRef} style={{ position: "absolute", top: 10, left: 10, right: 66, zIndex: 1000, display: "flex", gap: 4, containerType: "inline-size", pointerEvents: "none" }}>
         {opts.map(([k, lbl]) => {
           const on = k === "snow" ? pick != null : baseLayer === k;
-          return <button key={k} className="cm-lyr-btn" onClick={() => { if (!(k === "snow" && on)) setBaseLayer(k); }} aria-current={on ? "true" : undefined} style={{ padding: "11px 12px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto" }}>{k === "sat" ? <><span className="cm-lyr-long">{lbl}</span><span className="cm-lyr-short">Sat</span></> : lbl}</button>;
+          return <button key={k} className="cm-lyr-btn" onClick={() => { if (!(k === "snow" && on)) setBaseLayer(k); }} aria-current={on ? "true" : undefined} style={{ padding: "12px 12px", borderRadius: 8, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? "#fff" : C.textSub, fontSize: 11, fontWeight: 700, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto" }}>{k === "sat" ? <><span className="cm-lyr-long">{lbl}</span><span className="cm-lyr-short">Sat</span></> : lbl}</button>;
         })}
-        {on3d ? <button type="button" className="cm-lyr-btn cm-lyr-3d" onClick={on3d} aria-label="View in 3D" style={{ padding: "11px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto", flexShrink: 0 }}>3D</button> : null}
+        {on3d ? <button type="button" className="cm-lyr-btn cm-lyr-3d" onClick={on3d} aria-label="View in 3D" style={{ padding: "12px 12px", borderRadius: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 11, fontWeight: 800, cursor: "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", pointerEvents: "auto", flexShrink: 0 }}>3D</button> : null}
         {roomy && switches ? <div style={{ display: "flex", gap: 4, marginLeft: 12 }}>{switches}</div> : null}
       </div>
       {/* The right-hand column under ⤢ Full screen: the overlay switches where the row had no room for them, then
@@ -514,7 +514,7 @@ export function BaseLayerToggle({ baseLayer, setBaseLayer, C, snow, snowAt, over
 // list view and a map view of the same data.
 export function ViewToggle({ mode, onList, onMap, C }) {
   const seg = (k, lbl, onClick) => (
-    <button onClick={onClick} style={{ flex: 1, padding: "8px 0", borderRadius: 8, border: "none", background: mode === k ? C.actionSolid : "transparent", color: mode === k ? "#fff" : C.textSub, fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>{lbl}</button>
+    <button onClick={onClick} style={{ flex: 1, padding: "8px 0", borderRadius: 8, border: "none", background: mode === k ? C.actionSolid : "transparent", color: mode === k ? "#fff" : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{lbl}</button>
   );
   return (
     <div style={{ display: "flex", gap: 3, background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: 3, marginBottom: 12 }}>
@@ -775,7 +775,7 @@ export function LocateButton({ me, C, bottom = 26, onClick }) {
   const lift = useCreditLift(() => ref.current && ref.current.parentElement);
   // THE NAME STARTS WITH THE WORDS ON THE BUTTON (WCAG 2.5.3, check:axe 2026-12-03). It was the bare sentence, so a
   // climber using voice control who said the word they could see ("Me") matched nothing, on every map.
-  return <button ref={ref} type="button" onClick={onClick || me.locate} disabled={me.locating} aria-label={locateLabel(me, "Me") + ". Show my location on the map"} style={{ position: "absolute", bottom: Math.max(bottom, lift), right: 10, zIndex: 1000, ...SOLID_FILL(C), color: C.onSolid, border: "none", borderRadius: 9, padding: "9px 12px", fontSize: 12.5, fontWeight: 700, cursor: me.locating ? "default" : "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><ActionIcon name="pin" size={14} color="currentColor" />{locateLabel(me, "Me")}</span></button>;
+  return <button ref={ref} type="button" onClick={onClick || me.locate} disabled={me.locating} aria-label={locateLabel(me, "Me") + ". Show my location on the map"} style={{ position: "absolute", bottom: Math.max(bottom, lift), right: 10, zIndex: 1000, ...SOLID_FILL(C), color: C.onSolid, border: "none", borderRadius: 8, padding: "8px 12px", fontSize: 13, fontWeight: 700, cursor: me.locating ? "default" : "pointer", boxShadow: "0 2px 8px rgba(0,0,0,0.4)" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><ActionIcon name="pin" size={14} color="currentColor" />{locateLabel(me, "Me")}</span></button>;
 }
 
 // The overlays a map can draw over its base layer, and their on/off state: pass the result to BaseLayerToggle's
@@ -856,7 +856,7 @@ function OverlayKey({ overlays, C, bottom = 26, left = 10 }) {
   }, [map, any, reliefOn]);
   if (!any) return null;
   return (
-    <div ref={ref} style={{ position: "absolute", left, bottom: Math.max(bottom, lift), zIndex: 1000, maxWidth: `calc(100% - ${left + 100}px)`, boxSizing: "border-box", background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 8px 6px", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", fontSize: 10.5, lineHeight: 1.35, color: C.textSub, pointerEvents: "none" }}>
+    <div ref={ref} style={{ position: "absolute", left, bottom: Math.max(bottom, lift), zIndex: 1000, maxWidth: `calc(100% - ${left + 100}px)`, boxSizing: "border-box", background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: "8px 8px 8px", boxShadow: "0 2px 8px rgba(0,0,0,0.4)", fontSize: 11, lineHeight: 1.35, color: C.textSub, pointerEvents: "none" }}>
       {far ? <div>Zoom in to see {slopeOn && reliefOn ? "slope and relief" : slopeOn ? "slope" : "relief"}</div> : <>
         {slopeOn ? <div role="img" aria-label="Slope shading: yellow from 27 degrees, orange from 30, red from 35, purple from 45, near-black from 60" style={{ display: "flex" }}>{SLOPE_BANDS.map(([, hex, lbl]) => <div key={lbl} style={{ width: 26 }}><div style={{ height: 8, background: hex, opacity: 0.85 }} /><div style={{ marginTop: 2 }}>{lbl}</div></div>)}</div> : null}
         {reliefOn ? <div aria-live="polite" style={{ marginTop: slopeOn ? 4 : 0 }}>{reliefWords(kind)}</div> : null}
