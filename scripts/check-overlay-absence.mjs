@@ -228,7 +228,6 @@ const CHECKED = {
   settingsOpen: 'the "No crew invites" copy is an <option> value in SettingsPrivacySheet (a setting, not a count); the one empty-state with that text is CrewRequestsView, which shows "Couldn’t load your crew invites" instead whenever the invites read errored (crewInvitesUnavailable, ClimbMatch.jsx) — the error branch is checked first. "no friend" is SettingsPrivacySheet\'s help for the inbox setting ("no friend request needed"), not a count',
   privacyOpen: 'the "no route carries one yet" and "no longer message" phrases are static Help / Legal prose about the catalog and blocking, not counts of the reader\'s own data; the "No areas" copy is AreaTree\'s in-memory seed search (see feedbackOpen)',
   rateOpen: 'the "no route carries one yet" and "no longer message" phrases are static Help / Legal prose (lib/Help.jsx, lib/LegalView.jsx), not counts of the reader\'s own data',
-  eventForm: '"No climbs on this list yet." (SharedListView) sits after its `(!given&&q.isError)` branch ("Couldn’t load this list…") and the missing-list branch, so a failed read cannot reach it; ListsManager\'s empty copy sits after its error branch ("Couldn’t load your objectives…")',
   areaTreeOpen: "AreaTree is gated on `selArea`, which is written only on the SEED catalog path — dead in production (VITE_USE_DB=true renders DbAreaBrowser)",
   logPickOpen: "LogRoutePicker filters the seed ROUTES/MOUNTAINS module constants; no DB read to fail",
   logImportOpen: "LogImportSheet: \"no climbs\" describes the UPLOADED FILE, not a read; \"No climb by this name\" is set only when findImportCandidates RETURNED (a thrown lookup is status error, \"Couldn’t be checked\"); and LogbookTab disables Import climbs while logsUnavailable, so the repeat check never runs on an empty logbook that failed to load",
@@ -239,7 +238,6 @@ const CHECKED = {
      failed read of the climber's own waiting edits only leaves out the "You suggested" box. All three phrases are the
      neighbours' in the 3000-char window: "No areas" is AreaTree's, "no climbs" / "No climb" LogImportSheet's. */
   areaFixOpen: 'asserts no absence of its own: its rows print the areas columns App already holds ("Not set yet" for an empty one) and a failed read of the climber\'s waiting edits only omits the "You suggested" box; "No areas" is AreaTree\'s and "no climbs" / "No climb" are LogImportSheet\'s, attributed by the 3000-char window (see areaTreeOpen, logImportOpen)',
-  eventInvite: "renders FullProfile; its vouches/objectives come from `climber.vouches` and `climber.objectiveIds`, which a DB-derived profile NEVER carries — empty always, not because of an outage",
   /* The Help FAQ answers "Can I see other people's recorded GPX tracks?" and has to say that
      almost none exist -- `communityTracks` is a SEED-ONLY field and `routes` has no track column
      under any spelling, so on production the answer really is "hardly ever" (measured by
