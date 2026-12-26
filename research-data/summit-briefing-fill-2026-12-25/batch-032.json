@@ -1,0 +1,62 @@
+{
+ "wy_direct_north_ridge": {
+  "area": "wy_teewinot",
+  "set": {
+   "gain_ft": 5550
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5550,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/east-face/165438",
+      "retrieved_at": "2026-12-25",
+      "fact": "East Face: Elevation Gain is 5,550 feet (from Lupine Meadows trailhead)"
+     },
+     {
+      "url": "https://fastestknowntime.com/route/teewinot-mountain-east-face-wy",
+      "retrieved_at": "2026-12-25",
+      "fact": "East Face from Lupine Meadows trailhead: 5,930 ft vertical gain"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/114774892/direct-north-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach follows the standard East Face trail"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/105843608/teewinot",
+      "retrieved_at": "2026-12-25",
+      "fact": "East Face ascents start at the Lupine Meadows parking lot"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/east-face/165438",
+    "https://fastestknowntime.com/route/teewinot-mountain-east-face-wy",
+    "https://www.mountainproject.com/route/114774892/direct-north-ridge",
+    "https://www.mountainproject.com/area/105843608/teewinot"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the East Face figure to the same summit from Lupine Meadows; the Direct North Ridge page says to follow the East Face trail. Crooked Thumb traverse may add some up and down. Distance not set."
+  }
+ },
+ "_skipped": {
+  "wa_roan_wall_center_stage": "dist_km: Mountain Project route and area pages and a blog give approach time only, no mileage",
+  "wa_roan_wall_stage_right": "dist_km: no published mileage for the Waterfall Basin approach",
+  "wa_waterfall_buttress": "dist_km: no published mileage for the Waterfall Basin approach",
+  "wa_roofer_madness": "no published walk-in distance or gain",
+  "wa_snoqualmie_mountain_boogie_wonderland": "single 18 m pitch; route page gives no distance or gain, and no page shows it tops out on the summit",
+  "wa_snoqualmie_mountain_the_snostril": "AAJ and New York Gully pages give no approach distance or summit gain; no opened page states the trailhead for this route",
+  "wa_witches_tower_northwest_buttress": "only figure found is the Mountain Project area's 'approximately 8 miles and 4200ft' for the Aasgard approach: not stated one-way or round trip, and 4200 ft is below the net rise from the 3,540 ft trailhead to the 8,566 ft summit",
+  "wy_east_face": "dist_km: published figures disagree (5 mi round trip on SummitPost, 6.52 mi on FKT, 'four miles' to the summit on a blog)",
+  "wy_direct_north_ridge": "dist_km only: East Face distances disagree and no figure for this line",
+  "wy_northwest_ridge": "Cascade Canyon approach; route page gives no distance or trailhead gain",
+  "wy_southwest_couloir": "usually approached via Amphitheater Lake; no distance or trailhead-to-summit gain published",
+  "wy_teewinot_tunnel_route": "route page gives no approach, distance or trailhead"
+ }
+}
