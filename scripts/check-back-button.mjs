@@ -31,7 +31,7 @@ ok(!/useWideScreen/.test(bar), "lib/DbAreaBrowser.jsx does not vary its bar by s
 // ---- 1c. Back takes no room in a page header (owner, 2026-12-24) ----------------------------
 // It had a row of its own above the climb's name on the website. The bar draws it at every width instead.
 ok(/const pageBack=usePageBack\(true\);/.test(app), "the bar takes over the page's Back on the phone AND the website (usePageBack(true))");
-ok(/pageBack\.label\?<button data-cm-strip-back=""/.test(app) && /!wide&&pageBack\.label\?<button/.test(app), "both the website's tab strip and the phone's top bar draw the Back they took over");
+ok(/pageBack\.label\?<button data-cm-strip-back=""/.test(app) && /* off Home the phone's Back sits in the bar's left slot (_slim, 2026-12-25: only Home keeps the four icons) */ /_slim&&\(pageBack\.label\|\|!_pgHead\)\?<div style=\{\{width:44,[^>]*>\{pageBack\.label\?<button onClick=\{pageBack\.go\}/.test(app), "both the website's tab strip and the phone's top bar draw the Back they took over");
 ok(/onClick=\{onBack\} style=\{\{\.\.\.POP_BACK_MEDIA,position:"absolute"/.test(read("RouteDetail.jsx")), "the route header's Back is out of the flow, so it never pushes the climb's name down");
 
 // ---- 2. no page swipe -----------------------------------------------------------------------

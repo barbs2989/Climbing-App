@@ -75,6 +75,7 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   to anchor on; it accepts "Rock" or "Rock & drying", and FAILS if the standalone ROCK section is drawn beside it
   (injected by un-gating `cragFactsEl("cond")` in RouteDetail: trad and sport both failed).
   - **Reports owns the reports (2026-12-16).** For every crag and alpine discipline, a route with two reports must list both and *Been here lately?* on Reports (sub-tab `conditions`), show none of them on Conditions (`forecast`), and carry the tab bar's report count beside Reports. Added after the split from Conditions (#4472) shipped with the count still on Conditions: no guard looked, and a code review caught it. Injected back, the bug fails 9 assertions.
+  - **Where the crux is (2026-12-25).** The owner moved the Crux sentence out of TECHNICAL STATS to head BETA. The guard renders ten disciplines with a marked `crux` and fails if it shows other than once on Overview, sits before the BETA heading (or with a stats heading between), or if an empty one offers no *+ Crux*. It reads Overview only: it cannot see a second copy on another tab.
 - **`check:stored-facts-shown`** pins four readers added by the 2026-12-25 "stored but not shown" audit: the Location
   row on a mountain, ice or mixed route (595 routes stored one; `TechStats` built the row only in its crag branch), the
   when-to-go note (`best_season`) under a best window (819 routes held both and showed only the window), a rope note that
