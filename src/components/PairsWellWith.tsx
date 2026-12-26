@@ -90,7 +90,7 @@ export default function PairsWellWith({route,onOpenRoute,notify,underLinkUps}: P
   }
   async function remove(rowId: string | null){
     if(busy)return;setBusy(true);
-    try{await deleteRoutePairing(rowId);await pairQ.refetch();if(notify)notify("Your suggestion was removed.");}
+    try{await deleteRoutePairing(rowId);await pairQ.refetch();}
     catch(err){const e=errLike(err);if(notify)notify("Couldn’t remove it — "+((e&&e.message)||"try again."));}
     finally{setBusy(false);}
   }
