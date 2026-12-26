@@ -127,7 +127,10 @@ Each entry: the columns, what belongs, what to move out, what is not allowed.
   `gear` (arrays of strings), else `pro_needs`. Write to the one the route already uses. Adding `rack_items` to a
   route with a prose rack replaces the prose on the card.
 - Only gear this route asks for. Camptocamp's rule: mention only gear that is unusual in kind or quantity.
-- **`rope_type`**, **`rope_length_m`**: values. **`rope_note`**: ropework only (rope length, whether pitches
+- **`rope_type`**, **`rope_length_m`**: values. `rope_type` is one of `single`, `half`, `twin`, `double` (or the add-a-route
+  form's own chips), never a phrase: no length, no "dynamic", no "optional", no "none", no discipline. A route
+  that needs no rope, or only an optional one, leaves it blank and says so in `rope_note`
+  (`audits/rope-type-values/`). **`rope_note`**: ropework only (rope length, whether pitches
   link, whether parties simul-climb, when a rope is used on a glacier route).
 - **`what_to_bring`**: an array of route-specific items for a mountain route (permits to carry, wag bag, glacier
   glasses). The standard kit is added by the app.
