@@ -104,7 +104,7 @@ export default function ApproachVariants({route,noHead,onEdit,onEditProse,canAdd
     const why=v.primary!==true&&marked&&vars.length>1?String(v.whyThisWay||"").trim():"";
     const lacks=[hrsTxt?null:"Time",v.baseFinding?null:"Finding the base",haz.length?null:"Hazards on the way in"].filter((x): x is string=>!!x);
     const badge=v.primary===true&&marked&&vars.length>1;/* the primary card, not the first one: with a way in picked, the picked card leads and must not inherit MOST USED */
-    return <div key={i} data-approach-card={main?"main":"other"} style={{background:C.card,border:"1px solid "+(badge?C.greenDim:C.border),borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
+    return <div key={i} data-approach-card={main?"main":"other"} style={{background:C.card,border:"1px solid "+(badge?C.greenDim:"transparent"),borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP}}>
       {seasonFull?<div data-approach-window="1" style={{fontSize:13,fontWeight:700,color:C.onSolid,background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"8px 12px",lineHeight:1.5,marginBottom:8,overflowWrap:"anywhere"}}>{seasonFull}</div>:null}
       {badge?<div style={{fontSize:9.5,fontWeight:800,color:C.green,textTransform:"uppercase",letterSpacing:0.5,marginBottom:2}}>Most used</div>:null}
       {vars.length?<div style={{fontSize:14,fontWeight:800,color:C.text,wordBreak:"break-word",marginBottom:8}}>{v.name||("Approach "+(i+1))}</div>:null}

@@ -139,7 +139,7 @@ export default function BaseCheckinPanel({route,who,spots,q,onLogClimb,logged}: 
   const g=guide&&guide.fix&&target?baseGuide(guide.fix,target,_baseDist):null;
   const rel=g&&!g.arrived&&compass&&Number.isFinite(compass.heading)?relativeBearing(bearingDeg((guide as Guide).fix,target),compass.heading):null;
   const locNote=String(route.location||"").trim();
-  return <div style={{background:C.card,borderRadius:12,padding:"12px 16px",border:`1px solid ${C.border}`,marginTop:ROUTE_GAP,marginBottom:12}}>
+  return <div style={{background:C.card,borderRadius:12,padding:"12px 16px",marginTop:ROUTE_GAP,marginBottom:12}}>
     <CardHead style={{marginBottom:8}}>BASE OF THE CLIMB</CardHead>
     {q.isError?<div style={{fontSize:13,color:C.textSub,marginBottom:8}}>Couldn’t load check-ins at the base — try again in a moment.</div>
     :top?<div style={{marginBottom:8}}>
@@ -150,7 +150,7 @@ export default function BaseCheckinPanel({route,who,spots,q,onLogClimb,logged}: 
     </div>
     :q.isPending?<LoadingRows C={C} label="Loading check-ins…" style={{marginBottom:8}}/>
     :<div style={{fontSize:13,color:C.textSub,marginBottom:8}}>{baseWp?"Nobody has checked in at the base yet — the Base pin on the map is where this route records its start.":"Nobody has checked in at the base yet."}</div>}
-    {target?<div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:12,padding:"8px 12px",marginBottom:12}}>
+    {target?<div style={{padding:"8px 12px",marginBottom:12,paddingLeft:0,paddingRight:0}}>
       {!guide?<button onClick={startGuide} style={{...BTN,width:"100%",background:"transparent",color:C.text,border:`1px solid ${C.border}`}}>How far am I from the base?</button>
       :<div><div role="status" aria-live="polite">
         <div style={{fontSize:13,color:guide.err?C.amber:g&&g.arrived?C.green:C.text,fontWeight:600,lineHeight:1.45}}>{guide.err?guide.err:g?g.line:"Finding you — this works best out in the open…"}</div>

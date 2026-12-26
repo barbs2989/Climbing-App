@@ -101,7 +101,7 @@ export default function TripProfileCard({route,calc,onEditWaypoints,onEditTiming
   return <div>
     <SL action={onEditWaypoints?<EditIconButton onClick={onEditWaypoints} title="Edit the waypoints that set the legs"/>:null}>{"TRIP PROFILE"}</SL>
     {shapeRow}
-    <div style={{background:C.surface,borderRadius:12,padding:"4px 12px 12px",border:"1px solid "+C.border,marginBottom:12}}>
+    <div style={{background:C.surface,borderRadius:12,padding:"4px 12px 12px",marginBottom:12}}>
       {upLegs}{dnLegs}
       {tp.oneWay?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{"This route comes down a different way than it goes up, so only the way up is split into legs; the way down is in DESCENT. The legs share out the time to the summit that Full trip time prints, by the length and climb of each."}</div>:null}
       {partEnd!=null?<div style={{fontSize:12,color:C.textMuted,lineHeight:1.45,marginTop:8}}>{"No distance from "+partEnd+" to the summit is on file, so the legs stop there."+(tp.wholeDayH!=null?"":" Their times are the walk alone, at your pace and pack; the climb is in Full trip time.")}</div>:null}

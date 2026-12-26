@@ -115,7 +115,7 @@ export default function TrailheadCard({route,onEdit}: TrailheadCardProps){
      "Location on file" over "No trailhead coordinates on file yet". */
   const nothing=!name&&!hasCoord&&!dir&&!facts.length;
   const thLink: CSSProperties={flex:"1 1 0",display:"flex",alignItems:"center",justifyContent:"center",boxSizing:"border-box",minHeight:44,padding:"8px 12px",borderRadius:8,border:"1px solid "+C.greenDim,background:C.greenBg,color:C.green,fontSize:13,fontWeight:700,textDecoration:"none",whiteSpace:"nowrap"};
-  return <div style={{background:C.surface,borderRadius:12,padding:"12px 16px",border:"1px solid "+C.border,marginTop:12,marginBottom:12}}>
+  return <div style={{background:C.surface,borderRadius:12,padding:"12px 16px",marginTop:12,marginBottom:12}}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8,marginBottom:12}}>
       <div style={{display:"flex",gap:8,minWidth:0,alignItems:"flex-start"}}>
         <span aria-hidden="true" style={{color:WP_STYLE.Trailhead.color,lineHeight:1.35,flexShrink:0,paddingTop:2}}><WpIcon t="Trailhead" size={15}/></span>

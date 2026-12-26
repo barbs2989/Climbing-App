@@ -1,0 +1,27 @@
+// Sample answers for probe-pages-look.mjs: groups, events, the ranks board, objectives, a custom list, notices.
+// Keyed by the table or rpc a request names; a function gets the decoded URL. Made-up climbers and groups, no database.
+export default function extra({ id, UID, MATE, OTHER, REQ, ymd, area }) {
+  const G1 = "00000000-0000-4000-8000-0000000000a1", G2 = "00000000-0000-4000-8000-0000000000a2", G3 = "00000000-0000-4000-8000-0000000000a3", G4 = "00000000-0000-4000-8000-0000000000a4";
+  const g = (i, name, blurb, location, disciplines, extra) => ({ id: i, name, blurb, location, region: "Washington", area_id: "wa", lat: 47.82, lng: -121.57, home_area: { name: area.name }, disciplines, accent: "", avatar_url: null, cover_url: null, policy: "open", event_policy: "members", visibility: "public", join_questions: [], rules: [], invite_policy: "members", welcome_text: "", announcement: "", links: [], mod_title: "", created_by: OTHER, created_at: "2026-06-01T00:00:00Z", ...extra });
+  const GROUPS = [g(G1, "Index Dawn Patrol", "Early starts at the Town Walls, back by lunch.", "Index, WA", ["trad", "sport"]), g(G2, "Cascade Alpine Starts", "Weekend alpine routes across the range, all paces.", "Seattle, WA", ["alpine", "mountaineering"], { created_by: UID })];
+  const MORE = [g(G3, "Leavenworth Boulderers", "Icicle and Tumwater circuits after work.", "Leavenworth, WA", ["bouldering"]), g(G4, "Skagit Ice", "Winter ice when it forms, dry tooling when it does not.", "Mount Vernon, WA", ["ice", "mixed"])];
+  const roster = [[G1, OTHER, "owner"], [G1, UID, "member"], [G1, MATE, "member"], [G2, UID, "owner"], [G2, MATE, "moderator"], [G2, REQ, "member"]].map(([group_id, user_id, role]) => ({ group_id, user_id, role, status: "active", invited_by: null }));
+  const ev = (n, group_id, title, day, time, location, going) => ({ id: id("e" + n), group_id, host: group_id === G2 ? UID : OTHER, title, event_date: ymd(day), event_time: time, location, descr: "Meet at the lot, split into ropes of two.", capacity: 8, repeat: null, series_id: null, created_at: "2026-12-01T00:00:00Z", area_id: "wa", areas: { name: area.name }, group_event_rsvps: going.map(u => ({ user_id: u, status: "going", promoted_at: null, created_at: "2026-12-02T00:00:00Z" })), group_event_invites: [] });
+  const EVENTS = [ev(1, G1, "Lower Wall laps", 3, "06:30", "Index Town Walls lot", [UID, OTHER, MATE]), ev(2, G2, "Mount Baker ski-mountaineering day", 9, "04:00", "Heliotrope Ridge trailhead", [MATE, REQ]), ev(3, G1, "Rack swap and coffee", 16, "09:00", "Index General Store", [OTHER])];
+  const who = [[UID, true, "Robin Calder", "robincalder", "Leavenworth, WA", 37, 31, 41200, 13], [MATE, false, "River Walker", "riverwalker", "Seattle, WA", 52, 44, 58800, 21], [OTHER, false, "Morgan Hill", "morganhill", "Index, WA", 61, 49, 36100, 34], [REQ, false, "Dana Whitfield", "danaw", "Leavenworth, WA", 28, 24, 30400, 9], [id("c1"), false, "Ash Okafor", "ashok", "Bellingham, WA", 45, 38, 47900, 17], [id("c2"), false, "Jules Tran", "julest", "Tacoma, WA", 19, 17, 15200, 6], [id("c3"), false, "Sam Ortega", "samo", "Wenatchee, WA", 33, 27, 29800, 11], [id("c4"), false, "Kit Lindqvist", "kitl", "Seattle, WA", 24, 20, 22100, 8]];
+  const BOARD = who.map(([user_id, is_me, name, username, location, logged, daysYr, vertYr, sends], i) => ({ user_id, is_me, name, username, show_name: true, avatar: null, location, disciplines: ["trad", "alpine"], dist_mi: 10 + i * 9, no_origin: false, vouches: i % 3, contribs: 4 + i * 3, stats: { all: { logged, daysYr, vertYr, daysMo: Math.round(daysYr / 9), vertMo: Math.round(vertYr / 10), sendsMo: Math.round(sends / 5), classics: 2 + i, sends: { all: { life: sends * 3, yr: sends } }, points: { all: sends * 40 }, onsights: { all: { life: sends, yr: Math.round(sends / 2) } }, peaks: { life: 10 + i * 4, yr: 3 + i }, by: {} } } }));
+  const notice = (n, kind, title, body, days) => ({ id: id("n" + n), kind, title, body, link: null, created_at: new Date(Date.now() - days * 864e5).toISOString(), read_at: null });
+  return {
+    groups: u => { const rows = [...GROUPS, ...MORE].filter(x => u.includes(x.id)); return rows.length ? rows : GROUPS; },
+    group_members: u => /status=eq\.invited/.test(u) ? [] : /user_id=eq\./.test(u) && !/group_id=in/.test(u) ? [{ group_id: G1 }, { group_id: G2 }] : roster.filter(m => u.includes(m.group_id)),
+    "rpc/group_member_counts": [{ group_id: G1, member_count: 48 }, { group_id: G2, member_count: 212 }, { group_id: G3, member_count: 96 }, { group_id: G4, member_count: 31 }],
+    group_events: u => EVENTS.filter(e => u.includes(e.group_id)),
+    "rpc/discover_groups": MORE.map((x, i) => ({ ...x, area_name: area.name, member_count: [96, 31][i], my_status: null, total_count: 2 })),
+    "rpc/leaderboard": BOARD,
+    objectives: [{ route_id: "r1", created_at: "2026-11-01T00:00:00Z" }, { route_id: "r2", created_at: "2026-11-02T00:00:00Z" }],
+    user_lists: [{ id: id("l1"), name: "Index weekend", icon: null, description: "Two days on the Lower Wall.", route_ids: ["r1", "r2"], shared: false, created_at: "2026-11-10T00:00:00Z" }],
+    saved_areas: [{ area_id: "wa", created_at: "2026-11-01T00:00:00Z" }],
+    objective_target_days: [{ route_id: "r1", target_day: ymd(30) }],
+    user_notices: [notice(1, "info", "River Walker vouched for you", "Climbed Princely Ambitions with you on Dec 12.", 1), notice(2, "info", "Your edit to Godzilla was approved", "The approach now shows your correction.", 3)],
+  };
+}
