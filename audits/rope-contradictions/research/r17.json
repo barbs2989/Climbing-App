@@ -1,0 +1,143 @@
+[
+ {
+  "id": "wa_liberty_crack",
+  "answer": "No published source found for a single 60 m East Face rappel line. One page shows double-rope rappels down the east face (Thin Red Line, from M&M ledge); another says a single 70 m rappels that line.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/108257819/thin-red-line",
+    "says": "From M&M, work left to good bolts and make four double rope raps",
+    "kind": "page"
+   },
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/washington-pass/",
+    "says": "From M&M Ledge, you can rap the route with a single 70",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/106512297/liberty-crack",
+    "says": "two <30m raps on bolted anchors get you to the gully",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "OUTLIER: descent_text sentence \"A rappel line down the east face that returns you directly to your packs at the base of the route has been reported - a bolted line of six stations on the right side of the wall, where a single 60 m rope reaches each station but is tight at a couple of them, so plan a short downclimb where it falls short.\" It runs against gear, what_to_bring and the two-ropes sentence, and no page found backs a single-60 line."
+ },
+ {
+  "id": "wa_liberty_traverse",
+  "answer": "One 60 m rope gets through the traverse's rappels; the bolted North Early Winters West Face line is better with a 70 m and a 60 m only just reaches.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/105847147/the-west-face",
+    "says": "Rappel face (a 60 just makes it)",
+    "kind": "page"
+   },
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/washington-pass/",
+    "says": "Our 60m rope was sufficient, but just barely",
+    "kind": "page"
+   },
+   {
+    "url": "http://www.supertopo.com/rock-climbing/Washington-Pass-South-Early-Winters-Spire-Liberty-Traverse",
+    "says": "Concord two 30m raps with one 60m rope; SEWS with one 50m or 60m",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/trip-reports/basic-rock-climb-south-early-winter-spire-south-arete-12",
+    "says": "60m rope fell about 4 feet short of the second rappel station",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [],
+  "note": "No edit needed: the stored fields already agree (60 m reaches, barely in places). One 2025 snippet says a 60 m fell a few feet short on the South Early Winters South Arete rappels, though another from 2025 managed with a 60 m. The rappel_detail lengthM values of 31 and 32 m exceed half a 60 m rope and are worth a check."
+ },
+ {
+  "id": "wa_lincoln_peak_standard",
+  "answer": "Parties have done it both ways: one made about ten double-rope rappels with two 60 m ropes; another rappelled on a single 60 m strand and downclimbed, carrying a second line unused.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://www.lemkeclimbs.com/lincoln-peak.html",
+    "says": "Two 60 m ropes; about 10 double-rope rappels",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.countryhighpoints.com/lincoln-peak/",
+    "says": "rappelled 60m on a single strand; 60 m tag line went unused",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.nwhikers.net/forums/viewtopic.php?p=1154072",
+    "says": "more than enough rope (rope count not stated)",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Not a true either/or: the descent_text sentence 'Bring a single 60 m rope plus spare cord/webbing...' has only thin backing (one party using a single strand with simul-climbing and belayed downclimbs), while every other field says two 60 m ropes. rope_type 'double ropes' is also not a valid value (single/double/twin/half)."
+ },
+ {
+  "id": "wa_little_sister_south_couloir",
+  "answer": "A single 60 m rope is enough for the col rappel; the rappel near the top was done on two 60 m ropes, and whether one would reach is not recorded.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/little-sister/",
+    "says": "double 60m rappel from near the top and another one down from the col",
+    "kind": "page"
+   },
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/little-sister/",
+    "says": "A single 60m rope would have been fine for the rappel back down from the col",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "pro_tips",
+    "find": "A single 60 m rope covers the documented rappels, so there is no need to haul two unless you want a double-rope rappel from high on the line.",
+    "replace": "A single 60 m rope is enough for the col rappel; the rappel from near the top has been made on two 60 m ropes, and whether one reaches there is not known."
+   },
+   {
+    "field": "descent_text",
+    "find": "One 60 m (about 200 ft) rope is enough for the documented rappels: a winter party carried two 60 m ropes and used both together for one rappel near the top, but found one would have done at the col.",
+    "replace": "A winter party carried two 60 m (about 200 ft) ropes and used both together for one rappel near the top, but found one would have done at the col."
+   }
+  ],
+  "note": "The only rope source describes a winter climb from the northeast via the col and round to the south side; confirm it is the same line as this South Couloir. The edits only remove the claim that one rope covers both rappels."
+ },
+ {
+  "id": "wa_live_free_or_die",
+  "answer": "The route calls for a 70 m rope; the Liberty Bell descent rappels themselves can be done with a single 60 m rope.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/113615727/live-free-or-die",
+    "says": "Protection lists 70m with numerous slings/draws",
+    "kind": "page"
+   },
+   {
+    "url": "https://stg.openbeta.io/climb/48376fe7-1b32-553f-b852-fc6b5f62d4cf/live-free-or-dietm",
+    "says": "70m, numerous slings/draws (same publisher data)",
+    "kind": "page"
+   },
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/washington-pass/",
+    "says": "Three rappels with a single 60 will get you down (Beckey descent)",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": "Three rappels on a single 60 m rope, which is the rope this route recommends and the configuration these three stations describe.",
+    "replace": "Three rappels, each within reach of a single 60 m rope as these three stations describe, although the route itself calls for a 70 m rope."
+   },
+   {
+    "field": "rope_length_m",
+    "value": 70
+   }
+  ],
+  "note": "The 70 m figure is one publisher (Mountain Project/OpenBeta) and appears as a bare item in the gear list; the first-ascent write-ups give no rope length."
+ }
+]

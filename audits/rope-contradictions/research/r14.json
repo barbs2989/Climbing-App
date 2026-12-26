@@ -1,0 +1,172 @@
+[
+ {
+  "id": "wa_half_moon_southwest_slopes",
+  "answer": "Bring two ropes. The one detailed descent found used one rope for the upper rappels and two ropes for the lower two, saying one rope would also do the last. Whether one 60 m rope reaches the other lower station is not established.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://www.countryhighpoints.com/half-moon-survey/",
+    "says": "did a double-rope rappel to the slung horn at the top of pitch 1",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.countryhighpoints.com/half-moon-survey/",
+    "says": "double rope rappel straight down to the notch ... A single rope would also work there",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.countryhighpoints.com/half-moon-survey/",
+    "says": "A single 60m rope would work here (first rappel)",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.summitpost.org/half-moon/153612",
+    "says": "no rappel or rope detail for the North Ridge",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": "How many stations lie between, and their lengths, are not documented, so plan on stations short enough for one 60 m rope (about 30 m or less) and downclimb the easy ledges where they are not.",
+    "replace": "The lengths of the stations between are not documented, and it is not established that one 60 m rope reaches them all."
+   },
+   {
+    "field": "rope_type",
+    "value": "double"
+   }
+  ],
+  "note": "Removes advice with no backing (plan on 30 m stations and downclimb the rest). The rope_note, gear and descent_text advice to bring two ropes stays. A June 2018 CascadeClimbers report of this route exists but the site refused the fetch. The row id says southwest_slopes while the name says North Ridge."
+ },
+ {
+  "id": "wa_heinous_thing",
+  "answer": "No page found states a rope length for Heinous Thing. It is listed as a 45 ft sport pitch with 9 bolts to chains.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/114415003/heinous-thing",
+    "says": "45 ft; 9 bolts to chains; no rope note",
+    "kind": "page"
+   },
+   {
+    "url": "https://mountainproject.com/area/122638353/megadike-south",
+    "says": "no rope requirement stated",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/area/107487344/the-dikes",
+    "says": "routes range 30 to 150 ft; no rope length stated",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "OUTLIER: field rope_length_m, stored value 70 (rope_type single). No published backing found for 70 m at this route; the descent_text 'well within a 60m rope.' is the other statement, and no source states that wording either."
+ },
+ {
+  "id": "wa_horseshoe_peak_scramble",
+  "answer": "A 30 m rope is enough to get back to the notch: it works as a rope-assisted walk down the ledge and may end about 10 ft short, leaving easy downclimbing. It does not reach the gully below; a 50 or 60 m rope does.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://summitpost.org/normal-route/162182",
+    "says": "The rope may run out just before the notch but the remaining 10 ft of downclimbing is easy",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.nwhikers.net/forums/viewtopic.php?p=1215954",
+    "says": "We brought a 30m rope ... more of a backwards walk down the ledge",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.countryhighpoints.com/buckner-horseshoe-sahale-winter-ascents/",
+    "says": "full 60m rope ... reached the gully below, but a 30m rope definitely would not",
+    "kind": "page"
+   },
+   {
+    "url": "https://countryhighpoints.com/horseshoe-peak-and-mount-buckner",
+    "says": "had read a 60m rope is required to fully rappel off Horseshoe",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "One rappel of roughly 100 ft (about 30 m) down the south-face ledge system returns you to the notch/gully below the summit: a 30 m rope reaches close to the bottom, with maybe the last 10 ft needing an easy downclimb, while a 60 m rope (doubled) or a single-strand 60 m lower reaches with rope to spare for a clean single rappel.",
+    "replace": "Rappel back down the south-face ledge to the notch below the summit: with a 30 m rope this is more of a roped walk backwards down the ledge, with maybe the last 10 ft an easy downclimb, while a 60 m rope reaches all the way to the gully below."
+   },
+   {
+    "field": "pitch_detail",
+    "find": "a 60 m rope and a light rack of cams protect it, with an anchor built at the base of the step.",
+    "replace": "a rope and a light rack of cams protect it, with an anchor built at the base of the step."
+   },
+   {
+    "field": "rope_type",
+    "value": "single"
+   }
+  ],
+  "note": "The 30 m header stays, as the minimum. The old 'rappel of roughly 100 ft' took the pitch length as the rappel length. Header rope_type 'optional single' is not an allowed value, set to single."
+ },
+ {
+  "id": "wa_hourglass_gully_winter",
+  "answer": "Two ropes are not required. Parties have rappelled on one 30 m rope (downclimbing where it ran short) or on two 30 m ropes; a longer single rope is advised, so one 60 m rope covers rappels of about 30 m.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.summitpost.org/standard-route-hourglass-gully/160556",
+    "says": "at least a 30m rope (50m rope better), rappel device",
+    "kind": "page"
+   },
+   {
+    "url": "https://stevensong.com/usa/washington/mount-index-hourglass-gully/",
+    "says": "single rappel using my 30 m rope ... didn’t quite reach the bottom",
+    "kind": "page"
+   },
+   {
+    "url": "https://climberkyle.com/2017/05/21/mt-index-hourglass-gully/",
+    "says": "we brought two 30 m ropes and decided to make a few rappels",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/117260103/hourglass-gully-winter",
+    "says": "short section on the East Ridge is often rappelled; no rope stated",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "gear",
+    "find": "2×30m ropes",
+    "replace": "One 60 m rope (or two 30 m ropes)"
+   },
+   {
+    "field": "descent",
+    "find": "requiring two 30-meter ropes to navigate the steep, forested terrain.",
+    "replace": "on one 60 m rope or two 30 m ropes, through steep, forested terrain."
+   },
+   {
+    "field": "descent_text",
+    "find": "Two 30 m (about 100 ft) ropes are used for single-rope rappels, doubled for security, with dynamic belay anchors or pickets at the rap stations.",
+    "replace": "A single 60 m rope, or two 30 m ropes, serves for the rappels, with dynamic belay anchors or pickets at the rap stations."
+   },
+   {
+    "field": "descent_text",
+    "find": "Two 30 m (about 100 ft) ropes are needed for the rappels.",
+    "replace": "A shorter rope, at least 30 m, also works if you downclimb where it runs out."
+   },
+   {
+    "field": "pitch_detail",
+    "find": "First rappel from anchors at top of crux pitch, 30m × 2 ropes;",
+    "replace": "First rappel from anchors at top of crux pitch, on one 60 m rope or two 30 m ropes;"
+   },
+   {
+    "field": "rope_length_m",
+    "value": 60
+   },
+   {
+    "field": "rope_type",
+    "value": "single"
+   }
+  ],
+  "note": "The published advice is at least 30 m, 50 m better; 60 m in the header follows the stored rappels field and covers that. Header rope_type 'double ropes' meant two ropes, not double-rope technique."
+ }
+]

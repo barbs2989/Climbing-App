@@ -332,7 +332,7 @@ export function finderChips(af: RouteFinderPanelFilters, setAf: (fn: (a: RouteFi
 export function FinderChipLine({ chips, onClearAll, C }: { chips: RouteFinderPanelChip[]; onClearAll: () => void; C: typeof Palette }) {
   if (!chips.length) return null;
   return <div role="group" aria-label="Applied filters" className="cm-hscroll" style={{ display: "flex", gap: 8, alignItems: "center", overflowX: "auto", overscrollBehaviorX: "contain", paddingBottom: 3, marginBottom: 8 }}>
-    {chips.map(c => <button key={c.k} onClick={c.clear} aria-label={"Remove filter: " + c.label} style={{ ...CHIP, flexShrink: 0, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 4, padding: "8px 12px 8px 12px", border: "1px solid " + C.blueDim, background: C.blueBg, color: C.onSolid }}>{c.label}<span aria-hidden="true" style={POP_CHIP_X}>✕</span></button>)}
+    {chips.map(c => <button key={c.k} onClick={c.clear} aria-label={"Remove filter: " + c.label} style={{ ...CHIP, flexShrink: 0, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 4, padding: "8px 12px 8px 12px", border: "1px solid " + C.brand, background: "transparent", color: C.text }}>{c.label}<span aria-hidden="true" style={POP_CHIP_X}>✕</span></button>)}
     {/* Clears the FILTERS; the order is not a filter, so it stays. */}
     <button onClick={onClearAll} style={{ ...BTN_LINK(C), flexShrink: 0, whiteSpace: "nowrap", padding: "8px 8px", color: C.textMuted, textDecoration: "underline" }}>Clear all</button>
   </div>;
@@ -363,7 +363,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   useEffect(() => { if (memoryKey) setFinderMemory({ key: memoryKey, loc, q, mode, af }); }, [memoryKey, loc, q, mode, af]);
   const needsArea = needsAreaFor(af);
   const [sheet, setSheet] = useState(false);
-  /* THE WEBSITE'S LIST (competitor review batch B, item 11, owner 2026-11-04): a Compact rows toggle (remembered on the device) and Export CSV of the loaded results; the phone keeps its cards. */
+  /* A Compact rows toggle (remembered on the device; the website's since 2026-11-04, the phone's too since 2026-12-25) and, on the website, Export CSV of the loaded results. */
   const wide = useWideScreen();
   const [compact, setCompact] = useState(() => { try { return localStorage.getItem("cm_finder_compact") === "1"; } catch { return false; } });
   const toggleCompact = () => setCompact(c => { try { localStorage.setItem("cm_finder_compact", c ? "0" : "1"); } catch { /* private mode: the toggle still works for this visit */ } return !c; });
@@ -485,7 +485,9 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
       </div>
       {/* Compact rows and Export CSV sit UNDER the pinned bar, not in it (owner, 2026-11-14: "move the export csv lower so
           that it doesn't stick when you scroll. same with compact rows"): they scroll away with the results. */}
-      {mode === "routes" && !needsArea && wide && all.length ? <div style={{ display: "flex", gap: 8, alignItems: "center", margin: "12px 0 0" }}><button onClick={toggleCompact} aria-pressed={compact} style={btnChip(C, compact)}>Compact rows</button><button onClick={() => downloadCsv("climbmatch-route-finder-" + new Date().toISOString().slice(0, 10), ["Climb", "Grade", "Discipline", "Pitches", "Stars", "Area", "Wall or area"], all.map(r => [r.name, rowGrade(r) === "—" ? "" : rowGrade(r), r.discipline ? discLabel(r.discipline) : "", r.pitches > 0 ? r.pitches : "", r.stars != null ? Math.round(r.stars * 10) / 10 : "", trailOf(r.area_id).map(c => c.name).join(" › "), (areaNames && areaNames[r.area_id]) || ""]))} title="The loaded results as a spreadsheet" style={{ ...BTN_SECONDARY(C), ...CHIP }}>{/* It exports what is LOADED: "(40)" under "703 routes" read as a different count. */"Export CSV (" + (total != null && total > all.length ? all.length + " of " + total.toLocaleString() + " loaded" : all.length) + ")"}</button></div> : null}
+      {/* The PHONE has Compact rows too (owner note, 2026-12-25: "I like the rows on compacted view on route finder on desktop
+          is that the same for the phone view?"); Export CSV stays the website's. */}
+      {mode === "routes" && !needsArea && all.length ? <div style={{ display: "flex", gap: 8, alignItems: "center", margin: "12px 0 0" }}><button onClick={toggleCompact} aria-pressed={compact} style={btnChip(C, compact)}>Compact rows</button>{wide ? <button onClick={() => downloadCsv("climbmatch-route-finder-" + new Date().toISOString().slice(0, 10), ["Climb", "Grade", "Discipline", "Pitches", "Stars", "Area", "Wall or area"], all.map(r => [r.name, rowGrade(r) === "—" ? "" : rowGrade(r), r.discipline ? discLabel(r.discipline) : "", r.pitches > 0 ? r.pitches : "", r.stars != null ? Math.round(r.stars * 10) / 10 : "", trailOf(r.area_id).map(c => c.name).join(" › "), (areaNames && areaNames[r.area_id]) || ""]))} title="The loaded results as a spreadsheet" style={{ ...BTN_SECONDARY(C), ...CHIP }}>{/* It exports what is LOADED: "(40)" under "703 routes" read as a different count. */"Export CSV (" + (total != null && total > all.length ? all.length + " of " + total.toLocaleString() + " loaded" : all.length) + ")"}</button> : null}</div> : null}
       {loc.id !== scope.id ? (
         <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "12px 0 4px", padding: "8px 12px 8px 12px", background: C.surface, border: "1px solid " + C.border, borderRadius: 12 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -546,7 +548,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
               {onToggleBookmark ? <button onClick={() => onToggleBookmark(r.area_id)} aria-label={booked ? "Remove " + (wall || "this wall") + " from Saved" : "Save " + (wall || "this wall")} style={{ ...savePill(booked), alignSelf: "center" }}>{booked ? "★ Saved" : "☆ Save"}</button> : null}
             </div>
           ) : null}
-          <RouteRow r={r} onOpen={onOpen} C={C} flat areaName={grouped ? null : [...shownTrailOf(r.area_id).map(c => c.name), wall].filter(Boolean).join(" › ") || null} dense={wide && compact} />
+          <RouteRow r={r} onOpen={onOpen} C={C} flat areaName={grouped ? null : [...shownTrailOf(r.area_id).map(c => c.name), wall].filter(Boolean).join(" › ") || null} dense={compact} />
         </Fragment>;
       })}
       {isLoading && <LoadingRows C={C} label="Loading…"/>}

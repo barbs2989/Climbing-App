@@ -1,0 +1,300 @@
+[
+ {
+  "id": "wa_goode_mountain_northeast_face",
+  "name": "Northeast Face",
+  "area_id": "wa_mount_goode",
+  "answer": "One 60 m rope reaches every rappel on the Southwest Couloir descent, but one of the couloir rappels uses nearly its full length.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rappel_detail",
+    "find": "accounts disagree on whether it lies on a hidden ledge to rappeller's left or straight down at the very end of a 60m rope, so be ready for either before you commit",
+    "replace": "it may be on a hidden ledge to rappeller's left or straight down at the very end of a 60 m rope, so be ready for either before you commit"
+   }
+  ]
+ },
+ {
+  "id": "wa_goode_mountain_southwest_couloir",
+  "name": "Southwest Couloir",
+  "area_id": "wa_mount_goode",
+  "answer": "One 60 m rope reaches every rappel, but one of the couloir rappels uses nearly its full length.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rappel_detail",
+    "find": "accounts disagree on whether it lies on a hidden ledge to rappeller's left or straight down at the very end of a 60m rope, so be ready for either before you commit",
+    "replace": "it may be on a hidden ledge to rappeller's left or straight down at the very end of a 60 m rope, so be ready for either before you commit"
+   }
+  ]
+ },
+ {
+  "id": "wa_gunrunner",
+  "name": "Gunrunner",
+  "area_id": "wa_middle_peak",
+  "answer": "The traverse has been rappelled on a single rope: 8 single-rope rappels of 30 m or less (a 60 m rope). No published source found asks for two ropes on this route.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "Carry two ropes for the rappel descent.",
+    "replace": "The rappels can be done on a single 60 m rope; none is longer than 30 m."
+   },
+   {
+    "field": "pro_tips",
+    "find": "Use two ropes for rappels to maintain safety margin and enable quick evacuation if needed.",
+    "replace": "A single 60 m rope covers the rappels; many anchors have to be built or replaced, so carry spare cord and slings."
+   },
+   {
+    "field": "gear",
+    "find": "50-60m rope (double recommended)",
+    "replace": "Single 60 m rope"
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "The first-ascent party describes climbing the north faces of the four summits and rappelling their south sides, then rappelling from South Peak to the Blue Glacier, but gives no count or rope length for any of it.",
+    "replace": "Climb the north faces of the four summits and rappel their south sides, then rappel from South Peak to the Blue Glacier, all on a single 60 m rope."
+   },
+   {
+    "field": "rope_type",
+    "value": "single"
+   }
+  ]
+ },
+ {
+  "id": "wa_half_moon_southwest_slopes",
+  "name": "North Ridge",
+  "area_id": "wa_half_moon",
+  "answer": "Bring two ropes. The one detailed descent found used one rope for the upper rappels and two ropes for the lower two, saying one rope would also do the last. Whether one 60 m rope reaches the other lower station is not established.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": "How many stations lie between, and their lengths, are not documented, so plan on stations short enough for one 60 m rope (about 30 m or less) and downclimb the easy ledges where they are not.",
+    "replace": "The lengths of the stations between are not documented, and it is not established that one 60 m rope reaches them all."
+   }
+  ]
+ },
+ {
+  "id": "wa_horseshoe_peak_scramble",
+  "name": "Standard Route",
+  "area_id": "wa_horseshoe_peak",
+  "answer": "A 30 m rope is enough to get back to the notch: it works as a rope-assisted walk down the ledge and may end about 10 ft short, leaving easy downclimbing. It does not reach the gully below; a 50 or 60 m rope does.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "descent_text",
+    "find": "One rappel of roughly 100 ft (about 30 m) down the south-face ledge system returns you to the notch/gully below the summit: a 30 m rope reaches close to the bottom, with maybe the last 10 ft needing an easy downclimb, while a 60 m rope (doubled) or a single-strand 60 m lower reaches with rope to spare for a clean single rappel.",
+    "replace": "Rappel back down the south-face ledge to the notch below the summit: with a 30 m rope this is more of a roped walk backwards down the ledge, with maybe the last 10 ft an easy downclimb, while a 60 m rope reaches all the way to the gully below."
+   },
+   {
+    "field": "pitch_detail",
+    "find": "a 60 m rope and a light rack of cams protect it, with an anchor built at the base of the step.",
+    "replace": "a rope and a light rack of cams protect it, with an anchor built at the base of the step."
+   },
+   {
+    "field": "rope_type",
+    "value": "single"
+   }
+  ]
+ },
+ {
+  "id": "wa_hourglass_gully_winter",
+  "name": "Hourglass Gully (Winter)",
+  "area_id": "wa_main_peak_2",
+  "answer": "Two ropes are not required. Parties have rappelled on one 30 m rope (downclimbing where it ran short) or on two 30 m ropes; a longer single rope is advised, so one 60 m rope covers rappels of about 30 m.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "2×30m ropes",
+    "replace": "One 60 m rope (or two 30 m ropes)"
+   },
+   {
+    "field": "descent",
+    "find": "requiring two 30-meter ropes to navigate the steep, forested terrain.",
+    "replace": "on one 60 m rope or two 30 m ropes, through steep, forested terrain."
+   },
+   {
+    "field": "descent_text",
+    "find": "Two 30 m (about 100 ft) ropes are used for single-rope rappels, doubled for security, with dynamic belay anchors or pickets at the rap stations.",
+    "replace": "A single 60 m rope, or two 30 m ropes, serves for the rappels, with dynamic belay anchors or pickets at the rap stations."
+   },
+   {
+    "field": "descent_text",
+    "find": "Two 30 m (about 100 ft) ropes are needed for the rappels.",
+    "replace": "A shorter rope, at least 30 m, also works if you downclimb where it runs out."
+   },
+   {
+    "field": "pitch_detail",
+    "find": "First rappel from anchors at top of crux pitch, 30m × 2 ropes;",
+    "replace": "First rappel from anchors at top of crux pitch, on one 60 m rope or two 30 m ropes;"
+   },
+   {
+    "field": "rope_type",
+    "value": "single"
+   }
+  ]
+ },
+ {
+  "id": "wa_johannesburg_mountain_northeast_buttress",
+  "name": "Northeast Buttress",
+  "area_id": "wa_johannesburg_mountain",
+  "answer": "One 60 m rope is enough for the East Ridge rappels to the Cascade-Johannesburg col (about seven, with downclimbing); the first can be a full rope-stretcher or be split in two. Two ropes are not required.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "two ropes",
+    "replace": "one 60 m rope"
+   },
+   {
+    "field": "what_to_bring",
+    "find": "two ropes",
+    "replace": "one 60 m rope"
+   },
+   {
+    "field": "descent_text",
+    "find": "Bring two ropes for the rappels.",
+    "replace": "One 60 m rope is enough for the rappels."
+   }
+  ]
+ },
+ {
+  "id": "wa_junior_s_farm",
+  "name": "Junior's Farm",
+  "area_id": "wa_full_montey_the",
+  "answer": "One 60 m rope reaches every rappel, including the bottom ones, if every anchor station is used; some anchors are only just within reach of a 60 m, and a 70 m links the top two rappels.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": ", and parties confirm the last two are only just within reach of a 60.",
+    "replace": "; some anchors are only just within reach of a 60 m rope."
+   },
+   {
+    "field": "gear",
+    "find": "Single rope 60-70m (consider double rope for rappels)",
+    "replace": "Single rope 60-70m"
+   },
+   {
+    "field": "rope_note",
+    "find": "a 70m rope suits typical Olympic Peninsula sport-alpine pitch lengths, though exact pitch lengths weren't published.",
+    "replace": "a 60 m rope is enough if every anchor station is used, and a 70 m gives some spare length."
+   }
+  ]
+ },
+ {
+  "id": "wa_labor_pains",
+  "name": "Labor Pains",
+  "area_id": "wa_north_early_winters_spire",
+  "answer": "The normal descent is single-rope rappels (one 60 m works). Retreating from high on the route means leaving gear and rappelling with two 60 m ropes.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "what_to_bring",
+    "find": "Single rope (double-rope rappels on descent)",
+    "replace": "Single rope for the descent (two ropes to retreat from high on the route)"
+   }
+  ]
+ },
+ {
+  "id": "wa_lane_peak_r1",
+  "name": "The Zipper (couloir)",
+  "area_id": "wa_lane_peak",
+  "answer": "The rappel into the Zipper is usually over 100 ft, so two ropes are the reliable setup; a single 70 m rope can reach only when the snow is high, with some downclimbing.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rope_note",
+    "find": "but too short for the rappel descent, which needs two ropes;",
+    "replace": "but too short for the rappel descent, which takes two ropes unless deep snow lets a single 70 m rope reach;"
+   },
+   {
+    "field": "gear",
+    "find": "but rappelling the couloir needs two ropes;",
+    "replace": "but rappelling the couloir takes two ropes unless deep snow lets a single 70 m rope reach;"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "two ropes to rappel the couloir)",
+    "replace": "two ropes to rappel the couloir, or a single 70 m in high snow)"
+   }
+  ]
+ },
+ {
+  "id": "wa_lane_peak_r3",
+  "name": "Lover's Lane (couloir)",
+  "area_id": "wa_lane_peak",
+  "answer": "A single 70 m rope does not reliably reach: the rappel into the Zipper is usually over 100 ft and two ropes are recommended; a 70 m may suffice only when the snow is high, with some downclimbing.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "made on the way up and best done on a single 70 m rope;",
+    "replace": "made on the way up; a single 70 m rope reaches only when the snow is high;"
+   },
+   {
+    "field": "rappel_detail",
+    "find": "A single 70 m rope folded in half allows some downclimbing on moderate snow first.",
+    "replace": "A single 70 m rope folded in half may reach when the snow is high, with some downclimbing on moderate snow."
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "A single 70 m rope is the one to carry for the first rappel, since a 60 m rope folded in half falls short of 100+ ft;",
+    "replace": "On a single rope the first rappel needs a 70 m and high snow to reach, with some downclimbing, and a 60 m rope folded in half falls short of 100+ ft;"
+   },
+   {
+    "field": "descent_text",
+    "find": "(best on a single 70 m rope, which allows some downclimbing on moderate snow first)",
+    "replace": "(usually done on two ropes; a single 70 m rope may reach when the snow is high, with some downclimbing on moderate snow)"
+   }
+  ]
+ },
+ {
+  "id": "wa_liberty_and_injustice_for_all",
+  "name": "Liberty and Injustice for All",
+  "area_id": "wa_liberty_bell",
+  "answer": "Rappelling the route from the top of pitch 5 is done with two ropes; a single 60 m is not the published setup.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rack",
+    "find": "Single 60 m rope.",
+    "replace": "Two ropes to rappel the route."
+   },
+   {
+    "field": "descent_text",
+    "find": "Rappel lengths are not published, so check that your single rope reaches the next station before committing.",
+    "replace": "Rappel lengths are not known, so check that your ropes reach the next station before committing."
+   }
+  ]
+ },
+ {
+  "id": "wa_liberty_bell_independence_route",
+  "name": "The Independence Route",
+  "area_id": "wa_liberty_bell",
+  "answer": "Carry a 70 m rope to be able to rappel the route from the top of pitch 8. A 60 m rope covers only the standard summit descent to the Liberty Bell-Concord notch.",
+  "confidence": "one-source",
+  "edits": [
+   {
+    "field": "rappel_count_note",
+    "find": "Three rappels on a single 60 m rope, which is the rope this route recommends and the configuration these three stations describe.",
+    "replace": "Three rappels on a single 60 m rope from the summit, which is the descent these three stations describe; rappelling the route itself calls for a 70 m."
+   }
+  ]
+ },
+ {
+  "id": "wa_liberty_bell_serpentine_crack",
+  "name": "Serpentine Crack",
+  "area_id": "wa_liberty_bell",
+  "answer": "One 60 m rope is enough: the Beckey Route descent can be done on single-rope rappels all the way to the Liberty Bell-Concord notch. Two ropes only allow it to be done in fewer, longer rappels.",
+  "confidence": "two-source",
+  "edits": [
+   {
+    "field": "gear",
+    "find": "Two ropes — the standard Beckey Route descent needs a double-rope rappel to reach the Liberty Bell-Concord notch",
+    "replace": "One 60 m rope — the standard Beckey Route descent can be done on single-rope rappels all the way to the Liberty Bell-Concord notch"
+   }
+  ]
+ }
+]

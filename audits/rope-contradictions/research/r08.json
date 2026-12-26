@@ -1,0 +1,128 @@
+[
+ {
+  "id": "wa_dragontail_peak_backbone_ridge",
+  "answer": "Not settled that a doubled 60 m reaches: one account says a 70 m went easily and 60 m would probably do; another, with one 60 m, came up about 12 ft short on the second rappel. A 70 m is the safer rope.",
+  "confidence": "disputed",
+  "sources": [
+   {
+    "url": "https://spokalpine.com/2021/09/03/dragontail-peak-backbone-ridge-iv-5-9/",
+    "says": "Two rappels went easily with a 70m rope – seems like you could get away with a 60m.",
+    "kind": "page"
+   },
+   {
+    "url": "https://cascadeclimbers.com/forum/profile/14484-aaronb/",
+    "says": "second rappel ... ended about 12 feet short of a big ledge, on one 60m (paraphrased from search summary)",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/106073405/backbone-ridge",
+    "says": "2 rappels puts you on a ledge system which can be scrambled north to Asgard Pass.",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "No page found supports the stored 'parties report finishing on the very ends'. descent_text '(60m works)' and descent '60m possible' read more confidently than the evidence; owner may want them to say 70 m. The 12 ft shortfall is from a search summary only (site returned 403), and is not confirmed to be the same stations."
+ },
+ {
+  "id": "wa_dragontail_peak_r2",
+  "answer": "No source states a required rope length. The one party found carried a 70 m rope and still simul-climbed because pitches ran past it; that records what they brought, not what the route needs.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.jeffreyjhebert.com/adventures/gerber-sink-on-dragontail-peak",
+    "says": "Each of our pitches were well beyond the 70m rope we'd brought",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/110245564/gerber-sink",
+    "says": "Summer: medium rack to 3\" (no rope length on the page)",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "The stored corrections text says Mountain Project confirms a 70 m rope; the MP page read today gives no rope length. Nothing supports the 60 m in gear/rack either. Also, 'corrections' text names sources."
+ },
+ {
+  "id": "wa_e_se_face",
+  "answer": "No source records a rappel on this route or its length. The one route page found says to reverse the route and mentions no rope.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/111724575/east-face",
+    "says": "Reverse the route to descend.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.summitpost.org/witches-tower/154282",
+    "says": "Southeast Face goes up the white rock one pitch 5.6.",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "The '~100-150 ft rappel' in descent_text appears unsupported and cannot be done in full on a doubled 60 m or a 30 m single strand; owner may want to remove the length. SummitPost calls its white-rock Southeast Face 5.6, so the row may mix two lines."
+ },
+ {
+  "id": "wa_early_winter_couloir",
+  "answer": "One 60 m rope is enough for the West Couloir descent. No page found says whether the fit is comfortable or tight at the third station.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "https://spokalpine.com/2019/04/22/north-early-winters-spire-early-winters-couloir-iii-ai3-m4/",
+    "says": "One 60m rope is sufficient.",
+    "kind": "page"
+   },
+   {
+    "url": "https://cascadeclimbers.com/forum/topic/102731-tr-north-early-winters-spire-early-winter-couloir-iii-ai3-m4-04202019",
+    "says": "one 60m rope is sufficient (likely the same party's report)",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://gorobets.com/TRs/Early_Winter_Couloir_2024_04_21.html",
+    "says": "Gear: two 60m ropes; two rappels, downclimb, then rappel to ground",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "No edits: the fields agree that a 60 m works; the 'only just, reach down to clip, knot the ends' warning was neither confirmed nor refuted, and it is the safer text to keep. A May 2025 fatal accident happened rappelling back down the couloir itself (east side, no fixed stations) - owner may want a warning not to do that."
+ },
+ {
+  "id": "wa_east_face",
+  "answer": "Plan on two ropes: the one recorded descent used a double-rope rappel from just below the summit to the notch, then one more into the moat. No single-rope line on a 60 m is documented.",
+  "confidence": "one-source",
+  "sources": [
+   {
+    "url": "http://chriswinter.blogspot.com/2011/08/reflections-on-gunsight-range.html",
+    "says": "One double rope rap brought us to the notch between Middle and South Gunsight.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/106325768/east-face",
+    "says": "A very wet rappel back into the moat at the base of the notch. (no rope length given)",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "descent",
+    "find": "(2 double-rope rappels, or about 4 on a single 60 m rope)",
+    "replace": "(2 rappels on two ropes)"
+   },
+   {
+    "field": "gear",
+    "find": "60m rope (doubled recommended for rappels)",
+    "replace": "60 m rope, plus a second rope for the rappels"
+   },
+   {
+    "field": "detailed_rack",
+    "find": "and a single 50-60 m rope for climbing.",
+    "replace": "and a 50-60 m rope for climbing, plus a second rope for the rappels."
+   },
+   {
+    "field": "rack",
+    "find": "50-60 m rope for climbing",
+    "replace": "50-60 m rope for climbing, plus a second for the rappels"
+   }
+  ],
+  "note": "Rope length for the two ropes is not given by any source; descent_text's 'two 50 m ropes' is unconfirmed. Header rope_type text still says the second rope is only 'recommended' (allowed values cannot express it). rappels/rappel_count_note left alone: they already say a single 60 m is not established."
+ }
+]

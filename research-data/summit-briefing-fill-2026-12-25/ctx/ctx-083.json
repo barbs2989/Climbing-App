@@ -1,0 +1,1064 @@
+[
+ {
+  "area_id": "wa_mount_hinman",
+  "peak": "Mount Hinman",
+  "path": "usa.washington.wa_centralwest.wa_western_alpine_lakes.wa_mount_hinman",
+  "lat": 47.568595,
+  "lng": -121.214785,
+  "summit_ft": 7492,
+  "siblings_with_figures": [
+   {
+    "name": "Hinman Glacier / Standard",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 18.51,
+    "gain_ft": 6100
+   },
+   {
+    "name": "Southeast Route",
+    "discipline": "alpine",
+    "grade": null,
+    "one_way_km": 20.12,
+    "gain_ft": null
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow",
+    "one_way_km": 20.12,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_hinman_west_route",
+    "name": "West Route",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the Necklace Valley Trailhead, follow the Necklace Valley Trail up the East Fork Foss River, over the river crossing and the steep climb beyond it, to the hanging valley holding La Bohn Lakes, where parties camp. From the lakes, climb the snow chute or talus to La Bohn Gap; the climb proper heads due north from the gap toward the summit.",
+    "our_trailhead": "Necklace Valley Trailhead",
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 19.31,
+      "why_held": "neither report is clearly this line, and one party turned back",
+      "researcher_notes": "Necklace Valley (East Fork Foss) trailhead. Both reports go via La Bohn Gap and north up the ridge; neither calls it 'West Route'. The climberkyle party turned back about half a mile short of the true summit by their account. gain_ft left blank: 5,900 ft (stated as net) vs 7,000 ft disagree by more than 10%.",
+      "evidence": [
+       {
+        "url": "https://havetent.com/2015/07/19/mt-hinman-via-east-fork-fossnecklace-valley/",
+        "retrieved_at": "2026-12-25",
+        "fact": "About 24 miles round trip, so 12 mi = 19.31 km one way"
+       },
+       {
+        "url": "https://climberkyle.com/2015/08/15/mt-hinman/",
+        "retrieved_at": "2026-12-25",
+        "fact": "something like 25 miles round trip, so 12.5 mi = 20.12 km one way"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mount_rainier",
+  "peak": "Mount Rainier",
+  "path": "usa.washington.wa_sw_tacoma.wa_southwest_cascades.wa_mount_rainier",
+  "lat": 46.8528267,
+  "lng": -121.7604408,
+  "summit_ft": 14406,
+  "siblings_with_figures": [
+   {
+    "name": "North Mowich Headwall",
+    "discipline": "mountaineering",
+    "grade": null,
+    "one_way_km": 27.36,
+    "gain_ft": 9200
+   },
+   {
+    "name": "South Tahoma Headwall",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": null,
+    "gain_ft": 11500
+   },
+   {
+    "name": "Curtis Ridge",
+    "discipline": "mountaineering",
+    "grade": "AI2",
+    "one_way_km": 13.68,
+    "gain_ft": 9500
+   },
+   {
+    "name": "Disappointment Cleaver",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 14.48,
+    "gain_ft": 9000
+   },
+   {
+    "name": "Edmunds Headwall",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": null,
+    "gain_ft": 8470
+   },
+   {
+    "name": "Emmons–Winthrop Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 12.87,
+    "gain_ft": 10000
+   },
+   {
+    "name": "Fuhrer Finger",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 10.46,
+    "gain_ft": 10000
+   },
+   {
+    "name": "Fuhrer Thumb",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 8,
+    "gain_ft": 9000
+   },
+   {
+    "name": "Gibraltar Ledges",
+    "discipline": "mountaineering",
+    "grade": "AI2",
+    "one_way_km": 10.06,
+    "gain_ft": 9000
+   },
+   {
+    "name": "Ingraham Direct",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 10.06,
+    "gain_ft": 9000
+   },
+   {
+    "name": "Kautz Glacier",
+    "discipline": "mountaineering",
+    "grade": "AI3",
+    "one_way_km": 10.46,
+    "gain_ft": 9000
+   },
+   {
+    "name": "Kautz Headwall",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 10.46,
+    "gain_ft": 9500
+   },
+   {
+    "name": "Liberty Ridge",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 30.26,
+    "gain_ft": 11500
+   },
+   {
+    "name": "Central Mowich Face",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 10.46,
+    "gain_ft": 10000
+   },
+   {
+    "name": "Nisqually Icefall",
+    "discipline": "mountaineering",
+    "grade": "AI3",
+    "one_way_km": 10.46,
+    "gain_ft": 9000
+   },
+   {
+    "name": "Ptarmigan Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 20.92,
+    "gain_ft": 11000
+   },
+   {
+    "name": "Sunset Ridge",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": 20.52,
+    "gain_ft": 11500
+   },
+   {
+    "name": "Tahoma Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 20.92,
+    "gain_ft": 12000
+   },
+   {
+    "name": "Upper Castle Toprope Wall",
+    "discipline": "toprope",
+    "grade": "5.6",
+    "one_way_km": 1.29,
+    "gain_ft": 150
+   },
+   {
+    "name": "Willis Wall",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 13.68,
+    "gain_ft": 9500
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_rainier_east_success_couloir",
+    "name": "East Success Couloir",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Mount Rainier; verify current trail and road conditions.",
+    "our_trailhead": "Paradise (Skyline Trail)",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 9000,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Paradise. Park-wide minimum figure, not specific to this line; Mountain Project lists Paradise as one of several starts.",
+      "evidence": [
+       {
+        "url": "https://www.nps.gov/mora/planyourvisit/climbing.htm",
+        "retrieved_at": "2026-12-25",
+        "fact": "more than 9,000 feet of gain for any summit route"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/120834949/east-success-couloir",
+        "retrieved_at": "2026-12-25",
+        "fact": "accessed from Comet Falls / Van Trump, Westside Road, or Paradise"
+       },
+       {
+        "url": "https://turns-all-year.com/trip-reports/mrnp-wilson-headwall",
+        "retrieved_at": "2026-12-25",
+        "fact": "Wilson Headwall done car to car from Paradise"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wa_mount_rainier_wilson_headwall",
+    "name": "Wilson Headwall",
+    "discipline": "ice",
+    "grade": "WI2",
+    "pitches": 1,
+    "length_m": 2743,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Paradise (Skyline Trail) trailhead, walk about 1 mile to Glacier Vista at 6,336 ft, rope up and head northwest across the Nisqually Glacier. Reach the Wilson Glacier by the Fan chute, by the Nisqually cutoff ramp, or early in the season straight up the Nisqually. The climb is reached from a high camp near 9,200 ft. Icefall from the Kautz ice cliff threatens the approach, and the Fan chute is exposed to rockfall.",
+    "our_trailhead": "Paradise (Skyline Trail)",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 9000,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Paradise. Park-wide minimum figure for any summit route, not specific to this line.",
+      "evidence": [
+       {
+        "url": "https://www.nps.gov/mora/planyourvisit/climbing.htm",
+        "retrieved_at": "2026-12-25",
+        "fact": "more than 9,000 feet of gain for any summit route"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/120834949/east-success-couloir",
+        "retrieved_at": "2026-12-25",
+        "fact": "accessed from Comet Falls / Van Trump, Westside Road, or Paradise"
+       },
+       {
+        "url": "https://turns-all-year.com/trip-reports/mrnp-wilson-headwall",
+        "retrieved_at": "2026-12-25",
+        "fact": "Wilson Headwall done car to car from Paradise"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mount_st_helens",
+  "peak": "Mount St. Helens",
+  "path": "usa.washington.wa_sw_tacoma.wa_southwest_cascades.wa_mount_st_helens",
+  "lat": 46.191444,
+  "lng": -122.195816,
+  "summit_ft": 8365,
+  "siblings_with_figures": [
+   {
+    "name": "Butte Camp Route",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 12.9,
+    "gain_ft": null
+   },
+   {
+    "name": "Monitor Ridge",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 8.05,
+    "gain_ft": 4700
+   },
+   {
+    "name": "Worm Flows",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 9.66,
+    "gain_ft": 5700
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_st_helens_butte_camp_route",
+    "name": "Butte Camp Route",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8363,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Start on the Toutle Trail, signed Blue Horse Trail 237 / Blue Lake, at 3,067 ft. It crosses a boulder field of old lava, then a beargrass meadow. Go right at the Y-junction at about half a mile. Just over a mile from the trailhead, turn right at the intersection signed Butte Camp Trail 238A. Lower Butte Camp, at 4,024 ft, is 2.5 mi in, with a creek and campsites in a meadow. The trail reaches the Loowit Trail 4 mi from the trailhead. The lava ridge starts a few hundred yards east of that junction.",
+    "our_trailhead": "Toutle Trail / Butte Camp trailhead (Merrill Lake Road)",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 5305,
+      "why_held": "the page's trailhead was inferred to be ours",
+      "researcher_notes": "Page names the trailhead Red Rock Pass (FR81); taken to be the same start as our Toutle Trail / Butte Camp trailhead. 8365-3067=5298 agrees. Sibling Butte Camp distance not in fill.",
+      "evidence": [
+       {
+        "url": "https://www.oregonhikers.org/field_guide/Mount_Saint_Helens_via_Butte_Camp_Hike",
+        "retrieved_at": "2026-12-25",
+        "fact": "5305ft elevation gain (Red Rock Pass Trailhead, 13.2mi round trip, high point 8,365ft)"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_north_peak",
+  "peak": "North Peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_glacier_peak_wilderness.wa_gunsight_range_the.wa_north_peak",
+  "lat": 48.3068,
+  "lng": -120.994,
+  "summit_ft": 8160,
+  "siblings_with_figures": [
+   {
+    "name": "West Face",
+    "discipline": "alpine",
+    "grade": "5.11+",
+    "one_way_km": null,
+    "gain_ft": 9600
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_west_face_2",
+    "name": "West Face",
+    "discipline": "alpine",
+    "grade": "5.11+",
+    "pitches": 6,
+    "length_m": 183,
+    "high_point_ft": 8160,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "The standard approach is from the Downey Creek Trailhead (off Suiattle River Road) via the southern end of the Ptarmigan Traverse — a rugged, largely off-trail alpine route over Itswoot Ridge/Cub Lake and Bachelor Creek involving glacier travel and significant bushwhacking. Climbers typically budget a full day (or two) of approach before reaching the base of North Peak's granite West Face; this is an experienced-mountaineers-only objective, not a roadside crag.",
+    "our_trailhead": "Downey Creek Trailhead (Trail #768, Suiattle River Road)",
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 29.21,
+      "why_held": "our own sum of three legs",
+      "researcher_notes": "Sum of the three published one-way approach legs of one trip report (TH to Itswoot Ridge, to Dome-Chickamin Col camp, to base). The same report's hike out (~16 miles from the col camp) matches the first two legs.",
+      "evidence": [
+       {
+        "url": "https://stephabegg.com/?p=8693",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach to base from Downey Creek TH, legs: ~12.8 miles + ~3.2 miles + ~2.15 miles one way = 18.15 mi = 29.21 km"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_prusik_peak",
+  "peak": "Prusik Peak",
+  "path": "usa.washington.wa_centraleast.wa_stuart_range.wa_prusik_peak",
+  "lat": 47.4874957,
+  "lng": -120.7843035,
+  "summit_ft": 8008,
+  "siblings_with_figures": [
+   {
+    "name": "Beckey-Davis",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "one_way_km": 15.29,
+    "gain_ft": 6050
+   },
+   {
+    "name": "Boving-Christensen",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "one_way_km": 15.05,
+    "gain_ft": 5800
+   },
+   {
+    "name": "Energizer Bunny",
+    "discipline": "alpine",
+    "grade": "5.10+ A0",
+    "one_way_km": 15.05,
+    "gain_ft": 5800
+   },
+   {
+    "name": "Alpine Cragger's Delight",
+    "discipline": "alpine",
+    "grade": "5.10+",
+    "one_way_km": 15.29,
+    "gain_ft": null
+   },
+   {
+    "name": "Der Sportsman",
+    "discipline": "alpine",
+    "grade": "5.11+",
+    "one_way_km": 15.21,
+    "gain_ft": 6000
+   },
+   {
+    "name": "Sail Away",
+    "discipline": "alpine",
+    "grade": "5.11",
+    "one_way_km": 15.29,
+    "gain_ft": null
+   },
+   {
+    "name": "Solid Gold",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "one_way_km": 15.13,
+    "gain_ft": 5800
+   },
+   {
+    "name": "South Face (Burgner-Stanley)",
+    "discipline": "alpine",
+    "grade": "5.10a",
+    "one_way_km": 15.29,
+    "gain_ft": 6000
+   },
+   {
+    "name": "Taylor-Wood Route",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "one_way_km": 15.29,
+    "gain_ft": null
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 16.09,
+    "gain_ft": 5900
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_prusik_peak_east_face",
+    "name": "East Face",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Approach through the Enchantments to the high basin below Prusik Peak. This is a remote, strenuous alpine approach; plan permits, access, weather, snow, and daylight before departure.",
+    "our_trailhead": "Stuart Lake Trailhead",
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 14.48,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Approach to base via Aasgard Pass (Stuart Lake TH). Figure is from a Beckey-Davis (South Face) report, not this line. SummitPost's Prusik page gives about 10 miles for the same approach. Gain not found.",
+      "evidence": [
+       {
+        "url": "https://stephabegg.com/?p=8743",
+        "retrieved_at": "2026-12-25",
+        "fact": "Aasgard Pass approach: about 9 miles to the base = 14.48 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wa_prusik_peak_prayer_for_a_friend",
+    "name": "Prayer for a Friend",
+    "discipline": "alpine",
+    "grade": "5.14a",
+    "pitches": 6,
+    "length_m": 183,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "The Stuart Lake trailhead sits at the end of Forest Road 7601 above Leavenworth. Follow the Stuart Lake Trail (#1599) for about 2.5 miles to the signed junction, bear left onto the Colchuck Lake Trail (#1599A), cross Mountaineer Creek and climb to Colchuck Lake, then work around the shore to the boulder field at its south end. From there Aasgard Pass climbs nearly 2,000 ft of loose scree; it holds snow into early July and has a hidden creek under the slope, so carry an axe early in the season. From the pass, travel cross-country through the Core past Isolation and Tranquil lakes toward Gnome Tarn, the usual bivy about 20 minutes from the south face of Prusik Peak. The route starts on the sou",
+    "our_trailhead": "Stuart Lake Trailhead",
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 14.48,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Approach to base via Aasgard Pass (Stuart Lake TH). Figure is from a Beckey-Davis (South Face) report, not this line. SummitPost's Prusik page gives about 10 miles for the same approach. Gain not found.",
+      "evidence": [
+       {
+        "url": "https://stephabegg.com/?p=8743",
+        "retrieved_at": "2026-12-25",
+        "fact": "Aasgard Pass approach: about 9 miles to the base = 14.48 km"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_red_mountain_snoqualmie",
+  "peak": "Red Mountain",
+  "path": "usa.washington.wa_centralwest.wa_snoqualmie_pass_area.wa_red_mountain_snoqualmie",
+  "lat": 47.456135,
+  "lng": -121.389105,
+  "summit_ft": 5890,
+  "siblings_with_figures": [
+   {
+    "name": "Standard Scramble",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 6.44,
+    "gain_ft": 2900
+   },
+   {
+    "name": "South Face",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 6.44,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_red_mountain_snoqualmie_east_ridge",
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 5890,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Crest Trail, leave the path where it crosses the divide by the 5,720-ft hump, then go over the hump and onto the east ridge.",
+    "our_trailhead": "Pacific Crest Trail Trailhead (Snoqualmie Pass, Red Mountain #1033)",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 2900,
+      "why_held": "an independent reader could not find the figure on the cited page: [{\"ok\":false,\"shows\":\"only requires 2900 feet of elevation gain\",\"why\":\"overview figure; this route's approach not described\"}]",
+      "researcher_notes": "Gain is the mountain's published figure from the PCT trailhead. The start for East Ridge rests on the MP Red Mountain area's Getting There text. dist_km left blank: only 'about 3 miles to the base of the mountain', a general figure not for this line.",
+      "evidence": [
+       {
+        "url": "https://www.summitpost.org/red-mountain-snoqualmie/150919",
+        "retrieved_at": "2026-12-25",
+        "fact": "2900 feet of elevation gain (to the summit, from the Exit 52 PCT trailhead)"
+       },
+       {
+        "url": "https://www.mountainproject.com/area/111532050/red-mountain",
+        "retrieved_at": "2026-12-25",
+        "fact": "Area lists East Ridge; Getting There: Exit 52 PCT parking lot"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wa_south_face_7",
+    "name": "South Face",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "pitches": 0,
+    "length_m": 457,
+    "high_point_ft": 5890,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the PCT trailhead at Exit 52, hike the Pacific Crest Trail north to the Commonwealth Creek Trail junction, then follow it roughly 2 miles until Red Mountain comes into view. Traverse on heather across the base of the mountain until you reach the bright red rock gully/ramp that marks the start of the route.",
+    "our_trailhead": "PCT North Trailhead, Snoqualmie Pass (I-90 Exit 52)",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 2900,
+      "why_held": "an independent reader could not find the figure on the cited page: [{\"ok\":false,\"shows\":\"only requires 2900 feet of elevation gain\",\"why\":\"overview figure; this route's approach not described\"}]",
+      "researcher_notes": "Gain is the mountain's published figure from the PCT trailhead, not one measured on the South Face; the MP page confirms that start.",
+      "evidence": [
+       {
+        "url": "https://www.summitpost.org/red-mountain-snoqualmie/150919",
+        "retrieved_at": "2026-12-25",
+        "fact": "2900 feet of elevation gain (to the summit, from the Exit 52 PCT trailhead)"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/119517789/south-face",
+        "retrieved_at": "2026-12-25",
+        "fact": "South Face starts at the PCT north trailhead, Snoqualmie Pass"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_sherpa_peak",
+  "peak": "Sherpa Peak",
+  "path": "usa.washington.wa_centraleast.wa_stuart_range.wa_sherpa_peak",
+  "lat": 47.471944,
+  "lng": -120.888889,
+  "summit_ft": 8630,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Couloir",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": null,
+    "gain_ft": 5000
+   },
+   {
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "one_way_km": 11.67,
+    "gain_ft": 4325
+   },
+   {
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 10.86,
+    "gain_ft": 5000
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": 11.67,
+    "gain_ft": 4330
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_sherpa_balanced_rock_ne_couloir",
+    "name": "Northeast Couloir",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "pitches": null,
+    "length_m": 305,
+    "high_point_ft": 8630,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the Stuart Lake Trailhead, follow the Stuart Lake Trail across the beaver meadows; at the first switchback after them, beyond the Colchuck/Stuart Lake trail fork, leave the trail to the south on an obscure, unmaintained climbers' path, crossing Stuart Lake creek on logs, to reach the base of the northeast-facing couloir below Sherpa Peak. The path is unmaintained and can be hard to follow.",
+    "our_trailhead": "Stuart Lake Trailhead (Trail #1599)",
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 11.47,
+      "why_held": "the report finished on a different ridge",
+      "researcher_notes": "Trailhead near Stuart Lake. The report climbed the NE Couloir with an East Ridge finish, so the round trip may include a slightly different finish.",
+      "evidence": [
+       {
+        "url": "http://www.nwhikers.net/forums/viewtopic.php?t=8005257",
+        "retrieved_at": "2026-12-25",
+        "fact": "14.25 miles round trip, so 7.125 mi = 11.47 km one way"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_sloan_peak",
+  "peak": "Sloan Peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_henry_m_jackson_wilderness.wa_sloan_peak",
+  "lat": 48.04145,
+  "lng": -121.340261,
+  "summit_ft": 7835,
+  "siblings_with_figures": [
+   {
+    "name": "Diamond In The Rough",
+    "discipline": "alpine",
+    "grade": "5.11-",
+    "one_way_km": 8.05,
+    "gain_ft": 5039
+   },
+   {
+    "name": "Fire on the Mountain",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "one_way_km": 8.05,
+    "gain_ft": 5039
+   },
+   {
+    "name": "Northwest Buttress",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "one_way_km": 8.85,
+    "gain_ft": 5039
+   },
+   {
+    "name": "Corkscrew Route",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 7.89,
+    "gain_ft": 5900
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_borrowed_time",
+    "name": "Borrowed Time",
+    "discipline": "ice",
+    "grade": "WI5",
+    "pitches": 6,
+    "length_m": 579,
+    "high_point_ft": 7835,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Via the Bedal Creek Trailhead (FR 4096) to Sloan Peak's west face; boot straight up the west face's central weakness to a flat basin below the first ice step.",
+    "our_trailhead": "Bedal Creek Trailhead (FR-4096)",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 5046,
+      "why_held": "a summer route's figure; winter parties may start lower",
+      "researcher_notes": "Gain is that of the Corkscrew route from the same trailhead to the same summit. Winter parties may start below the trailhead if FR 4096 is snowed in. dist_km: no published approach distance found.",
+      "evidence": [
+       {
+        "url": "https://northwestandup.com/sloan-peak/",
+        "retrieved_at": "2026-12-25",
+        "fact": "Elevation gain 5,046 ft (Bedal Creek trailhead, to summit by Corkscrew)"
+       },
+       {
+        "url": "https://rocknropenw.com/2024/08/02/sloan-peak-corkscrew-route-from-bedal-trailhead/",
+        "retrieved_at": "2026-12-25",
+        "fact": "5300′ of gain (Bedal Creek trailhead, Corkscrew)"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/200656568/borrowed-time",
+        "retrieved_at": "2026-12-25",
+        "fact": "Approach via the Bedal Creek Trailhead"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wa_superalpine",
+    "name": "Superalpine",
+    "discipline": "ice",
+    "grade": "WI4",
+    "pitches": null,
+    "length_m": 305,
+    "high_point_ft": 7835,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Bedal Creek Trailhead (FR 4096), roughly 4-5 hours skinning through the Bedal Creek valley to a 5,000 ft meadow beneath the west face; optionally ascend the ridge to about 5,700 ft and leave skis before the technical climbing.",
+    "our_trailhead": "Bedal Creek Trailhead (FR-4096)",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 5046,
+      "why_held": "a summer route's figure; winter parties may start lower",
+      "researcher_notes": "Gain is that of the Corkscrew route from the same trailhead to the same summit. Winter parties may start below the trailhead if FR 4096 is snowed in. Also see https://climberkyle.com/2020/02/28/fa-sloan-peak-superalpine-wi3-4-1000/ (start on road 4096). dist_km: no published approach distance found.",
+      "evidence": [
+       {
+        "url": "https://northwestandup.com/sloan-peak/",
+        "retrieved_at": "2026-12-25",
+        "fact": "Elevation gain 5,046 ft (Bedal Creek trailhead, to summit by Corkscrew)"
+       },
+       {
+        "url": "https://rocknropenw.com/2024/08/02/sloan-peak-corkscrew-route-from-bedal-trailhead/",
+        "retrieved_at": "2026-12-25",
+        "fact": "5300′ of gain (Bedal Creek trailhead, Corkscrew)"
+       },
+       {
+        "url": "https://americanalpineclub.org/publications/aaj/sloan-peak-west-face-merrill-minton/",
+        "retrieved_at": "2026-12-25",
+        "fact": "Approach up the Bedal Creek drainage; Superalpine has been climbed all the way to the summit"
+       },
+       {
+        "url": "https://climberkyle.com/2020/02/28/fa-sloan-peak-superalpine-wi3-4-1000/",
+        "retrieved_at": "2026-12-25",
+        "fact": "Approach started from road 4096"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_south_early_winters_spire",
+  "peak": "South Early Winters Spire",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_liberty_bell_group.wa_south_early_winters_spire",
+  "lat": 48.512275,
+  "lng": -120.655395,
+  "summit_ft": 7807,
+  "siblings_with_figures": [
+   {
+    "name": "Boving Roofs",
+    "discipline": "alpine",
+    "grade": "5.10b",
+    "one_way_km": 4.83,
+    "gain_ft": 2407
+   },
+   {
+    "name": "Dolphin Chimney",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "one_way_km": 4.02,
+    "gain_ft": 2200
+   },
+   {
+    "name": "Free Mojo",
+    "discipline": "alpine",
+    "grade": "5.11",
+    "one_way_km": 4.02,
+    "gain_ft": 2200
+   },
+   {
+    "name": "Mojo Rising",
+    "discipline": "alpine",
+    "grade": "5.11b",
+    "one_way_km": 4.18,
+    "gain_ft": 2200
+   },
+   {
+    "name": "Northwest Face (Boving-Pollock)",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "one_way_km": 4.02,
+    "gain_ft": 2600
+   },
+   {
+    "name": "Southwest Rib",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 4.83,
+    "gain_ft": 2407
+   },
+   {
+    "name": "South Arete",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": 4.02,
+    "gain_ft": 2407
+   },
+   {
+    "name": "Direct East Buttress",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "one_way_km": 4.18,
+    "gain_ft": 2632
+   },
+   {
+    "name": "Passenger",
+    "discipline": "alpine",
+    "grade": "5.11d",
+    "one_way_km": 4.26,
+    "gain_ft": 2200
+   },
+   {
+    "name": "Southwest Couloir",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": 2.41,
+    "gain_ft": 2600
+   },
+   {
+    "name": "Southern Man",
+    "discipline": "alpine",
+    "grade": "5.11d",
+    "one_way_km": 4.18,
+    "gain_ft": 2400
+   },
+   {
+    "name": "The Hitchhiker",
+    "discipline": "alpine",
+    "grade": "5.11-",
+    "one_way_km": 4.26,
+    "gain_ft": 2600
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_south_early_winters_spire_nothing",
+    "name": "Nothing",
+    "discipline": "sport",
+    "grade": "5.11d A0",
+    "pitches": 12,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Blue Lake Trailhead on SR-20, take the Blue Lake Trail and the climbers' path to the base of the South Arete, about an hour. Traverse down and right along the foot of the southeast face, past the fir tree and double cracks of the Passenger and the four-bolt dihedral of The Hitchhiker. This route starts about 150 ft right of The Hitchhiker.",
+    "our_trailhead": "Blue Lake Trailhead (SR-20)",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 2600,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Blue Lake Trailhead. Gain borrowed from the South Arete (same summit and trailhead); Nothing's own page names no trailhead and only implies a top-out via the South Arete descent.",
+      "evidence": [
+       {
+        "url": "https://www.theoutbound.com/washington/rock-climbing/climb-south-early-winters-spire-south-arete",
+        "retrieved_at": "2026-12-25",
+        "fact": "2,600 ft (South Arete from Blue Lake Trailhead)"
+       },
+       {
+        "url": "https://www.mountainproject.com/v/106257377",
+        "retrieved_at": "2026-12-25",
+        "fact": "South Early Winters Spire approached from the Blue Lake Trail"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/124424403/nothing?print=1",
+        "retrieved_at": "2026-12-25",
+        "fact": "descend South Arete"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_sperry_peak",
+  "peak": "Sperry Peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_sperry_peak",
+  "lat": 48.015975,
+  "lng": -121.502475,
+  "summit_ft": 6120,
+  "siblings_with_figures": [
+   {
+    "name": "Standard Scramble",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 6.44,
+    "gain_ft": 3700
+   },
+   {
+    "name": "Upper South Ridge",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "one_way_km": 5.15,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_sperry_peak_east_face",
+    "name": "East Face (2002)",
+    "discipline": "alpine",
+    "grade": "5.8+",
+    "pitches": 9,
+    "length_m": 488,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "When below the east face, work your way up brushy ground and easy rock to a conspicuous slab sitting to the left of the little pocket glacier on that east face.",
+    "our_trailhead": "Sunrise Mine Trailhead",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 4000,
+      "why_held": "rounded figure for another route",
+      "researcher_notes": "Gain is another route's published trailhead-to-summit figure from the same trailhead; a rounded 'around' figure from one trip report. Distance left blank: no trailhead-to-base figure found.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/taking-a-tumble-on-sperry-peak-8-17-10/651479",
+        "retrieved_at": "2026-12-25",
+        "fact": "over 8 miles roundtrip with around 4,000 ft of elevation gain (Sunrise Mine Trailhead, to Sperry summit)"
+       },
+       {
+        "url": "https://www.mountainproject.com/area/120745740/sperry-peak",
+        "retrieved_at": "2026-12-25",
+        "fact": "Sperry Peak (East Face 2002 area): hike the Sunrise Mine trail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wa_sperry_peak_upper_south_ridge",
+    "name": "Upper South Ridge",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 8,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Approach to Headlee Pass as for the standard route (see that route's approach). Cross the talus toward Vesper/Elan Lake, and follow the first ramp that angles upward to the right, which brings you to the foot of the South Ridge.",
+    "our_trailhead": "Sunrise Mine Trailhead",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 4000,
+      "why_held": "rounded figure for another route",
+      "researcher_notes": "Gain is another route's published figure to the same summit from the same trailhead; rounded 'around' figure from one trip report.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/taking-a-tumble-on-sperry-peak-8-17-10/651479",
+        "retrieved_at": "2026-12-25",
+        "fact": "over 8 miles roundtrip with around 4,000 ft of elevation gain (Sunrise Mine Trailhead, to Sperry summit)"
+       },
+       {
+        "url": "https://sverdina.com/Sperry1.asp",
+        "retrieved_at": "2026-12-25",
+        "fact": "Sperry South Ridge starts at Sunrise Mine Trailhead"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

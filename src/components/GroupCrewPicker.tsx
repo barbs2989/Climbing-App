@@ -1,3 +1,4 @@
+import { FONT_DISPLAY } from "../../lib/fonts.js";
 import { knotHead } from "../../lib/accents.js";
 import { useMemo, useState } from "react";
 import { BTN_SM, CHIP } from "../../lib/buttonStyles.js";
@@ -66,7 +67,7 @@ export default function GroupCrewPicker({groupName,groupPrivate,people,meId,bloc
     <div onClick={e=>e.stopPropagation()} style={{background:C.surface,borderRadius:"16px 16px 0 0",border:"1px solid "+C.border,width:"100%",maxWidth:520,padding:16,boxSizing:"border-box",maxHeight:"90%",overflowY:"auto",overscrollBehavior:"contain"}}>
       <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:12}}>
         <div style={{flex:1,minWidth:0}}>
-          <div style={{fontSize:16,fontWeight:700,color:C.text,...knotHead(C.brand)}}>Form a crew</div>
+          <div style={{fontFamily:FONT_DISPLAY,letterSpacing:0.7,textTransform:"uppercase",fontSize:20,fontWeight:600,color:C.text,...knotHead(C.brand)}}>Form a crew</div>
           <div style={{fontSize:12,color:C.textMuted,marginTop:2,paddingLeft:12,overflowWrap:"anywhere"}}>{event?"From who’s going to "+event.title+". Everyone you pick gets an invite to accept or decline.":"From "+groupName+". Everyone you pick gets an invite to accept or decline."}</div>
         </div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button>

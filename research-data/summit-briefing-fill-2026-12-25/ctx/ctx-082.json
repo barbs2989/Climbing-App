@@ -1,0 +1,1361 @@
+[
+ {
+  "area_id": "mt_reynolds_mountain",
+  "peak": "Reynolds Mountain",
+  "path": "usa.montana.mt_northwest_region.mt_glacier_national_park.mt_reynolds_mountain",
+  "lat": 48.67162,
+  "lng": -113.72347,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "North Face and East Couloir",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 6.4,
+    "gain_ft": 2500
+   }
+  ],
+  "routes": [
+   {
+    "id": "mt_reynolds_mountain_southwestern_talus_slope",
+    "name": "Southwestern Talus Slope",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "pitches": 1,
+    "length_m": 762,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 2500,
+      "why_held": "the source describes a talus scramble, our row is a 5.9+ climb",
+      "researcher_notes": "Logan Pass. Our row is graded 5.9+ with 762 m length, which does not match the talus scramble the source describes; worth a check. dist_km left out: page gives 5.5 miles total without saying one way or round trip.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/southwestern-talus-slope-route/221032",
+        "retrieved_at": "2026-12-25",
+        "fact": "2,500 feet elevation gain from Logan Pass"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "nh_mount_monadnock",
+  "peak": "Mount Monadnock",
+  "path": "usa.new_hampshire.nh_monadnock_region.nh_mount_monadnock",
+  "lat": 42.8614,
+  "lng": -72.1081,
+  "summit_ft": 3165,
+  "siblings_with_figures": [
+   {
+    "name": "White Cross Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 3.5,
+    "gain_ft": null
+   },
+   {
+    "name": "White Dot Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 3.5,
+    "gain_ft": 1754
+   }
+  ],
+  "routes": [
+   {
+    "id": "nh_mount_monadnock_white_cross_trail",
+    "name": "White Cross Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 3165,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From park headquarters follow White Dot for 0.6 mi to the first junction, then take White Cross. The trail runs through forest and rock, with large boulders used as natural stairs. It rejoins White Dot about 0.3 mi below the summit.",
+    "our_trailhead": "Monadnock State Park headquarters (Poole Road)",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 1800,
+      "why_held": "rounded figure from a page that does not name the trailhead",
+      "researcher_notes": "Page starts at the Monadnock State Park trailhead past the toll gate; does not use the word headquarters. Figure is rounded.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/white-cross-trail/167816",
+        "retrieved_at": "2026-12-25",
+        "fact": "Elevation gain 1,800 feet (2.2 miles one way)"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "nh_mount_moosilauke",
+  "peak": "Mount Moosilauke",
+  "path": "usa.new_hampshire.nh_western_nh.nh_mount_moosilauke",
+  "lat": 44.02451,
+  "lng": -71.83092,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Beaver Brook Trail",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 6.1,
+    "gain_ft": 3100
+   },
+   {
+    "name": "Glencliff Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "one_way_km": 6.3,
+    "gain_ft": 3300
+   }
+  ],
+  "routes": [
+   {
+    "id": "nh_mount_moosilauke_dream_time",
+    "name": "Dream Time",
+    "discipline": "ice",
+    "grade": "WI2-3",
+    "pitches": 2,
+    "length_m": 91,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Hike the Cascade Brook Trail to its junction, then take the spur trail that heads southwest toward the summit. Where the spur ends short of the top, drop down a snow gully into the ravine to reach the base of the ice. The ravine is an avalanche-prone amphitheater, so check the avalanche forecast and avoid going up when a big storm is arriving.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 4.02,
+      "why_held": "researcher rated it low confidence",
+      "researcher_notes": "Approach by 'Cascading Brook Trail' and spur, matching our approach text. The page names no trailhead or parking. No gain published.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/area/106637855/mount-moosilauke",
+        "retrieved_at": "2026-12-25",
+        "fact": "About 2.5 miles to ravine (approach to base) = 4.02 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nh_mount_moosilauke_the_longer_gully",
+    "name": "The longer gully",
+    "discipline": "ice",
+    "grade": "WI4",
+    "pitches": 1,
+    "length_m": 30,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Hike the Cascade Brook Trail to its junction, then take the spur trail that heads southwest toward the summit. Where the spur ends short of the top, drop down a snow gully into the ravine to reach the base of the ice. The ravine is an avalanche-prone amphitheater, so check the avalanche forecast and avoid going up when a big storm is arriving.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 4.02,
+      "why_held": "researcher rated it low confidence",
+      "researcher_notes": "Approach by 'Cascading Brook Trail' and spur, matching our approach text. The page names no trailhead or parking. No gain published.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/area/106637855/mount-moosilauke",
+        "retrieved_at": "2026-12-25",
+        "fact": "About 2.5 miles to ravine (approach to base) = 4.02 km"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "or_middle_sister",
+  "peak": "Middle Sister",
+  "path": "usa.oregon.or_oregon_volcanoes.or_three_sisters_wilderness.or_middle_sister",
+  "lat": 44.14849,
+  "lng": -121.78406,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Southeast Ridge",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "one_way_km": null,
+    "gain_ft": 5000
+   }
+  ],
+  "routes": [
+   {
+    "id": "or_middle_sister_north_ridge_hayden_glacier",
+    "name": "North Ridge (Hayden Glacier)",
+    "discipline": "mountaineering",
+    "grade": "Grade II Snow",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Pole Creek trailhead, follow the Pole Creek trail through burned forest to a climbers' trail junction just below treeline, which needs a recreation pass for parking and a self-issued permit. Continue up snowfields and rock ridges toward Middle Sister to the foot of the Hayden Glacier. Climb the obvious ridge toward Prouty Point, then traverse west beneath it to a saddle below the north ridge.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 5000,
+      "why_held": "lead's page re-check could not confirm it",
+      "researcher_notes": "Pole Creek trailhead, matches ours.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/route/117135436/north-ridge-hayden-glacier",
+        "retrieved_at": "2026-12-25",
+        "fact": "5k feet of gain"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "or_mt_jefferson",
+  "peak": "Mt. Jefferson",
+  "path": "usa.oregon.or_oregon_volcanoes.or_mt_jefferson",
+  "lat": 44.676,
+  "lng": -121.7996,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Jefferson Park Glacier",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": null,
+    "gain_ft": 5897
+   },
+   {
+    "name": "Whitewater Glacier",
+    "discipline": "alpine",
+    "grade": "4th",
+    "one_way_km": null,
+    "gain_ft": 6500
+   }
+  ],
+  "routes": [
+   {
+    "id": "or_south_ridge_2",
+    "name": "South Ridge",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft",
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 7800,
+      "why_held": "one publisher, our page names no trailhead, and another source disagrees",
+      "researcher_notes": "Pamelia Lake trailhead (our page names none). Both pages are SummitPost, one publisher. Mountain Project lists 4500 ft for this route, which looks like route length, not trailhead gain.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/south-ridge/155790",
+        "retrieved_at": "2026-12-25",
+        "fact": "Vertical gain ~7,800'"
+       },
+       {
+        "url": "https://www.summitpost.org/mount-jefferson/150576",
+        "retrieved_at": "2026-12-25",
+        "fact": "~7800' of elevation gain roundtrip, South Ridge"
+       }
+      ]
+     },
+     {
+      "field": "dist_km",
+      "value": 18.51,
+      "why_held": "one publisher, our page names no trailhead, and another source disagrees",
+      "researcher_notes": "Pamelia Lake trailhead (our page names none). Both pages are SummitPost, one publisher. Mountain Project lists 4500 ft for this route, which looks like route length, not trailhead gain.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/south-ridge/155790",
+        "retrieved_at": "2026-12-25",
+        "fact": "~23 miles roundtrip, so 11.5 mi = 18.51 km one way"
+       },
+       {
+        "url": "https://www.summitpost.org/mount-jefferson/150576",
+        "retrieved_at": "2026-12-25",
+        "fact": "~23 miles roundtrip from the Pamelia Lake Trailhead"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "or_north_sister",
+  "peak": "North Sister",
+  "path": "usa.oregon.or_oregon_volcanoes.or_three_sisters_wilderness.or_north_sister",
+  "lat": 44.16662,
+  "lng": -121.77214,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "South Ridge",
+    "discipline": "alpine",
+    "grade": "4th",
+    "one_way_km": null,
+    "gain_ft": 5000
+   }
+  ],
+  "routes": [
+   {
+    "id": "or_north_sister_2_thayer_glacier_headwall",
+    "name": "Thayer Glacier Headwall",
+    "discipline": "alpine",
+    "grade": "WI1 M3 PG13",
+    "pitches": 1,
+    "length_m": 1067,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the Pole Creek trailhead, leave the trail and head east toward the east side of North Sister, continuing until you reach the Thayer Glacier. Once on the glacier, choose one of the gullies; the centre one is the most direct.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 5000,
+      "why_held": "other routes' loose figure",
+      "researcher_notes": "Pole Creek trailhead. Gain is the published summit figure of other routes from that trailhead. No distance published for this line.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/route/117135436/north-ridge-hayden-glacier",
+        "retrieved_at": "2026-12-25",
+        "fact": "~ 7 miles (one way) and 5k feet of gain, Pole Creek Trailhead (North Ridge, same summit)"
+       },
+       {
+        "url": "http://www.willhiteweb.com/oregon_climbing/north_sister/south_ridge_228.htm",
+        "retrieved_at": "2026-12-25",
+        "fact": "5,000+ feet (South Ridge; Pole Creek or Obsidian trailhead)"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/111939240/thayer-glacier-headwall",
+        "retrieved_at": "2026-12-25",
+        "fact": "Start at the Pole Creek Trailhead"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "or_north_sister_southeast_ridge",
+    "name": "Southeast Ridge",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Pole Creek trailhead take the trail toward Soap Creek, then leave it and travel west through forest to the foot of the ridge near 7,800 ft. There is no path; navigate by map and terrain.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 5000,
+      "why_held": "other routes' loose figure",
+      "researcher_notes": "Pole Creek trailhead. Gain is the published summit figure of other routes from that trailhead. No distance published for this line.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/route/117135436/north-ridge-hayden-glacier",
+        "retrieved_at": "2026-12-25",
+        "fact": "~ 7 miles (one way) and 5k feet of gain, Pole Creek Trailhead (North Ridge, same summit)"
+       },
+       {
+        "url": "http://www.willhiteweb.com/oregon_climbing/north_sister/south_ridge_228.htm",
+        "retrieved_at": "2026-12-25",
+        "fact": "5,000+ feet (South Ridge; Pole Creek or Obsidian trailhead)"
+       },
+       {
+        "url": "https://pages.uoregon.edu/dbelitz/db_virtual/db_climbing/peaks/north_sister.html",
+        "retrieved_at": "2026-12-25",
+        "fact": "SE Ridge from Pole Creek"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "or_south_side",
+  "peak": "South Side",
+  "path": "usa.oregon.or_oregon_volcanoes.or_a_mt_hood.or_south_side",
+  "lat": 45.36567,
+  "lng": -121.70244,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "South Side (Hogsback)",
+    "discipline": "mountaineering",
+    "grade": "3rd",
+    "one_way_km": 5.71,
+    "gain_ft": 5300
+   },
+   {
+    "name": "Flying Buttress (DKH V3)",
+    "discipline": "alpine",
+    "grade": "AI2 Mod. Snow",
+    "one_way_km": null,
+    "gain_ft": 5300
+   },
+   {
+    "name": "West Crater Rim Route (WCR)",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "one_way_km": null,
+    "gain_ft": 5000
+   }
+  ],
+  "routes": [
+   {
+    "id": "or_south_side_steel_cliff_south_face",
+    "name": "Steel Cliff South Face",
+    "discipline": "alpine",
+    "grade": "AI2 Steep Snow",
+    "pitches": 1,
+    "length_m": 1597,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Cross the White River Glacier from the Palmer Snowfield toward the Wy'East ridge to reach the obvious foot of the first chute.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 5300,
+      "why_held": "finish to the true summit over Wy'East assumed, not confirmed",
+      "researcher_notes": "Gain is the South Side route's published trailhead-to-summit figure from Timberline Lodge, borrowed per the technical-climb rule. dist_km left blank: no published trailhead-to-base distance for this line. Assumes the usual finish via Wy'East to the summit; some parties descend from the ridge without summiting.",
+      "evidence": [
+       {
+        "url": "https://www.summitpost.org/south-side-hogsback/155408",
+        "retrieved_at": "2026-12-25",
+        "fact": "South Side route, Elevation Gain: 5300 feet (from Timberline Lodge)"
+       },
+       {
+        "url": "https://www.onxmaps.com/hiking/gd6gerx3yzo9/mount-hood-summit-via-south-side-old-chute",
+        "retrieved_at": "2026-12-25",
+        "fact": "5,454 feet gain from Timberline Lodge (South Side/Old Chute)"
+       },
+       {
+        "url": "https://www.mountainproject.com/area/125594589/south-side",
+        "retrieved_at": "2026-12-25",
+        "fact": "South Side routes, this one listed, start by hiking uphill from Timberline Lodge"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "or_west_side_3",
+  "peak": "West Side",
+  "path": "usa.oregon.or_oregon_volcanoes.or_a_mt_hood.or_west_side_3",
+  "lat": 45.37458,
+  "lng": -121.71288,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Leuthold Couloir",
+    "discipline": "alpine",
+    "grade": "AI1-2 Mod. Snow",
+    "one_way_km": null,
+    "gain_ft": 5300
+   },
+   {
+    "name": "Sandy Glacier Headwall",
+    "discipline": "alpine",
+    "grade": "AI2 Mod. Snow PG13",
+    "one_way_km": null,
+    "gain_ft": 5600
+   }
+  ],
+  "routes": [
+   {
+    "id": "or_west_side_3_yocum_ridge",
+    "name": "Yocum Ridge",
+    "discipline": "alpine",
+    "grade": "AI3 Steep Snow R",
+    "pitches": 1,
+    "length_m": 914,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at Timberline Lodge and climb to Illumination Saddle. Drop from the saddle onto the Reid Glacier and cross it to the start of the ridge.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 5466,
+      "why_held": "an independent reader could not find the figure on the cited page: [{\"ok\":false,\"shows\":\"3.69 mi / +5,466 ft (Leuthold Couloir track)\",\"why\":\"Leuthold track; page gives no Yocum Ridge approach\"}]",
+      "researcher_notes": "Gain borrowed from the Leuthold Couloir track (same trailhead and summit, brief's technical-climb rule). No published approach distance to the base, so dist_km left blank.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/leuthold-couloir/156300",
+        "retrieved_at": "2026-12-25",
+        "fact": "+5,466 ft from Timberline Lodge parking lot (Leuthold Couloir track)"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/118649527/yocum-ridge",
+        "retrieved_at": "2026-12-25",
+        "fact": "Approach from Timberline on the south side, to Illumination Saddle"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ut_mt_timpanogos",
+  "peak": "Mt. Timpanogos",
+  "path": "usa.utah.ut_wasatch_range.ut_wasatch_alpine_areas.ut_mt_timpanogos",
+  "lat": 40.52763,
+  "lng": -111.72408,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Aspen Grove Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "one_way_km": 10.9,
+    "gain_ft": 4900
+   },
+   {
+    "name": "Everest Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 7.8,
+    "gain_ft": 6200
+   },
+   {
+    "name": "Timpooneke Trail",
+    "discipline": "mountaineering",
+    "grade": "Class 1",
+    "one_way_km": 11.7,
+    "gain_ft": 4400
+   }
+  ],
+  "routes": [
+   {
+    "id": "ut_mt_timpanogos_grunge_couloir",
+    "name": "Grunge Couloir",
+    "discipline": "ice",
+    "grade": "WI2- Steep Snow",
+    "pitches": 1,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft",
+     "dist_km"
+    ],
+    "our_approach_text": "Start from the Timpooneke trailhead in American Fork Canyon (in winter, from the Mutual Dell campground when the road is closed). Climb into the Wooly Hole cirque and contour right and up a broad face to the foot of the couloir, which is that divides into a pair of branches. A helmet matters because the couloir sheds rock, and check the avalanche forecast.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 3700,
+      "why_held": "from a ski report, round figure, tops out on a ridge not the summit",
+      "researcher_notes": "Timpooneke start (report begins at Timpooneke Campground), same trailhead as ours. Ski-descent report; the couloir tops out on a ridge at about 11,200 ft, not the main summit. Mileage is a round number.",
+      "evidence": [
+       {
+        "url": "https://snowbrains.com/trip-report-mt-timpanogos-ut-grunge-couloir",
+        "retrieved_at": "2026-12-25",
+        "fact": "3,700' vertical from car to summit (car 7,500')"
+       }
+      ]
+     },
+     {
+      "field": "dist_km",
+      "value": 4.02,
+      "why_held": "from a ski report, round figure, tops out on a ridge not the summit",
+      "researcher_notes": "Timpooneke start (report begins at Timpooneke Campground), same trailhead as ours. Ski-descent report; the couloir tops out on a ridge at about 11,200 ft, not the main summit. Mileage is a round number.",
+      "evidence": [
+       {
+        "url": "https://snowbrains.com/trip-report-mt-timpanogos-ut-grunge-couloir",
+        "retrieved_at": "2026-12-25",
+        "fact": "5 miles round trip, so 2.5 mi one way = 4.02 km"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_cutthroat_peak",
+  "peak": "Cutthroat Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_cutthroat_peak",
+  "lat": 48.526495,
+  "lng": -120.703655,
+  "summit_ft": 8065,
+  "siblings_with_figures": [
+   {
+    "name": "Complete South Buttress",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 3.22,
+    "gain_ft": 3300
+   },
+   {
+    "name": "Cauthorn-Wilson Couloir",
+    "discipline": "alpine",
+    "grade": "WI4",
+    "one_way_km": 2.01,
+    "gain_ft": 2500
+   },
+   {
+    "name": "East Face",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "one_way_km": 2,
+    "gain_ft": 2500
+   },
+   {
+    "name": "South Buttress",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 3.06,
+    "gain_ft": 3050
+   },
+   {
+    "name": "The Swarm",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "one_way_km": 3.22,
+    "gain_ft": null
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 2.9,
+    "gain_ft": 3200
+   },
+   {
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 3.22,
+    "gain_ft": 2800
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_cutthroat_the_swarm",
+    "name": "The Swarm",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "pitches": 8,
+    "length_m": 259,
+    "high_point_ft": 8066,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Begin as for the North Ridge (via the South Buttress approach trail or the Rainy Pass/PCT option), then continue toward the East Face, avoiding steep, loose scree chimneys directly below the wall.",
+    "our_trailhead": "Cutthroat Peak Climbers Trail Pullout (Hwy 20, ~1.5 mi W of Washington Pass, north side)",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 3143,
+      "why_held": "another line's recorded gain, parking spot inferred",
+      "researcher_notes": "Gain is one party's recorded figure for the South Buttress (same summit, same approach start), not The Swarm itself. That report places its parking only as near the Washington Pass switchback; it follows the climbers' trail and creek crossing of our trailhead.",
+      "evidence": [
+       {
+        "url": "https://www.francisbaileyh.com/2024/07/06/cutthroat-peak-south-buttress-5-8/",
+        "retrieved_at": "2026-12-25",
+        "fact": "958 m elevation gain (= 3,143 ft), South Buttress to the summit"
+       },
+       {
+        "url": "https://mountainproject.com/route/124537013/the-swarm",
+        "retrieved_at": "2026-12-25",
+        "fact": "Approach as for the North Ridge, turning up to the face past the base of the South Buttress"
+       },
+       {
+        "url": "https://www.alpineinstitute.com/route-profile-cutthroat-peak-s-buttress-5-8-iii/",
+        "retrieved_at": "2026-12-25",
+        "fact": "South Buttress parking: pull-off about 1.5 miles west of Washington Pass"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_granite_mountain",
+  "peak": "Granite Mountain",
+  "path": "usa.washington.wa_centralwest.wa_snoqualmie_pass_area.wa_granite_mountain",
+  "lat": 47.4177,
+  "lng": -121.4814,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Standard scramble route",
+    "discipline": "scrambling",
+    "grade": null,
+    "one_way_km": 6.92,
+    "gain_ft": 3800
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_granite_mountain_beargrass_rib",
+    "name": "Beargrass Rib",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "pitches": 1,
+    "length_m": 12,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Use established local access to Granite Mountain; verify current trail and road conditions.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 5.79,
+      "why_held": "measured to where the approach leaves the trail, short of the base",
+      "researcher_notes": "Pratt Lake / Granite Mountain trail (our page names no trailhead). Distance is to where the route leaves the trail at the Ponds; the rib is a short way beyond. gain_ft left blank: none published and the rib does not top out on the summit.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/area/202186336/granite-mountain",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 3.6 miles to the Ponds (1.3 + 2.3), where the Beargrass Rib approach leaves the trail; approach to base; 5.79 km"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_ingalls_peak",
+  "peak": "Ingalls Peak",
+  "path": "usa.washington.wa_centraleast.wa_stuart_range.wa_ingalls_peak",
+  "lat": 47.472435,
+  "lng": -120.946105,
+  "summit_ft": 7662,
+  "siblings_with_figures": [
+   {
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 8.45,
+    "gain_ft": 3600
+   },
+   {
+    "name": "Friends In High Places",
+    "discipline": "alpine",
+    "grade": "5.7+",
+    "one_way_km": 8.05,
+    "gain_ft": null
+   },
+   {
+    "name": "South Ridge",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "one_way_km": 8.21,
+    "gain_ft": 3500
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_ingalls_peak_friends_in_high_places",
+    "name": "Friends In High Places",
+    "discipline": "alpine",
+    "grade": "5.7+",
+    "pitches": 2,
+    "length_m": 55,
+    "high_point_ft": 7662,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the standard South Ridge/East Ridge approach (Esmeralda trailhead - Longs Pass - Ingalls Pass - above Ingalls Lake), locate the splitter crack system on the slabby southeast face, climber's right of the standard start. Scramble scree to a 3rd/4th-class slab, trending up and rightward to a recessed cave with bolted anchor options at the base of the route.",
+    "our_trailhead": "Esmeralda Trailhead",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 3500,
+      "why_held": "no page says the line tops out on the summit",
+      "researcher_notes": "Esmeralda trailhead. Gain is the South Ridge figure to the same summit; this line shares that approach. Route-to-summit finish is not described on the route page. Distance left out: South Ridge round trips found (8, ~11, 9.5 mi) disagree.",
+      "evidence": [
+       {
+        "url": "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+        "retrieved_at": "2026-12-25",
+        "fact": "3,500 feet gain (South Ridge of North Peak, road-end trailhead)"
+       },
+       {
+        "url": "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+        "retrieved_at": "2026-12-25",
+        "fact": "3,500 ft total (South Ridge, Esmeralda Trailhead)"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/126665510/friends-in-high-places",
+        "retrieved_at": "2026-12-25",
+        "fact": "follow the standard South Ridge approach"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wa_ingalls_peak_ingalls_error",
+    "name": "Ingalls Error",
+    "discipline": "alpine",
+    "grade": "5.7 PG13",
+    "pitches": 2,
+    "length_m": 61,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Ingalls Peak; verify current trail and road conditions.",
+    "our_trailhead": "Esmeralda Basin / Ingalls Way Trailhead",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 3500,
+      "why_held": "no page says the line tops out on the summit",
+      "researcher_notes": "Esmeralda trailhead. Gain is the South Ridge figure to the same summit; this line shares that approach. Route-to-summit finish is not described on the route page. Distance left out: South Ridge round trips found (8, ~11, 9.5 mi) disagree.",
+      "evidence": [
+       {
+        "url": "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+        "retrieved_at": "2026-12-25",
+        "fact": "3,500 feet gain (South Ridge of North Peak, road-end trailhead)"
+       },
+       {
+        "url": "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+        "retrieved_at": "2026-12-25",
+        "fact": "3,500 ft total (South Ridge, Esmeralda Trailhead)"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/126883520/ingalls-error",
+        "retrieved_at": "2026-12-25",
+        "fact": "approach: see Friends In High Places page"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/126665510/friends-in-high-places",
+        "retrieved_at": "2026-12-25",
+        "fact": "follow the standard South Ridge approach"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_liberty_bell",
+  "peak": "Liberty Bell Mountain",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_liberty_bell_group.wa_liberty_bell",
+  "lat": 48.515435,
+  "lng": -120.658365,
+  "summit_ft": 7720,
+  "siblings_with_figures": [
+   {
+    "name": "A Servant To Liberty",
+    "discipline": "alpine",
+    "grade": "5.13-",
+    "one_way_km": 4.02,
+    "gain_ft": 2400
+   },
+   {
+    "name": "Dark Side of Liberty",
+    "discipline": "alpine",
+    "grade": "5.13+",
+    "one_way_km": 1.77,
+    "gain_ft": 2600
+   },
+   {
+    "name": "Liberty and Injustice for All",
+    "discipline": "alpine",
+    "grade": "5.12b",
+    "one_way_km": 4.02,
+    "gain_ft": 2400
+   },
+   {
+    "name": "Beckey Route (Southwest Face)",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 4.02,
+    "gain_ft": 2520
+   },
+   {
+    "name": "The Girl Next Door",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "one_way_km": 4.02,
+    "gain_ft": 2520
+   },
+   {
+    "name": "The Independence Route",
+    "discipline": "alpine",
+    "grade": "5.12a",
+    "one_way_km": 4.02,
+    "gain_ft": 2500
+   },
+   {
+    "name": "Northwest Face",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "one_way_km": 4.35,
+    "gain_ft": 2520
+   },
+   {
+    "name": "Overexposure",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 4.35,
+    "gain_ft": 2500
+   },
+   {
+    "name": "Serpentine Crack",
+    "discipline": "alpine",
+    "grade": "5.11+",
+    "one_way_km": 4.18,
+    "gain_ft": 2400
+   },
+   {
+    "name": "Sidewinder (Southwest Corner)",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "one_way_km": 4,
+    "gain_ft": 2520
+   },
+   {
+    "name": "Thin Red Line",
+    "discipline": "alpine",
+    "grade": "5.12",
+    "one_way_km": 4.02,
+    "gain_ft": 1312
+   },
+   {
+    "name": "Liberty Crack",
+    "discipline": "alpine",
+    "grade": "5.11a C2",
+    "one_way_km": 4.02,
+    "gain_ft": 2546
+   },
+   {
+    "name": "Liberty Crack (Free)",
+    "discipline": "alpine",
+    "grade": "5.13b",
+    "one_way_km": 4.18,
+    "gain_ft": 2546
+   },
+   {
+    "name": "Liberty Traverse",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "one_way_km": 5.63,
+    "gain_ft": 2407
+   },
+   {
+    "name": "Live Free or Die!™",
+    "discipline": "alpine",
+    "grade": "5.12-",
+    "one_way_km": 4.02,
+    "gain_ft": 2700
+   },
+   {
+    "name": "NW Face Var. (Remsberg Variation)",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "one_way_km": 4.18,
+    "gain_ft": 2520
+   },
+   {
+    "name": "Rapple Grapple",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 4.02,
+    "gain_ft": 2200
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_liberty_bell_freedom_or_death",
+    "name": "Freedom or Death",
+    "discipline": "alpine",
+    "grade": "5.12a",
+    "pitches": 4,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Standard East Face approach; look for the leftward-trending ramp right of Liberty Crack.",
+    "our_trailhead": "Hairpin pond pullout, SR 20",
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 1.61,
+      "why_held": "disagrees with the sibling routes' approach on the same wall",
+      "researcher_notes": "Hairpin pond pullout, same as ours. Distance is approach to base; https://www.mountainproject.com/route/109460263/freedom-or-death ('East face of Liberty Bell, right of Lib Crack') ties the line to that approach. Sibling routes show 4.02 km, which does not match this east-face approach. No gain figure found.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/liberty-bell-mountain/150250",
+        "retrieved_at": "2026-12-25",
+        "fact": "about a mile of hiking to the East Face (approach to base); 1 mi = 1.61 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wa_liberty_bell_freedom_rider",
+    "name": "Freedom Rider",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "pitches": 14,
+    "length_m": 366,
+    "high_point_ft": 7720,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Standard East Face approach; park at the pond pullout near the hairpin turn east of Washington Pass.",
+    "our_trailhead": "Hairpin pond pullout, SR 20",
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 1.61,
+      "why_held": "disagrees with the sibling routes' approach on the same wall",
+      "researcher_notes": "Hairpin pond pullout, same as ours. Distance is approach to base; https://www.mountainproject.com/route/109496572/freedom-rider ('regular approach for Liberty Bell east face routes') ties the line to that approach. Sibling routes show 4.02 km, which does not match this east-face approach. No gain figure found.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/liberty-bell-mountain/150250",
+        "retrieved_at": "2026-12-25",
+        "fact": "about a mile of hiking to the East Face (approach to base); 1 mi = 1.61 km"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mount_adams",
+  "peak": "Mount Adams",
+  "path": "usa.washington.wa_sw_tacoma.wa_southwest_cascades.wa_mount_adams",
+  "lat": 46.202494,
+  "lng": -121.490746,
+  "summit_ft": 12276,
+  "siblings_with_figures": [
+   {
+    "name": "Avalanche Glacier",
+    "discipline": "mountaineering",
+    "grade": null,
+    "one_way_km": 9,
+    "gain_ft": 5000
+   },
+   {
+    "name": "North Face of the Northwest Ridge",
+    "discipline": "alpine",
+    "grade": "AI2-3 Mod. Snow PG13",
+    "one_way_km": 6.44,
+    "gain_ft": 7680
+   },
+   {
+    "name": "Adams Glacier",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 10.46,
+    "gain_ft": 7690
+   },
+   {
+    "name": "Lava Glacier Headwall",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 10.06,
+    "gain_ft": 7800
+   },
+   {
+    "name": "Lyman Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 11.43,
+    "gain_ft": 7690
+   },
+   {
+    "name": "Mazama Glacier Headwall",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 9.17,
+    "gain_ft": null
+   },
+   {
+    "name": "North Ridge",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 9.82,
+    "gain_ft": 7691
+   },
+   {
+    "name": "North Ridge (West Face)",
+    "discipline": "alpine",
+    "grade": "AI2",
+    "one_way_km": 12.87,
+    "gain_ft": null
+   },
+   {
+    "name": "South Climb (South Spur)",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 9.2,
+    "gain_ft": 6600
+   },
+   {
+    "name": "Wilson Glacier Headwall",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 14.4,
+    "gain_ft": 6700
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_adams_northwest_ridge",
+    "name": "North Ridge (West Face)",
+    "discipline": "alpine",
+    "grade": "AI2",
+    "pitches": 5,
+    "length_m": 610,
+    "high_point_ft": 12276,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the Killen Creek trailhead on FR 2329 north of Takhlakh Lake and follow Killen Creek Trail 113 south for about 3.2 miles through lodgepole forest and meadows to the Pacific Crest Trail junction near 6,100 ft. Cross the PCT onto the High Camp Trail, a rocky boot path that climbs a volcanic spur for about a mile to High Camp on a flat bench near 6,900 ft; the whole carry is roughly four miles and 2,300 ft. Camp here, since water comes only from snowmelt and the site is very exposed to wind. Above camp the trail ends and the way crosses moraines and old lava flows toward the north side of the mountain, so carry navigation for whiteouts. A Cascade Volcano Pass is required above 7,000 ft",
+    "our_trailhead": "Killen Creek Trailhead (Trail #113, FR-2329)",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 7800,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "Killen Creek TH, matches ours. Gain is borrowed from the North Cleaver route to the same summit from the same trailhead.",
+      "evidence": [
+       {
+        "url": "https://www.theoutbound.com/washington/backpacking/climb-mount-adams-north-cleaver-route",
+        "retrieved_at": "2026-12-25",
+        "fact": "7,800 ft gain (North Cleaver, Killen Creek TH to summit)"
+       },
+       {
+        "url": "https://www.summitpost.org/route/158220/northwest-ridge.html",
+        "retrieved_at": "2026-12-25",
+        "fact": "Northwest Ridge starts at Killen Creek Trailhead, 4,600 feet; summit 12,276 feet"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mount_baker",
+  "peak": "Mount Baker",
+  "path": "usa.washington.wa_northwest.wa_shuksan_baker_neighbors.wa_mount_baker",
+  "lat": 48.776797,
+  "lng": -121.814467,
+  "summit_ft": 10781,
+  "siblings_with_figures": [
+   {
+    "name": "Boulder Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 12.87,
+    "gain_ft": 8100
+   },
+   {
+    "name": "Boulder–Park Cleaver",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": null,
+    "gain_ft": 8081
+   },
+   {
+    "name": "Cockscomb Ridge",
+    "discipline": "mountaineering",
+    "grade": "AI3",
+    "one_way_km": 9.66,
+    "gain_ft": 7201
+   },
+   {
+    "name": "Coleman–Deming Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 9.09,
+    "gain_ft": 7000
+   },
+   {
+    "name": "Coleman Headwall",
+    "discipline": "alpine",
+    "grade": "AI4",
+    "one_way_km": 10.46,
+    "gain_ft": 7000
+   },
+   {
+    "name": "Coleman Ski Descent",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow PG13",
+    "one_way_km": 8.85,
+    "gain_ft": null
+   },
+   {
+    "name": "Easton Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 11.27,
+    "gain_ft": 7600
+   },
+   {
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "WI3",
+    "one_way_km": 9.9,
+    "gain_ft": 7100
+   },
+   {
+    "name": "Park Glacier Headwall",
+    "discipline": "alpine",
+    "grade": "Class 3",
+    "one_way_km": 22.53,
+    "gain_ft": 6800
+   },
+   {
+    "name": "Squak Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 8.05,
+    "gain_ft": 7500
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_baker_boulder_park_cleaver",
+    "name": "Boulder–Park Cleaver",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": 1585,
+    "high_point_ft": 10781,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Drive Baker Lake Highway to FR1130, then FR1131 to its end at the Boulder Ridge Trailhead (~2,700 ft). Hike the Boulder Ridge Trail #605 — nearly flat through an old clear-cut and timber for about 2 miles to a boggy clearing at the Mount Baker Wilderness boundary — then continue on a rougher user path up steep heather, including a class 3 rock step often protected with a fixed line, to a campsite around 5,700 ft where the ridge meets snow and ice.",
+    "our_trailhead": "Boulder Ridge Trailhead (Trail #605, FR-1131)",
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 10.48,
+      "why_held": "one party's report, route named loosely",
+      "researcher_notes": "Boulder Ridge trailhead; one party's report of 'the Boulder Cleaver' (page heading), round trip about 13 mi.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/mount-baker-via-boulder-ridge/972139",
+        "retrieved_at": "2026-12-25",
+        "fact": "Mileage TH to Summit: 6.51 = 10.48 km"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mount_ellinor",
+  "peak": "Mount Ellinor",
+  "path": "usa.washington.wa_olympics.wa_olympic_np.wa_eastern_olympics.wa_mount_ellinor",
+  "lat": 47.521635,
+  "lng": -123.260675,
+  "summit_ft": 5944,
+  "siblings_with_figures": [
+   {
+    "name": "Southeast Chute",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow",
+    "one_way_km": 4.99,
+    "gain_ft": null
+   },
+   {
+    "name": "Standard Trail (Upper Trailhead, NFR 24)",
+    "discipline": "scrambling",
+    "grade": "Class 2",
+    "one_way_km": 2.66,
+    "gain_ft": 2444
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mount_ellinor_southeast_chute",
+    "name": "Southeast Chute",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 5944,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Two trailheads serve this climb. The Upper Trailhead (about 3,500 ft, at the end of the short spur off Forest Road 2419, pass required) is the usual start from roughly June through October, once the road has melted out. From about December into May the road is commonly blocked by snow at or just past the Lower Trailhead (about 2,600 ft, no pass needed), so winter and spring parties park there and add roughly 1,000 ft of climbing and a few miles to the day; in heavy snow even that lot can be out of reach and a party may have to begin at the Big Creek campground gate. The trail from the lower lot meets the one from the upper lot near 3,900 ft, so everything above is the same. Continue to the s",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 3300,
+      "why_held": "from a different trailhead than our page calls usual",
+      "researcher_notes": "Lower Trailhead figure (the winter/spring start, when the snow chute is climbed; it matches the route's stored 4.99 km distance). Our approach text also names the Upper Trailhead as the usual June-October start, about 2,444 ft. SummitPost's 3,200 is slightly under the 2,600-to-5,944 ft difference; 3,300 stored.",
+      "evidence": [
+       {
+        "url": "https://www.komoot.com/highlight/6304697",
+        "retrieved_at": "2026-12-25",
+        "fact": "Lower Trailhead: approximately 3,300 feet of elevation gain (6.6-mile round trip)"
+       },
+       {
+        "url": "https://www.summitpost.org/mountain/rock/151552/mt-ellinor.html",
+        "retrieved_at": "2026-12-25",
+        "fact": "roughly 3200ft gain, from the lower trailhead"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

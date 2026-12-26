@@ -35,7 +35,7 @@ export default function YourPlacesPage({ places, picked, allSkipped, onToggle, o
   const ql = q.trim().toLowerCase();
   const rows = places.filter(p => !ql || fuzzyMatch(ql, p.name));
   const none = !picked.length;
-  const row = (on: boolean) => ({ display: "flex", alignItems: "center", gap: 12, width: "100%", minHeight: 52, padding: "12px 12px", borderRadius: 12, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.card, color: C.text, cursor: "pointer", textAlign: "left" as const, fontFamily: "inherit", boxSizing: "border-box" as const });
+  const row = (on: boolean) => ({ display: "flex", alignItems: "center", gap: 12, width: "100%", minHeight: 52, padding: "12px 12px", borderRadius: 12, border: "1px solid " + (on ?C.brand: C.border), background: on ? "transparent" : C.card, color: C.text, cursor: "pointer", textAlign: "left" as const, fontFamily: "inherit", boxSizing: "border-box" as const });
   const tick = (on: boolean) => <span aria-hidden="true" style={{ flexShrink: 0, width: 24, height: 24, borderRadius: 12, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", border: "1.5px solid " + (on ? C.blue : C.border), background: on ? C.blue : "transparent" }}>{on ? <ActionIcon name="check" size={14} color={C.onSolid} /> : null}</span>;
   return createPortal(<PopupFrame C={C} kind="column" z={9500} role="dialog" aria-modal="true" aria-label="Your places" onKeyDown={e => { if (e.key === "Escape" && !((e.target as { value?: string }).value)) { e.stopPropagation(); onClose(); } }}>
     <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
