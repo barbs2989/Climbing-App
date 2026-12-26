@@ -7,9 +7,8 @@
 //      3. two partners logging one day out are ONE party;
 //      4. a climb with no reports, or a page that already has everything, raises nothing.
 //   B. The form's own lists and wiring, read from the source:
-//      5. the form offers the short ropes, each answer one rope by its length. (NOT checked yet: that the anonymous
-//         conditions feed hands a private report's short rope on. route_private_conditions still lists the old four;
-//         migration 0691 on branch log-form-0691-db adds the three, and its check comes back with it.)
+//      5. every rope the form offers is one the anonymous conditions feed hands on (the newest migration that
+//         defines route_private_conditions), so a private report's rope is never dropped;
 //      6. the Glacier chips name the moat and the snow bridges, and each chip that warns is a hazard tag;
 //      7. a section scrolls to its own top when it opens; a saved log opens on The climb; Your party holds the people;
 //      8. every Completed row offers an Edit, and the desk has the section.
@@ -66,6 +65,10 @@ ok(keys({ ...bare, discipline: "alpine" }, [pub({ cond_tags: ["Road: washout"] }
 const ropes = COND_ENUMS.rapRope;
 ok(["Single 30 m", "Single 40 m", "Single 50 m", "Single 60 m"].every((r) => ropes.includes(r)), "the form offers 30, 40 and 50 m ropes beside 60 m");
 ok(ropes.every((r) => /^Single \d+ m$/.test(r) || r === "Double ropes"), "every rope answer is one rope by its length, or double ropes");
+const migs = fs.readdirSync(path.join(ROOT, "supabase/migrations")).filter((f) => /^\d{4}_.*\.sql$/.test(f)).sort();
+const lastDef = migs.filter((f) => /create (or replace )?function public\.route_private_conditions/i.test(read("supabase/migrations/" + f))).pop();
+const allowed = (/rappel_rope in \(([^)]*)\)/.exec(read("supabase/migrations/" + lastDef)) || [])[1] || "";
+ok(ropes.every((r) => allowed.includes("'" + r + "'")), "every rope the form offers is handed on from a private report (" + lastDef + ")");
 const glacier = (condGroupsFor({ discipline: "alpine", grade: "5.6" }).find((g) => g.group === "Glacier") || { tags: [] }).tags;
 ok(glacier.some((t) => /moat/i.test(t)) && glacier.filter((t) => /snow bridge/i.test(t)).length >= 2, "the Glacier chips name the moat and the snow bridges");
 ok(["Thin snow bridges", "Snow bridge collapsed", "Moats forming", "Moat wide / hard to cross"].every((t) => glacier.includes(t) && HAZARD_TAGS.has(t)), "each glacier chip that warns is a hazard tag");

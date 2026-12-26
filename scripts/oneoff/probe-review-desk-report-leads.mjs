@@ -77,6 +77,7 @@ try {
   const pageErrors = []; page.on("pageerror", (e) => pageErrors.push(e.message.slice(0, 200)));
   await page.addInitScript(({ key, value }) => { try { window.localStorage.setItem(key, value); } catch { /* storage refused */ } }, { key: STORAGE_KEY, value: JSON.stringify(SESSION) });
 
+  const filed = [];
   await page.route(/\/(rest|auth|storage|functions|realtime)\/v1\//, async (route) => {
     // decoded: supabase-js percent-encodes the parentheses of id=in.(…)
     const req = route.request(), m = req.method(); let url = req.url(); try { url = decodeURIComponent(url); } catch { /* keep the raw url */ }
@@ -92,6 +93,9 @@ try {
     const idEq = (url.match(/[?&]id=eq\.([^&]+)/) || [])[1];
     // the caller's own profile is read through an RPC (owner-only columns, 0434)
     if (/\/rest\/v1\/rpc\/my_profile/.test(url)) return send([PROFILE]);
+    // the desk's Done / Ignore (0692): remember what was filed, and hand it back as a review_worklist row
+    if (/\/rest\/v1\/rpc\/file_worklist_item/.test(url)) { const b = req.postDataJSON(); filed.push(b); return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(newId()) }); }
+    if (tbl === "review_worklist" && m === "GET") return send(filed.map((b) => ({ id: newId(), audit: b.p_audit, item_key: b.p_item_key, route_id: b.p_route_id, title: b.p_title, detail: b.p_detail, status: b.p_status, note: b.p_note, last_seen: "2026-12-26T00:00:00Z" })));
     if (/\/rest\/v1\/rpc\//.test(url)) return route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
     if (tbl === "routes" && (m === "GET" || m === "HEAD")) {
       const inList = (url.match(/[?&]id=in\.\(([^)]*)\)/) || [])[1];
@@ -170,7 +174,19 @@ try {
   await sleep(400);
   const rows = await page.evaluate(() => document.querySelectorAll("table tbody tr").length);
   must(rows === 1, `the Camps filter leaves the one camp lead (${rows})`);
-  must(other.length === 0 && calls.length === 0, `the section wrote nothing (${other.length + calls.length} writes)`);
+  must(other.length === 0 && calls.length === 0 && filed.length === 0, `showing the leads wrote nothing (${other.length + calls.length + filed.length} writes)`);
+  // Done on the camp lead: one call to the admin's door, and the lead leaves the list
+  await page.fill('input[aria-label="Note (optional)"]', "added to the camp list");
+  await page.evaluate(() => { const b = [...document.querySelectorAll("table button")].find((e) => (e.textContent || "").trim() === "Done"); if (b) b.click(); });
+  await page.waitForFunction(() => /Marked done/.test(document.body.innerText), null, { timeout: 30000 }).catch(() => {});
+  const f = filed[0] || {};
+  must(filed.length === 1 && f.p_audit === "trip-reports" && f.p_status === "done" && /^wa_mount_baker_coleman_deming:camp:/.test(f.p_item_key || "") && f.p_route_id === "wa_mount_baker_coleman_deming" && f.p_note === "added to the camp list", `Done filed the lead once, with its key, climb and note (${JSON.stringify(f).slice(0, 200)})`);
+  await page.waitForFunction(() => /Nothing left to look at here/.test(document.body.innerText), null, { timeout: 30000 }).catch(() => {});
+  must(await page.evaluate(() => /Nothing left to look at here/.test(document.body.innerText)), "the settled lead left the Camps list");
+  await page.selectOption('select[aria-label="Kind of lead"]', "all"); await sleep(400);
+  const left = await page.evaluate(() => document.querySelectorAll("table tbody tr").length);
+  must(left === 6, `the other six leads are still there (${left})`);
+  must(other.length === 0 && calls.length === 0, "nothing was written to a climb");
   must(pageErrors.length === 0, `no uncaught page errors${pageErrors.length ? " — " + pageErrors[0] : ""}`);
   console.log(`\n  assertions: ${asserted}`);
 } finally {
@@ -178,4 +194,4 @@ try {
   if (server) server.kill();
 }
 if (bad) { console.error(`\n${bad} failure(s).`); process.exit(1); }
-console.log("\n  The Review desk lists what trip reports hold that a climb's page lacks, and writes nothing.");
+console.log("\n  The Review desk lists what trip reports hold that a climb's page lacks, remembers a lead you settle, and writes nothing to a climb.");
