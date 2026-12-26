@@ -350,8 +350,8 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   gear notes where the page has no gear, a hazard chip from 2+ parties where the page lists none, a full write-up where
   the page has no approach or descent. Two partners logging one day are one party. A lead carries no sentence a
   climber wrote and writes nothing: the owner opens the climb and edits the page. It clears itself once the page has
-  the fact. Done / Ignore (remembered in `review_worklist`, audit `trip-reports`) wait on migration 0691, branch
-  `log-form-0691-db`.
+  the fact. Done / Ignore, with an optional note, are remembered in `review_worklist` (audit `trip-reports`)
+  through the admin-only `file_worklist_item` (0692), so a lead the owner settled stays settled.
   Inside an expanded edit: a word-level diff of the page's text against the climber's, and every edit the field has
   ever had. Keys on the table: j / k next and previous, a approve, r turn down, Escape close.
 - **The climber's standing on the edit sheet** (`ContributionStandingNotice` in `lib/SafetyNotices.jsx`):

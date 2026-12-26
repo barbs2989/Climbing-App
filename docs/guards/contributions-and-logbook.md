@@ -866,6 +866,6 @@ Part of the guard notes — see [README.md](README.md) for the full index.
   (and that no chip already stored on logs was renamed), the open-at-top scroll, a saved log opening on The climb, the
   people picker in Your party, the Edit on every Completed row, the desk section, the plan picker. It cannot see a
   screen: whether a section really lands at the top is the probe's job
-  (`scripts/oneoff/probe-log-form-sections-and-attachments.mjs`, a built copy and a quiet box). It does NOT yet check
-  that a private report's short rope is handed on: `route_private_conditions` still lists the old four ropes, and that
-  check returns with migration 0691 (branch `log-form-0691-db`).
+  (`scripts/oneoff/probe-log-form-sections-and-attachments.mjs`, a built copy and a quiet box). It also checks
+  that every rope the form offers is one `route_private_conditions` hands on (the newest migration defining it, 0692),
+  so a private report's short rope is never dropped.

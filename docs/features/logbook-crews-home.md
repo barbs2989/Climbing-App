@@ -60,9 +60,8 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
     line. The six chips already stored on logs kept their words; *Thin snow bridges* and *Moats forming* also still sit
     under Hazards. `HAZARD_TAGS` and `lib/typicalPatterns.js` know the new ones.
   - **Rope you used** (`COND_ENUMS.rapRope`): Single 30, 40, 50, 60, 70, 80 m, or double ropes; still one rope an answer.
-    A report that is NOT public hands its rope to the route page only if it is one of the old four
-    (`route_private_conditions`, 0515), so a private report's 30 / 40 / 50 m rope is not counted there until migration
-    0691 (branch `log-form-0691-db`) is applied.
+    A report that is NOT public hands its rope to the route page through `route_private_conditions`, which lists all
+    seven ropes since 0692 (0515 listed the old four and dropped a 30 / 40 / 50 m rope).
   - **Your party** holds the *Climbed with* picker (it was under The climb, so with nobody tagged the section was one
     number box), party size, the vouch row, and a line saying how to vouch when nobody taggable is on the climb.
   - **A saved log opens on The climb**, whose heading shows the date and style it holds; the first screen of a new log

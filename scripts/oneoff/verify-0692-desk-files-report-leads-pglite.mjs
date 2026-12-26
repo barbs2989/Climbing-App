@@ -1,7 +1,7 @@
-// verify-0691-desk-files-report-leads-pglite.mjs: replays every migration into PGlite and proves 0691. The admin files a
+// verify-0692-desk-files-report-leads-pglite.mjs: replays every migration into PGlite and proves 0692. The admin files a
 // worklist item (and changes the status of one already there); nobody else can; a private report's 40 m rope is handed
 // on by route_private_conditions and a rope that is not one of the form's choices is not. No production database:
-//   node scripts/oneoff/verify-0691-desk-files-report-leads-pglite.mjs     Exits 1 on failure.
+//   node scripts/oneoff/verify-0692-desk-files-report-leads-pglite.mjs     Exits 1 on failure.
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -102,5 +102,5 @@ const pc = await as("rev", () => q("select rappel_count, rappel_rope from public
 ok(!pc.e && pc.r.rows.length === 2, "both private reports are handed on, anonymously", errOf(pc));
 ok(!pc.e && pc.r.rows[0].rappel_rope === "Single 40 m" && pc.r.rows[1].rappel_rope === null, "the 40 m rope is kept; words that are not one of the form's ropes are not");
 
-console.log(fails ? `\nverify-0691: ${fails} FAILED` : "\nverify-0691: ok — the admin files report leads; short ropes count");
+console.log(fails ? `\nverify-0692: ${fails} FAILED` : "\nverify-0692: ok — the admin files report leads; short ropes count");
 process.exit(fails ? 1 : 0);

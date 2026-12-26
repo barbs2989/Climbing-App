@@ -1,4 +1,4 @@
--- 0691: two follow-ups to the log form (owner note, 2026-12-25).
+-- 0692: two follow-ups to the log form (owner note, 2026-12-25).
 --
 -- 1. A PRIVATE REPORT'S SHORT ROPE COUNTS. The log form's "Rope you used" gained Single 30 m, 40 m and 50 m
 --    (the lengths parties carry on glaciers and alpine ridges). route_private_conditions (0515) hands a

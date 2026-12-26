@@ -10,7 +10,7 @@
 -- "may call" lists every role holding EXECUTE besides the owner; `public` means everyone.
 -- Functions that belong to an extension are left out.
 --
--- Counts: 406 functions, 154 triggers.
+-- Counts: 407 functions, 154 triggers.
 
 -- ── Triggers ───────────────────────────────────────────────────────────────────
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();
@@ -4891,6 +4891,36 @@ begin
   return v_id;
 end;
 $function$;
+
+-- file_worklist_item(p_audit text, p_item_key text, p_route_id text, p_title text, p_detail text, p_status text, p_note text) · may call: authenticated, service_role
+CREATE OR REPLACE FUNCTION public.file_worklist_item(p_audit text, p_item_key text, p_route_id text, p_title text, p_detail text DEFAULT NULL::text, p_status text DEFAULT 'open'::text, p_note text DEFAULT NULL::text)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare uid uuid := auth.uid(); rid uuid;
+begin
+  if not is_admin(uid) then raise exception 'only an admin can file a worklist item' using errcode = '42501'; end if;
+  if p_status not in ('open', 'done', 'ignored') then raise exception 'unknown status: %', p_status; end if;
+  if nullif(btrim(coalesce(p_audit, '')), '') is null or nullif(btrim(coalesce(p_item_key, '')), '') is null then
+    raise exception 'a worklist item needs an audit and a key';
+  end if;
+  if p_route_id is null or not exists (select 1 from routes r where r.id = p_route_id) then
+    raise exception 'no climb with id %', p_route_id;
+  end if;
+  insert into review_worklist (audit, item_key, route_id, title, detail, status, note, resolved_by, resolved_at)
+  values (left(btrim(p_audit), 80), left(btrim(p_item_key), 400), p_route_id, left(btrim(p_title), 300),
+          left(nullif(btrim(coalesce(p_detail, '')), ''), 4000), p_status,
+          left(nullif(btrim(coalesce(p_note, '')), ''), 1000),
+          case when p_status = 'open' then null else uid end,
+          case when p_status = 'open' then null else now() end)
+  on conflict (audit, item_key) do update
+     set status = excluded.status, note = excluded.note, title = excluded.title, detail = excluded.detail,
+         last_seen = now(), resolved_by = excluded.resolved_by, resolved_at = excluded.resolved_at
+  returning id into rid;
+  return rid;
+end; $function$;
 
 -- get_trip_reports_for_consensus(p_route_id text) · may call: anon, authenticated, public, service_role
 CREATE OR REPLACE FUNCTION public.get_trip_reports_for_consensus(p_route_id text)
@@ -9873,7 +9903,7 @@ AS $function$
          l.temp_f, l.snow_depth, l.seepage, l.mud,
          l.nights_out, l.camp_names,
          l.rappel_count, l.rappel_longest_m,
-         case when l.rappel_rope in ('Single 60 m', 'Single 70 m', 'Single 80 m', 'Double ropes') then l.rappel_rope end,
+         case when l.rappel_rope in ('Single 30 m', 'Single 40 m', 'Single 50 m', 'Single 60 m', 'Single 70 m', 'Single 80 m', 'Double ropes') then l.rappel_rope end,
          l.summited,
          case when l.sun_vote in ('more', 'accurate', 'less') then l.sun_vote end
     from climb_logs l
