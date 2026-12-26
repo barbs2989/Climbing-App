@@ -1,0 +1,205 @@
+{
+ "ut_jaceks_on_putterman": {
+  "area": "ut_putterman_in_a_bathtub",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 30,
+    "notes": "A corner leads to a sandy, loose crux that goes at C1, or 5.11 free on toprope, and finishes on ledges. A traverse to the right on class 2 to 4 ground may be possible from there."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 34,
+    "notes": "Offwidth climbing gives way to an easy chimney that ends on a ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "C1",
+    "lengthM": 15,
+    "notes": "Begin through an overhang at C1, possibly 5.11 free, then follow the groove, chimney and bowl to loose rock just under the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107096814"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107096814": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_jaceks_on_putterman.txt"
+   },
+   "changed": "Three pitches written. No descent lines: the second rappel is given as 200 ft and the text does not itself mention a second rope. Review: the second rappel is stated as 200 ft, over 35 m, so the fixed single-rope sentence was added; dropped an unstated \"about\" from the pitch 1 free grade.",
+   "pitch_count_found": 3,
+   "unsure": "The stated 200 ft second rappel is beyond one rope, so the reviewer may want the fixed single-rope sentence on rappels."
+  },
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  }
+ },
+ "ut_lift_up_your_face": {
+  "area": "ut_upper_sector",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 15,
+    "anchor": "chains",
+    "notes": "Weave up a blunt arete on bolts to a good ledge with a chain anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 24,
+    "anchor": "chains",
+    "notes": "Follow more bolts, favoring the left side if unsure of the way, to the next chain anchor. The rock turns loose and poor on this lead."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114618658"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114618658": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_lift_up_your_face.txt"
+   },
+   "changed": "Three pitches written. Third pitch length is a minimum, so kept in notes. No rappel or descent line: rope reach not stated. Review: pitch 3 removed, the writer may have been off route there (a published line takes the gully instead). Pitches 1 and 2 kept.",
+   "pitch_count_found": 2,
+   "unsure": "The writer notes a published line that follows the gully instead of the crack system on pitch 3."
+  }
+ },
+ "ut_the_easy_way_up": {
+  "area": "ut_amasa_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb a left-facing flake and corner on the southeast face up to a roof, pass it and set the belay on the slab above."
+   },
+   {
+    "pitch": "2",
+    "notes": "Find the next left-facing corner, a large chimney, and go up it for about 20 ft before exiting right to a ledge. Belaying here keeps rope drag down."
+   },
+   {
+    "pitch": "3",
+    "grade": "4th class",
+    "notes": "Scramble on to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117389662"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117389662": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_easy_way_up.txt"
+   },
+   "changed": "Three leads from running prose. Only the last has a grade. No rappel or descent line: rope reach not stated.",
+   "pitch_count_found": 3,
+   "other_findings": "Text says descent is by bolted rappel anchors on the east face, with no rope length."
+  }
+ },
+ "az_charlie_pan_dihedral": {
+  "area": "az_tonto_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 30,
+    "notes": "From the bolt, cross an easy broken face to reach the crack in the golden dihedral on the left edge of the buttress, then follow it with good gear to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112825353"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112825353": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_charlie_pan_dihedral.txt"
+   },
+   "changed": "First pitch and its single-rope rappel written. The continuation to the top is optional and not described. Review: rappels and descent lines removed, the rappel is from the first-pitch anchor and no way down from the top of the route is given.",
+   "pitch_count_found": 1,
+   "unsure": "The descent covers only the first pitch; no way down is given for those who continue to the top.",
+   "other_findings": "Stored pitches is 2; only one pitch is described."
+  }
+ },
+ "az_jeneric_stain": {
+  "area": "az_exit_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 43,
+    "notes": "From the big oak behind the fin, step across to the main wall and squeeze up through the branches to the first bolt. A medium cam fits on the way to the next bolt, then widely spaced bolts lead through the water stain on grainy dishes to the anchor; slings help for tie-offs."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 46,
+    "notes": "Go up and right past a bolt over grainy rock and follow plates until the angle eases into another patch of them, where a rappel anchor sits off to the right. Continue up the low-angle slab past a bolt to the belay anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121858961"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121858961": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_jeneric_stain.txt"
+   },
+   "changed": "Two pitches written; the fixed single-rope sentence used because the descent is given as a double-rope rappel. Summit extension left out. Review: single-rope sentence kept, the text gives a double-rope rappel as the way down.",
+   "pitch_count_found": 2,
+   "unsure": "The text's descent note is terse: a double-rope rappel of the neighboring line Sole Man, with care for chicken heads snagging the rope."
+  }
+ },
+ "ca_14_karat": {
+  "area": "ca_south_flank",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 4,
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Shares its start with Fingertips. Climb to the first bolt, then trend up and left past three more to the belay; the hardest moves come just before it."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "Continue past five bolts to the top anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the top, walk off to the left."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105879726"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105879726": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_14_karat.txt"
+   },
+   "changed": "Two pitches written. Walk-off written as descent; the 165 ft rappel alternative left out and no rappels line. Review: P1 bolt count of 4 kept (first bolt plus three more); crux kept on P1, where the text places it.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "ut_edge_of_delight": "writer did not climb the third pitch and knows nothing about it",
+  "ut_magic_circus": "writer climbed only the third pitch",
+  "ut_north_dihedrals": "no per-pitch text",
+  "vt_fiddler_on_the_roof": "text says it is a one-pitch climb (stored 3); descent anchor only tentative",
+  "az_chilled_to_the_bone": "no per-pitch text; descent fields already set",
+  "az_copperhead_spire": "first pitch is another route's start; single-bolt rappel with no rope reach",
+  "az_oogie_boogie_boo": "route starts from a ledge part-way up the wall, reached by other routes; no descent given",
+  "ut_north_ridge_3": "running prose with no clear belays; first lead is an optional start and the place of the belayed traverse is a guess; descent only points at another route"
+ }
+}

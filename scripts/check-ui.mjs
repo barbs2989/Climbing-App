@@ -154,7 +154,9 @@ const LANDMARKS = {
   // and the landmark stays the descriptive part the rule above asks for.
   //   The second line is the BODY for a climber in no group (this walk's guest since #4089). The first
   // is the header, which every Groups tab draws, so alone it proved the header and nothing under it.
-  Groups: ["Communities with their own events and members.", "You haven’t joined a group yet. Discover groups ›"],
+  //   2026-12-26: the header sentence gave way to figures (look B of the more-branding mock-up), so the header's
+  // landmark is the first figure's label, a line of its own in capitals.
+  Groups: ["GROUPS", "You haven’t joined a group yet. Discover groups ›"],
   "Groups:Discover": ["GROUPS TO JOIN"],
   "Groups:Events": ["UPCOMING IN YOUR GROUPS"],
   "Crew:Requests": ["What’s waiting on you, and what you’ve sent."],

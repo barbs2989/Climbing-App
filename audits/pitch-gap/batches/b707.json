@@ -1,0 +1,696 @@
+{
+ "ny_falconer": {
+  "area": "ny_moss_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11a",
+    "lengthM": 21,
+    "crux": true,
+    "notes": "Easy face moves for about 3 m reach a stance under the route's crux. Arrange small wires and cams, commit to the tricky section, then carry on up a sustained 5.10 inside corner to a big ledge with a gear belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 43,
+    "notes": "From the ledge's left side, head straight up into the obvious hand and finger crack. Trend through a few shallow right-facing corners and finish with tight hands over a bulge to a belay at a big tree. Afterward, shift the belay up and left through the trees, roughly 15 m, to sit below the roof with two finger cracks."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10d",
+    "notes": "Go straight up the cracks, the hardest part of the pitch, then traverse up and right toward the roof. Pull over it at about 5.10 and follow cracks to the top, belaying up and to the left from a slung tree."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110902112"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110902112": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_falconer.txt"
+   },
+   "changed": "Three pitches and the two-rope sentence; descent_text left out because the rappels need two ropes.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_fat_free_warrior": {
+  "area": "ny_notch_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 12,
+    "notes": "A blank slab, run out, leads up to the approach ledge below the Golfing Slab. This pitch can be skipped by starting just left of Men of Iron."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 46,
+    "notes": "Follow dirty, mossy cracks rising leftward along the Golfing Slab, through blocky ground toward a solitary pine. The cedars once used as a belay here have come away and are barely attached, so pass them by and continue on easier 5.1 rock to other trees."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.3",
+    "lengthM": 18,
+    "notes": "Take the most obvious line to the top of the cliff."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off to the right from the top.",
+   "descent_text": "From the top, walk off to the right."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120924126"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120924126": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_fat_free_warrior.txt"
+   },
+   "changed": "Three pitches and walk-off lines.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_fat_stick_direct_5_10b": {
+  "area": "ny_a_beginning_of_cliff_to_gelsa",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 18,
+    "notes": "Work up the open book, flakes and face to a stance under the V-shaped notch in the overhang. The notch is the hard part; an awkward move above it leads to the overhang, then step left to a belay stance at a rappel station."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "lengthM": 18,
+    "notes": "Go straight over the overhang into a short left-facing corner, where the difficulty lies. Exit right onto the face and trend slightly right to a ledge belay under another left-facing corner."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9+",
+    "lengthM": 18,
+    "notes": "Climb the face and corner to the overhangs, angle steeply up and to the right, then finish straight to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106414235"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106414235": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_fat_stick_direct_5_10b.txt"
+   },
+   "changed": "Three pitches; no descent stated.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_final_frontier": {
+  "area": "ny_barton_high_cliffs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "Follow the right-hand corner onto a fourth class ramp and belay on a ledge left of the arete."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8+",
+    "notes": "Go up the arete to a roof, traverse right under it and around the corner, then take the obvious vertical crack in a very exposed position."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "notes": "Climb the face back to the arete, pass a stump that carries a rappel anchor and continue to the trees."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107571831"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107571831": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_final_frontier.txt"
+   },
+   "changed": "Three pitches. No rappel or descent line: the text mentions a tag line and only a possible 70 m rappel.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_gaston": {
+  "area": "ny_d_strictly_the_ceiling",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8-",
+    "lengthM": 24,
+    "notes": "Start up the narrow ramp, run out, and after a few more unprotected moves to the right, sling a constriction in the horizontal. Step left and go up the face past a piton to easier-angled rock, belaying under the huge left-facing corner, or link into the next pitch."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 30,
+    "notes": "Head up and left and follow the giant corner to the big ledge. Neighbouring routes cross from the left along the way."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "lengthM": 18,
+    "notes": "The last pitch above the big ledge is shared with a neighbouring route."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109022777"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109022777": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_gaston.txt"
+   },
+   "changed": "Three pitches; the third is given in the text only as shared with Gorilla My Dreams. No descent stated. Review: route names dropped from pitches 2 and 3.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_gorilla_my_dreams": {
+  "area": "ny_d_strictly_the_ceiling",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the right-facing corner that begins at the end of a low roof."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go up to the blocky, left-facing roof near a laurel bush and move right to a large belay ledge with cedar trees. Watch for loose blocks near the top."
+   },
+   {
+    "pitch": "3",
+    "notes": "A short pitch: climb up beneath the tree growing from the roof, follow a left-facing dihedral to a roof, then traverse right onto an exposed, blocky face to get past it."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107098017"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107098017": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_gorilla_my_dreams.txt"
+   },
+   "changed": "Three pitches without grades or lengths; no descent stated. Review: kept; pitch 1 is brief but numbered and placed by the text.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_great_chimney": {
+  "area": "ny_pitchoff_chimney_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "Scramble over blocks to a right-facing corner and follow it to the mouth of the chimney. Get over the chockstone, the hardest move, to enter the chimney and belay at a fixed anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "notes": "Scramble deeper in to a thin crack on the wall facing the road and stem up the chimney, eventually stepping left to a fixed anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.2",
+    "notes": "Traverse across and downclimb onto the summit boulders close to where Pete's Farewell tops out."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107000832"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107000832": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_great_chimney.txt"
+   },
+   "changed": "Three pitches; variations left out. No way down from the top stated.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_h2_alpine": {
+  "area": "ny_sky_high_ridge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Scramble up the left ramp of Blueberry Ledge to where a thin, sloping ledge runs about 2 m out onto the slab of the Eyebrow Overhang. Follow it, climb the unprotected slab to its top and wander up the wooded slope to belay at the foot of the central rib."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go up a dirty groove, sling a tree, and move up and left onto a ramp that dead-ends. Step left to the sharp arete and climb it to a deep horizontal crevice about a metre high."
+   },
+   {
+    "pitch": "3",
+    "notes": "Follow the arete to a lone scraggly pine under a blank slab. Traverse about 3 m left, climb crumbly holds up and right to an overhang, pass it on the left, then work back right to a block resting on the slab at the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108196181"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108196181": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_h2_alpine.txt"
+   },
+   "changed": "Three pitches without grades; no descent stated.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_hi_coroner": {
+  "area": "ny_d_strictly_the_ceiling",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 18,
+    "notes": "Climb the hand crack in the left wall of the first corner of High Corner, with the crux near its top. Easier rock right of the two chimneys leads to a tight squeeze up the chimney past an old piton and a belay at the pine tree rappel station."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "lengthM": 24,
+    "notes": "Angle right to a right-facing corner holding a large block shaped like a diving board. Go up the corner to the overhang, step left to get over it, and continue up the face to the big ledge under a large right-facing corner."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 18,
+    "notes": "Climb the left wall of the corner, staying easy but without protection for about 6 m and at times very near the corner itself. A good horizontal then gives solid gear before the overhanging finish, where protection is much better."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107618284"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107618284": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_hi_coroner.txt"
+   },
+   "changed": "Three pitches. No rappel line: the text only points to the Strictly rappels with no rope length.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_hooligans": {
+  "area": "ny_hurricane_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 18,
+    "bolts": 1,
+    "notes": "Go up the corner to a piton and then a bolt. Committing moves on steep, thin slab up and left reach a curving crack system; follow it to a bulge, then head rightward past a boulder to a ledge, where the belay anchor is fixed."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 15,
+    "notes": "A crack in a corner that faces right leads onto a black face. Follow it to a thin seam and up to a ledge with trees."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "lengthM": 43,
+    "notes": "Follow a left-leaning crack to a ledge, then a large flake and an open book. From its top, a zigzag crack leads to the belay ledge shared with the third pitch of Quadrophenia, where you go left to the fixed belay and rappel station."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121224702"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121224702": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_hooligans.txt"
+   },
+   "changed": "Three pitches; no full descent stated.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_iditarod": {
+  "area": "ny_snowy_mt_climbs",
+  "set": {
+   "rappels": "None. Walk off to climber's right to rejoin the climbers' path.",
+   "descent_text": "Walk off to climber's right to get back onto the climbers' path that leads up toward the summit."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106627375"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106627375": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_iditarod.txt"
+   },
+   "changed": "First two pitches; the rest are only given as 5.0 or easier. Walk-off lines added. Review: pitch table removed because the writer aided the crux of pitch 1 and simulclimbed past it; walk-off lines kept.",
+   "pitch_count_found": 0
+  }
+ },
+ "ny_lisa": {
+  "area": "ny_j_the_yellow_wall_and_the_seasons",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106148478"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106148478": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_lisa.txt"
+   },
+   "changed": "No pitch table: the second pitch is not described. Two-rope sentence because the rappel tree needs two ropes. Review: kept; the text says the way down from the top ends at a tree needing two ropes."
+  }
+ },
+ "ny_loaded_for_bear": {
+  "area": "ny_midway_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+",
+    "lengthM": 49,
+    "bolts": 4,
+    "notes": "Climb the slab past four bolts without moving into the corner crack, then run it out to flakes on lower-angle ground. Step left through an overhang that takes good cams, and continue up and right on easy rock to belay at the chimney's base from a modest oak plus a tricam. Stepping left to Fearless Leader after the fourth bolt avoids the runout."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.6",
+    "lengthM": 18,
+    "notes": "A link pitch: climb the chimney, stepping right when you can, pass a left-facing flake and go up easy slab to a fixed anchor under a steeper black wall."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9+",
+    "lengthM": 64,
+    "bolts": 2,
+    "notes": "Hard moves leave the belay up a thin crack and shallow opposing grooves to a stance. Run it out on easy ground, then enjoy slab past two bolts to a left-slanting crack, stepping right at its end to easy friction and a fixed anchor on a cedar. A 70 m rope is needed; with 60 m, belay in the slanting crack."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113763609"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113763609": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_loaded_for_bear.txt"
+   },
+   "changed": "Three pitches and the two-rope sentence.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_los_tres_cabrones": {
+  "area": "ny_j_the_yellow_wall_and_the_seasons",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 15,
+    "anchor": "2 bolts",
+    "notes": "Climb to the foot of a thin seam, make the hard moves past it and belay on a ledge from a pair of bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "lengthM": 30,
+    "notes": "Trend up and left into left-facing corners, and from their top move right onto a big ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 18,
+    "notes": "Angle up and right to the far end of the ceiling and pull through the obvious notch, the difficult part."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106739130"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106739130": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_los_tres_cabrones.txt"
+   },
+   "changed": "Three pitches; no descent stated.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_midnight_cowboy": {
+  "area": "ny_d_strictly_the_ceiling",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+",
+    "lengthM": 18,
+    "notes": "A thin face and crack with the hardest moves, about 6 m to the first protection, then lichen-spotted face to a belay on top of the block above the slung anchor of No Recollection. The anchor takes some ingenuity with small gear and tricams."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "notes": "Move up and left about 5 m, pull the steep bulge to a comfortable ledge, and continue to a little corner facing right, where the aging pin should be backed up. A second hard section on small crimps up the face to the right leads to the big ledge. The cleanest rock leads toward the far right tree; belay there on poor rock or walk about 11 m left to a sound tree."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Essentially a variation of Simple Ceilings: get over a low overhang and several smaller ones to a ledge under a hanging right-facing corner, an optional belay. The corner protects well and leads to an exposed perch, another optional belay, with about 5 m of easy rock to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the top you can walk back to the Uberfall."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107395712"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107395712": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_midnight_cowboy.txt"
+   },
+   "changed": "Three pitches and a walk-off descent_text; no rappels line since rappels are offered as an alternative with no rope length.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_moments_in_peace": {
+  "area": "ny_ausable_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "bolted",
+    "notes": "Climb to a bolt, move right into a slot and stem up it with thin protection, then exit right to a bolted belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10a",
+    "notes": "The corner has poor rock, so treat this as run out even though gear is plentiful. Undercling a flake leftward to a stance, climb a loose left-facing corner and work left onto better rock with an optional belay. Clip a bolt out right and continue to a comfortable ledge."
+   },
+   {
+    "pitch": "3",
+    "notes": "Step left from the belay and mantle to a stance under the crack. Finger jams and laybacking reach a good hold, then the steep, sustained, pumpy crack continues to an anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappel with a single 70 m rope.",
+   "descent_text": "Descend by rappel; a single 70 m rope is enough."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121208302"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121208302": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_moments_in_peace.txt"
+   },
+   "changed": "Three pitches and rappel lines with the stated 70 m rope.",
+   "pitch_count_found": 3,
+   "other_findings": "Text gives no grade for pitch 3, which presumably carries the stored 5.12a."
+  }
+ },
+ "ny_morning_after": {
+  "area": "ny_c_frog_s_head_the_arch",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8-",
+    "notes": "Start left of the blocky chimney of Bloody Mary and go up and left to a flake with a mediocre piton; back it up, though the flake is loose. Face moves reach more loose flakes where a ground fall is possible. Traverse left, climb past a small overhang, then head back right to the trees above Bloody Mary."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "notes": "Pull the overhang up and right of the belay trees and continue to the big ledge. Cams of 2 to 3 inches help with the anchor there."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8-",
+    "notes": "Pass a small overhang on its right side, then layback the flake in a groove to the top of the cliff."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the top of the cliff, walk off by way of the Uberfall descent."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106444616"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106444616": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_morning_after.txt"
+   },
+   "changed": "Three pitches and walk-off descent_text; no rappels line because a two-rope rappel from the big ledge is also mentioned.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_nemesis": {
+  "area": "ny_d_strictly_the_ceiling",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Boulder up the thin crack and go straight up to a ledge. Continue past one left-facing corner, move right to a second and follow it to its top and a good belay ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Step left and pull the obvious overhang, which is awkward for tall climbers. Continue past some loose rock to the big ledge and a belay tree."
+   },
+   {
+    "pitch": "3",
+    "notes": "A short pitch up the left-facing corner made by the huge jutting block, then along the block's arete, climbing a bit above your gear."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106089909"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106089909": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_nemesis.txt"
+   },
+   "changed": "Three pitches without grades; alternate start left out. No descent stated.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_northern_pillar": {
+  "area": "ny_f_the_guides_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Most parties use the moderately steep face beside the large tree, on its right, and trend rightward to finish. Anchor there or walk right to the large pine with a rappel station. The original way, up the gully and the face above, has little protection and sits in the rappel line."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the face between two bushes to another tree with a rappel station, using jugs. Protection is very sparse for the first 5 m or so, on fairly easy ground."
+   },
+   {
+    "pitch": "3",
+    "notes": "Climb the dihedral to just below the big roof. Escape right to third class ground at the top of the cliff, or left through a horizontal squeeze to the top of Madame Grunnebaum's Wulst."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105939747"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105939747": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_northern_pillar.txt"
+   },
+   "changed": "Three pitches without grades. No rappel line: no rope length for the Madame Grunnebaum's Wulst rappels.",
+   "pitch_count_found": 3,
+   "other_findings": "Text says the third pitch is why the route is rated 5.4; stored grade is 5.3."
+  }
+ },
+ "ny_orc_stone": {
+  "area": "ny_d_closure_to_harvest_moon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 40,
+    "notes": "The start is a corner beneath a jagged pair of others, near some pale rock. From the top of the lower corner, angle up and right through broken rock forming the right-hand upper corner (the inner one belongs to Cherry's Climb), then pass left of the white rock to a roomy ledge on the right. The rock in the corner is sounder than it looks."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.5",
+    "lengthM": 18,
+    "notes": "Go straight up the face to a bigger ledge with a rappel station, then continue to a good stance under the left side of a large roof."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "lengthM": 12,
+    "bolts": 2,
+    "notes": "Traverse left under the roof past a bolt to a corner, turn it and climb the V-shaped slot past a second bolt and a fixed cam. Take the cleanest rock up and left to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Walk off to the left from the top."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105833775"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105833775": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_orc_stone.txt"
+   },
+   "changed": "Three pitches and walk-off descent_text; no rappels line because the P2 rappel station is mentioned with unknown lengths.",
+   "pitch_count_found": 3
+  }
+ },
+ "ny_original_route": {
+  "area": "ny_gothics",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 46,
+    "anchor": "2 pitons",
+    "notes": "Follow the low-angle, foot-wide crack near the middle of the face to a belay at two pitons."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 30,
+    "notes": "Carry on up the same crack to a ledge below the headwall."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 23,
+    "notes": "A leftward, descending traverse reaches a cluster of trees. From there, scramble left over grassy slabs into the forest and bushwhack up to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106057881"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106057881": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_original_route.txt"
+   },
+   "changed": "Three pitches; the listed fourth is only scrambling and is folded into pitch 3 notes. Summit bushwhack left out; no descent stated. Review: source page is titled Original Route on Gothics, so the South Face Crack text is this route.",
+   "pitch_count_found": 3
+  }
+ },
+ "skip_reasons": {
+  "ny_high_corner": "writer bailed before the last pitch; descent only points to other rappels with no rope length",
+  "ny_lonely_challenge": "no per-pitch text (belay points not given); rappel has no rope length",
+  "ny_mr_p_s_wurst": "writer climbed a variation and linked pitches, not the standard route; descent is a bare pointer",
+  "ny_open_project": "unfinished route"
+ }
+}

@@ -17,6 +17,8 @@ export interface Badge {
   tgt?: number | null;
   /** The day it was earned. */
   on?: string | null;
+  /** The climb logged that day, when the day's logs name exactly one: the climb that earned it. */
+  climb?: string | null;
 }
 
 export interface BadgeGridProps {
