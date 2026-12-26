@@ -43,7 +43,7 @@ export default function CrewShareCard({ token, signedIn, onJoin, onSignIn, onDis
   const [err, setErr] = useState("");
   const box = { background: C.card, border: "1px solid " + C.blueDim, borderRadius: 12, padding: "12px 16px", marginBottom: 16 };
   const close = <button type="button" onClick={onDismiss} style={{ background: "none", border: "none", color: C.textMuted, fontSize: 13, fontWeight: 700, cursor: "pointer", padding: "4px 0" }}>Dismiss</button>;
-  const head = <div style={{ fontSize: 11, fontWeight: 800, color: C.blue, letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 8 }}>Crew shared with you</div>;
+  const head = <div style={{ fontSize: 11, fontWeight: 800, color: C.label, letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 8 }}>Crew shared with you</div>;
   if (q.isLoading) return <div style={box}>{head}<div style={{ fontSize: 13, color: C.textMuted }}>Loading the shared crew…</div></div>;
   if (q.isError) return <div style={box}>{head}<div style={{ fontSize: 13, color: C.amber, lineHeight: 1.5, marginBottom: 8 }}>Couldn’t load this crew right now. The link may still work — try again in a moment.</div><div style={{ display: "flex", gap: 12 }}><button type="button" onClick={() => { q.refetch(); }} style={{ background: "none", border: "none", color: C.blue, fontSize: 13, fontWeight: 700, cursor: "pointer", padding: "4px 0" }}>Try again</button>{close}</div></div>;
   const p = q.data as CrewPreview | null | undefined;

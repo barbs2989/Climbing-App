@@ -159,7 +159,7 @@ export function AppFeedbackQueue({ notify }) {
         const mail = r.reply_to ? "mailto:" + encodeURIComponent(r.reply_to) + "?subject=" + encodeURIComponent("Your ClimbMatch feedback") : null;
         return <div key={r.id} style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px" }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 12, fontWeight: 800, color: C.blue, textTransform: "uppercase", letterSpacing: 0.3 }}>{KIND_LABEL[r.kind] || r.kind}{r.stars ? " · " + r.stars + "★" : ""}</span>
+            <span style={{ fontSize: 12, fontWeight: 800, color: C.label, textTransform: "uppercase", letterSpacing: 0.3 }}>{KIND_LABEL[r.kind] || r.kind}{r.stars ? " · " + r.stars + "★" : ""}</span>
             <span style={{ fontSize: 13, fontWeight: 700, color: C.text }}>{r.from_guest ? "From a visitor (not signed in)" : "From " + (r.sender_name || "a climber")}</span>
             <span style={{ fontSize: 12, color: C.textMuted, marginLeft: "auto" }}>{WAITED(r.created_at)}</span>
           </div>

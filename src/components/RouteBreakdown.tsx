@@ -138,7 +138,7 @@ export default function RouteBreakdown({route,focus,onEdit,comments,commentsUnav
           route sees how many pitches still lack one and a button that opens the editor at the first. */}
       {(function(){const _noBelay=rows.filter(function(r){return r._kind==="pitch"&&!String(r.belay||"").trim();});
         if(!logged||!onEdit||!_noBelay.length)return null;
-        return <div data-belay-ask="" style={{background:C.blueBg,border:"1px solid "+C.blueDim,borderRadius:12,padding:"12px 12px",marginBottom:12}}>
+        return <div data-belay-ask="" style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:12}}>
           <div style={{fontSize:13,fontWeight:700,color:C.onSolid,marginBottom:3}}>You've climbed this</div>
           <div style={{fontSize:12,color:C.onSolid,lineHeight:1.5,marginBottom:8}}>{_noBelay.length+(_noBelay.length===1?" pitch has":" pitches have")+" no belay station yet. Say where you belayed, and the next party will find it."}</div>
           <button onClick={function(){onEdit(_noBelay[0]._i);}} style={{...BTN_SM,...SOLID_FILL(C),color:C.onSolid,border:"none"}}>Add belay stations</button>
