@@ -44602,3 +44602,44 @@ a site-side block), same signature as prior batches; WebSearch snippets covered 
 checked this batch.
 
 Next batch continues id-ascending from `wa_gray_wolf_ridge_se_slopes`.
+
+## Batch 675 (2026-12-26) -- Gunnshy Peak, Gunsight/Middle Peak (2 routes), Guye Peak (4 routes), Hadley Peak
+
+Checked: `wa_gunnshy_peak_standard_route`, `wa_gunrunner`, `wa_gunsight_peak_standard`,
+`wa_guye_peak_improbable_traverse`, `wa_guye_peak_r1`, `wa_guye_peak_r2`,
+`wa_guye_peak_southeast_gully`, `wa_hadley_peak_cougar_divide`.
+
+1 fix, 1 flagged, 6 clean:
+
+- **wa_guye_peak_improbable_traverse** -- FIXED. Stored `length_m` (366 m / ~1,200 ft) matched no
+  source found. Mountain Project's route page (800 ft / 242 m, 6 pitches, Grade III) and an
+  independent 2012 trip-report blog (~900 ft) both put the route at roughly 800-900 ft, not
+  ~1,200 ft. Updated to 242 m (Mountain Project's figure); see `audits/sql/2026-12-26-batch-675.sql`.
+- **wa_guye_peak_southeast_gully** -- FLAGGED. FA is credited on Mountain Project to Julien Bacon
+  and Lukas Speckhardt (a 2021 self-submitted listing with no date), but a 1973 AAJ accident report
+  describes an earlier, unrelated party climbing "a small gully on the southeast side" of Guye
+  Peak -- real doubt over whether the stored FA is actually first, flagged for human verification
+  rather than trusted.
+- **wa_gunnshy_peak_standard_route** -- confirmed. 6,218 ft (Peak 6218) and the Class 3 Barclay
+  Lake approach match SummitPost/WTA exactly. Not fixed.
+- **wa_gunrunner** -- confirmed. FA (Blake Herrington & Dan Hilden, July 9, 2007) matches
+  Herrington's own first-person AAJ account, which dates the Chickamin Glacier crossing itself to
+  July 9 (the account was published in the AAJ's 2008 annual, which is likely why Mountain
+  Project's bare "FA: 2007" first looked like it might conflict -- it doesn't). 8,200 ft summit
+  elevation and wa_gunsight_peak_standard's 8,198 ft both match Wikipedia's figure for the range's
+  main Gunsight summit (8,184 ft LiDAR is ordinary datum variance). Not fixed.
+- **wa_guye_peak_r1** (West Face) and **wa_guye_peak_r2** (North Route) -- confirmed. Guye Peak's
+  5,168-5,173 ft summit and the Alpine Lakes Wilderness permit (Wikipedia places Guye Peak inside
+  that wilderness) check out on both. wa_guye_peak_r2's FA (Hazlehurst, Abel, Dubuar, Hard, Oct 6
+  1912) could not be independently corroborated, but nothing contradicts it either -- noted, not
+  fixed, a single-source gap like Goat Mountain South Ridge's FA (batch 673).
+- **wa_hadley_peak_cougar_divide** -- confirmed. 7,515 ft matches The Mountaineers exactly (other
+  sources spread 7,415-7,516 ft, normal variance); Mount Baker Wilderness permit is correct for
+  Hadley Peak. Not fixed.
+
+Content-depth/currency gap, not flaggable (1): FS Road 33's Nov 1-Jul 7 wildlife gate dates and
+wa_gunrunner's Suiattle River Road (FR-26) milepost-12 closure date could not be confirmed or
+refuted from current Forest Service alert pages found -- both are already hedged in the stored
+text as check-before-you-go, so left as-is.
+
+Next batch continues id-ascending from `wa_hadley_peak_cougar_divide`.
