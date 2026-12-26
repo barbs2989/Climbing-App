@@ -12,6 +12,7 @@ window.__restyle = function (look, opts) {
   const clear = c => !c || c === "transparent" || /rgba\(.*, 0\)$/.test(c);
   const vw = innerWidth;
   const skip = el => el.closest("button,a,nav,header,footer,[role=banner],.leaflet-container,svg,label,[data-keep]") || (opts.keep || []).some(s => el.closest(s));
+  const hue = c => { const [r, g, bl, al] = (c.match(/[\d.]+/g) || []).map(Number); return al !== 0 && Math.max(r, g, bl) - Math.min(r, g, bl) > 40; };
   const isBox = el => {
     if (!/^(DIV|SECTION|ARTICLE|LI|UL|DETAILS)$/.test(el.tagName) || skip(el)) return false;
     const r = el.getBoundingClientRect(); if (r.width < 110 || r.height < 44 || r.width > vw - 8) return false;
@@ -19,13 +20,16 @@ window.__restyle = function (look, opts) {
     if (parseFloat(cs.borderTopLeftRadius) < 6 || parseFloat(cs.borderTopLeftRadius) > 24) return false;
     if (el.querySelector(":scope > .leaflet-container, :scope > canvas, :scope > img, :scope > textarea, :scope > input, :scope > [contenteditable]")) return false;
     if (el.isContentEditable || el.querySelector(":scope > select")) return false;
-    const hue = c => { const [r, g, bl, al] = (c.match(/[\d.]+/g) || []).map(Number); return al !== 0 && Math.max(r, g, bl) - Math.min(r, g, bl) > 40; };
     if (hue(cs.borderTopColor) && parseFloat(cs.borderTopWidth) >= 1 || hue(cs.backgroundColor)) return false; /* a box in a state colour (new, ready, warning, picked) keeps its look */
     const edged = ["Top", "Left", "Right", "Bottom"].every(k => parseFloat(cs["border" + k + "Width"]) >= 1 && !clear(cs["border" + k + "Color"]));
     const filled = !clear(cs.backgroundColor) && cs.backgroundColor !== "rgb(18, 17, 15)";
     return edged || filled || cs.backgroundImage !== "none";
   };
-  const all = [...document.querySelectorAll("div,section,article,li,ul,details")].filter(isBox);
+  // opts.root "dialog": only the pop-up on top is read. Its own panel (the one surface a dimmed pop-up draws) is not a box.
+  const dialogs = [...document.querySelectorAll("[role=dialog]")], root = opts.root === "dialog" ? dialogs[dialogs.length - 1] || document : document;
+  const dimmed = root !== document && /rgba\(/.test(getComputedStyle(root).backgroundColor);
+  if (dimmed) for (const k of root.children) mark(k, "panel");
+  const all = [...root.querySelectorAll("div,section,article,li,ul,details")].filter(el => !(dimmed && el.parentElement === root) && isBox(el));
   // A box taller than two phone screens is the page's own wrapper, not a section: it goes in every look.
   const wraps = all.filter(b => b.getBoundingClientRect().height > (opts.wrap || 1500));
   wraps.forEach(b => mark(b, "wrap")); wraps.forEach(b => set(b, { background: "none", "background-image": "none", border: "none", "border-radius": "0", "box-shadow": "none", "padding-left": "0", "padding-right": "0" }));
@@ -47,10 +51,20 @@ window.__restyle = function (look, opts) {
     set(b, { "border-bottom": "1px solid " + T.rule, "padding-top": Math.min(parseFloat(cs.paddingTop) || 0, 12) + "px", "padding-bottom": Math.max(parseFloat(cs.paddingBottom) || 0, 16) + "px" });
   }
   if (look !== "b") for (const b of [...outer, ...wraps]) for (const k of b.children) { if (k.tagName !== "DIV" || boxes.includes(k) || k.closest("button")) continue; const cs = getComputedStyle(k), r = k.getBoundingClientRect(), br = b.getBoundingClientRect(); if (r.width > br.width - 4 && parseFloat(cs.paddingLeft) >= 8 && parseFloat(cs.paddingLeft) <= 20 && clear(cs.backgroundColor) && cs.backgroundImage === "none") { mark(k, "inset"); set(k, { "padding-left": "0", "padding-right": "0" }); } }
+  // A full-width row that is a button (Settings' four rows, a sheet's list of choices): boxed like a card, but skipped above
+  // because it is a control. Listed so the page's look can reach it: it is a row of a list, not a call to action.
+  const rw = (root === document ? document.documentElement : root).getBoundingClientRect().width;
+  for (const b of root.querySelectorAll("button,[role=button],a")) {
+    const r = b.getBoundingClientRect(), cs = getComputedStyle(b); if (r.width < rw * 0.7 || r.height < 44 || cs.textAlign === "center" && cs.display !== "flex") continue;
+    if (cs.display === "flex" && cs.justifyContent === "center") continue;
+    const edged = ["Top", "Left", "Right", "Bottom"].every(k => parseFloat(cs["border" + k + "Width"]) >= 1 && !clear(cs["border" + k + "Color"])); if (!edged || hue(cs.borderTopColor) || hue(cs.backgroundColor)) continue;
+    const sibs = [...b.parentElement.children].filter(x => x.tagName === b.tagName && Math.abs(x.getBoundingClientRect().width - r.width) < 2).length;
+    mark(b, sibs > 1 ? "rowbtn-list" : "rowbtn");
+  }
   if (opts.noHead) return marks;
   // Section headings: a small capital label that leads a section becomes the display face, as Home's headings are.
   // A label in a row of labels (a table's column heads) or inside a nested box stays small and goes grey.
-  for (const n of document.querySelectorAll("div,span,h1,h2,h3,h4")) {
+  for (const n of root.querySelectorAll("div,span,h1,h2,h3,h4")) {
     if (n.closest("button,a,nav,header,[role=banner],svg,label,th,table,[role=dialog] > div:first-child > div:first-child")) continue;
     const txt = [...n.childNodes].filter(c => c.nodeType === 3).map(c => c.textContent).join("").trim(); if (txt.length < 4) continue;
     const cs = getComputedStyle(n), size = parseFloat(cs.fontSize), caps = cs.textTransform === "uppercase" || (/^[^a-z]*[A-Z][^a-z]*$/.test(txt) && txt.length > 5);

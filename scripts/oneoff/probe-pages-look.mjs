@@ -11,6 +11,7 @@ import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { STORAGE_KEY } from "../lib/ui-fixture.mjs";
 import { assertQuietBox } from "../lib/quiet-box.mjs";
+import { ROUTE_EXTRA, TOPO_SVG } from "./probe-pages-look-fixture.mjs";
 if (!process.env.CI) assertQuietBox("probe-pages-look.mjs");
 const port = 20000 + Math.floor(Math.random() * 20000), base = `http://127.0.0.1:${port}/Climbing-App/`, log = console.log;
 const DIR = process.env.OUT || (process.env.CLAUDE_JOB_DIR ? process.env.CLAUDE_JOB_DIR + "/tmp" : "/tmp") + "/pages-look"; mkdirSync(DIR, { recursive: true });
@@ -28,6 +29,7 @@ const PEOPLE = [mine, mate, other, asker];
 const ymd = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const area = { id: "wa", name: "Index Town Walls", path: "usa.washington.wa", area_type: "crag", parent_id: "us_washington", lat: 47.82, lng: -121.57, route_count: 2, description: "Steep granite above the Skykomish River, a short walk from the road." };
 const R = (i, name, grade, extra) => ({ id: i, name, grade, discipline: "trad", style: "trad", area_id: "wa", areas: area, pitches: 3, length_ft: 300, lat: 47.82, lng: -121.57, description: "A steep corner to a finger crack, then a wide finish on good holds.", approach: "Ten minutes from the parking lot on a good trail. Turn left at the first fork and follow the wall to the big corner.", descent: "Rappel the route with one 70m rope.", gear: "Doubles to 3 inches.", stars: 3.6, star_votes: 41, season: "May to October", aspect: "S", ...extra });
+Object.assign(area, ROUTE_EXTRA.area_wa);
 const CRAG = [R("r1", "Godzilla", "5.9"), R("r2", "Princely Ambitions", "5.9", { pitches: 2, length_ft: 180, stars: 3.2, star_votes: 18 })];
 // A fuller climb, so the route page draws the sections a thin crag row leaves out (pitches, descent, trip plan, hazards, what to bring).
 const peakArea = { id: "pk", name: "Sample Peak", path: "usa.washington.pk", area_type: "peak", parent_id: "us_washington", lat: 48.51, lng: -121.06, route_count: 1 };
@@ -42,6 +44,7 @@ const rosters = await import("../../lib/rosters.js");
 const peakRoute = p => ({ id: "probe_" + p.id, name: "Standard Route", grade: "Class 3", discipline: "mountaineering", style: "mountaineering", area_id: p.id, areas: { id: p.id, name: p.name, path: "usa.x." + p.id, area_type: "peak" } });
 const peaks = [...rosters.PEAK_ROSTERS.bulgers.slice(0, 23), ...rosters.PEAK_ROSTERS.cascade.slice(0, 4)].filter((p, i, a) => a.findIndex(x => x.id === p.id) === i);
 const fifty = rosters.FIFTY_CLASSICS.filter(e => e.id && !e.closed).slice(8, 20).map(e => ({ id: e.id, name: e.route, grade: "5.8", discipline: "alpine", style: "alpine", area_id: "a_" + e.id, areas: { id: "a_" + e.id, name: e.peak, path: "usa.x.a", area_type: "peak" } }));
+Object.assign(CRAG[0], ROUTE_EXTRA.r1); Object.assign(ALPINE, ROUTE_EXTRA.r3);
 const ROUTES = [...CRAG, ALPINE, ...peaks.map(peakRoute), ...fifty];
 const LOGS = [...peaks.map(peakRoute), ...fifty, CRAG[1]].map((r, i) => ({ id: "00000000-0000-4000-8000-" + String(100000000000 + i), user_id: UID, route_id: r.id, discipline: r.discipline, date_climbed: "2026-0" + (1 + i % 9) + "-1" + (i % 9), created_at: "2026-10-01T00:00:00Z", trip_report_visibility: "public", tick_type: r.discipline === "mountaineering" ? "Summit" : "Redpoint", summited: true, stars: 4, notes: i % 5 === 0 ? "Dry rock and a cold start. The upper ridge was quicker than we planned for." : null, cond_tags: i % 5 === 0 ? ["Dry"] : [], photos: [], partners: [] }));
 const member = (u, extra) => ({ user_id: u, status: "confirmed", joined_at: "2026-12-01T00:00:00Z", gear_extras: [], gear_claims: [], ...extra });
@@ -79,6 +82,7 @@ try {
   await page.route(/supabase\.co\//, r => {
     const q = r.request(), u = decodeURIComponent(q.url()), one = /vnd\.pgrst\.object/.test(q.headers().accept || "");
     if (q.method() === "OPTIONS") return json(r, {});
+    if (/storage\/v1\/object\/public\/topo-photos/.test(u)) return r.fulfill({ contentType: "image/svg+xml", body: TOPO_SVG }).catch(() => {});
     const what = (u.match(/\/(?:rest\/v1|auth\/v1|storage\/v1)\/([a-z_/]+)/) || [])[1] || u.slice(0, 80);
     for (const [k, v] of Object.entries(EXTRA)) if (what === k) { const body = typeof v === "function" ? v(u, q) : v; if (body !== undefined) return json(r, one && Array.isArray(body) ? body[0] || null : body); }
     if (q.method() !== "GET" && !/\/rpc\//.test(u)) return json(r, one ? {} : [{}]);
