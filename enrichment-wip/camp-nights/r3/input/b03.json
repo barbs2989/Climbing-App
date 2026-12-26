@@ -1,0 +1,1380 @@
+[
+ {
+  "id": "wa_diamond_in_the_rough",
+  "name": "Diamond In The Rough",
+  "discipline": "alpine",
+  "peak": "Sloan Peak",
+  "area_id": "wa_sloan_peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_henry_m_jackson_wilderness.wa_sloan_peak",
+  "trip_plan": {
+   "totalNote": "A 2-day technical trip: ~4.5-hr approach to a base bivy, then a ~12.5-hr day for 9 pitches of 5.10 and the walk-off descent.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to base camp",
+     "objective": "Reach the base of the Southwest Face and bivy",
+     "miles": 4.5,
+     "gainFt": 1900,
+     "note": "Same approach as the other SW Face lines: Bedal Creek Trail 2.5 miles to the washout, then up the basin to the base of the wall. Bivy at the base."
+    },
+    {
+     "n": 2,
+     "title": "Climb Diamond in the Rough and descend",
+     "objective": "Climb the 9-pitch 5.10 line to the upper mountain, then descend to the car",
+     "miles": 5.5,
+     "gainFt": 3139,
+     "note": "Climb roughly 1,100 ft over 9 pitches of 5.10 rock (Grade III) up the SW Face, finishing into 3rd-class terrain near the summit. Descend via the neighboring Corkscrew line back to the trail."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Bedal Campground, Mountain Loop Highway",
+    "elev_ft": 1246,
+    "type": "camp",
+    "role": "main",
+    "notes": "The closest road camp to the Sloan Peak and Bedal Creek trailheads, and the standard place to sleep the night before a Sloan attempt since the useful start time is well before dawn. It sits on the unpaved stretch of the loop, so access depends entirely on whether the seasonal gate between Barlow Pass and the Bedal area…"
+   },
+   {
+    "name": "Bivy at the base of Sloan's southwest face",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "Reached from the Bedal Creek trailhead by the west-face approach, traversing over a notch to the southwest. Parties who do not climb in a single long day sleep here."
+   }
+  ],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Bedal Campground, Mountain Loop Highway",
+     "nights": [
+      0
+     ],
+     "role": "route",
+     "why": "Closest road camp to the Bedal Creek trailhead; sleep here so the washed-out trail and brush are done early, when the loop road gate is open."
+    },
+    {
+     "name": "Bivy at the base of Sloan's southwest face",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Flat bivy in the basin below the wall that cuts the morning approach; many parties instead climb car to car and skip it."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Parties often do this wall as a single car-to-car day, so the base bivy is not confirmed as the usual night 1.",
+   "sources": [
+    "https://stephabegg.com/?p=8739",
+    "https://cascadeclimbers.com/forum/topic/107591-tr-sloan-peak-fire-on-the-mountain-8-pitches-510-10072023"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Corkscrew Route",
+    "id": "wa_sloan_peak_corkscrew",
+    "days": 2,
+    "day_titles": [
+     "Approach to high camp",
+     "Summit push and hike out"
+    ],
+    "camps": [
+     {
+      "name": "Ridge above the Sloan Glacier",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Bedal-Sloan saddle",
+      "role": "route",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Bedal Creek roadhead",
+      "role": "route",
+      "nights": [
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_fire_on_the_mountain",
+  "name": "Fire on the Mountain",
+  "discipline": "alpine",
+  "peak": "Sloan Peak",
+  "area_id": "wa_sloan_peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_henry_m_jackson_wilderness.wa_sloan_peak",
+  "trip_plan": {
+   "totalNote": "A 2-day technical outing: ~4.5 hrs approach to a base bivy, then a long ~13-hr summit day with 8 pitches of 5.10d and a multi-stage Corkscrew descent.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to base camp",
+     "objective": "Reach the base of the Southwest Face and bivy",
+     "miles": 4.5,
+     "gainFt": 1900,
+     "note": "Hike the Bedal Creek Trail 2.5 miles to the washout, then scramble/bushwhack up the basin and traverse around a notch to the SW Face. Bivy at the base near running water."
+    },
+    {
+     "n": 2,
+     "title": "Climb Fire on the Mountain and descend",
+     "objective": "Send the 8-pitch 5.10d line, tag the summit, and descend to the car",
+     "miles": 5.5,
+     "gainFt": 3139,
+     "note": "Climb roughly 1,000 ft of sustained 5.10 rock over 8 pitches, then 500 ft of 3rd-class scrambling to the summit. Descend the Corkscrew line: downclimb from the gear stash, drop a heathered gully, follow the access ramp, then downclimb slabs and traverse back around the mountain to the trail."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Bedal Campground, Mountain Loop Highway",
+    "elev_ft": 1246,
+    "type": "camp",
+    "role": "main",
+    "notes": "The closest road camp to the Sloan Peak and Bedal Creek trailheads, and the standard place to sleep the night before a Sloan attempt since the useful start time is well before dawn. It sits on the unpaved stretch of the loop, so access depends entirely on whether the seasonal gate between Barlow Pass and the Bedal area…"
+   },
+   {
+    "name": "Bivy at the base of Sloan's southwest face",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "Reached from the Bedal Creek trailhead by the west-face approach, traversing over a notch to the southwest. Parties who do not climb in a single long day sleep here."
+   }
+  ],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Bedal Campground, Mountain Loop Highway",
+     "nights": [
+      0
+     ],
+     "role": "route",
+     "why": "Closest road camp to the Bedal Creek trailhead; sleep here so the washed-out trail and brush are done early, when the loop road gate is open."
+    },
+    {
+     "name": "Bivy at the base of Sloan's southwest face",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Flat bivy in the basin below the wall that cuts the morning approach; many parties instead climb car to car and skip it."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Parties often do this wall as a single car-to-car day, so the base bivy is not confirmed as the usual night 1.",
+   "sources": [
+    "https://stephabegg.com/?p=8739",
+    "https://cascadeclimbers.com/forum/topic/107591-tr-sloan-peak-fire-on-the-mountain-8-pitches-510-10072023"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Corkscrew Route",
+    "id": "wa_sloan_peak_corkscrew",
+    "days": 2,
+    "day_titles": [
+     "Approach to high camp",
+     "Summit push and hike out"
+    ],
+    "camps": [
+     {
+      "name": "Ridge above the Sloan Glacier",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Bedal-Sloan saddle",
+      "role": "route",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Bedal Creek roadhead",
+      "role": "route",
+      "nights": [
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_northwest_buttress",
+  "name": "Northwest Buttress",
+  "discipline": "alpine",
+  "peak": "Sloan Peak",
+  "area_id": "wa_sloan_peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_henry_m_jackson_wilderness.wa_sloan_peak",
+  "trip_plan": {
+   "totalNote": "A 2-day trip: ~4.5-hr approach to a base bivy, then a long ~15-hr climbing day covering 9 pitches, a summit scramble, and the full Corkscrew walk-off.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to base camp",
+     "objective": "Reach the base of the Northwest Buttress and bivy",
+     "miles": 5,
+     "gainFt": 2100,
+     "note": "Same Bedal Basin approach as the West Face routes: hike up through the meadows below the broad west face to the corner of darker rock at the low left side of the buttress. Bivy at the base."
+    },
+    {
+     "n": 2,
+     "title": "Climb the Northwest Buttress and descend",
+     "objective": "Climb 9 pitches to the upper mountain, tag the summit, and descend to the car",
+     "miles": 6,
+     "gainFt": 2939,
+     "note": "Climb 9 pitches (about 1,800 ft, Grade IV 5.9+) up the buttress, exiting via a short hand crack onto the upper mountain, then 3rd/4th-class scrambling to the sub-summit and main summit, joining the upper Corkscrew line for the descent."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Bedal Campground, Mountain Loop Highway",
+    "elev_ft": 1246,
+    "type": "camp",
+    "role": "main",
+    "notes": "The closest road camp to the Sloan Peak and Bedal Creek trailheads, and the standard place to sleep the night before a Sloan attempt since the useful start time is well before dawn. It sits on the unpaved stretch of the loop, so access depends entirely on whether the seasonal gate between Barlow Pass and the Bedal area…"
+   },
+   {
+    "name": "Bivy at the base of Sloan's southwest face",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "On the Bedal Creek approach below the west and southwest faces. Parties who do not climb in a single long day sleep near the base of the face."
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Bedal Campground, Mountain Loop Highway",
+    "elev": 1246,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Bedal Campground, Mountain Loop Highway",
+     "nights": [
+      0
+     ],
+     "role": "route",
+     "why": "Closest road camp to the Bedal Creek trailhead; sleep here so the washed-out trail and brush are done early, when the loop road gate is open."
+    },
+    {
+     "name": "Bivy at the base of Sloan's southwest face",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Flat bivy in the basin below the wall that cuts the morning approach; many parties instead climb car to car and skip it."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Parties often do this wall as a single car-to-car day, so the base bivy is not confirmed as the usual night 1.",
+   "sources": [
+    "https://stephabegg.com/?p=8739",
+    "https://cascadeclimbers.com/forum/topic/107591-tr-sloan-peak-fire-on-the-mountain-8-pitches-510-10072023"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Corkscrew Route",
+    "id": "wa_sloan_peak_corkscrew",
+    "days": 2,
+    "day_titles": [
+     "Approach to high camp",
+     "Summit push and hike out"
+    ],
+    "camps": [
+     {
+      "name": "Ridge above the Sloan Glacier",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Bedal-Sloan saddle",
+      "role": "route",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Bedal Creek roadhead",
+      "role": "route",
+      "nights": [
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_old_guard_peak_southwest_route",
+  "name": "West Side (LeConte Glacier)",
+  "discipline": "mountaineering",
+  "peak": "Old Guard Peak",
+  "area_id": "wa_old_guard_peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_old_guard_peak",
+  "trip_plan": {
+   "totalNote": "A 6-day, roughly 33-mile glacier traverse (Cascade Pass to the Suiattle River) with on the order of 11,000-12,000 ft of cumulative gain; Old Guard Peak itself is a ~2.5-3 hr round-trip snow-couloir-and-scramble side summit from Sentinel Pass on day 3, not a stand-alone car-to-car objective.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to Kool-Aid Lake via Cache Col",
+     "objective": "Reach high camp below Cache Col",
+     "miles": 6.5,
+     "gainFt": 3700,
+     "note": "From the Cascade Pass trailhead, hike the maintained trail to Cascade Pass, then climb switchbacks to Cache Col (~6,900 ft) before dropping to a camp near Kool-Aid Lake / upper Basin Creek. This is the last on-trail day; everything after is off-trail glacier and ridge travel."
+    },
+    {
+     "n": 2,
+     "title": "Glacier travel to Yang Yang Lakes",
+     "objective": "Cross to Yang Yang Lakes via Red Ledge and Spider-Formidable Col",
+     "miles": 4.5,
+     "gainFt": 2000,
+     "note": "Rope up for the Cascade/Middle Cascade Glacier crossing, traverse the exposed Red Ledge, and cross Spider-Formidable Col before dropping to camp at Yang Yang Lakes. Slow going relative to the mileage due to glacier travel and route-finding."
+    },
+    {
+     "n": 3,
+     "title": "Sentinel Pass and the Old Guard Peak summit",
+     "objective": "Summit Old Guard Peak via the northwest snow couloir and Class 3 scramble",
+     "miles": 5.5,
+     "gainFt": 2600,
+     "note": "The long day of the trip: cross the LeConte Glacier to Sentinel Pass, drop packs, and knock off Old Guard Peak via a steep snowfinger and short Class 3 gabbro scramble on its west/northwest side. Continue on to camp at White Rock Lakes; many parties also tag LeConte Mountain from the same pass."
+    },
+    {
+     "n": 4,
+     "title": "Traverse toward the Dome Peak area",
+     "objective": "Continue south to Itswoot Ridge / Dana-Dome Saddle",
+     "miles": 4.5,
+     "gainFt": 1800,
+     "note": "Cross South Cascade and Dana Glacier terrain toward Itswoot Ridge, camping near the Dana-Dome Saddle. Many parties use this camp for an optional Dome Peak side summit, though it isn't required for the Old Guard objective."
+    },
+    {
+     "n": 5,
+     "title": "Descend toward Bachelor Meadow",
+     "objective": "Drop off the high traverse into the Bachelor Creek drainage",
+     "miles": 5,
+     "gainFt": 300,
+     "note": "A shorter day easing down off the glaciated high country toward timberline camp at Bachelor Meadow, staging for the long exit hike."
+    },
+    {
+     "n": 6,
+     "title": "Exit via Bachelor and Downey Creek",
+     "objective": "Hike out to the Suiattle River Road trailhead",
+     "miles": 9,
+     "gainFt": 200,
+     "note": "A long, brushy exit down the climbers'-path-quality Bachelor Creek trail to Downey Creek and the Suiattle River Road. Expect log crossings and overgrown tread low down; most parties pre-arrange a car shuttle since this is a different trailhead than the Cascade Pass start."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Yang Yang Lakes",
+    "elev_ft": 5850,
+    "type": "bivy",
+    "role": "main",
+    "notes": "The second camp for most north-to-south parties, sitting in a shallow bowl below Le Conte Mountain after the drop off the Middle Cascade Glacier. It is the natural base for Old Guard Peak, whose summit is reached from the Le Conte Glacier above by a class 2 to 3 snow couloir and short scramble on the west side, or by t…"
+   },
+   {
+    "name": "Kool-Aid Lake",
+    "elev_ft": 6320,
+    "type": "bivy",
+    "role": "route",
+    "notes": "The first camp on the traverse coming from Cascade Pass, reached by climbing to Cache Col and dropping a short but awkward distance southwest to the tarn. It is where the permit regime changes, which is the practical reason to know it exists even if you are only passing through. Published elevations vary by a couple of…"
+   },
+   {
+    "name": "White Rock Lakes",
+    "elev_ft": 6200,
+    "type": "bivy",
+    "role": "route",
+    "notes": "The third camp and the one most parties remember, reached from Yang Yang across the Le Conte Glacier and the Le Conte-Sentinel col, then down a long traverse under Sentinel and Old Guard. It looks straight across at Dome Peak and the Dana Glacier, which is the day that follows. Sinister Peak is not climbed from here di…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Yang Yang Lakes",
+    "elev": 5850,
+    "distMi": null
+   },
+   {
+    "name": "Kool-Aid Lake",
+    "elev": 6119,
+    "distMi": 7.7
+   },
+   {
+    "name": "White Rock Lakes",
+    "elev": 6200,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Kool-Aid Lake",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "First night of the traverse: tarn water and a manageable day over Cache Col with a full pack, before the glacier and Red Ledge day."
+    },
+    {
+     "name": "Yang Yang Lakes",
+     "nights": [
+      2
+     ],
+     "role": "main",
+     "why": "Bowl of lakes in the middle of the traverse after the glacier crossing; the usual second night and the base for Old Guard."
+    },
+    {
+     "name": "White Rock Lakes",
+     "nights": [
+      3
+     ],
+     "role": "main",
+     "why": "Lake-shore camp reached after Sentinel Pass and Old Guard; a pleasant third night with time left to rest."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Plan nights 4 and 5 (Dana-Dome saddle and Bachelor Meadow) are not on file: other parties sleep on Itswoot Ridge, and no camp or elevation for them could be confirmed.",
+   "sources": [
+    "https://sverdina.com/Ptarmigan_Traverse1.asp",
+    "https://stephabegg.com/?p=8946",
+    "https://wenatcheeoutdoors.org/2020/09/23/gunsight-peak-sinister-peak/"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "East Side Route",
+    "id": "wa_old_guard_peak_east_side_route",
+    "days": 6,
+    "day_titles": [
+     "Cascade Pass to Kool-Aid Lake",
+     "Red Ledge and Middle Cascade to Yang Yang",
+     "Le Conte Glacier to White Rock Lakes",
+     "Climb Old Guard Peak's east ridge",
+     "Dana Glacier to Itswoot Ridge",
+     "Bachelor Creek and Downey Creek out"
+    ],
+    "camps": [
+     {
+      "name": "Yang Yang Lakes",
+      "role": "main",
+      "nights": [
+       2
+      ]
+     },
+     {
+      "name": "White Rock Lakes",
+      "role": "main",
+      "nights": [
+       3,
+       4
+      ]
+     },
+     {
+      "name": "Kool-Aid Lake",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Itswoot Ridge camp",
+      "role": "main",
+      "nights": [
+       5
+      ]
+     }
+    ]
+   },
+   {
+    "route": "South Ridge",
+    "id": "wa_hurry_up_peak_south_ridge",
+    "days": 2,
+    "day_titles": [
+     "Approach to Kool-Aid Lake",
+     "Climb Hurry-Up Peak, then hike out"
+    ],
+    "camps": [
+     {
+      "name": "Kool-Aid Lake",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "route": "Northern Aspect",
+    "id": "wa_le_conte_mountain_northern_aspect",
+    "days": 3,
+    "day_titles": [
+     "Cascade Pass to Yang Yang Lakes",
+     "Climb Le Conte Mountain",
+     "Reverse the approach to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Le Conte Pass",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Yang Yang Lakes",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Cache Col and the Cache Glacier shoulder",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Spider-Formidable Col",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Kool-Aid Lake",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "South Route",
+    "id": "wa_lizard_mountain_south_route",
+    "days": 7,
+    "day_titles": [
+     "Cascade Pass to Kool-Aid Lake",
+     "Kool-Aid Lake to Yang-Yang Lakes",
+     "Yang-Yang Lakes to White Rock Lakes",
+     "Layover: Lizard Mountain scramble",
+     "White Rock Lakes to Yang-Yang Lakes",
+     "Yang-Yang Lakes to Kool-Aid Lake",
+     "Kool-Aid Lake to Cascade Pass Trailhead"
+    ],
+    "camps": [
+     {
+      "name": "White Rock Lakes",
+      "role": "main",
+      "nights": [
+       3,
+       4
+      ]
+     },
+     {
+      "name": "Sentinel Pass and Lizard Col",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Crest bivouacs above the South Cascade and Chickamin glaciers",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Kool-Aid Lake",
+      "role": "main",
+      "nights": [
+       1,
+       6
+      ]
+     },
+     {
+      "name": "Yang Yang Lakes",
+      "role": "main",
+      "nights": [
+       2,
+       5
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_hozomeen_mountain_south_peak_southwest_route",
+  "name": "Southwest Route (South Peak)",
+  "discipline": "alpine",
+  "peak": "Hozomeen Mountain",
+  "area_id": "wa_hozomeen_mountain",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_hozomeen_mountain",
+  "trip_plan": {
+   "totalNote": "A 3-day push of about 15 miles and 7,500 ft: trail to Hozomeen Lake and a brushy climb to a 4,900 ft bivy, a 16-hour summit day over the west notch and south face with a 5.6 bulge and three rappels, then a short exit.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Hozomeen Lake and bushwhack to bivy",
+     "objective": "Reach a bivy near 4,900 ft in the west gully",
+     "miles": 6,
+     "gainFt": 3250,
+     "note": "Hike the 4-mile trail from the Willow Lake/Hozomeen Lake trailhead (1,650 ft) at Hozomeen Campground to the lake, go round the east shore, and push east through blowdown and brush past dry streambeds at 3,100 and 3,300 ft. The gully stream sits in a 50 ft canyon around 4,000 ft, so finding water access is the crux. Bri…"
+    },
+    {
+     "n": 2,
+     "title": "South Peak via west notch and south face",
+     "objective": "Summit the South Peak and return to the bivy",
+     "miles": 3,
+     "gainFt": 4250,
+     "note": "Climb the gully's loose boulders and slabs to the 7,100 ft notch, cross toward the 6,900 ft saddle, then traverse three 35-40 degree snow patches to the col below the summit ridge. A 5.0 ramp, a Class 4 buttress and a 12 ft unprotected 5.6 bulge lead to the summit. Descend with a short rappel over the bulge, about 50 f…"
+    },
+    {
+     "n": 3,
+     "title": "Descend to Hozomeen Campground",
+     "objective": "Return to the trailhead",
+     "miles": 6,
+     "gainFt": 0,
+     "note": "Descend the steep forest between the dry streambeds, cross Hozomeen Creek around 2,400 ft, and angle northwest to hit the trail at its midpoint. It took about 3.6 hours from camp to the cars."
+    }
+   ]
+  },
+  "camps_on_file": [],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "The plan's night 1 bivy in the west gully above Hozomeen Lake and night 2 on the mountain could not be tied to any account or researched elevation, so no camp is listed.",
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/66987-tr-south-hozomeen-sw-route-5312009",
+    "https://summitpost.org/hozomeen-mountain-north-peak/climbers-log/153772"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Northeast Buttress (North Peak)",
+    "id": "wa_hozomeen_mountain_northeast_buttress",
+    "days": 2,
+    "day_titles": [
+     "Hike to the Monument 74 camp",
+     "Climb the North Peak and hike out"
+    ],
+    "camps": [
+     {
+      "name": "Hozomeen north col camp",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_hozomeen_mountain_west_face",
+  "name": "West Face (North Peak)",
+  "discipline": "alpine",
+  "peak": "Hozomeen Mountain",
+  "area_id": "wa_hozomeen_mountain",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_hozomeen_mountain",
+  "trip_plan": {
+   "totalNote": "Four days: haul wall loads to a camp north of the peak, traverse to the base and climb the face over two days with a bivy, then hike out.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Haul loads to camp north of the peak",
+     "objective": "Camp just north of Hozomeen",
+     "miles": 11,
+     "gainFt": null,
+     "note": "Hike 11-plus miles with wall loads to a camp just north of the peak."
+    },
+    {
+     "n": 2,
+     "title": "Traverse to the base and start climbing",
+     "objective": "Reach the wall and climb as far as light allows",
+     "miles": null,
+     "gainFt": null,
+     "note": "Spend about 4.5 hours downclimbing gullies and traversing ribs to the base, then climb as far as light allows. The first ascent party reached the top of pitch 10 and bivouacked."
+    },
+    {
+     "n": 3,
+     "title": "Finish the face and descend",
+     "objective": "Top out and return to camp via the north side",
+     "miles": null,
+     "gainFt": null,
+     "note": "Finish the last two pitches and the 100 ft summit ridge stroll, then descend the north side to camp."
+    },
+    {
+     "n": 4,
+     "title": "Hike out",
+     "objective": "Return to the trailhead",
+     "miles": 11,
+     "gainFt": null,
+     "note": "Hike out to the trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [],
+   "new_camps": [
+    {
+     "name": "Hozomeen north col camp",
+     "elev_ft": 6300,
+     "type": "bivy",
+     "role": "main",
+     "nights": [
+      1,
+      3
+     ],
+     "why": "Reached after the hike in with wall loads; the face is entered from here and the descent returns to the same place.",
+     "water": "",
+     "capacity": "",
+     "permit": "",
+     "notes": "Col near 6,300 ft north of the peak or the basin west of the divide."
+    },
+    {
+     "name": "Bivy on the West Face",
+     "elev_ft": null,
+     "type": "bivy",
+     "role": "main",
+     "nights": [
+      2
+     ],
+     "why": "Night on the wall: the first-ascent party reached the top of pitch 10 and bivouacked before finishing the face next day.",
+     "water": "",
+     "capacity": "",
+     "permit": "",
+     "notes": "A ledge on the face, not a camp; location varies with how far the party climbs on day 2."
+    }
+   ],
+   "confidence": "low",
+   "plan_conflict": "Night 2 is inferred from the plan's day structure; no account of a second ascent describing where parties sleep was found.",
+   "sources": [
+    "https://www.mountaineers.org/activities/routes-places/north-cascades-national-park-cross-country-zones/hozomeen-mountain-north-peak-norhteast-buttress",
+    "https://skisickness.com/post/vt505-31-aug-1-sep-2013-hozomeen-mtn-zorro-face"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Northeast Buttress (North Peak)",
+    "id": "wa_hozomeen_mountain_northeast_buttress",
+    "days": 2,
+    "day_titles": [
+     "Hike to the Monument 74 camp",
+     "Climb the North Peak and hike out"
+    ],
+    "camps": [
+     {
+      "name": "Hozomeen north col camp",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_bear_mountain_chilliwack_north_buttress",
+  "name": "North Buttress",
+  "discipline": "alpine",
+  "peak": "Bear Mountain",
+  "area_id": "wa_bear_mountain_chilliwack",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_chilliwack_range.wa_bear_mountain_chilliwack",
+  "trip_plan": {
+   "totalNote": "A 5-day trip from the Hannegan Pass Trailhead: two approach days to a 6,480' saddle camp, a big 10+ hour summit day on the North Buttress, and two days back out - roughly 45 miles round trip with about 12,000 ft of gain and the same loss.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Hannegan Pass to Brush Creek",
+     "objective": "Reach a Chilliwack River Trail camp near Brush Creek",
+     "miles": 12,
+     "gainFt": 2100,
+     "note": "From the Hannegan Pass Trailhead climb about 4 miles to Hannegan Pass, then drop east past Boundary Camp into the Chilliwack valley, bearing right at the park boundary onto the Chilliwack River Trail. Continue past U.S. Cabin camp, cross the Chilliwack River by the cable car, and camp near the Brush Creek junction, abo…"
+    },
+    {
+     "n": 2,
+     "title": "Brush Creek to the high camp",
+     "objective": "Reach the 6,480' saddle camp on Bear's NW ridge",
+     "miles": 9,
+     "gainFt": 4400,
+     "note": "Follow the Chilliwack River Trail about 5 more miles down-valley to the Bear Creek confluence (the camp there is closed). Ford Bear Creek and climb steep, brushy timber and then huckleberry and slide alder east to the meadows above Ruta Lake, then cross beneath Points 6592 and 6822, passing a rock rib, to the saddle ca…"
+    },
+    {
+     "n": 3,
+     "title": "Summit via the North Buttress",
+     "objective": "Climb the North Buttress and tag the 7,931' summit",
+     "miles": 3,
+     "gainFt": 2500,
+     "note": "Descend a gully from camp to the toe of the North Buttress, then climb the glacier-couloir/buttress line to the summit before reversing the descent gully back to camp. This is the long day of the trip — most of it spent on 5th-class rock with some 3rd/4th-class terrain low and high on the route."
+    },
+    {
+     "n": 4,
+     "title": "High camp to Brush Creek",
+     "objective": "Descend to the Chilliwack River Trail and camp",
+     "miles": 9,
+     "gainFt": 550,
+     "note": "Reverse the traverse to the meadows above Ruta Lake, descend the brush and timber to re-ford Bear Creek, and walk back up the Chilliwack River Trail to camp near Brush Creek (or push on toward U.S. Cabin or Copper Creek camp to shorten the last day)."
+    },
+    {
+     "n": 5,
+     "title": "Hike out over Hannegan Pass",
+     "objective": "Return to the Hannegan Pass Trailhead",
+     "miles": 12,
+     "gainFt": 2400,
+     "note": "Recross the Chilliwack River by the cable car, climb back past Boundary Camp to Hannegan Pass, and descend the last 4 miles to the trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Meadow basin below the northwest-ridge saddle",
+    "elev_ft": 6401,
+    "type": "bivy",
+    "role": "main",
+    "notes": "The standard and effectively the only high camp for the buttress, in heather meadow a little below the notch on the northwest ridge, where scattered trees give some wind shelter and flat grassy ground. Reached by climbing roughly 3,000 ft out of the Bear Creek valley to treeline on a rough climbers' path through open f…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Bear Creek Camp (Chilliwack River Trail)",
+    "elev": 2300,
+    "distMi": 17
+   },
+   {
+    "name": "NW Ridge saddle high camp (6,480')",
+    "elev": 6480,
+    "distMi": 21
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Meadow basin below the northwest-ridge saddle",
+     "nights": [
+      2,
+      3
+     ],
+     "role": "main",
+     "why": "Heather meadow with snowmelt below the saddle: the only practical high camp, and the climb starts and ends there."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Plan nights 1 and 4 (Brush Creek junction) have no camp on file and no researched elevation; accounts of this peak approach from the Canadian side, not Hannegan.",
+   "sources": [
+    "https://stephabegg.com/?p=8710",
+    "https://www.mountainproject.com/area/112828230/bear-mountain"
+   ]
+  },
+  "settled_neighbours": []
+ },
+ {
+  "id": "wa_direct_north_buttress",
+  "name": "Direct North Buttress",
+  "discipline": "alpine",
+  "peak": "Bear Mountain",
+  "area_id": "wa_bear_mountain_chilliwack",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_chilliwack_range.wa_bear_mountain_chilliwack",
+  "trip_plan": {
+   "totalNote": "Two days over Hannegan Pass and down the Chilliwack to a saddle camp near 6,480 ft, two days on the 21-pitch buttress with a bivy, and two days back out over Hannegan Pass.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Hannegan Pass to Brush Creek",
+     "objective": "Camp on the Chilliwack River Trail",
+     "miles": null,
+     "gainFt": null,
+     "note": "Hike over Hannegan Pass and down the Chilliwack River Trail to camp near Brush Creek, since the Bear Creek camp is closed."
+    },
+    {
+     "n": 2,
+     "title": "Ford Bear Creek to the saddle camp",
+     "objective": "Reach high camp near 6,480 ft",
+     "miles": null,
+     "gainFt": null,
+     "note": "Ford Bear Creek and climb steep, brushy timber to the meadows above Ruta Lake, then traverse the divide to the high camp on the broad saddle near 6,480 ft. The two approach days cover roughly 21 miles and 6,500 ft of gain."
+    },
+    {
+     "n": 3,
+     "title": "Start the Direct North Buttress",
+     "objective": "Climb the lower buttress and bivy",
+     "miles": null,
+     "gainFt": null,
+     "note": "Drop to the glacier remnant below the wall and tie in where the toe of the buttress meets the snow. Climb the 21-pitch buttress, which has historically taken about 2.5 days with a bivy on route."
+    },
+    {
+     "n": 4,
+     "title": "Summit and descend to camp",
+     "objective": "Finish the route and return to camp",
+     "miles": null,
+     "gainFt": null,
+     "note": "Finish the buttress, leave the rack and rope near the top, and solo easy terrain to the summit. Descend snow slopes through cliff bands back to camp."
+    },
+    {
+     "n": 5,
+     "title": "Hike back toward the Chilliwack",
+     "objective": "Start the hike out",
+     "miles": null,
+     "gainFt": null,
+     "note": "Break camp and start the roughly 21-mile hike back out over Hannegan Pass."
+    },
+    {
+     "n": 6,
+     "title": "Hike out over Hannegan Pass",
+     "objective": "Return to Hannegan Trailhead",
+     "miles": null,
+     "gainFt": null,
+     "note": "Finish the hike out over Hannegan Pass to the trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Basin below the Bear Mountain saddle",
+    "elev_ft": 6500,
+    "type": "bivy",
+    "role": "main",
+    "notes": "The launching point for the north side of Bear Mountain, reached by leaving the Chilliwack valley trail and following a lightly marked line up the ridge toward treeline and then over into the basin. It is a long way in — most parties treat it as a second or third night rather than something reachable from the road — an…"
+   },
+   {
+    "name": "Hannegan Camp, below Hannegan Pass",
+    "elev_ft": 4663,
+    "type": "camp",
+    "role": "route",
+    "notes": "The obvious staging camp for a party that drives up Ruth Creek late and wants the pass behind them early. Because it sits on the forest side of the divide, the paperwork is entirely different from everything down the far side — parking pass only, no Marblemount errand. Road conditions on FS 32 have been unreliable in r…"
+   },
+   {
+    "name": "Boundary Camp",
+    "elev_ft": 4400,
+    "type": "camp",
+    "role": "route",
+    "notes": "Boundary sits just over Hannegan Pass at the line where Forest Service ground becomes national park, which is exactly why it trips people up: you park under a Northwest Forest Pass and then sleep under an NPS permit. With only three sites it books out on summer weekends, and a party arriving without a reservation has n…"
+   },
+   {
+    "name": "US Cabin Camp, Chilliwack River",
+    "elev_ft": 2608,
+    "type": "camp",
+    "role": "route",
+    "notes": "A deep-forest valley camp rather than a climbing bivy, and its value is positional — it is roughly where a party bound for Bear Mountain or the peaks further up the drainage stops before leaving the trail. The lack of a food locker is worth planning around, because the neighbouring camps have them and it is easy to ass…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "US Cabin Camp, Chilliwack River",
+    "elev": 2608,
+    "distMi": null
+   },
+   {
+    "name": "Boundary Camp",
+    "elev": 4400,
+    "distMi": 5.1
+   },
+   {
+    "name": "Hannegan Camp, below Hannegan Pass",
+    "elev": 4663,
+    "distMi": 4.1
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Basin below the Bear Mountain saddle",
+     "nights": [
+      2,
+      4
+     ],
+     "role": "main",
+     "why": "Meadow basin with snowmelt below the saddle: launching camp for the north side, and the place to come back to after the buttress."
+    },
+    {
+     "name": "Hannegan Camp, below Hannegan Pass",
+     "nights": [],
+     "role": "route",
+     "why": "Short first night for a late start from the trailhead; it puts the pass behind you in the morning."
+    },
+    {
+     "name": "Boundary Camp",
+     "nights": [],
+     "role": "route",
+     "why": "Three sites just over Hannegan Pass; an option for a shortened first or last day, booked up on summer weekends."
+    },
+    {
+     "name": "US Cabin Camp, Chilliwack River",
+     "nights": [],
+     "role": "route",
+     "why": "Deep forest valley camp that shortens the haul to the saddle but is not the plan's Brush Creek stop."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Night 3 is a bivouac on the 21-pitch buttress and nights 1 and 5 near Brush Creek could not be tied to a confirmed camp.",
+   "sources": [
+    "https://stephabegg.com/?p=8710",
+    "https://www.mountainproject.com/area/112828230/bear-mountain"
+   ]
+  },
+  "settled_neighbours": []
+ },
+ {
+  "id": "wa_the_devils_club",
+  "name": "The Devils Club",
+  "discipline": "alpine",
+  "peak": "Southeast Mox Peak",
+  "area_id": "wa_southeast_mox_peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_chilliwack_range.wa_southeast_mox_peak",
+  "trip_plan": {
+   "totalNote": "A serious 6-day expedition: 2 days of brutal bushwhacking just to reach the wall, 2 days on the 2,500-ft East Face (including an 18-hour summit push and an all-night natural-anchor rappel descent), and 2 more days to recover and hike out.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Boat taxi + bushwhack into the approach drainage",
+     "objective": "Start the approach toward the East Face",
+     "miles": 5,
+     "gainFt": 2000,
+     "note": "Take the Ross Lake water taxi to the Little Beaver dock, then start up the brush-choked Perry Creek drainage toward the base of Southeast Mox. Devil's club and slide alder shred clothing and skin almost immediately — the first-ascent party (Layton & Wolfe, 2005) called this the worst bushwhacking of the whole route."
+    },
+    {
+     "n": 2,
+     "title": "Reach the base of the East Face",
+     "objective": "Establish camp below the wall",
+     "miles": 4,
+     "gainFt": 2400,
+     "note": "A second full day of brutal bushwhacking is needed just to reach the base of the 2,500-ft East Face — the FA party spent two full days on approach alone before touching rock."
+    },
+    {
+     "n": 3,
+     "title": "Climb the lower slabs to a bivy ledge",
+     "objective": "Reach the bivy ledge below the headwall",
+     "miles": 1,
+     "gainFt": 1000,
+     "note": "About 1,000 ft of steep slabs lead to a small bivy ledge sitting under the near-vertical, 1,500-ft upper headwall. This sets up an early start on the crux the next day."
+    },
+    {
+     "n": 4,
+     "title": "Summit push and all-night rappel descent",
+     "objective": "Climb the headwall to the summit and rappel back to camp",
+     "miles": 2,
+     "gainFt": 1500,
+     "note": "An 18-hour push forces a route through steep, loose, poorly-protected 5.9+ A2- rock to the summit. The descent is a dozen-plus rappels off natural gear anchors (the route has no fixed bolts), reaching the tent around 3:30 AM."
+    },
+    {
+     "n": 5,
+     "title": "Rest and begin the hike out",
+     "objective": "Recover and start descending the drainage",
+     "miles": 5,
+     "gainFt": 0,
+     "note": "After an all-night push, most parties take a slower recovery day retracing the bushwhack back down the drainage toward Ross Lake."
+    },
+    {
+     "n": 6,
+     "title": "Bushwhack out and boat back to the car",
+     "objective": "Return to the trailhead",
+     "miles": 5,
+     "gainFt": 0,
+     "note": "Finish the brushy descent back to Ross Lake and catch the water taxi back across the lake to the car."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Perry Creek basin",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": ""
+   }
+  ],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Perry Creek basin",
+     "nights": [
+      1,
+      2
+     ],
+     "role": "main",
+     "why": "Dispersed bivy sites beside the creek are the only flat ground after the bushwhack; you will sleep wherever you reach by dusk."
+    }
+   ],
+   "new_camps": [
+    {
+     "name": "Ledge at the base of the East Face headwall",
+     "elev_ft": null,
+     "type": "bivy",
+     "role": "main",
+     "nights": [
+      3
+     ],
+     "why": "Small ledge above the lower slabs that sets up the headwall for the next morning.",
+     "water": "",
+     "capacity": "",
+     "permit": "",
+     "notes": "Reached on day 3; no flat ground. The plan's night 4 return to the tent is assumed to be Perry Creek basin."
+    }
+   ],
+   "confidence": "low",
+   "plan_conflict": "Night 4 (return from the all-night descent) and night 5 are assumed at the Perry Creek basin; no account of this route confirms them.",
+   "sources": [
+    "https://www.countryhighpoints.com/hard-mox-via-perry-creek/",
+    "https://stephabegg.com/?p=8926"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "West Ridge (Beckey Route)",
+    "id": "wa_southeast_mox_peak_se_rib",
+    "days": 4,
+    "day_titles": [
+     "Depot Creek to Ouzel Lake",
+     "Ouzel Lake to the Redoubt Glacier saddle",
+     "Summit day on Southeast Mox",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Ouzel Lake camp",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Redoubt Glacier high camp",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_buckner_mountain_north_face",
+  "name": "North Face",
+  "discipline": "alpine",
+  "peak": "Buckner Mountain",
+  "area_id": "wa_buckner_mountain",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_boston_basin.wa_buckner_mountain",
+  "trip_plan": {
+   "totalNote": "A 3-day technical traverse (~18-19 mi point-to-point, an estimated ~6,800+ ft of total gain): approach via Boston Basin to a Boston Glacier camp, climb 8-13 pitches of 40-50 degree snow/ice up the North Face, then continue over the summit to a Horseshoe Basin/Sahale camp and exit via Cascade Pass; exceptionally fast parties have linked the whole thing in one very long day, but 3 days with 2 camps is standard.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to Boston Glacier camp",
+     "objective": "Reach a camp near the base of the North Face",
+     "miles": 5.5,
+     "gainFt": 4600,
+     "note": "From the Boston Basin trailhead, hike into Boston Basin, ascend the Quien Sabe Glacier to the Boston-Sahale col, then traverse/scramble behind Boston Peak and descend (some steep snow and low-grade mixed down-climbing near Sharkfin Col) onto the Boston Glacier to camp roughly an hour from the face."
+    },
+    {
+     "n": 2,
+     "title": "Climb the North Face and traverse to a second camp",
+     "objective": "Summit via the North Face, descend SW to camp in Horseshoe Basin or at Sahale Glacier",
+     "miles": 5,
+     "gainFt": 2200,
+     "note": "Rope up and cross the Boston Glacier to the base of the face, then climb 8-13 pitches of moderate 40-50 degree snow/ice to the 9,114 ft summit. Descend the standard SW slopes into Horseshoe Basin and continue to a second camp rather than exiting same-day, carrying full overnight gear over the top."
+    },
+    {
+     "n": 3,
+     "title": "Exit via Cascade Pass",
+     "objective": "Hike out to the Cascade Pass trailhead",
+     "miles": 6,
+     "gainFt": 0,
+     "note": "Descend Sahale Arm to Cascade Pass and out to the Cascade Pass trailhead — a different trailhead than the Boston Basin start, so this route is a point-to-point traverse requiring a car shuttle or hitch between trailheads."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Boston Basin high camp",
+    "elev_ft": 6300,
+    "type": null,
+    "role": "main",
+    "notes": "The comfortable planned camp, roughly 6,300 to 6,400 ft on a sandy flat below a permanent snowfield, about three to four hours from the road. Everything on this route beyond it is committing, because the way onto the Boston Glacier goes over Sharkfin Col and that involves a rappel or a steep downclimb on poor rock that…"
+   },
+   {
+    "name": "Boston Glacier bivy",
+    "elev_ft": 7800,
+    "type": null,
+    "role": "route",
+    "notes": "A planned but fully exposed glacier bivy used to shorten summit day, on one of the largest glaciers in the lower 48. You are camping on a crevassed surface, so probe the platform and its surroundings before dropping the rope, and mark the perimeter. There is no shelter, no running water and no ground: everything is mel…"
+   },
+   {
+    "name": "Sahale–Boston col bivy",
+    "elev_ft": null,
+    "type": null,
+    "role": "route",
+    "notes": "A tiny, spectacular perch on the col between Sahale and Boston, used by parties linking this face with other climbs in the basin or descending over Sahale Arm. It is an emergency-sized site, not a camp: there is room for one small tent, and cornices overhang the Davenport side, so probe out from the sleeping platform b…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Sahale Glacier Camp",
+    "elev": 7686,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Boston Basin high camp",
+     "nights": [],
+     "role": "route",
+     "why": "Lower camp in the basin at 6,300 ft with water and tent sites; adds a long haul over the glacier the next morning."
+    },
+    {
+     "name": "Boston Glacier bivy",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Glacier-edge bivy near Boston Peak, a short walk from the face; no shelter and no flat ground off the ice."
+    },
+    {
+     "name": "Sahale–Boston col bivy",
+     "nights": [
+      2
+     ],
+     "role": "main",
+     "why": "Col bivy on the way back to Cascade Pass; a common second night when the exit is split over two days."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Plan night 2 (the second camp) is the col in some accounts, but none confirmed where parties sleep after the face.",
+   "sources": [
+    "https://stephabegg.com/?p=8819",
+    "https://turns-all-year.com/trip-reports/buckner-s-nf-2-july-2014"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Southwest Face / Southwest Slopes",
+    "id": "wa_buckner_mountain_southwest_face",
+    "days": 3,
+    "day_titles": [
+     "Backpack to Sahale Glacier Camp",
+     "Summit push via Horseshoe Basin and the SW Face",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Sahale Glacier Camp",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Upper Horseshoe Basin bivy",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Southeast Face",
+    "id": "wa_boston_peak_southeast_face",
+    "days": 3,
+    "day_titles": [
+     "Approach to Boston Basin camp",
+     "Summit push via Quien Sabe Glacier",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Boston Basin high camp",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Boston Basin low camp",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "West Ridge",
+    "id": "wa_forbidden_peak_west_ridge",
+    "days": 2,
+    "day_titles": [
+     "Approach to Boston Basin camp",
+     "West Ridge to summit, descend couloir"
+    ],
+    "camps": [
+     {
+      "name": "Boston Basin high camp",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Treeline emergency bivy",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Torment-Forbidden Traverse",
+    "id": "wa_mount_torment_torment_forbidden_traverse",
+    "days": 3,
+    "day_titles": [
+     "Approach to Boston Basin camp",
+     "Climb Torment, bivy on the connecting ridge",
+     "Finish the traverse over Forbidden, descend to the car"
+    ],
+    "camps": [
+     {
+      "name": "Boston Basin high camp",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Torment Basin camp below the southeast face",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Mid-traverse ridge bivy",
+      "role": "main",
+      "nights": [
+       2
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

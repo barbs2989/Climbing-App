@@ -1,0 +1,1355 @@
+[
+ {
+  "id": "wa_cascade_peak_east_ridge",
+  "name": "Northwest Chimney",
+  "discipline": "alpine",
+  "peak": "Cascade Peak",
+  "area_id": "wa_cascade_peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_cascade_peak",
+  "trip_plan": {
+   "totalNote": "A 2-day round trip: ~3,400 ft of snow/ice up the CJ Couloir to a col bivy on day 1, then a long ~12-hr day 2 combining 3 technical pitches (5.8 chimney) with a full descent back to the car — about 4,200 ft total gain and 11+ miles round trip.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach and CJ Couloir to a col bivy",
+     "objective": "Reach the Cascade-Johannesburg col via the CJ Couloir before the day warms",
+     "miles": 8.7,
+     "gainFt": 3600,
+     "note": "Walk or bike the 3 closed miles of Cascade River Road from the Eldorado gate to the Cascade Pass trailhead first. From the Cascade Pass trailhead (verify Cascade River Road status first — it washes out periodically), walk back to the hairpin, scramble down, cross the creek, and bushwhack about 15 minutes to the base of…"
+    },
+    {
+     "n": 2,
+     "title": "NW Chimney to the summit, then out",
+     "objective": "Climb the East Ridge/NW Chimney and descend all the way to the trailhead",
+     "miles": 8.7,
+     "gainFt": 600,
+     "note": "Traverse from the col to the base of Cascade Peak's NW Chimney in the moat and climb the roughly 3-pitch route (loose crux crack, then a cleaner 5.8 chimney, then a short loose pitch and simul-climbing to the summit). Rappel the route back to the moat, return to the col, break camp, then reverse the CJ Couloir and hike…"
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Cascade-Johannesburg Col bivy",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "Top of the CJ Couloir between Cascade Peak and Johannesburg. Most parties sleep here and climb to the summit the next morning."
+   },
+   {
+    "name": "Johannesburg Camp",
+    "elev_ft": 3400,
+    "type": "camp",
+    "role": "route",
+    "notes": "A walk-in camp a short, steep and often slick few minutes above the Cascade Pass trailhead at the end of the road — not a drive-up campground, you carry everything in. It is the practical staging point for the Cascade-Johannesburg Couloir, Cascade Peak, and any pre-dawn start where you want to be at the road end the ni…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Johannesburg Camp",
+    "elev": 3400,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Cascade-Johannesburg Col bivy",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Flat sites at the top of the CJ couloir put the chimney within reach for an early start; the couloir below is exposed to rockfall, so climb it early."
+    },
+    {
+     "name": "Johannesburg Camp",
+     "nights": [
+      0
+     ],
+     "role": "route",
+     "why": "Walk-in camp just above the Cascade Pass trailhead; use it the night before so the couloir climb starts on day 1."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": null,
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/43314-tr-johannesberg-east-ridge-6222006",
+    "https://cascadeclimbers.com/forum/topic/92425-tr-johannesburger-and-fried-c-j-couloir-to-east-buttress-852013",
+    "https://cascadeclimbers.com/forum/topic/61806-tr-joahnnesburg-east-route-8152008"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Cascade-Johannesburg Couloir (East Ridge)",
+    "id": "wa_johannesburg_mountain_cj_couloir",
+    "days": 2,
+    "day_titles": [
+     "Approach to the C-J col bivy",
+     "Couloir, East Ridge, summit, and full reversal"
+    ],
+    "camps": [
+     {
+      "name": "Cascade-Johannesburg Col bivy",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Johannesburg Camp",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "East Face / East Buttress",
+    "id": "wa_mix_up_peak_east_face",
+    "days": 2,
+    "day_titles": [
+     "Approach to high camp",
+     "Summit push and hike out"
+    ],
+    "camps": [
+     {
+      "name": "Johannesburg Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Cache Col camp",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_northeast_ridge_1963_route",
+  "name": "Northeast Ridge (1963 Route)",
+  "discipline": "alpine",
+  "peak": "Johannesburg Mountain",
+  "area_id": "wa_johannesburg_mountain",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_johannesburg_mountain",
+  "trip_plan": {
+   "totalNote": null,
+   "days": [
+    {
+     "n": 1,
+     "title": "Day 1",
+     "objective": "",
+     "miles": null,
+     "gainFt": null,
+     "note": "Approach from the Cascade Pass trailhead to a high bivy near the base of the Northeast Face/C-J couloir"
+    },
+    {
+     "n": 2,
+     "title": "Day 2",
+     "objective": "",
+     "miles": null,
+     "gainFt": null,
+     "note": "Climb the route to the summit, then descend via the East Ridge/C-J col and Doug's Direct back to the car (a long day; some parties add a 3rd day)."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Johannesburg Camp",
+    "elev_ft": 3400,
+    "type": "camp",
+    "role": "main",
+    "notes": "A walk-in camp a short, steep and often slick few minutes above the Cascade Pass trailhead at the end of the road — not a drive-up campground, you carry everything in. It is the practical staging point for the Cascade-Johannesburg Couloir, Cascade Peak, and any pre-dawn start where you want to be at the road end the ni…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Johannesburg Camp",
+    "elev": 3400,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Johannesburg Camp",
+     "nights": [
+      0
+     ],
+     "role": "route",
+     "why": "Short, steep walk-in above the trailhead; fine for a night before. The climb itself needs a bivy high on the face, which is not part of this camp."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "The plan puts night 1 at a high bivy near the base of the northeast face; sources found place the bivy near 7,100 ft for the 1951 rib, not this line, so night 1 is unconfirmed.",
+   "sources": [
+    "https://stephabegg.com/?p=8692",
+    "https://www.alpineinstitute.com/route-profile-ne-buttress-johannesburg-mountain-v-5-8-ai-2/"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Cascade-Johannesburg Couloir (East Ridge)",
+    "id": "wa_johannesburg_mountain_cj_couloir",
+    "days": 2,
+    "day_titles": [
+     "Approach to the C-J col bivy",
+     "Couloir, East Ridge, summit, and full reversal"
+    ],
+    "camps": [
+     {
+      "name": "Cascade-Johannesburg Col bivy",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Johannesburg Camp",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Northeast Buttress",
+    "id": "wa_johannesburg_mountain_northeast_buttress",
+    "days": 2,
+    "day_titles": [
+     "Climb the lower buttress to high bivy",
+     "Finish the buttress, summit, and descend Doug's Direct"
+    ],
+    "camps": [
+     {
+      "name": "Buttress bivy at the heather-to-rock transition",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Chopped platforms on the upper glacier",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Northeast Rib (1951 Route)",
+    "id": "wa_johannesburg_mountain_northeast_rib_1951_route",
+    "days": 2,
+    "day_titles": [
+     "Car to bivy ledge on the rib",
+     "Summit, East Ridge and Doug's Direct out"
+    ],
+    "camps": [
+     {
+      "name": "Bivy ledge below the glacier",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "route": "East Face / East Buttress",
+    "id": "wa_mix_up_peak_east_face",
+    "days": 2,
+    "day_titles": [
+     "Approach to high camp",
+     "Summit push and hike out"
+    ],
+    "camps": [
+     {
+      "name": "Johannesburg Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Cache Col camp",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_buckindy_scramble",
+  "name": "Buckindy Glacier/Scramble Route",
+  "discipline": "mountaineering",
+  "peak": "Mount Buckindy",
+  "area_id": "wa_mount_buckindy",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_mount_buckindy",
+  "trip_plan": {
+   "totalNote": "A remote multi-day trip: two or three days of mostly off-trail travel each way over Kindy Ridge and the Buckindy high country, with one roped glacier-and-Class-4 summit day from a camp below the north side.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach over Kindy Ridge toward the head of Kindy Creek",
+     "objective": "Reach a camp at the head of Kindy Creek below Buckindy's north side (two or three days from the car)",
+     "miles": null,
+     "gainFt": null,
+     "note": "From the FR-1570 pullout walk the brushy, washed-out roadbed almost 2 miles to its end, then climb the steep climbers' trail more than two miles through old growth onto Kindy Ridge and the saddle south of Point 5116, near 4,800 ft. From there the way to Buckindy goes south off trail through the Buckindy Range high coun…"
+    },
+    {
+     "n": 2,
+     "title": "Summit day via the Kindy/Goat Creek Glacier",
+     "objective": "Climb Buckindy's north side glacier and Class 4 summit block",
+     "miles": 3,
+     "gainFt": 2200,
+     "note": "An early roped start across the glacier to dodge crevasses in firm morning snow, then a push to the base of the summit block for Class 4 scrambling to the top. The return reverses the same line, staying roped through the crevassed sections back to camp."
+    },
+    {
+     "n": 3,
+     "title": "Hike out over Kindy Ridge",
+     "objective": "Return over Kindy Ridge to the car",
+     "miles": null,
+     "gainFt": 0,
+     "note": "Break camp and reverse the approach: back north through the high country to the Kindy Ridge saddle, then down the steep climbers' trail and the brushy roadbed to the FR-1570 pullout. Like the way in, this usually takes more than one day."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Head of Kindy Creek and the Kindy-Buck Creek pass",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "The ground that puts Mount Buckindy in range. Buckindy's standard route is a class 4 scramble on the north slopes, with glaciers on the north and east flanks, and the parties who climb it are camping either in the basins at the head of Kindy Creek or at the pass between the Kindy and Buck Creek drainages. Coming in fro…"
+   },
+   {
+    "name": "Horse Lake saddle camp",
+    "elev_ft": 5360,
+    "type": "camp",
+    "role": "main",
+    "notes": "First-night camp on the Green Mountain approach, past the south shoulder of Green Mountain. Beyond it the traverse toward Misch and Buckindy is slow sidehill travel."
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Kindy Creek Cirque",
+    "elev": 5100,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Head of Kindy Creek and the Kindy-Buck Creek pass",
+     "nights": [
+      1,
+      2
+     ],
+     "role": "main",
+     "why": "Basins near the head of Kindy Creek put the glacier summit day within one round trip of the tent, at the end of a long off-trail approach."
+    },
+    {
+     "name": "Horse Lake saddle camp",
+     "nights": [],
+     "role": "route",
+     "why": "Stopping place on the Green Mountain approach, with slow sidehill still ahead. Not a base for the summit day on this Kindy Ridge plan."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "No trip report found that names where parties sleep on this approach; camps come from the plan and the camps on file.",
+   "sources": [
+    "https://climberkyle.com/2026/06/19/buckindy-high-route/"
+   ]
+  },
+  "settled_neighbours": []
+ },
+ {
+  "id": "wa_goode_mountain_megalodon_ridge",
+  "name": "Megalodon Ridge",
+  "discipline": "alpine",
+  "peak": "Mount Goode",
+  "area_id": "wa_mount_goode",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_mount_goode",
+  "trip_plan": {
+   "totalNote": "A serious 4-day, grade IV+ 5.10 alpine outing: a brushy approach, an 11-12 hour technical ridge climb to a summit bivy, then a long multi-day descent and hike-out via the Southwest Couloir — roughly 35 mi and 7,500 ft of gain round trip.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to high camp/bivy",
+     "objective": "Reach a bivy below the ridge",
+     "miles": 13,
+     "gainFt": 4700,
+     "note": "PCT south from Bridge Creek trailhead, up North Fork Bridge Creek, then a brushy, off-trail approach (the first-ascent party logged roughly 3,000 ft of bushwhacking) to a camp near the Goode Glacier below the ridge's start."
+    },
+    {
+     "n": 2,
+     "title": "Climb Megalodon Ridge to a summit bivy",
+     "objective": "Climb the full ridge to the summit",
+     "miles": 2,
+     "gainFt": 2800,
+     "note": "A long, sustained alpine rock climb along the crest with 4,000-5,000 ft of exposure on either side; simul-climbing up to 5.8 with harder pitches (up to 5.10) higher on the ridge. The first-ascent party spent about 11-12 hours climbing before bivying on top, which is the highest point in North Cascades National Park."
+    },
+    {
+     "n": 3,
+     "title": "Descend toward Park Creek",
+     "objective": "Rappel/downclimb the Southwest Couloir toward the valley",
+     "miles": 10,
+     "gainFt": 0,
+     "note": "Descend the standard Southwest Couloir descent line, then keep losing elevation into the Park Creek drainage rather than returning to the Day 1 camp. Expect several rappels and tired legs after the previous day's long climb."
+    },
+    {
+     "n": 4,
+     "title": "Hike out",
+     "objective": "Return to the Bridge Creek trailhead",
+     "miles": 10,
+     "gainFt": 0,
+     "note": "Hike out the Park Creek Trail, then walk back up Bridge Creek on the PCT to the car on Highway 20 (or meet a pre-arranged shuttle)."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Bench bivy below Megalodon Ridge",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "An exposed bench after a short fifth-class step at the toe of the ridge, below the technical climbing. More bivy ledges exist after the southeast peak and on the summit."
+   },
+   {
+    "name": "Fireweed Camp, Bridge Creek / PCT",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "route",
+    "notes": "A Bridge Creek corridor camp on the PCT well short of the North Fork junction, near the Twisp Pass trail area. It is only useful to a Goode party as an overflow choice when the North Fork camps are booked out, which happens in peak season because so few sites serve this valley. Camping here adds miles to an already lon…"
+   },
+   {
+    "name": "North Fork Camp, Bridge Creek / PCT junction",
+    "elev_ft": 2800,
+    "type": "camp",
+    "role": "route",
+    "notes": "This sits right at the junction where the PCT leaves Bridge Creek for the North Fork, roughly ten miles in from the SR 20 trailhead, so it is the natural first-night stop for a party that started late. It is a long way below the climb, which means a very big second day to reach the glacier bivies. Its value is logistic…"
+   },
+   {
+    "name": "Walker Park Camp",
+    "elev_ft": 3086,
+    "type": "camp",
+    "role": "route",
+    "notes": "Roughly two miles up the North Fork trail from the junction, this is the first camp that meaningfully shortens the walk to the Goode Glacier drainage. The tread to here is still ordinary maintained trail, so it is an easy target even arriving in the dark. Parties usually treat it as a place to shed weight rather than a…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Walker Park Camp",
+    "elev": 3086,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Bench bivy below Megalodon Ridge",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Exposed bench below the technical climbing, reached after a short fifth-class step. Little room, but the full ridge starts fresh the next morning."
+    },
+    {
+     "name": "Fireweed Camp, Bridge Creek / PCT",
+     "nights": [],
+     "role": "route",
+     "why": "Overflow choice on the PCT when the North Fork camps are full. Leaves a much bigger day to the ridge and is not slept at on a normal trip."
+    },
+    {
+     "name": "North Fork Camp, Bridge Creek / PCT junction",
+     "nights": [],
+     "role": "route",
+     "why": "Natural stop if you start late from the trailhead. It adds a long day before the brushy off-trail approach, so most parties continue to the bench."
+    },
+    {
+     "name": "Walker Park Camp",
+     "nights": [],
+     "role": "route",
+     "why": "First camp that shortens the walk toward the Goode Glacier drainage. Parties continuing to the bench bivy pass it by."
+    }
+   ],
+   "new_camps": [
+    {
+     "name": "Summit bivy, Mount Goode",
+     "elev_ft": 9220,
+     "type": "bivy",
+     "role": "main",
+     "nights": [
+      2
+     ],
+     "why": "The ridge takes a full day, so parties reach the top near sunset and sleep there, then descend in daylight. Cold and exposed, with ledges for a few people.",
+     "water": "",
+     "capacity": "",
+     "permit": "",
+     "notes": "Ledges at the top are reported to fit about four people, with two more a short way below."
+    }
+   ],
+   "confidence": "low",
+   "plan_conflict": "Night 3 (the descent toward Park Creek) has no camp that could be placed with an elevation; nights 1 and 2 are well supported.",
+   "sources": [
+    "https://publications.americanalpineclub.org/articles/12200813101/North-America-United-States-Goode-Mountain-Megalodon-east-Ridge",
+    "https://alpinist.com/newswire/massive-ridge-climbed-in-north-cascades/"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Northeast Face",
+    "id": "wa_goode_mountain_northeast_face",
+    "days": 3,
+    "day_titles": [
+     "Approach to high camp",
+     "Climb the Northeast Face, descend the Southwest Couloir",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Goode Glacier approach bivy, timbered knoll",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Upper bivy in the rock bands east of the buttress toe",
+      "role": "route",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Fireweed Camp, Bridge Creek / PCT",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "North Fork Camp, Bridge Creek / PCT junction",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Walker Park Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Grizzly Creek Camp",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Southwest Couloir",
+    "id": "wa_goode_mountain_southwest_couloir",
+    "days": 3,
+    "day_titles": [
+     "Approach to high camp",
+     "Summit day: Southwest Couloir",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "5,500 ft bivy below the slabs",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Goode Glacier toe",
+      "role": "route",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "5,200 ft camp to the west",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "West Tower ledge, upper mountain",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_goode_northeast_buttress",
+  "name": "Northeast Buttress",
+  "discipline": "alpine",
+  "peak": "Mount Goode",
+  "area_id": "wa_mount_goode",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_mount_goode",
+  "trip_plan": {
+   "totalNote": "A standard 4-day trip (~38 mi RT, ~7,500 ft of climbing gain) for most parties, about 30 hours on the move: roughly 8.5 hours in to high camp, 9 hours from camp up the buttress to the summit, and 12.5 hours from the summit back to the car over the last two days. Very fit, fast teams sometimes cover the whole descent and walk-out in one long third day, making it a 3-day trip.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to high camp",
+     "objective": "Reach camp near the toe of the Goode Glacier",
+     "miles": 15.5,
+     "gainFt": 4700,
+     "note": "PCT south from the Bridge Creek trailhead, then up North Fork Bridge Creek (ford required), finishing with brushy/alder off-trail travel to a camp near the glacier toe (~6,400-6,800 ft). Expect mosquitoes and a slow final half-mile."
+    },
+    {
+     "n": 2,
+     "title": "Climb the Northeast Buttress to a summit bivy",
+     "objective": "Summit via the buttress, bivy on top",
+     "miles": 2.5,
+     "gainFt": 2800,
+     "note": "Cross the glacier and deal with the moat/bergschrund onto the buttress, then simul-climb the lower 4th-class crest before roping up for several pitches of low 5th class (5.4-5.6) to the summit. Most parties reach the top roughly 9 hours after leaving camp and bivy there."
+    },
+    {
+     "n": 3,
+     "title": "Descend toward Bridge Creek",
+     "objective": "Down-climb/rappel the Southwest Couloir toward the valley",
+     "miles": 10,
+     "gainFt": 0,
+     "note": "Rappel and downclimb the Southwest Couloir/south side, then continue losing elevation toward the Bridge Creek drainage. A long day with multiple rappels; parties that don't move efficiently risk getting benighted on this leg."
+    },
+    {
+     "n": 4,
+     "title": "Hike out",
+     "objective": "Return to the Bridge Creek trailhead",
+     "miles": 10,
+     "gainFt": 1700,
+     "note": "Finish descending to the valley floor and follow the North Fork Bridge Creek Trail and PCT back to Highway 20."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Valley bivy below the buttress",
+    "elev_ft": 5400,
+    "type": "bivy",
+    "role": "main",
+    "notes": "The classic first night, and it is earned: parties commonly take about eight hours from the trailhead, down the PCT to the North Fork Bridge Creek trail, then up past Grizzly Creek into slabs, brush and talus. The usual log over Grizzly Creek has broken and a replacement has been found roughly 200 ft south of the trail…"
+   },
+   {
+    "name": "Goode Glacier moraine",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": "The higher option, on the lateral moraine looking across at the seracs of the Goode Glacier, variously reported between about 6,400 and 7,000 ft. It shortens the climbing day considerably over the valley bivy and puts you in wildflower meadow with a view, at the cost of carrying the load higher on approach day."
+   },
+   {
+    "name": "Summit bivy",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "route",
+    "notes": "Parties who start from the valley often finish the buttress too late to descend and sleep on the summit itself. There is also a grassy ledge reported around 8,500 ft on the upper route that one party found softer and more comfortable than the top. Both are dry, exposed perches, so they only work in settled weather."
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "High Camp",
+    "elev": 6600,
+    "distMi": 15
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Valley bivy below the buttress",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Classic first night near 5,200 to 5,500 ft at the base of the cliffs below the glacier. A bench with room for a tent or two; the climb starts a short walk away."
+    },
+    {
+     "name": "Goode Glacier moraine",
+     "nights": [
+      1
+     ],
+     "role": "route",
+     "why": "Higher option that shortens the climbing day, but the carry up is rough and the ground is limited. Choose it for the earliest start."
+    },
+    {
+     "name": "Summit bivy",
+     "nights": [
+      2
+     ],
+     "role": "main",
+     "why": "The buttress takes about nine hours, so most parties top out late and sleep on the summit, then descend in daylight. Cold and exposed, with a few ledges."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Summit bivy is the main camp on night 2, not a route option; night 3 (the descent) has no camp that could be placed with an elevation, and parties differ on whether they camp or walk out.",
+   "sources": [
+    "https://stephabegg.com/?p=8941",
+    "https://lemkeclimbs.com/mount-goode-ne-buttress-and-storm-king",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2022-08-16.4035302077"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Northeast Face",
+    "id": "wa_goode_mountain_northeast_face",
+    "days": 3,
+    "day_titles": [
+     "Approach to high camp",
+     "Climb the Northeast Face, descend the Southwest Couloir",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Goode Glacier approach bivy, timbered knoll",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Upper bivy in the rock bands east of the buttress toe",
+      "role": "route",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Fireweed Camp, Bridge Creek / PCT",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "North Fork Camp, Bridge Creek / PCT junction",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Walker Park Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Grizzly Creek Camp",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Southwest Couloir",
+    "id": "wa_goode_mountain_southwest_couloir",
+    "days": 3,
+    "day_titles": [
+     "Approach to high camp",
+     "Summit day: Southwest Couloir",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "5,500 ft bivy below the slabs",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Goode Glacier toe",
+      "role": "route",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "5,200 ft camp to the west",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "West Tower ledge, upper mountain",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_storm_king_southwest_scramble",
+  "name": "Southwest Scramble",
+  "discipline": "scrambling",
+  "peak": "Storm King",
+  "area_id": "wa_storm_king",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_storm_king",
+  "trip_plan": {
+   "totalNote": "A 3-day, roughly 33-mile round-trip trip: two days of approach (boat/shuttle plus a strenuous climb to a ~7,400 ft high camp below Goode), a technical Class 3-4 scramble to the 8,565 ft summit, and a long descent all the way to the trailhead on day 3. Very fit, fast parties occasionally compress this to 2 days; less aggressive parties sometimes split the hike-out into a 4th day.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Boat + hike-in to Two Mile Camp",
+     "objective": "Reach Two Mile Camp on the Park Creek Pass Trail",
+     "miles": 9.5,
+     "gainFt": 1400,
+     "note": "Take the Lady of the Lake ferry (or Chelan Seaplanes) up Lake Chelan to Stehekin Landing, then the NPS shuttle bus 11 miles to High Bridge (not hiked). From High Bridge, follow the road/Old Wagon Trail bypass to Bridge Creek Camp, continue to Park Creek campground, then up the Park Creek Pass Trail to Two Mile Camp (~3…"
+    },
+    {
+     "n": 2,
+     "title": "Push to high basin camp below Storm King",
+     "objective": "Establish high camp in the basin below Goode/Storm King (~7,400-7,500 ft)",
+     "miles": 5,
+     "gainFt": 4100,
+     "note": "Continue up the Park Creek Pass Trail about 2 miles, then leave the trail around 4,100 ft at a large washout and climb diagonally climber's-left through heather, meadows and game trails. Terrain steepens and turns rocky near 6,500 ft; cairns then lead along a Class 2-3 climber's trail to the basin below Goode at 7,400 …"
+    },
+    {
+     "n": 3,
+     "title": "Summit day and full descent to trailhead",
+     "objective": "Climb Storm King, then break camp and hike all the way out",
+     "miles": 19,
+     "gainFt": 1200,
+     "note": "From high camp, cross the cirque beneath the west and east towers on very loose talus, staying right of the horn-shaped-rock gully at ~8,000 ft for the correct gully. A short Class 3 scramble to a notch, a 15 ft crack (Class 4/low 5th), and a final Class 3 pitch reach the summit. Fit parties reverse the route back to c…"
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Rib camp below Storm King/Goode basin",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": "Flat, grassy camp on a little rib just south of Storm King that trends NE/SW, with a nearby water source. It is reached by a mostly level traverse from the basin below Goode."
+   },
+   {
+    "name": "Neve Camp",
+    "elev_ft": 1350,
+    "type": "camp",
+    "role": "route",
+    "notes": "Under two miles from the Colonial Creek trailhead on flat valley trail, this is the camp that exists to absorb a late arrival rather than to stage a climb. Parties driving over from the west side after work can sleep here and still be at Junction by early afternoon the next day. It is deep forest with no views, and the…"
+   },
+   {
+    "name": "Junction Camp",
+    "elev_ft": 3200,
+    "type": "camp",
+    "role": "route",
+    "notes": "About ten miles in, this is where the trail finally gives something back after a long forest walk, with the Boston Glacier visible through a gap in the trees. It is the natural first or second night for parties heading to Mount Logan, and the standard stopping point on the way back out from a high camp. The trail to Fi…"
+   },
+   {
+    "name": "Skagit Queen Camp",
+    "elev_ft": 3093,
+    "type": "camp",
+    "role": "route",
+    "notes": "Roughly thirteen miles up the valley, reached after a steep mile of climbing through silver fir, and the last creekside camp before the trail commits to the headwaters. Remains of early twentieth-century mining work sit just beyond the camp. The bridge over Thunder Creek in this stretch was rebuilt in recent years, but…"
+   },
+   {
+    "name": "Thunder Basin Hiker Camp",
+    "elev_ft": 5108,
+    "type": "camp",
+    "role": "route",
+    "notes": "The staging camp for Booker, Storm King and Buckner from the west, and for parties continuing over the pass toward Stehekin. It sits in meadows and small trees with roughly a thousand feet of climbing still to reach the pass, and it is reliably buggy in warm weather. Because the pass is closed to camping, groups wantin…"
+   },
+   {
+    "name": "Five Mile Camp, Park Creek trail",
+    "elev_ft": 3921,
+    "type": "camp",
+    "role": "route",
+    "notes": "The eastern counterpart to Thunder Basin: the last practical night before crossing Park Creek Pass from the Stehekin side, and the staging point for Buckner and Booker approached from the east. The trail above climbs through hanging meadows to the pass with good views of Goode, Buckner and Booker on the way. Coming in …"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Neve Camp",
+    "elev": 1350,
+    "distMi": null
+   },
+   {
+    "name": "Skagit Queen Camp",
+    "elev": 3089,
+    "distMi": 13.8
+   },
+   {
+    "name": "Junction Camp",
+    "elev": 3200,
+    "distMi": 10
+   },
+   {
+    "name": "Five Mile Camp, Park Creek trail",
+    "elev": 3921,
+    "distMi": null
+   },
+   {
+    "name": "Thunder Basin Hiker Camp",
+    "elev": 5108,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Rib camp below Storm King/Goode basin",
+     "nights": [
+      2
+     ],
+     "role": "main",
+     "why": "Flat grassy rib near 7,400 ft just south of Storm King with water close. The summit cirque is right above, so the climb is one day from the tent."
+    },
+    {
+     "name": "Neve Camp",
+     "nights": [],
+     "role": "route",
+     "why": "Low forest camp near the Thunder Creek trailhead on the west-side approach. Not on this Stehekin boat-and-bus plan."
+    },
+    {
+     "name": "Junction Camp",
+     "nights": [],
+     "role": "route",
+     "why": "Thunder Creek trail camp ten miles in on the west-side approach over Park Creek Pass. Far from this plan's route."
+    },
+    {
+     "name": "Skagit Queen Camp",
+     "nights": [],
+     "role": "route",
+     "why": "Last creekside camp on the Thunder Creek side before the headwaters. West-side approach only; not used on this plan."
+    },
+    {
+     "name": "Thunder Basin Hiker Camp",
+     "nights": [],
+     "role": "route",
+     "why": "Meadow camp on the west side of Park Creek Pass, a staging point for the neighbouring peaks. Not on the Stehekin approach."
+    },
+    {
+     "name": "Five Mile Camp, Park Creek trail",
+     "nights": [],
+     "role": "route",
+     "why": "Creekside Park Creek camp set aside for stock. It lies below the plan's first stop, so it is only a fallback."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Night 1 (the plan's Two Mile Camp) could not be confirmed or given an elevation; the only party that reached the high rib did so in one long day, so nights are unconfirmed.",
+   "sources": [
+    "https://lemkeclimbs.com/mount-goode-ne-buttress-and-storm-king",
+    "https://www.nps.gov/noca/planyourvisit/thunder-creek-trail.htm"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Northwest Route",
+    "id": "wa_booker_mountain_northwest_route",
+    "days": 3,
+    "day_titles": [
+     "Backpack up Thunder Creek",
+     "Scramble Booker via the col",
+     "Hike out or continue the traverse"
+    ],
+    "camps": [
+     {
+      "name": "Thunder Basin Hiker Camp",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Neve Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Junction Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Skagit Queen Camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Five Mile Camp, Park Creek trail",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_trapper_mountain_south_slopes",
+  "name": "South Slopes",
+  "discipline": "scrambling",
+  "peak": "Trapper Mountain",
+  "area_id": "wa_trapper_mountain",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_trapper_mountain",
+  "trip_plan": {
+   "totalNote": "A remote 3-day trip (~19 mi, ~6,500 ft round-trip gain) built around a genuine off-trail bushwhack to Trapper Lake — not a car-to-car outing.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach via Cascade Pass to Trapper Lake camp",
+     "objective": "Reach a basin camp near Trapper Lake",
+     "miles": 7,
+     "gainFt": 1800,
+     "note": "Start on the maintained Cascade Pass Trail, then continue past the pass toward Pelton Basin before dropping off-trail into the Trapper Lake basin. The final descent to the lake is an unmaintained fisherman's path that loses itself quickly and turns into a steep, brushy bushwhack, so budget extra time and daylight for r…"
+    },
+    {
+     "n": 2,
+     "title": "South Slopes summit push",
+     "objective": "Climb Trapper Mountain (7,530 ft) via the South Slopes and return to camp",
+     "miles": 4,
+     "gainFt": 3400,
+     "note": "From the lake camp, work up open slopes and heather/talus benches on the mountain's south side to the summit, then reverse the same line. This is the standard non-technical line up the peak (no pitches), but expect loose rock and possible lingering snow patches depending on season."
+    },
+    {
+     "n": 3,
+     "title": "Hike out",
+     "objective": "Return to the Cascade River Road trailhead",
+     "miles": 8,
+     "gainFt": 1250,
+     "note": "Reverse the bushwhack back up out of the Trapper Lake basin to the Pelton Basin area, rejoin the Cascade Pass Trail, and hike out over the pass to the trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Trapper Lake",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": ""
+   },
+   {
+    "name": "Cottonwood Camp",
+    "elev_ft": 2776,
+    "type": "camp",
+    "role": "route",
+    "notes": "The eastern gateway to the basin, at the end of what used to be the upper Stehekin Valley road. It has a privy, fire rings, picnic table and bear boxes, though the boxes are set well back from the cooking area. Access is the thing to plan around: the road washed out for the last time in 2003 and the Stehekin shuttle no…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Cottonwood Camp",
+    "elev": 2776,
+    "distMi": null
+   },
+   {
+    "name": "Trapper Lake",
+    "elev": 4284,
+    "distMi": 7.5
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Trapper Lake",
+     "nights": [
+      1,
+      2
+     ],
+     "role": "main",
+     "why": "Lake water at the foot of the south slopes. The cost is a brushy off-trail descent from the Pelton Basin side, so day one is mostly spent reaching it."
+    },
+    {
+     "name": "Cottonwood Camp",
+     "nights": [],
+     "role": "route",
+     "why": "Camp at the end of the old upper Stehekin road on the east side. It is for a different approach and is not slept at on the Cascade Pass plan."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "No trip report found that names where parties sleep for a South Slopes climb; the camp comes from the plan.",
+   "sources": [
+    "https://adminonly.wta.org/go-hiking/trip-reports/trip_report.2024-03-11.2795822533"
+   ]
+  },
+  "settled_neighbours": []
+ },
+ {
+  "id": "wa_davis_peak_nc_north_face",
+  "name": "Northeast Face Couloir",
+  "discipline": "alpine",
+  "peak": "Davis Peak",
+  "area_id": "wa_davis_peak_nc",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_davis_peak_nc",
+  "trip_plan": {
+   "totalNote": "Day one bushwhacks from Diablo up the Stetattle Creek side to a bivy at the toe of the glacier; day two climbs the north face couloir and descends 6,000 ft down the south side to the Gorge Creek bridge.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Stetattle Creek to the glacier toe bivy",
+     "objective": "Bivouac at the toe of the glacier",
+     "miles": null,
+     "gainFt": null,
+     "note": "Leave at first light, hike the Stetattle Creek trail about 2 miles, and drop 200 ft to ford the creek opposite Davis. Bushwhack and scramble the 3rd/4th-class rib, roping up for the slabby sections, through slide alder to a bivouac on flat snow at the toe of the glacier at 4,000 ft, which has running water. Expect to a…"
+    },
+    {
+     "n": 2,
+     "title": "Climb the face and descend the south side",
+     "objective": "Climb the north face and descend to SR 20",
+     "miles": null,
+     "gainFt": 3050,
+     "note": "Go up the glacier at first light, gear up at the bergschrund, and climb the lower band, the snowfield, the crux pitches and the upper couloir to the summit ridge near 6,700 ft; tag the summit if there is time. Rappel from the top of the couloir onto the southeast ridge and commit to the full 6,000 ft south-side descent…"
+    }
+   ]
+  },
+  "camps_on_file": [],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [],
+   "new_camps": [
+    {
+     "name": "Glacier toe bivy, Davis Peak north face",
+     "elev_ft": 4000,
+     "type": "bivy",
+     "role": "main",
+     "nights": [
+      1
+     ],
+     "why": "Flat snow at the toe of the glacier with running water, an hour below the bergschrund. Cold, and the day in is a long bushwhack from the Stetattle Creek ford.",
+     "water": "Running water at the bivy.",
+     "capacity": "",
+     "permit": "",
+     "notes": "Reached by fording Stetattle Creek and scrambling a rib through slide alder. A winter party kicked out bivy sites on the snow."
+    }
+   ],
+   "confidence": "low",
+   "plan_conflict": null,
+   "sources": [
+    "https://www.ademiller.com/climbing/gallery/cascades/davis_2005/index.htm",
+    "https://cascadeclimbers.com/forum/topic/32306-tr-davis-peak-ne-face-couloir-3122005"
+   ]
+  },
+  "settled_neighbours": []
+ },
+ {
+  "id": "wa_indian_mountain_baker_scramble",
+  "name": "Indian Mountain Scramble",
+  "discipline": "mountaineering",
+  "peak": "Indian Mountain",
+  "area_id": "wa_indian_mountain_baker",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_indian_mountain_baker",
+  "trip_plan": {
+   "totalNote": "A 3-day, roughly 32-mile round-trip backpack via Hannegan Pass and the Chilliwack River/Brush Creek corridor to a high camp, followed by a steep, off-trail class 2 scramble (about 3,600 ft of gain in roughly a mile) to the 7,133 ft summit.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to Graybeal Camp",
+     "objective": "Backpack in via Hannegan Pass and the Chilliwack River/Brush Creek corridor",
+     "miles": 14,
+     "gainFt": 2800,
+     "note": "Start at the Hannegan Pass Trailhead, climb to Hannegan Pass, then drop into the Chilliwack River valley on the Chilliwack River Trail. At the Brush Creek Trail junction, turn up Brush Creek to Graybeal Camp, the closest established backcountry camp to Indian Mountain's western slopes."
+    },
+    {
+     "n": 2,
+     "title": "Summit day: Indian Mountain",
+     "objective": "Climb the class 2 scramble route to the 7,133 ft summit and return to camp",
+     "miles": 4,
+     "gainFt": 3600,
+     "note": "There is no maintained trail above Graybeal Camp — parties leave the Brush Creek Trail and climb cross-country up open slopes toward Indian Mountain's northwest side. The peak rises roughly 3,600+ ft above the valley in about a mile, so the terrain is steep heather, scree, and short loose rock steps requiring careful r…"
+    },
+    {
+     "n": 3,
+     "title": "Hike out",
+     "objective": "Return to the Hannegan Pass Trailhead",
+     "miles": 14,
+     "gainFt": 2200,
+     "note": "Retrace the Brush Creek and Chilliwack River trails back up over Hannegan Pass to the trailhead. Pack is lighter with food consumed, but the climb back over Hannegan Pass at the end of a long trip makes for a full day."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Graybeal Camp",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": ""
+   },
+   {
+    "name": "Hannegan Camp, below Hannegan Pass",
+    "elev_ft": 4663,
+    "type": "camp",
+    "role": "route",
+    "notes": "The obvious staging camp for a party that drives up Ruth Creek late and wants the pass behind them early. Because it sits on the forest side of the divide, the paperwork is entirely different from everything down the far side — parking pass only, no Marblemount errand. Road conditions on FS 32 have been unreliable in r…"
+   },
+   {
+    "name": "Boundary Camp",
+    "elev_ft": 4400,
+    "type": "camp",
+    "role": "route",
+    "notes": "Boundary sits just over Hannegan Pass at the line where Forest Service ground becomes national park, which is exactly why it trips people up: you park under a Northwest Forest Pass and then sleep under an NPS permit. With only three sites it books out on summer weekends, and a party arriving without a reservation has n…"
+   },
+   {
+    "name": "US Cabin Camp, Chilliwack River",
+    "elev_ft": 2608,
+    "type": "camp",
+    "role": "route",
+    "notes": "A deep-forest valley camp rather than a climbing bivy, and its value is positional — it is roughly where a party bound for Bear Mountain or the peaks further up the drainage stops before leaving the trail. The lack of a food locker is worth planning around, because the neighbouring camps have them and it is easy to ass…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "US Cabin Camp, Chilliwack River",
+    "elev": 2608,
+    "distMi": null
+   },
+   {
+    "name": "Boundary Camp",
+    "elev": 4410,
+    "distMi": 5.2
+   },
+   {
+    "name": "Graybeal Camp",
+    "elev": 3139,
+    "distMi": 13.1
+   },
+   {
+    "name": "Hannegan Camp, below Hannegan Pass",
+    "elev": 4663,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Graybeal Camp",
+     "nights": [
+      1,
+      2
+     ],
+     "role": "main",
+     "why": "Closest established camp to Indian Mountain, up Brush Creek. The summit day starts and ends here, so one tent serves both nights. Often dry; fill bottles before arriving."
+    },
+    {
+     "name": "Hannegan Camp, below Hannegan Pass",
+     "nights": [],
+     "role": "route",
+     "why": "Staging camp on the forest side of the pass for a late arrival. It leaves a much longer second day to the Brush Creek camp."
+    },
+    {
+     "name": "Boundary Camp",
+     "nights": [],
+     "role": "route",
+     "why": "A few sites just over Hannegan Pass in the park, needing a park permit. It shortens day two but is not a base for the summit."
+    },
+    {
+     "name": "US Cabin Camp, Chilliwack River",
+     "nights": [],
+     "role": "route",
+     "why": "Deep-forest valley camp on the Chilliwack, a stop for parties heading to peaks further up the drainage. Short of Brush Creek."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "No trip report found that names where parties sleep for Indian Mountain; the camp comes from the plan.",
+   "sources": [
+    "https://adminonly.wta.org/go-hiking/hikes/brush-creek"
+   ]
+  },
+  "settled_neighbours": []
+ },
+ {
+  "id": "wa_mount_despair_east_route",
+  "name": "East Route / Standard",
+  "discipline": "alpine",
+  "peak": "Mount Despair",
+  "area_id": "wa_mount_despair",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_mount_despair",
+  "trip_plan": {
+   "totalNote": "A real 3-day backpack for most parties: ~24 miles round trip with roughly 10,000-12,000 ft of cumulative gain/loss, capped by a brutal 15-18 hr camp-to-camp summit day; very fit/experienced parties have compressed it to 2 days.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Bushwhack to Thornton Pass camp",
+     "objective": "Reach a benched camp on the Thornton Ridge crest",
+     "miles": 5,
+     "gainFt": 3550,
+     "note": "An easy mile of trail to Thornton Creek gives way to a steep, brushy bushwhack through cliff bands and dense cedar thickets to a rocky shoulder at ~5,300 ft. Parties typically push on to flat benches on the Thornton Pass crest for camp, arriving in the evening after a long, hot day."
+    },
+    {
+     "n": 2,
+     "title": "Long summit push via Triumph Pass and Despair Lakes",
+     "objective": "Climb the SE Face to the summit and return to camp",
+     "miles": 14,
+     "gainFt": 8450,
+     "note": "A grueling camp-to-camp day: descend heather and brush toward Triumph Pass, drop to the Despair Lakes basin, then climb heathery ridge and talus to a cliff band below the SE Face, finishing with roped pitches to the summit. The return retraces the whole route, often finishing well after dark."
+    },
+    {
+     "n": 3,
+     "title": "Hike out",
+     "objective": "Break camp and descend to the trailhead",
+     "miles": 5,
+     "gainFt": 0,
+     "note": "Pack up camp and reverse the Thornton Ridge descent and brushy creek bushwhack back to the trailhead, often in low clouds or light rain. Many parties stop to rest at the lowest Thornton Lake on the way down."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Thornton Pass (camp knob)",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": ""
+   },
+   {
+    "name": "Upper Despair Lake",
+    "elev_ft": 5100,
+    "type": null,
+    "role": "route",
+    "notes": "Not a documented camp — reports use it as a rest and water stop on the long traverse to the peak, and no established sites are described there. It is the last reliable water before the cliff band below the southeast face, and worth knowing about as an emergency stopping point if a party is benighted on the traverse rat…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Thornton Pass (camp knob)",
+    "elev": 6050,
+    "distMi": null
+   },
+   {
+    "name": "Upper Despair Lake",
+    "elev": 5100,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Thornton Pass (camp knob)",
+     "nights": [
+      1,
+      2
+     ],
+     "role": "main",
+     "why": "Benched ground on the Thornton Ridge crest after the long brushy climb. The camp-to-camp summit day starts and ends here."
+    },
+    {
+     "name": "Upper Despair Lake",
+     "nights": [],
+     "role": "route",
+     "why": "Not a documented camp. It is the last reliable water before the cliff band, and an emergency stop if the long day runs dark."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "One report of the approach camps at Triumph Pass instead of Thornton Pass; no report confirms where Despair parties on this plan sleep.",
+   "sources": [
+    "https://turns-all-year.com/trip-reports/mt-despair-south-face-triumph-environs"
+   ]
+  },
+  "settled_neighbours": []
+ }
+]
