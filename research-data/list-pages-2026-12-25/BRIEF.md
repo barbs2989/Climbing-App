@@ -99,3 +99,27 @@ California 14ers, New England 4000-Footers, Desert Towers, 10 a file). Write
 - Use WebSearch and WebFetch only. Do NOT run node, npm or any script, and do not read the
   database. Write only your one batch file.
 - Report back in under 150 words: routes filled, sections filled, sections skipped and why.
+
+## Round 5 additions (2026-12-25, Sierra Peaks Section and the routes earlier rounds returned empty)
+
+Worklists: `ctx-sps/ctx-NN.json` (Sierra Peaks Section, 10 a file) and `ctx-retry/ctx-NN.json`. Write
+`batch-sps-NN.json` / `batch-retry-NN.json` in THIS folder.
+
+- SummitPost refuses scripted reads and is NOT to be read another way. Do not try it at all.
+- Publishers to try for a Sierra summit, several before skipping a section: the Sierra Club's Sierra
+  Peaks Section pages and its archived trip write-ups (sierraclub.org/angeles/sierra-peaks,
+  the Sierra Echo), peakbagger.com, climber.org, hikingproject.com, alltrails-style trail pages,
+  park and forest pages (nps.gov/seki, nps.gov/yose, fs.usda.gov/inyo, /sierra, /sequoia),
+  Mountain Project, Wikipedia, guide-service pages, and club or personal peak guides.
+- Most SPS routes are class 1-3 scrambles from a trailhead or a backcountry camp. `approach` names
+  the trailhead and its road, the trail, the pass or lake where the party leaves the trail, and
+  where the climbing begins. `descent_text` is how a party gets down (usually the way it came; say
+  what matters on the way down). `season` only when a page fixes the months for this peak or its
+  trailhead road. `gain_ft` / `dist_km` are trailhead to summit, ONE WAY for distance, for the
+  row's own line, with ledger evidence.
+- A hazard is one a page states for this peak or route (loose class 3 in the summit chute, a
+  snowfield on the north side into July, a stream ford in early season). No generic filler.
+- If the row's `name` is a different line from the one the pages describe, research the row's own
+  line; if no page covers it, skip the route and say so in `review.notes`.
+- A personal trip write-up may supply a fact (the gully used, where the trail is left) but never a
+  season, and a gain or distance from one outing is `single-source`, `unconfirmed`.

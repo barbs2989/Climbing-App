@@ -1,0 +1,385 @@
+[
+ {
+  "list": "sps",
+  "peak": "Cartago Peak",
+  "fill": [
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_cartago_peak_standard_route",
+   "area_id": "ca_cartago_peak",
+   "name": "Standard route",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "Cartago Peak rises from the desert near the town of Cartago on the east side of the southern Sierra, and the standard climb is a steep, sandy slog of more than 6,000 feet in about five miles. The way is mostly class 2, up an old track, past two rock bands and onto a ridge. The true summit is the southernmost pinnacle at the southeast end of the summit plateau, finished with a few class 3 blocks.",
+   "description": "Class 2 to the summit block, which is Class 3.",
+   "approach": "Turn off US 395 near the north end of Cartago onto an unsigned dirt road, cross the aqueduct and follow the aqueduct road south to a steep spur that ends at a wilderness boundary post near 4,000 feet. Parking at the post is tight; leaving the car on the aqueduct road adds about a quarter mile and 200 feet. Climb the wide old track and sandy slope to a first rock band, pass the second band, then reach the ridge near the saddle west of the 9,921-foot bump and continue to the plateau and the southeast pinnacle.",
+   "descent_text": "A faster, gentler way down avoids the rock bands: from the large meadow east of the 9,921-foot bump, drop into the unnamed canyon that runs east to the aqueduct. It has little brush and easy sandy footing for plunge-stepping, and returns you to the car area in a few hours. Otherwise retrace the ascent and take care at the cliff bands.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Sandy slopes with poor footing and slipping for 2,000 feet or more",
+    "Two cliff bands low on the route with dense brush on the south side",
+    "Heat and swarming gnats on the lower desert face in spring",
+    "Snowbanks near 9,200 feet into late spring",
+    "Finding the true summit on the plateau, where several pinnacles look alike"
+   ],
+   "gain_ft": 6350,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.3245,
+    "lng": -118.102,
+    "name": "Cartago Peak",
+    "elevation_ft": 10480
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Muah Mountain",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_muah_mountain_via_mulkey_pass",
+   "area_id": "ca_muah_mountain",
+   "name": "Via Mulkey Pass",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "From Mulkey Pass, follow the crest trail before a cross-country climb through foxtail pines and talus to the summit rocks.",
+   "description": "From Horseshoe Meadow climb to Mulkey Pass, then follow the crest trail south and leave it for a cross-country climb through foxtail pines and talus to the summit rocks. About 12 miles round trip with roughly 2,900 ft of gain.",
+   "approach": "Start from the Horseshoe Meadow trailhead above Lone Pine, where there are pit toilets, and walk the trail past a corral and through the meadows to Mulkey Pass, about 1.8 miles and 550 feet up. Drop roughly 700 feet toward the Diaz Creek drainage, cross the creek, and take the turnoff onto a cattle trail and then a use trail that follows the drainage between Muah Mountain and Peak 10,472. Follow cattle trails to the saddle between those two peaks.",
+   "descent_text": "Retrace the route. From the summit a direct line down the sandy slopes toward Diaz Creek is quick, then climb back out of the drainage to Mulkey Pass and follow the trail down to the Horseshoe Meadow parking area. Expect to regain the 700 feet lost on the way in.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "The 700-foot drop to Diaz Creek has to be climbed again at the end of the day",
+    "The summit is a narrow north-south fin of rocks with a false summit that is skirted to the south",
+    "Navigation relies on cattle and use trails and cross-country travel in foxtail pine forest",
+    "Cattle graze around the creek and can be startled"
+   ],
+   "gain_ft": 2850,
+   "dist_km": 9.74,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.4005,
+    "lng": -118.1251,
+    "name": "Muah Mountain",
+    "elevation_ft": 11016
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Cirque Peak",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_north_ridge_5",
+   "area_id": "ca_cirque_peak",
+   "name": "North Ridge",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "Cirque Peak is a broad 12,900-foot summit on the Sierra crest above Cottonwood Lakes, climbed more as a long hike than a scramble. From New Army Pass the north ridge is followed south over trail-less sand and rock past a series of false summits to the true top, a rise of about 600 feet in roughly two miles. A few short third-class bits are possible if the crest is hugged; keeping west of it is easier.",
+   "description": null,
+   "approach": "Drive Horseshoe Meadow Road about 20 miles above Lone Pine to the Cottonwood Lakes trailhead. Hike the Cottonwood Lakes trail about 7.5 miles to New Army Pass at around 12,300 feet, the steepest part being the switchbacks just below the pass. From the pass go west across trail-less rock and sand, then follow the ridge as it turns south, staying just west of the crest, and pass under the false summits to the highest point.",
+   "descent_text": "Return by the same ridge to New Army Pass and down the Cottonwood Lakes trail. A shorter alternative is to drop the south slope, which is much easier going down than up, to Cirque Lake, circle its north side and pick up the faint Old Cottonwood Creek trail back toward the trailhead.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Several false summits and trail-less terrain make the route-finding on the ridge easy to get wrong",
+    "Loose gravel and a slow boulder field if the Cirque Lake side is used",
+    "The Old Cottonwood Creek trail fades out near Cirque Lake and is hard to find",
+    "A long, strenuous day at 12,000 feet with exposure to wind and afternoon weather"
+   ],
+   "gain_ft": 2900,
+   "dist_km": 15.29,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Cottonwood Lakes Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "New Army Pass",
+     "type": "Junction",
+     "elev": 12300,
+     "distMi": 7.5
+    }
+   ],
+   "areas": {
+    "lat": 36.47693,
+    "lng": -118.23708,
+    "name": "Cirque Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Guyot",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_guyot_guyot_pass_route",
+   "area_id": "ca_mount_guyot",
+   "name": "Guyot Pass Route",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "From Guyot Pass, climb sandy slopes to the broad summit plateau and scramble a short blocky finish.",
+   "description": "Reach the Pacific Crest Trail near Guyot Pass from Horseshoe Meadow, then climb the sandy slopes to the broad summit plateau. A short blocky summit block needs a few scrambling moves.",
+   "approach": "Cross Rock Creek and climb steadily about 2.8 miles (1,370 feet) to Guyot Pass, then follow the ridge over easy ground to the summit.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 4760,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.509,
+    "lng": -118.3626,
+    "name": "Mount Guyot",
+    "elevation_ft": 12300
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Joe Devel Peak",
+  "fill": [
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_joe_devel_peak_standard_route",
+   "area_id": "ca_joe_devel_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "An easy ascent with no technical moves: sandy slopes on the southwest side lead to the top, and the mountain can be climbed from almost any direction. It is the southernmost peak over 13,000 feet in the range.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 5285,
+   "dist_km": null,
+   "high_point_ft": 13325,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.5153,
+    "lng": -118.2967,
+    "name": "Joe Devel Peak",
+    "elevation_ft": 13327
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Pickering",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_mount_pickering_standard_route",
+   "area_id": "ca_mount_pickering",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Mount Pickering is a 13,400-foot peak above Miter Basin in Sequoia National Park, reached from Sky Blue Lake by a steep class 2 climb. The route follows a depression between Pickering and Mount Newcomb to a saddle left of the summit, then boulders to the top. The summit climb is short, but the miles in from the trailhead make it a multi-day or very long trip.",
+   "description": null,
+   "approach": "From the Cottonwood Lakes trailhead on Horseshoe Meadow Road, follow the New Army Pass trail to Lower Soldier Lake on Rock Creek, then continue up Miter Basin to Sky Blue Lake at about 11,550 feet. Follow the creek to the back of the lake, cross to the depression between Pickering and Newcomb, climb about 1,500 feet of steep slope to the saddle left of the summit, and finish up about 500 feet of boulders.",
+   "descent_text": "Go back down the way you came to Sky Blue Lake and Soldier Lake. A direct sand chute between Pickering and Newcomb is a quick way down. Avoid the southeast ridge toward Primrose Lake, which is harder than its class 2 rating suggests.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose gravel and lingering snow patches on the steep slope to the saddle",
+    "Large boulders near the top slow the final stretch",
+    "A tall waterfall near Sky Blue Lake means staying on the west side to avoid cliffs",
+    "The southeast ridge toward Primrose Lake has class 3 and some class 4 moves"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.527,
+    "lng": -118.2911,
+    "name": "Mount Pickering",
+    "elevation_ft": 13474
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Chamberlin",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_asleep_at_the_wheel_2",
+   "area_id": "ca_mt_chamberlin",
+   "name": "Asleep at the Wheel",
+   "grade": "5.12-",
+   "discipline": "alpine",
+   "overview": "A long Sierra crack route up the central buttress. Pitch 0 scrambles filthy third-class ledges up to an alcove at the buttress's left end. Pitches 1 and 2 (5.11) work cracks, a finger corner and roof, then a hand traverse under a roof and a chimney. Pitch 3 (5.10) climbs thin cracks to the route's big corner facing right. Pitch 4 (5.11 PG13) has poor rock and a separated column. Pitch 5 (5.11 R) has sparse gear and runouts. Pitch 6 (5.10) is knobby; pitch 7 (5.12-) stems and chimneys to a roof. The upper pitches may be off route.",
+   "description": null,
+   "approach": "Every approach is long and needs a Mount Whitney Zone permit. The shortest, about 12 miles, takes the Whitney Trail to Trail Crest, then drops cross-country down scree into the Crabtree basin. A longer version of about 17 miles and 5,000 feet of gain follows the John Muir Trail past Guitar Lake and leaves it at the Crabtree Ranger Station for a rougher trail into the Crabtree Lakes basin. The route starts up the left side of the central buttress on the north face, through dirty third-class ledges to an alcove.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Poor rock on the upper pitches, especially pitch 4, with loose knobs and flakes",
+    "Sparse gear and long runouts on pitch 5 and again higher",
+    "Dirty ledges on the opening scramble",
+    "Shifting scree on the cross-country approach and a dangerous gully near the Trail Crest talus"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.53777,
+    "lng": -118.31063,
+    "name": "Mt. Chamberlin",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Newcomb",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_mount_newcomb_southwest_slope",
+   "area_id": "ca_mount_newcomb",
+   "name": "Southwest Slope",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Mount Newcomb is a 13,400-foot peak above the Crabtree Lakes on the Sierra crest, and its southwest slope is the easy side: sandy slopes and stable class 2 rock lead to the summit plateau. The ridge approach from Crabtree Pass is harder and slower, with class 3 sections. Most climbers take the Perrin Creek side or the Whitney Portal route over Discovery Pass.",
+   "description": "The easy side is the southwest slope above the Crabtree Lakes. A common long approach crosses Discovery Pass and Crabtree Pass; the ridge from Crabtree Pass is slower and reaches class 3.",
+   "approach": "From the Whitney Portal side, climb the Whitney Trail past Trail Camp and the switchbacks, scramble over boulders to Discovery Pass, drop about 1,000 feet into the Crabtree drainage and climb to Crabtree Pass; the ridge from there is slower than it looks and reaches class 3. From the Cottonwood Lakes side, cross Old Army Pass to Rock Creek, find the obscure start of Perrin Creek, camp at the first lake of the upper basin, and cross a sand traverse to stable class 2 rock leading up to the plateau.",
+   "descent_text": "Come down the southwest slope, an easy class 2 descent at a modest angle, or use the second-class chute on the east side that reaches the southwest corner of the summit plateau. From there return to Perrin Creek or Crabtree Pass and your approach route.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "The ridge between Crabtree Pass and the summit is class 3 and costs far more time than the map suggests",
+    "Loose sand chutes on the upper slopes",
+    "Boulder field in lower Perrin Creek and a hard-to-find start",
+    "Perrin Creek holds little water until just below the lake basin; carry water"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.54,
+    "lng": -118.2934,
+    "name": "Mount Newcomb",
+    "elevation_ft": 13422
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Hitchcock",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_the_starlight_dihedral",
+   "area_id": "ca_mt_hitchcock",
+   "name": "The Starlight Dihedral",
+   "grade": "5.11",
+   "discipline": "alpine",
+   "overview": "Eleven pitches, 5.7 to 5.11, up a giant dihedral on a buttress. Early-season snow can cover the scramble to the base. A slab holding a 5.7 RX stretch and one 5.9+ move connects to the corner. Within the upper corner come fist-to-finger jamming, then 5.11 overhangs, then a 5.9R offwidth (the biggest cam removes the R). After the 5th class, unrope and walk off right, skipping the final tower, whose rock looked poor.",
+   "description": null,
+   "approach": "The line is on the long northeast face of Mount Hitchcock in Sequoia National Park. The first-ascent party hiked over the Whitney-Russell col and camped at a small tarn roughly 500 feet below Arctic Lake before walking to the base. From Whitney Portal the longer route of about 17 miles via the John Muir Trail past Guitar Lake and the Crabtree Ranger Station is the usual way to reach the Hitchcock buttresses, and a Mount Whitney Zone permit is needed.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "The moderate slab linking the lower dihedrals to the upper corner is very run-out",
+    "Snow can cover the scramble to the base early in the season",
+    "A 5.9 offwidth in the upper corner and 5.11 overhangs make the route hard to retreat from",
+    "Remote location with a long approach and no easy escape"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.55876,
+    "lng": -118.31358,
+    "name": "Mt. Hitchcock",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Corcoran",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_corcoran_standard_route",
+   "area_id": "ca_mount_corcoran",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 7155,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.5386,
+    "lng": -118.2505,
+    "name": "Mount Corcoran",
+    "elevation_ft": 13714
+   }
+  }
+ }
+]

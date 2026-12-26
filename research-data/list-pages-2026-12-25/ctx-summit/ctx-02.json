@@ -1,0 +1,330 @@
+[
+ {
+  "list": "sps",
+  "peak": "Temple Crag",
+  "fill": [
+   "descent",
+   "gain",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mendenhall_couloir",
+   "area_id": "ca_temple_crag",
+   "name": "Mendenhall Couloir",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "Mendenhall Couloir is a fourth-class alpine route on Temple Crag. From Glacier Lodge, follow the North Fork Big Pine Creek trail past First Lake, then approach the first chute left of the Dark Star buttresses. It holds steep snow low down and is typically climbed in late May or early June; the crux is a narrow slot choked with chockstones.",
+   "description": null,
+   "approach": "Start at the Glacier Lodge trailhead at the end of Crocker Street west of Big Pine, and follow the North Fork of Big Pine Creek trail past First Lake. Leave the trail near Second Lake or Third Lake and go to the foot of the crag. The couloir is the first chute left of the Dark Star buttresses on the northeast face; it holds steep snow low down and is typically climbed in late May or early June.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 12975,
+   "waypoints": [
+    {
+     "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Second Lake",
+     "type": "Water",
+     "distMi": 4.3
+    }
+   ],
+   "areas": {
+    "lat": 37.1096,
+    "lng": -118.491,
+    "name": "Temple Crag",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Goode",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_north_buttress_2",
+   "area_id": "ca_mt_goode",
+   "name": "North Buttress",
+   "grade": "5.9+",
+   "discipline": "alpine",
+   "overview": "Seven pitches work with a 60m rope, or 8-9 shorter ones. Reach a ledge by scrambling up and left over fourth-class slab, beneath a corner whose right wall holds a crack for thin hands, and rope up. P1 190' (5.8): open book, then a second corner holding a fist crack. Pitch 2, 185' (5.9): traverse left, sparse gear, crux downward across the chimney. P3 70': loose easy 5th. P4 185' (5.9): finger-crack corner, then hand crack or chimney. Pitch 5, 190': easy fifth-class ground. P6 80' (5.7): hand crack, tunnel south. P7 110' (5.8): offwidth, ridge, mantel to the summit. Bail slings of mixed quality exist. Rappel the route, never the south gully, which funnels rockfall.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "The opening pitch is somewhat loose."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13085,
+   "waypoints": [
+    {
+     "name": "South Lake Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Long Lake (inlet)",
+     "type": "Water",
+     "distMi": 2.5
+    }
+   ],
+   "areas": {
+    "lat": 37.1231,
+    "lng": -118.568,
+    "name": "Mt. Goode",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Lamarck",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_lamarck_standard_route",
+   "area_id": "ca_mount_lamarck",
+   "name": "Standard route",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 4155,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "North Lake",
+     "type": "Trailhead",
+     "elev": 9356,
+     "distMi": 0
+    },
+    {
+     "name": "Lower Lamarck Lake",
+     "type": "Water",
+     "elev": 10662,
+     "distMi": 2.2
+    },
+    {
+     "name": "Upper Lamarck Lake",
+     "type": "Water",
+     "elev": 10918,
+     "distMi": 2.9
+    }
+   ],
+   "areas": {
+    "lat": 37.19483,
+    "lng": -118.6703,
+    "name": "Mount Lamarck",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Seven Gables",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_east_buttress_3",
+   "area_id": "ca_seven_gables",
+   "name": "East Buttress",
+   "grade": "5.9+",
+   "discipline": "alpine",
+   "overview": "Ten pitches of mostly moderate climbing with some steeper crack cruxes, on generally good rock. Pitch 1 is an approach pitch (5.6, 30m) up a dike. Pitches 2-4 run 5.7 to 5.8 up flakes, corners and a V groove to the crest. Pitches 5 and 6 (both 5.9+) are steep cracks. Pitches 7 and 8 get past a small tower on loose ground. Pitch 9 (5.8) is a corner by the prow; pitch 10 (5.7) traverses left to the top.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.31155,
+    "lng": -118.83383,
+    "name": "Seven Gables",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Merriam Peak",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_the_flying_buttress",
+   "area_id": "ca_merriam_peak",
+   "name": "The Flying Buttress",
+   "grade": "5.11b",
+   "discipline": "alpine",
+   "overview": "A steep, improbable line up Merriam's North Buttress. A single approach pitch starts it, with a loose balanced block sitting by its ledge; four stunning crack pitches then lead back to the North Buttress line. A piton marks the seam; a 4\" roof crack tapers to 1\"; a brittle flake system turns into thin finger cracks; on a face, gear is barely sufficient. Loose blocks cover a later ledge. Two offwidths blend into that line, and a traverse under the huge summit block reaches the ridge. Roughly 500' of ground, where moves now and then reach 5.5, remain to the genuine top.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.3088,
+    "lng": -118.7651,
+    "name": "Merriam Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Royce Peak",
+  "fill": [
+   "description",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_royce_peak_ne_face",
+   "area_id": "ca_royce_peak",
+   "name": "NE Face",
+   "grade": "5.6",
+   "discipline": "alpine",
+   "overview": "Difficulties perhaps reach 5.6 on this NE-aspect face of Royce. About 500 feet of mostly good rock follows the biggest crack system, and the way in crosses snow or talus.",
+   "description": null,
+   "approach": "From the Pine Creek trailhead, follow the trail past Pine Lake and Upper Pine Lake to Honeymoon Lake, then continue to Granite Park. Above the lake, cut southwest cross-country up and over Royce Pass to reach the Royce Lakes basin. The route climbs the most unbroken face on the northeast side, above the largest Royce Lake, with a snow or talus approach to the base; the largest crack system is the line.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.31697,
+    "lng": -118.77074,
+    "name": "Royce Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ne4k",
+  "peak": "Mount Liberty",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "nh_mt_liberty_franconia_notch_liberty_spring_trail",
+   "area_id": "nh_mt_liberty_franconia_notch",
+   "name": "Liberty Spring Trail",
+   "grade": null,
+   "discipline": "mountaineering",
+   "overview": "Liberty Spring Trail is a walk-up route on Mt. Liberty, Franconia Notch.",
+   "description": "Climbs to Liberty Spring and the Franconia Ridge Trail, with a short last stretch to the summit. Starts at Lafayette Place, Franconia Notch.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.11619,
+    "lng": -71.64224,
+    "name": "Mt. Liberty, Franconia Notch",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ne4k",
+  "peak": "Bondcliff",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "nh_bondcliff_lincoln_woods_trail_and_bondcliff_trail",
+   "area_id": "nh_bondcliff",
+   "name": "Lincoln Woods Trail and Bondcliff Trail",
+   "grade": null,
+   "discipline": "mountaineering",
+   "overview": "Lincoln Woods Trail and Bondcliff Trail is a walk-up route in Bondcliff.",
+   "description": "A long approach through the Pemigewasset Wilderness to an open, exposed summit ridge. Starts at Lincoln Woods, Kancamagus Highway.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 44.14103,
+    "lng": -71.5405,
+    "name": "Bondcliff",
+    "elevation_ft": null
+   }
+  }
+ }
+]

@@ -1,0 +1,379 @@
+[
+ {
+  "list": "sps",
+  "peak": "Bear Creek Spire",
+  "fill": [
+   "description",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_north_arete_4",
+   "area_id": "ca_bear_creek_spire",
+   "name": "North Arete",
+   "grade": "5.8",
+   "discipline": "alpine",
+   "overview": null,
+   "description": null,
+   "approach": "From Mosquito Flat take the Morgan Pass trail to Long Lake, then the unmaintained trail to Dade Lake. Scramble talus and slabs up to the arete's toe, where a small glacier sits; a short slab then leads to the start.",
+   "descent_text": "From the summit boulder, walk about 100 feet north to a short Class 4 step and either rappel or downclimb it onto a sloping ramp. Loose sand and talus then lead down to the peak's northern shoulder. Finish by descending ledges and over a small glacier to reach Dade Lake.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13713,
+   "waypoints": [
+    {
+     "name": "Mosquito Flat Trailhead",
+     "type": "Trailhead",
+     "elev": 10224,
+     "distMi": 0
+    },
+    {
+     "name": "Bear Creek Spire",
+     "type": "Summit",
+     "elev": 13720,
+     "distMi": 6.1
+    }
+   ],
+   "areas": {
+    "lat": 37.3681,
+    "lng": -118.767,
+    "name": "Bear Creek Spire",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Dade",
+  "fill": [
+   "description",
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_north_face_18",
+   "area_id": "ca_mount_dade",
+   "name": "North Face",
+   "grade": "Easy 5th",
+   "discipline": "alpine",
+   "overview": "North Face is an easy-fifth alpine route on Mount Dade. The approach goes from Mosquito Flat via Mono Pass Trail and Ruby Lake, then across the glacier toward the north face.",
+   "description": null,
+   "approach": "From Mosquito Flat take the Mono Pass trail to Ruby Lake, then follow the faint climbers' path along the lake's eastern shore and past Mills Lake to the glacier beneath Mt. Mills and Mt. Abbot. Then cross it to the foot of the north face.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Crossing a bergschrund is required where the glacier ends at its upper edge."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.3821,
+    "lng": -118.7799,
+    "name": "Mount Dade",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Abbot",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_north_couloir",
+   "area_id": "ca_mount_abbot",
+   "name": "North Couloir",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "The easiest and most travelled line up the peak from the Little Lakes side. Follow the snow couloir about halfway, step right onto Class 3 ledges to reach the narrow northwest ridge, then continue along it onto the broad summit plateau. Staying in the couloir is harder: steeper ice, then a chimney.",
+   "description": null,
+   "approach": "From the Mosquito Flat trailhead take the Mono Pass trail to Ruby Lake. On the lake's east side a faint climbers' path follows the drainage past Mills Lake to the glacier below the peak, where the couloir starts.",
+   "descent_text": "Return along the narrow northwest ridge toward Mt. Mills, then drop down Class 3 ledges on the north face to rejoin the lower part of the couloir.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "The upper couloir holds steep ice, about 50 degrees near the top.",
+    "The chimney onto the summit plateau is loose."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.38632,
+    "lng": -118.78485,
+    "name": "Mount Abbot",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Mills",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "ca_mount_mills_east_couloir",
+   "area_id": "ca_mount_mills",
+   "name": "East Couloir",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "The East Couloir (class 3) is the most common route to the summit of Mount Mills and the usual descent. It is the right-hand (northern) chute seen from the top of the approach; the left chute is a harder, very loose class 3-4 variation. The couloir is steep and sometimes loose, with a large chockstone that is the crux. Early season may hold ice or snow; later the top of the chockstone has loose sand. From the top of the couloir, cross the summit plateau to the register.",
+   "description": null,
+   "approach": "From Mosquito Flat, take the trail about half a mile to the fork. Stay on the Ruby Lake branch, not the Mono Pass branch. Pass Ruby Lake on the east side and continue up the drainage that feeds it. Ruby Lake is at 2 miles and Mills Lake at 3 miles, and the maintained trail ends at Ruby Lake. Stay in the bottom of the drainage and pass Mills Lake on the left. Cross boulders cross-country from Mills Lake to the base of the couloir. Do not take the sandy ledge gully north of the couloir; it leads to the north ridge. Contour farther south.",
+   "descent_text": "Descend the couloir. Move one at a time, waiting in side alcoves so you do not send rocks onto each other. Then return via Mills Lake and the Ruby Lake trail to Mosquito Flat.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Many loose rocks in the couloir; wear a helmet and keep parties small",
+    "Rockfall concentrated in the narrow upper couloir",
+    "Route-finding is tricky; the left chute leads to dangerous class 4",
+    "Monsoon thunderstorms in July; be off the peak before noon rain"
+   ],
+   "gain_ft": 2000,
+   "dist_km": 6.4,
+   "high_point_ft": 13468,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.39253,
+    "lng": -118.78903,
+    "name": "Mount Mills",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Morgan (S)",
+  "fill": [
+   "description",
+   "approach",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_sw_ridge_direct",
+   "area_id": "ca_mt_morgan_south",
+   "name": "SW Ridge direct",
+   "grade": "5.5",
+   "discipline": "alpine",
+   "overview": "SW Ridge Direct on Mt Morgan (South) is a 5.5 alpine route. The descent follows the northwest ridge to a steep, loose talus gully and continues toward Eastern Brook Lakes and the trailhead.",
+   "description": null,
+   "approach": null,
+   "descent_text": "Keep descending the northwest ridge of the peak until a steep, loose talus gully can be followed down to Eastern Brook Lakes and the trailhead.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "The long ridge to the summit has steep blocks and loose talus.",
+    "The descent gully is steep and loose."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.40525,
+    "lng": -118.7329,
+    "name": "Mt Morgan (South)",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Silver Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_silver_peak_standard_route",
+   "area_id": "ca_silver_peak",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 11878,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.4697,
+    "lng": -119.0212,
+    "name": "Silver Peak",
+    "elevation_ft": 11878
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Izaak Walton",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_izaak_walton_east_face",
+   "area_id": "ca_mount_izaak_walton",
+   "name": "East Face",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A cross-country approach via Mott and Bighorn lakes reaches the mostly solid east face; descend the sandy south face.",
+   "description": "Hike the Mono Creek trail to Mott Lake, go cross-country to Bighorn Lake, and climb the mostly solid east face. Descend the sandy south face.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.4699,
+    "lng": -118.89,
+    "name": "Mount Izaak Walton",
+    "elevation_ft": 12077
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Red and White Mountain",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_red_and_white_mountain_standard_route",
+   "area_id": "ca_red_and_white_mountain",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.4797,
+    "lng": -118.8572,
+    "name": "Red and White Mountain",
+    "elevation_ft": 12816
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Red Slate Mountain",
+  "fill": [
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_red_slate_mountain_standard_route",
+   "area_id": "ca_red_slate_mountain",
+   "name": "Standard route",
+   "grade": "Class 1",
+   "discipline": "scrambling",
+   "overview": "A loose, rubbly peak that is a simple walk-up from McGee Pass, Fish Creek or Gemini Pass, with a single short class 3 step on the northwest ridge. The summit offers a wide outlook over the northern High Sierra.",
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.5076,
+    "lng": -118.8693,
+    "name": "Red Slate Mountain",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "sps",
+  "peak": "Mount Stanford",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "ca_mount_stanford_north_standard_route",
+   "area_id": "ca_mount_stanford_north",
+   "name": "Standard route",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": null,
+   "description": null,
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.4895,
+    "lng": -118.7965,
+    "name": "Mount Stanford",
+    "elevation_ft": 12838
+   }
+  }
+ }
+]

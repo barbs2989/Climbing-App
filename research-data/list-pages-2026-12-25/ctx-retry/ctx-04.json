@@ -1,0 +1,399 @@
+[
+ {
+  "list": "co_cent",
+  "peak": "Red Mountain",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "co_red_mountain_north_ridge_from_culebra_peak",
+   "area_id": "co_red_mountain",
+   "name": "North Ridge (from Culebra Peak)",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Red Mountain is a Class 2 tundra-and-talus ridge walk that links to Culebra Peak, so nearly everyone climbs Culebra first and then continues south to this 13,911-foot summit. It lies entirely on private ranch land in the Sangre de Cristo Range and can only be climbed on a booked, paid outing that starts at the ranch headquarters. The link has no exposure and simple routefinding, though it is a real workout after the Culebra climb.",
+   "description": "Reached only across private ranch land with a permit; it is a ridge walk usually done after Culebra Peak.",
+   "approach": "Check in at the ranch headquarters, then drive the ranch's 4WD road to the four-way junction about 3.4 miles in, at roughly 11,200 feet, where there is plenty of parking. The upper trailhead sits a mile farther, near 11,650 feet, when the ranch allows driving to it. From the junction, walk east about a mile to the road end beside a small stream, cross it, and follow the drainage to a saddle on Culebra's northwest ridge. Take that ridge to the Culebra summit; the Red Mountain climb starts from there.",
+   "descent_text": "From the summit, retrace the same line north over the saddles to Culebra Peak, then go back down Culebra's northwest ridge to the stream and the road end. Contouring below Culebra's summit to skip the regain saves little effort and tends to cause foot problems, so most parties simply cross over the top again.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Private land: the only legal access is the booked ranch outing, and trespassers are prosecuted",
+    "Everyone must be signed out by 6 pm; a late return can bring a search response and a donation request",
+    "Culebra's northwest ridge, which you cross both ways, has a couple of rough sections",
+    "Loose rubble and talus on the final 300 feet to the summit"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13908,
+   "waypoints": [
+    {
+     "name": "Upper Trailhead",
+     "type": "Trailhead",
+     "elev": 11650,
+     "distMi": 0
+    },
+    {
+     "name": "Culebra Peak",
+     "type": "Junction",
+     "elev": 14053,
+     "distMi": 2.5
+    }
+   ],
+   "areas": {
+    "lat": 37.1122,
+    "lng": -105.1813,
+    "name": "Red Mountain",
+    "elevation_ft": 13911
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Vermilion Peak",
+  "fill": [
+   "distance"
+  ],
+  "row": {
+   "id": "co_vermilion_peak_southeast_ridge",
+   "area_id": "co_vermilion_peak",
+   "name": "Southeast Ridge",
+   "grade": "Class 2+",
+   "discipline": "scrambling",
+   "overview": "The Southeast Ridge is the standard Class 2+ way up 13,909-foot Vermilion Peak in the San Juan Mountains above Telluride. It is normally reached by working along the crest from Fuller Peak, over a loose, rubbly ridge with a short, crumbly scramble just below the summit. The terrain is all rubble, scree and talus with little exposure, but a tower midway along the traverse takes some care to get around.",
+   "description": "Open ridge and loose talus above Telluride's Ophir area with a short final scramble.",
+   "approach": "Start at the Lake Hope trailhead, about 10,745 feet, reached from Telluride via State Highway 145, County Road 63A and then forest road 627. The last couple of miles of that road are rough and call for high clearance. From the lake the route climbs in sequence over the ridge points toward Beattie and then Fuller Peak; from Fuller it is roughly 0.6 mile and 400 feet of climbing along the crest to Vermilion.",
+   "descent_text": "Go back along the ridge to the saddle between Vermilion and Fuller, then continue the traverse to the saddle with Golden Horn by way of the rubble bench beneath the northeast face cliffs. Dropping straight down the ridge toward Golden Horn is steep and seldom done.",
+   "season": "Jun-Oct",
+   "best_season": null,
+   "hazards": [
+    "Loose rubble and a short crumbly scramble just below the summit",
+    "A tower partway along the Fuller-to-Vermilion traverse that takes care to get around",
+    "A notch with brief exposure and loose rock on the ridge sections earlier in the sequence",
+    "Rubble and talus throughout; an ice axe is advised if snow lingers"
+   ],
+   "gain_ft": 3809,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.7993,
+    "lng": -107.8285,
+    "name": "Vermilion Peak",
+    "elevation_ft": 13909
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Casco Peak",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "co_casco_peak_north_ridge",
+   "area_id": "co_casco_peak",
+   "name": "North Ridge",
+   "grade": "Class 2+",
+   "discipline": "scrambling",
+   "overview": "Casco Peak's north ridge is a Class 2+ route to a 13,905-foot Sawatch summit, usually done as part of a day with Frasco Benchmark and French Mountain. The ridge crest crosses several rock ribs and a high point before a tundra slope leads to a final stretch of slabs, ledges and boulders. Optional third-class scrambling is available but not required.",
+   "description": "Rocky ridge scramble that is usually combined with French Mountain and Frasco Benchmark.",
+   "approach": "Begin at the South Halfmoon Creek trailhead, around 10,290 feet, up a long gravel road from Leadville; the final stretch toward the creek crossing is rated 4WD and many vehicles stop short, so expect to park along the creek and walk. The creek is crossed about 1.1 miles in, and the hike then runs roughly 3.6 miles to near 11,725 feet, working around willows in the basin before climbing toward the ridge.",
+   "descent_text": "Come down Casco's southeast ridge, which is easier ground, to about 13,200 feet. There, leave the ridge heading east-northeast into the South Halfmoon basin and pick up the old road, which is simple to find. Early in the season a glissade may be possible, so carry an ice axe.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Lightning and strong wind on the exposed ridge",
+    "Glissading slushy snow has caused a serious injury here; use caution on early-season snow",
+    "The Halfmoon Creek crossing can be dangerous at runoff-level water",
+    "Willows in the basin and loose stacked boulders slow travel"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13908,
+   "waypoints": [
+    {
+     "name": "South Halfmoon Creek Trailhead",
+     "type": "Trailhead",
+     "elev": 10290,
+     "distMi": 0
+    },
+    {
+     "name": "Casco Peak",
+     "type": "Summit",
+     "elev": 13905,
+     "distMi": 6.5
+    }
+   ],
+   "areas": {
+    "lat": 39.114,
+    "lng": -106.4939,
+    "name": "Casco Peak",
+    "elevation_ft": 13905
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Cronin Peak",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "co_cronin_peak_north_ridge",
+   "area_id": "co_cronin_peak",
+   "name": "North Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A Class 2 walk to the 13,872-foot summit of Cronin Peak at the southern end of the Sawatch Range, reached by way of the Baldwin Creek drainage above Alpine. The day is mostly tundra and then talus and rubble, ending on the rocky crest of the north ridge. The loose rock near the top makes the final stretch harder than ordinary Class 2 walking, and the route is a stiff uphill grind with moderate route-finding.",
+   "description": "Long ridge hike at the southern end of the Sawatch, started from the Baldwin Creek area.",
+   "approach": "Drive Chalk Creek Drive west to Alpine and turn up the Baldwin Creek road, which needs a high-clearance four-wheel-drive vehicle; the lower trailhead sits near 9,540 feet and has little parking. The road climbs about three miles to a junction near 10,870 feet where the climbing walk begins. Cross Baldwin Creek and follow the side road up to treeline near 12,000 feet, then angle west through the forest to a clearing above the East Fork, losing about 300 feet. Cross the creek and willows, head up the drainage, then climb tundra westward to the last trees, traverse a bench south and reach a minor ridge that leads up to the north ridge near 13,400 feet.",
+   "descent_text": "Reverse the route: follow the north ridge back down to the minor ridge near 13,400 feet, drop the tundra bench to the creek, cross the willows and clearing, and climb the short rise back to the treeline road before walking down to the junction and the vehicle.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose rock and rubble on the upper north ridge",
+    "Willows and a creek crossing in the East Fork drainage",
+    "Rough high-clearance road to the trailhead",
+    "Moderate route-finding through forest and tundra benches"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 38.6553,
+    "lng": -106.2833,
+    "name": "Cronin Peak",
+    "elevation_ft": 13872
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Jones Mountain",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "co_jones_mountain_northeast_ridge",
+   "area_id": "co_jones_mountain",
+   "name": "Northeast Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A Class 2 ridge walk to Jones Mountain in the San Juans near Silverton, normally taken as the second summit after American Peak. The route follows a talus crest, drops to a saddle near 13,340 feet, and climbs past a ridge step that is the hardest move, roughly Class 2 and possibly 2+. Loose talus, scree and dirt slow progress, and the north side of the ridge falls away steeply.",
+   "description": "Straightforward ridge walk, normally strung together with American and Niagara peaks.",
+   "approach": "Start at the Burns Gulch trailhead near 10,790 feet on the Animas River road northeast of Silverton; most crossover SUVs reach it, and a high-clearance four-wheel drive can go farther up the gulch and save about two miles and 900 feet each way. Walk about 0.2 mile to the Burns Gulch road and climb southeast to a fork near 11,680 feet. Continue on tundra into the northeast fork, pass a small lake near 12,520 feet, and scramble talus to the saddle on American Peak's west ridge before heading onto the ridge toward Jones.",
+   "descent_text": "Retrace the ridge east-southeast back toward American Peak and the saddle, then drop down the northeast fork past the small lake to the Burns Gulch road and the trailhead.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Unstable talus, scree and loose dirt along the ridge",
+    "Steep drops on the north side of the crest",
+    "Ridge step above the Jones saddle that can feel like Class 2+",
+    "Ice axe advised when snow lingers"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13860,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.8965,
+    "lng": -107.5264,
+    "name": "Jones Mountain",
+    "elevation_ft": 13867
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Half Peak",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "co_half_peak_northwest_ridge",
+   "area_id": "co_half_peak",
+   "name": "Northwest Ridge",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "A remote Class 3 climb of Half Peak near the Continental Divide in the San Juans. The northwest ridge steepens over tundra and rubble, and near 13,650 feet a short, roughly 100-foot Class 3 section of spires and couloirs leads to the tilted summit plateau. The outing is long and its distance depends on how far a high-clearance vehicle can drive, with the route usually taken after Quarter Peak.",
+   "description": "Remote peak near the Continental Divide whose mileage depends on how far a high-clearance vehicle can drive; rough ridge scrambling near the top.",
+   "approach": "Reach the Carson Pass trailhead near 12,370 feet by the rough four-wheel-drive Wager Gulch road beyond Lake San Cristobal. Walk west on the Continental Divide trail across easy tundra to a pass near 12,900 feet, then descend southwest to the Cataract Gulch trail junction. From there climb Quarter Peak by its north ridge, drop its north ridge into the east basin, and traverse to the south side to a saddle near 12,940 feet where the northwest ridge of Half Peak begins.",
+   "descent_text": "Either downclimb the northwest ridge to the saddle, which can feel harder than going up, or take the south ridge past a short bottleneck with some scrambling. Then follow the drainage down the south-facing slope to the Colorado Trail near 12,450 feet and return along the trail to Cataract Lake or camp.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Class 3 section near 13,650 feet with about 30 feet of exposed hand-over-hand climbing",
+    "Steep loose terrain on Quarter Peak and the upper northwest ridge",
+    "Exposed downclimb if the ridge is retraced",
+    "Rough four-wheel-drive road and boggy willows if the line drops too low"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.8643,
+    "lng": -107.4667,
+    "name": "Half Peak",
+    "elevation_ft": 13866
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Dyer Mountain",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "co_dyer_mountain_southeast_slopes",
+   "area_id": "co_dyer_mountain",
+   "name": "Southeast Slopes",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A short Class 2 climb of Dyer Mountain from upper Iowa Gulch above Leadville. An old mining road leads to the Iowa Amphitheatre, then the slope steepens through a meadow under power lines and climbs scree to the summit. It is a compact half day and is often linked with West Dyer, Gemini or Mount Sherman.",
+   "description": "Short climb from a high trailhead above Leadville.",
+   "approach": "Take County Road 2B up Iowa Gulch from the south end of Leadville, about a 20-minute drive on dirt; passenger cars can usually get through if careful with rocks and ruts. Park by the road, walk past the Mount Sherman parking area to the concrete barriers at the end of the upper gulch, and follow the old road, crossing creeks that can run high in runoff. The road fades after about a mile, and a crossing leads up to the amphitheatre and mine ruins where the climbing slope begins.",
+   "descent_text": "Come down the scree and the meadow under the power lines, return through the Iowa Amphitheatre, and follow the old road back to the barriers. Longer options continue to West Dyer, Gemini or Mount Sherman before descending.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Creek crossings that can be difficult during high runoff",
+    "Steep loose scree on the upper slope",
+    "Seasonal or winter closures of the gulch road",
+    "Rocky, rutted road for low-clearance cars"
+   ],
+   "gain_ft": null,
+   "dist_km": 2.74,
+   "high_point_ft": 13855,
+   "waypoints": [],
+   "areas": {
+    "lat": 39.2398,
+    "lng": -106.1832,
+    "name": "Dyer Mountain",
+    "elevation_ft": 13861
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "California Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "co_california_peak_south_ridge",
+   "area_id": "co_california_peak",
+   "name": "South Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A long grassy and talus ridge approached from Lily Lake Road.",
+   "description": "Long grassy and talus ridge in the Sangre de Cristo Range accessed from the Lily Lake road.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13849,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.6143,
+    "lng": -105.4988,
+    "name": "California Peak",
+    "elevation_ft": 13854
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Turret Peak",
+  "fill": [
+   "gain",
+   "distance"
+  ],
+  "row": {
+   "id": "co_turret_peak_northwest_slope",
+   "area_id": "co_turret_peak",
+   "name": "Northwest Slope",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Turret Peak is a Chicago Basin thirteener climbed by its west-facing northwest slope, a plain Class 2 grind over talus, boulders and tundra. The slope is reached from the Pigeon-Turret saddle after a long approach from Needleton, and the summit itself takes about an hour round trip from the saddle. It is usually done together with Pigeon Peak.",
+   "description": "Talus slope above Chicago Basin, normally combined with Pigeon Peak.",
+   "approach": "Ride the narrow gauge train to Needleton Bridge at 8,235 feet; there is no road. Follow the Ruby Creek route, steep with willows and a Class 2 bushwhack, up to the northwest Pigeon basin near 11,740 feet. Climb talus to the pass on Pigeon's south ridge at roughly 12,750 feet, then reach the Pigeon-Turret saddle. The climbing proper starts from the saddle on the slopes leading east to the summit.",
+   "descent_text": "Go back down the west-facing slopes, staying north on the way down where the scree is easier, to the Pigeon-Turret saddle. From there descend the loose talus to the Ruby Creek camp or return over the saddle pass to the basin, and hike out to Needleton.",
+   "season": "May-Oct",
+   "best_season": null,
+   "hazards": [
+    "Loose talus and scree on the descent from the saddle",
+    "Snow on the approach and near the saddle early in the season, so an ice axe helps",
+    "Marmots at the Ruby Creek camp chew into packs and tents",
+    "Monsoon rain that disrupts the train and raises the river",
+    "Wrong couloir between Turret and Peak Fifteen is technical fourth to fifth class"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13835,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.6275,
+    "lng": -107.6399,
+    "name": "Turret Peak",
+    "elevation_ft": 13837
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Jagged Mountain",
+  "fill": [
+   "gain"
+  ],
+  "row": {
+   "id": "co_north_face_submitted_as_normal_route",
+   "area_id": "co_jagged_mountain",
+   "name": "North Face (submitted as Normal Route)",
+   "grade": "5.2",
+   "discipline": "alpine",
+   "overview": "Starts just right of the big snowy gully. Wet ledges lead to a 20-foot corner of about 5.5, but an easier way cuts left on an angling ramp toward the gully (possibly the 4th class ramp, grimy and wet). Grass leads up to the foot of the upper cliffs; go right, passing behind a little block, cross a gully top, and follow ledges to the rock step under the notch. A short 5.2 section has little gear but a slung block anchor. From the notch work left across exposed ledges, roping up for the corner step that overlooks a drop; an easy chimney and one tricky move reach the summit. Descend via an 8-foot slot and rappel the rock step. Two summit bolts allow a two-rope rappel north.",
+   "description": null,
+   "approach": "Cross the Animas to its east side from Needleton and head north to Noname Creek. Then follow the trail on the creek's north side east into the upper basin, where camps are near 10,800 ft and 11,020 ft. Past camp the trail runs northeast beyond a bog and a small lake at 12,180 ft; a steep rocky rise, taken on the right, climbs to the 13,020-ft pass just north of the peak.",
+   "descent_text": "Reverse the North Face, rappelling the steep steps from the chimney near the top downward; check the old slings at each anchor and carry spare webbing. Then regain the pass north of the peak and return through Noname Creek to the Animas River and Needleton. Staying on the ascent line matters, since straying makes the way down much harder.",
+   "season": "Jun-Sep",
+   "best_season": null,
+   "hazards": [
+    "Considerable exposure on the steep rock below the summit.",
+    "Sloping sandy ledges between steep steps are less secure when the rock is wet.",
+    "Taking the wrong gully or couloir ends on a lower summit or the ridge, not the true top."
+   ],
+   "gain_ft": null,
+   "dist_km": 15.29,
+   "high_point_ft": 13824,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.64627,
+    "lng": -107.58777,
+    "name": "Jagged Mountain",
+    "elevation_ft": null
+   }
+  }
+ }
+]

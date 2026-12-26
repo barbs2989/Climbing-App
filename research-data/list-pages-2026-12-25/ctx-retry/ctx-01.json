@@ -1,0 +1,405 @@
+[
+ {
+  "list": "co14",
+  "peak": "Mount Blue Sky",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "co_diamond_couloir",
+   "area_id": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+   "name": "Diamond Couloir",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "A snow couloir with rock walls on both sides that splits the north face of Mount Blue Sky above Summit Lake. The steep snow ends at a short rocky section, and the hardest moves are 4th class, so many climb it unroped with an ice axe and crampons. It wants full, firm snow cover, which usually means spring or early summer.",
+   "description": null,
+   "approach": "The summit road (Highway 5) is seasonal and closed in winter, so in the cold months the approach adds a long walk up the road or in from Echo Lake via the Chicago Lakes basin. From the Summit Lake parking area, walk to the east end of the lake and head southwest into the Summit Lake bowl below the north face. The Diamond is a true couloir with rock walls on both sides, hidden behind the large buttress on the west side of the north face. Its neighbours are the broad snowfield to the left and the First Apron to the right. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+   "descent_text": "Follow the snow as it steepens up to the cliff band where it stops, then keep left (east) of the steep rock and take a couple of Class 4 steps up to the west ridge. Old tat marks where parties went right; avoid that. The summit is a short Class 2 ridge walk from there. In good snow cover the couloir is also skied back to Summit Lake. Crampons and an axe are the norm, and a rope is optional for the Class 4 ground.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Avalanche terrain"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 39.5886,
+    "lng": -105.643,
+    "name": "Mt. Blue Sky (formerly Mount Evans)",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "co14",
+  "peak": "Capitol Peak",
+  "fill": [
+   "gain"
+  ],
+  "row": {
+   "id": "co_northwest_buttress",
+   "area_id": "co_capitol_peak",
+   "name": "Northwest Buttress",
+   "grade": "5.9",
+   "discipline": "alpine",
+   "overview": "A committing 5.9 alpine route of about 13 pitches and 2,000 feet on the north side of Capitol Peak. Cracks and a chimney lead to lower-angle slabs and gullies past Unicorn Spire, then a steep arete gains the upper ridge and a final crack, a very loose roof and slabs reach the top. The first two pitches hold the crux, and rock quality is a real concern.",
+   "description": null,
+   "approach": "Start at the Capitol Creek Trailhead, about 9,450 feet, at the end of Capitol Creek Road off Snowmass Creek Road. Take the Ditch Trail, which avoids an early drop, to join the Capitol Creek Trail then carry on to Capitol Lake, roughly 6 miles from the car. Follow the pack trail round the south side of the lake to Capitol Pass, then cross talus to the foot of the face and the crack system that leads into a chimney.",
+   "descent_text": "Descend by the Knife Ridge route, then cross back over Daly Pass, the saddle that joins Mount Daly to Capitol, which means a final uphill grind to regain the pass.",
+   "season": "Jul-Sep",
+   "best_season": null,
+   "hazards": [
+    "Capitol's routes see serious rockfall, so wear a helmet and shelter under protective outcrops, out of line with parties above and below.",
+    "The climbing eases as the buttress crest nears, yet the rock remains loose and dangerous."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 14130,
+   "waypoints": [
+    {
+     "name": "Capitol Creek Trailhead",
+     "type": "Trailhead",
+     "elev": 9450,
+     "distMi": 0
+    },
+    {
+     "name": "Capitol Peak",
+     "type": "Summit",
+     "elev": 14138,
+     "distMi": 8.5
+    }
+   ],
+   "areas": {
+    "lat": 39.1503,
+    "lng": -107.082,
+    "name": "Capitol Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "co14",
+  "peak": "Sunshine Peak",
+  "fill": [
+   "gain"
+  ],
+  "row": {
+   "id": "co_sunshine_peak_via_redcloud_peak",
+   "area_id": "co_sunshine_peak",
+   "name": "Via Redcloud Peak",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Sunshine Peak is climbed from the Silver Creek trailhead by first going over Redcloud Peak, then following the connecting ridge south. The Class 2 route climbs Redcloud's northeast ridge, crosses to the saddle near 13,500 feet, and climbs about 500 feet more to Sunshine's 14,004-foot top. The return passes back over Redcloud, adding a few hundred feet of regained climbing.",
+   "description": null,
+   "approach": "Start at the Silver Creek and Grizzly Gulch trailhead near 10,400 feet on County Road 30, reached from Colorado 149 south of Lake City by about 16 miles of mostly dirt Alpine Loop road with a narrow shelf section. Follow the Silver Creek Trail northeast through forest to the basin near 12,000 feet, switchback to the 13,000-foot saddle, and climb Redcloud's northeast ridge to its summit about 4.5 miles in. From there a trail leads south along the ridge to the saddle and up to Sunshine.",
+   "descent_text": "Return north along the ridge to Redcloud, regaining about 500 feet to its summit, then follow the ascent trail down to the basin and trailhead. Do not drop west from the Redcloud-Sunshine saddle: that gully is steep, loose and very hard to climb back out of.",
+   "season": "Jul-Aug",
+   "best_season": null,
+   "hazards": [
+    "The steep loose gully west of the Redcloud-Sunshine saddle, which is a poor shortcut off the ridge",
+    "Few bail-out options once you leave Redcloud's summit",
+    "Afternoon thunderstorms with no shelter on the exposed ridge",
+    "Cornices on the ridge and lingering snow in the basin early in the season"
+   ],
+   "gain_ft": null,
+   "dist_km": 9.86,
+   "high_point_ft": 14001,
+   "waypoints": [
+    {
+     "name": "Silver Creek / Grizzly Gulch Trailhead",
+     "type": "Trailhead",
+     "elev": 10400,
+     "distMi": 0
+    },
+    {
+     "name": "Redcloud Peak",
+     "type": "Junction",
+     "elev": 14037,
+     "distMi": 4.5
+    },
+    {
+     "name": "Sunshine Peak",
+     "type": "Summit",
+     "distMi": 6
+    }
+   ],
+   "areas": {
+    "lat": 37.9228,
+    "lng": -107.4256,
+    "name": "Sunshine Peak",
+    "elevation_ft": 14004
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "North Palisade",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_north_palisade_clyde_couloir",
+   "area_id": "ca_north_palisade",
+   "name": "Clyde Couloir",
+   "grade": "Class 4-5",
+   "discipline": "alpine",
+   "overview": "A narrow snow and ice gully on the east side of the peak that ends at the notch beside the neighbouring summit. Early in the year it is a long steep snow climb; later it thins to a shorter ice pitch between loose walls, and it ranks among the riskier gullies in the range.",
+   "description": null,
+   "approach": "Drive from Big Pine up to the old Glacier Lodge site in the North Fork of Big Pine Creek and park in the paved lot. Hike the trail past the ranger cabin and the lakes, then take the left fork toward Sam Mack Meadows. Continue to the high camp near the glacier edge, then cross the Palisade Glacier to the base of the couloir, where the bergschrund guards the start.",
+   "descent_text": "Go back the way you came: from the top, rappel from the stations on the north side of the couloir's rock, using caution with old slings, and continue down to the glacier and the trail. Leave the couloir as early as possible to reduce exposure to falling debris.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Bergschrund at the base, often wider and steeper than on neighbouring couloirs, needing steep ice climbing in some years",
+    "Rockfall funnelled by the narrow couloir; leave it early",
+    "Icefall from meltwater freezing on the left wall overnight and breaking off in the day",
+    "Fatal accidents on this route in the past from rockfall, icefall and rotten ice"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0942,
+    "lng": -118.514,
+    "name": "North Palisade",
+    "elevation_ft": 14242
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Starlight Peak",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_starlight_peak_piper_at_the_gates_of_dawn",
+   "area_id": "ca_starlight_peak",
+   "name": "Piper at the Gates of Dawn",
+   "grade": "5.7",
+   "discipline": "alpine",
+   "overview": "Starts beside a big triangular slab, the Flatiron, and climbs the inside corner along its edge, where the opening pitch often holds ice. Cracks plus a pair of roofs gain the slab's top, then easy ground by a snowfield and a traverse to a small arete bring you onto the summit ridge.",
+   "description": null,
+   "approach": "Hike the North Fork of Big Pine Creek trail from Glacier Lodge up to the Palisade Glacier, then cross it to the prominent apron beneath the main northeast face. The route starts up a vertical crack near the middle of that apron.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Many loose flakes on the route.",
+    "The big gully/chimney high on the route is full of dangerous loose blocks."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.095,
+    "lng": -118.5151,
+    "name": "Starlight Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Mount Sill",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_swiss_arete",
+   "area_id": "ca_mt_sill",
+   "name": "Swiss Arete",
+   "grade": "5.7",
+   "discipline": "alpine",
+   "overview": "Granite cracks carry about 6 moderate pitches on steep steps. The rock beats the Matterhorn namesake's, in a remoter setting. Sam Mack Meadow is the approach point; the Glacier Notch couloir and then the L-Shaped Couloir lead to the ridge. P4 holds the crux, an impasse that forces a sideways step right across a slab with exposure; a further two pitches reach the summit.",
+   "description": null,
+   "approach": "Park at the Glacier Lodge hiker lot above Big Pine and follow the North Fork of Big Pine Creek trail about 8.5 miles, passing the lakes and Temple Crag, to the Glacier Trail turnoff toward Sam Mack Meadows. Cross the meadow stream, follow cairns up the moraine to the glacier camp, then cross the Palisade Glacier to Glacier Notch. A short gully and the L-shaped couloir lead to the foot of the arete.",
+   "descent_text": "Descend Sill's west ridge over class 2 blocks, following cairns to angle onto the west face. Downclimb or rappel a steep class 4 half-pitch, then traverse class 3 ledges toward the notch between Apex Peak and Sill and drop the L-shaped couloir to Glacier Notch. Rappel stations are in place. Cross the glacier and hike out the way you came in.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Early-season snow on the descent ledges, which makes rappelling the safer choice",
+    "Exposed step-around crux about halfway up the arete",
+    "The return route down the west face is hard to find",
+    "Blocky terrain at the start and high altitude from the long approach"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0959,
+    "lng": -118.503,
+    "name": "Mt. Sill",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Polemonium Peak",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_traverse_from_mt_sill",
+   "area_id": "ca_polemonium_peak",
+   "name": "Traverse from Mt Sill",
+   "grade": "Easy 5th",
+   "discipline": "alpine",
+   "overview": "This is a ridge walk west from the summit of Sill toward Polemonium. Most of it is easy class 2 hiking, and keeping to the south side avoids deep chasms that fall toward the Palisade Glacier. It ends in a gap below the true summit, where a short knife-edge of two easy class 4 pitches finishes the climb.",
+   "description": null,
+   "approach": "Hike the North Fork of Big Pine Creek trail toward the Palisade Glacier, climb the North Couloir of Mount Sill, and go over to the ridge that links Sill with Polemonium. The traverse itself begins by dropping off Sill to that connecting ridge and following it northwest toward the false summit.",
+   "descent_text": "From the top, a party can reverse the traverse, or rappel and downclimb to the U-Notch and continue down from there to the glacier. The U-Notch exit is serious in its own right. Bring your own anchor material rather than trusting slings, rings or pins already in place.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Huge notches in the ridge fall away toward the Palisade Glacier; stay on the south side",
+    "Very exposed knife-edge just below the true summit, where a rope is worth having",
+    "Fixed slings, rings and pins left by others should not be trusted"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 14200,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0929,
+    "lng": -118.5124,
+    "name": "Polemonium Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Split Mountain",
+  "fill": [
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "ca_st_jeans_couloir",
+   "area_id": "ca_split_mountain",
+   "name": "St Jeans Couloir",
+   "grade": "4th",
+   "discipline": "alpine",
+   "overview": "A snow and ice couloir on the east side of Split Mountain, reached from the Red Lake basin. It sits just right of the east-central couloir and climbs roughly 1,200 feet; it bends as it rises, so the top stays hidden from below. Expect firm snow near 50 degrees, steeper in places, with a bergschrund at the foot. At the top, bear left over two or so false summits to the summit.",
+   "description": null,
+   "approach": "Drive the rough dirt road to the Red Lake trailhead; high clearance is needed and washouts are common near the end. The trail leaves the road a short way north of Red Mountain Creek, switchbacks uphill, then turns west to Red Lake, where most parties camp. From the lake, cross talus and snow toward the base of Split Mountain and cross the debris fan to the foot of the couloir.",
+   "descent_text": "The couloir tops out on the broad northwest talus plain. Cross the talus and any snow patches to the standard north slope route (class 2) and follow it back down to Red Lake and the trailhead. The standard route can be hard to find without having seen it before.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Rockfall in the couloir, steady enough to need a helmet",
+    "Snow and ice vary widely by month, from soft snow to hard alpine ice to bare scree",
+    "Bergschrund at the base of the couloir",
+    "Finding the standard descent route in poor visibility"
+   ],
+   "gain_ft": 7500,
+   "dist_km": null,
+   "high_point_ft": 14058,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.0209,
+    "lng": -118.4224,
+    "name": "Split Mountain",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Mount Tyndall",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_atop_the_northwest_ridge",
+   "area_id": "ca_mt_tyndall",
+   "name": "Atop The Northwest Ridge",
+   "grade": "3rd",
+   "discipline": "alpine",
+   "overview": "The line takes the broad northwest slope beside the ridge up to the summit ridge, then follows the crest over large granite blocks to the top. Two short stretches along the crest are exposed. It is the gentlest way up the peak from the north.",
+   "description": null,
+   "approach": "Start at the Shepherd Pass hiker trailhead in the Symmes Creek drainage, reached from Independence by Onion Valley Road and the dirt Foothill Road. The trail climbs to a saddle, loses about 500 to 600 ft into the Shepherd Creek drainage, then passes Mahogany Flat and Anvil Camp to Shepherd Pass. From the pass follow the trail southwest about half a mile, then angle southeast across the slope to the base of the northwest ridge.",
+   "descent_text": "Go back down the northwest ridge to the slopes below and return to Shepherd Pass. Follow the Shepherd Pass Trail past Anvil Camp and back over the saddle to Symmes Creek and the trailhead, saving energy for the climb of several hundred feet on the way out.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Short exposed sections along the summit ridge."
+   ],
+   "gain_ft": null,
+   "dist_km": 19.31,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 36.6556,
+    "lng": -118.3369,
+    "name": "Mt. Tyndall",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "ca14",
+  "peak": "Thunderbolt Peak",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "ca_southwest_buttress_2",
+   "area_id": "ca_thunderbolt_peak",
+   "name": "Southwest Buttress",
+   "grade": "5.7+",
+   "discipline": "alpine",
+   "overview": "A striking line rising from Thunderbolt Col. Seven pitches of 5.7 (about 1050 ft) on a sharp ridge crest with solid rock and decent gear end at a single 100 ft rappel left into a chute. Before reaching the chute's middle, ascend one step of 4th class; the chute itself is mostly 3rd with some 4th class and trends up-left for 1000+ ft to Thunderbolt Peak's northwest summit. From there descend, or traverse over to either the main summit or the Lightning Rod. Quiet until the main summit.",
+   "description": null,
+   "approach": "Take the Bishop Pass trail from South Lake over the pass into Dusy Basin. Leave the trail near 11,400 ft at the upper end of the basin, head east to the 11,393-ft lake, and follow its inlet stream up to Thunderbolt Pass (class 2, large boulders near the top). The buttress crest starts from the pass.",
+   "descent_text": "Summiting the Lightning Rod means leaving some nuts and cord behind on the descent. One 60 m rope is right for the rappels.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "The obvious chute from Dusy Basin that skips the guard tower to reach the first notch is very loose and dangerous",
+    "A long way down after the climb: a rappel, then over 1,000 ft of 3rd and 4th class chute before the summit descent"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 14003,
+   "waypoints": [
+    {
+     "name": "Glacier Lodge (Big Pine Creek North Fork) Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Second Lake",
+     "type": "Water",
+     "distMi": 4.3
+    }
+   ],
+   "areas": {
+    "lat": 37.098,
+    "lng": -118.5176,
+    "name": "Thunderbolt Peak",
+    "elevation_ft": null
+   }
+  }
+ }
+]
