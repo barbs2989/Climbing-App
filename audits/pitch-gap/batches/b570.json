@@ -1,0 +1,439 @@
+{
+ "co_white_cliff_black_hole": {
+  "area": "co_white_cliff",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 21,
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "Start on the face right of the small left-facing corner of Little Di, with the hardest moves low down. Bolts lead up to a ledge; take care around the anchor, where there is loose debris on an awkward stance."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 21,
+    "bolts": 7,
+    "anchor": "2 bolts",
+    "notes": "Leave the belay leftward, either dropping under some large jagged blocks or crossing over their tops for about 15 feet, to pick up the next bolt line. Pass the hole at the fourth bolt and finish up a slab polished by glaciers."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201196341"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201196341": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_white_cliff_black_hole.txt"
+   },
+   "changed": "Two pitches with lengths, bolts and anchors.",
+   "pitch_count_found": 2
+  }
+ },
+ "id_tree_start": {
+  "area": "id_bath_rock_east",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin in an alcove behind a large juniper near the Bath Rock sign. Go up and then right along slanting cracks into a big dihedral, and follow it until it gets steeper. Belay there on gear, with larger cams."
+   },
+   {
+    "pitch": "2",
+    "notes": "Several ways are possible. The easiest goes a little left to a crack, then trends right through a series of overlaps to a notch at the summit, where the belay is built from gear."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106920506"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106920506": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_tree_start.txt"
+   },
+   "changed": "Two pitches from the running description. Descent left out: the text only points to the rebar route on the southwest face.",
+   "pitch_count_found": 2,
+   "unsure": "The descent by the rebar route on the southwest face was left out as a pointer to another route."
+  }
+ },
+ "me_07_left_cataract_mostly_ice_left_cataract": {
+  "area": "me_07_left_cataract_mostly_ice",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the broad ice flow left of the slabs, taking the steeper part that pours down a big chimney. Ice bulges above the chimney lead to a tree belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "A steeper pitch of ice leads to another tree belay. This area offers many variations and plenty of good trees."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109932029"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109932029": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_07_left_cataract_mostly_ice_left_cataract.txt"
+   },
+   "changed": "Two pitches from the running description. No rappel line: the text only names tree rappel stations, with no rope length.",
+   "pitch_count_found": 2,
+   "unsure": "Trees at both belays serve as rappel points, but rope reach is not stated so no rappel line was written."
+  }
+ },
+ "me_melba": {
+  "area": "me_left_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A short lead that begins beneath the left-hand alcove. Once up inside it, move right past a bolt to a good ledge and build a gear anchor with medium cams, about 0.75 to 2 inches. This stance can also be reached by rappel from the clifftop."
+   },
+   {
+    "pitch": "2",
+    "anchor": "2 bolts",
+    "crux": true,
+    "notes": "Clip the left of the two bolts on the roof with a long reach; a micro cam can be placed before committing to it. Pull the roof and overhang on wild moves protected by the bolt, then follow cracks up and left on easier but still serious ground to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110719812"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110719812": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_melba.txt"
+   },
+   "changed": "Two pitches. No descent given.",
+   "pitch_count_found": 2
+  }
+ },
+ "nb_simpson_wall_stone_soul_picnic": {
+  "area": "nb_simpson_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start under a crack system splitting the low-angle face and climb the cracks to a stance at roughly 18 metres, where there is an optional bolted belay. Gear is plentiful."
+   },
+   {
+    "pitch": "2",
+    "notes": "Easy climbing continues to a big ledge with a bolted anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126954039"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126954039": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nb_simpson_wall_stone_soul_picnic.txt"
+   },
+   "changed": "Two pitches split at the optional bolted belay.",
+   "pitch_count_found": 2,
+   "unsure": "The first belay is optional and the climb can also be run as one pitch or linked with Finger Eleven."
+  }
+ },
+ "nc_center_buttress_sentinel_direct": {
+  "area": "nc_center_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start in a short dihedral on black rock and traverse right to a large ledge. Skip the wide crack above; go up and right to a second ledge, then farther right to a steep crack with good gear for committing moves. Angle slowly up and left to the tree ledge called the Little Crow's Nest and belay."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Move up and right over slabby ground that is easier but sparser for gear to a horizontal that takes protection from above. The steep, slightly awkward corner that follows is the crux and protects well, then incut holds lead to an anchor in horizontals level with the main Crow's Nest, about 20 feet to its right. An optional further pitch reaches the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119883700"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119883700": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_center_buttress_sentinel_direct.txt"
+   },
+   "changed": "Two pitches split at the Little Crow's Nest tree ledge; optional third pitch left out. Review: kept: the text names the tree ledge as a belay and counts the pitch above the next anchor as third.",
+   "pitch_count_found": 2,
+   "unsure": "The belay at the tree ledge is advised mainly when no 8-foot sling is carried, and the split is inferred from the next extra pitch being called the third."
+  }
+ },
+ "nc_north_end_roof_awakening": {
+  "area": "nc_north_end",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A short lead of about 20 feet, around 5.8, up the start of Filet O' Fish from in front of the large downhill-leaning tree. Protection is thin and some rock is loose. Belay on a roomy ledge to the right, around the corner from that route."
+   },
+   {
+    "pitch": "2",
+    "anchor": "hexes and nuts on steel cable with fixed carabiners",
+    "notes": "Follow the clear crack just right of the blunt arete into the big roof. Work up and right, then out the wide crack past a good fixed bong to turn the lip in a very exposed spot. The hardest climbing is packed into the final 15 feet, right up to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126949539"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126949539": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_north_end_roof_awakening.txt"
+   },
+   "changed": "Two pitches. No descent given. Review: kept: pitch 1 has its own start, hazards and belay described.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 1 is the start of Filet O' Fish, with its own short description."
+  }
+ },
+ "nh_sayonara": {
+  "area": "nh_duet_area_etc",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A strenuous 5.6 start off the ground, protected by an old ring angle piton in a dirty crack, leads into dirt and trees. Soon step left into a wide crack on the corner's left wall. Above it make a hard 5.6 step up to a ledge, then take an easier ramp of about 5.3 to a ledge with a tree."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head up and right on the slab to a very old large rivet, then up a steep but moderate 5.5 ramp. About 40 feet of easy, run-out climbing around 5.2 reaches the belay of British Were Coming."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106469926"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106469926": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_sayonara.txt"
+   },
+   "changed": "Two pitches from the running description. No descent given. Review: removed the loose block (the text says it was pushed off the cliff); gave the run-out length as stated.",
+   "pitch_count_found": 2,
+   "unsure": "The loose block on the first pitch may have since been pushed off."
+  }
+ },
+ "nh_tuckerman_ravine_sluice_ice": {
+  "area": "nh_tuckerman_ravine",
+  "set": {
+   "rappels": "None. Top out toward Lion Head and walk down by Right Gully or the Lion Head Winter Route."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/120306884"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120306884": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_tuckerman_ravine_sluice_ice.txt"
+   },
+   "changed": "Rappel line only (walk-off). No pitch table: the snow above the ice has no fixed number of leads."
+  }
+ },
+ "nm_lost_ledge": {
+  "area": "nm_sentinel_the",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "At the southern end of the west side, take the dihedral that faces right, following the lichen-covered crack with good gear to a small roof. Step left and continue on easy fifth class to the summit, or go straight through the roof at 5.7. It is best done as one long lead with extra cams; to split it, belay on the ledge below the roof."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappel from the slung summit block to the saddle at the southeast end with a 60 m rope; check the old cord and carry material to replace it.",
+   "descent_text": "Rappel off the slings around the summit block to the saddle at the southeast end of the formation using a 60 m rope. Inspect the cord and webbing and be ready to leave new material."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105788205"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105788205": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_lost_ledge.txt"
+   },
+   "changed": "One combined entry, since the text favours a single lead; descent lines added.",
+   "pitch_count_found": 1,
+   "unsure": "Written as one linked lead although the row counts two pitches."
+  }
+ },
+ "nm_rabbit_ears_slabs_sam_stone": {
+  "area": "nm_rabbit_ears_slabs",
+  "set": {
+   "descent_text": "Rappel the route with one 60 m rope, using the pair of bolts that finishes each pitch. Take care on the drop from the top to the first pitch's anchor, which is right at 30 m."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201404422"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201404422": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_rabbit_ears_slabs_sam_stone.txt"
+   },
+   "changed": "Descent only; no pitch-by-pitch description of the climbing."
+  }
+ },
+ "nv_jackrabbit_buttress_larry_s_leftovers_aka_how_did_i_get_so_lucky": {
+  "area": "nv_jackrabbit_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb up to the low roof, which gives protection, and make a slightly stretched move to a hueco that takes a number 4 cam. The angle then eases and a crack leads up and right to newer anchors, where you can belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "A fist crack breaks a little roof up and to the left; take it. Wander up face features with gear in horizontals to the left arete, follow it for the last 15 feet, then traverse right 10 feet to the Geronimo rappel anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappel from the Geronimo anchors at the top, using the newer mid anchors so that one rope is enough.",
+   "descent_text": "Rappel from the Geronimo anchors at the top of the climb, stopping at the newer mid anchors so that a single rope reaches."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/125299267"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125299267": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_jackrabbit_buttress_larry_s_leftovers_aka_how_did_i_get_so_lucky.txt"
+   },
+   "changed": "Two pitches split at the mid anchors; descent lines added. Review: rappel lines kept: the text says the mid anchors allow rappelling with one rope.",
+   "pitch_count_found": 2,
+   "unsure": "The text allows one or two pitches, and one-rope reach rests on its remark about the mid anchors."
+  }
+ },
+ "nv_shooting_gallery_buttress_sendero_orgulloso_de_naranja": {
+  "area": "nv_shooting_gallery_buttress",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "bolts": 10,
+    "notes": "Follow bolts up to the headwall, with spacing that makes this a serious lead. Above the headwall, traverse into a short roof sequence, which is not the hardest part, and carry on to the anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "3rd class",
+    "notes": "Shift the belay across the boulders in front and down to the right. A bolt there helps the belayer in the exposed position."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "bolts": 7,
+    "notes": "Go straight up to a bulge, pull over it onto the slab above and head to the anchors on the left."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/126269098"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/126269098": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_shooting_gallery_buttress_sendero_orgulloso_de_naranja.txt"
+   },
+   "changed": "Three pitches as numbered; descent_text added, no rappel line since rope length is not stated. Review: descent_text removed: it gives a rappel route with no rope reach. Table kept.",
+   "pitch_count_found": 3,
+   "unsure": "The rappel route's position relative to the loose gully is garbled in the text.",
+   "other_findings": "Stored pitch count is 2; the text numbers 3, the second being a short 3rd class belay move."
+  }
+ },
+ "nv_tuna_and_chips": {
+  "area": "nv_tuna_and_chips_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "From the central crack of Chips and Salsa, walk about 20 feet up and left around shrubs to good holds on the left side of the face. Head nearly straight up, using crimpy holds and clipping three bolts, to a short crack, then continue to the rounded top, a long lead that used nearly all of a 70 m rope, with possible rope stretch for the second. An optional semi-hanging belay uses cams and nuts in a finger crack splitting the upper slab, above a good cam about 20 feet past the last bolt, though opinions differ on how solid it is."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105732302"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732302": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_tuna_and_chips.txt"
+   },
+   "changed": "One combined entry, since the climb is described as a single lead with an optional belay. No descent given. Review: added that the single lead nearly used a 70 m rope; kept as one combined lead, the belay being optional in the text.",
+   "pitch_count_found": 1,
+   "unsure": "Written as one linked lead although the row counts two pitches."
+  }
+ },
+ "nv_tuna_cookies": {
+  "area": "nv_tuna_and_chips_wall",
+  "set": {
+   "rappels": "None. Walk off by going back and to the right and scrambling down.",
+   "descent_text": "Walk off by heading back and to the right, then scramble down easy 5.0 rock."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105732305"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732305": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_tuna_cookies.txt"
+   },
+   "changed": "Walk-off lines only; the climbing is not described."
+  }
+ },
+ "ny_millbrook_lighter_than_air": {
+  "area": "ny_millbrook",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start on The New Deal, pass a band of hollow loose rock and follow a broken corner with stemming and jugs to the first small roof. Tricky gear protects a crimpy, off-balance crux and strenuous moves above. Rather than traversing left to the Square Meal belay, go slightly right over a well-protected boulder problem to the Nectar Vector belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Leaving the belay, aim straight up, keeping the roof above and Square Meal to the left. Thin, sparsely protected crimping ends with an exit around the roof's left side to a stance. A rightward traverse follows along a thin handrail to a hard boulder problem guarding the upper arete, where a fixed nut has protected the move. Place several small pieces, make more hard moves with a further runout and join Nectar Vector to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/200521089"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200521089": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_millbrook_lighter_than_air.txt"
+   },
+   "changed": "Two pitches split at the Nectar Vector belay. No descent given. Review: reworded the pitch 2 start so the belay is not placed under the roof; pitch break is stated by the text.",
+   "pitch_count_found": 2,
+   "unsure": "The small-gear nest on the upper arete was read as protection, not a belay."
+  }
+ },
+ "ny_panther_gorge_2_apex_predator": {
+  "area": "ny_panther_gorge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin up the lower curtain, about 25 feet high, if it reaches the ground; otherwise use a weak spot to the left to reach the ramp. Carry on up to the terrace at the foot of the pillars, where you can stop and belay or keep going. The lower ice faces south-southeast and tends to bake in sun."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116250500"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116250500": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ny_panther_gorge_2_apex_predator.txt"
+   },
+   "changed": "Pitch 1 only; the upper pillar pitch is not described. Review: removed an unstated word; kept pitch 1, the terrace belay being stated.",
+   "pitch_count_found": 1,
+   "unsure": "Only the first of two pitches is described, and the belay on the terrace is optional."
+  }
+ },
+ "skip_reasons": {
+  "ct_white_streak": "no per-pitch text",
+  "id_west_face_2_the_great_chimney": "no per-pitch text",
+  "ky_hot_licks_and_rhetoric": "first pitch is only the approach up another route",
+  "mt_original_direct_finish": "finish variation starting part-way up the wall",
+  "nc_stone_mountain_south_face_the_rock_island_line_grand_funk_alt_finish": "finish variation starting at another route's third belay",
+  "nh_6_standard_route_area_window_route": "pitch breaks ambiguous",
+  "nh_fixing_a_hole": "belay points ambiguous against stored two pitches",
+  "nl_crow_head_nanny_s_frozen_hole": "no per-pitch text; rappel-in rope reach unclear"
+ }
+}

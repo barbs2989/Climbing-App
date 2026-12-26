@@ -64,6 +64,8 @@ const RP = (n, o) => ({ id: "dddddddd-0000-4000-8000-00000000000" + n, reporter:
 const REPORTS = [RP(1, { snapshot: "PROBE-INSULT you are useless" }), RP(2, { reason: "Threats or violence", snapshot: "PROBE-THREAT I will cut your rope" }), RP(3, { snapshot: "PROBE-UNREAD see you at 7" }), RP(4, { reason: "Something else", detail: "she told me she is 15", snapshot: "PROBE-HELD come climb, just us" })];
 const SG = (n, o) => ({ report_id: REPORTS[n - 1].id, report_hash: "h", summary: "PROBE-SUMMARY-" + n, rule: "harassment_hate_or_private_info", content_action: "remove", account_action: "suspend", urgent: false, reasoning: "PROBE-WHY-" + n, model: "probe", checked_at: "2026-12-26T11:00:00Z", ...o });
 const SUGS = [SG(1, {}), SG(2, { rule: "threat_or_danger", account_action: "ban", urgent: true }), SG(4, { summary: "PROBE-MUST-NOT-SHOW" })];
+const CLOSED = [RP(5, { status: "actioned", reviewed_at: "2026-12-25T10:00:00Z", snapshot: "PROBE-CLOSED-SAME" }), RP(6, { status: "dismissed", reviewed_at: "2026-12-25T11:00:00Z", snapshot: "PROBE-CLOSED-DIFF" }), RP(7, { status: "dismissed", reviewed_at: "2026-12-25T12:00:00Z", snapshot: "PROBE-CLOSED-NOAI" })];
+SUGS.push({ ...SG(1, {}), report_id: CLOSED[0].id, reasoning: "PROBE-WHY-5" }, { ...SG(1, {}), report_id: CLOSED[1].id, reasoning: "PROBE-WHY-6" });
 const sugMode = { v: "ok" };      // ok | missing (no such table) | fail
 const other = [];                 // every write to anything else: { tbl, m, body }
 // a real 64x48 PNG, built here: the app decodes and re-scales a photo before it uploads it, so a made-up one never leaves the phone
@@ -111,7 +113,7 @@ try {
     if (/\/rest\/v1\/rpc\//.test(url)) return route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
     if (tbl === "contributions" && (m === "GET" || m === "HEAD")) return send(/kind=eq\.field/.test(url) && /status=eq\.pending/.test(url) ? EDITS : []);
     if (tbl === "review_ai_verdicts" && m === "GET") return send(VERDICTS);
-    if (tbl === "user_reports" && (m === "GET" || m === "HEAD")) return send(/status=in\.\((open|"open")/.test(url) ? REPORTS : /select=reported_id(&|$)/.test(url) ? REPORTS.map((r) => ({ reported_id: r.reported_id })) : []);
+    if (tbl === "user_reports" && (m === "GET" || m === "HEAD")) return send(/status=in\.\((open|"open")/.test(url) ? REPORTS : /status=in\.\(("?)actioned/.test(url) ? CLOSED : /select=reported_id(&|$)/.test(url) ? REPORTS.map((r) => ({ reported_id: r.reported_id })) : []);
     if (tbl === "safety_ai_suggestions" && m === "GET") {
       if (sugMode.v === "missing") return route.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ code: "PGRST205", message: "Could not find the table 'public.safety_ai_suggestions' in the schema cache" }) });
       if (sugMode.v === "fail") return route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ code: "XX000", message: "probe failure" }) });
@@ -193,6 +195,26 @@ try {
   await page.evaluate(() => { const b = [...document.querySelectorAll("button, summary")].find((x) => /How to decide/.test(x.textContent || "")); if (b) b.click(); }); await sleep(600);
   const rules = await page.evaluate(() => document.body.innerText);
   must(/The AI’s suggestion/.test(rules) && /Someone who may harm themselves/.test(rules) && /Something that happened in person/.test(rules) && /Following, watching, turning up/.test(rules), "How to decide carries the new written rules");
+  // the three later items: saved replies, the spot-check on closed reports, and j / k
+  const clickBtn = (re) => page.evaluate((src) => { const b = [...document.querySelectorAll("button")].find((x) => new RegExp(src).test((x.textContent || "").trim())); if (b) b.click(); return !!b; }, re.source);
+  await clickBtn(/^Waiting/); await sleep(800);
+  await page.keyboard.press("j"); await page.keyboard.press("j"); await sleep(300);
+  must(await page.evaluate(() => document.activeElement && document.activeElement.getAttribute("data-report-card")) === "1", "j steps to the next report card (two presses reach the second)");
+  await page.keyboard.press("k"); await sleep(200);
+  must(await page.evaluate(() => document.activeElement && document.activeElement.getAttribute("data-report-card")) === "0", "k steps back");
+  await clickBtn(/^Suspend…$/); await sleep(400);
+  must(await page.evaluate(() => !!document.querySelector('[role="group"][aria-label="Saved replies"]')), "Suspend offers saved replies");
+  await page.evaluate(() => { const g = document.querySelector('[role="group"][aria-label="Saved replies"]'); const b = [...g.querySelectorAll("button")].find((x) => x.textContent.trim() === "Threats"); b.click(); }); await sleep(300);
+  const shown = await page.evaluate(() => { const g = document.querySelector('[role="group"][aria-label="Saved replies"]'); const i = g.parentElement.querySelector("input.rd-in"); return i ? i.value : ""; });
+  must(/^A threat of violence or intimidation/.test(shown) && !/PROBE|reporter/i.test(shown), `a saved reply fills what the person is shown, naming nobody (${shown.slice(0, 40)}…)`);
+  await clickBtn(/^Closed$/); await page.waitForFunction(() => /PROBE-CLOSED-SAME/.test(document.body.innerText), null, { timeout: 30000 }).catch(() => {}); await sleep(800);
+  let closed = await page.evaluate(() => document.body.innerText.replace(/\s+/g, " "));
+  must(/Of 2 closed reports the AI read, its suggestion matched what you did on 1\./.test(closed), "Closed counts how often the AI's suggestion matched what was done");
+  must(/The AI had suggested the same: .*PROBE-WHY-5/.test(closed) && /The AI had suggested otherwise: .*PROBE-WHY-6/.test(closed), "each closed report says whether the AI had suggested the same or otherwise");
+  must(await page.evaluate(() => document.querySelectorAll("[data-ai-was]").length) === 2, "a closed report the AI never read carries no such line");
+  await clickBtn(/^Show the 1 where it differed$/); await sleep(400);
+  closed = await page.evaluate(() => document.body.innerText);
+  must(/PROBE-CLOSED-DIFF/.test(closed) && !/PROBE-CLOSED-SAME/.test(closed) && !/PROBE-CLOSED-NOAI/.test(closed), "the filter leaves only the report where it differed");
   sugMode.v = "missing"; await openSafety(); c = await cards();
   must(/Not read by the AI yet/.test(c["PROBE-INSULT"]) && !/could not be read/.test(c["PROBE-INSULT"]), "before the table exists, cards say not read yet, not an error");
   sugMode.v = "fail"; await openSafety(); await page.waitForFunction(() => /could not be read/.test(document.body.innerText), null, { timeout: 45000 }).catch(() => {}); c = await cards();

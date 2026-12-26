@@ -1,0 +1,259 @@
+{
+ "bc_tantalus_wall_tantalus_wall": {
+  "area": "bc_tantalus_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11c",
+    "notes": "Follow the left-hand crack into the clean Yosemite Crack."
+   },
+   {
+    "pitch": "2-3",
+    "grade": "5.10a",
+    "notes": "Classic offwidth climbing leads to the top of the third pitch. Carry gear up to 4.5 inches for the wide cracks."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "notes": "Easy ground takes you up onto Tantalus Ledge."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.11b",
+    "notes": "A small finger crack goes up to the cedar tree, where the pitch ends."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.11a",
+    "notes": "Use the bolts and tension across to reach the foot of the headwall crack system, with four points of aid."
+   },
+   {
+    "pitch": "7-8",
+    "grade": "5.11",
+    "notes": "Two more pitches in the 5.11 range climb the headwall to its top, with hand cracks that take gear up to 4.5 inches."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105880812"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105880812": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_tantalus_wall_tantalus_wall.txt"
+   },
+   "changed": "Pitch table from the lead-by-lead prose; pitches the text groups stay grouped. No descent stated. Review: removed the crux flag (word not used). Numbering kept: each later lead is graded with its end point and the total matches the stored 8.",
+   "pitch_count_found": 8,
+   "unsure": "Pitches 4 to 8 are not numbered in the text, so their numbers come from the order of the leads described."
+  }
+ },
+ "bc_the_prow_wall_written_in_stone": {
+  "area": "bc_the_prow_wall",
+  "set": {
+   "descent_text": "Walking off is the recommended way down. Rappelling is also possible with a 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201102203"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201102203": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_the_prow_wall_written_in_stone.txt"
+   },
+   "changed": "No per-pitch text. Added descent line."
+  }
+ },
+ "ca_south_face_5": {
+  "area": "ca_warlock_the",
+  "set": {
+   "rappels": "Rappel off the summit; a 70 m rope is the shortest single rope that reaches.",
+   "descent_text": "Getting off the summit is by rappel, and 70 m is the shortest single rope that will reach."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106235958"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106235958": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_south_face_5.txt"
+   },
+   "changed": "No per-pitch text. Added rappel and descent lines.",
+   "unsure": "The text gives the rope length needed but not the number of rappels."
+  }
+ },
+ "id_regular_route": {
+  "area": "id_slick_rock",
+  "set": {
+   "rappels": "None. Leave the summit on foot, heading right; an easy chimney on the way is downclimbed.",
+   "descent_text": "Head right from the summit on foot and take the switchbacking trail down to an easy chimney, which is downclimbed. The same trail then continues through brush to the bottom, with some fourth class."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106012865"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106012865": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_regular_route.txt"
+   },
+   "changed": "No per-pitch text (pitches can be split any way). Added rappel and descent lines. Review: removed the optional chimney rappel from both lines (no rope reach given)."
+  }
+ },
+ "mt_south_west_buttress": {
+  "area": "mt_nez_perce_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "From the sandy ledge, head straight up past a small tree, then work rightward across thin cracks and face holds to a left-facing corner with a clear belay. Protection is runout in places, and small cams help."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Continue directly upward on cracks and face holds to another clear belay spot."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "notes": "Stay off the steep column cracks. Move left from the belay around the arete onto the west face, then take cracks, big hollow flakes and face to a broad ledge with a tree; extend gear to limit rope drag."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "notes": "A long lead that begins on easy cracks and face and gets harder with height. Belay semi-hanging from a suspended block and an old buttonhead that may need replacing."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10c",
+    "crux": true,
+    "notes": "Thin cracks lead to an L-shaped roof; pull it and place solid gear before the runout, very exposed 30 ft squeeze chimney, with any pack hung below the follower. Above, go up and left to a pair of left-facing dihedrals, skip the first and climb the second to a stance."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.9+",
+    "notes": "Pull a roof, watching for loose rock, and head for a fine right-facing dihedral. Stem and jam up it to good face holds and a belay ledge."
+   },
+   {
+    "pitch": "7",
+    "notes": "Fourth and fifth class climbing finishes to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk northeast from the summit to the large slab and bowl, walk down it, then descend talus and slabs.",
+   "descent_text": "From the summit, walk about 50 yards northeast to the start of the large slab and bowl and walk down it, then weave down talus and slabs to the eastern slabs of Nez Perce. Head directly below Blackfoot Dome, since drifting far left or right leads across the creek into lodgepole deadfall."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108372227"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108372227": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_south_west_buttress.txt"
+   },
+   "changed": "Seven pitches written as numbered in the text; protection ratings dropped. Walk-down descent lines; the optional rappel is left out. Review: kept the walk-off line: walking down is given first, rappelling only as an alternative.",
+   "pitch_count_found": 7,
+   "unsure": "The text's introduction puts the crux squeeze chimney on pitch 7, but its pitch list puts it on pitch 5, which is what was written.",
+   "other_findings": "Stored pitch count is 8; the pitch list has 7. The overview puts the squeeze chimney crux on pitch 7; the pitch list puts it on pitch 5."
+  }
+ },
+ "qc_cap_trinit_fox_victor_india_aka_pilote_d_essai": {
+  "area": "qc_cap_trinit",
+  "set": {
+   "rappels": "None. Walk down from the top; the huge roofs make this much easier than going back down the wall.",
+   "descent_text": "After topping out, walk down. The massive roofs make that far easier than descending the wall."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108579037"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108579037": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_cap_trinit_fox_victor_india_aka_pilote_d_essai.txt"
+   },
+   "changed": "No per-pitch text. Added walk-off lines; the two-rope retreat is not a descent from the top."
+  }
+ },
+ "id_orange_corner": {
+  "area": "id_steinfell_s_dome",
+  "set": {
+   "rappels": "Rappel with one 70 m rope from the chains on the far side of the summit.",
+   "descent_text": "Use the chains on the other side of the summit and rappel off with a single 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106254137"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106254137": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_orange_corner.txt"
+   },
+   "changed": "No pitch divisions in the text. Added rappel and descent lines. Review: removed the two-rappel alternative (no rope length given for it)."
+  }
+ },
+ "id_splittgerber_march_direct": {
+  "area": "id_elephant_s_perch_the",
+  "set": {
+   "descent_text": "The usual way down from the top is the gully that bounds the wall on its right."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105996464"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105996464": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/id_splittgerber_march_direct.txt"
+   },
+   "changed": "No full per-pitch text. Added descent line."
+  }
+ },
+ "nv_the_warrior": {
+  "area": "nv_cactus_flower_tower_summit",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106121416"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106121416": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_the_warrior.txt"
+   },
+   "changed": "No per-pitch text. Rappel line records that the descent needs two ropes."
+  }
+ },
+ "ca_checkered_demon_couloir": {
+  "area": "ca_checkered_demon",
+  "set": {
+   "rappels": "None. Hike down sandy ground south of the chute and circle the peak; early season, Kindergarten Gully can be downclimbed.",
+   "descent_text": "Descend on the sandy ground to the south of the chute and contour around the peak to the east, then northeast back to the parking. Early in the season, skiing or downclimbing Kindergarten Gully is another option."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108536618"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108536618": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_checkered_demon_couloir.txt"
+   },
+   "changed": "Pitch text covers too little for a table. Added walk-off lines."
+  }
+ },
+ "skip_reasons": {
+  "bc_snowpatch_spire_furry_pink_arete": "no per-pitch text; descent already stored",
+  "ca_firebird_ridge": "no per-pitch text; descent already stored",
+  "co_comic_2_0": "only three variation pitches of another route described; no descent stated",
+  "nv_the_clod_tower": "no per-pitch text; descent is only a hedged two-rope suggestion",
+  "ca_arrowhead_ar_te": "no per-pitch text or descent",
+  "ca_milkylala_the_rocketship": "no per-pitch text; descent already stored",
+  "ca_sorcerer_s_apprentice": "no per-pitch text; descent only points at another route's walk-off",
+  "qc_j_les_grandes_dalles_la_granuleuse": "no per-pitch text or descent",
+  "ut_s_direct": "no per-pitch text or descent",
+  "ab_mount_louis_homage_to_the_spider": "no per-pitch text; descent not described",
+  "ak_south_face": "no per-pitch text; rappel line stored and the descent needs double ropes",
+  "az_engagement": "no per-pitch text or descent",
+  "ca_north_peak_north_face_north_couloir_right_couloir": "no per-pitch text; no clear walk-off statement and descent text already stored",
+  "co_angel_s_way": "text says the feature is under a falcon closure (usually Feb 1 to July 31)",
+  "bc_central_apron_unfinished_symphony": "pitch ends not clear: text accounts for 5 leads at most, the slab as one lead is a reading, stored count 6; no descent stated"
+ }
+}

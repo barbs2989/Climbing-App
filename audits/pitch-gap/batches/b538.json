@@ -1,0 +1,519 @@
+{
+ "wy_3_stringer_slow_turning_area_desperate_for_lovin": {
+  "area": "wy_3_stringer_slow_turning_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Squeeze up out of a tight chimney onto a pillar that may be thin. A bulge at the top can call for a few moves on rock. A V-thread here serves for rappelling and may be hard to build in thin ice."
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue up the gully, some 200 ft or so of chockstones and small ice bulges, to a short, steep step, then cross a flat stretch to the last curtain and climb it to the top. This upper part may be better split into two leads. A tree off to the left of the curtain top is the rappel anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106359202"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106359202": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_3_stringer_slow_turning_area_desperate_for_lovin.txt"
+   },
+   "changed": "Two pitch entries; descent fields already set.",
+   "other_findings": "Text allows 2 to 3 pitches.",
+   "pitch_count_found": 2,
+   "unsure": "The second entry folds the gully and upper curtain into one pitch, though the text allows splitting it."
+  }
+ },
+ "wy_runnin_on_empty": {
+  "area": "wy_horse_creek_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.2",
+    "bolts": 3,
+    "notes": "Begin at the lower right of the Mane Wall, the big unbroken sheet of rock, and angle up to the left past three bolts to a ledge. Build the belay from a bolt plus a medium cam."
+   },
+   {
+    "pitch": "2",
+    "notes": "From the belay ledge, begin at the gold bolt on the far left and climb an exposed face."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106022526"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106022526": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_runnin_on_empty.txt"
+   },
+   "changed": "Two pitch entries from the running description.",
+   "other_findings": "",
+   "pitch_count_found": 2,
+   "unsure": "The second pitch is read as starting from the first belay at the gold bolt; the text does not number it."
+  }
+ },
+ "wy_south_fork_ice_climbs_lehman_s_lament": {
+  "area": "wy_south_fork_ice_climbs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the initial slab, which has to be iced over, and the lower gully to the large ledge under the steeper upper section. Protection can be hard to find when the ice is thin, so carry stubby screws and some rock gear."
+   },
+   {
+    "pitch": "2",
+    "notes": "The main pitch: a steeper stretch of gully ice above the ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappels use a small pine and a V-thread; one 60 m rope is enough, but 50 m will most likely come up short.",
+   "descent_text": "Rappel the route using a small pine and a V-thread. A single 60 m rope works, while a 50 m rope will almost certainly fall short."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123557445"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123557445": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_south_fork_ice_climbs_lehman_s_lament.txt"
+   },
+   "changed": "Two pitch entries split at the large ledge; rappel and descent lines added. Review: removed lower-angle and mixed detail that the text gives for the whole gully, not pitch 1.",
+   "other_findings": "",
+   "pitch_count_found": 2
+  }
+ },
+ "ky_bedtime_for_bonzo": {
+  "area": "ky_fortress_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow a flake that slants left up to a large ledge holding a huge block. Stop and belay here, although it is less than 50 ft up, to keep the rope running well."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "anchor": "bolts",
+    "notes": "Move right along the ledge to a second crack that rises up and rightward. Hand jams, the crux, and horizontal holds lead through a steep bit toward an arete, then face moves reach the top and its bolted anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Rappel from the bolted anchor at the top of the climb."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105871977"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105871977": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ky_bedtime_for_bonzo.txt"
+   },
+   "changed": "Two pitch entries; descent line added.",
+   "other_findings": "",
+   "pitch_count_found": 2
+  }
+ },
+ "ky_frenchburg_overhangs": {
+  "area": "ky_dunkan_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start at the low overhangs and climb the corner, which has plenty of good holds, to a tree roughly 50 ft up. Belay at the tree."
+   },
+   {
+    "pitch": "2",
+    "anchor": "tree",
+    "notes": "Climb the wide, offwidth-like crack above to the next belay tree. A scramble around the overhang on the climber's left then reaches the true summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108437340"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108437340": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ky_frenchburg_overhangs.txt"
+   },
+   "changed": "Two pitch entries. Text does not describe the descent, so no descent line.",
+   "other_findings": "",
+   "pitch_count_found": 2
+  }
+ },
+ "co_shining_path": {
+  "area": "co_sunshine_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow a line of bolts up to a flake that faces left, and belay close to its top."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Climb the face up and to the right through the crux to a second left-facing corner. Belay at about mid-height in that corner."
+   },
+   {
+    "pitch": "3",
+    "notes": "Carry on upward, changing cracks as each one ends, to a belay beside a large roof."
+   },
+   {
+    "pitch": "4",
+    "notes": "Clip past the bolt and follow the dihedral to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105943020"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105943020": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_shining_path.txt"
+   },
+   "changed": "Four pitch entries from the running description.",
+   "other_findings": "",
+   "pitch_count_found": 4
+  }
+ },
+ "az_one_for_the_road": {
+  "area": "az_sven_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "tree",
+    "notes": "Climb the obvious crack that leans right up the left wall of a gully, on the last clean rock at the far left of the slab. It is longer than it appears, takes solid gear up to hand size, and should be protected often to avoid swinging into the gully. Belay at a tree on a large ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Head to climber's left off the ledge and scramble down around to the base.",
+   "descent_text": "From the big ledge, head climber's left and scramble back around to the base."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105916778"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105916778": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_one_for_the_road.txt"
+   },
+   "changed": "Pitch 1 only; a second pitch was not climbed by the writer. Walk-off lines added. Review: reworded walk-off line.",
+   "other_findings": "Stored count is 2; the text only describes one roped pitch plus an optional scramble to the ridge.",
+   "pitch_count_found": 1
+  }
+ },
+ "ca_evolution": {
+  "area": "ca_rock_of_ages_the",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "lengthM": 47,
+    "anchor": "2 bolts",
+    "notes": "Start 40 ft right of the Cave Route, sharing five bolts with West Face. At the first cave go left, pass a bolt into a bigger cave, then exit left through a short crux onto a steep headwall and follow it straight up with sustained moves on hard-to-see holds. Trend right at the tricky top-out to a two-bolt anchor. The belay can be split at the lower cave anchors; raptors nest in the caves, so stay off from February 1 to June 30."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off the back side from the top.",
+   "descent_text": "Walk off the back side of the formation from the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105872202"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105872202": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_evolution.txt"
+   },
+   "changed": "One linked entry, as the text treats the climb as a single lead with an optional mid belay; walk-off lines added.",
+   "other_findings": "Seasonal raptor closure Feb 1 to Jun 30 stated in the text.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_great_pumpkin": {
+  "area": "ca_west_face_15",
+  "set": {
+   "rappels": "None. Walk off from the top of the last pitch.",
+   "descent_text": "Walk off from where the final pitch ends."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106042450"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106042450": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_great_pumpkin.txt"
+   },
+   "changed": "Seven pitch entries, one per described lead; walk-off lines added. Review: table removed; whether the ledges are belays is a reading (seven leads against a stored five).",
+   "other_findings": "Stored count is 5 pitches; the text describes seven leads.",
+   "pitch_count_found": 7
+  }
+ },
+ "ut_center_thumb": {
+  "area": "ut_south_summit_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "piton backed up with small cams",
+    "notes": "Start left of a large blocky formation at the foot of the thumb and follow cracks up to a piton, where small cams back up the belay. This can be linked with the next pitch on a 60 m rope."
+   },
+   {
+    "pitch": "2",
+    "anchor": "gear",
+    "notes": "Continue up the same crack system to a shelf that runs almost the whole width of the formation, and build a gear belay."
+   },
+   {
+    "pitch": "3",
+    "notes": "From the shelf, climb cracks into the obvious middle crack and belay on the next clear shelf."
+   },
+   {
+    "pitch": "4",
+    "anchor": "2 bolts",
+    "notes": "Follow the cracks until they leave the left side of the face, then climb an exposed crack up the overhanging left face to the top of the formation. It is a demanding lead; sling gear long to limit drag, especially if the right-hand crack was taken below."
+   },
+   {
+    "pitch": "5",
+    "notes": "Drop down to the ledge linking north to a flake system, then climb one long pitch of flakes and cracks to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105741161"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105741161": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_center_thumb.txt"
+   },
+   "changed": "Five pitch entries; descent fields already set.",
+   "other_findings": "",
+   "pitch_count_found": 5
+  }
+ },
+ "nh_robinson_crusoe": {
+  "area": "nh_3_dedication_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+",
+    "anchor": "tree",
+    "notes": "Climb blocky ground into an open corner that leads to a ledge with a tree; watch for loose gravel and rock."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10b",
+    "crux": true,
+    "anchor": "bolts",
+    "notes": "Easier climbing reaches an overlap at a roof. Pull it on the left past a bolt and climb an open groove, the crux, on bolts and small cams to a belay near a dying tree. A large cam helps protect the roof."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "anchor": "bolts",
+    "notes": "Head up and right across the Soul Survivor dike, climb the lighter-colored headwall and a right-facing corner to another corner on the left, and finish up slab to the belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106257130"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106257130": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_robinson_crusoe.txt"
+   },
+   "changed": "Three pitch entries. Descent line left out because the text calls the first one-rope rappel close.",
+   "other_findings": "Text says three rappels with one 60 m rope work, though the first is close (knot ends, may need to scramble or pull to the bolt belay); this differs from the stored rappels line.",
+   "pitch_count_found": 3
+  }
+ },
+ "ut_pika_paradise": {
+  "area": "ut_question_mark_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "slung chockstone",
+    "notes": "Climb the continuous right-facing dihedral, roughly 120 ft of it, in a single long lead. The anchor is a sling around a chockstone."
+   },
+   {
+    "pitch": "2",
+    "notes": "A fairly long, wandering pitch of about 5.3 leads to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105740588"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105740588": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_pika_paradise.txt"
+   },
+   "changed": "Two pitch entries for the dihedral pitch and the finish; the approach pitches are not counted. Descent fields already set.",
+   "other_findings": "Text mentions rappelling back to the ledge system with one 60 m rope.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_east_face_standard": {
+  "area": "co_third_flatiron",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the East Bench, cross a channel, heading up and leftward, and make the first belay. Belays on this route are at large eye bolts, which can be hard to spot."
+   },
+   {
+    "pitch": "2-7",
+    "notes": "Stay on the same side of the channel over easy ground of about 5.0 to 5.2. Pitch 5 traverses across the large letter C on the face. High up, after pitch 6 or 7, a notch is the place to get over the channel."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.4",
+    "crux": true,
+    "notes": "Start on the far side of the channel and climb the last pitch, the crux, to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Rappel three times from fixed eye bolts. For the last one, traverse left along a ledge and rappel 72 ft to reach the West Bench with one rope. Then follow the trail north along the base rather than heading south."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105748047"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105748047": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_east_face_standard.txt"
+   },
+   "changed": "Three entries, middle pitches grouped as the text describes them; descent text added. Review: kept 2-7 as one group (the text gives 8 pitches with the crux last); removed an unstated painted-letter detail.",
+   "other_findings": "",
+   "pitch_count_found": 8,
+   "unsure": "The middle pitches are grouped as 2-7 from a loose 5-6 pitch statement."
+  }
+ },
+ "co_third_world_zone": {
+  "area": "co_third_flatiron",
+  "set": {
+   "rappels": "Three rappels from fixed eye bolts to the West Bench; a single 50 m rope is enough if you traverse about 10 ft along a ledge before the last one.",
+   "descent_text": "Rappel from the fixed eye bolts, traversing about 10 ft along a ledge before the last drop to the West Bench. With a 60 m or 70 m rope the first intermediate station can be skipped; knot the ends, as that rappel is then nearly 100 ft."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106657244"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106657244": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_third_world_zone.txt"
+   },
+   "changed": "No pitch table (text gives 6 to 8 pitches with no fixed belays); rappel and descent lines added. Review: dropped the ledge direction, which differs from neighbouring texts.",
+   "other_findings": "This text says to traverse right on the ledge, while the other routes on this formation say left or west."
+  }
+ },
+ "co_extra_point": {
+  "area": "co_third_flatiron",
+  "set": {
+   "rappels": "Three rappels from fixed eye bolts; with a single 50 m rope, traverse west on a ledge before the last one and rappel 72 ft to the West Bench.",
+   "descent_text": "Rappel from fixed eye bolts in three stages. Before the last one, move west along a ledge so a single rope reaches the West Bench."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105749851"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105749851": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_extra_point.txt"
+   },
+   "changed": "No pitch table (middle pitches not countable); rappel and descent lines added.",
+   "other_findings": ""
+  }
+ },
+ "ca_left_water_crack": {
+  "area": "ca_west_face_12",
+  "set": {
+   "rappels": "None. Head right and go down the 4th class ledges.",
+   "descent_text": "Head right and go down the 4th class ledges. As an alternative, three rappels with a 60 m rope work, using the middle anchor on Cucamonga and this climb's first bolted anchor."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105931711"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105931711": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_left_water_crack.txt"
+   },
+   "changed": "No pitch table (only one lead described); walk-off and rappel option lines added. Review: removed rappel mention from the None line.",
+   "other_findings": ""
+  }
+ },
+ "co_sidewinder_5": {
+  "area": "co_turkey_tail",
+  "set": {
+   "rappels": "None. Walk off from the top, finding your own way down.",
+   "descent_text": "Walk off from the top, finding your own way down."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105753586"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105753586": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_sidewinder_5.txt"
+   },
+   "changed": "No pitch table (end of pitch 1 not clear); walk-off lines added. Rappel from gear left behind by one party is not written. Review: removed unstated \"not marked\" wording.",
+   "other_findings": "An anchor in the dihedral just left of the route, about 50 ft up, is mentioned as a possible bail point."
+  }
+ },
+ "co_north_face_10": {
+  "area": "co_maiden_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.4",
+    "notes": "Climb the first west-facing wall to a belay on its top. There is little or no protection."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolt",
+    "notes": "Downclimb the slab to the Crow's Nest and belay from a bolt. Protection can be sparse, and the second may want some gear placed."
+   },
+   {
+    "pitch": "3",
+    "crux": true,
+    "anchor": "2 bolts",
+    "notes": "Downclimb a short way on the north face and work east until below an obvious tree, then climb the bulging wall, the crux, to a two-bolt anchor on the ledge beside the tree. For the crux, carry a cam about hand size. Protect the second on the downclimb and traverse too. Expect very little protection."
+   },
+   {
+    "pitch": "4",
+    "notes": "Above the tree, a short corner gains the next ledge; follow a very exposed ramp east and down until you can step up into a belay niche. Rope drag can be severe."
+   },
+   {
+    "pitch": "5",
+    "notes": "Step up onto the east face and continue to the roomy summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105750454"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105750454": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_north_face_10.txt"
+   },
+   "changed": "Five pitch entries from the running description; descent text added with no rope claim. Review: descent line removed, one rope reach not stated; noted sparse protection on pitch 3.",
+   "other_findings": "",
+   "pitch_count_found": 5
+  }
+ },
+ "skip_reasons": {
+  "wy_bunny_luv": "single described pitch starting from a belay part-way up another route",
+  "wy_land_of_the_rising_moon_land_of_the_rising_moon": "no per-pitch text",
+  "ut_arm_and_hammer": "no per-pitch table (description starts mid-route); descent line withheld because the text's one 60 m rappel route contradicts the stored rappels line",
+  "co_four_eyes": "no per-pitch text",
+  "or_wartley_s_revenge": "only pitch 1 of 3 described; no descent text",
+  "co_high_plains_drifter": "variation pitch only, approached by another route; no descent text",
+  "co_east_ridge_5": "only one of four pitches described; descent fields already set"
+ }
+}

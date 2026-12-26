@@ -1,0 +1,343 @@
+{
+ "nv_tickled_rib": {
+  "area": "nv_tickled_rib_buttress",
+  "set": {
+   "rappels": "None. Once the roped climbing ends, scramble over the summits of Mount Wilson and go down by way of First Creek Canyon.",
+   "descent_text": "Where the roped climbing ends, a line of cairns arriving from the First Creek side leads up to Mount Wilson's main ridge. Scramble over both tops of South Wilson, continue on gentler ground to the highest point, and descend First Creek Canyon."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114197019"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114197019": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_tickled_rib.txt"
+   },
+   "changed": "No pitch table: only the pitch totals for each day are given. Added descent and rappel lines. Review: walk-off line kept: the descent is told entirely as scrambling and hiking.",
+   "approach_figures": [
+    "descent from the top of the technical climbing took about 5 hours, including some wandering",
+    "crack systems join about 60 feet up"
+   ]
+  }
+ },
+ "bc_bridge_river_valley_bridge_river_buttress": {
+  "area": "bc_bridge_river_valley",
+  "set": {
+   "rappels": "None. Walk off from the forest at the top, bearing up to the right and then taking the easiest way back to the road.",
+   "descent_text": "From the forest at the top, bear up to the right, then take the easiest line back down to the road. It is worth looking this over from below before starting up."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123339282"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123339282": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_bridge_river_valley_bridge_river_buttress.txt"
+   },
+   "changed": "No pitch table: the route is told by sections with no belay for each lead. Added descent and rappel lines."
+  }
+ },
+ "bc_carag_dur_tale_of_the_dolphin": {
+  "area": "bc_carag_dur",
+  "pitch_detail": [
+   {
+    "pitch": "1-4",
+    "notes": "Easy free climbing in the big corner system that faces right, ending at a ledge."
+   },
+   {
+    "pitch": "5",
+    "notes": "Uncomplicated aid, with a fair amount of dirt and some bushes to deal with."
+   },
+   {
+    "pitch": "6",
+    "notes": "A wandering blend of free and aid moves goes up to the hole feature of the Dolphin. Tricky moves lead through the roof, where a number 2 copperhead helps, and a blank stretch holds the route's single rivet. Fight through bushes to the belay."
+   },
+   {
+    "pitch": "7",
+    "notes": "Follow a diagonal crack, free climbing at first with beaks for protection, then finish on aid."
+   },
+   {
+    "pitch": "8-9",
+    "notes": "Cracks up the headwall, protected largely with number 3 beaks and assorted trickery."
+   },
+   {
+    "pitch": "10",
+    "notes": "Traverse and tension left across dirty, bushy cracks until a good crack appears, and take it up to the belay."
+   },
+   {
+    "pitch": "11",
+    "notes": "Aid and free climbing mixed, going up the dyke."
+   },
+   {
+    "pitch": "12",
+    "anchor": "tree and gear",
+    "notes": "Free climbing with long gaps between protection, ending at a belay on a tree and gear."
+   },
+   {
+    "pitch": "13-15",
+    "notes": "Move left onto Gwaihir and finish up that route to the wall's top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122334423"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122334423": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_carag_dur_tale_of_the_dolphin.txt"
+   },
+   "changed": "Pitch table for 1 to 15, grouped where the pitches are told together; added descent and rappel lines. Review: removed both descent lines; single-rope reach of the rappels is not clear from the text.",
+   "pitch_count_found": 15
+  }
+ },
+ "ca_the_chief_4": {
+  "area": "ca_o_yasoo_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1-6",
+    "grade": "5.9",
+    "notes": "The line is hard to pin down. Follow the innermost, right-hand corner for roughly 400 feet, break out left over ledgy ground to good cracks for about 100 feet, then a further 200 foot crack pitch reaches the large ledge system and the Golden Bowl. These pitches can be done in three with a little simul-climbing."
+   },
+   {
+    "pitch": "7",
+    "grade": "5.9",
+    "notes": "Head for the obvious corner over the ledge and follow good cracks to a bushy ledge. It can run past 200 feet, depending on the position of the last belay."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.8",
+    "notes": "Carry on up the corner, then traverse directly left along a ledge and belay at its left end."
+   },
+   {
+    "pitch": "9",
+    "grade": "5.11b",
+    "anchor": "pin and bolt",
+    "notes": "Reach the initial bolt, make hard moves, then follow a long, hard and runout traverse (5.10+) left to flakes; get high before placing gear to protect the second. Leave the flakes for a bolt up and right, mantle strenuously past three bolts, and traverse left to a pin and bolt belay in a corner."
+   },
+   {
+    "pitch": "10",
+    "grade": "5.12b",
+    "crux": true,
+    "notes": "Hard moves go up the corner to where it begins to slant right, where a very thin stretch of 10 to 15 feet would be nearly impossible to protect free on lead and is usually aided (C1). The corner then widens and steepens to vertical again, with 5.10 climbing to a stance."
+   },
+   {
+    "pitch": "11",
+    "grade": "5.11a",
+    "notes": "Climb the corner until it becomes a roof and undercling right to a dike leading back left, then up to a bolt, somewhat runout if the last gear is left at the final good stance in the roof to ease rope drag. A hard mantle downward past the bolt reaches a flake and gear, then a long, runout but fairly easy traverse left ends at a stance."
+   },
+   {
+    "pitch": "12",
+    "grade": "5.10d",
+    "notes": "Go up the corner, mostly relaxed climbing with a single hard move."
+   },
+   {
+    "pitch": "13",
+    "grade": "5.11",
+    "anchor": "2 bolts",
+    "notes": "A hard face move past a bolt gains a corner. Stay in the leftmost corner to its top for gear, reverse a couple of moves and traverse right. Good holds then lead into runout ground to a two bolt hanging anchor that is hard to spot."
+   },
+   {
+    "pitch": "14",
+    "grade": "5.10a",
+    "notes": "A hard slab is protected by a bolt, a bit of gear and a second bolt off to the left. Downclimb slightly, then traverse directly left across a very runout slab into corners, and layback to a slabby zone under the headwall."
+   },
+   {
+    "pitch": "15",
+    "grade": "5.8",
+    "notes": "Mantle a couple of times up the headwall, move right, and a few more mantles reach the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117597606"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117597606": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_chief_4.txt"
+   },
+   "changed": "Pitch table for 1 to 15, with pitches 1 to 6 as one entry. No descent information. Review: crux kept on pitch 10 (the aided crux pitch); notes already say the thin part is usually aided.",
+   "pitch_count_found": 15
+  }
+ },
+ "bc_yak_peak_yak_crack": {
+  "area": "bc_yak_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "Approach by scrambling up right over slabs, then cut far left along a ledge to the bolts under the big dihedral. The usual way uses a little flake out left to gain a finger crack over the lip and follows it in 5.6 to 5.7 climbing toward Lunch Ledge, a stretch of about two and a half pitches. The original line climbs the offwidth dihedral directly."
+   },
+   {
+    "pitch": "3-4",
+    "notes": "The diagonal begins left of Lunch Ledge; go there and take it rightward to the next belay. Surmount a brief vertical step and carry on as far as a bush."
+   },
+   {
+    "pitch": "5-7",
+    "notes": "Get onto a ledge, step right and ascend a corner that faces left. Higher, follow a groove that trends right to a belay on a pinnacle, where Reality Check crosses."
+   },
+   {
+    "pitch": "8",
+    "notes": "A chimney of rotten rock leads to a belay in an alcove."
+   },
+   {
+    "pitch": "9-10",
+    "notes": "Leave the alcove and climb the right-hand rib to a cave. A 5.11a finger crack on the right is a variation."
+   },
+   {
+    "pitch": "11-12",
+    "notes": "Downclimb a little out of the cave, head rightward and regain height on the face to enter the huge dihedral, which leads all the way up with a few awkward moments."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Continue up easy slabs above the last pitch to reach the walk-off."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106516525"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106516525": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_yak_peak_yak_crack.txt"
+   },
+   "changed": "Pitch table for 1 to 12 in grouped form, using the current start; added the rappel line. Descent text already filled. Review: reworded the pitch 1-2 length remark; labels kept as the text gives them.",
+   "pitch_count_found": 12,
+   "other_findings": "Stored count is 14; pitches are numbered only to 12 before easy slabs to the walk-off."
+  }
+ },
+ "nu_mt_loki_south_buttress": {
+  "area": "nu_mt_loki",
+  "pitch_detail": [
+   {
+    "pitch": "1-3",
+    "notes": "Loose, dirty, easy ground that wanders somewhat, about 5.7 to 5.8, heading toward any of the lengthy, unbroken lines of corners."
+   },
+   {
+    "pitch": "4-5",
+    "notes": "Moderate climbing, roughly 5.9 to 5.10, getting established in the lower part of the corner system."
+   },
+   {
+    "pitch": "6-11",
+    "notes": "Long, sustained corner climbing, mostly 5.10+. At least two switches between neighbouring corner lines are needed, with no more than about 15 to 20 feet of face climbing."
+   },
+   {
+    "pitch": "12-13",
+    "notes": "The corners start to break up and the difficulty eases, around 5.8, on the way to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118144461"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118144461": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nu_mt_loki_south_buttress.txt"
+   },
+   "changed": "Pitch table for 1 to 13 in grouped form; added the rappel line. No descent text because the rappels need two ropes.",
+   "pitch_count_found": 13,
+   "other_findings": "Stored count is 14; pitches are numbered to 13."
+  }
+ },
+ "bc_chilcotin_wall_silk_road_khyber_pass": {
+  "area": "bc_chilcotin_wall",
+  "set": {
+   "rappels": "None. Walk off over the ridge and down the Goat Ridge trail.",
+   "descent_text": "Carry on up through alpine ground to the ridge, then take the Goat Ridge trail down until it rejoins the Saloompt Bluffs trail."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119715445"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119715445": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_chilcotin_wall_silk_road_khyber_pass.txt"
+   },
+   "changed": "No pitch table: no per-pitch text. Added descent and rappel lines. Review: removed the rappel alternative from both lines (walk-off is the stated descent; rope need unclear)."
+  }
+ },
+ "bc_yak_peak_reality_check": {
+  "area": "bc_yak_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1-4",
+    "notes": "Scramble easy slabs on the right side of Yak Crack to begin, then climb slabs with a few short corners graded from 5.6 up to 5.8."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10+",
+    "lengthM": 50,
+    "bolts": 7,
+    "crux": true,
+    "notes": "The crux pitch: sustained climbing following seven bolts, with a runout of more than 15 m where long falls are common. The stances can be easier to spot and aim for than the bolts. Once past the hard runout section high on the pitch, step right to a corner facing left and set the belay where it ends. Stiff footwear is useful for all the smears."
+   },
+   {
+    "pitch": "6-7",
+    "notes": "Corners facing right, 5.7 to 5.8, rejoin Yak Crack at its belay on the pinnacle."
+   },
+   {
+    "pitch": "8",
+    "anchor": "bolted",
+    "notes": "Leave Yak Crack leftward to a wide, lengthy flake. Undercling it fully, turn its end and get on top, then head leftward into a cave. A belay is possible there, but it is better to face climb out of the right side to a good ledge about 20 feet higher."
+   },
+   {
+    "pitch": "9",
+    "notes": "Teeter delicately leftward over the detached flake that forms the cave and climb to the foot of a long arch."
+   },
+   {
+    "pitch": "10",
+    "anchor": "bolted",
+    "notes": "A lengthy corner formed by a flake, facing right, ends at bolts."
+   },
+   {
+    "pitch": "11",
+    "notes": "The upper crux: face climb right off the anchor to reach a bolt, then go left past more bolts into a corner. From the top of the corner, work right over flakes and face features to a belay."
+   },
+   {
+    "pitch": "12",
+    "bolts": 3,
+    "notes": "A steep corner facing right rises off the anchor to a ledge. Above, a three-bolt slab ends among trees. The slab was first graded 5.10a but feels nearer 5.8 now that the lichen has gone."
+   },
+   {
+    "pitch": "13",
+    "grade": "4th class",
+    "notes": "Slab to the trees. From here scramble up easily or rappel."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106516558"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106516558": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_yak_peak_reality_check.txt"
+   },
+   "changed": "Pitch table for 1 to 13; descent fields already filled.",
+   "pitch_count_found": 13
+  }
+ },
+ "skip_reasons": {
+  "nu_belly_tower_the_door": "no per-pitch text (only the opening pitches and pitch 7 sketched); descent fields already filled",
+  "wy_arsenault_bouchard": "only pitches 1-2 are placeable; later leads have uncertain counts; no descent given",
+  "bc_mount_bardean_the_tuning_fork": "no per-pitch text; descent fields already filled",
+  "bc_south_howser_tower_lost_in_the_talus": "stored table covers 5 of 15 pitches, under half, so no table; no descent given (finishes on another route). Stored notes are thin",
+  "bc_victor_lake_wall_pan_america": "only pitch 10 and the last three described; no descent given",
+  "ca_bastille_buttress_papillon": "only scattered pitches described; descent only points at the Beckey route",
+  "ca_val_kilmer": "no per-pitch text; no descent given",
+  "co_link_ups_and_rodeos_punter_s_triple_crown_link_up": "link-up of separate climbs",
+  "co_north_face_3": "no per-pitch text; no descent given",
+  "wy_the_gaff": "no per-pitch text; no descent given",
+  "bc_3_south_west_faces_from_adamant_or_austerityglacier_south_buttress_adamant_mountain": "no per-pitch text; descent fields already filled",
+  "bc_nesakwatch_spires_north_nesakwatch_spire_nesakwatch_notch_ne_buttress": "no per-pitch text; descent fields already filled",
+  "wy_original_sin": "no per-pitch text; no descent given",
+  "wy_shady_lady": "opening pitches belong to Sendero Luminoso; own pitches start part-way; no descent given",
+  "bc_chinese_puzzle_wall_manchu_wok": "only pitches 3 and 4 mentioned; descent only points at another route",
+  "mt_northeast_face_canmore_wedding_party": "no per-pitch text; descent only outlined to a saddle and points at other routes",
+  "bc_1_north_faces_from_fairy_meadow_northeast_ridge_mt_austerity_nester_ridge": "pitch numbers are the writer's own guesses (uncertain ranges, 10 to 16 total); descent fields already filled"
+ }
+}

@@ -11,14 +11,14 @@
 // account (set_account_standing), and decide an appeal (decide_appeal). Each new report, reported photo or appeal
 // also puts a notice in every admin's bell (0551). The "How to decide" panel is the written policy the
 // App Store and Google Play reviewers expect a developer to follow (docs/APP-STORE-READINESS-AUDIT.md).
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   useSafetyReports, useSafetySuggestions, reviewUserReport, moderateContent, setAccountStanding, usePhotoReports, dismissPhotoReport,
   takeDownReportedPhoto, useSafetyAppeals, decideAppeal, isAccountId, useAdminQueueCounts,
 } from "../lib/db";
 import { C, DLOCALE } from "../ClimbMatchCore";
 import { safeHref } from "../lib/safeUrl.js";
-import { SAFETY_RULES, neverSend } from "../lib/safetyRules.js";
+import { SAFETY_RULES, SAFETY_REPLIES, neverSend } from "../lib/safetyRules.js";
 
 const BASE = import.meta.env.BASE_URL;
 const KIND = {
@@ -98,17 +98,52 @@ function Suggestion({ r, s, failed }) {
   </div>;
 }
 
-function ReportList({ q, open }) {
-  const sugQ = useSafetySuggestions(!!open);
-  const rows = (q.data || []).slice();
-  if (open) rows.sort((a, b) => (SEVERE.test(b.reason || "") ? 1 : 0) - (SEVERE.test(a.reason || "") ? 1 : 0) || String(a.created_at).localeCompare(String(b.created_at)));
-  return <div>
-    <Err e={q.error} what="reports" />
-    {q.isLoading ? <p style={small}>Loading…</p> : !q.error && !rows.length ? <p style={small}>{open ? "No reports waiting." : "No closed reports yet."}</p> : rows.map((r) => <ReportCard key={r.id} r={r} open={open} suggestion={open ? <Suggestion r={r} s={(sugQ.data || {})[r.id]} failed={!!sugQ.error} /> : null} />)}
+// SPOT-CHECK (owner 2026-12-26): on a closed report, what the AI had suggested beside what was done, so its advice can
+// be judged against the owner's own decisions. "Acted" = the report was closed as actioned; the AI "would have acted"
+// when it suggested removing or hiding the content or touching the account. A rough match, shown as such.
+const aiWouldAct = (s) => s.content_action === "remove" || s.content_action === "hide" || s.account_action !== "none";
+const aiDiffers = (r, s) => !!s && !neverSend(r) && aiWouldAct(s) !== (r.status === "actioned");
+function Suggested({ r, s }) {
+  if (!s || neverSend(r)) return null;
+  const differs = aiDiffers(r, s);
+  return <div data-ai-was style={{ marginTop: 6, fontSize: 12.5, color: C.textSub, lineHeight: 1.5 }}>
+    <b style={{ color: differs ? C.amber : C.textSub }}>{differs ? "The AI had suggested otherwise: " : "The AI had suggested the same: "}</b>
+    {RULE_LABEL[s.rule] || s.rule}; {s.content_action === "none" ? "no content" : s.content_action + " the content"}; {s.account_action === "none" ? "no account action" : s.account_action + " the account"}. {s.reasoning}
   </div>;
 }
 
-function ReportCard({ r, open, suggestion }) {
+function ReportList({ q, open }) {
+  const sugQ = useSafetySuggestions(true);
+  const [onlyDiff, setOnlyDiff] = useState(false);
+  const [at, setAt] = useState(-1);
+  const sug = sugQ.data || {};
+  let rows = (q.data || []).slice();
+  const judged = open ? [] : rows.filter((r) => sug[r.id] && !neverSend(r));
+  const differ = judged.filter((r) => aiDiffers(r, sug[r.id]));
+  if (!open && onlyDiff) rows = differ;
+  // j / k step through the cards, as they step through rows in the edits table
+  const n = rows.length;
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) return;
+      if (e.key !== "j" && e.key !== "k") return;
+      e.preventDefault();
+      setAt((i) => { const next = Math.min(n - 1, Math.max(0, i + (e.key === "j" ? 1 : -1))); const el = document.querySelector('[data-report-card="' + next + '"]'); if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "nearest" }); } return next; });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [n]);
+  if (open) rows.sort((a, b) => (SEVERE.test(b.reason || "") ? 1 : 0) - (SEVERE.test(a.reason || "") ? 1 : 0) || String(a.created_at).localeCompare(String(b.created_at)));
+  return <div>
+    <Err e={q.error} what="reports" />
+    {!open && judged.length ? <p data-ai-tally style={small}>Of {judged.length} closed {judged.length === 1 ? "report" : "reports"} the AI read, its suggestion matched what you did on {judged.length - differ.length}.{" "}
+      {differ.length ? <button className="rd-btn" aria-pressed={onlyDiff} onClick={() => setOnlyDiff(!onlyDiff)}>{onlyDiff ? "Show all" : "Show the " + differ.length + " where it differed"}</button> : null}</p> : null}
+    {n > 1 ? <p style={small}>Keys: j next, k previous.</p> : null}
+    {q.isLoading ? <p style={small}>Loading…</p> : !q.error && !rows.length ? <p style={small}>{open ? "No reports waiting." : "No closed reports yet."}</p> : rows.map((r, i) => <ReportCard key={r.id} r={r} open={open} idx={i} on={i === at} suggestion={open ? <Suggestion r={r} s={sug[r.id]} failed={!!sugQ.error} /> : <Suggested r={r} s={sug[r.id]} />} />)}
+  </div>;
+}
+
+function ReportCard({ r, open, suggestion, idx, on }) {
   const { busy, act, Msg } = useAct();
   const [note, setNote] = useState("");
   const [acct, setAcct] = useState(null); // null | "suspended" | "banned" | "active"
@@ -121,7 +156,7 @@ function ReportCard({ r, open, suggestion }) {
   const account = isAccountId(r.reported_id);
   const st = r.standing && r.standing.status !== "active" ? r.standing : null;
   const b = !!busy;
-  return <div style={{ ...card, borderColor: severe && open ? C.red : C.border }}>
+  return <div data-report-card={idx} tabIndex={-1} style={{ ...card, borderColor: severe && open ? C.red : on ? C.blue : C.border, outline: "none" }}>
     <div style={{ display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
       <span style={{ fontSize: 10.5, fontWeight: 800, color: C.blue, background: C.blueBg, borderRadius: 8, padding: "2px 8px" }}>{kind.toUpperCase()}</span>
       <b style={{ fontSize: 13.5, color: severe ? C.red : C.text }}>{r.reason || "No reason given"}</b>
@@ -170,6 +205,8 @@ function ReportCard({ r, open, suggestion }) {
       {acct ? <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 8 }}>
         <label style={small}>What {who} will be shown (they can appeal):
           <input className="rd-in" value={why} onChange={(e) => setWhy(e.target.value)} style={{ display: "block", width: "100%", boxSizing: "border-box", marginTop: 3 }} /></label>
+        {acct !== "active" ? <div role="group" aria-label="Saved replies" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}><span style={small}>Saved replies:</span>
+          {SAFETY_REPLIES.map(([label, text]) => <button key={label} className="rd-btn" aria-pressed={why === text} onClick={() => setWhy(text)}>{label}</button>)}</div> : null}
         {acct === "suspended" ? <label style={small}>For <select className="rd-sel" value={days} onChange={(e) => setDays(Number(e.target.value))}>{[1, 3, 7, 30, 90, 365].map((d) => <option key={d} value={d}>{d === 1 ? "1 day" : d + " days"}</option>)}</select> — they can sign in and read, but cannot post, message, comment or send friend requests.</label> : null}
         {acct === "banned" ? <label style={{ ...small, display: "flex", gap: 8, alignItems: "center" }}><input type="checkbox" checked={wipe} onChange={(e) => setWipe(e.target.checked)} /> Also remove everything they posted</label> : null}
         <div><button className={"rd-btn " + (acct === "active" ? "rd-ok" : "rd-bad")} disabled={b || (acct !== "active" && !why.trim())}

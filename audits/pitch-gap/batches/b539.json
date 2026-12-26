@@ -1,0 +1,288 @@
+{
+ "co_south_face_18": {
+  "area": "co_maiden_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start by a big block and follow the ramp that rises up and left across the south face. Where the rock above steepens and a move back right looks reasonable, set the belay; slings there show from below."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "The face above is steep, unprotected at first and hard to read. Trend up and right along a weakness past a tiny tree (a flake here offers an optional belay) to an old bolt, ignoring the ramp that leads left to bail slings. Go straight up, place a small three-cam unit in a crack and make the crux moves over the last 10 to 15 feet to a jug on the skyline, then belay on the East Ridge."
+   },
+   {
+    "pitch": "3",
+    "notes": "One more easy pitch leads from the East Ridge to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Both rappels can be done with a single 60 m rope, though the first ends with less than 10 ft of rope to spare.",
+   "descent_text": "Rappel from the top. The two rappels work with a single 60 m rope, but the first leaves less than 10 ft of spare rope, so watch the ends."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105751300"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105751300": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_south_face_18.txt"
+   },
+   "changed": "Three leads from prose belays; set rappels and descent. Approach scramble left out of the table. Review: spelled out the cam abbreviation; kept crux (text uses the word on this lead) and prose belays (each stated).",
+   "other_findings": "Stored count is 4; the text describes three leads after a scramble up the south side.",
+   "pitch_count_found": 3,
+   "unsure": "Pitch numbering is inferred from belays, and crux is marked on pitch 2 because the jug is said to end the crux."
+  }
+ },
+ "co_velvet_elvis": {
+  "area": "co_east_ironing_board",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9+",
+    "bolts": 7,
+    "anchor": "2 bolts",
+    "notes": "Clip a pin in the small initial overhang, pull over and step right to the base of the left-facing dihedral; big cams protect here, and it can serve as an optional belay. Then exit left and climb diagonally up and left above the large roof on cemented pebbles to a two-bolt belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11a",
+    "bolts": 3,
+    "anchor": "2 bolts",
+    "notes": "A short final pitch goes straight up past three bolts to a two-bolt anchor on top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105751474"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105751474": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_velvet_elvis.txt"
+   },
+   "changed": "Two pitches; rappel is 130 ft so the one-rope sentence is used and no descent_text written.",
+   "other_findings": "",
+   "pitch_count_found": 2
+  }
+ },
+ "co_ziggie_s_day_out": {
+  "area": "co_checkerboard_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Find the thin zigzag crack at the western edge of the slab: diagonally up and right, then level (5.9), then straight up where it fades at the crux, and finally back left through a thin, scary 5.10 finish to a belay ledge. Protection is finicky small wires."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "From the ledge, continue to the top by a hand crack. The alternative is to traverse down and left to the bolted anchor of the neighbouring route instead."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105749095"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105749095": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_ziggie_s_day_out.txt"
+   },
+   "changed": "Two leads from the belay ledge; no descent lines (text gives no way down from the top). Review: kept pitch 2: the text gives it as the way to the top.",
+   "other_findings": "",
+   "pitch_count_found": 2,
+   "unsure": "The second pitch is presented as optional."
+  }
+ },
+ "me_gunklandia": {
+  "area": "me_precipice_aka_the_south_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "anchor": "rappel anchors",
+    "notes": "Climb the easy corner system and crack, with finger cracks to a small ledge and then a wider crack to a roomy belay ledge with rappel anchors. These two pitches are commonly run together."
+   },
+   {
+    "pitch": "3",
+    "notes": "From the ledge, head up and right into a bomb bay chimney that saves a sting for the end."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106680176"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106680176": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_gunklandia.txt"
+   },
+   "changed": "First two pitches kept linked as the text does. No descent_text: the single-rope note is unsure.",
+   "other_findings": "Stored count is 2; the text counts 3 pitches with the first two usually combined.",
+   "pitch_count_found": 3
+  }
+ },
+ "ut_fallen_arches": {
+  "area": "ut_green_adjective_gully",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the left-leaning crack, mostly wide fingers but passing through many sizes, with bouldery sequences, to anchors beneath the large roof. Gear is good throughout. It is possible to stop here."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12a",
+    "notes": "Finger crack climbing continues above the anchors. Some parties link this with the first section as a single pitch."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106038070"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106038070": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_fallen_arches.txt"
+   },
+   "changed": "Split at the anchors under the roof; approach scramble left out. Review: softened how often the pitches are linked; kept split at the stated anchors.",
+   "other_findings": "",
+   "pitch_count_found": 2,
+   "unsure": "The break at the roof anchors is optional and the text treats one-pitch ascents as common."
+  }
+ },
+ "bc_north_howser_tower_all_along_the_watchtower": {
+  "area": "bc_north_howser_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1-9",
+    "notes": "Follow cracks and dihedrals up the lower-angled part of the wall, mostly 5.9 and 5.10. Good ledges are very scarce, and the second will likely need to climb with the bag."
+   },
+   {
+    "pitch": "10-13",
+    "notes": "The line begins trending slightly north toward the prominent white dihedral that faces northwest. Just below and north of the dihedral, about 40 feet left of the route, is a level bivy ledge big enough for four."
+   },
+   {
+    "pitch": "14-22",
+    "notes": "Climb the dihedral, mostly on flaring finger-size gear, at hard 5.10 to mid 5.11. The crux, C2 or 5.12 free, comes at a leftward kink in the corner, with an undercling and roof; watch for rope drag. A few more pitches of up to about 5.10 follow. There are no ledges and hardly any stances, so belay where it suits, and expect cold rock until mid-afternoon sun."
+   },
+   {
+    "pitch": "23-32",
+    "notes": "The angle eases onto the summit ridge, usually 4th class with an occasional 5.8 move; hauling is impractical and staying roped is wise. Snow is possible, and bivy ledges are plentiful but mostly uncomfortable."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105960981"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105960981": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_north_howser_tower_all_along_the_watchtower.txt"
+   },
+   "changed": "Four grouped blocks as the text gives them. Rappels and descent already stored.",
+   "other_findings": "",
+   "pitch_count_found": 32
+  }
+ },
+ "bc_pigeon_spire_cooper_kor": {
+  "area": "bc_pigeon_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "grade": "5.7",
+    "notes": "Start toward the left edge of the face, following flakes and cracks that slant rightward, then continue up further cracks to the left end of a big ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "4th class",
+    "notes": "Cross the ledge rightward and pick up a broken crack and ledge system up and left to a belay."
+   },
+   {
+    "pitch": "4-5",
+    "grade": "5.9",
+    "notes": "Climb left-angling cracks and ledges to below a small roof, then take a fine splitter curving left to a large ledge. This varies from the original line on much better rock."
+   },
+   {
+    "pitch": "6",
+    "anchor": "old pins and slings",
+    "notes": "Climb a left-facing dihedral to a ledge and continue up a crack, often wet, to a slab, then thin moves lead up and right to old pins and slings. That anchor sits in a seeping crack with badly worn slings, so belaying below the slab may be wiser. It goes at 5.7, or 5.8+ if continued to the anchor."
+   },
+   {
+    "pitch": "7",
+    "notes": "Traverse right about 100 feet with only around three gear placements to a left-facing dihedral, then downclimb to a small ledge to belay; stretching past the dihedral leads to a very poor anchor. About 5.8 to 5.9."
+   },
+   {
+    "pitch": "8",
+    "grade": "5.10",
+    "anchor": "2 pins",
+    "notes": "Traverse right across the dihedral and climb roughly 20 feet of unprotected face to marginal cams and a pin higher up, then follow a well-protected crack to a small ledge. A former tension traverse here relied on an old copperhead that has pulled out."
+   },
+   {
+    "pitch": "9",
+    "crux": true,
+    "notes": "Reach a crack lower and to the right, either free at 5.10+ or by tensioning over at A0. Follow it into a left-facing dihedral that steepens to a good ledge. This is the technical crux when freed; with aid it is about 5.9 A0."
+   },
+   {
+    "pitch": "10",
+    "notes": "Take the crack splitting the middle of the face, or another crack to its left. Either reaches a wide, lichen-covered ridge."
+   },
+   {
+    "pitch": "11",
+    "notes": "Follow the ridge up and west, staying on the north side and crossing to the south at a notch, then traverse to an exposed ledge above the big south face drop. Climb the corner above, with loose rock, to the summit. The ridge can be simul-climbed, belaying the final corner."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105868747"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105868747": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_pigeon_spire_cooper_kor.txt"
+   },
+   "changed": "Leads as climbed with a 60 m rope, linked pitches kept grouped. Rappels and descent already stored.",
+   "other_findings": "Stored count is 18; the text climbs it in 11 numbered pitches with a 60 m rope.",
+   "pitch_count_found": 11
+  }
+ },
+ "co_the_international": {
+  "area": "co_international_buttress",
+  "set": {
+   "rappels": "None. Walk east, upstream, on game trails from the top until a gully can be descended to the train tracks.",
+   "descent_text": "From the top, follow game trails east (upstream) until you can drop into a gully. Head down it through scree and brush to the train tracks."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106268149"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106268149": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_international.txt"
+   },
+   "changed": "Descent only; the text declines to break the climb into pitches.",
+   "other_findings": ""
+  }
+ },
+ "skip_reasons": {
+  "bc_upper_headwall_guaranteed_rugged": "no per-pitch text (sections only)",
+  "ca_sunkist_2": "no per-pitch text",
+  "ca_triple_direct": "link-up of other routes",
+  "ca_flight_of_the_albatross": "no per-pitch text",
+  "bc_mt_habrich_life_in_space": "no per-pitch text",
+  "ca_dihedral_wall": "no per-pitch text",
+  "ca_mescalito": "no per-pitch text",
+  "ca_new_dawn": "no per-pitch text (scattered pitch remarks only)",
+  "co_southern_arete": "leads cannot be numbered reliably and would cover under half",
+  "ca_wall_of_early_morning_light": "no per-pitch text",
+  "ca_galactic_hitchhiker": "no per-pitch text; link-up",
+  "ca_lunar_eclipse_5": "no per-pitch text",
+  "nv_woman_of_mountain_dreams": "describes only the first 4 of 17 pitches",
+  "co_security_risk": "only pitch 1 saved, and it is an easier alternative to the standard start; text breaks off",
+  "nc_fathom": "first block is only roughly pitches 1 to 5, so later numbering is a guess",
+  "ca_father_time": "no per-pitch text; descent line removed (rope reach not stated, alternative only points at another route)",
+  "ca_ho_chi_minh_trail": "pitches 1 to 5 are only another route; no table from pitch 1"
+ }
+}

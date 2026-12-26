@@ -1,0 +1,413 @@
+{
+ "co_checkerboard_wall": {
+  "area": "co_checkerboard_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "grade": "5.8",
+    "notes": "Follow the long right-angling ramp, mostly 5.6 with a brief 5.8 section. Around 100 feet up, move left into a short vertical corner, then carry on up ramp terrain to a belay under a nasty squeeze chimney and a big arching flake. The two pitches total roughly 250 feet and can be run together with some simul-climbing."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "notes": "Traverse right across the steep slab on underclings, round the corner onto a steeper, very exposed slab, and continue past a fixed pin. A short crack and face moves (5.9) reach a stance at the top of the lower half of the wall, roughly 15 feet down and right of the long right-leaning corner and roof."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10",
+    "notes": "Unprotected face moves above the belay gain gear in the chalked underclings of the corner. Climb the strenuous 5.10 corner for about 100 feet to where it bends sharply right, set a long-slung piece, and step left around the arete on small holds, possibly the crux. Pass a pin and face climb up and left to a semi-hanging belay; a fall before the pin could be violent."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10",
+    "notes": "Run it out upward past a 5.9+ section to a roof, place a number 1 Camalot, and undercling right for about 20 feet. Pull the roof at an obvious weakness and head up and left on 5.9 face with sparse gear to the big ledge crossing the wall. The pin or bolt in the opening runout has been reported missing. Walk off left, or go right and climb one more 5.9 pitch to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off to the left along the big ledge that cuts across the wall.",
+   "descent_text": "From the large ledge that crosses the whole wall, walk off to the left, passing the top of Maiden Voyage."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105750142"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105750142": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_checkerboard_wall.txt"
+   },
+   "changed": "Pitch table 1-2 to 5 and walk-off lines. The optional extra 5.9 pitch to the summit is mentioned in pitch 5, not listed. Review: reworded the missing fixed gear sentence in pitch 5.",
+   "pitch_count_found": 5,
+   "other_findings": "A 2025 report says the pin or bolt on pitch 5 is gone."
+  }
+ },
+ "co_left_standard": {
+  "area": "co_mcgregor_slab",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.2",
+    "notes": "Wander up the slab beyond a large bushy pine and belay close to a snapped flake, recognisable by its pink scar."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.3",
+    "notes": "Step left into a crack system slanting toward the left side of the big right-angling overhang; for easier communication, stop short on the small-tree ledge under the roof. A 160-foot alternative angles right up the second right-facing corner, briefly 5.7, to a pod with two fixed wires."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.3",
+    "notes": "Pass the overhang on its left side and climb a face seamed with cracks to an airy belay at a flake up and left. From the pod on the alternative line, follow the corner and then angle left on large knobs to a ledge with trees (5.6, 190 feet)."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.2",
+    "notes": "Head straight up a crack to broad, broken, vegetated ledges where the roped climbing ends. Fourth class terrain continues to the summit if wanted."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Either carry on to the top and go down the east side, or take the quicker option of downclimbing and rappelling the left gully, which is 4th class with plenty of ledges and trees."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105761172"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105761172": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_left_standard.txt"
+   },
+   "changed": "Four-pitch table following the a-line of pitches 2 and 3, with the b-line given in the notes. Descent text added; rappel line omitted because the gully is downclimbed or rappelled with no count.",
+   "pitch_count_found": 4,
+   "unsure": "Pitches 2 and 3 have two alternative lines; the first-listed one is treated as the default."
+  }
+ },
+ "nm_flea_tree": {
+  "area": "nm_sugarloaf",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "Climb the broad apron of thin flakes and jumbled right-facing corners to the foot of the crack, about 350 to 400 feet of 5.5 to 5.6. Two good bolts are passed, one with a hook hanger; this area is the last chance to retreat by rappel. Some scrambling is possible, but expect two pitches."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 55,
+    "crux": true,
+    "notes": "Follow the crack, most easily by the right side of the inverted V, on steeper and cleaner rock. Belay on a reasonable ledge where the crack widens into a corner."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.7",
+    "lengthM": 30,
+    "notes": "Climb the jumbled corner to its top, then cross a featured slab toward the Flea Tree."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6",
+    "lengthM": 61,
+    "notes": "Stay right of the corner that faces right above the tree until stepping onto it is easy, then continue straight up or slightly left on a long slab to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105948446"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105948446": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nm_flea_tree.txt"
+   },
+   "changed": "Pitch table 1-2, 3, 4, 5. No descent stated. Review: reworded the retreat point, which the text does not place exactly.",
+   "pitch_count_found": 5
+  }
+ },
+ "nv_saucerful_of_secrets": {
+  "area": "nv_north_face_2",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "These leads also belong to Cartwright Corner. Just right of Community Pillar, follow cracks up the right side of a large brushy chimney: 100 feet of 5.8, then 120 feet of 5.9, ending below the overhanging prow."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.7",
+    "lengthM": 15,
+    "notes": "Climb blocks to the foot of the arete."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.11",
+    "crux": true,
+    "notes": "Clip a bolt just above the belay and follow a thin crack that opens to hand size. Move left around the prow, then make wild moves from one side to the other of the overhanging bolted arete to a bolted anchor, most of 150 feet of hard climbing."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10c",
+    "lengthM": 15,
+    "notes": "A short, fully bolted pitch up a flared, off-balance corner to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106603522"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106603522": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_saucerful_of_secrets.txt"
+   },
+   "changed": "Pitch table 1-2, 3, 4, 5 and the two-rope rappel sentence. Review: removed the two-rope rappel line; the text is unsure whether there are other ways down.",
+   "pitch_count_found": 5,
+   "unsure": "Settled: rappel line removed."
+  }
+ },
+ "ut_brumley_canyon_pleiades": {
+  "area": "ut_brumley_canyon",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climbing out from the bottom of the canyon, start on a pleasant, lower-angle step of about 70 feet of ice."
+   },
+   {
+    "pitch": "2",
+    "notes": "A narrow ribbon of ice, about 70 feet, leads up into a dark chamber."
+   },
+   {
+    "pitch": "3",
+    "notes": "The middle step is either a 30-foot pillar or, without enough ice, rock climbing on steep ramps and wide cracks; cams of 4 to 5 inches help protect it."
+   },
+   {
+    "pitch": "4-5",
+    "notes": "A couple more short steps of 10 to 30 feet, separated by some walking, finish the canyon."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "After climbing back up out of the canyon, retrace your approach to the car."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/120112786"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/120112786": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_brumley_canyon_pleiades.txt"
+   },
+   "changed": "Climb-out pitch table 1, 2, 3, 4-5, a line for the rappels into the canyon, and the exit. Review: removed the rappel line; those rappels are the way in, not the descent, and are not counted. Table kept: the text gives the climb-out steps in order.",
+   "pitch_count_found": 5,
+   "unsure": "Settled: the text places two steps before and a couple after the middle pitch, so it is pitch 3."
+  }
+ },
+ "az_sensory_desuetude": {
+  "area": "az_rockfellow_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start by chimneying above the Inner Passage corridor to gain the crack on the left wall. Stem, jam thinly and face climb up it through hard moves, then step left to a second crack with more difficulty before the angle eases. Sling belay on gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "notes": "A short pitch continues up the crack to a gear belay just above a small overhang on the right."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10d",
+    "notes": "Follow the crack upward past a pair of small roofs, passed first on the right and then on the left. Protection takes some thought through the hard section, after which easier climbing leads to a good gear belay."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "notes": "A short, strenuous offwidth finishes to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106679960"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106679960": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_sensory_desuetude.txt"
+   },
+   "changed": "Pitch table 1-4 and the two-rope rappel sentence. No crux flag: the text uses the word on both pitch 1 and pitch 3. Review: reworded a phrase close to the text.",
+   "pitch_count_found": 4,
+   "unsure": "The descent is the Abracadaver rappel, stated to need two ropes.",
+   "other_findings": "Another guide reportedly breaks the pitches as three 5.10+ leads in a row."
+  }
+ },
+ "bc_slhanay_birds_of_prey": {
+  "area": "bc_slhanay",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "grade": "5.8",
+    "notes": "Two pitches follow a wavy, low-angle crack, mostly fingers to hands, to the foot of the steeper headwall. Two bolts and rappel slings mark the top, with a roomy tree belay just beneath them. A 70 m rope or some simul-climbing links the pitches."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10b",
+    "notes": "Climb the hand crack straight up the huge corner, then traverse left to a tree with rappel slings. Unless rope drag is bad, carry on another 40 feet over easy ground to the base of a big featured left-facing corner."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10a",
+    "notes": "Climb the featured left-facing corner, finishing up a 5.8 chimney."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105844620"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105844620": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_slhanay_birds_of_prey.txt"
+   },
+   "changed": "Pitch table 1-2, 3, 4. The rap slings on the way up are retreat points, so no descent lines.",
+   "pitch_count_found": 4
+  }
+ },
+ "bc_slhanay_pipeline": {
+  "area": "bc_slhanay",
+  "set": {
+   "rappels": "None. Walk off and downclimb from the top.",
+   "descent_text": "Walk off from the top, with some downclimbing."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105873508"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105873508": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_slhanay_pipeline.txt"
+   },
+   "changed": "Descent lines only; the lower part is Birds of Prey with nothing of its own described."
+  }
+ },
+ "ca_another_summer": {
+  "area": "ca_armando_s_stilletto_rites_of_spring",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111955115"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111955115": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_another_summer.txt"
+   },
+   "changed": "Two-rope rappel sentence only; pitches 1-2 belong to Rites of Spring and are not described."
+  }
+ },
+ "ca_meteor": {
+  "area": "ca_left_wall_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin on the block, sharing three bolts with Leonids before trending right to the next bolt line. Climb toward the tower feature, passing left of the big roof and a ledge with a rappel anchor off to the right. This long pitch ends just before the traverse."
+   },
+   {
+    "pitch": "2",
+    "notes": "A short, easy traverse goes about 15 feet right to the next anchors; a number 3 piece can protect it. It can also be linked into the pitch below with good extensions."
+   },
+   {
+    "pitch": "3-4",
+    "notes": "Climb from the anchor to the top, either as one long push or split into two shorter, exposed pitches."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "4 rappels with a 60 m rope; every station has at least one anchor fitted with rappel rings.",
+   "descent_text": "Descend by rappel, which takes 4 separate rappels with a 60 m rope. Some stations have two sets of anchors."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107352012"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107352012": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_meteor.txt"
+   },
+   "changed": "Pitch table 1, 2, 3-4 and descent lines.",
+   "pitch_count_found": 4
+  }
+ },
+ "ca_traitor_horn_2": {
+  "area": "ca_west_face_right_side",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "grade": "5.6",
+    "notes": "Follow the first two pitches of Jensen's Jaunt until you can move right under the headwall toward a jutting horn of rock. A delicate rightward and upward traverse ends at a belay in a small niche; protect it well for the second."
+   },
+   {
+    "pitch": "3",
+    "crux": true,
+    "notes": "Climb up and right past two pitons, then move right onto the True Horn rather than following the pitoned crack above, which is another route. Continue up and over to a good belay by a tree growing from a crack. Keep the rope in the crack so a falling second is not left hanging in space."
+   },
+   {
+    "pitch": "4",
+    "notes": "Finish with a long lead on easy-angled slab to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105799577"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105799577": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_traitor_horn_2.txt"
+   },
+   "changed": "Pitch table 1-2, 3, 4. No descent stated. Review: dropped the naming remark.",
+   "pitch_count_found": 4
+  }
+ },
+ "ca_via_aqua": {
+  "area": "ca_upper_falls_trail_and_columbia_point",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "Climb the corner system, with a steep run of flakes, to a large ledge; the difficulty feels about 5.7 to 5.8. A few pitons and an old bolt show up in this lower section, and there is some dirt and loose rock."
+   },
+   {
+    "pitch": "3-4",
+    "notes": "Traverse right across the ledge and climb the last chimney and corner to a large tree. This can be split into two pitches or simul-climbed while the follower walks the ledge. Easy 4th class terrain beyond leads right to the falls lookout."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117972057"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117972057": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_via_aqua.txt"
+   },
+   "changed": "Pitch table 1-2 and 3-4. No descent stated.",
+   "pitch_count_found": 4,
+   "unsure": "The pitches are described in two pairs and the writer climbed them as three."
+  }
+ },
+ "skip_reasons": {
+  "ca_south_by_southwest": "pitches 1-2 are only the start of Regular Route, nothing of their own described; no descent stated",
+  "co_betwixt_em": "only 2 of 5 pitches described; no descent stated",
+  "co_d7": "pitches not separated (several pitches in running prose); source text gives no rappel count or rope need",
+  "co_south_rim_curecanti_monster": "lower pitches appear not to have been climbed by the writer; the long rappels are the way in, not the descent",
+  "nc_titties_and_beer_aka_world_s_hardest_5_8": "upper pitches not divided; no descent stated",
+  "ny_the_ravines_wildcat_ravine": "no per-pitch text; rappel options are vague",
+  "or_north_side_eliot_glacier_headwall": "no per-pitch text; no clear walk-off or rappel statement",
+  "bc_bridge_river_valley_night_n_gale": "pitches cannot be matched to the count (approach ice); unclear whether the '70m rappels' are drop lengths or rope length",
+  "ca_grandpappy": "approach pitches and route pitches cannot be matched to the count; no descent stated",
+  "ca_mr_stiffy": "single pitch above another route; descent does not clearly say what rope is needed",
+  "ca_pearly_gate": "lower pitches belong to Traitor Horn; no descent stated",
+  "ca_western_royal_arches_super_natural": "text says the feature is closed and unstable",
+  "ut_valhalla": "no per-pitch text; rappelling with two ropes is only offered as an option, so no descent line"
+ }
+}

@@ -1,0 +1,411 @@
+{
+ "ca_grant_submission": {
+  "area": "ca_middle_tooth",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "Two low fifth class leads of about 60 m each climb exfoliating slabs to a large ledge."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.5",
+    "lengthM": 50,
+    "crux": true,
+    "notes": "Climb the hand crack and belay at a boulder. This is the crux of the route."
+   },
+   {
+    "pitch": "4",
+    "grade": "5th class",
+    "notes": "Head up and to the right over easy fifth class ground."
+   },
+   {
+    "pitch": "5",
+    "notes": "Fourth class to easy fifth class climbing finishes on top of the middle tower."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/115685205"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/115685205": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_grant_submission.txt"
+   },
+   "changed": "Wrote pitches 1-2 to 5 and a partial descent line. Review: Removed descent line (it ends on a summit, not at the base) and a praise word.",
+   "pitch_count_found": 5
+  }
+ },
+ "ca_north_face_15": {
+  "area": "ca_mt_russell",
+  "pitch_detail": [
+   {
+    "pitch": "1-3",
+    "notes": "Find the prominent right-slanting line of cracks and ramps on the left side of the face, with a big offwidth low down. Follow it on fourth class and easy fifth class terrain across above the central depression, stopping where it runs into the first big crack line."
+   },
+   {
+    "pitch": "4-5",
+    "grade": "5.6",
+    "notes": "Climb the crack system straight up on good rock to the summit ridge, where it joins the East Ridge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114581235"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114581235": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_north_face_15.txt"
+   },
+   "changed": "Wrote two grouped entries. Review: Toned down rock wording.",
+   "pitch_count_found": 5
+  }
+ },
+ "ca_northeast_buttress_3": {
+  "area": "ca_torre_de_mierda",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "Straightforward climbing that keeps to the crest of the buttress, now and then stepping slightly to either side. Rock and protection are better here than is usual for the area, but still take care."
+   },
+   {
+    "pitch": "3-4",
+    "notes": "A knife-edge arete with big exposure on both sides, where the easiest line uses positive incut holds right on the crest. Above it, third class scrambling leads to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Downclimb third class south to the notch, then follow an easy gully west off the peak.",
+   "descent_text": "Downclimb third class terrain south into the notch to reach an easy gully. Follow the gully down the west side and off the peak."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110688054"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110688054": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_northeast_buttress_3.txt"
+   },
+   "changed": "Wrote two grouped entries and the descent lines. Review: Removed praise; grouped entries match the text, downclimb is clearly stated.",
+   "pitch_count_found": 4,
+   "other_findings": "Text says the technical climbing takes four or five pitches depending on belay choice."
+  }
+ },
+ "ca_south_face_of_the_regge_pole": {
+  "area": "ca_regge_pole",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the big ledge at the southeast corner, climb the left of the two cracks on the attached tower to a stance at a dish. The belay takes small to medium cams and nuts."
+   },
+   {
+    "pitch": "2",
+    "notes": "Go up the crack until just short of the very dirty section, then make a hard step right onto a large feature, somewhere from 5.10a to 5.10d depending on your height. Traverse into the corner crack and hand jam up to a ledge."
+   },
+   {
+    "pitch": "3",
+    "notes": "A hard 5.10- start in a brushy corner crack leads to placing a #4 Camalot above the bushes. Move left on steep, juggy flakes, staying off the fully detached one near the end, to a large sloping ledge."
+   },
+   {
+    "pitch": "4",
+    "notes": "An unpleasant corner and a chimney of poor rock bring you onto the smaller tower's top. Continue up a thin crack near an arete and more poor rock to a belay under a steep crack with a bolt."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107240513"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107240513": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_south_face_of_the_regge_pole.txt"
+   },
+   "changed": "Wrote pitches 1 to 4; belays higher up are not stated clearly, so the rest is left out. Review: Moved the 5.10- to the notes (it grades only the start). Kept the table: pitches 1 to 4 were climbed and each ends at a stated stance, ledge or belay.",
+   "pitch_count_found": 4,
+   "other_findings": "Above pitch 4: a vegetated steep crack (perhaps 5.10+ free) to a ledge, then very rotten offwidth double cracks to a false summit, with a deep notch before the true summit. The party did not reach the true summit."
+  }
+ },
+ "ca_vaya_con_pollos": {
+  "area": "ca_2_central_dome",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/116497650"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116497650": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_vaya_con_pollos.txt"
+   },
+   "changed": "No table: the first two pitches belong to another route. Added descent lines. Review: Removed descent_text: the stated descent needs two ropes."
+  }
+ },
+ "co_baby_helen_s_north_face_beautiful_nightmare": {
+  "area": "co_baby_helen_s_north_face",
+  "set": {
+   "rappels": "One rappel with a 60 m rope from the summit anchor east toward Acid Rock, then hike around the formation.",
+   "descent_text": "Make one rappel with a 60 m rope from the summit anchor, east toward Acid Rock. Then hike all the way around the formation."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/203095336"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203095336": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_baby_helen_s_north_face_beautiful_nightmare.txt"
+   },
+   "changed": "Wrote four entries and the descent lines; the chimney joke grade and the uncertain bolt count are not stored. Review: Removed the table (pitches 1-2 are only the start of another route). Removed the western two-rappel option, whose rope reach is not given."
+  }
+ },
+ "co_east_ledge_traverse": {
+  "area": "co_southwest_face_finger_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.3",
+    "lengthM": 53,
+    "notes": "Climb the first part of Tourist Gully over easy ground with perhaps two or three bolts. You can belay from two rappel bolts at ground level or from bolts on the left wall."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.4",
+    "lengthM": 46,
+    "notes": "Continue up the gully past a few stemming and small boulder moves, placing nuts, cams or slings as there is no fixed gear. Stop at a wide ledge at the top with a good stance, then walk about 20 feet north along the ridge to a two-bolt anchor and rappel 85 feet behind a large fin to an old anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.2",
+    "lengthM": 15,
+    "notes": "Traverse right from the anchors along a big, sturdy hollow flake. This is the most exposed part of the climb, well protected by three or four glue-in bolts, and ends at another pair of old anchors."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.0",
+    "lengthM": 37,
+    "notes": "Carry on along the ledge, staying inside the bushes, with a couple of threadable potholes and a cam placement or two but weak protection overall. It finishes at another set of anchors, beyond which the ledge leads down into the hidden valley."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121685660"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121685660": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_east_ledge_traverse.txt"
+   },
+   "changed": "Wrote four pitches. No rappel table and no descent text because the last rappel needs two ropes. Review: Checked against the text; kept.",
+   "pitch_count_found": 4,
+   "other_findings": "Stored count is 5; the text lists four pitches. The climb is usually subject to seasonal raptor closures."
+  }
+ },
+ "co_forrest_van_meter_route": {
+  "area": "co_devil_s_head_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted anchor",
+    "notes": "A short lead to an anchor. Passing the bulge on the right avoids the bushes."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted anchor",
+    "notes": "Head into the huge chimney that dominates the wall. Get over a short bulge, watching for loose blocks, and continue about 30 feet into the crack."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 30,
+    "anchor": "bolted anchor",
+    "notes": "Straightforward chimney climbing, which can be done by passing behind the giant block wedged inside."
+   },
+   {
+    "pitch": "4",
+    "anchor": "bolted anchor",
+    "notes": "A very short chimney reaches a ledge. From there begin traversing right along ledges with good gear."
+   },
+   {
+    "pitch": "5",
+    "anchor": "bolted anchor",
+    "notes": "Several easy cracks are available and all of them lead to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113534751"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113534751": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_forrest_van_meter_route.txt"
+   },
+   "changed": "Wrote five pitches; no per-pitch grades given. No descent line since it relies on another route.",
+   "pitch_count_found": 5,
+   "other_findings": "Descent mentioned: rappels starting from the anchors of pitch six of the Revelation Route. Loose rock is noted on pitches 2, 4 and 5."
+  }
+ },
+ "co_loch_vale_uphill_womb_with_a_view": {
+  "area": "co_loch_vale_uphill",
+  "set": {
+   "descent_text": "From the saddle at the top, trend left into a gully that leads back to Glass Lake."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105747949"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105747949": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_loch_vale_uphill_womb_with_a_view.txt"
+   },
+   "changed": "Descent lines only; lead divisions are not stated. Review: Removed the rappel option: rope reach not given."
+  }
+ },
+ "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_chauvin_cole": {
+  "area": "me_06_all_winter_ice_routes_chimney_pond_other_sub_areas",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Roped climbing starts where the gully narrows. A moderate pitch leads up to the crux headwall."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Climb the headwall, the crux of the route. The ice can be thin, which makes protection poor."
+   },
+   {
+    "pitch": "3",
+    "notes": "One more technical pitch gains the upper gully. Two or three rope lengths of gentle ground then reach the ridge near the summit cairn."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114597082"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114597082": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_06_all_winter_ice_routes_chimney_pond_other_sub_areas_chauvin_cole.txt"
+   },
+   "changed": "Wrote the three technical pitches; the easy upper rope lengths are mentioned in pitch 3. Review: Checked against the text; kept.",
+   "pitch_count_found": 3,
+   "other_findings": "Approach is long and low angle and the lower face can be done unroped."
+  }
+ },
+ "nh_04_lion_s_head_lion_s_head_standard": {
+  "area": "nh_04_lion_s_head",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "notes": "From the launch pad, climb the gendarme for about 14 m to a large ledge and belay. Afterward work up through shrubs and a gully to a clearing under the main cliff."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "notes": "Climb the low-angle face left of the obvious corner system to a ledge, move right into the corners, then right again up a corner with a hand crack. Belay in a crack with a piton and 0.3 to 0.4 cams; two earlier belays are optional."
+   },
+   {
+    "pitch": "3",
+    "notes": "After walking left around a grassy low-angle corner and downclimbing fourth class ledges to a vegetated spot, climb a crack taking #2 and #3 cams. Step right onto the face and make one last move off a ledge to belay just under the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk down the Lion's Head Trail from the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/127254560"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127254560": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_04_lion_s_head_lion_s_head_standard.txt"
+   },
+   "changed": "Wrote three belayed leads and the rappels line. Review: Approximate first length moved to notes. Optional belays left out, as the text marks them optional.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored count is 5; the text marks three main leads, more if the optional belays are used."
+  }
+ },
+ "nl_bakers_brook_pond_psycho_killer": {
+  "area": "nl_bakers_brook_pond",
+  "pitch_detail": [
+   {
+    "pitch": "1-3",
+    "notes": "Begin on the right part of the Big Wave Wall with three leads of moderate ice, heading for a left-facing rock corner that leans left. Place the third belay to suit that corner."
+   },
+   {
+    "pitch": "4",
+    "notes": "Climb the prominent corner crack, where pitons and beaks were left fixed. Belay from fixed gear on a good ledge under the ice roof."
+   },
+   {
+    "pitch": "5",
+    "notes": "Climb the ice roof, a very committing lead. Some marginal rock protection is available up and to the right of the belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/200369958"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/200369958": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nl_bakers_brook_pond_psycho_killer.txt"
+   },
+   "changed": "Wrote three entries.",
+   "pitch_count_found": 5
+  }
+ },
+ "qc_le_gros_bras_rencontre": {
+  "area": "qc_le_gros_bras",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "notes": "After a slightly dirty first 10 m, two long pitches on clean, solid rock, about 100 m in all, go fairly straight up. Pass a set of big roofs, keeping each one to your left."
+   },
+   {
+    "pitch": "3",
+    "notes": "Follow the floor of a dihedral choked with moss and grass for 50 to 70 m. Near the top you can step onto the faces just right of it to stay on clean rock, arriving below the small dihedral in the middle of the big upper face."
+   },
+   {
+    "pitch": "4",
+    "notes": "Climb the small dihedral up the middle of the face to a belay on two good pitons. A 60 m rope allows this and the next pitch to be run together."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.10b",
+    "crux": true,
+    "notes": "The crux comes just after the piton belay, and the line finishes up the upper face."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/119435274"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119435274": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/qc_le_gros_bras_rencontre.txt"
+   },
+   "changed": "Wrote five pitches from the French and English running text. Review: Checked against the text; kept.",
+   "pitch_count_found": 5
+  }
+ },
+ "skip_reasons": {
+  "ca_lamont_pinnacles_california_dreamin": "no per-pitch text; descent not described",
+  "co_the_citadel_2_tempest_in_a_teapot": "first three pitches are another route with nothing of its own; descent already stored",
+  "mt_the_thunderdome_blackwell_falls": "no per-pitch text; descent already stored",
+  "co_loch_vale_uphill_upper_wall": "route not completed by the writer",
+  "nh_the_red_queen_unfinished": "unfinished route; only a retreat is described",
+  "qc_c_les_arches_la_variante_des_arcs": "no per-pitch text; rappel remark is conditional and unclear on rope",
+  "qc_mont_du_gros_bras_la_voie_des_papas": "pitch count after the gully is uncertain (traverse of 1 or 2); descent not described",
+  "ca_east_face_of_the_duck": "no per-pitch table; descent line removed: rope reach of the short rappel not given",
+  "ca_elderberry_buttress_joint_effort": "route numbered from part-way up the wall; descent line removed: rope reach unclear and stored rappels line disagrees (text implies a 70 m rope works using every anchor; 80 m to skip one)",
+  "ca_lamont_pinnacles_bigger_than_life": "prose does not say the first ledge is a belay; descent already stored (text marks about four leads)",
+  "co_devil_s_head_rock_eternal_damnation": "no per-pitch text; rappel rope reach not given",
+  "nm_clarks_cramps": "belays around the layback and upper traverses unclear; text describes about nine leads against 5 stored; descent not described"
+ }
+}

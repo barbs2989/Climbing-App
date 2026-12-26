@@ -1,0 +1,482 @@
+{
+ "co_d_right_of_wizard_s_gate_grand_central": {
+  "area": "co_d_right_of_wizard_s_gate",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Easy corners, about 5.6 to 5.7, lead to a roomy ledge shared with Central Buttress. Build the belay from gear or a slung block. The ledge is about 50 feet up."
+   },
+   {
+    "pitch": "2",
+    "bolts": 17,
+    "anchor": "2 bolts with chains",
+    "crux": true,
+    "notes": "Step left off the ledge and follow the bolt line straight up the middle of the buttress, with steady 5.8 to 5.9 moves and the crux bulge near the end. Stop at a stance just below the top of the buttress. The pitch is roughly 150 feet."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125353085"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125353085": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_d_right_of_wizard_s_gate_grand_central.txt"
+   },
+   "changed": "Two pitch rows; descent fields already filled. Review: approximate lengths moved from lengthM into notes.",
+   "pitch_count_found": 2,
+   "unsure": "Both lengths are approximate in the text (about 50 and 150 feet)."
+  }
+ },
+ "co_dear_sergio": {
+  "area": "co_lincoln_lake_slabs",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 2,
+    "anchor": "bolted anchor",
+    "notes": "Begin in the corner under the Sick Puppy roof, where two low bolts mark the start. Clip them, place a few pieces and arc right to the anchor on the slab, roughly 30 feet up."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Follow the easy corner until the crack swings out across the overhanging wall for the crux, a thin seam with three bolts. Boulder out of the steep ground, swing from a hand jam onto the hanging slab and finish with delicate moves, saving a 0.75 cam for the last placement."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "With a 70 m rope, lower from the top to the middle anchor, then rappel from there to the ground.",
+   "descent_text": "With a 70 m rope, lower to the anchor part-way down, then rappel from it to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114970411"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114970411": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_dear_sergio.txt"
+   },
+   "changed": "Two pitch rows as split for a 70 m rope; both descent lines. Review: approximate P1 length removed; 70 m split kept, descent lines tied to that rope.",
+   "pitch_count_found": 2,
+   "unsure": "The text also allows one long pitch with an 80 m rope; the 70 m split is written."
+  }
+ },
+ "co_giant_dihedral": {
+  "area": "co_radio_head",
+  "set": {
+   "rappels": "Two single-rope rappels from the fixed anchors, or walk off to the south.",
+   "descent_text": "Rappel the route in 2 stages with a single rope, or walk off to the south."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106859120"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106859120": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_giant_dihedral.txt"
+   },
+   "changed": "No per-pitch text; descent lines only. Review: kept: the text states outright that two single-rope rappels work.",
+   "unsure": "Anchors are at 90 and 190 feet, so the upper drop is about 100 feet and a shorter rope could fall short."
+  }
+ },
+ "co_high_wire_crag_star_spangled_banter": {
+  "area": "co_high_wire_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Juggy low-angle rock leads to a short overhanging move, followed by interesting slab climbing up to the belay ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Leave the ledge and climb the steep face, trending to the right."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/203597262"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/203597262": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_high_wire_crag_star_spangled_banter.txt"
+   },
+   "changed": "Two pitch rows; text is silent on the descent.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_playing_in_the_updraft": {
+  "area": "co_raven_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "anchor": "2 bolts",
+    "notes": "Stem and undercling through the steep start, pull the V-shaped flare and cross easier-angled rock to a left-facing fin. Climb its edge or smear the blank face on its left, then pull on big holds to the anchor. Expect 9 or 10 bolts."
+   },
+   {
+    "pitch": "2",
+    "bolts": 3,
+    "anchor": "anchor with Mussy hooks",
+    "notes": "Carry on up the airy headwall. Passing the final three bolts on the left is 5.9 face climbing, while the right side is 5.8+ stemming with the hardest move at the leftward exit; look for a finger pocket there."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113567839"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113567839": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_playing_in_the_updraft.txt"
+   },
+   "changed": "Two pitch rows.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_practice_climb_101": {
+  "area": "co_west_ridge_part_c_pony_express_to_long_john",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11",
+    "anchor": "2 bolts",
+    "notes": "Pull over the bulge into a right-facing corner and follow it to a comfortable ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.12c",
+    "anchor": "tree",
+    "crux": true,
+    "notes": "Take the thin crack through the overhanging headwall, then continue on face and crack up the wall above to a belay at a tree."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106331446"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106331446": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_practice_climb_101.txt"
+   },
+   "changed": "Two pitch rows; text is silent on the descent.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_scenic_ride": {
+  "area": "co_live_action_wall",
+  "set": {
+   "descent_text": "The top anchor is about 140 feet above the ground. Use the anchors part-way down so that one standard rope is enough."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/114981445"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114981445": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_scenic_ride.txt"
+   },
+   "changed": "No table: the text covers only the upper pitch. Descent_text written. Review: kept: the text states one standard rope is enough using the mid anchors; no method claimed.",
+   "unsure": "The text does not say whether this is by lowering or rappelling."
+  }
+ },
+ "co_singapore_sling": {
+  "area": "co_upper_wall_the_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10b",
+    "notes": "Share the start of Christine's and Corky's, on steadily harder ground to the foot of the big roof, then undercling out to the right around it. Set a semi-hanging belay just past the roof to cut rope drag and keep the second in view, who has some leading to do while cleaning."
+   },
+   {
+    "pitch": "2",
+    "notes": "Cross over the line of Half Hearted to the first crack on the right, a flaring, slightly overhanging finger and hand crack around 5.10b to 5.10c that ends in a tricky slab. Gear is poorer in the last 30 feet of the flare."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Downclimb the practice chimney (rated 5.5) on the climber's right. Another way is to scramble out the top and walk round behind the formation."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105759591"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105759591": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_singapore_sling.txt"
+   },
+   "changed": "Two pitch rows split at the belay above the roof; descent_text only, as the rappel count is not given. Review: removed the rappel option (no count or rope reach given). Belay above the roof kept: the text advises it.",
+   "pitch_count_found": 2,
+   "unsure": "The belay above the roof is described as the traditional and advisable stance rather than a fixed anchor."
+  }
+ },
+ "co_too_much_crack": {
+  "area": "co_leftovers",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "crux": true,
+    "notes": "Scramble up the easy crack system below and right of the splitter, then step into it from the right. The first 30 feet or so are fingery and hold the crux, after which the crack eases and leans slightly left. Where it ends, angle up and left over featured, protectable rock to a big alcove, or go straight up (5.9 R) and belay as soon as possible."
+   },
+   {
+    "pitch": "2",
+    "notes": "Easy climbing trends up and right from the alcove for about 30 feet to the final belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off the back of the formation to either side.",
+   "descent_text": "Walk off the back, going to either side."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105753157"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105753157": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_too_much_crack.txt"
+   },
+   "changed": "Two pitch rows and both descent lines. Review: approximate P2 length removed (stays in notes).",
+   "pitch_count_found": 2
+  }
+ },
+ "co_upper_wall_the_2_three_pin": {
+  "area": "co_upper_wall_the_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "A hard, awkward move over a bulge gains the main crack and right-facing corner. Follow it to a ledge below Outer Limits. The pitch is about 25 m."
+   },
+   {
+    "pitch": "2",
+    "notes": "Shift right along the ledge to the next obvious crack at its far end and climb it at about 5.8. When the angle relents, either trend up and left to the Outer Limits bolted anchor, the preferred finish, or continue to the top of the buttress. Going to the top, the pitch is about 30 m."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Two rappels: from the top of Outer Limits to the bolted anchor atop the first pitch, then to the base. Bring a 70 m rope, as the upper rappel may need it and a 60 m could be very tight.",
+   "descent_text": "Rappel from the Outer Limits top anchor to the first-pitch anchor, then again to the base. A 70 m rope may be needed for the upper rappel, and a 60 m could be very tight."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/124047484"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124047484": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_upper_wall_the_2_three_pin.txt"
+   },
+   "changed": "Two pitch rows and both descent lines. Review: approximate lengths moved to notes; 60 m warning added.",
+   "pitch_count_found": 2,
+   "unsure": "The text hedges that a 70 m rope may be needed and a 60 m would be very tight."
+  }
+ },
+ "ky_heard_it_on_npr": {
+  "area": "ky_washboard_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 5,
+    "anchor": "2 bolts",
+    "notes": "Start at a high first bolt, where a piece of gear may help, and follow moderate ground to a roomy ledge. Belaying here keeps rope drag down."
+   },
+   {
+    "pitch": "2",
+    "bolts": 6,
+    "anchor": "2 bolts",
+    "notes": "Climb the overhanging face on pockets to the top anchor. A belayer on the ground means bad drag, and a 60 m rope may not be quite long enough that way."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107123636"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107123636": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ky_heard_it_on_npr.txt"
+   },
+   "changed": "Two pitch rows; no descent method stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "me_elf_toes": {
+  "area": "me_e_mountaineers_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10a",
+    "bolts": 9,
+    "anchor": "anchor rings",
+    "notes": "The leftmost bolts trace a brown streak up the slab's left side to a big ledge. Expect delicate, sustained moves that stiffen as the anchor gets close."
+   },
+   {
+    "pitch": "2",
+    "notes": "Above the ledge the wall is smoother; trend leftward, at about 5.8, to the anchor it shares with Living in the Past."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Two rappels with a single rope.",
+   "descent_text": "Get down in two rappels with a single rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107720061"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107720061": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/me_elf_toes.txt"
+   },
+   "changed": "Two pitch rows and both descent lines. Review: removed unsupported word \"water\"; P1 difficulty remark kept, it refers to the first anchor.",
+   "pitch_count_found": 2,
+   "unsure": "The sentence about difficulty rising toward the first anchor is read as describing pitch 1."
+  }
+ },
+ "nc_boulder_problem_in_the_sky": {
+  "area": "nc_southwest_corner",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Step across a gully to the starting ledge, then climb a chimney into a right-facing corner. A tricky step left reaches the ledge under the main left-facing corner, which is climbed on face holds with plentiful gear."
+   },
+   {
+    "pitch": "2",
+    "anchor": "4 bolts linked with webbing and rope with rings",
+    "crux": true,
+    "notes": "Go straight up to below a block and sling gear there with a long runner, step back down and traverse left, not up to the roof, to a piton at a stance. A single bolt guards the crux, a sustained balance sequence below a small roof, before stepping left to a big ledge and crossing to the anchor at foot level. The corner can be followed from here to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "From the second-pitch anchor, rappel straight down to the base with a 70 m rope. Or climb to the top and walk off.",
+   "descent_text": "Rappel from the second-pitch anchor straight down with a 70 m rope. Alternatively, finish to the top and walk off."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107728999"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107728999": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_boulder_problem_in_the_sky.txt"
+   },
+   "changed": "Two pitch rows and both descent lines; the optional finish to the top is noted in pitch 2. Review: removed the 60 m option, its end point is not stated.",
+   "pitch_count_found": 2,
+   "unsure": "The text does not say where the 60 m rappel line ends."
+  }
+ },
+ "nc_chaos_out_of_control": {
+  "area": "nc_south_side_2",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106866539"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106866539": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_chaos_out_of_control.txt"
+   },
+   "changed": "No per-pitch text; two-rope descent sentence only. Review: kept: the two-rope remark is about rappelling.",
+   "unsure": "The two-rope remark is made alongside the one-long-pitch option."
+  }
+ },
+ "nc_cut_in_the_rug": {
+  "area": "nc_cedar_rock_north",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolted belay",
+    "notes": "Precise footwork and edging take you up to the belay."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolted belay",
+    "notes": "Follow weaknesses out right, then cut back left across brows and face holds to a splitter crack. Climb the crack, pull the bulge with its brows and finish up the slab."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108160995"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108160995": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_cut_in_the_rug.txt"
+   },
+   "changed": "Two pitch rows; text is silent on the descent.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_mercury_s_lead": {
+  "area": "nc_stone_mountain_south_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 2,
+    "notes": "The first bolt is very high; a second follows before a choice of belays: gear at a flake, the bolts of The Great Arch, or the anchor atop Storm In A Teacup."
+   },
+   {
+    "pitch": "2",
+    "notes": "From the Storm In A Teacup belay, head right past a short flake crack that may take gear, then run up a long, easier pitch with a bolt or possibly two to an anchor just under the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106092200"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106092200": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_mercury_s_lead.txt"
+   },
+   "changed": "Two pitch rows using the Storm In A Teacup belay, one of three options. Review: kept: pitch 2 is described from the named belay; bolt count of 2 on P1 is the first bolt plus one more.",
+   "pitch_count_found": 2,
+   "unsure": "Pitch 1 has several belay choices and the bolt count on pitch 2 is uncertain."
+  }
+ },
+ "nc_rawhide_arch": {
+  "area": "nc_cedar_rock_main_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107944236"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107944236": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_rawhide_arch.txt"
+   },
+   "changed": "No clear pitch split; two-rope descent sentence only."
+  }
+ },
+ "co_the_good_the_bad_and_the_jacked": {
+  "area": "co_vampire_rock",
+  "set": {
+   "rappels": "Lower from the top to the middle ledge, then rappel from its chain anchor to the ground. The anchor has no rappel rings.",
+   "descent_text": "Lower back to the big ledge, then rappel from the chain anchor there, which has no rappel rings, down to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105758419"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105758419": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_the_good_the_bad_and_the_jacked.txt"
+   },
+   "changed": "No table: pitch 1 is only That's Weak. Descent lines written."
+  }
+ },
+ "skip_reasons": {
+  "co_guenese": "no per-pitch text (no clear split); descent already filled",
+  "co_stargate": "pitch 1 is only the first pitch of Auburn Lane; no clear split; no descent stated",
+  "co_trustafarian_panhandler": "pitch 1 is an optional approach on other routes; no descent stated",
+  "ky_briefer_history_of_climb": "pitch 1 is only the start on another route or an undescribed ramp; no descent stated",
+  "mi_25b_golden_heart_direct": "only the pitch above Golden Heart is described; no descent stated",
+  "nc_secret_service": "no per-pitch text; no descent stated",
+  "id_shakedown_street": "no per-pitch text; single-rope reach unclear (two-rope option, 60 m takes creativity)"
+ }
+}

@@ -1,0 +1,687 @@
+{
+ "tn_tiers_for_beers": {
+  "area": "tn_6_the_amphitheater",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The opening 15 feet or so appears to be the hardest part, and a fall there is not acceptable, so move carefully. Head rightward under the roofs to find the way through, then work back left to a good belay ledge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Steeper climbing from the ledge, with good moves, protection and exposure. A standard rack is enough."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/109137528"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109137528": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/tn_tiers_for_beers.txt"
+   },
+   "changed": "Two pitches written; no grades stated.",
+   "pitch_count_found": 2,
+   "unsure": "The opening section is only said to seem like the crux, so no pitch is flagged."
+  }
+ },
+ "nc_friction_addiction": {
+  "area": "nc_laurel_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 55,
+    "anchor": "2 bolts",
+    "notes": "Shared with Stranger Than Friction: low-angle slab with a couple of harder spots, ending at a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10-",
+    "lengthM": 55,
+    "anchor": "2 bolts",
+    "notes": "Go by a bolt into gear, extend it, and traverse left beyond a big pocket that takes a #4 Camalot. Follow the groove straight up to a bolt on the upper right, then angle rightward beyond a small cam slot (a hybrid cam helps) to a two-bolt anchor. Do not follow Stranger Than Friction left at the big cam, as it has its own anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10+",
+    "lengthM": 35,
+    "bolts": 6,
+    "anchor": "2 bolts",
+    "notes": "Set a shallow but solid #7 stopper in the seam, then follow six bolts over thin climbing that turns into grooving; there is no gear beyond the stopper. The two-bolt anchor is up and slightly right, about 25 feet above the one for Stranger Than Friction."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.8",
+    "lengthM": 43,
+    "notes": "Moderate groove climbing with plenty of gear placements to the Stranger Than Friction anchor."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.6",
+    "lengthM": 58,
+    "anchor": "Trees",
+    "notes": "Finish up Stranger Than Friction on easy grooves with little protection to the trees."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107478638"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107478638": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_friction_addiction.txt"
+   },
+   "changed": "Five pitches written. No descent line: the only one given points at another route's rappel.",
+   "pitch_count_found": 5,
+   "other_findings": "Pitch lengths total about 245 m; stored length_m is 152."
+  }
+ },
+ "nc_high_dry": {
+  "area": "nc_laurel_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "Gear",
+    "notes": "Start in the vegetated right-facing corner just left of where Stemming Laurel begins. It climbs better than it looks, to a small stance with a gear belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9+",
+    "bolts": 6,
+    "anchor": "2 bolts",
+    "notes": "Face climbing trending slightly left: three bolts, a #2 Camalot in a hole, then three more bolts to the two-bolt anchor shared with Dolphin Graveyard."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11-",
+    "anchor": "Gear",
+    "notes": "Traverse right along the dike, then pull through steep rock protected by a few bolts. Easier ground leads to Lyles Ledge and a gear belay with .4 to .75 Camalots."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.10c",
+    "anchor": "2 bolts",
+    "notes": "Trend rightward through a few gear placements, then run up a lengthy, moderate slab. Bolts lead up the headwall, by a flake that sounds partly hollow, to a stance up and right; then make thin moves up and right and come back left past a last bolt to a two-bolt belay."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.8",
+    "anchor": "Bolts",
+    "notes": "Follow the moderate groove past one bolt to Lost World Ledge and belay at the Stemming Laurel bolts in the steep wall."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107578227"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107578227": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_high_dry.txt"
+   },
+   "changed": "Five pitches written; no descent given. Review: removed an unstated stance size on pitch 4; 6 bolts on pitch 2 is the stated 3 plus 3.",
+   "pitch_count_found": 5
+  }
+ },
+ "wv_prune": {
+  "area": "wv_south_peak_west_face_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "About 5.5, with a less protected stretch in the middle and inventive gear above. Finish on the Le Gourmet Traverse Ledge, a little left of the Front C corner, and build a gear belay at the base of the wall cracks where pitch 2 starts; bolted anchors nearby serve for retreat."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Well protected throughout, with a distinct, committing crux near the top that takes excellent gear. It ends on the Old Man's Traverse Ledge, where there are many anchor choices."
+   },
+   {
+    "pitch": "3",
+    "notes": "Pass the huge flake on the right (the original way) or the left, which is probably slightly harder with good jams where a #4 cam helps. From the top of the flake, traverse right past some pitons to cracks at a short left-facing corner and climb it to a small ledge with a tree for a comfortable belay."
+   },
+   {
+    "pitch": "4",
+    "notes": "Go up behind the tree to a stance below a steep-looking fin that crowns the Conn's West gully on its west, then climb the cracks on its edge to the top. The top belay needs care with rope drag and creative gear; one choice is to place directionals, cross the top of the fin and step over the head of the gully."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106267363"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106267363": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_prune.txt"
+   },
+   "changed": "Four pitches written. Rating letters dropped. Review: descent_text removed: it leads to rappels whose rope reach is not given.",
+   "pitch_count_found": 4
+  }
+ },
+ "ca_mungie_left_hybrid_vigor": {
+  "area": "ca_mungie_left",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10+",
+    "lengthM": 30,
+    "anchor": "Bolted",
+    "notes": "The double almost-crack. Clip a bolt from the rock pile, make a bouldery reach to the holds on the lip of the low overhang (it can be aided on the bolt) and pull up to the double cracks. Climb through a crux bulge to a stance, then follow the seams past two bolts and more tricky moves to a bolted anchor; gear is small and often flared."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "lengthM": 30,
+    "anchor": "Bolted",
+    "notes": "Pull a small bulge, trend right into a shallow dihedral with thin gear, step back left on delicate moves and go up through a bush to some wobbly chockstones. Traverse left to a bolt, solve the boulder problem on slopers to a stance and another bolt, then continue on easier, slightly runout rock past a last bolt and a small roof to a bolted anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.10-",
+    "lengthM": 30,
+    "notes": "Climb the short, clean tips crack in the corner, where small to medium nuts supplement small cams. From its top traverse left under a small roof, pull it on big holds then finish on a slab with good protection."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Three 35 m rappels that angle slightly right; a 70 m rope is needed.",
+   "descent_text": "Make three 35 m rappels with a 70 m rope, each angling a little to the right. On the first, keep the rope on climber's right of the bush just below the anchor so you can reach the anchor atop pitch 2."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122809951"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122809951": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_mungie_left_hybrid_vigor.txt"
+   },
+   "changed": "Three pitches, rappels and descent_text written. Rating letters and the longer-rope option left out; no station table. Review: rappel line says the 70 m rope is needed for 35 m drops.",
+   "pitch_count_found": 3
+  }
+ },
+ "co_dingomaniaque": {
+  "area": "co_main_wall_5",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.11d",
+    "notes": "Climb the middle of the slab past three bolts, pull over a roof and pass a fixed piton to reach the belay."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.13b",
+    "anchor": "2 bolts",
+    "notes": "Bolted all the way, trending up and left to a first crux of 5.13b, followed by an easier crux around 5.12b/c, ending at a two-bolt anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.11a",
+    "notes": "Traverse right to a 5.11a move, then make a short 5.10b traverse using some bolts and natural gear, finishing on big holds in an exposed position."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/108259413"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108259413": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_dingomaniaque.txt"
+   },
+   "changed": "Three pitches written; no descent given.",
+   "pitch_count_found": 3,
+   "unsure": "Pitch 2 carries the hardest moves but is not named the crux pitch, so it is not flagged."
+  }
+ },
+ "nc_clippidy_doodah": {
+  "area": "nc_laurel_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10+",
+    "lengthM": 37,
+    "bolts": 8,
+    "anchor": "2 bolts",
+    "notes": "Follow a line of eight bolts up and to the right to a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11c",
+    "lengthM": 30,
+    "anchor": "Bolted",
+    "crux": true,
+    "notes": "Step out left and clip bolts up steeper featured rock that steadily gets harder, peaking in a short, hard 11c move. It eases afterwards, with two more bolts to a bolted anchor."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 29,
+    "anchor": "Bolted",
+    "notes": "Move left past three bolts on featured rock to the only gear spot (a #9 stopper and possibly a size 0 three-cam unit). Carry on up and right along the ramp past three bolts to a ledge, then one more bolt to the anchor. Around 5.10+ to 5.11."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Rappel the route; a single 60 m rope is enough. The first pitch runs diagonally, but its rappel is only about 80 ft."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107639473"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107639473": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_clippidy_doodah.txt"
+   },
+   "changed": "Three pitches and descent_text written.",
+   "pitch_count_found": 3
+  }
+ },
+ "nc_dillard_arete": {
+  "area": "nc_laurel_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Bolted",
+    "notes": "Use the right-hand start, the standard one: stand in a rhododendron branch and climb slab up and slightly right past two bolts to easier ground and a third bolt. Continue right past a fourth bolt onto the arete, place medium cams, and follow the arete past several more bolts to a large ledge with a bolted anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "Bolted",
+    "notes": "Climb the line of bolts, then make awkward crux moves to the right to big holds and a larger cam placement (up to #4 Camalot). Go up and left on jugs to a stance, clipping a bolt and a slung horn along with other gear, then finish with slabby moves to a ledge with a bolted belay."
+   },
+   {
+    "pitch": "3",
+    "notes": "Shift the belayer a little to the right. Traverse up and right past two bolts to a short gear-protected dihedral, step right onto the stubby arete and pass two bolts and the crux. Easier climbing past a bolt and medium cams leads to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107449770"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107449770": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_dillard_arete.txt"
+   },
+   "changed": "Three pitches written; no grades or descent given.",
+   "pitch_count_found": 3,
+   "unsure": "Both pitch 2 and pitch 3 mention a crux, so neither is flagged."
+  }
+ },
+ "nc_dry_streak": {
+  "area": "nc_laurel_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 61,
+    "anchor": "2 bolts",
+    "notes": "From the skinny ledge that runs between Seconds and Canyon of Laurel, start out climbing easy fifth class around either side of the rhododendrons to steeper rock. Some gear and one bolt lead to a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 55,
+    "bolts": 6,
+    "anchor": "Gear (#1-3 Camalot)",
+    "notes": "Pass six bolts and an important brown tricam placement above the fourth bolt, hard to spot from below, to a gear anchor with #1 to #3 Camalots."
+   },
+   {
+    "pitch": "3",
+    "notes": "Two ways. Left is much easier, probably 5.9: a bouldery entry to the groove, then mellow climbing to join Seconds. Right (5.10+) crosses a thin face with one bolt to the obvious groove; it is best to set an intermediate gear belay there, though you can run about 70 m (some 230 ft) to the bolted belay atop pitch 5 of Seconds."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106712653"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106712653": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_dry_streak.txt"
+   },
+   "changed": "Three pitches written, with both third-pitch variations in one entry; no descent given.",
+   "pitch_count_found": 3
+  }
+ },
+ "nc_mutiny": {
+  "area": "nc_laurel_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Fifth-class climbing up to the right-facing corner."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "bolts": 1,
+    "anchor": "2 bolts",
+    "notes": "Climb the corner into the water groove and follow it past one bolt to a two-bolt anchor."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 60,
+    "bolts": 1,
+    "anchor": "2 bolts",
+    "notes": "Stay in the water groove, clipping one more bolt on the way to a two-bolt anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106551687"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106551687": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_mutiny.txt"
+   },
+   "changed": "Three pitches written. Pitch 2 length omitted (no unit given). No descent line: rope reach is not stated.",
+   "pitch_count_found": 3,
+   "unsure": "Pitch 1 is very brief, and the route is marked for rappel without saying what rope it takes."
+  }
+ },
+ "nc_the_gibbet": {
+  "area": "nc_laurel_knob",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "lengthM": 60,
+    "anchor": "2 bolts",
+    "notes": "Climb the face left of the corner and flake system to a two-bolt anchor. An alternative goes up the flakes and corner at 5.8."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "lengthM": 60,
+    "bolts": 4,
+    "anchor": "2 bolts",
+    "notes": "A mix of gear and four bolts leads to a two-bolt anchor. Bring a full rack."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106549658"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106549658": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_the_gibbet.txt"
+   },
+   "changed": "Two of three stored pitches written; rating letter dropped. No descent given.",
+   "pitch_count_found": 2,
+   "other_findings": "Text describes two pitches; stored count is 3."
+  }
+ },
+ "ut_free_berlin": {
+  "area": "ut_cat_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Gear (two #2 Camalots)",
+    "notes": "Jam a steep left-facing corner with good hand cracks onto lower-angle rock, traverse left across slab to an easy wide crack, then go up and back right along a rubble-covered ledge. Belay on top of the pillar, where two #2 Camalots make the anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the left-facing corner, which begins at hand size and becomes a flake taking big hands and fists. Where other flakes cross the crack, switch into the left crack, fingers to hands with face holds, in an airy, tower-like position."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/113815510"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113815510": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_free_berlin.txt"
+   },
+   "changed": "Pitches 1 and 2 written; the third was not climbed by the writer. Descent fields already filled.",
+   "pitch_count_found": 2,
+   "other_findings": "A third pitch exists but is reported to have a dangerous flake and sugary rock."
+  }
+ },
+ "wv_green_wall": {
+  "area": "wv_south_peak_west_face_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start as for Tomato just right of the big flake, or lower and to the right from a flat spot for some extra crack climbing. Go up a short corner system, staying right of the larger flake, and climb the corner by the inside or middle crack or slightly right, at 5.6 to 5.7. Cross the big ledge and belay near the corner, saving medium gear; do not rely on the dead tree."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the corner and left-facing face through an imposing bulge, the crux of the pitch. Stay with the corners until a recess, and set the belay there. Watch for loose rock."
+   },
+   {
+    "pitch": "3",
+    "notes": "A boulder move or scramble of 20 to 30 ft gains the true summit. Anchor at the summit register area or use the bolts nearby."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105917255"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105917255": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_green_wall.txt"
+   },
+   "changed": "Three pitches written. No descent line: only a two-rope rappel option is mentioned in passing. Review: punctuation fixed on pitch 2.",
+   "pitch_count_found": 3,
+   "unsure": "The text puts a crux in both of the first two pitches, so neither is flagged."
+  }
+ },
+ "wv_marshall_s_madness": {
+  "area": "wv_south_peak_west_face_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "Bolted",
+    "notes": "The start is an obvious crack of hand to fist width, just left of Face of a Thousand Pitons. Pass a small overhang to the first belay, which can be seen from the ground."
+   },
+   {
+    "pitch": "2",
+    "anchor": "3 bolts",
+    "notes": "Carry on straight up as the cracks widen, then traverse left over easier ground to a ledge on the left-hand face with three belay bolts, out of sight until you arrive."
+   },
+   {
+    "pitch": "3",
+    "anchor": "Cold shuts",
+    "notes": "Step back right and climb the face and cracks to a small chimney, then move right onto a tiny ledge with cold shuts, shared with the top of Crack of Dawn."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Two rappels with a single 60 m rope, using the Triple S anchors or the glue-in bolts atop pitch 1.",
+   "descent_text": "A single 60 m rope gets you down in two rappels if you stop at the Triple S anchors or at the glue-in bolts on top of pitch 1."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107617999"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107617999": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_marshall_s_madness.txt"
+   },
+   "changed": "Three pitches, rappels and descent_text written for the single-rope option.",
+   "pitch_count_found": 3
+  }
+ },
+ "wy_hesitation_blues": {
+  "area": "wy_nautilus_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Fingerlocks, thin hands and laybacks lead to a two-bolt anchor at roughly 50 feet. The two pitches are easily linked, which is recommended."
+   },
+   {
+    "pitch": "2",
+    "anchor": "Fixed",
+    "notes": "A strenuous crack, mostly fist size, ending below the roof that caps it, where fixed gear sits in a horizontal slot. Cams up to a #4 Camalot are needed, ideally doubles from #1 to #3."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105752149"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105752149": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_hesitation_blues.txt"
+   },
+   "changed": "Two pitches written. No descent_text: rope reach is not stated.",
+   "pitch_count_found": 2
+  }
+ },
+ "ut_summit_chimney": {
+  "area": "ut_wall_street",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A shallow offwidth with little protection: small nuts and cams fit at the back."
+   },
+   {
+    "pitch": "2",
+    "notes": "A corner fed by two large cracks, one on each side, protected with hand-size cams up to a #5 Camalot. A detached pillar sits at the top. Expect loose rock."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105813163"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105813163": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_summit_chimney.txt"
+   },
+   "changed": "Pitches 1 and 2 written; the writer did not climb pitches 3 and 4. No descent_text: rope reach is not stated.",
+   "pitch_count_found": 2,
+   "unsure": "The source party stopped after pitch 2.",
+   "other_findings": "Above pitch 2 is a long, very wide chimney needing large Big Bros, reported but not climbed."
+  }
+ },
+ "wv_old_ladies_route": {
+  "area": "wv_south_peak_west_face_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 27,
+    "notes": "Go up through the gap separating Humphrey's Head from the Cockscomb to a flat belay ledge that looks east. You can also belay first on the west side of the notch and shift over before the next lead."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 23,
+    "notes": "Climb right and then down onto the East Face; after one thrilling move, traverse right along an easy ledge to some large trees. A higher line that keeps the second protected goes right from the belay, steps across to a slim left-facing corner with good holds and finishes along the ledge."
+   },
+   {
+    "pitch": "3",
+    "lengthM": 30,
+    "notes": "Head up and right to the ledge's north end and climb the slanting flake and chimney. From the Summit Ledge, a walk north of about 100 feet reaches the final ridge, where an exposed fourth-class scramble gains the south summit; rope up if unsure."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106587097"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106587097": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_old_ladies_route.txt"
+   },
+   "changed": "Stored three-pitch table repeated the source wording, so notes were rewritten; labels and lengths kept. No descent_text: rope reach is not stated.",
+   "pitch_count_found": 3,
+   "unsure": "Rewrite replaces copied stored notes; nothing factual changes apart from adding the summit approach to pitch 3.",
+   "other_findings": "Stored count is 4; the text numbers three pitches plus an unnumbered summit scramble. The stored notes were copied from the source."
+  }
+ },
+ "wv_old_man_s_route": {
+  "area": "wv_south_peak_west_face_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 52,
+    "anchor": "Tree and gear",
+    "notes": "Reach a set of easy ledges by following the trail past Prune and neighbouring climbs. Climb two left-facing corners and then the short chimney, and belay from a tree with gear."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head south across the needle-covered ledge."
+   },
+   {
+    "pitch": "3",
+    "notes": "Climb the short, north-facing corner to Traffic Jam Notch. Watch out for a loose block and for parties rappelling from above."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105917543"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105917543": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_old_man_s_route.txt"
+   },
+   "changed": "Three pitches written; no descent given. Review: pitch 2 no longer states walking, scrambling or pine.",
+   "pitch_count_found": 3
+  }
+ },
+ "co_dangler": {
+  "area": "co_pipeline_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "bolts": 8,
+    "anchor": "Chains",
+    "notes": "Easy ground past a couple of bolts leads to a 5.8 bulge that is more awkward than hard, then cruiser climbing to a good ledge with chain anchors."
+   },
+   {
+    "pitch": "2",
+    "anchor": "Chains",
+    "crux": true,
+    "notes": "Take on the obvious roof, extending the two bolts beneath it to cut rope drag. After the pull over the roof, interesting terrain reaches a mid-pitch rappel anchor; belay there or clip four more bolts to just under the rim of the lower wall. There are 10 or 11 bolts in all, with chains at the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "Using a 70 m rope, rappel from the top anchor down to the anchor above pitch 1, then make a second rappel to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107199898"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107199898": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_dangler.txt"
+   },
+   "changed": "Two pitches and descent_text written.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_better_late_than_never": {
+  "area": "nc_laurel_knob",
+  "set": {
+   "descent_text": "The best way down is the newer walk-off path."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106572478"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106572478": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_better_late_than_never.txt"
+   },
+   "changed": "No pitch table: pitch 1 is only another route's pitch or a traverse in. descent_text gives the walk-off only.",
+   "other_findings": "Text describes three leads plus a further low fifth-class pitch to the trees; stored count is 2."
+  }
+ },
+ "skip_reasons": {
+  "co_y_not_continue": "continuation numbered from part-way up the wall, atop another route",
+  "nc_pirate_s_cove_direct_finish": "finish numbered from part-way up another route",
+  "nc_stellar_sonar": "pitch 1 is only an angle in from another route and pitch 2 joins another; nothing usable of its own",
+  "nc_buried_treasure": "route numbered from part-way up the wall (starts at pitch 3 of another route)",
+  "wy_stinkzig": "no per-pitch text (no belays described)"
+ }
+}

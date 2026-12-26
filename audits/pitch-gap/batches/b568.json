@@ -1,0 +1,479 @@
+{
+ "ca_down_under_dome_budgie_smuggler_s": {
+  "area": "ca_down_under_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts, no chains",
+    "notes": "Take the short, roughly 3 in crack to a little ledge, then another easy crack to a big ledge. An alternative start takes gear up the broken face about 20 ft down and right before joining the second crack. Gear to 3 in; belay at the bolted anchor, which has no chains."
+   },
+   {
+    "pitch": "2",
+    "bolts": 3,
+    "notes": "Easy climbing goes more or less straight up from the ledge past bolts to the upper rappel anchors. A neighbouring easy line with the same number of bolts heads up and left to the same finish."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123399151"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123399151": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_down_under_dome_budgie_smuggler_s.txt"
+   },
+   "changed": "Two pitch table; no descent line since the text does not say how to get down. Review: the text marks the straight-up line as this one; the other is now called a neighbouring line.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_easy_street_4": {
+  "area": "ca_six_toe_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "slung tree",
+    "notes": "Start at a small rooflet and climb the crack farthest left up the gully. An optional lower-off sits a bit under halfway, just before the hard stretch of crack; large cams (4 and 5 Camalot) help in this crux middle section. Belay at a slung tree."
+   },
+   {
+    "pitch": "2",
+    "notes": "A short pitch leads from the tree to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/110768974"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110768974": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_easy_street_4.txt"
+   },
+   "changed": "Two pitch table; no descent stated. Review: the text ends pitch 1 at the slung tree and gives one short pitch above, so the two-pitch table stands.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_gladys_lake_2_patience_and_fortitude": {
+  "area": "ca_gladys_lake_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Patience, the larger flow of blue ice: after a bit of ice bouldering over a bulge to its base, climb roughly 60 ft of WI3 to WI4 depending on conditions and the line taken. Belay from ice screws, or kick up snow to a tree anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "tree",
+    "notes": "Fortitude, a shorter and thinner smear of about WI2 to WI3 with a short mixed finish, found halfway down the descent gully on the right. It ends at a tree anchor; rock gear is optional."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Hike down the snowy descent gully, reached by easier terrain above each pitch.",
+   "descent_text": "Above the first flow, scramble or simul-climb easier ground to the obvious gully on the climbers' left. From the top of the second smear, hike to climbers' right to rejoin that gully and follow its snow back down."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/109251115"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/109251115": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_gladys_lake_2_patience_and_fortitude.txt"
+   },
+   "changed": "Two pitch table and walk-off lines. Review: the second smear is lower in the gully, so it is no longer called the upper one.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_gold_nugget": {
+  "area": "ca_hoffman_mountain",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the face left of the middle Golden Tower. Reach the first bolt by features near the tower or by a crack farther out, both about equally hard; a few cams protect the start. The bolted face to the first anchors is quite sustained, around 5.9+ to 5.10-, with no intermediate anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/121166652"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121166652": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_gold_nugget.txt"
+   },
+   "changed": "Pitch 1 only; pitch 2 is not described. No descent line: the text is unsure a single rope reaches.",
+   "pitch_count_found": 1
+  }
+ },
+ "ca_monkey_face_easy_math": {
+  "area": "ca_monkey_face",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "bolts": 11,
+    "notes": "A long bolted climb up the right side of the formation, usually led as one pitch. The distinct crux comes just below the midway anchors, then easier climbing continues to the top anchor. It can be split in two by belaying at the midway anchors."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202413547"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202413547": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_monkey_face_easy_math.txt"
+   },
+   "changed": "One linked entry, plus rappel lines. Review: removed both rappel lines: no rope length or drop for the two-stage descent.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_put_up_or_shut_up": {
+  "area": "ca_high_country_head_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin on the 5.9 just right of Cromagnon Man. After a couple of bolts, cut hard left and traverse carefully above the neighbouring anchors, adding gear between bolts. The pitch wanders, so bring long slings; belay at the Deepthroat anchors."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the exposed arete to the high point of the cliff. Its bolts sit around the other side from where you want them."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111943203"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111943203": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_put_up_or_shut_up.txt"
+   },
+   "changed": "Two pitch table and rappel lines. Review: removed both rappel lines: unclear where the 70 m remark rappels from; table kept, pitch 2 being the bolted arete.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_stately_pleasure_dome_jonah": {
+  "area": "ca_stately_pleasure_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "From the big sandy ledge, climb the large corner with plenty of protection for about 160 ft and belay at the foot of a huge, oddly shaped cave known as The Belly."
+   },
+   {
+    "pitch": "2",
+    "notes": "An easier pitch follows the rest of the corner to a rappel station tucked under the headwall."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122468038"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122468038": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_stately_pleasure_dome_jonah.txt"
+   },
+   "changed": "Two pitch table. No rappel table because walking off is an option.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_steeple_the_lepper_messiah": {
+  "area": "ca_steeple_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 1,
+    "anchor": "2 bolts",
+    "notes": "Begin up a brief face, where one bolt guards the step onto a ledge beneath a flake that faces left. Follow that flake to a roomy stance and belay on bolts."
+   },
+   {
+    "pitch": "2",
+    "bolts": 2,
+    "anchor": "chains",
+    "notes": "Face climb off the ledge past bolts into a steeply overhanging flake, about 45 degrees, that finishes with a hard mantle. Lower from the chains back to the belay ledge; a single bolt off to the left works as a directional to keep the follower clear of the rope."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/202527689"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202527689": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_steeple_the_lepper_messiah.txt"
+   },
+   "changed": "Two pitch table. No descent line: nothing says how to get from the belay ledge to the ground.",
+   "pitch_count_found": 2
+  }
+ },
+ "ca_the_albatross_south_face_of_the_albatross": {
+  "area": "ca_the_albatross",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "lengthM": 64,
+    "notes": "From the angling crack belay above the Second Alcove, climb the slabby east-facing crack toward two pinyon pines, ramping right at the ledge below the left tree, and make a bouldery move to a big platform. Go left up a short finger crack and a long left-facing corner system to a stance, belaying from micro cams."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 30,
+    "notes": "Step across the small chimney, regain leftward ground to reach a thin crack on the arete, follow an increasingly fragile flake right, and pass a thin finger crack onto the featured face. Shallow parallel cracks and slung knobs lead right to a 5.8 arete below a small roof where a fall must be avoided. Follow a right-trending crack up to the edge and downclimb to the anchor on the east side, placing gear for the second."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/202496968"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/202496968": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ca_the_albatross_south_face_of_the_albatross.txt"
+   },
+   "changed": "Two pitch table and descent lines; no rappel table (alternatives, lengths unstated). Review: removed both descent lines: no reach given for the rappels.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_aiguille_du_greyrock_kung_fu_kenny": {
+  "area": "co_aiguille_du_greyrock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts",
+    "notes": "Enter the deep corner, clip a bolt and make a hard move left onto the fin. Climb the steepening corner into a technical bulge. There are two well-protected cruxes, one at a bolt and one at a pin that a medium stopper can back up; take single cams to a number 3 and belay at the bolts."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.7",
+    "notes": "Continue up the headwall crack, easier but consistently wide; a number 4 Camalot, possibly two, is useful. A large nest near the top is easy to pass on one side, but this pitch is best left for fall and winter to avoid disturbing nesting."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off to the east from the top of the upper pitch.",
+   "descent_text": "After topping out the headwall crack, walk off to the east."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/122226318"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122226318": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_aiguille_du_greyrock_kung_fu_kenny.txt"
+   },
+   "changed": "Two pitch table and walk-off lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_allrete": {
+  "area": "co_b_first_second_and_third_triangles",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "grade": "5.4",
+    "notes": "Stay on the low-angle arete over huge holds with plentiful gear; the rock is solid but heavily covered in lichen, and each half has a short V-slot. Keep off the west face. Climb it as two pitches of 80 to 100 ft each or as one long lead, then build a gear belay in the crack under the overhang."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.8",
+    "anchor": "bolts",
+    "crux": true,
+    "notes": "Pull the large overhang, clipping a bolt from a good stance below; it is the only protection above the belay until you are over the lip. The arete above is airy, well protected and much easier, about 5.4, to a bolted anchor. A looser, poorly protected bypass exists to the right."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111901100"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111901100": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_allrete.txt"
+   },
+   "changed": "Lower pitches as one entry, upper pitch as 3. No descent lines: the long first rappel has no stated length or rope. Review: numbering kept, the text itself calls the upper lead the third pitch.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored pitch count is 2; the text gives one or two lower pitches plus the upper one."
+  }
+ },
+ "co_baby_helen_s_south_face_schizosphere": {
+  "area": "co_baby_helen_s_south_face",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "2 bolts, no rings",
+    "notes": "Thin gear and small holds make a scary, runout slab start at about 5.7. An old quarter-inch bolt protects the crux face moves up to a large dike, then gear leads to the bolts of a left-traversing variation. The belay is a pair of ringless bolts where the face ends."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Move right beneath the tree to the Strange Attractor station, then make a 35 m rappel; a 70 m rope is needed.",
+   "descent_text": "Leave the top bolts by going rightward below the tree to the station on Strange Attractor, fitted with two ring hangers. The rappel from there is 35 m, so a 70 m rope is needed."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/201340764"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201340764": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_baby_helen_s_south_face_schizosphere.txt"
+   },
+   "changed": "Pitch 1 only and rappel lines. Review: rappel line now says a 70 m rope is needed for the stated 35 m drop; pitch 1 is half the stored count.",
+   "pitch_count_found": 1
+  }
+ },
+ "co_beaver_s_tale_tower_gold_smithee": {
+  "area": "co_beaver_s_tale_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start at the lowest point of the rock and follow bolts up the dihedral, then up the gold face, a bit runout but easy on good holds, to the belay ledge."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Traverse left from the belay, then wander up the face through the crux to the summit block."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappel back down the route with a 70 m rope.",
+   "descent_text": "Descend by rappelling the line you climbed, using a 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201096983"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201096983": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_beaver_s_tale_tower_gold_smithee.txt"
+   },
+   "changed": "Two pitch table and rappel lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_beaver_s_tale_tower_mrs_beaver_s_sewing_machine": {
+  "area": "co_beaver_s_tale_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "The line begins in a corner just left of Gold Smithee. Wander back and forth up the seams to the halfway anchor shared with that route."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the arete to just under the summit block, then either finish by traversing left or climb the block, clipping the last bolts of Gold Smithee."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappel down the line of Gold Smithee, which shares the halfway anchor, with a 70 m rope.",
+   "descent_text": "Come down by rappelling the neighbouring Gold Smithee with a 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/201097036"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/201097036": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_beaver_s_tale_tower_mrs_beaver_s_sewing_machine.txt"
+   },
+   "changed": "Two pitch table and rappel lines. Review: removed the walking alternative, whose short rappel has no stated length; split kept at the stated halfway belay.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_camp_bird_road_chockstone_chimney": {
+  "area": "co_camp_bird_road",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Pass beneath the lowest jammed boulder, surmount a small step of ice and go up low-angle slopes to an ice screw belay at the foot of a bigger bulge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the steep bulge on the left, or simul-climb snow on the right under the large chockstone. Carry on to the next moderate bulge, where the gully narrows, and belay on screws."
+   },
+   {
+    "pitch": "3",
+    "notes": "Finish the ice, then scramble a little way up and left on poor rock to a snow ramp that leads to the top. Loose rock funnels toward the belayer, so choose the belay spot with care."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105747440"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105747440": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_camp_bird_road_chockstone_chimney.txt"
+   },
+   "changed": "Three leads as separated by the two screw belays; no descent stated.",
+   "pitch_count_found": 3,
+   "other_findings": "Stored pitch count is 2; the text describes three leads."
+  }
+ },
+ "co_colorado_national_monument_ice_ute_canyon": {
+  "area": "co_colorado_national_monument_ice",
+  "set": {
+   "rappels": "None. Once the creek flattens, leave the canyon to climber's right and hike down by trail.",
+   "descent_text": "Where the creek bed levels off, exit the canyon on climber's right as soon as practical, go north to the Ute Canyon or Corkscrew Trail and hike down."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123809578"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123809578": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_colorado_national_monument_ice_ute_canyon.txt"
+   },
+   "changed": "Descent lines only; belay points are optional so no pitch table."
+  }
+ },
+ "co_deep_creek_deep_thoughts": {
+  "area": "co_deep_creek",
+  "set": {
+   "rappels": "None. Walk off from the top.",
+   "descent_text": "Walk off from the top of the climb; heading left is one way that works."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105815671"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105815671": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_deep_creek_deep_thoughts.txt"
+   },
+   "changed": "Walk-off lines only; the belay point is not stated so no pitch table."
+  }
+ },
+ "co_double_cracks_2": {
+  "area": "co_devil_s_head_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1-2",
+    "bolts": 5,
+    "notes": "Follow a clean hand crack up and right into the double cracks, mostly number 3 Camalots, with a steep, slightly strenuous section where stemming helps. A bolted anchor on the ledge above, without rings, allows a mid belay, though linking is easy. The upper half is a bolted squeeze chimney with helpful crystals; at the final bulge go straight up, or turn on good footholds onto the right wall and step back left to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "From the upper anchor, a 70 m rope just reaches the ground; a 60 m rope does not.",
+   "descent_text": "Descend from the upper anchor straight to the ground. A 70 m rope only just reaches and a 60 m is too short."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107750854"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107750854": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_double_cracks_2.txt"
+   },
+   "changed": "One linked entry and descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "ca_west_face_of_the_lamb_i_don_t_know": "only bolt counts and gear per pitch, no description of the climbing; no descent stated",
+  "co_crack_variation": "no belays marked, and the descent only points at other routes",
+  "ca_solar_slab_funky_flake": "no belay points marked; no descent stated",
+  "ca_split_mountain_northeast_couloir": "long couloir not divided pitch by pitch (only pitch 1 named); no descent stated",
+  "ca_tahquitz_ice_surrounding_flows_el_wampo_ice": "pitch text garbled (which pitch holds the hand crack is unclear); no full descent",
+  "ca_the_third_pillar_nucular_monkey": "alternate finish numbered from a ledge part-way up the wall",
+  "co_cocaine_2": "no per-pitch text; rappel reach not given (no rope length or drop)"
+ }
+}

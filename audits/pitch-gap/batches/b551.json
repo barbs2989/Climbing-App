@@ -1,0 +1,114 @@
+{
+ "ut_tower_one_sinbad": {
+  "area": "ut_tower_one",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Begin downhill of Second Voyage in a left-facing dihedral. The rock is dirty and loose with poor, hard-to-place protection, so this is a serious lead. It ends at a stance with a two-bolt anchor.",
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on through the exposed roof, where the protection is good. Scramble to the top and construct your own belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off from the top.",
+   "descent_text": "Once on top, walk off; no rappels are needed."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/124703465"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/124703465": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_tower_one_sinbad.txt"
+   },
+   "changed": "Two pitches and the walk-off. No grades per pitch given. Review: checked against the text; the open points are settled (topping out and building a belay is stated).",
+   "pitch_count_found": 2
+  }
+ },
+ "wv_sidewinder": {
+  "area": "wv_south_peak_west_face_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start mid-face in a right-facing corner capped by a roof. Follow the corner up, make hard moves above your gear to get past the roof, then head left to a good ledge. Extra small wires and cams are useful on the route.",
+    "anchor": "bolted anchor"
+   },
+   {
+    "pitch": "2",
+    "notes": "Go straight up through a second, difficult roof to reach a leaning finger crack, where the protection is fiddly and the climbing tenuous. This can be linked with the first pitch."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105910410"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105910410": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_sidewinder.txt"
+   },
+   "changed": "Two-pitch version, as traditionally climbed. Stored rappel line left alone.",
+   "pitch_count_found": 2
+  }
+ },
+ "bc_talchako_mountain_northeast_buttress_up_in_smoke": {
+  "area": "bc_talchako_mountain",
+  "set": {
+   "descent_text": "Come down the south slopes; allow about half a day."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/123469881"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/123469881": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/bc_talchako_mountain_northeast_buttress_up_in_smoke.txt"
+   },
+   "changed": "Descent only; pitches are described in blocks, not one by one."
+  }
+ },
+ "ab_mount_indefatigable_the_shining_path": {
+  "area": "ab_mount_indefatigable",
+  "set": {
+   "rappels": "None. Downclimb about 15 m from the ridge to a notch and hike off down the backside.",
+   "descent_text": "From the ridge, either continue to the summit or downclimb 15 m to a notch. Drop onto the scree on the back side, which meets the route Joy, and hike off by a ramp to the meadows."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/111789626"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111789626": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ab_mount_indefatigable_the_shining_path.txt"
+   },
+   "changed": "Descent lines only; the number of leads on the lower slab is not given. Review: kept: the downclimb to the notch and hike off is clearly stated; no rappel is given."
+  }
+ },
+ "skip_reasons": {
+  "az_overlook_the_the_gridle_2": "no per-pitch text; pitch count unknown",
+  "co_pipeline_wall_freea_ferrata": "no per-pitch text",
+  "bc_mt_robie_reid_pacemaker": "no per-pitch text",
+  "bc_squamish_linkups_the_squamish_squisher": "link-up of separate climbs",
+  "bc_cayoosh_wall_on_black_lassie_s_trail": "no per-pitch text; descent already stored, rappels only points to another route",
+  "ca_north_east_ridge_full": "no per-pitch text; descent already stored, no rappel count given",
+  "ca_2_southwest_face_cosmos": "no per-pitch text; only scattered pitches described",
+  "nu_north_tower_british_american_route_scott_route": "no per-pitch text; descent fields already filled",
+  "ca_3_southeast_face_atlantic_ocean_wall": "no per-pitch text",
+  "ak_west_pillar_dream_in_the_spirit_of_mugs": "no per-pitch text; descent only says rappel the route and two ropes are listed, so no single-rope line written",
+  "bc_slesse_mountain_east_face_easton_edgar": "no per-pitch text",
+  "bc_slesse_mountain_navigator_wall": "no per-pitch text; numbering only covers under half the route",
+  "bc_west_main_wall_call_of_the_granite": "no per-pitch text",
+  "ca_2_southwest_face_jolly_roger": "no per-pitch text",
+  "wa_garfield_mountain_infinite_bliss": "stored table and descent already as good as the text",
+  "co_forrest_walker": "no per-pitch text",
+  "ca_3_southeast_face_reticent_wall": "no per-pitch text",
+  "wa_direct_north_buttress": "stored table and descent already as good as the text",
+  "ak_peak_11_300_right_couloir": "no per-pitch text; grouped sections split by unnumbered snow pitches; descent already stored",
+  "mn_palisade_head_dirty_harry": "Review: the belay on the giant ledge is only another source’s suggestion; the writer climbed past it, so the two-lead split is not established. No descent given.",
+  "bc_north_howser_tower_armageddon": "Review: no per-pitch text; north face rappels with no rope length or count, so one-rope reach is unclear and no descent line written."
+ }
+}
