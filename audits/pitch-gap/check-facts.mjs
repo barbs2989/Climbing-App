@@ -15,7 +15,7 @@ import { rappelsAreNone } from "../../lib/rappelText.js";
 import { hasPitchList } from "../../lib/pitchListInProse.js";
 import { TWO_ROPE_LINE } from "../../scripts/oneoff/rappel-gap-validate.mjs";
 
-const CTX = path.join(os.homedir(), "dev/mp-data/_mp/_pitchtext/ctx");
+const CTX = path.join(process.env.PITCH_TEXT_DIR || path.join(os.homedir(), "dev/mp-data/_mp/_pitchtext"), "ctx");
 const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, single: 1, a: 1, an: 1, once: 1, twice: 2, double: 2, couple: 2 };
 let flags = 0;
 for (const f of process.argv.slice(2)) {

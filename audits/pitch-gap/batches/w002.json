@@ -1,0 +1,89 @@
+{
+ "ca_sons_of_yesterday": {
+  "area": "ca_western_royal_arches",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.5",
+    "lengthM": 49,
+    "anchor": "2 bolts",
+    "notes": "From where Serenity Crack ends, follow an easy groove up past a tree. Ledges and a ramp lead left to the bolted belay under the main crack system."
+   },
+   {
+    "pitch": "2",
+    "lengthM": 35,
+    "anchor": "fixed anchor at a small tree",
+    "notes": "A long, sustained 5.10 pitch: a short steep bit of thin hands, then jams that stay slightly off-finger size. The belay is a perch by a small tree."
+   },
+   {
+    "pitch": "3",
+    "grade": "5.9",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Jam the right-facing corner, with the hand jams getting harder as you gain height, and pull a bulge or small roof to the bolts. This pitch is sometimes linked with the next."
+   },
+   {
+    "pitch": "4",
+    "grade": "5.9",
+    "lengthM": 30,
+    "anchor": "2 bolts",
+    "notes": "Steep, sustained hand jamming takes you past a small roof to a bolted belay at the foot of a diagonal crack."
+   },
+   {
+    "pitch": "5",
+    "grade": "5.9",
+    "lengthM": 27,
+    "anchor": "2 bolts",
+    "notes": "Follow the arching hand crack, where you can walk your feet along an offset crack or take the thinner hand option, which is harder. It finishes up an easier wide crack of about 30 ft where large cams help."
+   },
+   {
+    "pitch": "6",
+    "grade": "5.8",
+    "lengthM": 12,
+    "anchor": "tree",
+    "notes": "A short friction slab with two bolts leads to a tree. Many parties skip it and start down from the belay below."
+   }
+  ],
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://stephabegg.com/trip-reports/california/yosemite2025-serenity-sons/"
+   ],
+   "source_texts": {
+    "https://stephabegg.com/trip-reports/california/yosemite2025-serenity-sons/": "/Users/nathanbarber/dev/mp-data/_mp/_pitchweb/ca_sons_of_yesterday.txt"
+   },
+   "identity": "Trip report climbs Serenity Crack into Sons of Yesterday on the Royal Arches; its pitches 4-9 are this route and match the saved description.",
+   "changed": "Six pitches written. The page numbers them 4-9 as part of the linkup; they are labelled 1-6 here as this route's own pitches. Pitch 2 grade left out of the grade field (page says 5.10b, saved description 5.10a). No crux named. No rappel table: stations not listed one by one. Review: descent lines removed (the saved description says the on-route rappel comes up short; one rope not certain).",
+   "pitch_count_found": 6,
+   "other_findings": "Saved description gives pitch 5 as 5.9 or 5.10a by line taken, and says the on-route rappel comes up short of the first Sons anchor, ending at a tree."
+  }
+ },
+ "co_childhood_s_end": {
+  "area": "co_big_rock_candy_mountain",
+  "set": {
+   "rappels": "Two single-rope rappels from bolted stations, reached by walking north over the summit.",
+   "descent_text": "From the top, cross the summit slabs northward to the rappel anchors at the northeast corner. Protect the approach to the first station with a belay, since soloing that slab is dangerous, then make two rappels to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://groups.google.com/g/rec.climbing/c/aEmSzYzy160/m/NDJsvRZdCvoJ"
+   ],
+   "source_texts": {
+    "https://groups.google.com/g/rec.climbing/c/aEmSzYzy160/m/NDJsvRZdCvoJ": "/Users/nathanbarber/dev/mp-data/_mp/_pitchweb/co_childhood_s_end.txt"
+   },
+   "identity": "1999 trip report of Childhood's End on Big Rock Candy Mountain, 12 pitches, first ascent party member named, pitch features match the stored table.",
+   "changed": "Only the blank rappels and descent lines. The stored pitch table already covers all 12 pitches, so it is left alone; the stored rappel table is left alone.",
+   "pitch_count_found": 12,
+   "other_findings": "Trip report gives rough pitch lengths not stored: pitches 1-2 together 175 ft, 3 120 ft, 4 85 ft, 5 120 ft, 6 90 ft, 7 120 ft; and grades 5.9 for pitches 6 and 7."
+  }
+ },
+ "skip_reasons": {
+  "az_cherry_jam": "no per-pitch page found",
+  "az_cragaholic_s_dream": "Only per-pitch page found is SummitPost (cragaholic-s-dream-5-10-6-pitches/829263), which refused the scrape (403) and could not be saved in its own wording; the other trip report only has photo captions.",
+  "ut_arm_and_hammer": "Only per-pitch page found is SummitPost (route/201902), which refused the scrape (403) and could not be saved in its own wording; it covers 4 pitches. A trip report on skisickness returned 404.",
+  "ut_cymbals_of_the_sun": "no per-pitch page found",
+  "or_lion_s_chair": "no per-pitch page found",
+  "ca_reed_s_pinnacle_regular_route": "no per-pitch page found"
+ }
+}
