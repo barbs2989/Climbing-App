@@ -100,6 +100,36 @@ function climbCore(pts: FpPt[]): FpPt[] {
   const core = pts.filter(p => p.lat >= a0 && p.lat <= a1 && p.lng >= n0 && p.lng <= n1);
   return core.length ? core : pts;
 }
+// THE AREAS THE 3D VIEW DRAWS (owner note, 2026-12-25: "The 3d map doesn't always show all the areas"). It used to get
+// the areas in the flat map's box, once. A tilted camera sees well past that box, and nothing was read again when the
+// climber panned, turned or zoomed out, so that ground stayed bare. Now two reads follow the camera: `near`, the ground
+// in the lower half of the screen, and `far`, out toward the horizon. Each is the same capped read the flat map makes
+// (the 500 busiest), which is why they are two: over a long view the far read fills its cap with big crags miles off,
+// and the near one keeps the small areas at the climber's feet. Everything read since 3D opened stays drawn (to
+// KEEP_3D), so a pin does not vanish as the map moves or while the next read is on its way.
+const KEEP_3D = 1000;
+function useAreas3d(on: boolean, seed: NearMePanelArea[] | undefined, box: { near: NearMePanelBounds; far: NearMePanelBounds } | null) {
+  const near = useNearbyAreas(on && box ? box.near : null), far = useNearbyAreas(on && box ? box.far : null);
+  const [areas, setAreas] = useState<NearMePanelArea[]>([]);
+  const nearRows = near.data ? near.data.rows as NearMePanelArea[] : undefined, farRows = far.data ? far.data.rows as NearMePanelArea[] : undefined;
+  useEffect(() => {
+    if (!on) { setAreas(a => a.length ? [] : a); return; }
+    setAreas(old => {
+      const by = new Map<string, NearMePanelArea>();
+      // Newest answers first, so they are the ones kept when the list is cut to KEEP_3D.
+      [nearRows, farRows, seed, old].forEach(list => (list || []).forEach(a => { if (by.size < KEEP_3D && !by.has(a.id)) by.set(a.id, a); }));
+      if (by.size === old.length && old.every(a => by.has(a.id))) return old;
+      return [...by.values()];
+    });
+  }, [on, seed, nearRows, farRows]);
+  return {
+    areas,
+    loading: on && (!box || near.isLoading),
+    failed: on && !!near.error && !nearRows,
+    nearCapped: !!(near.data && near.data.capped), nearRows: nearRows ? nearRows.length : 0, nearTotal: near.data ? near.data.total as number | null : null,
+    farCapped: !!(far.data && far.data.capped),
+  };
+}
 export default function NearMePanel({ center0, areaType, name, onBack, onOpenArea, C, uDistMi, onOpenRoute, autoLocate, focus }: NearMePanelProps) {
   const mapDiv = useRef<HTMLDivElement | null>(null), mapRef = useRef<LeafletAny>(null), markRef = useRef<LeafletAny>(null), tileRef = useRef<LeafletAny>(null), placeMarkRef = useRef<LeafletAny>(null);
   const movedRef = useRef(false), framedRef = useRef(false);
@@ -126,6 +156,8 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   const [fullscreen, setFullscreen] = useState(false);
   // 3D (owner, 2026-11-14): the box the flat map shows, tilted over the terrain, with the areas in it.
   const [view3d, setView3d] = useState(false);
+  // The ground the 3D camera shows, told by the 3D view each time it settles (see useAreas3d).
+  const [box3d, setBox3d] = useState<{ near: NearMePanelBounds; far: NearMePanelBounds } | null>(null);
   // Type-of-climbing filter over what is in view. Matches EVERY type an area holds
   // (`disciplines`, 0198: any type with at least one climb; on a peak, crag types count as
   // alpine; top rope is its own type since 0202), so a mostly-sport crag with trad lines shows under both.
@@ -181,6 +213,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   const lastRef = useRef<NearMePanelArea[] | undefined>(undefined);
   if (data) lastRef.current = data.rows as NearMePanelArea[];
   const nearbyAll = lastRef.current;
+  const areas3d = useAreas3d(view3d, nearbyAll, box3d);
   const typesOf = (a: NearMePanelArea) => Array.isArray(a.disciplines) ? a.disciplines : (a.dominant_discipline ? [a.dominant_discipline] : []);
   const nearby = useMemo(() => nearbyAll && (disc ? nearbyAll.filter(a => typesOf(a).includes(disc)) : nearbyAll), [nearbyAll, disc]);
   const inBox = (a: NearMePanelArea) => !bounds || (a.lat >= bounds.minLat && a.lat <= bounds.maxLat && a.lng >= bounds.minLng && a.lng <= bounds.maxLng);
@@ -496,7 +529,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
       <div ref={mapDiv} style={{ width: "100%", height: fullscreen ? "100%" : 260, borderRadius: 12, overflow: "hidden", background: C.surface, opacity: shown ? 1 : 0 }} />
       {!ready || !shown ? <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: C.textMuted, fontSize: 13, pointerEvents: "none", textAlign: "center", padding: 16, flexDirection: "column", gap: 8 }}>{mapFail && !ready ? <><span>{"Map couldn't load. Check your connection." + (center ? " The areas here are still listed below." : "")}</span><button type="button" onClick={() => { setMapFail(false); setTries(n => n + 1); }} style={{ ...BTN, border: "1px solid " + C.border, background: C.card, color: C.blue, pointerEvents: "auto" }}>Try again</button></> : "Loading map…"}</div> : null}
       {/* No map, no layers to pick and nothing to enlarge: over the message they covered its words. */}
-      {mapFail && !ready ? null : <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} snow snowAt={snowAt} overlays={overlays} keyLeft={54 /* past the zoom buttons, bottom left here */} on3d={ready && bounds ? () => setView3d(true) : undefined} />}
+      {mapFail && !ready ? null : <BaseLayerToggle baseLayer={baseLayer} setBaseLayer={setBaseLayer} C={C} snow snowAt={snowAt} overlays={overlays} keyLeft={54 /* past the zoom buttons, bottom left here */} on3d={ready && bounds ? () => { setBox3d(null); setView3d(true); } : undefined} />}
       {/* ⤢ to go full screen and ✕ to leave it, in the SAME spot on the map, so the way out is where the
           way in was (owner, 2026-10-24: "Exit full screen is a little hidden on the map"). Drawn OPAQUE, with a
           shadow: the translucent fill let the circles beneath show through it. Full screen also has
@@ -558,16 +591,20 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
   // In full screen the type buttons are away with the list, so a filter still on says so.
   const statusLine = emptyLine || (disc ? "Showing " + word + " only." : "");
   const title = "Map" + (name ? " · " + name : "");
-  // The areas in view (type filter applied), busiest first, as 3D pins: each opens its area.
+  // The areas on the ground the 3D camera shows (type filter applied), as pins: each opens its area.
+  const pins3d = useMemo(() => view3d ? areas3d.areas.filter(a => a.lat != null && a.lng != null && (!disc || typesOf(a).includes(disc))).map(a => ({
+    key: a.id, weight: a.route_count || 0, lat: a.lat, lng: a.lng, name: a.name,
+    color: C.brand, iconHtml: discIconMarkup(a.dominant_discipline, 14),
+    sub: a.route_count + (a.route_count === 1 ? " climb" : " climbs") + (wlByArea[a.id] ? " · " + onList(wlByArea[a.id]) : ""),
+    openLabel: "View area", onOpen: () => { setView3d(false); setFullscreen(false); onOpenArea(a); },
+  })) : [], [view3d, areas3d.areas, disc, wlByArea]); // eslint-disable-line react-hooks/exhaustive-deps -- the pins change with the areas read, the type filter and your list's counts; the colours and the open handler are fixed for this panel's life
+  const note3d = [
+    areas3d.failed ? tx("Couldn’t load the areas here. Move the map to try again.") : areas3d.loading ? "Loading the areas here…" : areas3d.nearCapped ? "Showing the " + areas3d.nearRows + " busiest" + (areas3d.nearTotal ? " of " + areas3d.nearTotal.toLocaleString() : "") + " areas here. Zoom in to see the rest." : areas3d.farCapped ? "Every area close by is shown. Toward the horizon, the busiest." : "",
+    disc ? "Showing " + word + " only." : "",
+  ].filter(Boolean).join(" ");
   const view3dEl = view3d && bounds ? (
     <Suspense fallback={null}>
-      <Route3DView view={bounds} title={name || undefined} onClose={() => setView3d(false)}
-        waypoints={(nearby || []).filter(a => a.lat != null && a.lng != null).map(a => ({
-          lat: a.lat, lng: a.lng, name: a.name,
-          color: C.brand, iconHtml: discIconMarkup(a.dominant_discipline, 14),
-          sub: a.route_count + (a.route_count === 1 ? " climb" : " climbs") + (wlByArea[a.id] ? " · " + onList(wlByArea[a.id]) : ""),
-          openLabel: "View area", onOpen: () => { setView3d(false); setFullscreen(false); onOpenArea(a); },
-        }))} />
+      <Route3DView view={bounds} title={name || undefined} onClose={() => setView3d(false)} onView={setBox3d} note={note3d || undefined} waypoints={pins3d} />
     </Suspense>
   ) : null;
   return (

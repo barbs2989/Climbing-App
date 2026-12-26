@@ -48,7 +48,7 @@ npm run check:no-module-scope-core-reads # a component core imports BACK must no
 npm run check:bottom-panels # a fixed panel at the bottom must RESERVE the space it covers (in build)
 npm run check:back-button # the phone's Back button steps back inside the app (lib/backButton.js), and NO sideways swipe changes the page — removed 2026-11-18 (in build)
 npm run check:page-trail # closing a popup returns to the page it was opened from, never the tab underneath — lib/pageTrail.js (in build)
-npm run check:map-kit    # what every map shares: a box read asks for the box it is cached under, full screen clears the notch, tooltip text is escaped, a failed Leaflet load is tried again (in build)
+npm run check:map-kit    # what every map shares: a box read asks for the box it is cached under, full screen clears the notch, tooltip text is escaped, a failed Leaflet load is tried again, a 3D pin is never moved or faded (in build)
 npm run check:fix-filter # the "you are here" dot on every map (lib/fixFilter.js): which readings count, the dot smooths jitter standing still but keeps up walking, a coarse first fix frames its ring instead of zooming in (in build)
 npm run check:dead-props # props passed or declared but never read, or required by a .tsx component and left out by its .jsx caller (runs in build + CI)
 npm run check:boot # index.html's boot placeholder AND the Help tour still match the real nav
