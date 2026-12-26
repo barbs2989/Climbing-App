@@ -57,6 +57,18 @@ dry is not asked for again for months, so list it only after you really looked.
 7. Stop when the listed publishers are exhausted. Do not search for a field nobody publishes for a single climb
    (how crowded one sport route gets) unless a page you already have open states it.
 
+## The quote has to show the value
+
+A script reads your quote and looks for the value in it. A figure must be IN the quoted words (in either unit),
+and so must every surname you give. A quote that does not show the value sends the fact to a reviewer, or holds
+it back.
+
+- `ffa` (first FREE ascent) only when the page says free: "FFA", "first free ascent", "freed". A line that reads
+  "FA: Name" on a sport climb is a first ascent; it is not reported as `ffa`. `fwa` only when the page says winter.
+- A figure you worked out (adding the pitches' bolts, converting a season from "good in winter") is not on the
+  page. Report what the page states, or report the field dry.
+- Copy a name as the page spells it.
+
 ## One field, one fact
 
 - A value holds what its field holds and nothing more. Do not add a second fact in brackets: a first ascent is

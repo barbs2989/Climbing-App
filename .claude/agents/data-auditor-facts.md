@@ -42,6 +42,11 @@ A fact is `{ target, field, value, evidence, tried }`.
 5. When publishers disagree with each other, return both as separate facts. That disagreement is a finding.
 6. Official fields (permit, land manager, road, emergency) count only from the agency's own page.
 
+## The quote has to show the value
+
+A script looks for the value in your quote: a figure in the quoted words (either unit), every surname, the word
+"free" for `ffa`, "winter" for `fwa`. Report what the page states, never a figure you worked out.
+
 ## One field, one fact
 
 - A value holds what its field holds and nothing more. Do not add a second fact in brackets: a first ascent is

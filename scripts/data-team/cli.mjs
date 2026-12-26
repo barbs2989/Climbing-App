@@ -51,8 +51,9 @@ async function withSlot(fn) {
 
 // ── briefs: what each agent is told ───────────────────────────────────────────────────────────────────────────
 const CHUNK = 10;          // climbs one researcher takes: one crag's pages answer many climbs
-const WRITE_CHUNK = 8;     // climbs one writer takes
-const REVIEW_CHUNK = 30;   // facts one reviewer reads, sorted so each reviewer's facts share pages
+const WRITE_CHUNK = 10;    // climbs one writer takes: one crag's worth, so a batch of two crags is two writers
+const REWRITE_TEXTS = 40;  // texts one writer takes on the second writing, whatever climbs they belong to
+const REVIEW_CHUNK = 36;   // most facts one reviewer reads; the loads are evened out, so 68 is 34 and 34, not 30, 30 and 8
 const tagOf = (b, stage) => `${b.id}:${stage}:${(b.stages.plan || {}).sha || ""}`.slice(0, 60);
 const MOUNTAIN = ["alpine", "ice", "mixed", "mountaineering", "scrambling"];
 const chunks = (list, n) => { const o = []; for (let i = 0; i < list.length; i += n) o.push(list.slice(i, i + n)); return o; };
@@ -124,8 +125,14 @@ function writeBriefs(b, onlyRetry) {
     return keys.length ? { t, keys } : null;
   }).filter(Boolean);
   const reps = reviewReps(b);
-  chunks(withFacts, WRITE_CHUNK).forEach((part, i) => {
-    const facts = part.flatMap(({ t }) => (b.facts || []).filter((x) => x.target === t.id && x.pre !== "no"));
+  // THE SECOND WRITING IS SMALL, SO IT IS ONE LOAD. Starting an agent costs about 40,000 tokens before it reads
+  // a word: the first real batch spent 288,000 on 27 rewritten texts, because they were spread over the same
+  // three groups of climbs as the first writing and each writer was handed every fact for its climbs again.
+  const groups = [];
+  if (onlyRetry) { let cur = [], n = 0; for (const w of withFacts) { if (cur.length && n + w.keys.length > REWRITE_TEXTS) { groups.push(cur); cur = []; n = 0; } cur.push(w); n += w.keys.length; } if (cur.length) groups.push(cur); }
+  else groups.push(...chunks(withFacts, WRITE_CHUNK));
+  groups.forEach((part, i) => {
+    const facts = part.flatMap(({ t, keys }) => (b.facts || []).filter((x) => x.target === t.id && x.pre !== "no" && (!onlyRetry || keys.includes(String(x.field).split(".")[0]))));
     const passages = [], pid = new Map();
     const texts = part.flatMap(({ t, keys }) => keys.map((k) => ({ target: t.id, field: k })));
     for (const x of facts) for (const e of x.evidence || []) if (e.context && !pid.has(e.context)) { pid.set(e.context, passages.length + 1); passages.push(e.context); }
@@ -153,7 +160,7 @@ function brief(b, stage) {
     const errs = stampErrors(b, "evidence");
     if (errs.length) throw new Error(errs.join("; "));
     const items = reviewList(b).sort((x, y) => String((x.evidence[0] || {}).url).localeCompare(String((y.evidence[0] || {}).url)));
-    run.review = chunks(items, REVIEW_CHUNK).map((part, i) => ({ key: `review#${i + 1}`, prompt: [`Batch ${b.id}. Read each fact against the page it cites and answer for every id.`, `Return "tag": "${tagOf(b, "review")}".`, lessonBlock(b, "reviewer"), "\nFacts:\n" + JSON.stringify(part, null, 1)].filter(Boolean).join("\n") }));
+    run.review = chunks(items, Math.ceil(items.length / Math.max(1, Math.ceil(items.length / REVIEW_CHUNK))) || 1).map((part, i) => ({ key: `review#${i + 1}`, prompt: [`Batch ${b.id}. Read each fact against the page it cites and answer for every id.`, `Return "tag": "${tagOf(b, "review")}".`, lessonBlock(b, "reviewer"), "\nFacts:\n" + JSON.stringify(part, null, 1)].filter(Boolean).join("\n") }));
     run.write = writeBriefs(b, false);
     run.tags = { review: tagOf(b, "review"), write: tagOf(b, "write"), judge: tagOf(b, "judge") };
     if (!run.review.length && !run.write.length) return null;
