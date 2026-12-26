@@ -735,7 +735,7 @@ Real climbers, batch 4 (0314): a real crew's safety questionnaire and safety-rea
 ## Ways out (2026-12-26)
 
 - **The log form closes whatever its save does** (owner's note: “X out button didn’t work on edit trip report”). ✕, the backdrop and *Done* all go through `commit(true)` in `lib/LogAscent.jsx`, which hands the log to the topo, the track, the save and the vouches before it closes; a throw in any of them used to stop short of `onClose` and leave every way out dead. It now closes in a `finally`, and what threw is filed with `reportError`. The same for a delete that throws, and for the *Discard this conditions report?* check.
-- **A crew step sheet** (`lib/CrewCard.jsx`) saves its drafts on the way out (`keepDrafts`); a throw there no longer keeps the sheet open.
+- **A crew step sheet** (`lib/CrewCard.jsx`) saves its drafts on the way out (`keepDrafts`); a throw there no longer keeps the sheet open. A maps link left in the meet-place NAME box is read as the pin on the way out; when it cannot be read, a toast says *Meeting spot not pinned.* with the reason (the note under the box was being written into the sheet that had just closed).
 - **New custom list**: a tap outside the sheet with a name or description typed asks *Discard this list?* (it used to do nothing).
 - **Challenges and lists** sit at layer 9870 and one list at 9880 (they were 97000 / 97010), so a row's *Report* button opens the trip report (9900) ON TOP of the list. It used to open underneath, and the button looked dead.
 - **The after-climb sheet closes** before *Log a climb with …* opens the climb picker, which draws below it.
