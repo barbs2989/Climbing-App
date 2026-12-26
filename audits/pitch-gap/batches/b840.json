@@ -1,0 +1,123 @@
+{
+ "co_gold": {
+  "area": "co_pipeline_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.6",
+    "bolts": 3,
+    "notes": "Short, easy lead on three bolts. It ends on a large ledge with an anchor."
+   },
+   {
+    "pitch": "2",
+    "bolts": 8,
+    "notes": "The business of the route: a tight corner up a wall that overhangs by about 18 degrees, protected by eight bolts."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116212569"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116212569": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_gold.txt"
+   },
+   "changed": "Wrote both pitches; pitch 2 has no stated grade so it is left blank.",
+   "pitch_count_found": 2
+  }
+ },
+ "wv_gunsight_to_south_peak": {
+  "area": "wv_south_peak_west_face_main_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Leave Gunsight Notch up the arete toward the South Peak, then step onto the exposed but easy terrain of the west face. Belay once you reach the summit ridge."
+   },
+   {
+    "pitch": "2",
+    "notes": "Follow the crest of the summit ridge across to the summit block."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105924140"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105924140": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wv_gunsight_to_south_peak.txt"
+   },
+   "changed": "Wrote both leads. No descent line: the text only points at the standard South Peak rappels.",
+   "pitch_count_found": 2
+  }
+ },
+ "nc_laurel_s_girdle": {
+  "area": "nc_laurel_knob",
+  "set": {
+   "descent_text": "A walk-off trail leads down from the top."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106400504"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106400504": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_laurel_s_girdle.txt"
+   },
+   "changed": "No per-pitch text. Wrote only the walk-off; rappel option left out as no rope reach is given. Review: kept the walk-off line; the text names the trail as a way down.",
+   "pitch_count_found": 0
+  }
+ },
+ "wy_dual": {
+  "area": "wy_nautilus_2",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.7",
+    "lengthM": 9,
+    "notes": "Jam the hand crack inside a slot up to a shelf and set the belay there."
+   },
+   {
+    "pitch": "2",
+    "crux": true,
+    "notes": "Move back into the left-hand crack for the hardest climbing, then keep jamming and stemming with little letup to the top. How hard the crux feels depends a lot on your height, easier for tall climbers and harder for short ones."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106166617"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106166617": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/wy_dual.txt"
+   },
+   "changed": "Wrote both pitches; the second has only a height-dependent crux grade, so no grade on it.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "co_power_grid": "no per-pitch text; rappel has no rope reach",
+  "wy_hairlip": "no per-pitch text; rappel has no rope reach",
+  "wi_chivalrous_arches": "link-up of separate climbs",
+  "ca_neptune_2": "no per-pitch text",
+  "ca_quo_vadis": "no per-pitch text; rappel descent has no rope reach",
+  "ca_in_the_niche_of_time": "no per-pitch text",
+  "ca_time_warp_beckey": "no per-pitch text",
+  "co_air_guitar_2": "only scattered pitches mentioned, not continuous from pitch 1",
+  "ut_northwest_face_4": "leads not divided for half the route; rappels have no rope reach",
+  "ca_bad_moon_rising": "no per-pitch text",
+  "ca_bunnell_point_northwest_face": "no per-pitch text",
+  "co_hotlanta": "no per-pitch text",
+  "co_black_cloud_2": "only pitches 3 and 4 mentioned",
+  "nv_skyline": "no per-pitch text",
+  "wi_the_big_ez": "link-up of separate climbs",
+  "ca_elegant_arch": "leads not divided clearly enough for a pitch table; no descent given",
+  "ca_northwest_face_3": "no per-pitch text",
+  "ca_stiff_upper_lip_2": "no per-pitch text",
+  "ca_the_re_animator": "no per-pitch text",
+  "co_ame_s_way": "Review: no pitch table (little beyond a bolt count); descent line removed, 30 m drops with no rope length named",
+  "nv_laceration_spur": "Review: no per-pitch text; descent line removed, it rests on a pointer to another route's descent"
+ }
+}
