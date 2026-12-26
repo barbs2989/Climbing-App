@@ -318,6 +318,25 @@ for (const d of [...CRAG, "alpine"]) {
     if (!/BETA/.test(noneOv) || !noneOv.includes("No beta yet")) fail(`beta: a ${d} route with no beta shows no BETA section to add it`);
     else if (!text(render({ ...base, beta: ["Stem the corner to the rest."] }, "overview")).includes("Stem the corner to the rest.")) fail(`beta: a ${d} route's own beta no longer reaches the BETA section`);
     else ok(`beta: a ${d} route shows its BETA section, empty or not`);
+    /* Owner note 2026-12-25: where the crux is left the facts card and heads BETA, on every discipline.
+       Once on Overview, after the BETA heading; and an empty one is still addable there. */
+    const CX = "ZZCRUXZZ the bulge above the ledge";
+    const cxOv = text(render({ ...base, crux: CX }, "overview"));
+    const cxAt = cxOv.indexOf("ZZCRUXZZ");
+    if (cxOv.split("ZZCRUXZZ").length - 1 !== 1) fail(`crux: on a ${d} route where the crux is renders ${cxOv.split("ZZCRUXZZ").length - 1} times on Overview, not once`);
+    else if (cxAt < cxOv.lastIndexOf("BETA", cxAt) || cxOv.lastIndexOf("BETA", cxAt) < 0) fail(`crux: on a ${d} route where the crux is does not sit in the BETA section`);
+    else if (!/\+ Crux/.test(noneOv)) fail(`crux: a ${d} route with no crux on file shows no "+ Crux" in BETA to add it`);
+    else ok(`crux: a ${d} route says where the crux is once, in BETA, and can add it when empty`);
+  }
+  /* ...and the same on the disciplines that block does not loop: no Crux row in TECHNICAL STATS, THE CLIMB or the facts card. */
+  for (const d of ["toprope", "aid", "scrambling", ...ALPINE]) {
+    const base = bare(d, d === "ice" ? "WI4" : d === "mixed" ? "M5" : d === "mountaineering" ? "Class 2" : d === "scrambling" ? "Class 4" : "5.8");
+    const t = text(render({ ...base, crux: "ZZCRUXZZ the gully low on the route" }, "overview"));
+    const at = t.indexOf("ZZCRUXZZ"), n = t.split("ZZCRUXZZ").length - 1;
+    if (n !== 1) fail(`crux: on a ${d} route where the crux is renders ${n} times on Overview, not once`);
+    else if (t.lastIndexOf("BETA", at) < 0 || /TECHNICAL STATS|THE CLIMB|FACTS/.test(t.slice(t.lastIndexOf("BETA", at), at))) fail(`crux: on a ${d} route where the crux is does not sit in the BETA section`);
+    else if (!/\+ Crux/.test(text(render(base, "overview")))) fail(`crux: a ${d} route with no crux on file shows no "+ Crux" in BETA to add it`);
+    else ok(`crux: a ${d} route says where the crux is once, in BETA`);
   }
 }
 
