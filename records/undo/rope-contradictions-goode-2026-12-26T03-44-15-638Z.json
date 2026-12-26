@@ -1,0 +1,813 @@
+{
+ "job": "rope-contradictions-goode",
+ "table": "routes",
+ "at": "2026-12-26T03:44:15.640Z",
+ "rows": [
+  {
+   "id": "wa_mount_goode_northeast_buttress",
+   "before": {
+    "rappels": "6 total: 3 rappels to Black Tooth Notch, 3 rappels into southwest couloir (60m rope barely sufficient)",
+    "descent": "From the summit, locate the well-established rap stations and execute three traversing rappels (60m rope barely sufficient for the longest) heading downward toward the Black Tooth Notch ledge. Belay or simul-climb the exposed 4th class traverse to reach Black Tooth Notch. From the notch, make three additional 30m rappels down into the southwest couloir. Exit the rappels into loose 3rd class gully terrain; traverse skier's right above waterfalls. Follow cairned Park Creek trail back to Bridge Creek Camp on the PCT. Total descent approximately 9.7 miles, 10 hours. NO moat re-crossing required — descent stays on rock and gully terrain entirely.",
+    "rope_note": "Rappels are 6 single-strand ~30m raps off the standard descent (3 summit-to-Black Tooth Notch, 3 into the SW Couloir) -- a single 60m rope is standard and sufficient. Do not bring a second rope; the \"double rope\" beta in older data appears to be a misreading of one party's skinny single-rated rope doubled over for simul-climbing protection, not two full ropes.",
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "A single 60m rope does every station on this descent; a 70m is not required. Roughly 30m rappels.",
+      "notes": "First rappel from the summit ridge, running close to straight down the ridgeline toward Black Tooth Notch.",
+      "anchor": "natural/fixed sling on horn or block",
+      "hazards": [
+       "this rappel is the one repeatedly named for pulling rock down onto the person below",
+       "a doubled 50m rope will not reach the next station"
+      ],
+      "lengthM": 30,
+      "station": "Reached by downclimbing roughly 100 ft from the summit to the first slings. These are the same anchors you climb past on the final pitches up and right — note where they are on the ascent, because they are much harder to spot on the way down."
+     },
+     {
+      "n": 2,
+      "pull": "Extending the rings out from the anchor is specifically recommended here to keep the pull clean.",
+      "notes": "Second rappel, notably traversing (trending skier's right/rappeller's left).",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the sideways line offers the rope many places to catch and is the station most often named in stuck-rope accounts",
+       "enough swing that parties describe hooking a horn on the way across to stop the pendulum"
+      ],
+      "lengthM": 30,
+      "station": "Distinctly traversing, trending skier's right and rappeller's left rather than down the fall line."
+     },
+     {
+      "n": 3,
+      "notes": "Third rappel, also traversing, reaching Black Tooth Notch; from there scramble/simul-climb an exposed 4th-class connecting ledge.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the last few feet often need to be scrambled off rappel; setting an intermediate anchor is optional",
+       "the connecting ledge to the notch is a short loose Class 4 to low-5th traverse with one exposed move, usually simul-climbed or short-roped",
+       "the rope pulls with real drag off the slab at the bottom of this one"
+      ],
+      "lengthM": 30,
+      "station": "The second traversing rappel, ending on or just above the long sidewalk ledge that leads around to Black Tooth Notch. A cairn marks the notch and can be seen on the way up, so note its position before you need it."
+     },
+     {
+      "n": 4,
+      "notes": "First of three further rappels down into the Southwest Couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the next station is out of sight from this one; accounts disagree on whether it lies on a hidden ledge to rappeller's left or straight down at the very end of a 60m rope, so be ready for either before you commit",
+       "some parties skip this station and scramble about 15 m down to the next"
+      ],
+      "lengthM": 30,
+      "station": "Ten to thirty feet down the southwest side of the notch on fixed slings, at the top of the Southwest Couloir. From here the line runs down the fall line, so you are hunting tat rather than a landmark."
+     },
+     {
+      "n": 5,
+      "notes": "Continues down the couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the rock through the couloir is thoroughly loose and the second person down is directly beneath whatever the first dislodges",
+       "on one of the raps in this section, a 60m rope only just reaches"
+      ],
+      "lengthM": 30,
+      "station": "Straight down the couloir on fixed slings."
+     },
+     {
+      "n": 6,
+      "notes": "Final rappel into the Southwest Couloir, from which the descent continues toward North Fork Bridge Creek.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the couloir ends in cliffs and a waterfall band below; exit left onto easier terrain and traverse back into the basin rather than following the fall line, which cliffs out",
+       "the exit ledges are crumbly, and there is still several thousand feet of off-trail ground below before the valley — parties get benighted on it"
+      ],
+      "lengthM": 30,
+      "station": "The final rappel takes you off technical rock into the open couloir, landing on Class 3 ground or snow depending on season."
+     }
+    ],
+    "itinerary": {
+     "cal": "Same NPS backcountry permit zone as the Southwest Couloir; route is best after roughly the third week of July, since accessing the toe of the buttress off the glacier gets harder as the season's moat/bergschrund opens.",
+     "days": [
+      {
+       "n": 1,
+       "note": "PCT south from the Bridge Creek trailhead, then up North Fork Bridge Creek (ford required), finishing with brushy/alder off-trail travel to a camp near the glacier toe (~6,400-6,800 ft). Expect mosquitoes and a slow final half-mile.",
+       "hours": 8.5,
+       "miles": 15.5,
+       "title": "Approach to high camp",
+       "gainFt": 4700,
+       "lossFt": 0,
+       "packLb": 38,
+       "schedule": [],
+       "objective": "Reach camp near the toe of the Goode Glacier"
+      },
+      {
+       "n": 2,
+       "note": "Cross the glacier and deal with the moat/bergschrund onto the buttress, then simul-climb the lower 4th-class crest before roping up for several pitches of low 5th class (5.4-5.6) to the summit. Most parties reach the top roughly 9 hours after leaving camp and bivy there.",
+       "hours": 9,
+       "miles": 2.5,
+       "title": "Climb the Northeast Buttress to a summit bivy",
+       "gainFt": 2800,
+       "lossFt": 0,
+       "packLb": 20,
+       "schedule": [
+        {
+         "time": "Pre-dawn",
+         "label": "Leave high camp",
+         "detail": "Cross the glacier toward the buttress toe."
+        },
+        {
+         "time": "+1-2 hr",
+         "label": "Onto the buttress",
+         "detail": "Negotiate the bergschrund/moat; can require downclimbing or a short rappel."
+        },
+        {
+         "time": "+2-6 hr",
+         "label": "Simul-climb the crest",
+         "detail": "1,000+ ft of easy 4th class, then low 5th class pitches (a few 5.5/5.6 moves)."
+        },
+        {
+         "time": "~9 hr after camp",
+         "label": "Reach the summit (9,220 ft)",
+         "detail": "Highest point in North Cascades National Park."
+        },
+        {
+         "time": "Evening",
+         "label": "Bivy on the summit",
+         "detail": "Considered the 'safest' bivy on route, away from rockfall."
+        }
+       ],
+       "objective": "Summit via the buttress, bivy on top"
+      },
+      {
+       "n": 3,
+       "note": "Rappel and downclimb the Southwest Couloir/south side, then continue losing elevation toward the Bridge Creek drainage. A long day with multiple rappels; parties that don't move efficiently risk getting benighted on this leg.",
+       "hours": 7.5,
+       "miles": 10,
+       "title": "Descend toward Bridge Creek",
+       "gainFt": 0,
+       "lossFt": 7500,
+       "packLb": 20,
+       "schedule": [
+        {
+         "time": "6:00 AM",
+         "label": "Start descent",
+         "detail": "Reverse toward Black Tooth Notch."
+        },
+        {
+         "time": "Morning",
+         "label": "Rappels",
+         "detail": "Typically 2-5 rappels (30m) through steep sections."
+        },
+        {
+         "time": "Mid-morning",
+         "label": "Reach heather benches (~7,400 ft)",
+         "detail": "Terrain eases; continue down-valley."
+        },
+        {
+         "time": "Afternoon",
+         "label": "Camp near Bridge Creek",
+         "detail": "Lower camp before the final hike-out day."
+        }
+       ],
+       "objective": "Down-climb/rappel the Southwest Couloir toward the valley"
+      },
+      {
+       "n": 4,
+       "note": "Finish descending to the valley floor and follow the North Fork Bridge Creek Trail and PCT back to Highway 20.",
+       "hours": 5,
+       "miles": 10,
+       "title": "Hike out",
+       "gainFt": 1700,
+       "lossFt": 1400,
+       "packLb": 32,
+       "schedule": [],
+       "objective": "Return to the Bridge Creek trailhead"
+      }
+     ],
+     "totalNote": "A standard 4-day trip (~38 mi RT, ~7,500 ft of climbing gain) for most parties, about 30 hours on the move: roughly 8.5 hours in to high camp, 9 hours from camp up the buttress to the summit, and 12.5 hours from the summit back to the car over the last two days. Very fit, fast teams sometimes cover the whole descent and walk-out in one long third day, making it a 3-day trip."
+    }
+   },
+   "wrote": {
+    "rappels": "6 total on one 60 m rope: 3 rappels to Black Tooth Notch, then 3 rappels into the Southwest Couloir.",
+    "descent": "From the summit, locate the well-established rap stations and execute three traversing rappels (one 60 m rope reaches every station) heading downward toward the Black Tooth Notch ledge. Belay or simul-climb the exposed 4th class traverse to reach Black Tooth Notch. From the notch, make three additional 30m rappels down into the southwest couloir. Exit the rappels into loose 3rd class gully terrain; traverse skier's right above waterfalls. Follow cairned Park Creek trail back to Bridge Creek Camp on the PCT. Total descent approximately 9.7 miles, 10 hours. NO moat re-crossing required — descent stays on rock and gully terrain entirely.",
+    "rope_note": "A single 60 m rope is standard. It covers the six rappels of about 30 m on the descent: three from the summit to Black Tooth Notch and three into the Southwest Couloir. A second rope is not needed.",
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "A single 60m rope does every station on this descent; a 70m is not required. Roughly 30m rappels.",
+      "notes": "First rappel from the summit ridge, running close to straight down the ridgeline toward Black Tooth Notch.",
+      "anchor": "natural/fixed sling on horn or block",
+      "hazards": [
+       "this rappel is the one repeatedly named for pulling rock down onto the person below",
+       "a doubled 50m rope will not reach the next station"
+      ],
+      "lengthM": 30,
+      "station": "Reached by downclimbing roughly 100 ft from the summit to the first slings. These are the same anchors you climb past on the final pitches up and right — note where they are on the ascent, because they are much harder to spot on the way down."
+     },
+     {
+      "n": 2,
+      "pull": "Extending the rings out from the anchor is specifically recommended here to keep the pull clean.",
+      "notes": "Second rappel, notably traversing (trending skier's right/rappeller's left).",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the sideways line offers the rope many places to catch and is the station most often named in stuck-rope accounts",
+       "enough swing that parties describe hooking a horn on the way across to stop the pendulum"
+      ],
+      "lengthM": 30,
+      "station": "Distinctly traversing, trending skier's right and rappeller's left rather than down the fall line."
+     },
+     {
+      "n": 3,
+      "notes": "Third rappel, also traversing, reaching Black Tooth Notch; from there scramble/simul-climb an exposed 4th-class connecting ledge.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the last few feet often need to be scrambled off rappel; setting an intermediate anchor is optional",
+       "the connecting ledge to the notch is a short loose Class 4 to low-5th traverse with one exposed move, usually simul-climbed or short-roped",
+       "the rope pulls with real drag off the slab at the bottom of this one"
+      ],
+      "lengthM": 30,
+      "station": "The second traversing rappel, ending on or just above the long sidewalk ledge that leads around to Black Tooth Notch. A cairn marks the notch and can be seen on the way up, so note its position before you need it."
+     },
+     {
+      "n": 4,
+      "notes": "First of three further rappels down into the Southwest Couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the next station is out of sight from this one; accounts disagree on whether it lies on a hidden ledge to rappeller's left or straight down at the very end of a 60m rope, so be ready for either before you commit",
+       "some parties skip this station and scramble about 15 m down to the next"
+      ],
+      "lengthM": 30,
+      "station": "Ten to thirty feet down the southwest side of the notch on fixed slings, at the top of the Southwest Couloir. From here the line runs down the fall line, so you are hunting tat rather than a landmark."
+     },
+     {
+      "n": 5,
+      "notes": "Continues down the couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the rock through the couloir is thoroughly loose and the second person down is directly beneath whatever the first dislodges",
+       "one rappel in this section uses nearly the full length of a 60 m rope, which does reach"
+      ],
+      "lengthM": 30,
+      "station": "Straight down the couloir on fixed slings."
+     },
+     {
+      "n": 6,
+      "notes": "Final rappel into the Southwest Couloir, from which the descent continues toward North Fork Bridge Creek.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the couloir ends in cliffs and a waterfall band below; exit left onto easier terrain and traverse back into the basin rather than following the fall line, which cliffs out",
+       "the exit ledges are crumbly, and there is still several thousand feet of off-trail ground below before the valley — parties get benighted on it"
+      ],
+      "lengthM": 30,
+      "station": "The final rappel takes you off technical rock into the open couloir, landing on Class 3 ground or snow depending on season."
+     }
+    ],
+    "itinerary": {
+     "cal": "Same NPS backcountry permit zone as the Southwest Couloir; route is best after roughly the third week of July, since accessing the toe of the buttress off the glacier gets harder as the season's moat/bergschrund opens.",
+     "days": [
+      {
+       "n": 1,
+       "note": "PCT south from the Bridge Creek trailhead, then up North Fork Bridge Creek (ford required), finishing with brushy/alder off-trail travel to a camp near the glacier toe (~6,400-6,800 ft). Expect mosquitoes and a slow final half-mile.",
+       "hours": 8.5,
+       "miles": 15.5,
+       "title": "Approach to high camp",
+       "gainFt": 4700,
+       "lossFt": 0,
+       "packLb": 38,
+       "schedule": [],
+       "objective": "Reach camp near the toe of the Goode Glacier"
+      },
+      {
+       "n": 2,
+       "note": "Cross the glacier and deal with the moat/bergschrund onto the buttress, then simul-climb the lower 4th-class crest before roping up for several pitches of low 5th class (5.4-5.6) to the summit. Most parties reach the top roughly 9 hours after leaving camp and bivy there.",
+       "hours": 9,
+       "miles": 2.5,
+       "title": "Climb the Northeast Buttress to a summit bivy",
+       "gainFt": 2800,
+       "lossFt": 0,
+       "packLb": 20,
+       "schedule": [
+        {
+         "time": "Pre-dawn",
+         "label": "Leave high camp",
+         "detail": "Cross the glacier toward the buttress toe."
+        },
+        {
+         "time": "+1-2 hr",
+         "label": "Onto the buttress",
+         "detail": "Negotiate the bergschrund/moat; can require downclimbing or a short rappel."
+        },
+        {
+         "time": "+2-6 hr",
+         "label": "Simul-climb the crest",
+         "detail": "1,000+ ft of easy 4th class, then low 5th class pitches (a few 5.5/5.6 moves)."
+        },
+        {
+         "time": "~9 hr after camp",
+         "label": "Reach the summit (9,220 ft)",
+         "detail": "Highest point in North Cascades National Park."
+        },
+        {
+         "time": "Evening",
+         "label": "Bivy on the summit",
+         "detail": "Considered the 'safest' bivy on route, away from rockfall."
+        }
+       ],
+       "objective": "Summit via the buttress, bivy on top"
+      },
+      {
+       "n": 3,
+       "note": "Rappel and downclimb the Southwest Couloir/south side, then continue losing elevation toward the Bridge Creek drainage. A long day with multiple rappels; parties that don't move efficiently risk getting benighted on this leg.",
+       "hours": 7.5,
+       "miles": 10,
+       "title": "Descend toward Bridge Creek",
+       "gainFt": 0,
+       "lossFt": 7500,
+       "packLb": 20,
+       "schedule": [
+        {
+         "time": "6:00 AM",
+         "label": "Start descent",
+         "detail": "Reverse toward Black Tooth Notch."
+        },
+        {
+         "time": "Morning",
+         "label": "Rappels",
+         "detail": "Six rappels of about 30 m through the steep sections, on one 60 m rope."
+        },
+        {
+         "time": "Mid-morning",
+         "label": "Reach heather benches (~7,400 ft)",
+         "detail": "Terrain eases; continue down-valley."
+        },
+        {
+         "time": "Afternoon",
+         "label": "Camp near Bridge Creek",
+         "detail": "Lower camp before the final hike-out day."
+        }
+       ],
+       "objective": "Down-climb/rappel the Southwest Couloir toward the valley"
+      },
+      {
+       "n": 4,
+       "note": "Finish descending to the valley floor and follow the North Fork Bridge Creek Trail and PCT back to Highway 20.",
+       "hours": 5,
+       "miles": 10,
+       "title": "Hike out",
+       "gainFt": 1700,
+       "lossFt": 1400,
+       "packLb": 32,
+       "schedule": [],
+       "objective": "Return to the Bridge Creek trailhead"
+      }
+     ],
+     "totalNote": "A standard 4-day trip (~38 mi RT, ~7,500 ft of climbing gain) for most parties, about 30 hours on the move: roughly 8.5 hours in to high camp, 9 hours from camp up the buttress to the summit, and 12.5 hours from the summit back to the car over the last two days. Very fit, fast teams sometimes cover the whole descent and walk-out in one long third day, making it a 3-day trip."
+    }
+   }
+  },
+  {
+   "id": "wa_goode_mountain_northeast_face",
+   "before": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "A single 60m rope does every station on this descent; a 70m is not required. Roughly 30m rappels.",
+      "notes": "First rappel from the summit ridge, running close to straight down the ridgeline toward Black Tooth Notch.",
+      "anchor": "natural/fixed sling on horn or block",
+      "hazards": [
+       "this rappel is the one repeatedly named for pulling rock down onto the person below",
+       "a doubled 50m rope will not reach the next station"
+      ],
+      "lengthM": 30,
+      "station": "Reached by downclimbing roughly 100 ft from the summit to the first slings. These are the same anchors you climb past on the final pitches up and right — note where they are on the ascent, because they are much harder to spot on the way down."
+     },
+     {
+      "n": 2,
+      "pull": "Extending the rings out from the anchor is specifically recommended here to keep the pull clean.",
+      "notes": "Second rappel, notably traversing (trending skier's right/rappeller's left).",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the sideways line offers the rope many places to catch and is the station most often named in stuck-rope accounts",
+       "enough swing that parties describe hooking a horn on the way across to stop the pendulum"
+      ],
+      "lengthM": 30,
+      "station": "Distinctly traversing, trending skier's right and rappeller's left rather than down the fall line."
+     },
+     {
+      "n": 3,
+      "notes": "Third rappel, also traversing, reaching Black Tooth Notch; from there scramble/simul-climb an exposed 4th-class connecting ledge.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the last few feet often need to be scrambled off rappel; setting an intermediate anchor is optional",
+       "the connecting ledge to the notch is a short loose Class 4 to low-5th traverse with one exposed move, usually simul-climbed or short-roped",
+       "the rope pulls with real drag off the slab at the bottom of this one"
+      ],
+      "lengthM": 30,
+      "station": "The second traversing rappel, ending on or just above the long sidewalk ledge that leads around to Black Tooth Notch. A cairn marks the notch and can be seen on the way up, so note its position before you need it."
+     },
+     {
+      "n": 4,
+      "notes": "First of three further rappels down into the Southwest Couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the next station is out of sight from this one; accounts disagree on whether it lies on a hidden ledge to rappeller's left or straight down at the very end of a 60m rope, so be ready for either before you commit",
+       "some parties skip this station and scramble about 15 m down to the next"
+      ],
+      "lengthM": 30,
+      "station": "Ten to thirty feet down the southwest side of the notch on fixed slings, at the top of the Southwest Couloir. From here the line runs down the fall line, so you are hunting tat rather than a landmark."
+     },
+     {
+      "n": 5,
+      "notes": "Continues down the couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the rock through the couloir is thoroughly loose and the second person down is directly beneath whatever the first dislodges",
+       "on one of the raps in this section, a 60m rope only just reaches"
+      ],
+      "lengthM": 30,
+      "station": "Straight down the couloir on fixed slings."
+     },
+     {
+      "n": 6,
+      "notes": "Final rappel into the Southwest Couloir, from which the descent continues toward North Fork Bridge Creek.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the couloir ends in cliffs and a waterfall band below; exit left onto easier terrain and traverse back into the basin rather than following the fall line, which cliffs out",
+       "the exit ledges are crumbly, and there is still several thousand feet of off-trail ground below before the valley — parties get benighted on it"
+      ],
+      "lengthM": 30,
+      "station": "The final rappel takes you off technical rock into the open couloir, landing on Class 3 ground or snow depending on season."
+     }
+    ]
+   },
+   "wrote": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "A single 60m rope does every station on this descent; a 70m is not required. Roughly 30m rappels.",
+      "notes": "First rappel from the summit ridge, running close to straight down the ridgeline toward Black Tooth Notch.",
+      "anchor": "natural/fixed sling on horn or block",
+      "hazards": [
+       "this rappel is the one repeatedly named for pulling rock down onto the person below",
+       "a doubled 50m rope will not reach the next station"
+      ],
+      "lengthM": 30,
+      "station": "Reached by downclimbing roughly 100 ft from the summit to the first slings. These are the same anchors you climb past on the final pitches up and right — note where they are on the ascent, because they are much harder to spot on the way down."
+     },
+     {
+      "n": 2,
+      "pull": "Extending the rings out from the anchor is specifically recommended here to keep the pull clean.",
+      "notes": "Second rappel, notably traversing (trending skier's right/rappeller's left).",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the sideways line offers the rope many places to catch and is the station most often named in stuck-rope accounts",
+       "enough swing that parties describe hooking a horn on the way across to stop the pendulum"
+      ],
+      "lengthM": 30,
+      "station": "Distinctly traversing, trending skier's right and rappeller's left rather than down the fall line."
+     },
+     {
+      "n": 3,
+      "notes": "Third rappel, also traversing, reaching Black Tooth Notch; from there scramble/simul-climb an exposed 4th-class connecting ledge.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the last few feet often need to be scrambled off rappel; setting an intermediate anchor is optional",
+       "the connecting ledge to the notch is a short loose Class 4 to low-5th traverse with one exposed move, usually simul-climbed or short-roped",
+       "the rope pulls with real drag off the slab at the bottom of this one"
+      ],
+      "lengthM": 30,
+      "station": "The second traversing rappel, ending on or just above the long sidewalk ledge that leads around to Black Tooth Notch. A cairn marks the notch and can be seen on the way up, so note its position before you need it."
+     },
+     {
+      "n": 4,
+      "notes": "First of three further rappels down into the Southwest Couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the next station is out of sight from this one; accounts disagree on whether it lies on a hidden ledge to rappeller's left or straight down at the very end of a 60m rope, so be ready for either before you commit",
+       "some parties skip this station and scramble about 15 m down to the next"
+      ],
+      "lengthM": 30,
+      "station": "Ten to thirty feet down the southwest side of the notch on fixed slings, at the top of the Southwest Couloir. From here the line runs down the fall line, so you are hunting tat rather than a landmark."
+     },
+     {
+      "n": 5,
+      "notes": "Continues down the couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the rock through the couloir is thoroughly loose and the second person down is directly beneath whatever the first dislodges",
+       "one rappel in this section uses nearly the full length of a 60 m rope, which does reach"
+      ],
+      "lengthM": 30,
+      "station": "Straight down the couloir on fixed slings."
+     },
+     {
+      "n": 6,
+      "notes": "Final rappel into the Southwest Couloir, from which the descent continues toward North Fork Bridge Creek.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the couloir ends in cliffs and a waterfall band below; exit left onto easier terrain and traverse back into the basin rather than following the fall line, which cliffs out",
+       "the exit ledges are crumbly, and there is still several thousand feet of off-trail ground below before the valley — parties get benighted on it"
+      ],
+      "lengthM": 30,
+      "station": "The final rappel takes you off technical rock into the open couloir, landing on Class 3 ground or snow depending on season."
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_goode_mountain_southwest_couloir",
+   "before": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "A single 60m rope does every station on this descent; a 70m is not required. Roughly 30m rappels.",
+      "notes": "First rappel from the summit ridge, running close to straight down the ridgeline toward Black Tooth Notch.",
+      "anchor": "natural/fixed sling on horn or block",
+      "hazards": [
+       "this rappel is the one repeatedly named for pulling rock down onto the person below",
+       "a doubled 50m rope will not reach the next station"
+      ],
+      "lengthM": 30,
+      "station": "Reached by downclimbing roughly 100 ft from the summit to the first slings. These are the same anchors you climb past on the final pitches up and right — note where they are on the ascent, because they are much harder to spot on the way down."
+     },
+     {
+      "n": 2,
+      "pull": "Extending the rings out from the anchor is specifically recommended here to keep the pull clean.",
+      "notes": "Second rappel, notably traversing (trending skier's right/rappeller's left).",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the sideways line offers the rope many places to catch and is the station most often named in stuck-rope accounts",
+       "enough swing that parties describe hooking a horn on the way across to stop the pendulum"
+      ],
+      "lengthM": 30,
+      "station": "Distinctly traversing, trending skier's right and rappeller's left rather than down the fall line."
+     },
+     {
+      "n": 3,
+      "notes": "Third rappel, also traversing, reaching Black Tooth Notch; from there scramble/simul-climb an exposed 4th-class connecting ledge.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the last few feet often need to be scrambled off rappel; setting an intermediate anchor is optional",
+       "the connecting ledge to the notch is a short loose Class 4 to low-5th traverse with one exposed move, usually simul-climbed or short-roped",
+       "the rope pulls with real drag off the slab at the bottom of this one"
+      ],
+      "lengthM": 30,
+      "station": "The second traversing rappel, ending on or just above the long sidewalk ledge that leads around to Black Tooth Notch. A cairn marks the notch and can be seen on the way up, so note its position before you need it."
+     },
+     {
+      "n": 4,
+      "notes": "First of three further rappels down into the Southwest Couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the next station is out of sight from this one; accounts disagree on whether it lies on a hidden ledge to rappeller's left or straight down at the very end of a 60m rope, so be ready for either before you commit",
+       "some parties skip this station and scramble about 15 m down to the next"
+      ],
+      "lengthM": 30,
+      "station": "Ten to thirty feet down the southwest side of the notch on fixed slings, at the top of the Southwest Couloir. From here the line runs down the fall line, so you are hunting tat rather than a landmark."
+     },
+     {
+      "n": 5,
+      "notes": "Continues down the couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the rock through the couloir is thoroughly loose and the second person down is directly beneath whatever the first dislodges",
+       "a 60m rope is just barely long enough on one of the raps in this section"
+      ],
+      "lengthM": 30,
+      "station": "Straight down the couloir on fixed slings."
+     },
+     {
+      "n": 6,
+      "notes": "Final rappel into the Southwest Couloir, from which the descent continues toward North Fork Bridge Creek.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the couloir ends in cliffs and a waterfall band below; exit left onto easier terrain and traverse back into the basin rather than following the fall line, which cliffs out",
+       "the exit ledges are crumbly, and there is still several thousand feet of off-trail ground below before the valley — parties get benighted on it"
+      ],
+      "lengthM": 30,
+      "station": "The final rappel takes you off technical rock into the open couloir, landing on Class 3 ground or snow depending on season."
+     }
+    ]
+   },
+   "wrote": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "A single 60m rope does every station on this descent; a 70m is not required. Roughly 30m rappels.",
+      "notes": "First rappel from the summit ridge, running close to straight down the ridgeline toward Black Tooth Notch.",
+      "anchor": "natural/fixed sling on horn or block",
+      "hazards": [
+       "this rappel is the one repeatedly named for pulling rock down onto the person below",
+       "a doubled 50m rope will not reach the next station"
+      ],
+      "lengthM": 30,
+      "station": "Reached by downclimbing roughly 100 ft from the summit to the first slings. These are the same anchors you climb past on the final pitches up and right — note where they are on the ascent, because they are much harder to spot on the way down."
+     },
+     {
+      "n": 2,
+      "pull": "Extending the rings out from the anchor is specifically recommended here to keep the pull clean.",
+      "notes": "Second rappel, notably traversing (trending skier's right/rappeller's left).",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the sideways line offers the rope many places to catch and is the station most often named in stuck-rope accounts",
+       "enough swing that parties describe hooking a horn on the way across to stop the pendulum"
+      ],
+      "lengthM": 30,
+      "station": "Distinctly traversing, trending skier's right and rappeller's left rather than down the fall line."
+     },
+     {
+      "n": 3,
+      "notes": "Third rappel, also traversing, reaching Black Tooth Notch; from there scramble/simul-climb an exposed 4th-class connecting ledge.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the last few feet often need to be scrambled off rappel; setting an intermediate anchor is optional",
+       "the connecting ledge to the notch is a short loose Class 4 to low-5th traverse with one exposed move, usually simul-climbed or short-roped",
+       "the rope pulls with real drag off the slab at the bottom of this one"
+      ],
+      "lengthM": 30,
+      "station": "The second traversing rappel, ending on or just above the long sidewalk ledge that leads around to Black Tooth Notch. A cairn marks the notch and can be seen on the way up, so note its position before you need it."
+     },
+     {
+      "n": 4,
+      "notes": "First of three further rappels down into the Southwest Couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the next station is out of sight from this one; accounts disagree on whether it lies on a hidden ledge to rappeller's left or straight down at the very end of a 60m rope, so be ready for either before you commit",
+       "some parties skip this station and scramble about 15 m down to the next"
+      ],
+      "lengthM": 30,
+      "station": "Ten to thirty feet down the southwest side of the notch on fixed slings, at the top of the Southwest Couloir. From here the line runs down the fall line, so you are hunting tat rather than a landmark."
+     },
+     {
+      "n": 5,
+      "notes": "Continues down the couloir.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the rock through the couloir is thoroughly loose and the second person down is directly beneath whatever the first dislodges",
+       "one rappel in this section uses nearly the full length of a 60 m rope, which does reach"
+      ],
+      "lengthM": 30,
+      "station": "Straight down the couloir on fixed slings."
+     },
+     {
+      "n": 6,
+      "notes": "Final rappel into the Southwest Couloir, from which the descent continues toward North Fork Bridge Creek.",
+      "anchor": "natural/fixed sling",
+      "hazards": [
+       "the couloir ends in cliffs and a waterfall band below; exit left onto easier terrain and traverse back into the basin rather than following the fall line, which cliffs out",
+       "the exit ledges are crumbly, and there is still several thousand feet of off-trail ground below before the valley — parties get benighted on it"
+      ],
+      "lengthM": 30,
+      "station": "The final rappel takes you off technical rock into the open couloir, landing on Class 3 ground or snow depending on season."
+     }
+    ]
+   }
+  },
+  {
+   "id": "wa_goode_mountain_megalodon_ridge",
+   "before": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "60m rope, roughly 30m rappels. Parties comfortable downclimbing the 5.6 to the notch skip the ridge rappels entirely, which is why accounts of this descent range from two rappels to six.",
+      "notes": "Drops fairly directly down the ridge crest toward Black Tooth Notch; inspect any in-place webbing before trusting it.",
+      "anchor": "mixed: fixed tat/slings on horn or block, some gear anchors",
+      "hazards": [
+       "this rappel is reported as the one that knocks rock down on the person below; clear the fall line before anyone else starts down",
+       "a doubled 50m rope does not reach on this one"
+      ],
+      "lengthM": 30,
+      "station": "The stations down the ridge are the same ones you pass climbing the final 5.6 pitches up and right to the summit — note their positions on the way up, because they are much harder to pick out from above. The first runs close to straight down the ridgeline."
+     },
+     {
+      "n": 2,
+      "pull": "Extending the rings out from the anchor is specifically recommended here to stop the rope snagging on the pull.",
+      "notes": "A traversing rappel trending skier's-right/rappeller's-left; keep the uphill rope end free and watch for pendulum swing.",
+      "anchor": "mixed: fixed tat/slings or gear anchor",
+      "hazards": [
+       "the sideways line gives the rope many chances to catch, and this is the station most often named in stuck-rope accounts",
+       "the pendulum is real enough that parties describe hooking a horn on the way across to control it"
+      ],
+      "lengthM": 30,
+      "station": "A traversing rappel, trending skier's right and rappeller's left rather than dropping straight down."
+     },
+     {
+      "n": 3,
+      "notes": "Second traversing rappel reaching Black Tooth Notch, the deep gap short of the summit block.",
+      "anchor": "mixed: fixed tat/slings or gear anchor",
+      "hazards": [
+       "the last few feet off this rappel often need scrambling rather than rope; an intermediate anchor is an option but is not usually necessary",
+       "the ledge traverse to the notch is loose Class 4 with one exposed move, commonly simul-climbed or short-roped rather than soloed",
+       "pulling the rope off the slab here comes with noticeable drag"
+      ],
+      "lengthM": 30,
+      "station": "The second traversing rappel, landing on the long sidewalk ledge that runs around to Black Tooth Notch. A cairn marks the notch and is visible on the way up — note it, because you are aiming back down at it."
+     },
+     {
+      "n": 4,
+      "notes": "First of three rappels dropping straight down the fall line of the Southwest Couloir from Black Tooth Notch.",
+      "anchor": "fixed tat marking the station",
+      "hazards": [
+       "the next station cannot be seen from this one; accounts split between finding it on a hidden ledge to rappeller's left and finding slings straight down at the very end of a 60m rope, so plan for both before committing",
+       "some parties skip this first notch station and scramble about 15 m down to the next one instead"
+      ],
+      "lengthM": 30,
+      "station": "About 10 to 30 ft down the southwest side of the notch, on in-situ slings at the top of the Southwest Couloir. From here the raps run down the fall line, so look for the tat rather than a feature."
+     },
+     {
+      "n": 5,
+      "notes": "Continues down the couloir fall line; watch for loose rock and rockfall from parties above.",
+      "anchor": "fixed tat marking the station",
+      "hazards": [
+       "the rock quality through the couloir is as bad as anything on the mountain, and a party rappelling second is directly under everything the first one dislodges",
+       "a 60m rope is only just long enough for one of the raps in this section"
+      ],
+      "lengthM": 30,
+      "station": "Straight down the couloir fall line on fixed slings."
+     },
+     {
+      "n": 6,
+      "pull": "60m is sufficient for every station on the descent; a 70m is not needed.",
+      "notes": "Final rappel before the couloir eases to class 3; from here a climber's path leads down to the Park Creek Trail.",
+      "anchor": "fixed tat marking the station",
+      "hazards": [
+       "below here the couloir ends in cliffs and a waterfall band; the exit is left onto easier ground and then a traverse back into the basin, and continuing down the fall line cliffs you out",
+       "the exit ledges themselves are crumbly, and this is where a tiring party tends to be by late in the day"
+      ],
+      "lengthM": 30,
+      "station": "The last rappel puts you off technical ground and into the open couloir, on 3rd class or snow depending on season."
+     }
+    ]
+   },
+   "wrote": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "60m rope, roughly 30m rappels. Parties comfortable downclimbing the 5.6 to the notch skip the ridge rappels entirely, which is why accounts of this descent range from two rappels to six.",
+      "notes": "Drops fairly directly down the ridge crest toward Black Tooth Notch; inspect any in-place webbing before trusting it.",
+      "anchor": "mixed: fixed tat/slings on horn or block, some gear anchors",
+      "hazards": [
+       "this rappel is reported as the one that knocks rock down on the person below; clear the fall line before anyone else starts down",
+       "a doubled 50m rope does not reach on this one"
+      ],
+      "lengthM": 30,
+      "station": "The stations down the ridge are the same ones you pass climbing the final 5.6 pitches up and right to the summit — note their positions on the way up, because they are much harder to pick out from above. The first runs close to straight down the ridgeline."
+     },
+     {
+      "n": 2,
+      "pull": "Extending the rings out from the anchor is specifically recommended here to stop the rope snagging on the pull.",
+      "notes": "A traversing rappel trending skier's-right/rappeller's-left; keep the uphill rope end free and watch for pendulum swing.",
+      "anchor": "mixed: fixed tat/slings or gear anchor",
+      "hazards": [
+       "the sideways line gives the rope many chances to catch, and this is the station most often named in stuck-rope accounts",
+       "the pendulum is real enough that parties describe hooking a horn on the way across to control it"
+      ],
+      "lengthM": 30,
+      "station": "A traversing rappel, trending skier's right and rappeller's left rather than dropping straight down."
+     },
+     {
+      "n": 3,
+      "notes": "Second traversing rappel reaching Black Tooth Notch, the deep gap short of the summit block.",
+      "anchor": "mixed: fixed tat/slings or gear anchor",
+      "hazards": [
+       "the last few feet off this rappel often need scrambling rather than rope; an intermediate anchor is an option but is not usually necessary",
+       "the ledge traverse to the notch is loose Class 4 with one exposed move, commonly simul-climbed or short-roped rather than soloed",
+       "pulling the rope off the slab here comes with noticeable drag"
+      ],
+      "lengthM": 30,
+      "station": "The second traversing rappel, landing on the long sidewalk ledge that runs around to Black Tooth Notch. A cairn marks the notch and is visible on the way up — note it, because you are aiming back down at it."
+     },
+     {
+      "n": 4,
+      "notes": "First of three rappels dropping straight down the fall line of the Southwest Couloir from Black Tooth Notch.",
+      "anchor": "fixed tat marking the station",
+      "hazards": [
+       "the next station cannot be seen from this one; accounts split between finding it on a hidden ledge to rappeller's left and finding slings straight down at the very end of a 60m rope, so plan for both before committing",
+       "some parties skip this first notch station and scramble about 15 m down to the next one instead"
+      ],
+      "lengthM": 30,
+      "station": "About 10 to 30 ft down the southwest side of the notch, on in-situ slings at the top of the Southwest Couloir. From here the raps run down the fall line, so look for the tat rather than a feature."
+     },
+     {
+      "n": 5,
+      "notes": "Continues down the couloir fall line; watch for loose rock and rockfall from parties above.",
+      "anchor": "fixed tat marking the station",
+      "hazards": [
+       "the rock quality through the couloir is as bad as anything on the mountain, and a party rappelling second is directly under everything the first one dislodges",
+       "one rappel in this section uses nearly the full length of a 60 m rope, which does reach"
+      ],
+      "lengthM": 30,
+      "station": "Straight down the couloir fall line on fixed slings."
+     },
+     {
+      "n": 6,
+      "pull": "60m is sufficient for every station on the descent; a 70m is not needed.",
+      "notes": "Final rappel before the couloir eases to class 3; from here a climber's path leads down to the Park Creek Trail.",
+      "anchor": "fixed tat marking the station",
+      "hazards": [
+       "below here the couloir ends in cliffs and a waterfall band; the exit is left onto easier ground and then a traverse back into the basin, and continuing down the fall line cliffs you out",
+       "the exit ledges themselves are crumbly, and this is where a tiring party tends to be by late in the day"
+      ],
+      "lengthM": 30,
+      "station": "The last rappel puts you off technical ground and into the open couloir, on 3rd class or snow depending on season."
+     }
+    ]
+   }
+  }
+ ]
+}
