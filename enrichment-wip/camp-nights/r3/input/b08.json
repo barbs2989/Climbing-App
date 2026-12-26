@@ -1,0 +1,1298 @@
+[
+ {
+  "id": "wa_gilbert_peak_meade_glacier",
+  "name": "Meade Glacier",
+  "discipline": "mountaineering",
+  "peak": "Gilbert Peak",
+  "area_id": "wa_gilbert_peak",
+  "path": "usa.washington.wa_sw_tacoma.wa_southwest_cascades.wa_gilbert_peak",
+  "trip_plan": {
+   "totalNote": "Hike in to camp at Surprise Lake or Warm Lake, then make an alpine-start summit push up the Meade Glacier snowfields, return to camp and hike out.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Hike in to Surprise Lake",
+     "objective": "Camp at Surprise Lake or Warm Lake",
+     "miles": 6.5,
+     "gainFt": 1500,
+     "note": "Hike in to camp at Surprise Lake (wooded and sheltered) or Warm Lake (above treeline and exposed to wind)."
+    },
+    {
+     "n": 2,
+     "title": "Summit via the Meade Glacier and hike out",
+     "objective": "Reach the summit, return to camp and hike out",
+     "miles": 14.5,
+     "gainFt": 3100,
+     "note": "Make an alpine start for the summit push across the basin and up the Meade Glacier snowfields. Return to camp and hike out, or split the hike-out over a third day."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Conrad Meadows and Surprise Lake, South Fork Tieton",
+    "elev_ft": 4100,
+    "type": "camp",
+    "role": "main",
+    "notes": "This is the correct side of the range for Gilbert Peak's Conrad Glacier and Meade Glacier routes, and there is no sensible way to reach either from the Snowgrass trailheads — the two approaches are separated by the whole crest. From the road end the trail runs level through meadows for around four miles before the loop…"
+   }
+  ],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Conrad Meadows and Surprise Lake, South Fork Tieton",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Wooded, sheltered camp on the trail in; a longer summit day than Warm Lake, which sits higher and in wind above the trees."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "The plan offers Surprise Lake or Warm Lake; accounts of Gilbert show both used, with Warm Lake common for the summit, but none states where Meade Glacier parties sleep, and Warm Lake is not on file.",
+   "sources": [
+    "https://yellowleaf.org/scramble/g/r/2004-10-04--2004-10-05-Mount-Curtis-Gilbert-via-Klickton-Div.html"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Klickton Divide (via Warm Lake)",
+    "id": "wa_gilbert_peak_klickton_divide",
+    "days": 2,
+    "day_titles": [
+     "Hike from Conrad Meadows to Warm Lake",
+     "Climb the Klickton Divide and hike out"
+    ],
+    "camps": [
+     {
+      "name": "Warm Lake camp",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "route": "West Route",
+    "id": "wa_gilbert_peak_west_route",
+    "days": 3,
+    "day_titles": [
+     "Hike in below Snowgrass Flats",
+     "Traverse Old Snowy, Ives and Gilbert",
+     "Hike out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Snowgrass Flat area backcountry camps",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Chambers Lake Campground",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "adams_avalanche_glacier",
+  "name": "Avalanche Glacier",
+  "discipline": "mountaineering",
+  "peak": "Mount Adams",
+  "area_id": "wa_mount_adams",
+  "path": "usa.washington.wa_sw_tacoma.wa_southwest_cascades.wa_mount_adams",
+  "trip_plan": {
+   "totalNote": null,
+   "days": [
+    {
+     "n": 1,
+     "title": "Day 1",
+     "objective": "",
+     "miles": null,
+     "gainFt": null,
+     "note": "Approach to a high camp near Mad Cat Meadow or Salt Creek."
+    },
+    {
+     "n": 2,
+     "title": "Day 2",
+     "objective": "",
+     "miles": null,
+     "gainFt": null,
+     "note": "Alpine start, climb the Avalanche/White Salmon Glaciers to the summit, descend via the South Spur to camp."
+    },
+    {
+     "n": 3,
+     "title": "Day 3",
+     "objective": "",
+     "miles": null,
+     "gainFt": null,
+     "note": "Hike out."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Cold Springs / South Climb trailhead",
+    "elev_ft": 5600,
+    "type": "camp",
+    "role": "main",
+    "notes": "Most South Climb parties sleep here the night before, either to acclimatise a little or to get an alpine start without carrying a camp to the Lunch Counter. Facilities are primitive — a vault toilet, no piped water, no developed fee sites. Access is FR 80 to FR 8040 and then FR 8040-500, roughly eight miles of washboar…"
+   },
+   {
+    "name": "Avalanche Glacier high bivy",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "Reached by the Round the Mountain trail west from Cold Springs and then up the ridge beside the Avalanche Glacier. Parties usually place camp somewhere above 9,000 ft to shorten summit day."
+   },
+   {
+    "name": "Lunch Counter",
+    "elev_ft": 9300,
+    "type": "camp",
+    "role": "route",
+    "notes": "The standard high camp for the South Climb and effectively the only sheltered ground on the route, a wide rubble bench under Suksdorf Ridge about four miles and 3,700 ft above Cold Springs. It sits anywhere from roughly 9,200 to 9,400 ft because the bench is long and people camp at both ends rather than at one spot. Th…"
+   },
+   {
+    "name": "Morrison Creek Campground",
+    "elev_ft": 4675,
+    "type": "camp",
+    "role": "route",
+    "notes": "The fallback camp when the upper road defeats a vehicle or when Cold Springs is full, about three miles below the South Climb trailhead on the same road. The 2012 Cascade Creek fire burned through here, so shade is patchy and there is standing dead timber to consider when choosing a tent spot in wind. Camping here mean…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Morrison Creek Campground",
+    "elev": 4675,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Avalanche Glacier high bivy",
+     "nights": [
+      1,
+      2
+     ],
+     "role": "main",
+     "why": "Dry high camp above 9,000 ft on the ridge beside the glacier. It cuts the summit day short but has little water; carry or melt."
+    },
+    {
+     "name": "Cold Springs / South Climb trailhead",
+     "nights": [],
+     "role": "route",
+     "why": "Car camp at the trailhead: the night before, or the last night on a slow descent. Not a camp on the plan's nights."
+    },
+    {
+     "name": "Lunch Counter",
+     "nights": [],
+     "role": "route",
+     "why": "The South Climb high camp. A fall-back if you give up on the Avalanche side and descend south."
+    },
+    {
+     "name": "Morrison Creek Campground",
+     "nights": [],
+     "role": "route",
+     "why": "Lower drive-in campground for when the road or Cold Springs is full; it adds a long approach day."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "The on-file role of Cold Springs as main does not match the plan, which sleeps nights 1 and 2 at a high camp near Mad Cat Meadow or Salt Creek; neither is on file, and no account of the route's camps was found.",
+   "sources": [
+    "https://turns-all-year.com/trip-reports/july-10-2010-mt-adams-avalanche-glacier-headwall"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "North Face of the Northwest Ridge",
+    "id": "adams_northwest_ridge",
+    "days": 3,
+    "day_titles": [
+     "Hike in to High Camp",
+     "Climb the face to the summit",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "High Camp (Adams Creek Meadows)",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Adams Glacier moraine bivy",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Adams Glacier",
+    "id": "wa_mount_adams_adams_glacier",
+    "days": 2,
+    "day_titles": [
+     "Killen Creek to High Camp",
+     "Climb the Adams Glacier icefall, descend to the car"
+    ],
+    "camps": [
+     {
+      "name": "High Camp (Adams Creek Meadows)",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Adams Glacier moraine bivy",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Lava Glacier Headwall",
+    "id": "wa_mount_adams_lava_glacier_headwall",
+    "days": 2,
+    "day_titles": [
+     "Approach to High Camp",
+     "Climb the headwall, descend to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "High Camp (Adams Creek Meadows)",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "route": "Lyman Glacier",
+    "id": "wa_mount_adams_lyman_glacier",
+    "days": 3,
+    "day_titles": [
+     "Approach to High Camp",
+     "Traverse to the Lyman Glacier and climb to the summit",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "High Camp (Adams Creek Meadows)",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_adams_wilson_glacier_headwall",
+  "name": "Wilson Glacier Headwall",
+  "discipline": "mountaineering",
+  "peak": "Mount Adams",
+  "area_id": "wa_mount_adams",
+  "path": "usa.washington.wa_sw_tacoma.wa_southwest_cascades.wa_mount_adams",
+  "trip_plan": {
+   "totalNote": "A 2-day trip: a long approach round the east side to Avalanche Valley, then a serious, early alpine-start headwall climb (~13 hr) and a descent of the South Climb to the car.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Cold Springs to Avalanche Valley",
+     "objective": "Establish camp in Avalanche Valley (~6,600 ft)",
+     "miles": 9,
+     "gainFt": 3000,
+     "note": "The Round the Mountain Trail east from the South Climb trail, then the long, mostly off-trail traverse north round the eastern flank, across the Klickitat Glacier and Big Muddy Creek, to camp in Avalanche Valley below the Rusk and Wilson glaciers."
+    },
+    {
+     "n": 2,
+     "title": "Climb the headwall, descend to the trailhead",
+     "objective": "Summit via the Wilson Glacier Headwall and descend fully to the car",
+     "miles": 8.9,
+     "gainFt": 5700,
+     "note": "An early alpine start from Avalanche Valley, up the Wilson Glacier to the headwall below Roosevelt Cliff (starts around 10,800 ft) — a steep, avalanche/icefall-fed line considered one of Adams' most serious routes. Top out and descend the South Climb to Cold Springs."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Avalanche Valley",
+    "elev_ft": 6600,
+    "type": "camp",
+    "role": "main",
+    "notes": "Meadow basin on the east side of the mountain below the Rusk and Wilson glaciers, reached from Bird Creek Meadows or by the Highline Trail. The closest established camp to the Wilson Glacier headwall."
+   },
+   {
+    "name": "Cold Springs / South Climb trailhead",
+    "elev_ft": 5600,
+    "type": "camp",
+    "role": "route",
+    "notes": "Most South Climb parties sleep here the night before, either to acclimatise a little or to get an alpine start without carrying a camp to the Lunch Counter. Facilities are primitive — a vault toilet, no piped water, no developed fee sites. Access is FR 80 to FR 8040 and then FR 8040-500, roughly eight miles of washboar…"
+   }
+  ],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Avalanche Valley",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Meadow basin right under the Rusk and Wilson glaciers, the closest camp to the headwall; it puts the climb a short alpine start away."
+    },
+    {
+     "name": "Cold Springs / South Climb trailhead",
+     "nights": [],
+     "role": "route",
+     "why": "South Climb trailhead; the descent ends here, and a few parties sleep here before the long traverse."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "The notes on file reach Avalanche Valley from Bird Creek Meadows or the Highline Trail, but the plan starts at Cold Springs and walks round the east flank; no account of either was found.",
+   "sources": [
+    "https://turns-all-year.com/trip-reports/may-25-26-2005-mt-adams-lava-lyman-wilson-rusk"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "North Face of the Northwest Ridge",
+    "id": "adams_northwest_ridge",
+    "days": 3,
+    "day_titles": [
+     "Hike in to High Camp",
+     "Climb the face to the summit",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "High Camp (Adams Creek Meadows)",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Adams Glacier moraine bivy",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Adams Glacier",
+    "id": "wa_mount_adams_adams_glacier",
+    "days": 2,
+    "day_titles": [
+     "Killen Creek to High Camp",
+     "Climb the Adams Glacier icefall, descend to the car"
+    ],
+    "camps": [
+     {
+      "name": "High Camp (Adams Creek Meadows)",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Adams Glacier moraine bivy",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Lava Glacier Headwall",
+    "id": "wa_mount_adams_lava_glacier_headwall",
+    "days": 2,
+    "day_titles": [
+     "Approach to High Camp",
+     "Climb the headwall, descend to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "High Camp (Adams Creek Meadows)",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "route": "Lyman Glacier",
+    "id": "wa_mount_adams_lyman_glacier",
+    "days": 3,
+    "day_titles": [
+     "Approach to High Camp",
+     "Traverse to the Lyman Glacier and climb to the summit",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "High Camp (Adams Creek Meadows)",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_rainier_nisqually_icefall",
+  "name": "Nisqually Icefall",
+  "discipline": "mountaineering",
+  "peak": "Mount Rainier",
+  "area_id": "wa_mount_rainier",
+  "path": "usa.washington.wa_sw_tacoma.wa_southwest_cascades.wa_mount_rainier",
+  "trip_plan": {
+   "totalNote": "A 2-day trip (~9,000 ft gain) similar in structure to the neighboring Kautz and Fuhrer routes; the icefall itself demands moving fast through an active zone.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Paradise to high camp",
+     "objective": "Reach a camp on the Nisqually Glacier below the icefall",
+     "miles": 5,
+     "gainFt": 5700,
+     "note": "Hike from Paradise to the Nisqually Moraine, drop onto the Nisqually Glacier and ascend it alongside the Wapowety Cleaver to a camp below the icefall."
+    },
+    {
+     "n": 2,
+     "title": "Summit day",
+     "objective": "Move through the icefall and summit",
+     "miles": 8,
+     "gainFt": 3300,
+     "note": "Alpine start to move quickly through the icefall's active fall zone, then continue up to join the standard route to the summit, descending the Disappointment Cleaver to Paradise."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Nisqually Glacier camp below the icefall",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "Parties camp on the upper Nisqually Glacier or its moraine edge below the icefall so they can be through it before the sun hits. The site varies by year."
+   },
+   {
+    "name": "Camp Muir",
+    "elev_ft": 10080,
+    "type": "camp",
+    "role": "route",
+    "notes": "The standard high camp for the Disappointment Cleaver, Ingraham Direct and Gibraltar routes, reached by the roughly 4,500 ft slog up the Muir Snowfield from Paradise. The Public Shelter is first-come and cannot be reserved, so treat it as a bonus rather than a plan and carry a tent regardless; it has been closed for ma…"
+   },
+   {
+    "name": "Ingraham Flats",
+    "elev_ft": 11100,
+    "type": "camp",
+    "role": "route",
+    "notes": "About a thousand feet above Camp Muir past Cathedral Gap, this bench shortens summit day meaningfully and is the usual overflow when the Muir quota is full. The trade is real: less acclimatisation, a colder and more exposed camp, and objective exposure to icefall off the Ingraham headwall above, which is why parties ar…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Camp Muir",
+    "elev": 10080,
+    "distMi": null
+   },
+   {
+    "name": "Ingraham Flats",
+    "elev": 11100,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Nisqually Glacier camp below the icefall",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "On the upper glacier or its moraine, so the icefall is crossed before sunrise. The site moves with the year."
+    },
+    {
+     "name": "Camp Muir",
+     "nights": [],
+     "role": "route",
+     "why": "Easier ground and a shelter, used by the first-ascent party; the drop to the icefall costs height and time before dawn."
+    },
+    {
+     "name": "Ingraham Flats",
+     "nights": [],
+     "role": "route",
+     "why": "Higher bench above Muir, colder and exposed to icefall; not a normal night for this route."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": null,
+   "sources": [
+    "https://publications.americanalpineclub.org/articles/12194913800/First-Ascent-of-the-Nisqually-Icefall",
+    "https://www.mountainmadness.com/blog/2013/08/05/ice-fall-winds-and-beautiful-blue-skies-on-mt-rainier"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Curtis Ridge",
+    "id": "wa_mount_rainier_curtis_ridge",
+    "days": 3,
+    "day_titles": [
+     "Approach to Curtis Ridge camp",
+     "Climb the ridge",
+     "Exit to White River"
+    ],
+    "camps": [
+     {
+      "name": "Curtis Ridge camp",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "White River Campground",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Camp Schurman",
+      "role": "main",
+      "nights": [
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "route": "Disappointment Cleaver",
+    "id": "wa_mount_rainier_disappointment_cleaver",
+    "days": 2,
+    "day_titles": [
+     "Paradise to Camp Muir",
+     "Summit day"
+    ],
+    "camps": [
+     {
+      "name": "Camp Muir",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Ingraham Flats",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Emmons–Winthrop Glacier",
+    "id": "wa_mount_rainier_emmons_glacier",
+    "days": 2,
+    "day_titles": [
+     "White River to Camp Schurman",
+     "Summit day and exit"
+    ],
+    "camps": [
+     {
+      "name": "Camp Schurman",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Emmons Flats",
+      "role": "route",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Glacier Basin",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Fuhrer Finger",
+    "id": "wa_mount_rainier_fuhrer_finger",
+    "days": 2,
+    "day_titles": [
+     "Paradise to high bivy",
+     "Summit day"
+    ],
+    "camps": [
+     {
+      "name": "Castle camps on Wapowety Cleaver",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_rainier_sunset_ridge",
+  "name": "Sunset Ridge",
+  "discipline": "alpine",
+  "peak": "Mount Rainier",
+  "area_id": "wa_mount_rainier",
+  "path": "usa.washington.wa_sw_tacoma.wa_southwest_cascades.wa_mount_rainier",
+  "trip_plan": {
+   "totalNote": "A remote 4-day trip (~11,500 ft gain) on the mountain's least-visited side; plan a car shuttle since the standard descent exits far from the Westside Road start.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Long approach to St. Andrews Park",
+     "objective": "Reach a camp near St. Andrews Park",
+     "miles": 8,
+     "gainFt": 3200,
+     "note": "From the Westside Road gate, walk the road to Round Pass, then the South Puyallup River Trail and Wonderland Trail to a camp around 6,000 ft."
+    },
+    {
+     "n": 2,
+     "title": "Move to high camp",
+     "objective": "Reach a high camp below Sunset Amphitheater",
+     "miles": 3.5,
+     "gainFt": 3600,
+     "note": "Climb the Puyallup Cleaver past Tokaloo Spire, then cross north over the Puyallup and South Mowich glaciers to reach a high camp on the South Mowich Glacier (~9,600 ft)."
+    },
+    {
+     "n": 3,
+     "title": "Summit day",
+     "objective": "Climb the ridge through Sunset Amphitheater to the summit",
+     "miles": 6,
+     "gainFt": 4700,
+     "note": "Climb steep gullies and snowfields through Sunset Amphitheater — in a dry year a thin choss-wall/gully transition on the ridge can need an improvised belay or stop the climb — then descend a standard route to its high camp."
+    },
+    {
+     "n": 4,
+     "title": "Exit",
+     "objective": "Hike out the far side and shuttle back to Westside Road",
+     "miles": 8,
+     "note": "From Camp Schurman or Camp Muir, depending on the descent route, hike out and arrange transport back to Westside Road since the standard descents exit on the opposite side of the mountain."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Puyallup Cleaver high camp",
+    "elev_ft": 9000,
+    "type": null,
+    "role": "main",
+    "notes": "Planned camp and the usual high camp for the route, on the cleaver at roughly this height before it is left at about 8,500 ft for the glacier traverse. Mixed snow and rock, wind-exposed on a west-facing rib with nothing upwind of it. Site on the cleaver crest rather than in a runnel, and keep clear of the loose rock ed…"
+   },
+   {
+    "name": "Colonnade Ridge",
+    "elev_ft": null,
+    "type": null,
+    "role": "route",
+    "notes": "Planned camp, the first reasonable stopping point once you leave the Wonderland Trail and start up toward the Puyallup Cleaver. It is a snow camp, so it depends entirely on coverage — in a dry year the ground here is bare and the site is much less pleasant. Parties who stop here accept a very long summit day in exchang…"
+   },
+   {
+    "name": "Open bivouac near 9,600 ft",
+    "elev_ft": 9600,
+    "type": null,
+    "role": "route",
+    "notes": "Planned but committing — used specifically to cut the summit day down, and on record as an open bivouac rather than a sheltered site. There is nothing here but what you dig. In a dry season the transition from this height onto the face is the part that turns parties around, so the higher camp only pays off if the snow …"
+   },
+   {
+    "name": "Bergschrund camp in the Sunset Amphitheater",
+    "elev_ft": null,
+    "type": null,
+    "role": "route",
+    "notes": "Planned camp reached by leaving the cleaver near 8,500 ft, traversing the Puyallup and South Mowich glaciers and climbing a snow gully, steep, to reach a small bergschrund beside which the ground is good. The caution is the amphitheater itself: the headwall above sheds ice and rock, so this only makes sense sited where…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Puyallup Cleaver high camp",
+    "elev": 9000,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Colonnade Ridge",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "First stopping point after the Wonderland Trail, around 6,700 ft: a snow camp that sets up the cleaver the next morning."
+    },
+    {
+     "name": "Bergschrund camp in the Sunset Amphitheater",
+     "nights": [
+      2
+     ],
+     "role": "main",
+     "why": "Good ground by a small schrund at the top of the amphitheater gully, reached from the cleaver; sited well, it cuts the summit day."
+    },
+    {
+     "name": "Puyallup Cleaver high camp",
+     "nights": [],
+     "role": "route",
+     "why": "Rib camp around 9,000 ft before the glacier traverse; exposed to wind, and it leaves a longer day than the schrund camp."
+    },
+    {
+     "name": "Open bivouac near 9,600 ft",
+     "nights": [],
+     "role": "route",
+     "why": "Committing open bivouac to shorten summit day; it only pays off with good snow on the face."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Night 3 (Camp Schurman or Camp Muir) has no camp on file and no Sunset Ridge report confirms it, and the plan's South Mowich Glacier camp is closest to the on-file Bergschrund camp, now main for night 2.",
+   "sources": [
+    "https://mountrainierclimbing.blogspot.com/2018/05/sunset-ridge-conditions.html",
+    "https://williswall2.squarespace.com/willis-wall-blog/tag/mt+rainier+west+side+road"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Curtis Ridge",
+    "id": "wa_mount_rainier_curtis_ridge",
+    "days": 3,
+    "day_titles": [
+     "Approach to Curtis Ridge camp",
+     "Climb the ridge",
+     "Exit to White River"
+    ],
+    "camps": [
+     {
+      "name": "Curtis Ridge camp",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "White River Campground",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Camp Schurman",
+      "role": "main",
+      "nights": [
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "route": "Disappointment Cleaver",
+    "id": "wa_mount_rainier_disappointment_cleaver",
+    "days": 2,
+    "day_titles": [
+     "Paradise to Camp Muir",
+     "Summit day"
+    ],
+    "camps": [
+     {
+      "name": "Camp Muir",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Ingraham Flats",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Emmons–Winthrop Glacier",
+    "id": "wa_mount_rainier_emmons_glacier",
+    "days": 2,
+    "day_titles": [
+     "White River to Camp Schurman",
+     "Summit day and exit"
+    ],
+    "camps": [
+     {
+      "name": "Camp Schurman",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Emmons Flats",
+      "role": "route",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Glacier Basin",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Fuhrer Finger",
+    "id": "wa_mount_rainier_fuhrer_finger",
+    "days": 2,
+    "day_titles": [
+     "Paradise to high bivy",
+     "Summit day"
+    ],
+    "camps": [
+     {
+      "name": "Castle camps on Wapowety Cleaver",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_rainier_tahoma_glacier",
+  "name": "Tahoma Glacier",
+  "discipline": "mountaineering",
+  "peak": "Mount Rainier",
+  "area_id": "wa_mount_rainier",
+  "path": "usa.washington.wa_sw_tacoma.wa_southwest_cascades.wa_mount_rainier",
+  "trip_plan": {
+   "totalNote": "A remote 4-5 day trip (~12,000 ft gain); the climbing itself from high camp is quick, but the long approach and weather buffer make this one of the longest routes on the mountain.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to St. Andrews Park",
+     "objective": "Reach a camp near St. Andrews Park",
+     "miles": 8,
+     "gainFt": 3300,
+     "note": "From Westside Road, follow the South Puyallup River Trail and Wonderland Trail toward St. Andrews Park."
+    },
+    {
+     "n": 2,
+     "title": "Move to high camp at St. Andrews Rocks",
+     "objective": "Reach camp at ~9,800 ft",
+     "miles": 3,
+     "gainFt": 3700,
+     "note": "Climb the Puyallup Cleaver to St. Andrews Rock, then use a ramp to drop onto the Tahoma Glacier at 9,600 ft; ample flat camp spots sit just below the rocks."
+    },
+    {
+     "n": 3,
+     "title": "Summit day",
+     "objective": "Navigate the glacier and summit",
+     "miles": 4,
+     "gainFt": 5000,
+     "note": "Navigate crevasse crossings on the Tahoma Glacier to the summit; one party summited by 6:15 AM and was back at the tent by 9:30 AM, so the climbing itself is fast once underway."
+    },
+    {
+     "n": 4,
+     "title": "Exit",
+     "objective": "Hike back to the trailhead",
+     "miles": 11,
+     "note": "Reverse the approach back down the Puyallup Cleaver and out via the Wonderland Trail and Westside Road."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Puyallup Cleaver camp below St. Andrews Rock",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "High camp on the upper Puyallup Cleaver around 9,600 ft, just below St. Andrews Rock, where the route drops onto the Tahoma Glacier. Many parties spend the first night lower, at St. Andrews Park on the Wonderland Trail."
+   }
+  ],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Puyallup Cleaver camp below St. Andrews Rock",
+     "nights": [
+      2,
+      3
+     ],
+     "role": "main",
+     "why": "Flat sites at the base of the rocks, just short of the ramp onto the Tahoma Glacier; summit day goes from the tent and returns to it."
+    }
+   ],
+   "new_camps": [
+    {
+     "name": "St. Andrews Park camp, Wonderland Trail",
+     "elev_ft": 5900,
+     "type": "camp",
+     "role": "main",
+     "nights": [
+      1
+     ],
+     "why": "Timberline bench with a pond below the cleaver; the usual first night, which makes the move to high camp a short half day.",
+     "water": "",
+     "capacity": "",
+     "permit": "",
+     "notes": "Meadow camp on the Wonderland Trail reached by the South Puyallup River trail. Height is the high point listed for the St. Andrews Lake hike."
+    }
+   ],
+   "confidence": "low",
+   "plan_conflict": null,
+   "sources": [
+    "https://sverdina.com/Rainier4.asp",
+    "https://turns-all-year.com/trip-reports/april-21-23-2018-tahoma-glacier-scouting-mission"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Curtis Ridge",
+    "id": "wa_mount_rainier_curtis_ridge",
+    "days": 3,
+    "day_titles": [
+     "Approach to Curtis Ridge camp",
+     "Climb the ridge",
+     "Exit to White River"
+    ],
+    "camps": [
+     {
+      "name": "Curtis Ridge camp",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "White River Campground",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Camp Schurman",
+      "role": "main",
+      "nights": [
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "route": "Disappointment Cleaver",
+    "id": "wa_mount_rainier_disappointment_cleaver",
+    "days": 2,
+    "day_titles": [
+     "Paradise to Camp Muir",
+     "Summit day"
+    ],
+    "camps": [
+     {
+      "name": "Camp Muir",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Ingraham Flats",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Emmons–Winthrop Glacier",
+    "id": "wa_mount_rainier_emmons_glacier",
+    "days": 2,
+    "day_titles": [
+     "White River to Camp Schurman",
+     "Summit day and exit"
+    ],
+    "camps": [
+     {
+      "name": "Camp Schurman",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Emmons Flats",
+      "role": "route",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Glacier Basin",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Fuhrer Finger",
+    "id": "wa_mount_rainier_fuhrer_finger",
+    "days": 2,
+    "day_titles": [
+     "Paradise to high bivy",
+     "Summit day"
+    ],
+    "camps": [
+     {
+      "name": "Castle camps on Wapowety Cleaver",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_mount_rainier_willis_wall",
+  "name": "Willis Wall",
+  "discipline": "alpine",
+  "peak": "Mount Rainier",
+  "area_id": "wa_mount_rainier",
+  "path": "usa.washington.wa_sw_tacoma.wa_southwest_cascades.wa_mount_rainier",
+  "trip_plan": {
+   "totalNote": "A serious 3-day trip (~9,500 ft gain); the wall is climbed in one long committing push from a Curtis Ridge camp, exposed to icefall from the seracs above the entire time.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to Curtis Ridge camp",
+     "objective": "Reach a camp on Curtis Ridge below the wall",
+     "miles": 6.5,
+     "gainFt": 3500,
+     "note": "Hike from White River via Glacier Basin and St. Elmo Pass, then down and across the Winthrop Glacier to a camp on Curtis Ridge."
+    },
+    {
+     "n": 2,
+     "title": "Climb the wall",
+     "objective": "Commit to the wall and summit",
+     "miles": 5,
+     "gainFt": 6000,
+     "note": "Leave camp before midnight, cross an avalanche cone and the bergschrund, then commit to one long push up the wall's rock and ice — the most serious climbing on the mountain — before joining the upper mountain and descending the Emmons-Winthrop to Camp Schurman."
+    },
+    {
+     "n": 3,
+     "title": "Exit to White River",
+     "objective": "Hike out",
+     "miles": 5.5,
+     "note": "Descend the Inter Glacier and hike through Glacier Basin back to the White River trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Curtis Ridge camp",
+    "elev_ft": null,
+    "type": null,
+    "role": "main",
+    "notes": "Planned high camp for the wall, on the northeast side of the ridge dividing the Carbon from the Winthrop. This is the camp the route is climbed from — parties leave here before midnight to reach the avalanche cones at the foot of the central rib while everything overhead is still frozen. **Do not camp out on the Carbon…"
+   },
+   {
+    "name": "Glacier Basin camp",
+    "elev_ft": 5900,
+    "type": null,
+    "role": "route",
+    "notes": "Planned camp on the White River approach, which is now the practical way in — the Carbon River side lost public vehicle access when the Fairfax Bridge closed. Composting toilet and bear boxes. Last dependable running water; everything above is melt snow."
+   },
+   {
+    "name": "St Elmo Pass bivy",
+    "elev_ft": 7400,
+    "type": null,
+    "role": "route",
+    "notes": "Planned staging bivy at the pass where parties change into glacier gear before stepping onto the Winthrop. A short rock wall gives some wind shelter and the site is out of any fall line. Useful when a late trailhead start makes the full traverse to Curtis Ridge too long."
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Glacier Basin camp",
+    "elev": 5958,
+    "distMi": 3.5
+   },
+   {
+    "name": "St Elmo Pass bivy",
+    "elev": 7400,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Curtis Ridge camp",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "The camp the climb is made from: leave before midnight to reach the cones while the wall above is frozen."
+    },
+    {
+     "name": "Glacier Basin camp",
+     "nights": [],
+     "role": "route",
+     "why": "Camp on the White River approach with last running water; a shorter first day, then a long carry to Curtis Ridge."
+    },
+    {
+     "name": "St Elmo Pass bivy",
+     "nights": [],
+     "role": "route",
+     "why": "Staging bivy at the pass for parties who start late and cannot reach Curtis Ridge in daylight."
+    }
+   ],
+   "new_camps": [
+    {
+     "name": "Camp Schurman",
+     "elev_ft": 9460,
+     "type": "camp",
+     "role": "main",
+     "nights": [
+      2
+     ],
+     "why": "The ranger camp where the descent from the wall ends, with tent sites and shelter after a very long day.",
+     "water": "",
+     "capacity": "",
+     "permit": "",
+     "notes": "Reached by descending the Emmons-Winthrop after the climb. Height is the figure the Mountaineers route page gives."
+    }
+   ],
+   "confidence": "low",
+   "plan_conflict": "Day 2 ends at Camp Schurman, which is not on file, so it is added as the night 2 main; no account of this route's second night was found.",
+   "sources": [
+    "https://www.mountaineers.org/blog/an-epic-climb-of-mount-rainier-via-the-willis-wall",
+    "https://cascadeclimbers.com/forum/topic/94984-tr-mount-rainier-curtis-ridge-6142014"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Curtis Ridge",
+    "id": "wa_mount_rainier_curtis_ridge",
+    "days": 3,
+    "day_titles": [
+     "Approach to Curtis Ridge camp",
+     "Climb the ridge",
+     "Exit to White River"
+    ],
+    "camps": [
+     {
+      "name": "Curtis Ridge camp",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "White River Campground",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Camp Schurman",
+      "role": "main",
+      "nights": [
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "route": "Disappointment Cleaver",
+    "id": "wa_mount_rainier_disappointment_cleaver",
+    "days": 2,
+    "day_titles": [
+     "Paradise to Camp Muir",
+     "Summit day"
+    ],
+    "camps": [
+     {
+      "name": "Camp Muir",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Ingraham Flats",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Emmons–Winthrop Glacier",
+    "id": "wa_mount_rainier_emmons_glacier",
+    "days": 2,
+    "day_titles": [
+     "White River to Camp Schurman",
+     "Summit day and exit"
+    ],
+    "camps": [
+     {
+      "name": "Camp Schurman",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Emmons Flats",
+      "role": "route",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Glacier Basin",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Fuhrer Finger",
+    "id": "wa_mount_rainier_fuhrer_finger",
+    "days": 2,
+    "day_titles": [
+     "Paradise to high bivy",
+     "Summit day"
+    ],
+    "camps": [
+     {
+      "name": "Castle camps on Wapowety Cleaver",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

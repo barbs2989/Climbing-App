@@ -1,0 +1,1346 @@
+[
+ {
+  "id": "wa_little_big_chief_mountain_northeast_face",
+  "name": "Northeast Face",
+  "discipline": "scrambling",
+  "peak": "Little Big Chief Mountain",
+  "area_id": "wa_little_big_chief_mountain",
+  "path": "usa.washington.wa_centralwest.wa_western_alpine_lakes.wa_little_big_chief_mountain",
+  "trip_plan": {
+   "totalNote": "Hike in to a camp near Dutch Miller Gap, climb the northeast ridge and face and return to camp the next day, and hike out on day three.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Hike in to camp near Dutch Miller Gap",
+     "objective": "Reach a backcountry camp near the gap",
+     "miles": 14.5,
+     "gainFt": 3500,
+     "note": "Approach up the Middle Fork Snoqualmie valley on the Dutch Miller Gap Trail and set up a backcountry camp near Dutch Miller Gap or Summit Chief Lake."
+    },
+    {
+     "n": 2,
+     "title": "Climb the northeast ridge and face",
+     "objective": "Summit and return to camp",
+     "miles": null,
+     "gainFt": 2200,
+     "note": "Climb the northeast ridge and face from camp, with a short but exposed class 4 notch as the crux below the summit, and return to camp."
+    },
+    {
+     "n": 3,
+     "title": "Hike out to the trailhead",
+     "objective": "Return down the Middle Fork",
+     "miles": 14.5,
+     "gainFt": 0,
+     "note": "Pack up camp and hike back out down the Middle Fork Snoqualmie to the trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Williams Lake and the upper Middle Fork meadows below Dutch Miller Gap",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": "The upper-valley camp of the Middle Fork, and the base for Iron Cap Mountain's south route. From the Dingford Creek gate it is about seven miles of closed road to the horse camp and roughly seven more of trail up the valley — the last stretch through avalanche slopes, wildflowers and deep bracken fern depending on the …"
+   },
+   {
+    "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+    "elev_ft": 2828,
+    "type": "camp",
+    "role": "route",
+    "notes": "The staging camp for the whole Middle Fork half of this zone, and the answer to the question of what to do with a seven-mile road walk. Forest Road 56 is rough — potholes, ruts and washed river-rock sections that want high clearance — and it is gated at Dingford Creek, so the last roughly seven miles to the horse camp …"
+   },
+   {
+    "name": "Waptus Lake, with Spade Lake above it",
+    "elev_ft": 2792,
+    "type": "camp",
+    "role": "route",
+    "notes": "Waptus is roughly nine miles of easy river trail from Salmon la Sac with only about 800 ft of gain, which makes it the least strenuous long approach in the zone and a genuinely pleasant first night. For climbers here it is the eastern gateway to Little Big Chief Mountain, which sits immediately southwest of Dutch Mille…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+    "elev": 2828,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Williams Lake and the upper Middle Fork meadows below Dutch Miller Gap",
+     "nights": [
+      1,
+      2
+     ],
+     "role": "main",
+     "why": "The first real camp up the valley, only a short climb from the gap and the peak; lake and meadow sites give water and room, and summit day returns here."
+    },
+    {
+     "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+     "nights": [],
+     "role": "route",
+     "why": "Staging camp at the end of the closed road; sleeping here shortens day one but adds about seven trail miles to the summit day."
+    },
+    {
+     "name": "Waptus Lake, with Spade Lake above it",
+     "nights": [],
+     "role": "route",
+     "why": "The gentle eastern approach from Salmon la Sac; a pleasant first night but it adds a long climb to the gap before the peak."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": null,
+   "sources": [
+    "https://climberkyle.com/2019/06/30/the-alpine-lakes-crest-traverse/",
+    "https://www.wta.org/go-hiking/hikes/dutch-miller-gap"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "East Ridge (Hardscrabble) Route",
+    "id": "wa_big_snow_mountain_east_ridge_hardscrabble_route",
+    "days": 2,
+    "day_titles": [
+     "Hike in to Hardscrabble Lakes",
+     "Summit and hike out"
+    ],
+    "camps": [
+     {
+      "name": "Upper Hardscrabble Lake",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "North Route",
+    "id": "wa_burnt_boot_peak_north_route",
+    "days": 3,
+    "day_titles": [
+     "Approach to Hardscrabble camp",
+     "Burnt Boot Peak via the North Route",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_northwest_face_4",
+  "name": "Falcon Route (Northwest Face)",
+  "discipline": "alpine",
+  "peak": "Little Big Chief Mountain",
+  "area_id": "wa_little_big_chief_mountain",
+  "path": "usa.washington.wa_centralwest.wa_western_alpine_lakes.wa_little_big_chief_mountain",
+  "trip_plan": {
+   "totalNote": "Hike the Middle Fork Snoqualmie and cut cross-country into Summit Chief Valley to camp, climb the Northwest Face (Falcon Route) and descend the south ridge back to camp, then hike out.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Hike in to Summit Chief Valley",
+     "objective": "Camp at the ~4,650 ft gravel wash",
+     "miles": null,
+     "gainFt": 3200,
+     "note": "Hike in from the Dingford Creek Trailhead along the closed road, then the trail to the steel bridge, plus additional cross-country travel. Establish camp at the ~4,650 ft gravel wash in Summit Chief Valley."
+    },
+    {
+     "n": 2,
+     "title": "Climb the Northwest Face",
+     "objective": "Climb the Falcon Route and return to camp",
+     "miles": null,
+     "gainFt": 2600,
+     "note": "Climb the Northwest Face (Falcon Route) and descend via the south ridge and pocket glacier back to camp."
+    },
+    {
+     "n": 3,
+     "title": "Hike out",
+     "objective": "Return to the Dingford Creek Trailhead",
+     "miles": null,
+     "gainFt": 0,
+     "note": "Hike out to the trailhead."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Summit Chief Valley gravel flats",
+    "elev_ft": 4650,
+    "type": "camp",
+    "role": "main",
+    "notes": "Leave the Middle Fork trail at the small steel bridge and go cross-country south into Summit Chief Valley to a flat gravel wash below the face. The descent returns here."
+   },
+   {
+    "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+    "elev_ft": 2828,
+    "type": "camp",
+    "role": "route",
+    "notes": "The staging camp for the whole Middle Fork half of this zone, and the answer to the question of what to do with a seven-mile road walk. Forest Road 56 is rough — potholes, ruts and washed river-rock sections that want high clearance — and it is gated at Dingford Creek, so the last roughly seven miles to the horse camp …"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+    "elev": 2828,
+    "distMi": null
+   },
+   {
+    "name": "Summit Chief Valley camp",
+    "elev": 4650,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Summit Chief Valley gravel flats",
+     "nights": [
+      1,
+      2
+     ],
+     "role": "main",
+     "why": "A flat gravel wash directly below the face, a short way off the trail; the climb and the descent both start and end at your tent."
+    },
+    {
+     "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+     "nights": [],
+     "role": "route",
+     "why": "A lower option at the road end; it spares the cross-country day with a heavy pack but adds miles and gain to summit day."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": null,
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/107543-tr-little-big-chief-northwest-face-falcon-route"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "East Ridge (Hardscrabble) Route",
+    "id": "wa_big_snow_mountain_east_ridge_hardscrabble_route",
+    "days": 2,
+    "day_titles": [
+     "Hike in to Hardscrabble Lakes",
+     "Summit and hike out"
+    ],
+    "camps": [
+     {
+      "name": "Upper Hardscrabble Lake",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "North Route",
+    "id": "wa_burnt_boot_peak_north_route",
+    "days": 3,
+    "day_titles": [
+     "Approach to Hardscrabble camp",
+     "Burnt Boot Peak via the North Route",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_overcoat_peak_southeast_route",
+  "name": "East Face",
+  "discipline": "mountaineering",
+  "peak": "Overcoat Peak",
+  "area_id": "wa_overcoat_peak",
+  "path": "usa.washington.wa_centralwest.wa_western_alpine_lakes.wa_overcoat_peak",
+  "trip_plan": {
+   "totalNote": "A remote 3-day/2-night trip: ~40 miles round trip and ~6,000 ft net gain, with the crux being the exposed 4th-class summit block and a steep snow finger above the Overcoat Glacier; a few very fit parties have done it car-to-car in ~15 hrs during good spring ski-mountaineering conditions, but that is a fast-party exception, not the standard plan.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Bike/hike approach to Overcoat Glacier Camp",
+     "objective": "Reach high camp on rock benches above the Overcoat Glacier (~6,600 ft)",
+     "miles": 15,
+     "gainFt": 5200,
+     "note": "Bike the old roadbed and Dutch Miller Gap Trail corridor from Dingford Creek, ford the Middle Fork Snoqualmie, then push up through brush, talus and the 'Valley of the Chiefs' benches to camp near Overcoat Lake/glacier. It's a long, grinding approach day with little technical difficulty but a lot of vertical and bushwh…"
+    },
+    {
+     "n": 2,
+     "title": "Summit push and camp relocation",
+     "objective": "Climb the east-face ledges and gully to the summit, then move camp toward the exit",
+     "miles": 11,
+     "gainFt": 900,
+     "note": "Cross the glacier and climb steep snow to the base of the summit rock, then finish on exposed 4th-class ledges and a gully to the 7,432 ft summit; reverse via two rappels back to the glacier. Rather than return to the same camp, most parties then break camp and hike out toward Bears Breast Tarns the same afternoon to s…"
+    },
+    {
+     "n": 3,
+     "title": "Exit to trailhead",
+     "objective": "Hike and bike back to the Dingford Creek Trailhead",
+     "miles": 14,
+     "gainFt": 100,
+     "note": "An optional short side trip to Williams Lake, then a straightforward but long hike back down the Middle Fork corridor to the horse camp, followed by a quick downhill bike ride to the car."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Overcoat Lake",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": ""
+   },
+   {
+    "name": "Rock benches above Overcoat Glacier",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": ""
+   },
+   {
+    "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+    "elev_ft": 2828,
+    "type": "camp",
+    "role": "route",
+    "notes": "The staging camp for the whole Middle Fork half of this zone, and the answer to the question of what to do with a seven-mile road walk. Forest Road 56 is rough — potholes, ruts and washed river-rock sections that want high clearance — and it is gated at Dingford Creek, so the last roughly seven miles to the horse camp …"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Overcoat Lake",
+    "elev": 5400,
+    "distMi": 12
+   },
+   {
+    "name": "Rock benches above Overcoat Glacier",
+    "elev": 6600,
+    "distMi": 13
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Rock benches above Overcoat Glacier",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "The highest camp, at the base of the summit snow; it makes summit day short but means a hard, brushy carry up from the valley."
+    },
+    {
+     "name": "Overcoat Lake",
+     "nights": [],
+     "role": "route",
+     "why": "A lower base reached after the same brush, with water; it saves some of the carry but adds climbing to summit day."
+    },
+    {
+     "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+     "nights": [],
+     "role": "route",
+     "why": "The end of the bike ride and the last night before the car; it keeps the loaded carry short but makes day one a long ride and walk."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "The plan's night 2 near Bears Breast Tarns could not be confirmed in any source, and Overcoat Lake is changed from main to route.",
+   "sources": [
+    "https://turns-all-year.com/trip-reports/july-10-11-2018-overcoat-finally",
+    "https://www.mountaineers.org/activities/activities/basic-alpine-climb-overcoat-peak"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "East Ridge (Hardscrabble) Route",
+    "id": "wa_big_snow_mountain_east_ridge_hardscrabble_route",
+    "days": 2,
+    "day_titles": [
+     "Hike in to Hardscrabble Lakes",
+     "Summit and hike out"
+    ],
+    "camps": [
+     {
+      "name": "Upper Hardscrabble Lake",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "North Route",
+    "id": "wa_burnt_boot_peak_north_route",
+    "days": 3,
+    "day_titles": [
+     "Approach to Hardscrabble camp",
+     "Burnt Boot Peak via the North Route",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Hardscrabble Horse Camp, Middle Fork Snoqualmie",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_summit_chief_mountain_north_face",
+  "name": "North Face",
+  "discipline": "ice",
+  "peak": "Summit Chief Mountain",
+  "area_id": "wa_summit_chief_mountain",
+  "path": "usa.washington.wa_centralwest.wa_western_alpine_lakes.wa_summit_chief_mountain",
+  "trip_plan": {
+   "totalNote": "Two days: approach up the Middle Fork Snoqualmie valley to camp below the north face, then climb the ~2,000 ft ice line, descend and hike out.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to camp below the north face",
+     "objective": "Establish camp below the north face",
+     "miles": null,
+     "gainFt": null,
+     "note": "Bike or hike into the Middle Fork Snoqualmie valley, then continue on foot along the valley trail, fording the braids of the Middle Fork Snoqualmie River. Establish camp below the north face; the first-ascent party took about 6.5 hours from the vehicle."
+    },
+    {
+     "n": 2,
+     "title": "Climb the north face and hike out",
+     "objective": "Climb the ice line and return to the car",
+     "miles": null,
+     "gainFt": null,
+     "note": "Make an alpine start around 6 AM and climb the roughly 2,000 ft ice line. Descend the southwest-side gully with two 30 m rappels and hike back out."
+    }
+   ]
+  },
+  "camps_on_file": [],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Parties camp on the valley floor below the face (one trip climbed from camp and returned to it), but no source gives the camp's elevation.",
+   "sources": [
+    "https://alpinedave.com/summit_chief/north_face.htm",
+    "https://www.mountainproject.com/route/120326622/north-face"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "South Route",
+    "id": "wa_summit_chief_mountain_south_route",
+    "days": 3,
+    "day_titles": [
+     "Approach to Vista Lakes camp",
+     "Summit push via Summit Chief Pass and Southeast Face",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Vista Lakes (upper lake)",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Pete Lake and the Lemah Meadows camps",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_three_queens_west_peak",
+  "name": "West Peak via West Ridge - West Face",
+  "discipline": "alpine",
+  "peak": "Three Queens",
+  "area_id": "wa_three_queens",
+  "path": "usa.washington.wa_centralwest.wa_western_alpine_lakes.wa_three_queens",
+  "trip_plan": {
+   "totalNote": "Hike via the Kachess River, Mineral Creek and Park Lakes to Spectacle Point camp, then climb the West Ridge and return to the trailhead, about 16 miles and 5,300 ft total.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Hike to Spectacle Point camp",
+     "objective": "Camp at Spectacle Point",
+     "miles": null,
+     "gainFt": 3400,
+     "note": "Hike from the trailhead to Spectacle Point camp via the Kachess River, Mineral Creek and Park Lakes."
+    },
+    {
+     "n": 2,
+     "title": "Climb the West Ridge and hike out",
+     "objective": "Summit West Peak",
+     "miles": null,
+     "gainFt": 1900,
+     "note": "Climb the West Ridge and West Face to the summit, then return to camp and on to the trailhead. The accounts report 16 miles and 5,300 ft of gain and loss for the whole trip."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Spectacle Point high camp",
+    "elev_ft": 5800,
+    "type": "bivy",
+    "role": "main",
+    "notes": "High camp on the ridge above Park Lakes, used as the base for the West Peak."
+   },
+   {
+    "name": "Park Lakes Basin",
+    "elev_ft": 4880,
+    "type": "camp",
+    "role": "route",
+    "notes": "The base for Three Queens, and the reason that peak sits in this zone at all — it shares the Cooper River road with Pete Lake and nothing else. Drive the Cooper River road past Cooper Lake and over Cooper Pass to the Mineral Creek trailhead at around 2,375 ft, then follow the Mineral Creek trail roughly four and a half…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Park Lakes Basin",
+    "elev": 4880,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Spectacle Point high camp",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Ridge camp on the plan's route that puts the towers close for summit day. It is dry, so carry water up from the lakes below; no climber account of sleeping on the point itself was found."
+    },
+    {
+     "name": "Park Lakes Basin",
+     "nights": [],
+     "role": "route",
+     "why": "Lake water and flat ground at the head of the Mineral Creek trail, the camp most visitors to this ridge actually use; it makes summit day longer than sleeping up on the ridge."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "No account found of anyone sleeping at Spectacle Point itself; reports of this area describe camps at the Park Lakes, Spectacle Lake and Three Queens Lake, so night 1 here is unconfirmed.",
+   "sources": [
+    "https://www.summitpost.org/three-queens/151982",
+    "https://www.wta.org/go-hiking/trip-reports/trip_report.2018-09-03.6963206389",
+    "https://adminonly.wta.org/go-hiking/trip-reports/trip_report.2022-08-04.6217201264"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Southeast Slopes",
+    "id": "wa_chikamin_peak_southeast_slopes",
+    "days": 3,
+    "day_titles": [
+     "Trailhead to Ridge Lake camp",
+     "Summit push via the Southeast Slopes gully",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Park Lakes basin",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Ridge Lake and Gravel Lake, PCT beyond Kendall Katwalk",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_concerto_in_c_for_drill_and_hammer",
+  "name": "Concerto in C for Drill and Hammer",
+  "discipline": "alpine",
+  "peak": "South Face",
+  "area_id": "wa_south_face",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_darrington.wa_squire_creek_walls.wa_south_face",
+  "trip_plan": {
+   "totalNote": "Two days: about 2-3 hours to the grassy-saddle bivy, then 14 pitches (1,800 ft) of mostly bolted slab and ridge, rappels back down the route, and the hike out.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Squire Creek to the grassy saddle",
+     "objective": "Reach the bivy at the base of the route",
+     "miles": null,
+     "gainFt": 1349,
+     "note": "Walk the old road past the Trail #654 sign to two cut logs with old cable, take the boot track down and ford Squire Creek, then follow the climbers' track downstream and up through old growth and two gullies. The top of the second gully is steep and dirty and opens onto the grassy saddle, which has good bivy sites near…"
+    },
+    {
+     "n": 2,
+     "title": "Climb Concerto and rappel, hike out",
+     "objective": "Climb 14 pitches to the summit crest and descend to the car",
+     "miles": null,
+     "gainFt": 1800,
+     "note": "From the saddle, scramble down ramps for 20-30 m and cross the granite apron to a two-bolt anchor. The route has sustained 5.8 friction on pitches 2 and 7-10, and the last four pitches follow the Primal Scream ridge to a summit chain. Rappel the route on chain anchors; some rappels need a full 60 m rope. Carry a single…"
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Squire Creek Park & Campground, Snohomish County",
+    "elev_ft": 463,
+    "type": "camp",
+    "role": "main",
+    "notes": "Sits in old-growth timber near where Squire Creek meets the North Fork Stillaguamish, a few miles west of Darrington on SR 530 — not on the Mountain Loop Highway, and not up the Squire Creek road itself. It is the most comfortable base for a weekend on the Darrington granite, with flush toilets and a swimmable creek, a…"
+   },
+   {
+    "name": "Squire Creek road end / trailhead bivouac",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "The Squire Creek road out of the west end of old Darrington has been cut by a washout well short of its historic end for many years, so the drivable road end is A moving target and the walk in to Squire Creek Wall is longer than older descriptions suggest. Parties sleeping in the car or under a tarp at the closure are …"
+   },
+   {
+    "name": "Squire Creek Wall on-route ledges",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "route",
+    "notes": "The long routes on Squire Creek Wall have a couple of usable ledges high on the face, the better-known ones roughly a third and two-thirds of the way up, and parties moving slowly on the full-length lines have used them to split the climb. This is genuine bivouac ground rather than camping — a ledge, a rope, and whatev…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Squire Creek Park & Campground, Snohomish County",
+    "elev": 463,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Squire Creek Park & Campground, Snohomish County",
+     "nights": [
+      0
+     ],
+     "role": "route",
+     "why": "Developed county campground on the way in, handy for a night before the walk to the wall; it is several miles from the climb, so it is not where parties sleep on the route."
+    },
+    {
+     "name": "Squire Creek road end / trailhead bivouac",
+     "nights": [
+      0
+     ],
+     "role": "route",
+     "why": "Free sleeping at the road end for a pre-dawn start; it adds the whole approach to day 1, whereas a camp at the grassy saddle puts you at the wall."
+    },
+    {
+     "name": "Squire Creek Wall on-route ledges",
+     "nights": [],
+     "role": "route",
+     "why": "Ledges on the wall itself are only an emergency option if the climb runs long; most parties rappel to the saddle and sleep there instead."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Reports of this wall sleep at a grassy saddle below it, which is not on file and has no researched elevation, so night 1 has no listed camp; both trailhead camps were marked main and are changed to route.",
+   "sources": [
+    "https://cascadeclimbers.com/forum/topic/108260-tr-squire-creek-wall-south-face-natures-way-09052025",
+    "https://cascadeclimbers.com/forum/topic/107897-tr-squire-creek-wall-6p-58-fa-miracle-ramps-08292024"
+   ]
+  },
+  "settled_neighbours": []
+ },
+ {
+  "id": "wa_glacier_peak_frostbite_ridge",
+  "name": "Frostbite Ridge",
+  "discipline": "alpine",
+  "peak": "Glacier Peak",
+  "area_id": "wa_glacier_peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_glacier_peak",
+  "trip_plan": {
+   "totalNote": "A 4-day traverse (~41-43 miles including 11 miles of closed road at the start, ~9,200 ft gain) — long approach in from Milk Creek, technical ridge climbing with a class-3/ice crux, and a descent to a different trailhead than the one you started from.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach toward Milk Creek basin",
+     "objective": "Get most of the way to the northwest-side base camp",
+     "miles": 19,
+     "gainFt": 3000,
+     "note": "Drive the Suiattle River Road to the vehicle closure at milepost 12 and walk or bike the last 11 closed miles to its end, then follow the Suiattle Pass Trail to a bridge over the Suiattle River and pick up the PCT southbound, covering most of the ~16-mile trail approach on day one."
+    },
+    {
+     "n": 2,
+     "title": "Reach base camp",
+     "objective": "Establish base camp in the East Fork Milk Creek basin",
+     "miles": 6,
+     "gainFt": 1500,
+     "note": "Finish the PCT approach to a base camp in the East Fork Milk Creek basin on the mountain's north/northwest side, staging for the ridge climb."
+    },
+    {
+     "n": 3,
+     "title": "Frostbite Ridge to the summit, descend to a western camp",
+     "objective": "Summit Glacier Peak (10,550 ft) via Frostbite Ridge, descend the Sitkum to a Boulder-Basin-area camp",
+     "miles": 8,
+     "gainFt": 4000,
+     "note": "Climb Frostbite Ridge over the Rabbit Ears (a class-3 downclimb of roughly 150 ft) and steep snow/ice sections to the summit, then descend the non-technical Sitkum Glacier to a different camp on the west side — this is a traverse, not an out-and-back."
+    },
+    {
+     "n": 4,
+     "title": "Hike out",
+     "objective": "Return to a trailhead (different from the approach)",
+     "miles": 10,
+     "gainFt": 0,
+     "note": "Hike out on the PCT south to White Pass and down the North Fork Sauk Trail to the North Fork Sauk Trailhead — logistically a point-to-point trip requiring a car shuttle or long road walk back."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Kennedy Ridge high camp",
+    "elev_ft": 7200,
+    "type": null,
+    "role": "main",
+    "notes": "Planned camp and the standard high camp for the route, on an open ridge crest of snow and pumice reached by a climbers' path leaving the PCT. Pumice takes stakes poorly — bring something to anchor to snow or rock. Fully open to weather in every direction, with a straight view up at the mountain. Everything above this i…"
+   },
+   {
+    "name": "Vista-Kennedy saddle",
+    "elev_ft": 8000,
+    "type": null,
+    "role": "main",
+    "notes": "Planned intermediate camp on the saddle where the route rounds Kennedy Peak and steps onto the Kennedy Glacier. Bivy sites exist here and it is used to shorten summit day, but it puts you above the last easy ground with nothing to hide behind."
+   },
+   {
+    "name": "8,800 ft saddle at the foot of Frostbite Ridge",
+    "elev_ft": 8800,
+    "type": null,
+    "role": "route",
+    "notes": "Planned high camp and the last dependable bivy before the crater. Rocky ridge ground at the top of the Kennedy Glacier's loose moraine, and it is exposed enough to cost you the night — one party was battered by wind here until dawn and concluded afterwards that a platform cut into the lee snow would have been the right…"
+   },
+   {
+    "name": "Ledge near 9,900 ft below the ridge crux",
+    "elev_ft": 9900,
+    "type": null,
+    "role": "route",
+    "notes": "Emergency only. A spot has been reported at about this height below the steep sections, and the party who found it said plainly they would not count on it being there. No shelter, extreme exposure, and immediately below the loose rock of the Rabbit Ears where warm dry conditions turn the ground overhead into a rockfall…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Kennedy Ridge high camp",
+    "elev": 7200,
+    "distMi": null
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Kennedy Ridge high camp",
+     "nights": [],
+     "role": "route",
+     "why": "Open pumice crest at the PCT end of Kennedy Peak's west ridge; no cover and poor tent holds, but it shortens the way to the glacier. Some parties bivy here on snow."
+    },
+    {
+     "name": "Vista-Kennedy saddle",
+     "nights": [
+      2
+     ],
+     "role": "main",
+     "why": "Col between the Vista and Kennedy glaciers; the closest sleeping spot to the foot of Frostbite Ridge, with snow for water but a cold, exposed night."
+    },
+    {
+     "name": "8,800 ft saddle at the foot of Frostbite Ridge",
+     "nights": [],
+     "role": "route",
+     "why": "Highest camp before the ridge; saves hours on summit day but is very exposed and a long way from water other than snow."
+    },
+    {
+     "name": "Ledge near 9,900 ft below the ridge crux",
+     "nights": [],
+     "role": "route",
+     "why": "A bivy ledge partway up the ridge for parties splitting the climb; cramped, with no flat ground for tents."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Plan nights 1 and 3 could not be tied to a named camp: reports of this ridge sleep at Red Pass, a Glacier Ridge camp near 6,400 ft or Glacier Gap, none on file here.",
+   "sources": [
+    "https://sverdina.com/Glacier3.asp",
+    "https://www.mountaineers.org/activities/trip-reports/intermediate-alpine-climb-glacier-peak-frostbite-ridge",
+    "https://cascadeclimbers.com/forum/topic/97905-tr-glacier-peak-frostbite-ridge-822015"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "Disappointment Peak Cleaver (Gerdine Ridge / Cool Glacier)",
+    "id": "wa_glacier_peak_cool_glacier_gerdine",
+    "days": 3,
+    "day_titles": [
+     "Approach to Glacier Gap camp",
+     "Summit via Gerdine Ridge / Cool Glacier",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Glacier Gap",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Mackinaw Shelter camp, North Fork Sauk",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "White Pass and the Foam Creek benches under White Mountain",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Kennedy Glacier",
+    "id": "wa_glacier_peak_kennedy_glacier",
+    "days": 3,
+    "day_titles": [
+     "Approach to Kennedy Creek Bench camp",
+     "Summit via Kennedy Glacier, descend via Frostbite Ridge",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Kennedy Ridge and the Glacier Creek camps, Suiattle side",
+      "role": "main",
+      "nights": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "route": "Sitkum Glacier",
+    "id": "wa_glacier_peak_sitkum_glacier",
+    "days": 4,
+    "day_titles": [
+     "North Fork Sauk Trail to the PCT and over Red Pass",
+     "Down the PCT to Sitkum Creek and up to Boulder Basin",
+     "Summit via the Sitkum Glacier",
+     "Hike out"
+    ],
+    "camps": [
+     {
+      "name": "Boulder Basin",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Kennedy Guard Station area",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Sitkum Creek / PCT junction camp",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Red Pass camp, Pacific Crest Trail",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_gunsight_peak_standard",
+  "name": "Standard Route",
+  "discipline": "alpine",
+  "peak": "Middle Peak",
+  "area_id": "wa_middle_peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_glacier_peak_wilderness.wa_gunsight_range_the.wa_middle_peak",
+  "trip_plan": {
+   "totalNote": "A demanding 6-day, ~34-mile backpack-and-climb loop with roughly 14,000 ft of cumulative gain/loss: two days approaching to a high camp at the Chikamin-Dome col, two big days summiting Gunsight and Sinister Peaks with a glacier bench camp between them, and two days exiting.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Approach to Bachelor Flats",
+     "objective": "Reach Bachelor Flats camp",
+     "miles": 16,
+     "gainFt": 3800,
+     "note": "Walk or bike the 8 closed miles of Suiattle River Road from the milepost 12 gate to the Downey Creek trailhead first. From the Downey Creek Trailhead (~1,400 ft), follow the Downey Creek Trail then the Bachelor Creek Trail, crossing Bachelor Creek on foot logs and pushing through brushy, overgrown tread. Camp in the fl…"
+    },
+    {
+     "n": 2,
+     "title": "Over Itswoot Ridge to high camp",
+     "objective": "Reach Chikamin-Dome col high camp",
+     "miles": 5.5,
+     "gainFt": 5000,
+     "note": "Climb through Bachelor Meadows, over Cub Pass, past Cub Lake, and up Itswoot Ridge onto the Dome Glacier, then traverse to the Chikamin-Dome col (~8,500 ft). This is the longest, most sustained climbing day of the approach and typically involves some glacier travel."
+    },
+    {
+     "n": 3,
+     "title": "Descend to the Chikamin Glacier and climb Gunsight Peak",
+     "objective": "Summit Gunsight Peak",
+     "miles": 3.5,
+     "gainFt": 2100,
+     "note": "Descend from the col to a bench camp on the Chikamin Glacier (~7,000 ft), drop overnight gear, then push for the summit via the bergschrund, a basalt dike, and an exposed ridge crest with a short 5.6 crux. Many parties top out in the evening and return to camp after dark."
+    },
+    {
+     "n": 4,
+     "title": "Climb Sinister Peak, move camp to Cub Lake",
+     "objective": "Summit Sinister Peak, relocate to Cub Lake Meadows",
+     "miles": 6,
+     "gainFt": 2200,
+     "note": "Climb Sinister Peak via the southwest snowfield, southwest gully, and upper/lower west ridge, then break camp, regain the Chikamin-Dome col, and descend back over Itswoot Ridge to Cub Lake Meadows. A long, full day combining a second summit with a camp move."
+    },
+    {
+     "n": 5,
+     "title": "Exit toward the trailhead",
+     "objective": "Reach a forest camp near Downey Creek",
+     "miles": 8,
+     "gainFt": 800,
+     "note": "Reverse the approach from Cub Lake Meadows over Cub Pass and down through Bachelor Meadows. Many parties use the improved north-side boot path along Bachelor Creek rather than the original brushy route, camping a few miles above the trailhead."
+    },
+    {
+     "n": 6,
+     "title": "Hike out",
+     "objective": "Return to Downey Creek Trailhead",
+     "miles": 11,
+     "gainFt": 100,
+     "note": "A short final push down the Downey Creek Trail to the trailhead, then the 8 closed miles of road back to the car at the milepost 12 gate."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "Chikamin-Dome col",
+    "elev_ft": 8500,
+    "type": null,
+    "role": "main",
+    "notes": "Planned high camp and the one most parties use for Gunsight — an established site on the col reached by roping up at Itswoot Pass and crossing the Dome Glacier. Room is genuinely tight: one party spent half an hour of earthwork levelling ground for a four-person tent. It is a col, so it funnels wind, but it is reported…"
+   },
+   {
+    "name": "Itswoot Ridge camp",
+    "elev_ft": null,
+    "type": "camp",
+    "role": "main",
+    "notes": ""
+   },
+   {
+    "name": "Bachelor Flats / Bachelor Meadows",
+    "elev_ft": 4500,
+    "type": null,
+    "role": "route",
+    "notes": "Planned camp, the standard first night after leaving maintained trail at the Bachelor Creek crossing. An informal but heavily used forest camp in a clearing — sheltered, buggy, and low. Most parties stop here because the unmaintained climbers' path above eats time and the day from the car is already long."
+   },
+   {
+    "name": "Cub Lake meadows",
+    "elev_ft": null,
+    "type": null,
+    "role": "route",
+    "notes": "Planned camp in heather meadow past Cub Pass, and the busiest ground on the approach — a summer weekend has been described with a dozen or more parties spread through these meadows and several more on Itswoot Ridge above. Comfortable and well watered, but it leaves the glacier travel and the col for the following day."
+   },
+   {
+    "name": "Chikamin Glacier bench below the west face",
+    "elev_ft": 7000,
+    "type": null,
+    "role": "route",
+    "notes": "Planned advanced camp, about ninety minutes of descending traverse below the col and directly under Gunsight's west face. Parties move here to shorten summit day rather than day-climbing from the col. It is a glacier bench: rope up moving to and from it, site the tent clear of the fall line off the face, and expect a c…"
+   }
+  ],
+  "campsite_pins": [
+   {
+    "name": "Bachelor Flats / Bachelor Meadows",
+    "elev": 4500,
+    "distMi": 8.9
+   },
+   {
+    "name": "Itswoot Ridge camp",
+    "elev": 6400,
+    "distMi": 12.5
+   }
+  ],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "Chikamin-Dome col",
+     "nights": [
+      2,
+      3
+     ],
+     "role": "main",
+     "why": "High camp on the glacier side with snow for water; both Gunsight and Sinister are close, but it is exposed and a long carry over Itswoot Ridge."
+    },
+    {
+     "name": "Itswoot Ridge camp",
+     "nights": [],
+     "role": "route",
+     "why": "Ridge-top camp between the forest and the col; use it to split the long carry on day 2 if you start late."
+    },
+    {
+     "name": "Bachelor Flats / Bachelor Meadows",
+     "nights": [
+      1
+     ],
+     "role": "main",
+     "why": "Forest clearing at the end of the maintained trail: sheltered and low, so day 2 is a big climb, but it is the practical first night."
+    },
+    {
+     "name": "Cub Lake meadows",
+     "nights": [
+      4
+     ],
+     "role": "main",
+     "why": "Meadow camp with lake water on the way out; a gentler night after Sinister and it shortens the exit."
+    },
+    {
+     "name": "Chikamin Glacier bench below the west face",
+     "nights": [],
+     "role": "route",
+     "why": "Bench on the glacier itself right below the faces; fastest start but cold and crevassed, so most parties camp at the col."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Night 5 (after exiting from Cub Lake) has no camp on file and could not be confirmed; a report of this trip slept in the Downey Creek valley below the Bachelor junction.",
+   "sources": [
+    "https://wenatcheeoutdoors.org/2020/09/23/gunsight-peak-sinister-peak/",
+    "https://sverdina.com/Ptarmigan_Traverse1.asp"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "East Face",
+    "id": "wa_east_face",
+    "days": 5,
+    "day_titles": [
+     "Hike in to Bachelor Flats",
+     "Move up to the Dome-Chickamin Col",
+     "Climb the East Face of Middle Gunsight",
+     "Return to Bachelor Flats",
+     "Hike out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Dome Glacier and Dome-Chickamin col high bivouacs",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Bachelor Creek forest and meadow camps",
+      "role": "main",
+      "nights": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Cub Lake",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Itswoot Ridge",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Gunrunner",
+    "id": "wa_gunrunner",
+    "days": 5,
+    "day_titles": [
+     "Downey Creek to Bachelor Flats",
+     "Bachelor Flats to Dome-Chickamin Col",
+     "Climb the Gunrunner traverse",
+     "Return to Bachelor Flats",
+     "Hike out to Downey Creek"
+    ],
+    "camps": [
+     {
+      "name": "Dome Glacier and Dome-Chickamin col high bivouacs",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Bachelor Creek forest and meadow camps",
+      "role": "main",
+      "nights": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Cub Lake",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Itswoot Ridge",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "East Side Route",
+    "id": "wa_old_guard_peak_east_side_route",
+    "days": 6,
+    "day_titles": [
+     "Cascade Pass to Kool-Aid Lake",
+     "Red Ledge and Middle Cascade to Yang Yang",
+     "Le Conte Glacier to White Rock Lakes",
+     "Climb Old Guard Peak's east ridge",
+     "Dana Glacier to Itswoot Ridge",
+     "Bachelor Creek and Downey Creek out"
+    ],
+    "camps": [
+     {
+      "name": "Yang Yang Lakes",
+      "role": "main",
+      "nights": [
+       2
+      ]
+     },
+     {
+      "name": "White Rock Lakes",
+      "role": "main",
+      "nights": [
+       3,
+       4
+      ]
+     },
+     {
+      "name": "Kool-Aid Lake",
+      "role": "main",
+      "nights": [
+       1
+      ]
+     },
+     {
+      "name": "Itswoot Ridge camp",
+      "role": "main",
+      "nights": [
+       5
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wa_sw_ridge",
+  "name": "Southwest Ridge",
+  "discipline": "alpine",
+  "peak": "Middle Peak",
+  "area_id": "wa_middle_peak",
+  "path": "usa.washington.wa_northwest.wa_glacier_peak_region.wa_glacier_peak_wilderness.wa_gunsight_range_the.wa_middle_peak",
+  "trip_plan": {
+   "totalNote": "A four-day trip by ferry and shuttle from Stehekin to a high camp below the Gunsight peaks, climbing the SW Ridge on day three.",
+   "days": [
+    {
+     "n": 1,
+     "title": "Ferry, shuttle, and hike to a creek camp",
+     "objective": "Reach a streamside camp",
+     "miles": null,
+     "gainFt": null,
+     "note": "Take the ferry and shuttle, then hike to a streamside camp."
+    },
+    {
+     "n": 2,
+     "title": "Approach to high camp below the glacier",
+     "objective": "Reach high camp above the Blue Glacier",
+     "miles": null,
+     "gainFt": null,
+     "note": "Continue to a high camp below the glacier, which sits on an exposed rock ridge directly below the east side of the Gunsight peaks."
+    },
+    {
+     "n": 3,
+     "title": "Climb the Southwest Ridge",
+     "objective": "Summit Middle Gunsight",
+     "miles": null,
+     "gainFt": null,
+     "note": "Climb the SW Ridge, often paired with another route the same trip. Rappel south from near the summit to the notch with South Gunsight and into the moat at its base."
+    },
+    {
+     "n": 4,
+     "title": "Descend and hike out",
+     "objective": "Return to High Bridge",
+     "miles": 10,
+     "gainFt": null,
+     "note": "Descend from high camp and hike out."
+    }
+   ]
+  },
+  "camps_on_file": [
+   {
+    "name": "High camp above the Blue Glacier",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "notes": "Reached from Stehekin by the shuttle to High Bridge, about ten miles up the Agnes Creek trail, a log crossing of Agnes Creek and a long bushwhack into the upper Blue basin. Camp sits on an exposed rock ridge above the Blue Glacier, directly below the east side of the Gunsight peaks."
+   }
+  ],
+  "campsite_pins": [],
+  "previous_research": {
+   "camps": [
+    {
+     "name": "High camp above the Blue Glacier",
+     "nights": [
+      2,
+      3
+     ],
+     "role": "main",
+     "why": "Exposed rock ridge with snowmelt only, directly under the Gunsight peaks, so summit day starts from the door and you return to the same tent."
+    }
+   ],
+   "new_camps": [],
+   "confidence": "low",
+   "plan_conflict": "Night 1 (a streamside camp along the Agnes Creek trail, about six miles in) has no camp on file and no researched elevation, so it is not listed.",
+   "sources": [
+    "https://wildsnow.com/20610/washingtons-gunsight-range-backcountry-climbing/",
+    "https://cascadeclimbers.com/forum/topic/74323-tr-gunsight-peak-s-face-6172010"
+   ]
+  },
+  "settled_neighbours": [
+   {
+    "route": "East Face",
+    "id": "wa_east_face",
+    "days": 5,
+    "day_titles": [
+     "Hike in to Bachelor Flats",
+     "Move up to the Dome-Chickamin Col",
+     "Climb the East Face of Middle Gunsight",
+     "Return to Bachelor Flats",
+     "Hike out to the trailhead"
+    ],
+    "camps": [
+     {
+      "name": "Dome Glacier and Dome-Chickamin col high bivouacs",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Bachelor Creek forest and meadow camps",
+      "role": "main",
+      "nights": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Cub Lake",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Itswoot Ridge",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   },
+   {
+    "route": "Gunrunner",
+    "id": "wa_gunrunner",
+    "days": 5,
+    "day_titles": [
+     "Downey Creek to Bachelor Flats",
+     "Bachelor Flats to Dome-Chickamin Col",
+     "Climb the Gunrunner traverse",
+     "Return to Bachelor Flats",
+     "Hike out to Downey Creek"
+    ],
+    "camps": [
+     {
+      "name": "Dome Glacier and Dome-Chickamin col high bivouacs",
+      "role": "main",
+      "nights": [
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Bachelor Creek forest and meadow camps",
+      "role": "main",
+      "nights": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Cub Lake",
+      "role": "route",
+      "nights": []
+     },
+     {
+      "name": "Itswoot Ridge",
+      "role": "route",
+      "nights": []
+     }
+    ]
+   }
+  ]
+ }
+]
