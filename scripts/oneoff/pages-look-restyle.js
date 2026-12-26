@@ -7,7 +7,7 @@ window.__restyle = function (look, opts) {
   const DISPLAY = '"Barlow Condensed","Arial Narrow",system-ui,sans-serif', MONO = '"IBM Plex Mono",ui-monospace,Menlo,monospace';
   const marks = [];
   const where = el => { const k = Object.keys(el).find(x => x.startsWith("__reactFiber$")), s = k && el[k] && el[k]._debugSource; return s ? [String(s.fileName).replace(/^.*Climbing-App\/(?:\.claude\/worktrees\/[^/]+\/)?/, ""), s.lineNumber, s.columnNumber] : null; };
-  const mark = (el, cls) => { const cs = getComputedStyle(el); marks.push({ cls, at: where(el), tag: el.tagName, pad: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map(parseFloat), text: (el.innerText || "").trim().slice(0, 40) }); };
+  const mark = (el, cls) => { const cs = getComputedStyle(el); marks.push({ cls, at: where(el), tag: el.tagName, keys: [...el.style].join(","), pad: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map(parseFloat), text: (el.innerText || "").trim().slice(0, 40) }); };
   const set = (b, st) => { if (!opts.dry) Object.entries(st).forEach(([k, v]) => b.style.setProperty(k, v, "important")); };
   const clear = c => !c || c === "transparent" || /rgba\(.*, 0\)$/.test(c);
   const vw = innerWidth;

@@ -13,7 +13,7 @@ const PROTECTED = /LogAscent|TripReport\.jsx|TodayTab|NextClimbCard|DbAreaBrowse
 const want = new Map(); // file -> Map("line:col" -> { cls:Set, screens:Set, text })
 for (const [screen, m] of Object.entries(marks)) {
   if (ONLY && !ONLY.includes(screen)) continue; if (m.look === "keep") continue;
-  for (const k of m.marks) { if (!k.at || k.cls === "panel" || k.cls === "wrap" || k.cls === "label") continue; const [f, l, c] = k.at; if (PROTECTED.test(f) || SKIP.some(s => f.includes(s)) || /node_modules/.test(f)) continue; const by = want.get(f) || want.set(f, new Map()).get(f); const key = l + ":" + c; const e = by.get(key) || by.set(key, { cls: new Set(), screens: new Set(), text: k.text }).get(key); e.cls.add(k.cls === "quiet" && m.look !== "b" ? "open" : k.cls); e.screens.add(screen); }
+  for (const k of m.marks) { if (!k.at || k.cls === "panel" || k.cls === "wrap" || k.cls === "label") continue; const [f, l, c] = k.at; if (PROTECTED.test(f) || SKIP.some(s => f.includes(s)) || /node_modules/.test(f)) continue; const by = want.get(f) || want.set(f, new Map()).get(f); const key = l + ":" + c; const e = by.get(key) || by.set(key, { cls: new Set(), screens: new Set(), text: k.text, tag: k.tag, keys: k.keys || "" }).get(key); e.cls.add(k.cls === "quiet" && m.look !== "b" ? "open" : k.cls); e.screens.add(screen); }
 }
 const plainEdge = v => /^(`1px (solid|dashed) \$\{C\.(border|borderLight|divider)\}`|"1px (solid|dashed) "\s*\+\s*C\.(border|borderLight|divider))$/.test(v.trim()) || /^"?none"?$/.test(v.trim());
 const plainFill = v => /^C\.(card|surface|raised|cardAlt|bgAlt|panel|surfaceAlt)$/.test(v.trim()) || /^"(none|transparent)"$/.test(v.trim());
@@ -27,8 +27,24 @@ let done = 0, held = 0;
 for (const [file, by] of want) {
   let src; try { src = readFileSync(file, "utf8"); } catch { console.log("HOLD  no such file", file); continue; }
   let ast; try { ast = parse(src, { sourceType: "module", plugins: ["jsx", ...(/\.tsx?$/.test(file) ? ["typescript"] : [])], errorRecovery: true }); } catch (e) { console.log("HOLD  cannot parse", file, e.message); continue; }
-  const found = new Map(); // key -> JSXOpeningElement
-  (function walk(n) { if (!n || typeof n.type !== "string") return; if (n.type === "JSXOpeningElement") { const k = n.loc.start.line + ":" + (n.loc.start.column + 1); if (by.has(k)) found.set(k, n); const k0 = n.loc.start.line + ":" + n.loc.start.column; if (by.has(k0) && !found.has(k0)) found.set(k0, n); } for (const key in n) { if (key === "loc") continue; const v = n[key]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") walk(v); } })(ast.program);
+  // The dev server's line numbers run a fixed number of lines ahead of the file on disk (the same shift for every element
+  // of a file), so the shift is worked out here: the one that puts the most marks on an element at their own column.
+  const els = []; (function walk(n) { if (!n || typeof n.type !== "string") return; if (n.type === "JSXOpeningElement") els.push(n); for (const key in n) { if (key === "loc") continue; const v = n[key]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") walk(v); } })(ast.program);
+  // The dev server's positions are not the file's: its lines run SHIFT ahead, and on a long line its column runs ahead by
+  // however much the code before it grew. So an element is found on its line by its tag and by which style properties
+  // the drawn element carries, and the nearest column settles a tie.
+  const SHIFT = +(process.env.SHIFT || 19), kebab = k => k.replace(/[A-Z]/g, m => "-" + m.toLowerCase());
+  const LONG = { padding: ["padding-top", "padding-right", "padding-bottom", "padding-left"], margin: ["margin-top", "margin-right", "margin-bottom", "margin-left"], border: ["border-top-width", "border-top-style", "border-top-color"], background: ["background-color", "background-image"], borderRadius: ["border-top-left-radius"], overflow: ["overflow-x"], gap: ["row-gap"], flex: ["flex-grow"], inset: ["top"], borderBottom: ["border-bottom-width"], borderTop: ["border-top-width"] };
+  const keysOf = n => { const st = n.attributes.find(a => a.type === "JSXAttribute" && a.name.name === "style"), o = st && st.value && st.value.expression; if (!o || o.type !== "ObjectExpression") return null; return o.properties.filter(p => p.type === "ObjectProperty" && !p.computed).map(p => p.key.name || p.key.value); };
+  const found = new Map();
+  for (const [key, e] of by) {
+    const [l, c] = key.split(":").map(Number), drawn = new Set(e.keys.split(",").filter(Boolean));
+    const cands = els.filter(n => n.loc.start.line === l - SHIFT && n.name.type === "JSXIdentifier" && n.name.name.toUpperCase() === e.tag && n.loc.start.column <= c + 1);
+    let best = null, bs = -1;
+    for (const n of cands) { const ks = keysOf(n); let sc = 0.5; if (ks && drawn.size) { const hit = ks.filter(k => drawn.has(kebab(k)) || (LONG[k] || []).some(x => drawn.has(x))).length; sc = hit / Math.max(ks.length, 1) - Math.abs(ks.length - hit) * 0.02; } sc -= (c - n.loc.start.column) / 1e6; if (sc > bs) { bs = sc; best = n; } }
+    if (best && (bs > 0.6 || cands.length === 1)) found.set(key, best);
+  }
+  if (found.size < by.size) console.log(`      ${file}: ${found.size} of ${by.size} marks placed`);
   const edits = []; let needFont = false;
   for (const [key, e] of by) {
     const el = found.get(key), cls = [...e.cls].join("+"), tag = `${file}:${key} [${cls}] (${[...e.screens].join(",")}) "${e.text.replace(/\n/g, " ")}"`;

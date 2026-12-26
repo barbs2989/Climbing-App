@@ -70,7 +70,7 @@ const text = () => page.evaluate(() => document.body.innerText);
 const until = async (re, ms = 30000) => { const t = Date.now(); while (Date.now() - t < ms) { if (re.test(await text())) return true; await page.waitForTimeout(250); } return false; };
 const snap = async name => { const html = await page.evaluate(() => { const d = document.documentElement.cloneNode(true); d.querySelectorAll("script,link[rel=modulepreload],link[rel=manifest],#cm-boot,#cm-splash,vite-error-overlay").forEach(n => n.remove()); const b = document.createElement("base"); b.href = "https://barbs2989.github.io/Climbing-App/"; d.querySelector("head").prepend(b); return "<!DOCTYPE html>" + d.outerHTML; }); writeFileSync(`${DIR}/${name}.html`, html); };
 // tall: grow the window to the page's height so one picture holds the whole screen. A pop-up is fixed to the window, so it is photographed as the phone shows it.
-const shot = async (name, tall = true) => { await page.waitForTimeout(1200); const vp = page.viewportSize(); if (tall) { const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, ...[...document.querySelectorAll("#appscroll,[role=dialog]")].map(n => n.scrollHeight + 140))); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 9000) }); await page.waitForTimeout(900); } } await page.screenshot({ path: `${DIR}/${name}.png` }); await snap(name); if (LOOKS[name]) { await page.addScriptTag({ content: RESTYLE }); marks[name] = { look: LOOKS[name], marks: await page.evaluate(l => window.__restyle(l === "keep" ? "a" : l, { dry: true }), LOOKS[name]) }; } await page.setViewportSize(vp); log("shot ", name); };
+const shot = async (name, tall = true) => { await page.waitForTimeout(1200); const vp = page.viewportSize(); if (tall) { const h = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, ...[...document.querySelectorAll("#appscroll,[role=dialog]")].map(n => n.scrollHeight + 140))); if (h > vp.height) { await page.setViewportSize({ width: vp.width, height: Math.min(h + 90, 9000) }); await page.waitForTimeout(900); } } await page.screenshot({ path: `${DIR}/${name}.png` }); await snap(name); const pop = /^pop-/.test(name); if (LOOKS[name] || pop) { await page.addScriptTag({ content: RESTYLE }); marks[name] = { look: pop ? "a" : LOOKS[name], marks: await page.evaluate(([l, pop]) => window.__restyle(l === "keep" ? "a" : l, pop ? { dry: true, root: "dialog" } : { dry: true }), [pop ? "a" : LOOKS[name], pop]) }; } await page.setViewportSize(vp); log("shot ", name); };
 try {
   for (let i = 0; i < 240; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } await new Promise(r => setTimeout(r, 500)); }
   browser = await chromium.launch({ channel: "chrome", headless: true, timeout: 60000 });
@@ -144,6 +144,70 @@ try {
     for (let i = 1; i < tabs.length; i++) { const nm = tabs[i].trim().split("\n")[0].toLowerCase().replace(/[^a-z]+/g, ""); if (!["plan", "conditions", "safety"].includes(nm)) continue; await page.locator("[data-cm-route-tabs] button").nth(i).click(); await page.waitForTimeout(3500); await shot("route2-" + nm); }
   });
   await step("log", async () => { await go("?route=r1"); await until(/Godzilla/); await page.waitForTimeout(2500); await page.getByRole("button", { name: /^Log/ }).first().click(); await page.waitForTimeout(2500); await shot("log-a-climb"); });
+
+  // ---- POP-UPS AND SHEETS (second pass, 2026-12-26): each is opened from a fresh load and photographed with the reader
+  // pointed at the pop-up alone. tap() takes the LAST visible match, which is the one on the top layer.
+  const tap = async (re, ms = 9000) => { const t = Date.now(); for (;;) { for (const loc of [page.getByRole("button", { name: re }), page.getByRole("link", { name: re }), page.getByText(re)]) { const n = await loc.count(); for (let i = n - 1; i >= 0; i--) if (await loc.nth(i).isVisible().catch(() => false)) { await loc.nth(i).click({ timeout: 5000 }); await page.waitForTimeout(900); return; } } if (Date.now() - t > ms) throw new Error("nothing to tap for " + re + " | buttons: " + (await page.evaluate(() => [...document.querySelectorAll("button,[role=button]")].filter(b => b.offsetParent).map(b => (b.getAttribute("aria-label") || b.innerText || "").trim().split("\n")[0].slice(0, 34)).filter(Boolean).slice(-70).join(" ; ")))); await page.waitForTimeout(400); } };
+  const rtab = async w => { await page.locator("[data-cm-route-tabs] button", { hasText: w }).first().click(); await page.waitForTimeout(2500); };
+  const route = async (r = "r1", w) => { await go("?route=" + r); await until(/Log|Save/, 60000); for (let i = 0; i < 120 && /Loading climb/.test(await text()); i++) await page.waitForTimeout(500); await page.waitForTimeout(2000); if (w) await rtab(w); };
+  const pop = (name, start, ...taps) => step("pop-" + name, async () => { await start(); for (const t of taps) await tap(t); await page.waitForTimeout(1200); await shot("pop-" + name); });
+  const friends = async () => { await menu(/^Friends/); await until(/River|Find more friends/); }, groups = async () => { await menu(/^Groups/); await until(/Create group|Start a group|Discover/); };
+  const areaPg = async () => { await go("?area=wa"); await until(/Index Town Walls/); await page.waitForTimeout(3500); }, wash = async () => { await bar("Climbs"); await until(/Washington/); await tap(/^Washington/); await page.waitForTimeout(2500); };
+  await pop("settings-privacy", () => menu(/^Settings/), /^Privacy & safety/);
+  await pop("settings-notifs", () => menu(/^Settings/), /^Notifications$/);
+  await pop("settings-data", () => menu(/^Settings/), /^Your data & account/);
+  await pop("settings-legal", () => menu(/^Settings/), /^Legal & help/);
+  await pop("blocked", () => menu(/^Settings/), /^Privacy & safety/, /Blocked climbers/);
+  await pop("your-conditions", () => menu(/^Your conditions/));
+  await pop("share-profile", () => menu(null), /Share profile/);
+  await pop("contributions", () => menu(/^Your contributions/));
+  await pop("listed-areas", () => menu(/^Listed areas/));
+  await pop("add-climb", () => menu(/^Add a climb/));
+  await pop("edit-profile", () => bar("Profile"), /^Edit profile/);
+  await pop("calendar", () => menu(/^Calendar/));
+  await pop("manage-areas", () => bar("Climbs"), /Manage areas/);
+  await pop("messages", () => go(""), /^Messages/);
+  await pop("route-share", () => route(), /Share this climb/);
+  await pop("contribute", () => route(), /^Contribute/);
+  await pop("flag", () => route(), /^Contribute/, /^Flag/);
+  await pop("wrong-place", () => route(), /^Wrong place/);
+  await pop("sun", () => route("r1", "Conditions"), /sun correction|Add your sun report/);
+  await pop("skill-guide", () => route("r3", "Find"), /^Guide:/);
+  await pop("trip-report", () => route("r1", "Reports"), /River Walker/);
+  await pop("trip-report-share", () => route("r1", "Reports"), /River Walker/, /Share trip report/);
+  await pop("start-crew", () => route("r1", "Find"), /^Start a crew/);
+  await pop("area-suggest", areaPg, /Suggest an edit/);
+  await pop("area-warning", areaPg, /Raise a warning|Raise an access/);
+  await pop("wall-order", areaPg, /Add the wall order|Suggest a different order/);
+  await pop("add-area", wash, /Add an area to Washington/);
+  await pop("area-tree", wash, /Area tree of/);
+  await pop("new-list", () => bar("Logbook"), /Create custom list/);
+  await pop("share-list", () => bar("Logbook"), /^Share Index weekend|^Share…/);
+  await pop("challenges-all", () => bar("Logbook"), /^Challenges/, /Browse all/);
+  await pop("rank-breakdown", async () => { await bar("Ranks"); await page.waitForTimeout(3500); }, /^How .+ got/);
+  await pop("vouches-given", () => bar("Profile"), /^Vouches/, /Vouches you.ve given/);
+  await pop("resume", () => bar("Profile"), /climbing résumé/);
+  await pop("report-vouch", () => bar("Profile"), /^Vouches/, /Report the vouch/);
+  await pop("give-vouch", friends, /Morgan Hill/, /^Vouch for Morgan/);
+  await pop("friends-all", friends, /See all friends/);
+  await pop("report-climber", friends, /River Walker/, /^Report$/);
+  await pop("crew-invite", friends, /Morgan Hill/, /^Invite to crew/);
+  await pop("group-create", groups, /Create group/);
+  await pop("group-invite", groups, /Index Dawn Patrol/, /^\+ Invite/);
+  await pop("group-report", groups, /Index Dawn Patrol/, /^About/, /Report this group/);
+  await pop("group-settings", groups, /Cascade Alpine Starts/, /^About/, /Group settings/);
+  await pop("event", groups, /^Events/, /Lower Wall laps/);
+  await pop("event-form", groups, /Cascade Alpine Starts/, /^Events/, /Create event/);
+  await pop("remove-member", groups, /Cascade Alpine Starts/, /^Members/, /^Remove River/);
+  // ---- WEBSITE WIDTH: the same screens at 1440px, pictures only (the boxes are the phone's own components).
+  if (!ONLY || ONLY.includes("wide")) {
+    await page.setViewportSize({ width: 1440, height: 900 }); const wide = (name, fn) => step("wide-" + name, async () => { await fn(); await page.waitForTimeout(1500); await page.screenshot({ path: `${DIR}/wide-${name}.png`, fullPage: true }); log("shot ", "wide-" + name); });
+    await wide("home", () => go("")); await wide("route", () => route()); await wide("route-plan", () => route("r3", "Plan")); await wide("area", areaPg);
+    await wide("crews", async () => { await go(""); await tap(/^Crews$/); }); await wide("logbook", async () => { await go(""); await tap(/^Logbook$/); }); await wide("profile", async () => { await go(""); await tap(/^Profile$/); });
+    await wide("settings", async () => { await go(""); await tap(/menu/i); await tap(/^Settings/); }); await wide("settings-privacy", async () => { await go(""); await tap(/menu/i); await tap(/^Settings/); await tap(/^Privacy & safety/); });
+    await wide("edit-profile", async () => { await go(""); await tap(/^Profile$/); await tap(/^Edit profile/); }); await wide("contribute", async () => { await route(); await tap(/^Contribute/); }); await wide("draw-approach", async () => { await route(); await tap(/^Draw approach/); });
+    await page.setViewportSize({ width: 390, height: 844 });
+  }
   await ctx.close();
 } catch (e) { bad++; log("threw", e.message.slice(0, 400)); }
 finally { if (browser) await browser.close().catch(() => {}); server.kill(); }
