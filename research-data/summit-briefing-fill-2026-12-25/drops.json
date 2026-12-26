@@ -53,5 +53,24 @@
    "dist_km"
   ],
   "why": "measured from a different trailhead than our page uses"
+ },
+ "mt_reynolds_mountain_southwestern_talus_slope": {
+  "fields": [
+   "gain_ft"
+  ],
+  "why": "the source describes a talus scramble, our row is a 5.9+ climb"
+ },
+ "nh_mount_monadnock_white_cross_trail": {
+  "fields": [
+   "gain_ft"
+  ],
+  "why": "rounded figure from a page that does not name the trailhead"
+ },
+ "co_uncompahgre_peak_matterhorn_creek": {
+  "fields": [
+   "gain_ft",
+   "dist_km"
+  ],
+  "why": "one app's figure that contradicts its own text"
  }
 }
