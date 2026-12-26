@@ -61,12 +61,22 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   `LogAscent` also offers *Add topo photo* (signed in, DB on): the climber draws the route line with the route page's
   `TopoDrawer` (lazy import from `RouteDetail.jsx`, which re-exports it from `src/components/TopoDrawer.tsx`) and on save App's `addLogTopo` files the photo under the climb
   (`uploadTopoPhoto`, `topos.route_id`, 0364) and the line on the route (`submitTopoLine`), so it reaches that climb's Photos tab for everyone, and no other climb's.
+- **Among climbs with the same name, yours come first** (owner, 2026-12-25: "I search for Northeast buttress, but that route on Mount
+  Goode doesn't show up"). It did show, 19th of 40: about thirty climbs are called Northeast Buttress, all an exact match, and they
+  were listed in the order the database returned them, under three rows kept for crags named Northeast Buttress in other states.
+  `searchRoutesFor` (`lib/db-search.js`) now orders equal matches by the climber's home state, then our star rating; asks for the
+  climbs of that name in the home states outright (six typed letters or more), so a name with 400 matches cannot leave theirs
+  unfetched; cuts its name leg best-rated first; and puts an exact name at home above a namesake crag elsewhere. No score changed.
+  Mount Goode's is now first for a Washington climber and fourth for a climber with no home state. Replay: `node scripts/oneoff/replay-route-search.mjs --lim=40 "northeast buttress"`.
 - **Where you camped (0358)**: on a route where `campingGate(route)` is true, `LogAscent`'s *Getting there* asks *Nights out*
   (`cond.nights`, a STRING so a day trip "0" survives the save filter → `climb_logs.nights_out`) and *Where did you camp?*
   (`cond.camps`, the camps in the order slept in → `climb_logs.camp_names text[]`). The chips are the route's own CAMPING & BIVY
   list (`campSites`, from `lib/camps.js`, re-exported by `RouteDetail.jsx`); *Somewhere else* types a name. `TripReport` shows it under Getting there
   and `ReportStats` as a chip (`campSummary`/`campLabel` in core). Model: Peakbagger's ascent form asks "nights camped", WTA's
   trip reports tag day hike / overnight / multi-night; neither lets you pick the camp, which is what lets the route page count it.
+  **Audited 2026-12-25** (`npm run audit:log-camp-choices`): the chips and the Planner's list are one function, so they cannot differ;
+  845 of the 951 routes that ask have camps to pick, six lists that named one camp twice were fixed, and nine multi-day routes
+  have no list (research found none), where the form asks for the camp's name.
 - **A log is kept on the device until the account has it** (audit, 2026-12-25; Mountain Project's app also takes ticks offline and sends them later). `syncLogToDb` writes every signed-in save to `lib/unsentLogs.js` (IndexedDB `climbmatch-unsent`, one record per row, per account, photos as bytes) before sending, and drops it on success. `lib/useUnsentLogs.js` puts what is left back in the logbook on load and sends it at once, when the signal returns, when the app is reopened, and once a minute; it waits while the log form is open. Completed marks such a climb *Not in your account yet* (`_unsent`). The row's id is made on the device (`newRowId`), so a save that timed out here but landed there is updated on the retry (`createClimbLog`, 23505), never logged twice. An answer the database refuses (`isRefusal`) is not re-sent until edited. A date that is blank or in the future keeps the log's last good day, and a number outside `lib/logLimits.js` is left out, each with a line saying so. **Known gaps:** if the log saves but one of its photos does not, the photo is retried only while the app stays open; and a kept edit is sent over a newer edit made on another device.
 - **A logged climb and a trip report are ONE `climb_logs` row** (reviewed 2026-10-21). The difference is how much the climber filled in and which way they answered *DID YOU CLIMB IT?*:
   - A tick (the form's first screen) = a climb with a style, a date and maybe stars. A fuller log = the same row with the card's answers and the sections filled in; its write-up box (`notes`) is what makes it read as a trip report, and `TripReport` is how any row opens.
