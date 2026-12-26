@@ -556,7 +556,7 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
    (`setCrewGearCount`, RPC `set_crew_gear_count`, `crew_members.gear_counts`); several climbers can bring one item and the counts add up, so "Quickdraws · 12 wanted" is
    covered only at 12. The list is only what the crew typed: nothing is drawn from the route or the members' profiles, and the card suggests no gear.
 4. **Messaging**: `sendCrewMessage`/`fetchOlderCrewMessages`, `sendDirectMessage`/`fetchMyDirectMessages`, read markers via `markCrewRead`/`fetchCrewLastReads`/`markDmThreadRead`.
-5. **Pinned states** follow the account (0187; Home's card says so only to a guest, in one line — the signed-in explainer sentence was removed 2026-11-18): `pinnedStates` state in `App`, saved by `savePinnedStates` (`profiles.pinned_states`). Offline downloads stay on the device
+5. **Pinned states** follow the account (0187; Home's card says so only to a guest, in one line — the signed-in explainer sentence was removed 2026-11-18): `pinnedStates` state in `lib/useOfflineStates.js` (a hook `App` calls; it left `App` on 2026-12-26 with the download handlers, unchanged), saved by `savePinnedStates` (`profiles.pinned_states`). Offline downloads stay on the device
    (`downloadedStates`, `dlLoaded`, `lib/offline.js`: `downloadStateOffline`, `removeStateOffline`, `packRouteOffline`).
    Home's pinned card (`TodayTab`) lists the pins A to Z, one row each: the name on the left, and on the right the
    device copy's age from `dlTimes` ("Last updated 3h ago") with an Update button (`updateState`), or Download for a pin
@@ -605,7 +605,8 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
 ## 3. Files
 | File | Key symbols |
 |---|---|
-| `ClimbMatch.jsx` | the state behind `today`/`crew`/`logbook` (each tab body is a component since PR61, below), `logbookTab`, `crewView`, `pinnedStates`, `givenVouches`, `activeCrews`, setup `gaps`, `alertsOpen`, `renderObjectives`, `mergedNotifs`, `markAllNotifsSeen`, `_actionNotifs` |
+| `ClimbMatch.jsx` | the state behind `today`/`crew`/`logbook` (each tab body is a component since PR61, below), `logbookTab`, `crewView`, `givenVouches`, `activeCrews`, setup `gaps`, `alertsOpen`, `renderObjectives`, `mergedNotifs`, `markAllNotifsSeen`, `_actionNotifs` |
+| `lib/useOfflineStates.js` | `useOfflineStates`, the hook `App` calls for the states kept offline: `downloadedStates`, `pinnedStates`, `pinsFor`, `dlLoaded`, `downloadState`, `updateAllStates`, `removeState`, `pinState`, `setAccountPins` |
 | `src/components/TodayTab.tsx` | `TodayTab`, the Home tab body (lifted from App, PR61) |
 | `src/components/SendMoment.tsx` | `SendMoment`, the card a newly logged send shows in place of the *Logged* band |
 | `src/components/SummitMoment.tsx` | `SummitMoment`, the screen a newly logged summit shows before *How was it?* |

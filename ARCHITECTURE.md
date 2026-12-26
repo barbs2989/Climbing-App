@@ -10,7 +10,7 @@ client store for UI state (no Zustand; one app-wide React Context, for auth only
 | Home | What lives there | Who reads it | How a component gets it |
 |---|---|---|---|
 | **1. The react-query cache** (`QueryClientProvider` in `main.jsx`) | Everything the database holds: profile, crews, messages, logs, connections, groups, vouches, routes, areas, contributions, comments, trip reports, verification, trust counts | 112 `useQuery` call sites across `ClimbMatch.jsx`, `RouteDetail.jsx`, `ClimbMatchCore.jsx` and `lib/` | Calls the hook from `lib/db.js` **where it needs the data** — no props. A write calls `invalidateQueries` (11 sites) and every reader refreshes |
-| **2. `App`'s `useState`** (`ClimbMatch.jsx`, `export default function App`) | 248 hooks of session/UI state: which tab, which route, which modal is open, form drafts, optimistic local copies, settings | Mostly the screen branch that renders inside `App` itself | Inline JSX inside `App` closes over it directly; extracted components receive it as props |
+| **2. `App`'s `useState`** (`ClimbMatch.jsx`, `export default function App`) | about 300 hooks (248 when first measured) of session/UI state: which tab, which route, which modal is open, form drafts, optimistic local copies, settings | Mostly the screen branch that renders inside `App` itself | Inline JSX inside `App` closes over it directly; extracted components receive it as props |
 | **1b. `AuthContext`** (`AuthProvider` in `main.jsx`, `src/AuthContext.tsx`) | Who is signed in: the Supabase `session` (undefined until read, null signed out), `user`, `loading`, `login`/`logout` | `App`, the route page's topo and photo panels, the three guide screens | `useSession()` or `useAuth()`. ONE `onAuthStateChange` subscription for the whole app (each caller used to open its own) |
 | **3. Module globals in `ClimbMatchCore.jsx`** | `ME`, `UNITS`, `DLOCALE`, `RESPONSE_RATES`, `DB_UID`, toast/celebration timers | Any helper or component, without props | Read the import. `App` writes them through the `__set_*` shims (ESM bindings are read-only) |
 
@@ -37,12 +37,48 @@ group it belongs to, as a `useState` in `App`, per CLAUDE.md's "add a `useState`
 - **Crews and messages** — `crews`, `openCrewId`, `crewMsgs`, `crewUnread`, `dmUnread`, `msgs`, `chatWith`, `chatCrew`, `crewJoinReqs`, `crewTyping`, `safetyCrew`, `floatFocus`, `msgPaging`, `crewMsgMore`, `dmMore`
 - **Groups and events** — `joinedGroups`, `createdGroups`, `openGroupId`, `groupPosts`, `groupMembers`, `groupMods`, `events`, `openEvent`, and their `group*` / `event*` drafts
 - **Settings and privacy** — `units`, `dateFmt`, `notifPrefs`, `profileVis`, `showOnRanks`, `showRealName`, `showOnline`, `locPrecise`, `mutualsVisible`, `visibleWhileBrowsing`, `msgFrom`, `crewInviteFrom`, `resumePublic`
-- **Offline packs** — `offline`, `downloadedStates`, `pinnedStates`, `pinsFor`, `dlLoaded`, `dlBusy`, `dlTimes`, `packBusy`, `packProg`
+- **Offline states** — moved out of `App` on 2026-12-26: `lib/useOfflineStates.js` owns `downloadedStates`, `pinnedStates`, `pinsFor`, `dlLoaded`, `dlBusy`, `dlAll`, `dlTimes` and their handlers (see "State that has left `App`" below)
 - **Overlays** (≈80 booleans and targets) — every `…Open`, `…Modal`, `…For`, `…Target`, `…Busy` flag: `menuOpen`, `settingsOpen`, `logModal`, `contribOpen`, `addRouteOpen`, `reportUser`, `appealTarget`, …
 - **Feedback** — `toast`, `celebrate`
 
 Most of these are read by exactly one screen. That is why they live in `App` and not in a store:
 a store would give each of them a second address without giving any of them a second reader.
+
+## State that has left `App` for a hook of its own
+
+`App` is one function of about 300 pieces of state and 270 handlers. A piece of it can move out when it is a
+**closed cluster**: state, the effects that keep it in step and the handlers that change it, which between them
+read almost nothing else of `App`'s. Such a cluster becomes one file, `lib/use<Thing>.js`, with one
+`export default function use<Thing>(o)`, called once in `App`, which hands it the few values it needs and takes
+back the values and handlers the screens use. No screen changes.
+
+| Hook | Owns | Handed | Returns |
+|---|---|---|---|
+| `lib/useOfflineStates.js` (2026-12-26) | the states on this device and the states pinned to the account, the one queue every write to the offline store goes through, the once-a-session refresh, the download of a state pinned on another device, the one-time seed | `uid`, `dbStateByName`, `regionWords`, `showToast`, `save` | `downloadedStates`, `pinnedStates`, `pinsFor`, `myPins`, `dlLoaded`, `dlBusy`, `dlAll`, `dlTimes`, `downloadState`, `updateState`, `updateAllStates`, `removeState`, `pinState`, `setAccountPins` |
+
+**Choose the next one by measurement, not by name.** `npm run measure:app-seams -- --seed '<regex of state names>'
+--shared showToast,save,uid` prints the cluster around those names: what it would be handed, what the rest of `App`
+reads from it, and its *border*, the handlers that read the cluster **and** other state. A border of a handful is a
+clean slice. Measured 2026-12-26: ratings and hazard votes (6), push permission (6), the policy prompt (6), comments
+(9) and itineraries (3) are clean; friends (43), groups (37) and crews (69) are not, because their handlers each
+reach into three or four other domains. Those need their borders cut down first (a handler that touches crews, chat
+and notifications is three handlers), which is a decision per handler, not a mechanical move.
+
+**The rules a move follows** (each was learned on the first one):
+
+- **Call the hook above the first line that reads its result while `App` renders**, and below everything it is
+  handed. A dependency list (`[uid, setAccountPins]`) is read at render time, so an effect far above the call
+  counts. The tool prints that line. `showToast` and `save` were moved up to line 262 for this: every hook is
+  handed them.
+- **A function the hook returns for an effect to call is wrapped in `useCallback`**, or lint (rightly) wants it in
+  the effect's dependency list and the effect then runs on every render.
+- **Register the file in `MOVED["ClimbMatch.jsx"]`** (`scripts/lib/guard-sources.mjs`): one `export default
+  function`, every import on one line. The guards then still read it as `App`'s text.
+- **Compare every text-reading guard before and after**, not only pass or fail: a guard that reads `ClimbMatch.jsx`
+  raw keeps passing while it reads none of the moved code. Two did on the first move (`check:save-helper` counted
+  two fewer hand-written failure messages; `check:offline-claims` matched a toast by its exact spacing).
+- **The hook file is written to be read**: one statement per line, a comment saying why, not the dense one-line
+  style of the three app files. The strings a climber sees stay byte for byte the same.
 
 ## Prop drilling: measured, and where it is
 
