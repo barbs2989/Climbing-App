@@ -1,0 +1,370 @@
+{
+ "co_camp_bird_road_bird_brain_boulevard": {
+  "area": "co_camp_bird_road",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105747894"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105747894": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_camp_bird_road_bird_brain_boulevard.txt"
+   },
+   "changed": "Text gives the way to the base as rappels on doubled-up ropes, with no single-rope option. descent_text left out for the same reason."
+  }
+ },
+ "co_empire_of_the_air": {
+  "area": "co_ra",
+  "set": {
+   "rappels": "None. Walk off, heading northeast.",
+   "descent_text": "From the top, a walk-off leads northeast. The double-bolt anchors at the tops of the lower pitches also give a way down by rappel with a 60 m rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/105757252"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105757252": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_empire_of_the_air.txt"
+   },
+   "changed": "Walk-off is the first way given; the rappel alternative and rope length are from the text. The 50 m four-pitch option is left out."
+  }
+ },
+ "co_hessie_hessie_chimney": {
+  "area": "co_hessie",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105747572"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105747572": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_hessie_hessie_chimney.txt"
+   },
+   "changed": "Text says the rappels take a pair of ropes; no single-rope option. descent_text left out."
+  }
+ },
+ "co_sun_king_2": {
+  "area": "co_bookend_the",
+  "set": {
+   "descent_text": "Come down from the top in two single-rope rappels. From the anchor at the top of the first pitch, a 60 m rope reaches the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105756367"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105756367": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_sun_king_2.txt"
+   },
+   "changed": "Rappels already set; descent_text from the same text."
+  }
+ },
+ "co_uptown_toodeloo": {
+  "area": "co_poe_buttress",
+  "set": {
+   "descent_text": "From the top, make three single-rope rappels down the neighbouring route Off Your Rocker."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106079618"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106079618": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_uptown_toodeloo.txt"
+   },
+   "changed": "Single-rope way down stated in the text. rappels left out because it uses another route's rappels and gives no lengths."
+  }
+ },
+ "mt_cornlier_ridge_first_3_pitches": {
+  "area": "mt_cornlier_ridge",
+  "set": {
+   "rappels": "Rappel back down the route from the notch anchor at the top of the third pitch; a single 70 m rope works.",
+   "descent_text": "From the bolted anchor in the notch on the ridge, head back down the line you climbed; a single 70 m rope is all it takes. Continuing along the ridge instead adds plenty of further climbing."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/107709650"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107709650": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_cornlier_ridge_first_3_pitches.txt"
+   },
+   "changed": "Text says to go down the route and that one 70 m rope works; rappelling is read from the rope statement."
+  }
+ },
+ "mt_pomp_buttress_pomp_s_romp": {
+  "area": "mt_pomp_buttress",
+  "set": {
+   "descent_text": "From the top, either walk off or rappel by way of the intermediate anchor, where a 60 m rope only just gets you to the ground. On foot, pass the first pitch by heading round it on skier's right."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/127002661"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/127002661": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_pomp_buttress_pomp_s_romp.txt"
+   },
+   "changed": "Rappels already set; descent_text from the descent sentences."
+  }
+ },
+ "mt_sphinx_helmet_area_styrofoam_boots_aka_sphinxinated": {
+  "area": "mt_sphinx_helmet_area",
+  "set": {
+   "rappels": "None. Walk off by the summit or the large bowl on skier's right, taking the trail that branches right toward the ascent ridge and saddle."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/125369386"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/125369386": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/mt_sphinx_helmet_area_styrofoam_boots_aka_sphinxinated.txt"
+   },
+   "changed": "Normal descent is on foot. The possible retreat rappels when the last pitch is unclimbable are a bail and are not written."
+  }
+ },
+ "nc_doughton_park_ice_big_daddy": {
+  "area": "nc_doughton_park_ice",
+  "set": {
+   "rappels": "None. Hiking to climber's right and back to the road is probably the quickest way down.",
+   "descent_text": "After topping out, hiking off to climber's right to regain the road is likely the quickest option."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108603455"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108603455": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nc_doughton_park_ice_big_daddy.txt"
+   },
+   "changed": "Walk-off, hedged as the text hedges it."
+  }
+ },
+ "nh_black_dike": {
+  "area": "nh_cannon_ice_climbs",
+  "set": {
+   "rappels": "None. Once on top, a well-used trail leads up and left through the woods.",
+   "descent_text": "Above the cliff, go up and left into the trees on a well-used path, the same way down as for the Whitney Gilman Ridge. It does not return to the base, so carry your packs up the climb."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105890633"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105890633": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_black_dike.txt"
+   },
+   "changed": "Walk-off from the text, including that it does not pass the base."
+  }
+ },
+ "nh_jacobs_ladder": {
+  "area": "nh_inferno_atlantis_area",
+  "set": {
+   "rappels": "With one rope, rappel a pitch at a time to the ground.",
+   "descent_text": "From the two-bolt anchor at the top, rappel pitch by pitch to the ground on a single rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106735560"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106735560": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nh_jacobs_ladder.txt"
+   },
+   "changed": "Text gives a single-rope way down; the longer-rope alternative is not mentioned."
+  }
+ },
+ "nv_overhanging_hangover": {
+  "area": "nv_black_velvet_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105732587"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105732587": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/nv_overhanging_hangover.txt"
+   },
+   "changed": "Text states a 200 ft rappel with a pair of 60 m ropes and is unsure of any single-rope option. descent_text left out."
+  }
+ },
+ "on_bancroft_eagle_s_nest_migizi_wazoson": {
+  "area": "on_bancroft_eagle_s_nest",
+  "set": {
+   "descent_text": "From the top you can hike left and go down the steep gully, which has a fixed rope."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/122680675"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/122680675": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/on_bancroft_eagle_s_nest_migizi_wazoson.txt"
+   },
+   "changed": "Rappels already set. Only the walking alternative is written, since the rappel lengths and rope need are not given."
+  }
+ },
+ "or_first_kiss": {
+  "area": "or_t_kiss_of_the_lepers_buttress",
+  "set": {
+   "rappels": "None. Scramble to the summit, down-climb carefully to a notch and follow a faint path to the hikers' trail.",
+   "descent_text": "Walk off: a short scramble from the last anchors gains the summit, where an exposed, careful down-climb leads to a notch. A faint climbers' path there joins the hiking trail off the mesa. Rappelling this wandering line is not advised."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105852652"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105852652": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/or_first_kiss.txt"
+   },
+   "changed": "Walk-off from the descent section."
+  }
+ },
+ "sd_carl_s_bad_caverns": {
+  "area": "sd_weather_watchers_wall",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107246890"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107246890": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/sd_carl_s_bad_caverns.txt"
+   },
+   "changed": "Text says descent is a rappel needing a pair of ropes from the second-pitch anchors. descent_text left out."
+  }
+ },
+ "ut_ad_astra_per_aspera": {
+  "area": "ut_willard",
+  "set": {
+   "rappels": "Rappel the route; a single 70 m rope handles it easily.",
+   "descent_text": "Get back down by rappelling the line of the climb, which goes easily on one 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107324893"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107324893": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_ad_astra_per_aspera.txt"
+   },
+   "changed": "Stated in the descent line."
+  }
+ },
+ "ut_crescent_crack_2": {
+  "area": "ut_crescent_crack_buttress",
+  "set": {
+   "rappels": "None. Scramble up and to the right, then walk off down the gully.",
+   "descent_text": "From the top, scramble up and right, then descend the gully on foot."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105740015"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105740015": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_crescent_crack_2.txt"
+   },
+   "changed": "Walk-off from the descent section."
+  }
+ },
+ "ut_regular_route_7": {
+  "area": "ut_cleopatra_s_chair",
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105717904"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105717904": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_regular_route_7.txt"
+   },
+   "changed": "Text requires a pair of 50 m ropes or longer for the descent rappel. descent_text left out."
+  }
+ },
+ "ut_spaceballs": {
+  "area": "ut_tatooine",
+  "set": {
+   "rappels": "A single 70 m rope only barely reaches the ground.",
+   "descent_text": "One 70 m rope gets you back to the ground, with barely anything to spare."
+  },
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/106417540"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106417540": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_spaceballs.txt"
+   },
+   "changed": "Text states one 70 m rope barely reaches; it does not say whether you lower or rappel, so neither is stated."
+  }
+ },
+ "ut_starstruck": {
+  "area": "ut_strone_crag",
+  "set": {
+   "rappels": "With one 60 m rope, two rappels, stopping midway at a hanging stance with two bolts. With one 50 m rope, three rappels, the first to the chain anchor at the top of pitch two.",
+   "descent_text": "Rappel from the top anchors; the higher set makes the rope easier to pull. A 60 m rope gets down in two rappels with a midway hanging stance (carry a quicklink and spare sling in case its slings are worn or gone), while a 50 m rope takes three."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106270196"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106270196": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_starstruck.txt"
+   },
+   "changed": "Single-rope options only; the longer-rope option is not mentioned."
+  }
+ },
+ "ut_the_ace_drizzle_memorial_route": {
+  "area": "ut_peeler_face",
+  "set": {
+   "rappels": "Rappel with one 70 m rope, skipping the station below pitch three and carrying on to pitch one's top. A 60 m rope can be made to work with some trickery.",
+   "descent_text": "Rappel on a single 70 m rope; pass the station below pitch three and continue until you reach the end of pitch one. A 60 m rope will also do with a bit of trickery."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106028468"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106028468": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/ut_the_ace_drizzle_memorial_route.txt"
+   },
+   "changed": "Stated in the descent lines."
+  }
+ },
+ "skip_reasons": {
+  "co_mad_cowboy_disease": "Rappels mentioned with no lengths or rope need.",
+  "co_outer_space": "No descent information.",
+  "co_point_break": "Rappels from the top with no lengths or rope need stated.",
+  "co_super_slab": "No descent information.",
+  "co_superspar": "No descent information.",
+  "co_undertow_2": "No descent from the top; only retreat speculation.",
+  "co_variation_to_hunky_monkey_last_2_pitches_of_only_a_drea": "No descent information.",
+  "co_wigwam_dome_wigwam_dome": "No descent information.",
+  "nh_fun_house": "No descent information; text ends at the tree ledge.",
+  "nh_ten_years_later": "No descent information beyond anchors.",
+  "ny_hans_puss": "Only says to rappel from other routes' bolts; no lengths or rope need.",
+  "ny_quadrophenia_aka_bara_bara": "Rappels with a pair of ropes are offered as possible, not stated as needed; no single-rope information.",
+  "ny_requiem": "No descent information.",
+  "or_lost_world": "Rappels already set; walk-off is named but not described and rappel lengths are not given.",
+  "sd_the_conn_diagonal_variation": "No descent information.",
+  "ut_eye_of_the_newt": "No descent information.",
+  "ut_low_hanging_fruit": "No descent information.",
+  "ut_midnight_rider": "Rappels already set; descent needs a longer rappel setup, so descent_text left out.",
+  "ut_s_crack": "Rappels with a pair of ropes are offered as something you can do, not stated as needed; no single-rope information."
+ }
+}
