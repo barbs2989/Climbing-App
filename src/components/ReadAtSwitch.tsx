@@ -15,7 +15,7 @@ export default function ReadAtSwitch({ sel, onPick, top, mid, label }: ReadAtSwi
   return <div role="group" aria-label={label} style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
     {(["top", "mid"] as const).map(function (k) {
       const on = sel === k;
-      return <button key={k} onClick={function () { onPick(k); }} aria-pressed={on} style={{ minHeight: 44, padding: "8px 12px", borderRadius: 20, border: "1px solid " + (on ? C.blueDim : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{k === "top" ? top : mid}</button>;
+      return <button key={k} onClick={function () { onPick(k); }} aria-pressed={on} style={{ minHeight: 44, padding: "8px 12px", borderRadius: 20, border: "1px solid " + (on ? C.brand : C.border), background: on ? "transparent" : C.surface, color: on ? C.text : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{k === "top" ? top : mid}</button>;
     })}
   </div>;
 }

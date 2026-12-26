@@ -60,7 +60,7 @@ export default function LogMonthStrip({ logs, C, month, onPick }: LogMonthStripP
         const n = m.kinds.length, on = m.key === month, over = n > STRIP_MARKS_MAX;
         const shown = over ? m.kinds.slice(0, STRIP_MARKS_MAX - 1) : m.kinds;
         return <button key={m.key} type="button" disabled={!n} aria-pressed={on} aria-label={m.name + ", " + n + (n === 1 ? " climb" : " climbs")} onClick={() => onPick(on ? null : m.key)}
-          style={{ height: 84, padding: "0 0 8px", background: on ? C.blueBg : "transparent", border: "none", borderTop: "2px solid " + (on ? C.blue : "transparent"), borderRadius: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", gap: 3, cursor: n ? "pointer" : "default", color: on ? C.text : n ? C.textSub : C.textMuted, minWidth: 0 }}>
+          style={{ height: 84, padding: "0 0 8px", background: "transparent", border: "none", borderTop: "2px solid " + (on ? C.brand : "transparent"), borderRadius: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", gap: 3, cursor: n ? "pointer" : "default", color: on ? C.text : n ? C.textSub : C.textMuted, minWidth: 0 }}>
           {over ? <span aria-hidden="true" style={{ fontFamily: FONT_MONO, fontSize: 10, lineHeight: 1, color: C.textSub }}>{n}</span> : null}
           <span aria-hidden="true" style={{ display: "flex", flexDirection: "column-reverse", alignItems: "center", gap: 3 }}>{shown.map((k, i) => <span key={i} style={{ display: "flex" }}>{mark(k, 9)}</span>)}</span>
           <span aria-hidden="true" style={{ fontSize: 11, lineHeight: 1, fontWeight: on ? 700 : 600, marginTop: 2 }}>{m.letter}</span>

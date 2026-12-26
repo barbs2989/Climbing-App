@@ -176,7 +176,7 @@ export default function YearChallenges(props: YearChallengesProps) {
         <select aria-label="Sort challenges" value={sort} onChange={e => setSort(e.target.value)} style={{ ...field, flex: 1, padding: "0 12px", fontSize: 13, cursor: "pointer" }}>{SORTS.map(o => <option key={o[0]} value={o[0]}>{o[1]}</option>)}</select>
       </label>
       {SHOWS.length > 2 ? <div role="group" aria-label="Show challenges" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-        {SHOWS.map(o => { const on = showOn === o[0]; return <button key={o[0]} type="button" aria-pressed={on} onClick={() => setShow(o[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 22, border: "1px solid " + (on ? C.blue : C.border), background: on ? C.blueBg : C.surface, color: on ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" }}>{o[1] + " · " + counts[o[0]]}</button>; })}
+        {SHOWS.map(o => { const on = showOn === o[0]; return <button key={o[0]} type="button" aria-pressed={on} onClick={() => setShow(o[0])} style={{ minHeight: 44, padding: "0 12px", borderRadius: 22, border: "1px solid " + (on ? C.brand : C.border), background: on ? "transparent" : C.surface, color: on ? C.text : C.textSub, fontSize: 13, fontWeight: 700, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" }}>{o[1] + " · " + counts[o[0]]}</button>; })}
       </div> : null}
     </> : null}
     {open && flat ? <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 12 }}>{flat.map(c => <Row key={c.label} c={c}/>)}</div> : open ? CH_GROUPS.map(g => {
