@@ -1,0 +1,287 @@
+[
+ {
+  "id": "wa_bear_mountain_chilliwack_north_buttress",
+  "camps": [
+   {
+    "name": "Meadow basin below the northwest-ridge saddle",
+    "nights": [
+     2,
+     3
+    ],
+    "role": "main",
+    "why": "Meadow camp with snowmelt just under the saddle. The buttress starts and ends here, so it serves the night before the climb and the night after."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Indian Creek Camp, Chilliwack River",
+    "elev_ft": 2330,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1,
+     4
+    ],
+    "why": "The last open camp before the Bear Creek ford, about 14 miles in. Sleeping here keeps the trail miles on day one and leaves the ford and the climb to the saddle for day two.",
+    "water": "",
+    "capacity": "",
+    "permit": "A national park backcountry permit is required for every overnight.",
+    "notes": "The camp at Bear Creek, farther down the valley, is closed."
+   },
+   {
+    "name": "US Cabin Camp, Chilliwack River",
+    "elev_ft": 2608,
+    "type": "camp",
+    "role": "route",
+    "nights": [
+     1,
+     4
+    ],
+    "why": "About four miles sooner than Indian Creek, for a late start or a slower pack day; it makes the next day’s walk, ford and climb to the saddle a good deal longer.",
+    "water": "",
+    "capacity": "",
+    "permit": "A national park backcountry permit is required for every overnight.",
+    "notes": ""
+   },
+   {
+    "name": "Copper Creek Camp",
+    "elev_ft": 3146,
+    "type": "camp",
+    "role": "route",
+    "nights": [
+     4
+    ],
+    "why": "Farther back toward the pass. Reach it on the way out only if the descent goes fast; the last day over Hannegan Pass is then short.",
+    "water": "Copper Creek runs beside the camp.",
+    "capacity": "",
+    "permit": "A national park backcountry permit is required for every overnight.",
+    "notes": ""
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": null,
+  "sources": [
+   "https://stephabegg.com/trip-reports/washington/bear-nf-buttress/",
+   "https://trailcatjim.com/middle-lakes-high-traverse-and-bear-mountain/",
+   "https://trailcatjim.com/bear-mountain-american-chilliwack-mountains/",
+   "https://www.nps.gov/noca/planyourvisit/copper-ridge-trail.htm",
+   "https://epqs.nationalmap.gov/v1/json?x=-121.48904&y=48.88086&units=Feet&wkid=4326",
+   "https://www.nps.gov/noca/planyourvisit/trail-conditions.htm"
+  ]
+ },
+ {
+  "id": "wa_direct_north_buttress",
+  "camps": [
+   {
+    "name": "Basin below the Bear Mountain saddle",
+    "nights": [
+     2,
+     4
+    ],
+    "role": "main",
+    "why": "Meadow basin with snowmelt under the saddle: the launch camp for the north side and the place to return to after topping out."
+   },
+   {
+    "name": "Hannegan Camp, below Hannegan Pass",
+    "nights": [],
+    "role": "route",
+    "why": "Only for a late start from the trailhead, as an extra short night that puts the pass behind you first thing."
+   },
+   {
+    "name": "Boundary Camp",
+    "nights": [],
+    "role": "route",
+    "why": "A small camp just over Hannegan Pass, useful for a shortened first or last day. It can book up on summer weekends."
+   },
+   {
+    "name": "US Cabin Camp, Chilliwack River",
+    "nights": [
+     1,
+     5
+    ],
+    "role": "route",
+    "why": "About four miles sooner than Indian Creek, for a late start or a slower pack day; it makes the next day’s walk, ford and climb to the saddle a good deal longer."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Indian Creek Camp, Chilliwack River",
+    "elev_ft": 2330,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1,
+     5
+    ],
+    "why": "The last open camp before the Bear Creek ford, about 14 miles in. Sleeping here keeps the trail miles on day one and leaves the ford and the climb to the saddle for day two.",
+    "water": "",
+    "capacity": "",
+    "permit": "A national park backcountry permit is required for every overnight.",
+    "notes": "The camp at Bear Creek, farther down the valley, is closed."
+   },
+   {
+    "name": "Bivy on the North Buttress crest",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     3
+    ],
+    "why": "A small ledge on the narrow crest partway up the wall. Carry bivy gear and check snow patches for water, since there is no camp on the face.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": "Ledges are tiny; partners may have to sleep apart."
+   },
+   {
+    "name": "Copper Creek Camp",
+    "elev_ft": 3146,
+    "type": "camp",
+    "role": "route",
+    "nights": [
+     5
+    ],
+    "why": "Farther back toward the pass. Reach it on the way out only if the descent goes fast; the last day over Hannegan Pass is then short.",
+    "water": "Copper Creek runs beside the camp.",
+    "capacity": "",
+    "permit": "A national park backcountry permit is required for every overnight.",
+    "notes": ""
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": null,
+  "sources": [
+   "https://www.mountainproject.com/area/112828230/bear-mountain",
+   "https://trailcatjim.com/middle-lakes-high-traverse-and-bear-mountain/",
+   "https://trailcatjim.com/bear-mountain-american-chilliwack-mountains/",
+   "https://americanalpineclub.org/publications/aaj/bear-mountains-forgotten-face/",
+   "https://americanalpineclub.org/publications/aaj/north-america-united-states-washington-cascade-mountains-bear-mountain-north-buttress-first-free-ascent/",
+   "https://www.nps.gov/noca/planyourvisit/trail-conditions.htm"
+  ]
+ },
+ {
+  "id": "wa_castle_in_the_sky",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "Easy Peak bivy",
+    "elev_ft": 6613,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     1,
+     2
+    ],
+    "why": "Tent spots by a tarn on Easy Peak. Leave camp set up, go light over the Impasse to the climb, and come back to it that evening.",
+    "water": "A tarn beside the tent spots.",
+    "capacity": "About two tent spots at the summit.",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": ""
+   },
+   {
+    "name": "Perfect Pass",
+    "elev_ft": 6240,
+    "type": "bivy",
+    "role": "route",
+    "nights": [
+     1
+    ],
+    "why": "Carry past the Impasse on day 1 to sleep close under the south buttress. A much longer approach day, but a short walk to the first pitch.",
+    "water": "",
+    "capacity": "",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": ""
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": null,
+  "sources": [
+   "https://www.mountainproject.com/route/122896783/castle-in-the-sky",
+   "https://americanalpineclub.org/publications/aaj/whatcom-peak-south-buttress-castle-in-the-sky/",
+   "https://www.theclimbingguides.com/post/castle-in-the-sky-first-ascent-of-the-south-buttress-of-whatcom-peak-iv-5-10b-td",
+   "https://www.yellowleaf.org/scramble/g/r/2006-07-13-16-challenger.html",
+   "https://en.wikipedia.org/wiki/Easy_Peak",
+   "https://stephabegg.com/trip-reports/washington/pickets/pickets-traverse/",
+   "https://www.nps.gov/noca/planyourvisit/permits.htm"
+  ]
+ },
+ {
+  "id": "wa_mount_barnes_scramble",
+  "camps": [
+   {
+    "name": "Upper Ferry Basin / Ferry Glacial Lake",
+    "nights": [
+     3
+    ],
+    "role": "main",
+    "why": "Lakeside ground high under Mount Ferry with water at the tent; the usual third stop before the crest run to Bear Pass."
+   },
+   {
+    "name": "Elwha Basin, Queets Basin and the upper cross-country bivy zones",
+    "nights": [
+     4,
+     5
+    ],
+    "role": "main",
+    "why": "Sleep in Queets Basin, by the small lake on the far side of Dodwell-Rixon Pass: water, room to stay two nights, and Barnes is a day hike from the tent."
+   },
+   {
+    "name": "Lillian River and Mary's Falls — the first night out of Whiskey Bend",
+    "nights": [],
+    "role": "route",
+    "why": "Only for splitting the long walk out down the Elwha, or if you do the trip from the Whiskey Bend end."
+   },
+   {
+    "name": "Hayes River and Elkhorn — the mid-valley camps, and the base for Mount Norton",
+    "nights": [],
+    "role": "route",
+    "why": "Mid-valley riverside camps that break the huge final day in two if you have a sixth night to spend."
+   },
+   {
+    "name": "Chicago Camp — the last established camp in the upper Elwha",
+    "nights": [],
+    "role": "route",
+    "why": "First established camp below the snowfinger. Stop here on the way out if the descent through Elwha Basin takes all day."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Cat Basin",
+    "elev_ft": 5000,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1
+    ],
+    "why": "Last camp by maintained tread, just below the High Divide, so the Catwalk comes first thing on the second morning.",
+    "water": "",
+    "capacity": "",
+    "permit": "An Olympic National Park wilderness permit is needed.",
+    "notes": "Staging camp for the off-trail traverse."
+   },
+   {
+    "name": "Stephen Lake",
+    "elev_ft": 4998,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     2
+    ],
+    "why": "A lakeshore camp with small flat spots and plenty of water, the natural stop after the Catwalk and the sidehill past Carrie.",
+    "water": "Lake water.",
+    "capacity": "",
+    "permit": "An Olympic National Park wilderness permit is needed.",
+    "notes": "Cross-country camp with no facilities."
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": null,
+  "sources": [
+   "https://www.nwhikers.net/forums/viewtopic.php?t=8025245",
+   "https://backcountrypost.com/threads/the-bailey-range-traverse-an-8-day-olympic-national-park-epic.9395",
+   "https://mountainflamingo.com/2020-08-29-09-04-bailey-range-traverse/",
+   "https://trailcatjim.com/mt-carrie-via-southwest-ridge-seven-lakes-loop-bogachiel-peak/",
+   "https://trailcatjim.com/olympus-bailey-traverse-mt-olympus-stephen-peak-mt-carrie/"
+  ]
+ }
+]
