@@ -270,7 +270,10 @@ async function testDatabase() {
   for (const p of partsWith("tables")) {
     for (const t of p.members.tables) {
       // HEAD: the database runs the one-row read and sends nothing back. The reason is fetched only when it fails.
-      const r = await db("/rest/v1/" + t + "?select=*&limit=1", { method: "HEAD" });
+      let r = await db("/rest/v1/" + t + "?select=*&limit=1", { method: "HEAD" });
+      // One slow answer is not a table that is down. On a busy Mac a single read times out now and then, and the
+      // chart would show every part that reads the table as hit until the next pass. It is asked once more first.
+      if (r.status !== 200) { await sleep(2500); r = await db("/rest/v1/" + t + "?select=*&limit=1", { method: "HEAD" }); }
       test(p.id, "table:" + t, "The " + t + " table answers", r.status === 200, r.status === 200 ? "" : why(r.status ? await db("/rest/v1/" + t + "?select=*&limit=1") : r));
       await sleep(120);
     }
@@ -547,7 +550,8 @@ async function advance(inc, paused, open) {
       }
       if (inc.review_verdict === "block") {
         if ((inc.attempts || 0) >= 2) return toOwner(inc, "The Reviewer blocked the fix twice. Its reason: " + (inc.review_note || "none given"));
-        await patchIncident(inc, { state: "noticed", review_verdict: null });
+        log("  the Reviewer blocked the fix; it goes back to the", ROLE[inc.agent], "to be corrected:", inc.title);
+        await patchIncident(inc, { state: "noticed", review_verdict: null }, "sent_back", inc.review_note);
         return start(BLOCKED);
       }
       // No verdict yet. The clock is the review's own start, not the row's last change, so it cannot be reset by a restart.
