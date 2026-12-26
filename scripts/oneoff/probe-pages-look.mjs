@@ -123,7 +123,7 @@ try {
     for (const v of ["Events", "Discover"]) { await page.getByRole("button", { name: new RegExp("^" + v) }).first().click().catch(e => log("no " + v, e.message.slice(0, 80))); await page.waitForTimeout(2500); await shot("groups-" + v.toLowerCase()); }
   });
   await step("group", async () => { await menu(/^Groups/); await until(/Create group|Start a group|Discover/); /* the LAST match: the first is the next event's own line, which opens the event */ const g = page.getByText("Index Dawn Patrol").last(); if (await g.count()) { await g.click(); await page.waitForTimeout(3000); await shot("group-open"); } else log("no group to open"); });
-  await step("finder", async () => { await bar("Climbs"); await until(/Washington/); await page.getByRole("button", { name: /Route finder/ }).first().click(); await page.waitForTimeout(4000); await shot("route-finder"); });
+  await step("finder", async () => { await go("?area=wa"); await until(/Index Town Walls/); await page.waitForTimeout(3000); await page.getByRole("button", { name: /Route finder/ }).first().click(); await page.waitForTimeout(4000); await shot("route-finder"); });
   await step("logbook", async () => {
     await bar("Logbook"); want(await until(/Objectives/), "logbook drawn"); await shot("logbook");
     const words = await page.evaluate(() => { const o = [...document.querySelectorAll("button")].find(b => /^Objectives/i.test((b.innerText || "").trim())); return o ? [...o.parentElement.children].filter(n => n.tagName === "BUTTON").map(n => (n.innerText || "").trim().split("\n")[0]) : []; }); log("logbook words", JSON.stringify(words));
