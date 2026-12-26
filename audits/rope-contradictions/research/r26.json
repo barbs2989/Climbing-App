@@ -1,0 +1,161 @@
+[
+ {
+  "id": "wa_the_scoop_2",
+  "answer": "Both are true for different descents. The usual way down from the summit is one short rappel east off a slung horn on a single rope, then a walk-off around the peak. Rappelling the route itself takes two 60 m ropes on natural anchors.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/cbr-scoop/",
+    "says": "30 m rappel east from a slung horn, then scramble around the peak",
+    "kind": "page"
+   },
+   {
+    "url": "https://wenatcheeoutdoors.org/2016/05/02/colchuck-balance-rock/",
+    "says": "one short rappel east from slings, then walk off; only one rope needed",
+    "kind": "page"
+   },
+   {
+    "url": "https://americanalpineclub.org/publications/aaj/colchuck-balanced-rock-the-scoop/",
+    "says": "the route can be rappelled with two 60-meter ropes, avoiding a loose descent",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "descent",
+    "find": "Rappel with two 60m ropes using natural tree/horn anchors to avoid loose terrain;",
+    "replace": "Rappelling the route instead of walking off takes two 60 m ropes on natural tree/horn anchors and avoids loose terrain;"
+   },
+   {
+    "field": "itinerary",
+    "find": "Two 60m ropes on tree/horn anchors to avoid loose rock.",
+    "replace": "Rappelling the route instead takes two 60 m ropes on tree/horn anchors and avoids loose rock."
+   },
+   {
+    "field": "partner_requirements",
+    "find": "Single-rope rappel from a slung horn",
+    "replace": "Single-rope rappel from a slung horn on the summit walk-off"
+   }
+  ],
+  "note": "The first ascensionists' note gives two 60 m ropes for rappelling the line. Check that the rest of the descent field still reads well next to the new first clause."
+ },
+ {
+  "id": "wa_the_tempest",
+  "answer": "Nothing published describes a rappel or retreat on The Tempest, so whether one rope is enough is not settled. The first ascent account finishes by the standard walk-off.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/106270625/the-tempest",
+    "says": "rack and pitches only; no descent, rappel or rope information",
+    "kind": "page"
+   },
+   {
+    "url": "https://americanalpineclub.org/publications/aaj/north-america-united-states-washington-colchuck-balanced-rock-the-tempest/",
+    "says": "finished with a walk-off descent; no rappels mentioned",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "OUTLIER: field bail, sentence \"Two 60 m ropes are effectively mandatory if you want a workable retreat.\" descent_text says no rope count is documented, and no source backs the two-rope requirement."
+ },
+ {
+  "id": "wa_the_tooth_fairy",
+  "answer": "All six rappels down the route from the top of pitch 6 can be done on one 60 m rope. Three double-rope rappels are only an option for a party with two ropes.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/119074107/the-tooth-fairy",
+    "says": "six single-length rappels or three double-length; 60 m rope recommended",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountaineers.org/activities/routes-places/the-tooth-the-tooth-fairy",
+    "says": "6 single-length rappels to the base, or rappel the South Face; 60 m rope",
+    "kind": "snippet"
+   }
+  ],
+  "edits": [
+   {
+    "field": "pro_tips",
+    "find": "Bring a 60m rope specifically for the final double-rope rappel off P6.",
+    "replace": "Bring a 60 m rope for the six single-rope rappels down the route from the top of P6."
+   }
+  ],
+  "note": "The route page's line about the last double-length rappel using the full rope belongs to the two-rope option, which pitch_detail already states correctly."
+ },
+ {
+  "id": "wa_the_tooth_south_face",
+  "answer": "One 60 m rope is enough for the South Face descent in four rappels. On one rappel, to the tree at the top of pitch 2, the doubled rope comes up slightly short, leaving a short downscramble.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.summitpost.org/south-face/158870",
+    "says": "with one rope, 4 rappels; 50 or 60 m rope listed",
+    "kind": "page"
+   },
+   {
+    "url": "https://rocknropenw.com/2015/05/22/the-tooth/",
+    "says": "four rappels on a 60 m single; pitch 3 rappel falls slightly short of tree",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/106378880",
+    "says": "caption: added P3 anchor avoids an unneeded downscramble with a 60 m rope",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "itinerary",
+    "find": "Descend via four double-rope rappels back to the pass and hike out the same way.",
+    "replace": "Descend via four rappels on a single 60 m rope back to the pass and hike out the same way."
+   },
+   {
+    "field": "itinerary",
+    "find": "Four double-rope rappels from fixed anchors back to Pineapple Pass.",
+    "replace": "Four single-rope rappels from fixed anchors back to Pineapple Pass."
+   }
+  ],
+  "note": "rappel_detail's short-reach warning is true and stays. A photo caption on the route page mentions a newer P3 anchor that avoids the downscramble."
+ },
+ {
+  "id": "wa_the_west_face",
+  "answer": "A 60 m rope only just reaches on the bolted West Face rappels, so there is no margin; a 70 m rope is the better choice.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/105847147/the-west-face",
+    "says": "\"a 60 just makes it\"; best done with a 70 m",
+    "kind": "page"
+   },
+   {
+    "url": "https://climberkyle.com/2019/05/11/north-early-winters-spire-nw-corner-5-9/",
+    "says": "rappels nice with a 70 m; a 60 m apparently just barely works",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappels",
+    "find": "60m rope adequate, 70m more comfortable",
+    "replace": "a 60 m rope only just reaches, so a 70 m is better"
+   },
+   {
+    "field": "rappel_count_note",
+    "find": "The line is rigged for a single 70 m rope;",
+    "replace": "The line is best done with a single 70 m rope;"
+   },
+   {
+    "field": "rope_note",
+    "find": "Published descriptions do not state rope length explicitly;",
+    "replace": "A 70 m rope is best for the bolted rappel line, where a 60 m only just reaches;"
+   },
+   {
+    "field": "partner_requirements",
+    "find": "Rappelling bolted stations with a 60 m rope",
+    "replace": "Rappelling bolted stations, ideally with a 70 m rope"
+   }
+  ],
+  "note": "Check that the rest of rope_note and rappel_count_note reads well after the new opening clause. rappel_detail also uses the word 'Accounts', which the house text rule bars; it was not edited. The header rope_type 'Single dynamic rope' is not one of the allowed values."
+ }
+]

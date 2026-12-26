@@ -1,0 +1,418 @@
+{
+ "job": "rope-contradictions-plan-07-unsettled",
+ "table": "routes",
+ "at": "2026-12-26T04:42:49.354Z",
+ "rows": [
+  {
+   "id": "co_post_office_crack",
+   "before": {
+    "rappels": "Head east on the rim to the Bowling Alley gully, down to the East Buttress, then take the rap gully on one rope into Cracked Canyon.",
+    "descent": "head east on the rim to the Bowling Alley gully, down to the East Buttress, then take the rap gully (one rope) into Cracked Canyon"
+   },
+   "wrote": {
+    "rappels": "Head east on the rim to the Bowling Alley gully, down to the East Buttress, then take the rap gully into Cracked Canyon.",
+    "descent": "head east on the rim to the Bowling Alley gully, down to the East Buttress, then take the rap gully into Cracked Canyon (bring two ropes)"
+   }
+  },
+  {
+   "id": "wa_accidental_discharge_east_face",
+   "before": {
+    "rope_length_m": 60,
+    "descent_text": "Rappel off the summit by the same line as the peak's other routes: about 35 m north on a single 70 m rope, then a second rappel east onto the Blue Glacier. The last rappel can hang free over the moat at the foot of the face, so land beyond the lip and carry cord to build or back up anchors rather than relying on fixed gear. Do not plan on reversing the loose line of ascent. Double 60 m x 9 mm ropes are used for the rappel.",
+    "gear": [
+     "Rock climbing rack",
+     "Rope (50m+)",
+     "Helmet",
+     "Ice axe",
+     "Crampons",
+     "Glacier travel equipment"
+    ]
+   },
+   "wrote": {
+    "rope_length_m": null,
+    "descent_text": "Rappel off the summit by the same line as the peak's other routes: about 35 m north on a single 70 m rope, then a second rappel east onto the Blue Glacier. The last rappel can hang free over the moat at the foot of the face, so land beyond the lip and carry cord to build or back up anchors rather than relying on fixed gear. Do not plan on reversing the loose line of ascent. ",
+    "gear": [
+     "Rock climbing rack",
+     "Rope",
+     "Helmet",
+     "Ice axe",
+     "Crampons",
+     "Glacier travel equipment"
+    ]
+   }
+  },
+  {
+   "id": "wa_argonaut_peak_northeast_couloir",
+   "before": {
+    "what_to_bring": [
+     "Helmet - rockfall/icefall risk in the couloir",
+     "Glacier travel gear for the Colchuck Glacier descent",
+     "Extra layers - the couloir is often shaded and cold",
+     "ice axes and crampons — single or double axes, for the couloir",
+     "A 60 m rope for the rappels (a 48 m rope runs short on the gully descent in June)"
+    ],
+    "gear": [
+     "Crampons",
+     "Ice axe(s)",
+     "Pickets",
+     "Stoppers/cams",
+     "Webbing for rappel anchors",
+     "Two 30m ropes (or one 60m) for simul-climbing/rappels"
+    ],
+    "descent": "One rappel from the upper rock band to a ledge on the southeast face, then two or three single-rope rappels down the gully east of the couloir’s top to the snow, and a long glissade down the Colchuck Glacier to Colchuck Lake and out the Colchuck Lake trail.",
+    "descent_text": "Retrace your steps from the summit to the upper rock band, then make one rappel onto the ledge on the southeast face; you may need to rig a natural anchor, and one party used a slung tree there. Then head over to the top of the Northeast Couloir and find the gully just east of it: two or three single-rope rappels down that gully reach the snow slopes below. Anchors are natural and not reliably in place, so carry webbing and nuts to build them. Alternatively, some parties make two rappels on the slabs immediately north of the east gully, off slings around blocks and a small tree, then traverse a wet, snow-covered ledge into the gully. Either way, finish with a roughly 2,500 ft glissade down the Colchuck Glacier to the lake, then out via the Colchuck Lake trail. Another option drops via a different gully into Porcupine Creek Basin with a traverse around Colchuck Peak."
+   },
+   "wrote": {
+    "what_to_bring": [
+     "Helmet - rockfall/icefall risk in the couloir",
+     "Glacier travel gear for the Colchuck Glacier descent",
+     "Extra layers - the couloir is often shaded and cold",
+     "ice axes and crampons — single or double axes, for the couloir",
+     "Two 50 m ropes for the rappels; one 60 m rope may not reach every station"
+    ],
+    "gear": [
+     "Crampons",
+     "Ice axe(s)",
+     "Pickets",
+     "Stoppers/cams",
+     "Webbing for rappel anchors",
+     "Two 50 m ropes for simul-climbing/rappels"
+    ],
+    "descent": "One rappel from the upper rock band to a ledge on the southeast face, then two or three rappels down the gully east of the couloir’s top to the snow, and a long glissade down the Colchuck Glacier to Colchuck Lake and out the Colchuck Lake trail.",
+    "descent_text": "Retrace your steps from the summit to the upper rock band, then make one rappel onto the ledge on the southeast face; you may need to rig a natural anchor, and one party used a slung tree there. Then head over to the top of the Northeast Couloir and find the gully just east of it: two or three rappels down that gully reach the snow slopes below. Anchors are natural and not reliably in place, so carry webbing and nuts to build them. Alternatively, some parties make two rappels on the slabs immediately north of the east gully, off slings around blocks and a small tree, then traverse a wet, snow-covered ledge into the gully. Either way, finish with a roughly 2,500 ft glissade down the Colchuck Glacier to the lake, then out via the Colchuck Lake trail. Another option drops via a different gully into Porcupine Creek Basin with a traverse around Colchuck Peak."
+   }
+  },
+  {
+   "id": "wa_cathedral_rock_northeast_ridge_2003_variation",
+   "before": {
+    "rappel_count_note": "Retreat from mid-route is by single-rope rappels from anchors you build; none are documented, and rappel lengths on the south side are not documented either."
+   },
+   "wrote": {
+    "rappel_count_note": "Retreat from mid-route is by rappels from anchors you build; none are documented, and rappel lengths on the south side are not documented either."
+   }
+  },
+  {
+   "id": "wa_chair_peak_northwest_ridge",
+   "before": {
+    "what_to_bring": [
+     "Helmet",
+     "Approach shoes for the scree/gully descent",
+     "Extra care on loose rock sections",
+     "50m rope",
+     "Approach shoes",
+     "Light alpine boots for the scree descent"
+    ]
+   },
+   "wrote": {
+    "what_to_bring": [
+     "Helmet",
+     "Approach shoes for the scree/gully descent",
+     "Extra care on loose rock sections",
+     "70 m rope",
+     "Approach shoes",
+     "Light alpine boots for the scree descent"
+    ]
+   }
+  },
+  {
+   "id": "wa_crooked_thumb_peak_south_route",
+   "before": {
+    "rope_length_m": 60
+   },
+   "wrote": {
+    "rope_length_m": null
+   }
+  },
+  {
+   "id": "wa_dragontail_peak_backbone_ridge",
+   "before": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": null,
+      "notes": "This is the sound half of the pair: even parties who then refused to continue down the line rated this first anchor good. It sits near 47.479°N, 120.832°W, which is a low-precision fix roughly 100 m east-north-east of the summit — enough to put you on the right ledge system, not to find the anchor itself.",
+      "anchor": "fixed station on rock, marked by a cairn",
+      "hazards": "Loose rock throughout this descent — check the anchor before you commit to it.",
+      "lengthM": null,
+      "station": "A short scramble east along the ledges below the summit, marked by a cairn. Parties report it easy to find, and reachable after only mellow scrambling."
+     },
+     {
+      "n": 2,
+      "pull": null,
+      "notes": "A doubled 60 m rope only just reaches the ledge below; parties report finishing on the very ends of the rope, and a 70 m gives margin. From that ledge, go left, hug the wall and scramble and downclimb until the standard descent line is regained.",
+      "anchor": "slung tat on the wall, with a rock horn beside it as the alternative",
+      "hazards": "The second rappel runs directly over a loose flake big enough to kill, and the standard walking descent passes below — make sure nobody is underneath before the first person goes down.",
+      "lengthM": null,
+      "station": "The lower station has been found as a tat anchor on the wall with a rock horn beside it — carry tat and a spare biner and judge it on the day. If neither is one you want to use, it is possible to climb back up to the upper station."
+     }
+    ],
+    "rappel_count_note": "Two rappels on this alternate line, though not every party gets down it: some have found the anchors below the first one poor enough to turn round and downclimb instead, and others report needing three or four shorter rappels rather than two. The upper station is marked with a cairn and sits near 47.479°N, 120.832°W — a low-precision fix about 100 m east-north-east of the summit, enough to put you on the right ledge system but not to find the anchor itself. No per-station distance is published; a doubled 60 m rope reaches the ledge at the bottom of the second rappel with nothing to spare, and a 70 m gives margin.",
+    "descent": "Standard descent via the east ledges/summit gully shared with Serpentine Arête; in icy late-season conditions, an alternate 2-rappel line (70m rope, 60m possible) drops to Aasgard Pass.",
+    "descent_text": "Most parties descend the east ledges and sandy summit gully toward Aasgard Pass and down to Colchuck Lake. When the upper descent gully is icy (common late season), rappel instead — two rappels on a 70m rope (60m works) using rock anchors to avoid the ice slope, with a documented rappel station near 47.479°N, 120.832°W. Watch for loose rock and verify anchor integrity on any rappel here — parties have found the anchors below the first station poor enough to turn round and downclimb instead, and the second rappel runs directly over a loose flake big enough to kill, with the standard walking descent passing below it."
+   },
+   "wrote": {
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": null,
+      "notes": "This is the sound half of the pair: even parties who then refused to continue down the line rated this first anchor good. It sits near 47.479°N, 120.832°W, which is a low-precision fix roughly 100 m east-north-east of the summit — enough to put you on the right ledge system, not to find the anchor itself.",
+      "anchor": "fixed station on rock, marked by a cairn",
+      "hazards": "Loose rock throughout this descent — check the anchor before you commit to it.",
+      "lengthM": null,
+      "station": "A short scramble east along the ledges below the summit, marked by a cairn. Parties report it easy to find, and reachable after only mellow scrambling."
+     },
+     {
+      "n": 2,
+      "pull": null,
+      "notes": "Use a 70 m rope, as a doubled 60 m can come up short of the ledge below; the longer rope gives the margin needed. From that ledge, go left, hug the wall and scramble and downclimb until the standard descent line is regained.",
+      "anchor": "slung tat on the wall, with a rock horn beside it as the alternative",
+      "hazards": "The second rappel runs directly over a loose flake big enough to kill, and the standard walking descent passes below — make sure nobody is underneath before the first person goes down.",
+      "lengthM": null,
+      "station": "The lower station has been found as a tat anchor on the wall with a rock horn beside it — carry tat and a spare biner and judge it on the day. If neither is one you want to use, it is possible to climb back up to the upper station."
+     }
+    ],
+    "rappel_count_note": "Two rappels on this alternate line, though not every party gets down it: some have found the anchors below the first one poor enough to turn round and downclimb instead, and others report needing three or four shorter rappels rather than two. The upper station is marked with a cairn and sits near 47.479°N, 120.832°W — a low-precision fix about 100 m east-north-east of the summit, enough to put you on the right ledge system but not to find the anchor itself. No per-station distance is published; bring a 70 m rope, as a doubled 60 m can come up short of the ledge at the bottom of the second rappel.",
+    "descent": "Standard descent via the east ledges/summit gully shared with Serpentine Arête; in icy late-season conditions, an alternate 2-rappel line (70 m rope; a 60 m can come up short) drops to Aasgard Pass.",
+    "descent_text": "Most parties descend the east ledges and sandy summit gully toward Aasgard Pass and down to Colchuck Lake. When the upper descent gully is icy (common late season), rappel instead — two rappels on a 70 m rope (a 60 m can come up short on the second) using rock anchors to avoid the ice slope, with a documented rappel station near 47.479°N, 120.832°W. Watch for loose rock and verify anchor integrity on any rappel here — parties have found the anchors below the first station poor enough to turn round and downclimb instead, and the second rappel runs directly over a loose flake big enough to kill, with the standard walking descent passing below it."
+   }
+  },
+  {
+   "id": "wa_dragontail_peak_r2",
+   "before": {
+    "gear": [
+     "medium rack to 3 inches (summer)",
+     "4+ ice screws including a stubby (winter)",
+     "single rock rack and a few pitons (winter)",
+     "two ice tools and crampons (winter)",
+     "helmet",
+     "60m rope"
+    ],
+    "rack": [
+     "Medium cam rack to 3in + long slings (summer rock conditions)",
+     "4+ ice screws incl. a stubby, single rock rack, a few pitons (winter mixed conditions)",
+     "60m rope"
+    ]
+   },
+   "wrote": {
+    "gear": [
+     "medium rack to 3 inches (summer)",
+     "4+ ice screws including a stubby (winter)",
+     "single rock rack and a few pitons (winter)",
+     "two ice tools and crampons (winter)",
+     "helmet",
+     "70 m rope"
+    ],
+    "rack": [
+     "Medium cam rack to 3in + long slings (summer rock conditions)",
+     "4+ ice screws incl. a stubby, single rock rack, a few pitons (winter mixed conditions)",
+     "70 m rope"
+    ]
+   }
+  },
+  {
+   "id": "wa_e_se_face",
+   "before": {
+    "descent_text": "Witches Tower's E/SE Face is a short route — one pitch of fourth-class climbing up the light-colored (\"white rock\") face to the small, exposed summit block — so full-rope-length rappelling is not mandatory, but many parties prefer not to reverse the exposed ledges. The commonly used descent is to downclimb/scramble off the South Face or Southwest Corner side (Class 2-4, the same terrain used as the standard walk-up/scramble route) back down to the notch/col southwest of the tower, then rejoin the Aasgard Pass approach for the hike out. Where climbers do rope up for the final step off the summit or down the face itself, expect a single ~100-150 ft rappel from natural gear — a slung horn, block, or tree rather than fixed bolts; a single 60m rope doubled (30m per strand) or even a 30m rope run single-strand is enough for this one rappel. Descent-specific hazards: exposed, sometimes loose/exfoliating granite on the upper face and summit block, fast-moving afternoon thunderstorms on the exposed summit with no quick retreat, and then the long, knee-jarring downclimb of Aasgard Pass's loose talus/scree back to Colchuck Lake, which many parties find harder and slower than the ascent, especially with residual snow/ice underfoot."
+   },
+   "wrote": {
+    "descent_text": "Witches Tower's E/SE Face is a short route — one pitch of fourth-class climbing up the light-colored (\"white rock\") face to the small, exposed summit block — so full-rope-length rappelling is not mandatory, but many parties prefer not to reverse the exposed ledges. The commonly used descent is to downclimb/scramble off the South Face or Southwest Corner side (Class 2-4, the same terrain used as the standard walk-up/scramble route) back down to the notch/col southwest of the tower, then rejoin the Aasgard Pass approach for the hike out. Where climbers do rope up for the final step off the summit or down the face itself, expect a single rappel from natural gear — a slung horn, block, or tree rather than fixed bolts; a single 60m rope doubled (30m per strand) or even a 30m rope run single-strand is enough for this one rappel. Descent-specific hazards: exposed, sometimes loose/exfoliating granite on the upper face and summit block, fast-moving afternoon thunderstorms on the exposed summit with no quick retreat, and then the long, knee-jarring downclimb of Aasgard Pass's loose talus/scree back to Colchuck Lake, which many parties find harder and slower than the ascent, especially with residual snow/ice underfoot."
+   }
+  },
+  {
+   "id": "wa_east_ridge_6",
+   "before": {
+    "rope_length_m": 30,
+    "rappel_count_note": "One rappel is standard, over the crux step below the summit block; fixed stations at up to three steps let a party make two or three shorter rappels where the rock is loose or wet, downclimbing between them. A 30-35 m single rope or a doubled 60 m reaches every station.",
+    "gear": [
+     "30-35m rappel rope",
+     "Helmet",
+     "Small rack or slings for backing up rappel anchors"
+    ],
+    "descent_text": "Descent reverses the East Ridge line back to the 5,600 ft notch and down into the basin, then back up and over Bumblebee Pass to rejoin the PCT for the hike out. On the ridge itself, established rappel stations exist at up to three short steps, marked by fixed/fresh webbing and rappel rings threaded on rock horns (not bolted). The crux is a short ~20 ft Class 4 step just below the summit block — most parties either rappel it, rig a handline, or downclimb it if comfortable. One or two additional short rappel/downclimb sections lie higher on the ridge and are optional; confident scramblers downclimb Class 3 terrain there instead of building an anchor. A 30-35m single rope (or a doubled rope) reaches the anchors for all three stations, though at least one pitch has been reported to run close to the limit of a 30m rope, so carrying a 35-40m single rope (or rapping on doubled strands from a 60m) gives more margin. Watch for loose, dirty rock, particularly around the second rappel/downclimb section, and keep parties tight since the ridge is exposed on both sides. Once back at the basin, reclimb roughly 300 ft over Bumblebee Pass before descending to Ridge Lake and the PCT for the return hike to the trailhead. Bring a 30-35 m (100-115 ft) rope for the rappel."
+   },
+   "wrote": {
+    "rope_length_m": 35,
+    "rappel_count_note": "One rappel is standard, over the crux step below the summit block; fixed stations at up to three steps let a party make two or three shorter rappels where the rock is loose or wet, downclimbing between them. Bring a 35 m rope; a 30 m rope can come up a bit short on the second rappel.",
+    "gear": [
+     "35 m rappel rope",
+     "Helmet",
+     "Small rack or slings for backing up rappel anchors"
+    ],
+    "descent_text": "Descent reverses the East Ridge line back to the 5,600 ft notch and down into the basin, then back up and over Bumblebee Pass to rejoin the PCT for the hike out. On the ridge itself, established rappel stations exist at up to three short steps, marked by fixed/fresh webbing and rappel rings threaded on rock horns (not bolted). The crux is a short ~20 ft Class 4 step just below the summit block — most parties either rappel it, rig a handline, or downclimb it if comfortable. One or two additional short rappel/downclimb sections lie higher on the ridge and are optional; confident scramblers downclimb Class 3 terrain there instead of building an anchor. A 35 m rope reaches the anchors for all three stations; a 30 m rope can come up a bit short on the second rappel. Watch for loose, dirty rock, particularly around the second rappel/downclimb section, and keep parties tight since the ridge is exposed on both sides. Once back at the basin, reclimb roughly 300 ft over Bumblebee Pass before descending to Ridge Lake and the PCT for the return hike to the trailhead. Bring a 35 m (115 ft) rope or longer for the rappels."
+   }
+  },
+  {
+   "id": "wa_east_ridge_9",
+   "before": {
+    "rappels": "Do not rappel the East Ridge. Descend the South Ridge line from the three-bolt summit anchor: 4 rappels on a single 60 m rope, one per pitch.",
+    "descent": "Do not rappel the East Ridge. Descend the South Ridge rappel line from the three-bolt summit anchor: four rappels on a single 60 m rope, or three on two 60 m ropes, then downclimb the class 3-4 gully to the notch.",
+    "descent_text": "Do not rappel the East Ridge itself: the ridgeline lacks good rappel anchors and is loose and exposed in a way that makes retracing it dangerous. Instead, from the summit, scramble back to the North-South ridge crest and use the South Ridge rappel line from its three-bolt summit anchor. On a single 60 m rope it is four rappels, one per pitch: a short one to the two-bolt station at the top of pitch 3; one toward the big ledge with a slung boulder above pitch 2, which comes up about 15 ft short so you downclimb the last bit; one down pitch 2 to the top of pitch 1; and one to the base. Do not skip from the summit straight to the top of pitch 2 in one long rappel: a crack just below the top anchor is known for jamming ropes. Anchors are a mix of fixed bolts and natural slung-boulder anchors reinforced with webbing, so carry spare tat. From the base, downclimb the class 3-4 gully back to the notch and retrace the approach across the slabs to Lake Ingalls and out via Ingalls Pass to the trailhead. Carry two ropes for the descent.",
+    "partner_requirements": {
+     "fitnessSpec": {
+      "climb": "Six pitches, mostly low fifth class with a short 5.7 crux on the last pitch.",
+      "hiking": "Around 4-4.5 miles and 2,500 ft of gain to Lake Ingalls, then a talus gully to the base."
+     },
+     "approachTime": "About 4-4.5 miles and 2,500 ft of gain to Lake Ingalls, then a slab band and a talus gully up to the notch.",
+     "requiredSkills": [
+      "5.7 trad leading with a fist-size crack move",
+      "Testing cam placements on slick rock",
+      "Multi-rappel descent on a single 60 m rope",
+      "Talus gully navigation"
+     ],
+     "experienceLevel": "Solid 5.7 trad leader, happy with six pitches of cracks and broken rock, who can place gear on slick serpentine rock and manage a four-rappel descent."
+    }
+   },
+   "wrote": {
+    "rappels": "Do not rappel the East Ridge. Descend the South Ridge line from the three-bolt summit anchor: 4 rappels on a single 60 m rope, one per pitch, with a short downclimb where the rope comes up short.",
+    "descent": "Do not rappel the East Ridge. Descend the South Ridge rappel line from the three-bolt summit anchor: three rappels on two 60 m ropes, or four on a single 60 m rope with a short downclimb where it comes up short, then downclimb the class 3-4 gully to the notch.",
+    "descent_text": "Do not rappel the East Ridge itself: the ridgeline lacks good rappel anchors and is loose and exposed in a way that makes retracing it dangerous. Instead, from the summit, scramble back to the North-South ridge crest and use the South Ridge rappel line from its three-bolt summit anchor. On a single 60 m rope it is four rappels, one per pitch: a short one to the two-bolt station at the top of pitch 3; one toward the big ledge with a slung boulder above pitch 2, which comes up about 15 ft short so you downclimb the last bit; one down pitch 2 to the top of pitch 1; and one to the base. Do not skip from the summit straight to the top of pitch 2 in one long rappel: a crack just below the top anchor is known for jamming ropes. Anchors are a mix of fixed bolts and natural slung-boulder anchors reinforced with webbing, so carry spare tat. From the base, downclimb the class 3-4 gully back to the notch and retrace the approach across the slabs to Lake Ingalls and out via Ingalls Pass to the trailhead. Carry two ropes for the descent; a single 60 m rope comes up about 15 ft short on one rappel, leaving a short downclimb.",
+    "partner_requirements": {
+     "fitnessSpec": {
+      "climb": "Six pitches, mostly low fifth class with a short 5.7 crux on the last pitch.",
+      "hiking": "Around 4-4.5 miles and 2,500 ft of gain to Lake Ingalls, then a talus gully to the base."
+     },
+     "approachTime": "About 4-4.5 miles and 2,500 ft of gain to Lake Ingalls, then a slab band and a talus gully up to the notch.",
+     "requiredSkills": [
+      "5.7 trad leading with a fist-size crack move",
+      "Testing cam placements on slick rock",
+      "Multi-rappel descent; bring two ropes",
+      "Talus gully navigation"
+     ],
+     "experienceLevel": "Solid 5.7 trad leader, happy with six pitches of cracks and broken rock, who can place gear on slick serpentine rock and manage a four-rappel descent."
+    }
+   }
+  },
+  {
+   "id": "wa_easy_getaway",
+   "before": {
+    "rappels": "One rappel from the notch over a chockstone tunnel to a ramp, on a single 70 m rope (a single 60 m can fall short), then a traverse back around to the base",
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "The chockstone tunnel can snag the rope on the pull.",
+      "notes": "The one rappel, angling right over a chockstone tunnel to a dirty ramp with a small cave. Use a single 70 m rope; a single 60 m can fall short. Then follow the upward-trending gully and ledge system on skier’s left around to the base.",
+      "anchor": "slung horn or tree at the notch",
+      "hazards": [
+       "Do not descend the obvious gully directly below the notch: it is loose and hazardous."
+      ],
+      "lengthM": null,
+      "station": "Walk 100-200 ft along the ridge from the topout to the minor notch between the westernmost buttress and the higher central buttress, marked by a slung horn or tree."
+     }
+    ],
+    "descent_text": "The descent has real potential to ruin your day if you don't study it beforehand. From the topout, reach the notch marked by a slung horn/tree between the westernmost and higher central buttress, make one rappel on a single 70 m rope (a single 60 m can fall short) over a chockstone tunnel to a dirty ramp with a small cave, then find the upward-trending gully/ledge system on skier's left (not the loose gully directly below) and follow it around back to the base."
+   },
+   "wrote": {
+    "rappels": "One rappel from the notch over a chockstone tunnel to a ramp, (a single 60 m rope can fall short), then a traverse back around to the base",
+    "rappel_detail": [
+     {
+      "n": 1,
+      "pull": "The chockstone tunnel can snag the rope on the pull.",
+      "notes": "The one rappel, angling right over a chockstone tunnel to a dirty ramp with a small cave. A single 60 m rope can fall short; a single 60 m can fall short. Then follow the upward-trending gully and ledge system on skier’s left around to the base.",
+      "anchor": "slung horn or tree at the notch",
+      "hazards": [
+       "Do not descend the obvious gully directly below the notch: it is loose and hazardous."
+      ],
+      "lengthM": null,
+      "station": "Walk 100-200 ft along the ridge from the topout to the minor notch between the westernmost buttress and the higher central buttress, marked by a slung horn or tree."
+     }
+    ],
+    "descent_text": "The descent has real potential to ruin your day if you don't study it beforehand. From the topout, reach the notch marked by a slung horn/tree between the westernmost and higher central buttress, make one rappel on two 60 m ropes (a single 60 m can fall short) over a chockstone tunnel to a dirty ramp with a small cave, then find the upward-trending gully/ledge system on skier's left (not the loose gully directly below) and follow it around back to the base."
+   }
+  },
+  {
+   "id": "wa_face_farce",
+   "before": {
+    "rope_length_m": 70
+   },
+   "wrote": {
+    "rope_length_m": null
+   }
+  },
+  {
+   "id": "wa_heinous_thing",
+   "before": {
+    "rope_length_m": 70
+   },
+   "wrote": {
+    "rope_length_m": null
+   }
+  },
+  {
+   "id": "wa_incoming",
+   "before": {
+    "rope_length_m": 70
+   },
+   "wrote": {
+    "rope_length_m": null
+   }
+  },
+  {
+   "id": "wa_liberty_crack",
+   "before": {
+    "descent_text": "The standard way off is the two-rappel Beckey-side descent, shared with Liberty Crack (Free), Freedom Rider and the Beckey Route. From the bolted alcove near the summit shoulder where the last pitch ends, traverse third-class ledges climber's left to the two-bolt station - the final few metres to it are exposed - and make the first rappel, under 30 m, down toward Beckey Gully. Do not link this into one long linked rappel to the notch: that variation has a poor reputation for jammed ropes. A second rappel of roughly the same length reaches Beckey Gully and the Liberty Bell-Concord Tower notch, and from there you downclimb and hike the scree and boulder gully below the notch - snow-covered or loose and unpleasant depending on the season - to the climbers' trail and the Blue Lake Trail. Manage the ropes carefully on both: the terrain is steep and snags are the common problem here.\n\nPlan the walk back before you start down. Liberty Crack parties park at the East Face pullout on SR-20 rather than at the Blue Lake Trailhead, so this descent puts you down on the far side of the mountain from the car, meaning either a shuttle or roughly a mile back along the highway shoulder. A rappel line down the east face that returns you directly to your packs at the base of the route has been reported - a bolted line of six stations on the right side of the wall, where a single 60 m rope reaches each station but is tight at a couple of them, so plan a short downclimb where it falls short. The four-rappel line off M&M Ledge is a real descent, but it belongs to Thin Red Line rather than to this route; do not plan on it here. Rappelling the East Face takes two ropes; the standard notch descent needs only one."
+   },
+   "wrote": {
+    "descent_text": "The standard way off is the two-rappel Beckey-side descent, shared with Liberty Crack (Free), Freedom Rider and the Beckey Route. From the bolted alcove near the summit shoulder where the last pitch ends, traverse third-class ledges climber's left to the two-bolt station - the final few metres to it are exposed - and make the first rappel, under 30 m, down toward Beckey Gully. Do not link this into one long linked rappel to the notch: that variation has a poor reputation for jammed ropes. A second rappel of roughly the same length reaches Beckey Gully and the Liberty Bell-Concord Tower notch, and from there you downclimb and hike the scree and boulder gully below the notch - snow-covered or loose and unpleasant depending on the season - to the climbers' trail and the Blue Lake Trail. Manage the ropes carefully on both: the terrain is steep and snags are the common problem here.\n\nPlan the walk back before you start down. Liberty Crack parties park at the East Face pullout on SR-20 rather than at the Blue Lake Trailhead, so this descent puts you down on the far side of the mountain from the car, meaning either a shuttle or roughly a mile back along the highway shoulder. A bolted rappel line of six stations on the right side of the east face returns you directly to your packs at the base of the route. The four-rappel line off M&M Ledge is a real descent, but it belongs to Thin Red Line rather than to this route; do not plan on it here. Rappelling the East Face takes two ropes; the standard notch descent needs only one."
+   }
+  },
+  {
+   "id": "wa_lincoln_peak_standard",
+   "before": {
+    "descent_text": "Most parties reverse the ascent line, downclimbing and rappelling the same southwest gully/couloir system (the X Couloir) back down into the southwest basin below the face. This is a real rappelling descent, not a walk-off: the most detailed documented descent (a repeat/'2nd descent' trip report) describes about 10 rappels — 4 off pickets placed by the descending party, 1 off a sling around a rock, and 5 off pre-existing slings left around rock horns lower in the gully. Bring a single 60 m rope plus spare cord/webbing for building or backing up anchors, since fixed tat should never be trusted blindly. Anchors are a mix of natural (slung rock horns and blocks) and improvised (snow pickets), not bolted — expect to build some yourself. The exact rappel count is conditions-dependent: earlier-season parties with more continuous snow have gotten down with as few as 3 rappels off deadman/picket anchors and simul-downclimbing between them, while later-season, rockier conditions push the count up toward the 10-rappel figure above; budget for the higher number and extra anchor material. The gully funnels rockfall and is exposed to spindrift/small slides after storms, so descend early and move efficiently through the narrower constrictions. Once off the couloir, re-rope for the bergschrund and any crevassed ground on the way down to the treeline camp, then reverse the approach - down past East Rankin Lake and around Pt. 4481 on the old decommissioned road - back to FR-38. Do not descend north toward Heliotrope Ridge. With a camp in the Rankin Creek basin, going that way puts you on the opposite side of the mountain with a glacier between you and your camp. Most rappel anchors are natural horns slung with webbing or dynamic sling material."
+   },
+   "wrote": {
+    "descent_text": "Most parties reverse the ascent line, downclimbing and rappelling the same southwest gully/couloir system (the X Couloir) back down into the southwest basin below the face. This is a real rappelling descent, not a walk-off: the most detailed documented descent (a repeat/'2nd descent' trip report) describes about 10 rappels — 4 off pickets placed by the descending party, 1 off a sling around a rock, and 5 off pre-existing slings left around rock horns lower in the gully. Bring two 60 m ropes plus spare cord/webbing for building or backing up anchors, since fixed tat should never be trusted blindly. Anchors are a mix of natural (slung rock horns and blocks) and improvised (snow pickets), not bolted — expect to build some yourself. The exact rappel count is conditions-dependent: earlier-season parties with more continuous snow have gotten down with as few as 3 rappels off deadman/picket anchors and simul-downclimbing between them, while later-season, rockier conditions push the count up toward the 10-rappel figure above; budget for the higher number and extra anchor material. The gully funnels rockfall and is exposed to spindrift/small slides after storms, so descend early and move efficiently through the narrower constrictions. Once off the couloir, re-rope for the bergschrund and any crevassed ground on the way down to the treeline camp, then reverse the approach - down past East Rankin Lake and around Pt. 4481 on the old decommissioned road - back to FR-38. Do not descend north toward Heliotrope Ridge. With a camp in the Rankin Creek basin, going that way puts you on the opposite side of the mountain with a glacier between you and your camp. Most rappel anchors are natural horns slung with webbing or dynamic sling material."
+   }
+  },
+  {
+   "id": "wa_monkey_on_a_woodpile",
+   "before": {
+    "rope_length_m": 70
+   },
+   "wrote": {
+    "rope_length_m": null
+   }
+  },
+  {
+   "id": "wa_mount_challenger_challenger_glacier",
+   "before": {
+    "gear": [
+     "rope (30-40m is enough for the single rappel)",
+     "crampons",
+     "ice axe",
+     "glacier rescue kit (pickets, prusiks/ascenders)",
+     "small rack: a few small cams (~0.3-1 in) and stoppers for the 5.5-5.7 summit block — old fixed pitons are present but weathered, back them up",
+     "helmet",
+     "insect repellent for the buggy lower-forest sections of the approach"
+    ],
+    "pro_tips": [
+     "carry a small cam (~0.5 in) to back up the crux move on the summit block rather than relying on the old fixed pitons",
+     "a 30-40m rope is enough for the single rappel off the summit with rope to spare — a full 60m isn't necessary",
+     "if using the Ross Lake approach, reserve the water taxi well in advance; Ross Lake Resort only runs it roughly June-October",
+     "budget an extra contingency day — North Cascades weather can pin parties down mid-approach or mid-glacier",
+     "The crux 5.5-5.7 summit pitch is on solid rock and many climb it in boots."
+    ],
+    "descent_text": "Reverse the ascent line in essentially all cases - this is not a route with an independent descent gully. From the true summit, downclimb or rappel the short 5.5-5.7 summit pitch: a single rappel off the summit block gets a party back to the top of the 3rd-class scramble. A 30m rope is sufficient for this rappel with a few feet to spare (some parties carry a 40m rope for margin, which is more than enough). The anchor is natural/fixed gear, not bolts: 3-4 old but sound pitons plus a fixed cam or sling, backed up or supplemented as parties see fit; check the tat before committing weight since it is exposed alpine hardware, not a maintained sport anchor. Below the rappel, reverse the scramble and handline section back down to the glacier, watching again for the moat just below the summit rocks that can require hunting for a snow bridge. Continue back down the snow arete and across the Challenger Glacier to Perfect Pass, re-crossing the bergschrund passed on the way up; regaining Perfect Pass itself may retrace the ~200 ft of wet class 4 climbing (and possible short rappel across a moat) noted on the approach. From Perfect Pass, reverse whichever approach line was used to get in - either back over/around Whatcom Peak (Whatcom Glacier traverse, watching for bare-ice sections and open crevasses) to Whatcom Pass and out the Chilliwack River Trail and Hannegan Pass, or back along Easy Ridge and down to the Chilliwack River ford and Hannegan Pass - to the trailhead. Some strong parties instead continue over Eiley-Wiley Ridge toward the Wiley Glacier and Beaver Pass as part of a longer Picket Range traverse exiting at Ross Lake, but that is a variant end, not the standard out-and-back descent for this route."
+   },
+   "wrote": {
+    "gear": [
+     "40 m rope for the single rappel",
+     "crampons",
+     "ice axe",
+     "glacier rescue kit (pickets, prusiks/ascenders)",
+     "small rack: a few small cams (~0.3-1 in) and stoppers for the 5.5-5.7 summit block — old fixed pitons are present but weathered, back them up",
+     "helmet",
+     "insect repellent for the buggy lower-forest sections of the approach"
+    ],
+    "pro_tips": [
+     "carry a small cam (~0.5 in) to back up the crux move on the summit block rather than relying on the old fixed pitons",
+     "carry a 40 m rope for the single rappel off the summit; a 30 m rope can be barely long enough",
+     "if using the Ross Lake approach, reserve the water taxi well in advance; Ross Lake Resort only runs it roughly June-October",
+     "budget an extra contingency day — North Cascades weather can pin parties down mid-approach or mid-glacier",
+     "The crux 5.5-5.7 summit pitch is on solid rock and many climb it in boots."
+    ],
+    "descent_text": "Reverse the ascent line in essentially all cases - this is not a route with an independent descent gully. From the true summit, downclimb or rappel the short 5.5-5.7 summit pitch: a single rappel off the summit block gets a party back to the top of the 3rd-class scramble. Carry a 40 m rope for this rappel; a 30 m rope can be barely long enough. The anchor is natural/fixed gear, not bolts: 3-4 old but sound pitons plus a fixed cam or sling, backed up or supplemented as parties see fit; check the tat before committing weight since it is exposed alpine hardware, not a maintained sport anchor. Below the rappel, reverse the scramble and handline section back down to the glacier, watching again for the moat just below the summit rocks that can require hunting for a snow bridge. Continue back down the snow arete and across the Challenger Glacier to Perfect Pass, re-crossing the bergschrund passed on the way up; regaining Perfect Pass itself may retrace the ~200 ft of wet class 4 climbing (and possible short rappel across a moat) noted on the approach. From Perfect Pass, reverse whichever approach line was used to get in - either back over/around Whatcom Peak (Whatcom Glacier traverse, watching for bare-ice sections and open crevasses) to Whatcom Pass and out the Chilliwack River Trail and Hannegan Pass, or back along Easy Ridge and down to the Chilliwack River ford and Hannegan Pass - to the trailhead. Some strong parties instead continue over Eiley-Wiley Ridge toward the Wiley Glacier and Beaver Pass as part of a longer Picket Range traverse exiting at Ross Lake, but that is a variant end, not the standard out-and-back descent for this route."
+   }
+  }
+ ]
+}
