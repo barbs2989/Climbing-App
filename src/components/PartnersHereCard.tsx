@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import Chevron from "./Chevron.tsx";
 import { BTN_LINK, BTN } from "../../lib/buttonStyles.js";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
+import { FONT_DISPLAY } from "../../lib/fonts.js";
 
 export interface PartnersHereCardArea extends Pick<AreaRow, "id" | "name" | "area_type"> { disciplines?: string[] | null }
 export interface PartnersHereCardListing { areaId?: string; disciplines?: unknown; freeFrom?: unknown; note?: unknown; [column: string]: unknown }
@@ -62,9 +63,9 @@ export default function PartnersHereCard({ area, C, uid, myListings, onListMe, o
   const openFind = () => onFindPartnersInArea && onFindPartnersInArea({ id: area.id, name: area.name, areaType: area.area_type });
   const findBtn = { ...BTN, width: "100%", boxSizing: "border-box" as const, minHeight: 44, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, border: "1px solid " + C.border, background: C.surface, color: C.text, fontSize: 14, fontWeight: 700, textAlign: "left" as const };
   return (
-    <div style={{ background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 16 }}>
+    <div style={{background: C.card,borderRadius: 12,padding: "12px 12px",marginBottom: 16}}>
       <div style={{ marginBottom: 8 }}>
-        <div style={{ fontSize: 13, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>Partners here</div>
+        <div style={{fontFamily:FONT_DISPLAY,fontSize:18,fontWeight:600,letterSpacing:0.7,textTransform:"uppercase",color:C.text,lineHeight:1.2}}>Partners here</div>
         <div style={{ fontSize: 13, color: C.textSub, marginTop: 2 }}>{!on ? "Sign in to find crews and partners here." : countQ.isError ? "Couldn’t load who’s listed." : count == null ? "Counting…" : count === 0 ? (listed ? "You’re listed. Nobody else is yet." : "Nobody listed here yet — be the first.") : count + (listed ? " other climber" : " climber") + (count === 1 ? "" : "s") + " listed here or nearby"}</div>
       </div>
       {/* TWO WAYS INTO CREWS › FIND, set to this area (owner 2026-12-17): the page draws no crew or climber, and no filter. */}

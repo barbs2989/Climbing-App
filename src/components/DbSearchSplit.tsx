@@ -79,7 +79,7 @@ export default function DbSearchSplit({ scope, onJumpToArea, onOpenRoute, C, onM
     // Photos), with no outer margin -- the card's own gap spaces it -- and the bar painted with the page colour only
     // while it is pinned, so at rest it does not draw a dark band across the card.
     <div>
-      <h2 style={{ margin: 0, fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{"Search " + scope.name}</h2>
+      <h2 style={{margin: 0,fontFamily:FONT_DISPLAY,fontSize:18,fontWeight:600,letterSpacing:0.7,textTransform:"uppercase",color:C.text,lineHeight:1.2}}>{"Search " + scope.name}</h2>
       <div ref={wrapRef} style={{ margin: "0 -16px", height: pin ? pin.height : undefined }}>
       <div ref={barRef} style={{ ...(pin ? { position: "fixed", top: pin.top, left: pin.left, width: pin.width, zIndex: 25, boxShadow: "0 6px 12px rgba(0,0,0,0.25)", borderBottom: "1px solid " + C.borderLight } : {}), boxSizing: "border-box", background: pin ? C.bg : "transparent", padding: "8px 16px 8px" }}>
       <div style={{ display: "flex", gap: 4, background: C.surface, border: "1px solid " + C.border, borderRadius: 8, padding: 3, marginBottom: 8 }}>

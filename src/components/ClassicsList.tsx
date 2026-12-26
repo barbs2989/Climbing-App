@@ -9,6 +9,7 @@ import type { RouteRowRoute } from "./RouteRow.tsx";
 import { prefetchAttr } from "./RouteRow.tsx";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import Chevron from "./Chevron.tsx";
+import { FONT_DISPLAY } from "../../lib/fonts.js";
 
 // EVERY classic, five at a time (owner, 2026-10-29: "just have a dropdown after 5 to show them all"). The first five
 // always show; a toggle under them opens the rest. `total` is the whole count when the read was capped, and the open
@@ -48,8 +49,8 @@ export default function ClassicsList({ rows, total, withWall, dense, onOpen, C, 
   const shown = open ? rows : rows.slice(0, CLASSICS_SHOWN);
   return (
     <div style={{ padding: "12px 16px", borderTop: "1px solid " + C.border }}>
-      <h2 style={{ margin: "0 0 8px", fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{(title || "Classic climbs") + " · " + all.toLocaleString()}</h2>
-      <div style={{ borderRadius: 8, overflow: "hidden", border: "1px solid " + C.border }}>
+      <h2 style={{margin: "0 0 8px",fontFamily:FONT_DISPLAY,fontSize:18,fontWeight:600,letterSpacing:0.7,textTransform:"uppercase",color:C.text,lineHeight:1.2}}>{(title || "Classic climbs") + " · " + all.toLocaleString()}</h2>
+      <div style={{overflow: "hidden",paddingLeft:0,paddingRight:0}}>
         {shown.map((r, i) => {
           const stars = r.stars ? Math.round(r.stars) : 0;
           const pitches = r.pitches > 1 && r.discipline !== "bouldering" && r.discipline !== "scrambling" ? r.pitches + "p" : null;

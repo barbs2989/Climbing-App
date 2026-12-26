@@ -431,7 +431,7 @@ export default function AreaPage({ area: areaRow, onSignIn, uElev, uElevN, uElev
      tail, under the photos, Getting there, Partners and the "Add it" prompts. Its own box, not a section(): it is a
      dropdown that draws nothing at all when it has nothing to suggest, and a section would leave an empty card. */
   const suggestedEl = <DbSuggestedClimbs area={area} onOpen={onOpenRoute} C={C} />;
-  const section = (el: ReactNode) => <div style={areaSheet(C)}><div style={{ marginTop: -1 }}>{el}</div></div>;
+  const section = (el: ReactNode) => <div style={{...(areaSheet(C)),border:"none",boxShadow:"none"}}><div style={{ marginTop: -1 }}>{el}</div></div>;
   // YOUR SAVED CLIMBS HERE: objectives and list climbs under this area, beside the classics (SavedHereList). Not on a
   // world or country page, which would only repeat My Objectives whole.
   const savedEl = area.area_type !== "world" && area.area_type !== "country" ? <SavedHereList area={area} onOpen={onOpenRoute} dense={wide} C={C} wrap={section} /> : null;

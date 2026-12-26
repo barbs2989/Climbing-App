@@ -20,6 +20,7 @@ import ActionIcon from "../src/components/ActionIcon.tsx";
 import EmptyState from "../src/components/EmptyState.tsx";
 import Chevron from "../src/components/Chevron.tsx";
 import { useWideScreen } from "./wideLayout.js";
+import { FONT_DISPLAY } from "./fonts.js";
 
 const card = C => ({ background: C.card, borderRadius: 12, padding: "12px 16px", border: "1px solid " + C.border, marginBottom: 12 });
 // THE AREA SHEET (owner, 2026-11-11: "create borders between each section so it reads nicely"): the area page's
@@ -28,7 +29,7 @@ const card = C => ({ background: C.card, borderRadius: 12, padding: "12px 16px",
 export const areaSheet = C => ({ background: C.card, borderRadius: 12, border: "1px solid " + C.border, marginBottom: 16, overflow: "hidden" });
 export const areaSection = (C, first) => ({ padding: "12px 16px", borderTop: first ? "none" : "1px solid " + C.border });
 const headRow = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 };
-const Head = ({ children, C }) => <div role="heading" aria-level={3} style={{ fontSize: 12, fontWeight: 800, color: C.text, letterSpacing: 0.4, textTransform: "uppercase" }}>{children}</div>;
+const Head = ({ children, C }) => <div role="heading" aria-level={3} style={{fontFamily:FONT_DISPLAY,fontSize:18,fontWeight:600,letterSpacing:0.7,textTransform:"uppercase",color:C.text,lineHeight:1.2}}>{children}</div>;
 
 // ── ABOUT ──
 // A long description opens at about nine lines with a Read more (owner's note, 2026-10-28: "expand each section
@@ -150,7 +151,7 @@ export function AreaFactsCard({ area, C, uElev, onEdit, loggedMonths, cragParkin
   if (storedOnly && !facts.length && !season) return null;
   // The pencil opens at the first fact still missing, else at the first one on file.
   const pencilAt = missing.length ? missing[0][1] : facts.length ? facts[0][2] : "season_months";
-  return <div style={card(C)}>
+  return <div style={{...(card(C)),border:"none",boxShadow:"none"}}>
     <div style={headRow}><Head C={C}>Area facts</Head>{onEdit ? <EditIconButton C={C} onClick={() => onEdit(pencilAt)} title={"Edit the facts about " + area.name} /> : null}</div>
     {facts.length ? <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 8 }}>
       {facts.map(([l, v]) => <FactTile key={l} label={l} value={v} C={C} />)}

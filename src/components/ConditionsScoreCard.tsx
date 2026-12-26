@@ -232,7 +232,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
   const curF=cur&&cur.factors.dry;
   const sandWarn=<div role="alert" style={{background:C.redBg,border:"1px solid "+C.red,borderRadius:12,padding:"8px 12px",marginBottom:8}}><div style={{fontSize:13,fontWeight:800,color:C.red}}>Wet sandstone is weak — holds can break. Stay off it until it’s dry</div><div style={{fontSize:13,color:C.text,marginTop:3,lineHeight:1.45}}>{dryLine?"Likely dry from "+dryLine+".":"Can’t tell yet when it will be dry."}</div></div>;
   return <div data-conditions-score="1">
-    {cur?sec("Right now",<div style={condBox}>
+    {cur?sec("Right now",<div style={{...(condBox),border:"none",boxShadow:"none"}}>
       {wetSand?sandWarn:dryChip}
       <div style={{display:"flex",alignItems:"center",gap:12,paddingBottom:8}}><div style={{fontSize:26,fontWeight:800,lineHeight:1,color:C.text}}>{fmt(cur.stars)}</div><div><div aria-hidden="true" style={{fontSize:16,letterSpacing:1.2}}>{starRow(cur.stars)}</div><div style={{fontSize:12,color:col(cur.stars),fontWeight:800}}>{starsLabel(cur.stars)+" · "+clockHr(cur.hr)}</div></div></div>{/* IN WORDS (competitor review batch A, item 4, owner 2026-11-04): one or two sentences a climber can read without the chart — the score's own label, what holds it down (its caps), the best day of the week by the same stars — and when the forecast behind it was fetched (the forecast call's own clock, through the climber's date preference). Nothing here that the tiles below do not also say. */}{(function(){const parts: string[]=[];parts.push(starsLabel(cur.stars)+" right now"+(cur.caps.length?", held down by "+cur.caps.map(function(c: {why: string}){return c.why.charAt(0).toLowerCase()+c.why.slice(1);}).join(" and "):"")+".");let bi=-1;days.forEach(function(d,i){if(d.stars!=null&&(bi<0||(d.stars as number)>(days[bi].stars as number)))bi=i;});if(bi>=0&&days[bi].stars!=null)parts.push("Best of the week: "+dayName(days[bi],bi)+" ("+fmt(days[bi].stars)+").");const at=_cragWxAt[ck];const upd=at?new Date(at).toLocaleTimeString(DLOCALE,{hour:"numeric",minute:"2-digit"}):"";return <p style={{margin:"0 0 12px",fontSize:13,lineHeight:1.5,color:C.textSub}}>{parts.join(" ")}{upd?<span style={{color:C.textMuted}}>{" Updated "+upd+"."}</span>:null}</p>;})()}
       {cur.caps.length?condRow("Held down by",cur.caps.map(function(c: {why: string}){return c.why;}).join(" · "),C.amber):null}
@@ -244,7 +244,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
       {condRow("Rain",cur.precip==null?"Not measured":cur.precip>0?uPrecip(cur.precip)+" in the past hour":"None in the past hour")}
       {condRow("Air quality",aqNow!=null?"AQI "+Math.round(aqNow)+" · "+(aqCat as {label: string}).label:aq&&aq.error?"Not measured (didn’t load)":!aq?"Loading…":"Not measured",aqNow!=null?aqiTone(aqNow):C.textMuted)}
     </div>,true):null}
-    {sec("Best time to climb",<div style={box}>{head}
+    {sec("Best time to climb",<div style={{...(box),border:"none",boxShadow:"none"}}>{head}
     {showPrefs?<div style={{background:C.surface,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:12}}>
       <CondPrefsControls disc={disc}/>
     </div>:null}
@@ -306,12 +306,12 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
         </button>;})}
     </div>)}
     {/* WHICH DAY, and a way to change it HERE (owner 2026-12-16: "make sure it’s clear what day they are on and allow them to switch days there as well"): the models table follows the card's one selected day, picked in the strip far above; this row names it with its date and steps it, so every section moves together. */}{sec("Forecast models",<ForecastModels head={<DayHead dayLabel={dayName(day,di)} date={dayDate(day)} nav={{prev:di>0?{go:function(){setDayI(di-1);setHrI(null);},name:dayName(days[di-1],di-1)}:null,next:di<days.length-1?{go:function(){setDayI(di+1);setHrI(null);},name:dayName(days[di+1],di+1)}:null}}/>} rows={sp?modelDays(sp,day.date) as ForecastModelRow[]:[]} state={sp?"ok":spErr?"error":"loading"} showFl={false} shown={{hi:day.hi,lo:day.lo,gust:day.gustAll,rain:day.rain,fl:null}} hours={sp?modelHours(sp,day.date,3):null} ens={sp?ensembleDay((sp as {ens?:unknown}).ens,day.date):null} split={(function(){const m=sp?modelSpread(sp,day.date,null,{rain:day.rain,high:day.hi,gust:day.gustAll}):null;return m?m.over:[];})()} where="the crag’s map point" onRetry={function(){setSpTries(spTries+1);}}/>)}
-    {sec("Hour by hour",<div style={condBox}>
+    {sec("Hour by hour",<div style={{...(condBox),paddingLeft:0,paddingRight:0,background:"none",border:"none",borderRadius:0,boxShadow:"none"}}>
       <div role="group" aria-label="Day for the hourly charts" style={{display:"flex",gap:4,overflowX:"auto",paddingBottom:4,marginBottom:4}}>{days.slice(0,7).map(function(d,i){const on=i===Math.min(dayI,days.length-1);return <button key={d.date} onClick={function(){setDayI(i);setHrI(null);}} aria-pressed={on} aria-label={dayName(d,i)+", "+dayDate(d)} style={{flex:"0 0 58px",width:58,minHeight:44,boxSizing:"border-box",padding:"8px 2px",borderRadius:8,border:"1px solid "+(on?C.brand:C.border),background:on?"transparent":"transparent",color:on?C.text:C.textSub,cursor:"pointer",textAlign:"center"}}><div style={{fontSize:12,fontWeight:on?800:700}}>{dayName(d,i)}</div><div style={{fontSize:11,color:on?C.blue:C.textMuted}}>{dayDate(d)}</div></button>;})}</div>
       <HourlyChart all={day.all} selUtc={h?h.utc:null}/>
     </div>)}
     {forecastEl?<div style={{marginTop:ROUTE_GAP,marginBottom:ROUTE_GAP}}>{forecastEl}</div>:null}
-    {sec("Rock & drying",<div style={condBox}>
+    {sec("Rock & drying",<div style={{...(condBox),border:"none",boxShadow:"none"}}>
       {condRow("Rock",rockLbl,rk?C.text:C.textMuted)}
       {rockFacts}
       {condRow("Drying time","About "+score.dryNeed+" h after a typical rain"+(cp.rain==="cautious"?" (you give it longer)":"")+"; less after a drizzle, longer after a soaking")}
@@ -321,16 +321,16 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
       {dryLine?condRow("Likely dry from",dryLine):null}
       {score.seep?condRow("Seepage risk",<span><b style={{color:score.seep.risk==="high"?C.red:score.seep.risk==="moderate"?C.amber:C.green}}>{score.seep.risk==="high"?"High":score.seep.risk==="moderate"?"Moderate":"Low"}</b>{" · "+uPrecip(score.seep.rain7)+" of rain in 7 days, "+uPrecip(score.seep.rain14)+" in "+(score.seep.short?"the days on record":"14 days")}</span>):null}
     </div>,false,rockEdit)}
-    {sec("Sun on the wall",<div style={condBox}>
+    {sec("Sun on the wall",<div style={{...(condBox),border:"none",boxShadow:"none"}}>
       {day.sun?condRow("Sunrise",clockAt(score,day.sun.rise)):null}
       {day.sun&&day.sun.set!=null?condRow("Sunset",clockAt(score,day.sun.set)):null}
       {/* No "Wall faces" row: ASPECT & SUN, right under the shade map, states the facing once (owner note 2026-11-25, "same with sun aspect? can we combine"). */}
       {score.bearing!=null&&day.wallSun?condRow("Sun on the wall",day.wallSun.on!=null?"Hits the wall at "+clockAt(score,day.wallSun.on)+" · leaves at "+clockAt(score,day.wallSun.off):"No direct sun on this wall today",day.wallSun.on!=null?C.yellow:C.textSub):null}
       {score.bearing==null?condRow("Sun on the wall",(score.aspectVaries?"The wall faces several ways, so when the sun reaches it isn’t worked out, and sun isn’t scored":"No wall direction on file for this climb, so when the sun reaches it isn’t worked out")+". The shade map below shows where the terrain casts shadow.",C.textMuted):null}
     </div>)}
-    {sec("Shade map",<div style={condBox}>{shadeAt!=null?<ShadeMap lat={lat} lng={lng} rise={day.sun.rise} set={day.sun.set} at0={shadeAt} dayKey={day.date} clock={function(u){return clockAt(score,u);}} local={score.local} C={C}/>:<div style={{fontSize:13,color:C.textSub,lineHeight:1.5}}>The forecast has no sunrise and sunset for this day, so the shade can’t be drawn.</div>}</div>)}
+    {sec("Shade map",<div style={{...(condBox),border:"none",boxShadow:"none"}}>{shadeAt!=null?<ShadeMap lat={lat} lng={lng} rise={day.sun.rise} set={day.sun.set} at0={shadeAt} dayKey={day.date} clock={function(u){return clockAt(score,u);}} local={score.local} C={C}/>:<div style={{fontSize:13,color:C.textSub,lineHeight:1.5}}>The forecast has no sunrise and sunset for this day, so the shade can’t be drawn.</div>}</div>)}
     {/* ASPECT & SUN right under the shade map (owner, 2026-12-16: "Aspect and sun needs to be near shade map"): which way the wall faces, beside the shade the terrain casts on it. */}{aspectEl?<div style={{marginTop:ROUTE_GAP}}>{aspectEl}</div>:null}
-    {sec("Air quality",<div style={condBox}>
+    {sec("Air quality",<div style={{...(condBox),border:"none",boxShadow:"none"}}>
       <ListState C={C} loading={!aq} loadingLabel="Loading air quality…" failed={!!aq && !!aq.error} failedStyle={{ marginBottom: 8 }} whenFailed="Couldn’t load air quality, so smoke is not measured. This is not a clean-air reading." onRetry={function(){setAqTries(aqTries+1);}} retryStyle={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:13,fontWeight:700,cursor:"pointer"}} empty={false} whenEmpty={null}>{() => <div>
         {condRow("Now",aqNow!=null?"AQI "+Math.round(aqNow)+" · "+(aqCat as {label: string}).label:"Not measured",aqNow!=null?aqiTone(aqNow):C.textMuted)}
         {condRow(dayI===0?"Worst today":"Worst "+dayName(day,dayI),day.aqiMax!=null?"AQI "+Math.round(day.aqiMax)+" · "+(dayAqCat as {label: string}).label:"No air-quality forecast this far ahead",day.aqiMax!=null?aqiTone(day.aqiMax):C.textMuted)}
@@ -338,7 +338,7 @@ export default function ConditionsScoreCard({route,mtn,onAddAspect,aspectEl,seas
         <div style={condNote}>{"Above AQI "+score.aqLimits[0]+" the score is held to 2 ★, above "+score.aqLimits[1]+" to 1 ★ — smoke makes hard breathing the day’s real hazard."+(cp.aq?" (Your air-quality setting.)":"")}</div>
       </div>}</ListState>
     </div>)}
-    {/* "Climate by month", not "Season": this is the climber's OWN best months from five years of weather, and the route's stated season has its one SEASON section right under it (owner note 2026-11-25; beside it since owner, 2026-12-16: "Climate by month needs to be near season"). */}{sec("Climate by month",<div style={condBox}>
+    {/* "Climate by month", not "Season": this is the climber's OWN best months from five years of weather, and the route's stated season has its one SEASON section right under it (owner note 2026-11-25; beside it since owner, 2026-12-16: "Climate by month needs to be near season"). */}{sec("Climate by month",<div style={{...(condBox),border:"none",boxShadow:"none"}}>
       <ListState C={C} loading={!clim} loadingLabel="Loading the climate history…" failed={!!clim && !!clim.error} failedStyle={{ marginBottom: 8 }} whenFailed="Couldn’t load the climate history for this crag. This says nothing about its season." onRetry={function(){setClimTries(climTries+1);}} retryStyle={{background:C.surface,color:C.blue,border:"1px solid "+C.border,borderRadius:8,padding:"8px 12px",fontSize:13,fontWeight:700,cursor:"pointer"}} empty={false} whenEmpty={null}>{() => clim && <SeasonChart clim={clim.data as ScoreClimate} band={score.band}/>}</ListState>
     </div>)}
     {seasonEl?<div style={{marginTop:ROUTE_GAP}}>{seasonEl}</div>:null}

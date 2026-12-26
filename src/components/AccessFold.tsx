@@ -30,7 +30,7 @@ export interface AccessFoldProps {
  * Reads `C` at render time. Moved verbatim from RouteDetail.jsx; only the types were added.
  */
 export default function AccessFold({summary,onEdit,children}: AccessFoldProps){const [open,setOpen]=useState(false);
-  return <div style={{background:C.card,borderRadius:12,padding:"12px 12px",margin:FOLD_GAP+"px 0 "+ROUTE_GAP+"px",border:`1px solid ${C.border}`}}>
+  return <div style={{background:C.card,borderRadius:12,padding:"12px 12px",margin:FOLD_GAP+"px 0 "+ROUTE_GAP+"px"}}>
     {/* TWO LINES, not one row (owner, 2026-11-18: the heading wrapped to three lines, "ACCESS / & /
         REGULATIONS", squeezed to 26px by its confidence chip, the Show details pill and the pencil all
         sharing one line at 390px). Line one is the heading with its chip and the pencil; line two is what

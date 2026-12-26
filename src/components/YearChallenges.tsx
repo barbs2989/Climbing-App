@@ -5,6 +5,7 @@ import ActionIcon from "./ActionIcon.tsx";
 import Chevron from "./Chevron.tsx";
 import CountUp from "./CountUp.tsx";
 import type { ChallengeLog, ChallengesProps } from "./Challenges.tsx";
+import { FONT_DISPLAY } from "../../lib/fonts.js";
 
 /** One challenge: progress toward a target. */
 interface ChallengeRow { group: string; icon: string; label: string; cur: number; tgt: number; col: string; /** A yes-or-no goal: reads "Not yet" rather than 0 / 1. */ binary?: boolean; /** The last tier of a ladder already passed. */ past?: number }
@@ -182,6 +183,6 @@ export default function YearChallenges(props: YearChallengesProps) {
     {open && flat ? <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 12 }}>{flat.map(c => <Row key={c.label} c={c}/>)}</div> : open ? CH_GROUPS.map(g => {
       const rs = shown.filter(c => c.group === g);
       return rs.length ? <div key={g} style={{ marginBottom: 12 }}><div style={sub}>{g}</div><div style={{ display: "flex", flexDirection: "column", gap: 12 }}>{rs.map(c => <Row key={c.label} c={c}/>)}</div></div> : null;
-    }) : near.length ? <div style={{ marginBottom: 12 }}><div style={sub}>{near[0].cur > 0 ? "Closest to done" : "Start with these"}</div><div style={{ display: "flex", flexDirection: "column", gap: 12 }}>{near.map(c => <Row key={c.label} c={c}/>)}</div></div> : null}
+    }) : near.length ? <div style={{ marginBottom: 12 }}><div style={{...(sub),fontFamily:FONT_DISPLAY,fontSize:18,fontWeight:600,letterSpacing:0.7,textTransform:"uppercase",color:C.text,lineHeight:1.2}}>{near[0].cur > 0 ? "Closest to done" : "Start with these"}</div><div style={{ display: "flex", flexDirection: "column", gap: 12 }}>{near.map(c => <Row key={c.label} c={c}/>)}</div></div> : null}
   </div>;
 }

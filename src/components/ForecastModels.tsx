@@ -86,7 +86,7 @@ function Confidence({ e, shown, split, mSplit }: { e: ForecastEnsembleDay; shown
   const lines: string[] = ["Day’s high " + span(uTemp(hi[0]), uTemp(hi[1]))];
   if (gu) lines.push("Top gust " + span(uWind(Math.max(0, gu[0])), uWind(gu[1])) + " (1 run in 10 is stronger)");
   if (e.wet != null) lines.push(e.wet + "% chance of " + uPrecip(LIMITS.ensWetIn) + " or more");
-  return <div style={{ border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", marginBottom: 12 }}>
+  return <div style={{padding: "8px 12px",marginBottom: 12,paddingLeft:0,paddingRight:0}}>
     <div style={{ fontSize: 13, fontWeight: 800, color: C.text }}>{"Confidence: "}<span style={{ color: tone }}>{name}</span></div>
     <div style={{ fontSize: 12, color: C.textSub, marginTop: 2 }}>{(why.length ? "The runs spread on " + andJoin(why) + "." : "The runs agree on " + andJoin(read) + ".") + (more.length ? " " + more.join(" ") : "")}</div>
     <ul style={{ margin: "8px 0 0", paddingLeft: 16, fontSize: 12, color: C.text, lineHeight: 1.5 }}>{lines.map(function (l) { return <li key={l}>{l}</li>; })}</ul>
@@ -177,7 +177,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
   const pick = at ? <ReadAtSwitch label="Where the models are read" {...at} /> : null;
   // Said ABOVE the table, not only in the note under it (owner 2026-12-16): which point, and how high.
   const whereLine = showFl ? <div style={{ fontSize: 12, color: C.textSub, marginBottom: 8 }}>{"Read at " + where + "."}</div> : null;
-  return <div style={BOX}>
+  return <div style={{...(BOX),border:"none",boxShadow:"none"}}>
     {head}
     {pick}
     {whereLine}
