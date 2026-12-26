@@ -26,6 +26,7 @@ Not yet documented here (add a doc when you next work in one): moderation/safety
 the catalog import pipeline (see [docs/BACKEND.md](docs/BACKEND.md)).
 
 ## Recent changes
+- **Ranks’ top wears Home’s look (2026-12-26)**: the contour band on a phone, figures (your place, your number, the gap to the next place) in place of the opening sentence and the *You’re #N* row, and the four scope boxes are underlined words; owner picked look B. → [ranks](docs/features/ranks.md)
 - **Crews › Mine’s top wears Home’s look (2026-12-26)**: the contour band behind the figures and the Mine · Find switch on a phone, and figures (crews, next climb, past) in place of the sentence; owner picked look B. The figures row is one component now, `PageFigures`, shared with the Logbook. → [logbook-crews-home](docs/features/logbook-crews-home.md)
 - **The Logbook’s top wears Home’s look (2026-12-26)**: the contour band behind the top of the page on a phone, and three figures (objectives, climbed, lists) in place of the sentence; owner picked look C of the more-branding mock-up. Detail in docs/features/logbook-crews-home.md.
 - **Safety desk: saved replies, a spot-check of the AI on closed reports, j / k keys (2026-12-26)**: one tap fills what a suspended or banned climber is shown; Closed says where the AI's suggestion differed from what was done. → [route-quality-control.md](docs/features/route-quality-control.md)
