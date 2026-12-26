@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import OverlaySkeleton from "./OverlaySkeleton.tsx";
-import { C, MOUNTAINS, pubFirst, ME, summitedLog } from "../../ClimbMatchCore.jsx";
+import { C, MOUNTAINS, catOf, pubFirst, ME, summitedLog } from "../../ClimbMatchCore.jsx";
+import { countsAsSend } from "../../lib/ticks.js";
+import { gradeNumFor } from "../../lib/grade.js";
 import { LogAscent } from "../../lib/lazyScreens.js";
 import { deleteLogEntry } from "../../lib/deleteLogEntry.js";
 import { giveVouch, updateVouch, deleteClimbLog } from "../../lib/db";
@@ -188,5 +190,15 @@ export default function LogClimbSheet({logsUnavailable,addGpxTrack,withdrawLogTr
     const name=lr?((area&&area.areaType==="peak"&&area.name)||lr.name||""):"";
     return {count:mine.length,last:last&&name?{name:name,date:String((last as LogClimbSheetEntry).date)}:null};
   })();
-  return <Suspense fallback={<OverlaySkeleton C={C} label="Loading…"/>}><LogAscent summitBook={summitBook} liveVouchesUnavailable={givenVouchesUnavailable} liveVouchIds={givenVouches.map(function(v: LogClimbSheetVouch){return v;}).filter(function(v: LogClimbSheetVouch){return !v.needsClimb||!!v.removed||!!v.held;}).map(function(v: LogClimbSheetVouch){return String(v._targetId);})} route={logModal} existing={logEditData} defaultVisibility={tripReportsDefault} connections={connections} crewMates={logCrewMates} meId={uid} peakCoord={(function(){const m=MOUNTAINS.find(function(mm){return mm.id===logModal.mountainId;})||logModal._dbArea||{};return m.lat!=null?{lat:m.lat,lng:m.lng,name:m.name}:null;})()} onAddWaypoint={(wp: unknown)=>addWaypointEdit(logModal,wp,"logged")} onAddGpxTrack={(pts: unknown)=>addGpxTrack(logModal,pts)} onWithdrawGpxTrack={(pts: unknown)=>withdrawLogTrack(logModal,pts)} onAddTopo={(t: unknown)=>addLogTopo(logModal,t)} focus={logModalFocus} onClose={()=>{setLogModal(null);setLogEditData(null);setLogModalFocus(null);}} onDelete={onDelete} onSave={onSave} onSuggestFix={onSuggestFix} onClimbAgain={onClimbAgain}/></Suspense>;
+  /* THE CLIMBER'S SENDS SO FAR IN THIS CLIMB'S DISCIPLINE, for the send moment's one line: how many, and the hardest grade among them as a number. The profile's Hardest logged rule (countsAsSend). Null when the logbook could not be read: an outage is not "your first". */
+  const sendBook=logsUnavailable?null:(function(){
+    const cat=catOf(logModal);let n=0;let best: number | null=null;
+    logs.forEach(function(l){
+      if(l.scoutOnly||!countsAsSend(l.tickType as string,cat))return;
+      const r=routeById(l.routeId as string);if(!r||catOf(r)!==cat)return;
+      n++;const num=gradeNumFor(r.grade,cat);if(num!=null&&(best==null||num>best))best=num;
+    });
+    return {n:n,best:best};
+  })();
+  return <Suspense fallback={<OverlaySkeleton C={C} label="Loading…"/>}><LogAscent summitBook={summitBook} sendBook={sendBook} liveVouchesUnavailable={givenVouchesUnavailable} liveVouchIds={givenVouches.map(function(v: LogClimbSheetVouch){return v;}).filter(function(v: LogClimbSheetVouch){return !v.needsClimb||!!v.removed||!!v.held;}).map(function(v: LogClimbSheetVouch){return String(v._targetId);})} route={logModal} existing={logEditData} defaultVisibility={tripReportsDefault} connections={connections} crewMates={logCrewMates} meId={uid} peakCoord={(function(){const m=MOUNTAINS.find(function(mm){return mm.id===logModal.mountainId;})||logModal._dbArea||{};return m.lat!=null?{lat:m.lat,lng:m.lng,name:m.name}:null;})()} onAddWaypoint={(wp: unknown)=>addWaypointEdit(logModal,wp,"logged")} onAddGpxTrack={(pts: unknown)=>addGpxTrack(logModal,pts)} onWithdrawGpxTrack={(pts: unknown)=>withdrawLogTrack(logModal,pts)} onAddTopo={(t: unknown)=>addLogTopo(logModal,t)} focus={logModalFocus} onClose={()=>{setLogModal(null);setLogEditData(null);setLogModalFocus(null);}} onDelete={onDelete} onSave={onSave} onSuggestFix={onSuggestFix} onClimbAgain={onClimbAgain}/></Suspense>;
 }
