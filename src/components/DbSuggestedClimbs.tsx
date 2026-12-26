@@ -1,3 +1,4 @@
+import FirstFew from "./FirstFew.tsx";
 import { useContext, useState } from "react";
 import { ClimberCtx } from "../../lib/climberCtx.js";
 import { useRecentRouteIds } from "../../lib/recent";
@@ -133,7 +134,7 @@ export default function DbSuggestedClimbs({ area, onOpen, C }: DbSuggestedClimbs
       </div> : null}
       {open && total ? (
         <div style={{ marginTop: 8 }}>
-          {objectives.length ? <div><div style={lbl}>From your objectives</div>{objectives.map(r => <RouteRow key={r.id} r={r} onOpen={onOpen} C={C} areaName={placeOf(r)} />)}</div> : null}
+          {objectives.length ? <div><div style={lbl}>From your objectives</div>{<FirstFew items={objectives} first={5} noun="objectives">{r => <RouteRow key={r.id} r={r} onOpen={onOpen} C={C} areaName={placeOf(r)} />}</FirstFew>}</div> : null}
           {recent.length ? <div><div style={lbl}>Pick up where you left off</div>{recent.map(r => <RouteRow key={r.id} r={r} onOpen={onOpen} C={C} />)}</div> : null}
           {bands.map(b => <div key={b.slot.src + ":" + b.slot.disc}><div style={lbl}>{bandTitle(b.slot)}</div>{b.rows.map(r => <RouteRow key={r.id} r={r} onOpen={onOpen} C={C} />)}</div>)}
           {/* `popular` sorts on (stars || 0). Where no candidate carries a star rating the sort is a

@@ -1,3 +1,4 @@
+import FirstFew from "./FirstFew.tsx";
 import { useSession } from "../AuthContext.tsx";
 import { useState, useRef } from "react";
 import { useRouteTopos, useAreaTopos, topoPhotoUrl, uploadTopoPhoto, updateTopoLine, submitTopoLine, updateTopoCaption, deleteTopoLine, deleteTopoPhoto, updateTopoAlt } from "../../lib/db";
@@ -307,7 +308,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
           ?<div style={{fontSize:13,color:C.textSub,lineHeight:1.5,marginBottom:12}}>{"Climbers have posted "+(candidates.length===1?"a photo":"these photos")+" here. Draw this "+climbNoun(route)+"'s line on "+(candidates.length===1?"it":"one")+", and the photo shows on this page with the lines already on it."}</div>
           :<div role="status" style={{fontSize:13,color:C.textMuted,lineHeight:1.5,marginBottom:12}}>{areaToposPending?"Checking for photos already posted here…":areaTopos.isError?"Couldn't check for photos already posted here. You can still upload one.":"No photos posted here yet."}</div>}
         {candidates.length?<div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:16}}>
-          {candidates.map(function(c){return <TopoThumb key={c.id} p={c} label="Draw on this photo" onOpen={function(){setChoosing(false);setDrawFor(c);}}/>;})}
+          {<FirstFew items={candidates} first={6} noun="photos">{function(c){return <TopoThumb key={c.id} p={c} label="Draw on this photo" onOpen={function(){setChoosing(false);setDrawFor(c);}}/>;}}</FirstFew>}
         </div>:null}
         <button onClick={function(){setChoosing(false);openPicker();}} style={{...BTN,width:"100%",border:"1px solid "+C.border,background:"transparent",color:C.text}}>Upload a new photo</button>
         </>}

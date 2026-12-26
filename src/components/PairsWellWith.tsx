@@ -1,3 +1,4 @@
+import FirstFew from "./FirstFew.tsx";
 import type { Climb } from "../types/app.ts";
 import { useState, useEffect, useMemo } from "react";
 import { SOLID_LEDGE } from "../../lib/buttonStyles.js";
@@ -100,11 +101,11 @@ export default function PairsWellWith({route,onOpenRoute,notify,underLinkUps}: P
   return <div style={{marginBottom:8}}>{underLinkUps?(cards.length||pairsUnavailable?<div style={{...SUB_LABEL,marginTop:12,marginBottom:8}}>Also suggested for this trip</div>:null):<SL>LINK-UPS</SL>}
     {pairsUnavailable?<div style={{fontSize:12,color:C.amber,lineHeight:1.5,marginBottom:8}}>Couldn’t load the suggested pairings — this is not a claim that there are none. Check your connection and try again.</div>:null}
     {!cards.length&&!pairsUnavailable?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginBottom:8}}>No link-ups yet. Know a peak worth climbing on the same trip? Suggest it and it shows here and on that peak.</div>:null}
-    {cards.map(function(o){return <div key={o.kind+o.id} {...clickable(function(){if(onOpenRoute)onOpenRoute(o.r2);})} style={{background:C.card,borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP,cursor:"pointer"}}>
+    {<FirstFew items={cards} first={3} noun="pairings">{function(o){return <div key={o.kind+o.id} {...clickable(function(){if(onOpenRoute)onOpenRoute(o.r2);})} style={{background:C.card,borderRadius:12,padding:"12px 12px",marginBottom:ROUTE_GAP,cursor:"pointer"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><span style={{fontSize:14,fontWeight:700,minWidth:0,overflowWrap:"anywhere"}}>{pairTitle(o.r2)}</span><span style={{fontSize:12,color:C.blue,fontWeight:600,flexShrink:0,marginLeft:8,whiteSpace:"nowrap"}}>{(o.r2.grade?o.r2.grade+" ":"")+"→"}</span></div>
       {o.note?<div style={{fontSize:12,color:C.textSub,lineHeight:1.5,marginTop:3}}>{o.note}</div>:null}
       {o.kind!=="seed"&&o.kind!=="known"?<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,marginTop:4}}><span style={{fontSize:12,color:C.textMuted}}>{o.kind==="logged"?"Logged the same day by "+plural(o.n):"Suggested by "+(o.mine?(o.n>1?"you and "+plural(o.n-1):"you"):plural(o.n))}</span>{o.mine?<button onClick={function(e){e.stopPropagation();remove(o.mine);}} disabled={busy} aria-label={"Remove your suggestion to pair with "+o.r2.name} style={{fontSize:12,fontWeight:700,color:C.textSub,background:"none",border:"none",padding:"8px 12px",margin:"-4px -8px -4px 4px",cursor:busy?"default":"pointer"}}>Remove</button>:null}</div>:null}
-    </div>;})}
+    </div>;}}</FirstFew>}
     {uid?(open?<div style={{background:C.card,border:"1px solid "+C.border,borderRadius:12,padding:"12px 12px",marginBottom:8}}>
       {pick?<div>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:8}}><span style={{fontSize:14,fontWeight:700,minWidth:0,overflowWrap:"anywhere"}}>{pick.name}</span><button onClick={function(){setPick(null);}} disabled={busy} style={Object.assign({},btn,{background:C.surface,color:C.textSub,border:"1px solid "+C.border,padding:"4px 12px"})}>Change</button></div>

@@ -420,7 +420,7 @@ only when the screen cannot tell you on its own**:
   accepted invite opening its crew, signing out); or when the bell already says it (a crew invite waiting).
 - Kept on purpose though the screen shows the result: *Saving your profile…* then *Profile saved* (the editor
   closes on the tap and the write is slow), *Logged — saved to your logbook* (the log form closes and nothing
-  else confirms it) and the two celebrations, Badge earned and Crew ready, which are rare.
+  else confirms it). The two celebrations, Badge earned and Crew ready, are rare and are sheets of their own since 2026-12-26 (`BadgeEarnedMoment`, `CrewReadyMoment`), not messages.
 
 A new success message has to fit the first list. About 105 that did not were removed in that pass.
 
