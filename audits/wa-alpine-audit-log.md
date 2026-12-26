@@ -44317,3 +44317,44 @@ Network note: WebSearch snippets only this run; `mountainproject.com` remains DN
 via WebFetch directly this batch).
 
 Next batch continues id-ascending from `wa_forbidden_peak_east_ledges`.
+
+## Batch 669 (2026-12-26) -- Forbidden Peak (East Ridge Direct, North Ridge, Northeast Face, Northwest Face, West Ridge), Fortress Mountain (East Ridge, Northeast Face, Southwest Face)
+
+Checked: `wa_forbidden_peak_east_ridge`, `wa_forbidden_peak_north_ridge`, `wa_forbidden_peak_northeast_face`,
+`wa_forbidden_peak_northwest_face`, `wa_forbidden_peak_west_ridge`, `wa_fortress_mountain_east_ridge`,
+`wa_fortress_mountain_northeast_face`, `wa_fortress_mountain_southwest_face`.
+
+1 fix (0 factual-error SQL updates; 1 stale internal note corrected), 0 flagged, 7 clean:
+
+- **wa_forbidden_peak_east_ridge** -- its own `data_quality.gaps` claimed it was "very likely the
+  same route as wa_east_ridge_direct under a different record" and should be deduplicated. Checked
+  directly against the live catalog: no route id `wa_east_ridge_direct` exists anywhere. The only
+  other route named exactly "East Ridge Direct" is `co_east_ridge_direct`, on Mt. Bancroft,
+  Colorado -- an unrelated peak, not a duplicate. Corrected the stale claim in place so a future
+  route-identity pass doesn't go hunting a non-existent duplicate. SQL:
+  `audits/sql/2026-12-26-batch-669.sql`.
+
+Clean, matched sources closely:
+- `wa_forbidden_peak_north_ridge` -- FA (Beckey, Schwabland, Wilde, 1952) matches the one source
+  found naming it; single-source, not a conflict.
+- `wa_forbidden_peak_northeast_face` -- FA (Cooper/Ferguson, 1961) already confirmed in a prior
+  pass via the 1961 AAJ report; unchanged.
+- `wa_forbidden_peak_northwest_face` -- FA (Beckey & Cooper, July 15 1959), pitch count (7) and
+  length (366 m) all confirmed exactly against a Mountain Project listing (1200 ft/364 m/7
+  pitches/Grade III).
+- `wa_forbidden_peak_west_ridge` -- all three stored accident claims (Aug 2018 unroped fall/no
+  helmet near the upper bivy; 2013 rockfall death on descent; July 2017 crevasse fall off the end
+  of an unbacked rappel rope) independently confirmed against NPS news releases, AAC/AAJ accident
+  reports and The Mountaineers' safety-report archive -- details (cause, even the ~90-100 ft fall
+  distance) line up closely; not fixed.
+- `wa_fortress_mountain_east_ridge`, `_northeast_face`, `_southwest_face` -- shared
+  `high_point_ft` (8,679) matches Wikipedia/Peakbagger exactly (other sources range 8,671-8,780 ft,
+  normal survey/datum variance, not a conflict); route character (loose rock, early-season snow
+  crossing near the col, 4th-class summit scramble) matches several Cascade Climbers/Wenatchee
+  Outdoors trip reports. No FA stored for any of the three and none found to add.
+
+Network note: `mountainproject.com`, `summitpost.org` and `cascadeclimbers.com` remain DNS-blocked
+from this session for direct fetch; WebSearch snippets only, which were enough to confirm or
+refute every claim checked this batch.
+
+Next batch continues id-ascending from `wa_fortress_mountain_southwest_face`.
