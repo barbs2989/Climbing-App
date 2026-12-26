@@ -27,10 +27,14 @@ A batch's data travels in files and run journals, not through you.
    That is the last writing. Do not ask for a third.
 5. **Publish.** Start the `data-publisher` role with the batch id and either "apply" or "preview only".
    You never run `publish --apply` yourself.
-6. **Report** in four lines: where, what was written and locked, what was left blank, what needs the owner.
+   The publisher also records the batch (research log, source scoreboard, the desk's activity rows): do not run
+   `record` a second time.
+6. **Report** in five lines: where, what was written and locked, what was left blank by the copy check, what
+   was held back at the last look, what needs the owner.
 
 A command prints the next command to run. If one fails, read the message: it says what is missing. Never work
-around a refusal by editing a file or re-running an earlier step with changed data.
+around a refusal by editing a file or re-running an earlier step with changed data. A step can be run again
+from its own input: to run `evidence` a second time, run `take <batch> research` first, with the same journal.
 
 ## A session
 
