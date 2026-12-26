@@ -9,7 +9,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   find partners. **It opens on Near me · All · Days 1yr** (signed in; until the climber picks a scope it is derived from their own zip, read first with `useMyZip`: Near me with one,
   Overall without, the board waiting meanwhile, so no Near-me board of one flashes by; signed out it opens on Overall). The board state lives in App (`rankBoard`, default `"days"`).
 - **An empty board draws a ridge** (2026-12-16): a board nobody is on (Friends, Near me, or no one scored) draws `EmptyDrawing` *ridge* over its unchanged sentence, and Top climbs with none in scope a *peak*; *This board couldn’t be read* keeps no drawing.
-- **The page top wears Home’s look** (owner picked look B of the Ranks more-branding mock-up, 2026-12-26): on a phone the contour band (`HOME_GLOW`) sits behind the figures and the scope switch. The figures (`PageFigures`) are your place (*#4 · of 8 climbers*), your number on this board, and how far the next place up is (*7 · to #3*); they stand where the opening sentence and the *You’re #N of M* row used to. A board still loading or unread draws dashes; Top climbs, a hidden climber and an unranked one get no figures (the lines under the dropdowns say why); the gap is left out at #1 and past the top 100. The website shows the figures without the band. The climbs-to-confirm line is handed in as `notice` and sits under the band.
+- **The page top wears Home’s look, with NO figures** (owner picked look B of the Ranks more-branding mock-up, 2026-12-26; the figures came off the same day, owner’s note: “remove the numbers at the top of ranks page ie #1”): on a phone the contour band (`HOME_GLOW`) sits behind the scope switch. The *#4 · of 8 climbers*, your number and the gap to the next place (`PageFigures`) are gone, and so is the *You’re #N of M* row they had replaced: your place is your own row in the table (tinted, pinned under the list when it is further down) and the ridge. Hidden and unranked climbers still get their sentence under the dropdowns. The climbs-to-confirm line is handed in as `notice` and sits under the band.
 - **Scope** switch: Overall · Near me (home zip + radius) · Friends · By area —
   four words with an orange underline (`VIEW_TAB`, the Logbook’s switch: the type follows the screen width, the row never scrolls). Four boxes until 2026-12-26.
 - **The ridge** (`RankRidge`, owner 2026-12-16, mock-up approved): above the table of every climber board, the first
@@ -64,7 +64,7 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   2026-11-18: the board should look as clean signed in as signed out); you report a climber from their profile.
   Rows alternate shading; yours is tinted with a blue edge. Only climbers with a score above 0 on that board are
   ranked; equal scores share a rank (1, 2, 2, 4). The list shows 15 at a time up to the **top 100**, and your own
-  row is pinned under it whenever the visible part does not include you. *You're #N of M* sits above the table, or
+  row is pinned under it whenever the visible part does not include you. Nothing above the table states your place (the figures and the *You're #N of M* row are gone, 2026-12-26), except
   *You're not ranked on this board yet* when nothing you logged counts toward it.
 - **Send points and Onsight points count only BACKED climbs** (0568, owner 2026-12-02): one a tagged partner confirmed,
   or one with a recorded GPS track of the climb, each in full (×1). A self-logged climb, or one backed only by a photo,
@@ -116,7 +116,7 @@ Every number for a real climber comes from `leaderboard()` on the server; the cl
 - **Who comes back (0379, 0568)**: the server values every board the tab offers (every
   Climbing type × every Ranking) and returns each climber who places in the TOP 100 of any of them, plus you — so each
   board's top 100 is exact however many climbers a scope holds. Your row carries `stats.standing`,
-  `{"all|<type>|<board>": [your rank or null, climbers ranked]}` (one set since 0568); the app reads it for *You're #N of M*, your
+  `{"all|<type>|<board>": [your rank or null, climbers ranked]}` (one set since 0568); the app reads it for your
   pinned row's number and *The top 100 of N*, and falls back to counting the rows when it is absent. Checked with
   `scripts/oneoff/probe-ranks-0379.sql` (130 test climbers: exactly the 100 that belong come back; the caller reads #121 of 131).
 - **Which logs count**: `rankable_logs()` (0203/0208/0269/0504) — catalog routes only, no future dates, one log per route per
