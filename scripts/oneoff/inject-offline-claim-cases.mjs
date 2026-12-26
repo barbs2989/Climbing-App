@@ -69,7 +69,8 @@ for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { unlock(); proce
 const TODAY = "src/components/TodayTab.tsx"; // Home's Pinned states card, lifted out of App in PR61
 const CM = "ClimbMatch.jsx", RD = "RouteDetail.jsx", CORE = "ClimbMatchCore.jsx", HELP = "lib/Help.jsx", DB = "lib/db.js", OFF = "lib/offlineStore.js";
 
-const TRIGGER_FILES = ["src/components/ManageAreasSheet.tsx", "src/components/TodayTab.tsx", "src/components/LogbookTab.tsx"];
+// ...and, since 2026-12-26, in the hook that owns them (lib/useOfflineStates.js, read as ClimbMatch.jsx's text through MOVED)
+const TRIGGER_FILES = ["src/components/ManageAreasSheet.tsx", "src/components/TodayTab.tsx", "src/components/LogbookTab.tsx", "lib/useOfflineStates.js"];
 const CASES = [
   /* §11 — one climb saved whole (2026-11-19). The first is the regression itself; the others are
    * each a silent half: the write stays, the read goes, nothing renders differently with a signal. */
