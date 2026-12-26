@@ -162,9 +162,14 @@
    {
     "field": "gain_ft",
     "value": 4810,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/rock/151575/mount-alice.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation gain: 4,810 feet, Wild Basin Trailhead (Hourglass Ridge listed among its routes)"
+     },
      {
       "url": "https://www.14ers.com/php14ers/tripreport.php?trip=15416",
       "retrieved_at": "2026-12-25",

@@ -1,1 +1,44 @@
-{}
+{
+ "ab_mount_kidd_wedge_smear": {
+  "area": "ab_mount_kidd",
+  "set": {
+   "dist_km": 1.75,
+   "gain_ft": 755
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 1.75,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://myhikes.org/trails/wedge-smear-ice-climb",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.5 km out-and-back, so 1.75 km one way (approach to base)"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 755,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://myhikes.org/trails/wedge-smear-ice-climb",
+      "retrieved_at": "2026-12-25",
+      "fact": "230m elevation gain (= 755 ft), Galatea Creek parking to the ice"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://myhikes.org/trails/wedge-smear-ice-climb"
+   ],
+   "confidence": "medium",
+   "notes": "Galatea Creek parking; climb is on The Wedge, approach to base. Mountain Project (https://www.mountainproject.com/route/108695461/wedge-smear) gives only walking times (about 4 + 7-8 min to see the smear), which suggests a possibly shorter walk; no distance there."
+  }
+ }
+}

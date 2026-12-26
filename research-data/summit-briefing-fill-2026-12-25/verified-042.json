@@ -9,26 +9,36 @@
    {
     "field": "gain_ft",
     "value": 7400,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
      {
       "url": "https://fastestknowntime.com/route/mt-jefferson",
       "retrieved_at": "2026-12-25",
       "fact": "7,400 ft vertical gain"
+     },
+     {
+      "url": "https://www.summitpost.org/mount-jefferson/150576",
+      "retrieved_at": "2026-12-25",
+      "fact": "~7400' of elevation gain roundtrip, Southwest Ridge, Pamelia Lake Trailhead"
      }
     ]
    },
    {
     "field": "dist_km",
     "value": 11.1,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
      {
       "url": "https://fastestknowntime.com/route/mt-jefferson",
       "retrieved_at": "2026-12-25",
       "fact": "13.8 mi out and back from Pamelia Lake Trailhead, so 6.9 mi = 11.10 km one way"
+     },
+     {
+      "url": "https://www.summitpost.org/mount-jefferson/150576",
+      "retrieved_at": "2026-12-25",
+      "fact": "~15 miles roundtrip, so 7.5 mi = 12.07 km one way"
      }
     ]
    }

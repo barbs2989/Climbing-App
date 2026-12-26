@@ -145,5 +145,33 @@
    "confidence": "medium",
    "notes": "Gain is the Southwest Ridge figure from the same trailhead (technical-climb rule). No distance published for the NW Ridge."
   }
+ },
+ "ny_whiteface_chiller_pillar": {
+  "area": "ny_whiteface",
+  "set": {
+   "dist_km": 0.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 0.24,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://myhikes.org/trails/chiller-pillar-ice-climb",
+      "retrieved_at": "2026-12-25",
+      "fact": "0.3 mi out-and-back, so 0.15 mi one way = 0.24 km (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://myhikes.org/trails/chiller-pillar-ice-climb"
+   ],
+   "confidence": "medium",
+   "notes": "Roadside walk-in from the pull-out near the Auto Road toll booth, approach to base. Gain left blank: the page's 77 ft is the walk-in only, not to the top of the climb."
+  }
  }
 }

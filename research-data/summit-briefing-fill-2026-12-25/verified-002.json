@@ -1,4 +1,33 @@
 {
+ "ca_finger_peak_standard_route": {
+  "area": "ca_finger_peak",
+  "set": {
+   "dist_km": 40.23
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 40.23,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/mountain/154910",
+      "retrieved_at": "2026-12-25",
+      "fact": "shortest approach roughly 50-mile round trip (from Wishon Reservoir), so 25 mi one way = 40.23 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/mountain/154910",
+    "https://www.snwburd.com/bob/trip_reports/finger_n1_1.html"
+   ],
+   "confidence": "medium",
+   "notes": "Wishon Reservoir side (Woodchuck/Rancheria trails). Both figures are round-number round trips. The same report cites Secor roughly 20mi and Harrison 25mi."
+  }
+ },
  "ca_mount_dana_2_standard_route": {
   "area": "ca_mount_dana_2",
   "set": {
@@ -8,9 +37,14 @@
    {
     "field": "dist_km",
     "value": 4.83,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
+     {
+      "url": "https://summitpost.org/an-august-stroll-on-dana/438376",
+      "retrieved_at": "2026-12-25",
+      "fact": "just three miles each way = 4.83 km"
+     },
      {
       "url": "https://americansouthwest.net/california/yosemite/mount-dana-trail.html",
       "retrieved_at": "2026-12-25",
@@ -55,6 +89,35 @@
    ],
    "confidence": "medium",
    "notes": "Approach to base from Mosquito Flat. The two pages are treated as one publisher chain (MP says the author read the figure). Gain left out: the only car-to-summit gains are for the East Couloir, which does not cross Mono Pass and drop into Fourth Recess as this line does."
+  }
+ },
+ "ca_shastina_lightning_couloir": {
+  "area": "ca_shastina",
+  "set": {
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/shastina/151251",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 4 1/2 miles and 5400 feet of gain to the summit (Lightning Bolt, from Bunny Flat) = 7.24 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/shastina/151251",
+    "https://shastaguides.com/articles/shastina"
+   ],
+   "confidence": "medium",
+   "notes": "Bunny Flat. Neither page says 'one way' in words; both describe the ascent. The two use identical figures. Sibling Cascade Gulch holds 3.6 km, shorter than the straight line from Bunny Flat, so that stored figure looks wrong (likely half of 4.5 mi)."
   }
  }
 }

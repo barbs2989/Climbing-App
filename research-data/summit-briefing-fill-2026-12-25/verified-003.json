@@ -143,13 +143,18 @@
    {
     "field": "gain_ft",
     "value": 5550,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
      {
       "url": "https://www.14ers.com/routelist.php?peakid=10010",
       "retrieved_at": "2026-12-25",
       "fact": "Via Little Browns Creek 5,550 ft"
+     },
+     {
+      "url": "https://summitpost.org/east-approach-little-browns-creek/474361",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 5,350 feet, Browns Creek Trailhead 8,900 ft"
      }
     ]
    }

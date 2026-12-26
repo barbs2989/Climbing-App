@@ -12,6 +12,11 @@
     "level": "locked",
     "evidence": [
      {
+      "url": "https://www.summitpost.org/mount-thielsen/150419",
+      "retrieved_at": "2026-12-25",
+      "fact": "5 miles to the summit (Mount Thielsen Trail); 5 mi = 8.05 km"
+     },
+     {
       "url": "https://mountainproject.com/area/109205346/mt-thielsen",
       "retrieved_at": "2026-12-25",
       "fact": "5 miles +/- car to summit"
@@ -144,6 +149,63 @@
    ],
    "confidence": "medium",
    "notes": "Gain is the standard-route figure from the same trailhead; no page states the gully's own distance, so dist_km left blank."
+  }
+ },
+ "or_west_side_3_leuthold_couloir": {
+  "area": "or_west_side_3",
+  "set": {
+   "dist_km": 5.94
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.94,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/leuthold-couloir/156300",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.69 mi one-way from Timberline Lodge parking lot (GPS track); = 5.94 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/leuthold-couloir/156300"
+   ],
+   "confidence": "medium",
+   "notes": "Timberline Lodge."
+  }
+ },
+ "or_west_side_3_reid_glacier_headwall": {
+  "area": "or_west_side_3",
+  "set": {
+   "gain_ft": 5466
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5466,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/leuthold-couloir/156300",
+      "retrieved_at": "2026-12-25",
+      "fact": "+5,466 ft from Timberline Lodge parking lot (Leuthold Couloir track)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/leuthold-couloir/156300",
+    "https://www.summitpost.org/reid-glacier-headwall/764768"
+   ],
+   "confidence": "medium",
+   "notes": "Gain borrowed from the Leuthold Couloir track (same trailhead and summit, brief's technical-climb rule). No published approach distance to the base, so dist_km left blank."
   }
  }
 }

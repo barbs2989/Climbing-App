@@ -62,6 +62,63 @@
    "notes": "Cottonwood Lakes / Horseshoe Meadows trailhead via New Army Pass. onX gives 5,263 ft for the whole out-and-back (includes return reclimbs), not used."
   }
  },
+ "ca_north_east_couloir": {
+  "area": "ca_mt_langley",
+  "set": {
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/northeast-couloir/397820",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.5 miles of cross country travel (with more than 7,000 ft of gain); 4.5 mi = 7.24 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/northeast-couloir/397820"
+   ],
+   "confidence": "medium",
+   "notes": "Tuttle Creek trailhead. SummitPost's Tuttle Creek route page prints the same 4.5 mi (same publisher)."
+  }
+ },
+ "ca_rest_be_thankful_aka_north_arete": {
+  "area": "ca_mt_langley",
+  "set": {
+   "gain_ft": 7100
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7100,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/tuttle-creek-to-mount-langley/314792",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 7,100' gain, Tuttle Creek trailhead to Mount Langley summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/tuttle-creek-to-mount-langley/314792",
+    "https://summitpost.org/rest-and-be-thankful-iv-5-10-a/157312"
+   ],
+   "confidence": "medium",
+   "notes": "Gain borrowed from the Tuttle Creek route to the same summit from the same trailhead. The page prints it as 'over 7,100', and the road end has since moved lower. No approach distance published."
+  }
+ },
  "ca_north_rib": {
   "area": "ca_mt_tyndall",
   "set": {
@@ -71,13 +128,18 @@
    {
     "field": "dist_km",
     "value": 19.31,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
      {
       "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-tyndall-north-rib-y3682yx306gm",
       "retrieved_at": "2026-12-25",
       "fact": "24 mi there and back; 12 mi one way = 19.31 km"
+     },
+     {
+      "url": "https://summitpost.org/tyndall-via-north-rib-dayhike/550492",
+      "retrieved_at": "2026-12-25",
+      "fact": "24.5 miles round trip; 12.25 mi one way"
      }
     ]
    }

@@ -8,9 +8,14 @@
    {
     "field": "dist_km",
     "value": 7.4,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
+     {
+      "url": "https://www.summitpost.org/queens-way-apache-peak/162380",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.6 miles one way (3,000 feet gain) = 7.40 km"
+     },
      {
       "url": "https://api.theoutbound.com/colorado/hiking/climb-apache-peak",
       "retrieved_at": "2026-12-25",

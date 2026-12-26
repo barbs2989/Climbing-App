@@ -47,6 +47,35 @@
    "notes": "Mt. Norquay ski area trailhead; Parks Canada scramble description matches our approach text."
   }
  },
+ "ab_lady_macdonald_east_south_east_ridge": {
+  "area": "ab_lady_macdonald",
+  "set": {
+   "gain_ft": 4400
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/ese-ridge-of-lady-macdonald-5-5-kananaskis/520979",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,350 m (4,400 ft) gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mt-lady-macdonald-ab-canada",
+    "https://summitpost.org/ese-ridge-of-lady-macdonald-5-5-kananaskis/520979"
+   ],
+   "confidence": "medium",
+   "notes": "Cougar Creek lot. The 10.7 km is up the ESE Ridge and down the Lady Mac trail, halved, so the one-way figure is approximate. Mountain Project's 909 m is not a trailhead gain."
+  }
+ },
  "ab_mount_cline_southwest_ridge": {
   "area": "ab_mount_cline",
   "set": {

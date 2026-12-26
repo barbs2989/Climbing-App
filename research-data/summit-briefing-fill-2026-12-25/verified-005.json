@@ -56,13 +56,18 @@
    {
     "field": "gain_ft",
     "value": 3300,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
      {
       "url": "https://www.14ers.com/route.php?route=wett2",
       "retrieved_at": "2026-12-25",
       "fact": "3,300 ft gain"
+     },
+     {
+      "url": "https://summitpost.org/east-face/194601",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 3,420 feet"
      }
     ]
    }

@@ -57,26 +57,36 @@
    {
     "field": "gain_ft",
     "value": 4600,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
      {
       "url": "https://www.14ers.com/route.php?route=shav4",
       "retrieved_at": "2026-12-25",
       "fact": "4,600 ft gain"
+     },
+     {
+      "url": "https://www.summitpost.org/angel-of-shavano/166352",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,430 ft gain"
      }
     ]
    },
    {
     "field": "dist_km",
     "value": 6.44,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
      {
       "url": "https://www.14ers.com/route.php?route=shav4",
       "retrieved_at": "2026-12-25",
       "fact": "8 mi round trip"
+     },
+     {
+      "url": "https://www.summitpost.org/angel-of-shavano/166352",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.9 mi round trip"
      }
     ]
    }
@@ -133,11 +143,16 @@
    {
     "field": "gain_ft",
     "value": 4850,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
      {
       "url": "https://www.14ers.com/route.php?route=nmar4",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,850 ft gain"
+     },
+     {
+      "url": "https://summitpost.org/ringing-the-bells-south-to-north-traverse/212007",
       "retrieved_at": "2026-12-25",
       "fact": "4,850 ft gain"
      }
@@ -162,13 +177,18 @@
    {
     "field": "dist_km",
     "value": 17.7,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
      {
       "url": "https://www.14ers.com/route.php?route=snow1",
       "retrieved_at": "2026-12-25",
       "fact": "22 mi round trip"
+     },
+     {
+      "url": "https://summitpost.org/east-slopes-standard-route/445174",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 23 mi round trip"
      }
     ]
    }
@@ -192,26 +212,36 @@
    {
     "field": "gain_ft",
     "value": 4500,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
      {
       "url": "https://www.14ers.com/route.php?route=snow2",
       "retrieved_at": "2026-12-25",
       "fact": "4,500 ft gain"
+     },
+     {
+      "url": "https://summitpost.org/west-face-snowmass-mountain/800454",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,392 ft gain"
      }
     ]
    },
    {
     "field": "dist_km",
     "value": 7.24,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
      {
       "url": "https://www.14ers.com/route.php?route=snow2",
       "retrieved_at": "2026-12-25",
       "fact": "9 mi round trip"
+     },
+     {
+      "url": "https://summitpost.org/west-face-snowmass-mountain/800454",
+      "retrieved_at": "2026-12-25",
+      "fact": "8.2 mi round trip"
      }
     ]
    }

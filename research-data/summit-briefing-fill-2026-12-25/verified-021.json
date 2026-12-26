@@ -8,13 +8,18 @@
    {
     "field": "dist_km",
     "value": 13.68,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
      {
       "url": "https://www.14ers.com/route.php?route=capi1",
       "retrieved_at": "2026-12-25",
       "fact": "17 mi round trip, so 8.5 mi one way = 13.68 km"
+     },
+     {
+      "url": "https://www.summitpost.org/capitol-peak/150528",
+      "retrieved_at": "2026-12-25",
+      "fact": "Capitol Creek Trailhead 17.0 miles round trip"
      }
     ]
    }

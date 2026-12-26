@@ -147,9 +147,14 @@
    {
     "field": "dist_km",
     "value": 6.44,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
+     {
+      "url": "https://summitpost.org/pioneer-gulch-southwest-ridge/168184",
+      "retrieved_at": "2026-12-25",
+      "fact": "eight miles rountrip, so 4 mi one way = 6.44 km"
+     },
      {
       "url": "https://www.mountainproject.com/route/200328362/southwest-ridge",
       "retrieved_at": "2026-12-25",
@@ -160,9 +165,14 @@
    {
     "field": "gain_ft",
     "value": 4000,
-    "method": "single-source",
-    "level": "unconfirmed",
+    "method": "agree-2",
+    "level": "locked",
     "evidence": [
+     {
+      "url": "https://summitpost.org/pioneer-gulch-southwest-ridge/168184",
+      "retrieved_at": "2026-12-25",
+      "fact": "approximatly 4,000 ft in four miles"
+     },
      {
       "url": "https://www.mountainproject.com/route/200328362/southwest-ridge",
       "retrieved_at": "2026-12-25",

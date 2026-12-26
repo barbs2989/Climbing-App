@@ -1,1 +1,30 @@
-{}
+{
+ "ut_gilbert_peak_north_ridge": {
+  "area": "ut_gilbert_peak",
+  "set": {
+   "dist_km": 17.7
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 17.7,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/north-ridge/163424",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 22 miles round trip via the Elkhorn Crossing bridge route, so 11 mi one way = 17.70 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/north-ridge/163424"
+   ],
+   "confidence": "medium",
+   "notes": "Henrys Fork trailhead via Elkhorn Crossing, matching our approach text. The page says wading instead of using the bridge is two miles shorter. No page opened gave a total gain."
+  }
+ }
+}
