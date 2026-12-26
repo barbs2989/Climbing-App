@@ -18,7 +18,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "data-team-selftest-"));
 process.env.DATA_TEAM_HOME = path.join(tmp, "home");
 process.env.DATA_TEAM_DATA = path.join(tmp, "data");
 
-const { FIELDS, fieldOf, relevant, needsWriter, shapeErrors, registryErrors } = await import("./fields.mjs");
+const { FIELDS, fieldOf, relevant, needsWriter, shapeErrors, numberPitches, registryErrors } = await import("./fields.mjs");
 const sources = await import("./sources.mjs");
 const batch = await import("./batch.mjs");
 const ev = await import("./evidence.mjs");
@@ -281,6 +281,9 @@ ok(plan.pickArea(pri, {}).id === "ut_a", "the queue starts with the area that la
 ok(plan.pickArea(pri, { turns: { utah: 60 }, n: 60 }).state !== "utah", "a state that has had many turns yields to the others");
 ok(plan.pickArea(pri, { n: 3 }).id === "wa_p" && plan.pickArea(pri, { n: 3 }).focus === "mountain", "every fourth batch goes to the mountain disciplines");
 ok(plan.pickArea(pri, { done: { ut_a: { at: new Date().toISOString() } } }).id === "ut_b", "an area with nothing open is left alone");
+// A pitch list with no numbers is numbered by its order; a half-numbered one is refused, and so is a row with no notes.
+ok(shapeErrors(F("pitch_detail"), numberPitches([{ notes: "The ramp." }, { notes: "The pillar." }])).length === 0 && numberPitches([{ notes: "a" }, { notes: "b" }])[1].pitch === 2, "an unnumbered pitch list is numbered by its order");
+ok(shapeErrors(F("pitch_detail"), numberPitches([{ pitch: 1, notes: "a" }, { notes: "b" }])).length === 1 && shapeErrors(F("pitch_detail"), [{ pitch: 1 }]).length === 1, "a half-numbered pitch list, or a row with no notes, is refused");
 ok(needsWriter(F("overview")) && !needsWriter(F("length_m")) && shapeErrors(F("pitches"), 0).length > 0 && relevant(F("bolts"), { discipline: "sport" }) && !relevant(F("bolts"), { discipline: "trad" }), "field shapes and relevance");
 
 fs.rmSync(tmp, { recursive: true, force: true });

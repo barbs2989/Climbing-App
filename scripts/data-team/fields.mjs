@@ -150,6 +150,13 @@ export const blank = (v) => v == null || (typeof v === "string" && !v.trim()) ||
 export const needsWriter = (f) => ["prose", "desc", "list", "rows"].includes(f.shape);
 
 /** Does a value fit the field's shape? Returns a list of problems. enrich:apply and runDataJob still do their own checks. */
+// A writer's pitch list is in climbing order. When NO row carries a number, the order is the number; when only
+// some do, the list is left alone for the shape check to refuse (a half-numbered list may have a gap in it).
+export function numberPitches(v) {
+  if (!Array.isArray(v) || !v.length || v.some((r) => !r || typeof r !== "object" || Array.isArray(r) || r.pitch != null || r.n != null)) return v;
+  return v.map((r, i) => ({ pitch: i + 1, ...r }));
+}
+
 export function shapeErrors(f, v) {
   const e = [], at = f.key;
   const str = (s, max) => { if (typeof s !== "string" || !s.trim()) e.push(`${at}: needs text`); else if (max && s.length > max) e.push(`${at}: ${s.length} characters, at most ${max}`); };
@@ -164,7 +171,10 @@ export function shapeErrors(f, v) {
     case "prose": str(v, 2400); break;
     case "months": if (!Array.isArray(v) || !v.length || v.some((m) => !Number.isInteger(m) || m < 1 || m > 12)) e.push(`${at}: needs month numbers 1 to 12`); break;
     case "list": if (!Array.isArray(v) || !v.length || v.some((s) => typeof s !== "string" || !s.trim())) e.push(`${at}: needs a list of sentences`); break;
-    case "rows": if (!Array.isArray(v) || !v.length || v.some((r) => !r || typeof r !== "object" || Array.isArray(r))) e.push(`${at}: needs a list of rows`); break;
+    case "rows": if (!Array.isArray(v) || !v.length || v.some((r) => !r || typeof r !== "object" || Array.isArray(r))) e.push(`${at}: needs a list of rows`);
+      // The apply script refuses a pitch row with no number or no notes; say so here, before the batch reaches it.
+      else if (f.key === "pitch_detail") v.forEach((r, i) => { if (r.pitch == null && r.n == null) e.push(`${at}: row ${i + 1} has no pitch number`); if (!String(r.notes || r.note || "").trim()) e.push(`${at}: row ${i + 1} has no notes`); });
+      break;
     case "object":
       if (!v || typeof v !== "object" || Array.isArray(v)) e.push(`${at}: needs an object`);
       else for (const k of Object.keys(v)) if (f.keys && !f.keys.includes(k)) e.push(`${at}: ${k} is not one of ${f.keys.join(", ")}`);

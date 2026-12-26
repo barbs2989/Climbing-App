@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { runDataJob } from "../lib/data-job.mjs";
 import { validateEntry, NEVER_LOCK } from "../lib/research-ledger.mjs";
-import { fieldOf, needsWriter, shapeErrors } from "./fields.mjs";
+import { fieldOf, needsWriter, shapeErrors, numberPitches } from "./fields.mjs";
 import { agree, pageFile, quoteDoubt } from "./evidence.mjs";
 import { stampErrors, stamp, dir } from "./batch.mjs";
 
@@ -101,6 +101,7 @@ export function buildPublish(b, { now = new Date() } = {}) {
       const shownBy = new Set((x.evidence || []).filter((e) => e.found && !quoteDoubt(f, x.value, e.quote)).map((e) => e.group)).size;
       if (x.final.method === "agree-2" && shownBy < 2) behind = [{ ...x, final: { ...x.final, level: "unconfirmed", method: "single-source" } }];
     }
+    if (key === "pitch_detail") value = numberPitches(value);
     const se = shapeErrors(f, value);
     if (se.length) { park(se[0]); continue; }
     const le = ledgerEntry(f, value, behind, now), was = (t.was || {})[key] ?? null;

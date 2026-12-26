@@ -196,6 +196,9 @@ itself is a target beside them.
 - **Facts** (`--line verify`, role `data-auditor-facts`): the same pipeline, except the researcher is not told the
   stored value. A script compares afterwards. A live value two publishers confirm is locked as it stands; one they
   contradict is listed for the owner. Nothing is written to a page.
+  A re-check compares VALUES only (a grade, a count, a length, an aspect, a name): written text and row lists are
+  left out of the batch, because a script cannot say whether a stored paragraph and a fresh fact agree, and no
+  writer or copy checker runs. A stored first-ascent line is compared up to its "FFA" or "FWA", not past it.
 - **Rules** (`npm run data-team -- audit`, role `data-auditor-rules`): the next of the repo's read-only `audit:`
   scripts in rotation, with the size of its output compared with the last run.
 
