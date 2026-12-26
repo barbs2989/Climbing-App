@@ -99,6 +99,10 @@ try {
       await go(""); await page.getByRole("button", { name: /menu/i }).last().click(); await page.getByRole("button", { name: /^Requests/ }).first().click();
       want(await until(/Dana/), `requests at ${width}: drawn`); await shot("requests-" + width); await census("requests-" + width);
     }
+    for (const [n, label, re] of [["friends", /^Friends/, /riverwalker|Find more friends/], ["groups", /^Groups/, /Create group|Start a group|Discover/]]) if (doing(n)) {
+      await go(""); await page.getByRole("button", { name: /menu/i }).last().click(); await page.getByRole("button", { name: label }).first().click();
+      want(await until(re), `${n} at ${width}: drawn`); await shot(n + "-" + width); await census(n + "-" + width);
+    }
     if (doing("route")) {
       await go("?route=r1"); want(await until(/Godzilla/) && await until(/Log|Save/, 60000), `route at ${width}: drawn`); for (let i = 0; i < 120 && /Loading climb/.test(await text()); i++) await page.waitForTimeout(500); await shot("route-" + width); await census("route-" + width);
       const find = page.locator("[data-cm-route-tabs] button", { hasText: /^Find/ }); if (await find.count()) { await find.first().click(); await page.waitForTimeout(1500); await shot("route-find-" + width); await census("route-find-" + width); }

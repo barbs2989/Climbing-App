@@ -64,3 +64,11 @@ The mountain routes people plan trips around are well covered. A crag climb is t
 one in four or five says how to walk in, one in six says where the line starts. Every one of those gaps now shows on
 the page as an empty section with an Add button, on every discipline. Filling them is the parked crag walk-in job
 (one walk-in per crag, 8,299 crags with 10 or more climbs; owner 2026-11-04 "add it for later"), not a per-route job.
+
+## One row written (2026-12-25)
+
+Zig Zag (`wa_zig_zag`, Main Wall West, Mount Erie): its approach card's season window read "Year-round; Mount Erie is
+open all year and no raptor closure was listed on the city's Community Forest Lands page as of September 26, 2026".
+A window is a value and no screen prints text about a source, so it is now "Year-round".
+`scripts/oneoff/fix-zig-zag-approach-window.mjs`; the row as it was: `zig-zag-rollback.json`. A census of all 1,133
+stored ways in found no other window or note that names the page it was read from.

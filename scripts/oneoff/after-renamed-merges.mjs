@@ -3,8 +3,8 @@
 //   node scripts/oneoff/after-renamed-merges.mjs --merges=<undo file> --notes=<plan file> [--apply]
 //
 // For each pair the undo file says was merged (its twin is gone), the row that stayed gets:
-//   * the twin's own name in alt_names ("Also called"), or as its name, where the notes say so (offensive and
-//     placeholder names are never carried)
+//   * the twin's own name in alt_names ("Also called"), or as its name, where the notes say so. The notes
+//     left out ~330 real names; carry-left-out-names.mjs added them
 //   * the twin's write-up only where it was read and is better (BETTER below). "The longer text wins" was tried
 //     and dropped: the longer one was mostly old filler, or named the other wall
 //   * the twin's first ascent where the kept row's is unknown

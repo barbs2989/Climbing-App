@@ -342,6 +342,12 @@ Shared map plumbing is `lib/mapKit.jsx`. The route page is documented in `docs/f
   "Bear Mountain · Chilliwack Range · Alpine · 7 pitches"), as the Logbook's objectives rows do; a list
   gathered from a whole state is otherwise a column of names like "North Buttress". The *From your
   objectives* band of `DbSuggestedClimbs` uses the same line.
+- **Climbs to the summit** (2026-12-25): on the page of a curated-list peak whose climbs are all filed on areas under it (Mount
+  Hood's four sides, Half Dome's faces, a fourteener's *Standard Route* area; seventeen peaks), the first card lists those climbs,
+  drawn by `ClassicsList` (five, then *Show all N*), each naming its face. The faces come from the list rosters
+  (`usePeakFaces` → `listPeakFaces`, `lib/lists.js`), the rows from `useAreasRoutes` (each face read as its own page reads it,
+  so it works offline), filtered by `reachesSummit` and ordered scrambles and walk-ups, mountaineering, alpine, then the rest,
+  classics first. A failed read says so; any other area draws nothing.
 - **Suggested climbs** (`DbSuggestedClimbs`, a closed dropdown under Classic climbs; draws nothing when it has nothing): *From your
   objectives*, *Pick up where you left off* (climbs opened recently, here), then up to three discipline rows of five
   (`suggestDiscSlots`): disciplines you have LOGGED (*Because you've been climbing …*), then the sport / trad / bouldering / alpine / ice / mixed grade
