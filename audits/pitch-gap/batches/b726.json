@@ -1,0 +1,637 @@
+{
+ "az_sundowner": {
+  "area": "az_alpenglow_wall_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 6,
+    "anchor": "2 bolts",
+    "notes": "Begin on blocky low-angle rock that leads onto a more exposed slab. Move right around a slanting bulge, then pull over a big flat flake roughly three quarters of the way up to a two-bolt belay."
+   },
+   {
+    "pitch": "2",
+    "bolts": 2,
+    "anchor": "2 bolts",
+    "notes": "About 25 feet of easy climbing to another two-bolt anchor. It can comfortably be joined with the first pitch using a 70 m rope."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117391919"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117391919": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_sundowner.txt"
+   },
+   "changed": "Two pitches and the walk-off. No rappels line: the text gives no rope length for the rappel option. Review: removed the descent line (it mentions a rappel whose rope reach is not given); the approximate pitch 2 length moved into the notes.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_tarantula_spire": {
+  "area": "az_land_of_spires",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 2,
+    "notes": "Two bolts protect the southwest face below the feature called the fangs. Head rightward beneath the limestone band to reach a ledge, and take the dihedral, which faces right, up to a second one."
+   },
+   {
+    "pitch": "2",
+    "bolts": 4,
+    "notes": "Climb the face above, clipping four more bolts and placing a few small pieces, to the top of the spire."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114396199"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114396199": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_tarantula_spire.txt"
+   },
+   "changed": "Two pitches; no grades or descent in the text.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_that_ll_do_piggly": {
+  "area": "az_bristle_pig_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow Piggly Wiggly through its thin opening and thin hands corner, then traverse left on a foot ledge with crimps overhead to reach the hanging splitter left of the main dihedral. Hand crack with some offwidth moves goes by the coffin flake on its right to the crux bulge of ringlocks and thin hand jams. An easier wide slot ends on the big ledge."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116180248"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116180248": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_that_ll_do_piggly.txt"
+   },
+   "changed": "Pitch 1 (the variation) only; pitch 2 is Piggly Wiggly's and not described here. No descent line: it only points at that route.",
+   "pitch_count_found": 1
+  }
+ },
+ "az_the_anonymous": {
+  "area": "az_lower_east_wall",
+  "set": {
+   "rappels": "Rappel from the bolts on the summit, down the west side, with a single rope.",
+   "descent_text": "A single rope is enough to rappel off the west side of the formation from the summit bolts."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111453167"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111453167": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_the_anonymous.txt"
+   },
+   "changed": "Descent only. No table: pitch 1 is the first pitch of Pseudonym with nothing of its own described. Review: west face changed to west side; no rappel count claimed."
+  }
+ },
+ "az_the_grope": {
+  "area": "az_vertigo_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start from a ledge and climb past two bolts and a piton. The second bolt is up and right of the piton; carrying on directly upward instead is much harder than the route's grade. Rock quality is only fair."
+   },
+   {
+    "pitch": "2",
+    "notes": "Head directly upward off the belay, following good cracks to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "A single rope does not reach the stations on this descent, and no single-rope stations are recorded."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111402060"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111402060": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_the_grope.txt"
+   },
+   "changed": "Two pitches; two-rope sentence for the rappel. No bolt count per pitch beyond the notes. Review: kept the two-rope sentence: the text gives the descent as a two-rope rappel off the bolted anchor.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_the_hunt_for_red_october": {
+  "area": "az_submarine_steamboat_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "A silty sit start leads into mantling on muddy rock, with the hard moves at a hueco."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "About 30 feet of very easy terrain, which may be soloed, leads to a short bulge where the real climbing is."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/112285705"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112285705": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_the_hunt_for_red_october.txt"
+   },
+   "changed": "Two pitches and the rappel line. Review: removed both descent lines: the rappel is only hedged as possible. Pitch table kept.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_the_night_s_watch": {
+  "area": "az_waterfall_area",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Step off boulders above the creek into a polished 5.9 hand crack, set deep in a shallow corner and protected by a pair of bolts; a hand line, also optional, gets to the ledge without it. Then move left and follow a bolted crack system to anchors on an obvious ledge."
+   },
+   {
+    "pitch": "2",
+    "bolts": 4,
+    "notes": "Head for the obvious dihedral, which has four bolts. The finishing anchor sits high and left of the crack itself."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/113565003"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/113565003": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_the_night_s_watch.txt"
+   },
+   "changed": "Two pitches; no descent in the text. Review: the 5.9 belongs to the crack that can be bypassed, so it is in the notes and not the pitch grade.",
+   "pitch_count_found": 2,
+   "other_findings": "Text rates the opening crack 5.9 while the stored route grade is 5.7 (the crack can be bypassed with a hand line)."
+  }
+ },
+ "az_the_shard_of_glass": {
+  "area": "az_little_england_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "anchor": "bolts",
+    "notes": "Climb a broken finger crack with good gear and footholds to a bulge, then either stay in the dirty hand crack or step left and make easy unprotected moves to where the crack ends. From the ledge, go up the big boulder to a horizontal chimney staircase, mixing face moves, walking and straddling across a huge detached flake, with a short traverse to the anchor."
+   },
+   {
+    "pitch": "2",
+    "anchor": "gear",
+    "notes": "Go around the corner from the belay into a chimney. Once above it, easier ground on foot and a few scrambling moves end on big holds at the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "One single-rope rappel from fixed gear on the summit's east side; a 70 m rope is required.",
+   "descent_text": "Descend the east side from the fixed summit gear with a single 70 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121260318"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121260318": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_the_shard_of_glass.txt"
+   },
+   "changed": "Two pitches and the rappel; no table for the single rappel.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_the_stage": {
+  "area": "az_north_mesa",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "notes": "Follow the obvious bolt line into finger jams and stemming, sustained the whole way. Where the crack steepens, widens and the rock gets worse, move left to the anchor."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the easier wide corner, with huecos and on-and-off cracks, to the top of the tower."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "2 rappels with one 60 m rope.",
+   "descent_text": "Get down with 2 rappels using a single 60 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112324601"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112324601": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_the_stage.txt"
+   },
+   "changed": "Two pitches and the rappels.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_the_thumb_direct": {
+  "area": "az_hand_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "A well-protected chimney leads to a roomy ledge. Belay from the palo verde tree there or from one aged bolt with rust on it."
+   },
+   {
+    "pitch": "2",
+    "notes": "A short but solid crack for the hands, holding a pair of aged pitons; it feels more awkward than pumpy."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116242851"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116242851": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_the_thumb_direct.txt"
+   },
+   "changed": "Two pitches. No rappel line: the first rappel is off a single original bolt, a doubtful anchor.",
+   "pitch_count_found": 2,
+   "other_findings": "Descent in the text: a single old bolt from the top to the ledge, then a second rappel from a slung tree."
+  }
+ },
+ "az_thing_one_2": {
+  "area": "az_tower_station",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "anchor": "bolts",
+    "notes": "Climb blocky ground to a good stance under an obvious lieback crack, which may hold a bush if it has not seen traffic. The lieback is trickier than it looks and ends on a comfortable shaded ledge with a bolted belay. This pitch is shared with Thing Two."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "anchor": "bolts with chains and carabiners",
+    "notes": "Leaving the belay, angle up leftward into a short crux on a steeper section, then enjoy technical climbing up a concave corner to finish at chains with carabiners on bolts."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116117922"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116117922": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_thing_one_2.txt"
+   },
+   "changed": "Two pitches; no descent in the text.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_this_aggression_will_not_stand": {
+  "area": "az_lebowski_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "bolts": 9,
+    "notes": "Start as for the neighbouring route to the left, but bear right at once to a recess under a bulge. Pull over the bulge and follow the bolts to the belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Trend left from the belay and continue up."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/117814764"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117814764": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_this_aggression_will_not_stand.txt"
+   },
+   "changed": "Two pitches. No descent lines: the text is unsure whether a 70 m rope is needed for the rappels. Review: reworded pitch 1 to drop the other route name, which validate reads as first person.",
+   "pitch_count_found": 2,
+   "other_findings": "Text describes two rappels, the first to the We Believe in Nothing anchor to the left, possibly needing a 70 m rope."
+  }
+ },
+ "az_trad_daddies": {
+  "area": "az_trad_daddy_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10",
+    "lengthM": 18,
+    "anchor": "1 bolt and gear",
+    "notes": "A somewhat loose corner leads into a perfect hands corner. At the limestone band, traverse left and then up to a ledge, and belay at a stance from one bolt and gear."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11",
+    "notes": "Face moves past a piton and a bolt lead to a stance, then launch up the flaring rattly-finger to thin-hand crack to the anchor."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/114041337"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/114041337": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_trad_daddies.txt"
+   },
+   "changed": "Two pitches. No rappel line: a single 70 m rope leaves you short of the ground without stretch.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_treehouse_jam": {
+  "area": "az_lookout_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 18,
+    "anchor": "2 bolts",
+    "notes": "Pick the easiest way through about 30 feet of poor rock (5.6, good protection) to a superb hand crack that leads to a two-bolt anchor next to the honeycomb."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.11-",
+    "lengthM": 18,
+    "notes": "Work up the honeycomb offwidth to a sandy ledge, then make an exposed leftward traverse on sloping holds, protected by two bolts, to the crux roof. Belay on the ledge at the corner crack at the back with 3 to 4 inch cams. A single 5.7 offwidth move remains to the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "Rappel Wash Off Tan from the tower's northwest corner: one rappel with a 70 m rope, or use the intermediate station with a 60 m.",
+   "descent_text": "From the top, head over to the tower's northwest corner and descend by the Wash Off Tan rappel. A 70 m rope reaches the ground in one rappel; with a 60 m rope, stop at the intermediate station."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112532503"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112532503": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_treehouse_jam.txt"
+   },
+   "changed": "Two pitches and the descent. Review: northwest side changed to corner; lines kept because the text gives the reach for both ropes.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_turkey_trot_2": {
+  "area": "az_turkey_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "lengthM": 30,
+    "bolts": 10,
+    "anchor": "2 bolts with chain",
+    "notes": "Climb the colourful slab, where the hardest friction moves come at the sixth bolt, to chains on two bolts on the edge of the Picnic Ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.2",
+    "lengthM": 21,
+    "bolts": 4,
+    "anchor": "2 bolts with chain",
+    "notes": "Easy slab leads directly upward and ends below the summit block at two bolts with chains. A 4th class scramble up and left reaches the top and is reversed to get back."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "One 60 m rope is enough to rappel the route.",
+   "descent_text": "Downclimb the 4th class summit scramble to the top anchor, then descend by rappel on a single 60 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118702327"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118702327": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_turkey_trot_2.txt"
+   },
+   "changed": "Two pitches and the descent.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_underbelly_2": {
+  "area": "az_lizardhead_cove",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8",
+    "lengthM": 24,
+    "notes": "Traverse on limestone, the same first pitch as Chuckwalla."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 24,
+    "anchor": "2 bolts with chain",
+    "notes": "From the belay, climb the slab up and right, where a fall is not advisable, to the foot of a thin crack. Set a couple of nuts or small cams, do the single crux move, then follow the flake as it arches left, smearing feet on wavy slab. High up, move right into a gently angled corner for fingertips. The belay is a pair of chained bolts on a ledge. This pitch is rated R."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "One 60 m rope is enough to rappel the route.",
+   "descent_text": "Rappel the route using a single 60 m rope."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/112508669"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/112508669": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_underbelly_2.txt"
+   },
+   "changed": "Pitches 1 and 2 plus the rappel; the optional third pitch of Chuckwalla is left out. Review: dropped the view remark; pitch 1 kept since the text gives it as its own pitch with type, grade and length.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_victoria_s_secret": {
+  "area": "az_queen_victoria",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Follow the line of bolts up through a short chimney."
+   },
+   {
+    "pitch": "2",
+    "notes": "A lengthy, steep crack; the rock is loose near the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/117665609"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/117665609": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_victoria_s_secret.txt"
+   },
+   "changed": "Two pitches. No descent line: it only points to the Regular route. Review: brief but the text numbers both pitches; kept.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_walk_the_plank": {
+  "area": "az_sven_tower_3",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start as for Left Rib at the base of Tower 3, but exit leftward off the tower partway up: clip the bolt over the notch, then break away before reaching the midway rappel station. Build a gear anchor at a good standing belay left of those anchors."
+   },
+   {
+    "pitch": "2",
+    "anchor": "bolts",
+    "notes": "Begin in a chimney corner, facing left and set roughly 15 feet back, separating Tower 3 from Left Wall, immediately left of Cracked Rib, and use it to reach a line of bolts. The pitch is well protected, finishes hard on gear and ends at bolts on the tip of the airy feature known as the diving board."
+   },
+   {
+    "pitch": "3",
+    "notes": "From the back right side of the diving board, ascend the rear wall to top out on Tower 3."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118111201"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118111201": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_walk_the_plank.txt"
+   },
+   "changed": "Three pitches as the text numbers them; no crux flag as the text does not place the crux on a pitch.",
+   "pitch_count_found": 3,
+   "other_findings": "Text has three pitches; stored count is 2."
+  }
+ },
+ "az_wash_off_tan": {
+  "area": "az_lookout_tower",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.10-",
+    "lengthM": 15,
+    "anchor": "chain and cold shut",
+    "notes": "Climb a right-facing corner, passing a bulging crux about 20 feet up by stemming and using holds on the face to reach a stance. The clean corner leans left; follow it as the fingers crack widens, stem past a short wider section with some loose rock, and finish at a roomy ledge."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.10",
+    "lengthM": 21,
+    "notes": "Traverse left along the ledge and muscle over an offwidth bulge in a shallow corner that faces left, with helpful edges out on the left-hand wall, then continue up easier wide crack. A small roof with a tight hand crack and a last hand crack step lead to a ledge just under the summit, where you build a gear belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "One rappel from the top with a 70 m rope, or two with a 60 m using the first-pitch anchors.",
+   "descent_text": "Rappel from the summit chains: a single 70 m rope gets down in one, while a 60 m rope takes two rappels using the anchors at the top of the first pitch."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/110118858"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/110118858": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_wash_off_tan.txt"
+   },
+   "changed": "Two pitches and the descent.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_what_the_hail": {
+  "area": "az_waves_of_rock",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Chimney out of the cave beside the black streak, on its left side, and get onto the boulder, then make a thin, committing bouldery move over the bulge, with small gear, into the right-facing dihedral. Finger and hand crack climbing leads across to the belay."
+   },
+   {
+    "pitch": "2",
+    "notes": "Easy climbing past the tree along broken cracks to a belay at the juniper above. Watch for rope drag."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/118913053"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118913053": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_what_the_hail.txt"
+   },
+   "changed": "Two pitches; no descent in the text.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_wheatbelly_chimney": {
+  "area": "az_wheatbelly_spire",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.8+",
+    "lengthM": 27,
+    "anchor": "2 bolts",
+    "notes": "A slab with three bolts plus gear placements leads to where the chimney pinches down; then stem through a poor 20-foot band of sandy rock with a bolt near its top to a ledge with a two-bolt anchor."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.9",
+    "lengthM": 27,
+    "anchor": "2 bolts",
+    "notes": "Pull out through a large bombay roof, the crux, and keep going up the tight chimney and offwidth, sliding one or two 6-inch cams along the moderate section. Exit the chimney, step left, skirt a little roof on the left side and finish up a brief dihedral, facing left, to two anchor bolts by a bench-like seat. A 30-foot scramble reaches the summit."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/116217475"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/116217475": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_wheatbelly_chimney.txt"
+   },
+   "changed": "Two pitches; no descent in the text.",
+   "pitch_count_found": 2
+  }
+ },
+ "az_white_rhino": {
+  "area": "az_rhino_pile",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "grade": "5.9",
+    "notes": "From the belay boulder, an easy ramp gains a line of cracks roughly 10 feet leftward of the main corner. Follow it directly upward, mantle around a bulge to a roof, move rightward to join the dihedral high up and carry on to the tree, with the belay at the back of the horn."
+   },
+   {
+    "pitch": "2",
+    "grade": "5.8",
+    "notes": "Wrestle the offwidth behind the big horn-shaped rock, work left onto the slab to a small stance, then climb a steep but featured crack that tops out on the Rhino Pile. Chickenheads serve as the belay."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk east along the top and scramble down over 4th class terrain to the packs.",
+   "descent_text": "Cross the summit ridge with care, heading east, and scramble down easy 4th class steps and blocks to the start."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/121829561"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/121829561": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/az_white_rhino.txt"
+   },
+   "changed": "Two pitches and the walk-off.",
+   "pitch_count_found": 2
+  }
+ },
+ "skip_reasons": {
+  "az_tea_leaf_dancers": "extension numbered from a belay part-way up the wall (Double Bypass); no descent given",
+  "az_the_dude_abides": "writer did not climb pitch 2; no descent given",
+  "az_third_shift": "no per-pitch text"
+ }
+}
