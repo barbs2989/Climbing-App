@@ -1,0 +1,1054 @@
+[
+ {
+  "area_id": "ab_lady_macdonald",
+  "peak": "Lady Macdonald",
+  "path": "canada.ab.ab_bow_valley.ab_cougar_canyon_creek.ab_lady_macdonald",
+  "lat": 51.10492,
+  "lng": -115.3012,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Lady Macdonald Trail",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 5.3,
+    "gain_ft": 3885
+   }
+  ],
+  "routes": [
+   {
+    "id": "ab_lady_macdonald_east_south_east_ridge",
+    "name": "East South East Ridge",
+    "discipline": "alpine",
+    "grade": "5.5 R",
+    "pitches": 1,
+    "length_m": 914,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Walk up Cougar Creek past the Cosmology crag until an island of trees sits in the creek bed. Look left for an obvious cairn and follow the trail as it winds up the hillside. The trail soon meets a first step of rock, climbed at easy fifth class, then meanders over rock, scree and dirt below a significant cliff. Descend along the cliff base for a short distance to a right-facing crack, which is the start of the first technical section. A few pieces of gear in the crack gain the ridge, with a small tree to belay from.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 5.35,
+      "why_held": "half a loop",
+      "researcher_notes": "Cougar Creek lot. The 10.7 km is up the ESE Ridge and down the Lady Mac trail, halved, so the one-way figure is approximate. Mountain Project's 909 m is not a trailhead gain.",
+      "evidence": [
+       {
+        "url": "https://fastestknowntime.com/route/mt-lady-macdonald-ab-canada",
+        "retrieved_at": "2026-12-25",
+        "fact": "ESE Ridge option 10.7 km round trip"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ab_mount_kidd",
+  "peak": "Mount Kidd",
+  "path": "canada.ab.ab_kananaskis.ab_mount_kidd",
+  "lat": 50.89361,
+  "lng": -115.18972,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Standard Route",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 5.2,
+    "gain_ft": 5043
+   }
+  ],
+  "routes": [
+   {
+    "id": "ab_mount_kidd_the_fold",
+    "name": "The Fold",
+    "discipline": "trad",
+    "grade": "5.8 PG13",
+    "pitches": 11,
+    "length_m": 549,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 3179,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "FKT route page for The Fold names no start or finish point. Its 6.47 km distance is not marked one-way or round trip, so dist_km left out. Route tops out below the south summit.",
+      "evidence": [
+       {
+        "url": "https://fastestknowntime.com/route/fold",
+        "retrieved_at": "2026-12-25",
+        "fact": "Vertical Gain: 969 m (= 3179 ft)"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ab_mount_temple",
+  "peak": "Mount Temple",
+  "path": "canada.ab.ab_rockies.ab_mount_temple",
+  "lat": 51.3511,
+  "lng": -116.2063,
+  "summit_ft": 11614,
+  "siblings_with_figures": [
+   {
+    "name": "Southwest Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 8,
+    "gain_ft": 5543
+   }
+  ],
+  "routes": [
+   {
+    "id": "ab_mount_temple_aemmer_couloir",
+    "name": "Aemmer Couloir",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the gate on the Moraine Lake access road, which is closed to vehicles in winter and spring, and travel the road to the junction with the Paradise Valley trail. Continue toward Annette Lake, then bear left up the open bowl beneath the north face of Mount Temple. Travel to the col at the foot of Little Temple; the couloir rises directly above it. The couloir steepens and narrows as you climb and a cornice often sits at the top. The approach crosses avalanche terrain and passes under glacier and serac hazard from the north face, so check the avalanche forecast, and ask Parks Canada about any current trail restrictions.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 13,
+      "why_held": "researcher rated it low confidence",
+      "researcher_notes": "Gripped ski-descent article; it does not name the start point, and the line does not top out on the true summit, so figures are for the couloir outing. Its sister article repeats the same numbers (same publisher).",
+      "evidence": [
+       {
+        "url": "https://gripped.com/?p=47431",
+        "retrieved_at": "2026-12-25",
+        "fact": "Round trip is about 26 kilometres, so 13 km one way"
+       }
+      ]
+     },
+     {
+      "field": "gain_ft",
+      "value": 4593,
+      "why_held": "researcher rated it low confidence",
+      "researcher_notes": "Gripped ski-descent article; it does not name the start point, and the line does not top out on the true summit, so figures are for the couloir outing. Its sister article repeats the same numbers (same publisher).",
+      "evidence": [
+       {
+        "url": "https://gripped.com/?p=47431",
+        "retrieved_at": "2026-12-25",
+        "fact": "1,400 metres of total vertical elevation gain = 4,593 ft"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ab_mt_rundle_summit",
+  "peak": "Mount Rundle Summit",
+  "path": "canada.ab.ab_banff_national_park.ab_mt_rundle.ab_mt_rundle_summit",
+  "lat": 51.1478,
+  "lng": -115.4944,
+  "summit_ft": 9675,
+  "siblings_with_figures": [
+   {
+    "name": "West Flank",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 5.5,
+    "gain_ft": 5175
+   }
+  ],
+  "routes": [
+   {
+    "id": "ab_mt_rundle_summit_mount_rundle_traverse",
+    "name": "Mount Rundle Traverse",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Begin on the East End of Rundle scramble trail, gain the first top, then work west along the crest.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 7500,
+      "why_held": "two sources 7,500 vs 6,700",
+      "researcher_notes": "EEOR trailhead (matches ours) to Banff. Whole-traverse accumulated gain, approximate; FKT (https://fastestknowntime.com/route/mt-rundle-traverse-ab-canada) gives 6,700 ft, 11% lower, from Goat Creek. dist_km left blank: only an end-to-end length is published (14 mi), not trailhead to summit.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/mount-rundle-traverse-iii-5-5/532490",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 7,500 ft accumulated gain"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ak_mount_foraker",
+  "peak": "Mount Foraker",
+  "path": "usa.alaska.ak_interior_alaska_alaska_range.ak_denali_national_park.ak_mount_foraker",
+  "lat": 63.0649,
+  "lng": -151.17191,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Sultana Ridge",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "one_way_km": null,
+    "gain_ft": 10500
+   }
+  ],
+  "routes": [
+   {
+    "id": "ak_mount_foraker_sultana_ridge",
+    "name": "Sultana Ridge",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Parties fly by ski plane from Talkeetna to the southeast fork of the Kahiltna Glacier, then cross the glacier to an advanced base camp at the foot of Mount Crosson. The route begins with the climb up Crosson's ridge. Everyone must register with the park service and attend the Talkeetna orientation before flying in. Crevasses are present on the glacier approach.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 19.31,
+      "why_held": "page does not say one-way or round trip",
+      "researcher_notes": "Kahiltna base camp. The page does not say one way or round trip; taken as one way because the ridge alone is about 9 miles (alpineinstitute.com route profile). Climb Alaska itinerary gives per-leg distances but no total.",
+      "evidence": [
+       {
+        "url": "https://fastestknowntime.com/route/alaska-range-big-3-ak",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 12 miles from Kahiltna base camp"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "bc_mount_begbie",
+  "peak": "Mount Begbie",
+  "path": "canada.bc.bc_columbia_shushwap.bc_revelstoke.bc_mount_begbie",
+  "lat": 50.88494,
+  "lng": -118.25565,
+  "summit_ft": 8957,
+  "siblings_with_figures": [
+   {
+    "name": "North Ridge via North Glacier",
+    "discipline": "mountaineering",
+    "grade": "4th",
+    "one_way_km": null,
+    "gain_ft": 5757
+   }
+  ],
+  "routes": [
+   {
+    "id": "bc_mount_begbie_east_ridge_from_the_north_glacier",
+    "name": "East Ridge from the North Glacier",
+    "discipline": "mountaineering",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Follow the signed trail to the campsite at about 1830 m (6000 ft), roughly four hours of carrying a pack. From there, cross the north glacier up to the col, passing the bergschrund where the snow bridge allows.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 6837,
+      "why_held": "the glacier route's gain, not this ridge's",
+      "researcher_notes": "Gain is for the same summit and trailhead by the glacier route (not East Ridge specifically). CHECK SIBLING: North Ridge's stored 5,757 ft looks wrong; it is Perrier's 1,755 m, but their own 670 m to 2,730 m is 2,060 m (about 6,760 ft).",
+      "evidence": [
+       {
+        "url": "https://fastestknowntime.com/route/mt-begbie-bc-canada",
+        "retrieved_at": "2026-12-25",
+        "fact": "2,084 m gain"
+       },
+       {
+        "url": "https://www.komoot.com/guide/3285952/hiking-in-mt-begbie-area-recreation-site",
+        "retrieved_at": "2026-12-25",
+        "fact": "about 2,000 m gain"
+       },
+       {
+        "url": "https://www.ronperrier.net/2017/11/26/mount-begbie",
+        "retrieved_at": "2026-12-25",
+        "fact": "East Ridge via North Glacier shares trailhead and camp with North Ridge; trailhead 670 m, summit 2,730 m"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "bc_mt_stephen",
+  "peak": "Mt. Stephen",
+  "path": "canada.bc.bc_rockies_2.bc_yoho.bc_mt_stephen",
+  "lat": 51.41378,
+  "lng": -116.43554,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Mount Stephen Scramble",
+    "discipline": "scrambling",
+    "grade": null,
+    "one_way_km": 6.2,
+    "gain_ft": 6300
+   }
+  ],
+  "routes": [
+   {
+    "id": "bc_mt_stephen_massey_s",
+    "name": "Massey's",
+    "discipline": "ice",
+    "grade": "WI4 Easy Snow",
+    "pitches": 3,
+    "length_m": 125,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 1.8,
+      "why_held": "the page does not say the approach starts at the car",
+      "researcher_notes": "Approach to base. The article does not say outright that the 1.8 km starts at the parking lot. No gain published.",
+      "evidence": [
+       {
+        "url": "https://americanalpineclub.org/publications/accidents/avalanche-fatality-position-weather/",
+        "retrieved_at": "2026-12-25",
+        "fact": "1.8-kilometer approach to the climb (Massey's)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bc_mt_stephen_north_ridge",
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Field side, a pre-dawn hike goes up a steep moraine, with a cable near its top, to reach the start below the seracs of the north glacier. Wrong-moraine detours cost time in the dark.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 6398,
+      "why_held": "lead's page re-check could not confirm it",
+      "researcher_notes": "Starts from a Trans-Canada Highway pullout near Field. No one-way distance published.",
+      "evidence": [
+       {
+        "url": "https://canadianrockieslifestyle.blogspot.com/2011/08/mt-stephen-north-ridge-iii-57.html",
+        "retrieved_at": "2026-12-25",
+        "fact": "Asc 1950m, parking lot to summit = 6398 ft"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "bc_the_lions",
+  "peak": "The Lions",
+  "path": "canada.bc.bc_sea_to_sky_horseshoe_bay_to_squamish.bc_the_lions",
+  "lat": 49.4577,
+  "lng": -123.1851,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Lions Trail to West Lion",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 8,
+    "gain_ft": 5400
+   }
+  ],
+  "routes": [
+   {
+    "id": "bc_the_lions_northeast_buttress",
+    "name": "Northeast Buttress",
+    "discipline": "trad",
+    "grade": "5.6 PG13",
+    "pitches": 10,
+    "length_m": 396,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 5400,
+      "why_held": "which summit the line tops out on was assumed",
+      "researcher_notes": "Gain is the Binkert Trail scramble to the same summit from the same Lions Bay trailhead (brief's technical-climb rule). No published approach-to-base distance found, so dist_km left out.",
+      "evidence": [
+       {
+        "url": "https://www.theoutbound.com/canada/hiking/scramble-to-the-summit-of-the-west-lion-via-the-binkert-trail",
+        "retrieved_at": "2026-12-25",
+        "fact": "5,400 ft gain, out-and-back to West Lion summit from Lions Bay (Binkert Trail)"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/119444837/northeast-buttress",
+        "retrieved_at": "2026-12-25",
+        "fact": "parks at Sunset Drive, Lions Bay; P10 scramble to summit"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ca_dragon_peak",
+  "peak": "Dragon Peak",
+  "path": "usa.california.ca_high_sierra.ca_12_kearsarge_pass_to_cedar_grove.ca_dragon_peak",
+  "lat": 36.79138,
+  "lng": -118.3777,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "South Ridge via South Chute",
+    "discipline": "alpine",
+    "grade": "3rd",
+    "one_way_km": 6.84,
+    "gain_ft": 3800
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_dragon_peak_north_arete",
+    "name": "North Arete",
+    "discipline": "alpine",
+    "grade": "5.5 PG13",
+    "pitches": 6,
+    "length_m": 274,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Onion Valley parking loop, take the trail that splits from the Kearsarge Pass trail and runs north into the basins holding Golden Trout Lake and the Dragon Peak lakes. Pass the waterfall on its right, cross the creek where the trail does, and climb to a meadow with large towers to the north. Camping is at the two lakes under the peak. At the last lake, aim for the chute on the climbers' right (north) side of the peak, not the south chute used by the scramble route. The climb starts in the big dihedral and chimney system reached from the col between Dragon Peak and Dragon's Tooth.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 3800,
+      "why_held": "another ridge's day, trailhead inferred",
+      "researcher_notes": "Gain is another route's (South Ridge) to the same summit from Onion Valley, as the brief allows for technical climbs; the report's trailhead is inferred from where the car was parked. No distance found for the north-side approach to base.",
+      "evidence": [
+       {
+        "url": "https://sites.google.com/view/wacziarg-climbing/2019-09-mount-bago-dragon-peak",
+        "retrieved_at": "2026-12-25",
+        "fact": "Dragon Peak, South Ridge day from Onion Valley: 3,800 ft gain (8.5 miles)"
+       },
+       {
+        "url": "https://mountainproject.com/area/110949299/dragon-peak",
+        "retrieved_at": "2026-12-25",
+        "fact": "routes start on the trail from the Onion Valley Parking Loop"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ca_four_gables_peak_12_801_peak_12_808",
+  "peak": "Four Gables, Peak 12,801' & Peak 12,808'",
+  "path": "usa.california.ca_high_sierra.ca_07_humphreys_basin_pine_creek_granite_park.ca_four_gables_peak_12_801_peak_12_808",
+  "lat": 37.30601,
+  "lng": -118.69538,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Standard route",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "one_way_km": null,
+    "gain_ft": 5050
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_northwest_ridge_2",
+    "name": "Northwest Ridge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": 914,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 7000,
+      "why_held": "whole traverse outing",
+      "researcher_notes": "Gable Lakes Trail, Pine Creek. Gain is the whole car-to-car outing. Distance left out: ridge traverse, so half the round trip is not a one-way distance.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/route/115176112/northwest-ridge",
+        "retrieved_at": "2026-12-25",
+        "fact": "~16 miles round trip and 7000' elevation gain"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ca_mt_clarence_king",
+  "peak": "Mt. Clarence King",
+  "path": "usa.california.ca_high_sierra.ca_12_kearsarge_pass_to_cedar_grove.ca_mt_clarence_king",
+  "lat": 36.8333,
+  "lng": -118.4465,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "one_way_km": 26.56,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_east_face_ramp_route",
+    "name": "East Face - Ramp Route",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 8,
+    "length_m": 244,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From Onion Valley, hike over Kearsarge Pass to the John Muir Trail, then continue over Glen Pass into the Rae Lakes Basin.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 9169,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "9169 ft is printed beside the round-trip distance, so it includes re-climbing Kearsarge and Glen passes on the return and is more than car-to-summit gain. Onion Valley trailhead. Held as doubtful for a reviewer. themtsarecalling prints 9600 ft for a different line (North Dragon Pass).",
+      "evidence": [
+       {
+        "url": "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html",
+        "retrieved_at": "2026-12-25",
+        "fact": "Elev. Gain: 9169 ft (RT Distance: 33.0 miles), via Onion Valley"
+       },
+       {
+        "url": "https://climber.org/reports/2000/570.html",
+        "retrieved_at": "2026-12-25",
+        "fact": "Ramp route party left the Onion Valley trailhead"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ca_east_ridge_indirect_2",
+    "name": "East Ridge Indirect",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From Onion Valley, hike over Kearsarge Pass to the John Muir Trail, then continue over Glen Pass into the Rae Lakes Basin.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 9169,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "9169 ft is printed beside the round-trip distance, so it includes re-climbing Kearsarge and Glen passes on the return and is more than car-to-summit gain. Onion Valley trailhead. Held as doubtful for a reviewer. themtsarecalling prints 9600 ft for a different line (North Dragon Pass).",
+      "evidence": [
+       {
+        "url": "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html",
+        "retrieved_at": "2026-12-25",
+        "fact": "Elev. Gain: 9169 ft (RT Distance: 33.0 miles), via Onion Valley"
+       },
+       {
+        "url": "https://mountainproject.com/area/105993672/mt-clarence-king",
+        "retrieved_at": "2026-12-25",
+        "fact": "Area page lists East Ridge Indirect; Getting There starts at Onion Valley"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ca_mt_clarence_king_south_face",
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": "5.4",
+    "pitches": 1,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "The easiest approach is from Onion Valley: cross Kearsarge Pass, pass Charlotte Lake and cross Glen Pass into the Sixty Lakes Basin, then camp near the basin's upper lakes below Fin Dome. A shorter line through Gardiner Creek saves miles but costs more in brush than it saves.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 9169,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "9169 ft is printed beside the round-trip distance, so it includes re-climbing Kearsarge and Glen passes on the return and is more than car-to-summit gain. Onion Valley trailhead. Held as doubtful for a reviewer. themtsarecalling prints 9600 ft for a different line (North Dragon Pass).",
+      "evidence": [
+       {
+        "url": "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html",
+        "retrieved_at": "2026-12-25",
+        "fact": "Elev. Gain: 9169 ft (RT Distance: 33.0 miles), via Onion Valley"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ca_north_east_ridge_full",
+    "name": "North East Ridge (full)",
+    "discipline": "alpine",
+    "grade": "5.7+",
+    "pitches": 30,
+    "length_m": 2134,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From Onion Valley, hike over Kearsarge Pass to the John Muir Trail, then continue over Glen Pass into the Rae Lakes Basin.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 9169,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "9169 ft is printed beside the round-trip distance, so it includes re-climbing Kearsarge and Glen passes on the return and is more than car-to-summit gain. Onion Valley trailhead. Held as doubtful for a reviewer. themtsarecalling prints 9600 ft for a different line (North Dragon Pass).",
+      "evidence": [
+       {
+        "url": "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html",
+        "retrieved_at": "2026-12-25",
+        "fact": "Elev. Gain: 9169 ft (RT Distance: 33.0 miles), via Onion Valley"
+       },
+       {
+        "url": "https://mountainproject.com/area/105993672/mt-clarence-king",
+        "retrieved_at": "2026-12-25",
+        "fact": "Area page lists North East Ridge (full); Getting There starts at Onion Valley"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ca_mt_langley",
+  "peak": "Mt. Langley",
+  "path": "usa.california.ca_high_sierra.ca_14_whitney_surrounding_peaks.ca_mt_langley",
+  "lat": 36.5233,
+  "lng": -118.239,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "North east couloir",
+    "discipline": "alpine",
+    "grade": "3rd",
+    "one_way_km": null,
+    "gain_ft": 7000
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_mt_langley_grayscale",
+    "name": "Grayscale",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "pitches": 4,
+    "length_m": 232,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Hike in from the Horseshoe Meadows trailhead on the Cottonwood Lakes trail system to the Tiki Face, which stands just beyond the sixth lake in the chain. The route is on the left-hand side of the face's right pillar, starting with blocky climbing off a ledge.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 11.27,
+      "why_held": "lead's page re-check could not confirm it",
+      "researcher_notes": "Horseshoe Meadows trailhead. Approach to base of the Tiki Face; figure is approximate. No page gave approach gain and the route does not reach the summit.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/route/123606490/grayscale",
+        "retrieved_at": "2026-12-25",
+        "fact": "roughly seven miles from the Horseshoe Meadows trailhead (approach to base); 7 mi = 11.27 km"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ca_mt_langley_standard_route_south_slopes",
+    "name": "Standard Route - south slopes",
+    "discipline": "mountaineering",
+    "grade": "Easy Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "The usual way in is from the Horseshoe Meadows trailhead, west on the Cottonwood Lakes trail past the lakes and up switchbacks to New Army Pass at about 12,300 feet. Long Lake is a common overnight camp. The trail beyond the pass heads on toward Rock Creek, so leave it there and turn right across the open, sandy ground to Langley's south slopes. About three miles of cross-country remain from the pass, ending on a long sandy slope below the summit block.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 4122,
+      "why_held": "two sources disagree (4,122 vs 5,263)",
+      "researcher_notes": "Cottonwood Lakes / Horseshoe Meadows trailhead via New Army Pass. onX gives 5,263 ft for the whole out-and-back (includes return reclimbs), not used.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/route/118039690/standard-route-south-slopes",
+        "retrieved_at": "2026-12-25",
+        "fact": "From the trailhead it all adds up to 4122ft of work"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ca_mt_muir",
+  "peak": "Mt. Muir",
+  "path": "usa.california.ca_high_sierra.ca_14_whitney_surrounding_peaks.ca_mt_muir",
+  "lat": 36.5647,
+  "lng": -118.2912,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "From Trail by W + N ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": null,
+    "gain_ft": 6016
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_from_trail_by_w_n_ridge",
+    "name": "From Trail by W + N ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": 107,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "dist_km",
+      "value": 14.73,
+      "why_held": "the trail route's figure, not this line's",
+      "researcher_notes": "Distance is the published trail route to Muir's summit; this route starts from the same trail just short of it (approach to base plus summit). Matches the sibling gain of 6016 already stored.",
+      "evidence": [
+       {
+        "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15",
+        "retrieved_at": "2026-12-25",
+        "fact": "18.3 miles round trip (There and Back) from Whitney Portal, so 9.15 mi = 14.73 km one way"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/112047773/from-trail-by-w-n-ridge",
+        "retrieved_at": "2026-12-25",
+        "fact": "route starts on the John Muir Trail at the base of the West sub-ridge"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ca_mt_shasta",
+  "peak": "Mt. Shasta",
+  "path": "usa.california.ca_northeast_california.ca_mount_shasta_area.ca_mt_shasta",
+  "lat": 41.4092,
+  "lng": -122.1949,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Avalanche Gulch",
+    "discipline": "mountaineering",
+    "grade": "2nd",
+    "one_way_km": 9.66,
+    "gain_ft": 7300
+   },
+   {
+    "name": "Clear Creek Route",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 9.2,
+    "gain_ft": 7600
+   },
+   {
+    "name": "West Face Gully",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "one_way_km": null,
+    "gain_ft": 7400
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_mt_shasta_bolam_glacier",
+    "name": "Bolam Glacier",
+    "discipline": "mountaineering",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 14179,
+    "fill": [
+     "gain_ft",
+     "dist_km"
+    ],
+    "our_approach_text": "Use the North Gate approach. The North Gate Trail is 6.8 mi round trip with 1,835 ft of gain to its end near treeline. It climbs gently through open red fir forest, then switchbacks to North Gate. From there the Whitney Glacier, Bolam Glacier and Hotlum-Bolam routes are all in reach. Marine Camp at about 10,700 ft sits near the line and about 1,200 ft above the lower camps. Plan two days; a strong party can do it in one with a very early start.",
+    "our_trailhead": "North Gate Trailhead",
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 7200,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "North Gate, as our page. Figures are from the neighbouring Whitney-Bolam Ridge page's North Gate approach (that page covers access to the Bolam Glacier via Coquette Falls). SummitPost's route table gives 6800 ft for Bolam from Coquette Falls.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/whitney-bolam-ridge/834869",
+        "retrieved_at": "2026-12-25",
+        "fact": "North Gate: 7200 feet elevation gain one way"
+       }
+      ]
+     },
+     {
+      "field": "dist_km",
+      "value": 8.05,
+      "why_held": "researcher flagged it doubtful",
+      "researcher_notes": "North Gate, as our page. Figures are from the neighbouring Whitney-Bolam Ridge page's North Gate approach (that page covers access to the Bolam Glacier via Coquette Falls). SummitPost's route table gives 6800 ft for Bolam from Coquette Falls.",
+      "evidence": [
+       {
+        "url": "https://summitpost.org/whitney-bolam-ridge/834869",
+        "retrieved_at": "2026-12-25",
+        "fact": "North Gate: 5 miles one way = 8.05 km"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "area_id": "ca_mt_whitney",
+  "peak": "Mt. Whitney",
+  "path": "usa.california.ca_high_sierra.ca_14_whitney_surrounding_peaks.ca_mt_whitney",
+  "lat": 36.57844,
+  "lng": -118.29229,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "East Face",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": null,
+    "gain_ft": 6300
+   },
+   {
+    "name": "Mount Whitney Trail, The",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "one_way_km": null,
+    "gain_ft": 6200
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_happy_cowboy_whitney_edge_traverse",
+    "name": "Happy Cowboy (Whitney Edge Traverse)",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Follow the Whitney Trail from Whitney Portal up to Trail Crest, a long climb that many parties split with a night at Trail Camp, the highest dependable water. From the crest, walk north down the trail a short distance, stopping before the junction with the John Muir Trail, then scramble steeply east up loose scree and blocks until you reach the rim. Then swing north and stay on the crest of that rim. A Whitney Zone permit from Inyo National Forest is required: a day-use permit for a car-to-car push, or the Whitney Trail overnight permit if you camp.",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 6100,
+      "why_held": "a traverse, figure borrowed from the trail",
+      "researcher_notes": "Whitney Portal via the Whitney Trail to Trail Crest. Gain is the trail's to the same summit. Distance not published for this line.",
+      "evidence": [
+       {
+        "url": "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+        "retrieved_at": "2026-12-25",
+        "fact": "over 6100 feet vertically one-way from Whitney Portal"
+       },
+       {
+        "url": "https://en.wikipedia.org/wiki/Mount_Whitney_Trail",
+        "retrieved_at": "2026-12-25",
+        "fact": "over 6,100 feet; infobox 6,145 ft"
+       },
+       {
+        "url": "https://mountainproject.com/area/105789681/mt-whitney?print=1",
+        "retrieved_at": "2026-12-25",
+        "fact": "area approach starts at Whitney Portal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ca_mount_whitney_if_at_first",
+    "name": "If At First…",
+    "discipline": "alpine",
+    "grade": "5.10+",
+    "pitches": 13,
+    "length_m": 549,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Whitney Portal trailhead, follow the Whitney Trail a short way to the North Fork of Lone Pine Creek, where a climbers' trail leaves it and climbs a wooded slope into a willow-choked valley. Where the valley tightens, a third-class chute in the canyon wall leads onto the Ebersbacher Ledges, which skirt the worst of the brush and end at Lower Boy Scout Lake. Continue past Upper Boy Scout Lake over slabs, talus and moraine, then up a gully through the last band of cliffs to Iceberg Lake, the usual camp for the east side. From the lake, go on up the bowl to the foot of the big east face. Look for a giant cookie-shaped feature low on the face to identify the start. A Whitney Zone permit ",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 6144,
+      "why_held": "summit finish not confirmed",
+      "researcher_notes": "Whitney Portal. Gain is the published Mountaineer's Route gain to the same summit from the same trailhead; no one-way distance for this line found (published figures disagree).",
+      "evidence": [
+       {
+        "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+        "retrieved_at": "2026-12-25",
+        "fact": "6,144ft Elevation Gain (Mountaineer's Route)"
+       },
+       {
+        "url": "https://stephabegg.com/?p=61606",
+        "retrieved_at": "2026-12-25",
+        "fact": "~6500 ft gain (Mountaineer's Route ascent from Whitney Portal Trailhead)"
+       },
+       {
+        "url": "https://mountainproject.com/area/105789681/mt-whitney?print=1",
+        "retrieved_at": "2026-12-25",
+        "fact": "area approach starts at Whitney Portal"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/108074413/north-face",
+        "retrieved_at": "2026-12-25",
+        "fact": "Top out at the summit"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ca_mount_whitney_inyo_face",
+    "name": "Inyo Face",
+    "discipline": "alpine",
+    "grade": "5.11-",
+    "pitches": 10,
+    "length_m": 610,
+    "high_point_ft": null,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Whitney Portal trailhead, follow the Whitney Trail a short way to the North Fork of Lone Pine Creek, where a climbers' trail leaves it and climbs a wooded slope into a willow-choked valley. Where the valley tightens, a third-class chute in the canyon wall leads onto the Ebersbacher Ledges, which skirt the worst of the brush and end at Lower Boy Scout Lake. Continue past Upper Boy Scout Lake over slabs, talus and moraine, then up a gully through the last band of cliffs to Iceberg Lake, the usual camp for the east side. From the lake, go on up the bowl to the foot of the big east face. The climb begins between the bushy cracks and If At First, left of the latter. A Whitney Zone permit",
+    "our_trailhead": null,
+    "held": [
+     {
+      "field": "gain_ft",
+      "value": 6144,
+      "why_held": "summit finish not confirmed",
+      "researcher_notes": "Whitney Portal. Gain is the published Mountaineer's Route gain to the same summit from the same trailhead; no one-way distance for this line found (published figures disagree).",
+      "evidence": [
+       {
+        "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+        "retrieved_at": "2026-12-25",
+        "fact": "6,144ft Elevation Gain (Mountaineer's Route)"
+       },
+       {
+        "url": "https://stephabegg.com/?p=61606",
+        "retrieved_at": "2026-12-25",
+        "fact": "~6500 ft gain (Mountaineer's Route ascent from Whitney Portal Trailhead)"
+       },
+       {
+        "url": "https://mountainproject.com/area/105789681/mt-whitney?print=1",
+        "retrieved_at": "2026-12-25",
+        "fact": "area approach starts at Whitney Portal"
+       },
+       {
+        "url": "https://www.mountainproject.com/route/108074413/north-face",
+        "retrieved_at": "2026-12-25",
+        "fact": "Top out at the summit"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
