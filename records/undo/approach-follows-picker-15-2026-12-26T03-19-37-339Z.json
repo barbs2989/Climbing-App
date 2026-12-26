@@ -1,0 +1,233 @@
+{
+ "job": "approach-follows-picker-15",
+ "table": "routes",
+ "at": "2026-12-26T03:19:37.344Z",
+ "rows": [
+  {
+   "id": "ca_mount_bradley_standard_route",
+   "before": {
+    "approach": "Hike from Onion Valley over Kearsarge Pass, past Kearsarge Lakes and Vidette Meadow, and up the old trail into Center Basin, camping near 11,000 feet. The other usual way in is Robinson Lake and University Pass, which is cross-country above the lake and shorter but needs good snow conditions. From the basin, aim for the wide west chute below the saddle.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "Hike from Onion Valley over Kearsarge Pass, past Kearsarge Lakes and Vidette Meadow, and up the old trail into Center Basin, camping near 11,000 feet. From the basin, aim for the wide west chute below the saddle.",
+    "approach_variants": [
+     {
+      "name": "Kearsarge Pass and Center Basin from Onion Valley",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Robinson Lake and University Pass from Onion Valley",
+      "notes": "From Onion Valley, go by Robinson Lake and over University Pass into Center Basin. The way is cross-country above the lake and shorter than the Kearsarge Pass way, but it needs good snow conditions.",
+      "whyThisWay": "Take it for a shorter approach when the snow is good.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ca_mount_elwell_mt_elwell_trail",
+   "before": {
+    "approach": "Two ways in. The shorter starts from the trailhead at the end of Lakes Basin Campground: walk about three quarters of a mile, turn right on the Long Lake Connector, and join the Long Lake Trail toward the Elwell trail. The longer start is near Gray Eagle Lodge, on the Smith Lake Trail, and climbs the Elwell trail about 3 miles through sugar pine forest. Both are in the Lakes Basin Recreation Area near Clio.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "The shorter starts from the trailhead at the end of Lakes Basin Campground: walk about three quarters of a mile, turn right on the Long Lake Connector, and join the Long Lake Trail toward the Elwell trail.",
+    "approach_variants": [
+     {
+      "name": "Long Lake Connector from Lakes Basin Campground",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Smith Lake Trail from near Gray Eagle Lodge",
+      "notes": "The longer start is near Gray Eagle Lodge, on the Smith Lake Trail. It climbs the Elwell trail about 3 miles through sugar pine forest.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Smith Lake Trailhead at Gray Eagle Lodge",
+        "trailheadLat": 39.72619,
+        "trailheadLng": -120.66364
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "ca_on_the_water_fingers_and_blades",
+   "before": {
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "By boat or kayak from the reservoir launch",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "On foot from near the dam",
+      "notes": "Without a boat, start near the dam and walk in to the crag on foot.",
+      "whyThisWay": "Take this way if you have no boat or kayak."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ca_quartz_bandito_buttress_bishop_s_most_wanted",
+   "before": {
+    "approach": "There are two ways in. The direct one follows the approach used for the Mean Streak wall, then cuts left up to the base of the buttress. The longer, gentler one climbs the Pine Creek Pass trail to the Brownstone buttress, leaves the trail slightly downhill at the end of the long switchback below it, crosses Pine Creek below the waterfall, and heads up the open shelf that cuts up right toward the buttress, following occasional cairns across open ground. The route is the obvious lightning-bolt dihedral in the middle of the white quartz-streaked buttress.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "The direct one follows the approach used for the Mean Streak wall, then cuts left up to the base of the buttress. The route is the obvious lightning-bolt dihedral in the middle of the white quartz-streaked buttress.",
+    "approach_variants": [
+     {
+      "name": "Direct, by the Mean Streak wall approach",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Pine Creek Pass trail and the open shelf",
+      "notes": "Climb the Pine Creek Pass trail to the Brownstone buttress, and leave the trail slightly downhill at the end of the long switchback below it. Cross Pine Creek below the waterfall, then head up the open shelf that cuts up right toward the buttress, following occasional cairns across open ground.",
+      "whyThisWay": "Take it for a longer, gentler walk in.",
+      "sameStart": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "co_cataract_gulch_2_no_fight_left",
+   "before": {
+    "approach": "Leave the car at the seasonal gate where County Road 30 ends, then walk the Cataract Gulch trail up through the forest. Once out of the trees, climbs on both the east and west sides of the gulch are reachable. Check the avalanche forecast. No Fight Left lies across on the creek's west bank, in the broad drainage to the left of Fight Club. Another way in is to finish Fight Club and cross left over the wide bench.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "Leave the car at the seasonal gate where County Road 30 ends, then walk the Cataract Gulch trail up through the forest. Once out of the trees, climbs on both the east and west sides of the gulch are reachable. Check the avalanche forecast. No Fight Left lies across on the creek's west bank, in the broad drainage to the left of Fight Club.",
+    "approach_variants": [
+     {
+      "name": "Cataract Gulch trail and across to the west bank",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "By finishing Fight Club (link-up)",
+      "notes": "Climb Fight Club to its finish, then cross left over the wide bench.",
+      "viaRouteId": "co_cataract_gulch_2_fight_club"
+     }
+    ]
+   }
+  },
+  {
+   "id": "co_crestones_alpine_ice_grendel_s_lair",
+   "before": {
+    "approach": "The flow lies on the north face of Crestone Peak, at the head of the Spanish Creek drainage. The usual way in follows that drainage, which is steep, brushy and slow, and in a dry early winter it can be mostly free of snow. A second way in starts at the South Colony Lakes trailhead and crosses the Bear's Playground by the third-class ridge of Humboldt Peak or through the low cirque beneath the Peak's northeast side, arriving above the diamond-shaped wall at the top of the route. The ice starts as a low notch at the foot of the Northwest Couloir and grows down toward the snowfield below. The face is exposed to avalanches and rockfall from the cliffs above. Check the avalanche forecast before heading in.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "The flow lies on the north face of Crestone Peak, at the head of the Spanish Creek drainage. The usual way in follows that drainage, which is steep, brushy and slow, and in a dry early winter it can be mostly free of snow. The ice starts as a low notch at the foot of the Northwest Couloir and grows down toward the snowfield below. The face is exposed to avalanches and rockfall from the cliffs above. Check the avalanche forecast before heading in.",
+    "approach_variants": [
+     {
+      "name": "Up the Spanish Creek drainage",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "South Colony Lakes trailhead and the Bear's Playground",
+      "notes": "Start at the South Colony Lakes trailhead and cross the Bear's Playground, either by the third-class ridge of Humboldt Peak or through the low cirque beneath the Peak's northeast side. You arrive above the diamond-shaped wall at the top of the route. Check the avalanche forecast before heading in.",
+      "whyThisWay": "Take this way to avoid the steep, brushy, slow going in Spanish Creek.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "South Colony Lakes Trailhead",
+        "trailheadLat": 37.9767,
+        "trailheadLng": -105.50506
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "co_potosi_peak_north_couloir",
+   "before": {
+    "approach": "Two approaches are used. The short one drives the Camp Bird road toward Yankee Boy Basin, as far as the plowed or rough road allows (around the lower Sneffels trailhead or somewhat beyond), then goes up the hillside to the north and contours east, staying over the cliffs, to the grass below the Potosi-Coffeepot saddle. Gain the saddle by talus, drop steeply down the north side, ideally on snow, and then cross east to reach the couloir's foot. The longer one starts at the Weehawken trailhead on the Camp Bird road, follows the trail and then contours into Weehawken Creek and up the drainage to the north face; it is long but scenic and easier to route-find. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "The short one drives the Camp Bird road toward Yankee Boy Basin, as far as the plowed or rough road allows (around the lower Sneffels trailhead or somewhat beyond), then goes up the hillside to the north and contours east, staying over the cliffs, to the grass below the Potosi-Coffeepot saddle. Gain the saddle by talus, drop steeply down the north side, ideally on snow, and then cross east to reach the couloir's foot. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+    "approach_variants": [
+     {
+      "name": "Camp Bird road toward Yankee Boy Basin and over the Potosi-Coffeepot saddle",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Weehawken trailhead and up Weehawken Creek",
+      "notes": "Start at the Weehawken trailhead on the Camp Bird road, follow the trail, then contour into Weehawken Creek and go up the drainage to the north face. It is long but scenic and easier to route-find. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+      "whyThisWay": "Take it when you want easier route-finding and can give it a longer day.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Weehawken Trailhead",
+        "trailheadLat": 37.99414,
+        "trailheadLng": -107.70025
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "co_the_citadel_2_tempest",
+   "before": {
+    "approach": "Take the Rolling Stones Wall approach and go down the gully on its north side to a bolted slab that faces south at a low angle. A second way in is to climb Bachelor Pizza, on The Citadel's north face, and rappel that line. The first pitch is a bolted slab to an anchor on a large ledge, and the line continues up a pillar beside a bolted dihedral.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "Take the Rolling Stones Wall approach and go down the gully on its north side to a bolted slab that faces south at a low angle. The first pitch is a bolted slab to an anchor on a large ledge, and the line continues up a pillar beside a bolted dihedral.",
+    "approach_variants": [
+     {
+      "name": "Rolling Stones Wall approach and the north gully",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Over the top by Bachelor Pizza (link-up)",
+      "notes": "Climb Bachelor Pizza, on The Citadel's north face, and rappel that line.",
+      "viaRouteId": "co_the_citadel_2_bachelor_pizza"
+     }
+    ]
+   }
+  },
+  {
+   "id": "id_north_face_gunsight_peak_chore_of_enchantment",
+   "before": {
+    "approach": "There are two ways in. From the Priest Lake side, hike the Chimney trail in to Roothaan and then follow the ridge down toward Gunsight. The shorter way is to hike into Hunt Lake, swing around Gunsight's back-left side and traverse in under the north face. The basin under the face has room for tents and snowfield melt for water, and a cable between two trees serves for hanging food. To find the start, look for the arch at mid-face, then trace the diagonal crack that descends rightward from the arch's right-hand end; the climbing starts on the right half of the shallow corner system beneath it.",
+    "approach_variants": null
+   },
+   "wrote": {
+    "approach": "The shorter way is to hike into Hunt Lake, swing around Gunsight's back-left side and traverse in under the north face. The basin under the face has room for tents and snowfield melt for water, and a cable between two trees serves for hanging food. To find the start, look for the arch at mid-face, then trace the diagonal crack that descends rightward from the arch's right-hand end; the climbing starts on the right half of the shallow corner system beneath it.",
+    "approach_variants": [
+     {
+      "name": "Hunt Lake and traverse under the north face",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Chimney trail from the Priest Lake side, over Roothaan",
+      "notes": "From the Priest Lake side, hike the Chimney trail in to Roothaan and then follow the ridge down toward Gunsight.",
+      "whyThisWay": "Take it if you are coming from the Priest Lake side.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Horton Ridge Trailhead (Chimney Rock and Mount Roothaan trail)",
+        "trailheadLat": 48.60792,
+        "trailheadLng": -116.73568,
+        "trailheadElevFt": 5100
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

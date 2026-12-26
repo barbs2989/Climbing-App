@@ -1,0 +1,171 @@
+{
+ "job": "approach-follows-picker-13",
+ "table": "routes",
+ "at": "2026-12-26T03:19:05.682Z",
+ "rows": [
+  {
+   "id": "ny_mount_haystack_phelps_trail_from_the_garden",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Along the ridge from Basin (link-up)",
+      "notes": "The traverse starts at the Rooster Comb trailhead and follows the Range Trail over Hedgehog, both Wolfjaws, Armstrong, Gothics, Saddleback and Basin.\n\nFrom Basin, continue along the crest past Little Haystack, then take the side trail to the second highest peak, Haystack. After that the route joins the main trail to Marcy.\n\nCompared with the direct approach, you do not use the Phelps Trail from The Garden; the ridge ends on Marcy and a long valley trail of about nine miles to the far trailhead, with a second car or ride.",
+      "hazards": [
+       "Endless cols and false summits",
+       "Bare, steep rock between Saddleback and Basin",
+       "Few places to filter water",
+       "Long day with exposed slabs"
+      ],
+      "whyThisWay": "Take it when Haystack is one stop near the end of the full ridge walk rather than a Phelps Trail day."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Phelps Trail from The Garden",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Along the ridge from Basin (link-up)",
+      "notes": "The traverse starts at the Rooster Comb trailhead and follows the Range Trail over Hedgehog, both Wolfjaws, Armstrong, Gothics, Saddleback and Basin.\n\nFrom Basin, continue along the crest past Little Haystack, then take the side trail to the second highest peak, Haystack. After that the route joins the main trail to Marcy.\n\nCompared with the direct approach, you do not use the Phelps Trail from The Garden; the ridge ends on Marcy and a long valley trail of about nine miles to the far trailhead, with a second car or ride.",
+      "hazards": [
+       "Endless cols and false summits",
+       "Bare, steep rock between Saddleback and Basin",
+       "Few places to filter water",
+       "Long day with exposed slabs"
+      ],
+      "whyThisWay": "Take it when Haystack is one stop near the end of the full ridge walk rather than a Phelps Trail day.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Rooster Comb Trailhead (Route 73, Keene Valley)",
+        "trailheadLat": 44.1855,
+        "trailheadLng": -73.78671
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "ny_panther_peak_panther_brook_herd_path",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "Over Santanoni and Couchsachraga (link-up)",
+      "notes": "Start at the Upper Works parking area and walk the old road, then the foot trail toward Bradley Pond. The Santanoni Express herd path leaves the trail near a brook with cascades and leads to Santanoni's summit.\n\nFrom Santanoni, Couchsachraga is an out-and-back on the herd path from the Times Square col. Return along the ridge to the col, then go down to a wet saddle and up again, which is the hardest part. Then continue to the next ridge junction and the short spur to Panther.\n\nCompared with the direct approach, you descend Panther steeply over boulders to Bradley Pond and walk out, making a loop.",
+      "hazards": [
+       "Unmarked herd paths needing map, compass and cairns",
+       "Wet saddle and a hard return climb from Couchsachraga",
+       "Steep loose rock and boulders on the Panther descent"
+      ],
+      "whyThisWay": "Take it when you want all three Santanoni Range peaks in one long day or overnight, ending with a loop."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Santanoni Road to the Panther Brook herd path",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "Over Santanoni and Couchsachraga (link-up)",
+      "notes": "Start at the Upper Works parking area and walk the old road, then the foot trail toward Bradley Pond. The Santanoni Express herd path leaves the trail near a brook with cascades and leads to Santanoni's summit.\n\nFrom Santanoni, Couchsachraga is an out-and-back on the herd path from the Times Square col. Return along the ridge to the col, then go down to a wet saddle and up again, which is the hardest part. Then continue to the next ridge junction and the short spur to Panther.\n\nCompared with the direct approach, you descend Panther steeply over boulders to Bradley Pond and walk out, making a loop.",
+      "hazards": [
+       "Unmarked herd paths needing map, compass and cairns",
+       "Wet saddle and a hard return climb from Couchsachraga",
+       "Steep loose rock and boulders on the Panther descent"
+      ],
+      "whyThisWay": "Take it when you want all three Santanoni Range peaks in one long day or overnight, ending with a loop.",
+      "viaRouteId": "ny_santanoni_peak_santanoni_express"
+     }
+    ]
+   }
+  },
+  {
+   "id": "or_north_ridge_2",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "After Three Fingered Jack, along the PCT (link-up)",
+      "notes": "The link-up begins at the Santiam Pass trailhead, where Jack's south ridge is climbed first. Descend Jack's climbers' route to the Pacific Crest Trail.\n\nFrom there, follow the PCT to the Big Lake trailhead, then hike the PCT about three miles more to the cairned turnoff for Washington's climbers' trail. Both objectives are rotten volcanic rock, and this one adds low fifth class on its north ridge, so carry a light rack and slings. No reliable water is on this stretch of PCT, so stash some at the climbers' trail junction on the Jack approach.\n\nYou descend Washington by rappel and downclimbing, then the sandy slope and the climbers' trail back to the PCT. The one-day version is very strenuous, so many split it over two days.",
+      "hazards": [
+       "Rotten volcanic rock on the plug",
+       "No reliable water on the PCT",
+       "Rope and rack needed for the north ridge",
+       "Fatigue after the first summit"
+      ],
+      "whyThisWay": "Take it when you want both plugs in one trip, since the PCT links the two trailheads without a car shuttle."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Pacific Crest Trail from the Big Lake trailhead",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "After Three Fingered Jack, along the PCT (link-up)",
+      "notes": "The link-up begins at the Santiam Pass trailhead, where Jack's south ridge is climbed first. Descend Jack's climbers' route to the Pacific Crest Trail.\n\nFrom there, follow the PCT to the Big Lake trailhead, then hike the PCT about three miles more to the cairned turnoff for Washington's climbers' trail. Both objectives are rotten volcanic rock, and this one adds low fifth class on its north ridge, so carry a light rack and slings. No reliable water is on this stretch of PCT, so stash some at the climbers' trail junction on the Jack approach.\n\nYou descend Washington by rappel and downclimbing, then the sandy slope and the climbers' trail back to the PCT. The one-day version is very strenuous, so many split it over two days.",
+      "hazards": [
+       "Rotten volcanic rock on the plug",
+       "No reliable water on the PCT",
+       "Rope and rack needed for the north ridge",
+       "Fatigue after the first summit"
+      ],
+      "whyThisWay": "Take it when you want both plugs in one trip, since the PCT links the two trailheads without a car shuttle.",
+      "trip": {
+       "approachLogistics": {
+        "trailhead": "Santiam Pass Trailhead (Pacific Crest Trail)",
+        "trailheadLat": 44.42548,
+        "trailheadLng": -121.8493
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wy_southwest_couloir_3",
+   "before": {
+    "approach_variants": [
+     {
+      "name": "From South Teton via the col (link-up)",
+      "notes": "Both peaks use the South Fork of Garnet Canyon, up talus and snowfields to the col between them, either from a meadow camp or in a single day from the valley. South Teton usually comes first.\n\nDrop back to the col, then cross a flat spot to the base of the couloir. The Middle Teton couloir has the hardest moves of the pair, two class 4 steps and loose rock above a big drop.\n\nReturn to the col afterward and retrace the moraine, talus and snow to the meadows; the descent of the couloir is slower than the climb.",
+      "hazards": [
+       "Two class 4 steps",
+       "Loose rock above a big drop",
+       "Early season snowfields needing an axe or crampons"
+      ],
+      "whyThisWay": "Take it when you want both Tetons from one trip up the South Fork, doing South first and Middle second."
+     }
+    ]
+   },
+   "wrote": {
+    "approach_variants": [
+     {
+      "name": "Garnet Canyon south fork from Lupine Meadows",
+      "storedRow": true,
+      "primary": true
+     },
+     {
+      "name": "From South Teton via the col (link-up)",
+      "notes": "Both peaks use the South Fork of Garnet Canyon, up talus and snowfields to the col between them, either from a meadow camp or in a single day from the valley. South Teton usually comes first.\n\nDrop back to the col, then cross a flat spot to the base of the couloir. The Middle Teton couloir has the hardest moves of the pair, two class 4 steps and loose rock above a big drop.\n\nReturn to the col afterward and retrace the moraine, talus and snow to the meadows; the descent of the couloir is slower than the climb.",
+      "hazards": [
+       "Two class 4 steps",
+       "Loose rock above a big drop",
+       "Early season snowfields needing an axe or crampons"
+      ],
+      "whyThisWay": "Take it when you want both Tetons from one trip up the South Fork, doing South first and Middle second.",
+      "sameStart": true
+     }
+    ]
+   }
+  }
+ ]
+}

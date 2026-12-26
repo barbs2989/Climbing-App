@@ -1,0 +1,302 @@
+[
+ {
+  "id": "ak_cassin_ridge",
+  "single": false,
+  "why": "Northeast fork versus the West Rib cutoff from Genet Basin; same glacier air landing.",
+  "ways": [],
+  "mainCard": {
+   "name": "Up the northeast fork of the Kahiltna Glacier"
+  },
+  "newCards": [
+   {
+    "name": "Down the West Rib from Genet Basin",
+    "notes": "Climb the West Rib cutoff from Genet Basin, join the rib, and descend it to the base of the route.",
+    "whyThisWay": "Consider it to stay off the lower northeast fork and its glacier hazards.",
+    "kind": "same",
+    "sources": [
+     "row paragraph",
+     "https://www.alpineinstitute.com/route-profile-west-rib-of-denali/",
+     "https://www.nps.gov/dena/beyond-the-west-buttress-the-route-less-travelled.htm"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "approachNew": "After flying to the Kahiltna Glacier, most parties leave the southeast fork near 7,750 feet and head up the northeast fork to the foot of the route, a bergschrund at about 12,200 feet beneath the Japanese Couloir. The climb from the fork to the base is roughly 4,450 feet, and the first stretch is shared with West Rib parties, so a boot track may exist. Travel in the cool hours, when seracs and snow bridges are steadier.",
+  "cardNotesNew": []
+ },
+ {
+  "id": "ak_devil_s_thumb_south_pillar_free",
+  "single": true,
+  "why": "The descent from the upper base camp is a one-line variation with no route description; both merge for the same glacier crossing and ridge."
+ },
+ {
+  "id": "ak_west_twin_peak_west_twincil",
+  "single": true,
+  "why": "Old Glenn option is only named and dismissed as a long, bushy, miserable day."
+ },
+ {
+  "id": "ab_stanley_headwall_french_reality",
+  "single": true,
+  "why": "Both options are lines up the avalanche slope just below the climb, one trailhead."
+ },
+ {
+  "id": "az_scuffle_and_dust_cough",
+  "single": true,
+  "why": "Only an alternate start ledge with a fourth-class move, at the base."
+ },
+ {
+  "id": "az_endless_edge",
+  "single": false,
+  "why": "Rappel from above versus reaching the ledge from the gully below.",
+  "ways": [],
+  "mainCard": {
+   "name": "Rappel in to the ledge from above"
+  },
+  "newCards": [
+   {
+    "name": "From the gully below, up slabs to the ledge",
+    "notes": "Descend past the turn to the ledge and reach it from the gully below. Access involves slabs and a short overhanging section.",
+    "whyThisWay": "Take it if you would rather not rappel in to the ledge.",
+    "kind": "same",
+    "sources": [
+     "row paragraph"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "approachNew": "One option is to rappel to the ledge with two ropes, leaving a second rope for the climb.",
+  "cardNotesNew": []
+ },
+ {
+  "id": "bc_the_camel_the_head",
+  "single": false,
+  "why": "Two trailheads: Grouse Mountain (main) and Lynn Headwaters via Hanes Valley. Paragraph is one sentence holding both, so left unchanged.",
+  "ways": [],
+  "mainCard": {
+   "name": "From Grouse Mountain by the Grouse Grind and Crown Pass"
+  },
+  "newCards": [
+   {
+    "name": "Hanes Valley trail from Lynn Headwaters",
+    "notes": "Hike up the Hanes Valley trail from Lynn Headwaters Regional Park and carry on toward Crown Mountain. Shortly before Crown's summit, veer left and contour round the peak's north flank, then go down a fixed line to the foot of the Camel.",
+    "whyThisWay": "Take it to start from Lynn Valley instead of Grouse Mountain.",
+    "kind": "trailhead",
+    "sources": [
+     "OSM parking way 172884185 (49.35971,-123.02787)",
+     "published Hanes Valley trailhead 49.359619,-123.027950 (web search)"
+    ],
+    "confidence": "high",
+    "trailhead": {
+     "name": "Lynn Headwaters Regional Park entrance, Lynn Valley Road",
+     "lat": 49.35971,
+     "lng": -123.02787
+    }
+   }
+  ],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "bc_cayoosh_wall_on_black_lassie_s_trail",
+  "single": true,
+  "why": "Alternate start mentioned belongs to another route; one way in."
+ },
+ {
+  "id": "bc_hermit_honey_hole_pooh_crack",
+  "single": true,
+  "why": "Reaching the ledge from the left in snow is a start variation at the base."
+ },
+ {
+  "id": "ca_norman_clyde_peak_thunderbird_wall",
+  "single": true,
+  "why": "Two short ways to the base off the same glacier area, each only a clause; no separate trailhead or real description."
+ },
+ {
+  "id": "ca_grouse_tor_wasted_at_ikea",
+  "single": true,
+  "why": "Two ways onto a plateau high on the wall, inside the crag; second only named."
+ },
+ {
+  "id": "ca_neanderthal_wall_alley_oop",
+  "single": true,
+  "why": "North (Chimney Peak Road) and south (Fay Ranch) are only named in one clause with no description of either hike."
+ },
+ {
+  "id": "ca_neanderthal_wall_cro_magnon_man",
+  "single": true,
+  "why": "North (Chimney Peak Road) and south (Fay Ranch) are only named in one clause with no description of either hike."
+ },
+ {
+  "id": "ca_sphinx_the_northeast_ridge",
+  "single": false,
+  "why": "Roadside start below the formation versus the full ridge from the Warren Fork trailhead.",
+  "ways": [],
+  "mainCard": {
+   "name": "From the Tioga Road shoulder below the formation"
+  },
+  "newCards": [
+   {
+    "name": "Full east ridge from the Warren Creek trailhead",
+    "notes": "Start from the Warren Creek trailhead at the unofficial campground on the bend in US 120 and traverse the east ridge in full. This is a loose option.",
+    "whyThisWay": "Take it to traverse the whole ridge and accept the loose rock.",
+    "kind": "trailhead",
+    "sources": [
+     "catalog: ca_mount_warren_warren_canyon thLat/thLng",
+     "OSM node 89824476 Warren Fork Trailhead"
+    ],
+    "confidence": "high",
+    "trailhead": {
+     "name": "Warren Fork Trailhead",
+     "lat": 37.95242,
+     "lng": -119.22598
+    }
+   }
+  ],
+  "approachNew": "Pull off on the outer edge of Tioga Road right under the formation and climb the shattered slabs above the road to the base. The line follows the east ridge, which can be joined at the saddle reached from the back side.",
+  "cardNotesNew": []
+ },
+ {
+  "id": "ca_radiant_dome_2_return_to_forever",
+  "single": true,
+  "why": "Manter Meadow side is only named; only the Kennedy Meadows way is described."
+ },
+ {
+  "id": "ca_matterhorn_peak_east_couloir",
+  "single": true,
+  "why": "One approach; the 'two ways' are two couloirs onto the east ridge."
+ },
+ {
+  "id": "ca_gleason_rock_bad_sneakers",
+  "single": true,
+  "why": "Highway 178 option is only named in passing."
+ },
+ {
+  "id": "ca_spring_lake_wall_angels_and_demons",
+  "single": false,
+  "why": "Glacier Pass versus Timber Gap; both trails start at the Sawtooth parking lot in Mineral King. Paragraph sentence holds both, so left unchanged.",
+  "ways": [],
+  "mainCard": {
+   "name": "By Monarch Lake and over Glacier Pass"
+  },
+  "newCards": [
+   {
+    "name": "Over Timber Gap and up Cliff Creek",
+    "notes": "From Mineral King, cross Timber Gap and follow Cliff Creek up to Spring Lake, directly below the wall.",
+    "whyThisWay": "Take it to come up Cliff Creek instead of crossing Glacier Pass.",
+    "kind": "same",
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm (Timber Gap trail begins at the Sawtooth lot)",
+     "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ca_spring_lake_wall_friends",
+  "single": false,
+  "why": "Glacier Pass versus Timber Gap; both trails start at the Sawtooth parking lot in Mineral King. Paragraph sentence holds both, so left unchanged.",
+  "ways": [],
+  "mainCard": {
+   "name": "By Monarch Lake and over Glacier Pass"
+  },
+  "newCards": [
+   {
+    "name": "Over Timber Gap and up Cliff Creek",
+    "notes": "From Mineral King, cross Timber Gap and follow Cliff Creek up to Spring Lake, directly below the wall.",
+    "whyThisWay": "Take it to come up Cliff Creek instead of crossing Glacier Pass.",
+    "kind": "same",
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm (Timber Gap trail begins at the Sawtooth lot)",
+     "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ca_spring_lake_wall_spring_roll",
+  "single": false,
+  "why": "Glacier Pass versus Timber Gap; both trails start at the Sawtooth parking lot in Mineral King. Paragraph sentence holds both, so left unchanged.",
+  "ways": [],
+  "mainCard": {
+   "name": "By Monarch Lake and over Glacier Pass"
+  },
+  "newCards": [
+   {
+    "name": "Over Timber Gap and up Cliff Creek",
+    "notes": "From Mineral King, cross Timber Gap and follow Cliff Creek up to Spring Lake, directly below the wall.",
+    "whyThisWay": "Take it to come up Cliff Creek instead of crossing Glacier Pass.",
+    "kind": "same",
+    "sources": [
+     "https://www.nps.gov/seki/planyourvisit/traildesc.htm (Timber Gap trail begins at the Sawtooth lot)",
+     "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ca_regular_northwest_face_of_half_dome",
+  "single": false,
+  "why": "Mist Trail versus the slabs past Mirror Lake, both from Happy Isles.",
+  "ways": [],
+  "mainCard": {
+   "name": "Mist Trail through Little Yosemite Valley"
+  },
+  "newCards": [
+   {
+    "name": "Up the slabs past Mirror Lake",
+    "notes": "From Happy Isles, go past Mirror Lake and up the slabs. It needs skilled route finding, very steep hiking and fixed lines.",
+    "whyThisWay": "Take it to get to the face faster, if the party is solid on very steep ground.",
+    "kind": "same",
+    "sources": [
+     "row paragraph"
+    ],
+    "confidence": "high"
+   }
+  ],
+  "approachNew": "The standard approach hikes the Mist Trail through Little Yosemite Valley, about eight miles to the shoulder of Half Dome, then descends along the face to the start.",
+  "cardNotesNew": []
+ },
+ {
+  "id": "ca_tinker_knob_via_the_pacific_crest_trail",
+  "single": false,
+  "why": "Olympic Valley versus Donner Pass trailheads. 'Either way' sentence carries the summit finish, so paragraph not cleanly trimmable.",
+  "ways": [],
+  "mainCard": {
+   "name": "Granite Chief Trail from Olympic Valley"
+  },
+  "newCards": [
+   {
+    "name": "Along the crest trail from Donner Pass",
+    "notes": "A longer, easier approach follows the Pacific Crest Trail from Donner Pass. The trail switchbacks up to the saddle just southeast of the peak, and a short final stretch of about a quarter mile leads to the summit.",
+    "whyThisWay": "Take it for easier walking when you can spare the extra distance.",
+    "kind": "trailhead",
+    "sources": [
+     "OSM node 12351643715 and PCT way 748785344",
+     "https://fastestknowntime.com/route/donner-crest (39.31471,-120.32727)"
+    ],
+    "confidence": "high",
+    "trailhead": {
+     "name": "Pacific Crest Trail trailhead on Old Highway 40, Donner Pass",
+     "lat": 39.31466,
+     "lng": -120.3272
+    }
+   }
+  ],
+  "approachNew": null,
+  "cardNotesNew": []
+ },
+ {
+  "id": "ca_the_thing_2_gambit",
+  "single": true,
+  "why": "Two talus slogs to the same formation that split near the end inside the canyon."
+ }
+]

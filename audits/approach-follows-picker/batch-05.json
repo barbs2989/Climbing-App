@@ -57,7 +57,7 @@
  {
   "id": "wa_le_conte_mountain_northern_aspect",
   "single": false,
-  "why": "Link-up is named as coming on from Spider Mountain; Spider's Spider-Formidable col route starts at the same Cascade Pass trailhead. Low: the card notes pass the Spider area but never say the Spider summit is climbed, so 'same' is the fallback if the caller wants no via.",
+  "why": "Link-up is named as coming on from Spider Mountain; Spider's Spider-Formidable col route starts at the same Cascade Pass trailhead. Low: the card notes pass the Spider area but never say the Spider summit is climbed, so 'same' is the fallback if the caller wants no via. [second pass: The card's own notes start the traverse at Cascade Pass, the stored trailhead. It passes the Spider area but never says Spider Mountain's summit is climbed, so 'via' is not supported.]",
   "ways": [
    {
     "index": 0,
@@ -65,13 +65,12 @@
    },
    {
     "index": 1,
-    "kind": "via",
-    "viaRouteId": "wa_spider_mountain_north_ridge",
+    "kind": "same",
     "sources": [
-     "catalog index (Cascade Pass Trailhead)",
-     "card name and text"
+     "card text: the route 'starts at Cascade Pass'",
+     "stored approach_logistics: Cascade Pass Trailhead"
     ],
-    "confidence": "low"
+    "confidence": "high"
    }
   ],
   "mainCard": null,

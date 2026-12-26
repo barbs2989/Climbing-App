@@ -143,7 +143,7 @@
  {
   "id": "wa_mount_stuart_ice_cliff_glacier",
   "single": false,
-  "why": "Card 1 starts at the winter gate on Eightmile Road, which is at Bridge Creek Campground. NOTE: card 1 says about 2.5 mi of added road, but the gate at Bridge Creek is about 3.7 to 4 mi below the trailhead; the card's figure looks wrong (or assumes a higher snow line). [reviewer: the pinned gate does not match the road distance the card gives; left unplaced]",
+  "why": "Card 1 starts at the winter gate on Eightmile Road, which is at Bridge Creek Campground. NOTE: card 1 says about 2.5 mi of added road, but the gate at Bridge Creek is about 3.7 to 4 mi below the trailhead; the card's figure looks wrong (or assumes a higher snow line). [reviewer: the pinned gate does not match the road distance the card gives; left unplaced] [second pass: Same road and same trail: a gated Eightmile Road only means parking lower and walking through the stored trailhead. Data oddity: the card says about 2.5 mi of added road, while the first pass put the usual gate near Bridge Creek, roughly 4 road miles below; not verified.]",
   "ways": [
    {
     "index": 0,
@@ -151,21 +151,15 @@
    },
    {
     "index": 1,
-    "kind": "trailhead",
-    "trailhead": {
-     "name": "Eightmile Road winter gate at Bridge Creek Campground",
-     "lat": 47.56432,
-     "lng": -120.78325
-    },
+    "kind": "same",
     "distMi": null,
     "gainFt": null,
     "hours": null,
     "sources": [
-     "OSM: FS 7601 road node 47065086 beside Bridge Creek Campground (way 1483026546, 47.56252,-120.78191)",
-     "https://www.summitpost.org/eightmile-mountain/850268 (winter gate at Bridge Creek Campground)",
-     "USFS campground point 47.5639,-120.7823 (search result)"
+     "card text: added road before the trail proper, then the Stuart Lake trail",
+     "stored approach_logistics: Stuart Lake Trailhead"
     ],
-    "confidence": "low"
+    "confidence": "high"
    }
   ],
   "mainCard": null,

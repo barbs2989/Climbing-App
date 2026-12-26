@@ -262,7 +262,7 @@
  {
   "id": "wy_koven_route",
   "single": false,
-  "why": "Row has no trailhead or paragraph; both cards are Teewinot-to-East-Prong link-ups sharing one start. Card 0 kept as main as today; neither is a direct way to Owen. No catalog Teewinot route stores a trailhead, so via would add nothing.",
+  "why": "Row has no trailhead or paragraph; both cards are Teewinot-to-East-Prong link-ups sharing one start. Card 0 kept as main as today; neither is a direct way to Owen. No catalog Teewinot route stores a trailhead, so via would add nothing. [second pass: The card starts the traverse on Teewinot, which is climbed from Lupine Meadows. The row has no stored trailhead, so 'same' would show nothing. Card 0 (kept as main) starts there too.]",
   "ways": [
    {
     "index": 0,
@@ -270,11 +270,19 @@
    },
    {
     "index": 1,
-    "kind": "same",
+    "kind": "trailhead",
     "sources": [
-     "card text: both start on Teewinot and follow the crest; row has no stored trailhead to compare"
+     "OpenStreetMap node 13122765355 'Lupine Meadows Trailhead' 43.73458,-110.74153",
+     "https://globalsummitguide.com/?p=14594 (43.734657,-110.741532; Teewinot start)",
+     "https://www.summitpost.org/trailhead/171433/lupine-meadows.html (Teewinot reached from here)"
     ],
-    "confidence": "low"
+    "confidence": "high",
+    "trailhead": {
+     "name": "Lupine Meadows Trailhead",
+     "lat": 43.73458,
+     "lng": -110.74153,
+     "elevFt": 6732
+    }
    }
   ],
   "mainCard": null,
