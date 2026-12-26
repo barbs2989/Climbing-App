@@ -24,6 +24,7 @@ import type { TopoPoint } from "./TopoLineOverlay.tsx";
 import type { TopoModalLine, TopoModalPhoto } from "./TopoPhotoModal.tsx";
 import { topoNeighbours } from "./TopoNeighbourLines.tsx";
 import { BTN, BTN_QUIET } from "../../lib/buttonStyles.js";
+import { knotHead } from "../../lib/accents.js";
 
 export interface TopoSectionProps {
   /** The route page the topos belong to; the area is the peak or crag it hangs under. */
@@ -286,7 +287,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
       <div onClick={function(e){e.stopPropagation();}} style={{background:C.bg,borderTopLeftRadius:18,borderTopRightRadius:18,width:"100%",maxWidth:520,marginTop:"auto",padding:"16px 16px 24px",border:"1px solid "+C.border,maxHeight:"calc(100dvh - 12px)",overflowY:"auto",overscrollBehavior:"contain",boxSizing:"border-box"}}>
         {drawFor?<>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
-          <div style={{fontSize:14,fontWeight:800}}>{drawFor.editLine?"Edit your line":"Draw this "+climbNoun(route)+"'s line"}</div>
+          <div style={{fontSize:14,fontWeight:800,...knotHead(C.brand)}}>{drawFor.editLine?"Edit your line":"Draw this "+climbNoun(route)+"'s line"}</div>
           <button onClick={closeDraw} style={POP_CLOSE} aria-label="Close">✕</button>
         </div>
         {/* Drawing on a photo other climbs are already on (0578): say whose lines are there, so a climber does not trace one of them by mistake. */}
@@ -298,7 +299,7 @@ export default function TopoSection({route,onOpenRoute}: TopoSectionProps){
         {drawErr?<div role="alert" ref={function(el: HTMLDivElement|null){if(el&&el.scrollIntoView)el.scrollIntoView({block:"nearest"});}} style={{background:C.redBg,border:"1px solid "+C.red+"66",borderRadius:12,padding:"8px 12px",marginTop:12,fontSize:13,color:C.red,lineHeight:1.45}}>{drawErr}</div>:null}
         </>:<>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
-          <div style={{fontSize:14,fontWeight:800}}>Add a topo</div>
+          <div style={{fontSize:14,fontWeight:800,...knotHead(C.brand)}}>Add a topo</div>
           <button onClick={function(){setChoosing(false);}} style={POP_CLOSE} aria-label="Close">✕</button>
         </div>
         {/* Opened before the wall's photos had loaded (a tap straight after the page opened): say so, and keep Upload live, rather than skipping to the file picker and missing the photo already up. */}

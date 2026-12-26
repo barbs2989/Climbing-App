@@ -17,6 +17,7 @@ import { createPortal } from "react-dom";
 import LoadingRows from "./LoadingRows.tsx";
 import { DISC_LABELS as DL } from "../../lib/discLabels";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
+import { knotHead } from "../../lib/accents.js";
 // The 3D view is MapLibre GL from a CDN: loaded only when the climber presses 3D.
 const Route3DView = lazy(() => import("../../lib/Route3DView.jsx"));
 
@@ -626,7 +627,7 @@ export default function NearMePanel({ center0, areaType, name, onBack, onOpenAre
           {fullscreen ? (
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
               <button title="Back" onClick={() => setFullscreen(false)} aria-label="Back" style={POP_BACK}>{"←"}</button>
-              <span style={{ flex: 1, fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title}</span>
+              <span style={{ flex: 1, fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere", ...knotHead(C.brand) }}>{title}</span>
             </div>
           ) : null}
           {fullscreen ? searchUI : null}

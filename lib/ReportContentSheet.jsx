@@ -10,6 +10,7 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { C, pubFirst } from "../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "./popupChrome.js";
+import { knotHead } from "./accents.js";
 
 export const CONTENT_REPORT_REASONS = [
   "Harassment or bullying",
@@ -43,7 +44,7 @@ export default function ReportContentSheet({ target, alreadyBlocked, onClose, on
     <div onClick={e => e.stopPropagation()} style={{ background: C.surface, borderRadius: 16, width: "100%", maxWidth: 420, border: "1px solid " + C.border, overflow: "hidden" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 16, fontWeight: 700 }}>{"Report " + what}</div>
+          <div style={{ fontSize: 16, fontWeight: 700, ...knotHead(C.brand) }}>{"Report " + what}</div>
           <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45 }}>Confidential — the person is not told who reported it. A copy of what you’re reporting is saved with the report, so it can be reviewed even if it’s deleted.</div>
         </div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button>

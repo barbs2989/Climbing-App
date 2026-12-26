@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { C, ME, ROUTES, climberLine, pubFirst } from "../../ClimbMatchCore.jsx";
 import { POP_CLOSE } from "../../lib/popupChrome.js";
 import Av from "./Av.tsx";
+import { knotHead } from "../../lib/accents.js";
 
 /** The climber being asked to connect: `pubFirst` names them the way they asked; `climberLine` writes the sub-line. */
 export interface ConnectClimber extends Pick<Climber, "name" | "username" | "showName" | "avatar" | "online"> {
@@ -43,7 +44,7 @@ export default function ConnectModal({climber,onClose,onSend,routeById}: Connect
       <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:16}}>
         <Av src={c.avatar} size={46} online={c.online}/>
         <div style={{flex:1,minWidth:0}}>
-          <div style={{fontSize:16,fontWeight:700}}>Connect with {first}</div>
+          <div style={{fontSize:16,fontWeight:700,...knotHead(C.brand)}}>Connect with {first}</div>
           <div style={{fontSize:12,color:C.textMuted,marginTop:1,overflowWrap:"anywhere"}}>{climberLine(c)}</div>
         </div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button>

@@ -5,6 +5,7 @@ import { C, wpDivIcon, wpPlaced, wpType } from "../../ClimbMatchCore.jsx";
 import { BaseLayerToggle, LocateButton, applyBaseLayer, layerSharpZoom, loadLeaflet, tipText, useFollowMe } from "../../lib/mapKit";
 import { FULL_PAD, POP_CLOSE, POP_CLOSE_MEDIA } from "../../lib/popupChrome.js";
 import type { Coord, Waypoint } from "./GPXMap.tsx";
+import { knotHead } from "../../lib/accents.js";
 
 export interface WaypointMapPickerProps {
   waypoints?: ReadonlyArray<Waypoint> | null;
@@ -101,7 +102,7 @@ export default function WaypointMapPicker({waypoints,activeIdx,onPick,peakCoord,
     /* Over the edit sheet it opens from (those sit at 100000), under the toast (Z_TOAST). */
     return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Place the pin" onKeyDown={function(e){if(e.key==="Escape"){e.stopPropagation();exitFullscreen();}}} style={{position:"fixed",inset:0,zIndex:100001,background:C.bg,padding:FULL_PAD,display:"flex",flexDirection:"column",boxSizing:"border-box",overscrollBehavior:"contain",outline:"none"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,marginBottom:8}}>
-        <span style={{fontSize:14,fontWeight:700,color:C.text}}>Place the pin</span>
+        <span style={{fontSize:14,fontWeight:700,color:C.text,...knotHead(C.brand)}}>Place the pin</span>
         <button type="button" onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
       </div>
       {box}

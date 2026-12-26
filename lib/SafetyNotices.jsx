@@ -18,6 +18,7 @@ import { useMyContributionStanding } from "./db";
 import { USE_DB } from "./supabase";
 import { openAppeal } from "./reportBus.js";
 import { POP_CLOSE } from "./popupChrome.js";
+import { knotHead } from "./accents.js";
 
 export function AccountStandingNotice({ standing, onAppeal }) {
   if (!standing) return null;
@@ -83,7 +84,7 @@ export function AppealSheet({ target, busy, onClose, onSubmit }) {
     <div onClick={e => e.stopPropagation()} style={{ background: C.surface, borderRadius: 16, width: "100%", maxWidth: 420, border: "1px solid " + C.border, overflow: "hidden" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 16, fontWeight: 700 }}>{"Appeal " + what}</div>
+          <div style={{ fontSize: 16, fontWeight: 700, ...knotHead(C.brand) }}>{"Appeal " + what}</div>
           <div style={{ fontSize: 12, color: C.textMuted, lineHeight: 1.45 }}>A person at ClimbMatch Safety reads every appeal and decides whether to reverse it.</div>
         </div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button>

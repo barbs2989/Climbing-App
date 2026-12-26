@@ -18,6 +18,7 @@ import { rowGrade } from "../../lib/areaBrowserShared.js";
 import type { CSSProperties, MouseEvent } from "react";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 import type { RouteRowRoute } from "./RouteRow.tsx";
+import { knotHead } from "../../lib/accents.js";
 
 const MAX_NOTE = 400;
 
@@ -98,7 +99,7 @@ export default function WallOrderSuggest({ area, routes, unplaced, C, onClose, o
   return createPortal(<PopupFrame C={C} kind="card" z={100000} padding="72px 12px 32px" role="dialog" aria-modal="true" aria-label={"Order of the climbs on " + name}>
     <div style={{ background: C.surface, borderRadius: 16, width: "100%", maxWidth: 460, border: "1px solid " + C.border, maxHeight: "92vh", display: "flex", flexDirection: "column", overflowY: "auto", overscrollBehavior: "contain" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0, position: "sticky", top: 0, background: C.surface, zIndex: 1 }}>
-        <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{sent ? "Thanks — sent" : hasOrder ? "Suggest a different order" : "Add the wall order"}</div>
+        <div style={{ fontSize: 16, fontWeight: 700, color: C.text, ...knotHead(C.brand) }}>{sent ? "Thanks — sent" : hasOrder ? "Suggest a different order" : "Add the wall order"}</div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button>
       </div>
       {sent ? <div style={{ padding: 16 }}>
