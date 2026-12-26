@@ -1,0 +1,82 @@
+{
+  "ny_wright_peak_wright_peak_spur_trail_from_algonquin_trail": {
+    "area": "ny_wright_peak",
+    "set": {
+      "dist_km": 5.63
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 5.63,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://summitpost.org/wright-peak-trail/164148",
+            "retrieved_at": "2026-12-25",
+            "fact": "3.5 miles total (3.1 from ADK Loj + 0.4) to summit = 5.63 km"
+          },
+          {
+            "url": "https://www.lakeplacid.com/hiking/wright-peak",
+            "retrieved_at": "2026-12-25",
+            "fact": "7 miles (11.3 km) round trip, so 3.5 mi one way"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://summitpost.org/wright-peak-trail/164148",
+        "https://www.lakeplacid.com/hiking/wright-peak"
+      ],
+      "confidence": "high",
+      "notes": "Trailhead: Adirondak Loj / Heart Lake."
+    }
+  },
+  "mt_phantom_creek_trail": {
+    "area": "mt_granite_peak",
+    "set": {
+      "dist_km": 18.27
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 18.27,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/montana/granite-peak-trail-east-ridge-9e7qew820q1y",
+            "retrieved_at": "2026-12-25",
+            "fact": "22.7 miles round trip, so 11.35 mi one way = 18.27 km"
+          },
+          {
+            "url": "https://globalsummitguide.com/mountains-granite-peak-montana-usa/",
+            "retrieved_at": "2026-12-25",
+            "fact": "~22 mi round trip (Mystic Lake TH, Froze-to-Death Plateau), so ~11 mi one way"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.onxmaps.com/backcountry/trails/hiking/us/montana/granite-peak-trail-east-ridge-9e7qew820q1y",
+        "https://globalsummitguide.com/mountains-granite-peak-montana-usa/"
+      ],
+      "confidence": "medium",
+      "notes": "Trailhead: West Rosebud / Mystic Lake (West Rosebud Trail #19 then Phantom Creek #17); our page names none. The East Rosebud start is a different, longer option. Second source is approximate and of modest quality. Gain left out: onX 8,210 ft (round-trip cumulative possible) vs ~7,000 ft total disagree by more than 10%."
+    }
+  },
+  "_skipped": {
+    "mt_phantom_creek_trail:gain_ft": "onX 8,210 ft and globalsummitguide ~7,000 ft disagree by more than 10%.",
+    "mt_granite_peak_granite_glacier": "No page gives a trailhead-to-base distance or a gain for this line.",
+    "mt_huckleberry_creek_avalanche_lake_approach": "SummitPost and MP give only partial legs. Komoot (11.5 mi, 6,643 ft) is an auto-generated tour mixing this line with the Froze-to-Death plateau; not trusted.",
+    "mt_lookers_left_labia": "No page found with approach distance or gain.",
+    "mt_the_granite_peaks_traverse": "Traverse from West Granite; MP gives no car-to-summit distance or gain.",
+    "ny_perilous_journey": "Short crag pitch partway up the peak; MP area page gives only a time and a last half mile past a campsite, no total walk-in distance or gain to the crag.",
+    "ny_ranger_danger": "Short crag pitch partway up the peak; MP area page gives only a time and a last half mile past a campsite, no total walk-in distance or gain to the crag.",
+    "ny_the_hole_lizard_head_variation": "Short crag pitch partway up the peak; MP area page gives only a time and a last half mile past a campsite, no total walk-in distance or gain to the crag.",
+    "ny_the_wright_crack": "Short crag pitch partway up the peak; MP area page gives only a time and a last half mile past a campsite, no total walk-in distance or gain to the crag.",
+    "ny_the_wright_wrong_chimney": "Short crag pitch partway up the peak; MP area page gives only a time and a last half mile past a campsite, no total walk-in distance or gain to the crag."
+  }
+}

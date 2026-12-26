@@ -1,0 +1,188 @@
+{
+ "wy_ellingwood_couloir": {
+  "area": "wy_middle_teton",
+  "set": {
+   "gain_ft": 6000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/108626679/ellingwood-couloir",
+      "retrieved_at": "2026-12-25",
+      "fact": "From the TH to the summit is about 6,000ft, with 2,000ft of climbing"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/108626679/ellingwood-couloir"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows TH. Page does not use the word gain, but 6,000 ft with 2,000 ft of climbing reads as vertical. Distance: no published distance from the trailhead to the base of this line."
+  }
+ },
+ "wy_middle_teton_glacier_route": {
+  "area": "wy_middle_teton",
+  "set": {
+   "gain_ft": 6000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/105933112/middle-teton",
+      "retrieved_at": "2026-12-25",
+      "fact": "6000 feet of elevation gain (one-day ascents); standard approach from Lupine Meadows"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/108487407/middle-teton-glacier-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "Glacier route seen approaching the Lower Saddle; finishes on the true summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105933112/middle-teton",
+    "https://www.mountainproject.com/route/108487407/middle-teton-glacier-route"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows TH. Gain is the peak-level figure from the MP area page, not stated for this line. Distance: no published distance from the trailhead to the base of this line.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "wy_north_ridge_3": {
+  "area": "wy_middle_teton",
+  "set": {
+   "gain_ft": 6000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/105933112/middle-teton",
+      "retrieved_at": "2026-12-25",
+      "fact": "6000 feet of elevation gain (one-day ascents); standard approach from Lupine Meadows"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/106006216/north-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "Approached from the Lower Saddle; ends at the north (true) summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105933112/middle-teton",
+    "https://www.mountainproject.com/route/106006216/north-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows TH. Gain is the peak-level figure from the MP area page, not stated for this line. Distance: no published distance from the trailhead to the base of this line.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "wy_northwest_ice_couloir": {
+  "area": "wy_middle_teton",
+  "set": {
+   "gain_ft": 6000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/105933112/middle-teton",
+      "retrieved_at": "2026-12-25",
+      "fact": "6000 feet of elevation gain (one-day ascents); standard approach from Lupine Meadows"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/106875717/northwest-ice-couloir",
+      "retrieved_at": "2026-12-25",
+      "fact": "Approached from the Lower Saddle; tops out a hex toss from the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105933112/middle-teton",
+    "https://www.mountainproject.com/route/106875717/northwest-ice-couloir"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows TH. Gain is the peak-level figure from the MP area page, not stated for this line. Tops out just short of the summit. Distance: no published distance from the trailhead to the base of this line.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "wy_dike_route": {
+  "area": "wy_middle_teton",
+  "set": {
+   "gain_ft": 6000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/105933112/middle-teton",
+      "retrieved_at": "2026-12-25",
+      "fact": "6000 feet of elevation gain (one-day ascents); standard approach from Lupine Meadows"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/107216078/dike-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "Continues from Dike Pinnacle to the true summit; many parties stop at the pinnacle"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/area/105933112/middle-teton",
+    "https://www.mountainproject.com/route/107216078/dike-route"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows TH. Gain is the peak-level figure from the MP area page, not stated for this line. Many parties bail from Dike Pinnacle without the summit. Distance: no published distance from the trailhead to the base of this line.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "_skipped": {
+  "wy_beyer_south_ridge": "Route leads to Dike Pinnacle, not the summit; no published figures for this line or distance to its base.",
+  "wy_bonney_s_pinnacle_east_face_south_ridge": "Pinnacle below the summit; no published figures to its base.",
+  "wy_pinocchio_pinnacle_east_face": "Pinnacle below the summit; no published figures to its base.",
+  "wy_buckingham_se_ridge": "Tops out on the South Summit (main summit needs a further rappel); no own gain or distance to base published.",
+  "wy_south_chimney_finish_of_southeast_buckingham_ridge_of_m": "Finishes on the South Summit; no own gain or distance to base published.",
+  "wy_chouinard_ridge": "MP page does not say the ridge reaches the summit; no gain or distance to base published.",
+  "wy_dike_pinnacle_north_face": "Ends on Dike Pinnacle; no gain or distance to base published.",
+  "wy_middle_finger_northwall_taylor_inge_s_mega_motter_on_ha": "No walk-in distance or gain found; looks misfiled under this peak."
+ }
+}

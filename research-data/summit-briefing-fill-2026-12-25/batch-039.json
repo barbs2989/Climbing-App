@@ -1,0 +1,166 @@
+{
+ "wa_south_face_7": {
+  "area": "wa_red_mountain_snoqualmie",
+  "set": {
+   "gain_ft": 2900
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2900,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/red-mountain-snoqualmie/150919",
+      "retrieved_at": "2026-12-25",
+      "fact": "2900 feet of elevation gain (to the summit, from the Exit 52 PCT trailhead)"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/119517789/south-face",
+      "retrieved_at": "2026-12-25",
+      "fact": "South Face starts at the PCT north trailhead, Snoqualmie Pass"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/red-mountain-snoqualmie/150919",
+    "https://www.mountainproject.com/route/119517789/south-face"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the mountain's published figure from the PCT trailhead, not one measured on the South Face; the MP page confirms that start."
+  }
+ },
+ "wa_red_mountain_snoqualmie_east_ridge": {
+  "area": "wa_red_mountain_snoqualmie",
+  "set": {
+   "gain_ft": 2900
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2900,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/red-mountain-snoqualmie/150919",
+      "retrieved_at": "2026-12-25",
+      "fact": "2900 feet of elevation gain (to the summit, from the Exit 52 PCT trailhead)"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/111532050/red-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "Area lists East Ridge; Getting There: Exit 52 PCT parking lot"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/red-mountain-snoqualmie/150919",
+    "https://www.mountainproject.com/area/111532050/red-mountain"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the mountain's published figure from the PCT trailhead. The start for East Ridge rests on the MP Red Mountain area's Getting There text. dist_km left blank: only 'about 3 miles to the base of the mountain', a general figure not for this line."
+  }
+ },
+ "wa_borrowed_time": {
+  "area": "wa_sloan_peak",
+  "set": {
+   "gain_ft": 5046
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5046,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://northwestandup.com/sloan-peak/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation gain 5,046 ft (Bedal Creek trailhead, to summit by Corkscrew)"
+     },
+     {
+      "url": "https://rocknropenw.com/2024/08/02/sloan-peak-corkscrew-route-from-bedal-trailhead/",
+      "retrieved_at": "2026-12-25",
+      "fact": "5300′ of gain (Bedal Creek trailhead, Corkscrew)"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/200656568/borrowed-time",
+      "retrieved_at": "2026-12-25",
+      "fact": "Approach via the Bedal Creek Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://northwestandup.com/sloan-peak/",
+    "https://rocknropenw.com/2024/08/02/sloan-peak-corkscrew-route-from-bedal-trailhead/",
+    "https://www.mountainproject.com/route/200656568/borrowed-time"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is that of the Corkscrew route from the same trailhead to the same summit. Winter parties may start below the trailhead if FR 4096 is snowed in. dist_km: no published approach distance found."
+  }
+ },
+ "wa_superalpine": {
+  "area": "wa_sloan_peak",
+  "set": {
+   "gain_ft": 5046
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5046,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://northwestandup.com/sloan-peak/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation gain 5,046 ft (Bedal Creek trailhead, to summit by Corkscrew)"
+     },
+     {
+      "url": "https://rocknropenw.com/2024/08/02/sloan-peak-corkscrew-route-from-bedal-trailhead/",
+      "retrieved_at": "2026-12-25",
+      "fact": "5300′ of gain (Bedal Creek trailhead, Corkscrew)"
+     },
+     {
+      "url": "https://americanalpineclub.org/publications/aaj/sloan-peak-west-face-merrill-minton/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Approach up the Bedal Creek drainage; Superalpine has been climbed all the way to the summit"
+     },
+     {
+      "url": "https://climberkyle.com/2020/02/28/fa-sloan-peak-superalpine-wi3-4-1000/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Approach started from road 4096"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://northwestandup.com/sloan-peak/",
+    "https://rocknropenw.com/2024/08/02/sloan-peak-corkscrew-route-from-bedal-trailhead/",
+    "https://americanalpineclub.org/publications/aaj/sloan-peak-west-face-merrill-minton/",
+    "https://climberkyle.com/2020/02/28/fa-sloan-peak-superalpine-wi3-4-1000/"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is that of the Corkscrew route from the same trailhead to the same summit. Winter parties may start below the trailhead if FR 4096 is snowed in. Also see https://climberkyle.com/2020/02/28/fa-sloan-peak-superalpine-wi3-4-1000/ (start on road 4096). dist_km: no published approach distance found."
+  }
+ },
+ "_skipped": {
+  "wa_preacher_mountain_east_gully": "No page found describing this line or stating its trailhead; SummitPost figures (about 12-13 mi, 5200 ft) are for the Rainy Lake route only.",
+  "wa_preacher_mountain_north_route": "No page found describing this line or stating its trailhead; SummitPost figures (about 12-13 mi, 5200 ft) are for the Rainy Lake route only.",
+  "wa_preacher_mountain_south_gully_south_spur": "No page found describing this line or stating its trailhead; SummitPost figures (about 12-13 mi, 5200 ft) are for the Rainy Lake route only.",
+  "wa_preacher_mountain_south_rib": "No page found describing this line or stating its trailhead; SummitPost figures (about 12-13 mi, 5200 ft) are for the Rainy Lake route only.",
+  "wa_preacher_mountain_west_face": "No page found describing this line or stating its trailhead; SummitPost figures (about 12-13 mi, 5200 ft) are for the Rainy Lake route only.",
+  "wa_red_mountain_snoqualmie_east_face": "No page found describing this line or stating that it starts from the PCT trailhead.",
+  "wa_red_mountain_snoqualmie_southeast_face": "No page found describing this line or stating that it starts from the PCT trailhead.",
+  "wa_red_mountain_snoqualmie_west_ridge": "No page found describing this line or stating that it starts from the PCT trailhead."
+ }
+}

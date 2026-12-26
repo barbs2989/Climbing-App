@@ -1,0 +1,49 @@
+{
+ "wa_mount_adams_northwest_ridge": {
+  "area": "wa_mount_adams",
+  "set": {
+   "gain_ft": 7800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/washington/backpacking/climb-mount-adams-north-cleaver-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,800 ft gain (North Cleaver, Killen Creek TH to summit)"
+     },
+     {
+      "url": "https://www.summitpost.org/route/158220/northwest-ridge.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "Northwest Ridge starts at Killen Creek Trailhead, 4,600 feet; summit 12,276 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.theoutbound.com/washington/backpacking/climb-mount-adams-north-cleaver-route",
+    "https://www.summitpost.org/route/158220/northwest-ridge.html"
+   ],
+   "confidence": "medium",
+   "doubtful": [
+    "gain_ft"
+   ],
+   "notes": "Killen Creek TH, matches ours. Gain is borrowed from the North Cleaver route to the same summit from the same trailhead."
+  }
+ },
+ "_skipped": {
+  "wa_mount_adams_avalanche_white_salmon_glaciers": "No openable page gives a gain or distance for this line (skimountaineer.com entry failed with a certificate error); South Spur figures not borrowed since this line traverses the Round the Mountain trail.",
+  "wa_mount_adams_mazama_glacier_headwall": "SummitPost headwall page gives trailhead and camp elevations only, no total gain; mountaineers.org refuses.",
+  "wa_mount_adams_mount_adams_circumnavigation": "Circumnavigation loop; no one-way distance to a summit, no gain found.",
+  "wa_mount_adams_pinnacle_glacier_headwall": "MP route page gives no approach distance or gain (only 2000 ft route height).",
+  "wa_king_kong_gorillas_direct_direct": "No published car-to-top gain; AAJ says the climb was descended from atop the wall without reaching the summit.",
+  "wa_mount_stuart_gorillas_in_the_mist": "MP and AAC pages give no approach distance or gain.",
+  "wa_mount_stuart_stuart_range_traverse": "Traverse; MP, Wenatchee Outdoors and Alpinist give no total car-to-car gain or car-to-summit distance.",
+  "wa_mt_stuart_always_the_cowboy_never_the_cow": "No page found for this route, so nothing to support borrowing Ice Cliff Glacier figures."
+ }
+}

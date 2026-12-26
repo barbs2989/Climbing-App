@@ -1,0 +1,209 @@
+{
+ "ca_dragon_peak_north_arete": {
+  "area": "ca_dragon_peak",
+  "set": {
+   "gain_ft": 3800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://sites.google.com/view/wacziarg-climbing/2019-09-mount-bago-dragon-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "Dragon Peak, South Ridge day from Onion Valley: 3,800 ft gain (8.5 miles)"
+     },
+     {
+      "url": "https://mountainproject.com/area/110949299/dragon-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "routes start on the trail from the Onion Valley Parking Loop"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://sites.google.com/view/wacziarg-climbing/2019-09-mount-bago-dragon-peak",
+    "https://mountainproject.com/area/110949299/dragon-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is another route's (South Ridge) to the same summit from Onion Valley, as the brief allows for technical climbs; the report's trailhead is inferred from where the car was parked. No distance found for the north-side approach to base."
+  }
+ },
+ "ca_finger_peak_standard_route": {
+  "area": "ca_finger_peak",
+  "set": {
+   "dist_km": 40.23
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 40.23,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/mountain/154910",
+      "retrieved_at": "2026-12-25",
+      "fact": "shortest approach roughly 50-mile round trip (from Wishon Reservoir), so 25 mi one way = 40.23 km"
+     },
+     {
+      "url": "https://www.snwburd.com/bob/trip_reports/finger_n1_1.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "50mi outing from Woodchuck Trailhead, Finger Peak only, so 25 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/mountain/154910",
+    "https://www.snwburd.com/bob/trip_reports/finger_n1_1.html"
+   ],
+   "confidence": "medium",
+   "notes": "Wishon Reservoir side (Woodchuck/Rancheria trails). Both figures are round-number round trips. The same report cites Secor roughly 20mi and Harrison 25mi."
+  }
+ },
+ "ca_mount_dana_2_standard_route": {
+  "area": "ca_mount_dana_2",
+  "set": {
+   "dist_km": 4.83
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 4.83,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/an-august-stroll-on-dana/438376",
+      "retrieved_at": "2026-12-25",
+      "fact": "just three miles each way = 4.83 km"
+     },
+     {
+      "url": "https://americansouthwest.net/california/yosemite/mount-dana-trail.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "3 miles, one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/an-august-stroll-on-dana/438376",
+    "https://americansouthwest.net/california/yosemite/mount-dana-trail.html"
+   ],
+   "confidence": "high",
+   "notes": "Trailhead at Tioga Pass, across from the Yosemite east entrance."
+  }
+ },
+ "ca_mount_mills_north_face": {
+  "area": "ca_mount_mills",
+  "set": {
+   "dist_km": 9.66
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9.66,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/119042514/north-face",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach from Mosquito Flat just over 6 miles = 9.66 km (approach to base)"
+     },
+     {
+      "url": "https://summitpost.org/north-face/157714",
+      "retrieved_at": "2026-12-25",
+      "fact": "6-mile approach (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/119042514/north-face",
+    "https://summitpost.org/north-face/157714"
+   ],
+   "confidence": "medium",
+   "notes": "Approach to base from Mosquito Flat. The two pages are treated as one publisher chain (MP says the author read the figure). Gain left out: the only car-to-summit gains are for the East Couloir, which does not cross Mono Pass and drop into Fourth Recess as this line does."
+  }
+ },
+ "ca_shastina_lightning_couloir": {
+  "area": "ca_shastina",
+  "set": {
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/shastina/151251",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 4 1/2 miles and 5400 feet of gain to the summit (Lightning Bolt, from Bunny Flat) = 7.24 km"
+     },
+     {
+      "url": "https://shastaguides.com/articles/shastina",
+      "retrieved_at": "2026-12-25",
+      "fact": "ascends 5,400′ over 4 1/2 miles from Bunny Flat"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/shastina/151251",
+    "https://shastaguides.com/articles/shastina"
+   ],
+   "confidence": "medium",
+   "notes": "Bunny Flat. Neither page says 'one way' in words; both describe the ascent. The two use identical figures. Sibling Cascade Gulch holds 3.6 km, shorter than the straight line from Bunny Flat, so that stored figure looks wrong (likely half of 4.5 mi)."
+  }
+ },
+ "co_castle_peak_northeast_ridge": {
+  "area": "co_castle_peak",
+  "set": {
+   "dist_km": 10.86
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 10.86,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=cast1",
+      "retrieved_at": "2026-12-25",
+      "fact": "13.5 mi round trip from Castle Creek 2WD TH (9,800 ft), so 6.75 mi one way = 10.86 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=cast1"
+   ],
+   "confidence": "medium",
+   "notes": "Uses the 9,800 ft 2WD trailhead, matching the sibling 4,600 ft gain. 4WD start at 11,200 ft is 7 mi round trip; our approach text describes driving partway up."
+  }
+ },
+ "_skipped": {
+  "bc_mount_seymour_coldwell_creek_couloir": "No page found giving a distance or gain for this couloir; only Pump Peak hiking figures.",
+  "ca_finger_peak_affirmation_of_life": "No page found for this route, so no trailhead or approach figure can be tied to it.",
+  "ca_middle_palisade_farquhar_route": "West-side route with no standard trailhead; SummitPost route page gives no distance or gain.",
+  "ca_mount_cotter_standard_route": "No car-to-summit distance found (pages give only partial approach mileages or a Roads End loop with another peak).",
+  "ca_northeast_buttress_2": "No distance or gain found from Onion Valley for this line or summit.",
+  "ca_mount_dana_2_dana_couloir": "No approach distance from Tioga Lake on the pages opened; summit gains found are for the standard trail from a different start.",
+  "co_castle_peak_north_face_couloir": "Our page starts at the 12,800 ft basin parking; 14ers figures (13 mi RT, 4,600 ft) are from 9,800 ft, and no figure from 12,800 ft for this line was found."
+ }
+}

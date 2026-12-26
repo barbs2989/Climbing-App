@@ -1,0 +1,37 @@
+{
+ "wa_ingalls_peak_north_peak_southwest_face": {
+  "area": "wa_ingalls_peak",
+  "set": {
+   "gain_ft": 3500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,500 feet gain (South Ridge of North Peak, road-end trailhead)"
+     },
+     {
+      "url": "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,500 ft total (South Ridge, Esmeralda Trailhead)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "http://www.willhiteweb.com/teanawayriver/ingalls_north/south_ridge_198.htm",
+    "http://cnmtstuartclimbproject.blogspot.com/2017/10/route-ingalls-peak-south-ridge-central.html",
+    "https://summitpost.org/mountain/151160"
+   ],
+   "confidence": "medium",
+   "notes": "Esmeralda trailhead. Gain is the South Ridge figure to the same summit (7,662 ft) from the same trailhead. Distance left out: South Ridge round trips found (8, ~11, 9.5 mi) disagree."
+  }
+ }
+}

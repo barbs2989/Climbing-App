@@ -1,0 +1,298 @@
+{
+  "or_west_ridge_2": {
+    "area": "or_mt_thielsen",
+    "set": {
+      "dist_km": 8.05
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 8.05,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://www.summitpost.org/mount-thielsen/150419",
+            "retrieved_at": "2026-12-25",
+            "fact": "5 miles to the summit (Mount Thielsen Trail); 5 mi = 8.05 km"
+          },
+          {
+            "url": "https://mountainproject.com/area/109205346/mt-thielsen",
+            "retrieved_at": "2026-12-25",
+            "fact": "5 miles +/- car to summit"
+          },
+          {
+            "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+            "retrieved_at": "2026-12-25",
+            "fact": "Hiking Distance: 5 miles"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.summitpost.org/mount-thielsen/150419",
+        "https://mountainproject.com/area/109205346/mt-thielsen",
+        "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+        "https://www.mountainproject.com/route/109205359/west-ridge"
+      ],
+      "confidence": "medium",
+      "notes": "Mount Thielsen Trailhead on Hwy 138. Mountain Project community track shows 4.45 mi and our text says the horn is about 4.5 mi; the written figures say 5 mi."
+    }
+  },
+  "or_h_mt_thielsen_northwest_arete": {
+    "area": "or_mt_thielsen",
+    "set": {
+      "dist_km": 8.05,
+      "gain_ft": 3800
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 8.05,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://www.summitpost.org/mount-thielsen/150419",
+            "retrieved_at": "2026-12-25",
+            "fact": "5 miles to the summit (Mount Thielsen Trail); 5 mi = 8.05 km"
+          },
+          {
+            "url": "https://mountainproject.com/area/109205346/mt-thielsen",
+            "retrieved_at": "2026-12-25",
+            "fact": "5 miles +/- car to summit"
+          },
+          {
+            "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+            "retrieved_at": "2026-12-25",
+            "fact": "Hiking Distance: 5 miles"
+          }
+        ]
+      },
+      {
+        "field": "gain_ft",
+        "value": 3800,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://www.summitpost.org/mount-thielsen/150419",
+            "retrieved_at": "2026-12-25",
+            "fact": "roughly 3800 feet of elevation gain"
+          },
+          {
+            "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+            "retrieved_at": "2026-12-25",
+            "fact": "Elevation Gain: 3,800 feet"
+          },
+          {
+            "url": "https://www.mountainproject.com/route/116768281/northwest-arete",
+            "retrieved_at": "2026-12-25",
+            "fact": "starts from the 4th class trail below the summit pinnacle"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.summitpost.org/mount-thielsen/150419",
+        "https://mountainproject.com/area/109205346/mt-thielsen",
+        "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+        "https://www.mountainproject.com/route/116768281/northwest-arete"
+      ],
+      "confidence": "medium",
+      "notes": "Mount Thielsen Trailhead; the arete starts off the standard route just below the summit. Same 5 mi caveat as West Ridge (GPX track 4.45 mi)."
+    }
+  },
+  "or_h_mt_thielsen_east_face_aka_brainless_child_tyler_adams_memorial_rout": {
+    "area": "or_mt_thielsen",
+    "set": {
+      "gain_ft": 3800
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 3800,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://www.summitpost.org/mount-thielsen/150419",
+            "retrieved_at": "2026-12-25",
+            "fact": "roughly 3800 feet of elevation gain"
+          },
+          {
+            "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+            "retrieved_at": "2026-12-25",
+            "fact": "Elevation Gain: 3,800 feet"
+          },
+          {
+            "url": "https://www.mountainproject.com/route/125238657/east-face-aka-brainless-child-tyler-adams-memorial-route",
+            "retrieved_at": "2026-12-25",
+            "fact": "first-ascent party approached on the Thielsen Trail"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.summitpost.org/mount-thielsen/150419",
+        "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+        "https://www.mountainproject.com/route/125238657/east-face-aka-brainless-child-tyler-adams-memorial-route"
+      ],
+      "confidence": "medium",
+      "notes": "Gain is the standard-route figure from the same trailhead (brief's technical-climb rule). No published approach distance to the base, so dist_km left blank."
+    }
+  },
+  "or_h_mt_thielsen_western_gulch": {
+    "area": "or_mt_thielsen",
+    "set": {
+      "gain_ft": 3800
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 3800,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://www.summitpost.org/mount-thielsen/150419",
+            "retrieved_at": "2026-12-25",
+            "fact": "roughly 3800 feet of elevation gain"
+          },
+          {
+            "url": "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+            "retrieved_at": "2026-12-25",
+            "fact": "Elevation Gain: 3,800 feet"
+          },
+          {
+            "url": "https://www.mountainproject.com/route/125238267/western-gulch",
+            "retrieved_at": "2026-12-25",
+            "fact": "approach by the hikers trail to the PCT"
+          },
+          {
+            "url": "https://mountainproject.com/area/109205346/mt-thielsen",
+            "retrieved_at": "2026-12-25",
+            "fact": "Mt. Thielsen trailhead on route 138; good trail leads to the PCT"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://www.summitpost.org/mount-thielsen/150419",
+        "https://willhiteweb.com/oregon_climbing/mount_thielsen/trail_026.htm",
+        "https://www.mountainproject.com/route/125238267/western-gulch",
+        "https://mountainproject.com/area/109205346/mt-thielsen"
+      ],
+      "confidence": "medium",
+      "notes": "Gain is the standard-route figure from the same trailhead; no page states the gully's own distance, so dist_km left blank."
+    }
+  },
+  "or_west_side_3_leuthold_couloir": {
+    "area": "or_west_side_3",
+    "set": {
+      "dist_km": 5.94
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 5.94,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://summitpost.org/leuthold-couloir/156300",
+            "retrieved_at": "2026-12-25",
+            "fact": "3.69 mi one-way from Timberline Lodge parking lot (GPS track); = 5.94 km"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://summitpost.org/leuthold-couloir/156300"
+      ],
+      "confidence": "medium",
+      "notes": "Timberline Lodge."
+    }
+  },
+  "or_west_side_3_reid_glacier_headwall": {
+    "area": "or_west_side_3",
+    "set": {
+      "gain_ft": 5466
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 5466,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://summitpost.org/leuthold-couloir/156300",
+            "retrieved_at": "2026-12-25",
+            "fact": "+5,466 ft from Timberline Lodge parking lot (Leuthold Couloir track)"
+          },
+          {
+            "url": "https://www.summitpost.org/reid-glacier-headwall/764768",
+            "retrieved_at": "2026-12-25",
+            "fact": "Trailhead: Timberline Lodge, 5800 ft"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://summitpost.org/leuthold-couloir/156300",
+        "https://www.summitpost.org/reid-glacier-headwall/764768"
+      ],
+      "confidence": "medium",
+      "notes": "Gain borrowed from the Leuthold Couloir track (same trailhead and summit, brief's technical-climb rule). No published approach distance to the base, so dist_km left blank."
+    }
+  },
+  "or_west_side_3_yocum_ridge": {
+    "area": "or_west_side_3",
+    "set": {
+      "gain_ft": 5466
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 5466,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://summitpost.org/leuthold-couloir/156300",
+            "retrieved_at": "2026-12-25",
+            "fact": "+5,466 ft from Timberline Lodge parking lot (Leuthold Couloir track)"
+          },
+          {
+            "url": "https://www.mountainproject.com/route/118649527/yocum-ridge",
+            "retrieved_at": "2026-12-25",
+            "fact": "Approach from Timberline on the south side, to Illumination Saddle"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://summitpost.org/leuthold-couloir/156300",
+        "https://www.mountainproject.com/route/118649527/yocum-ridge"
+      ],
+      "confidence": "medium",
+      "notes": "Gain borrowed from the Leuthold Couloir track (same trailhead and summit, brief's technical-climb rule). No published approach distance to the base, so dist_km left blank."
+    }
+  },
+  "_skipped": {
+    "or_h_mt_thielsen_northeast_buttress_mclaughlin_memorial_route": "Starts from Howlock Mountain trailhead; pages give only separate approach legs (not added up) and no gain.",
+    "or_west_side_3_cathedral_ridge": "SummitPost route page names no trailhead, distance or total gain; we have no trailhead or approach text either. Top Spur figures found were for hikes, not the summit climb.",
+    "or_west_side_3_sandy_glacier_headwall": "dist_km: no page opened gives a distance to the base or summit for this line.",
+    "wa_big_snow_mountain_east_buttress": "Approach is from the Hardscrabble side; no page opened gives this route's distance or gain, and the East Ridge figures on SummitPost (8 mi RT, 4000+ ft) conflict with the sibling's.",
+    "wa_big_snow_mountain_sasquatch_s_breath": "No page found mentioning the route or its approach.",
+    "wa_big_snow_mountain_southwest_ridge": "SummitPost only says it starts from the Hester Lake trail; no distance or gain for this line. The north-slope figures are a different line."
+  }
+}

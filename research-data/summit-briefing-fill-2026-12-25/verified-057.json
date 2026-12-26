@@ -1,0 +1,31 @@
+{
+ "wa_mount_baker_coleman_ski_descent": {
+  "area": "wa_mount_baker",
+  "set": {
+   "gain_ft": 7175
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7175,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/106060607/colman-ski-descent",
+      "retrieved_at": "2026-12-25",
+      "fact": "total climb 7,000 feet"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.alpineinstitute.com/articles/summit-mt-baker-your-guide-to-the-easton-squak-and-coleman-deming-routes/",
+    "https://www.mountainproject.com/route/106060607/colman-ski-descent"
+   ],
+   "confidence": "medium",
+   "notes": "Heliotrope trailhead. The guide figure was kept over the ski page's rounded 7,000 because 7,000 is just under summit minus trailhead. The AAI page is for the Coleman-Deming ascent, the same way up."
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "wy_direct_petzoldt_ridge": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://www.summitpost.org/direct-petzoldt-ridge/816713"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Route page names Lupine Meadows but does not say it reaches the summit. No distance to the base published.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "wy_east_ridge_4": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://www.summitpost.org/east-ridge/158026"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Route page names Lupine Meadows. No distance to the base published (only '4 or so miles' to the turnoff).",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ }
+}

@@ -1,0 +1,184 @@
+[
+ {
+  "area_id": "ca_mt_shasta",
+  "peak": "Mt. Shasta",
+  "path": "usa.california.ca_northeast_california.ca_mount_shasta_area.ca_mt_shasta",
+  "lat": 41.4092,
+  "lng": -122.1949,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Avalanche Gulch",
+    "discipline": "mountaineering",
+    "grade": "2nd",
+    "one_way_km": 9.66,
+    "gain_ft": 7300
+   },
+   {
+    "name": "Clear Creek Route",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 9.2,
+    "gain_ft": 7600
+   },
+   {
+    "name": "West Face Gully",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "one_way_km": null,
+    "gain_ft": 7400
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_casaval_ridge",
+    "name": "Casaval Ridge",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_mt_shasta_bolam_glacier",
+    "name": "Bolam Glacier",
+    "discipline": "mountaineering",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 14179,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use the North Gate approach. The North Gate Trail is 6.8 mi round trip with 1,835 ft of gain to its end near treeline. It climbs gently through open red fir forest, then switchbacks to North Gate. From there the Whitney Glacier, Bolam Glacier and Hotlum-Bolam routes are all in reach. Marine Camp at about 10,700 ft sits near the line and about 1,200 ft above the lower camps. Plan two days; a strong party can do it in one with a very early start.",
+    "our_trailhead": "North Gate Trailhead"
+   },
+   {
+    "id": "ca_mt_shasta_green_butte_ridge",
+    "name": "Green Butte Ridge",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_mt_shasta_hotlum_bolam_ridge",
+    "name": "Hotlum-Bolam Ridge",
+    "discipline": "ice",
+    "grade": "AI1-2",
+    "pitches": 1,
+    "length_m": 1829,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the Northgate trailhead on the north side of Mount Shasta and follow the trail south to the foot of the ridge.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_mt_shasta_hotlum_glacier_route",
+    "name": "Hotlum Glacier Route",
+    "discipline": "ice",
+    "grade": "AI1-2 Steep Snow",
+    "pitches": 1,
+    "length_m": 2134,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the Brewer Creek trailhead on the mountain's north side and follow the Brewer Creek trail southwest, then west, to the base of the Hotlum Glacier. There is often no water at the trailhead; two-day parties camp by a creek near the glacier terminus and its small pond.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_mt_shasta_hotlum_wintun_ridge",
+    "name": "Hotlum-Wintun Ridge",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the Brewer Creek trailhead (about 7,300 feet) on the quiet east side of the mountain. The trail is faint and disappears under snow, so head up toward the summit, which stays in view, along the open slopes south of the Brewer Creek drainage. The usual camp is a rocky bench at about 9,800 feet; Brewer Creek runs nearby and is typically open by mid-spring. The route climbs the broad snowfield above the camp between the Hotlum and Wintun glaciers, so recognise the start by the large snowfield rising straight above the bench.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_mt_shasta_red_banks_couloir",
+    "name": "Red Banks Couloir",
+    "discipline": "ice",
+    "grade": "WI3-4 PG13",
+    "pitches": 1,
+    "length_m": 30,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_mt_shasta_west_face_gully",
+    "name": "West Face Gully",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_mt_shasta_whitney_icefall_aka_shastice_park",
+    "name": "Whitney Icefall aka Shastice Park",
+    "discipline": "ice",
+    "grade": "AI3-4",
+    "pitches": 1,
+    "length_m": 27,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_sargents_ridge",
+    "name": "Sargents Ridge",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start on the obvious ridge above the old Ski Bowl parking area and follow it up; the going is easy as far as Shastarama Point (11,135 ft).",
+    "our_trailhead": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,260 @@
+[
+ {
+  "area_id": "or_south_side",
+  "peak": "South Side",
+  "path": "usa.oregon.or_oregon_volcanoes.or_a_mt_hood.or_south_side",
+  "lat": 45.36567,
+  "lng": -121.70244,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "South Side (Hogsback)",
+    "discipline": "mountaineering",
+    "grade": "3rd",
+    "one_way_km": 5.71,
+    "gain_ft": 5300
+   },
+   {
+    "name": "Flying Buttress (DKH V3)",
+    "discipline": "alpine",
+    "grade": "AI2 Mod. Snow",
+    "one_way_km": null,
+    "gain_ft": 5300
+   },
+   {
+    "name": "West Crater Rim Route (WCR)",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "one_way_km": null,
+    "gain_ft": 5000
+   }
+  ],
+  "routes": [
+   {
+    "id": "or_south_side_devil_s_kitchen_headwall_dkh_left_variation",
+    "name": "Devil's Kitchen Headwall (DKH) - Left Variation",
+    "discipline": "alpine",
+    "grade": "AI2-3 Steep Snow PG13",
+    "pitches": 4,
+    "length_m": 244,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From Timberline Lodge, hike uphill to the Devil's Kitchen crater. The route climbs the long couloir splitting the middle of the Devil's Kitchen Headwall: go up the snow and debris slope below the headwall into the couloir's entrance, then steep snow to the first ice step.",
+    "our_trailhead": null
+   },
+   {
+    "id": "or_south_side_devil_s_kitchen_headwall_dkh_right_variation",
+    "name": "Devil's Kitchen Headwall (DKH) - Right Variation",
+    "discipline": "alpine",
+    "grade": "AI2-3 Mod. Snow",
+    "pitches": 2,
+    "length_m": 152,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From Timberline Lodge, hike uphill to the Devil's Kitchen crater. The route is tucked into the angle where the headwall above the Devil's Kitchen runs into the Steel Cliffs, and begins on moderate snow.",
+    "our_trailhead": null
+   },
+   {
+    "id": "or_south_side_east_crater_wall_dkh_v4",
+    "name": "East Crater Wall (DKH V4)",
+    "discipline": "alpine",
+    "grade": "AI2 Steep Snow PG13",
+    "pitches": 2,
+    "length_m": 381,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Take the standard South Side approach from Timberline Lodge up to the Devil's Kitchen. In the bowl, find the debris cone on the climber's right, then look up toward the ridge: the last chute before the steeper Steel Cliffs is the route, and it leads to the Wy'East ridge. Small crevasses can lie at the base. The Wy'East finish above is exposed and avalanche-prone, so check the avalanche forecast.",
+    "our_trailhead": null
+   },
+   {
+    "id": "or_south_side_flying_buttress_dkh_v3",
+    "name": "Flying Buttress (DKH V3)",
+    "discipline": "alpine",
+    "grade": "AI2 Mod. Snow",
+    "pitches": 2,
+    "length_m": 305,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From Timberline Lodge, hike to the Devil's Kitchen. Keep the big fumarole on your right, then slant up and to the right across the basin to the base of the third major couloir of the headwall, counting from the left.",
+    "our_trailhead": null
+   },
+   {
+    "id": "or_south_side_icefall_chute_boy_scouts_chute",
+    "name": "Icefall Chute (Boy Scouts Chute)",
+    "discipline": "alpine",
+    "grade": "AI2 Mod. Snow PG13",
+    "pitches": 2,
+    "length_m": 122,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Follow the South Side route from Timberline Lodge to the Hogsback. Head uphill, angling slightly right but staying left of the Pearly Gates, and cross the large bergschrund below the chute. The narrow chute starts just left of the Left Pearly Gate. Icefall is the main worry early in the season and rockfall later. Avalanche gear may be warranted, so check the avalanche forecast.",
+    "our_trailhead": null
+   },
+   {
+    "id": "or_south_side_men_of_steel",
+    "name": "Men of Steel",
+    "discipline": "alpine",
+    "grade": "AI3 PG13",
+    "pitches": 3,
+    "length_m": 244,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From Timberline Lodge, hike uphill to the Devil's Kitchen. The route is in the middle of the Steel Cliff, which rises above the Devil's Kitchen on its east side.",
+    "our_trailhead": null
+   },
+   {
+    "id": "or_south_side_steel_cliff_south_face",
+    "name": "Steel Cliff South Face",
+    "discipline": "alpine",
+    "grade": "AI2 Steep Snow",
+    "pitches": 1,
+    "length_m": 1597,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Cross the White River Glacier from the Palmer Snowfield toward the Wy'East ridge to reach the obvious foot of the first chute.",
+    "our_trailhead": null
+   },
+   {
+    "id": "or_south_side_west_crater_rim_route_wcr",
+    "name": "West Crater Rim Route (WCR)",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Begin at Timberline Lodge and take the marked climbers trail that runs up beside the ski area's right boundary, staying out from under the lifts. Head up toward Crater Rock, as for the standard south side route, but go around the west side of the rock rather than the east side where most parties go. The route starts as a diagonal ascent toward the western crater rim. Avalanche terrain is common here, so cross the rim before the sun warms the slope.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_colchuck_peak",
+  "peak": "Colchuck Peak",
+  "path": "usa.washington.wa_centraleast.wa_stuart_range.wa_colchuck_peak",
+  "lat": 47.4781887,
+  "lng": -120.8463606,
+  "summit_ft": 8705,
+  "siblings_with_figures": [
+   {
+    "name": "Colchuck Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 10.46,
+    "gain_ft": 5300
+   },
+   {
+    "name": "Holsten-Hilden",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 8.05,
+    "gain_ft": 5300
+   },
+   {
+    "name": "North Buttress Couloir",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": 8.05,
+    "gain_ft": 6600
+   },
+   {
+    "name": "Northeast Couloir",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 10.86,
+    "gain_ft": 5305
+   },
+   {
+    "name": "Northeast Buttress",
+    "discipline": "alpine",
+    "grade": "5.8+",
+    "one_way_km": 10.86,
+    "gain_ft": 5305
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_colchuck_peak_northeast_gully",
+    "name": "Northeast Gully",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": "Stuart Lake Trailhead"
+   },
+   {
+    "id": "wa_colchuck_peak_south_face",
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": "Stuart Lake Trailhead"
+   },
+   {
+    "id": "wa_colchuck_peak_south_route",
+    "name": "South Route",
+    "discipline": "alpine",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": 8705,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Walk the Ingalls Creek Trail up-valley to Porcupine Creek (4,160 ft), taking care to stay west of Dragontail Ridge, then follow the creek's drainage upward.",
+    "our_trailhead": "Stuart Lake Trailhead (Colchuck Lake trail, Eightmile Rd FR 7601)"
+   },
+   {
+    "id": "wa_colchuck_peak_west_ridge",
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": "Stuart Lake Trailhead (Colchuck Lake trail, Eightmile Rd FR 7601)"
+   }
+  ]
+ }
+]

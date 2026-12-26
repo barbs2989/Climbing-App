@@ -1,0 +1,88 @@
+{
+ "ut_mt_timpanogos_moist_and_juicy": {
+  "area": "ut_mt_timpanogos",
+  "set": {
+   "dist_km": 8.85
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.85,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/202081840/moist-and-juicy",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach ~5.5 miles = 8.85 km (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/202081840/moist-and-juicy"
+   ],
+   "confidence": "medium",
+   "notes": "Aspen Grove start; approximate approach-to-base figure."
+  }
+ },
+ "ut_mt_timpanogos_twin_daggers": {
+  "area": "ut_mt_timpanogos",
+  "set": {
+   "dist_km": 8.85
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.85,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/route/202081840/moist-and-juicy",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach ~5.5 miles = 8.85 km (approach to base)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/202082009/twin-daggers",
+    "https://www.mountainproject.com/route/202081840/moist-and-juicy"
+   ],
+   "confidence": "medium",
+   "notes": "Figure is printed on the Moist and Juicy page; the Twin Daggers page says the approach is the same."
+  }
+ },
+ "ut_east_face_of_the_robert_s_horn": {
+  "area": "ut_mt_timpanogos",
+  "set": {
+   "gain_ft": 4143
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4143,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/robert-s-horn-ut/583574",
+      "retrieved_at": "2026-12-25",
+      "fact": "Aspen Grove route to Robert's Horn: 4,143 feet of gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/robert-s-horn-ut/583574",
+    "https://www.mountainproject.com/v/106088450"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the hiking route's figure to the same summit from the same trailhead. Its 4.7 mi distance was not used for this line."
+  }
+ }
+}

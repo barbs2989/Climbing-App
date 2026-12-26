@@ -1,0 +1,149 @@
+{
+  "wa_summer_fall_rock_2_east_face": {
+    "area": "wa_summer_fall_rock_2",
+    "set": {
+      "gain_ft": 2600
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 2600,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://trailcatjim.com/the-snoqualmie-tooth-via-south-face-2013/",
+            "retrieved_at": "2026-12-25",
+            "fact": "2600 feet gained & lost, South Face to summit from lower Alpental lot"
+          },
+          {
+            "url": "http://www.willhiteweb.com/snoqualmie_pass/the_tooth/alpental_winter_207.htm",
+            "retrieved_at": "2026-12-25",
+            "fact": "Elevation Gain: 2,700 feet, Alpental to summit via Pineapple Pass"
+          },
+          {
+            "url": "https://www.summitpost.org/mountain/rock/150784/the-tooth.html",
+            "retrieved_at": "2026-12-25",
+            "fact": "same Alpental trailhead serves the peak's routes, including the East Face"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://trailcatjim.com/the-snoqualmie-tooth-via-south-face-2013/",
+        "http://www.willhiteweb.com/snoqualmie_pass/the_tooth/alpental_winter_207.htm",
+        "https://www.summitpost.org/mountain/rock/150784/the-tooth.html"
+      ],
+      "confidence": "medium",
+      "notes": "Alpental trailhead. Gain is the South Face's to the same summit from the same trailhead (brief's technical-climb rule). No published approach distance for this line."
+    }
+  },
+  "wa_the_tooth_north_ridge": {
+    "area": "wa_summer_fall_rock_2",
+    "set": {
+      "gain_ft": 2600
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 2600,
+        "method": "agree-2",
+        "level": "locked",
+        "evidence": [
+          {
+            "url": "https://trailcatjim.com/the-snoqualmie-tooth-via-south-face-2013/",
+            "retrieved_at": "2026-12-25",
+            "fact": "2600 feet gained & lost, South Face to summit from lower Alpental lot"
+          },
+          {
+            "url": "http://www.willhiteweb.com/snoqualmie_pass/the_tooth/alpental_winter_207.htm",
+            "retrieved_at": "2026-12-25",
+            "fact": "Elevation Gain: 2,700 feet, Alpental to summit via Pineapple Pass"
+          },
+          {
+            "url": "https://www.summitpost.org/mountain/rock/150784/the-tooth.html",
+            "retrieved_at": "2026-12-25",
+            "fact": "same Alpental trailhead serves the peak's routes, including the North Ridge"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://trailcatjim.com/the-snoqualmie-tooth-via-south-face-2013/",
+        "http://www.willhiteweb.com/snoqualmie_pass/the_tooth/alpental_winter_207.htm",
+        "https://www.summitpost.org/mountain/rock/150784/the-tooth.html"
+      ],
+      "confidence": "medium",
+      "notes": "Alpental trailhead. Gain is the South Face's to the same summit from the same trailhead (brief's technical-climb rule). No published approach distance for this line."
+    }
+  },
+  "bc_mt_stephen_massey_s": {
+    "area": "bc_mt_stephen",
+    "set": {
+      "dist_km": 1.8
+    },
+    "ledger": [
+      {
+        "field": "dist_km",
+        "value": 1.8,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://americanalpineclub.org/publications/accidents/avalanche-fatality-position-weather/",
+            "retrieved_at": "2026-12-25",
+            "fact": "1.8-kilometer approach to the climb (Massey's)"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://americanalpineclub.org/publications/accidents/avalanche-fatality-position-weather/"
+      ],
+      "confidence": "medium",
+      "notes": "Approach to base. The article does not say outright that the 1.8 km starts at the parking lot. No gain published."
+    }
+  },
+  "bc_mt_stephen_north_ridge": {
+    "area": "bc_mt_stephen",
+    "set": {
+      "gain_ft": 6398
+    },
+    "ledger": [
+      {
+        "field": "gain_ft",
+        "value": 6398,
+        "method": "single-source",
+        "level": "unconfirmed",
+        "evidence": [
+          {
+            "url": "https://canadianrockieslifestyle.blogspot.com/2011/08/mt-stephen-north-ridge-iii-57.html",
+            "retrieved_at": "2026-12-25",
+            "fact": "Asc 1950m, parking lot to summit = 6398 ft"
+          }
+        ]
+      }
+    ],
+    "review": {
+      "sources": [
+        "https://canadianrockieslifestyle.blogspot.com/2011/08/mt-stephen-north-ridge-iii-57.html"
+      ],
+      "confidence": "medium",
+      "notes": "Starts from a Trans-Canada Highway pullout near Field. No one-way distance published."
+    }
+  },
+  "_skipped": {
+    "wa_summer_fall_rock_2_east_face": "dist_km: no published approach distance to the East Face basin (only South Face figures)",
+    "wa_the_tooth_north_ridge": "dist_km: no published distance for the North Ridge line",
+    "wa_tooth_chair_traverse": "gain_ft: no page gives a total for the traverse (only single-peak and unrelated loop figures)",
+    "bc_mt_stephen_great_western": "no distance or gain published (AAC gives only a half-hour approach)",
+    "bc_mt_stephen_home_brew": "no distance or gain published",
+    "bc_mt_stephen_massey_s": "gain_ft: none published",
+    "bc_mt_stephen_north_ridge": "dist_km: none published for this line (the Stephen scramble figure does not apply)",
+    "bc_mt_stephen_super_bock": "no distance or gain published",
+    "bc_mt_stephen_twisted": "guide page gives only a 40 min approach time, no distance or gain"
+  }
+}

@@ -1,0 +1,332 @@
+[
+ {
+  "area_id": "wa_hibox_mountain",
+  "peak": "Hibox Mountain",
+  "path": "usa.washington.wa_centralwest.wa_western_alpine_lakes.wa_hibox_mountain",
+  "lat": 47.431745,
+  "lng": -121.300825,
+  "summit_ft": 6548,
+  "siblings_with_figures": [
+   {
+    "name": "Southeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": null,
+    "gain_ft": 3700
+   },
+   {
+    "name": "Standard Scramble",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 5.63,
+    "gain_ft": 3900
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_hibox_mountain_south_face",
+    "name": "South Face",
+    "discipline": "alpine",
+    "grade": "5.2",
+    "pitches": 1,
+    "length_m": 30,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Hibox Mountain; verify current trail and road conditions.",
+    "our_trailhead": "Rachel Lake Trailhead"
+   },
+   {
+    "id": "wa_hibox_mountain_southeast_ridge",
+    "name": "Southeast Ridge",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the Rachel Lake Trail, leave the path after 1.7 miles and climb alongside the creek. Once beneath the waterfall, work out through the trees to gain the southeast ridge. To aim for the 5,200-ft saddle instead, step off the trail near the 1-mile point and go up the stream drainage.",
+    "our_trailhead": "Rachel Lake Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_himmelhorn",
+  "peak": "Himmelhorn",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_picket_range.wa_southern_pickets.wa_himmelhorn",
+  "lat": 48.77639,
+  "lng": -121.31472,
+  "summit_ft": 7880,
+  "siblings_with_figures": [
+   {
+    "name": "Standard Route",
+    "discipline": "alpine",
+    "grade": "5.0",
+    "one_way_km": 13.28,
+    "gain_ft": 7700
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_himmelhorn_stonehenge",
+    "name": "Stonehenge",
+    "discipline": "alpine",
+    "grade": "5.10-",
+    "pitches": 8,
+    "length_m": null,
+    "high_point_ft": 7880,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From a high camp below the Chopping Block above Crescent Creek Basin, the party left at 4 a.m., reached the snow slope below the wall by 5 a.m., then climbed roughly 600 ft of easy rock ramps and ledges to a grassy col at the base of the wall where they racked up.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_himmelhorn_wild_hair_crack",
+    "name": "Wild Hair Crack",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "pitches": 4,
+    "length_m": 137,
+    "high_point_ft": 7880,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Via Goodell Creek Trailhead (~600 ft) and the Stump Hollow approach into Crescent Creek Basin (good bivy sites below Mt. Terror), then a narrow gully up to the Himmelhorn-Ottohorn col.",
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_inner_constance",
+  "peak": "Inner Constance",
+  "path": "usa.washington.wa_olympics.wa_olympic_np.wa_eastern_olympics.wa_inner_constance",
+  "lat": 47.770235,
+  "lng": -123.145435,
+  "summit_ft": 7672,
+  "siblings_with_figures": [
+   {
+    "name": "Northwest Buttress",
+    "discipline": "alpine",
+    "grade": null,
+    "one_way_km": 14.97,
+    "gain_ft": null
+   },
+   {
+    "name": "Sean's Route/Second Wind",
+    "discipline": "alpine",
+    "grade": "5.8+",
+    "one_way_km": 14.97,
+    "gain_ft": null
+   },
+   {
+    "name": "Standard Route (Northeast summit via South Gully and East Ridge)",
+    "discipline": "alpine",
+    "grade": "Class 3",
+    "one_way_km": 12.87,
+    "gain_ft": 7300
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_inner_constance_northwest_buttress",
+    "name": "Northwest Buttress",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": 366,
+    "high_point_ft": 7670,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Drive to the Upper Dungeness Trailhead (Trail #833.2) in Olympic National Forest: from US 101 near Sequim Bay State Park turn onto Louella Road, continue about a mile to Palo Alto Road and turn left for roughly 1.1 miles to the forest boundary, where Palo Alto becomes Forest Service Road 28. Turn right on FS 2880, pass Dungeness Forks Campground, then stay left on FS 2870 for 8.7 miles to the trailhead just across the Dungeness River bridge (47.877572, -123.136927). There is a large parking area and a vault toilet but no potable water; a Northwest Forest Pass or Interagency pass is required. Hike Upper Dungeness Trail #833 up the river — an easy, shaded, river-grade trail past good swimming ",
+    "our_trailhead": "Upper Dungeness Trailhead (Trail #833.2, FR-2870)"
+   },
+   {
+    "id": "wa_inner_constance_seans_route",
+    "name": "Sean's Route/Second Wind",
+    "discipline": "alpine",
+    "grade": "5.8+",
+    "pitches": 6,
+    "length_m": 366,
+    "high_point_ft": 7670,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Hike the Upper Dungeness Trail from the Upper Dungeness trailhead about 9.3 miles uphill to Home Lake and on to a basecamp at the boulders beyond it, from which the route's face is visible from below.",
+    "our_trailhead": "Upper Dungeness Trailhead (FS 2870)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_klawatti_peak",
+  "peak": "Klawatti Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_klawatti_peak",
+  "lat": 48.5544,
+  "lng": -121.1044,
+  "summit_ft": 8485,
+  "siblings_with_figures": [
+   {
+    "name": "Southeast Face / Klawatti Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 11.27,
+    "gain_ft": 6900
+   },
+   {
+    "name": "Klawatti Peak SW Buttress",
+    "discipline": "alpine",
+    "grade": "5.3 Easy Snow",
+    "one_way_km": null,
+    "gain_ft": 6400
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_klawatti_peak_north_ridge",
+    "name": "North Ridge",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": 178,
+    "high_point_ft": 8485,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From Marblemount on WA-20, drive the Cascade River Road (FR-15) about 19-21 miles (paved to roughly mile 10, then gravel/washboard) to the Eldorado trailhead (~2,150 ft). Cross the North Fork Cascade River and follow the unmaintained Eldorado climbers' trail through forest and a boulder field to treeline, then to Eldorado Basin/Roush Creek camps (~6,000-6,300 ft). Ascend the Eldorado Glacier snow dome to the ~7,500-ft notch on Eldorado's lower East Ridge, traverse ~1.5 miles north across the upper Inspiration Glacier to Klawatti Col (7,800 ft), then continue easily to the nearby Klawatti-Austera Col (7,900 ft) to start the ridge.",
+    "our_trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)"
+   },
+   {
+    "id": "wa_klawatti_peak_sw_buttress",
+    "name": "Klawatti Peak SW Buttress",
+    "discipline": "alpine",
+    "grade": "5.3 Easy Snow",
+    "pitches": 3,
+    "length_m": 137,
+    "high_point_ft": 8485,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From Seattle, drive I-5 north and then WA-20 (North Cascades Highway) east through Sedro-Woolley, Concrete, and Rockport to Marblemount, then follow Cascade River Road south for about 20 miles — paved for the first 10 miles, gravel and washboard the rest of the way — to the Eldorado parking area near mile 20. From the trailhead, hikers backtrack a short distance along the road to find a safe crossing of the Cascade River (historically a large log or braided ford, which shifts year to year), then pick up a steep, unmaintained climbers' boot path that gains roughly 3,000-3,500 feet through old-growth forest to a boulder field, crosses Eldorado Creek, and opens into the alpine meadows of the El",
+    "our_trailhead": "Eldorado Creek trailhead (Cascade River Road mile 20)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_little_big_chief_mountain",
+  "peak": "Little Big Chief Mountain",
+  "path": "usa.washington.wa_centralwest.wa_western_alpine_lakes.wa_little_big_chief_mountain",
+  "lat": 47.5296806,
+  "lng": -121.2566659,
+  "summit_ft": 7225,
+  "siblings_with_figures": [
+   {
+    "name": "Northeast Face",
+    "discipline": "scrambling",
+    "grade": "Class 4",
+    "one_way_km": 23.34,
+    "gain_ft": 6300
+   },
+   {
+    "name": "Falcon Route (Northwest Face)",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "one_way_km": null,
+    "gain_ft": 6200
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_little_big_chief_mountain_southwest_face",
+    "name": "Southwest Face",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Little Big Chief Mountain; verify current trail and road conditions.",
+    "our_trailhead": "Dingford Creek Trailhead"
+   },
+   {
+    "id": "wa_northwest_face_4",
+    "name": "Falcon Route (Northwest Face)",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 15,
+    "length_m": 549,
+    "high_point_ft": 7225,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From the Dingford Creek Trailhead, where FR 56 is gated, follow Dutch Miller Gap Trail 1030 — the first 7.7 miles on the closed road to Hardscrabble Horse Camp — up the Middle Fork Snoqualmie valley toward Dutch Miller Gap, but do not go to the gap: leave the main Middle Fork Snoqualmie trail at a small steel bridge well before Dutch Miller Gap and cut cross-country south into Summit Chief Valley; the Northwest Face is visible on the east side of that valley — a distinctly different final leg than the Northeast Face's direct ridge approach.",
+    "our_trailhead": "Dingford Creek / Middle Fork Snoqualmie Trailhead"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_mesahchie_peak",
+  "peak": "Mesahchie Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_mesahchie_peak",
+  "lat": 48.578513,
+  "lng": -120.880532,
+  "summit_ft": 8795,
+  "siblings_with_figures": [
+   {
+    "name": "West Ridge / Southwest Gully",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 12.07,
+    "gain_ft": 7480
+   },
+   {
+    "name": "Ragged Ridge",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 33.8,
+    "gain_ft": null
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_mesahchie_peak_2_e_ridge_via_mesahchie_icefall_couloir_variation",
+    "name": "E Ridge via Mesahchie Icefall Couloir variation",
+    "discipline": "ice",
+    "grade": "AI2",
+    "pitches": 1,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Easy Pass (#741) trailhead, follow the Easy Pass trail and traverse the slopes across to Mesahchie Col. Scramble down north onto the Mesahchie Glacier and traverse left across it to the base of the Icefall Couloir, where the climb begins.",
+    "our_trailhead": "Easy Pass (#741)"
+   },
+   {
+    "id": "wa_ragged_ridge",
+    "name": "Ragged Ridge",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": 8795,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Easy Pass Trailhead on SR-20, hike the Easy Pass Trail about 3.5 miles and roughly 2,900 ft to Easy Pass, about 6,500 ft. Most parties then leave the trail and sidehill west along the south side of the ridge on grassy benches around 6,600-6,800 ft, crossing many small gullies and buttresses; a large gully with a waterfall just before the basin needs a short descent of steep scree. The usual high camp sits in the basin immediately south of Mesahchie Peak at about 6,600-6,700 ft, roughly five hours from the car. The alternative is to follow the trail down the far side of the pass into the Fisher Creek basin near 5,100 ft and climb off-trail back up to the same camp. From camp, climb n",
+    "our_trailhead": "Easy Pass Trailhead (SR-20)"
+   }
+  ]
+ }
+]

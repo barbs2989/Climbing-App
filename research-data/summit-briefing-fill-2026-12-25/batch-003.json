@@ -1,0 +1,314 @@
+{
+ "co_humboldt_peak_east_ridge": {
+  "area": "co_humboldt_peak",
+  "set": {
+   "dist_km": 6.44,
+   "gain_ft": 4300
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=humb2",
+      "retrieved_at": "2026-12-25",
+      "fact": "8 mi round trip from Rainbow Trail junction, so 4 mi one way = 6.44 km"
+     },
+     {
+      "url": "https://www.cmc.org/education-adventure/trips/routes-places/humboldt-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "East Ridge from Rainbow Trail trailhead, 8 miles (halved: 4 mi)"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4300,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=humb2",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,300 ft from Rainbow Trail junction"
+     },
+     {
+      "url": "https://www.cmc.org/education-adventure/trips/routes-places/humboldt-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,300 feet gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=humb2",
+    "https://www.cmc.org/education-adventure/trips/routes-places/humboldt-peak"
+   ],
+   "confidence": "high",
+   "notes": "Rainbow Trail start (4WD). From the South Colony 2WD trailhead 14ers gives 13 mi RT and 5,650 ft. CMC does not say 'round trip' for its 8 miles."
+  }
+ },
+ "co_longs_peak_keyhole_route": {
+  "area": "co_longs_peak",
+  "set": {
+   "dist_km": 12.07
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 12.07,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.5 miles Longs Peak Trailhead to summit = 12.07 km"
+     },
+     {
+      "url": "https://www.14ers.com/routelist.php?peakid=10015",
+      "retrieved_at": "2026-12-25",
+      "fact": "Keyhole Route 14.5 mi round trip, so 7.25 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/romo/planyourvisit/longs_peak_faq.htm",
+    "https://www.14ers.com/routelist.php?peakid=10015"
+   ],
+   "confidence": "high",
+   "notes": "Longs Peak Trailhead."
+  }
+ },
+ "co_longs_peak_loft_route": {
+  "area": "co_longs_peak",
+  "set": {
+   "dist_km": 10.46,
+   "gain_ft": 5300
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 10.46,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/routelist.php?peakid=10015",
+      "retrieved_at": "2026-12-25",
+      "fact": "Loft Route 13 mi round trip, so 6.5 mi one way = 10.46 km"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 5300,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/routelist.php?peakid=10015",
+      "retrieved_at": "2026-12-25",
+      "fact": "Loft Route 5,300 ft"
+     },
+     {
+      "url": "https://www.cmc.org/education-adventure/trips/routes-places/longs-peak-loft-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "5,300 ft gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/routelist.php?peakid=10015",
+    "https://www.cmc.org/education-adventure/trips/routes-places/longs-peak-loft-route"
+   ],
+   "confidence": "medium",
+   "notes": "Route list names no trailhead; the Loft starts from the Longs Peak Trailhead as on our approach text."
+  }
+ },
+ "co_mount_antero_little_browns_creek": {
+  "area": "co_mount_antero",
+  "set": {
+   "gain_ft": 5550
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5550,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/routelist.php?peakid=10010",
+      "retrieved_at": "2026-12-25",
+      "fact": "Via Little Browns Creek 5,550 ft"
+     },
+     {
+      "url": "https://summitpost.org/east-approach-little-browns-creek/474361",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 5,350 feet, Browns Creek Trailhead 8,900 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/routelist.php?peakid=10010",
+    "https://summitpost.org/east-approach-little-browns-creek/474361"
+   ],
+   "confidence": "medium",
+   "notes": "Browns Creek Trailhead. dist_km left out: 14ers 16.25 mi RT vs SummitPost about 14 mi RT."
+  }
+ },
+ "co_mount_lincoln_east_slopes": {
+  "area": "co_mount_lincoln",
+  "set": {
+   "dist_km": 5.23,
+   "gain_ft": 2650
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 5.23,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=linc3",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.5 miles round trip, so 3.25 mi one way = 5.23 km"
+     },
+     {
+      "url": "https://www.uncovercolorado.com/activities/mount-lincoln",
+      "retrieved_at": "2026-12-25",
+      "fact": "East Slopes 6.5 miles round trip"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 2650,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=linc3",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,650 ft gain, Quartzville 11,650 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=linc3",
+    "https://www.uncovercolorado.com/activities/mount-lincoln"
+   ],
+   "confidence": "high",
+   "notes": "Quartzville trailhead."
+  }
+ },
+ "co_mount_lincoln_west_ridge": {
+  "area": "co_mount_lincoln",
+  "set": {
+   "dist_km": 4.83
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 4.83,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=linc1",
+      "retrieved_at": "2026-12-25",
+      "fact": "6 miles round trip from Kite Lake, so 3 mi one way = 4.83 km"
+     },
+     {
+      "url": "https://www.uncovercolorado.com/activities/mount-lincoln",
+      "retrieved_at": "2026-12-25",
+      "fact": "West Ridge from Kite Lake, 6 miles round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=linc1",
+    "https://www.uncovercolorado.com/activities/mount-lincoln"
+   ],
+   "confidence": "high",
+   "notes": "Kite Lake Trailhead; standard route crosses Mount Cameron."
+  }
+ },
+ "co_mount_harvard_south_face": {
+  "area": "co_mount_harvard",
+  "set": {
+   "dist_km": 11.06,
+   "gain_ft": 4600
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 11.06,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=harv3",
+      "retrieved_at": "2026-12-25",
+      "fact": "13.75 miles round trip, so 6.875 mi one way = 11.06 km"
+     },
+     {
+      "url": "https://www.coloradounited.com/colorado-14ers/mount-harvard",
+      "retrieved_at": "2026-12-25",
+      "fact": "14 miles round trip (South Slopes standard route, same trailhead)"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4600,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=harv3",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,600 ft from North Cottonwood Creek trailhead"
+     },
+     {
+      "url": "https://www.coloradounited.com/colorado-14ers/mount-harvard",
+      "retrieved_at": "2026-12-25",
+      "fact": "About 4,600 feet (South Slopes route)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=harv3",
+    "https://www.coloradounited.com/colorado-14ers/mount-harvard"
+   ],
+   "confidence": "high",
+   "notes": "North Cottonwood Creek trailhead. The second source describes the South Slopes route to the same summit; the 14ers figure is the South Face line itself."
+  }
+ },
+ "_skipped": {
+  "co_wrong_peak": "Mountain Project page gives no approach, trailhead, distance or gain; no page found tying the line to a trailhead.",
+  "co_lucky_strike": "Mountain Project describes an approach over Cross Mountain from the Cross Mountain Trailhead but no distance or gain; no car-to-summit figure found for this line.",
+  "co_bell_cord_couloir": "dist_km: SummitPost and Mountain Project name the Maroon Lake approach but give no mileage.",
+  "co_megamoronal_submitted_as_moron_s_bells_traverse": "Long traverse from Buckskin Pass to Pyramid Peak; only whole-outing '20 miles' and '12,000 feet of gain' with unclear extent and start, so neither field set.",
+  "co_mount_antero_west_slopes": "dist_km: sources disagree (14ers 15.5 mi RT vs SummitPost about 12 mi RT from about 9,300 ft).",
+  "co_mount_democrat_ermine": "Boulder problem; no page found with a walk-in distance or gain."
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "or_south_sister_south_side_route": {
+    "area": "or_south_sister",
+    "set": { "dist_km": 9.98 },
+    "ledger": [
+      { "field": "dist_km", "value": 9.98, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://www.summitpost.org/mountain/rock/150455/South-Sister.html", "retrieved_at": "2026-12-25", "fact": "Round trip 12.4 miles from Devils Lake, so 6.2 mi one way = 9.98 km" },
+          { "url": "https://www.hikingproject.com/trail/7052799/south-sister-climber-trail-36", "retrieved_at": "2026-12-25", "fact": "12.2 miles out and back from Devil's Lake Trailhead, so 6.1 mi one way = 9.82 km" },
+          { "url": "https://stephabegg.com/trip-reports/oregon/south-sister/", "retrieved_at": "2026-12-25", "fact": "about 12.5 miles round trip, so 6.25 mi one way = 10.06 km" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.summitpost.org/mountain/rock/150455/South-Sister.html",
+        "https://www.hikingproject.com/trail/7052799/south-sister-climber-trail-36",
+        "https://stephabegg.com/trip-reports/oregon/south-sister/"
+      ],
+      "confidence": "high",
+      "notes": "Devils Lake trailhead, the one our approach text names."
+    }
+  },
+  "_skipped": {
+    "or_north_ridge": "No opened page gives a distance or gain for the North Ridge from a named trailhead.",
+    "or_old_crater_route": "No opened page mentions the line with a distance or gain.",
+    "or_south_sister_2_north_face_couloir": "No distance or gain found; trailhead may be Green Lakes or Pole Creek.",
+    "or_south_sister_2_north_face_of_the_northwest_ridge": "No distance or gain found; trailhead may be Green Lakes or Pole Creek.",
+    "or_south_sister_2_silver_couloir": "No distance or gain found; trailhead may be Green Lakes or Pole Creek.",
+    "or_south_sister_prouty_glacier": "No Green Lakes trailhead-to-summit one-way distance; the Obsidians total of 12 names no trailhead or units, and south-side figures are a different line.",
+    "wa_around_the_cave_we_go": "Opened Mountain Project and SummitPost pages give no trailhead-to-summit distance or gain (only a partial trail distance); mountaineers.org is refused.",
+    "wa_up_in_arms": "AAJ report gives no approach gain (700 ft is the route); no other opened page gives one.",
+    "wa_blood_sport": "No page with a walk-in distance for this pitch found (the Mountain Project Bloodsport hit is a Black Canyon route).",
+    "wa_south_gully_south_spur": "Only figure is Mountain Project's 'about a mile' for the winter approach from Summit West, not the Alpental trailhead our page names."
+  }
+}

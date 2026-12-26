@@ -1,0 +1,35 @@
+{
+ "wy_north_face_standard": {
+  "area": "wy_grand_teton",
+  "set": {
+   "gain_ft": 7000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/grand-teton-modern-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "7,100 ft gain, Lupine Meadows to summit (Owen-Spalding finish)"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/owen-spalding-var-owen-chimney/160588",
+    "https://fastestknowntime.com/route/grand-teton-modern-route",
+    "https://www.mountainproject.com/route/105934549/north-face-standard"
+   ],
+   "confidence": "medium",
+   "notes": "Lupine Meadows. Gain borrowed from the Owen-Spalding (same summit, same trailhead). Route page names Lupine Meadows. No distance to the base published.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ }
+}

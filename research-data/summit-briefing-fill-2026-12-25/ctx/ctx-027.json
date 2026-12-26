@@ -1,0 +1,271 @@
+[
+ {
+  "area_id": "co_torrey_s_peak",
+  "peak": "Torrey's Peak",
+  "path": "usa.colorado.co_front_range.co_torrey_s_peak",
+  "lat": 39.6428,
+  "lng": -105.821,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Kelso Ridge",
+    "discipline": "alpine",
+    "grade": "3rd",
+    "one_way_km": null,
+    "gain_ft": 3100
+   },
+   {
+    "name": "Dead Dog Couloir",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "one_way_km": null,
+    "gain_ft": 3000
+   },
+   {
+    "name": "North Face (aka Tuning Fork)",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow R",
+    "one_way_km": null,
+    "gain_ft": 4500
+   },
+   {
+    "name": "South Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "one_way_km": null,
+    "gain_ft": 3000
+   }
+  ],
+  "routes": [
+   {
+    "id": "co_kelso_ridge",
+    "name": "Kelso Ridge",
+    "discipline": "alpine",
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "At the trailhead, cross the footbridge and walk south on the Grays Peak trail beneath Kelso Mountain for roughly two miles, to a point just below the Torreys-Kelso saddle near 12,300 ft. Leave the trail and follow a faint path up to the saddle, where there is an old mine.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_torrey_s_peak_dead_dog_couloir",
+    "name": "Dead Dog Couloir",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Follow the Stevens Gulch trail from the Grays Peak trailhead toward the east face of Torreys and drop into the basin when you are directly opposite the couloir. Trudge up the runout into the main couloir, which is the main line on the east face. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_torrey_s_peak_north_face_aka_tuning_fork",
+    "name": "North Face (aka Tuning Fork)",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow R",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Use the Grays Peak trailhead and follow the trail toward the Grays and Torreys route; in winter the road is gated at the I-70 exit, making for a long day. Roughly a mile up, at the Grays Peak sign, turn west down Grizzly Gulch to reach the Tuning Fork, a long strip of snow on Torreys' northwest face, visible from the interstate. The standard route to the saddle and summit crosses avalanche paths, and the face can be climbed directly as a difficult Class 2 snow climb. These are steep snow slopes in avalanche terrain, so check the avalanche forecast first.",
+    "our_trailhead": null
+   },
+   {
+    "id": "co_torrey_s_peak_south_paw_couloir",
+    "name": "South Paw Couloir",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "co_torreys_peak_south_slopes",
+    "name": "South Slopes",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "nh_mt_lincoln",
+  "peak": "Mt Lincoln",
+  "path": "usa.new_hampshire.nh_wm_franconia_notch.nh_mt_lincoln",
+  "lat": 44.14639,
+  "lng": -71.64461,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Falling Waters Trail",
+    "discipline": "mountaineering",
+    "grade": null,
+    "one_way_km": 6.28,
+    "gain_ft": 3400
+   }
+  ],
+  "routes": [
+   {
+    "id": "nh_lincoln_s_pinnacle_s_via_guy_s_slide",
+    "name": "Lincoln's Pinnacle(s) via \"Guy's Slide\"",
+    "discipline": "alpine",
+    "grade": "Easy 5th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "nh_mt_lincoln_2_falling_water",
+    "name": "Falling Water",
+    "discipline": "ice",
+    "grade": "WI2 PG13",
+    "pitches": 1,
+    "length_m": 15,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "nh_mt_lincoln_2_lincoln_s_throat",
+    "name": "Lincoln's Throat",
+    "discipline": "ice",
+    "grade": "WI3",
+    "pitches": 1,
+    "length_m": 30,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the Lafayette Place trailhead and follow the Old Bridle Path to a sharp left turn, then leave the path and descend among the trees to a former logging road that runs beside the brook. Continue up the brook past two side gullies. The left-hand gully leads to a different route, so stay in the main drainage. It steepens to an iced dihedral known as the Throat, and steep snow leads to the base of the ice.",
+    "our_trailhead": null
+   },
+   {
+    "id": "nh_mt_lincoln_2_mixed_idiot",
+    "name": "Mixed Idiot",
+    "discipline": "ice",
+    "grade": "WI4 M2 PG13",
+    "pitches": 1,
+    "length_m": 6,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "ny_giant_mountain",
+  "peak": "Giant Mountain",
+  "path": "usa.new_york.ny_adirondacks.ny_e_high_peaks_region.ny_giant_mountain",
+  "lat": 44.16146,
+  "lng": -73.71989,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "Ridge Trail",
+    "discipline": "scrambling",
+    "grade": "Class 1",
+    "one_way_km": 4.35,
+    "gain_ft": 3050
+   }
+  ],
+  "routes": [
+   {
+    "id": "ny_bottle_slide",
+    "name": "Bottle slide",
+    "discipline": "alpine",
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ny_bottleneck",
+    "name": "Bottleneck",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ny_eagle_slide",
+    "name": "Eagle Slide",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ny_east_face_cirque_several_routes_for_the_explorer",
+    "name": "East Face Cirque - Several Routes for the Explorer",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,273 @@
+[
+ {
+  "area_id": "ca_mt_whitney",
+  "peak": "Mt. Whitney",
+  "path": "usa.california.ca_high_sierra.ca_14_whitney_surrounding_peaks.ca_mt_whitney",
+  "lat": 36.57844,
+  "lng": -118.29229,
+  "summit_ft": null,
+  "siblings_with_figures": [
+   {
+    "name": "East Face",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": null,
+    "gain_ft": 6300
+   },
+   {
+    "name": "Mount Whitney Trail, The",
+    "discipline": "mountaineering",
+    "grade": "Mod. Snow",
+    "one_way_km": null,
+    "gain_ft": 6200
+   }
+  ],
+  "routes": [
+   {
+    "id": "ca_mt_whitney_peewee_s_big_adventure",
+    "name": "Peewee's Big Adventure",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_north_face_14",
+    "name": "North Face",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": 3,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Whitney Portal trailhead, follow the Whitney Trail a short way to the North Fork of Lone Pine Creek, where a climbers' trail leaves it and climbs a wooded slope into a willow-choked valley. Where the valley tightens, a third-class chute in the canyon wall leads onto the Ebersbacher Ledges, which skirt the worst of the brush and end at Lower Boy Scout Lake. Continue past Upper Boy Scout Lake over slabs, talus and moraine, then up a gully through the last band of cliffs to Iceberg Lake, the usual camp for the east side. The route reaches its start by climbing the East Buttress for a few hundred feet, to above the level of the Mountaineers Route, then traversing right along ledges. A W",
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_southwest_edge",
+    "name": "SouthWest Edge",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "pitches": 0,
+    "length_m": 183,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Take the Whitney Trail, from Whitney Portal past Trail Crest and north along the base of the summit mass, to the saddle that separates Whitney from Keeler Needle, which the trail passes close by. The climb starts in that saddle. A Whitney Zone permit from Inyo National Forest is required: a day-use permit for a car-to-car push, or the Whitney Trail overnight permit if you camp.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_southwest_ridge",
+    "name": "SouthWest Ridge",
+    "discipline": "alpine",
+    "grade": "4th",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Take the Whitney Trail, from Whitney Portal past Trail Crest and north along the base of the summit mass, to the saddle that separates Whitney from Keeler Needle, beside the trail. Leave the trail there and head northeast up to the summit area. A Whitney Zone permit from Inyo National Forest is required: a day-use permit for a car-to-car push, or the Whitney Trail overnight permit if you camp.",
+    "our_trailhead": null
+   },
+   {
+    "id": "ca_the_mountaineer_s_route",
+    "name": "The Mountaineer's Route",
+    "discipline": "alpine",
+    "grade": "3rd",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": null
+   }
+  ]
+ },
+ {
+  "area_id": "wa_colchuck_balanced_rock",
+  "peak": "Colchuck Balanced Rock",
+  "path": "usa.washington.wa_centraleast.wa_stuart_range.wa_colchuck_balanced_rock",
+  "lat": 47.4914,
+  "lng": -120.8188,
+  "summit_ft": 8240,
+  "siblings_with_figures": [
+   {
+    "name": "Accendo Lunae (LiB/West Face Var.)",
+    "discipline": "alpine",
+    "grade": "5.12-",
+    "one_way_km": 8.37,
+    "gain_ft": 4760
+   },
+   {
+    "name": "Colchuck Balanced Rock Col (East Lake Side Approch)",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 8.53,
+    "gain_ft": 4600
+   },
+   {
+    "name": "West Face",
+    "discipline": "alpine",
+    "grade": "5.11+",
+    "one_way_km": 8.37,
+    "gain_ft": 4760
+   },
+   {
+    "name": "Full Tilt (Tempest Wall Free Version)",
+    "discipline": "alpine",
+    "grade": "5.12",
+    "one_way_km": 8.53,
+    "gain_ft": 4760
+   },
+   {
+    "name": "Leche La Vaca",
+    "discipline": "alpine",
+    "grade": "5.10b",
+    "one_way_km": 8.69,
+    "gain_ft": 4760
+   },
+   {
+    "name": "Let it Burn",
+    "discipline": "alpine",
+    "grade": "5.12-",
+    "one_way_km": 8.53,
+    "gain_ft": 4760
+   },
+   {
+    "name": "Milk n' Honey",
+    "discipline": "alpine",
+    "grade": "5.11-",
+    "one_way_km": 8.53,
+    "gain_ft": 4760
+   },
+   {
+    "name": "NW Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 9.25,
+    "gain_ft": 4760
+   },
+   {
+    "name": "Rikki Tikki Tavi",
+    "discipline": "alpine",
+    "grade": "5.11",
+    "one_way_km": 8.53,
+    "gain_ft": 4760
+   },
+   {
+    "name": "Scarface",
+    "discipline": "alpine",
+    "grade": "5.10+",
+    "one_way_km": 8.53,
+    "gain_ft": 4760
+   },
+   {
+    "name": "The Balanced Rock",
+    "discipline": "bouldering",
+    "grade": "V1",
+    "one_way_km": 8,
+    "gain_ft": 4850
+   },
+   {
+    "name": "The Scoop",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "one_way_km": 8.53,
+    "gain_ft": 4760
+   },
+   {
+    "name": "The Tempest",
+    "discipline": "trad",
+    "grade": "5.12+",
+    "one_way_km": 9.01,
+    "gain_ft": 4760
+   },
+   {
+    "name": "The Tipping Point",
+    "discipline": "alpine",
+    "grade": "5.12",
+    "one_way_km": 8.05,
+    "gain_ft": 4760
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_colchuck_balanced_rock_east_route",
+    "name": "East Route",
+    "discipline": "alpine",
+    "grade": "Class 2",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": "Stuart Lake Trailhead"
+   },
+   {
+    "id": "wa_colchuck_balanced_rock_south_route",
+    "name": "South Route",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": null,
+    "our_trailhead": "Stuart Lake Trailhead"
+   },
+   {
+    "id": "wa_colchuck_balanced_rock_the_foot_of_faith_west_face_p3_variation",
+    "name": "The Foot of Faith - West Face P3 variation",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "pitches": 1,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Colchuck Balanced Rock; verify current trail and road conditions.",
+    "our_trailhead": "Stuart Lake Trailhead"
+   },
+   {
+    "id": "wa_colchuck_balanced_rock_west_face_p3_1984_variation",
+    "name": "West Face P3 \"1984 Variation\"",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "pitches": 1,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Colchuck Balanced Rock; verify current trail and road conditions.",
+    "our_trailhead": "Stuart Lake Trailhead"
+   }
+  ]
+ }
+]

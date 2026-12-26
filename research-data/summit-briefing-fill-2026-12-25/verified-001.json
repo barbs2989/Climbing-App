@@ -1,0 +1,216 @@
+{
+ "ab_cascade_mountain_summit_cascade_amphitheatre_route": {
+  "area": "ab_cascade_mountain_summit",
+  "set": {
+   "dist_km": 9,
+   "gain_ft": 4800
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.parks.canada.ca/pn-np/ab/banff/activ/escalade-scrambling/cascade",
+      "retrieved_at": "2026-12-25",
+      "fact": "approx. 18 km round trip"
+     },
+     {
+      "url": "https://fastestknowntime.com/route/cascade-mtn-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "19.4 km"
+     }
+    ]
+   },
+   {
+    "field": "gain_ft",
+    "value": 4800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/cascade-mtn-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,560 m gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/cascade-mtn-ab-canada",
+    "https://www.parks.canada.ca/pn-np/ab/banff/activ/escalade-scrambling/cascade"
+   ],
+   "confidence": "high",
+   "notes": "Mt. Norquay ski area trailhead; Parks Canada scramble description matches our approach text."
+  }
+ },
+ "ab_lady_macdonald_east_south_east_ridge": {
+  "area": "ab_lady_macdonald",
+  "set": {
+   "gain_ft": 4400
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/ese-ridge-of-lady-macdonald-5-5-kananaskis/520979",
+      "retrieved_at": "2026-12-25",
+      "fact": "1,350 m (4,400 ft) gain"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mt-lady-macdonald-ab-canada",
+    "https://summitpost.org/ese-ridge-of-lady-macdonald-5-5-kananaskis/520979"
+   ],
+   "confidence": "medium",
+   "notes": "Cougar Creek lot. The 10.7 km is up the ESE Ridge and down the Lady Mac trail, halved, so the one-way figure is approximate. Mountain Project's 909 m is not a trailhead gain."
+  }
+ },
+ "ab_mount_cline_southwest_ridge": {
+  "area": "ab_mount_cline",
+  "set": {
+   "dist_km": 11.72
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 11.72,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/canada/backpacking/hike-mount-cline",
+      "retrieved_at": "2026-12-25",
+      "fact": "14.56 mi round trip"
+     },
+     {
+      "url": "https://fastestknowntime.com/route/mt-cline-ab-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "24.9 km up-and-back, Southwest Ridge"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mt-cline-ab-canada",
+    "https://www.theoutbound.com/canada/backpacking/hike-mount-cline"
+   ],
+   "confidence": "high",
+   "notes": "Thompson Creek trailhead, same as ours."
+  }
+ },
+ "az_mt_humphreys_humphrey_s_peak_trail": {
+  "area": "az_mt_humphreys",
+  "set": {
+   "dist_km": 7.72
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.72,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://americansouthwest.net/arizona/san-francisco-peaks/humphreys-peak-trail.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.8 mi one way"
+     },
+     {
+      "url": "https://www.hikingproject.com/trail/7002896/humphreys-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "9.9 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://americansouthwest.net/arizona/san-francisco-peaks/humphreys-peak-trail.html",
+    "https://www.hikingproject.com/trail/7002896/humphreys-peak"
+   ],
+   "confidence": "high",
+   "notes": "Arizona Snowbowl lot. Forest Service PDF (403 on open) reportedly says 4.5 mi."
+  }
+ },
+ "bc_mount_begbie_north_ridge": {
+  "area": "bc_mount_begbie",
+  "set": {
+   "dist_km": 8.12
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.12,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mt-begbie-bc-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "16.24 km"
+     },
+     {
+      "url": "https://www.komoot.com/guide/3285952/hiking-in-mt-begbie-area-recreation-site",
+      "retrieved_at": "2026-12-25",
+      "fact": "16.8 km out-and-back"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mt-begbie-bc-canada",
+    "https://www.komoot.com/guide/3285952/hiking-in-mt-begbie-area-recreation-site"
+   ],
+   "confidence": "medium",
+   "notes": "Highway 23 trailhead. Both figures read as car-to-car round trips, halved."
+  }
+ },
+ "bc_mount_begbie_east_ridge_from_the_north_glacier": {
+  "area": "bc_mount_begbie",
+  "set": {
+   "dist_km": 8.12
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.12,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://fastestknowntime.com/route/mt-begbie-bc-canada",
+      "retrieved_at": "2026-12-25",
+      "fact": "16.24 km"
+     },
+     {
+      "url": "https://www.komoot.com/guide/3285952/hiking-in-mt-begbie-area-recreation-site",
+      "retrieved_at": "2026-12-25",
+      "fact": "16.8 km out-and-back"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://fastestknowntime.com/route/mt-begbie-bc-canada",
+    "https://www.komoot.com/guide/3285952/hiking-in-mt-begbie-area-recreation-site",
+    "https://www.ronperrier.net/2017/11/26/mount-begbie"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is for the same summit and trailhead by the glacier route (not East Ridge specifically). CHECK SIBLING: North Ridge's stored 5,757 ft looks wrong; it is Perrier's 1,755 m, but their own 670 m to 2,730 m is 2,060 m (about 6,760 ft)."
+  }
+ }
+}

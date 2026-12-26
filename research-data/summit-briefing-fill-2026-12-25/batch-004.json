@@ -1,0 +1,441 @@
+{
+ "co_mount_massive_southwest_slopes": {
+  "area": "co_mount_massive",
+  "set": {
+   "gain_ft": 4000,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4000,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=mass2",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,000 ft gain"
+     },
+     {
+      "url": "https://trails.colorado.gov/routes/21",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,910 ft ascent"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=mass2",
+      "retrieved_at": "2026-12-25",
+      "fact": "8 mi round trip"
+     },
+     {
+      "url": "https://trails.colorado.gov/routes/21",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.3 mi out and back"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=mass2",
+    "https://trails.colorado.gov/routes/21"
+   ],
+   "confidence": "high",
+   "notes": "North Halfmoon Creek trailhead, 10,500 ft, matches our text."
+  }
+ },
+ "co_mount_shavano_angel_of_shavano": {
+  "area": "co_mount_shavano",
+  "set": {
+   "gain_ft": 4600,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4600,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=shav4",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,600 ft gain"
+     },
+     {
+      "url": "https://www.summitpost.org/angel-of-shavano/166352",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,430 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=shav4",
+      "retrieved_at": "2026-12-25",
+      "fact": "8 mi round trip"
+     },
+     {
+      "url": "https://www.summitpost.org/angel-of-shavano/166352",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.9 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=shav4",
+    "https://www.summitpost.org/angel-of-shavano/166352"
+   ],
+   "confidence": "high",
+   "notes": "Blank Gulch (Shavano/Tabeguache) trailhead."
+  }
+ },
+ "co_mount_shavano_east_slopes": {
+  "area": "co_mount_shavano",
+  "set": {
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=shav1",
+      "retrieved_at": "2026-12-25",
+      "fact": "10 mi round trip"
+     },
+     {
+      "url": "https://myoutdoorbasecamp.com/?p=13489",
+      "retrieved_at": "2026-12-25",
+      "fact": "9.2 mi round trip, standard trail from Blank Gulch"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=shav1",
+    "https://myoutdoorbasecamp.com/?p=13489"
+   ],
+   "confidence": "high",
+   "notes": "Shavano/Tabeguache trailhead."
+  }
+ },
+ "co_mt_audubon_crooked_couloir": {
+  "area": "co_mt_audubon",
+  "set": {
+   "gain_ft": 2900
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2900,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://5280.com/2016/08/hike-we-like-mount-audubon-trail/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 2,900 ft gain to the summit from the Mitchell Lake lot"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/105815987/crooked-couloir",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach by the Blue Lake trail"
+     },
+     {
+      "url": "https://explorewithalec.com/mitchell-lake-blue-lake-hike-colorado/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Blue Lake hike starts at Mitchell Lake trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://5280.com/2016/08/hike-we-like-mount-audubon-trail/",
+    "https://www.mountainproject.com/route/105815987/crooked-couloir",
+    "https://explorewithalec.com/mitchell-lake-blue-lake-hike-colorado/"
+   ],
+   "confidence": "low",
+   "notes": "Gain is the standard Audubon Trail's from Mitchell Lake (same summit). The Mountain Project route page says to take the Blue Lake trail, and the Blue Lake hike page says that starts at Mitchell Lake trailhead. Sibling Audubon Trail holds 2,663 ft, so the two will differ. No trailhead-to-base distance found."
+  }
+ },
+ "co_mt_evans_summit_sawtooth_traverse_from_mount_bierstadt": {
+  "area": "co_mt_evans_summit",
+  "set": {
+   "gain_ft": 3900,
+   "dist_km": 8.45
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3900,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=bier4",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,900 ft gain"
+     },
+     {
+      "url": "https://summitpost.org/the-sawtooth-on-a-perfect-day/217205",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3,800 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 8.45,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=bier4",
+      "retrieved_at": "2026-12-25",
+      "fact": "10.5 mi round trip, halved"
+     },
+     {
+      "url": "https://summitpost.org/the-sawtooth-on-a-perfect-day/217205",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 10 mi for the whole outing"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=bier4",
+    "https://summitpost.org/the-sawtooth-on-a-perfect-day/217205"
+   ],
+   "confidence": "low",
+   "notes": "Guanella Pass. REVIEW: both figures are for the whole Bierstadt-Sawtooth-Blue Sky loop with a different return. Gain includes any re-climbing on the way back, and half the loop only approximates the car-to-summit distance."
+  }
+ },
+ "co_north_maroon_peak_maroon_bells_traverse": {
+  "area": "co_north_maroon_peak",
+  "set": {
+   "gain_ft": 4850,
+   "dist_km": 7.64
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4850,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=nmar4",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,850 ft gain"
+     },
+     {
+      "url": "https://summitpost.org/ringing-the-bells-south-to-north-traverse/212007",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,850 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 7.64,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=nmar4",
+      "retrieved_at": "2026-12-25",
+      "fact": "9.5 mi round trip, halved"
+     },
+     {
+      "url": "https://summitpost.org/ringing-the-bells-south-to-north-traverse/212007",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 9.4 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=nmar4",
+    "https://summitpost.org/ringing-the-bells-south-to-north-traverse/212007"
+   ],
+   "confidence": "medium",
+   "notes": "Maroon Lake trailhead. Both sources do the traverse South to North; ours goes North first (same trailhead and summits). Distance is half the whole outing."
+  }
+ },
+ "co_little_pawnee_to_pawnee_traverse": {
+  "area": "co_pawnee_peak",
+  "set": {
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/view_object.php?object_id=200258",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 8 mi round trip with Pawnee Pass Trail descent"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/view_object.php?object_id=200258"
+   ],
+   "confidence": "medium",
+   "notes": "Long Lake trailhead. SummitPost East Ridge page is the same Little Pawnee to Pawnee ridge; loop figure halved."
+  }
+ },
+ "co_pacific_peak_north_face_couloirs": {
+  "area": "co_pacific_peak",
+  "set": {
+   "gain_ft": 2870
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2870,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/northeast-slopes-via-spruce-creek/165896",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,870 ft gain from the 4WD trailhead"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/105745921/pacific-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach via Spruce Creek Road to Mohawk Lakes trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/northeast-slopes-via-spruce-creek/165896",
+    "https://www.mountainproject.com/area/105745921/pacific-peak"
+   ],
+   "confidence": "low",
+   "notes": "Gain is the northeast slopes route's to the same summit from the Spruce Creek 4WD trailhead (3,570 ft from 2WD parking). Our text says park as high as the road allows; Mountain Project names the Mohawk Lakes/Spruce Creek approach. Distance left blank: only a vague 3.5-4 mi range on another couloir's page."
+  }
+ },
+ "co_snowmass_mountain_east_slopes": {
+  "area": "co_snowmass_mountain",
+  "set": {
+   "dist_km": 17.7
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 17.7,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=snow1",
+      "retrieved_at": "2026-12-25",
+      "fact": "22 mi round trip"
+     },
+     {
+      "url": "https://summitpost.org/east-slopes-standard-route/445174",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 23 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=snow1",
+    "https://summitpost.org/east-slopes-standard-route/445174"
+   ],
+   "confidence": "high",
+   "notes": "Snowmass Creek trailhead."
+  }
+ },
+ "co_snowmass_mountain_west_slope": {
+  "area": "co_snowmass_mountain",
+  "set": {
+   "gain_ft": 4500,
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=snow2",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,500 ft gain"
+     },
+     {
+      "url": "https://summitpost.org/west-face-snowmass-mountain/800454",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,392 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/route.php?route=snow2",
+      "retrieved_at": "2026-12-25",
+      "fact": "9 mi round trip"
+     },
+     {
+      "url": "https://summitpost.org/west-face-snowmass-mountain/800454",
+      "retrieved_at": "2026-12-25",
+      "fact": "8.2 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=snow2",
+    "https://summitpost.org/west-face-snowmass-mountain/800454"
+   ],
+   "confidence": "high",
+   "notes": "Lead King Basin / Geneva Lake trailhead."
+  }
+ },
+ "_skipped": {
+  "co_mt_belford_mt_belford_falls": "Mountain Project gives only about an hour and 800 ft up to the ice; no trailhead-to-top distance or gain.",
+  "co_pawnee_peak_my_little_pawnee": "Route is listed on Mountain Project but no page gave a walk-in distance, or a gain for a line that ends on the ridge feature."
+ }
+}

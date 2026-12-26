@@ -1,0 +1,27 @@
+{
+  "ut_gilbert_peak_north_ridge": {
+    "area": "ut_gilbert_peak",
+    "set": { "dist_km": 17.70 },
+    "ledger": [
+      { "field": "dist_km", "value": 17.70, "method": "single-source", "level": "unconfirmed",
+        "evidence": [ { "url": "https://summitpost.org/north-ridge/163424", "retrieved_at": "2026-12-25", "fact": "about 22 miles round trip via the Elkhorn Crossing bridge route, so 11 mi one way = 17.70 km" } ] }
+    ],
+    "review": { "sources": ["https://summitpost.org/north-ridge/163424"], "confidence": "medium",
+      "notes": "Henrys Fork trailhead via Elkhorn Crossing, matching our approach text. The page says wading instead of using the bridge is two miles shorter. No page opened gave a total gain." }
+  },
+  "_skipped": {
+    "ut_gilbert_peak_north_ridge": "gain_ft only: SummitPost route and peak pages, Roadtrip Ryan and a day-hike report give no total gain (dist_km is filled).",
+    "ut_lone_peak_cirque_summit_bells_canyon": "No page opened gives a distance or gain from the Bells Canyon trailhead to Lone Peak's summit; SummitPost's Bells Canyon figures are for Bighorn Peak and the trip report found starts at Orson Smith.",
+    "vt_mansfield_the_chin_hourglass_chute": "Mountain Project gives the Profanity trail approach but no walk-in distance or gain.",
+    "wa_american_border_peak_northeast_face": "Only Southeast Route figures were found; nothing for the Northeast Face.",
+    "wa_direct_north_buttress": "Mountain Project gives roughly 17 miles from Hannegan Pass trailhead only to Bear Creek camp, not to the base; Steph Abegg's figures are from the Chilliwack River trailhead in BC, not ours.",
+    "wa_bulls_tooth_south_ridge": "gain_ft: only multi-peak or loop totals found.",
+    "wa_burnt_boot_peak_north_ridge": "No figures for the north ridge from the Middle Fork; reports found are for other routes and multi-peak trips.",
+    "wa_cadet_peak_ne_ridge": "SummitPost route page gives no distance or total gain.",
+    "wa_cardinal_peak_nw_couloir_north_ridge": "SummitPost gives only distance and gain to camp for the Standard West Route, nothing for this line.",
+    "wa_crater_mountain_appassionata_smothered_in_smoke": "No page found for this route name.",
+    "wa_crooked_thumb_peak_east_face": "No distance or gain found for the East Face.",
+    "wa_east_mcmillan_spire_northeast_buttress": "No distance or gain found, only approach times; Cascade Climbers answered 403.",
+    "wa_enchantment_peak_east_ridge": "No page gives a car-to-summit or car-to-Prusik-Pass distance for a single trailhead; Mountaineers answered 403."
+  }
+}

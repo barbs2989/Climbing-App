@@ -1,0 +1,326 @@
+[
+ {
+  "area_id": "wa_big_kangaroo",
+  "peak": "Big Kangaroo",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_kangaroo_ridge.wa_big_kangaroo",
+  "lat": 48.519416,
+  "lng": -120.617505,
+  "summit_ft": 8326,
+  "siblings_with_figures": [
+   {
+    "name": "Beckey-Tate",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "one_way_km": 3.46,
+    "gain_ft": 3166
+   },
+   {
+    "name": "West Face / West Route",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 3.22,
+    "gain_ft": 3120
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_big_kangaroo_going_down_under",
+    "name": "Going Down Under",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "pitches": 5,
+    "length_m": 259,
+    "high_point_ft": 8326,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Same south-face approach as Beckey-Tate: park at the Hairpin pullout on SR-20, follow the Kangaroo Temple/Wallaby Peak path along Early Winters Creek, cross the creek, and ascend the approach gully (left fork at the high Y-junction) to the base of the Beckey-Tate start, then traverse right across overlaps to the route's own start ledge.",
+    "our_trailhead": "Hairpin Pullout (SR-20)"
+   },
+   {
+    "id": "wa_big_kangaroo_kearney_thomas",
+    "name": "Kearney-Thomas",
+    "discipline": "alpine",
+    "grade": "5.11a",
+    "pitches": 7,
+    "length_m": 274,
+    "high_point_ft": 8326,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Park at the Hairpin pullout on SR-20 (roughly Milepost 163, about 1 mile east of Washington Pass). Follow the Kangaroo Temple/Wallaby Peak climbers' path south along Early Winters Creek for roughly 2 miles, then leave the trail to cross the creek and ascend the prominent gully system to the base of the south face, taking the left fork at the high Y-junction. Expect 2.5 to 5 hours of approach time; water is unreliable late season.",
+    "our_trailhead": "Hairpin Pullout (SR-20)"
+   },
+   {
+    "id": "wa_big_kangaroo_skinny_start",
+    "name": "Skinny Start",
+    "discipline": "alpine",
+    "grade": "5.11",
+    "pitches": 3,
+    "length_m": 259,
+    "high_point_ft": 8326,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Same south-face approach as Kearney-Thomas/Beckey-Tate: park at the Hairpin pullout on SR-20, follow the Kangaroo Temple/Wallaby Peak path along Early Winters Creek, cross the creek, and ascend the approach gully (left fork at the high Y-junction) to the base of the south face, then locate the start about 30 meters right of the standard Kearney-Thomas start.",
+    "our_trailhead": "Hairpin Pullout (SR-20)"
+   },
+   {
+    "id": "wa_big_kangaroo_walkabout",
+    "name": "Walkabout",
+    "discipline": "alpine",
+    "grade": "5.11",
+    "pitches": 9,
+    "length_m": 259,
+    "high_point_ft": 8326,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Same as Beckey-Tate/Kearney-Thomas: park at the Hairpin pullout on SR-20, follow the Kangaroo Temple/Wallaby Peak path south along Early Winters Creek, cross the creek, and ascend the prominent south-face approach gully (left fork at the high Y-junction). Expect 2.5-5 hours; water is unreliable late season.",
+    "our_trailhead": "Hairpin Pullout (SR-20)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_bonanza_peak",
+  "peak": "Bonanza Peak",
+  "path": "usa.washington.wa_centraleast.wa_chiwawa_entiat_region.wa_bonanza_peak",
+  "lat": 48.238217,
+  "lng": -120.866415,
+  "summit_ft": 9511,
+  "siblings_with_figures": [
+   {
+    "name": "Cascadian Route",
+    "discipline": "alpine",
+    "grade": "5.10+",
+    "one_way_km": 17.7,
+    "gain_ft": 2000
+   },
+   {
+    "name": "Mary Green Glacier (Standard Route)",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "one_way_km": 11.67,
+    "gain_ft": 6300
+   },
+   {
+    "name": "Northeast Buttress",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 12.07,
+    "gain_ft": 6300
+   },
+   {
+    "name": "Soviet Route",
+    "discipline": "alpine",
+    "grade": "5.10a",
+    "one_way_km": 11.27,
+    "gain_ft": 5300
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_bonanza_peak_oregonian_route",
+    "name": "Oregonian Route",
+    "discipline": "alpine",
+    "grade": "5.9+",
+    "pitches": null,
+    "length_m": 671,
+    "high_point_ft": 9320,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Standard approach follows the same Lucerne ferry -> Holden Village -> hike to the North Star-Bonanza col camp used for the Soviet Route; the first-ascent party's much longer bike-and-hike approach was due to temporary ferry/road closures in 2013 and is not typical.",
+    "our_trailhead": "Holden Village / Railroad Creek Trailhead"
+   },
+   {
+    "id": "wa_needle_peak_north_ridge",
+    "name": "Northwest Ridge (from Needle Peak)",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From Stehekin (reached only by passenger boat or floatplane up Lake Chelan — no road access), follow the Agnes Creek Trail upstream and leave the maintained trail at Swamp Creek to travel cross-country onto Needle Peak's north side and gain the North Ridge.",
+    "our_trailhead": "High Bridge (Stehekin Valley Road)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_castle_peak_pasayten",
+  "peak": "Castle Peak",
+  "path": "usa.washington.wa_okanogan.wa_pasayten.wa_castle_peak_pasayten",
+  "lat": 48.981991,
+  "lng": -120.862054,
+  "summit_ft": 8343,
+  "siblings_with_figures": [
+   {
+    "name": "Standard Scramble",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": 22.53,
+    "gain_ft": 7000
+   },
+   {
+    "name": "South Route",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "one_way_km": null,
+    "gain_ft": 4643
+   },
+   {
+    "name": "Fight or Flight",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "one_way_km": null,
+    "gain_ft": 6500
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_castle_peak_pasayten_east_ridge",
+    "name": "East Ridge",
+    "discipline": "alpine",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Remote 30+ mile approaches are required; access corridors include Ross Lake / Freezeout Creek, Silver-Skagit Road from British Columbia, or Manning Provincial Park. Confirm current access and route details.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_castle_peak_pasayten_north_ridge",
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Remote 30+ mile approaches are required via Ross Lake / Freezeout Creek, Silver-Skagit Road from British Columbia, or Manning Provincial Park; verify current access.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_castle_peak_pasayten_south_route",
+    "name": "South Route",
+    "discipline": "scrambling",
+    "grade": "Class 3",
+    "pitches": 0,
+    "length_m": 867,
+    "high_point_ft": 8343,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "The line most often written up starts on the Monument 78 Trail in Manning Park, BC and crosses the US/Canada border in the boundary clearing south of Castle Creek; entering the US on foot away from a port of entry is not lawful, so the lawful way in is the long walk north on the PCT from Harts Pass to Castle Pass at the head of Castle Creek. As written up, the Canadian line continues: Cross the Castle Creek bridge, push south through brush and downed timber, navigate the boundary clearing and wetland openings, then follow Castle Creek uphill from about 4,500 ft through alder terrain to a camp around 5,500 ft in Castle Creek Basin.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_castle_peak_pasayten_the_drawbridge",
+    "name": "The Drawbridge",
+    "discipline": "alpine",
+    "grade": "5.10+",
+    "pitches": 10,
+    "length_m": null,
+    "high_point_ft": 8343,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "The lawful approach is from the US side: cross Ross Lake by boat, follow the Lightning Creek trail and the abandoned Freezeout Creek trail, then work round to the glacier below the north face. The first-ascent party instead came in from Canada — from Lightning Lake in Manning Provincial Park, BC, up and over Frosty Mountain, into Princess Creek basin, across the Princess/Crow Creek divide and down into the Crow Creek drainage — but walking into the US away from a port of entry is not a lawful crossing. On that line the first-ascent party made camp at the one dry spot along the ridge, about two-thirds of the descent to the approach glacier.",
+    "our_trailhead": "Ross Dam Trailhead (SR-20 milepost 134)"
+   },
+   {
+    "id": "wa_north_face_left_buttress",
+    "name": "Fight or Flight",
+    "discipline": "alpine",
+    "grade": "5.10d",
+    "pitches": 14,
+    "length_m": 427,
+    "high_point_ft": 8343,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Two approaches exist, both multi-day. The first-ascent party came from Canada: from Lightning Lake in E.C. Manning Provincial Park, about seven miles of trail over the Frosty Mountain area to a pass near 8,000 ft, then cross-country south over the border, through the Princess Creek basin and into the Crow Creek drainage below Castle's north face to the toe of the north-face glacier. Walking into the US away from a port of entry is not a lawful crossing, so that line is recorded, not recommended. The lawful approach is from the US side: boat or hike up Ross Lake from the WA-20/Ross Dam trailhead (permit from the North Cascades Wilderness Information Center in Marblemount) to Lightning Creek, ",
+    "our_trailhead": "Ross Dam Trailhead (SR-20 milepost 134)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_forbidden_peak",
+  "peak": "Forbidden Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_north_cascades_core.wa_boston_basin.wa_forbidden_peak",
+  "lat": 48.5116521,
+  "lng": -121.0584131,
+  "summit_ft": 8815,
+  "siblings_with_figures": [
+   {
+    "name": "East Ridge Direct",
+    "discipline": "alpine",
+    "grade": "5.8-",
+    "one_way_km": 10.7,
+    "gain_ft": 5615
+   },
+   {
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 7.24,
+    "gain_ft": 7000
+   },
+   {
+    "name": "Northeast Face",
+    "discipline": "alpine",
+    "grade": "AI2",
+    "one_way_km": 6.6,
+    "gain_ft": 4600
+   },
+   {
+    "name": "Northwest Face",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 6.6,
+    "gain_ft": 4800
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 6.44,
+    "gain_ft": 5615
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_forbidden_peak_east_ledges",
+    "name": "East Ledges",
+    "discipline": "mountaineering",
+    "grade": "Class 4",
+    "pitches": null,
+    "length_m": 260,
+    "high_point_ft": 8815,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Start at the Boston Basin trailhead off the Cascade River Road. A steep climbers' trail with several creek crossings (Boston Creek can run high on warm afternoons) climbs to the camps in Boston Basin; overnight stays there need a park backcountry permit. From the upper basin, head north toward Forbidden's South Face and climb the snow slopes and loose gully below and right of it to the East Ridge saddle just northwest of the Solitary Gendarme, about 8,300–8,400 ft. Allow about 4 hours from the trailhead to the saddle, or about 2 hours from the basin camps. Axe and crampons are usually needed for this snow; late in the season they can be left at the saddle.",
+    "our_trailhead": null
+   }
+  ]
+ }
+]

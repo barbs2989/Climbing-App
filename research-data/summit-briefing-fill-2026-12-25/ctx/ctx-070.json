@@ -1,0 +1,242 @@
+[
+ {
+  "area_id": "wa_mount_rainier",
+  "peak": "Mount Rainier",
+  "path": "usa.washington.wa_sw_tacoma.wa_southwest_cascades.wa_mount_rainier",
+  "lat": 46.8528267,
+  "lng": -121.7604408,
+  "summit_ft": 14406,
+  "siblings_with_figures": [
+   {
+    "name": "North Mowich Headwall",
+    "discipline": "mountaineering",
+    "grade": null,
+    "one_way_km": 27.36,
+    "gain_ft": 9200
+   },
+   {
+    "name": "South Tahoma Headwall",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": null,
+    "gain_ft": 11500
+   },
+   {
+    "name": "Curtis Ridge",
+    "discipline": "mountaineering",
+    "grade": "AI2",
+    "one_way_km": 13.68,
+    "gain_ft": 9500
+   },
+   {
+    "name": "Disappointment Cleaver",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 14.48,
+    "gain_ft": 9000
+   },
+   {
+    "name": "Edmunds Headwall",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": null,
+    "gain_ft": 8470
+   },
+   {
+    "name": "Emmons–Winthrop Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 12.87,
+    "gain_ft": 10000
+   },
+   {
+    "name": "Fuhrer Finger",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 10.46,
+    "gain_ft": 10000
+   },
+   {
+    "name": "Fuhrer Thumb",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "one_way_km": 8,
+    "gain_ft": 9000
+   },
+   {
+    "name": "Gibraltar Ledges",
+    "discipline": "mountaineering",
+    "grade": "AI2",
+    "one_way_km": 10.06,
+    "gain_ft": 9000
+   },
+   {
+    "name": "Ingraham Direct",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 10.06,
+    "gain_ft": 9000
+   },
+   {
+    "name": "Kautz Glacier",
+    "discipline": "mountaineering",
+    "grade": "AI3",
+    "one_way_km": 10.46,
+    "gain_ft": 9000
+   },
+   {
+    "name": "Kautz Headwall",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 10.46,
+    "gain_ft": 9500
+   },
+   {
+    "name": "Liberty Ridge",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 30.26,
+    "gain_ft": 11500
+   },
+   {
+    "name": "Central Mowich Face",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 10.46,
+    "gain_ft": 10000
+   },
+   {
+    "name": "Nisqually Icefall",
+    "discipline": "mountaineering",
+    "grade": "AI3",
+    "one_way_km": 10.46,
+    "gain_ft": 9000
+   },
+   {
+    "name": "Ptarmigan Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 20.92,
+    "gain_ft": 11000
+   },
+   {
+    "name": "Sunset Ridge",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": 20.52,
+    "gain_ft": 11500
+   },
+   {
+    "name": "Tahoma Glacier",
+    "discipline": "mountaineering",
+    "grade": "Class 2",
+    "one_way_km": 20.92,
+    "gain_ft": 12000
+   },
+   {
+    "name": "Upper Castle Toprope Wall",
+    "discipline": "toprope",
+    "grade": "5.6",
+    "one_way_km": 1.29,
+    "gain_ft": 150
+   },
+   {
+    "name": "Willis Wall",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "one_way_km": 13.68,
+    "gain_ft": 9500
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_glacier_peak_south_tahoma_headwall",
+    "name": "South Tahoma Headwall",
+    "discipline": "alpine",
+    "grade": "AI3",
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Reached from the closed Westside Road beyond the Dry Creek gate on a long walk in of about 12 miles, then across the Tahoma Glacier or round Success Cleaver to the foot of the headwall.",
+    "our_trailhead": "Westside Road — Dry Creek Trailhead"
+   },
+   {
+    "id": "wa_glacier_peak_tahoma_cleaver",
+    "name": "Tahoma Cleaver",
+    "discipline": "mountaineering",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From Westside Road — Dry Creek Trailhead, walk the closed road past the barricade to the Tahoma Creek Trail and climb it about 2 miles to the Wonderland Trail junction near 4300 ft. Go south over the Tahoma Creek suspension bridge, follow the Wonderland Trail to Indian Henry's Hunting Ground, then take the Mirror Lakes Trail until it fades in the basin between Copper and Pyramid Peaks. Continue cross-country past Pyramid Peak to Success Cleaver and climb it to about 8000 ft, where glacier travel begins. A roped traverse across the South Tahoma Glacier at roughly 8100 ft reaches the base of Tahoma Cleaver.",
+    "our_trailhead": "Westside Road — Dry Creek Trailhead"
+   },
+   {
+    "id": "wa_mount_rainier_east_success_couloir",
+    "name": "East Success Couloir",
+    "discipline": "mountaineering",
+    "grade": "Steep Snow",
+    "pitches": 0,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Mount Rainier; verify current trail and road conditions.",
+    "our_trailhead": "Paradise (Skyline Trail)"
+   },
+   {
+    "id": "wa_mount_rainier_edmunds_headwall",
+    "name": "Edmunds Headwall",
+    "discipline": "mountaineering",
+    "grade": "Class 3",
+    "pitches": null,
+    "length_m": 1067,
+    "high_point_ft": 14112,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "From Mowich Lake, hike through Spray Park and up the lower Ptarmigan Ridge to camps near 9,600 ft between the North Mowich and Edmunds glaciers, then drop to the Edmunds Glacier and the base of the headwall. The Mowich Lake road, the usual way in, has had no public access since the SR 165 bridge closed in April 2025.",
+    "our_trailhead": "Mowich Lake Trailhead"
+   },
+   {
+    "id": "wa_mount_rainier_north_mowich_icefall",
+    "name": "North Mowich Icefall",
+    "discipline": "mountaineering",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Mount Rainier approach varies by route; consult current route conditions and access information.",
+    "our_trailhead": "Mowich Lake Trailhead"
+   },
+   {
+    "id": "wa_mount_rainier_wilson_headwall",
+    "name": "Wilson Headwall",
+    "discipline": "ice",
+    "grade": "WI2",
+    "pitches": 1,
+    "length_m": 2743,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "From the Paradise (Skyline Trail) trailhead, walk about 1 mile to Glacier Vista at 6,336 ft, rope up and head northwest across the Nisqually Glacier. Reach the Wilson Glacier by the Fan chute, by the Nisqually cutoff ramp, or early in the season straight up the Nisqually. The climb is reached from a high camp near 9,200 ft. Icefall from the Kautz ice cliff threatens the approach, and the Fan chute is exposed to rockfall.",
+    "our_trailhead": "Paradise (Skyline Trail)"
+   }
+  ]
+ }
+]

@@ -1,0 +1,171 @@
+{
+ "wa_west_face_2": {
+  "area": "wa_north_peak",
+  "set": {
+   "dist_km": 29.21
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 29.21,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://stephabegg.com/?p=8693",
+      "retrieved_at": "2026-12-25",
+      "fact": "approach to base from Downey Creek TH, legs: ~12.8 miles + ~3.2 miles + ~2.15 miles one way = 18.15 mi = 29.21 km"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=8693"
+   ],
+   "confidence": "medium",
+   "notes": "Sum of the three published one-way approach legs of one trip report (TH to Itswoot Ridge, to Dome-Chickamin Col camp, to base). The same report's hike out (~16 miles from the col camp) matches the first two legs."
+  }
+ },
+ "wa_paisano_pinnacle_those_effers": {
+  "area": "wa_paisano_pinnacle",
+  "set": {
+   "dist_km": 3.54
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 3.54,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/approach-trail/119212946/approach-to-paisano-pinnacle",
+      "retrieved_at": "2026-12-25",
+      "fact": "Approach to Paisano Pinnacle: 2.2 mi (3.5 km) = 3.54 km, approach to base"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/108262079/paisano-pinnacle",
+      "retrieved_at": "2026-12-25",
+      "fact": "Those Effers listed here; approach from pull off at MP 166 of WA20"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/approach-trail/119212946/approach-to-paisano-pinnacle",
+    "https://www.mountainproject.com/area/108262079/paisano-pinnacle"
+   ],
+   "confidence": "medium",
+   "notes": "Approach-trail page does not print 'one way' (it is a one-direction track with 3,288 ft up, -213 ft). Siblings hold 3.46 km. gain_ft left blank: the page's 3,288 ft ascent is less than summit (7,900) minus highway pullout (4,250)."
+  }
+ },
+ "wa_ruby_mountain_happy_creek": {
+  "area": "wa_ruby_mountain",
+  "set": {
+   "gain_ft": 5413
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5413,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://besthikesbc.ca/hiking-ruby-mountain-in-the-north-cascades/",
+      "retrieved_at": "2026-12-25",
+      "fact": "Elevation gain 1,650 m (5,413 ft); Happy Creek route, 16.60 km (10.30 miles) round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://besthikesbc.ca/hiking-ruby-mountain-in-the-north-cascades/"
+   ],
+   "confidence": "medium",
+   "notes": "Starts at Ross Dam trailhead (winter highway closure) or Happy Creek trailhead, matching our approach text."
+  }
+ },
+ "wa_sperry_peak_east_face": {
+  "area": "wa_sperry_peak",
+  "set": {
+   "gain_ft": 4000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/taking-a-tumble-on-sperry-peak-8-17-10/651479",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 8 miles roundtrip with around 4,000 ft of elevation gain (Sunrise Mine Trailhead, to Sperry summit)"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/120745740/sperry-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "Sperry Peak (East Face 2002 area): hike the Sunrise Mine trail"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/taking-a-tumble-on-sperry-peak-8-17-10/651479",
+    "https://www.mountainproject.com/area/120745740/sperry-peak"
+   ],
+   "confidence": "low",
+   "notes": "Gain is another route's published trailhead-to-summit figure from the same trailhead; a rounded 'around' figure from one trip report. Distance left blank: no trailhead-to-base figure found."
+  }
+ },
+ "wa_sperry_peak_upper_south_ridge": {
+  "area": "wa_sperry_peak",
+  "set": {
+   "gain_ft": 4000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/taking-a-tumble-on-sperry-peak-8-17-10/651479",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 8 miles roundtrip with around 4,000 ft of elevation gain (Sunrise Mine Trailhead, to Sperry summit)"
+     },
+     {
+      "url": "https://sverdina.com/Sperry1.asp",
+      "retrieved_at": "2026-12-25",
+      "fact": "Sperry South Ridge starts at Sunrise Mine Trailhead"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/taking-a-tumble-on-sperry-peak-8-17-10/651479",
+    "https://sverdina.com/Sperry1.asp"
+   ],
+   "confidence": "low",
+   "notes": "Gain is another route's published figure to the same summit from the same trailhead; rounded 'around' figure from one trip report."
+  }
+ },
+ "_skipped": {
+  "wa_north_peak_north_ridge": "No page found for this line, or saying which trailhead or side it uses; MP North Peak lists only West Face.",
+  "wa_north_peak_southeast_buttress": "No page found for this line, or saying which trailhead or side it uses.",
+  "wa_phantom_peak_west_ridge": "dist_km: AAJ gives only partial legs (about 10 miles of trail, 5-mile Easy Ridge), no trailhead-to-base total.",
+  "wa_primus_peak_south_ridge": "gain_ft: no trailhead-to-summit gain from Eldorado Creek found; SummitPost gives only segment and camp-to-camp figures.",
+  "wa_sharkfin_tower_flakes_and_chimneys_south_face": "Only figure found is a SummitPost GPS track (5.53 mi, 4,861 ft) that turned back below the summit, and 4,861 ft is less than summit minus the stated 3,200 ft turnout; other pages give distance to Boston Basin camp only.",
+  "wa_snoqualmie_mountain_south_face": "MP area gives only 'about 2 miles' to the south-side base, not tied to this line (standard route to summit is shorter); no gain.",
+  "wa_snoqualmie_mountain_west_ridge": "No page found for this line on Snoqualmie Mountain.",
+  "wa_paisano_pinnacle_those_effers (gain_ft)": "Published 3,288 ft approach ascent is below the trailhead-to-summit minimum; no route gain found.",
+  "wa_sperry_peak_east_face (dist_km)": "No published trailhead-to-base distance."
+ }
+}

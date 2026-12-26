@@ -1,0 +1,93 @@
+{
+ "wa_mount_rainier_east_success_couloir": {
+  "area": "wa_mount_rainier",
+  "set": {
+   "gain_ft": 9000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 9000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.nps.gov/mora/planyourvisit/climbing.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "more than 9,000 feet of gain for any summit route"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/120834949/east-success-couloir",
+      "retrieved_at": "2026-12-25",
+      "fact": "accessed from Comet Falls / Van Trump, Westside Road, or Paradise"
+     },
+     {
+      "url": "https://turns-all-year.com/trip-reports/mrnp-wilson-headwall",
+      "retrieved_at": "2026-12-25",
+      "fact": "Wilson Headwall done car to car from Paradise"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/mora/planyourvisit/climbing.htm",
+    "https://www.mountainproject.com/route/120834949/east-success-couloir"
+   ],
+   "confidence": "low",
+   "notes": "Paradise. Park-wide minimum figure, not specific to this line; Mountain Project lists Paradise as one of several starts.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "wa_mount_rainier_wilson_headwall": {
+  "area": "wa_mount_rainier",
+  "set": {
+   "gain_ft": 9000
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 9000,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.nps.gov/mora/planyourvisit/climbing.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "more than 9,000 feet of gain for any summit route"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/120834949/east-success-couloir",
+      "retrieved_at": "2026-12-25",
+      "fact": "accessed from Comet Falls / Van Trump, Westside Road, or Paradise"
+     },
+     {
+      "url": "https://turns-all-year.com/trip-reports/mrnp-wilson-headwall",
+      "retrieved_at": "2026-12-25",
+      "fact": "Wilson Headwall done car to car from Paradise"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.nps.gov/mora/planyourvisit/climbing.htm",
+    "https://www.mountainproject.com/route/120834949/east-success-couloir",
+    "https://turns-all-year.com/trip-reports/mrnp-wilson-headwall"
+   ],
+   "confidence": "low",
+   "notes": "Paradise. Park-wide minimum figure for any summit route, not specific to this line.",
+   "doubtful": [
+    "gain_ft"
+   ]
+  }
+ },
+ "_skipped": {
+  "wa_glacier_peak_south_tahoma_headwall": "No published distance from Westside Road to the base or summit for this line.",
+  "wa_glacier_peak_tahoma_cleaver": "No published figures for this line (only Success Cleaver, a different route).",
+  "wa_mount_rainier_edmunds_headwall": "No published distance from Mowich Lake to base or summit found.",
+  "wa_mount_rainier_north_mowich_icefall": "No published figures for this line found."
+ }
+}

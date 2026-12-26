@@ -1,0 +1,181 @@
+{
+ "ca_north_face_14": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6144
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6144,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,144ft Elevation Gain (Mountaineer's Route)"
+     },
+     {
+      "url": "https://stephabegg.com/?p=61606",
+      "retrieved_at": "2026-12-25",
+      "fact": "~6500 ft gain (Mountaineer's Route ascent from Whitney Portal Trailhead)"
+     },
+     {
+      "url": "https://mountainproject.com/area/105789681/mt-whitney?print=1",
+      "retrieved_at": "2026-12-25",
+      "fact": "area approach starts at Whitney Portal"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/108074413/north-face",
+      "retrieved_at": "2026-12-25",
+      "fact": "Top out at the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+    "https://stephabegg.com/?p=61606",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1",
+    "https://www.mountainproject.com/route/108074413/north-face"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal. Gain is the published Mountaineer's Route gain to the same summit from the same trailhead; no one-way distance for this line found (published figures disagree). Mountain Project says it tops out at the summit."
+  }
+ },
+ "ca_southwest_edge": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6100
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6100,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 6100 feet vertically one-way from Whitney Portal"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Mount_Whitney_Trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 6,100 feet; infobox 6,145 ft"
+     },
+     {
+      "url": "https://mountainproject.com/area/105789681/mt-whitney?print=1",
+      "retrieved_at": "2026-12-25",
+      "fact": "area approach starts at Whitney Portal"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+    "https://en.wikipedia.org/wiki/Mount_Whitney_Trail",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal via the Whitney Trail. Gain is the trail's to the same summit. No published distance for this line."
+  }
+ },
+ "ca_southwest_ridge": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6100
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6100,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 6100 feet vertically one-way from Whitney Portal"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Mount_Whitney_Trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "over 6,100 feet; infobox 6,145 ft"
+     },
+     {
+      "url": "https://mountainproject.com/area/105789681/mt-whitney?print=1",
+      "retrieved_at": "2026-12-25",
+      "fact": "area approach starts at Whitney Portal"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/v/the-mount-whitney-trail/112830511",
+    "https://en.wikipedia.org/wiki/Mount_Whitney_Trail",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal via the Whitney Trail. Gain is the trail's to the same summit. No published distance for this line."
+  }
+ },
+ "ca_the_mountaineer_s_route": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6144
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6144,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,144ft Elevation Gain (Mountaineer's Route)"
+     },
+     {
+      "url": "https://stephabegg.com/?p=61606",
+      "retrieved_at": "2026-12-25",
+      "fact": "~6500 ft gain (Mountaineer's Route ascent from Whitney Portal Trailhead)"
+     },
+     {
+      "url": "https://mountainproject.com/area/105789681/mt-whitney?print=1",
+      "retrieved_at": "2026-12-25",
+      "fact": "area approach starts at Whitney Portal"
+     },
+     {
+      "url": "https://www.mountainproject.com/route/108074413/north-face",
+      "retrieved_at": "2026-12-25",
+      "fact": "Top out at the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/n7062plmlq8e/mount-whitney-via-mountaineers-route",
+    "https://stephabegg.com/?p=61606",
+    "https://mountainproject.com/area/105789681/mt-whitney?print=1",
+    "https://www.mountainproject.com/route/108074413/north-face"
+   ],
+   "confidence": "medium",
+   "notes": "Whitney Portal. dist_km left out: onX 9.6 mi round trip (4.8 one way) vs Steph Abegg ~6 mi ascent disagree by more than 10%."
+  }
+ },
+ "_skipped": {
+  "ca_mt_whitney_peewee_s_big_adventure": "No route page found; unknown whether it reaches the summit.",
+  "wa_colchuck_balanced_rock_east_route": "No published distance or gain for this line found.",
+  "wa_colchuck_balanced_rock_south_route": "No published distance or gain for this line found.",
+  "wa_colchuck_balanced_rock_the_foot_of_faith_west_face_p3_variation": "Single-pitch mid-face variation; its pages give no approach distance or gain.",
+  "wa_colchuck_balanced_rock_west_face_p3_1984_variation": "Single-pitch mid-face variation; no published approach distance or gain for it."
+ }
+}

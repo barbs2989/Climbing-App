@@ -1,0 +1,240 @@
+[
+ {
+  "area_id": "wa_cutthroat_peak",
+  "peak": "Cutthroat Peak",
+  "path": "usa.washington.wa_northwest.wa_hwy20_ncnp.wa_north_cascades.wa_sub_wapass.wa_cutthroat_peak",
+  "lat": 48.526495,
+  "lng": -120.703655,
+  "summit_ft": 8065,
+  "siblings_with_figures": [
+   {
+    "name": "Complete South Buttress",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 3.22,
+    "gain_ft": 3300
+   },
+   {
+    "name": "Cauthorn-Wilson Couloir",
+    "discipline": "alpine",
+    "grade": "WI4",
+    "one_way_km": 2.01,
+    "gain_ft": 2500
+   },
+   {
+    "name": "East Face",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "one_way_km": 2,
+    "gain_ft": 2500
+   },
+   {
+    "name": "South Buttress",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 3.06,
+    "gain_ft": 3050
+   },
+   {
+    "name": "The Swarm",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "one_way_km": 3.22,
+    "gain_ft": null
+   },
+   {
+    "name": "West Ridge",
+    "discipline": "alpine",
+    "grade": "5.6",
+    "one_way_km": 2.9,
+    "gain_ft": 3200
+   },
+   {
+    "name": "North Ridge",
+    "discipline": "alpine",
+    "grade": "5.7",
+    "one_way_km": 3.22,
+    "gain_ft": 2800
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_cutthroat_peak_a_virtuous_circle",
+    "name": "A Virtuous Circle",
+    "discipline": "trad",
+    "grade": "5.10+ C1",
+    "pitches": 7,
+    "length_m": 213,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Cutthroat Peak; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_cutthroat_the_swarm",
+    "name": "The Swarm",
+    "discipline": "alpine",
+    "grade": "5.11c",
+    "pitches": 8,
+    "length_m": 259,
+    "high_point_ft": 8066,
+    "fill": [
+     "gain_ft"
+    ],
+    "our_approach_text": "Begin as for the North Ridge (via the South Buttress approach trail or the Rainy Pass/PCT option), then continue toward the East Face, avoiding steep, loose scree chimneys directly below the wall.",
+    "our_trailhead": "Cutthroat Peak Climbers Trail Pullout (Hwy 20, ~1.5 mi W of Washington Pass, north side)"
+   }
+  ]
+ },
+ {
+  "area_id": "wa_garfield_mountain",
+  "peak": "Garfield Mountain",
+  "path": "usa.washington.wa_centralwest.wa_north_bend_vicinity.wa_exit_34_middle_fork_amp_taylor_river.wa_garfield_mountain",
+  "lat": 47.552695,
+  "lng": -121.493635,
+  "summit_ft": 5519,
+  "siblings_with_figures": [
+   {
+    "name": "Infinite Bliss",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "one_way_km": null,
+    "gain_ft": 3630
+   },
+   {
+    "name": "Leaning Spire West Route",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "one_way_km": null,
+    "gain_ft": 4050
+   },
+   {
+    "name": "Preiss Route",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "one_way_km": null,
+    "gain_ft": 3200
+   },
+   {
+    "name": "South Route (Main Peak)",
+    "discipline": "alpine",
+    "grade": "5.8",
+    "one_way_km": 2.41,
+    "gain_ft": 4400
+   },
+   {
+    "name": "Southwest Ledges",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "one_way_km": null,
+    "gain_ft": 3630
+   }
+  ],
+  "routes": [
+   {
+    "id": "wa_garfield_mountain_east_rib",
+    "name": "East Rib",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": 3,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Garfield Mountain; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_garfield_mountain_infinite_bliss",
+    "name": "Infinite Bliss",
+    "discipline": "alpine",
+    "grade": "5.10c",
+    "pitches": 23,
+    "length_m": 792,
+    "high_point_ft": 4804,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Park at the gravel pull-off (~47.54604, -121.52151, ~1,174 ft). Walk 100-200 yards farther east along the road to the climbers' path leaving on the left at a cairn, then hike about 45 minutes, mostly uphill through forest switchbacks, to the route start near 47.549, -121.5137.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_garfield_mountain_leaning_spire_west_route",
+    "name": "Leaning Spire West Route",
+    "discipline": "alpine",
+    "grade": "5.5",
+    "pitches": null,
+    "length_m": 244,
+    "high_point_ft": 5169,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Approach the same as the Main Peak's South Route to 'the Y', then turn up Gully #1 and follow it to the notch below the spire. Midway are 20 ft rock steps, climbable directly or bypassed via loose, brushy scrambling.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_garfield_mountain_north_route",
+    "name": "North Route",
+    "discipline": "alpine",
+    "grade": null,
+    "pitches": null,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Garfield Mountain; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_garfield_mountain_preiss_route",
+    "name": "Preiss Route",
+    "discipline": "alpine",
+    "grade": "5.9",
+    "pitches": 13,
+    "length_m": 518,
+    "high_point_ft": 4804,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Hike basically straight up, taking a line of least resistance for roughly 1,500 ft while staying left of the lower rocky slabs, with up to 3rd-class scrambling. A 20 ft dirty downclimb leads to the base of the first pitch.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_garfield_mountain_southeast_face",
+    "name": "Southeast Face",
+    "discipline": "alpine",
+    "grade": "5.10",
+    "pitches": 10,
+    "length_m": null,
+    "high_point_ft": null,
+    "fill": [
+     "dist_km",
+     "gain_ft"
+    ],
+    "our_approach_text": "Use established local access to Garfield Mountain; verify current trail and road conditions.",
+    "our_trailhead": null
+   },
+   {
+    "id": "wa_garfield_mountain_southwest_ledges",
+    "name": "Southwest Ledges",
+    "discipline": "alpine",
+    "grade": "5.3",
+    "pitches": null,
+    "length_m": 792,
+    "high_point_ft": 4804,
+    "fill": [
+     "dist_km"
+    ],
+    "our_approach_text": "Leave the climber's path and head into steep forest, continuing upward nearly 1,000 ft through class 4 terrain and thick brush until dropping into a gully on the left; descend several hundred feet to reach the ledge system.",
+    "our_trailhead": null
+   }
+  ]
+ }
+]
