@@ -44828,5 +44828,56 @@ Indian Mountain (Scramble).
 
 No confirmed errors this batch.
 
-Next batch continues id-ascending from `wa_indian_mountain_baker_scramble`, starting with the Ingalls
-Peak cluster (6 routes) before Inner Constance and Inspiration Peak/Traverse.
+## Batch 680 (2026-12-26, pass 10)
+
+`wa_ingalls_peak_east_ne_ridge_route`, `wa_ingalls_peak_east_route`,
+`wa_ingalls_peak_friends_in_high_places`, `wa_ingalls_peak_ingalls_error`,
+`wa_ingalls_peak_north_peak_southwest_face`, `wa_ingalls_peak_south_ridge`,
+`wa_inner_constance_northwest_buttress`, `wa_inner_constance_seans_route`
+
+- **wa_ingalls_peak_east_route** (East Peak, Southwest Face) — stored `fa` (Gene Prater, Bill Prater
+  & Stan Butchart, Nov 1952) and `high_point_ft` (7,480 ft) both confirmed: Mountain Project and
+  SummitPost independently agree on the FA party/date, and Wikipedia/PeakVisor/the Mountaineers all
+  give the East Peak's elevation as 7,480 ft. Not fixed.
+- **wa_ingalls_peak_east_ne_ridge_route** (East Peak, NE Ridge to East Face) — stored grade (5.6) and
+  the hazard note on minimal/poor protection both match Mountain Project's "5.6 X" listing and its
+  comments on poor rock and sparse gear. `high_point_ft` (7,480 ft) confirmed against the same East
+  Peak elevation sources as above. Mountain Project lists no FA for this line (consistent with the row
+  storing none) and gives a length (400 ft) the row doesn't carry — a gap, not a contradiction; left
+  alone. Not fixed.
+- **wa_ingalls_peak_friends_in_high_places** — stored grade (5.7+), pitch count (2) and `fa` (Justin
+  Sackett, Haigh Angell, Mitchell Everly, August 2024) all match Mountain Project's listing for this
+  2024 route exactly. Confirmed, not fixed.
+- **wa_ingalls_peak_ingalls_error** — stored grade (5.7 PG13) and pitch count (2) match Mountain
+  Project exactly. Mountain Project also credits an FA (Andy Kish & Adam Moorad) that the row doesn't
+  carry (row's `gear` field says FA/rack specifics aren't recorded) — a single-source gap, not a
+  confirmed error; out of scope for this audit to backfill from one source without the research-ledger
+  lock process. Not fixed.
+- **wa_ingalls_peak_north_peak_southwest_face** — the row carries no grade at all, and sources
+  disagree on what it should be (SummitPost: Grade I Class 4; the Mountaineers: "a couple of low
+  fifth class moves"). Since nothing is stored to contradict, this isn't a flaggable error, just an
+  unresolved gap — noted, not fixed.
+- **wa_ingalls_peak_south_ridge** — flagged. Two separate conflicts found: (1) the stored FA second
+  climber (Ken Solberg, matching an OpenBeta route page) conflicts with Mountain Project, which names
+  the second climber Ken Colbert instead, for the same May 1941 Keith Rankin ascent; neither source is
+  clearly more authoritative. (2) the stored pitch count (3) matches the Mountaineers' route
+  description, but Mountain Project's classic-routes list gives 4 pitches and a SummitPost climber's
+  log describes doing it in 2 — a three-way pitch-count conflict. Stored `high_point_ft` (7,662 ft, the
+  North Peak summit this route tops out on) is confirmed independently. No SQL fix proposed for either
+  conflict — guessing which source wins isn't verification; flagged for a human with the current Beckey
+  guide.
+- **wa_inner_constance_northwest_buttress** — stored `high_point_ft` (7,670 ft) matches
+  Wikipedia/PeakVisor's figure for Inner Constance almost exactly (SummitPost's 7,667 ft is within
+  rounding). The stored `fa` (Eric Hardee & Dan Coffey, 1983) could not be confirmed or contradicted by
+  any source found (AAC/Mountain Project searches turned up only an unrelated 1963 pinnacle ascent and
+  a 2010 route that references "the standard Northwest Buttress approach," which at least confirms the
+  buttress and its usual approach exist). Not fixed.
+- **wa_inner_constance_seans_route** (Sean's Route/Second Wind) — stored `fa` (Sean Allen & Peter
+  Darragh, August 2021) and grade (5.8+) match Mountain Project's listing for this route exactly — the
+  only source found for this recent, obscure line, but uncontradicted. `high_point_ft` (7,670 ft)
+  confirmed against the same Inner Constance elevation sources as above. Not fixed.
+
+0 confirmed errors, 1 flagged for human review (South Ridge FA/pitch-count conflicts), 7 clean.
+
+Next batch continues id-ascending from `wa_inner_constance_seans_route`, starting with
+`wa_inner_constance_standard` and Inspiration Peak/Traverse.
