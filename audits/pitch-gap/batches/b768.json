@@ -1,0 +1,390 @@
+{
+ "co_lost_at_sea": {
+  "area": "co_park_view_dome",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Run it out up the slab to a sloping ledge or pod and build a gear belay. This stance sits just left of the first belay of Chicken Dance.",
+    "anchor": "gear"
+   },
+   {
+    "pitch": "2",
+    "notes": "Tackle the headwall on the left side of the belay, then trend up and right across the long slab. Aim for the gully at the far right of the giant block and continue to the summit, belaying off the same tree that Chicken Dance uses.",
+    "anchor": "tree"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108564878"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108564878": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_lost_at_sea.txt"
+   },
+   "changed": "Two pitches from the running text. No way down is given, so no descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_maximus_2": {
+  "area": "co_pantheon_the",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb easier, less defined ground, either sharing the start of Stem Cell Research or staying to its right, to the foot of a crack. Follow it a few metres to where it forks, saving the big cams for higher, and belay at the two bolts on the left. The pitch can be run into the next by clipping the anchor with a long sling.",
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "At the fork take the left branch, hand to fist size, and follow it over a crux bulge that takes a 4 inch cam. About 40 ft of rock remain above to a good ledge with a rappel anchor.",
+    "crux": true,
+    "anchor": "rappel anchor"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/108278022"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/108278022": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_maximus_2.txt"
+   },
+   "changed": "Two pitches split at the optional mid anchor; rappel line added. No station list, so no rappel table. Review: removed both descent lines; the anchor for the second rappel is not stated, lengths were not gauged and the 60 m reach is untried. This replaces the earlier remark that a rappel line was added.",
+   "pitch_count_found": 2,
+   "unsure": "The text favours linking the two pitches into one lead; the split is at the anchor where the crack forks."
+  }
+ },
+ "co_moriarty_s_mistake": {
+  "area": "co_shirt_tail_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the left-slanting seam, awkward to protect, to the two small pines, with the belayer anchored solidly in the big dihedral. Sling the right-hand tree and jam a handcrack for about 30 ft until it ends, then cross 10 to 15 ft of unprotectable 5.9 face to one of two cracks; this is the crux, both physically and mentally. Continue on easier ground with some runouts to the roof. With a 50 m rope, belay under it in an awkward, doubtful stance; a 60 m rope allows carrying on in one long pitch.",
+    "crux": true
+   },
+   {
+    "pitch": "2",
+    "notes": "Arrange good gear under the roof and work through its apex by the crack on the right side, using solid chockstones. The climbing stays 5.9 with intermittent protection, then moves over more chockstones and steps to the top. Belay from the big boulders on the summit.",
+    "anchor": "boulders"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105754954"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105754954": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_moriarty_s_mistake.txt"
+   },
+   "changed": "Two pitches split at the belay under the roof. Descent only points at another route, so no descent lines. Review: kept the split at the stated belay and noted that a 60 m rope links the two.",
+   "pitch_count_found": 2,
+   "unsure": "The split under the roof comes from the belay the text gives for a 50 m rope; the text favours one long pitch."
+  }
+ },
+ "co_moriarty_s_revenge": {
+  "area": "co_shirt_tail_peak",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the left-slanting seam, awkward to protect, to the two small pines, with the belayer anchored solidly in the big dihedral. Sling the right-hand tree and jam a handcrack for about 30 ft until it ends, then cross 10 to 15 ft of unprotectable 5.9 face to one of two cracks; this is the crux, both physically and mentally. Continue on easier ground with some runouts to the roof. With a 50 m rope, belay under it in an awkward, doubtful stance; a 60 m rope allows carrying on in one long pitch.",
+    "crux": true
+   },
+   {
+    "pitch": "2",
+    "notes": "Traverse left beneath the roof and turn its left end at 5.9. Climb up and left above it, then angle back a little to the right to reach the summit. Carry plenty of slings for the zigzag."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107072800"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107072800": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_moriarty_s_revenge.txt"
+   },
+   "changed": "Two pitches split at the belay under the roof. No way down is given. Review: kept the split at the stated belay and noted that a 60 m rope links the two.",
+   "pitch_count_found": 2,
+   "unsure": "The split under the roof comes from the belay the text gives for a 50 m rope; the text favours one long pitch."
+  }
+ },
+ "co_off_width_her_head": {
+  "area": "co_sunset_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Get over the low bulge with solid chockstones using a hand or fist size cam, then angle up and left into the offwidth. It zigzags for about 60 ft to a good horizontal crack, where large hand to fist cams make a belay. The wide section needs very large gear or is badly runout.",
+    "anchor": "gear (large hand to fist cams)"
+   },
+   {
+    "pitch": "2",
+    "notes": "Leave the stance rightward, rounding an arete with slightly spaced but easy moves, then climb to a big ledge. A tree back to the left has a fixed rappel anchor to the ground.",
+    "anchor": "tree with fixed rappel anchor"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106035030"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106035030": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_off_width_her_head.txt"
+   },
+   "changed": "Two pitches from the running text. Rappel has no rope length, so no descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_origami": {
+  "area": "co_south_formation",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the corner under the blocky roof and pass the roof on either side; the right side is a bit awkward but protects well. Follow cracks and flakes up and to the right to a good ledge and belay anywhere along it. With careful slinging this belay can be skipped."
+   },
+   {
+    "pitch": "2",
+    "notes": "From the ledge, move up and left to a second shelf. Make some moves up the slanting crack there, sized for hands to fists, then step right past a bolt into a right-slanting crack and shallow corner. Follow it up and right crossing the Arch Dihedral line beside the left edge of a little roof, then continue on gear and one more bolt to the top. Belay from gear or slung boulders.",
+    "anchor": "gear or slung boulders"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "One 110 ft rappel with a 70 m rope from the bolt-and-chain anchors reaches a ledge, followed by a short 3rd class scramble to the ground.",
+   "descent_text": "From the top head down and northwest to the bolt-and-chain anchors also used by Electric Sky. Rappel 110 ft with a 70 m rope to a ledge, then scramble down a short stretch of 3rd class to the ground."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/119003220"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/119003220": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_origami.txt"
+   },
+   "changed": "Two pitches split at the first good ledge. Rappel line for the 110 ft option.",
+   "pitch_count_found": 2,
+   "unsure": "The text also offers a shorter 70 ft rappel followed by a second one from a slung tree, which is left out."
+  }
+ },
+ "co_regular_route_www": {
+  "area": "co_wall_of_winter_warmth",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Belay from a large tree and climb to the broken start of the dihedral, taking care with the shattered flakes, or skirt the loosest part on the right and traverse back in. Continue to a bulge that takes a number 3 Camalot, traverse right through a bush and face climb to a ledge. Take the easier left option or the lichen-covered groove on the right to a two-bolt belay on a large boulder that is only presumed to be wedged.",
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Carry on past several routes that lie to the left, then finish up a steep ramp and dihedral to the top."
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "descent_text": "From the top, head off to the right and descend the somewhat loose gully."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/105765003"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/105765003": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_regular_route_www.txt"
+   },
+   "changed": "Two pitches split at the bolted boulder belay; descent line added. Review: carried over the doubt about the bolted boulder.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_roof_s_way": {
+  "area": "co_hawk_eagle_ridge",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start at a short left-facing corner 10 ft off the ground. Pull a bulge onto the face, move right below the corner on a runout 5.9 section, and find an old piton in the roof on the way right to the break through it. Above, wander back left through another roof to a steep slab and belay in the crack near the tree."
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb unprotected 5.6 face up and left from the tree toward the obvious cracks on the right side of the last roof. Pull the roof using a flake and a chickenhead on the left, in an exposed position.",
+    "grade": "5.10"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "set": {
+   "rappels": "None. Walk off from the top of the route.",
+   "descent_text": "Walk off from the top of the route."
+  },
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107527795"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107527795": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_roof_s_way.txt"
+   },
+   "changed": "Two pitches split at the tree belay; walk-off lines added. Review: the belay is in the crack near the tree, so the tree anchor was removed.",
+   "pitch_count_found": 2,
+   "unsure": "The approach scramble of about 75 ft up slabs to the start is treated as approach, not a pitch."
+  }
+ },
+ "co_rope_to_ruin": {
+  "area": "co_west_ridge_part_c_pony_express_to_long_john",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start on the ground in the slanting runnel and climb to the bare, twisted dead tree, passing it on whichever side will reduce drag. A few metres higher, place gear and pull the steep crux bulge into a hanging right-facing dihedral, watching for loose flakes. Follow the corner to the far right edge of a sloping ledge and belay, about 90 ft up.",
+    "crux": true
+   },
+   {
+    "pitch": "2",
+    "notes": "Move left about 10 ft and climb a series of slabs and overhangs with big incut holds and sparse protection. Go over the top of the last slab and down its back side to a gravelly ledge, where a stopper and small hand size cams make a belay. Watch for rope friction.",
+    "anchor": "gear"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/111394775"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/111394775": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_rope_to_ruin.txt"
+   },
+   "changed": "Two pitches split at the sloping ledge. No way down is given.",
+   "pitch_count_found": 2,
+   "unsure": "The text suggests the two pitches might be best linked."
+  }
+ },
+ "co_rough_ready": {
+  "area": "co_out_west_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Start just right of the obvious right-facing corner and traverse into it from the right, a slightly spicy move. Climb the strenuous handcrack and sling a flake on the ridge top for the belay.",
+    "grade": "5.10",
+    "anchor": "slung flake"
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue north up an easy chimney and ridge, low fifth class, to a bolted anchor.",
+    "anchor": "bolted anchor"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107845459"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107845459": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_rough_ready.txt"
+   },
+   "changed": "Two pitches from the running text. Rappel has no rope length, so no descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_shady_character_2": {
+  "area": "co_sunset_wall",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the low bulge with solid chockstones using a fist size cam, then follow the thin crack on small nuts and RPs, which takes care to protect. Belay at a horizontal crack on large cams, hand to fist size.",
+    "anchor": "gear (large cams)"
+   },
+   {
+    "pitch": "2",
+    "notes": "Leave the stance rightward and round an arete, where protection is a bit spaced but the moves are easy, to reach a large ledge. A tree back to the left has a fixed rappel anchor to the ground.",
+    "anchor": "tree with fixed rappel anchor"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/106034815"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/106034815": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_shady_character_2.txt"
+   },
+   "changed": "Two pitches from the running text. Rappel has no rope length, so no descent lines.",
+   "pitch_count_found": 2
+  }
+ },
+ "co_shake_your_groove_thing": {
+  "area": "co_main_elk_crag",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Climb the short handcrack and groove, with some odd moves about 25 ft up, then easier ground to a good ledge with two bolts.",
+    "grade": "5.10d",
+    "lengthM": 18,
+    "anchor": "2 bolts"
+   },
+   {
+    "pitch": "2",
+    "notes": "Continue about 30 ft, through a groove to a stance below the roof, to an anchor at its lip; this stretch is 5.10d and the groove is its hardest part. Then pull the airy roof with technical moves to the anchor at the rim; the upper headwall can collect seasonal dirt runoff.",
+    "grade": "5.11c",
+    "anchor": "rim anchor"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "medium",
+   "sources": [
+    "https://www.mountainproject.com/route/118908249"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/118908249": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_shake_your_groove_thing.txt"
+   },
+   "changed": "Two pitches for the line to the rim. Ground distances are given but no rope, so no descent lines. Review: separated the stance below the roof from the anchor at its lip.",
+   "pitch_count_found": 2,
+   "unsure": "Stored grade 5.10d matches stopping below the roof, while the two-pitch line to the rim is given as 5.11c.",
+   "other_findings": "Stored 40 m matches the rim anchor (130 ft), which the text grades 5.11c against a stored 5.10d."
+  }
+ },
+ "co_stomping_the_cleaver": {
+  "area": "co_crosswinds",
+  "pitch_detail": [
+   {
+    "pitch": "1",
+    "notes": "Scramble up ledges on the left side of the crag, carefully get over a small pillar and lean right to clip the first bolt. Traverse a little right, pull the small crux roof, return left to the arete and climb it, changing sides as needed, past a two-bolt anchor on the left to a large ledge. Set the belay where the left crack begins; expect some loose rock.",
+    "crux": true,
+    "bolts": 9
+   },
+   {
+    "pitch": "2",
+    "notes": "Climb the left-hand crack to the summit and a cable anchor, using medium and large stoppers and a large cam. Some loose rock remains.",
+    "grade": "5.10b",
+    "anchor": "cable anchor"
+   }
+  ],
+  "replace_pitch_detail": true,
+  "review": {
+   "confidence": "high",
+   "sources": [
+    "https://www.mountainproject.com/route/107715430"
+   ],
+   "source_texts": {
+    "https://www.mountainproject.com/route/107715430": "/Users/nathanbarber/dev/mp-data/_mp/_pitchtext/co_stomping_the_cleaver.txt"
+   },
+   "changed": "Two pitches. Rappel has no rope length, so no descent lines. Review: removed the runout remark drawn from a protection rating.",
+   "pitch_count_found": 2,
+   "unsure": "The two-bolt anchor on the arete is where the sport version stops; the gear route belays higher on the ledge."
+  }
+ },
+ "skip_reasons": {
+  "co_odarodle": "no clear two-pitch split (two optional belays); descent already stored",
+  "co_paradisio": "first pitch is another route start; little beyond bolt counts",
+  "co_pee_wee_s_first_bolt": "described as one long pitch; rappel over 35 m or by another route",
+  "co_pizza_for_breakfast": "pitch 1 belongs to another route; descent only partial or needs a second rope",
+  "co_push_me_pull_you": "second pitch barely described; no full descent",
+  "co_rite_of_passage_2": "leads split two ways (two or three pitches); rappel mentioned is an approach",
+  "co_south_ramp_5": "no clear pitch division; rope advice for descent contradicts itself",
+  "co_stage_fright": "pitch 1 is another route; rappels with no rope length",
+  "co_sunshine_wall": "no per-pitch text; descent only points to another route",
+  "co_terra_tower_way_bazaar": "pitch 2 missing and numbering inconsistent; descent unclear",
+  "co_owl_pellet": "no per-pitch text; a 35 m lower on a 70 m rope is too close for a descent line",
+  "co_strength_honor": "no per-pitch text; rappels give no rope length or drop lengths"
+ }
+}
