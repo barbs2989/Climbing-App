@@ -80,7 +80,7 @@ export function FeedbackForm({ uid }) {
   return <form onSubmit={(e) => { e.preventDefault(); send(); }} aria-label="Send feedback">
     <div style={{ fontSize: 13, color: C.textSub, marginBottom: 12, lineHeight: 1.5 }}>Found a bug or have an idea? It goes straight to the ClimbMatch team, and we read every one.</div>
     <div role="radiogroup" aria-label="What is it about" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-      {KINDS.map(([k, label]) => <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} style={{ minHeight: 40, padding: "8px 12px", borderRadius: 20, border: "1px solid " + (kind === k ? C.blue : C.border), background: kind === k ? C.blueBg : C.bg, color: kind === k ? C.onSolid : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{label}</button>)}
+      {KINDS.map(([k, label]) => <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} style={{ minHeight: 40, padding: "8px 12px", borderRadius: 20, border: "1px solid " + (kind === k ? C.brand : C.border), background: kind === k ? "transparent" : C.bg, color: kind === k ? C.text : C.textSub, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{label}</button>)}
     </div>
     <label htmlFor="fb-text" style={lbl}>{kind === "bug" ? "What happened, and on which screen?" : kind === "idea" ? "What would make ClimbMatch better?" : "What’s on your mind?"}</label>
     <textarea id="fb-text" value={text} onChange={(e) => { setText(e.target.value); if (state !== "sending") setState("idle"); }} rows={5} maxLength={4000} style={{ ...field, resize: "vertical" }} />

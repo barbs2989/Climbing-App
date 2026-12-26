@@ -68,7 +68,7 @@ export default function AreaWarningSheet({ area, C, onClose, onSubmit, onSignIn 
           <div role="group" aria-labelledby="aw-kind" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {AREA_WARNING_KINDS.map(([k, label]) => {
               const on = kind === k;
-              return <button key={k} type="button" aria-pressed={on} onClick={() => setKind(k)} style={{ ...CHIP, minHeight: 44, background: on ? C.blueBg : C.surface, border: "1px solid " + (on ? C.blue : C.border), color: on ? C.text : C.textSub }}>{label}</button>;
+              return <button key={k} type="button" aria-pressed={on} onClick={() => setKind(k)} style={{ ...CHIP, minHeight: 44, background: on ? "transparent" : C.surface, border: "1px solid " + (on ? C.brand : C.border), color: on ? C.text : C.textSub }}>{label}</button>;
             })}
           </div>
         </div>
