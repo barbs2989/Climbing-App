@@ -3,7 +3,7 @@
 //
 // Hand-run, for the same reason as check:new-climber-journey: it creates a real account and writes to it with the
 // service key. It uses the fixture's crag crew (owned by the mate, both confirmed, a place and time set): the mate
-// says hi in the chat and answers the day, the app is opened as the owner while the crew is still NOT ready, and then
+// says hi in the chat and answers the day, the owner opens the app and that crew's chat while it is NOT ready, and then
 // the owner's own answer for the day lands. The screen is asked for the Crew ready sheet, the crew on its rope and no
 // confetti; Open the crew must close it.
 //
@@ -59,7 +59,15 @@ try {
   // Crews, Mine: the crews load, their safety marks and chat are read, and only then is "not ready yet" known.
   for (let i = 0; i < 30 && !(await tap("Crews")); i++) await sleep(1000);
   await settledText(page);
-  await sleep(12000);
+  // The app calls a crew "not ready yet" only once its chat has been read, so the change is celebrated only for a
+  // climber who has had the chat open. Open the crag crew's chat, as they would.
+  let chat = false;
+  for (let i = 0; i < 30 && !chat; i++) {
+    chat = await page.evaluate(() => { for (const b of [...document.querySelectorAll("button")].filter((e) => e.offsetParent && /^crew chat/i.test((e.innerText || "").trim()))) { let n = b.parentElement; while (n && !/world wall|north ridge/i.test(n.innerText || "")) n = n.parentElement; if (n && /world wall/i.test(n.innerText) && !/north ridge/i.test(n.innerText)) { b.click(); return true; } } return false; });
+    if (!chat) await sleep(1000);
+  }
+  if (!chat) dead("found no Crew chat button on the World Wall crew's card");
+  await sleep(10000);
   if (await page.$(sheet)) dead("the Crew ready sheet is up before the owner answered the day");
   ok("no sheet while the crew waits on the owner");
 
@@ -69,10 +77,11 @@ try {
   if (!seen) dead("no Crew ready sheet within 20 s of the owner's answer landing. The screen reads: " + (await page.evaluate(() => document.body.innerText.slice(0, 500))));
   ok("the Crew ready sheet rose when the last answer landed");
   const t = (await page.evaluate((s) => document.querySelector(s).innerText, sheet)).toLowerCase();
-  if (t.includes("crew ready") && t.includes("everyone is in, on the day, the place and the plan")) ok("it says Crew ready and that everyone is in"); else bad("the sheet's words are off: " + t);
+  if (t.includes("crew ready") && t.includes("world wall") && t.includes("everyone is in, on the day, the place and the plan")) ok("it says Crew ready, names the place and says everyone is in"); else bad("the sheet's words are off: " + t);
   const rope = await page.evaluate((s) => { const g = document.querySelector(s + " svg"); return g ? { label: g.getAttribute("aria-label"), marks: [...g.querySelectorAll("text")].map((x) => x.textContent), d: g.querySelector("path").getAttribute("d") } : null; }, sheet);
   if (rope && /^2 climbers tied into one rope/.test(rope.label || "") && rope.marks.length === 2 && rope.marks.every(Boolean)) ok("two climbers are on the rope, each with a mark: " + rope.marks.join(", ")); else bad("the rope is not two marked climbers: " + JSON.stringify(rope));
   await sleep(1500);
+  if (process.env.PROBE_SHOT) await page.screenshot({ path: process.env.PROBE_SHOT });
   const taut = await page.evaluate((s) => document.querySelector(s + " svg path").getAttribute("d"), sheet);
   if (/Q179 24 /.test(taut)) ok("the rope ends pulled taut"); else bad("the rope did not end straight: " + taut);
   if (await page.$(".cm-confetti")) bad("confetti is still drawn"); else ok("no confetti");

@@ -10,7 +10,7 @@ import PopupFrame from "./PopupFrame.tsx";
 interface Person { id?: string | number; name?: string | null; username?: string | null; showName?: boolean | null }
 
 export interface CrewReadyMomentProps {
-  /** The crew's name, as its card prints it. */
+  /** The crew's own name, else the climb or area it is planned round. */
   crewName: string;
   /** The day everyone agreed, "YYYY-MM-DD"; null leaves it out. */
   day: string | null;
@@ -72,7 +72,7 @@ export default function CrewReadyMoment({ crewName, day, memberIds, onOpen, onCl
         <div style={{ fontFamily: FONT_MONO, fontSize: TYPE.xs, letterSpacing: 2, color: C.green, textTransform: "uppercase" }}>Ready</div>
         <h2 style={{ margin: 0, fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 32, lineHeight: 1, letterSpacing: 0.5, textTransform: "uppercase", color: C.text, ...knotHead(C.brand) }}>Crew ready</h2>
         <div style={{ fontSize: TYPE.sm, color: C.textSub, overflowWrap: "anywhere" }}>{crewName + (day ? " · " + shortDate(day) : "")}</div>
-        <svg viewBox={"0 0 " + W + " 84"} role="img" aria-label={said} style={{ width: "100%", height: "auto", maxHeight: 120 }}>
+        <svg viewBox={"0 0 " + W + " 64"} role="img" aria-label={said} style={{ width: "100%", height: "auto", maxHeight: 120 }}>
           <path d={d} fill="none" stroke={C.brand} strokeWidth="2.5" />
           {shown.map((m, i) => <g key={i}>
             <circle cx={xs[i]} cy={ys[i]} r="15" fill={C.card} stroke={C.brand} strokeWidth="2" />
