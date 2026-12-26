@@ -1,0 +1,235 @@
+{
+  "ca_south_ridge_7": {
+    "area": "ca_mt_gould",
+    "set": {
+      "overview": "Mount Gould's south ridge is a short third-class finish to the Kearsarge Pass hike on the Sierra crest. Sandy slopes and boulders lead north from the pass, around a false summit, to a small summit block that is exposed and holds the hardest moves.",
+      "descent_text": "Downclimb the summit block with care, follow the ridge back south past the false summit to Kearsarge Pass, then take the trail down past the lakes to Onion Valley.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Exposed moves on the summit block, which can feel like fourth class",
+        "Sandy, loose footing on the south ridge",
+        "A false summit south of the true top can confuse route-finding",
+        "Strong wind on the summit block"
+      ],
+      "gain_ft": 3800,
+      "dist_km": 8.05
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 3800, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://stavislost.com/hikes/trail/mount-gould/", "retrieved_at": "2026-12-25", "fact": "3,800 ft net gain" },
+          { "url": "https://www.theoutbound.com/yosemite/hiking/summit-mt-gould", "retrieved_at": "2026-12-25", "fact": "3,750 ft gain" }
+        ] },
+      { "field": "dist_km", "value": 8.05, "method": "agree-2", "level": "locked",
+        "evidence": [
+          { "url": "https://stavislost.com/hikes/trail/mount-gould/", "retrieved_at": "2026-12-25", "fact": "10.2 mi round trip, halved to 5.1 mi one way" },
+          { "url": "https://www.theoutbound.com/yosemite/hiking/summit-mt-gould", "retrieved_at": "2026-12-25", "fact": "9.98 mi round trip, halved to 4.99 mi one way" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://stavislost.com/hikes/trail/mount-gould/",
+        "https://www.theoutbound.com/yosemite/hiking/summit-mt-gould",
+        "https://peaksforfreaks.blogspot.com/2013/06/mt-gould-dragon-peak-east-vidette-mt.html",
+        "https://www.calwild.org/kearsarge-pass-trail/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a conservation-group trail page for Kearsarge Pass gives the best season as roughly June through October, and says Onion Valley Road is snow-closed about November to April. Gain: net climb from a 9,200 ft trailhead to 13,005 ft is about 3,805 ft, so the 3,750 figure is slightly low and 3,800 is a rounded value. Distance and gain are from the Onion Valley trailhead, while the row describes the line as starting at the pass."
+    }
+  },
+  "ca_mount_rixford_south_slope": {
+    "area": "ca_mount_rixford",
+    "set": {
+      "approach": "From the Onion Valley trailhead at the top of the road west of Independence, take the Kearsarge Pass trail about 4.8 miles to the pass. Drop west toward Bullfrog Lake, then leave the trail and head north onto the broad south slopes of the peak.",
+      "descent_text": "Come back down the south slopes the way you went up, taking care on the steeper top section and the loose talus below. Pick up the trail above Bullfrog Lake and climb back over Kearsarge Pass to Onion Valley.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Loose scree and talus on the slopes",
+        "A couple of class 3 moves just below the summit",
+        "Snow can linger near the top and on the approach early in the season",
+        "Afternoon thunderstorms"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.calwild.org/kearsarge-pass-trail/",
+        "https://climber.org/reports/2012/1811.html",
+        "https://cunelson.blogspot.com/2016/05/",
+        "https://peaksforfreaks.blogspot.com/2013/06/mt-gould-dragon-peak-east-vidette-mt.html"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a conservation-group trail page for Kearsarge Pass gives the best season as roughly June through October. Gain and distance skipped: no opened page gave a trailhead-to-summit figure for this line."
+    }
+  },
+  "ca_mount_bago_north_ridge": {
+    "area": "ca_mount_bago",
+    "set": {
+      "overview": "The north ridge of Mount Bago is an off-trail scramble west of Kearsarge Pass in Kings Canyon National Park. From the cirque east of the peak, a wide, tedious chute gains the ridge, which gives easy going to the curving summit crest.",
+      "approach": "Start at the Onion Valley trailhead west of Independence and hike over Kearsarge Pass to the John Muir Trail junction between Bullfrog and Charlotte lakes. Follow the trail briefly toward Charlotte Lake, then strike west through forest into the cirque east of the peak. Pass to the right of the cliffy east face to find the chute.",
+      "descent_text": "Go back along the north ridge and down the chute. Dropping off the summit ridge farther south into the eastern cirque also works, but the sand and talus there are awkward. From the cirque head east to the trail and recross Kearsarge Pass to Onion Valley.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Loose sand and talus in the chute and on the slopes above the cirque",
+        "Rockfall between climbers in the same party on loose ground",
+        "The east face is cliffy; go around it rather than straight up"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.snwburd.com/bob/trip_reports/bago_1.html",
+        "https://peaksforfreaks.blogspot.com/2013/06/mt-gould-dragon-peak-east-vidette-mt.html",
+        "https://www.calwild.org/kearsarge-pass-trail/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a conservation-group trail page for Kearsarge Pass gives the best season as roughly June through October. The one north ridge report went down the south ridge into the eastern cirque and judged the chute better as a descent than an ascent. Gain and distance skipped: published figures found are for the east slope or a multi-peak day."
+    }
+  },
+  "ca_the_golden_bear_tower_polemonium": {
+    "area": "ca_mt_gardiner",
+    "set": {
+      "season": "Jun-Oct",
+      "hazards": [
+        "A tricky overhang guards one of the belays",
+        "The descent follows an exposed fourth-class ridge",
+        "Long, remote approach over two passes"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/112048332/the-golden-bear-tower-polemonium",
+        "https://www.calwild.org/kearsarge-pass-trail/"
+      ],
+      "confidence": "low",
+      "notes": "Season: a conservation-group trail page for Kearsarge Pass (the east approach) gives the best season as roughly June through October; no page gives months for the face itself. Gain skipped: the 1,500 ft on the route page is the length of the climb, not trailhead-to-summit gain. 'Two passes' comes from the row's own approach (Kearsarge and Gardiner)."
+    }
+  },
+  "ca_northeast_buttress_2": {
+    "area": "ca_mount_cotter",
+    "set": {
+      "approach": "From Onion Valley, cross Kearsarge Pass, then Glen Pass, drop to Rae Lakes and go over into Sixty Lake Basin, about 13.5 miles in all. From the basin, work onto the ledges along the right (north) side of the buttress's lower section and follow them, at about fourth class, to a notch on the crest.",
+      "descent_text": "The safest known way off the north summit is to downclimb the buttress the way you came up, then walk back out over Glen and Kearsarge passes. Crossing toward the main summit means loose fifth-class downclimbing, up to about 5.6, into the notch between them.",
+      "season": "Jun-Oct"
+    },
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/114581651/northeast-buttress",
+        "https://www.mountainproject.com/area/114506395/mount-cotter",
+        "https://www.calwild.org/kearsarge-pass-trail/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a conservation-group trail page for Kearsarge Pass gives the best season as roughly June through October; no page gives months for the peak. Gain and distance skipped: only an approach mileage to the basin, nothing to the summit."
+    }
+  },
+  "ca_mt_clarence_king_south_face": {
+    "area": "ca_mt_clarence_king",
+    "set": {
+      "season": "Jun-Oct",
+      "gain_ft": 9169
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 9169, "method": "single-source", "level": "unconfirmed",
+        "evidence": [
+          { "url": "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html", "retrieved_at": "2026-12-25", "fact": "9,169 ft gain, 33.0 mi round trip from Onion Valley" }
+        ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.snwburd.com/bob/emblem/peaks/clarence_king.html",
+        "https://www.calwild.org/kearsarge-pass-trail/"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a conservation-group trail page for Kearsarge Pass gives the best season as roughly June through October. The gain is cumulative over several passes and matches the source of the row's 26.56 km (33 mi round trip); it is probably a round-trip total of climbing, so check it before showing it as one-way gain."
+    }
+  },
+  "ca_south_ridge_via_south_chute": {
+    "area": "ca_dragon_peak",
+    "set": {
+      "season": "Jun-Oct"
+    },
+    "review": {
+      "sources": [
+        "https://www.calwild.org/kearsarge-pass-trail/"
+      ],
+      "confidence": "low",
+      "notes": "Season: a conservation-group trail page for Kearsarge Pass gives the best season as roughly June through October and says Onion Valley Road is snow-closed about November to April. This route leaves from the same trailhead but by the Golden Trout Lakes path; no page gives months for Dragon Peak itself."
+    }
+  },
+  "ca_black_mountain_sierra_standard_route": {
+    "area": "ca_black_mountain_sierra",
+    "set": {
+      "overview": "Black Mountain is a 13,000-foot crest summit west of Independence, climbed from the Baxter Pass side through the cirque it shares with Diamond Peak. The usual line is a class 2 mix of snowfields or scree and talus, with some rougher scrambling along the summit ridge.",
+      "approach": "Take the dirt road past the fish hatchery north of Independence to the Baxter Pass trailhead at about 6,000 feet. Follow the faint, brushy Baxter Pass trail up Oak Creek, with several creek crossings, to the high meadows near 10,800 feet. Leave the trail there and head southwest up the canyon into the cirque between Black Mountain and Diamond Peak.",
+      "descent_text": "Come down from the summit into the cirque by the way you climbed, or by the rocky ridge to the north if the chutes are icy. Return to the meadows and follow the Baxter Pass trail back to the trailhead, watching for the creek crossings.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Swollen creek crossings with slippery logs low on the trail",
+        "Steep snow that can be icy early in the day; carry an axe and crampons when it lies",
+        "Loose scree and rockfall in the chutes",
+        "Brush, stinging nettle and a trail that is easy to lose"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://backcountrysights.com/black-mtn-diamond-peak/",
+        "https://climber.org/reports/1999/413.html",
+        "https://climber.org/reports/2005/1415.html",
+        "https://peaksforfreaks.blogspot.com/2013/04/black-mountain-diamond-peak-mt-mary.html",
+        "https://www.hikingproject.com/trail/7008159"
+      ],
+      "confidence": "medium",
+      "notes": "Season: the Baxter Pass trail page says the trail is typically free of snow June to October. An older bighorn sheep closure (July to mid-December) is reported as lifted around 2010, so it was not written; worth a check. Gain and distance skipped: no page gives a trailhead-to-summit figure for this peak alone."
+    }
+  },
+  "ca_diamond_peak_standard_route": {
+    "area": "ca_diamond_peak",
+    "set": {
+      "overview": "Diamond Peak stands on the Sierra crest beside Black Mountain, west of Independence. The standard way is its class 2 southeast slope from the cirque between the two: loose scree or snow low down, a gentle rock spine, a small plateau and solid rock to the top.",
+      "approach": "From the Baxter Pass trailhead, reached by dirt road past the fish hatchery north of Independence, follow the Baxter Pass trail up Oak Creek to about 10,000 to 11,000 feet. Leave it and go cross-country up the canyon into the bowl between Black Mountain and Diamond Peak, then walk along its north side to the southeast slope.",
+      "descent_text": "Retrace the southeast slope, noting on the way up where you gain the summit plateau, because straying east leads into cliffs. Scree or soft snow takes you down to the bowl, and the canyon and Baxter Pass trail lead back to the trailhead.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Loose scree at about 30 degrees on the southeast slope",
+        "Rockfall from parties higher on the slope",
+        "Cliffs east of the correct descent line",
+        "Creek crossings and a faint, brushy trail on the approach"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://peaksforfreaks.blogspot.com/2013/04/black-mountain-diamond-peak-mt-mary.html",
+        "https://climber.org/reports/2011/1779.html",
+        "https://backcountrysights.com/black-mtn-diamond-peak/",
+        "https://climber.org/reports/1999/413.html",
+        "https://www.hikingproject.com/trail/7008159"
+      ],
+      "confidence": "medium",
+      "notes": "Season: the Baxter Pass trail page says the trail is typically free of snow June to October. Distance skipped: no trailhead-to-summit figure found. The stored gain_ft of 8860 looks high against about 7,100 ft of net climb from the 6,040 ft trailhead; not touched. The 2011 report describes a chute route from the same bowl, used here only for the descent warning."
+    }
+  },
+  "ca_mount_baxter_standard_route": {
+    "area": "ca_mount_baxter",
+    "set": {
+      "overview": "Mount Baxter is a broad 13,000-foot summit on the Sierra crest just north of Baxter Pass. A class 2 way goes over the pass to the saddle shared with Acrodectes Peak and up loose talus on the west ridge to a wide summit plateau, after a very long climb from the desert.",
+      "approach": "The Baxter Pass trailhead is off North Oak Creek Road, reached by Fish Hatchery Road about five miles west of Highway 395 near Independence. The rough, little-maintained trail climbs more than 6,000 feet up Oak Creek to Baxter Pass. Cross the pass, then head north up the talus canyon to the Baxter-Acrodectes saddle and follow the west ridge to the plateau. The high point is on its northwest side.",
+      "descent_text": "Go back down the west ridge to the saddle, drop to the Baxter Lakes side, regain Baxter Pass and follow the trail to the trailhead. Leave time and energy for the climb back up to the pass.",
+      "season": "Jun-Oct",
+      "hazards": [
+        "Loose, unstable talus on the upper slopes",
+        "Fast creek crossings on the approach during snowmelt",
+        "A faint, brushy trail that is easy to lose",
+        "Exposure to wind and cold with no tree cover up high"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mount_Baxter_(California)",
+        "https://climber.org/reports/2005/1403.html",
+        "https://peaksforfreaks.blogspot.com/2014/05/bago-buddy-peak-mt-baxter-acrodectes.html",
+        "https://www.hikingproject.com/trail/7008159",
+        "https://www.snwburd.com/bob/trip_reports/baxter_1.html"
+      ],
+      "confidence": "low",
+      "notes": "Season: the Baxter Pass trail page says the trail is typically free of snow June to October. No page names one 'standard route'; the over-the-pass west ridge was chosen because two reports describe it. A direct southeast-side line to the south ridge also exists from the same trailhead (loose talus). The lead should decide which the row means. Distance skipped: no trailhead-to-summit figure."
+    }
+  }
+}

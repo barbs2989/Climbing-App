@@ -1,137 +1,377 @@
 [
-[
-"ca_owens_peak_indian_wells_canyon",
-"dist_km",
-"two pages give 7 and 5.9 miles round trip"
-],
-[
-"ca_homers_nose_standard_route",
-"gain_ft",
-"one outing's recorder gave 6,500 and 7,306 ft on the same page"
-],
-[
-"ca_north_maggie_mountain_saddle_route_from_long_meadow",
-"season",
-"a campground's opening months, not the peak's or its road's"
-],
-[
-"ca_moses_mountain_standard_route",
-"season",
-"a campground's opening months, not the peak's or its road's"
-],
-[
-"ca_mount_pickering_standard_route",
-"season",
-"one page's months for a different hike from the same trailhead"
-],
-[
-"ca_mount_pickering_standard_route",
-"dist_km",
-"half of one page's round trip, low confidence"
-],
-[
-"ca_mount_newcomb_southwest_slope",
-"season",
-"one page's months for a different hike from the same trailhead"
-],
-[
-"ca_mount_guyot_guyot_pass_route",
-"dist_km",
-"legs added from two pages; another page implies about 15 miles"
-],
-[
-"ca_mount_corcoran_standard_route",
-"season",
-"a generic guide page's midsummer to early fall"
-],
-[
-"ca_the_starlight_dihedral",
-"descent_text",
-"only the walk-off before the last tower is documented"
-],
-[
-"ut_vision_quest",
-"descent_text",
-"the single-rope rappel count rests on one page and another page gives two ropes"
-],
-[
-"ca_mt_harrington_north_ridge",
-"dist_km",
-"the page does not name the trailhead its distance starts from"
-],
-[
-"nh_mt_liberty_franconia_notch_liberty_spring_trail",
-"season",
-"read off month-by-month condition ratings, not a stated season"
-],
-[
-"nh_bondcliff_lincoln_woods_trail_and_bondcliff_trail",
-"season",
-"one page's good months, and condition ratings that disagree for October"
-],
-[
-"ca_mount_lamarck_standard_route",
-"season",
-"no page named in the notes fixes these months"
-],
-[
-"ca_the_stemwinder",
-"gain_ft",
-"one outing's figure, low confidence"
-],
-[
-"ca_the_stemwinder",
-"dist_km",
-"7 miles not said to be one way or round trip"
-],
-[
-"ca_mount_silliman_south_slope_from_silliman_lake",
-"gain_ft",
-"both figures are whole-outing totals"
-],
-[
-"ca_dancing_deer_direct",
-"season",
-"the weeks one page planned a trip for, not a season"
-],
-[
-"ca_atop_the_northwest_ridge",
-"season",
-"the approach trail's months, refused for this route in round 4 too"
-],
-[
-"ca_red_kaweah_west_face",
-"season",
-"assumes a trailhead the row's own approach does not use"
-],
-[
-"ca_red_kaweah_west_face",
-"dist_km",
-"from a trailhead the row's own approach does not use; the page does not name the line"
-],
-[
-"ca_milestone_mountain_standard_route",
-"dist_km",
-"legs added up from one page"
-],
-[
-"ca_kearsarge_peak_standard_route",
-"overview",
-"the line rests on one 1997 trip write-up"
-],
-[
-"ca_kearsarge_peak_standard_route",
-"approach",
-"the line rests on one 1997 trip write-up"
-],
-[
-"ca_kearsarge_peak_standard_route",
-"descent_text",
-"the line rests on one 1997 trip write-up"
-],
-[
-"ca_kearsarge_peak_standard_route",
-"hazards",
-"the line rests on one 1997 trip write-up"
-]
+ [
+  "ca_owens_peak_indian_wells_canyon",
+  "dist_km",
+  "two pages give 7 and 5.9 miles round trip"
+ ],
+ [
+  "ca_homers_nose_standard_route",
+  "gain_ft",
+  "one outing's recorder gave 6,500 and 7,306 ft on the same page"
+ ],
+ [
+  "ca_north_maggie_mountain_saddle_route_from_long_meadow",
+  "season",
+  "a campground's opening months, not the peak's or its road's"
+ ],
+ [
+  "ca_moses_mountain_standard_route",
+  "season",
+  "a campground's opening months, not the peak's or its road's"
+ ],
+ [
+  "ca_mount_pickering_standard_route",
+  "season",
+  "one page's months for a different hike from the same trailhead"
+ ],
+ [
+  "ca_mount_pickering_standard_route",
+  "dist_km",
+  "half of one page's round trip, low confidence"
+ ],
+ [
+  "ca_mount_newcomb_southwest_slope",
+  "season",
+  "one page's months for a different hike from the same trailhead"
+ ],
+ [
+  "ca_mount_guyot_guyot_pass_route",
+  "dist_km",
+  "legs added from two pages; another page implies about 15 miles"
+ ],
+ [
+  "ca_mount_corcoran_standard_route",
+  "season",
+  "a generic guide page's midsummer to early fall"
+ ],
+ [
+  "ca_the_starlight_dihedral",
+  "descent_text",
+  "only the walk-off before the last tower is documented"
+ ],
+ [
+  "ut_vision_quest",
+  "descent_text",
+  "the single-rope rappel count rests on one page and another page gives two ropes"
+ ],
+ [
+  "ca_mt_harrington_north_ridge",
+  "dist_km",
+  "the page does not name the trailhead its distance starts from"
+ ],
+ [
+  "nh_mt_liberty_franconia_notch_liberty_spring_trail",
+  "season",
+  "read off month-by-month condition ratings, not a stated season"
+ ],
+ [
+  "nh_bondcliff_lincoln_woods_trail_and_bondcliff_trail",
+  "season",
+  "one page's good months, and condition ratings that disagree for October"
+ ],
+ [
+  "ca_mount_lamarck_standard_route",
+  "season",
+  "no page named in the notes fixes these months"
+ ],
+ [
+  "ca_the_stemwinder",
+  "gain_ft",
+  "one outing's figure, low confidence"
+ ],
+ [
+  "ca_the_stemwinder",
+  "dist_km",
+  "7 miles not said to be one way or round trip"
+ ],
+ [
+  "ca_mount_silliman_south_slope_from_silliman_lake",
+  "gain_ft",
+  "both figures are whole-outing totals"
+ ],
+ [
+  "ca_dancing_deer_direct",
+  "season",
+  "the weeks one page planned a trip for, not a season"
+ ],
+ [
+  "ca_atop_the_northwest_ridge",
+  "season",
+  "the approach trail's months, refused for this route in round 4 too"
+ ],
+ [
+  "ca_red_kaweah_west_face",
+  "season",
+  "assumes a trailhead the row's own approach does not use"
+ ],
+ [
+  "ca_red_kaweah_west_face",
+  "dist_km",
+  "from a trailhead the row's own approach does not use; the page does not name the line"
+ ],
+ [
+  "ca_milestone_mountain_standard_route",
+  "dist_km",
+  "legs added up from one page"
+ ],
+ [
+  "ca_kearsarge_peak_standard_route",
+  "overview",
+  "the line rests on one 1997 trip write-up"
+ ],
+ [
+  "ca_kearsarge_peak_standard_route",
+  "approach",
+  "the line rests on one 1997 trip write-up"
+ ],
+ [
+  "ca_kearsarge_peak_standard_route",
+  "descent_text",
+  "the line rests on one 1997 trip write-up"
+ ],
+ [
+  "ca_kearsarge_peak_standard_route",
+  "hazards",
+  "the line rests on one 1997 trip write-up"
+ ],
+ [
+  "ca_mount_genevra_standard_route",
+  "approach",
+  "the pages do not say which line is the row's, and the one chosen is harder than its grade"
+ ],
+ [
+  "ca_mount_genevra_standard_route",
+  "descent_text",
+  "the pages do not say which line is the row's, and the one chosen is harder than its grade"
+ ],
+ [
+  "ca_mount_genevra_standard_route",
+  "hazards",
+  "the pages do not say which line is the row's, and the one chosen is harder than its grade"
+ ],
+ [
+  "ca_mt_clarence_king_south_face",
+  "gain_ft",
+  "a round trip's cumulative climbing over several passes, not trailhead to summit"
+ ],
+ [
+  "ca_the_golden_bear_tower_polemonium",
+  "season",
+  "low confidence: no page gives months for the face"
+ ],
+ [
+  "ca_the_golden_bear_tower_polemonium",
+  "hazards",
+  "low confidence, partly from the row's own text"
+ ],
+ [
+  "ca_south_ridge_via_south_chute",
+  "season",
+  "the neighbouring trail's months, from another path out of the trailhead"
+ ],
+ [
+  "ca_mount_baxter_standard_route",
+  "overview",
+  "no page says which line is the standard one; the agent chose"
+ ],
+ [
+  "ca_mount_baxter_standard_route",
+  "approach",
+  "no page says which line is the standard one; the agent chose"
+ ],
+ [
+  "ca_mount_baxter_standard_route",
+  "descent_text",
+  "no page says which line is the standard one; the agent chose"
+ ],
+ [
+  "ca_mount_baxter_standard_route",
+  "hazards",
+  "no page says which line is the standard one; the agent chose"
+ ],
+ [
+  "ca_colosseum_mountain_standard_route",
+  "gain_ft",
+  "one day-hiker's running estimates"
+ ],
+ [
+  "ca_colosseum_mountain_standard_route",
+  "dist_km",
+  "one day-hiker's running estimate"
+ ],
+ [
+  "ca_mount_perkins_west_slope",
+  "overview",
+  "no page opened describes this line; assembled from pages about the trail"
+ ],
+ [
+  "ca_mount_perkins_west_slope",
+  "approach",
+  "no page opened describes this line; assembled from pages about the trail"
+ ],
+ [
+  "ca_mount_perkins_west_slope",
+  "descent_text",
+  "no page opened describes this line; assembled from pages about the trail"
+ ],
+ [
+  "ca_mount_perkins_west_slope",
+  "hazards",
+  "no page opened describes this line; assembled from pages about the trail"
+ ],
+ [
+  "ca_pyramid_peak_south_standard_route",
+  "overview",
+  "pages disagree on which line is standard; the agent chose"
+ ],
+ [
+  "ca_pyramid_peak_south_standard_route",
+  "approach",
+  "pages disagree on which line is standard; the agent chose"
+ ],
+ [
+  "ca_pyramid_peak_south_standard_route",
+  "descent_text",
+  "pages disagree on which line is standard; the agent chose"
+ ],
+ [
+  "ca_pyramid_peak_south_standard_route",
+  "hazards",
+  "pages disagree on which line is standard; the agent chose"
+ ],
+ [
+  "ca_mount_pinchot_east_ridge_from_armstrong_canyon",
+  "season",
+  "months from a generic peak-guide site, not a trailhead or route page"
+ ],
+ [
+  "ca_striped_mountain_standard_route",
+  "season",
+  "months from a generic peak-guide site, not a trailhead or route page"
+ ],
+ [
+  "ca_goodale_mountain_west_side_from_taboose_pass",
+  "season",
+  "months from a generic peak-guide site, not a trailhead or route page"
+ ],
+ [
+  "ca_state_peak_standard_route",
+  "dist_km",
+  "row names no approach or trailhead to hang the figure on"
+ ],
+ [
+  "ca_kennedy_mountain_standard_route",
+  "season",
+  "road opening window only, low confidence"
+ ],
+ [
+  "ca_three_sisters_standard_route",
+  "season",
+  "months from a wilderness-wide guide, not this trail"
+ ],
+ [
+  "ca_st_jeans_couloir",
+  "dist_km",
+  "summed from two legs of one outing"
+ ],
+ [
+  "ca_mount_tinemaha_south_slope_from_red_lake",
+  "gain_ft",
+  "summed from one outing"
+ ],
+ [
+  "ca_mount_tinemaha_south_slope_from_red_lake",
+  "dist_km",
+  "summed from two legs of one outing"
+ ],
+ [
+  "ca_mount_prater_standard_route",
+  "season",
+  "months are for the neighbouring peak on a general guide page"
+ ],
+ [
+  "ca_the_thumb_southeast_slope_from_birch_lake",
+  "gain_ft",
+  "summed from two legs"
+ ],
+ [
+  "ca_the_thumb_southeast_slope_from_birch_lake",
+  "dist_km",
+  "summed from two legs"
+ ],
+ [
+  "ca_north_northeast_ridge",
+  "dist_km",
+  "low confidence, the page contradicts itself"
+ ],
+ [
+  "ca_observation_peak_standard_route",
+  "approach",
+  "low confidence: pages describe the east ridge, row is the south slopes"
+ ],
+ [
+  "ca_observation_peak_standard_route",
+  "hazards",
+  "low confidence: two of the hazards belong to another line"
+ ],
+ [
+  "ca_observation_peak_standard_route",
+  "season",
+  "low confidence batch entry"
+ ],
+ [
+  "ca_giraud_peak_standard_route",
+  "dist_km",
+  "figure is from a day on a different ridge"
+ ],
+ [
+  "ca_devils_crag_1_standard_route",
+  "dist_km",
+  "halved from a rough round-trip figure"
+ ],
+ [
+  "ca_black_giant_west_slope_from_black_giant_pass",
+  "season",
+  "months from a weather-forecast site peak page, not a trailhead or route page"
+ ],
+ [
+  "ca_swiss_arete",
+  "gain_ft",
+  "summed from two legs; a second page disagrees"
+ ],
+ [
+  "ca_north_palisade_clyde_couloir",
+  "season",
+  "months from a weather-forecast site peak page, not a trailhead or route page"
+ ],
+ [
+  "ca_southwest_buttress_2",
+  "season",
+  "guide service trip dates, not a stated season"
+ ],
+ [
+  "ca_mt_winchell_silver_linings_arete",
+  "season",
+  "months from a weather-forecast site peak page, not a trailhead or route page"
+ ],
+ [
+  "ca_mt_agassiz_standard_route",
+  "season",
+  "months from a weather-forecast site peak page, not a trailhead or route page"
+ ],
+ [
+  "ca_mt_agassiz_standard_route",
+  "hazards",
+  "low confidence: pages and the row describe different lines"
+ ],
+ [
+  "ca_west_chute",
+  "gain_ft",
+  "figure is only the net rise"
+ ],
+ [
+  "ca_south_east_slope_2",
+  "season",
+  "months from a weather-forecast site peak page, not a trailhead or route page"
+ ]
 ]

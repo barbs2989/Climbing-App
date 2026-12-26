@@ -1,0 +1,228 @@
+{
+  "ca_state_peak_standard_route": {
+    "area": "ca_state_peak",
+    "set": { "dist_km": 32.19 },
+    "ledger": [
+      { "field": "dist_km", "value": 32.19, "method": "agree-2", "level": "locked", "evidence": [
+        { "url": "https://pantilat.wordpress.com/2017/09/27/state-peak/", "retrieved_at": "2026-12-25", "fact": "about 20-21 mi one way from Road's End by the Granite Pass trail" },
+        { "url": "https://www.snwburd.com/bob/trip_reports/state_1.html", "retrieved_at": "2026-12-25", "fact": "about 40 mi round trip from Roads End (20 mi one way)" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://pantilat.wordpress.com/2017/09/27/state-peak/",
+        "https://www.snwburd.com/bob/trip_reports/state_1.html",
+        "https://climber.org/reports/1996/158.html",
+        "http://sierrapeaks.org/archives/sps00038.htm",
+        "http://sierrapeaks.org/archives/sps00159.htm"
+      ],
+      "confidence": "medium",
+      "notes": "Prose and hazards skipped: cannot tell which line 'Standard route' means. The Sierra Peaks Section write-ups differ (1989: from Grouse Lake over the Goat Crest, west and southwest ridges; 1990: from State Lakes, northwest chute, class 3 at the start). A 1996 non-SPS report used a class 2 southwest chute. Distance is for the Road's End, Granite Pass, State Lakes trail approach. Gain skipped: only round-trip effort totals. Season skipped: only the Cedar Grove road months were found, which would overstate the season of a 12,620 ft peak with snowy passes."
+    }
+  },
+  "ca_goat_mountain_via_grouse_lake_and_northwest_ridge": {
+    "area": "ca_goat_mountain",
+    "set": {
+      "descent_text": "Go back down the northwest ridge to the saddle toward Munger Peak and drop to Grouse Lake, taking care on the loose sand and talus of the upper slopes. Pass the lake on its east side, then pick up the use path back to the Copper Creek Trail and follow it down to Road's End. It is downhill nearly all the way, but it is a long way, and the lower switchbacks can be very hot.",
+      "gain_ft": 7338,
+      "season": "Jun-Oct"
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 7338, "method": "agree-2", "level": "locked", "evidence": [
+        { "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/california/goat-mountain-via-copper-creek-trail-3l6om035ezw4", "retrieved_at": "2026-12-25", "fact": "7,338 ft gain" },
+        { "url": "https://pantilat.wordpress.com/2014/07/17/goat-mountain/", "retrieved_at": "2026-12-25", "fact": "about 7,000 ft in about 11 mi from Road's End" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.onxmaps.com/backcountry/trails/hiking/us/california/goat-mountain-via-copper-creek-trail-3l6om035ezw4",
+        "https://pantilat.wordpress.com/2014/07/17/goat-mountain/",
+        "http://sierrapeaks.org/archives/sps01821.htm"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a map publisher's route page for this peak by Copper Creek says late June through October is best once the trail is clear of snow. Descent reverses the row's own line."
+    }
+  },
+  "ca_kennedy_mountain_standard_route": {
+    "area": "ca_kennedy_mountain",
+    "set": { "season": "May-Oct" },
+    "review": {
+      "sources": [
+        "https://www.nps.gov/seki/planyourvisit/road-conditions.htm",
+        "https://themtsarecalling.com/kennedy/"
+      ],
+      "confidence": "low",
+      "notes": "Season: fixed by the park service road page for the trailhead road (Highway 180 to Road's End), which says it typically closes in early to mid-November and reopens in late April or early May. Window stops at October, inside that. A trip blog calls the peak a good early-season climb but names no months. This is a road window, not a snow-free one; drop it if that is too loose."
+    }
+  },
+  "ca_mount_harrington_aerie_arete": {
+    "area": "ca_mount_harrington",
+    "set": {
+      "approach": "Start at the Deer Cove trailhead off Highway 180 near Cedar Grove, or at the Lewis Creek trailhead about 1.5 miles away. The Deer Cove Trail climbs a sunny slope to Wildman Meadow at about 4.5 miles and passes the Frypan Meadow side trail just short of 7 miles. Beyond, the path is faint and steep on the way to Grizzly Lakes, at roughly 9.5 miles. Leave the trail above the lakes and go cross-country up the drainage and over granite slabs to the East Face, where the arete rises on the left.",
+      "descent_text": "From the summit, take the North Ridge, an exposed class 3 scramble with cliffs on both sides, to the notch and saddle north of the top. Drop from there into the valley east of the peak, then work back to Grizzly Lakes and follow the trail past Frypan Meadow to the trailhead.",
+      "hazards": [
+        "Short band of poor rock about two thirds of the way up the arete",
+        "Exposed class 3 scrambling on the North Ridge descent",
+        "Faint, steep trail with downed trees above Frypan Meadow",
+        "Hot, exposed lower Deer Cove Trail with little water",
+        "Afternoon thunderstorms and lightning in summer"
+      ]
+    },
+    "review": {
+      "sources": [
+        "https://pantilat.wordpress.com/2017/10/06/mount-harrington/",
+        "https://www.hikingproject.com/trail/7093433/deer-cove-trail-30e01",
+        "https://climber.org/reports/1995/42.html",
+        "https://climber.org/reports/2006/1517.html",
+        "https://climber.org/TripReports/1998/348.html",
+        "https://www.mountainproject.com/area/114964357/mount-harrington"
+      ],
+      "confidence": "medium",
+      "notes": "Approach and descent are the peak's usual ones; no opened page gives an Aerie Arete specific approach or descent. The loose-rock hazard comes from the row's own overview. Gain and distance skipped: pages give figures only to Grizzly Lakes, not the summit. Season skipped: no page names months."
+    }
+  },
+  "ca_tehipite_dome_there_and_back_again": {
+    "area": "ca_tehipite_dome",
+    "set": {
+      "approach": "Start at the Rancheria trailhead a few miles past Wishon Reservoir. Follow the trail past Crown Valley at about 6 miles and across Crown Creek at about 9 miles into Kings Canyon National Park. Leave the trail near Point 7877 and go cross-country over loose dirt and through brush to the north ridge, then scramble to the summit. The climb starts at a one-bolt anchor on the Main Ledge, far down the face, which is reached by rappelling from the top.",
+      "descent_text": "The route finishes on the summit. Reverse the scramble down the north side, including an exposed class 3 slab move with harder ledges close by, then retrace the cross-country line to the trail and follow it back over Crown Creek to the Rancheria trailhead. Much of the climbing back up to Crown Valley comes on the way out.",
+      "dist_km": 22.53,
+      "hazards": [
+        "Very poor rock in the first few feet of pitch 1",
+        "Pitch 3 is run out in places",
+        "Exposed slab move on the summit scramble",
+        "Crown Creek can be dangerous or impassable in high water",
+        "Long, hot, brushy walk with little water"
+      ]
+    },
+    "ledger": [
+      { "field": "dist_km", "value": 22.53, "method": "agree-2", "level": "locked", "evidence": [
+        { "url": "https://drdirtbag.com/2019/11/11/tehipite-dome/", "retrieved_at": "2026-12-25", "fact": "14 mi north approach from Rancheria trailhead" },
+        { "url": "https://themtsarecalling.com/tehipite-dome/", "retrieved_at": "2026-12-25", "fact": "26.3 mi round trip from a shortcut trailhead saving about 1 mi each way (about 14 mi one way from Rancheria)" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://www.mountainproject.com/route/200436995/there-and-back-again",
+        "https://www.mountainproject.com/area/107880765/tehipite-dome",
+        "https://themtsarecalling.com/tehipite-dome/",
+        "https://drdirtbag.com/2019/11/11/tehipite-dome/",
+        "https://www.hikingproject.com/trail/7050135/tehipite-valley",
+        "https://climber.org/reports/2006/1581.html"
+      ],
+      "confidence": "medium",
+      "notes": "The route page lists rappels down the line to reach the start and requires two 70 m ropes. Lengths and rope count are left out of the text because of the one-rope rule; the owner may want to look at this row. The Crown Creek high-water danger was seen for this area in search results from another route page and forum posts; the opened pages say early-season crossings are tricky. Gain skipped: only a two-way cumulative 8,100 ft. Season skipped."
+    }
+  },
+  "ca_spanish_mountain_north_ridge": {
+    "area": "ca_spanish_mountain",
+    "set": {
+      "overview": "Spanish Mountain is a 10,051-foot summit above the Kings River, reached here by a long forest trail and a short finish from the north. A faint trail leads past Statham Meadow and the Spanish Lake area, then a use path climbs a gully to a saddle just north of the Geraldine Lakes. From the saddle the ridge is an easy class 1 walk, so the length of the day and the route-finding are the real work.",
+      "approach": "Drive past Wishon Dam to the Crown Valley trailhead on Forest Road 11S07. Walk about 0.7 miles of the Crown Valley Trail and bear right toward Statham Meadow. About 2.9 miles farther, turn left uphill toward Spanish Lake. East of the lake, at a junction between two small lakes near 8,600 feet, follow a use trail east and then south up a gully to the saddle north of the Geraldine Lakes, where the ridge walk begins.",
+      "descent_text": "Walk back down the ridge to the saddle north of the Geraldine Lakes, descend the gully on the use trail to the lake junction, and retrace the trail past Statham Meadow to the trailhead. Watch the junctions on the way out, since the tread fades in places.",
+      "gain_ft": 3500,
+      "dist_km": 14.48,
+      "hazards": [
+        "Faint trail and easily missed junctions around Statham Meadow",
+        "Many fallen trees across the trail",
+        "Cold, fast creek crossings in early season",
+        "Bears and mosquitoes around unattended packs and camps"
+      ]
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 3500, "method": "single-source", "level": "unconfirmed", "evidence": [
+        { "url": "http://sierrapeaks.org/archives/sps00086.htm", "retrieved_at": "2026-12-25", "fact": "3,500 ft gain by the Statham Meadow trail from the roadhead" } ] },
+      { "field": "dist_km", "value": 14.48, "method": "single-source", "level": "unconfirmed", "evidence": [
+        { "url": "http://sierrapeaks.org/archives/sps00086.htm", "retrieved_at": "2026-12-25", "fact": "18 mi round trip (9 mi one way)" } ] }
+    ],
+    "review": {
+      "sources": [
+        "http://sierrapeaks.org/archives/sps00086.htm",
+        "http://sierrapeaks.org/archives/sps00099.htm",
+        "http://sierrapeaks.org/archives/sps00204.htm",
+        "https://climber.org/reports/2006/1581.html",
+        "https://www.pathfinderwest.com/post/spanish-lake-spanish-mountain-john-muir-wilderness",
+        "https://monarchwilderness.wordpress.com/pre-made-trips/2-to-3-days/obelisk/"
+      ],
+      "confidence": "medium",
+      "notes": "The line used is the one in the 1993 and 1995 Sierra Peaks Section write-ups and a 2006 report (saddle north of Geraldine Lakes). A 1996 SPS trip used Rodgers Ridge instead. Season skipped: the forest trailhead page refused the read and no other opened page names months."
+    }
+  },
+  "ca_three_sisters_standard_route": {
+    "area": "ca_three_sisters",
+    "set": {
+      "overview": "Three Sisters is the high point of the Dinkey Lakes Wilderness, a 10,612-foot granite group west of Courtright Reservoir. The usual way goes by trail to Cliff Lake and then cross-country along easy ridges toward the peak. Most of it is class 1 walking, with the last several hundred feet steeper and more of a scramble. The summit register is on the southernmost and highest of the three.",
+      "approach": "From Shaver Lake, take Dinkey Creek Road and McKinley Grove Road to the Courtright Reservoir road, then drive up the west shore past Trapper Springs campground to the Cliff Lake trailhead at the road's end, about 8,400 feet. Follow the trail along the reservoir and on to Cliff Lake. Cross the outlet stream and leave the trail, taking the connecting ridges toward the peak.",
+      "descent_text": "Come down from the summit block by the line you climbed, follow the ridges back to Cliff Lake, and take the trail to the Courtright trailhead. Pick up the lake carefully, because the cross-country stretch has no tread and the stream forks can be confusing.",
+      "gain_ft": 2500,
+      "dist_km": 9.66,
+      "season": "Jun-Oct",
+      "hazards": [
+        "Route-finding at the stream forks and on the cross-country ridges",
+        "Cold, high stream crossings in spring",
+        "Steeper scrambling on the final several hundred feet",
+        "Heavy mosquitoes in early summer"
+      ]
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 2500, "method": "single-source", "level": "unconfirmed", "evidence": [
+        { "url": "http://sierrapeaks.org/archives/sps00204.htm", "retrieved_at": "2026-12-25", "fact": "about 2,500 ft gain from near Trapper Springs" },
+        { "url": "http://sierrapeaks.org/archives/sps00086.htm", "retrieved_at": "2026-12-25", "fact": "about 2,500 ft gain" } ] },
+      { "field": "dist_km", "value": 9.66, "method": "single-source", "level": "unconfirmed", "evidence": [
+        { "url": "http://sierrapeaks.org/archives/sps00204.htm", "retrieved_at": "2026-12-25", "fact": "about 12 mi total (6 mi one way)" } ] }
+    ],
+    "review": {
+      "sources": [
+        "http://sierrapeaks.org/archives/sps00550.htm",
+        "http://sierrapeaks.org/archives/sps00086.htm",
+        "http://sierrapeaks.org/archives/sps00099.htm",
+        "http://sierrapeaks.org/archives/sps00204.htm",
+        "https://climber.org/DrivingDirections/DinkeyCreek.html",
+        "https://www.pathfinderwest.com/post/spanish-lake-spanish-mountain-john-muir-wilderness",
+        "https://thehikingviking.tumblr.com/ThreeSistersDogtooth",
+        "https://www.komoot.com/guide/2446711/hiking-in-dinkey-lakes-wilderness"
+      ],
+      "confidence": "medium",
+      "notes": "The line used is the Courtright and Cliff Lake approach that all the Sierra Peaks Section write-ups share. They differ on the finish (east face in 1997, southwest side in 1996), so the text does not name a face. Season: a map publisher's guide to the Dinkey Lakes Wilderness gives mid-June through late October as the ideal hiking season. Both gain reports are on one site, so unconfirmed. A 1993 SPS report gives 15 mi round trip against 12 in 1996."
+    }
+  },
+  "ca_st_jeans_couloir": {
+    "area": "ca_split_mountain",
+    "set": { "dist_km": 11.33, "season": "Apr-Jun" },
+    "ledger": [
+      { "field": "dist_km", "value": 11.33, "method": "single-source", "level": "unconfirmed", "evidence": [
+        { "url": "https://hikingwithtj.com/split-mountain-mount-prater-and-mount-tinemaha-05-06-2022-05-08-2022/", "retrieved_at": "2026-12-25", "fact": "4.64 mi trailhead to Red Lake plus 2.4 mi camp to Split summit by the St Jean couloir" },
+        { "url": "https://summitborn.com/split-mountain-guide/", "retrieved_at": "2026-12-25", "fact": "about 13-14 mi round trip, marked by the page as an estimate" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://hikingwithtj.com/split-mountain-mount-prater-and-mount-tinemaha-05-06-2022-05-08-2022/",
+        "https://summitborn.com/split-mountain-guide/",
+        "https://unofficialnomad.wordpress.com/2013/05/23/split-mountain-st-jean-couloir/",
+        "https://www.onxmaps.com/backcountry/trails/hiking/us/california/split-mountain-red-lake-north-slope-gd6ge4m5lzo9"
+      ],
+      "confidence": "medium",
+      "notes": "Season: a Split Mountain guide page says spring brings the couloirs, St. Jean among them, into condition from late April into June in good years. LEAD: a map publisher's page says the Red Lake trail and trailhead are closed by a Forest Order (Rock Fire area closure) through 2026-12-31; check before relying on the row's approach."
+    }
+  },
+  "ca_mount_tinemaha_south_slope_from_red_lake": {
+    "area": "ca_mount_tinemaha",
+    "set": {
+      "descent_text": "Return down the south side into the bowl and back to Red Lake, then follow the steep trail to the trailhead. The talus is small and loose in places and tiring to descend. If snow is still in the upper bowl, keep the ice axe and crampons out for the chute and allow time for the boulder field below it.",
+      "gain_ft": 6014,
+      "dist_km": 9.88
+    },
+    "ledger": [
+      { "field": "gain_ft", "value": 6014, "method": "single-source", "level": "unconfirmed", "evidence": [
+        { "url": "https://hikingwithtj.com/split-mountain-mount-prater-and-mount-tinemaha-05-06-2022-05-08-2022/", "retrieved_at": "2026-12-25", "fact": "3,973 ft trailhead to Red Lake plus 2,041 ft on the Tinemaha day from camp (sum)" } ] },
+      { "field": "dist_km", "value": 9.88, "method": "single-source", "level": "unconfirmed", "evidence": [
+        { "url": "https://hikingwithtj.com/split-mountain-mount-prater-and-mount-tinemaha-05-06-2022-05-08-2022/", "retrieved_at": "2026-12-25", "fact": "4.64 mi to Red Lake plus 1.5 mi camp to Tinemaha summit" } ] }
+    ],
+    "review": {
+      "sources": [
+        "https://hikingwithtj.com/split-mountain-mount-prater-and-mount-tinemaha-05-06-2022-05-08-2022/",
+        "https://climber.org/TripReports/1999/542.html",
+        "http://sierrapeaks.org/archives/sps00119.htm"
+      ],
+      "confidence": "medium",
+      "notes": "Gain is a sum from one outing and may include a little climbing on the walk out. Season skipped: no page gives months for Tinemaha or this trail's use for it. LEAD: the Red Lake trailhead was reported closed by a Forest Order (Rock Fire) through 2026-12-31."
+    }
+  }
+}

@@ -13,6 +13,10 @@ const SET = {
 };
 // rewordings: [from, to] pairs, for a sentence the copied-text check refused
 const SUB = {
+  ca_glacier_ridge_standard_route: { descent_text: [["drops west over talus, sand and steeper Class 3 slabs to the Elizabeth Pass trail", "drops west to the Elizabeth Pass trail, over sand and talus first and then steeper slabs with Class 3 steps"]] },
+  ca_university_peak_standard_route: { approach: [["past Gilbert Lake to the foot of Flower Lake. Cross the creek and take", "past Gilbert Lake as far as the outlet end of Flower Lake. Step over the creek there and take"]] },
+  ca_mount_rixford_south_slope: { hazards: [["A couple of class 3 moves just below the summit", "Two or so Class 3 moves right under the summit"]] },
+  ca_black_mountain_sierra_standard_route: { approach: [["into the cirque between Black Mountain and Diamond Peak", "into the cirque that Black Mountain shares with Diamond Peak"]] },
   ca_north_buttress_2: { approach: [["take the Bishop Pass trail about 2.5 miles to the inlet of Long Lake", "take the Bishop Pass trail to where the creek enters Long Lake, about 2.5 miles"]] },
   nh_bondcliff_lincoln_woods_trail_and_bondcliff_trail: { approach: [["Cross the suspension bridge over the East Branch of the Pemigewasset and follow", "Cross the East Branch of the Pemigewasset on the suspension bridge and follow"]] },
   ut_stolen_chimney: { approach: [["Turn left onto a cairned climbers' path up the gully between Ancient Art and Cottontail, which leads", "Turn left onto a cairned climbers' path. It climbs the gully that separates Ancient Art from Cottontail and leads"]] },
