@@ -140,7 +140,7 @@ room for side-panel ads later. The phone app keeps its own look.
     shows on the Messages icon, unfinished climbs inside Logbook. It keeps the name *Primary*. It replaced the
     fixed left sidebar, which held the tabs, then *Your crews* and *Your groups* (they moved to the rail, and left it 2026-11-18).
     Profile is the avatar, not a tab. No site links: those are the footer's.
-  - The **page column**, and at **1280px and wider** a 300px **right rail** (`WideRail`): *Coming up*
+  - The **page column**, and at **1280px and wider** a 300px **right rail** (`WideRail`): two open sections, each a small label, its rows and a thin rule under it, not boxes (owner, 2026-12-25, approved from a mockup: the filled boxes sat beside pages whose lists are open rows). *Coming up*
     (agreed crew days); *Alerts*, which starts **open on the newest three** (owner 2026-11-04; it started
     collapsed from 2026-10-23, and a bare *ALERTS ›* header on every page read as empty) under its header
     (*Alerts · N new*; an amber dot when something waits on you, blue when only notifications are unread), with
