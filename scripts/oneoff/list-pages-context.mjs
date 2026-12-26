@@ -5,7 +5,7 @@ import fs from "node:fs";
 import { SUPABASE_URL, headers, requireServiceKey } from "../lib/supabase-env.mjs";
 const [, , pagesPath, outDir] = process.argv;
 const per = process.argv.includes("--per") ? Number(process.argv[process.argv.indexOf("--per") + 1]) : 12;
-const ORDER = ["co14", "ca14", "cascade", "adk46", "fifty", "co_cent", "desert", "sps", "bulgers"];
+const ORDER = (process.argv.includes("--lists") ? process.argv[process.argv.indexOf("--lists") + 1].split(",") : ["co14", "ca14", "cascade", "adk46", "fifty", "co_cent", "desert", "sps", "bulgers", "id12", "ne4k"]);
 const FILL = new Set(["description", "approach", "descent", "season", "hazards", "gain", "distance"]);
 const pages = JSON.parse(fs.readFileSync(pagesPath, "utf8"));
 const seen = new Set();

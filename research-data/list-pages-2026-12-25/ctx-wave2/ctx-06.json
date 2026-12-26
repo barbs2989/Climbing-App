@@ -1,0 +1,886 @@
+[
+ {
+  "list": "co_cent",
+  "peak": "Cronin Peak",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "co_cronin_peak_north_ridge",
+   "area_id": "co_cronin_peak",
+   "name": "North Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A Class 2 walk to the 13,872-foot summit of Cronin Peak at the southern end of the Sawatch Range, reached by way of the Baldwin Creek drainage above Alpine. The day is mostly tundra and then talus and rubble, ending on the rocky crest of the north ridge. The loose rock near the top makes the final stretch harder than ordinary Class 2 walking, and the route is a stiff uphill grind with moderate route-finding.",
+   "description": "Long ridge hike at the southern end of the Sawatch, started from the Baldwin Creek area.",
+   "approach": "Drive Chalk Creek Drive west to Alpine and turn up the Baldwin Creek road, which needs a high-clearance four-wheel-drive vehicle; the lower trailhead sits near 9,540 feet and has little parking. The road climbs about three miles to a junction near 10,870 feet where the climbing walk begins. Cross Baldwin Creek and follow the side road up to treeline near 12,000 feet, then angle west through the forest to a clearing above the East Fork, losing about 300 feet. Cross the creek and willows, head up the drainage, then climb tundra westward to the last trees, traverse a bench south and reach a minor ridge that leads up to the north ridge near 13,400 feet.",
+   "descent_text": "Reverse the route: follow the north ridge back down to the minor ridge near 13,400 feet, drop the tundra bench to the creek, cross the willows and clearing, and climb the short rise back to the treeline road before walking down to the junction and the vehicle.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose rock and rubble on the upper north ridge",
+    "Willows and a creek crossing in the East Fork drainage",
+    "Rough high-clearance road to the trailhead",
+    "Moderate route-finding through forest and tundra benches"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 38.6553,
+    "lng": -106.2833,
+    "name": "Cronin Peak",
+    "elevation_ft": 13872
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Mount Buckskin",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "co_mount_buckskin_northeast_slope",
+   "area_id": "co_mount_buckskin",
+   "name": "Northeast Slope",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A short Class 2 climb of Mount Buckskin from Kite Lake in the Mosquito Range, mostly tundra that gives way to talus and scree near the ridge. The northeast slope steepens through the middle section before easing, and a gentle ridge walk leads to the true summit, the southeast one of two tops. It is a common half day, and is often paired with its neighbors in the same basin.",
+   "description": "Short, easy tundra climb from Kite Lake; commonly done with the Decalibron group.",
+   "approach": "From Alma, follow the Kite Lake road about six miles on graded gravel; the last mile is rough and higher clearance helps, and there is a parking fee at the lake lot. From the trailhead near 12,000 feet, take the Lake Emma trail west for roughly 0.4 mile into the basin. Around 12,200 to 12,300 feet leave the trail to the south, cross Buckskin Creek while avoiding the willows, and start up the northeast slope.",
+   "descent_text": "Return the way you came: drop back along the summit ridge and down the northeast slope to the creek crossing, then rejoin the Lake Emma trail to the Kite Lake lot. Tying in Mount Democrat is possible but its descent is the harder part of that link.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose rock and scree on the northeast slope and ridge",
+    "Steep section between about 12,500 and 12,700 feet",
+    "Willows and stream crossings in the basin",
+    "Rough last mile of the access road"
+   ],
+   "gain_ft": 1900,
+   "dist_km": 2.49,
+   "high_point_ft": 13865,
+   "waypoints": [
+    {
+     "name": "Kite Lake",
+     "type": "Trailhead",
+     "elev": 12000,
+     "distMi": 0
+    },
+    {
+     "name": "Mount Buckskin",
+     "type": "Summit",
+     "elev": 13865,
+     "distMi": 1.3
+    }
+   ],
+   "areas": {
+    "lat": 39.3207,
+    "lng": -106.1511,
+    "name": "Mount Buckskin",
+    "elevation_ft": 13871
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "North Apostle",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "co_north_apostle_southwest_ridge",
+   "area_id": "co_north_apostle",
+   "name": "Southwest Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A Class 2 route up North Apostle in the Collegiate Peaks, started from the Winfield area. The way crosses a meadow and a tarn basin, climbs tundra and boulders to the saddle with Ice Mountain, and finishes on the rubbly southwest ridge through small sandy gullies. Exposure is minimal, but the route-finding in the basin is the most involved part and the upper ridge is steep and loose.",
+   "description": "Tundra and talus ridge in the Collegiate Peaks, often combined with Ice Mountain.",
+   "approach": "Drive from Leadville or Buena Vista to Winfield and continue southwest on the rough road toward the Apostles; low-clearance cars park just past the Clear Creek crossing, while a four-wheel-drive vehicle can reach the trailhead near 10,880 feet about 2.25 miles farther. Walk south along the old roadbed and follow the trail toward the Apostles. Near the old Hamilton townsite take the side trail across the South Clear Creek forks to a meadow near 11,360 feet, then head southeast into the basin between North Apostle and Ice Mountain, passing a tarn near 12,100 feet.",
+   "descent_text": "Go back down the southwest ridge to the saddle with Ice Mountain, descend the boulders and tundra into the basin past the tarn, and retrace the approach through the meadow and along the old road to the trailhead.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Steep loose rubble on the upper southwest ridge",
+    "Early-season snow in the upper basin that can call for an ice axe",
+    "Complicated route-finding in the basin below the saddle",
+    "Rough four-wheel-drive road to the trailhead"
+   ],
+   "gain_ft": 3320,
+   "dist_km": 6.44,
+   "high_point_ft": 13860,
+   "waypoints": [
+    {
+     "name": "South Winfield Trailhead",
+     "type": "Trailhead",
+     "elev": 10260,
+     "distMi": 0
+    },
+    {
+     "name": "Hamilton townsite",
+     "type": "Junction",
+     "elev": 10820,
+     "distMi": 3.2
+    },
+    {
+     "name": "North Apostle",
+     "type": "Summit",
+     "distMi": 5.8
+    }
+   ],
+   "areas": {
+    "lat": 38.9197,
+    "lng": -106.4343,
+    "name": "North Apostle",
+    "elevation_ft": 13869
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Vestal Peak",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "co_wham_ridge",
+   "area_id": "co_vestal_peak",
+   "name": "Wham Ridge",
+   "grade": "5.4",
+   "discipline": "alpine",
+   "overview": "Vestal's north face, with plenty of line choices. Hike the low-angle lower section to a big grassy ledge slanting up right, or to the boulder-covered ledge about 2.5 pitches above, and tie in there. Pitches 1 to 4 are quite easy, and the face then steepens. Pitches 5 and 6 are the crux zone (maybe 5.5) as smooth low-angle rock turns to steeper, chunkier ground. Pitches 7 to 9 climb a bowl with stepped ledges to a false summit, then a trail heads south and up. Pitches are full 60 meter ropelengths. Roping up all the way is optional, though exposure persists.",
+   "description": null,
+   "approach": "From the Molas trailhead the trail drops about 1,700 feet over roughly four miles to the Animas River and crosses a bridge. Climb along the Colorado Trail for about 1.5 miles to the beaver ponds, then follow the steep, well-worn trail about two miles up into Vestal Basin, where a few fallen trees lie between roughly 10,000 and 10,300 feet. Many parties camp in the basin and climb from there; the climbing starts at the base of the north face above the basin.",
+   "descent_text": "Do not take the first trail leading off the summit; it is loose, with kitty-litter ledges and 15-foot Class 3 downclimbs. Instead, from the back of the subsummit, descend a loose gully that stays at Class 3 or easier, cross the rib to your right where cairns mark a gap in it, then reach the saddle trail and the moraines that lead back to the basin camp.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose scree and kitty litter on the wrong descent trail",
+    "Exposed Class 3 downclimbs off the summit",
+    "Easy fifth-class upper ridge with a steep slab that is best bypassed",
+    "Long approach with a 1,700-foot climb back out at the end of the day"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13864,
+   "waypoints": [
+    {
+     "name": "Molas Trailhead",
+     "type": "Trailhead",
+     "elev": 10594,
+     "distMi": 0
+    },
+    {
+     "name": "Vestal Peak",
+     "type": "Summit",
+     "elev": 13855,
+     "distMi": 9.9
+    }
+   ],
+   "areas": {
+    "lat": 37.6894,
+    "lng": -107.602,
+    "name": "Vestal Peak",
+    "elevation_ft": null
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Jones Mountain",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "co_jones_mountain_northeast_ridge",
+   "area_id": "co_jones_mountain",
+   "name": "Northeast Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A Class 2 ridge walk to Jones Mountain in the San Juans near Silverton, normally taken as the second summit after American Peak. The route follows a talus crest, drops to a saddle near 13,340 feet, and climbs past a ridge step that is the hardest move, roughly Class 2 and possibly 2+. Loose talus, scree and dirt slow progress, and the north side of the ridge falls away steeply.",
+   "description": "Straightforward ridge walk, normally strung together with American and Niagara peaks.",
+   "approach": "Start at the Burns Gulch trailhead near 10,790 feet on the Animas River road northeast of Silverton; most crossover SUVs reach it, and a high-clearance four-wheel drive can go farther up the gulch and save about two miles and 900 feet each way. Walk about 0.2 mile to the Burns Gulch road and climb southeast to a fork near 11,680 feet. Continue on tundra into the northeast fork, pass a small lake near 12,520 feet, and scramble talus to the saddle on American Peak's west ridge before heading onto the ridge toward Jones.",
+   "descent_text": "Retrace the ridge east-southeast back toward American Peak and the saddle, then drop down the northeast fork past the small lake to the Burns Gulch road and the trailhead.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Unstable talus, scree and loose dirt along the ridge",
+    "Steep drops on the north side of the crest",
+    "Ridge step above the Jones saddle that can feel like Class 2+",
+    "Ice axe advised when snow lingers"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13860,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.8965,
+    "lng": -107.5264,
+    "name": "Jones Mountain",
+    "elevation_ft": 13867
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Half Peak",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "co_half_peak_northwest_ridge",
+   "area_id": "co_half_peak",
+   "name": "Northwest Ridge",
+   "grade": "Class 3",
+   "discipline": "scrambling",
+   "overview": "A remote Class 3 climb of Half Peak near the Continental Divide in the San Juans. The northwest ridge steepens over tundra and rubble, and near 13,650 feet a short, roughly 100-foot Class 3 section of spires and couloirs leads to the tilted summit plateau. The outing is long and its distance depends on how far a high-clearance vehicle can drive, with the route usually taken after Quarter Peak.",
+   "description": "Remote peak near the Continental Divide whose mileage depends on how far a high-clearance vehicle can drive; rough ridge scrambling near the top.",
+   "approach": "Reach the Carson Pass trailhead near 12,370 feet by the rough four-wheel-drive Wager Gulch road beyond Lake San Cristobal. Walk west on the Continental Divide trail across easy tundra to a pass near 12,900 feet, then descend southwest to the Cataract Gulch trail junction. From there climb Quarter Peak by its north ridge, drop its north ridge into the east basin, and traverse to the south side to a saddle near 12,940 feet where the northwest ridge of Half Peak begins.",
+   "descent_text": "Either downclimb the northwest ridge to the saddle, which can feel harder than going up, or take the south ridge past a short bottleneck with some scrambling. Then follow the drainage down the south-facing slope to the Colorado Trail near 12,450 feet and return along the trail to Cataract Lake or camp.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Class 3 section near 13,650 feet with about 30 feet of exposed hand-over-hand climbing",
+    "Steep loose terrain on Quarter Peak and the upper northwest ridge",
+    "Exposed downclimb if the ridge is retraced",
+    "Rough four-wheel-drive road and boggy willows if the line drops too low"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.8643,
+    "lng": -107.4667,
+    "name": "Half Peak",
+    "elevation_ft": 13866
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Clinton Peak",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "co_clinton_peak_south_slope",
+   "area_id": "co_clinton_peak",
+   "name": "South Slope",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A Class 2 walk up the south slope of Clinton Peak in the Mosquito Range, starting from the Montgomery Reservoir road south of Hoosier Pass. The route crosses a basin of water, mud and willows, then climbs tundra and talus with little exposure and easy route-finding. It is often done with the neighboring McNamee and Traver, which are reached along the ridge.",
+   "description": "Gentle slopes above the Mosquito Range, usually done on its own or with neighboring McNamee and Traver.",
+   "approach": "From Colorado 9 just south of Hoosier Pass, turn west on County Road 4 and follow it to the west end of Montgomery Reservoir, where passenger cars park near 10,970 feet. Past that point the road is a rough four-wheel-drive track with rock slabs, deep mud and water crossings, so it is usually walked. Follow the Middle Fork of the South Platte upstream toward Wheeler Lake, then go up into the basin below Clinton, McNamee and Traver, and climb the south slope from there.",
+   "descent_text": "Return the way you came: come down the south slope into the basin, cross the central stream, and walk the track out past Wheeler Lake to the reservoir. Descending the ridge toward McNamee and Traver is the alternative if linking peaks.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Dense willows, water and mud on the road and in the basin",
+    "Loose talus and rubble on the slopes",
+    "Rough four-wheel-drive road with rock slabs and a steep step",
+    "Snow in the basin early in the season can call for an ice axe"
+   ],
+   "gain_ft": 2950,
+   "dist_km": null,
+   "high_point_ft": 13857,
+   "waypoints": [
+    {
+     "name": "Montgomery Reservoir Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Wheeler Lake",
+     "type": "Water",
+     "elev": 12168,
+     "distMi": 3.1
+    },
+    {
+     "name": "Clinton Peak summit",
+     "type": "Summit",
+     "elev": 13857,
+     "distMi": 4.6
+    }
+   ],
+   "areas": {
+    "lat": 39.3682,
+    "lng": -106.1488,
+    "name": "Clinton Peak",
+    "elevation_ft": 13866
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Dyer Mountain",
+  "fill": [
+   "gain",
+   "season"
+  ],
+  "row": {
+   "id": "co_dyer_mountain_southeast_slopes",
+   "area_id": "co_dyer_mountain",
+   "name": "Southeast Slopes",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A short Class 2 climb of Dyer Mountain from upper Iowa Gulch above Leadville. An old mining road leads to the Iowa Amphitheatre, then the slope steepens through a meadow under power lines and climbs scree to the summit. It is a compact half day and is often linked with West Dyer, Gemini or Mount Sherman.",
+   "description": "Short climb from a high trailhead above Leadville.",
+   "approach": "Take County Road 2B up Iowa Gulch from the south end of Leadville, about a 20-minute drive on dirt; passenger cars can usually get through if careful with rocks and ruts. Park by the road, walk past the Mount Sherman parking area to the concrete barriers at the end of the upper gulch, and follow the old road, crossing creeks that can run high in runoff. The road fades after about a mile, and a crossing leads up to the amphitheatre and mine ruins where the climbing slope begins.",
+   "descent_text": "Come down the scree and the meadow under the power lines, return through the Iowa Amphitheatre, and follow the old road back to the barriers. Longer options continue to West Dyer, Gemini or Mount Sherman before descending.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Creek crossings that can be difficult during high runoff",
+    "Steep loose scree on the upper slope",
+    "Seasonal or winter closures of the gulch road",
+    "Rocky, rutted road for low-clearance cars"
+   ],
+   "gain_ft": null,
+   "dist_km": 2.74,
+   "high_point_ft": 13855,
+   "waypoints": [],
+   "areas": {
+    "lat": 39.2398,
+    "lng": -106.1832,
+    "name": "Dyer Mountain",
+    "elevation_ft": 13861
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Crystal Peak",
+  "fill": [
+   "description",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "co_crystal_peak_northeast_ridge",
+   "area_id": "co_crystal_peak",
+   "name": "Northeast Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A talus ridge in the Tenmile Range, often combined with Pacific and Atlantic peaks.",
+   "description": "Talus ridge in the Tenmile Range; often joined with Pacific and Atlantic peaks.",
+   "approach": "From the Spruce Creek trailhead, follow the east-side trail for 1.5 miles to the Wheeler Trail at 11,400 feet, then go 1.0 mile north on the Wheeler Trail to about 12,400 feet on the east ridge of neighbouring Peak 10. Leave the trail there and climb the rounded ridge for about 0.6 mile to a flat spot at 13,160 feet; the ridge walk continues over Peak 10 toward Crystal.",
+   "descent_text": "The usual way down is the east slopes: from the summit go back northeast along the easy ridge about 0.4 mile to the 13,260-foot saddle shared with Peak 10, then drop roughly 0.2 mile of talus or snow to Upper Crystal Lake and follow the lake trail out.",
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": 3500,
+   "dist_km": 7.64,
+   "high_point_ft": 13852,
+   "waypoints": [
+    {
+     "name": "Spruce Creek Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Wheeler Trail",
+     "type": "Junction",
+     "elev": 11400,
+     "distMi": 1.5
+    },
+    {
+     "name": "Peak 10 east ridge",
+     "type": "Base",
+     "elev": 12400,
+     "distMi": 2.5
+    }
+   ],
+   "areas": {
+    "lat": 39.4346,
+    "lng": -106.1145,
+    "name": "Crystal Peak",
+    "elevation_ft": 13860
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Mount Edwards",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "co_mount_edwards_southwest_ridge",
+   "area_id": "co_mount_edwards",
+   "name": "Southwest Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A tundra ridge off the Argentine Pass road with some rocky sections.",
+   "description": "Tundra ridge off the Argentine Pass road near Georgetown with some rocky sections.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13850,
+   "waypoints": [],
+   "areas": {
+    "lat": 39.6364,
+    "lng": -105.7941,
+    "name": "Mount Edwards",
+    "elevation_ft": 13860
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Atlantic Peak",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "co_atlantic_peak_north_ridge",
+   "area_id": "co_atlantic_peak",
+   "name": "North Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A Class 2 climb of Atlantic Peak in the Tenmile Range by way of McCullough Gulch, finishing on the north ridge or the northeast slope. The trail passes waterfalls and a lake, then crosses a talus basin to a headwall below the Atlantic-Pacific saddle; the headwall is the crux, loose and difficult Class 2 when dry. Snow on that slope turns it into an ice axe and crampon climb.",
+   "description": "Trail up McCullough Gulch then a talus ridge; parking is restricted at this trailhead.",
+   "approach": "From Breckenridge drive about eight miles south on Colorado 9, turn onto the Blue Lakes road and then the McCullough Gulch road, and follow it about 1.4 miles to a small parking area near 11,100 feet; parking here is restricted. Walk 0.3 mile past a gate and follow the trail signs up the gulch past a building and over a stream bridge. The trail passes waterfalls near 11,600 feet (stay on the main trail rather than social paths), climbs a rocky hill to a lake near 12,000 feet, then goes around its north side into the upper basin toward the saddle.",
+   "descent_text": "Reverse the route: descend the north ridge or northeast slope to the base of the headwall, pick down the easiest central line, cross the talus basin back to the lake, and follow the gulch trail past the waterfalls to the road and parking area.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose rock on the headwall when it is snow-free",
+    "Snow on the headwall needing an ice axe and crampons",
+    "Confusing social trails near the waterfalls",
+    "Heavy summer traffic on the lower trail and restricted parking"
+   ],
+   "gain_ft": 2900,
+   "dist_km": 5.63,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "McCullough Gulch Trailhead",
+     "type": "Trailhead",
+     "elev": 11040,
+     "distMi": 0
+    },
+    {
+     "name": "Atlantic Peak",
+     "type": "Summit",
+     "elev": 13856,
+     "distMi": 4.25
+    }
+   ],
+   "areas": {
+    "lat": 39.4135,
+    "lng": -106.1259,
+    "name": "Atlantic Peak",
+    "elevation_ft": 13856
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "California Peak",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "co_california_peak_south_ridge",
+   "area_id": "co_california_peak",
+   "name": "South Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A long grassy and talus ridge approached from Lily Lake Road.",
+   "description": "Long grassy and talus ridge in the Sangre de Cristo Range accessed from the Lily Lake road.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13849,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.6143,
+    "lng": -105.4988,
+    "name": "California Peak",
+    "elevation_ft": 13854
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Holy Cross Ridge",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "co_holy_cross_ridge_north_section_from_half_moon_creek",
+   "area_id": "co_holy_cross_ridge",
+   "name": "North Section from Half Moon Creek",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A long, tiring day on the Holy Cross Wilderness trail system that ends with a ridge traverse. The route climbs the north ridge of Mount of the Holy Cross over boulders, then follows the connecting ridge southwest to the small rocky summit of Holy Cross Ridge. Everything is Class 2, but the talus is relentless and the mileage is high.",
+   "description": "Long trail and ridge walk near Holy Cross with a talus finish.",
+   "approach": "Drive south from Minturn on the highway to the Tigiwon Road, about 8.5 miles of switchbacking gravel, and park at the Half Moon trailhead near 10,340 feet. Take the Holy Cross trail, not the Fall Creek trail, up about 1.7 miles to Half Moon Pass. Continue west roughly 1.4 miles down to East Cross Creek, cross it, and turn south onto the north ridge, where the path dissolves into boulders. The climbing proper begins at the creek.",
+   "descent_text": "From the Holy Cross Ridge summit, retrace the connecting ridge back toward the saddle near 13,500 feet and pick the easiest line through the boulders. Most parties then go back down the north ridge to East Cross Creek and climb out to Half Moon Pass, or cross over the Holy Cross summit on the way. Reverse the approach trail to the trailhead from there.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Long stretches of large unstable boulders on the north ridge and the connecting ridge slow travel and risk twisted ankles",
+    "Afternoon lightning storms on the exposed, treeless ridge crest",
+    "Early-season snow on the north ridge may call for an ice axe",
+    "Very long day with a climb back up to Half Moon Pass at the end"
+   ],
+   "gain_ft": 5835,
+   "dist_km": 10.46,
+   "high_point_ft": null,
+   "waypoints": [
+    {
+     "name": "Halfmoon Trailhead",
+     "type": "Trailhead",
+     "distMi": 0
+    },
+    {
+     "name": "Halfmoon Pass",
+     "type": "Junction",
+     "elev": 11640,
+     "distMi": 1.7
+    },
+    {
+     "name": "East Cross Creek",
+     "type": "Water",
+     "elev": 10670,
+     "distMi": 3.1
+    }
+   ],
+   "areas": {
+    "lat": 39.459,
+    "lng": -106.4859,
+    "name": "Holy Cross Ridge",
+    "elevation_ft": 13850
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Hagerman Peak",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "co_hagerman_peak_southface",
+   "area_id": "co_hagerman_peak",
+   "name": "Southface",
+   "grade": "Difficult Class 2",
+   "discipline": "scrambling",
+   "overview": "The south face of Hagerman Peak is a steep talus and boulder climb through shallow couloirs and rock ribs above Geneva Lake in the Elk Mountains. It is mostly Class 2 with some Class 2+ moves on loose rubble, and snow can fill the gullies well into summer. The finish is a short walk west along the summit ridge.",
+   "description": "Climb through steep gullies on the south face above Geneva Lake; snow can linger in the gullies.",
+   "approach": "Reach the Geneva Lake trailhead in Lead King Basin near 9,685 feet by high-clearance four-wheel-drive road from Marble, taking the left fork at the Lost Trail Creek junction. Hike north and then west up switchbacks to Geneva Lake, passing the outlet on a log jam or the west shore trail, and wade or hop the feeder stream north of the lake. The trail climbs southeast to about 11,400 feet. Leave it at a stream crossing near 11,480 feet and follow the drainage north to the basin at 12,200 feet, where the gullies begin.",
+   "descent_text": "Come down the same gullies and rubble you climbed, then follow the drainage back to the trail. If the couloirs still hold firm snow, an ice axe glissade can drop a thousand feet quickly. Walk the trail back past Geneva Lake to the trailhead.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Large loose talus and rubble in the gullies, with rockfall from other parties",
+    "Snow-filled couloirs early in the season that need an ice axe",
+    "Rough four-wheel-drive road with possible drifts and stream crossings",
+    "Feeder stream and outlet crossing at Geneva Lake in high water"
+   ],
+   "gain_ft": 4155,
+   "dist_km": 7.8,
+   "high_point_ft": 13841,
+   "waypoints": [
+    {
+     "name": "Geneva Lake Trailhead",
+     "type": "Trailhead",
+     "elev": 9685,
+     "distMi": 0
+    },
+    {
+     "name": "Hagerman Peak",
+     "type": "Summit",
+     "elev": 13848,
+     "distMi": 4.85
+    }
+   ],
+   "areas": {
+    "lat": 39.112,
+    "lng": -107.0602,
+    "name": "Hagerman Peak",
+    "elevation_ft": 13848
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Mount Oklahoma",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "co_mount_oklahoma_southeast_slopes",
+   "area_id": "co_mount_oklahoma",
+   "name": "Southeast Slopes",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A straightforward off-trail tundra hike up the east side of Mount Oklahoma from the Halfmoon Creek valley south of Leadville. The route follows the North Halfmoon trail, then crosses willows and an open bench before a steep, loose tundra pitch to the east ridge and an easy walk to the summit. There is no exposure and routefinding is mild.",
+   "description": "Steady grassy and talus slopes above Halfmoon Creek.",
+   "approach": "Drive FR 110 west of Leadville past the Halfmoon campgrounds to the North Halfmoon Creek trailhead near 10,560 feet; high clearance is advised for the last half mile or so. Walk the old roadbed north, which becomes trail and gains only about 600 feet in two miles, and skip the branch to Mount Massive. Follow the North Halfmoon trail to just under 12,000 feet, then leave it and head west-southwest across the bench and a stream. The climbing begins where you turn north up the east ridge near 12,650 feet.",
+   "descent_text": "Return by the same line: down the tundra ridge to the basin, east-northeast through the willows to the bench, and back to the North Halfmoon trail. Early in the season, firm snowfields on the slope can be glissaded with an ice axe.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose pebbly tundra on the steep east ridge pitch",
+    "Willow thrash and stream crossings below the basin",
+    "Early-season snowfields that call for an ice axe",
+    "Afternoon lightning on the open, treeless slopes"
+   ],
+   "gain_ft": 3300,
+   "dist_km": 6.44,
+   "high_point_ft": 13845,
+   "waypoints": [
+    {
+     "name": "North Halfmoon Creek Trailhead",
+     "type": "Trailhead",
+     "elev": 10560,
+     "distMi": 0
+    },
+    {
+     "name": "Mount Oklahoma",
+     "type": "Summit",
+     "elev": 13843,
+     "distMi": 4
+    }
+   ],
+   "areas": {
+    "lat": 39.1786,
+    "lng": -106.5064,
+    "name": "Mount Oklahoma",
+    "elevation_ft": 13843
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "UN 13,838",
+  "fill": [
+   "description",
+   "approach",
+   "descent",
+   "gain",
+   "distance",
+   "season",
+   "hazards"
+  ],
+  "row": {
+   "id": "co_un_13_838_west_ridge",
+   "area_id": "co_un_13_838",
+   "name": "West Ridge",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A tundra ridge reached by a rough 4x4 road near Redcloud, also climbed with its neighboring peak.",
+   "description": "Tundra ridge reached by a rough 4x4 road near Redcloud; also climbed in a combo with its neighbor.",
+   "approach": null,
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": null,
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.9471,
+    "lng": -107.3983,
+    "name": "UN 13,838",
+    "elevation_ft": 13838
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Jupiter Mountain",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "co_jupiter_mountain_southwest_slopes",
+   "area_id": "co_jupiter_mountain",
+   "name": "Southwest Slopes",
+   "grade": "Class 2+",
+   "discipline": "scrambling",
+   "overview": "Jupiter Mountain is a remote Chicago Basin thirteener in the Weminuche, reached only by train or a very long backpack. The southwest slope is a steep Class 2+ climb over tundra, then loose talus to a west ridge and a false summit, with the true summit among rock towers that need a little routefinding and scrambling. Most parties camp in the basin and climb it with neighbouring peaks.",
+   "description": "Remote Chicago Basin objective reached by train; the final slopes are loose.",
+   "approach": "Ride the narrow gauge train to Needleton Bridge at 8,235 feet, or backpack in from the highway. Cross the Animas River to its east side, walk south about 0.8 miles to the signed junction, and turn left along Needle Creek. Follow it about 6 miles to Chicago Basin near 11,000 feet. Take either Columbine Pass trail to a meadow near 11,680 feet, then a faint climbers' path east-northeast across tundra to the base of the steep southwest slope.",
+   "descent_text": "Come down the way you went up: the climbers' path off the slope to the 11,680-foot meadow, then the Columbine Pass trail back to Chicago Basin. Retrace the Needle Creek trail and the Animas River trail to Needleton and the train.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose talus and rubble on the steep upper slopes",
+    "Monsoon thunderstorms that make the climb unsafe on summer afternoons",
+    "Routefinding and minor scrambling among the towers near the false summit",
+    "High water at the Animas River crossing early in the season",
+    "Heavy crowding and a campfire ban in Chicago Basin in summer"
+   ],
+   "gain_ft": 5630,
+   "dist_km": 13.68,
+   "high_point_ft": 13830,
+   "waypoints": [
+    {
+     "name": "Needleton Bridge Trailhead",
+     "type": "Trailhead",
+     "elev": 8235,
+     "distMi": 0
+    },
+    {
+     "name": "Jupiter Mountain",
+     "type": "Summit",
+     "elev": 13838,
+     "distMi": 8.5
+    }
+   ],
+   "areas": {
+    "lat": 37.6125,
+    "lng": -107.592,
+    "name": "Jupiter Mountain",
+    "elevation_ft": 13838
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Turret Peak",
+  "fill": [
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "co_turret_peak_northwest_slope",
+   "area_id": "co_turret_peak",
+   "name": "Northwest Slope",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "Turret Peak is a Chicago Basin thirteener climbed by its west-facing northwest slope, a plain Class 2 grind over talus, boulders and tundra. The slope is reached from the Pigeon-Turret saddle after a long approach from Needleton, and the summit itself takes about an hour round trip from the saddle. It is usually done together with Pigeon Peak.",
+   "description": "Talus slope above Chicago Basin, normally combined with Pigeon Peak.",
+   "approach": "Ride the narrow gauge train to Needleton Bridge at 8,235 feet; there is no road. Follow the Ruby Creek route, steep with willows and a Class 2 bushwhack, up to the northwest Pigeon basin near 11,740 feet. Climb talus to the pass on Pigeon's south ridge at roughly 12,750 feet, then reach the Pigeon-Turret saddle. The climbing proper starts from the saddle on the slopes leading east to the summit.",
+   "descent_text": "Go back down the west-facing slopes, staying north on the way down where the scree is easier, to the Pigeon-Turret saddle. From there descend the loose talus to the Ruby Creek camp or return over the saddle pass to the basin, and hike out to Needleton.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Loose talus and scree on the descent from the saddle",
+    "Snow on the approach and near the saddle early in the season, so an ice axe helps",
+    "Marmots at the Ruby Creek camp chew into packs and tents",
+    "Monsoon rain that disrupts the train and raises the river",
+    "Wrong couloir between Turret and Peak Fifteen is technical fourth to fifth class"
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13835,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.6275,
+    "lng": -107.6399,
+    "name": "Turret Peak",
+    "elevation_ft": 13837
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Huerfano Peak",
+  "fill": [
+   "season"
+  ],
+  "row": {
+   "id": "co_huerfano_peak_south_slopes",
+   "area_id": "co_huerfano_peak",
+   "name": "South Slopes",
+   "grade": "Class 2",
+   "discipline": "scrambling",
+   "overview": "A long Class 2 day in the Sangre de Cristo Range that follows the Mount Lindsey trail to an open tundra basin and then heads north along a ridge to Huerfano Peak. The upper route is tundra turning to rubble and talus, with an optional scramble over the Iron Nipple. Exposure is minimal.",
+   "description": "Long ridge and talus ascent in the Sangre de Cristos; a side trip to the Iron Nipple is optional.",
+   "approach": "Take the long gravel road from Gardner west on the Mosca Pass road and then the forest road to the Lily Lake trailhead near 10,725 feet; high clearance is recommended and road conditions should be checked first. Walk through forest and a big meadow, bypass the Lily Lake turnoff, and wade the Huerfano River. Climb steeply on the Lindsey trail to the tundra basin, aim for the saddle between Lindsey and the Iron Nipple, and turn north there on a fainter path.",
+   "descent_text": "Return along the ridge and down the tundra and trail to the basin, then the Lindsey trail to the Huerfano River crossing and the trailhead. Strong parties sometimes continue north over two other points with some third-class scrambling, but the simple way down is the way up.",
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Huerfano River crossing without a bridge, more dangerous in runoff",
+    "Loose rubble, talus and scree on the upper ridge",
+    "Third-class moves on the Iron Nipple, avoidable by traversing below it",
+    "Remote access road that has closed after landslides",
+    "Afternoon thunderstorms above treeline"
+   ],
+   "gain_ft": 3130,
+   "dist_km": 7.4,
+   "high_point_ft": null,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.6003,
+    "lng": -105.4479,
+    "name": "Huerfano Peak",
+    "elevation_ft": 13837
+   }
+  }
+ },
+ {
+  "list": "co_cent",
+  "peak": "Jagged Mountain",
+  "fill": [
+   "descent",
+   "gain",
+   "distance",
+   "season"
+  ],
+  "row": {
+   "id": "co_north_face_submitted_as_normal_route",
+   "area_id": "co_jagged_mountain",
+   "name": "North Face (submitted as Normal Route)",
+   "grade": "5.2",
+   "discipline": "alpine",
+   "overview": "Starts just right of the big snowy gully. Wet ledges lead to a 20-foot corner of about 5.5, but an easier way cuts left on an angling ramp toward the gully (possibly the 4th class ramp, grimy and wet). Grass leads up to the foot of the upper cliffs; go right, passing behind a little block, cross a gully top, and follow ledges to the rock step under the notch. A short 5.2 section has little gear but a slung block anchor. From the notch work left across exposed ledges, roping up for the corner step that overlooks a drop; an easy chimney and one tricky move reach the summit. Descend via an 8-foot slot and rappel the rock step. Two summit bolts allow a two-rope rappel north.",
+   "description": null,
+   "approach": "Cross the Animas to its east side from Needleton and head north to Noname Creek. Then follow the trail on the creek's north side east into the upper basin, where camps are near 10,800 ft and 11,020 ft. Past camp the trail runs northeast beyond a bog and a small lake at 12,180 ft; a steep rocky rise, taken on the right, climbs to the 13,020-ft pass just north of the peak.",
+   "descent_text": null,
+   "season": null,
+   "best_season": null,
+   "hazards": [
+    "Considerable exposure on the steep rock below the summit.",
+    "Sloping sandy ledges between steep steps are less secure when the rock is wet.",
+    "Taking the wrong gully or couloir ends on a lower summit or the ridge, not the true top."
+   ],
+   "gain_ft": null,
+   "dist_km": null,
+   "high_point_ft": 13824,
+   "waypoints": [],
+   "areas": {
+    "lat": 37.64627,
+    "lng": -107.58777,
+    "name": "Jagged Mountain",
+    "elevation_ft": null
+   }
+  }
+ }
+]

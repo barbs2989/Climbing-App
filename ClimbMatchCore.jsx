@@ -25,7 +25,7 @@ import { exportedTrackNotes, waypointCaveat, recordedTrackPts } from "./lib/trac
 import {usePartnerSignals,useVerifiedUsers,useRoutesWithLists,useStateClassics,useMyHomeStatePaths,useStates} from "./lib/db";
 import {searchClean, searchNorm} from "./lib/search";
 import { clickable } from "./lib/clickable"
-import { routeInList, listPeaks, peakClimbed, fiftyClassics, listNumberKey, loadRosters, rostersState, onRosters } from "./lib/lists";
+import { routeInList, listPeaks, listClosedPeaks, peakClimbed, fiftyClassics, listNumberKey, loadRosters, rostersState, onRosters } from "./lib/lists";
 
 import { splitParagraphs, seasonWindowMonths } from "./EnrichmentPanels";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -2742,7 +2742,7 @@ function useCuratedLists(logs,routeById){
     {key:"cascade",icon:"mountain",label:"Cascade Volcanoes",col:C.red,scope:"Regional",total:18,blurb:"Major Cascade Range volcanoes",routes:peakObjectives("cascade")||inList("cascade"),doneBy:peakDone},
     
     
-    {key:"ca14",icon:"mountain",label:"California 14ers",col:C.amber,scope:"State",total:12,blurb:"California peaks over 14,000 ft",routes:peakObjectives("ca14")||inList("ca14"),doneBy:peakDone},
+    {key:"ca14",icon:"mountain",label:"California 14ers",col:C.amber,scope:"State",total:15,blurb:"California peaks over 14,000 ft",routes:peakObjectives("ca14")||inList("ca14"),doneBy:peakDone},
     
     {key:"fifty",icon:"award",label:"Fifty Classic Climbs",col:C.amber,scope:"National",total:49,blurb:"Fifty classic North American climbs",routes:inList("fifty")},
     
@@ -2755,8 +2755,12 @@ function useCuratedLists(logs,routeById){
   const listedUnavailable=!!listedQ&&(listedQ.isError||listedQ.fetchStatus==="paused"),listedLoading=!!listedQ&&listedQ.isPending&&listedQ.fetchStatus==="fetching";
   const fiftyRoutes=()=>{const pool=listedRoutes.concat(uniq);return fiftyClassics().filter(e=>e.id&&!e.closed).map(e=>{const row=pool.find(r=>r.id===e.id);return Object.assign({},row||{discipline:null,grade:null},{id:e.id,name:e.route,_sub:e.peak+" · "+e.region,_n:e.n,_noOpen:!row,/* No row in hand is not "not in the catalog" while the read is out or has failed. */_wait:row?null:listedUnavailable?"failed":listedLoading?"loading":null});});};
   const fiftyL=lists.find(L=>L.key==="fifty");if(fiftyL)fiftyL.routes=fiftyRoutes();
+  /* CLOSED CLIMBS stay ON the list (owner, 2026-12-25: "50 classic climbs only has 49"): Shiprock is the book's number 36 and Mount Bross the
+     14ers' number 22, so each is drawn in its place and marked closed. Nothing counts one and no log ticks one: `routes` and `total` leave
+     them out, so a list is still complete at every climb that can be climbed, and `of` is the list's whole length, the figure printed. */
+  lists.forEach(L=>{if(L.quiver)return;/* A closed row still OPENS its page (no row on a list is dead): Shiprock's route page and Mount Bross's peak page each say the climb is closed. */const _pool=listedRoutes.concat(uniq);L.closed=L.key==="fifty"?fiftyClassics().filter(e=>e.closed).map(e=>{const row=_pool.find(r=>r.id===e.id);return Object.assign({},row||{discipline:null,grade:null},{id:e.id,name:e.route,_sub:e.peak+" · "+e.region,_n:e.n,_closed:"Closed to climbing",_noOpen:!row,_wait:row?null:listedUnavailable?"failed":listedLoading?"loading":null});}):listClosedPeaks(L.key).map(p=>({id:p.id,name:p.name,ft:p.ft,mountainId:p.id,_peak:true,_n:p.n||null,_closed:p.why}));L.of=(L.total||L.routes.length)+L.closed.length;});
   /* d of t for one list, the same arithmetic the Logbook card draws. A peak list supplies its own test: `got(id)` matches a LOGGED ROUTE id, and a peak objective carries an AREA id, so the default would count zero forever. */
-  const listProgress=L=>{const d=L.quiver?discsSent.length:L.routes.filter(L.doneBy||(r=>got(r.id))).length;const t=L.total||(L.quiver?allDiscs.length:L.routes.length);return {d:d,t:t,pct:t?Math.round(d/t*100):0,cpl:!!(t&&d>=t)};};
+  const listProgress=L=>{const d=L.quiver?discsSent.length:L.routes.filter(L.doneBy||(r=>got(r.id))).length;const t=L.total||(L.quiver?allDiscs.length:L.routes.length);return {d:d,t:t,of:L.of||t,pct:t?Math.round(d/t*100):0,cpl:!!(t&&d>=t)};};
   return {lists,got,uniq,discsSent,allDiscs,inList,peakObjectives,peakDone,topped,cDone,listProgress,rosters};
 }
 

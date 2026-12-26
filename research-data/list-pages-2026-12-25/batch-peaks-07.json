@@ -1,0 +1,963 @@
+{
+ "vt_mount_ellen_long_trail_from_appalachian_gap": {
+  "area": "vt_mount_ellen",
+  "set": {
+   "overview": "A rugged ridge walk on the Long Trail from Appalachian Gap over General Stark Mountain to the wooded top of Mount Ellen. Expect steep pitches, ledges helped by a ladder and metal rungs, rocks and mud, with the hardest climbing right at the start.",
+   "approach": "Park at Appalachian Gap on Vermont Route 17 and cross the road to pick up the white-blazed Long Trail heading south. A steep first climb leads past Theron Dean Shelter near 1.4 miles, the Stark's Nest hut near 2 miles and Stark Mountain at 2.6 miles. Continue past the Jerusalem Trail junction and across ski trails to the summit at about 4.6 miles.",
+   "descent_text": "Go back north along the Long Trail to Appalachian Gap. The ridge rolls over Stark Mountain again, so the return still has climbing, and the ladder, rungs and steep rock near the bottom need care on tired legs.",
+   "hazards": [
+    "Steep ledges with a ladder and metal rungs, awkward when wet",
+    "A persistently muddy stretch on the lower ridge",
+    "The small lot at the gap fills early on weekends"
+   ],
+   "dist_km": 7.4
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.4,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/3g8zl4r27q1w/mount-ellen-via-the-long-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "summit at 4.6 mi from Appalachian Gap"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/3g8zl4r27q1w/mount-ellen-via-the-long-trail",
+    "https://www.madrivervalley.com/?p=484"
+   ],
+   "confidence": "medium",
+   "notes": "Season left out: no opened page fixes the months. Gain skipped: the only figure is an out-and-back total. Distance is one source."
+  }
+ },
+ "nh_wildcat_d_wildcat_ridge_trail": {
+  "area": "nh_wildcat_d",
+  "set": {
+   "overview": "The Wildcat Ridge Trail climbs from the floor of Pinkham Notch straight up the west end of the Wildcat range to the wooded top of Wildcat D. It is short and very steep, with rock steps, open ledges above drop-offs and a bare slab that takes hands to get over.",
+   "approach": "Start on Route 16 at the Glen Ellis Falls parking area in Pinkham Notch. Cross the road and drop to the Ellis River, which has to be crossed almost at once, then follow the trail up. It climbs hard from the far bank over rock steps and ledges toward the ridge. At high water, the Lost Pond Trail from Pinkham Notch Visitor Center avoids the ford.",
+   "descent_text": "Return down the Wildcat Ridge Trail to Glen Ellis Falls. Take the steep ledges and the rock slab slowly, as they are harder going down than up, and finish with the crossing of the Ellis River below Route 16.",
+   "hazards": [
+    "Ellis River ford can be difficult or unsafe at high water",
+    "Exposed ledges with drop-offs on the climb",
+    "Bare rock slab near the ridge that requires hands",
+    "Ice on the ledges makes the trail dangerous in winter"
+   ],
+   "gain_ft": 2103
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2103,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/new-hampshire/hiking/wildcat-d-via-wildcat-ridge-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,103 ft gain to Wildcat D"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.theoutbound.com/new-hampshire/hiking/wildcat-d-via-wildcat-ridge-trail",
+    "https://myoutdoorbasecamp.com/wildcat-mountains/",
+    "https://www.hikingproject.com/trail/7018490/wildcat-ridge-trail"
+   ],
+   "confidence": "medium",
+   "notes": "Season left out: no opened page fixes the months. Distance skipped: pages give 1.8, 2.2 (implied) and 4.4 mi. Old description says the summit is beyond Wildcat Mountain; from Glen Ellis D is reached first."
+  }
+ },
+ "nh_mount_hale_hale_brook_trail": {
+  "area": "nh_mount_hale",
+  "set": {
+   "overview": "The Hale Brook Trail is a direct, steady climb from Zealand Road to the top of Mount Hale. It follows the brook through forest, crosses it twice and switchbacks up to a clearing with a large cairn and the remains of a fire tower. Views from the top are very limited.",
+   "approach": "Drive about 2.5 miles up Zealand Road from US 302 to the Hale Brook trailhead. The yellow-blazed trail crosses a ski trail just past the lot, crosses Hale Brook near 0.8 mile and again near 1.3 miles, then switchbacks and climbs steadily to the summit at about 2.2 miles.",
+   "descent_text": "Return the same way down the Hale Brook Trail to Zealand Road, recrossing the brook twice. Zealand Road shuts for winter, and at that time the walk back runs on down the road to the winter parking near US 302.",
+   "hazards": [
+    "Two crossings of Hale Brook, harder in high water",
+    "Zealand Road closes in winter, adding a long road walk"
+   ],
+   "gain_ft": 2300,
+   "dist_km": 3.54
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2300,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/nyo65lwlez0v/mount-hale-via-hale-brook-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,279 ft gain"
+     },
+     {
+      "url": "https://myoutdoorbasecamp.com/?p=7178",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,300 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 3.54,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/hiking/nyo65lwlez0v/mount-hale-via-hale-brook-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "summit at 2.2 mi"
+     },
+     {
+      "url": "https://myoutdoorbasecamp.com/?p=7178",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.6 mi round trip, 2.3 one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/nyo65lwlez0v/mount-hale-via-hale-brook-trail",
+    "https://myoutdoorbasecamp.com/?p=7178"
+   ],
+   "confidence": "high",
+   "notes": "Season left out: no opened page fixes the months. Road is closed roughly Nov/Dec to Apr/May."
+  }
+ },
+ "nh_mount_jackson_webster_jackson_trail": {
+  "area": "nh_mount_jackson",
+  "set": {
+   "overview": "The Jackson branch of the Webster-Jackson Trail is a short, rocky and rooty climb from the head of Crawford Notch to a large, mostly open summit facing the Presidential Range. Side spurs give notch views low down, and the last stretch is a steep scramble over big rocks.",
+   "approach": "The blue-blazed trail starts just past Saco Lake on Route 302; there is little formal parking, so cars line the road or use the small gravel lot. Pass the Elephant Head spur and the Bugle Cliff viewpoint, cross a sizeable stream near 0.85 mile and bear toward Jackson where the Webster branch splits off around 1.35 miles. The summit is about 2.5 miles in.",
+   "descent_text": "Return down the Jackson branch to Route 302. Down-climb the steep rocks under the summit with care, watch wet roots and stones, and keep straight for the road at the Webster branch junction.",
+   "hazards": [
+    "Very steep rock scramble just below the summit",
+    "Stream crossings can be difficult in high water",
+    "Wet roots and rocks make poor footing",
+    "Summit is open to weather"
+   ],
+   "gain_ft": 2150,
+   "dist_km": 4.18
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2150,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/new-hampshire/hiking/hike-mount-jackson",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,149 ft gain"
+     },
+     {
+      "url": "https://www.hikingproject.com/trail/7018474/webster-jackson-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,106 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 4.18,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://franklinsites.com/hikephotos/NewHampshire/mtjackson-2009-0824.php",
+      "retrieved_at": "2026-12-25",
+      "fact": "2.6 mi one way"
+     },
+     {
+      "url": "https://www.hikingproject.com/trail/7018474/webster-jackson-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "2.4 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.hikingproject.com/trail/7018474/webster-jackson-trail",
+    "https://franklinsites.com/hikephotos/NewHampshire/mtjackson-2009-0824.php",
+    "https://www.theoutbound.com/new-hampshire/hiking/hike-mount-jackson"
+   ],
+   "confidence": "high",
+   "notes": "Season left out: no opened page fixes the months."
+  }
+ },
+ "nh_9_mt_tom_a_z_trail_and_mount_tom_spur": {
+  "area": "nh_9_mt_tom",
+  "set": {
+   "overview": "Mount Tom is reached from Crawford Notch by the lower Avalon Trail, the A-Z Trail and a short spur. The route climbs steadily past brook crossings to the saddle between Tom and Field, then goes up to a wooded summit, with the better outlook a little way east toward Mount Washington.",
+   "approach": "Park at the old railroad depot in Crawford Notch, just beyond the AMC Highland Center on Route 302, and cross the tracks to the Avalon Trail. After about 1.2 miles, go straight onto the A-Z Trail where the Avalon Trail bears left. Climb to the saddle and turn onto the Mount Tom Spur for the last pull to the top.",
+   "descent_text": "Go back down the spur to the saddle, turn onto the A-Z Trail and then follow the Avalon Trail down to the depot. Take the correct turn at both junctions, since the A-Z Trail also runs on west.",
+   "hazards": [
+    "Brook crossings on the lower Avalon Trail",
+    "Junctions at the saddle and lower down are easy to misread in poor visibility",
+    "Steep pitch on the climb to the summit"
+   ],
+   "gain_ft": 2170,
+   "dist_km": 4.02
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2170,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.kaibab.org/kaibab.org/nh05c/nh05c.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "trailhead 1,880 ft, summit 4,051 ft"
+     },
+     {
+      "url": "https://hiiker.app/hikes/new-hampshire/coos-county/mount-tom-via-avalon-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "660 m gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 4.02,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.kaibab.org/kaibab.org/nh05c/nh05c.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "summit 2.5 mi from parking"
+     },
+     {
+      "url": "https://hiiker.app/hikes/new-hampshire/coos-county/mount-tom-via-avalon-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "8.2 km out and back"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://trailfinder.info/trails/trail/crawford-notch-west-side-peaks",
+    "https://www.kaibab.org/kaibab.org/nh05c/nh05c.htm",
+    "https://hiiker.app/hikes/new-hampshire/coos-county/mount-tom-via-avalon-trail"
+   ],
+   "confidence": "medium",
+   "notes": "Season left out: no opened page fixes the months. Segment figures differ (spur given as 0.5 to 0.8 mi), so no spur length stated."
+  }
+ },
+ "me_south_crocker_mountain_appalachian_trail_from_route_27": {
+  "area": "me_south_crocker_mountain",
+  "set": {
+   "overview": "A long, steady ridge climb on the Appalachian Trail from Route 27 over North Crocker to South Crocker. The trail rises at once, eases for a couple of miles, climbs again to the wooded north summit, then dips through a saddle before the last rise. A short side path reaches the rocky high point.",
+   "approach": "Park in the large lot where the Appalachian Trail crosses Route 27, about 2.6 miles beyond the Sugarloaf access road heading toward Eustis. Follow the trail south; a knob with limited views comes at about 1.4 miles, North Crocker at about 5 miles and South Crocker roughly a mile farther.",
+   "descent_text": "Reverse the Appalachian Trail north, which means climbing back over North Crocker before the long drop to Route 27. With a second car, a party can instead continue south and descend steep, rocky ground to Caribou Valley Road.",
+   "hazards": [
+    "Long day with a climb back over North Crocker on the return",
+    "Steep, rocky ground near the cirque and south of South Crocker",
+    "Mountain weather can change quickly"
+   ],
+   "gain_ft": 3200,
+   "dist_km": 9.98
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3200,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://mainebyfoot.com/north-crocker-south-crocker-and-sugarloaf-mountains-carrabassett-valley/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3,200 ft from Route 27"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 9.98,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://mainebyfoot.com/north-crocker-south-crocker-and-sugarloaf-mountains-carrabassett-valley/",
+      "retrieved_at": "2026-12-25",
+      "fact": "5.2 mi to North Crocker plus 1 mi"
+     },
+     {
+      "url": "https://mainetrailfinder.com/trails/trail/appalachian-trail-crocker-cirque",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Crocker about 4.9 mi, South Crocker beyond the saddle"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mainebyfoot.com/north-crocker-south-crocker-and-sugarloaf-mountains-carrabassett-valley/",
+    "https://mainetrailfinder.com/trails/trail/appalachian-trail-crocker-cirque"
+   ],
+   "confidence": "medium",
+   "notes": "Season left out: no opened page fixes the months. Gain is one source."
+  }
+ },
+ "me_mount_abraham_mount_abraham_trail": {
+  "area": "me_mount_abraham",
+  "set": {
+   "overview": "The Fire Warden's Trail climbs Mount Abraham from the Kingfield side. An easy forested lower half gives way to a steeper pull past an old camp site, then the trail breaks into open alpine ground and finishes over broken rock marked by cairns to a large summit cairn.",
+   "approach": "From Kingfield, leave Route 27 on West Kingfield Road. It turns to dirt and runs into Rapid Stream Road; at the major fork go left, cross the two Rapid Stream bridges, bear right and drive about another half mile to a mile to the trailhead. The road is very rough and needs high clearance. The trail steepens after about 2.5 miles.",
+   "descent_text": "Return down the Fire Warden's Trail. Follow the cairns carefully across the boulders, especially in cloud, until blue blazes resume in the trees, then descend past the camp site to the trailhead.",
+   "hazards": [
+    "Very exposed summit cone in wind or storms",
+    "Loose broken rock on the last half mile",
+    "Cairn route is easy to lose in poor visibility",
+    "Access road is rough and has washed out before"
+   ],
+   "gain_ft": 2887,
+   "dist_km": 6.12
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2887,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://mainebyfoot.com/mt-abraham-abram-mt-abram-township/",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,887 ft gain"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/3l6oop8pv6w4/mount-abraham-firewardens-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,926 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.12,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.mainetrailfinder.com/trails/trail/mount-abraham-fire-warden-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.8 mi one way"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/3l6oop8pv6w4/mount-abraham-firewardens-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.82 mi"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mainetrailfinder.com/trails/trail/mount-abraham-fire-warden-trail",
+    "https://mainebyfoot.com/mt-abraham-abram-mt-abram-township/",
+    "https://www.onxmaps.com/hiking/3l6oop8pv6w4/mount-abraham-firewardens-trail"
+   ],
+   "confidence": "medium",
+   "notes": "Season left out: no opened page fixes the months. A trail alert reported a May 2023 road washout; current status not confirmed."
+  }
+ },
+ "nh_mount_moriah_carter_moriah_trail": {
+  "area": "nh_mount_moriah",
+  "set": {
+   "overview": "The northern end of the Carter-Moriah Trail climbs from Gorham along a long ridge over Mount Surprise to Mount Moriah. Ledges and open slabs give views on the upper part, and a short spur with a steep scramble reaches the rock summit.",
+   "approach": "Take US 2 east from Gorham and turn right on Bangor Street to the turnaround at its end. Parking there is limited; there is more at the powerline clearing about 0.1 mile before the end. The blue-blazed trail starts on a logging road, climbs over several ledges, with an open one near 2.5 miles, and reaches the summit spur at about 4.5 miles.",
+   "descent_text": "Return down the Carter-Moriah Trail to Bangor Street. Go carefully on the short summit scramble and the bare slabs below it, particularly if they are wet or iced.",
+   "hazards": [
+    "Steep short scramble to the summit",
+    "Bare rock slabs that are slick when wet or icy",
+    "Summit is fully exposed to bad weather"
+   ],
+   "gain_ft": 3176,
+   "dist_km": 7.24
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3176,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/new-hampshire/hiking/mount-moriah-via-carter-moriah-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,176 ft gain"
+     },
+     {
+      "url": "https://www.summitpost.org/mount-moriah-nh/154279",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3,400 vertical feet"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 7.24,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.trailfinder.info/trails/trail/mount-moriah",
+      "retrieved_at": "2026-12-25",
+      "fact": "first 4.5 mi of the trail"
+     },
+     {
+      "url": "https://www.summitpost.org/mount-moriah-nh/154279",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 4.5 mi to the summit spur"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.trailfinder.info/trails/trail/mount-moriah",
+    "https://www.summitpost.org/mount-moriah-nh/154279",
+    "https://www.theoutbound.com/new-hampshire/hiking/mount-moriah-via-carter-moriah-trail"
+   ],
+   "confidence": "high",
+   "notes": "Season left out: no opened page fixes the months."
+  }
+ },
+ "nh_mount_passaconaway_diceys_mill_trail": {
+  "area": "nh_mount_passaconaway",
+  "set": {
+   "overview": "Dicey's Mill Trail is the usual way up Mount Passaconaway from Ferncroft. It rises at a moderate grade through forest for much of the way, then climbs more steeply up the summit cone to a wooded top, where the Walden Trail leads across to a viewpoint.",
+   "approach": "From Route 113A near Wonalancet, take Ferncroft Road to the parking lot beside a pasture. Follow Dicey's Mill Trail north, crossing a brook along the way, to the Rollins Trail junction and then up the steeper upper slopes. The summit is about 4.6 miles from the lot.",
+   "descent_text": "Return down Dicey's Mill Trail to Ferncroft. Keep to it at the Rollins Trail junction, and allow for the brook crossing to be harder after heavy rain.",
+   "hazards": [
+    "Brook crossing can rise after rain",
+    "Steep upper cone, slippery when wet or icy",
+    "Summit fog can hide the viewpoint and confuse trail junctions"
+   ],
+   "gain_ft": 2950,
+   "dist_km": 7.4
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2950,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://myoutdoorbasecamp.com/mount-passaconaway/",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,950 ft gain"
+     },
+     {
+      "url": "https://www.franklinsites.com/hikephotos/NewHampshire/mtpassaconaway-2009-0802.php",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,023 ft to summit"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 7.4,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://myoutdoorbasecamp.com/mount-passaconaway/",
+      "retrieved_at": "2026-12-25",
+      "fact": "9.2 mi Dicey's Mill route, taken as round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.franklinsites.com/hikephotos/NewHampshire/mtpassaconaway-2009-0802.php",
+    "https://myoutdoorbasecamp.com/mount-passaconaway/"
+   ],
+   "confidence": "medium",
+   "notes": "Season left out: no opened page fixes the months. Distance from one page's 9.2 mi round trip."
+  }
+ },
+ "me_the_horn_saddleback_appalachian_trail_north_from_route_4_past_saddleback": {
+  "area": "me_the_horn_saddleback",
+  "set": {
+   "overview": "A long day on the Appalachian Trail from Route 4 over Saddleback Mountain to The Horn. Forest and ponds lead to a steep climb above treeline, where cairns mark the way over bare rock to Saddleback and then along about a mile and a half of open ridge to The Horn.",
+   "approach": "Park in the lot on the west side of Route 4 where the Appalachian Trail crosses, south of Rangeley, then cross the highway and head north. A spur to Piazza Rock and its lean-to comes after about 1.7 miles. Pass Ethel Pond and Eddy Pond, climb steeply to Saddleback's summit, then follow the ridge to The Horn.",
+   "descent_text": "Retrace the ridge back over Saddleback, which means a second climb from the saddle, then go down the slabs and the steep forest to Eddy Pond and on to Route 4. Turn back early if thunder or thick cloud is building.",
+   "hazards": [
+    "Fully exposed ridge to wind, lightning and sudden weather",
+    "Bare rock is slick when wet and can ice in autumn",
+    "Eddy Pond is the last reliable water before the climb",
+    "Very long round trip"
+   ]
+  },
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/backcountry/trails/hiking/us/maine/saddleback-mountain-and-the-horn-via-appalachian-trail-rezkkkppezlk",
+    "https://www.mainetrailfinder.com/trails/trail/appalachian-trail-saddleback-mountain"
+   ],
+   "confidence": "medium",
+   "notes": "Season left out: no opened page fixes the months. Stored distance and gain not touched."
+  }
+ },
+ "nh_owls_head_owl_s_head_path": {
+  "area": "nh_owls_head",
+  "set": {
+   "overview": "A very long approach up the Pemigewasset valley ends in a short, steep climb of Owl's Head by its west slide. Loose and frequently wet gravel makes up the slide, which rises some 1,500 feet in less than a mile, and a faint unmaintained path then runs north along the wooded crest to the summit.",
+   "approach": "From Lincoln Woods on the Kancamagus Highway, cross the suspension bridge and follow the Lincoln Woods Trail 2.9 miles to Franconia Brook. Take the Franconia Brook Trail 1.7 miles, then Lincoln Brook Trail, wading Franconia Branch and Lincoln Brook. About 3.4 miles from that junction, bear right onto Owl's Head Path, which may be marked only by a small cairn.",
+   "descent_text": "Retrace the crest path, the slide and the valley trails to Lincoln Woods. Stay to the known line on the loose slide, and leave daylight for the brook crossings and the long walk out.",
+   "hazards": [
+    "Franconia Branch and Lincoln Brook fords can be dangerous after rain",
+    "Loose, wet gravel on the slide",
+    "The turn onto Owl's Head Path is easy to miss",
+    "Unmaintained summit path with blowdowns"
+   ]
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/route/165816/owl-s-head-path-west-slide-.html",
+    "https://mountainwandering.blogspot.com/2016/10/owls-head-10616-october-is-best-time-in.html"
+   ],
+   "confidence": "medium",
+   "notes": "Season left out: no opened page fixes the months. Stored distance and gain not touched."
+  }
+ },
+ "nh_galehead_mountain_gale_river_trail_and_frost_trail": {
+  "area": "nh_galehead_mountain",
+  "set": {
+   "overview": "Galehead is climbed by the Gale River Trail to Garfield Ridge, past Galehead Hut and up the short Frost Trail. The lower miles rise gently beside the North Branch of the Gale River, the last part of that trail climbs steep rock steps, and the summit itself is wooded.",
+   "approach": "From US 3 in Bethlehem, take Gale River Loop Road to the trailhead. Follow Gale River Trail about 4 miles, crossing the river several times, to the Garfield Ridge Trail. Bear left for a little over half a mile to Galehead Hut, where the Frost Trail climbs the final half mile.",
+   "descent_text": "Go back down the Frost Trail to the hut, take Garfield Ridge Trail to the junction and descend Gale River Trail. The rock steps just below the junction need care, and the river crossings come again lower down.",
+   "hazards": [
+    "River crossings on Gale River Trail can be hard at high water",
+    "Very steep rock steps below Garfield Ridge",
+    "Sudden storms on the ridge",
+    "The access road is closed in winter, adding distance"
+   ],
+   "season": "Jun-Oct",
+   "gain_ft": 2450,
+   "dist_km": 8.21
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2450,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://bmhatfield.github.io/white-mountains/galehead-hut.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,200 ft to the hut plus 250 ft on Frost Trail"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 8.21,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://myoutdoorbasecamp.com/galehead-mountain/",
+      "retrieved_at": "2026-12-25",
+      "fact": "10.2 mi round trip"
+     },
+     {
+      "url": "https://bmhatfield.github.io/white-mountains/galehead-hut.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.6 mi to the hut plus 0.5 mi Frost Trail"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.hikingproject.com/trail/7018261/gale-river",
+    "https://myoutdoorbasecamp.com/galehead-mountain/",
+    "https://bmhatfield.github.io/white-mountains/galehead-hut.html"
+   ],
+   "confidence": "high",
+   "notes": "Season taken from the access road being closed November through May."
+  }
+ },
+ "nh_whiteface_mountain_blueberry_ledge_trail": {
+  "area": "nh_whiteface_mountain",
+  "set": {
+   "overview": "The Blueberry Ledge Trail is a popular and sporting way up Mount Whiteface. A mild forest walk leads to open ledges with wide views, followed by a rocky ridge and steep upper slabs that call for scrambling. The true summit is wooded and lies a short way north on the Rollins Trail.",
+   "approach": "Start at the Ferncroft Road parking area near Wonalancet. Walk the road, cross the Squirrel Bridge and follow the private dirt road past houses into the woods. The ledges begin at about 1.6 miles. Above them the trail follows a rocky ridge to the upper ledges and the Rollins Trail junction.",
+   "descent_text": "Return down the Blueberry Ledge Trail to Ferncroft. The upper ledges are harder to descend than to climb; face in where needed, and avoid this way down if the rock is wet or iced.",
+   "hazards": [
+    "Steep upper ledges, dangerous when wet or icy",
+    "Exposed spot beside a cliff edge where a slip would be serious",
+    "Winter ascents need crampons"
+   ],
+   "gain_ft": 2850,
+   "dist_km": 6.28
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2850,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/rock/153137/mount-whiteface.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,850 ft ascent"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/5m3qx19k1609/mount-whiteface-via-blueberry-ledge-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3,018 ft total gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.28,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/rock/153137/mount-whiteface.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3.9 mi from Ferncroft Road to the summit ledges"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.onxmaps.com/hiking/5m3qx19k1609/mount-whiteface-via-blueberry-ledge-trail",
+    "https://www.summitpost.org/mountain/rock/153137/mount-whiteface.html",
+    "https://www.kaibab.org/kaibab.org/nh09a/nh09a.htm"
+   ],
+   "confidence": "medium",
+   "notes": "Season left out: no opened page fixes the months."
+  }
+ },
+ "me_mount_redington_logging_road_route": {
+  "area": "me_mount_redington",
+  "set": {
+   "overview": "Mount Redington has no official trail. From Caribou Valley Road the walk follows old dirt and ATV roads, then a cairned and taped herd path up to a small cleared summit with limited views. Navigation, more than steepness, is the main challenge.",
+   "approach": "From Route 27, about a mile west of the Sugarloaf access road, drive Caribou Valley Road, rough and best with high clearance, to the gate. Walk past the Appalachian Trail crossing, keep left at the first major fork, turn right where the road ends at an ATV track, then turn off toward the summit and take the right fork onto the herd path.",
+   "descent_text": "Reverse the herd path and roads back to the gate, noting where you left each track on the way up. A loop by South Crocker and the Appalachian Trail is possible, though the link to South Crocker is narrow, rough and steep.",
+   "hazards": [
+    "Unmarked herd paths where it is easy to go wrong",
+    "Summit exit point can be hard to find again",
+    "Rough, steep connector toward South Crocker",
+    "Rough access road"
+   ],
+   "dist_km": 8.05
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 8.05,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://gosomewhereglorious.blogspot.com/2013/11/mt-redington-guide-to-maines-infamous.html?m=1",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 5 mi from the gate to the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mainebyfoot.com/mt-redington-near-carrabassett-valley/",
+    "https://gosomewhereglorious.blogspot.com/2013/11/mt-redington-guide-to-maines-infamous.html?m=1"
+   ],
+   "confidence": "low",
+   "notes": "Season left out: no opened page fixes the months. Gain skipped: no figure. Distance from a 2013 log of approximate segments (about 5 mi)."
+  }
+ },
+ "me_spaulding_mountain_appalachian_trail_from_caribou_pond_road": {
+  "area": "me_spaulding_mountain",
+  "set": {
+   "overview": "The shortest way up Spaulding Mountain follows the Appalachian Trail from the Caribou Valley. After a river ford the trail climbs very steeply for about half a mile, then continues along high wooded ground to the summit, which is reached by a short side trail.",
+   "approach": "From Route 27, a mile west of the Sugarloaf access road, turn onto Caribou Pond (Caribou Valley) Road and drive about 3.8 miles of rough dirt to the gate and parking area. Walk north up the road about half a mile to the Appalachian Trail and turn left. The river crossing comes almost at once. The summit is about 5 miles from the parking.",
+   "descent_text": "Return by the Appalachian Trail to the road. The steep half mile above the river is the hardest part going down, and the ford should be judged again, as water can rise during the day after rain.",
+   "hazards": [
+    "River ford can be dangerous at high water",
+    "Very steep half mile just above the crossing",
+    "Rough access road, best with high clearance"
+   ]
+  },
+  "review": {
+   "sources": [
+    "https://mainebyfoot.com/spaulding-mountain-near-carrabassett-valley/"
+   ],
+   "confidence": "medium",
+   "notes": "Season left out: no opened page fixes the months. Stored distance and gain match the page."
+  }
+ },
+ "nh_mount_waumbek_starr_king_trail": {
+  "area": "nh_mount_waumbek",
+  "set": {
+   "overview": "The Starr King Trail climbs from Jefferson over Mount Starr King, with its old stone fireplace and viewpoint, then follows the ridge about another mile to the wooded summit of Mount Waumbek. It is a steady forest hike with no real exposure above treeline.",
+   "approach": "From US 2 in Jefferson, turn onto Starr King Road and drive to the small trailhead lot at its end; in winter, park across from the road on Route 2. The trail passes old wells near the start, climbs to Starr King at about 2.6 miles and reaches the cairn on Waumbek at about 3.5 miles.",
+   "descent_text": "Return along the ridge over Starr King and down the same trail to the lot. The reclimb to Starr King is modest, and the steeper pitches below can be slippery when snowy or wet.",
+   "hazards": [
+    "Steep pitches that get slippery with snow",
+    "Small trailhead lot on a potholed dirt road",
+    "Winter trips need proper equipment"
+   ],
+   "gain_ft": 2600,
+   "dist_km": 5.63
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2600,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.trailfinder.info/trails/trail/mounts-starr-king-and-waumbek",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 2,600 ft ascent"
+     },
+     {
+      "url": "https://www.hikingproject.com/trail/7018552/starr-king-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,516 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 5.63,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.hikingproject.com/trail/7018552/starr-king-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.5 mi one way"
+     },
+     {
+      "url": "https://myoutdoorbasecamp.com/mount-waumbek/",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.2 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.trailfinder.info/trails/trail/mounts-starr-king-and-waumbek",
+    "https://www.hikingproject.com/trail/7018552/starr-king-trail",
+    "https://myoutdoorbasecamp.com/mount-waumbek/"
+   ],
+   "confidence": "high",
+   "notes": "Season left out: no opened page fixes the months."
+  }
+ },
+ "vt_mount_abraham_battell_trail": {
+  "area": "vt_mount_abraham",
+  "set": {
+   "overview": "The Battell Trail climbs from the Lincoln side to Battell Shelter, then joins the Long Trail for the last steep mile to the open summit of Mount Abraham. The finish has several short scrambles on bare bedrock and crosses fragile alpine ground.",
+   "approach": "In Lincoln, turn north by the general store onto Quaker Street, then right onto Forest Road 350 (Elder Hill Road) and follow the signs about 2 miles to the small lot at the trailhead. The shelter is about 2 miles up; turn north on the Long Trail for roughly 0.9 mile more to the summit.",
+   "descent_text": "Go back south on the Long Trail to Battell Shelter and take the Battell Trail down to the lot. Lower yourself carefully on the slick rock below the summit, and do not carry on down the Long Trail toward Lincoln Gap by mistake.",
+   "hazards": [
+    "Slippery bedrock slabs and scrambles near the summit",
+    "Weather exposure above treeline",
+    "The parking lot fills on weekends",
+    "The last bit of access road is not maintained in winter"
+   ],
+   "gain_ft": 2500,
+   "dist_km": 4.67
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/battell-trail/166476",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 2,500 ft gain"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/47zmo1x7x6rj/battell-trail-to-mount-abraham",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,519 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 4.67,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/battell-trail/166476",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 5.8 mi round trip"
+     },
+     {
+      "url": "https://trailfinder.info/trails/trail/mount-abraham-battell-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "2.0 mi to shelter plus 0.9 mi"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://trailfinder.info/trails/trail/mount-abraham-battell-trail",
+    "https://www.onxmaps.com/hiking/47zmo1x7x6rj/battell-trail-to-mount-abraham",
+    "https://summitpost.org/battell-trail/166476",
+    "https://greenmountainclub.org/hikes/battell-trail-to-battell-shelter/"
+   ],
+   "confidence": "high",
+   "notes": "Season left out: no opened page fixes the months. Stored description says the trail starts at Lincoln Gap; the pages put the trailhead on Elder Hill Road, so it should be corrected."
+  }
+ },
+ "nh_mount_isolation_rocky_branch_trail_and_davis_path": {
+  "area": "nh_mount_isolation",
+  "set": {
+   "overview": "A long, remote hike to Mount Isolation. The Rocky Branch Trail climbs steeply over a ridge and drops to the stream, the Isolation Trail follows the valley with several crossings, and the Davis Path leads south to a short, signed spur up to the summit.",
+   "approach": "Start at the Rocky Branch trailhead on the west side of Route 16, north of Jackson. Cross the ridge to the Rocky Branch stream near Shelter #2 at about 3.7 miles, turn north on the Isolation Trail for about 2.6 miles to the Davis Path, then go south about 0.9 mile to the summit spur.",
+   "descent_text": "Retrace the Davis Path, Isolation Trail and Rocky Branch Trail to Route 16. Save energy for the short climb back over the ridge after the last stream crossing.",
+   "hazards": [
+    "Stream crossings can be impassable at high water",
+    "Muddy, sometimes hard-to-follow trail in the valley",
+    "Very long day far from a road",
+    "Little water at the Davis Path junction"
+   ],
+   "gain_ft": 3050,
+   "dist_km": 11.75
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3050,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mount-isolation/154580",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,050 ft gain one way"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 11.75,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mount-isolation/154580",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.2 mi one way"
+     },
+     {
+      "url": "https://bmhatfield.github.io/white-mountains/mount-isolation.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "14.6 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-isolation/154580",
+    "https://bmhatfield.github.io/white-mountains/mount-isolation.html",
+    "https://myoutdoorbasecamp.com/mount-isolation/"
+   ],
+   "confidence": "high",
+   "notes": "Season left out: no opened page fixes the months. Gain is the one-way figure from one page; round-trip pages give 3,400 to 3,600 ft."
+  }
+ },
+ "nh_mount_tecumseh_mount_tecumseh_trail": {
+  "area": "nh_mount_tecumseh",
+  "set": {
+   "overview": "The Mount Tecumseh Trail climbs from the Waterville Valley ski area beside Tecumseh Brook and along the edge of the ski slopes. A steep, rocky and rooty stretch with stone steps leads to the summit cone and a wooded top with a western outlook.",
+   "approach": "Park at the top end of the Waterville Valley Ski Area lots, where the trail begins. It follows the south side of Tecumseh Brook, crosses it, climbs with the ski slopes to the left and crosses again. After a ski-slope viewpoint and a rough mile, pass the Sosman Trail junction and take either summit branch.",
+   "descent_text": "Return the same way to the ski area. Past the summit the trail also carries on down to Tripoli Road, so be sure to head back toward Waterville Valley unless a car is waiting on the other side.",
+   "hazards": [
+    "Steep, rough rocks and roots on the upper mile",
+    "Brook crossings can be awkward in high water",
+    "Easy to take the continuation toward Tripoli Road by mistake"
+   ],
+   "gain_ft": 2283,
+   "dist_km": 3.94
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2283,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.waterville.com/hikes/mount-tecumseh",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,283 ft gain"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/47zm5mxpxqrj/mt-tecumseh-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,445 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 3.94,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.waterville.com/hikes/mount-tecumseh",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.9 mi round trip"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/47zm5mxpxqrj/mt-tecumseh-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.98 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.waterville.com/hikes/mount-tecumseh",
+    "https://www.onxmaps.com/hiking/47zm5mxpxqrj/mt-tecumseh-trail"
+   ],
+   "confidence": "high",
+   "notes": "Season left out: no opened page fixes the months."
+  }
+ }
+}

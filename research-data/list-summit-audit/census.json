@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-17T08:52:06.499Z",
- "areaCount": 655,
+ "generated": "2026-12-26T00:01:03.803Z",
+ "areaCount": 657,
  "missingAreas": [],
  "areas": {
   "wa_black_peak": {
@@ -738,7 +738,7 @@
   "co_capitol_peak": {
    "id": "co_capitol_peak",
    "name": "Capitol Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "co_elk_mountains"
   },
   "co_challenger_point": {
@@ -846,7 +846,7 @@
   "co_mount_sneffels": {
    "id": "co_mount_sneffels",
    "name": "Mount Sneffels",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "co_san_juans"
   },
   "co_mount_wilson": {
@@ -1062,7 +1062,7 @@
   "co_little_bear_peak": {
    "id": "co_little_bear_peak",
    "name": "Little Bear Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "co_sangre_de_cristo_range"
   },
   "co_mount_adams": {
@@ -1116,7 +1116,7 @@
   "co_mt_meeker": {
    "id": "co_mt_meeker",
    "name": "Mt. Meeker",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "co_rmnp_rock"
   },
   "co_north_apostle": {
@@ -1146,7 +1146,7 @@
   "co_pyramid_peak": {
    "id": "co_pyramid_peak",
    "name": "Pyramid Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "co_elk_mountains"
   },
   "co_red_mountain": {
@@ -1200,7 +1200,7 @@
   "co_wilson_peak": {
    "id": "co_wilson_peak",
    "name": "Wilson Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "co_northern_san_juans"
   },
   "co_arrow_peak": {
@@ -1344,7 +1344,7 @@
   "co_vestal_peak": {
    "id": "co_vestal_peak",
    "name": "Vestal Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "co_grenadiers_the"
   },
   "ny_algonquin": {
@@ -1368,7 +1368,7 @@
   "ny_giant_mountain": {
    "id": "ny_giant_mountain",
    "name": "Giant Mountain",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ny_e_high_peaks_region"
   },
   "ny_gothics": {
@@ -1440,7 +1440,7 @@
   "ny_wright_peak": {
    "id": "ny_wright_peak",
    "name": "Wright Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ny_e_high_peaks_region"
   },
   "me_baxter_peak": {
@@ -2058,7 +2058,7 @@
   "id_mt_idaho": {
    "id": "id_mt_idaho",
    "name": "Mt Idaho",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "id_lost_river_range"
   },
   "me_mount_abraham": {
@@ -2178,19 +2178,19 @@
   "ca_cirque_peak": {
    "id": "ca_cirque_peak",
    "name": "Cirque Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_14_whitney_surrounding_peaks"
   },
   "ca_eagle_scout_peak": {
    "id": "ca_eagle_scout_peak",
    "name": "Eagle Scout Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_hamilton_lakes_and_valhalla"
   },
   "ca_florence_peak": {
    "id": "ca_florence_peak",
    "name": "Florence Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_11_great_western_kings_kern_divide"
   },
   "ca_homers_nose": {
@@ -2298,7 +2298,7 @@
   "ca_mt_carillon": {
    "id": "ca_mt_carillon",
    "name": "Mt Carillon",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_14_whitney_surrounding_peaks"
   },
   "ca_mt_chamberlin": {
@@ -2316,7 +2316,7 @@
   "ca_mt_irvine": {
    "id": "ca_mt_irvine",
    "name": "Mt. Irvine",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_14_whitney_surrounding_peaks"
   },
   "ca_mt_langley": {
@@ -2328,31 +2328,31 @@
   "ca_mt_muir": {
    "id": "ca_mt_muir",
    "name": "Mt. Muir",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_14_whitney_surrounding_peaks"
   },
   "ca_mt_russell": {
    "id": "ca_mt_russell",
    "name": "Mt. Russell",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_14_whitney_surrounding_peaks"
   },
   "ca_mt_tyndall": {
    "id": "ca_mt_tyndall",
    "name": "Mt. Tyndall",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_13_shepherd_pass"
   },
   "ca_mt_whitney": {
    "id": "ca_mt_whitney",
    "name": "Mt. Whitney",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_14_whitney_surrounding_peaks"
   },
   "ca_mt_williamson": {
    "id": "ca_mt_williamson",
    "name": "Mt. Williamson",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_13_shepherd_pass"
   },
   "ca_muah_mountain": {
@@ -2376,7 +2376,7 @@
   "ca_sawtooth_peak": {
    "id": "ca_sawtooth_peak",
    "name": "Sawtooth Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_11_great_western_kings_kern_divide"
   },
   "ca_thor_peak": {
@@ -2442,13 +2442,13 @@
   "ca_independence_peak": {
    "id": "ca_independence_peak",
    "name": "Independence Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_12_kearsarge_pass_to_cedar_grove"
   },
   "ca_junction_peak": {
    "id": "ca_junction_peak",
    "name": "Junction Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_13_shepherd_pass"
   },
   "ca_kearsarge_peak": {
@@ -2502,7 +2502,7 @@
   "ca_mount_cotter": {
    "id": "ca_mount_cotter",
    "name": "Mount Cotter",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_12_kearsarge_pass_to_cedar_grove"
   },
   "ca_mount_ericsson": {
@@ -2556,25 +2556,25 @@
   "ca_mt_brewer": {
    "id": "ca_mt_brewer",
    "name": "Mt. Brewer",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_11_great_western_kings_kern_divide"
   },
   "ca_mt_clarence_king": {
    "id": "ca_mt_clarence_king",
    "name": "Mt. Clarence King",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_12_kearsarge_pass_to_cedar_grove"
   },
   "ca_mt_gardiner": {
    "id": "ca_mt_gardiner",
    "name": "Mt. Gardiner",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_12_kearsarge_pass_to_cedar_grove"
   },
   "ca_mt_gould": {
    "id": "ca_mt_gould",
    "name": "Mt. Gould",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_12_kearsarge_pass_to_cedar_grove"
   },
   "ca_north_guard": {
@@ -2646,7 +2646,7 @@
   "ca_arrow_peak": {
    "id": "ca_arrow_peak",
    "name": "Arrow Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_10_taboose_sawmill_baxter_passes"
   },
   "ca_birch_mountain": {
@@ -2808,7 +2808,7 @@
   "ca_norman_clyde_peak": {
    "id": "ca_norman_clyde_peak",
    "name": "Norman Clyde Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_09_palisades_surrounding_peaks"
   },
   "ca_observation_peak": {
@@ -2928,7 +2928,7 @@
   "ca_merriam_peak": {
    "id": "ca_merriam_peak",
    "name": "Merriam Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_07_humphreys_basin_pine_creek_granite_park"
   },
   "ca_mount_fiske": {
@@ -3036,7 +3036,7 @@
   "ca_mt_gayley": {
    "id": "ca_mt_gayley",
    "name": "Mt. Gayley",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_09_palisades_surrounding_peaks"
   },
   "ca_mt_gilbert": {
@@ -3066,31 +3066,31 @@
   "ca_mt_johnson": {
    "id": "ca_mt_johnson",
    "name": "Mt. Johnson",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_08_bishop_pass_evolution"
   },
   "ca_mt_sill": {
    "id": "ca_mt_sill",
    "name": "Mt. Sill",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_09_palisades_surrounding_peaks"
   },
   "ca_mt_tom": {
    "id": "ca_mt_tom",
    "name": "Mt. Tom",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_07_humphreys_basin_pine_creek_granite_park"
   },
   "ca_mt_winchell": {
    "id": "ca_mt_winchell",
    "name": "Mt. Winchell",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_09_palisades_surrounding_peaks"
   },
   "ca_north_palisade": {
    "id": "ca_north_palisade",
    "name": "North Palisade",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_09_palisades_surrounding_peaks"
   },
   "ca_pilot_knob": {
@@ -3114,7 +3114,7 @@
   "ca_thunderbolt_peak": {
    "id": "ca_thunderbolt_peak",
    "name": "Thunderbolt Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_09_palisades_surrounding_peaks"
   },
   "ca_tunemah_peak": {
@@ -3144,7 +3144,7 @@
   "ca_banner_peak": {
    "id": "ca_banner_peak",
    "name": "Banner Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_04_ritter_minarets"
   },
   "ca_bear_creek_spire": {
@@ -3216,7 +3216,7 @@
   "ca_mount_dade": {
    "id": "ca_mount_dade",
    "name": "Mount Dade",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_06_little_lakes_valley_mono_recesses"
   },
   "ca_mount_davis": {
@@ -3252,7 +3252,7 @@
   "ca_mount_morgan_north": {
    "id": "ca_mount_morgan_north",
    "name": "Mount Morgan (North)",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_06_little_lakes_valley_mono_recesses"
   },
   "ca_mount_stanford_north": {
@@ -3276,19 +3276,19 @@
   "ca_mt_clark": {
    "id": "ca_mt_clark",
    "name": "Mt Clark",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_southern_yosemite"
   },
   "ca_mt_julius_caesar": {
    "id": "ca_mt_julius_caesar",
    "name": "Mt. Julius Caesar",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_07_humphreys_basin_pine_creek_granite_park"
   },
   "ca_mt_morgan_south": {
    "id": "ca_mt_morgan_south",
    "name": "Mt Morgan (South)",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_06_little_lakes_valley_mono_recesses"
   },
   "ca_mt_morrison": {
@@ -3306,7 +3306,7 @@
   "ca_mt_ritter": {
    "id": "ca_mt_ritter",
    "name": "Mt. Ritter",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_04_ritter_minarets"
   },
   "ca_north_face_9": {
@@ -3450,7 +3450,7 @@
   "ca_matterhorn_peak": {
    "id": "ca_matterhorn_peak",
    "name": "Matterhorn Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_02_the_sawtooth_ridge"
   },
   "ca_mokelumne_peak": {
@@ -3498,13 +3498,13 @@
   "ca_mt_conness": {
    "id": "ca_mt_conness",
    "name": "Mt. Conness",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_glen_aulin_area"
   },
   "ca_mt_lyell": {
    "id": "ca_mt_lyell",
    "name": "Mt. Lyell",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_03_lyell_group"
   },
   "ca_ne_bowl": {
@@ -3582,7 +3582,7 @@
   "ca_vogelsang_peak": {
    "id": "ca_vogelsang_peak",
    "name": "Vogelsang Peak",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_high_sierra_camps_vogelsang"
   },
   "ca_volunteer_peak": {
@@ -3600,7 +3600,7 @@
   "ca_whorl_mt": {
    "id": "ca_whorl_mt",
    "name": "Whorl Mt.",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "ca_02_the_sawtooth_ridge"
   },
   "ca_adams_peak": {
@@ -3657,11 +3657,23 @@
    "area_type": "crag",
    "parent_id": "ca_mount_shasta_area"
   },
+  "ca_polemonium_peak": {
+   "id": "ca_polemonium_peak",
+   "name": "Polemonium Peak",
+   "area_type": "crag",
+   "parent_id": "ca_09_palisades_surrounding_peaks"
+  },
   "ca_sierra_buttes": {
    "id": "ca_sierra_buttes",
    "name": "Sierra Buttes",
    "area_type": "peak",
    "parent_id": "ca_northern_sierra"
+  },
+  "ca_starlight_peak": {
+   "id": "ca_starlight_peak",
+   "name": "Starlight Peak",
+   "area_type": "crag",
+   "parent_id": "ca_09_palisades_surrounding_peaks"
   },
   "ca_tinker_knob": {
    "id": "ca_tinker_knob",
@@ -3714,7 +3726,7 @@
   "or_mt_jefferson": {
    "id": "or_mt_jefferson",
    "name": "Mt. Jefferson",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "or_oregon_volcanoes"
   },
   "or_mt_mcloughlin": {
@@ -3726,13 +3738,13 @@
   "or_mt_thielsen": {
    "id": "or_mt_thielsen",
    "name": "Mt. Thielsen",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "or_oregon_volcanoes"
   },
   "or_mt_washington": {
    "id": "or_mt_washington",
    "name": "Mt. Washington",
-   "area_type": "crag",
+   "area_type": "peak",
    "parent_id": "or_oregon_volcanoes"
   },
   "or_north_side": {
@@ -3807,23 +3819,11 @@
    "area_type": "crag",
    "parent_id": "ut_river_road"
   },
-  "ut_north_six_shooter_peak": {
-   "id": "ut_north_six_shooter_peak",
-   "name": "North Six Shooter Peak",
-   "area_type": "crag",
-   "parent_id": "ut_indian_creek"
-  },
   "ut_sister_superior_group": {
    "id": "ut_sister_superior_group",
    "name": "Sister Superior Group",
    "area_type": "crag",
    "parent_id": "ut_castle_valley"
-  },
-  "ut_south_six_shooter_peak": {
-   "id": "ut_south_six_shooter_peak",
-   "name": "South Sixshooter",
-   "area_type": "crag",
-   "parent_id": "ut_indian_creek"
   },
   "ut_the_priest": {
    "id": "ut_the_priest",
@@ -3891,6 +3891,12 @@
    "area_type": "crag",
    "parent_id": "ut_taylor_canyon"
   },
+  "ut_north_six_shooter_peak": {
+   "id": "ut_north_six_shooter_peak",
+   "name": "North Six Shooter Peak",
+   "area_type": "crag",
+   "parent_id": "ut_indian_creek"
+  },
   "ut_nuns_the": {
    "id": "ut_nuns_the",
    "name": "Nuns, The",
@@ -3902,6 +3908,12 @@
    "name": "Owl Rock",
    "area_type": "crag",
    "parent_id": "ut_arches_national_park"
+  },
+  "ut_south_six_shooter_peak": {
+   "id": "ut_south_six_shooter_peak",
+   "name": "South Six-shooter Peak",
+   "area_type": "crag",
+   "parent_id": "ut_indian_creek"
   },
   "ut_standing_rock": {
    "id": "ut_standing_rock",
@@ -3949,7 +3961,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 9926,
    "gainFt": 2300,
    "shape": null,
    "desc": null,
@@ -4009,7 +4021,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 11204,
    "gainFt": 4000,
    "shape": null,
    "desc": "A maintained trail climbs from Wolverton through forest to Panther Gap, then across a meadow and past Tharps Rock to switchbacks on the summit. Long day with about 4,000 feet of gain.",
@@ -4049,7 +4061,7 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12927,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4069,7 +4081,7 @@
    "grade": "5.6",
    "pitches": 8,
    "lengthM": 305,
-   "highFt": null,
+   "highFt": 12945,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4089,7 +4101,7 @@
    "grade": "5.8+",
    "pitches": 0,
    "lengthM": 488,
-   "highFt": null,
+   "highFt": 12945,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4109,7 +4121,7 @@
    "grade": "5.7",
    "pitches": 6,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12945,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4129,7 +4141,7 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12945,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4145,7 +4157,7 @@
     "sps"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.4",
    "pitches": 1,
    "lengthM": null,
@@ -4229,7 +4241,7 @@
    "grade": "Class 4",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13713,
    "gainFt": null,
    "shape": null,
    "desc": "Class 3 to the summit block, which is Class 4.",
@@ -4253,7 +4265,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "There are no bolts or fixed anchors, only a few rappel slings of mixed age."
   },
   {
    "id": "ca_north_arete_4",
@@ -4269,11 +4281,11 @@
    "grade": "5.8",
    "pitches": 6,
    "lengthM": 305,
-   "highFt": null,
+   "highFt": 13713,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "From the summit boulder, walk about 100 feet north to a short Class 4 step and either rappel or downclimb it onto a sloping ramp. Loose sand and talus then lead down to the peak's northern shoulder. Finish by descending ledges and over a small glacier to reach Dade Lake."
   },
   {
    "id": "ca_birch_mountain_standard_route",
@@ -4309,7 +4321,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13330,
    "gainFt": null,
    "shape": null,
    "desc": "A remote peak reached off the John Muir Trail near Muir Pass; leave the trail for Black Giant Pass, then walk up about half a mile of loose rock to the summit. The east-side approach over Echo Col from Lake Sabrina adds class 3 and possible snow.",
@@ -4369,7 +4381,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13289,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4429,7 +4441,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13832,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4569,11 +4581,11 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13091,
    "gainFt": null,
    "shape": null,
    "desc": "From a high camp, follow the south side of the northeast ridge, crossing snow patches and then rock. Near the top a traverse leads to a narrow chute and a notch below the summit monolith.",
-   "descent": null
+   "descent": "Go back down the northeast ridge, the same line as the ascent."
   },
   {
    "id": "ca_north_ridge_5",
@@ -4689,7 +4701,7 @@
    "grade": "5.2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12281,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4709,7 +4721,7 @@
    "grade": "5.7",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12281,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4729,7 +4741,7 @@
    "grade": "5.9",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12281,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4749,7 +4761,7 @@
    "grade": "Class 5",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12281,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4769,7 +4781,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12281,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4789,7 +4801,7 @@
    "grade": "5.8+",
    "pitches": 13,
    "lengthM": 457,
-   "highFt": null,
+   "highFt": 12281,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4809,11 +4821,11 @@
    "grade": "5.9+",
    "pitches": 2,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12281,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Either follow the ridge toward Eichorn Minaret to the second gully leading south, near the ridge's lowest point, and descend it to ledges running southeast to the Clyde-Ken notch, then go down the couloir's east side to a chockstone and a short rappel to the base of the face; with much snow late in the day that route may need axes and crampons. The Rock Route descent is judged easier and safer."
   },
   {
    "id": "ca_starr_s_route",
@@ -4829,7 +4841,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12281,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -4905,7 +4917,7 @@
     "sps"
    ],
    "viaAlso": true,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.10+ PG13",
    "pitches": 11,
    "lengthM": 427,
@@ -4925,7 +4937,7 @@
     "sps"
    ],
    "viaAlso": true,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.9 A4 R",
    "pitches": 16,
    "lengthM": 671,
@@ -4945,7 +4957,7 @@
     "sps"
    ],
    "viaAlso": true,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.14a PG13",
    "pitches": 25,
    "lengthM": 610,
@@ -4965,7 +4977,7 @@
     "sps"
    ],
    "viaAlso": true,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.11+",
    "pitches": 12,
    "lengthM": null,
@@ -5085,7 +5097,7 @@
     "sps"
    ],
    "viaAlso": true,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.13a A0",
    "pitches": 21,
    "lengthM": 610,
@@ -5165,7 +5177,7 @@
     "sps"
    ],
    "viaAlso": true,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.12a C0",
    "pitches": 20,
    "lengthM": 762,
@@ -5325,7 +5337,7 @@
     "sps"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.5 PG13",
    "pitches": 6,
    "lengthM": 274,
@@ -5349,7 +5361,7 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12955,
    "gainFt": 3800,
    "shape": null,
    "desc": null,
@@ -5369,7 +5381,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12374,
    "gainFt": null,
    "shape": null,
    "desc": "Leave the parking area cross-country up the southeast slopes, cross low scrub, then slog talus to the broad plateau and the summit. Easy terrain overall but the talus is loose.",
@@ -5429,11 +5441,11 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12350,
    "gainFt": null,
    "shape": null,
    "desc": "Class 2 to the summit block, which is Class 3.",
-   "descent": null
+   "descent": "A class 1-2 scree chute runs from just beneath the summit to the peak's southeast basin and makes a good way down."
   },
   {
    "id": "ca_electra_peak_standard_route",
@@ -5449,7 +5461,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12442,
    "gainFt": 7800,
    "shape": null,
    "desc": null,
@@ -5549,7 +5561,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12404,
    "gainFt": 7485,
    "shape": null,
    "desc": null,
@@ -5569,7 +5581,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12432,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -5609,7 +5621,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12058,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -5769,7 +5781,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12207,
    "gainFt": null,
    "shape": null,
    "desc": "Follow the Copper Creek Trail to the Granite Basin area, then go cross-country to Grouse Lake. Climb to the saddle between Munger Peak and Goat, then follow the northwest ridge to the summit. Long day with a lot of gain.",
@@ -5909,11 +5921,11 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 11744,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "The class 3 west face makes an excellent way down: from the first gap in the ridge just south of the top, a sandy use trail drops straight to the Robinson Lake Trail near 10,000 feet, with a handful of class 3 steps right under the gap."
   },
   {
    "id": "ca_west_face_south_ridge",
@@ -5929,11 +5941,11 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 11744,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "The class 3 west face makes an excellent way down: from the first gap in the ridge just south of the top, a sandy use trail drops straight to the Robinson Lake Trail near 10,000 feet, with a handful of class 3 steps right under the gap."
   },
   {
    "id": "ca_iron_mountain_via_fern_lake",
@@ -5969,7 +5981,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13325,
    "gainFt": 5285,
    "shape": null,
    "desc": null,
@@ -5989,7 +6001,7 @@
    "grade": "Mod. Snow",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13888,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -6009,7 +6021,7 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13888,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -6049,7 +6061,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 11433,
    "gainFt": 7400,
    "shape": null,
    "desc": null,
@@ -6149,7 +6161,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 10457,
    "gainFt": 1957,
    "shape": null,
    "desc": null,
@@ -6209,7 +6221,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12260,
    "gainFt": 8405,
    "shape": null,
    "desc": null,
@@ -6513,7 +6525,7 @@
    "gainFt": null,
    "shape": null,
    "desc": "Reach Cartridge Pass or Marion Lake, then follow the northeast ridge on class 2 terrain.",
-   "descent": null
+   "descent": "One recorded descent drops the southeast side of the peak by a loose chute toward the South Fork of the Kings River; it is class 2, with heavy brush on the canyon floor."
   },
   {
    "id": "ca_double_dihedral",
@@ -6529,11 +6541,11 @@
    "grade": "5.8",
    "pitches": 6,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12279,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Descend ledges on the east flank until you reach a notch in the crest, then take the steep class 3 east couloir down to the glacier."
   },
   {
    "id": "ca_matterhorn_peak_east_couloir",
@@ -6549,7 +6561,7 @@
    "grade": "Mod. Snow",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12279,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -6569,7 +6581,7 @@
    "grade": "Mod. Snow",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12279,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -6589,7 +6601,7 @@
    "grade": "5.7",
    "pitches": 6,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12279,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -6609,7 +6621,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12279,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -6649,7 +6661,7 @@
    "grade": "5.10b",
    "pitches": 7,
    "lengthM": 305,
-   "highFt": null,
+   "highFt": 13077,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -6749,7 +6761,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13077,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -6816,6 +6828,27 @@
    "descent": null
   },
   {
+   "id": "ca_middle_palisade_farquhar_route",
+   "name": "Farquhar Route",
+   "area": "ca_middle_palisade",
+   "peak": "ca_middle_palisade",
+   "peakName": "Middle Palisade",
+   "lists": [
+    "sps",
+    "ca14"
+   ],
+   "viaAlso": false,
+   "discipline": "scrambling",
+   "grade": "Class 4",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
+  },
+  {
    "id": "ca_northeast_face_4",
    "name": "Northeast Face",
    "area": "ca_middle_palisade",
@@ -6830,7 +6863,7 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14040,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -6854,7 +6887,7 @@
    "gainFt": null,
    "shape": null,
    "desc": "A multi-day approach reaches the Colby Lake area in Cloud Canyon. From there a class 2 slope leads up to the summit.",
-   "descent": null
+   "descent": "Come back down the same west slope."
   },
   {
    "id": "ca_milestone_mountain_standard_route",
@@ -6870,7 +6903,7 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13641,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -6954,7 +6987,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Return along the narrow northwest ridge toward Mt. Mills, then drop down Class 3 ledges on the north face to rejoin the lower part of the couloir."
   },
   {
    "id": "ca_mount_bago_north_ridge",
@@ -6990,7 +7023,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12614,
    "gainFt": 4972,
    "shape": null,
    "desc": "Follow the trail up from Convict Lake to Bright Dot Lake, then a use trail up the steep sand and gravel above it to the summit. About 13 miles round trip with roughly 5,000 ft of gain.",
@@ -7010,7 +7043,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13990,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -7110,7 +7143,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12721,
    "gainFt": 6255,
    "shape": null,
    "desc": null,
@@ -7174,7 +7207,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "trail from the summit down to Tioga Pass"
+   "descent": "From the top of Mount Dana, a trail descends to Tioga Pass."
   },
   {
    "id": "ca_mount_dana_2_standard_route",
@@ -7194,7 +7227,7 @@
    "gainFt": 3440,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "From the top of Mount Dana, a trail descends to Tioga Pass."
   },
   {
    "id": "ca_mount_davis_southeast_slopes_from_north_glacier_pass",
@@ -7310,7 +7343,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12561,
    "gainFt": 5050,
    "shape": null,
    "desc": null,
@@ -7430,7 +7463,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13264,
    "gainFt": 6025,
    "shape": null,
    "desc": null,
@@ -7450,7 +7483,7 @@
    "grade": "5.4",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13264,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -7570,7 +7603,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13361,
    "gainFt": 7760,
    "shape": null,
    "desc": null,
@@ -7690,11 +7723,11 @@
    "grade": "Mod. Snow",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13977,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "scree chute, a handy way down"
+   "descent": "A chute descending the south face from just west of the summit holds a lot of loose scree and makes a good way down."
   },
   {
    "id": "ca_lamorck_subpeak_mindy_free_variation",
@@ -7768,7 +7801,7 @@
    "viaAlso": false,
    "discipline": "trad",
    "grade": "5.11",
-   "pitches": 5,
+   "pitches": 6,
    "lengthM": 128,
    "highFt": null,
    "gainFt": null,
@@ -7874,6 +7907,26 @@
    "gainFt": null,
    "shape": null,
    "desc": "Follow the Meysan Lake trail, then climb talus to a chute that leads to the plateau and summit. Snow or ice can choke the chute well into summer.",
+   "descent": null
+  },
+  {
+   "id": "ca_mount_leconte_northwest_chute",
+   "name": "Northwest Chute",
+   "area": "ca_mount_leconte",
+   "peak": "ca_mount_leconte",
+   "peakName": "Mount LeConte",
+   "lists": [
+    "sps"
+   ],
+   "viaAlso": false,
+   "discipline": "scrambling",
+   "grade": "Class 3+",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
    "descent": null
   },
   {
@@ -8014,7 +8067,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "From the summit, downclimb the steep ledges of the east ridge (class 3) to the glacier lying between Mendel and Darwin."
   },
   {
    "id": "ca_mount_mendel_standard_route",
@@ -8094,7 +8147,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Descend the southeast slope toward Davis Lake (Class 2). Pick the chute closest to the summit, then cross into the next chute on the right (south) just under 11,000 feet and head for the lake."
   },
   {
    "id": "ca_mount_newcomb_southwest_slope",
@@ -8190,7 +8243,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13364,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -8270,7 +8323,7 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12920,
    "gainFt": null,
    "shape": null,
    "desc": "Hike over Taboose Pass and cross the Kings River, then go cross-country to the base of the east ridge. Climb the blocky toe and scramble the ridge, which has exposed class 3 with a move or two harder.",
@@ -8366,7 +8419,7 @@
     "sps"
    ],
    "viaAlso": true,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.7",
    "pitches": 4,
    "lengthM": 122,
@@ -8490,7 +8543,7 @@
    "grade": "5.9+",
    "pitches": 8,
    "lengthM": 366,
-   "highFt": null,
+   "highFt": 12205,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -8610,7 +8663,7 @@
    "grade": "Class 4",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13377,
    "gainFt": null,
    "shape": null,
    "desc": "Class 2 to the summit block, which is Class 4.",
@@ -8630,7 +8683,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12327,
    "gainFt": null,
    "shape": null,
    "desc": "Follow the creek trail up Warren Canyon, then easy talus to the plateau and a short ridge to the top.",
@@ -8650,7 +8703,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13179,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -8670,7 +8723,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13177,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -8926,7 +8979,7 @@
     "sps"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.10",
    "pitches": 10,
    "lengthM": 488,
@@ -8994,7 +9047,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "From the summit, rappel to a ledge that slants across to the south face, then pick down the talus to the low point between King and Cotter and continue to the lakes beneath."
   },
   {
    "id": "ca_east_ridge_indirect_2",
@@ -9014,7 +9067,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "From the summit, rappel to a ledge that slants across to the south face, then pick down the talus to the low point between King and Cotter and continue to the lakes beneath."
   },
   {
    "id": "ca_mt_clarence_king_south_face",
@@ -9054,7 +9107,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "From the summit, rappel to a ledge that slants across to the south face, then pick down the talus to the low point between King and Cotter and continue to the lakes beneath."
   },
   {
    "id": "ca_northwest_arete_2",
@@ -9226,7 +9279,7 @@
     "sps"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.6 Easy Snow",
    "pitches": 3,
    "lengthM": 305,
@@ -9406,7 +9459,7 @@
     "sps"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.7",
    "pitches": 4,
    "lengthM": 213,
@@ -9574,7 +9627,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Two 60 m ropes are needed for rappels."
   },
   {
    "id": "ca_mt_goode_west_ridge",
@@ -9590,7 +9643,7 @@
    "grade": "5.4",
    "pitches": 1,
    "lengthM": 610,
-   "highFt": null,
+   "highFt": 13085,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -9610,7 +9663,7 @@
    "grade": "5.9+",
    "pitches": 9,
    "lengthM": 244,
-   "highFt": null,
+   "highFt": 13085,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -9710,7 +9763,7 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13005,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -9766,7 +9819,7 @@
     "sps"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.10b",
    "pitches": 8,
    "lengthM": 427,
@@ -9874,7 +9927,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Rappel or downclimb the summit tower, retrace the east ridge to its low notch, then drop down a steep scree gully into the cirque beneath Peak 13,112 and follow that drainage out. A second option goes down the northwest ridge and northeast couloir to the glacier under the north face, then down McGee Creek."
   },
   {
    "id": "ca_humphrey_dumphrey",
@@ -10010,11 +10063,11 @@
    "grade": "5.9",
    "pitches": 13,
    "lengthM": 610,
-   "highFt": null,
+   "highFt": 13770,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use them to back up the rappel anchor above pitch 8."
   },
   {
    "id": "ca_mt_irvine_east_couloir",
@@ -10090,7 +10143,7 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12871,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -10147,7 +10200,7 @@
     "ca14"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.10d",
    "pitches": 4,
    "lengthM": 274,
@@ -10155,7 +10208,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Rappelling may need two 70 m ropes; some of the webbing needs swapping out."
   },
   {
    "id": "ca_mt_langley_grayscale",
@@ -10168,7 +10221,7 @@
     "ca14"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.11a",
    "pitches": 4,
    "lengthM": 232,
@@ -10176,7 +10229,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Rappelling may need two 70 m ropes; some of the webbing needs swapping out."
   },
   {
    "id": "ca_mt_langley_standard_route_south_slopes",
@@ -10218,7 +10271,7 @@
    "gainFt": 7000,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Reverse the line: downclimb or ski the couloir and the snow apron below it, then pick up the use trails past the benches and the stone shelter and hike out to the Tuttle Creek trailhead. Snow below about 9,000 feet softens by afternoon and slows the way down."
   },
   {
    "id": "ca_rest_be_thankful_aka_north_arete",
@@ -10319,7 +10372,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Keep descending the northwest ridge of the peak until a steep, loose talus gully can be followed down to Eastern Brook Lakes and the trailhead."
   },
   {
    "id": "ca_access_ramp",
@@ -10698,7 +10751,7 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13157,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -11227,7 +11280,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "A common way down is the class 4 North Couloir line: from about 13,900 ft on the west ridge, drop roughly 200 ft down the north side, traverse across the northwest face to a point right over the notch between Sill and Apex Peak, then descend the 35-degree couloir (or the class 3 rock beside it) to Glacier Notch."
   },
   {
    "id": "ca_north_couloir_variation",
@@ -11248,7 +11301,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "A common way down is the class 4 North Couloir line: from about 13,900 ft on the west ridge, drop roughly 200 ft down the north side, traverse across the northwest face to a point right over the notch between Sill and Apex Peak, then descend the 35-degree couloir (or the class 3 rock beside it) to Glacier Notch."
   },
   {
    "id": "ca_swiss_arete",
@@ -11269,7 +11322,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "northwest ridge toward the neighbour peak, over to the north side at a spike, down a steep pitch and across a ledge to the notch, then the snowfield to the notch below"
+   "descent": "Descend Sill's west ridge over class 2 blocks, following cairns to angle onto the west face. Downclimb or rappel a steep class 4 half-pitch, then traverse class 3 ledges toward the notch between Apex Peak and Sill and drop the L-shaped couloir to Glacier Notch. Rappel stations are in place. Cross the glacier and hike out the way you came in."
   },
   {
    "id": "ca_elderberry_canyon",
@@ -11871,7 +11924,7 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14375,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -12051,11 +12104,11 @@
    "grade": "5.9",
    "pitches": 8,
    "lengthM": 457,
-   "highFt": null,
+   "highFt": 13920,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "the easier class 3-4 line on the same ridge, climbed in 1922, is the popular way down"
+   "descent": "Walk the summit ridge west to where it meets Firebird Ridge, then drop down the north side. A steep chimney there is either rappelled or downclimbed, and the ledges beneath it are marked by cairns showing the simplest path."
   },
   {
    "id": "ca_norman_clyde_peak_north_face",
@@ -12070,12 +12123,12 @@
    "discipline": "alpine",
    "grade": "AI1 or WI2, class 3",
    "pitches": null,
-   "lengthM": null,
-   "highFt": null,
+   "lengthM": 213,
+   "highFt": 13920,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Walk the summit ridge west to where it meets Firebird Ridge, then drop down the north side. A steep chimney there is either rappelled or downclimbed, and the ledges beneath it are marked by cairns showing the simplest path."
   },
   {
    "id": "ca_norman_clyde_peak_thunderbird_wall",
@@ -12091,11 +12144,11 @@
    "grade": "5.7",
    "pitches": 4,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13920,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Walk the summit ridge west to where it meets Firebird Ridge, then drop down the north side. A steep chimney there is either rappelled or downclimbed, and the ledges beneath it are marked by cairns showing the simplest path."
   },
   {
    "id": "ca_north_northeast_ridge",
@@ -12111,11 +12164,11 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13920,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Walk the summit ridge west to where it meets Firebird Ridge, then drop down the north side. A steep chimney there is either rappelled or downclimbed, and the ledges beneath it are marked by cairns showing the simplest path."
   },
   {
    "id": "ca_twilight_pillar",
@@ -12131,11 +12184,11 @@
    "grade": "5.9",
    "pitches": 12,
    "lengthM": 457,
-   "highFt": null,
+   "highFt": 13920,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Walk the summit ridge west to where it meets Firebird Ridge, then drop down the north side. A steep chimney there is either rappelled or downclimbed, and the ledges beneath it are marked by cairns showing the simplest path."
   },
   {
    "id": "ca_west_ridge_of_north_guard_the_parapet_ridge",
@@ -12151,7 +12204,7 @@
    "grade": "Easy 5th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13327,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -12196,7 +12249,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Go back the way you came: from the top, rappel from the stations on the north side of the couloir's rock, using caution with old slings, and continue down to the glacier and the trail. Leave the couloir as early as possible to reduce exposure to falling debris."
   },
   {
    "id": "ca_north_palisade_northwest_ridge",
@@ -12275,7 +12328,7 @@
    "discipline": "ice",
    "grade": "5.6",
    "pitches": 0,
-   "lengthM": null,
+   "lengthM": 213,
    "highFt": null,
    "gainFt": null,
    "shape": null,
@@ -12333,7 +12386,7 @@
     "sps"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.8",
    "pitches": 4,
    "lengthM": 244,
@@ -12517,11 +12570,71 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 10541,
    "gainFt": null,
    "shape": null,
    "desc": "A very long trip from Twin Lakes through Kerrick Canyon to Seavey Pass, then up the northeast ridge to a saddle. Drop to a north-side cirque and take a talus chute to the north ridge.",
+   "descent": "Descend the large gully that drops from the summit plateau, beginning at a point half a mile from the true summit, toward the southeast."
+  },
+  {
+   "id": "ca_southwest_chute",
+   "name": "Southwest Chute",
+   "area": "ca_polemonium_peak",
+   "peak": "ca_polemonium_peak",
+   "peakName": "Polemonium Peak",
+   "lists": [
+    "ca14"
+   ],
+   "viaAlso": false,
+   "discipline": "alpine",
+   "grade": "Easy 5th",
+   "pitches": 0,
+   "lengthM": null,
+   "highFt": 14200,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
    "descent": null
+  },
+  {
+   "id": "ca_traverse_from_mt_sill",
+   "name": "Traverse from Mt Sill",
+   "area": "ca_polemonium_peak",
+   "peak": "ca_polemonium_peak",
+   "peakName": "Polemonium Peak",
+   "lists": [
+    "ca14"
+   ],
+   "viaAlso": false,
+   "discipline": "alpine",
+   "grade": "Easy 5th",
+   "pitches": 0,
+   "lengthM": null,
+   "highFt": 14200,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
+  },
+  {
+   "id": "ca_v_notch_couloir",
+   "name": "V-Notch Couloir",
+   "area": "ca_polemonium_peak",
+   "peak": "ca_polemonium_peak",
+   "peakName": "Polemonium Peak",
+   "lists": [
+    "ca14"
+   ],
+   "viaAlso": false,
+   "discipline": "ice",
+   "grade": "Easy 5th",
+   "pitches": 12,
+   "lengthM": null,
+   "highFt": 14200,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "A common way down after this climb is the class 4 line off Mount Sill: from about 13,900 ft on Sill's west ridge, drop roughly 200 ft down the north side, traverse the northwest face to just above the notch beside Apex Peak, then descend the 35-degree couloir (or the class 3 rock beside it) to Glacier Notch."
   },
   {
    "id": "ca_pyramid_peak_north_rocky_canyon",
@@ -12733,7 +12846,7 @@
     "sps"
    ],
    "viaAlso": false,
-   "discipline": "alpine",
+   "discipline": "trad",
    "grade": "5.6",
    "pitches": 0,
    "lengthM": 6,
@@ -12813,7 +12926,7 @@
     "sps"
    ],
    "viaAlso": false,
-   "discipline": "alpine",
+   "discipline": "trad",
    "grade": "5.9",
    "pitches": 0,
    "lengthM": 9,
@@ -12833,7 +12946,7 @@
     "sps"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.9",
    "pitches": 9,
    "lengthM": 366,
@@ -12853,7 +12966,7 @@
     "sps"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.6",
    "pitches": 1,
    "lengthM": 305,
@@ -13033,7 +13146,7 @@
     "sps"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.10-",
    "pitches": 10,
    "lengthM": 366,
@@ -13077,7 +13190,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 11878,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -13137,7 +13250,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13224,
    "gainFt": null,
    "shape": null,
    "desc": "Climb the sandy scree to Longley Pass from the Cedar Grove side, then take class 3 rock to the summit, which sits on the west side of the ridge.",
@@ -13198,7 +13311,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14058,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -13240,7 +13353,7 @@
    "grade": "WI3 Easy Snow",
    "pitches": 2,
    "lengthM": 488,
-   "highFt": null,
+   "highFt": 14058,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -13261,7 +13374,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14058,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -13286,6 +13399,126 @@
    "shape": null,
    "desc": "Take the trail to St. Marys Pass, then north along the broad ridge until the trail fades at the saddle before the peak. Climb the south face of dirt, sand and scree, with some class 2 rock near the top.",
    "descent": "Go back down the same way: descend the south face to the east saddle, then follow the ridge and trail to St. Marys Pass and the trailhead. Keep to the rim on the way down, since social trails branch off in many directions on the descent and can pull you onto loose slopes away from the main line."
+  },
+  {
+   "id": "ca_northwest_chute_2",
+   "name": "Northwest Chute",
+   "area": "ca_starlight_peak",
+   "peak": "ca_starlight_peak",
+   "peakName": "Starlight Peak",
+   "lists": [
+    "ca14"
+   ],
+   "viaAlso": false,
+   "discipline": "alpine",
+   "grade": "4th",
+   "pitches": 0,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
+  },
+  {
+   "id": "ca_starlight_buttress",
+   "name": "Starlight Buttress",
+   "area": "ca_starlight_peak",
+   "peak": "ca_starlight_peak",
+   "peakName": "Starlight Peak",
+   "lists": [
+    "ca14"
+   ],
+   "viaAlso": false,
+   "discipline": "ice",
+   "grade": "5.7",
+   "pitches": 11,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
+  },
+  {
+   "id": "ca_starlight_peak_piper_at_the_gates_of_dawn",
+   "name": "Piper at the Gates of Dawn",
+   "area": "ca_starlight_peak",
+   "peak": "ca_starlight_peak",
+   "peakName": "Starlight Peak",
+   "lists": [
+    "ca14"
+   ],
+   "viaAlso": false,
+   "discipline": "alpine",
+   "grade": "5.7",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
+  },
+  {
+   "id": "ca_starlight_peak_the_x",
+   "name": "The X",
+   "area": "ca_starlight_peak",
+   "peak": "ca_starlight_peak",
+   "peakName": "Starlight Peak",
+   "lists": [
+    "ca14"
+   ],
+   "viaAlso": false,
+   "discipline": "alpine",
+   "grade": "5.7",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
+  },
+  {
+   "id": "ca_starlight_peak_west_pillar",
+   "name": "West Pillar",
+   "area": "ca_starlight_peak",
+   "peak": "ca_starlight_peak",
+   "peakName": "Starlight Peak",
+   "lists": [
+    "ca14"
+   ],
+   "viaAlso": false,
+   "discipline": "alpine",
+   "grade": "5.8",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
+  },
+  {
+   "id": "ca_starlight_peak_west_rib",
+   "name": "West Rib",
+   "area": "ca_starlight_peak",
+   "peak": "ca_starlight_peak",
+   "peakName": "Starlight Peak",
+   "lists": [
+    "ca14"
+   ],
+   "viaAlso": false,
+   "discipline": "alpine",
+   "grade": "5.10b",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
   },
   {
    "id": "ca_state_peak_standard_route",
@@ -13341,7 +13574,7 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13630,
    "gainFt": null,
    "shape": null,
    "desc": "Cross Shepherd Pass, drop to the Kern, and climb Milestone Basin to the base of the southeast face. A prominent ramp leads up the left side to a keyhole and the summit plateau, with the high point at its north end.",
@@ -13425,7 +13658,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Rappelling takes a pair of 60 m ropes."
   },
   {
    "id": "ca_one_for_the_ladies",
@@ -13645,7 +13878,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "traverse down and right into north couloir from top of lower buttress"
+   "descent": "The route ends on top of the Lower Buttress. From there you can traverse down and right into the north couloir, drop off by the right-side line of the North Peak, or carry on up the upper Dark Star arete toward the summit."
   },
   {
    "id": "ca_dark_star_4",
@@ -13661,7 +13894,7 @@
    "grade": "5.10c",
    "pitches": 33,
    "lengthM": 610,
-   "highFt": null,
+   "highFt": 12975,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -13701,7 +13934,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12975,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -13861,7 +14094,7 @@
    "grade": "5.4",
    "pitches": 6,
    "lengthM": 305,
-   "highFt": null,
+   "highFt": 12300,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -13934,7 +14167,8 @@
    "peak": "ca_thunderbolt_peak",
    "peakName": "Thunderbolt Peak",
    "lists": [
-    "sps"
+    "sps",
+    "ca14"
    ],
    "viaAlso": false,
    "discipline": "alpine",
@@ -13954,14 +14188,15 @@
    "peak": "ca_thunderbolt_peak",
    "peakName": "Thunderbolt Peak",
    "lists": [
-    "sps"
+    "sps",
+    "ca14"
    ],
    "viaAlso": false,
    "discipline": "alpine",
    "grade": "4th",
    "pitches": 0,
-   "lengthM": null,
-   "highFt": null,
+   "lengthM": 305,
+   "highFt": 14003,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -13974,18 +14209,19 @@
    "peak": "ca_thunderbolt_peak",
    "peakName": "Thunderbolt Peak",
    "lists": [
-    "sps"
+    "sps",
+    "ca14"
    ],
    "viaAlso": false,
    "discipline": "alpine",
    "grade": "5.7+",
    "pitches": 7,
    "lengthM": 640,
-   "highFt": null,
+   "highFt": 14003,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Summiting the Lightning Rod means leaving some nuts and cord behind on the descent. One 60 m rope is right for the rappels."
   },
   {
    "id": "ca_southwest_chute_1",
@@ -13994,14 +14230,15 @@
    "peak": "ca_thunderbolt_peak",
    "peakName": "Thunderbolt Peak",
    "lists": [
-    "sps"
+    "sps",
+    "ca14"
    ],
    "viaAlso": false,
    "discipline": "alpine",
    "grade": "Easy 5th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14003,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -14014,7 +14251,8 @@
    "peak": "ca_thunderbolt_peak",
    "peakName": "Thunderbolt Peak",
    "lists": [
-    "sps"
+    "sps",
+    "ca14"
    ],
    "viaAlso": false,
    "discipline": "alpine",
@@ -14034,14 +14272,15 @@
    "peak": "ca_thunderbolt_peak",
    "peakName": "Thunderbolt Peak",
    "lists": [
-    "sps"
+    "sps",
+    "ca14"
    ],
    "viaAlso": false,
    "discipline": "alpine",
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14003,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -14121,7 +14360,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12634,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -14141,7 +14380,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13950,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -14241,7 +14480,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13632,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -14261,7 +14500,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 11947,
    "gainFt": 4500,
    "shape": null,
    "desc": "Hike to Farewell Gap, then climb the talus slope on the west side of the gap to the summit. Easy class 2 and commonly done as a day trip.",
@@ -14281,7 +14520,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12001,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -14381,7 +14620,7 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 11717,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -14401,7 +14640,7 @@
    "grade": "Easy 5th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 11717,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -14421,7 +14660,7 @@
    "grade": "Easy 5th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 11717,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -14541,7 +14780,7 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13803,
    "gainFt": null,
    "shape": null,
    "desc": "Backpack to the Vestal Creek camp, then climb the long slabby ramp on the east face; the upper couloir is steeper, closer to Class 4. Ice axe useful in early season.",
@@ -14557,7 +14796,7 @@
     "co_cent"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.7",
    "pitches": 1,
    "lengthM": 305,
@@ -14641,7 +14880,7 @@
    "grade": "5.6",
    "pitches": 10,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13803,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -14703,7 +14942,7 @@
    "grade": "Easy 5th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14345,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -14724,7 +14963,7 @@
    "grade": "5.0",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14345,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -14807,7 +15046,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13849,
    "gainFt": null,
    "shape": null,
    "desc": "Long grassy and talus ridge in the Sangre de Cristo Range accessed from the Lily Lake road.",
@@ -14870,7 +15109,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14130,
    "gainFt": 5300,
    "shape": null,
    "desc": null,
@@ -14891,11 +15130,11 @@
    "grade": "5.9",
    "pitches": 13,
    "lengthM": 610,
-   "highFt": null,
+   "highFt": 14130,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Descend by the Knife Ridge route, then cross back over Daly Pass, the saddle that joins Mount Daly to Capitol, which means a final uphill grind to regain the pass."
   },
   {
    "id": "co_casco_peak_north_ridge",
@@ -14911,11 +15150,32 @@
    "grade": "Class 2+",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13908,
    "gainFt": null,
    "shape": null,
    "desc": "Rocky ridge scramble that is usually combined with French Mountain and Frasco Benchmark.",
    "descent": "Come down Casco's southeast ridge, which is easier ground, to about 13,200 feet. There, leave the ridge heading east-northeast into the South Halfmoon basin and pick up the old road, which is simple to find. Early in the season a glissade may be possible, so carry an ice axe."
+  },
+  {
+   "id": "co_castle_peak_north_face_couloir",
+   "name": "North Face Couloir",
+   "area": "co_castle_peak",
+   "peak": "co_castle_peak",
+   "peakName": "Castle Peak",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "mountaineering",
+   "grade": "Class 3 Snow",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "Return by the couloir, or go back via the Castle-Conundrum saddle, alternating glissades with walking. The couloir can also be skied."
   },
   {
    "id": "co_castle_peak_northeast_ridge",
@@ -14932,11 +15192,11 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14265,
    "gainFt": 4600,
    "shape": null,
    "desc": null,
-   "descent": "reverse the ascent, or descend the peak's northwest crest to its col with Conundrum Peak; with good snow a long glissade runs from that col"
+   "descent": "Return the way you came up the ridge. Where snow fills the basin, a glissade is a quick way down; the northwest ridge to the Castle-Conundrum saddle is the other option."
   },
   {
    "id": "co_cathedral_peak_south_ridge_and_couloir",
@@ -14952,7 +15212,7 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13943,
    "gainFt": null,
    "shape": null,
    "desc": "Trail to Cathedral Lake, then a loose gully and ridge scramble to the summit above Aspen; rockfall and late-season loose scree are the main concerns.",
@@ -14973,7 +15233,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14081,
    "gainFt": 5400,
    "shape": null,
    "desc": null,
@@ -14993,11 +15253,32 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13857,
    "gainFt": 2950,
    "shape": null,
    "desc": "Gentle slopes above the Mosquito Range, usually done on its own or with neighboring McNamee and Traver.",
    "descent": "Return the way you came: come down the south slope into the basin, cross the central stream, and walk the track out past Wheeler Lake to the reservoir. Descending the ridge toward McNamee and Traver is the alternative if linking peaks."
+  },
+  {
+   "id": "co_crestone_needle_crestone_traverse_peak_to_needle",
+   "name": "Crestone Traverse (Peak to Needle)",
+   "area": "co_crestone_needle",
+   "peak": "co_crestone_needle",
+   "peakName": "Crestone Needle",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "scrambling",
+   "grade": "Class 4",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "Come off the Needle down its South Face; the way down is easy to lose."
   },
   {
    "id": "co_crestone_needle_south_face",
@@ -15014,7 +15295,7 @@
    "grade": "Class 4",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14197,
    "gainFt": 4700,
    "shape": null,
    "desc": null,
@@ -15035,7 +15316,7 @@
    "grade": "5.7",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14197,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -15056,7 +15337,7 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14294,
    "gainFt": 6200,
    "shape": null,
    "desc": null,
@@ -15096,11 +15377,11 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13852,
    "gainFt": 3500,
    "shape": null,
    "desc": "Talus ridge in the Tenmile Range; often joined with Pacific and Atlantic peaks.",
-   "descent": null
+   "descent": "The usual way down is the east slopes: from the summit go back northeast along the easy ridge about 0.4 mile to the 13,260-foot saddle shared with Peak 10, then drop roughly 0.2 mile of talus or snow to Upper Crystal Lake and follow the lake trail out."
   },
   {
    "id": "co_culebra_peak_northwest_ridge",
@@ -15117,7 +15398,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14047,
    "gainFt": 2700,
    "shape": null,
    "desc": null,
@@ -15137,7 +15418,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13855,
    "gainFt": null,
    "shape": null,
    "desc": "Short climb from a high trailhead above Leadville.",
@@ -15219,7 +15500,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13951,
    "gainFt": 2250,
    "shape": null,
    "desc": "Short tundra and talus climb from the Blue Lakes road, often paired with Drift Peak by a Class 3 traverse.",
@@ -15239,7 +15520,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13940,
    "gainFt": null,
    "shape": null,
    "desc": "Grassy ridge and flank above the Halfmoon drainage; often linked in a day with Frasco Benchmark and Casco Peak.",
@@ -15259,7 +15540,7 @@
    "grade": "Class 4",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13913,
    "gainFt": 4320,
    "shape": null,
    "desc": "Reach the Rock of Ages saddle near 13,000 ft, then follow the ridge crest with loose rock and a Class 4 crux (Class 3 bypass exists). About 11.25 miles round trip with 4,100 ft of gain.",
@@ -15300,7 +15581,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14270,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -15320,7 +15601,7 @@
    "grade": "Steep Snow",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13988,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -15340,7 +15621,7 @@
    "grade": "Class 2+",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13988,
    "gainFt": null,
    "shape": null,
    "desc": "Follow the ridge over rock and talus with only informal use-trails, usually combined with Garfield Peak; about 10.8 miles round trip with 3,790 ft of gain. Third-class bits can be bypassed on the west side.",
@@ -15360,7 +15641,7 @@
    "grade": "Difficult Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13841,
    "gainFt": 4155,
    "shape": null,
    "desc": "Climb through steep gullies on the south face above Geneva Lake; snow can linger in the gullies.",
@@ -15442,7 +15723,7 @@
    "pitches": null,
    "lengthM": null,
    "highFt": null,
-   "gainFt": null,
+   "gainFt": 2398,
    "shape": null,
    "desc": "Gentle walk-up on tundra slopes in the Mosquito Range; one of the easiest Centennial 13ers.",
    "descent": "Return the way you came: back down the northeast ridge trail to the saddle and then down the mining road to the trailhead."
@@ -15468,6 +15749,27 @@
    "descent": "Return along the ridge and down the tundra and trail to the basin, then the Lindsey trail to the Huerfano River crossing and the trailhead. Strong parties sometimes continue north over two other points with some third-class scrambling, but the simple way down is the way up."
   },
   {
+   "id": "co_humboldt_peak_east_ridge",
+   "name": "East Ridge",
+   "area": "co_humboldt_peak",
+   "peak": "co_humboldt_peak",
+   "peakName": "Humboldt Peak",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "mountaineering",
+   "grade": "Class 2",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
+  },
+  {
    "id": "co_humboldt_peak_west_ridge",
    "name": "West Ridge",
    "area": "co_humboldt_peak",
@@ -15482,7 +15784,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14064,
    "gainFt": 4300,
    "shape": null,
    "desc": null,
@@ -15523,7 +15825,7 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13951,
    "gainFt": null,
    "shape": null,
    "desc": "Rocky ridge scramble that is normally combined with North Apostle.",
@@ -15539,7 +15841,7 @@
     "co_cent"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.10b/c",
    "pitches": 1,
    "lengthM": 46,
@@ -15559,7 +15861,7 @@
     "co_cent"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.10a/b",
    "pitches": 1,
    "lengthM": 46,
@@ -15583,7 +15885,7 @@
    "grade": "5.2",
    "pitches": 2,
    "lengthM": 244,
-   "highFt": null,
+   "highFt": 13824,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -15603,7 +15905,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13860,
    "gainFt": null,
    "shape": null,
    "desc": "Straightforward ridge walk, normally strung together with American and Niagara peaks.",
@@ -15623,11 +15925,32 @@
    "grade": "Class 2+",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13830,
    "gainFt": 5630,
    "shape": null,
    "desc": "Remote Chicago Basin objective reached by train; the final slopes are loose.",
    "descent": "Come down the way you went up: the climbers' path off the slope to the 11,680-foot meadow, then the Columbine Pass trail back to Chicago Basin. Retrace the Needle Creek trail and the Animas River trail to Needleton and the train."
+  },
+  {
+   "id": "co_kit_carson_peak_east_ridge_from_colony_lakes",
+   "name": "East Ridge from Colony Lakes",
+   "area": "co_kit_carson_peak",
+   "peak": "co_kit_carson_peak",
+   "peakName": "Kit Carson Mountain",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "scrambling",
+   "grade": "Class 3",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "Reverse the route. Off Columbia, use the large detached ledge on its west face and the second gully to reach the notch and stay at class 3."
   },
   {
    "id": "co_kit_carson_peak_via_challenger",
@@ -15644,7 +15967,7 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14165,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -15665,7 +15988,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": 457,
-   "highFt": null,
+   "highFt": 14165,
    "gainFt": 5315,
    "shape": null,
    "desc": null,
@@ -15686,7 +16009,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14336,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -15707,11 +16030,11 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14336,
    "gainFt": 4400,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Walk back down the northwest ridge the way you came up and drop off its west flank on the climber's trail into La Plata Gulch."
   },
   {
    "id": "co_southeast_ridge",
@@ -15728,7 +16051,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14336,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -15748,7 +16071,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13823,
    "gainFt": null,
    "shape": null,
    "desc": "Steep grass and talus ridge above Lake Creek near Twin Lakes.",
@@ -15769,7 +16092,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14037,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -15790,7 +16113,7 @@
    "grade": "Easy 5th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14037,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -15811,7 +16134,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14037,
    "gainFt": 6200,
    "shape": null,
    "desc": null,
@@ -15832,7 +16155,7 @@
    "grade": "5.4",
    "pitches": 0,
    "lengthM": 610,
-   "highFt": null,
+   "highFt": 14037,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -15860,6 +16183,27 @@
    "descent": "Reverse the route: down the Homestretch, across the Narrows, down the Trough, along the Ledges, back through the Keyhole and over the Boulder Field to the trail. Follow the painted bull's-eyes the whole way, since losing them means you are off the line. Most accidents on this route happen on the way down, when tired climbers relax after the summit, so keep the same focus you had going up and start"
   },
   {
+   "id": "co_longs_peak_loft_route",
+   "name": "Loft Route",
+   "area": "co_longs_peak",
+   "peak": "co_longs_peak",
+   "peakName": "Longs Peak",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "scrambling",
+   "grade": "Class 3",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "Parties usually come down by the Keyhole, longer yet easier. Going back by the Loft means a climb to the saddle first."
+  },
+  {
    "id": "co_maroon_peak_south_ridge",
    "name": "South Ridge",
    "area": "co_maroon_peak",
@@ -15874,7 +16218,7 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14156,
    "gainFt": 4800,
    "shape": null,
    "desc": null,
@@ -15895,7 +16239,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14067,
    "gainFt": 4500,
    "shape": null,
    "desc": null,
@@ -15915,11 +16259,32 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13931,
    "gainFt": 5300,
    "shape": null,
    "desc": "Long approach to a high basin followed by a ridge scramble with some Class 3 moves in the Sangre de Cristos.",
    "descent": "The safest way off the upper mountain is back to the Adams saddle. The grassy ridge above the upper basin, linked to a faint trail, may be the easiest line down from there."
+  },
+  {
+   "id": "co_mount_antero_little_browns_creek",
+   "name": "Little Browns Creek",
+   "area": "co_mount_antero",
+   "peak": "co_mount_antero",
+   "peakName": "Mount Antero",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "mountaineering",
+   "grade": "Class 2",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "Reverse the ascent; finding the path is simpler going down."
   },
   {
    "id": "co_mount_antero_west_slopes",
@@ -15936,7 +16301,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14269,
    "gainFt": 5200,
    "shape": null,
    "desc": null,
@@ -15956,7 +16321,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13865,
    "gainFt": 1900,
    "shape": null,
    "desc": "Short, easy tundra climb from Kite Lake; commonly done with the Decalibron group.",
@@ -15977,7 +16342,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14073,
    "gainFt": 4250,
    "shape": null,
    "desc": null,
@@ -15998,7 +16363,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14148,
    "gainFt": 2150,
    "shape": null,
    "desc": null,
@@ -16039,7 +16404,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13850,
    "gainFt": null,
    "shape": null,
    "desc": "Tundra ridge off the Argentine Pass road near Georgetown with some rocky sections.",
@@ -16081,7 +16446,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14433,
    "gainFt": 4500,
    "shape": null,
    "desc": null,
@@ -16144,11 +16509,32 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14083,
    "gainFt": 6100,
    "shape": null,
    "desc": null,
    "descent": "Return the same way: back down the east-face ledges, across the Catwalk, down the green chute or slabs from the notch, then the ramp and boulder field and the trail past Twin Lakes to Chicago Basin. The narrow ledges near the top need care even when dry, and the way out to the train stop is the full 6 miles."
+  },
+  {
+   "id": "co_mount_harvard_south_face",
+   "name": "South Face",
+   "area": "co_mount_harvard",
+   "peak": "co_mount_harvard",
+   "peakName": "Mount Harvard",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "mountaineering",
+   "grade": "Class 2, Moderate Snow",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "Go back down by the ascent line; in the upper snowfield bear to the left to find where the gully begins."
   },
   {
    "id": "co_mount_harvard_south_slopes",
@@ -16165,7 +16551,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14420,
    "gainFt": 4600,
    "shape": null,
    "desc": null,
@@ -16185,11 +16571,32 @@
    "grade": "Difficult Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
-   "gainFt": null,
+   "highFt": 13933,
+   "gainFt": 4100,
    "shape": null,
    "desc": "Steady climb with considerable loose talus on the upper ridge, usually done with neighboring Quail Mountain.",
    "descent": "Return along the east ridge to Hope Pass and follow the Colorado Trail back down Sheep Gulch to the trailhead. It is a long, steep descent on tired legs."
+  },
+  {
+   "id": "co_mount_lincoln_east_slopes",
+   "name": "East Slopes",
+   "area": "co_mount_lincoln",
+   "peak": "co_mount_lincoln",
+   "peakName": "Mount Lincoln",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "mountaineering",
+   "grade": "Class 2",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
   },
   {
    "id": "co_mount_lincoln_west_ridge",
@@ -16206,7 +16613,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14286,
    "gainFt": 2600,
    "shape": null,
    "desc": null,
@@ -16248,11 +16655,32 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14421,
    "gainFt": 4500,
    "shape": null,
    "desc": null,
    "descent": "Return the way you came: down the summit ridge to the notch and 13,900-foot saddle, then the trail through the willows and clearings back to the Colorado Trail junction near 11,300 feet. Stay right of the crest on the upper ridge, and at the notch near 14,250 feet watch for the junction with the Southwest Slopes route so you do not take it by mistake."
+  },
+  {
+   "id": "co_mount_massive_southwest_slopes",
+   "name": "Southwest Slopes",
+   "area": "co_mount_massive",
+   "peak": "co_mount_massive",
+   "peakName": "Mount Massive",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "mountaineering",
+   "grade": "Class 2",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "Retrace the route. At the junction near the summit ridge where the two trails split, take care to turn onto the Southwest Slopes trail rather than the other one."
   },
   {
    "id": "co_mount_of_the_holy_cross_halo_ridge",
@@ -16331,7 +16759,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13845,
    "gainFt": 3300,
    "shape": null,
    "desc": "Steady grassy and talus slopes above Halfmoon Creek.",
@@ -16351,7 +16779,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13971,
    "gainFt": null,
    "shape": null,
    "desc": "Short, mostly walking ascent along the Continental Divide ridge from the pass, with a bit of rocky stepping near the top.",
@@ -16372,7 +16800,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14153,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -16393,11 +16821,32 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14197,
    "gainFt": 5400,
    "shape": null,
    "desc": null,
    "descent": "Reverse the route: down the summit ridge, across the traverse through the basin, and back to the road cut, then down the road to the towers or trailhead. Sliding scree makes the descent slower than the climb, so poles help. Rock movement can hide the trail in places, so follow it carefully."
+  },
+  {
+   "id": "co_mount_shavano_angel_of_shavano",
+   "name": "Angel of Shavano",
+   "area": "co_mount_shavano",
+   "peak": "co_mount_shavano",
+   "peakName": "Mount Shavano",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "mountaineering",
+   "grade": "Class 2, Easy Snow",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "If the snow holds, slide down from near the top to the Esprit Point saddle and keep going down the Angel to its foot. Lacking snow, walk back down the East Slopes."
   },
   {
    "id": "co_mount_shavano_east_slopes",
@@ -16414,7 +16863,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14229,
    "gainFt": 4500,
    "shape": null,
    "desc": null,
@@ -16435,7 +16884,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14036,
    "gainFt": 2100,
    "shape": null,
    "desc": null,
@@ -16455,7 +16904,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13822,
    "gainFt": null,
    "shape": null,
    "desc": "Broad spur above Hoosier Pass; a short hike with talus near the top.",
@@ -16476,7 +16925,7 @@
    "grade": "5.10",
    "pitches": 3,
    "lengthM": 366,
-   "highFt": null,
+   "highFt": 14150,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -16518,7 +16967,7 @@
    "grade": "5.6",
    "pitches": 0,
    "lengthM": 457,
-   "highFt": null,
+   "highFt": 14150,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -16539,8 +16988,50 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14150,
    "gainFt": 2950,
+   "shape": null,
+   "desc": null,
+   "descent": "Most parties come down by the Lavender Col route rather than retracing the ridge."
+  },
+  {
+   "id": "co_mount_wilson_east_face",
+   "name": "East Face",
+   "area": "co_mount_wilson",
+   "peak": "co_mount_wilson",
+   "peakName": "Mount Wilson",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "mountaineering",
+   "grade": "Class 3, Moderate Snow",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
+  },
+  {
+   "id": "co_mount_wilson_north_slopes",
+   "name": "North Slopes",
+   "area": "co_mount_wilson",
+   "peak": "co_mount_wilson",
+   "peakName": "Mount Wilson",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "scrambling",
+   "grade": "Class 4",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
    "shape": null,
    "desc": null,
    "descent": null
@@ -16581,7 +17072,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14196,
    "gainFt": 4300,
    "shape": null,
    "desc": null,
@@ -16690,7 +17181,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "To descend past the cornice, a 60 m rope was used, with webbing equalized into a double deadman on large boulders."
   },
   {
    "id": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs_black_and_white",
@@ -17313,10 +17804,10 @@
    "pitches": null,
    "lengthM": null,
    "highFt": null,
-   "gainFt": null,
+   "gainFt": 4500,
    "shape": null,
    "desc": "Follow the Longs Peak trail to Chasm Lake, climb the couloir south of the Ship's Prow and a ledge near 12,800 ft to the Loft, then boulder-hop to the summit block. About 11 miles round trip with 4,500 ft of gain.",
-   "descent": null
+   "descent": "The way down is long but not hard. The fastest option is to reverse the Loft Route, cutting off high enough to bypass the steep section on the marked line. The East Ridge through the Iron Gates also works, but is longer and slightly harder."
   },
   {
    "id": "co_the_flying_buttress",
@@ -17332,11 +17823,11 @@
    "grade": "5.10",
    "pitches": 6,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13911,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "scramble down the gully on the west side"
+   "descent": "The way down is long but not hard. The fastest option is to reverse the Loft Route, cutting off high enough to bypass the steep section on the marked line. The East Ridge through the Iron Gates also works, but is longer and slightly harder."
   },
   {
    "id": "co_the_iron_finger",
@@ -17372,7 +17863,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13807,
    "gainFt": null,
    "shape": null,
    "desc": "Ridge walk usually combined with American and Jones peaks.",
@@ -17392,7 +17883,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13860,
    "gainFt": 3320,
    "shape": null,
    "desc": "Tundra and talus ridge in the Collegiate Peaks, often combined with Ice Mountain.",
@@ -17412,7 +17903,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13950,
    "gainFt": 3650,
    "shape": null,
    "desc": "Follow the Mohawk Lakes trail, then a faint trail and off-trail terrain to a loose gully near 13,200 ft; hard Class 2 with rockfall. About 11 miles round trip with 3,650 ft of gain, less from the upper road.",
@@ -17432,7 +17923,7 @@
    "grade": "AI1-2 Steep Snow",
    "pitches": 1,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13950,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -17472,11 +17963,11 @@
    "grade": "5.9",
    "pitches": 4,
    "lengthM": 457,
-   "highFt": null,
+   "highFt": 13972,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "The usual way off is the southeast chimney: take the couloir that falls south from just west of the summit until it forks about 400 ft down, then rappel the chimney to the saddle. The second rappel is 120 ft."
   },
   {
    "id": "co_pigeon_peak_12_pack_of_goats_west_ridge",
@@ -17488,7 +17979,7 @@
     "co_cent"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.9 R",
    "pitches": 7,
    "lengthM": 457,
@@ -17508,7 +17999,7 @@
     "co_cent"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.8+ PG13",
    "pitches": 2,
    "lengthM": 30,
@@ -17532,11 +18023,11 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13972,
    "gainFt": null,
    "shape": null,
    "desc": "Backpack up Ruby Creek to a camp in the northwest basin, then climb the large couloir and a stiff slope to third-class scrambling at the summit block. Often combined with Turret Peak.",
-   "descent": null
+   "descent": "Return the way you came, over the Pigeon-Turret saddle to camp. The alternative, the southeast chimney, needs rappels."
   },
   {
    "id": "co_pigeon_peak_pigeon_litter",
@@ -17548,7 +18039,7 @@
     "co_cent"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.4 PG13",
    "pitches": 1,
    "lengthM": 853,
@@ -18412,7 +18903,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13908,
    "gainFt": null,
    "shape": null,
    "desc": "Reached only across private ranch land with a permit; it is a ridge walk usually done after Culebra Peak.",
@@ -18433,7 +18924,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14034,
    "gainFt": 3700,
    "shape": null,
    "desc": null,
@@ -18453,7 +18944,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13821,
    "gainFt": 4725,
    "shape": null,
    "desc": "Very long Weminuche Wilderness hike, usually made an overnight, over gentle grassy terrain.",
@@ -18474,7 +18965,7 @@
    "grade": "Class 1",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14014,
    "gainFt": 3600,
    "shape": null,
    "desc": null,
@@ -18495,11 +18986,32 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14092,
    "gainFt": 5800,
    "shape": null,
    "desc": null,
    "descent": "Come down the same route: from the ridge crest back through the ledges and willows to the boulder field at the lake's west end, then follow the lake and the Snowmass Creek trail out. Many parties camp at the lake and walk out the next morning."
+  },
+  {
+   "id": "co_snowmass_mountain_west_slope",
+   "name": "West Slope",
+   "area": "co_snowmass_mountain",
+   "peak": "co_snowmass_mountain",
+   "peakName": "Snowmass Mountain",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "scrambling",
+   "grade": "Class 3",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
   },
   {
    "id": "co_stewart_peak_east_ridge",
@@ -18515,7 +19027,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13983,
    "gainFt": 3000,
    "shape": null,
    "desc": "Long grassy ridge in the remote eastern San Juans; mileage depends heavily on how far a vehicle can drive up the Stewart Creek road.",
@@ -18536,7 +19048,7 @@
    "grade": "Class 4",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14059,
    "gainFt": 6000,
    "shape": null,
    "desc": null,
@@ -18557,7 +19069,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14001,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -18578,7 +19090,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14155,
    "gainFt": 5600,
    "shape": null,
    "desc": null,
@@ -18602,7 +19114,7 @@
    "gainFt": null,
    "shape": null,
    "desc": "Steep couloir and west-face scrambling reached from the Maroon Lake area; very loose rock makes rockfall a serious hazard, so helmets and small parties matter.",
-   "descent": null
+   "descent": "Come down the west face route by reversing the way up; this is also the usual way off after a climb of the south ridge."
   },
   {
    "id": "co_kelso_ridge",
@@ -18623,7 +19135,7 @@
    "gainFt": 3100,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Drop from the summit by trail to the saddle between Torreys and Grays. You can then go over Grays and descend its trail, or traverse down a fairly clear trail meeting the Grays trail at 13,600 ft and walk that trail out to the trailhead."
   },
   {
    "id": "co_torrey_s_peak_dead_dog_couloir",
@@ -18743,7 +19255,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13835,
    "gainFt": null,
    "shape": null,
    "desc": "Talus slope above Chicago Basin, normally combined with Pigeon Peak.",
@@ -18790,6 +19302,27 @@
    "descent": null
   },
   {
+   "id": "co_uncompahgre_peak_matterhorn_creek",
+   "name": "Matterhorn Creek",
+   "area": "co_uncompahgre_peak",
+   "peak": "co_uncompahgre_peak",
+   "peakName": "Uncompahgre Peak",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "mountaineering",
+   "grade": "Class 2",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
+  },
+  {
    "id": "co_uncompahgre_peak_south_ridge",
    "name": "South Ridge",
    "area": "co_uncompahgre_peak",
@@ -18804,7 +19337,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14309,
    "gainFt": 3000,
    "shape": null,
    "desc": null,
@@ -18844,11 +19377,11 @@
    "grade": "5.7",
    "pitches": 6,
    "lengthM": 305,
-   "highFt": null,
+   "highFt": 13864,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Most parties descend the south face via the prominent gully, which is loose and grungy in places. Then they traverse round to the saddle between Arrow and Vestal and walk north, then east, back to camp."
   },
   {
    "id": "co_east_face_2",
@@ -18884,11 +19417,11 @@
    "grade": "Class 2+",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 13864,
    "gainFt": null,
    "shape": null,
    "desc": "Backpack the Colorado Trail and Elk Creek to Vestal Creek camp, then contour below the cliffs from the Arrow-Vestal saddle to a couloir on the southeast face. Mostly Class 2+ rock; ice axe useful early in the season.",
-   "descent": null
+   "descent": "Most parties descend the south face via the prominent gully, which is loose and grungy in places. Then they traverse round to the saddle between Arrow and Vestal and walk north, then east, back to camp."
   },
   {
    "id": "co_wham_ridge",
@@ -18904,11 +19437,32 @@
    "grade": "5.4",
    "pitches": 10,
    "lengthM": 610,
-   "highFt": null,
+   "highFt": 13864,
    "gainFt": null,
    "shape": null,
    "desc": null,
    "descent": "Do not take the first trail leading off the summit; it is loose, with kitty-litter ledges and 15-foot Class 3 downclimbs. Instead, from the back of the subsummit, descend a loose gully that stays at Class 3 or easier, cross the rib to your right where cairns mark a gap in it, then reach the saddle trail and the moraines that lead back to the basin camp."
+  },
+  {
+   "id": "co_wetterhorn_peak_east_face",
+   "name": "East Face",
+   "area": "co_wetterhorn_peak",
+   "peak": "co_wetterhorn_peak",
+   "peakName": "Wetterhorn Peak",
+   "lists": [
+    "co14",
+    "co_cent"
+   ],
+   "viaAlso": false,
+   "discipline": "mountaineering",
+   "grade": "Steep Snow",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "Descend the southeast ridge if only climbing."
   },
   {
    "id": "co_wetterhorn_peak_southeast_ridge",
@@ -18925,7 +19479,7 @@
    "grade": "Class 3",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14015,
    "gainFt": 3300,
    "shape": null,
    "desc": null,
@@ -18946,7 +19500,7 @@
    "grade": "5.5",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14017,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -18967,7 +19521,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 14017,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -19076,6 +19630,26 @@
    "descent": "Go back down the way you came. The route is out and back by the same line, about 12 miles round trip with 5,000 ft of climbing. Watch for the trail fading in Hyndman Basin as you descend."
   },
   {
+   "id": "id_leatherman_peak_north_face_and_northeast_ridge",
+   "name": "North Face and Northeast Ridge",
+   "area": "id_leatherman_peak",
+   "peak": "id_leatherman_peak",
+   "peakName": "Leatherman Peak",
+   "lists": [
+    "id12"
+   ],
+   "viaAlso": false,
+   "discipline": "scrambling",
+   "grade": "Class 3",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "Return down the ascent gully. The northwest face toward Leatherman Pass is poor, unsound terrain and is the worse choice."
+  },
+  {
    "id": "id_leatherman_peak_west_ridge",
    "name": "West Ridge",
    "area": "id_leatherman_peak",
@@ -19165,7 +19739,7 @@
     "id12"
    ],
    "viaAlso": false,
-   "discipline": "trad",
+   "discipline": "alpine",
    "grade": "5.6 Mod. Snow",
    "pitches": 1,
    "lengthM": null,
@@ -19233,7 +19807,7 @@
    "gainFt": 5400,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Go back down the way you climbed. Reverse the summit ridge to the saddle, re-cross the exposed knife-edge, downclimb Chicken Out Ridge with care, then follow the climbers' path and trail to the trailhead. Trekking poles help on the steep lower slope."
   },
   {
    "id": "id_east_face_direct",
@@ -19285,7 +19859,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19385,7 +19959,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19465,7 +20039,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19485,7 +20059,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19505,7 +20079,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19525,7 +20099,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19545,7 +20119,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19585,7 +20159,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19605,7 +20179,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19625,7 +20199,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19645,7 +20219,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19665,7 +20239,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19705,7 +20279,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19765,7 +20339,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19785,7 +20359,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19805,7 +20379,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19825,7 +20399,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19845,7 +20419,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19865,7 +20439,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19885,7 +20459,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19965,7 +20539,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -19985,7 +20559,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20005,7 +20579,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20025,7 +20599,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20045,7 +20619,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20085,7 +20659,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20105,7 +20679,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20125,7 +20699,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20145,7 +20719,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20165,7 +20739,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20205,7 +20779,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20293,7 +20867,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Trees provide anchors, and the descent is a walk-off."
   },
   {
    "id": "nh_mount_moriah_carter_moriah_trail",
@@ -20305,7 +20879,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20325,7 +20899,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20365,7 +20939,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20385,7 +20959,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20405,7 +20979,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20565,7 +21139,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20585,7 +21159,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20605,7 +21179,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20745,7 +21319,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20925,7 +21499,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20945,7 +21519,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20965,7 +21539,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -20985,7 +21559,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -21005,7 +21579,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -21025,7 +21599,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -21045,7 +21619,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -21065,7 +21639,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -21085,7 +21659,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -21105,7 +21679,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -21145,7 +21719,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -21165,7 +21739,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -21185,7 +21759,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -22076,6 +22650,26 @@
    "descent": "Retrace the route: cross the open rock back over Little Haystack, descend very steeply to the Marcy Trail junction, then follow the trail back past Slant Rock, Bushnell Falls and Johns Brook Lodge to The Garden."
   },
   {
+   "id": "ny_mount_marcy_phelps_trail",
+   "name": "Phelps Trail",
+   "area": "ny_mount_marcy",
+   "peak": "ny_mount_marcy",
+   "peakName": "Mount Marcy",
+   "lists": [
+    "adk46"
+   ],
+   "viaAlso": false,
+   "discipline": "scrambling",
+   "grade": "Class 1",
+   "pitches": null,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": null
+  },
+  {
    "id": "ny_mount_marcy_van_hoevenberg_trail",
    "name": "Van Hoevenberg Trail",
    "area": "ny_mount_marcy",
@@ -22653,7 +23247,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "The lone rap anchor is built on a large tree."
   },
   {
    "id": "ny_whiteface_wilmington_trail",
@@ -23686,7 +24280,7 @@
    ],
    "viaAlso": false,
    "discipline": "alpine",
-   "grade": "5.6 PG13",
+   "grade": "5.7",
    "pitches": 1,
    "lengthM": 37,
    "highFt": null,
@@ -23730,7 +24324,7 @@
    "pitches": 0,
    "lengthM": null,
    "highFt": null,
-   "gainFt": 3302,
+   "gainFt": 3780,
    "shape": null,
    "desc": null,
    "descent": "Reverse the route: downclimb the short summit scramble, then descend the scree slopes of the West Ridge to the Pacific Crest Trail and follow trail 1456 back to the trailhead. In snow the upper slopes can be skied or snowshoed, but the final pinnacle itself usually needs downclimbing."
@@ -23929,7 +24523,7 @@
    "grade": "4th",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 10358,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -23949,7 +24543,7 @@
    "grade": "3rd",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 10358,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -23969,7 +24563,7 @@
    "grade": "WI2-3 Mod. Snow",
    "pitches": 3,
    "lengthM": 305,
-   "highFt": null,
+   "highFt": 10358,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -23989,7 +24583,7 @@
    "grade": "WI2+ Mod. Snow",
    "pitches": 1,
    "lengthM": 305,
-   "highFt": null,
+   "highFt": 10358,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -24009,7 +24603,7 @@
    "grade": "WI2 Mod. Snow",
    "pitches": 1,
    "lengthM": 305,
-   "highFt": null,
+   "highFt": 10358,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -24029,7 +24623,7 @@
    "grade": "Easy Snow",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 10358,
    "gainFt": 4900,
    "shape": null,
    "desc": null,
@@ -24049,7 +24643,7 @@
    "grade": "Easy Snow",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 10358,
    "gainFt": 4900,
    "shape": null,
    "desc": null,
@@ -24073,7 +24667,7 @@
    "gainFt": 3000,
    "shape": null,
    "desc": null,
-   "descent": "Reverse the route. Downclimb the short steep Crawl section, often with a handline, then follow the ridge and scree slopes back down to the Pacific Crest Trail and walk out to Santiam Pass. The summit block has a rappel anchor that some parties use, but its condition is doubtful, so judge it before trusting it."
+   "descent": "Reverse the route. Downclimb the short steep Crawl section, often with a handline, then follow the ridge and scree slopes back down to the Pacific Crest Trail and walk out to Santiam Pass. The summit block has a rappel anchor that some parties use, but its condition is doubtful, so judge it before trusting it. The two fixed rappel anchors may need added webbing or rings."
   },
   {
    "id": "ut_stolen_chimney",
@@ -24273,7 +24867,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "rap the route in four pitches, or better, descend the northern side with either two 200 ft doubled-rope raps or four 100 ft raps"
+   "descent": "Use two ropes to rappel."
   },
   {
    "id": "ut_no_other_options",
@@ -25473,7 +26067,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "Downclimb about ten feet from the top to the anchor just below the summit and rappel the route. A single 60 m rope is long enough to reach the ground from this anchor."
+   "descent": "Downclimb about ten feet from the top to the anchor just below the summit and rappel the route. A single 60 m rope is long enough to reach the ground from this anchor. One 60 m rope covers the rappel."
   },
   {
    "id": "ut_absolution",
@@ -25613,7 +26207,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Two ropes (60-70 m) are needed to rappel."
   },
   {
    "id": "ut_unknown_sister",
@@ -25633,7 +26227,87 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
+   "descent": "Bolt anchors are on the summit."
+  },
+  {
+   "id": "ut_south_face_angling_crack",
+   "name": "South Face Angling Crack?",
+   "area": "ut_south_six_shooter_peak",
+   "peak": "ut_south_six_shooter_peak",
+   "peakName": "South Six Shooter",
+   "lists": [
+    "desert"
+   ],
+   "viaAlso": false,
+   "discipline": "trad",
+   "grade": "5.10b",
+   "pitches": 1,
+   "lengthM": 27,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
    "descent": null
+  },
+  {
+   "id": "ut_south_face_direct",
+   "name": "South Face Direct",
+   "area": "ut_south_six_shooter_peak",
+   "peak": "ut_south_six_shooter_peak",
+   "peakName": "South Six Shooter",
+   "lists": [
+    "desert"
+   ],
+   "viaAlso": false,
+   "discipline": "trad",
+   "grade": "5.9",
+   "pitches": 2,
+   "lengthM": null,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "rappel the route"
+  },
+  {
+   "id": "ut_south_face_even_more_right",
+   "name": "South Face, Even more right",
+   "area": "ut_south_six_shooter_peak",
+   "peak": "ut_south_six_shooter_peak",
+   "peakName": "South Six Shooter",
+   "lists": [
+    "desert"
+   ],
+   "viaAlso": false,
+   "discipline": "trad",
+   "grade": "5.7",
+   "pitches": 2,
+   "lengthM": 55,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "Rappel from the east summit with a single 70 m rope to a bolted block on a ledge, then to the ground; a single 60 m is untested. For rappelling, a single 70 reaches from the East summit to the bolted block on the ledge and on to the ground; a single 60 is untested."
+  },
+  {
+   "id": "ut_south_face_right",
+   "name": "South Face Right",
+   "area": "ut_south_six_shooter_peak",
+   "peak": "ut_south_six_shooter_peak",
+   "peakName": "South Six Shooter",
+   "lists": [
+    "desert"
+   ],
+   "viaAlso": false,
+   "discipline": "trad",
+   "grade": "5.9",
+   "pitches": 2,
+   "lengthM": 55,
+   "highFt": null,
+   "gainFt": null,
+   "shape": null,
+   "desc": null,
+   "descent": "rappel the route"
   },
   {
    "id": "ut_south_six_shooter_peak_south_face",
@@ -25653,7 +26327,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "two rappels"
+   "descent": "Descend by rappel from the anchors just below the summit, on the same south side the route climbs. Two rappels bring a party back to the base of the tower. Take care of rope drag on the pulls, then walk back down the shale and talus slope to the vehicle."
   },
   {
    "id": "ut_south_six_shooter_peak_unknown",
@@ -25667,8 +26341,8 @@
    "viaAlso": false,
    "discipline": "trad",
    "grade": "5.11",
-   "pitches": 0,
-   "lengthM": null,
+   "pitches": 1,
+   "lengthM": 15,
    "highFt": null,
    "gainFt": null,
    "shape": null,
@@ -25687,8 +26361,8 @@
    "viaAlso": false,
    "discipline": "trad",
    "grade": "5.10",
-   "pitches": 0,
-   "lengthM": null,
+   "pitches": 1,
+   "lengthM": 21,
    "highFt": null,
    "gainFt": null,
    "shape": null,
@@ -25893,7 +26567,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "two long double-rope rappels down the route, or rap one of the neighbouring lines"
+   "descent": "Rappel Fine Jade, or use the anchors left of the last pitch."
   },
   {
    "id": "ut_east_face_5",
@@ -26465,7 +27139,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -26485,7 +27159,7 @@
     "ne4k"
    ],
    "viaAlso": false,
-   "discipline": "walk-up",
+   "discipline": "mountaineering",
    "grade": null,
    "pitches": null,
    "lengthM": null,
@@ -26737,7 +27411,7 @@
   },
   {
    "id": "wa_austera_peak_southwest_ridge",
-   "name": "Southwest Ridge / McAllister Glacier",
+   "name": "Standard Route (McAllister and Klawatti Glaciers)",
    "area": "wa_austera_peak",
    "peak": "wa_austera_peak",
    "peakName": "Austera Peak",
@@ -26748,7 +27422,7 @@
    "discipline": "alpine",
    "grade": "5.2",
    "pitches": 3,
-   "lengthM": null,
+   "lengthM": 390,
    "highFt": 8339,
    "gainFt": 7200,
    "shape": null,
@@ -26833,7 +27507,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_black_peak_northeast_ridge",
@@ -27053,7 +27727,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_northwest_ridge_2",
@@ -27213,7 +27887,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "Reverse the ridge/couloir, or descend the east/southeast slopes if that side was used to finish the climb."
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_cardinal_peak_se_slopes",
@@ -27253,7 +27927,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_cashmere_mountain_se_route",
@@ -27533,7 +28207,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_colchuck_peak_south_face",
@@ -27553,7 +28227,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_colchuck_peak_south_route",
@@ -27569,11 +28243,11 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 8705,
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_colchuck_peak_west_ridge",
@@ -27593,7 +28267,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_northeast_buttress_4",
@@ -27893,7 +28567,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_dragontail_peak_a_kidney_for_a_friend",
@@ -27913,7 +28587,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_dragontail_peak_backbone_ridge",
@@ -27953,7 +28627,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_dragontail_peak_colchuck_col_buttress",
@@ -27973,7 +28647,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_dragontail_peak_complete_northeast_buttress",
@@ -27993,7 +28667,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_dragontail_peak_dragon_s_jaw",
@@ -28013,7 +28687,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Two 60 m (about 200 ft) ropes are needed for the rappels."
   },
   {
    "id": "wa_dragontail_peak_dragonfruit",
@@ -28033,7 +28707,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_dragontail_peak_dragons_of_eden",
@@ -28053,7 +28727,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_dragontail_peak_east_ridge_aasgard_pass",
@@ -28093,7 +28767,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_dragontail_peak_northwest_face",
@@ -28113,7 +28787,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_dragontail_peak_r2",
@@ -28257,7 +28931,7 @@
   },
   {
    "id": "wa_eldorado_peak_eldorado_glacier_nw",
-   "name": "Northwest Couloir / Eldorado Glacier",
+   "name": "Northwest Ice Couloir",
    "area": "wa_main_peak",
    "peak": "wa_eldorado_peak",
    "peakName": "Eldorado Peak",
@@ -29217,7 +29891,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_little_annapurna_northeast_face",
@@ -29237,7 +29911,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Go down the northwest ridge toward Dragontail. From the low saddle on that ridge, drop north then northeast back to the level plateau floor."
   },
   {
    "id": "wa_little_annapurna_northwest_buttress",
@@ -29257,7 +29931,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Go down the northwest ridge toward Dragontail. From the low saddle on that ridge, drop north then northeast back to the level plateau floor."
   },
   {
    "id": "wa_little_annapurna_south_face",
@@ -29413,7 +30087,7 @@
    "grade": "Class 2",
    "pitches": null,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 8375,
    "gainFt": 4400,
    "shape": null,
    "desc": null,
@@ -29457,7 +30131,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_mesahchie_peak_west_ridge",
@@ -29597,7 +30271,7 @@
    "grade": "Mod. Snow",
    "pitches": 0,
    "lengthM": null,
-   "highFt": null,
+   "highFt": 12276,
    "gainFt": null,
    "shape": null,
    "desc": null,
@@ -29664,7 +30338,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "Reverse the ascent: back down the glacier past Sunrise Camp and out the way you came in to Bird Creek Meadows. Descending the South Spur instead is possible, but it is not a variation on the same day out - it finishes at the Cold Springs / South Climb trailhead on the mountain's south side, reached by an entirely different road system from the Yakama Nation approach this route starts on, so it onl"
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_mount_adams_mount_adams_circumnavigation",
@@ -29685,7 +30359,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_mount_adams_north_ridge",
@@ -29748,7 +30422,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_mount_adams_south_climb",
@@ -30442,7 +31116,7 @@
    "gainFt": 11500,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_glacier_peak_tahoma_cleaver",
@@ -30463,7 +31137,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_mount_rainier_curtis_ridge",
@@ -30526,7 +31200,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_mount_rainier_edmunds_headwall",
@@ -30719,7 +31393,7 @@
   },
   {
    "id": "wa_mount_rainier_mowich_face",
-   "name": "Mowich Face",
+   "name": "Central Mowich Face",
    "area": "wa_mount_rainier",
    "peak": "wa_mount_rainier",
    "peakName": "Mount Rainier",
@@ -30730,7 +31404,7 @@
    "viaAlso": false,
    "discipline": "alpine",
    "grade": "AI3",
-   "pitches": null,
+   "pitches": 5,
    "lengthM": 1219,
    "highFt": 14112,
    "gainFt": 10000,
@@ -30778,7 +31452,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_mount_rainier_ptarmigan_ridge",
@@ -30904,7 +31578,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_mount_redoubt_south_face",
@@ -30944,7 +31618,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_main_peak_4_north_west_rib",
@@ -30964,7 +31638,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_main_peak_4_skyline",
@@ -31004,7 +31678,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_mount_shuksan_fisher_chimneys",
@@ -31084,7 +31758,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "Standard descent is via the Fisher Chimneys line — down across the Upper Curtis Glacier, then Winnie's Slide and the chimneys themselves to the Lake Ann basin — or reverse the White Salmon Glacier."
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_mount_shuksan_northwest_arete",
@@ -31184,7 +31858,7 @@
    "gainFt": 6627,
    "shape": null,
    "desc": null,
-   "descent": "Rappel the same 4th-class gully used as the standard ascent line up the summit pyramid (the line shared with the Fisher Chimneys/Sulphide Glacier finish); a 60m rope reaches all belay stations."
+   "descent": "Rappel the same 4th-class gully used as the standard ascent line up the summit pyramid (the line shared with the Fisher Chimneys/Sulphide Glacier finish); a 60m rope reaches all belay stations. Use a 60 m (200 ft) rope for the descent rappels."
   },
   {
    "id": "wa_sw_couloir_and_face",
@@ -31407,7 +32081,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "The Cascadian Couloir is the recommended way down when the climb was approached from the south."
   },
   {
    "id": "wa_mount_stuart_ice_cliff_glacier",
@@ -31440,7 +32114,7 @@
    ],
    "viaAlso": false,
    "discipline": "alpine",
-   "grade": "5.9",
+   "grade": "5.9+",
    "pitches": 18,
    "lengthM": 853,
    "highFt": 9415,
@@ -31487,7 +32161,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_mount_stuart_west_ridge",
@@ -31527,7 +32201,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "If you came in from the north, the Sherpa Glacier is a more technical but good early-season way down. Sherpa Pass, between Sherpa and Argonaut peaks, is also a feasible route to Ingalls Creek often used to descend Stuart."
   },
   {
    "id": "wa_sherpa_glacier",
@@ -31647,7 +32321,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan a route-specific multi-pitch descent; verify anchors and rope length before starting."
   },
   {
    "id": "wa_northwest_mox_peak_standard",
@@ -31867,7 +32541,7 @@
    "gainFt": 5265,
    "shape": null,
    "desc": null,
-   "descent": "From the summit, downclimb the upper ridge scrambling to the first gendarme, rappel its west side, continue down the ridge to the second gendarme, rappel it, then work down and around the west slope over boulders and scree, bypassing the North Summit, back to the high camp at ~7,500 ft; from there retrace the bushwhack to Remmel Lake."
+   "descent": "From the summit, downclimb the upper ridge scrambling to the first gendarme, rappel its west side, continue down the ridge to the second gendarme, rappel it, then work down and around the west slope over boulders and scree, bypassing the North Summit, back to the high camp at ~7,500 ft; from there retrace the bushwhack to Remmel Lake. One 50-60 m (165-200 ft) single rope handles the two short rapp"
   },
   {
    "id": "wa_remmel_mountain_southeast_slope",
@@ -32087,7 +32761,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Plan the descent and retreat before starting. Inspect any fixed anchors, back them up where appropriate, and carry rope and gear suited to the route."
   },
   {
    "id": "wa_sherpa_peak_west_ridge",
@@ -32167,7 +32841,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "Reverse via the glacier and Burgundy Col."
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_silver_star_northwest_face",
@@ -32280,7 +32954,7 @@
    ],
    "viaAlso": false,
    "discipline": "alpine",
-   "grade": "5.5",
+   "grade": "5.5 PG13",
    "pitches": 3,
    "lengthM": 122,
    "highFt": 8504,
@@ -32387,7 +33061,7 @@
    "gainFt": 5000,
    "shape": null,
    "desc": null,
-   "descent": null
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_storm_king_southwest_scramble",
@@ -32447,7 +33121,7 @@
    "gainFt": null,
    "shape": null,
    "desc": null,
-   "descent": "Reverse the west face/west ridge scramble back to the contour bench and Boiling Lake basin; no rappels reported."
+   "descent": "Use established anchors or descent paths; verify hardware and rope length before lowering or rappelling."
   },
   {
    "id": "wa_tower_mountain_southwest_route",

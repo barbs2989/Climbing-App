@@ -122,6 +122,19 @@ Three top-level `tab` values in `ClimbMatch.jsx` (`tab==="today"`, `tab==="crew"
   **A peak row opens its area page everywhere the lists are drawn** (`onOpenArea`): the Logbook, your Profile and another climber's sheet
   (`FullProfile`; until 2026-12-25 the two profile screens passed none, so every peak row there was dead). While the area's row loads
   `DbAreaBrowser` says so, and a failed read offers *Try again* (`jumpWaiting`, `jumpUnavailable`) instead of leaving the state picker up.
+  **One tap to a list, and only the lists in progress get a chip** (owner, 2026-12-25: "when I click on a specific list, ie the bulgers it should
+  go directly to that list. I shouldn't have to click twice. Or maybe ... one button that opens up the full list"): under *Curated lists* a chip is
+  drawn only for a list the climber has started, and it opens THAT list's page (`direct` in `Challenges`; closing it returns to where the tap was
+  made, as a Home list row does). Every other list is behind the one *Browse all N curated lists* button. Until then all sixteen lists had a chip
+  and each opened the browser of every list, where the list had to be tapped again.
+  **A closed climb stays on its list, uncounted** (owner, same note: "50 classic climbs only has 49"): Shiprock (the book's number 36, climbing
+  banned by the Navajo Nation) and Mount Bross (14ers and Centennials number 22, summit closed to the public) are drawn in their numbered place,
+  marked closed and *not counted*; the row still opens its page (Shiprock's route page and Mount Bross's peak page each say the climb is closed), because no row on a list is dead. `L.closed` holds those rows (`FIFTY_CLASSICS` entries flagged `closed`, and `CLOSED_PEAKS` in
+  `lib/rosters.js` through `listClosedPeaks`), outside `L.routes` and `L.total`, so nothing counts them and no log ticks them. The figure after
+  the slash is `L.of`, the list's whole length (50, 53, 100); the list is still complete at `total` (49, 52, 99), when it reads *Complete*.
+  The Fifty Classics are in the book's own order, Alaska to California, which is a selection and not a ranking; the list's description says so.
+  **California 14ers counts fifteen** (same note: "if we are missing peaks ... add them"): Starlight, Polemonium and Thunderbolt joined the twelve
+  ranked peaks; all three were already in the catalog with summit routes, and their routes have summit verdicts (`verdicts-9-2026-12-25.json`).
   **What a tap on a list row opens** (walked 2026-12-25, owner note: "make sure they can click the route to go to its page"): a
   Fifty Classics row opens its route page; a peak row opens the peak's page on Climbs (`onOpenArea`), whose climbs each open their
   route page. Seventeen roster peaks hold no climb of their own, only areas (a side, or a *Standard Route* area): the roster names

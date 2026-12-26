@@ -195,7 +195,7 @@ const CASES = [
     file: PLAN,
     why: "THE DEFECT THIS CALIBRATION FIXED, restored: a push climbs its 0.59 and DROPS the 0.41, " +
          "so American Border Peak walked down in 2.9 hr against 7 online",
-    edits: [{ find: "const _downH0 = Math.max((storedDescentH || 0) + legDownH0, walkDownH * (1 + REST_PER_MOVING_HR) + rapH, loneDescentH || 0);", repl: "const _downH0 = Math.max(storedDescentH || 0, walkDownH * (1 + REST_PER_MOVING_HR) + rapH, loneDescentH || 0);" }],
+    edits: [{ find: ": splitLegH != null ? legDownH0 : Math.max(legDownH0, walkDownH", repl: ": splitLegH != null ? walkDownH * (1 + REST_PER_MOVING_HR) : Math.max(0, walkDownH" }],
     expect: "fail",
     must: /DESCENT share \(0\.41\) is walked down/,
   },

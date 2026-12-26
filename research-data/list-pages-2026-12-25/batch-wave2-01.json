@@ -1,0 +1,547 @@
+{
+ "ca_north_palisade_clyde_couloir": {
+  "area": "ca_north_palisade",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://www.mountain-forecast.com/peaks/North-Palisade"
+   ],
+   "confidence": "medium",
+   "notes": "Season is stated for the peak, not this couloir; it is a generic forecast site. Skipped gain, distance: no opened page gave a figure or statement for this line."
+  }
+ },
+ "ca_traverse_from_mt_sill": {
+  "area": "ca_polemonium_peak",
+  "set": {
+   "season": "May-Oct",
+   "approach": "Hike the North Fork of Big Pine Creek trail toward the Palisade Glacier, climb the North Couloir of Mount Sill, and go over to the ridge that links Sill with Polemonium. The traverse itself begins by dropping off Sill to that connecting ridge and following it northwest toward the false summit.",
+   "descent_text": "From the top, a party can reverse the traverse, or rappel and downclimb to the U-Notch and continue down from there to the glacier. The U-Notch exit is serious in its own right. Bring your own anchor material rather than trusting slings, rings or pins already in place.",
+   "hazards": [
+    "Huge notches in the ridge fall away toward the Palisade Glacier; stay on the south side",
+    "Very exposed knife-edge just below the true summit, where a rope is worth having",
+    "Fixed slings, rings and pins left by others should not be trusted"
+   ]
+  },
+  "review": {
+   "sources": [
+    "https://www.mountain-forecast.com/peaks/Polemonium-Peak",
+    "https://www.summitpost.org/traverse-from-mt-sill-to-s-e-ridge/155900",
+    "https://www.mountainproject.com/route/107181013/traverse-from-mt-sill"
+   ],
+   "confidence": "medium",
+   "notes": "Season is stated for the peak on a forecast site. The two route pages agree on the ridge; the North Couloir approach is one of several options. Skipped gain, distance: no opened page gave a figure or statement for this line."
+  }
+ },
+ "ca_st_jeans_couloir": {
+  "area": "ca_split_mountain",
+  "set": {
+   "season": "Apr-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://www.mountain-forecast.com/peaks/Split-Mountain"
+   ],
+   "confidence": "low",
+   "notes": "Peak-level months from a forecast site; the couloir itself is mostly a spring snow climb. Skipped distance: no opened page gave a figure or statement for this line."
+  }
+ },
+ "ca_atop_the_northwest_ridge": {
+  "area": "ca_mt_tyndall",
+  "set": {
+   "season": "Apr-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://www.mountain-forecast.com/peaks/Mount-Tyndall"
+   ],
+   "confidence": "low",
+   "notes": "Peak-level months from a forecast site. Skipped gain: no opened page gave a figure or statement for this line."
+  }
+ },
+ "ca_southwest_buttress_2": {
+  "area": "ca_thunderbolt_peak",
+  "set": {
+   "season": "Jun-Sep",
+   "hazards": [
+    "The obvious chute from Dusy Basin that skips the guard tower to reach the first notch is very loose and dangerous",
+    "A long way down after the climb: a rappel, then over 1,000 ft of 3rd and 4th class chute before the summit descent"
+   ]
+  },
+  "review": {
+   "sources": [
+    "https://www.mountain-forecast.com/peaks/Thunderbolt-Peak",
+    "https://www.mountainproject.com/route/106604706/southwest-buttress"
+   ],
+   "confidence": "medium",
+   "notes": "Season is peak-level from a forecast site. Skipped gain: no figure for this line."
+  }
+ },
+ "co_blanca_peak_northwest_face": {
+  "area": "co_blanca_peak",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/mt-blanca-and-ellingwood-combo"
+   ],
+   "confidence": "medium",
+   "notes": "Stated for the Blanca and Ellingwood outing."
+  }
+ },
+ "co_kelso_ridge": {
+  "area": "co_torrey_s_peak",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://www.foxintheforest.net/kelso-ridge/"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_quandary_peak_standard_route_east_ridge": {
+  "area": "co_quandary_peak_standard_route",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/hiking-quandary-peak/"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_mt_belford_northwest_ridge": {
+  "area": "co_mt_belford",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/hiking-mount-belford-and-oxford/"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_mount_oxford_via_mount_belford": {
+  "area": "co_mount_oxford",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/hiking-mount-belford-and-oxford/"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_mount_democrat_east_slope": {
+  "area": "co_mount_democrat",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://www.komoot.com/smarttour/e1201585163/mount-democrat-trail",
+    "https://www.zeroto14k.com/peaks/mt-democrat"
+   ],
+   "confidence": "medium",
+   "notes": "One page gives Jun-Sep, the other July to early September."
+  }
+ },
+ "co_snowmass_mountain_east_slopes": {
+  "area": "co_snowmass_mountain",
+  "set": {
+   "season": "May-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/snowmass-mountain-east-slopes"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_windom_peak_west_ridge": {
+  "area": "co_windom_peak",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/hiking-windom-peak/"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_challenger_point_north_slope": {
+  "area": "co_challenger_point",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/hiking-challenger-point/"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_mount_columbia_west_slopes": {
+  "area": "co_mount_columbia",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/hiking-mount-columbia/"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_missouri_mountain_northwest_ridge": {
+  "area": "co_missouri_mountain",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/hiking-missouri-mountain/"
+   ],
+   "confidence": "medium",
+   "notes": "Club page lists March through September; used the narrower window."
+  }
+ },
+ "co_humboldt_peak_west_ridge": {
+  "area": "co_humboldt_peak",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/humboldt-peak"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_mt_bierstadt_standard_route_west_slopes": {
+  "area": "co_mt_bierstadt_standard_route",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/hiking-mount-bierstadt/"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_sunlight_peak_south_face": {
+  "area": "co_sunlight_peak",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/climbing-sunlight-peak-colorado/"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_handies_peak_standard_route_southwest_slopes": {
+  "area": "co_handies_peak_standard_route",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/hiking-handies-peak-southwest-slopes-route/"
+   ],
+   "confidence": "medium",
+   "notes": "Page's summary bar says late June to September; route section says July through September."
+  }
+ },
+ "co_culebra_peak_northwest_ridge": {
+  "area": "co_culebra_peak",
+  "set": {
+   "season": "Jan-Jul"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/culebra-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Window reflects when the private ranch has allowed hikes; check the ranch each year."
+  }
+ },
+ "co_ellingwood_point_south_face": {
+  "area": "co_ellingwood_point",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/hiking-ellingwood-point/"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_mount_lindsey_northwest_gully": {
+  "area": "co_mount_lindsey_climbs",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/mount-lindsey-northwest-ridge-14-055-feet"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_west_ridge_and_hourglass_couloir": {
+  "area": "co_little_bear_peak",
+  "set": {
+   "season": "May-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/little-bear-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Peak-level listing."
+  }
+ },
+ "co_mount_sherman_southwest_ridge": {
+  "area": "co_mount_sherman",
+  "set": {
+   "season": "May-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/mount-sherman"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_diamond_couloir": {
+  "area": "co_mt_blue_sky_formerly_mount_evans_mixed_couloirs",
+  "set": {
+   "overview": "A snow couloir with rock walls on both sides that splits the north face of Mount Blue Sky above Summit Lake. The steep snow ends at a short rocky section, and the hardest moves are 4th class, so many climb it unroped with an ice axe and crampons. It wants full, firm snow cover, which usually means spring or early summer."
+  },
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/109063752",
+    "https://www.14ers.com/route.php?route=evan8"
+   ],
+   "confidence": "medium",
+   "notes": "14ers evan8 is named North Face Steep and may not be the same line, so its gain and mileage were not used. Skipped gain, distance, season: no opened page gave a figure or statement for this line."
+  }
+ },
+ "co_southwest_ridge_2": {
+  "area": "co_mount_sneffels",
+  "set": {
+   "season": "Jun-Sep",
+   "overview": "A Class 3 ridge climb of Mount Sneffels from Blue Lakes Pass, and the line the first recorded party used on this peak in 1874, who found it steep in places and needing care. Big pinnacles crowd the lower crest but can be bypassed fairly easily. Compared with the south side route it has more sustained exposure and asks for more route-finding.",
+   "descent_text": "Most parties come down by the Lavender Col route rather than retracing the ridge: a narrow gully leads from the summit area to the col, then a wide couloir of loose rock drops toward the Blue Lakes trail. It is gentler than the way up, but there is plenty of loose stone."
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/the-southwest-ridge-of-mount-sneffels/791804",
+    "https://thenextsummit.org/colorado-14ers/climbing-mount-sneffels/"
+   ],
+   "confidence": "medium",
+   "notes": "Old 1874 fact kept from the existing row."
+  }
+ },
+ "co_northwest_buttress": {
+  "area": "co_capitol_peak",
+  "set": {
+   "season": "Jul-Sep",
+   "overview": "A committing 5.9 alpine route of about 13 pitches and 2,000 feet on the north side of Capitol Peak. Cracks and a chimney lead to lower-angle slabs and gullies past Unicorn Spire, then a steep arete gains the upper ridge and a final crack, a very loose roof and slabs reach the top. The first two pitches hold the crux, and rock quality is a real concern.",
+   "approach": "Start at the Capitol Creek Trailhead, about 9,450 feet, at the end of Capitol Creek Road off Snowmass Creek Road. Take the Ditch Trail, which avoids an early drop, to join the Capitol Creek Trail then carry on to Capitol Lake, roughly 6 miles from the car. Follow the pack trail round the south side of the lake to Capitol Pass, then cross talus to the foot of the face and the crack system that leads into a chimney."
+  },
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105760500/northwest-buttress",
+    "https://www.14ers.com/route.php?route=capi1",
+    "https://www.cmc.org/education-adventure/trips/routes-places/capitol-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the peak-level club listing. Gain skipped: club figure is for the Northeast Ridge. Skipped gain: no opened page gave a figure or statement for this line."
+  }
+ },
+ "co_pikes_peak_east_slopes": {
+  "area": "co_pike_s_peak_2",
+  "set": {
+   "season": "Jun-Sep",
+   "approach": "Park at the Barr Trail lot at the top of Hydro Street, off Ruxton Avenue in Manitou Springs, about 6,650 feet; it is a paid lot that fills early. Barr Trail switchbacks west, passing the Manitou Incline junctions (stay on Barr) and a rock arch near 2.75 miles. Barr Camp, about halfway, sits near 10,200 feet, and at the Bottomless Pit junction higher up, turn left to stay on the route toward treeline."
+  },
+  "review": {
+   "sources": [
+    "https://www.14ers.com/route.php?route=pikeeast",
+    "https://manitousprings.org/where-to-play/barr-trail-up-pikes-peak",
+    "https://blog.komoot.de/smarttour/e2813360370/pikes-peak-via-barr-trail"
+   ],
+   "confidence": "high",
+   "notes": ""
+  }
+ },
+ "co_san_luis_peak_northeast_ridge": {
+  "area": "co_san_luis_peak",
+  "set": {
+   "season": "Jun-Sep",
+   "descent_text": "Go back the way you came, down the northeast ridge to the saddle and the upper basin. More than 6 miles remain after the summit, much of it above treeline. Pay attention at the creek crossing near 12,300 feet so you stay on the trail into the willows and forest, then follow Stewart Creek out to the trailhead."
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-14ers/hiking-san-luis-peak/"
+   ],
+   "confidence": "high",
+   "notes": ""
+  }
+ },
+ "co_wetterhorn_peak_southeast_ridge": {
+  "area": "co_wetterhorn_peak",
+  "set": {
+   "season": "Jun-Sep",
+   "descent_text": "This is an out-and-back, so reverse the route: downclimb the Class 3 top section carefully, return through the notch and along the southeast ridge to the saddle near 13,100 feet, then follow the Wetterhorn trail back to the Matterhorn Creek trailhead. The broken path through the rocks is faint and easy to lose on the way down."
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/wetterhorn-peak-southeast-ridge",
+    "https://trails.colorado.gov/routes/164843",
+    "https://www.14ers.com/route.php?route=wett1"
+   ],
+   "confidence": "high",
+   "notes": ""
+  }
+ },
+ "co_huron_peak_northwest_slopes": {
+  "area": "co_huron_peak",
+  "set": {
+   "season": "Jun-Sep",
+   "descent_text": "Return by the same trail. Stay near the ridge crest if the path gets hard to follow up high, then drop through the basin and forest switchbacks to the Lake Ann trailhead. Anyone who parked in Winfield still has about 2 miles of road to walk at the end of the day."
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/huron-peak",
+    "https://trails.colorado.gov/routes/164738"
+   ],
+   "confidence": "high",
+   "notes": ""
+  }
+ },
+ "co_sunshine_peak_via_redcloud_peak": {
+  "area": "co_sunshine_peak",
+  "set": {
+   "gain_ft": 4800
+  },
+  "review": {
+   "sources": [
+    "https://www.14ers.com/routelist.php?peakid=10053",
+    "https://trails.colorado.gov/routes/164846"
+   ],
+   "confidence": "low",
+   "notes": "Route list gives 4,800 ft over 12.25 mi round trip, which matches the stored distance. The state trails page gives 4,240 ft."
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.14ers.com/routelist.php?peakid=10053",
+      "retrieved_at": "2026-12-25",
+      "fact": "Sunshine Peak via Redcloud: 12.25 mi round trip, 4,800 ft gain"
+     }
+    ]
+   }
+  ]
+ },
+ "ny_mount_marcy_van_hoevenberg_trail": {
+  "area": "ny_mount_marcy",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://blog.komoot.de/smarttour/e2813342266/mount-marcy-via-van-hoevenberg-trail",
+    "https://adk.org/mud-season-quick-facts/"
+   ],
+   "confidence": "medium",
+   "notes": "Page says May to October; May dropped because mud season runs into mid-June."
+  }
+ },
+ "ny_algonquin_van_hoevenberg_and_macintyre_range_trails": {
+  "area": "ny_algonquin",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://pureadirondacks.com/blogs/adirondack-hiking/algonquin-peak"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_mount_haystack_phelps_trail_from_the_garden": {
+  "area": "ny_mount_haystack",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://pureadirondacks.com/blogs/adirondack-hiking/mount-haystack"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ny_mount_skylight_via_mount_marcy": {
+  "area": "ny_mount_skylight",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://blog.komoot.es/highlight/1886600",
+    "https://adk.org/mud-season-quick-facts/"
+   ],
+   "confidence": "medium",
+   "notes": "Page says May to October; May dropped for mud season. Gain not set: the 5,100 ft listed is a round-trip total that includes reclimbing Marcy. Skipped gain: no opened page gave a figure or statement for this line."
+  }
+ },
+ "ny_whiteface_wilmington_trail": {
+  "area": "ny_whiteface",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://blog.komoot.nl/smarttour/e2813345185/wilmington-trail",
+    "https://adk.org/mud-season-quick-facts/"
+   ],
+   "confidence": "medium",
+   "notes": "Page says May to October; May dropped for mud season."
+  }
+ }
+}

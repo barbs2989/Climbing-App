@@ -1,0 +1,900 @@
+{
+ "co_grizzly_peak_grizzly_couloir": {
+  "area": "co_grizzly_peak",
+  "set": {
+   "season": "May-Jun"
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/grizzly-peak-a/782275"
+   ],
+   "confidence": "medium",
+   "notes": "Page puts best couloir conditions from late spring to early summer. Gain skipped: no page gives a total for the Grizzly Lake line."
+  }
+ },
+ "co_mount_ouray_west_ridge": {
+  "area": "co_mount_ouray",
+  "set": {
+   "overview": "Mount Ouray stands near Marshall Pass, and this walk-up reaches it by following the Continental Divide north before turning east up the west ridge. A short forest path gives way to open tundra and a few small bumps, with the steepest climbing and some loose rock in the last 1,300 feet or so.",
+   "descent_text": "Go back down the west ridge and turn south along the Divide to return to Marshall Pass. The path above treeline is faint, so keep a map or GPS handy at that southward turn, especially in cloud, and aim to be back in the trees before afternoon storms build.",
+   "season": "Jun-Sep",
+   "hazards": [
+    "Lightning on a long ridge with no shelter",
+    "Faint path above treeline that is easy to lose in fog or snow",
+    "Loose rock on the final climb to the summit",
+    "Drifted snow on north-facing slopes early in the season or after fall storms"
+   ],
+   "gain_ft": 3200
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-13ers/hiking-mount-ouray/",
+    "https://www.cmc.org/education-adventure/trips/routes-places/mt-ouray"
+   ],
+   "confidence": "medium",
+   "notes": "Season from the west ridge guide (late June through September); the club page lists a wider May-October."
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3200,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.cmc.org/education-adventure/trips/routes-places/mt-ouray",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,200 ft, Marshall Pass standard route"
+     },
+     {
+      "url": "https://thenextsummit.org/colorado-13ers/hiking-mount-ouray/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3,275 ft"
+     }
+    ]
+   }
+  ]
+ },
+ "co_north_face_variation": {
+  "area": "co_pigeon_peak",
+  "set": {
+   "approach": "Ride the Durango and Silverton train to Needleton and walk north along the Animas River, past Pigeon Creek, to a meadow near 8,260 feet. Turn up the Ruby Creek trail, which is steep and hard to follow in places, to camps in the upper basin around 11,740 feet, then work up to the north side of the peak, where grassy ledges lead onto the face.",
+   "season": "Jul-Sep",
+   "hazards": [
+    "Crumbly rock with little protection on the more direct variations",
+    "Difficult route finding, much worse in rain or poor visibility",
+    "Faint, steep approach trail that is slow with heavy packs",
+    "Old rappel slings in the southeast chimney need checking"
+   ],
+   "dist_km": 9.66
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/pigeon-peak/151877"
+   ],
+   "confidence": "medium",
+   "notes": "Approach and distance are for the peak's Ruby Creek approach and North Face; this variation's own start is not described. Gain skipped: no total stated."
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9.66,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/pigeon-peak/151877",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 12 miles round trip from Needleton; halved to 6 miles"
+     }
+    ]
+   }
+  ]
+ },
+ "co_pacific_peak_east_slopes": {
+  "area": "co_pacific_peak",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-13ers/hiking-pacific-peak/"
+   ],
+   "confidence": "low",
+   "notes": "Season read from a page for the southeast slopes of the same peak (late July to September). Approach, descent, hazards skipped: no page describes this east slopes line."
+  }
+ },
+ "co_ice_mountain_northeast_ridge": {
+  "area": "co_ice_mountain",
+  "set": {
+   "gain_ft": 3371,
+   "dist_km": 6.2
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/ice-mountain/152847"
+   ],
+   "confidence": "medium",
+   "notes": "Ice Mountain alone from the 4WD parking. Season skipped: no months fixed."
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3371,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/ice-mountain/152847",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,371 ft from the 4WD parking"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.2,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/ice-mountain/152847",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.7 miles round trip from the 4WD parking; halved"
+     }
+    ]
+   }
+  ]
+ },
+ "co_cathedral_peak_south_ridge_and_couloir": {
+  "area": "co_cathedral_peak",
+  "set": {
+   "season": "Jun-Jul",
+   "gain_ft": 4025
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/cathedral-peak/151148",
+    "https://www.climb13ers.com/colorado-13ers/cathedral-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the page's usual months, chosen for snow in the gully."
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4025,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.climb13ers.com/colorado-13ers/cathedral-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,025 ft"
+     },
+     {
+      "url": "https://www.summitpost.org/cathedral-peak/151148",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 4,200 ft"
+     }
+    ]
+   }
+  ]
+ },
+ "co_thunder_pyramid_west_face_white_couloir": {
+  "area": "co_thunder_pyramid",
+  "set": {
+   "overview": "Thunder Pyramid is a long, steep Class 3 outing above Maroon Lake. The line crosses cliff bands into a hanging basin, climbs a gully to the White Couloir, then moves out onto the west face high up and angles to the south ridge and summit. The rock is very loose and footing is poor, so rockfall and route finding matter more than the technical difficulty.",
+   "gain_ft": 4400
+  },
+  "review": {
+   "sources": [
+    "https://summitpost.org/west-face-via-white-couloir/166054"
+   ],
+   "confidence": "medium",
+   "notes": "Season skipped: no page fixes months. Gain from one page."
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/west-face-via-white-couloir/166054",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 4,400 ft"
+     }
+    ]
+   }
+  ]
+ },
+ "co_fletcher_mountain_southeast_ridge": {
+  "area": "co_fletcher_mountain",
+  "set": {
+   "descent_text": "Return the way you came: down the southeast ridge, keeping to the west of the crest away from the big drop-offs, then over the slabs and down the gully into the basin and back to the Blue Lakes road. Early in summer the gully can hold hard snow that calls for traction and an ice axe, so start down before storms arrive.",
+   "season": "Jul-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-13ers/fletcher-mountain-route-guide/"
+   ],
+   "confidence": "medium",
+   "notes": "Descent reverses the ascent; page gives no separate way down."
+  }
+ },
+ "co_french_mountain_southeast_ridge": {
+  "area": "co_french_mountain",
+  "set": {
+   "descent_text": "Go down the same way: off the rubbly southeast ridge, back through the willows to the trail and road, and across the creek crossings to wherever you parked near Halfmoon Creek. Those crossings can run much higher during snowmelt, so allow for that on the way out.",
+   "season": "Jun-Sep",
+   "gain_ft": 3650
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-13ers/hiking-french-mountain/",
+    "https://www.climb13ers.com/colorado-13ers/french-mountain"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3650,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.climb13ers.com/colorado-13ers/french-mountain",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,650 ft from South Halfmoon Creek"
+     },
+     {
+      "url": "https://thenextsummit.org/colorado-13ers/hiking-french-mountain/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3,700 ft from the lower trailhead"
+     }
+    ]
+   }
+  ]
+ },
+ "co_mount_hope_east_ridge": {
+  "area": "co_mount_hope",
+  "set": {
+   "season": "May-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/mt-hope"
+   ],
+   "confidence": "medium",
+   "notes": "Club page lists May through October for the peak."
+  }
+ },
+ "co_mount_adams_west_ridge_via_willow_creek": {
+  "area": "co_mount_adams",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/backpack-section-willow-lake-mount-adams-fall-colors-3day-out-back"
+   ],
+   "confidence": "medium",
+   "notes": "Club trip page for Mount Adams via Willow Lake."
+  }
+ },
+ "co_gladstone_peak_north_ridge": {
+  "area": "co_gladstone_peak",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/view_object.php?object_id=151131"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_horseshoe_mountain_east_slopes": {
+  "area": "co_horseshoe_mountain",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-13ers/horseshoe-mountain-route-guide/"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_emerald_peak_south_southwest_ridge": {
+  "area": "co_emerald_peak",
+  "set": {
+   "overview": "Emerald Peak is a Class 2 climb in the Sawatch Range above Clohesy Lake. A trail leads past the lake to a pass between drainages, faint paths cross scree and talus to reach the south ridge near 13,000 feet and above, and the ridge runs north to a steeper summit cone. There is little exposure, but cliffs lie close to the ridge for anyone who strays.",
+   "approach": "From the Rockdale turnoff on the Clear Creek road past Vicksburg, a rough four-wheel-drive road fords Clear Creek and ends near 10,880 feet, about a third of a mile short of Clohesy Lake. Take the left fork signed for Missouri Mountain, pass that junction near 0.7 mile, drop toward the lake, then follow trail 1461 toward Pear Lake for a couple of miles to the pass where the ridge climbing begins.",
+   "descent_text": "The simplest way down is to retrace the south ridge, the scree slopes and the trail past Clohesy Lake to the four-wheel-drive road. A loop over Iowa Peak and down a steep scree couloir to the Missouri Mountain trail is a rougher alternative.",
+   "hazards": [
+    "Clear Creek ford has no bridge and is often unsafe until mid-July",
+    "Cliffs near 13,600 feet if you drift too far north",
+    "Steep loose scree and talus below the south ridge",
+    "Boggy, willow-choked stretches that soak boots and clothes"
+   ],
+   "gain_ft": 3515
+  },
+  "review": {
+   "sources": [
+    "https://www.climb13ers.com/colorado-13ers/emerald-peak_s-sw-ridge"
+   ],
+   "confidence": "medium",
+   "notes": "Season skipped: only the creek ford has a month. Gain is measured from the end of the 4WD road."
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3515,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.climb13ers.com/colorado-13ers/emerald-peak_s-sw-ridge",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,515 ft round trip from the Rockdale/Clohesy Lake 4WD start"
+     }
+    ]
+   }
+  ]
+ },
+ "co_mt_meeker_the_loft_route": {
+  "area": "co_mt_meeker",
+  "set": {
+   "season": "Jul-Sep",
+   "hazards": [
+    "Snow and ice on the ledges, often lasting into late July",
+    "Narrow, very exposed ledges on the way up to the Loft",
+    "Easy to lose the line in the talus, especially on the return",
+    "Airy summit block with a huge drop to the north"
+   ]
+  },
+  "review": {
+   "sources": [
+    "https://summitpost.org/loft-route/157252",
+    "https://www.cmc.org/education-adventure/trips/routes-places/longs-peak-loft-route"
+   ],
+   "confidence": "medium",
+   "notes": "Season from club listings for Meeker and the Loft."
+  }
+ },
+ "co_red_mountain_north_ridge_from_culebra_peak": {
+  "area": "co_red_mountain",
+  "set": {
+   "season": "Jan-Jul"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/culebra-peak"
+   ],
+   "confidence": "medium",
+   "notes": "This is the private ranch's access window on the Culebra page, not a snow-free window; Red Mountain is reached from Culebra. Gain skipped: no figure for this line."
+  }
+ },
+ "co_vermilion_peak_southeast_ridge": {
+  "area": "co_vermilion_peak",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/vermilion-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Distance skipped: no figure for this line alone."
+  }
+ },
+ "co_casco_peak_north_ridge": {
+  "area": "co_casco_peak",
+  "set": {
+   "season": "Jun-Nov"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/french-frasco-and-casco"
+   ],
+   "confidence": "medium",
+   "notes": "Gain skipped: published figures cover the three-summit outing."
+  }
+ },
+ "co_phoenix_peak_south_ridge_and_slopes": {
+  "area": "co_phoenix_peak",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/phoenix-peak/154314"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_cronin_peak_north_ridge": {
+  "area": "co_cronin_peak",
+  "set": {
+   "season": "Jul-Nov"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/cronin-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Season is peak-level; that page describes the east-southeast ridge, so its gain and distance were not used."
+  }
+ },
+ "co_mount_buckskin_northeast_slope": {
+  "area": "co_mount_buckskin",
+  "set": {
+   "season": "May-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/mount-buckskin"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_jones_mountain_northeast_ridge": {
+  "area": "co_jones_mountain",
+  "set": {
+   "season": "Jun-Nov"
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/jones-mountain/152009"
+   ],
+   "confidence": "medium",
+   "notes": "Gain and distance skipped: no figure for the northeast ridge."
+  }
+ },
+ "co_clinton_peak_south_slope": {
+  "area": "co_clinton_peak",
+  "set": {
+   "season": "May-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/clinton-peak"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_dyer_mountain_southeast_slopes": {
+  "area": "co_dyer_mountain",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/dyer-mountain-west-ridge-route"
+   ],
+   "confidence": "low",
+   "notes": "Peak-level months from the club's west ridge page. Gain skipped."
+  }
+ },
+ "co_crystal_peak_northeast_ridge": {
+  "area": "co_crystal_peak",
+  "set": {
+   "overview": "Crystal Peak rises in the Tenmile Range south of Breckenridge. This Class 2 line starts from Spruce Creek, uses the Wheeler Trail to gain the east ridge of Peak 10, then stays high over Peak 10 and along the talus ridge to Crystal's summit. The walking is mostly straightforward, with the effort coming from the long climb above treeline.",
+   "hazards": [
+    "Avalanche danger whenever the slopes hold snow",
+    "The Spruce Creek approach road may need high clearance or four-wheel drive"
+   ]
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/crystal-peak/153041"
+   ],
+   "confidence": "medium",
+   "notes": "Season skipped: the page says all seasons. Overview built from the row's own approach plus the range."
+  }
+ },
+ "co_mount_edwards_southwest_ridge": {
+  "area": "co_mount_edwards",
+  "set": {
+   "overview": "Mount Edwards sits on the Continental Divide near Argentine Pass, and this Class 2 line follows the tundra ridge from the pass to the summit with a few small dips along the way. A built trail serves the climb to the pass; beyond it there is no formal path, and the track that exists fades near the top.",
+   "approach": "From US 6 at Keystone, take Montezuma Road to Peru Creek Road and follow it east toward Horseshoe Basin. Cars can manage about 5 miles before the road turns rough; park near 11,100 feet by the Argentine Pass trailhead. Climb the trail about 2.5 miles to the pass near 13,200 feet, then follow the ridge roughly 1.5 miles to Edwards.",
+   "descent_text": "Reverse the ridge to Argentine Pass and take the trail back down into Horseshoe Basin to Peru Creek Road. The ridge is exposed to weather, so turn around in time to be off it before afternoon thunderstorms develop.",
+   "season": "Jul-Sep",
+   "hazards": [
+    "Lightning from afternoon thunderstorms on an open ridge",
+    "Strong wind and fast-changing weather",
+    "Faint or missing path near the summit",
+    "Rough, rocky road above the lower parking"
+   ],
+   "gain_ft": 2750,
+   "dist_km": 6.44
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-edwards/152781",
+    "https://www.summitpost.org/route/338019/Via-Argentine-Pass.html",
+    "https://thenextsummit.org/colorado-13ers/hiking-mount-edwards/"
+   ],
+   "confidence": "medium",
+   "notes": "Descent reverses the ascent. Distance is from the Horseshoe Basin side."
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2750,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mount-edwards/152781",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,750 ft from Horseshoe Basin"
+     },
+     {
+      "url": "https://thenextsummit.org/colorado-13ers/hiking-mount-edwards/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 2,950 ft, southwest ridge"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/route/338019/Via-Argentine-Pass.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "2.5 miles to the pass plus 1.5 miles to Edwards, one way"
+     },
+     {
+      "url": "https://thenextsummit.org/colorado-13ers/hiking-mount-edwards/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 8 miles round trip; halved"
+     }
+    ]
+   }
+  ]
+ },
+ "co_atlantic_peak_north_ridge": {
+  "area": "co_atlantic_peak",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://thenextsummit.org/colorado-13ers/atlantic-peak-route-guide/"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "co_hagerman_peak_southface": {
+  "area": "co_hagerman_peak",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://summitpost.org/mountain/154464"
+   ],
+   "confidence": "medium",
+   "notes": "Page says mid-June through September."
+  }
+ },
+ "co_jupiter_mountain_southwest_slopes": {
+  "area": "co_jupiter_mountain",
+  "set": {
+   "season": "May-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/jupiter-mountain/154168"
+   ],
+   "confidence": "low",
+   "notes": "Page says most climbs run spring through early fall; months read with the train season it gives."
+  }
+ },
+ "co_turret_peak_northwest_slope": {
+  "area": "co_turret_peak",
+  "set": {
+   "season": "May-Oct"
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/turret-peak/307246"
+   ],
+   "confidence": "medium",
+   "notes": "Gain and distance skipped: the page's figures do not say whether they are one way or round trip."
+  }
+ },
+ "co_north_face_submitted_as_normal_route": {
+  "area": "co_jagged_mountain",
+  "set": {
+   "descent_text": "Reverse the North Face, rappelling the steep steps from the chimney near the top downward; check the old slings at each anchor and carry spare webbing. Then regain the pass north of the peak and return through Noname Creek to the Animas River and Needleton. Staying on the ascent line matters, since straying makes the way down much harder.",
+   "season": "Jun-Sep",
+   "gain_ft": 6044,
+   "dist_km": 15.29
+  },
+  "review": {
+   "sources": [
+    "https://summitpost.org/mountain/154515",
+    "https://summitpost.org/north-face/166356"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is the page's two legs added (to Jagged Pass, then to the summit). Rappel count left out."
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6044,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/mountain/154515",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 5,200 ft to Jagged Pass plus 844 ft to the summit"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 15.29,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/mountain/154515",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 9 miles to Jagged Pass plus 0.5 mile to the summit, one way"
+     }
+    ]
+   }
+  ]
+ },
+ "co_mount_silverheels_north_spur_from_hoosier_pass": {
+  "area": "co_mount_silverheels",
+  "set": {
+   "overview": "This route reaches Mount Silverheels from Hoosier Pass by way of Hoosier Ridge and the mountain's north spur. It is a long, open walk with extra ups and downs, including a drop of about 400 feet off the ridge before the steep final climb. Nearly all of it is above 12,000 feet, so weather shapes the day.",
+   "approach": "Start at Hoosier Pass on Colorado 9, between Breckenridge and Alma, and head east across the road and uphill through the last trees onto Hoosier Ridge. Follow the ridge east for a little over two miles to where it bends north, leave it there, drop about 400 feet to the saddle north of Silverheels and climb the spur to the summit ridge.",
+   "descent_text": "The quickest way down is to retrace the north spur, climb back up to Hoosier Ridge and follow it west to the pass. Save some energy, because the return includes regaining the height lost off the ridge.",
+   "season": "Jul-Oct",
+   "hazards": [
+    "Long exposure to wind and storms above 12,000 feet",
+    "Extra uphill on the return after dropping off Hoosier Ridge",
+    "Avalanche danger on the slopes when snow-covered",
+    "Willow-choked basin below the ridge makes a poor shortcut"
+   ]
+  },
+  "review": {
+   "sources": [
+    "https://www.cmc.org/education-adventure/trips/routes-places/mt-silverheels",
+    "https://summitpost.org/Hoosier-pass-hoosier-ridge-north-spur/167980"
+   ],
+   "confidence": "medium",
+   "notes": "Descent reverses the ascent."
+  }
+ },
+ "co_lackawanna_north_northwest_ridge": {
+  "area": "co_lackawanna",
+  "set": {
+   "overview": "Lackawanna Peak rises above the North Fork of Lake Creek on the Independence Pass side of Twin Lakes. The climb follows an old road and a rough trail into Lackawanna Gulch, goes up a steep dirt gully onto the northwest ridge, then follows the broad grassy crest to the summit. It is Class 2, mostly off trail up high.",
+   "approach": "Drive Colorado 82 west from US 24, about 19 miles, to the sharp switchback below Independence Pass and park by the North Fork of Lake Creek. Cross the creek, follow the old grassy road north about 0.4 mile to near 11,100 feet, take the path up the drainage past old cabins, and bear right into Lackawanna Gulch toward the boulder field under the northwest ridge.",
+   "descent_text": "Retrace the ridge, or go back about two-thirds of a mile from the summit and drop roughly 600 feet down a steep slope into the upper gulch, then follow the basin to the gully you climbed and go out by the trail and old road. The steep slope can hold snow well into summer.",
+   "season": "Jun-Oct",
+   "hazards": [
+    "Creek crossing that can be impassable during spring runoff",
+    "Faint or missing trail above treeline",
+    "Snow lingering on the steep slope into the upper basin",
+    "Exposure to afternoon thunderstorms on the summit ridge"
+   ],
+   "gain_ft": 3250,
+   "dist_km": 5.63
+  },
+  "review": {
+   "sources": [
+    "https://summitpost.org/nw-ridge-lackawanna-gulch-loop-route/159938",
+    "https://summitpost.org/mountain/152293",
+    "https://www.cmc.org/education-adventure/trips/routes-places/lackawanna-peak"
+   ],
+   "confidence": "medium",
+   "notes": "Page calls the line the northwest ridge. Gain and distance agree across pages within 10%."
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3250,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.cmc.org/education-adventure/trips/routes-places/lackawanna-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,250 ft"
+     },
+     {
+      "url": "https://summitpost.org/nw-ridge-lackawanna-gulch-loop-route/159938",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,323 ft"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 5.63,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/nw-ridge-lackawanna-gulch-loop-route/159938",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 7 miles round trip; halved"
+     },
+     {
+      "url": "https://www.cmc.org/education-adventure/trips/routes-places/lackawanna-peak",
+      "retrieved_at": "2026-12-25",
+      "fact": "6.4 miles round trip"
+     }
+    ]
+   }
+  ]
+ },
+ "co_un_13_838_west_ridge": {
+  "area": "co_un_13_838",
+  "set": {
+   "overview": "UN 13,838 is a neighbor of Redcloud Peak above Silver Creek near Lake City. A trail leads up the creek to the saddle beside Redcloud, then the west ridge heads away northeast over tundra, rubble and talus, skirting the bump of Point 13,561 before a final easy rise. It is Class 2 with little exposure but makes a long day.",
+   "approach": "From Lake City drive south past Lake San Cristobal and take the Cinnamon Pass road above Sherman to the Silver Creek and Grizzly Gulch trailhead near 10,440 feet. Follow the Silver Creek trail northeast, passing the South Fork junction at about 1.7 miles, then climb across open tundra and switchbacks to the 13,020-foot saddle and turn left onto the ridge.",
+   "descent_text": "Go back along the ridge, passing around the south side of Point 13,561 where the path fades, to the saddle beside Redcloud, then follow the Silver Creek trail down to the trailhead. Watch for the point where the ridge must be left for the trail.",
+   "hazards": [
+    "Loose talus and scree along the ridge",
+    "Trail disappears near Point 13,561",
+    "Afternoon thunderstorms on the long high ridge",
+    "Deep soft snow near the saddle early in the season"
+   ],
+   "gain_ft": 3535,
+   "dist_km": 7.56
+  },
+  "review": {
+   "sources": [
+    "https://www.climb13ers.com/colorado-13ers/un13832",
+    "https://summitpost.org/southwest-ridge-silver-creek/168224",
+    "https://www.14ers.com/php14ers/peakstatus_peak.php?peakparm=10285"
+   ],
+   "confidence": "medium",
+   "notes": "Formerly UN 13,832. Season skipped: no page fixes months."
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3535,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.climb13ers.com/colorado-13ers/un13832",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,535 ft"
+     },
+     {
+      "url": "https://summitpost.org/southwest-ridge-silver-creek/168224",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3,400 ft"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 7.56,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.climb13ers.com/colorado-13ers/un13832",
+      "retrieved_at": "2026-12-25",
+      "fact": "9.4 miles round trip; halved"
+     },
+     {
+      "url": "https://summitpost.org/southwest-ridge-silver-creek/168224",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 9.5 miles round trip"
+     }
+    ]
+   }
+  ]
+ },
+ "co_un_13_820_southwest_ridge": {
+  "area": "co_un_13_820",
+  "set": {
+   "overview": "UN 13,820 sits beyond UN 13,838 in the high country between Silver Creek and Lake City. The usual line climbs to the Redcloud saddle, crosses UN 13,838, drops to the east, passes the south side of Point 13,632 and finishes up the last ridge. It is Class 2 on tundra and rubble, long and remote rather than hard.",
+   "approach": "Drive from Lake City past Lake San Cristobal and up the Cinnamon Pass road beyond Sherman to the Silver Creek trailhead near 10,440 feet. Hike northeast up Silver Creek to the saddle at 13,020 feet, turn left along the ridge to UN 13,838, then continue east and south around Point 13,632 on a faint path to the final ridge of UN 13,820.",
+   "descent_text": "Most parties return by the same ridge, skirting below the top of UN 13,838 on its south side to save climbing, then go down to the Redcloud saddle and follow the Silver Creek trail back to the trailhead.",
+   "hazards": [
+    "Loose rubble and talus on the ridge",
+    "No marked trail on the traverse past UN 13,838",
+    "Height to regain on the return, with storms possible on the long crest",
+    "Rough upper road that favors a high-clearance vehicle"
+   ],
+   "gain_ft": 4165,
+   "dist_km": 9.98
+  },
+  "review": {
+   "sources": [
+    "https://www.climb13ers.com/colorado-13ers/un13811",
+    "https://www.summitpost.org/pt-13-832-pt-13-811/154085"
+   ],
+   "confidence": "medium",
+   "notes": "Formerly UN 13,811. Gain is the page's two legs added (3,535 + 630); the line must cross UN 13,838. Season skipped."
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4165,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.climb13ers.com/colorado-13ers/un13811",
+      "retrieved_at": "2026-12-25",
+      "fact": "3,535 ft to UN 13,838 plus 630 ft on to UN 13,820"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 9.98,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.climb13ers.com/colorado-13ers/un13811",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.7 miles to UN 13,838 plus 1.5 miles one way"
+     },
+     {
+      "url": "https://www.summitpost.org/pt-13-832-pt-13-811/154085",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 9.3 miles round trip plus 2.8 added; 6 miles one way"
+     }
+    ]
+   }
+  ]
+ },
+ "co_arrow_spire": {
+  "area": "co_arrow_peak",
+  "set": {
+   "season": "Jul-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/arrow-peak/151858"
+   ],
+   "confidence": "medium",
+   "notes": "Months are for Arrow Peak, where the spire stands. Gain skipped."
+  }
+ },
+ "co_trinity_peak_west_ridge": {
+  "area": "co_trinity_peak",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "review": {
+   "sources": [
+    "https://summitpost.org/trinity-peaks/152812"
+   ],
+   "confidence": "medium",
+   "notes": "Page says late June to mid-September. Descent, gain and distance skipped: not described for this ridge."
+  }
+ }
+}

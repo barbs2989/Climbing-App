@@ -1,0 +1,145 @@
+{
+ "ca_the_nose_7": {
+  "area": "ca_2_southwest_face",
+  "set": {
+   "season": "Apr-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://summitborn.com/el-capitan-mountain-guide/",
+    "https://climbingforecast.co.uk/articles/best-time-to-climb-yosemite"
+   ],
+   "confidence": "medium",
+   "notes": "Prime windows are Apr-Jun and mid Sep-Oct; midsummer is hot. Written as one window."
+  }
+ },
+ "ca_salathe_wall": {
+  "area": "ca_2_southwest_face",
+  "set": {
+   "season": "Apr-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://summitborn.com/el-capitan-mountain-guide/",
+    "https://www.summitpost.org/the-salathe/823868"
+   ],
+   "confidence": "medium",
+   "notes": "Spring and fall preferred. gain/distance skipped: no page gives a ground-to-summit or approach figure for this line."
+  }
+ },
+ "ca_east_face_10": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6300
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6300,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://swsmtns.com/wp-content/uploads/2023/03/Whitney-East-Face-V23.pdf",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,300 ft from Whitney Portal to the summit"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://swsmtns.com/wp-content/uploads/2023/03/Whitney-East-Face-V23.pdf"
+   ],
+   "confidence": "medium",
+   "notes": "Page puts the Portal at 8,200 ft; row says 8,360, which gives a net of about 6,145 ft (within 10%)."
+  }
+ },
+ "ca_regular_route_29": {
+  "area": "ca_north_face_14",
+  "set": {
+   "season": "Jun-Sep",
+   "hazards": [
+    "Seepage can leave the left-hand crack wet in early season or after storms, including on the 5.9 crux",
+    "Late-summer afternoon thunderstorms can soak the wall with little time to retreat",
+    "The northwest aspect stays shaded and cold in the morning, with slick polished rock on the first pitch",
+    "Queues form at the base because this is the dome's most popular line"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://stephabegg.com/?p=7669",
+    "https://www.summitpost.org/fairview-dome-regular-route-5-9/170642",
+    "https://en.wikipedia.org/wiki/Hiking,_rock_climbing,_and_mountain_climbing_around_Tuolumne_Meadows"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the Tuolumne high-country window. gain/distance skipped: pages give only walking time."
+  }
+ },
+ "ca_southeast_face_4": {
+  "area": "ca_clyde_minaret",
+  "set": {
+   "gain_ft": 5800
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 5800,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://peaksforfreaks.blogspot.com/2019/09/clyde-minaret-via-se-face-direct.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 5,800 ft gain on a trip from the Devils Postpile trailhead via the SE Face with direct start"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://peaksforfreaks.blogspot.com/2019/09/clyde-minaret-via-se-face-direct.html"
+   ],
+   "confidence": "low",
+   "notes": "Figure is from the direct-start variation, same wall. Trailhead is Devils Postpile; the row waypoint says Reds Meadow, next door."
+  }
+ },
+ "ca_south_face_14": {
+  "area": "ca_charlotte_dome",
+  "set": {
+   "overview": "A twelve-pitch alpine rock line on a remote granite dome in the Kings Canyon backcountry, rising roughly 1,200 to 1,500 feet. Knobs, flakes and water-carved grooves make steep faces go at a moderate grade, with a slot on the sixth pitch and a sustained 5.8 corner on the eighth that is the likely crux. Higher up, a face pitch has some mandatory runouts. The long walk in makes it a multi-day outing for most.",
+   "season": "Apr-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/South_Face_(Charlotte_Dome)",
+    "https://stephabegg.com/?p=6619",
+    "https://www.summitpost.org/charlotte-dome/152271"
+   ],
+   "confidence": "medium",
+   "notes": "gain_ft skipped: the only figure (4,500 ft) is to the base from Roads End, not to the summit, and the row's approach text uses Onion Valley."
+  }
+ },
+ "ca_traveler_buttress": {
+  "area": "ca_main_wall_11",
+  "set": {
+   "descent_text": "No rappels are needed. From the top, head up and to the left on a faint path until it meets the trail network along the main ridge, then take the well-worn hiking trail down the east side to rejoin the Old Pony Express Trail and follow that back to the campground parking.",
+   "season": "May-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainproject.com/route/105812520/traveler-buttress",
+    "https://www.summitpost.org/route/166686/traveler-buttress.html",
+    "https://alpenglowexpeditions.com/adventure/lovers-leap-rock-climbing",
+    "https://www.summitpost.org/lovers-leap/152435"
+   ],
+   "confidence": "medium",
+   "notes": "Season from a guide operator's May 1-Nov 15 course dates and a spring-to-fall statement. Falcon nesting closures can apply at the Leap. gain/distance skipped: none stated."
+  }
+ }
+}

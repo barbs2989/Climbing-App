@@ -1,0 +1,781 @@
+{
+ "nh_mount_flume_flume_slide_trail": {
+  "area": "nh_mount_flume",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://hikernerd.com/peaks/mount-flume/best-time"
+   ],
+   "confidence": "low",
+   "notes": "Season from a condition-archive page for this peak that names June to September; its archive covers under a year."
+  }
+ },
+ "nh_south_hancock_cedar_brook_trail_and_hancock_loop_trail": {
+  "area": "nh_south_hancock",
+  "set": {
+   "overview": "South Hancock is a wooded 4,000-footer above the Kancamagus Highway, reached from the hairpin turn. The walk in is long and fairly gentle, then the last half mile to the summit is a very steep climb on loose rock. A ridge of small ups and downs links it to North Hancock, so most hikers take both as a loop.",
+   "approach": "Park at the Hancock Overlook lot at the hairpin on the Kancamagus Highway and cross the road from the far end. Follow the Hancock Notch Trail about 1.8 miles, turn left on the Cedar Brook Trail for 0.7 mile, then bear right on the Hancock Loop Trail for 1.1 miles to the loop junction. The south branch climbs steeply for about half a mile to the summit.",
+   "descent_text": "Either go back down the steep half mile to the loop junction and reverse the walk in, or follow the ridge about 1.4 miles to North Hancock and come down that side of the loop. The first half mile off South Hancock is very steep, so take care with footing.",
+   "hazards": [
+    "Road crossing on the hairpin turn of the Kancamagus Highway",
+    "Very steep final half mile with loose rock and scree",
+    "Blowdown and drifted snow can slow the ridge to North Hancock"
+   ],
+   "dist_km": 6.6
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.6,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.theoutbound.com/new-hampshire/hiking/summit-mount-hancock-and-south-hancock",
+      "retrieved_at": "2026-12-25",
+      "fact": "legs 1.8 + 0.7 + 1.1 mi to loop junction, 0.5 mi to South Hancock: 4.1 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.theoutbound.com/new-hampshire/hiking/summit-mount-hancock-and-south-hancock",
+    "https://4000footers.com/hancock.shtml",
+    "https://hikingproject.com/trail/7018281/hancock-loop-trail",
+    "https://www.gaiagps.com/hike/1995/mount-hancock-via-hancock-loop-trail-and-hancock-notch-trail/"
+   ],
+   "confidence": "medium",
+   "notes": "Distance 4.1 mi is the sum of one page's trail legs. Gain skipped: only loop totals. Season skipped: no months stated."
+  }
+ },
+ "nh_mount_pierce_crawford_path": {
+  "area": "nh_mount_pierce",
+  "set": {
+   "overview": "The Crawford Path climbs from Crawford Notch to Mount Pierce, a 4,310 ft summit at the south end of the Presidential ridge. The grade is steady and mostly well built, following Gibbs Brook through old spruce before topping out on an open alpine summit. It is a moderate hike of about 3 miles each way.",
+   "approach": "Start from the hiker lot on Mount Clinton Road, just off US 302 near the AMC Highland Center. The Crawford Connector leads 0.4 mile to a footbridge over Gibbs Brook. Follow the Crawford Path up past the Mizpah Cutoff junction, then continue about 1.2 miles and turn left for the summit.",
+   "descent_text": "Retrace the Crawford Path to the lot. The footing is generally good, but parts of the trail are eroded and can run wet after heavy rain.",
+   "hazards": [
+    "Open summit is fully exposed to wind, ice and storms",
+    "Eroded, wet footing after heavy rain"
+   ],
+   "gain_ft": 2400,
+   "dist_km": 4.99
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2400,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://myoutdoorbasecamp.com/mount-pierce/",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,400 ft gain"
+     },
+     {
+      "url": "https://www.outdoors.org/resources/amc-outdoors/destinations-travel/hike-to-mizpah-spring-and-mount-pierce/",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,450 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 4.99,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://4000footers.com/pierce.shtml",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3.1 mi one way to the summit"
+     },
+     {
+      "url": "https://www.outdoors.org/resources/amc-outdoors/destinations-travel/hike-to-mizpah-spring-and-mount-pierce/",
+      "retrieved_at": "2026-12-25",
+      "fact": "summit at 3.4 mi"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.outdoors.org/resources/amc-outdoors/destinations-travel/hike-to-mizpah-spring-and-mount-pierce/",
+    "https://4000footers.com/pierce.shtml",
+    "https://myoutdoorbasecamp.com/mount-pierce/"
+   ],
+   "confidence": "high",
+   "notes": "Season skipped: pages give no months. AMC figures are for a loop via Mizpah Hut."
+  }
+ },
+ "nh_north_kinsman_mountain_fishin_jimmy_trail_and_kinsman_ridge_trail": {
+  "area": "nh_north_kinsman_mountain",
+  "set": {
+   "overview": "North Kinsman is a 4,293 ft peak on the west side of Franconia Notch, climbed past Lonesome Lake. The first stretch to the lake is straightforward. The Fishin' Jimmy Trail then steepens sharply, with rock steps and ledges up to the Kinsman Ridge. Ledges just south of the summit give the views.",
+   "approach": "Start at the Lafayette Place lot on the Franconia Notch Parkway. Take the Lonesome Lake Trail about 1.2 miles to the lake, a short piece of the Cascade Brook Trail, then the Fishin' Jimmy Trail for 2 miles to the Kinsman Ridge Trail near Kinsman Pond. Turn onto the ridge and climb about 0.6 mile to the summit.",
+   "descent_text": "Reverse the route: down the Kinsman Ridge Trail to the junction, then the Fishin' Jimmy Trail past Lonesome Lake to Lafayette Place. The ledges are steep and tiring on the way down, especially when wet.",
+   "hazards": [
+    "Steep, often wet rock ledges on the upper Fishin' Jimmy Trail",
+    "Snow can linger deep in spring and hide running water beneath it",
+    "Severe wind chill and blizzards are possible in winter"
+   ],
+   "dist_km": 6.6
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.6,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/kinsman-mtn-n-s-via-lonesome-lake-fishin-jimmy-kinsman-ridge-trails/421118",
+      "retrieved_at": "2026-12-25",
+      "fact": "trail segments add to about 4.1 mi"
+     },
+     {
+      "url": "https://kaibab.org/kaibab.org/nh11c/nh11c.htm",
+      "retrieved_at": "2026-12-25",
+      "fact": "North Kinsman at mile 3.7"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/kinsman-mtn-n-s-via-lonesome-lake-fishin-jimmy-kinsman-ridge-trails/421118",
+    "https://kaibab.org/kaibab.org/nh11c/nh11c.htm",
+    "https://www.newenglandtrailconditions.com/nh/viewreport.php?entryid=54813",
+    "https://fromuthphotography.zenfolio.com/blog/2015/5/north-kinsman-hike-via-lonesome-lake-and-fishing-jimmy-trail",
+    "https://www.summitpost.org/mountain/953527"
+   ],
+   "confidence": "medium",
+   "notes": "Trip reports give 3.7 to 4.1 mi. Gain skipped: only net elevation difference stated. Season skipped: no window stated for this peak."
+  }
+ },
+ "nh_mount_willey_a_z_trail_and_willey_range_trail": {
+  "area": "nh_mount_willey",
+  "set": {
+   "overview": "Mount Willey is the 4,285 ft southern summit of the Willey Range above Crawford Notch. This way reaches the ridge on the Avalon and A-Z trails, then follows the Willey Range Trail south over Mount Field. The ridge is rough with steep sections, and Willey's top is wooded with limited views.",
+   "approach": "Begin at Crawford Depot on US 302 at the head of Crawford Notch. Follow the Avalon Trail, then branch onto the A-Z Trail and climb to the ridge in the saddle between Mount Tom and Mount Field. Turn onto the Willey Range Trail, go over Mount Field, and continue more than a mile south to Mount Willey.",
+   "descent_text": "Go back north along the Willey Range Trail and reverse the A-Z and Avalon trails to Crawford Depot. Save some energy, since the return climb back over Mount Field is short but steep.",
+   "hazards": [
+    "Very steep, rough sections on the Willey Range Trail",
+    "Snow and postholing can last on the summits into mid-May",
+    "Mud and high water in spring"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://bmhatfield.github.io/white-mountains/tom-field-willey.html",
+    "https://www.summitpost.org/mountain/rock/151051/mount-willey.html",
+    "https://www.theoceandrifter.com/mount-tom-field-and-willey/"
+   ],
+   "confidence": "medium",
+   "notes": "Gain and distance skipped: no page gave a figure for this line without the Mount Tom side trip. Season skipped."
+  }
+ },
+ "nh_007": {
+  "area": "nh_bondcliff",
+  "set": {
+   "approach": "From the Lincoln Woods trailhead on the Kancamagus Highway, walk the Lincoln Woods Trail 2.9 miles and the Wilderness Trail 1.8 miles, then climb the Bondcliff Trail 4.4 miles to the summit. At Bondcliff Buttress, rappel from the chimney at the northwest corner to the loose slope below, moving toward climber's left partway down, to reach the base.",
+   "descent_text": "The climb finishes back on top of the buttress. Hike out the way you came in, down the Bondcliff Trail and along the Wilderness and Lincoln Woods trails to the Kancamagus, about 9 miles.",
+   "hazards": [
+    "Loose, blocky rock on the buttress faces",
+    "Short class 4 rock step on the Bondcliff Trail near treeline",
+    "Long, remote and fully exposed to weather above treeline"
+   ],
+   "gain_ft": 3100,
+   "dist_km": 14.65
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 3100,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.mountainproject.com/area/107894067/bondcliff",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3,100 ft gain via Lincoln Woods"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 14.65,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/bondcliff/229443",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 9.1 mi from the visitor center to the summit"
+     },
+     {
+      "url": "https://www.mountainproject.com/area/107894067/bondcliff",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 9.1 mi"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/bondcliff/229443",
+    "https://www.mountainproject.com/route/107894079/007",
+    "https://www.mountainproject.com/area/107894067/bondcliff"
+   ],
+   "confidence": "medium",
+   "notes": "Rappel read as the way to the base (page says rappel to the slope below the chimney). Gain/distance are hiker's figures to the summit. Season skipped. Rappel count not given."
+  }
+ },
+ "nh_mount_zealand_zealand_trail_and_twinway": {
+  "area": "nh_mount_zealand",
+  "set": {
+   "overview": "Zealand Mountain is a 4,260 ft wooded summit on the Twin Range. The Zealand Trail gives an easy, nearly level start past beaver ponds to the falls, and the Twinway then climbs steadily to a short spur. The top itself has no view; the open ledge at Zeacliff, on the way up, is the scenic stop.",
+   "approach": "Drive about 3.5 miles up Zealand Road from US 302 to the parking area at its end. Follow the Zealand Trail about 2.5 miles to the junction by Zealand Falls Hut, take the Twinway about 1.3 miles up to the Zeacliff junction, then continue about 1.6 miles to the summit spur.",
+   "descent_text": "Return by the same trails: the Twinway past Zeacliff down to the hut junction, then the Zealand Trail back to the lot at the end of Zealand Road.",
+   "hazards": [
+    "Short steep pitch above the falls, with small stream crossings",
+    "Zealand Road is closed in winter, which lengthens the walk",
+    "Sloping hard-packed snow on the upper trail in winter"
+   ],
+   "gain_ft": 2490,
+   "dist_km": 9.01
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2490,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.franklinsites.com/hikephotos/NewHampshire/zealandmtn-2010-0605.php",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,490 ft to the summit"
+     },
+     {
+      "url": "https://myoutdoorbasecamp.com/zealand-mountain-via-zealand-trail/",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,467 ft"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 9.01,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://4000footers.com/zealand.shtml",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 5.6 mi one way"
+     },
+     {
+      "url": "https://www.franklinsites.com/hikephotos/NewHampshire/zealandmtn-2010-0605.php",
+      "retrieved_at": "2026-12-25",
+      "fact": "5.7 mi summit ascent"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://4000footers.com/zealand.shtml",
+    "https://www.franklinsites.com/hikephotos/NewHampshire/zealandmtn-2010-0605.php",
+    "https://myoutdoorbasecamp.com/zealand-mountain-via-zealand-trail/",
+    "https://summitpost.org/mountain/153584"
+   ],
+   "confidence": "high",
+   "notes": "Season skipped: peak listed as year-round, no months."
+  }
+ },
+ "me_sugarloaf_mountain_appalachian_trail_to_sugarloaf": {
+  "area": "me_sugarloaf_mountain",
+  "set": {
+   "overview": "Sugarloaf is a bare, cone-shaped Maine summit above Carrabassett Valley. The hike leaves Caribou Valley Road on the Appalachian Trail, fords the South Branch of the Carrabassett, climbs a steep boulder-strewn slope, then turns up a 0.6 mile side trail to the top, with wide views over the western Maine mountains.",
+   "approach": "Turn off Route 27 onto Caribou Valley Road, a rough unpaved road about a mile from the Sugarloaf ski access road, and drive as far as conditions or the gate allow, up to 3.8 miles. Walk to the Appalachian Trail crossing, turn south on it for about 2 miles, then go left on the blue-blazed side trail to the summit.",
+   "descent_text": "Go back down the side trail and follow the Appalachian Trail north to Caribou Valley Road. Skip the gravel service road off the summit, where the loose surface makes it easy to slip.",
+   "hazards": [
+    "Ford of the South Branch of the Carrabassett can be dangerous in high water",
+    "Steep, boulder-strewn section needing some scrambling",
+    "Cold, windy summit even on warm days",
+    "Caribou Valley Road is rough and unreliable"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://mainebyfoot.com/sugarloaf-mountain-carrabassett-valley/",
+    "https://www.mainetrailfinder.com/trails/trail/appalachian-trail-sugarloaf-mountain"
+   ],
+   "confidence": "high",
+   "notes": "Season skipped: pages give no months."
+  }
+ },
+ "vt_killington_peak_long_trail_from_sherburne_pass": {
+  "area": "vt_killington_peak",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/killington-peak/154527"
+   ],
+   "confidence": "medium",
+   "notes": "Page: high trails closed for mud season April 15 to Memorial Day; most climb in summer and fall."
+  }
+ },
+ "me_crocker_mountain_appalachian_trail_from_route_27": {
+  "area": "me_crocker_mountain",
+  "set": {
+   "overview": "North Crocker is a 4,228 ft wooded summit reached from the north entirely on the Appalachian Trail. The climb starts straight from Route 27, eases into a long moderate stretch along the ridge, and steepens again higher up. Footing is mostly good and the views at the top are limited.",
+   "approach": "Park in the large lot where the Appalachian Trail crosses Route 27, about 2.6 miles north of the Sugarloaf access road. Follow the trail south. It climbs at once, runs gently for a couple of miles, passes a viewpoint knob around 1.4 miles, then rises again from about 3,000 ft to the summit at 5.2 miles.",
+   "descent_text": "Walk the Appalachian Trail back north to the Route 27 lot. A longer loop continues over South Crocker to Caribou Valley Road, but that side is steep and rocky and leaves a road walk of several miles.",
+   "hazards": [
+    "Long day of more than 10 miles round trip",
+    "Only a small part of the Route 27 lot is plowed in winter"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://mainebyfoot.com/north-crocker-south-crocker-and-sugarloaf-mountains-carrabassett-valley/",
+    "https://www.mainetrailfinder.com/trails/trail/appalachian-trail-crocker-cirque",
+    "https://www.summitpost.org/page/154994"
+   ],
+   "confidence": "medium",
+   "notes": "Season skipped: pages give no months."
+  }
+ },
+ "nh_north_tripyramid_mount_tripyramid_trail": {
+  "area": "nh_north_tripyramid",
+  "set": {
+   "overview": "North Tripyramid, 4,180 ft, is the high point of the three Tripyramid summits above Waterville Valley. A long, easy walk on an old logging road leads to the North Slide, a very steep run of rock slabs and loose debris where hands are needed. Above the slide the trail re-enters thick woods to the summit.",
+   "approach": "Start at the Livermore Road parking area in Waterville Valley. Follow the old road about 3.6 miles to the upper end of the Mount Tripyramid Trail. Cross Avalanche Brook, traverse to the foot of the North Slide about half a mile in, and climb it, starting left and working toward the upper right corner where the trail goes back into the trees.",
+   "descent_text": "Avoid going back down the North Slide. Continue over Middle and South peaks and descend the loose gravel of the South Slide to Livermore Road, or use the Scaur Ridge Trail side to stay off the slabs.",
+   "hazards": [
+    "North Slide slabs are dangerous when wet or icy",
+    "Loose scree and broken rock on the slide",
+    "Avalanche Brook is hard to cross in high water"
+   ],
+   "dist_km": 7.72
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 7.72,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mount-tripyramid/150538",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.6 mi Livermore Trail plus 1.2 mi Tripyramid Trail to North Peak"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-tripyramid/150538",
+    "http://tomhikesthewhites.blogspot.com/2014/08/north-tripyramid-4180-middle-tripyramid.html",
+    "https://www.northeasthikes.com/mt-tripyramid-trail-loop-hike-sandwich-range-wilderness-nh/",
+    "https://www.waterville.com/hikes/mount-tripyramid-loop"
+   ],
+   "confidence": "medium",
+   "notes": "Gain skipped: only loop totals. Season skipped. Scaur Ridge option leads off the far side of the range."
+  }
+ },
+ "nh_mount_cabot_bunnell_notch_trail_and_kilkenny_ridge_trail": {
+  "area": "nh_mount_cabot",
+  "set": {
+   "overview": "Mount Cabot, 4,170 ft, is the northernmost of New Hampshire's 4,000-footers. The route follows a brook gently up toward Bunnell Notch, then turns onto the Kilkenny Ridge and climbs more steeply past the old cabin to a wooded summit with little view. It is a long but uncomplicated walk.",
+   "approach": "Drive York Pond Road from Berlin to the Berlin Fish Hatchery, where the gate is shut overnight in the warm months. Walk the York Pond Trail about 0.2 mile, follow the Bunnell Notch Trail to the Kilkenny Ridge Trail near 3 miles, continue about 0.1 mile west, then turn north for about 1.6 miles to the summit.",
+   "descent_text": "Return the same way down the Kilkenny Ridge and Bunnell Notch trails. Allow for the hatchery gate closing in the late afternoon.",
+   "hazards": [
+    "Hatchery gate on York Pond Road can lock a late car in",
+    "Junction sign at Bunnell Notch can mislead: go west briefly before turning north",
+    "Black ice on rocks and roots near the notch in early winter",
+    "Moose on the access roads"
+   ],
+   "gain_ft": 2780,
+   "dist_km": 7.56
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2780,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.franklinsites.com/hikephotos/NewHampshire/mtcabot-2012-1208.php",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,780 ft to the summit"
+     },
+     {
+      "url": "https://www.onxmaps.com/hiking/k36n9xjpez9j/bunnell-notch-trail",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,885 ft"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 7.56,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://4000footers.com/cabot.shtml",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 4.7 mi one way"
+     },
+     {
+      "url": "https://www.franklinsites.com/hikephotos/NewHampshire/mtcabot-2012-1208.php",
+      "retrieved_at": "2026-12-25",
+      "fact": "4.8 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://4000footers.com/cabot.shtml",
+    "https://summitpost.org/mountain/154513",
+    "https://www.franklinsites.com/hikephotos/NewHampshire/mtcabot-2012-1208.php",
+    "https://www.onxmaps.com/hiking/k36n9xjpez9j/bunnell-notch-trail"
+   ],
+   "confidence": "high",
+   "notes": "Season skipped: listed as year-round."
+  }
+ },
+ "nh_east_osceola_mount_osceola_trail": {
+  "area": "nh_east_osceola",
+  "set": {
+   "overview": "East Osceola, 4,156 ft, is reached from Tripoli Road by going over the main summit of Mount Osceola. The trail up is rocky and switchbacks near the top. Beyond the open ledge on Osceola it drops steeply, includes a short rock chimney with a bypass, and climbs roughly another mile to a wooded top.",
+   "approach": "From Interstate 93 exit 31, drive about 7 miles east on Tripoli Road to the Mount Osceola Trail lot; a recreation pass is needed. Climb the trail about 3.2 miles to the summit of Mount Osceola, then continue about a mile down through the col and up to East Osceola.",
+   "descent_text": "Reverse the route: drop back to the col, climb the chimney or the path around it to Mount Osceola, then follow the Mount Osceola Trail down to Tripoli Road.",
+   "season": "Jun-Oct",
+   "hazards": [
+    "Near-vertical rock chimney between the two summits; a bypass goes around",
+    "Rocky granite gets slippery when wet",
+    "Tripoli Road is closed to cars from about November to late May",
+    "The return climbs back over Mount Osceola"
+   ],
+   "dist_km": 6.76
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 6.76,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://4000footers.com/osceola.shtml",
+      "retrieved_at": "2026-12-25",
+      "fact": "3.2 mi to Osceola plus 1 mi to East Osceola"
+     },
+     {
+      "url": "https://myoutdoorbasecamp.com/east-osceola/",
+      "retrieved_at": "2026-12-25",
+      "fact": "8.4 mi round trip"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://4000footers.com/osceola.shtml",
+    "https://myoutdoorbasecamp.com/east-osceola/",
+    "https://www.trailspotting.com/2021/09/mount-osceola-and-east-peak.html",
+    "https://www.waterville.com/hikes/mount-osceola"
+   ],
+   "confidence": "high",
+   "notes": "Gain skipped: published figures are out-and-back totals. Season from the road closure dates."
+  }
+ },
+ "me_north_brother_marston_trail": {
+  "area": "me_north_brother",
+  "set": {
+   "overview": "North Brother, 4,151 ft, stands in the mountains west of Katahdin in Baxter State Park. The Marston Trail alternates steep and gentler stretches beside brooks, then finishes with a hard, rough spur over boulders to a bare summit with wide views.",
+   "approach": "Enter Baxter State Park at Togue Pond Gate and drive the Park Tote Road about 13 miles to the Marston Trail lot, 0.2 mile short of the Slide Dam picnic area. Follow the Marston Trail 1.3 miles to the Mount Coe junction, stay toward the Brothers, and at the upper junction turn for the steep final climb of under a mile.",
+   "descent_text": "Go back down the Marston Trail the way you came. Stay off the open slide slabs beside the trail, where gravel on smooth granite has caused serious falls.",
+   "season": "Jun-Oct",
+   "hazards": [
+    "Gravel-covered slide slabs next to the trail",
+    "Rough, washed-out and bouldery final climb",
+    "Exposed summit in wind or fog",
+    "Several brook crossings on the lower trail"
+   ],
+   "gain_ft": 2920,
+   "dist_km": 6.36
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2920,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.gaiagps.com/hike/247664/north-brother-via-marston-trail/",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,920 ft gain"
+     },
+     {
+      "url": "https://mainebyfoot.com/north-and-south-brother-and-mt-coe-loop-baxter-state-park/",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 2,953 ft from Slide Dam"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.36,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.gaiagps.com/hike/247664/north-brother-via-marston-trail/",
+      "retrieved_at": "2026-12-25",
+      "fact": "7.9 mi out and back"
+     },
+     {
+      "url": "https://www.mainetrailfinder.com/trails/trail/mount-coe-brothers",
+      "retrieved_at": "2026-12-25",
+      "fact": "length listed as 7.90 mi"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.mainetrailfinder.com/trails/trail/mount-coe-brothers",
+    "https://mainebyfoot.com/north-and-south-brother-and-mt-coe-loop-baxter-state-park/",
+    "https://www.gaiagps.com/hike/247664/north-brother-via-marston-trail/",
+    "https://baxterstatepark.org/2026/06/09/all-park-trails-are-open-for-hiking/",
+    "https://baxterstatepark.org/camp-summer/"
+   ],
+   "confidence": "high",
+   "notes": "Season: park trails all open around June 10 and summer camping runs to Oct 15."
+  }
+ },
+ "me_bigelow_mountain_fire_wardens_trail": {
+  "area": "me_bigelow_mountain",
+  "set": {
+   "season": "May-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://summitpost.org/mountain/151653"
+   ],
+   "confidence": "medium",
+   "notes": "Page gives late May through October for Mount Bigelow."
+  }
+ },
+ "nh_middle_tripyramid_mount_tripyramid_trail": {
+  "area": "nh_middle_tripyramid",
+  "set": {
+   "overview": "Middle Tripyramid, 4,140 ft, sits on the short wooded ridge between the North and South peaks above Waterville Valley. Reaching it this way means an easy approach on an old logging road, a very steep climb up the rock slabs of the North Slide, and rough, up and down walking past the north summit.",
+   "approach": "From the Livermore Road parking area, follow the old road about 3.6 miles to the upper end of the Mount Tripyramid Trail. Cross Avalanche Brook, climb the North Slide to North Peak, then follow the ridge about 0.8 mile south to Middle Peak.",
+   "descent_text": "Carry on south over South Peak and go down the South Slide, which is loose gravel but less steep than the north one. The trail then joins old logging road, crosses Avalanche Brook again and returns to Livermore Road.",
+   "hazards": [
+    "Very steep North Slide slabs, dangerous when wet or icy",
+    "Loose gravel and rock on the South Slide descent",
+    "Several brook crossings, hard in high water"
+   ],
+   "dist_km": 9.01
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 9.01,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mount-tripyramid/150538",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 4.8 mi to North Peak plus 0.8 mi to Middle Peak"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-tripyramid/150538",
+    "http://tomhikesthewhites.blogspot.com/2014/08/north-tripyramid-4180-middle-tripyramid.html",
+    "https://www.northeasthikes.com/mt-tripyramid-trail-loop-hike-sandwich-range-wilderness-nh/",
+    "https://www.waterville.com/hikes/mount-tripyramid-loop"
+   ],
+   "confidence": "medium",
+   "notes": "Gain skipped: only loop totals. Season skipped."
+  }
+ },
+ "me_saddleback_mountain_appalachian_trail_north_from_route_4": {
+  "area": "me_saddleback_mountain",
+  "set": {
+   "overview": "Saddleback, about 4,120 ft, is a high open summit near Rangeley. The Appalachian Trail climbs steadily through woods past Piazza Rock and two small ponds, then steeply to treeline and finishes over glacier-smoothed bedrock marked by cairns. It is a long, challenging day with a lot of walking above the trees.",
+   "approach": "Park in the lot on the west side of Route 4 where the Appalachian Trail crosses, south of Rangeley. Cross the highway carefully and head north. The trail reaches Piazza Rock Lean-to at 1.8 miles, passes Ethel Pond and Eddy Pond near 3.9 miles, and climbs to the summit at about 5.7 miles.",
+   "descent_text": "Return south along the Appalachian Trail to Route 4, about 11.4 miles for the whole day. The steep bare rock below the summit is hard on the knees and slick when wet or icy.",
+   "hazards": [
+    "Exposed, cold and windy above treeline",
+    "Bare bedrock is hazardous in bad weather",
+    "Snow can linger on the trail into late May",
+    "Road crossing at the Route 4 trailhead"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://mainebyfoot.com/saddleback-mountain-rangeley/",
+    "https://www.mainetrailfinder.com/trails/trail/appalachian-trail-saddleback-mountain",
+    "https://summitpost.org/mountain/151047"
+   ],
+   "confidence": "high",
+   "notes": "Season skipped: pages give no window."
+  }
+ },
+ "nh_cannon_mountain_hi_cannon_trail": {
+  "area": "nh_cannon_mountain",
+  "set": {
+   "overview": "The Hi-Cannon Trail is the short, steep way up Cannon Mountain from Franconia Notch. It climbs through dense woods to a wooden ladder over a small cliff, the crux, then continues steeply past ledges looking down on Lonesome Lake to the Kinsman Ridge Trail, which leads to the summit and its observation tower.",
+   "approach": "Start at Lafayette Place Campground in Franconia Notch and take the Lonesome Lake Trail about 0.4 mile. Turn right on the Hi-Cannon Trail and climb past the ladder to the Kinsman Ridge Trail, then follow that about 0.4 mile to the top.",
+   "descent_text": "Reverse the route to Lafayette Place. Take the ladder and the down-sloping ledges slowly, since the wet slabs and eroded dirt are trickier going down.",
+   "hazards": [
+    "Exposed wooden ladder over a small cliff",
+    "Narrow and down-sloping ledges",
+    "Very steep, eroded footing, slippery after rain",
+    "Ice on the ledges in cold months"
+   ],
+   "gain_ft": 2600,
+   "dist_km": 4.51
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2600,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/lonesome-lake-hicannon-trail/160756",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 2,600 ft gain"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 4.51,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://myoutdoorbasecamp.com/hiking-cannon-mountain/",
+      "retrieved_at": "2026-12-25",
+      "fact": "2.8 mi one way"
+     },
+     {
+      "url": "https://www.summitpost.org/lonesome-lake-hicannon-trail/160756",
+      "retrieved_at": "2026-12-25",
+      "fact": "2.6 mi one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/lonesome-lake-hicannon-trail/160756",
+    "https://myoutdoorbasecamp.com/hiking-cannon-mountain/",
+    "https://hikingproject.com/trail/7018518/hi-cannon-trail",
+    "https://civilizedhiking.blogspot.com/2025/06/cannon-mountain-via-pemi-hi-cannon.html"
+   ],
+   "confidence": "medium",
+   "notes": "Gain is one page's figure (net rise about 2,330 ft). Season skipped: only 'summer and fall'."
+  }
+ },
+ "me_avery_peak_fire_wardens_trail": {
+  "area": "me_avery_peak",
+  "set": {
+   "overview": "Avery Peak, 4,088 ft, is the eastern of the two high summits of the Bigelow Range. The Fire Warden's Trail starts easily past Stratton Brook Pond, then steepens into a long rock staircase to the Appalachian Trail, with a short steep and rocky finish to the open top.",
+   "approach": "From Route 16/27 south of Stratton village, follow the gravel Stratton Brook Pond Road to the lot at its end. Head north on the Fire Warden's Trail. The Horns Pond Trail joins at about 2.1 miles, the Appalachian Trail at 3.5 miles, and the summit is 0.4 mile up from there.",
+   "descent_text": "Go back down the Fire Warden's Trail, or make a long loop of about 12.5 miles over West Peak and the Horns and down the Horns Pond Trail. The steep rock sections are harder going down than they look.",
+   "season": "May-Oct",
+   "hazards": [
+    "Long, very steep rock staircase on the upper trail",
+    "Rough, rocky footing from the col to the summit",
+    "Open summit exposed to wind and fog"
+   ],
+   "gain_ft": 2933,
+   "dist_km": 6.28
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2933,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.franklinsites.com/hikephotos/Maine/bigelowmtnaverypeak-2009-0823.php",
+      "retrieved_at": "2026-12-25",
+      "fact": "2,933 ft from 1,235 ft trailhead to 4,088 ft"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.28,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://mainebyfoot.com/avery-peak-west-peak-and-the-horns-bigelow-preserve-near-carrabassett-valley",
+      "retrieved_at": "2026-12-25",
+      "fact": "AT at 3.5 mi, Avery about 0.4 mi more"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://mainebyfoot.com/avery-peak-west-peak-and-the-horns-bigelow-preserve-near-carrabassett-valley",
+    "https://www.mainetrailfinder.com/trails/trail/bigelow-preserve-firewarden-s-and-horns-pond-trails-loop",
+    "https://www.franklinsites.com/hikephotos/Maine/bigelowmtnaverypeak-2009-0823.php",
+    "https://summitpost.org/mountain/151653"
+   ],
+   "confidence": "medium",
+   "notes": "Distance is the sum of one page's legs (3.5 + 0.4 mi). Gain is trailhead to summit difference from one page."
+  }
+ },
+ "vt_camels_hump_burrows_trail": {
+  "area": "vt_camels_hump",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.mountainiq.com/?p=14645"
+   ],
+   "confidence": "medium",
+   "notes": "Page names June to October; May and November possible some years."
+  }
+ }
+}

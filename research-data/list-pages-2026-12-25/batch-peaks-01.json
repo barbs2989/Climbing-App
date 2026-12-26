@@ -1,0 +1,527 @@
+{
+ "id_leatherman_peak_north_face_and_northeast_ridge": {
+  "area": "id_leatherman_peak",
+  "set": {
+   "gain_ft": 4100,
+   "dist_km": 6.44
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4100,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://www.idahoaclimbingguide.com/bookupdates/leatherman-peak-12228",
+      "retrieved_at": "2026-12-25",
+      "fact": "4,100 ft of gain"
+     },
+     {
+      "url": "https://fadgenfamily.blogspot.com/2013/08/leatherman-peak-12230-feet.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 4,100 ft"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 6.44,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.idahoaclimbingguide.com/bookupdates/leatherman-peak-12228",
+      "retrieved_at": "2026-12-25",
+      "fact": "8 miles for the outing, read as round trip; 4 miles one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.idahoaclimbingguide.com/bookupdates/leatherman-peak-12228",
+    "https://fadgenfamily.blogspot.com/2013/08/leatherman-peak-12230-feet.html"
+   ],
+   "confidence": "medium",
+   "notes": "Both pages give 8 miles without saying round trip; read as round trip, so distance left unconfirmed."
+  }
+ },
+ "id_mount_church_east_ridge": {
+  "area": "id_mount_church",
+  "set": {
+   "descent_text": "Reverse the east ridge to the col shared with Donaldson Peak, taking care on the exposed down-climbs, then drop down the headwall. The headwall is loose and has several look-alike notches, so fix the correct one in mind on the way up. Below it, cross the scree of the upper basin and follow the canyon out to the trailhead.",
+   "gain_ft": 4500,
+   "dist_km": 5.63,
+   "season": "Jun-Sep"
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4500,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/rock/152080/mount-church.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 4,500 ft of ascent"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 5.63,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.summitpost.org/mountain/rock/152080/mount-church.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 7 miles round trip; 3.5 one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/152080/mount-church.html",
+    "https://sonnybou.ca/ssbou2017/donaldsonchurch.html",
+    "https://thegranolachronicles.blogspot.com/2015/10/donaldson-peak-and-mount-church-10-10.html"
+   ],
+   "confidence": "medium",
+   "notes": "Descent follows the North Fork Jones Creek approach described by two trip reports."
+  }
+ },
+ "id_mount_breitenbach_south_ridge": {
+  "area": "id_mount_breitenbach",
+  "set": {
+   "season": "Jun-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-breitenbach/152084"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "id_lost_river_peak_super_gully": {
+  "area": "id_lost_river_peak",
+  "set": {
+   "season": "May-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/152086/lost-river-peak.html"
+   ],
+   "confidence": "medium",
+   "notes": "Distance skipped: only an unopened app listing gave a figure."
+  }
+ },
+ "id_mt_idaho_east_face_mountaineer_s_route": {
+  "area": "id_mt_idaho",
+  "set": {
+   "season": "Jun-Sep",
+   "hazards": [
+    "Loose banded dolomite in the upper half of the first pitch",
+    "Gravel on the many small ledges higher on the face, around the fourth pitch",
+    "Cliff bands below the summit ridge if you stray too high on the way to the true summit"
+   ]
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://summitpost.org/mountain/152088",
+    "https://www.idahoaclimbingguide.com/bookupdates/mount-idaho-12065/"
+   ],
+   "confidence": "medium",
+   "notes": "Season is the peak's window; the face page says it is best only one or two months a year. Gain/distance skipped: published figures are for west-side routes, not the Merriam Lake line."
+  }
+ },
+ "id_donaldson_peak_jones_creek_route": {
+  "area": "id_donaldson_peak",
+  "set": {
+   "overview": "The traditional way up Donaldson Peak, a 12,023 ft summit in the Lost River Range beside Mount Church. It follows the rough Jones Creek drainage to the high country, then climbs talus and scree and takes ramps through the upper cliffs to the ridge just west of the top. Expect Class 3 ground, loose rock and plenty of route-finding.",
+   "approach": "From Mackay drive about 10 to 11 miles north on US 93 and turn onto an unsigned dirt road at a small turnout with a cattle guard. After 2.1 miles turn east for 0.4 miles, then head toward the mountains to park beside Jones Creek; four-wheel drive is needed. Follow the creek bottom about 2 miles, with no reliable trail, to near 8,440 ft. Leave it up a side drainage through trees to the saddle between Donaldson and Point 10,705, then contour to the pond at about 10,800 ft between Church and Donaldson.",
+   "gain_ft": 4400,
+   "dist_km": 5.63,
+   "season": "Jun-Sep",
+   "hazards": [
+    "Steep, loose headwall where a helmet is essential",
+    "Unstable creek drainage whose stream bed and climber's path change with each spring runoff",
+    "Scarce water and few flat campsites high up once the snow has melted",
+    "Class 4 ground in the main gully above the pond; the talus ramp to the right avoids it"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 4400,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/donaldson-peak/152087",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 4,400 vertical feet"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 5.63,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://summitpost.org/donaldson-peak/152087",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 7 miles round trip; 3.5 one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/donaldson-peak/152087",
+    "https://climbingidaho.com/peaks/donaldson-peak.html",
+    "https://idahoaclimbingguide.com/bookupdates/donaldson-peak-12023"
+   ],
+   "confidence": "medium",
+   "notes": "Descent skipped: no opened page describes coming down the Jones Creek line."
+  }
+ },
+ "id_hyndman_peak_east_ridge": {
+  "area": "id_hyndman_peak",
+  "set": {
+   "season": "Jul-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/hyndman-peak/150267"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ca_east_face_10": {
+  "area": "ca_mt_whitney",
+  "set": {
+   "gain_ft": 6131
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6131,
+    "method": "measured",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Whitney_Portal,_California",
+      "retrieved_at": "2026-12-25",
+      "fact": "Whitney Portal 8,374 ft"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Mount_Whitney",
+      "retrieved_at": "2026-12-25",
+      "fact": "summit 14,505 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://en.wikipedia.org/wiki/Whitney_Portal,_California",
+    "https://en.wikipedia.org/wiki/Mount_Whitney"
+   ],
+   "confidence": "medium",
+   "notes": "Net gain, official summit minus trailhead elevation."
+  }
+ },
+ "ca_north_palisade_clyde_couloir": {
+  "area": "ca_north_palisade",
+  "set": {
+   "season": "May-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/north-palisade/150406"
+   ],
+   "confidence": "low",
+   "notes": "Peak's climbing window. Gain/distance skipped: no figure for this line."
+  }
+ },
+ "ca_st_jeans_couloir": {
+  "area": "ca_split_mountain",
+  "set": {
+   "gain_ft": 7500
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 7500,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://shedreamsofalpine.com/blog/split-mountain-hike",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 7,500 ft"
+     },
+     {
+      "url": "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 7,500 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://shedreamsofalpine.com/blog/split-mountain-hike",
+    "https://summitpost.org/2018-split-mountain-trail-details-and-road-conditions/1021002"
+   ],
+   "confidence": "medium",
+   "notes": "Gain from the Red Lake trailhead to the summit. Distance skipped (published mileage is the north slope line). Season skipped: couloir page gives only spring, peak page gives Jun-Oct."
+  }
+ },
+ "ca_east_arete_3": {
+  "area": "ca_mt_russell",
+  "set": {
+   "season": "May-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://summitpost.org/mount-russell/150515"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "ca_atop_the_northwest_ridge": {
+  "area": "ca_mt_tyndall",
+  "set": {
+   "approach": "Start at the Shepherd Pass hiker trailhead in the Symmes Creek drainage, reached from Independence by Onion Valley Road and the dirt Foothill Road. The trail climbs to a saddle, loses about 500 to 600 ft into the Shepherd Creek drainage, then passes Mahogany Flat and Anvil Camp to Shepherd Pass. From the pass follow the trail southwest about half a mile, then angle southeast across the slope to the base of the northwest ridge.",
+   "descent_text": "Go back down the northwest ridge to the slopes below and return to Shepherd Pass. Follow the Shepherd Pass Trail past Anvil Camp and back over the saddle to Symmes Creek and the trailhead, saving energy for the climb of several hundred feet on the way out.",
+   "dist_km": 19.31,
+   "season": "Jun-Jul"
+  },
+  "ledger": [
+   {
+    "field": "dist_km",
+    "value": 19.31,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://sierradescents.com/2009/05/mount-tyndall.html",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 24 miles round trip to the summit; 12 one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://climber.org/driving/shepherd.html",
+    "https://sierradescents.com/2009/05/mount-tyndall.html",
+    "https://summitpost.org/north-rib/979360",
+    "https://www.summitpost.org/mount-tyndall/150441"
+   ],
+   "confidence": "low",
+   "notes": "Season reflects when most people climb (late June, early July). Gain skipped: no one-way figure. Distance is trailhead to summit via Shepherd Pass, not ridge-specific."
+  }
+ },
+ "ca_from_trail_by_w_n_ridge": {
+  "area": "ca_mt_muir",
+  "set": {
+   "approach": "Start at Whitney Portal, at the end of Whitney Portal Road above Lone Pine, and take the Mount Whitney Trail about 8.5 miles to Trail Crest. Continue north past the John Muir Trail junction; Muir is the high point of the crest just beyond it. No sign marks where to leave the trail, so pick out the line before starting up. A Whitney Zone permit is required, including for a day trip.",
+   "descent_text": "Do not count on rappelling, as no anchors are known near the top. Come off the summit by the Class 3 standard route on the west side, down to the Mount Whitney Trail, then head back over Trail Crest and follow the trail down to Whitney Portal.",
+   "gain_ft": 6016,
+   "season": "Jul-Sep",
+   "hazards": [
+    "Afternoon thunderstorms and lightning on the long exposed trail above treeline",
+    "Two 5.6 moves that are hard to reverse, with no known rappel anchors near the top",
+    "Patches of snow and ice on the approach trail into late July",
+    "Unmarked start and route-finding on the rock above the trail"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6016,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 6,016 ft of gain to Muir via the Whitney Trail"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://summitpost.org/via-the-whitney-trail/155684",
+    "https://www.onxmaps.com/backcountry/trails/hiking/us/california/mount-muir-via-mount-whitney-trail-j064onej9q15",
+    "https://hikingguy.com/hiking-trails/hiking-la/mt-whitney-hike/"
+   ],
+   "confidence": "medium",
+   "notes": "Route moves and anchors come from the existing overview."
+  }
+ },
+ "ca_northeast_face_4": {
+  "area": "ca_middle_palisade",
+  "set": {
+   "gain_ft": 6800,
+   "season": "May-Oct"
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 6800,
+    "method": "agree-2",
+    "level": "locked",
+    "evidence": [
+     {
+      "url": "https://stavislost.com/hikes/trail/middle-palisade-via-south-fork-big-pine-creek/",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,800 ft"
+     },
+     {
+      "url": "https://themtsarecalling.com/middlepal/",
+      "retrieved_at": "2026-12-25",
+      "fact": "6,800 ft"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://stavislost.com/hikes/trail/middle-palisade-via-south-fork-big-pine-creek/",
+    "https://themtsarecalling.com/middlepal/",
+    "https://www.summitpost.org/middle-palisade/150514"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "nh_mount_adams_king_ravine_trail": {
+  "area": "nh_mount_adams",
+  "set": {
+   "season": "May-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-adams/150922"
+   ],
+   "confidence": "medium",
+   "notes": "Peak's normal hiking season; ravine can hold snow early."
+  }
+ },
+ "nh_13_mt_jefferson_castle_ravine_flatirons_summit_caps_ridge_trail": {
+  "area": "nh_13_mt_jefferson_castle_ravine_flatirons_summit",
+  "set": {
+   "season": "Jun-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://blog.komoot.it/smarttour/e1365469975/mount-jefferson-loop-via-caps-ridge-trail"
+   ],
+   "confidence": "medium",
+   "notes": "Id names another route; row name is Caps Ridge Trail."
+  }
+ },
+ "nh_mount_monroe_ammonoosuc_ravine_trail": {
+  "area": "nh_mount_monroe",
+  "set": {
+   "overview": "A west-side hike to Mount Monroe, a 5,372 ft Presidential Range summit just south of Mount Washington. The Ammonoosuc Ravine Trail starts gently along the river, then climbs steeply past cascades and over rock slabs to Lakes of the Clouds. A short, exposed finish on the Crawford Path and Monroe Loop reaches the top.",
+   "approach": "Drive Base Road from US 302 to the hiker parking lot just short of the Cog Railway Base Station, at about 2,500 ft. Follow the Ammonoosuc Ravine Trail on easy grades for about 2 miles to Gem Pool. Above it the path turns steep and rough, with stone steps, stream crossings and slabs, up to the Lakes of the Clouds hut. Take the Crawford Path south briefly, then the Monroe Loop to the summit, about 3.5 miles from the car.",
+   "descent_text": "Return by the same way: down the Monroe Loop, back toward the hut and down the Ammonoosuc Ravine Trail to the parking lot. Go slowly on the slabs and stone steps above Gem Pool, especially when they are wet.",
+   "gain_ft": 2972,
+   "dist_km": 5.63,
+   "season": "Apr-Oct",
+   "hazards": [
+    "Rock slabs and ledges on the headwall that turn slippery when wet",
+    "Several brook crossings, some near the cascades",
+    "Fully exposed summit and upper trail where bad weather can be dangerous",
+    "Steep, rough footing with stone steps above Gem Pool"
+   ]
+  },
+  "ledger": [
+   {
+    "field": "gain_ft",
+    "value": 2972,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.franklinsites.com/hikephotos/NewHampshire/mtmonroe-2008-0625.php",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 2,972 ft to the summit"
+     }
+    ]
+   },
+   {
+    "field": "dist_km",
+    "value": 5.63,
+    "method": "single-source",
+    "level": "unconfirmed",
+    "evidence": [
+     {
+      "url": "https://www.franklinsites.com/hikephotos/NewHampshire/mtmonroe-2008-0625.php",
+      "retrieved_at": "2026-12-25",
+      "fact": "about 3.5 miles one way"
+     }
+    ]
+   }
+  ],
+  "review": {
+   "sources": [
+    "https://www.franklinsites.com/hikephotos/NewHampshire/mtmonroe-2008-0625.php",
+    "https://trailfinder.info/trails/trail/mount-monroe",
+    "https://www.summitpost.org/mount-monroe/152107",
+    "https://www.summitpost.org/ammonoosuc-ravine-trail/156270"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "nh_mount_madison_valley_way_and_osgood_trail": {
+  "area": "nh_mount_madison",
+  "set": {
+   "season": "May-Oct"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://www.summitpost.org/mount-madison/150550"
+   ],
+   "confidence": "medium",
+   "notes": ""
+  }
+ },
+ "nh_mt_lafayette_greenleaf_trail": {
+  "area": "nh_mt_lafayette",
+  "set": {
+   "season": "May-Sep"
+  },
+  "ledger": [],
+  "review": {
+   "sources": [
+    "https://bearfoottheory.com/franconia-ridge-loop-hiking-trail-guide"
+   ],
+   "confidence": "low",
+   "notes": "Window stated for the Franconia Ridge loop, which includes this summit."
+  }
+ }
+}
