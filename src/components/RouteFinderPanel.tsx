@@ -4,7 +4,7 @@ import { getFinderMemory, setFinderMemory } from "../../lib/climbsReturn.js";
 import { usePinnedBar } from "../../lib/usePinnedBar.js";
 import { useSubtreeRoutes, useSubtreeRouteCount, useAreaChildren, useAreaNamesByIds, useAreaTrailsByIds, useAreaPeakElevationsByIds, useAreaSearch, areaSearchTotal } from "../../lib/db";
 import { discLabel } from "../../lib/areaDiscLabel.js";
-import { BTN_LG, CHIP, BTN_LINK, btnChip, BTN_SECONDARY, SOLID_FILL } from "../../lib/buttonStyles.js";
+import { BTN_LG, CHIP, BTN_LINK, BTN_SECONDARY, SOLID_FILL } from "../../lib/buttonStyles.js";
 import { useWideScreen } from "../../lib/wideLayout.js";
 import { downloadCsv } from "../../lib/csv.js";
 import { rowGrade } from "../../lib/areaBrowserShared.js";
@@ -16,6 +16,7 @@ import EmptyState from "./EmptyState.tsx";
 import { clickable } from "../../lib/clickable";
 import { ATYPE, DISCIPLINES } from "../../lib/areaBrowserShared.js";
 import RouteRow from "./RouteRow.tsx";
+import FinderTableHead from "./FinderTableHead.tsx";
 import AddHereFooter from "./AddHereFooter.tsx";
 import SearchModeHint, { AREAS_PLACEHOLDER, ROUTES_PLACEHOLDER, RoutesInsteadHint } from "./SearchModeHint.tsx";
 import { createPortal } from "react-dom";
@@ -363,10 +364,8 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
   useEffect(() => { if (memoryKey) setFinderMemory({ key: memoryKey, loc, q, mode, af }); }, [memoryKey, loc, q, mode, af]);
   const needsArea = needsAreaFor(af);
   const [sheet, setSheet] = useState(false);
-  /* A Compact rows toggle (remembered on the device; the website's since 2026-11-04, the phone's too since 2026-12-25) and, on the website, Export CSV of the loaded results. */
+  /* On the website, Export CSV of the loaded results. (The Compact rows toggle, 2026-11-04, went when the list became a table, 2026-12-25.) */
   const wide = useWideScreen();
-  const [compact, setCompact] = useState(() => { try { return localStorage.getItem("cm_finder_compact") === "1"; } catch { return false; } });
-  const toggleCompact = () => setCompact(c => { try { localStorage.setItem("cm_finder_compact", c ? "0" : "1"); } catch { /* private mode: the toggle still works for this visit */ } return !c; });
   const [all, setAll] = useState<RouteFinderPanelRow[]>([]);
   // Resolved against the APPLIED disciplines' scales, so a label saved under one discipline can
   // never be read on another's number line (a "V5" bound is not a 5.5 bound).
@@ -483,11 +482,9 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
       </> : null}
       </div>
       </div>
-      {/* Compact rows and Export CSV sit UNDER the pinned bar, not in it (owner, 2026-11-14: "move the export csv lower so
-          that it doesn't stick when you scroll. same with compact rows"): they scroll away with the results. */}
-      {/* The PHONE has Compact rows too (owner note, 2026-12-25: "I like the rows on compacted view on route finder on desktop
-          is that the same for the phone view?"); Export CSV stays the website's. */}
-      {mode === "routes" && !needsArea && all.length ? <div style={{ display: "flex", gap: 8, alignItems: "center", margin: "12px 0 0" }}><button onClick={toggleCompact} aria-pressed={compact} style={btnChip(C, compact)}>Compact rows</button>{wide ? <button onClick={() => downloadCsv("climbmatch-route-finder-" + new Date().toISOString().slice(0, 10), ["Climb", "Grade", "Discipline", "Pitches", "Stars", "Area", "Wall or area"], all.map(r => [r.name, rowGrade(r) === "—" ? "" : rowGrade(r), r.discipline ? discLabel(r.discipline) : "", r.pitches > 0 ? r.pitches : "", r.stars != null ? Math.round(r.stars * 10) / 10 : "", trailOf(r.area_id).map(c => c.name).join(" › "), (areaNames && areaNames[r.area_id]) || ""]))} title="The loaded results as a spreadsheet" style={{ ...BTN_SECONDARY(C), ...CHIP }}>{/* It exports what is LOADED: "(40)" under "703 routes" read as a different count. */"Export CSV (" + (total != null && total > all.length ? all.length + " of " + total.toLocaleString() + " loaded" : all.length) + ")"}</button> : null}</div> : null}
+      {/* Export CSV sits UNDER the pinned bar, not in it (owner, 2026-11-14: "move the export csv lower so that it doesn't
+          stick when you scroll"): it scrolls away with the results. */}
+      {mode === "routes" && !needsArea && wide && all.length ? <div style={{ display: "flex", gap: 8, alignItems: "center", margin: "12px 0 0" }}><button onClick={() => downloadCsv("climbmatch-route-finder-" + new Date().toISOString().slice(0, 10), ["Climb", "Grade", "Discipline", "Pitches", "Stars", "Area", "Wall or area"], all.map(r => [r.name, rowGrade(r) === "—" ? "" : rowGrade(r), r.discipline ? discLabel(r.discipline) : "", r.pitches > 0 ? r.pitches : "", r.stars != null ? Math.round(r.stars * 10) / 10 : "", trailOf(r.area_id).map(c => c.name).join(" › "), (areaNames && areaNames[r.area_id]) || ""]))} title="The loaded results as a spreadsheet" style={{ ...BTN_SECONDARY(C), ...CHIP }}>{/* It exports what is LOADED: "(40)" under "703 routes" read as a different count. */"Export CSV (" + (total != null && total > all.length ? all.length + " of " + total.toLocaleString() + " loaded" : all.length) + ")"}</button></div> : null}
       {loc.id !== scope.id ? (
         <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "12px 0 4px", padding: "8px 12px 8px 12px", background: C.surface, border: "1px solid " + C.border, borderRadius: 12 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -537,18 +534,21 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
       {error && batch && all.length ? <div style={{ color: C.textMuted, fontSize: 13 }}>Couldn't refresh just now — showing the results from your last load.</div> : null}
       {/* GROUPED BY WALL on a wall sort: a heading opens the wall's page and saves it; the rows under
           it then drop the wall's name, which the heading already says. */}
+      {/* THE LIST IS A TABLE (owner, 2026-12-25, picked from a mockup): one set of column headings, tappable to sort, over
+          rows that lead with the grade; on a wall order the wall headings sit between the rows. */}
+      {all.length ? <FinderTableHead C={C} wide={wide} sortBy={sortFor(af.discs, af.sortBy)} choices={sortChoices(af.discs).map(o => o[0])} onSort={v => setAf(a => ({ ...a, sortBy: v }))} /> : null}
       {all.map((r, i) => {
         const wall = areaNames && areaNames[r.area_id];
         const head = grouped && (i === 0 || all[i - 1].area_id !== r.area_id);
         const booked = (bookmarks || []).includes(r.area_id);
         return <Fragment key={r.id}>
           {head ? (
-            <div style={{ display: "flex", alignItems: "center", gap: 12, margin: i ? "16px 0 8px" : "12px 0 8px", padding: "8px 12px 8px 12px", background: C.surface, border: "1px solid " + C.border, borderRadius: 12 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, margin: i ? "16px 0 0" : "8px 0 0", padding: "8px 2px", borderBottom: "1px solid " + C.border }}>
               <button onClick={() => onJumpToArea({ id: r.area_id, name: wall || "" })} style={{ ...BTN_LINK(C), flex: 1, minWidth: 0, textAlign: "left", padding: "2px 0", fontSize: 14, fontWeight: 800, color: C.text, lineHeight: 1.3, overflowWrap: "anywhere" }}>{shownTrailOf(r.area_id).length ? <span style={{ display: "block", fontSize: 12, fontWeight: 600, color: C.textMuted, lineHeight: 1.35, marginBottom: 2 }}>{shownTrailOf(r.area_id).map(c => c.name).join(" › ")}</span> : null}{wall || "This wall"}{peakElev && peakElev[r.area_id] ? <span style={{ fontSize: 12, fontWeight: 600, color: C.textSub }}>{" · " + (uElevN(peakElev[r.area_id]) ?? 0).toLocaleString() + " " + uElevUnit()}</span> : null}{" ›"}</button>
               {onToggleBookmark ? <button onClick={() => onToggleBookmark(r.area_id)} aria-label={booked ? "Remove " + (wall || "this wall") + " from Saved" : "Save " + (wall || "this wall")} style={{ ...savePill(booked), alignSelf: "center" }}>{booked ? "★ Saved" : "☆ Save"}</button> : null}
             </div>
           ) : null}
-          <RouteRow r={r} onOpen={onOpen} C={C} flat areaName={grouped ? null : [...shownTrailOf(r.area_id).map(c => c.name), wall].filter(Boolean).join(" › ") || null} dense={compact} />
+          <RouteRow r={r} onOpen={onOpen} C={C} table={wide ? "wide" : "phone"} areaName={grouped ? null : [...shownTrailOf(r.area_id).map(c => c.name), wall].filter(Boolean).join(" › ") || null} />
         </Fragment>;
       })}
       {isLoading && <LoadingRows C={C} label="Loading…"/>}
