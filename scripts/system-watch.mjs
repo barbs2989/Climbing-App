@@ -456,7 +456,9 @@ const needsOwner = (inc, pr) => waitsForOwner(inc, pr, state);
 const tried = (inc, key) => { state.tries = state.tries || {}; const k = inc.id + ":" + key; return (state.tries[k] = (state.tries[k] || 0) + 1); };
 const reviewing = (pr) => "YOU ARE REVIEWING COMMIT " + pr.head + " of this pull request (branch " + pr.branch + "). Read it as it is at that commit. Your verdict counts for that commit only: if the pull request has a newer one when you finish, the manager asks for another review.";
 function prFacts(url) {
-  const m = new RegExp("^https://github\\.com/" + GH_REPO.replace(/\./g, "\\.") + "/pull/(\\d+)$").exec(url || "");
+  // this repository's pull request, by plain comparison: the address starts with ours and ends in a number
+  const pre = "https://github.com/" + GH_REPO + "/pull/", num = String(url || "").startsWith(pre) ? String(url).slice(pre.length) : "";
+  const m = /^\d+$/.test(num) ? [url, num] : null;
   if (!m) return { ours: false, state: "UNKNOWN", files: [], pending: 0, red: [], count: 0, conflict: false, head: null, branch: null };
   const v = gh(["pr", "view", url, "--json", "state,mergedAt,isDraft,statusCheckRollup,mergeable,headRefName,headRefOid,baseRefName,isCrossRepository"]);
   // the files come from the API, which also says where a renamed file WAS (a move out of supabase/ is still a change to it)
