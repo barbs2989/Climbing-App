@@ -95,7 +95,7 @@ try {
     if (/\/rest\/v1\/crews\?/.test(u)) return json(r, one ? CREWS[0] : CREWS);
     if (/profile_tracked_lists/.test(u)) return json(r, one ? { keys: ["fifty", "bulgers", "cascade"] } : [{ keys: ["fifty", "bulgers", "cascade"] }]);
     if (/\/rest\/v1\/climb_logs\?/.test(u)) return json(r, /select=id&|select=route_id&/.test(u) ? [] : LOGS);
-    if (/\/rest\/v1\/areas\?/.test(u)) { if (/parent_id=is\.null/.test(u)) return json(r, COUNTRIES); if (/parent_id=in\./.test(u) && !/us_washington/.test(u)) return json(r, STATES); if (/us_washington|parent_id=eq\.us_w/.test(u) && !/id=eq\.wa/.test(u) && /parent_id/.test(u)) return json(r, [area]); return json(r, one ? area : [area]); }
+    if (/\/rest\/v1\/areas\?/.test(u)) { if (/parent_id=(eq\.wa|in\.\(wa\))(&|$)/.test(u)) return json(r, []); if (/parent_id=is\.null/.test(u)) return json(r, COUNTRIES); if (/parent_id=in\./.test(u) && !/us_washington/.test(u)) return json(r, STATES); if (/us_washington|parent_id=eq\.us_w/.test(u) && !/id=eq\.wa/.test(u) && /parent_id/.test(u)) return json(r, [area]); return json(r, one ? area : [area]); }
     if (/\/rest\/v1\/routes\?/.test(u)) { if (/area_id=(eq|in)[.(]+wa/.test(u)) return json(r, one ? CRAG[0] : CRAG); const rows = ROUTES.filter(x => u.includes(x.id)); return json(r, one ? rows[0] || null : rows); }
     (asked[screen] = asked[screen] || {})[what] = (u.split("?")[1] || "").slice(0, 400);
     return json(r, one ? null : []);
@@ -149,7 +149,7 @@ try {
 
   // ---- POP-UPS AND SHEETS (second pass, 2026-12-26): each is opened from a fresh load and photographed with the reader
   // pointed at the pop-up alone. tap() takes the LAST visible match, which is the one on the top layer.
-  const tap = async (re, ms = 9000) => { const t = Date.now(); for (;;) { for (const loc of [page.getByRole("button", { name: re }), page.getByRole("link", { name: re }), page.getByText(re)]) { const n = await loc.count(); for (let i = n - 1; i >= 0; i--) if (await loc.nth(i).isVisible().catch(() => false)) { await loc.nth(i).click({ timeout: 5000 }); await page.waitForTimeout(900); return; } } if (Date.now() - t > ms) throw new Error("nothing to tap for " + re + " | buttons: " + (await page.evaluate(() => [...document.querySelectorAll("button,[role=button]")].filter(b => b.offsetParent).map(b => (b.getAttribute("aria-label") || b.innerText || "").trim().split("\n")[0].slice(0, 34)).filter(Boolean).slice(-70).join(" ; ")))); await page.waitForTimeout(400); } };
+  const tap = async (re, ms = 9000) => { const t = Date.now(); for (;;) { for (const loc of [page.getByRole("button", { name: re }), page.getByRole("link", { name: re }), page.getByText(re)]) { const n = await loc.count(); for (let i = n - 1; i >= 0; i--) if (await loc.nth(i).isVisible().catch(() => false)) { await loc.nth(i).click({ timeout: 4000 }).catch(() => loc.nth(i).evaluate(n => n.click())); await page.waitForTimeout(900); return; } } if (Date.now() - t > ms / 2) { const hid = page.getByRole("button", { name: re, includeHidden: true }); const n = await hid.count(); if (n) { await hid.nth(n - 1).evaluate(el => el.click()); await page.waitForTimeout(900); return; } } if (Date.now() - t > ms) throw new Error("nothing to tap for " + re + " | buttons: " + (await page.evaluate(() => [...document.querySelectorAll("button,[role=button]")].filter(b => b.offsetParent).map(b => (b.getAttribute("aria-label") || b.innerText || "").trim().split("\n")[0].slice(0, 34)).filter(Boolean).slice(-70).join(" ; ")))); await page.waitForTimeout(400); } };
   const rtab = async w => { await page.locator("[data-cm-route-tabs] button", { hasText: w }).first().click(); await page.waitForTimeout(2500); };
   const route = async (r = "r1", w) => { await go("?route=" + r); await until(/Log|Save/, 60000); for (let i = 0; i < 120 && /Loading climb/.test(await text()); i++) await page.waitForTimeout(500); await page.waitForTimeout(2000); if (w) await rtab(w); };
   const pop = (name, start, ...taps) => step("pop-" + name, async () => { await start(); for (const t of taps) await tap(t); await page.waitForTimeout(1200); await shot("pop-" + name); });
@@ -174,7 +174,7 @@ try {
   await pop("flag", () => route(), /^Contribute/, /^Flag/);
   await pop("wrong-place", () => route(), /^Wrong place/);
   await pop("sun", () => route("r1", "Conditions"), /sun correction|Add your sun report/);
-  await pop("skill-guide", () => route("r3", "Find"), /^Guide:/);
+  await pop("skill-guide", () => route("r3"), /^Guide:/);
   await pop("trip-report", () => route("r1", "Reports"), /River Walker/);
   await pop("trip-report-share", () => route("r1", "Reports"), /River Walker/, /Share trip report/);
   await pop("start-crew", () => route("r1", "Find"), /^Start a crew/);
@@ -220,8 +220,8 @@ try {
     await page.setViewportSize({ width: 1440, height: 900 }); const wide = (name, fn) => step("wide-" + name, async () => { await fn(); await page.waitForTimeout(1500); await page.screenshot({ path: `${DIR}/wide-${name}.png`, fullPage: true }); log("shot ", "wide-" + name); });
     await wide("home", async () => { await go("").catch(() => go("")); }); await wide("route", () => route()); await wide("route-plan", () => route("r3", "Plan")); await wide("area", areaPg);
     await wide("crews", async () => { await go(""); await tap(/^Crews$/); }); await wide("logbook", async () => { await go(""); await tap(/^Logbook$/); }); await wide("profile", async () => { await go(""); await tap(/^Your account/); });
-    await wide("settings", async () => { await go(""); await tap(/^Menu$/); await tap(/^Settings/); }); await wide("settings-privacy", async () => { await go(""); await tap(/^Menu$/); await tap(/^Settings/); await tap(/^Privacy & safety/); }); await wide("messages", async () => { await go(""); await tap(/^Messages/); }); await wide("manage-areas", async () => { await go(""); await tap(/^Climbs$/); await tap(/Manage areas/); });
-    await wide("edit-profile", async () => { await go(""); await tap(/^Your account/); await tap(/^Edit profile/); }); await wide("contribute", async () => { await route(); await tap(/^Contribute/); }); await wide("draw-approach", async () => { await route(); await tap(/^Draw approach/); });
+    await wide("settings", async () => { await go(""); await tap(/^Menu$/); await tap(/^Settings/); }); await wide("settings-privacy", async () => { await go(""); await tap(/^Menu$/); await tap(/^Settings/); await tap(/^Privacy & safety/); }); await wide("messages", async () => { await go(""); await tap(/^Messages/); }); await wide("manage-areas", async () => { await go(""); await tap(/Manage areas/); });
+    await wide("edit-profile", async () => { await go(""); await tap(/^Your account/); await tap(/^Your profile/); await tap(/^Edit profile/); }); await wide("contribute", async () => { await route(); await tap(/^Contribute/); }); await wide("draw-approach", async () => { await route(); await tap(/^Draw approach/); });
     await page.setViewportSize({ width: 390, height: 844 });
   }
   await ctx.close();
