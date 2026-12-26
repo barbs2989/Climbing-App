@@ -537,6 +537,9 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
       {/* THE LIST IS A TABLE (owner, 2026-12-25, picked from a mockup): one set of column headings, tappable to sort, over
           rows that lead with the grade; on a wall order the wall headings sit between the rows. */}
       {all.length ? <FinderTableHead C={C} wide={wide} sortBy={sortFor(af.discs, af.sortBy)} choices={sortChoices(af.discs).map(o => o[0])} onSort={v => setAf(a => ({ ...a, sortBy: v }))} /> : null}
+      {/* UNDER A NAME, ONLY THE WALL (owner, 2026-12-25: "the route name column has too much text about the area"): the whole
+          path below the searched area ran to three lines in the narrow column. A typed name search, which can reach across a
+          state, adds the one level above the wall so two walls of one name can be told apart. Opening the climb shows the rest. */}
       {all.map((r, i) => {
         const wall = areaNames && areaNames[r.area_id];
         const head = grouped && (i === 0 || all[i - 1].area_id !== r.area_id);
@@ -548,7 +551,7 @@ export default function RouteFinderPanel({ scope, onOpen, onJumpToArea, C, uElev
               {onToggleBookmark ? <button onClick={() => onToggleBookmark(r.area_id)} aria-label={booked ? "Remove " + (wall || "this wall") + " from Saved" : "Save " + (wall || "this wall")} style={{ ...savePill(booked), alignSelf: "center" }}>{booked ? "★ Saved" : "☆ Save"}</button> : null}
             </div>
           ) : null}
-          <RouteRow r={r} onOpen={onOpen} C={C} table={wide ? "wide" : "phone"} areaName={grouped ? null : [...shownTrailOf(r.area_id).map(c => c.name), wall].filter(Boolean).join(" › ") || null} />
+          <RouteRow r={r} onOpen={onOpen} C={C} table={wide ? "wide" : "phone"} areaName={grouped ? null : [...(qD.trim() ? shownTrailOf(r.area_id).map(c => c.name).slice(-1) : []), wall].filter(Boolean).join(" › ") || null} />
         </Fragment>;
       })}
       {isLoading && <LoadingRows C={C} label="Loading…"/>}
