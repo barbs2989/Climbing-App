@@ -20,7 +20,7 @@ export interface AirSectionProps {
 export default function AirSection({ day, dayLabel, nav, air, onRetry }: AirSectionProps) {
   const a = day.aqi;
   const tone = a ? (a.max > LIMITS.aqiWarn ? C.red : a.max > LIMITS.aqiCaution ? C.amber : a.max > 50 ? C.yellow : C.green) : null;
-  return <div style={{...(BOX),border:"none",boxShadow:"none"}}>
+  return <div style={BOX}>
     <DayHead title="AIR QUALITY" dayLabel={dayLabel} nav={nav} />
     <ListState C={C} loading={!air} loadingLabel="Loading air quality…" failed={!!air && !!air.error} whenFailed="Couldn’t load air quality, so smoke is not measured. This is not a clean-air reading." onRetry={onRetry} retryStyle={RETRY} empty={!a} whenEmpty={<div style={MUTED}>The air-quality forecast does not reach this day (it runs about five days), so smoke is not measured for it.</div>}>{() => air && a && <TileGrid>
         <Tile label="Worst hour's US AQI" when={"around " + clockOf(air.data, a.at)} value={Math.round(a.max)} tone={tone} sub={aqiWord(a.max)} />

@@ -98,11 +98,15 @@ Help & FAQ › **Ranks**), the partner-confirmation queue (`LogTagConfirmations`
   the real component and the app's own React Query defaults, with the server stubbed to succeed, fail or hang. Modelled on 8a.nu's
   scorecard (the ascents a score is summed from) and theCrag's CPR timeline (the ascent list under a column).
 - **Top climbs**: routes, not climbers, from `leaderboard_top_climbs`.
-- **Crag regular, under By area** (competitor review batch C, item 22, 2026-11-05 — Strava's Local Legend): below the area's
-  *Ranking in* card, one row names the climber with the most logged DAYS under that area in the last 90
-  (two at least, visible logs, no conditions reports, the same people the boards rank, ties by logs then last day) with the
-  count; the row opens their profile. `useCragRegular` → `crag_regular` (0404), signed-in only; nothing is drawn when nobody
-  has two days there, and a failed read draws nothing rather than a wrong name. The same row sits on the area page's PARTNERS HERE card.
+- **Crag regular, under By area, on a crag only** (competitor review batch C, item 22, 2026-11-05 — Strava's Local Legend,
+  which is per segment, the smallest place it has): when the area picked is a **crag or a wall** (`CRAG_REGULAR_TYPES`, read
+  from the last step of `useAreaPath`, which carries `area_type` since 2026-12-25), one row below the *Ranking in* card names
+  the climber with the most logged DAYS there in the last 90 (two at least, visible logs, no conditions reports, the same
+  people the boards rank, ties by logs then last day) with the count; the row opens their profile. On a country, state,
+  region, range, canyon or peak nothing is read or drawn (owner 2026-12-25: By area opens on the United States and named a
+  "crag regular" of the whole country). `useCragRegular` → `crag_regular` (0404), signed-in only; nothing is drawn when nobody
+  has two days there, and a failed read draws nothing rather than a wrong name. Ranks is the row's only home: it left the
+  area page's PARTNERS HERE card on 2026-12-17.
 - Signed out (or `USE_DB` off) the board is the seed example set plus you, never mixed with real climbers.
 
 ## 2. How it works — the scoring (audited 2026-10-15, 0323)

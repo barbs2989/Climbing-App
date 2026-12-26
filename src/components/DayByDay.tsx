@@ -1,6 +1,7 @@
 import { dayText, C, uTemp, uElev, uWind, uSnowfall, uPrecip } from "../../ClimbMatchCore.jsx";
 import { BOX, clockOf, floorQ, hrSpan } from "../../lib/alpineConditionsShared.js";
 import CardHead from "./CardHead.tsx";
+import { FONT_MONO } from "../../lib/fonts.js";
 import type { daySummary } from "../../lib/alpineConditions.js";
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
@@ -51,14 +52,14 @@ export default function DayByDay<D extends DayByDayDay>({ days, di, pick, dayNam
   const cell: CSSProperties = { borderLeft: "1px solid " + C.border, padding: "1px 0 1px 8px", display: "block", minWidth: 0 };
   const lbl: CSSProperties = { display: "block", fontSize: 11, color: C.textMuted, fontWeight: 700 };
   // Values WRAP (a freezing level "8,200 ft–10,900 ft" breaks after its dash): at 390px a one-line clip cut it to "8,200 ft–1…" on every day.
-  const val: CSSProperties = { display: "block", fontSize: 13, color: C.text, fontWeight: 700, lineHeight: 1.3, overflowWrap: "anywhere" };
+  const val: CSSProperties = { display: "block", fontFamily: FONT_MONO, fontSize: 13, color: C.text, fontWeight: 600, lineHeight: 1.3, overflowWrap: "anywhere" };
   const rowRef = useRef<HTMLDivElement | null>(null);
   // Keep the selected card in view when the day is stepped from elsewhere; scrollLeft only, so the page never jumps.
   useEffect(function () { const row = rowRef.current; const card = row && (row.children[di] as HTMLElement | undefined); if (!row || !card) return; const l = card.offsetLeft - row.offsetLeft, r = l + card.offsetWidth; if (l < row.scrollLeft) row.scrollLeft = Math.max(0, l - 14); else if (r > row.scrollLeft + row.clientWidth) row.scrollLeft = r - row.clientWidth + 14; }, [di]);
   const date = function (d: DayByDayDay) { return dayText(d.date,"day"); };
-  return <div style={{...(BOX),border:"none",boxShadow:"none"}}>
-    <CardHead style={{ marginBottom: 8 }}>DAY BY DAY</CardHead>
-    <div ref={rowRef} data-day-table="1" data-cm-scroll-x="" style={{ display: "flex", gap: 8, overflowX: "auto", margin: "0 -16px", padding: "0 16px 8px", scrollSnapType: "x proximity" }}>
+  return <div style={BOX}>
+    <CardHead style={{ marginBottom: 8, fontSize: 18 }}>DAY BY DAY</CardHead>
+    <div ref={rowRef} data-day-table="1" data-cm-scroll-x="" style={{ display: "flex", gap: 8, overflowX: "auto", padding: "0 0 8px", scrollSnapType: "x proximity" }}>
     {days.map(function (d: D, i: number) {
       const on = i === di, w = nWarn(d), c = nCaution(d), s = d.sum;
       const flagWord = w + c === 0 ? "No flags" : [w ? w + " warning" + (w === 1 ? "" : "s") : null, c ? c + " caution" + (c === 1 ? "" : "s") : null].filter(Boolean).join(" · ");
@@ -70,12 +71,12 @@ export default function DayByDay<D extends DayByDayDay>({ days, di, pick, dayNam
       // The AMOUNT, its hours and its window, with the chance beneath -- never the chance alone (owner's note, 2026-10-28).
       const rain = s.precip == null ? "—" : s.precip === 0 ? "None" : uPrecip(s.precip);
       const rainSub = [s.precipHrs ? s.precipHrs + " h" + (s.precipFrom != null ? ", " + hrSpan(fc, s.precipFrom, s.precipTo) : "") : null, s.popMax ? "hourly chance up to " + Math.round(s.popMax) + "%" : null, s.snow ? "snow melted in" : null].filter(Boolean).join(" · ");
-      return <button key={d.date} onClick={function () { pick(i); }} aria-pressed={on} aria-label={dayName(d, i) + " " + date(d) + ", " + flagWord + ". High / low " + temp + ". Freezing level " + fl + ". " + (s.snow ? "Precipitation " : "Rain ") + rain + (rainSub ? ", " + rainSub : "") + ". Gusts " + gust + "." + (extra ? " " + extra + "." : "")} style={{ display: "flex", flexDirection: "column", justifyContent: "flex-start", flexShrink: 0, width: 220, textAlign: "left", padding: "12px 12px", margin: 0, border: "1px solid " + (on ? C.brand : C.border), borderRadius: 8, background: on ? "transparent" : "transparent", boxShadow: on ? "inset 0 3px 0 " + C.blue : "none", color: C.text, cursor: "pointer", font: "inherit", scrollSnapAlign: "start" }}>
+      return <button key={d.date} onClick={function () { pick(i); }} aria-pressed={on} aria-label={dayName(d, i) + " " + date(d) + ", " + flagWord + ". High / low " + temp + ". Freezing level " + fl + ". " + (s.snow ? "Precipitation " : "Rain ") + rain + (rainSub ? ", " + rainSub : "") + ". Gusts " + gust + "." + (extra ? " " + extra + "." : "")} style={{ display: "flex", flexDirection: "column", justifyContent: "flex-start", flexShrink: 0, width: 220, textAlign: "left", padding: "12px 12px", margin: 0, border: "1px solid " + (on ? C.brand : C.border), borderRadius: 8, background: C.card, color: C.text, cursor: "pointer", font: "inherit", scrollSnapAlign: "start" }}>
         <span style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 8 }}><span style={{ fontSize: 13, fontWeight: 800 }}>{dayName(d, i)}</span>{" "}<span style={{ fontSize: 12, color: C.textMuted }}>{date(d)}</span>{" "}<span style={{ fontSize: 12, fontWeight: 700, color: w ? C.red : c ? C.amber : C.textSub }}>{flagWord}</span></span>{" "}
         <span style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 4 }}>
           {/* Name and rows in ONE order -- day, date, flags, high/low, freezing level, rain, gusts, notes -- because a voice-control user reads the row and says those words (WCAG 2.5.3). The spaces render nothing between these blocks; they keep the words apart. */}<span style={cell}><span style={lbl}>High / low</span>{" "}<span style={val}>{temp}</span></span>{" "}
           <span style={cell}><span style={lbl}>Freezing level</span>{" "}<span style={val}>{fl}</span></span>{" "}
-          <span style={cell}><span style={lbl}>{s.snow ? "Precipitation" : "Rain"}</span>{" "}<span style={Object.assign({}, val, { color: s.precip > 0 && !on ? C.blue : C.text })}>{rain}</span>{rainSub ? " " : null}{rainSub ? <span style={{ display: "block", fontSize: 11, color: C.textMuted, lineHeight: 1.35 }}>{rainSub}</span> : null}</span>
+          <span style={cell}><span style={lbl}>{s.snow ? "Precipitation" : "Rain"}</span>{" "}<span style={val}>{rain}</span>{rainSub ? " " : null}{rainSub ? <span style={{ display: "block", fontSize: 11, color: C.textMuted, lineHeight: 1.35 }}>{rainSub}</span> : null}</span>
 {" "}
           <span style={cell}><span style={lbl}>Gusts</span>{" "}<span style={val}>{gust}</span></span>
         </span>{" "}

@@ -161,7 +161,7 @@ function DayCard({n,title,objective,figures,note,steps,schedule,onContribute,las
 export default function ItineraryView({route,activity,onSeeReports,onSeeSeason,seasonOnConditions,onContribute,myItin,onSaveMyItin,crewsForRoute,onShareItinToCrew,notify}: ItineraryViewProps){
   const it=route.itinerary as StoredItin|null;const _acts=activity||route.activity||[];const k=routeKw(Object.assign({},route,{activity:_acts}));const repN=_acts.length;
   const [showBuilder,setShowBuilder]=useState(false);const [draft,setDraft]=useState<Itinerary|null>(null);const [pickCrew,setPickCrew]=useState(false);const [pickedKey,setPickedKey]=useState<string|null>(null);
-  const avail=getAvailableItineraries(route);
+  /* THE PLANS OTHER PARTIES LOGGED ARE OFFERED TOO (log audit, 2026-12-25): the picker read route.activity, which on a climb from the database holds only your own logs, so a day-by-day plan another climber added to their trip report showed in that report and nowhere a planner could start from it. `_acts` is the list the page itself reads: yours and every report you are allowed to read. */const avail=getAvailableItineraries(Object.assign({},route,{activity:_acts}));
   const startBuilder=function(seedItin: StoredItin|null){setDraft(seedItin?{days:itinDaysToDraft(seedItin.days)}:{days:[blankItinDay()]});setPickedKey(null);setShowBuilder(true);};
   const draftContentDays=function(){return (itinDraftToStructured(draft).days||[]).length;};
   // itinDraftToStructured drops contentless days, so an untouched builder yields zero

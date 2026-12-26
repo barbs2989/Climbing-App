@@ -25,6 +25,8 @@ export interface ForecastModelHours { slots: { at: number; hr: number }[]; rows:
 export interface ForecastModelsProps {
   /** The heading row: a DayHead on the alpine card, a plain CardHead on the crag card. */
   head: ReactNode;
+  /** True where a section heading above already draws the rule (the crag card): no second rule here. */
+  bare?: boolean;
   /** modelDays(sp, date): one row per model that answered for the day. Ignored while `state` is not "ok". */
   rows: ForecastModelRow[];
   /** The day as this card prints it (the NBM blend): the first row, so the others read against it. */
@@ -86,14 +88,14 @@ function Confidence({ e, shown, split, mSplit }: { e: ForecastEnsembleDay; shown
   const lines: string[] = ["Day’s high " + span(uTemp(hi[0]), uTemp(hi[1]))];
   if (gu) lines.push("Top gust " + span(uWind(Math.max(0, gu[0])), uWind(gu[1])) + " (1 run in 10 is stronger)");
   if (e.wet != null) lines.push(e.wet + "% chance of " + uPrecip(LIMITS.ensWetIn) + " or more");
-  return <div style={{padding: "8px 12px",marginBottom: 12,paddingLeft:0,paddingRight:0}}>
+  return <div style={{ border: "1px solid " + C.border, borderRadius: 8, padding: "8px 12px", marginBottom: 12 }}>
     <div style={{ fontSize: 13, fontWeight: 800, color: C.text }}>{"Confidence: "}<span style={{ color: tone }}>{name}</span></div>
     <div style={{ fontSize: 12, color: C.textSub, marginTop: 2 }}>{(why.length ? "The runs spread on " + andJoin(why) + "." : "The runs agree on " + andJoin(read) + ".") + (more.length ? " " + more.join(" ") : "")}</div>
     <ul style={{ margin: "8px 0 0", paddingLeft: 16, fontSize: 12, color: C.text, lineHeight: 1.5 }}>{lines.map(function (l) { return <li key={l}>{l}</li>; })}</ul>
     <div style={{ fontSize: 11, color: C.textMuted, lineHeight: 1.5, marginTop: 4 }}>{"From " + e.n + " runs of the European and American models, each started from slightly different weather. Each range is how far 8 runs in 10 spread" + (shown ? ", laid around this forecast" : "") + (offRuns ? " (the high: the runs’ own, as this forecast sits outside them)" : "") + "."}</div>
   </div>;
 }
-export default function ForecastModels({ head, rows, shown, state, showFl, where, at, atMid, onRetry, hours, split, ens }: ForecastModelsProps) {
+export default function ForecastModels({ head, bare, rows, shown, state, showFl, where, at, atMid, onRetry, hours, split, ens }: ForecastModelsProps) {
   const [byHour, setByHour] = useState(false);
   const temp = function (r: { hi: number | null; lo: number | null }) { return r.hi != null ? uTemp(r.hi) + (r.lo != null ? " / " + uTemp(r.lo) : "") : dash; };
   const fl = function (v: number) { return uElev(Math.round(v / 100) * 100); };
@@ -156,12 +158,12 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
       <table style={{ borderCollapse: "collapse", minWidth: "100%" }}>
         <caption style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}>{"Each forecast model in 3-hour steps, read at " + where}</caption>
         <thead><tr>
-          <th scope="col" style={{ ...th, position: "sticky", left: 0, background: C.card, minWidth: 92 }}>Model</th>
+          <th scope="col" style={{ ...th, position: "sticky", left: 0, background: C.bg, minWidth: 92 }}>Model</th>
           {h.slots.map(function (s) { return <th key={s.at} scope="col" style={{ ...th, whiteSpace: "nowrap", paddingRight: 8 }}>{clockHr(s.hr)}</th>; })}
         </tr></thead>
         <tbody>{h.rows.map(function (r) {
           return <tr key={r.model}>
-            <th scope="row" style={{ ...cellTd, fontWeight: 600, textAlign: "left", position: "sticky", left: 0, background: C.card, whiteSpace: "normal" }}>{label(r.model)}</th>
+            <th scope="row" style={{ ...cellTd, fontWeight: 600, textAlign: "left", position: "sticky", left: 0, background: C.bg, whiteSpace: "normal" }}>{label(r.model)}</th>
             {r.cells.map(function (c, i) {
               return <td key={i} style={cellTd}>
                 <div style={{ fontWeight: 700 }}>{c.t != null ? uTemp(c.t) : dash}</div>
@@ -177,7 +179,7 @@ export default function ForecastModels({ head, rows, shown, state, showFl, where
   const pick = at ? <ReadAtSwitch label="Where the models are read" {...at} /> : null;
   // Said ABOVE the table, not only in the note under it (owner 2026-12-16): which point, and how high.
   const whereLine = showFl ? <div style={{ fontSize: 12, color: C.textSub, marginBottom: 8 }}>{"Read at " + where + "."}</div> : null;
-  return <div style={{...(BOX),border:"none",boxShadow:"none"}}>
+  return <div style={bare ? undefined : BOX}>
     {head}
     {pick}
     {whereLine}

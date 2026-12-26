@@ -13,7 +13,6 @@ import { useRef, useEffect } from "react";
 import { C } from "../ClimbMatchCore.jsx";
 import { FONT_MONO } from "./fonts.js";
 import { boxZoom } from "./wideLayout.js";
-import { FONT_DISPLAY } from "./fonts.js";
 
 const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
 // The direction the wind blows FROM, as 16-point compass text; null when there is no direction.
@@ -43,7 +42,7 @@ const FIGURE = { fontFamily: FONT_MONO, fontSize: 20, fontWeight: 600, wordSpaci
 /** @param {{label: string, when?: string|null, value?: import("react").ReactNode, sub?: import("react").ReactNode, tone?: string|null, wide?: boolean}} props */
 export function Tile({ label, when, value, sub, tone, wide }) {
   return <div style={{ padding: "2px 0", margin: "3px 0", minWidth: 0, gridColumn: wide ? "1 / -1" : undefined }}>
-    <div style={{fontSize: 12,fontWeight: 800,color: C.label,textTransform: "uppercase",letterSpacing: 0.5,...knotHead(tone || C.borderHi),fontFamily:FONT_DISPLAY,fontSize:18,fontWeight:600,letterSpacing:0.7,textTransform:"uppercase",color:C.text,lineHeight:1.2}}>{label}</div>
+    <div style={{ fontSize: 12, fontWeight: 800, color: C.label, textTransform: "uppercase", letterSpacing: 0.5, ...knotHead(tone || C.borderHi) }}>{label}</div>
     {when ? <div style={{ fontSize: 12, fontWeight: 600, color: C.textMuted, marginTop: 2 }}>{whenText(when)}</div> : null}
     <div style={{ ...(typeof value === "string" && /\d/.test(value) ? FIGURE : { fontSize: 21, fontWeight: 800 }), color: tone || C.text, marginTop: 4, lineHeight: 1.15, overflowWrap: "anywhere" }}>{value}</div>
     {sub ? <div style={{ fontSize: 12, color: C.textSub, marginTop: 3, lineHeight: 1.4 }}>{sub}</div> : null}

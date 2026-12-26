@@ -27,8 +27,14 @@ export interface RouteRowRoute {
   /** The route's own Protection fact (PG13, R, X): the grade resolver prints it beside a grade that does not already carry it. */
   prot_rating?: string | null;
 }
-/** The table's column widths, shared with FinderTableHead so a heading sits over its column. */
-export const TABLE_COLS = { phone: { gap: 8, grade: 56, stars: 44, type: 0, pitch: 36, len: 52 }, wide: { gap: 16, grade: 88, stars: 72, type: 104, pitch: 64, len: 72 } } as const;
+/** The table's column widths, shared with FinderTableHead so a heading sits over its column. A width of 0 is a column
+    that table does not draw. THE FIXED COLUMNS MUST LEAVE THE NAME ROOM (UI audit, 2026-12-25): the website's page column
+    is 592 to 700px drawn at 110%, so 506 to 604px of table, and the first widths (480px of fixed columns and gaps) left the
+    name 26px at 1280: "He / llo / Wo / rld". So: `phone` has no Stars column (few climbs are rated, and the empty column
+    cost the name 52px; the stars sit under the grade); `mid` is the website where its column is narrow (no Type column,
+    the type's glyph leads the name as on the phone); `wide` is the full website column, with Type. */
+export const TABLE_COLS = { phone: { gap: 8, grade: 56, stars: 0, type: 0, pitch: 36, len: 52 }, mid: { gap: 12, grade: 72, stars: 56, type: 0, pitch: 52, len: 60 }, wide: { gap: 12, grade: 72, stars: 56, type: 92, pitch: 52, len: 60 } } as const;
+export type TableKind = keyof typeof TABLE_COLS;
 /** Marks a thin row for lib/routePrefetch.js, which starts that full-row read on touch or hover. */
 export const prefetchAttr = (r: RouteRowRoute): { "data-route-id"?: string } =>
   r._thin && r.id != null ? { "data-route-id": String(r.id) } : {};
@@ -41,7 +47,7 @@ export interface RouteRowProps {
   /** A TABLE row (the Route finder; owner, 2026-12-25, from a mockup: "I like the table on the desktop. i kind of like the
       table for phone too"): grade first in figures, then the climb, stars, (the type on the website,) pitches and length,
       each in the column FinderTableHead labels. No box: the page's black, a thin line under it. */
-  table?: "phone" | "wide";
+  table?: TableKind;
   /** Off where the list already says it: the finder's rows carry their own ★ save button, the objectives panel IS the saved list. */
   savedMark?: boolean;
   /** A hairline-separated row with no card around it (Mountain Project's list). */
@@ -85,20 +91,20 @@ export default function RouteRow({ r, onOpen, C, areaName, table, savedMark = tr
   </>;
   const icon = r.discipline ? <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0 }}><DiscIcon d={r.discipline} size={table ? 13 : 15} /></span> : null;
   if (table) {
-    const W = TABLE_COLS[table], wideT = table === "wide";
+    const W = TABLE_COLS[table], wideT = table !== "phone";
     const fig: CSSProperties = { fontFamily: FONT_MONO, fontSize: 12, color: C.textSub, flexShrink: 0, textAlign: "right", overflowWrap: "anywhere" };
     return (
       <div {...clickable(() => onOpen(r))} {...prefetchAttr(r)} style={{ display: "flex", alignItems: "center", gap: W.gap, minHeight: 44, boxSizing: "border-box", padding: "4px 2px", borderBottom: "1px solid " + C.borderLight, cursor: "pointer", minWidth: 0 }}>
-        <span style={{ fontFamily: FONT_MONO, fontSize: 13, color: C.text, width: W.grade, flexShrink: 0, overflowWrap: "anywhere", lineHeight: 1.3 }}>{grade}</span>
-        {/* The name wraps when it is long; nothing is cut off with "…" (owner, 2026-11-13). The phone has no Type column, so the type's glyph leads the name there. */}
+        <span style={{ fontFamily: FONT_MONO, fontSize: 13, color: C.text, width: W.grade, flexShrink: 0, overflowWrap: "anywhere", lineHeight: 1.3 }}>{grade}{!W.stars && stars ? <span role="img" aria-label={stars + (stars === 1 ? " star" : " stars")} style={{ display: "block", color: C.amber, fontSize: 11, fontWeight: 700, lineHeight: 1.3, whiteSpace: "nowrap" }}>{"★".repeat(stars)}</span> : null}</span>
+        {/* The name wraps when it is long; nothing is cut off with "…" (owner, 2026-11-13). A table with no Type column leads the name with the type's glyph. */}
         <div style={{ flex: 1, minWidth: 0, lineHeight: 1.35, overflowWrap: "anywhere" }}>
-          {!wideT && icon ? <span style={{ display: "inline-flex", marginRight: 4, verticalAlign: "-2px" }}>{icon}</span> : null}
+          {!W.type && icon ? <span style={{ display: "inline-flex", marginRight: 4, verticalAlign: "-2px" }}>{icon}</span> : null}
           <span style={{ fontSize: wideT ? 14 : 13, fontWeight: 700, color: C.text, marginRight: 8 }}>{name}</span>
           {classicMark && r.classic || done || saved ? <span style={{ display: "inline-flex", gap: 4, verticalAlign: "1px" }}>{marks}</span> : null}
           {areaName ? <div style={{ fontSize: 11, color: C.textMuted }}>{areaName}</div> : null}
         </div>
-        <span style={{ width: W.stars, flexShrink: 0, color: C.amber, fontWeight: 700, fontSize: wideT ? 12 : 11, whiteSpace: "nowrap" }}>{stars ? "★".repeat(stars) : ""}</span>
-        {wideT ? <span style={{ width: W.type, flexShrink: 0, fontSize: 12, color: C.textSub, overflowWrap: "anywhere" }}>{r.discipline ? (DL[r.discipline] || r.discipline) : ""}</span> : null}
+        {W.stars ? <span style={{ width: W.stars, flexShrink: 0, color: C.amber, fontWeight: 700, fontSize: 12, whiteSpace: "nowrap" }}>{stars ? "★".repeat(stars) : ""}</span> : null}
+        {W.type ? <span style={{ width: W.type, flexShrink: 0, fontSize: 12, color: C.textSub, overflowWrap: "anywhere" }}>{r.discipline ? (DL[r.discipline] || r.discipline) : ""}</span> : null}
         <span style={{ ...fig, width: W.pitch }}>{pitches ? r.pitches : ""}</span>
         <span style={{ ...fig, width: W.len }}>{length || ""}</span>
       </div>

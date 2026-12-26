@@ -24,7 +24,7 @@ export interface AlertsSectionProps {
 type AlertsSectionAlert = ReturnType<typeof normAlerts>[number];
 export default function AlertsSection({ day, dayLabel, nav, alerts, fc, onRetry }: AlertsSectionProps) {
   const list = alerts && alerts.data && !alerts.data.outside ? alertsForDay(normAlerts(alerts.data), day.date, fc) : [];
-  return <div style={{...(BOX),border:"none",boxShadow:"none"}}>
+  return <div style={BOX}>
     <DayHead title="WEATHER ALERTS" dayLabel={dayLabel} nav={nav} />
     <ListState C={C} loading={!alerts} loadingLabel="Loading weather alerts…" failed={!!alerts && !!alerts.error} whenFailed="Couldn’t load weather alerts, so they are not measured. This is not a report of none." onRetry={onRetry} retryStyle={RETRY} empty={!!alerts && !alerts.error && !!alerts.data.outside} whenEmpty={<div style={MUTED}>Weather alerts are only checked for places in the United States. Nothing was checked for this route.</div>}>{() => !list.length ? <div style={MUTED}>{"No weather alert is in effect for this area " + (dayLabel === "Today" ? "today" : "on " + dayLabel) + "."}</div>
       : <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>{list.map(function (a: AlertsSectionAlert, i: number) {

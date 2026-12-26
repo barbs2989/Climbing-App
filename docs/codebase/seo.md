@@ -93,6 +93,27 @@ the pages of the sites that turn up for peak, route and crag searches.
   sub-folder, and the address is not ours to keep. GitHub Pages allows 1 GB a site; the area pages
   are about 200 MB.
 
+## The copy check on area descriptions (2026-12-26)
+
+The owner's note also asked that no description is copied from a web page. What was measured:
+
+- 24,642 areas have a description. 19,280 came out of research batches whose sources were checked
+  when they were written (a sample of 374 re-checked: 1 shared run, reworded). 5,362 had no batch
+  file behind them (Washington 2,438, Colorado 2,472, Arizona 383, the rest scattered).
+- `scripts/oneoff/area-blurb-source-audit.mjs` took the 3,357 of those with 20 or more words, found
+  the page each most plausibly followed, and compared them with `scripts/lib/source-overlap.mjs`
+  (a shared run of 8 words is a copy). 2,951 had a page to compare; **406 had none and are not
+  counted as clean**. 34 shared a run of prose, 9 shared only a run of names and numbers (exempt:
+  a list of names cannot be reworded) and 1 shared three or more 6-word runs.
+- A separate read by hand of 109 found 12 copied and 21 that followed a page sentence by sentence
+  without sharing 8 words, which the mechanical check cannot see.
+- All of them were rewritten in our own words, keeping the facts: `audits/area-pages/copy-reword/`
+  (`r01` 34 descriptions, `r02` 32), checked by `validate.mjs` there against the same pages, and
+  written with `audits/area-pages/filler-cleanup/apply.mjs --dir audits/area-pages/copy-reword`.
+
+What this does not prove: the 2,005 shorter descriptions (under 20 words) were not compared, and a description that paraphrases a page closely without
+an 8-word run is only caught by reading it.
+
 ## Still owed
 
 **Only the owner can do these (accounts):**

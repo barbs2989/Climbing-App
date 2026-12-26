@@ -9,8 +9,10 @@ import { fileURLToPath } from "node:url";
 import { runDataJob } from "../../../scripts/lib/data-job.mjs";
 import { requireServiceKey, selectAllIn } from "../../../scripts/lib/supabase-env.mjs";
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const files = process.argv.slice(2).filter((a) => /^c\d+$/.test(a));
+// --dir <folder> reads another folder laid out the same way (in/ and out/), e.g. ../copy-reword.
+const dirArg = process.argv.indexOf("--dir");
+const here = dirArg >= 0 ? path.resolve(process.argv[dirArg + 1]) : path.dirname(fileURLToPath(import.meta.url));
+const files = process.argv.slice(2).filter((a) => /^[a-z]\d+$/.test(a));
 const plan = [];
 for (const c of files) {
   const inp = JSON.parse(fs.readFileSync(path.join(here, "in", c + ".json"), "utf8"));
@@ -21,4 +23,4 @@ const live = new Map((await selectAllIn("areas", "id,name,blurb", "id", plan.map
 const ok = [], drifted = [], done = [];
 for (const p of plan) { const r = live.get(p.id); if (r && r.blurb === p.set.blurb) done.push(p.id); else if (r && r.blurb === p.expect.blurb && r.name === p.expect.name) ok.push(p); else drifted.push(p.id); }
 console.log(`${files.join(" ")}: ${plan.length} planned, ${done.length} already written, ${drifted.length} changed since the input was built (left alone)${drifted.length ? ": " + drifted.join(", ") : ""}`);
-if (ok.length) await runDataJob({ job: `area-filler-cleanup-${files[0]}-${files[files.length - 1]}`, table: "areas", plan: ok });
+if (ok.length) await runDataJob({ job: `area-${path.basename(here)}-${files[0]}-${files[files.length - 1]}`, table: "areas", plan: ok });

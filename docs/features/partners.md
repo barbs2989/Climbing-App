@@ -99,7 +99,7 @@
   *Remove listing* and *Add dates or climbing types*, which opens My listed areas preset to that place),
   **By Route** (internal `route`; a crag route redirects to its area), **Everyone** (internal `anyone`). By Route can pick from a search, your saved objectives,
   recently opened routes (the 3 newest; up to 2 more behind a "Show N more" toggle), crew routes, or a country > state > crag drill-down.
-- **Saved vs listed, said where you tap** (owner 2026-11-14): Save area is private (`saved_areas`, owner-only): it adds the place to YOUR partner searches (*My climbs & areas*) but never lists you; a listing (`partner_areas`) is what other climbers see. The area page's Partners here card says so in one line under its *List me here* button (*Saving an area doesn’t list you — it only adds the place to your own partner searches*, owner 2026-12-17: the old *Saving the area is separate* read as if saving had nothing to do with partners), and the signed-in Save toast reads *Saved — only you see it, in Logbook › Saved* (`src/components/PartnersHereCard.tsx`, `toggleBookmark` in `ClimbMatch.jsx`).
+- **Saved vs listed, said where you tap** (owner 2026-11-14): Save area is private (`saved_areas`, owner-only): it adds the place to YOUR partner searches (*My climbs & areas*) but never lists you; a listing (`partner_areas`) is what other climbers see. The area page's Partners here card says so in one line under its *List me here* button (*Saving an area doesn’t list you — it only adds the place to your own partner searches*, owner 2026-12-17: the old *Saving the area is separate* read as if saving had nothing to do with partners), and Save itself says nothing more than the button turning to Saved (its toast went on 2026-12-26; unsaving a place you are still listed at does say so) (`src/components/PartnersHereCard.tsx`, `toggleBookmark` in `ClimbMatch.jsx`).
 - **Skills for the discipline you pick** (owner, 2026-12-24, from a mockup): with a discipline chosen, each climber's card has a
   *Trad skills · self-reported* block (`src/components/DisciplineSkills.tsx`) showing up to three of the skills saved on their
   profile, and *+N more* opens the rest. Which skills belong to which discipline, and in what order, is `DISCIPLINE_SKILLS` in
@@ -116,6 +116,19 @@
   `skillNeedFor` in `lib/disciplineSkills.js` decides. A crag route's search is its crag, so `RoutePartnersTab` hands the route along
   as `place.skillRoute`; the *Also climbing on* cards under it follow the same rule.
 - **Free this weekend, in Find partners** (owner, Gora audit 2026-10-28): your own *I'm free this weekend* switch sits in the You card (`freeWknd` / `onToggleFreeWknd` from App; `profiles.free_until`; the only place to set it since the Menu card's switch came out 2026-11-25), and climbers who switched it on lead the real list in their existing order, under a line saying how many (`data-free-weekend-count`). Chosen instead of an expiring "climbing today" post.
+- **Short cards with View more, and a stepper** (owner note 2026-12-25: "should we just show the top section of the card and
+  have a view more and a dropdown ... a better view of going from person to person or open crew to open crew"; built from a
+  mockup the owner saw): closed, a climber's card is its top section only (photo, name, level and years, Free this weekend,
+  the match %, the rope and its one sentence; with no sentence to show, one line of where they are listed or live), and an
+  open crew's card is the climb, the day, the *on your objectives* line, the faces already in and the spots-left pill.
+  **View more** (`src/components/FindCardMore.tsx`) opens the rest in place, unchanged: grades, facts, skills, bio, counts
+  and every button (Add friend, Full profile, Plan a session, Invite, Request to join). ONE card is open at a time across the
+  page. The open card's bar carries **Previous · 3 of 14 · Next**: Next closes this card, opens the one after it and brings
+  its top under the pinned bar, so the arrows land under the thumb again. Climbers step among climbers and crews among crews,
+  in the order the page draws them (it reads `[data-find-more]` from the page, so a list capped at ten steps through ten).
+  The same on Crews › Find, a climb's Find tab and name search, since they share the two cards. A walk script that taps a
+  button inside a card must tap that card's View more first; the one-off walks in `scripts/oneoff/` written before this
+  have not been updated.
 - **One list at a time, each with its own filters** (owner note 2026-12-25: "How do filters work when finding crews and
   partners are on the same page? ... Maybe there needs to be a better flow where they are either choosing to look for
   partners or other crews first?"). The audit found one filter row and one panel serving two lists with nothing saying

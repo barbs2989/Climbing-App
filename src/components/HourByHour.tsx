@@ -97,7 +97,7 @@ export default function HourByHour({ fc, day, dayLabel, nav, pt, floor, legs, sn
   const tv = TS.concat(WC).filter(num) as number[], wv = WS.concat(GS, FA).filter(num) as number[], prMax = Math.max.apply(null, PR.map(function (x: number | null) { return x || 0; }));
   // A dry day draws no empty rain chart: its one box joins the sky's. A one-hour day draws no chart: its boxes stand alone.
   const selIdx = idx.indexOf(cur), anyFa = FA.some(num), anyWc = WC.some(num);
-  return <div style={{...(BOX),background:"none",border:"none",borderRadius:0,boxShadow:"none",paddingLeft:0,paddingRight:0}}>
+  return <div style={BOX}>
     <DayHead title="HOUR BY HOUR" dayLabel={dayLabel} nav={nav} />
     <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>{kt.map(function (k, j) { return <span key={j} style={{ fontSize: 12, fontWeight: 700, color: C.text, background: C.surface, border: "1px solid " + k.tone + "99", borderRadius: 20, padding: "4px 12px", lineHeight: 1.3 }}>{k.label + " " + clockOf(fc, k.at) + (k.after || "")}</span>; })}</div>
     <div style={{ marginBottom: 8 }}><HourStepper index={idx.indexOf(cur)} count={idx.length} onPick={function (j: number) { setSel(idx[j]); }} label={function (j: number) { return clockHr(localHour(fc, idx[j])); }}>{idx.map(function (i: number) {

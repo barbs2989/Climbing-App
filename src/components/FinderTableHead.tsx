@@ -1,11 +1,12 @@
 import { TABLE_COLS } from "./RouteRow.tsx";
+import type { TableKind } from "./RouteRow.tsx";
 import type { CSSProperties } from "react";
 import type { C as Palette } from "../../ClimbMatchCore.jsx";
 
 export interface FinderTableHeadProps {
   C: typeof Palette;
-  /** The website's columns (it adds Type) or the phone's. */
-  wide: boolean;
+  /** Which of RouteRow's tables this heads: the phone's, the website's narrow column (`mid`) or its full one (`wide`, with Type). */
+  table: TableKind;
   /** The order the list is in now. */
   sortBy: string;
   /** Every order the finder offers for the picked types: a heading is a button only when its order is one of them. */
@@ -17,8 +18,8 @@ export interface FinderTableHeadProps {
    Project's finder). A heading whose order the finder offers is a button: a tap sorts by it, a second tap turns it round
    where both ways exist. The wall orders stay on the Sort button above. Widths come from RouteRow's TABLE_COLS. */
 const UP: Record<string, true> = { grade_asc: true, name: true, len_asc: true };
-export default function FinderTableHead({ C, wide, sortBy, choices, onSort }: FinderTableHeadProps) {
-  const W = TABLE_COLS[wide ? "wide" : "phone"];
+export default function FinderTableHead({ C, table, sortBy, choices, onSort }: FinderTableHeadProps) {
+  const W = TABLE_COLS[table];
   const cell = (label: string, keys: string[], width: number | null, right?: boolean) => {
     const can = keys.filter(k => choices.includes(k)), on = keys.includes(sortBy);
     const box: CSSProperties = { ...(width == null ? { flex: 1, minWidth: 0 } : { width, flexShrink: 0 }), textAlign: right ? "right" : "left", fontSize: 10, fontWeight: 700, letterSpacing: 0.4, textTransform: "uppercase", color: on ? C.text : C.label, whiteSpace: "nowrap" };
@@ -30,9 +31,10 @@ export default function FinderTableHead({ C, wide, sortBy, choices, onSort }: Fi
     <div style={{ display: "flex", alignItems: "center", gap: W.gap, padding: "4px 2px 0", borderBottom: "1px solid " + C.border, minHeight: 44, boxSizing: "border-box" }}>
       {cell("Grade", ["grade_asc", "grade_desc"], W.grade)}
       {cell("Climb", ["name", "name_desc"], null)}
-      {cell("Stars", ["stars_desc"], W.stars)}
-      {wide ? cell("Type", [], W.type) : null}
-      {cell(wide ? "Pitches" : "Pitch", ["pitches_desc"], W.pitch, true)}
+      {/* A column a table does not draw (width 0) has no heading: the phone's stars sit under the grade, and Most starred is on the Sort menu. */}
+      {W.stars ? cell("Stars", ["stars_desc"], W.stars) : null}
+      {W.type ? cell("Type", [], W.type) : null}
+      {cell(table === "phone" ? "Pitch" : "Pitches", ["pitches_desc"], W.pitch, true)}
       {cell("Length", ["len_desc", "len_asc"], W.len, true)}
     </div>
   );
