@@ -7,6 +7,7 @@ import { C, CRAG_CATS, catOf, trailheadPoint, uElev, wpIs, wpPlaced } from "../C
 import TrailDrawMap, { fmtTrailLen, trailLenM } from "./TrailDrawMap.jsx";
 import { POP_BACK } from "./popupChrome.js";
 import { MIN_RECORDED_PTS } from "./track";
+import { knotHead } from "./accents.js";
 
 /* DRAW AN APPROACH (desktop website, owner 2026-10-22): click points on the map from the trailhead
    (or a crag's parking) toward the climb, see the line's length and the height it gains and loses,
@@ -87,7 +88,7 @@ export default function DrawRouteView({ route, mtn, onClose, onSuggest }) {
   return createPortal(<PopupFrame C={C} kind="page" z={1100} role="dialog" aria-modal="true" aria-label="Draw the approach">
     <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12, zIndex: 1100 }}>
       <button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button>
-      <div style={{ fontSize: 16, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{"Draw the approach · " + route.name}</div>
+      <div style={{ fontSize: 16, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere", ...knotHead(C.brand) }}>{"Draw the approach · " + route.name}</div>
     </div>
     <div style={{ padding: "16px 16px 40px", color: C.text }}>
       <p style={{ fontSize: 13, color: C.textSub, lineHeight: 1.5, margin: "0 0 12px" }}>{crag ? "Click along the way in, from where you park to the base of the crag. Download it as GPX, or suggest it as this crag’s trail." : "Click along the way in, from the trailhead toward the climb. Download it as GPX to plan with or load on your watch."}</p>

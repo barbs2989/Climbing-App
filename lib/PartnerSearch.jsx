@@ -38,6 +38,7 @@ import PickedPlaceChip from "../src/components/PickedPlaceChip.tsx";
 import EmptyDrawing from "../src/components/EmptyDrawing.tsx";
 import Chevron from "../src/components/Chevron.tsx";
 import LoadingRows from "../src/components/LoadingRows.tsx";
+import { scrollBelowPinned } from "./pinnedTop.js";
 import FindViewSwitch from "../src/components/FindViewSwitch.tsx";
 import YourPlacesPage from "../src/components/YourPlacesPage.tsx";
 
@@ -320,7 +321,7 @@ const _blockedIds=new Set(((blocked||[]).map(function(b){return String(b&&b.id);
   const _vKey=[mode,selectedRoute||"",peakPick?peakPick.id:"",_searchAreaId||"",_minePickIds.join(",")].join("|");const _vAuto=useRef({key:null,frozen:false,first:true});
   useEffect(function(){if(_vAuto.current.first){_vAuto.current.first=false;return;}_vAuto.current.frozen=true;},[discF,_nearBy,nearMi,crewF]);
   useEffect(function(){if(viewTouched||crewN==null)return;if(_vAuto.current.key!==_vKey){_vAuto.current.key=_vKey;_vAuto.current.frozen=false;}if(_vAuto.current.frozen)return;setFindView(crewN>0?"crews":"climbers");},[_vKey,crewN,viewTouched]);
-  useEffect(function(){if(!crewsFocus)return;setFindView("crews");setViewTouched(true);},[crewsFocus]);
+  useEffect(function(){if(!crewsFocus)return;setFindView("crews");setViewTouched(true);/* ...and brought into view, as the jump bar did: the switch sits a screen down, under Search by and the You card (live test 2026-12-25). */var t=setTimeout(function(){scrollBelowPinned(document.querySelector("[data-cm-find-view]"),{gap:8});},700);return function(){clearTimeout(t);};},[crewsFocus]);
   var _resTitle=mode==="mine"?"Climbers who climb where you do":mode==="friends"?"Your friends":mode==="area"?(_searchAreaId?"Climbers in "+(areaName||(areaState?"this state":"this area")):"Pick a place to search"):mode==="peak"?(peakPick?"Climbers on "+peakPick.name:"Climbers on a peak"):mode==="route"?(selClimb?"Climbers who want "+selClimb.name:"Climbers who want a climb"):"All climbers";
   /* THE FIVE JOIN A CREW OFFERS (owner 2026-11-24), in its order and words, so the two screens ask one question one way: My climbs & areas (listed + saved areas + objectives, one list), By Route, By Peak, By Area, and Everyone in place of Any Crew. */var _modes=[["mine","My climbs & areas"],...(USE_DB&&DB_UID?[["friends","Friends"]]:[]),["route","By Route"],...(USE_DB&&DB_UID?[["peak","By Peak"]]:[]),["area","By Area"],["anyone","Everyone"]];
   /* ONE SEARCH (owner 2026-12-02, PR 2 of the Crews redesign): the plan is the unit, so the place picked here finds OPEN CREWS first, then climbers, then offers to start a crew. The crew list is CrewFinder in its embedded mode, handed this search's choice, place, discipline and distance; its own filters sit in the Filters panel under Crews. It stands down in invite mode (you are filling your own crew) and in By Area until a place is picked. */

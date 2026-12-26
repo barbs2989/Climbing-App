@@ -7,6 +7,7 @@ import { C, FALLBACK_COVER, onImgErr, pubFirst } from "../../ClimbMatchCore.jsx"
 import { POP_CLOSE } from "../../lib/popupChrome.js";
 import Av from "./Av.tsx";
 import { withProtection } from "../../lib/grade";
+import { knotHead } from "../../lib/accents.js";
 
 /** The climber being invited: `pubFirst` names them the way they asked (first name, or @username). */
 export type InviteeClimber = Pick<Climber, "name" | "username" | "showName" | "avatar" | "online">;
@@ -40,7 +41,7 @@ export default function CrewInviteModal({climber,climbers,route,onClose,onSend}:
       <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:12}}>
         {many?null:<Av src={c.avatar} size={46} online={c.online}/>}
         <div style={{flex:1,minWidth:0}}>
-          <div style={{fontSize:16,fontWeight:700}}>{many?"Invite "+many.length+" climbers to your crew":"Invite "+first+" to your crew"}</div>
+          <div style={{fontSize:16,fontWeight:700,...knotHead(C.brand)}}>{many?"Invite "+many.length+" climbers to your crew":"Invite "+first+" to your crew"}</div>
           <div style={{fontSize:12,color:C.textMuted,marginTop:1,overflowWrap:"anywhere"}}>{many?nameList:"They join the trip for this objective"}</div>
         </div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>✕</button>

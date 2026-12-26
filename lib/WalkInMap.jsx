@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { C, WpIcon, wpColor, wpDivIcon, wpInk } from "../ClimbMatchCore.jsx";
 import { loadLeaflet, applyBaseLayer, BaseLayerToggle, LocateButton, useFollowMe, useOverlays } from "./mapKit";
 import { FULL_PAD, POP_CLOSE, POP_CLOSE_MEDIA } from "./popupChrome.js";
+import { knotHead } from "./accents.js";
 
 // A small map of a crag's walk in (0397): the line over the parking pin and the crag pin. It OPENS ON STREET (owner note, 2026-12-25: "Default view should always be street view"): the
 // drive and the lot are what a climber reads first; Topo, which draws the mapped footpaths, is one tap away. `layer` picks another opening layer (the owner's trail queue: "topo"). Used on the crag's own page (Getting there) and in
@@ -99,7 +100,7 @@ export default function WalkInMap({ pts, park, crag, center = null, height = 200
   if (fullscreen) {
     return createPortal(<div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title || "Map"} onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); exitFullscreen(); } }} style={{ position: "fixed", inset: 0, zIndex: 9700, background: C.bg, padding: FULL_PAD, display: "flex", flexDirection: "column", boxSizing: "border-box", overscrollBehavior: "contain", outline: "none" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 8 }}>
-        <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere" }}>{title || "Map"}</span>
+        <span style={{ fontSize: 14, fontWeight: 700, color: C.text, minWidth: 0, overflowWrap: "anywhere", ...knotHead(C.brand) }}>{title || "Map"}</span>
         <button type="button" onClick={exitFullscreen} aria-label="Close full-screen map" style={POP_CLOSE}>✕</button>
       </div>
       <div style={{ position: "relative", flex: "1 1 auto", display: "flex", flexDirection: "column", minHeight: 0 }}>{mapDiv}{layers}{locateBtn}{failEl}</div>

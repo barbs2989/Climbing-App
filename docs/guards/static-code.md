@@ -1285,6 +1285,21 @@ Part of the guard notes — see [README.md](README.md) for the full index.
     `node scripts/check-design-scales.mjs --write-allowed`.
   - **Built with a parser** (`@babel/parser`), because the app's lines are thousands of characters long
     and a regex cannot tell a `<text>` element's `fontSize` from a `<div>`'s. Static, in `npm run build`.
+- **`check:page-title-dot`** asserts that **every page and popup names itself at its top left with the orange knot**
+  (owner, 2026-12-25: "settings page has the text on the top left with the orange dot. Can we add that to every page
+  possible? Put it right of the back button if there is a back button. Don't have it on route pages or area pages").
+  Static, in `npm run build`.
+  - **What fails**: the phone top bar's name (`data-cm-page-head` in `ClimbMatch.jsx`), `findPageTitle` in
+    `lib/pageBack.js`, the quiet `ScreenHero` title's `data-cm-bar-title`, or the website heading's knot in `wideCss`
+    going missing; a file that draws a `<PopupFrame>` with neither `knotHead(` nor `knotMark(`; a stale `NO_TITLE` entry.
+  - **Allowed on purpose** (`NO_TITLE`, each with its reason): a popup with no title to mark (the comment menu).
+    Not marked and not listed, because the file wears a knot elsewhere or draws no PopupFrame: photo and topo viewers,
+    the Menu (its header is the wordmark), a climber's profile and the chats (a name beside a photo), the fire map
+    (its fire icon is the mark), the trip report (the climb's name over a photo), and the centred titles (delete
+    account, password reset, onboarding's step label).
+  - **Cannot see**: WHICH title in a file wears the knot (a file with two popups passes on one), a popup drawn as a
+    bare `role="dialog"`, or whether a new in-column screen states a name for the bar: that one shows as an empty
+    bar beside Back on a phone.
 - **`check:no-left-stripes`** asserts that **no box wears a thick coloured line down its left side**
   (owner, 2026-11-25: "I don't like the thick line on the left side of boxes. Remove all of those and
   find something more unique"). 82 stripes in 50 files (31 heading bars, 2 bar spans, 13 callout cards,

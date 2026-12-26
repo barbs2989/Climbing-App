@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { C } from "../../ClimbMatchCore.jsx";
 import { POP_BACK, POP_REMOVE } from "../../lib/popupChrome.js";
 import EmptyState from "./EmptyState.tsx";
+import { knotHead } from "../../lib/accents.js";
 
 type ListPageOption = readonly [string, string];
 interface ListPagePick { value: string; onChange: (v: string) => void; options: ReadonlyArray<ListPageOption>; label: string }
@@ -32,7 +33,7 @@ export default function ListPage({ title, onClose, zIndex = 9500, search, sort, 
   return createPortal(<PopupFrame C={C} kind="column" z={zIndex} role="dialog" aria-modal="true" aria-label={title}>
     <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
       <button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button>
-      <div style={{ fontSize: 16, fontWeight: 800, color: C.text, flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{title}</div>
+      <div style={{ fontSize: 16, fontWeight: 800, color: C.text, flex: 1, minWidth: 0, overflowWrap: "anywhere", ...knotHead(C.brand) }}>{title}</div>
     </div>
     <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", padding: "16px 16px 40px" }}>
       {search ? <div style={{ position: "relative", marginBottom: 8 }}>

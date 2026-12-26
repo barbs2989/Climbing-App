@@ -11,6 +11,7 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { POP_CLOSE } from "./popupChrome.js";
 import { BTN, INPUT, SOLID_FILL, SOLID_LEDGE } from "./buttonStyles.js";
+import { knotHead } from "./accents.js";
 
 const MIN = 10, MAX = 400, MAX_PLACE = 120;
 
@@ -44,7 +45,7 @@ export default function AreaWrongSpot({ area, route = null, C, onClose, onSubmit
   return createPortal(<PopupFrame C={C} kind="card" z={100000} padding="72px 12px 32px" role="dialog" aria-modal="true" aria-label={"Wrong place? " + name}>
     <div style={{ background: C.surface, borderRadius: 16, width: "100%", maxWidth: 460, border: "1px solid " + C.border, maxHeight: "92vh", display: "flex", flexDirection: "column", overflowY: "auto", overscrollBehavior: "contain" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}>
-        <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{sent ? "Thanks — sent" : "Wrong place?"}</div>
+        <div style={{ fontSize: 16, fontWeight: 700, color: C.text, ...knotHead(C.brand) }}>{sent ? "Thanks — sent" : "Wrong place?"}</div>
         <button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button>
       </div>
       {sent ? <div style={{ padding: 16 }}>
