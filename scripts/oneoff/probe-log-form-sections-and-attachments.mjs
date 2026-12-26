@@ -55,7 +55,8 @@ const other = [];                 // every write to anything else: { tbl, m, bod
 const PNG = (() => { const W = 64, H = 48, raw = Buffer.alloc((W * 3 + 1) * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const o = y * (W * 3 + 1) + 1 + x * 3; raw[o] = 40 + x * 3; raw[o + 1] = 90 + y * 2; raw[o + 2] = 160; } const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; }); const crc = (b) => { let c = 0xffffffff; for (const v of b) c = crcT[(c ^ v) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }; const chunk = (t, d) => { const len = Buffer.alloc(4); len.writeUInt32BE(d.length); const td = Buffer.concat([Buffer.from(t), d]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([len, td, c]); }; const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(W, 0); ihdr.writeUInt32BE(H, 4); ihdr[8] = 8; ihdr[9] = 2; return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", ihdr), chunk("IDAT", zlib.deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]); })();
 const GPX = `<?xml version="1.0"?><gpx version="1.1" creator="probe"><wpt lat="48.7400" lon="-121.8300"><name>High camp</name></wpt><trk><name>t</name><trkseg>` + Array.from({ length: 40 }, (_, k) => `<trkpt lat="${(48.72 + k * 0.001).toFixed(5)}" lon="${(-121.85 + k * 0.001).toFixed(5)}"><ele>${1500 + k * 30}</ele><time>2026-07-04T${String(4 + Math.floor(k / 6)).padStart(2, "0")}:${String((k % 6) * 10).padStart(2, "0")}:00Z</time></trkpt>`).join("") + `</trkseg></trk></gpx>`;
 const calls = [];                 // every write the app attempted: { m, id, body, at }
-const net_ = { slowInsertMs: 0, cutUpdates: false, cutInserts: false, loseReply: false };
+const net_ = { slowInsertMs: 0, cutUpdates: false, cutInserts: false, loseReply: false, cutTopo: false };
+const rpcs = [], TRACK_EDIT = "dddddddd-0000-4000-8000-000000000001";
 let seq = 1;
 const newId = () => "bbbbbbbb-0000-4000-8000-" + String(seq++).padStart(12, "0");
 
@@ -78,7 +79,7 @@ try {
     // decoded: supabase-js percent-encodes the parentheses of id=in.(…)
     const req = route.request(), m = req.method(); let url = req.url(); try { url = decodeURIComponent(url); } catch { /* keep the raw url */ }
     if (/\/auth\/v1\/user/.test(url)) return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(SESSION.user) });
-    if (/\/storage\/v1\/object\//.test(url)) { if (m === "POST" || m === "PUT") { other.push({ tbl: "storage", m, url }); return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ Key: "topo-photos/x", Id: newId() }) }); } return route.fulfill({ status: 200, contentType: "image/png", body: PNG }); }
+    if (/\/storage\/v1\/object\//.test(url)) { if ((m === "POST" || m === "PUT") && net_.cutTopo) return route.abort("internetdisconnected"); if (m === "POST" || m === "PUT") { other.push({ tbl: "storage", m, url }); return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ Key: "topo-photos/x", Id: newId() }) }); } return route.fulfill({ status: 200, contentType: "image/png", body: PNG }); }
     if (!/\/rest\/v1\//.test(url)) return route.abort();
     const wantsOne = /vnd\.pgrst\.object/.test(req.headers().accept || "");
     const send = (rows, status = 200) => {
@@ -89,6 +90,9 @@ try {
     const idEq = (url.match(/[?&]id=eq\.([^&]+)/) || [])[1];
     // the caller's own profile is read through an RPC (owner-only columns, 0434)
     if (/\/rest\/v1\/rpc\/my_profile/.test(url)) return send([PROFILE]);
+    if (/\/rest\/v1\/rpc\/withdraw_my_field_edit/.test(url)) { rpcs.push(req.postDataJSON()); return route.fulfill({ status: 200, contentType: "application/json", body: "true" }); }
+    // the climber's own waiting map-line edit: the one the log's track was sent as
+    if (tbl === "contributions" && m === "GET" && /field=eq\.gpxPts/.test(url) && /status=eq\.pending/.test(url)) return send(other.filter((o) => o.tbl === "contributions" && o.m === "POST").map((o) => (Array.isArray(o.body) ? o.body[0] : o.body)).filter((b) => b.field === "gpxPts").map((b) => ({ id: TRACK_EDIT, value: b.value })));
     if (/\/rest\/v1\/rpc\//.test(url)) return route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
     if (tbl === "routes" && (m === "GET" || m === "HEAD")) {
       const inList = (url.match(/[?&]id=in\.\(([^)]*)\)/) || [])[1];
@@ -263,7 +267,32 @@ try {
   await page.click(editBtn).catch(() => {});
   await page.waitForSelector(DLG, { timeout: 30000 }).catch(() => {});
   must(!!(await page.$(DLG)), "Edit opened the log form on that log");
-  await tap("Done", DLG); await sleep(600);
+
+  // ── F. the track taken off the log, and a topo photo added with no signal ──
+  console.log("\nF. a track taken off the log, and a topo photo added with no signal");
+  must(await openSec("Photos and track"), "opened Photos and track on the saved log");
+  must(await tap("Remove GPS track", DLG), "took the track off the log");
+  await page.setInputFiles(topoIn, { name: "wall2.png", mimeType: "image/png", buffer: PNG });
+  await page.waitForFunction(() => [...document.querySelectorAll("button")].some((b) => (b.textContent || "").trim() === "Use photo without a line"), null, { timeout: 60000 }).catch(() => {});
+  await tap("Use photo without a line"); await sleep(800);
+  net_.cutTopo = true;
+  const toposBefore = other.filter((o) => o.tbl === "topos" && o.m === "POST").length;
+  must(await tap("Done", DLG), "pressed Done with no way through for the photo");
+  must(await until(() => rpcs.some((r) => r && r.p_id === TRACK_EDIT)), `the track's waiting edit was taken back (${JSON.stringify(rpcs).slice(0, 120)})`);
+  const said = async (re) => page.waitForFunction((src) => [...document.querySelectorAll('[role="status"],[role="alert"]')].some((x) => new RegExp(src).test(x.textContent || "")), re.source, { timeout: 20000 }).then(() => true, () => false);
+  const seenToasts = []; const watch = setInterval(() => { page.evaluate(() => [...document.querySelectorAll('[role="status"],[role="alert"]')].map((x) => (x.textContent || "").trim()).filter(Boolean)).then((t) => t.forEach((x) => { if (!seenToasts.includes(x)) seenToasts.push(x); }), () => {}); }, 150);
+  const keptSaid = await said(/topo photo is kept on this device/); clearInterval(watch);
+  must(keptSaid, "the climber is told the topo photo is kept on this device" + (keptSaid ? "" : " — said instead: " + seenToasts.map((x) => x.slice(0, 110)).join(" || ")));
+  must(other.filter((o) => o.tbl === "topos" && o.m === "POST").length === toposBefore, "nothing was filed while there was no way through");
+  const keptN = () => page.evaluate(() => new Promise((res) => { const r = indexedDB.open("climbmatch-unsent-topos"); r.onsuccess = () => { try { const q = r.result.transaction("topos").objectStore("topos").getAll(); q.onsuccess = () => res(q.result.length); q.onerror = () => res(-1); } catch { res(-1); } }; r.onerror = () => res(-1); }));
+  must((await keptN()) === 1, "the photo is held on the device");
+  net_.cutTopo = false;
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  must(await until(() => other.filter((o) => o.tbl === "topos" && o.m === "POST").length === toposBefore + 1, 30000), "when the signal returned the topo photo was filed for the climb");
+  const sentTopo = other.filter((o) => o.tbl === "topos" && o.m === "POST").pop(), tb = sentTopo && (Array.isArray(sentTopo.body) ? sentTopo.body[0] : sentTopo.body);
+  must(!!(tb && tb.id && tb.route_id === "wa_mount_baker_coleman_deming"), "under the id it was kept with, so a second send cannot make a second photo");
+  must(await until(() => false, 1500) || (await keptN()) === 0, "and it is no longer held on the device");
+  must(await said(/topo photo kept on this device is now on its climb/), "the climber is told it is on the climb now");
 
   must(pageErrors.length === 0, `no uncaught page errors${pageErrors.length ? " — " + pageErrors[0] : ""}`);
   console.log(`\n  assertions: ${asserted}`);
@@ -272,4 +301,4 @@ try {
   if (server) server.kill();
 }
 if (bad) { console.error(`\n${bad} failure(s).`); process.exit(1); }
-console.log("\n  The log form opens each section at its top, lets a date be corrected, and stores a plan, a track, a photo and a topo.");
+console.log("\n  The log form opens each section at its top, lets a date be corrected, stores a plan, a track, a photo and a topo, takes a removed track back from review, and keeps a topo photo until there is signal.");
