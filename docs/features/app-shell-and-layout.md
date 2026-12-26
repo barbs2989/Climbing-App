@@ -398,6 +398,29 @@ now. Decorative diagonal gradients went with it (the profile avatar ring, the gr
 header are flat fills); the gradients left are fades and scrims that do a job. Empty-state lines are
 two plain sentences rather than one joined by a long dash.
 
+### The message at the top of the screen (the toast)
+
+One message at a time, at the top (`showToast` in `ClimbMatch.jsx`; other files receive it as `showToast`,
+`notify`, `say`, `tell` or `onToast`, and `save()` raises its `done` and failure text through it). Since
+2026-12-26 (owner note: "Reduce the pop up ... figure out what should pop up and what shouldn't") **it pops up
+only when the screen cannot tell you on its own**:
+
+- **It pops up** when something failed or was refused, or a tap could do nothing yet (sign in first, the crew is
+  full, still loading); when it worked only part way (kept on this device until you sign in, saved but not your
+  zip code); when it went somewhere you cannot see (sent to another climber, sent for review, reported, copied,
+  downloaded); when it carries a consequence the screen does not show (the crew is disbanded for everyone,
+  banned so they cannot ask again, a vote that is 2 of 3, still listed for partners); and when it offers Undo.
+- **It does not pop up** when the control you tapped already shows the new state (a switch, Save, Kudos, a star
+  rating, RSVP, a day you picked, a hazard vote); when what you added, changed or removed is in front of you (a
+  photo, a list, a post, a plan, an event, group settings, a friend removed, a request you declined or
+  withdrew, a group you joined or left); when the app is already taking you there (a shared link opening, an
+  accepted invite opening its crew, signing out); or when the bell already says it (a crew invite waiting).
+- Kept on purpose though the screen shows the result: *Saving your profile…* then *Profile saved* (the editor
+  closes on the tap and the write is slow), *Logged — saved to your logbook* (the log form closes and nothing
+  else confirms it) and the two celebrations, Badge earned and Crew ready, which are rare.
+
+A new success message has to fit the first list. About 105 that did not were removed in that pass.
+
 ## 2. How it works
 `useWideScreen()` / `useFullWidth()` (in `lib/wideLayout.js`) are `matchMedia` hooks on `WIDE_MIN` (1024)
 and `FULL_MIN` (1280). `wideGeom(full)` computes every horizontal position of the shell as CSS lengths;
