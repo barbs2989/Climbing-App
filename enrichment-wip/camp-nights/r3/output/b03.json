@@ -1,0 +1,478 @@
+[
+ {
+  "id": "wa_diamond_in_the_rough",
+  "camps": [
+   {
+    "name": "Bedal Campground, Mountain Loop Highway",
+    "nights": [
+     0
+    ],
+    "role": "route",
+    "why": "Road camp near the trailhead for the night before, so you can walk in early and reach the wall by evening. Access depends on the loop road being open."
+   },
+   {
+    "name": "Bivy at the base of Sloan's southwest face",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "Walk in the day before and sleep under the wall with running water near, so the pitches start fresh in the morning. Parties doing it in one long day skip it."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "Parties also do this wall in one long day, and the road campground on file as main is only the night before (night 0).",
+  "sources": [
+   "https://www.mountainproject.com/route/122891276/fire-on-the-mountain",
+   "https://waynewallace.wordpress.com/2018/08/02/fire-on-the-mountain-sloan-pk/",
+   "https://www.mountainproject.com/route/117637828/diamond-in-the-rough",
+   "https://www.mountainproject.com/area/117523878/sloan-peak"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "no page starts this route from the camp"
+ },
+ {
+  "id": "wa_fire_on_the_mountain",
+  "camps": [
+   {
+    "name": "Bedal Campground, Mountain Loop Highway",
+    "nights": [
+     0
+    ],
+    "role": "route",
+    "why": "Road camp near the trailhead for the night before, so you can walk in early and reach the wall by evening. Access depends on the loop road being open."
+   },
+   {
+    "name": "Bivy at the base of Sloan's southwest face",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "Walk in the day before and sleep under the wall with running water near, so the pitches start fresh in the morning. Parties doing it in one long day skip it."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "medium",
+  "plan_conflict": "Parties also do this wall in one long day, and the road campground on file as main is only the night before (night 0).",
+  "sources": [
+   "https://www.mountainproject.com/route/122891276/fire-on-the-mountain",
+   "https://waynewallace.wordpress.com/2018/08/02/fire-on-the-mountain-sloan-pk/"
+  ]
+ },
+ {
+  "id": "wa_northwest_buttress",
+  "camps": [
+   {
+    "name": "Bedal Campground, Mountain Loop Highway",
+    "nights": [
+     0
+    ],
+    "role": "route",
+    "why": "Road camp near the trailhead for the night before an early start. Access depends on the loop road being open."
+   },
+   {
+    "name": "Bivy at the base of Sloan's southwest face",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "A night low on the Bedal Creek side saves the brushy approach on climbing day. The buttress starts from the meadows under the west face."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "No page read places a party's night at the foot of this buttress; the known bivy spots described for it are up on the route itself.",
+  "sources": [
+   "https://www.mountainproject.com/route/119519445/northwest-buttress"
+  ]
+ },
+ {
+  "id": "wa_old_guard_peak_southwest_route",
+  "camps": [
+   {
+    "name": "Kool-Aid Lake",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "First night: tarn water and a manageable day over Cache Col with a full pack, before the glacier crossings and the Red Ledge."
+   },
+   {
+    "name": "Yang Yang Lakes",
+    "nights": [
+     2
+    ],
+    "role": "main",
+    "why": "Lakes in a bowl past the Red Ledge and the Spider-Formidable Col; stopping here leaves the Le Conte Glacier for a fresh morning."
+   },
+   {
+    "name": "White Rock Lakes",
+    "nights": [
+     3
+    ],
+    "role": "main",
+    "why": "Lake camp after Sentinel Pass and Old Guard, facing Dome Peak and the Dana Glacier; it sets up the next day's crossing."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Dana-Dome saddle camp",
+    "elev_ft": 7450,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     4
+    ],
+    "why": "High snow camp on the broad saddle, the closest of these to Dome Peak. Take it if you want that summit; it is colder and more exposed than the ridge below.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": ""
+   },
+   {
+    "name": "Itswoot Ridge camp",
+    "elev_ft": 6400,
+    "type": "camp",
+    "role": "route",
+    "nights": [
+     4
+    ],
+    "why": "Scenic heather ridge below the Dana Glacier, a gentler place to sleep than the saddle if you are skipping Dome Peak or content with a longer climb to it.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": ""
+   },
+   {
+    "name": "Cub Lake camp",
+    "elev_ft": 5340,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     5
+    ],
+    "why": "Lake basin just under the high country. A short day down from the saddle with water at hand, leaving the whole Bachelor Creek brush for the last day.",
+    "water": "Lake water.",
+    "capacity": "",
+    "permit": "",
+    "notes": ""
+   },
+   {
+    "name": "Bachelor Creek forest camp",
+    "elev_ft": 4460,
+    "type": "camp",
+    "role": "route",
+    "nights": [
+     5
+    ],
+    "why": "Lower forest site, the last one up Bachelor Creek. Push here to shorten the brushy walk out on the final day.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": ""
+   }
+  ],
+  "confidence": "high",
+  "plan_conflict": "Day 5 ends at Bachelor Meadow, but parties usually walk through it; they sleep at Cub Lake above or lower in the Bachelor Creek forest.",
+  "sources": [
+   "https://trailcatjim.com/ptarmigan-traverse-dome-peak-2021/",
+   "http://eileensadventures.com/2021/08/ptarmigan-traverse-9-days-in-the-north-cascades",
+   "https://stephabegg.com/?p=8961",
+   "https://rocknropenw.com/2025/07/25/ptarmigan-traverse/",
+   "https://anastasiaallison.com/2016/07/31/ptarmigan4-6/",
+   "https://turns-all-year.com/trip-reports/june-17-20-2004-ptarmigan-traverse",
+   "https://galenweld.com/blog/2025/7/18/trip-report-a-long-awaited-ptarmigan-traverse"
+  ]
+ },
+ {
+  "id": "wa_hozomeen_mountain_south_peak_southwest_route",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "West gully bivy above Hozomeen Lake",
+    "elev_ft": 4900,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     1,
+     2
+    ],
+    "why": "Rough sleeping spots among boulders on steep forest, beside the only handy water. It splits the long bushwhack from the climb and serves both nights.",
+    "water": "Stream in a small canyon just below the sites.",
+    "capacity": "",
+    "permit": "",
+    "notes": "Steep forest slope with little flat ground."
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": null,
+  "sources": [
+   "https://trailcatjim.com/hozomeen-mtn-south-peak-via-west-gully-south-face-west-ridge/"
+  ]
+ },
+ {
+  "id": "wa_hozomeen_mountain_west_face",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "Ridge camp north of Hozomeen",
+    "elev_ft": 6400,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1,
+     3
+    ],
+    "why": "High on the ridge north of the peak: end the long carry here, leave camp standing, and come back to it after descending the north side.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": ""
+   },
+   {
+    "name": "Bivy on the West Face",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     2
+    ],
+    "why": "A ledge high on the wall, taken when the light runs out. It is exposed and cold, so carry warm layers if you do not expect to top out in one day.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": "Location depends on how far the party climbs."
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "On night 3 a fast party may skip camp and walk straight out after the descent.",
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/north-hozomeen-west-face-zorro-face/",
+   "https://colinhaley.com/west-coast-mountains-mini-road-trip/",
+   "https://mountainflamingo.com/2018-06-23-24-hozomeen-mountain/"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "camp from a party on another side"
+ },
+ {
+  "id": "wa_bear_mountain_chilliwack_north_buttress",
+  "camps": [
+   {
+    "name": "Meadow basin below the northwest-ridge saddle",
+    "nights": [
+     2,
+     3
+    ],
+    "role": "main",
+    "why": "Meadow camp with snowmelt just under the saddle. The buttress starts and ends here, so it serves the night before the climb and the night after."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "US Cabin Camp, Chilliwack River",
+    "elev_ft": 2608,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1
+    ],
+    "why": "Designated valley camp that makes a solid first day over Hannegan Pass, leaving the river walk, the Bear Creek ford and the big climb for day two.",
+    "water": "",
+    "capacity": "",
+    "permit": "A national park backcountry permit is required for every overnight.",
+    "notes": ""
+   },
+   {
+    "name": "Copper Creek Camp",
+    "elev_ft": 3146,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     4
+    ],
+    "why": "A long walk back up the valley from the saddle that leaves a much shorter last day over Hannegan Pass to the car.",
+    "water": "Copper Creek runs beside the camp.",
+    "capacity": "",
+    "permit": "A national park backcountry permit is required for every overnight.",
+    "notes": ""
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "The plan camps near Brush Creek, where there is no designated park camp; US Cabin before it and Copper Creek farther back are the designated sites used here.",
+  "sources": [
+   "https://stephabegg.com/trip-reports/washington/bear-nf-buttress/",
+   "https://trailcatjim.com/middle-lakes-high-traverse-and-bear-mountain/",
+   "https://trailcatjim.com/bear-mountain-american-chilliwack-mountains/",
+   "https://www.nps.gov/noca/planyourvisit/copper-ridge-trail.htm",
+   "https://epqs.nationalmap.gov/v1/json?x=-121.48904&y=48.88086&units=Feet&wkid=4326"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "night 1 and exit night from parties on other routes; differs from the plan"
+ },
+ {
+  "id": "wa_direct_north_buttress",
+  "camps": [
+   {
+    "name": "Basin below the Bear Mountain saddle",
+    "nights": [
+     2,
+     4
+    ],
+    "role": "main",
+    "why": "Meadow basin with snowmelt under the saddle: the launch camp for the north side and the place to return to after topping out."
+   },
+   {
+    "name": "Hannegan Camp, below Hannegan Pass",
+    "nights": [],
+    "role": "route",
+    "why": "Only for a late start from the trailhead, as an extra short night that puts the pass behind you first thing."
+   },
+   {
+    "name": "Boundary Camp",
+    "nights": [],
+    "role": "route",
+    "why": "A small camp just over Hannegan Pass, useful for a shortened first or last day. It can book up on summer weekends."
+   },
+   {
+    "name": "US Cabin Camp, Chilliwack River",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "Designated valley camp that makes a solid first day over the pass and leaves the river walk, the Bear Creek ford and the climb to camp for day two."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Bivy on the North Buttress crest",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     3
+    ],
+    "why": "A small ledge on the narrow crest partway up the wall. Carry bivy gear and check snow patches for water, since there is no camp on the face.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": "Ledges are tiny; partners may have to sleep apart."
+   },
+   {
+    "name": "Copper Creek Camp",
+    "elev_ft": 3146,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     5
+    ],
+    "why": "A long walk back up the valley from the saddle that leaves a much shorter last day over Hannegan Pass to the car.",
+    "water": "Copper Creek runs beside the camp.",
+    "capacity": "",
+    "permit": "A national park backcountry permit is required for every overnight.",
+    "notes": ""
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "The plan camps near Brush Creek, where there is no designated park camp; US Cabin is the designated site used by a Bear Mountain party on the walk in.",
+  "sources": [
+   "https://www.mountainproject.com/area/112828230/bear-mountain",
+   "https://trailcatjim.com/middle-lakes-high-traverse-and-bear-mountain/",
+   "https://trailcatjim.com/bear-mountain-american-chilliwack-mountains/",
+   "https://americanalpineclub.org/publications/aaj/bear-mountains-forgotten-face/",
+   "https://americanalpineclub.org/publications/aaj/north-america-united-states-washington-cascade-mountains-bear-mountain-north-buttress-first-free-ascent/"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "night 1 and exit night from parties on other routes; differs from the plan"
+ },
+ {
+  "id": "wa_the_devils_club",
+  "camps": [
+   {
+    "name": "Perry Creek basin",
+    "nights": [
+     1,
+     2,
+     4,
+     5
+    ],
+    "role": "main",
+    "why": "Flat spots by the creek are what there is after the bushwhack; the tent stays near the foot of the face and you come back to it after the rappels."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Ledge at the base of the East Face headwall",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     3
+    ],
+    "why": "Small ledge above the lower slabs that puts you right under the headwall for the next morning. Carry only what a night on the wall needs.",
+    "water": "",
+    "capacity": "",
+    "permit": "",
+    "notes": ""
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "Nights 2 to 4 are supported, but no page read says where a party slept on the way down the drainage on night 5.",
+  "sources": [
+   "https://alpinist.com/climbing-notes/mox-peak-east-face-the-devils-club/",
+   "https://www.climbing.com/news/major-route-in-north-cascades/?scope=anon",
+   "https://americanalpineclub.org/publications/aaj/north-america-united-states-washington-southeast-max-peak-devils-club-to-top-of-east-face/",
+   "https://www.countryhighpoints.com/hard-mox-via-perry-creek/"
+  ]
+ },
+ {
+  "id": "wa_buckner_mountain_north_face",
+  "camps": [
+   {
+    "name": "Boston Basin high camp",
+    "nights": [],
+    "role": "route",
+    "why": "Sandy camp with water in the basin, for a late start or a party unsure of conditions. It leaves a long crossing before the face on climbing day."
+   },
+   {
+    "name": "Boston Glacier bivy",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "On the glacier about an hour from the face, so you start the ice early. It is bare and exposed; probe the platform before unroping."
+   },
+   {
+    "name": "Sahale–Boston col bivy",
+    "nights": [
+     1
+    ],
+    "role": "route",
+    "why": "Tiny perch on the col for a party that stops short of the glacier drop. Room is very limited, and the face is farther off in the morning."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Sahale Glacier Camp",
+    "elev_ft": 7686,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     2
+    ],
+    "why": "After the summit and the descent into Horseshoe Basin, climb to this camp for a short walk out. Parties too tired to reach it sleep in the upper basin.",
+    "water": "",
+    "capacity": "",
+    "permit": "A national park backcountry permit is required for every overnight.",
+    "notes": ""
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": "Some parties go out the same day after the face and use only one night.",
+  "sources": [
+   "https://www.mountainschool.com/content/main/mt-buckner-climb",
+   "https://www.jeffreyjhebert.com/adventures/north-face-on-mount-buckner",
+   "https://stephabegg.com/?p=8819",
+   "https://proguiding.com/blog/mount-buckner-north-face/"
+  ]
+ }
+]

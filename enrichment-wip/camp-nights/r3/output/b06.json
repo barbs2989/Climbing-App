@@ -1,0 +1,403 @@
+[
+ {
+  "id": "wa_bacon_peak_diobsud",
+  "camps": [
+   {
+    "name": "Upper Diobsud Lakes",
+    "nights": [
+     1,
+     2
+    ],
+    "role": "main",
+    "why": "Lake water and a natural stop at the end of the long traverse in; Bacon is climbed from here by its south side, and you can sleep here again after the summit."
+   },
+   {
+    "name": "Anderson Creek road end, Watson Lakes trailhead",
+    "nights": [],
+    "role": "route",
+    "why": "The road end only: somewhere to sleep before an early start, with the whole traverse to Diobsud Lakes still to do in the morning."
+   },
+   {
+    "name": "Lower Anderson Lake",
+    "nights": [],
+    "role": "route",
+    "why": "Sits right under the climbers' ridge path, so it suits a late start; the trip as planned walks past it on day 1."
+   },
+   {
+    "name": "Watson Lakes designated camps",
+    "nights": [],
+    "role": "route",
+    "why": "A short walk from the road with lake water and good sites; stop here if starting late, at the cost of a much longer push to the peak."
+   },
+   {
+    "name": "Northeast Bacon camp, above the glacier",
+    "nights": [],
+    "role": "route",
+    "why": "A higher camp nearer the summit for a shorter climbing day, on a longer carry across the massif; water can run out late in summer."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "Parties that camp at Diobsud Lakes are mostly traversing onward or move higher after the climb, so a second night back at the lakes follows the plan more than common practice.",
+  "sources": [
+   "https://trailcatjim.com/bacon-hagan-blum-traverse-bacon-peak-mount-blum/",
+   "https://www.nwhikers.net/forums/viewtopic.php?t=8001042",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=1168041"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "night 2 rests on our own plan"
+ },
+ {
+  "id": "wa_hagan_mountain_south",
+  "camps": [
+   {
+    "name": "South Hagan bench",
+    "nights": [
+     1,
+     2
+    ],
+    "role": "main",
+    "why": "Open benches on Hagan's south side, the closest sleep to the climb; the carry to reach it is long, and it sits above the lake water."
+   },
+   {
+    "name": "Hidden Lake, below the Blum-Hagan divide",
+    "nights": [],
+    "role": "route",
+    "why": "Reliable water in the saddle country between Hagan and Bacon; it sits well below the bench and adds climbing to reach the south slopes."
+   },
+   {
+    "name": "Sulphide Camp, end of the Baker River trail",
+    "nights": [],
+    "role": "route",
+    "why": "Built sites and a toilet at trail's end, but off the climbers' route; it suits a trail trip and adds a long bushwhack to Hagan."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "The plan camps on benches above Diobsud Lakes and climbs Hagan from there; parties were found camping on those benches, but none that climbed Hagan from that camp.",
+  "sources": [
+   "https://climberkyle.com/2020/09/05/watson-blum-high-route/",
+   "https://turns-all-year.com/trip-reports/watson-bacon-hagan-blum-traverse-solo",
+   "https://engineeredforadventure.com/watson-blum-traverse/",
+   "https://trailcatjim.com/bacon-hagan-blum-traverse-bacon-peak-mount-blum/"
+  ]
+ },
+ {
+  "id": "wa_mount_baker_cockscomb_ridge",
+  "camps": [
+   {
+    "name": "Hogsback Camp",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "The moraine camp beside the Coleman Glacier on the Heliotrope side, about 6,000 ft: the usual base here, with the Coleman and Roosevelt glaciers to cross at dawn."
+   },
+   {
+    "name": "Park Glacier camp near the Portals",
+    "nights": [],
+    "role": "route",
+    "why": "For parties coming from Artist Point by Ptarmigan Ridge to the east side of the mountain; it does not fit a start from the Heliotrope trailhead."
+   },
+   {
+    "name": "Camp Kiser, Ptarmigan Ridge",
+    "nights": [],
+    "role": "route",
+    "why": "A first night on the Ptarmigan Ridge approach from Artist Point, with the glaciers still ahead; not on the Heliotrope trail."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "medium",
+  "plan_conflict": "The camps on file list the Park Glacier camp as main, but the plan walks in from Heliotrope Ridge and sleeps on the Coleman side.",
+  "sources": [
+   "https://www.mountainproject.com/route/113499467/cockscomb-ridge",
+   "https://americanalpineclub.org/publications/aaj/north-america-united-states-washington-cascades-mount-baker-cockscomb-ridge/",
+   "https://www.summitpost.org/mount-baker/150195"
+  ]
+ },
+ {
+  "id": "wa_mount_baker_coleman_headwall",
+  "camps": [
+   {
+    "name": "Hogsback Camp, Heliotrope Ridge",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "The usual base for the headwall: moraine tent sites on the Heliotrope trail, lower than the snow camps, so allow for more glacier travel in the dark."
+   },
+   {
+    "name": "North Ridge glacier bivy, upper Coleman",
+    "nights": [],
+    "role": "route",
+    "why": "A snow camp near 6,800 ft that shortens the walk to the foot of the climb; fully exposed, and where it goes depends on that year's crevasses."
+   },
+   {
+    "name": "Kulshan Cabin site and Harrison Camp",
+    "nights": [],
+    "role": "route",
+    "why": "Lower, more sheltered ground for a late arrival or foul weather; it adds distance and height to an already long climbing day."
+   },
+   {
+    "name": "Upper Coleman Glacier snow camps, below the Black Buttes",
+    "nights": [],
+    "role": "route",
+    "why": "A high snow camp near 7,000 ft that cuts the climbing day, in exchange for a heavier carry and a fully exposed site."
+   },
+   {
+    "name": "Colfax-Grant saddle bivy",
+    "nights": [],
+    "role": "route",
+    "why": "A very exposed saddle near 9,000 ft, above the headwall's foot; it is not a staging camp for this climb, only a fallback if caught out on the way down."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "high",
+  "plan_conflict": "The plan stages near 6,700 ft, while the accounts found sleep at the Heliotrope camp near 6,000 ft or at the trailhead for a one-day push; the North Ridge bivy on file as a second main was made an option.",
+  "sources": [
+   "https://www.summitpost.org/coleman-headwall-and-aftermath/885528",
+   "https://gethighonaltitude.com/2017/08/01/mt-baker-coleman-headwall/",
+   "https://www.jeffreyjhebert.com/adventures/coleman-headwall-on-mount-baker",
+   "https://drdirtbag.com/2014/08/03/baker-coleman-headwall-ai-2-3/"
+  ]
+ },
+ {
+  "id": "wa_mount_shuksan_price_glacier",
+  "camps": [
+   {
+    "name": "Price Glacier Base Camp",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "Flat ground below the glacier with running water nearby, reached after the long brushy approach; it leaves the whole climb for the next morning."
+   },
+   {
+    "name": "Fisher Chimneys camps, White Salmon and above Winnie's Slide",
+    "nights": [
+     2
+    ],
+    "role": "main",
+    "why": "Set on the way down, so you can stop after the summit instead of pushing to the road; strong parties that descend quickly carry on past."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "Night 2 is the least settled: one party slept on the glacier after topping out, and another meant to camp above Winnie's Slide but went out the same day.",
+  "sources": [
+   "https://www.summitpost.org/price-glacier-mt-shuksan/542872",
+   "https://www.jeffreyjhebert.com/adventures/price-glacier-on-mount-shuksan",
+   "https://www.summitpost.org/price-glacier-mount-shuksan/758377"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "night 2 not placed by any account"
+ },
+ {
+  "id": "wa_blizzard_peak_standard",
+  "camps": [
+   {
+    "name": "Upper Frosty Basin Camp",
+    "nights": [
+     2,
+     3
+    ],
+    "role": "main",
+    "why": "A roomy trailside site near 6,100 ft with water close by, under the peak; the summit is a light-pack day from here."
+   },
+   {
+    "name": "Harts Pass and Meadows campgrounds",
+    "nights": [
+     0
+    ],
+    "role": "route",
+    "why": "Car camping the night before the walk in, a few minutes from the trailhead; it adds no distance toward the peak."
+   },
+   {
+    "name": "Windy Pass and the crest camps north of Harts Pass",
+    "nights": [],
+    "role": "route",
+    "why": "High crest camps early on the way in; stopping here makes the next day far longer, so it suits only a late start or an extra day."
+   },
+   {
+    "name": "Hopkins Lake and Castle Pass",
+    "nights": [],
+    "role": "route",
+    "why": "Camps near the pass where the route leaves the crest trail; use them to split the long second day, with water harder to find at the pass."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Holman Pass camp",
+    "elev_ft": 5133,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1,
+     4
+    ],
+    "why": "The forest camp at the pass splits the long walk on the crest trail, both going in and coming out; it has tent sites but no water.",
+    "water": "No water at the pass; carry it in.",
+    "capacity": "Several rustic tent sites in the trees.",
+    "permit": "",
+    "notes": "A common overnight stop on the crest trail. The next reliable spring going north is a couple of miles on."
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": null,
+  "sources": [
+   "https://trailcatjim.com/chuchuwanteen-loop-hike-2012/",
+   "https://pctwashington.com/descriptions/section_l2",
+   "https://www.onxmaps.com/backcountry/trails/hiking/us/washington/pacific-crest-trail-harts-pass-to-holman-pass-nyo65lo07z0v",
+   "https://pct.edwardarriola.net/day-172-harts-pass-to-holman-pass/",
+   "https://hikingtales.com/pct/pct-harts-pass-to-canada-august-2022/day-8-holman-pass-to-windy-pass/"
+  ]
+ },
+ {
+  "id": "wa_lost_peak_pasayten_scramble",
+  "camps": [
+   {
+    "name": "The Berk Creek junction and the Middle Fork Pasayten river camps",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "Flats beside the Middle Fork after the crossing of Robinson Pass: an easy first day with river water, leaving the high passes for the morning."
+   },
+   {
+    "name": "Dot Lake and the Butte Pass basins — the far end of the traverse for Lost Peak",
+    "nights": [
+     2
+    ],
+    "role": "main",
+    "why": "Water below Shellrock Pass on the near side of Butte Pass, so summit day starts close to Pass Butte and Lost Peak over slow, burned ground."
+   },
+   {
+    "name": "The high bench southwest of Shellrock Pass",
+    "nights": [],
+    "role": "route",
+    "why": "A high camp by Shellrock Pass that suits parties also climbing Carru and Lago; it is farther from Butte Pass for this summit."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Lake of the Woods",
+    "elev_ft": 6623,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     3
+    ],
+    "why": "A lake camp off the Monument Creek trail, reached after the summit traverse, that puts Pistol Pass first thing the next morning.",
+    "water": "Lake water.",
+    "capacity": "",
+    "permit": "",
+    "notes": "The lake sits a short way off the trail in thick forest and can be hard to find."
+   },
+   {
+    "name": "Eureka Falls camp",
+    "elev_ft": 2610,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     4
+    ],
+    "why": "A large site where Eureka Creek meets the Lost River, after the long drop from Pistol Pass; it leaves only a short walk out.",
+    "water": "Lost River and Eureka Creek.",
+    "capacity": "A large site.",
+    "permit": "",
+    "notes": "Eureka Creek has to be crossed on the way out, and the bridge has been missing."
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "The plan's camps for nights 3 and 4 were not on file, and some parties instead stay near Butte Pass and return the way they came.",
+  "sources": [
+   "https://trailcatjim.com/lost-peak-pass-butte-shellrock-pass-loop/",
+   "https://trailcatjim.com/monument-peak-via-south-ridge-lake-mtn-via-east-ridge/",
+   "https://mountainflamingo.com/2020-08-05-09-pasayten-peakbagging/",
+   "https://epqs.nationalmap.gov/v1/json?x=-120.4994826&y=48.7727395&units=Feet&wkid=4326",
+   "https://epqs.nationalmap.gov/v1/json?x=-120.4925&y=48.6994&units=Feet&wkid=4326",
+   "https://www.wikidata.org/wiki/Q49907004"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "two camp heights from assumed map points"
+ },
+ {
+  "id": "wa_chimney_peak_standard",
+  "camps": [
+   {
+    "name": "Pyrites Creek — where the Chimney Peak approach leaves the trail",
+    "nights": [
+     1,
+     2
+    ],
+    "role": "main",
+    "why": "Bear wires and several tent sites about eight miles in, where the off-trail climb begins. It spares the extra miles each way to the chalet and has no toilet."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "The plan sleeps both nights at the Enchanted Valley chalet, but the off-trail approach leaves from Pyrites Creek; no account of a party's nights on this route was found.",
+  "sources": [
+   "https://cascadeclimbers.com/forum/topic/95459-tr-burke-range-chimney-bi-c-watterson-crystal-east-fork-quinault-772014",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=652333"
+  ]
+ },
+ {
+  "id": "wa_chimney_peak_the_chimney",
+  "camps": [
+   {
+    "name": "Enchanted Valley Chalet (emergency shelter and camp area beneath the peak)",
+    "nights": [
+     1,
+     2
+    ],
+    "role": "main",
+    "why": "A permitted camp area on the valley floor beneath the south wall; summit day starts here, and the price is a long walk in from the road."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "No account was found of a party on this tower sleeping in Enchanted Valley or anywhere on this approach.",
+  "sources": [
+   "https://www.mountaineers.org/activities/trip-reports/backpack-enchanted-valley-2",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=652333"
+  ]
+ },
+ {
+  "id": "wa_mount_la_crosse_scramble",
+  "camps": [
+   {
+    "name": "Ten Mile Camp",
+    "nights": [
+     1,
+     4
+    ],
+    "role": "main",
+    "why": "Roomy riverside camp under big trees about ten miles in: a comfortable first night and an easy last one before the walk out."
+   },
+   {
+    "name": "Lake LaCrosse and Hart Lake — the base for Mount La Crosse and White Mountain",
+    "nights": [
+     2,
+     3
+    ],
+    "role": "main",
+    "why": "Lake camps above the valley for the summit day, with water and views; bears visit, so use a canister or hang food."
+   },
+   {
+    "name": "Five Mile Camp",
+    "nights": [],
+    "role": "route",
+    "why": "Closer to the trailhead; sleeping here shortens day 1 but lengthens day 2 and the climb into the basin."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "No summit account from the Duckabush side was found, so the camps for this plan could not be confirmed.",
+  "sources": [
+   "https://www.wta.org/go-hiking/trip-reports/tripreport-2005080306",
+   "https://j3.org/2017/09/exploring-mt-lacrosse/",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=1272633"
+  ]
+ }
+]

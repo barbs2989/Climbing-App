@@ -1,0 +1,501 @@
+[
+ {
+  "id": "wa_mount_triumph_west_route",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "Rocky knob camp south of Thornton Pass",
+    "elev_ft": 6100,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1,
+     2
+    ],
+    "why": "Ridge camp just short of the pass, so the summit day starts with the traverse to the west face. You sleep here both nights; the crest itself can be dry.",
+    "water": "Meltwater from snow patches about 100 ft below the knob late in the season.",
+    "capacity": "",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": ""
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": null,
+  "sources": [
+   "https://trailcatjim.com/mt-triumph-via-west-face-southeast-face/",
+   "https://www.nps.gov/noca/planyourvisit/permits.htm"
+  ]
+ },
+ {
+  "id": "wa_ghost_peak_south_route",
+  "camps": [
+   {
+    "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+    "nights": [
+     2,
+     5
+    ],
+    "role": "main",
+    "why": "Last trail camp under the pass. Sleep here before going up to the glaciers and again on the way out; carry hard-sided food storage, as animals are busy here."
+   },
+   {
+    "name": "Luna Cirque high camp (near Lousy Lake)",
+    "nights": [],
+    "role": "route",
+    "why": "Belongs to the Ross Lake side of the range. A party walking in over Hannegan Pass does not sleep here."
+   },
+   {
+    "name": "Perfect Pass, Perfect Pass cross-country zone",
+    "nights": [],
+    "role": "route",
+    "why": "Benches beside the Challenger Glacier. Stop here to shorten day 3 going in or to break up a long return, at the cost of a longer summit-side day."
+   },
+   {
+    "name": "Improvised bivouacs on the Challenger Glacier and the crest south of Challenger",
+    "nights": [],
+    "role": "route",
+    "why": "Unplanned nights on snow or rock for parties caught out between Challenger and the peaks to the south; not part of a normal Ghost trip."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Copper Creek Camp",
+    "elev_ft": 3146,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1
+    ],
+    "why": "Trail camp on the way down the Chilliwack side. It makes a sensible first day from Hannegan Pass now that Graybeal Camp is closed.",
+    "water": "",
+    "capacity": "",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": "Graybeal Camp, farther on, is closed after fire damage."
+   },
+   {
+    "name": "Crooked Thumb Glacier high camp",
+    "elev_ft": 7280,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     3,
+     4
+    ],
+    "why": "Camp on the glacier side below Crooked Thumb and Ghost, so the summit day is a short round trip. You sleep here before and after the climb.",
+    "water": "",
+    "capacity": "",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": "Parties camp at more than one spot on the glacier's edge, so the height varies."
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "The camps on file mark Luna Cirque high camp as main, but this Hannegan Pass plan never goes there, and Graybeal Camp named for day 1 is closed, so night 1 is Copper Creek.",
+  "sources": [
+   "https://trailcatjim.com/northern-pickets-crooked-thumb-peak-phantom-peak-west-challenger-peak/",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=1159946",
+   "https://americanalpineclub.org/publications/aaj/phantom-peak-west-ridge/",
+   "https://www.mountainproject.com/area/120231853/ghost-peak",
+   "https://www.nps.gov/noca/planyourvisit/trail-conditions.htm",
+   "https://nominatim.openstreetmap.org/search?q=Copper+Creek+Camp+Chilliwack+Whatcom+County&format=json",
+   "https://epqs.nationalmap.gov/v1/json?x=-121.4890368&y=48.8808603&units=Feet&wkid=4326",
+   "https://www.nps.gov/noca/planyourvisit/permits.htm"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "high camp from a party that did not climb Ghost"
+ },
+ {
+  "id": "wa_mount_fury_east_north_buttress",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "Access Creek Basin",
+    "elev_ft": 4400,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     1
+    ],
+    "why": "Upper basin at the head of the creek, where the worst brush is behind you and water is at hand. It leaves the pass crossings for a fresh morning.",
+    "water": "The creek runs close to camp.",
+    "capacity": "",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": "Small animals go after food here."
+   },
+   {
+    "name": "Luna Col (Luna Pass)",
+    "elev_ft": 7200,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     2
+    ],
+    "why": "High col reached on day 2, before the drop into the cirque. Also the place to make for after the summit if there is daylight to get down.",
+    "water": "A small snowfield at the saddle usually gives running water.",
+    "capacity": "Flat tent spots are scarce; there is more ground about 150 ft below on the east side.",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": ""
+   },
+   {
+    "name": "Luna Cirque camp below the North Buttress",
+    "elev_ft": 4000,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     3
+    ],
+    "why": "Flat, sandy ground right under the buttress, giving a short walk to the start in the morning. You carry the camp up and over the climb.",
+    "water": "",
+    "capacity": "",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": ""
+   },
+   {
+    "name": "East Fury summit bivy",
+    "elev_ft": 8280,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     4
+    ],
+    "why": "Sleeping on top saves descending the glacier tired after a long climb. It is fully exposed, so be ready to sit out wind or storm.",
+    "water": "",
+    "capacity": "",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": ""
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "The plan's day 4 ends at Luna Col, but the North Buttress parties found slept on the summit that night; Luna Col is the other choice for a fast team.",
+  "sources": [
+   "https://www.summitpost.org/luna-peak/151781",
+   "https://sverdina.com/fury1.asp",
+   "https://stephabegg.com/trip-reports/washington/pickets/pickets-traverse/",
+   "https://mountainwerks.org/cma/2004/pickets.html",
+   "https://www.mountainproject.com/route/201296039/north-buttress",
+   "https://www.nps.gov/noca/planyourvisit/permits.htm"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "night 4 from traverse parties; differs from the plan"
+ },
+ {
+  "id": "wa_mount_fury_east_mongo_ridge",
+  "camps": [
+   {
+    "name": "Access Creek headwaters basin",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "Basin at the top of the bushwhack with creek water close by. It splits the long approach before the climb over to East Fury."
+   },
+   {
+    "name": "East Fury summit bivy",
+    "nights": [
+     2
+    ],
+    "role": "main",
+    "why": "Flat rock on East Fury, placed for an early drop to the foot of the ridge. You can leave a pad and food here for the way back."
+   },
+   {
+    "name": "Luna Camp, Big Beaver Trail",
+    "nights": [],
+    "role": "route",
+    "why": "Trail camp short of the bushwhack. Use it for an easier first day or on the walk out, knowing day 2 gets much longer."
+   },
+   {
+    "name": "Luna Col bivy, Luna cross-country zone",
+    "nights": [
+     5
+    ],
+    "role": "main",
+    "why": "Sleep here after crossing back over East Fury. It breaks up the retreat and leaves only the descent and trail for the last day."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "Bivy on the first tower of Mongo Ridge",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     3
+    ],
+    "why": "First night on the ridge, on ledges at the first tower. Expect cramped, uneven ground and carry water from the snow below.",
+    "water": "",
+    "capacity": "",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": ""
+   },
+   {
+    "name": "False summit bivy on Mongo Ridge",
+    "elev_ft": null,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     4
+    ],
+    "why": "High perch on West Fury's false summit, leaving the last gendarme and the top for the morning. Snow is awkward to reach, so arrive with water.",
+    "water": "Fill bottles lower on the ridge and carry them up; snow is hard to get at from the bivy.",
+    "capacity": "Room found for two.",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": ""
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": "The number of nights on the ridge varies widely between parties, from one to three, so where nights 3 and 4 fall depends on pace.",
+  "sources": [
+   "https://waynewallace.wordpress.com/2014/05/13/nwmj-mongo-ridge-report/",
+   "https://americanalpineclub.org/publications/aaj/mt-fury-west-peak-mongo-ridge-and-new-variant-on-pole-of-remoteness/",
+   "https://www.theclimbingguides.com/post/mongo-ridge-and-the-pole-of-remoteness-7-09-2022-7-14-2022",
+   "https://www.summitpost.org/a-rainy-week-in-the-northern-pickets-a-night-on-mongo-ridge/1070686",
+   "https://alpinevagabonds.com/mount-furys-mongo-ridge-a-second-ascent/",
+   "https://www.summitpost.org/luna-peak/151781",
+   "https://sverdina.com/fury1.asp",
+   "https://www.nps.gov/noca/planyourvisit/permits.htm"
+  ]
+ },
+ {
+  "id": "wa_luna_glacier",
+  "camps": [
+   {
+    "name": "Luna Cirque floor",
+    "nights": [
+     2,
+     3,
+     4
+    ],
+    "role": "main",
+    "why": "The bowl under Phantom is the high camp for this route. Staying put here saves hauling tents up to the glacier, at the price of an earlier start."
+   },
+   {
+    "name": "Luna Camp, Big Beaver Trail",
+    "nights": [
+     1,
+     5
+    ],
+    "role": "main",
+    "why": "Flat old-growth camp on the Big Beaver trail: a clean first day from the boat and an easy last night, with the bushwhack done by daylight."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "The plan adds an advance camp below the icefall on nights 3 and 4, but no party was found using one; the route is described as climbed from a camp in Luna Cirque.",
+  "sources": [
+   "https://www.mountainproject.com/route/120289407/luna-glacier",
+   "https://trailcatjim.com/luna-cirque-loop-via-access-creek-luna-pass-wiley-ridge-2024/",
+   "https://sverdina.com/fury1.asp"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "nights 3-4 differ from the plan"
+ },
+ {
+  "id": "wa_phantom_peak_south_route",
+  "camps": [
+   {
+    "name": "Luna Cirque floor",
+    "nights": [],
+    "role": "route",
+    "why": "Belongs to the Ross Lake side of the range. A party coming over Whatcom Pass does not drop to the cirque to sleep."
+   },
+   {
+    "name": "Crooked Thumb Glacier moraine high camp",
+    "nights": [
+     2,
+     3
+    ],
+    "role": "main",
+    "why": "The camp nearest Phantom: the summit day is a round trip from the moraine, and you come back to the same tents for a second night."
+   },
+   {
+    "name": "Luna Camp, Big Beaver Trail",
+    "nights": [],
+    "role": "route",
+    "why": "Trail camp on Big Beaver for the Ross Lake approach; it is not on the way in from Hannegan Pass."
+   },
+   {
+    "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+    "nights": [
+     1,
+     4
+    ],
+    "role": "main",
+    "why": "Last trail camp below the pass, with food-raiding animals to guard against. It is a very long first day, and the easy stop on the way out."
+   },
+   {
+    "name": "Perfect Pass, Perfect Pass cross-country zone",
+    "nights": [],
+    "role": "route",
+    "why": "Benches by the Challenger Glacier. Sleeping here shortens day 2 but stretches an already long first day; also a fallback if the glacier crossing runs late."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "medium",
+  "plan_conflict": "The trip plan says Whatcom Camp is closed by fire damage, but the park lists only Graybeal as closed; many parties also take two days to reach Whatcom Pass, stopping at Copper Creek.",
+  "sources": [
+   "https://trailcatjim.com/northern-pickets-crooked-thumb-peak-phantom-peak-west-challenger-peak/",
+   "https://www.nwhikers.net/forums/viewtopic.php?p=1159946",
+   "https://www.nps.gov/noca/planyourvisit/trail-conditions.htm"
+  ]
+ },
+ {
+  "id": "wa_swiss_peak_standard_route",
+  "camps": [
+   {
+    "name": "Luna Col bivy, Luna cross-country zone",
+    "nights": [
+     2
+    ],
+    "role": "main",
+    "why": "High bivy on rock, heather or snow at the col, with the Fury traverse starting right from it in the morning."
+   },
+   {
+    "name": "Luna Camp, Big Beaver Trail",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "Flat forest camp on the Big Beaver trail, close to where you leave it for Access Creek, so day 2 starts fresh."
+   },
+   {
+    "name": "Luna Cirque floor",
+    "nights": [],
+    "role": "route",
+    "why": "Lower ground under the peaks for parties travelling through the cirque; it adds a big descent and climb back to this traverse."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "No consistent sleeping place after Swiss Peak was found: traverse parties have pushed on well past it, so night 3 is left unset.",
+  "sources": [
+   "https://americanalpineclub.org/publications/aaj/north-america-united-states-washington-northern-pickets-traverse/",
+   "https://alpinist.com/doc/web13x/wfeature-pickets-traverse-holsten-kellogg",
+   "https://www.summitpost.org/luna-peak/151781"
+  ]
+ },
+ {
+  "id": "wa_castle_in_the_sky",
+  "camps": [],
+  "new_camps": [
+   {
+    "name": "Easy Peak bivy",
+    "elev_ft": 6613,
+    "type": "bivy",
+    "role": "main",
+    "nights": [
+     1,
+     2
+    ],
+    "why": "Tent spots by a tarn on Easy Peak. Leave camp set up, go light over the Impasse to the climb, and come back to it that evening.",
+    "water": "A tarn beside the tent spots.",
+    "capacity": "About two tent spots at the summit.",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": ""
+   },
+   {
+    "name": "Perfect Pass",
+    "elev_ft": 6240,
+    "type": "bivy",
+    "role": "route",
+    "nights": [
+     1
+    ],
+    "why": "Carry past the Impasse on day 1 to sleep close under the south buttress. A much longer approach day, but a short walk to the first pitch.",
+    "water": "",
+    "capacity": "",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": ""
+   }
+  ],
+  "confidence": "low",
+  "plan_conflict": "The plan's day 2 names Perfect Pass, but the recommended three-day trip returns to the Easy Ridge bivy for the second night.",
+  "sources": [
+   "https://www.mountainproject.com/route/122896783/castle-in-the-sky",
+   "https://americanalpineclub.org/publications/aaj/whatcom-peak-south-buttress-castle-in-the-sky/",
+   "https://www.theclimbingguides.com/post/castle-in-the-sky-first-ascent-of-the-south-buttress-of-whatcom-peak-iv-5-10b-td",
+   "https://www.yellowleaf.org/scramble/g/r/2006-07-13-16-challenger.html",
+   "https://en.wikipedia.org/wiki/Easy_Peak",
+   "https://stephabegg.com/trip-reports/washington/pickets/pickets-traverse/",
+   "https://www.nps.gov/noca/planyourvisit/permits.htm"
+  ],
+  "agent_confidence": "medium",
+  "held_by_review": "night 2 differs from the plan"
+ },
+ {
+  "id": "wa_south_spur",
+  "camps": [
+   {
+    "name": "Perfect Pass, Perfect Pass cross-country zone",
+    "nights": [
+     2
+    ],
+    "role": "main",
+    "why": "Benches right under the south snowfield, so the scramble to the summit is short. Get here early enough and you can tag the top the same day."
+   },
+   {
+    "name": "Easy Ridge bivouac ground below Easy Peak",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "Ends the long climb from the river up on the ridge and leaves the Impasse for morning, when you are fresh."
+   },
+   {
+    "name": "Whatcom Camp, Brush Creek below Whatcom Pass",
+    "nights": [],
+    "role": "route",
+    "why": "On the way out below the pass. Stop here after a late start from Perfect Pass rather than pushing on down to the river."
+   }
+  ],
+  "new_camps": [
+   {
+    "name": "US Cabin Camp",
+    "elev_ft": 2608,
+    "type": "camp",
+    "role": "main",
+    "nights": [
+     3
+    ],
+    "why": "Camp beside the Chilliwack River that makes the last day a single climb over Hannegan Pass. There is no cabin, only the camp.",
+    "water": "The Chilliwack River.",
+    "capacity": "",
+    "permit": "A North Cascades National Park backcountry permit is required to camp overnight.",
+    "notes": ""
+   }
+  ],
+  "confidence": "medium",
+  "plan_conflict": null,
+  "sources": [
+   "https://trailcatjim.com/whatcom-peak-loop-easy-peak-perfect-pass-whatcom-peak/",
+   "https://www.yellowleaf.org/scramble/g/r/2006-07-13-16-challenger.html",
+   "https://nominatim.openstreetmap.org/search?q=US+Cabin+Camp+Whatcom+County&format=json",
+   "https://epqs.nationalmap.gov/v1/json?x=-121.4470275&y=48.8979774&units=Feet&wkid=4326",
+   "https://www.nps.gov/noca/planyourvisit/permits.htm"
+  ]
+ },
+ {
+  "id": "wa_north_ridge_west_side",
+  "camps": [
+   {
+    "name": "Cutthroat Creek trailhead",
+    "nights": [],
+    "role": "route",
+    "why": "A night at the car before walking in. It gains no height, the lot has no water and is signed for day use."
+   },
+   {
+    "name": "Cutthroat Lake basin, outside the quarter-mile closure",
+    "nights": [
+     1
+    ],
+    "role": "main",
+    "why": "A stopping place partway in, under the north side of the peak. It must be outside the closure around the lake, and leaves more climbing for the next day."
+   }
+  ],
+  "new_camps": [],
+  "confidence": "low",
+  "plan_conflict": "The camps on file mark the trailhead as main while the plan sleeps at the end of the approach; no party's sleeping place for this route was found.",
+  "sources": [
+   "https://www.summitpost.org/molar-tooth/549056",
+   "https://www.mountainproject.com/area/117649096/molar-tooth"
+  ]
+ }
+]
