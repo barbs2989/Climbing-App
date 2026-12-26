@@ -1,3 +1,4 @@
+import FirstFew from "./FirstFew.tsx";
 import LoadingRows from "./LoadingRows.tsx";
 import { FONT_DISPLAY } from "../../lib/fonts.js";
 import type { CSSProperties } from "react";
@@ -55,9 +56,9 @@ export default function TrackedLists({keys,logs,routeById,onOpenList,onChoose,un
   const shown=(keys||[]).map(k=>lists.find(L=>L.key===k)).filter((L): L is CuratedList => !!L);
   if(rosters!=="ready"&&(keys||[]).length)return <section style={{marginBottom:24}}>{head(false)}{rosters==="loading"?<LoadingRows C={C} label="Loading the lists you follow…"/>:<div style={NOTE}>{FAILED}</div>}</section>;
   if(!shown.length)return <section style={{marginBottom:24}}>{head(false)}<div style={{fontSize:TYPE.md,color:C.textSub,lineHeight:1.45}}>{"Follow the Fifty Classics, the Bulgers or any list, and your progress shows here."}</div><button onClick={onChoose} style={{...LINK,display:"inline-flex",alignItems:"center",gap:8,marginTop:2}}>{"Choose a list"}<Chevron size={12} color={C.blue}/></button></section>;
-  return <section style={{marginBottom:24}}>{head(true)}<div style={{borderTop:RULE}}>{shown.map(L=>{const p=listProgress(L);return <button key={L.key} onClick={()=>onOpenList(L.key)} aria-label={L.label+": "+(p.cpl?"complete, ":"")+p.d+" of "+p.of} style={ROW}>
+  return <section style={{marginBottom:24}}>{head(true)}<div style={{borderTop:RULE}}><FirstFew items={shown} first={5} noun="lists">{L=>{const p=listProgress(L);return <button key={L.key} onClick={()=>onOpenList(L.key)} aria-label={L.label+": "+(p.cpl?"complete, ":"")+p.d+" of "+p.of} style={ROW}>
     <span style={{minWidth:0}}><span style={{display:"block",fontSize:16,fontWeight:700,lineHeight:1.25,overflowWrap:"anywhere"}}>{L.label}</span><span aria-hidden="true" style={{display:"block",height:3,marginTop:8,background:C.borderLight,borderRadius:2,overflow:"hidden"}}><span style={{display:"block",width:Math.max(p.pct,2)+"%",height:"100%",background:p.cpl?C.green:C.brand,borderRadius:2}}/></span></span>
     {p.cpl?<span style={{fontSize:TYPE.md,fontWeight:700,color:C.green,whiteSpace:"nowrap",textAlign:"right"}}>{"Complete"}</span>:<span style={{whiteSpace:"nowrap",display:"flex",justifyContent:"flex-end",alignItems:"baseline",gap:4}}><span style={{fontFamily:FONT_DISPLAY,fontSize:22,fontWeight:700,lineHeight:1,color:C.text}}>{p.d}</span><span style={{fontFamily:FONT_MONO,fontSize:TYPE.sm,color:C.textMuted}}>{"/ "+p.of}</span></span>}
     <span aria-hidden="true" style={{display:"flex"}}><Chevron size={14} color={C.textMuted}/></span>
-  </button>;})}</div></section>;
+  </button>;}}</FirstFew></div></section>;
 }
