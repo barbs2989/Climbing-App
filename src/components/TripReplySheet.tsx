@@ -7,6 +7,7 @@ import { POP_BACK } from "../../lib/popupChrome.js";
 import { replyToTripReport, useProfilesByIds } from "../../lib/db.js";
 import { TRIP_OUTCOME_LABEL } from "./TripRecapSheet.tsx";
 import Av from "./Av.tsx";
+import { knotHead } from "../../lib/accents.js";
 
 /** A report about me, as useTripReportsAboutMe returns it (0519). */
 export interface TripReportAboutMe {
@@ -53,7 +54,7 @@ export default function TripReplySheet({ report, placeName, onClose, showToast }
     <div style={{ minHeight: "100%" }}>
       <div style={{ position: "sticky", top: 0, background: C.surface, borderBottom: "1px solid " + C.border, padding: "12px 16px", display: "flex", alignItems: "center", gap: 12, zIndex: 2 }}>
         <button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button>
-        <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>Your side</div>
+        <div style={{ fontSize: 16, fontWeight: 700, color: C.text, ...knotHead(C.brand) }}>Your side</div>
       </div>
       <div style={{ padding: "16px 16px 40px" }}>
         <div style={{ display: "flex", gap: 12, alignItems: "center", background: C.card, border: "1px solid " + C.border, borderRadius: 12, padding: "12px 12px", marginBottom: 16 }}>

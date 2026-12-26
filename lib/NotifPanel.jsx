@@ -17,6 +17,7 @@ import NotifWhen from "../src/components/NotifWhen.tsx";
 import { newBox, newFirst, useShownAlerts } from "./newAlerts.js";
 import { newestFirst } from "./alertState.js";
 import { LogTagRow } from "./LogTagConfirmations.jsx";
+import { knotHead } from "./accents.js";
 
 /* ONE ROW SIZE (owner, 2026-11-14: "notifications can be different sizes, make all the same size"). Every
    row -- a notice, a friend request, an archived one -- is ROW_H tall: a 36px picture beside two lines of
@@ -50,7 +51,7 @@ export default function NotifPanel({news,requests,requestsUnavailable,discussion
       We also need a back button here on the top left"). Facebook, Instagram and LinkedIn open notifications with a back arrow top-left and no ✕,
       so Back replaces the ✕ rather than adding a second way out; "Archive all" then has the right edge to itself. It said "Clear all", but
       it archives (everything stays under Archived, restorable), and swipe-left now DELETES, so "clear" would name the wrong one. */}
-      <div style={{display:"flex",alignItems:"center",gap:12,padding:"12px 16px",borderBottom:`1px solid ${C.border}`}}><button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button><div style={{fontFamily:FONT_DISPLAY,letterSpacing:0.7,textTransform:"uppercase",flex:1,minWidth:0,color:C.text,fontSize:20,fontWeight:600}}>Notifications</div>{notifs.length?<button onClick={()=>onClearAll&&onClearAll()} style={{flexShrink:0,background:C.card,border:`1px solid ${C.border}`,color:C.textSub,borderRadius:8,padding:"0 12px",height:36,fontSize:13,fontWeight:700,cursor:"pointer",whiteSpace:"nowrap"}}>Archive all</button>:null}</div>
+      <div style={{display:"flex",alignItems:"center",gap:12,padding:"12px 16px",borderBottom:`1px solid ${C.border}`}}><button title="Back" aria-label="Back" onClick={onClose} style={POP_BACK}>{"←"}</button><div style={{fontFamily:FONT_DISPLAY,letterSpacing:0.7,textTransform:"uppercase",flex:1,minWidth:0,color:C.text,fontSize:20,fontWeight:600,...knotHead(C.brand)}}>Notifications</div>{notifs.length?<button onClick={()=>onClearAll&&onClearAll()} style={{flexShrink:0,background:C.card,border:`1px solid ${C.border}`,color:C.textSub,borderRadius:8,padding:"0 12px",height:36,fontSize:13,fontWeight:700,cursor:"pointer",whiteSpace:"nowrap"}}>Archive all</button>:null}</div>
       
       {/* ONE SCROLLER (owner 2026-12-24: "the notifications page doesn't scroll"). As a page the sheet itself scrolls, so this must not be a scroll box too: with nothing of its own to scroll it kept the wheel from the page. As the phone's sheet it fills what the header leaves; capped at 72vh, the bottom of the screen was dead. */}<div data-cm-notif-list="" style={page?{padding:"12px 16px"}:{padding:"12px 16px",flex:"1 1 auto",minHeight:0,overflowY:"auto",overscrollBehavior:"contain"}}>
         {/* a list with rows can still be missing some: one read of the many behind it failed */!empty&&failed?<div role="status" style={{color:C.amber,fontSize:13,lineHeight:1.45,margin:"0 2px 12px"}}>Some notifications couldn’t load. They’ll show when the connection is back.</div>:null}

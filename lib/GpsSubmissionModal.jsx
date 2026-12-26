@@ -9,6 +9,7 @@ import { tx } from './tapWords.js'
 import { submitContribution } from './db'
 import ActionIcon from '../src/components/ActionIcon.tsx'
 import { C } from '../ClimbMatchCore.jsx'
+import { knotHead } from "./accents.js";
 
 export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, parkAt, cragAt, onClose, onSuccess, initialPts, initialShape }) {
   // A crag's trail can be TRACED on the map ('draw') as well as recorded. It opens first on a crag
@@ -296,7 +297,7 @@ export default function GpsSubmissionModal({ routeId, routeName, areaId, crag, p
       <div onClick={(e) => e.stopPropagation()} style={S.card}>
         <div style={S.header}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={S.title}>{showSuccess ? 'Thanks for contributing' : title}</div>
+            <div style={{ ...S.title, ...knotHead(C.brand) }}>{showSuccess ? 'Thanks for contributing' : title}</div>
             {routeName ? <div style={S.subtitle}>{routeName}</div> : null}
           </div>
           <button aria-label="Close" style={POP_CLOSE} onClick={onClose}>✕</button>

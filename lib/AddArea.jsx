@@ -16,6 +16,7 @@ import { BTN, CHIP, INPUT, SOLID_FILL, SOLID_LEDGE } from "./buttonStyles.js";
 import { clickable } from "./clickable";
 import WaypointMapPicker from "../src/components/WaypointMapPicker.tsx";
 import { MyContributionStandingNotice } from "./SafetyNotices.jsx";
+import { knotHead } from "./accents.js";
 
 const KINDS = [["crag", "Crag, wall or boulder", "Has climbs on it"], ["peak", "Peak", "A summit with routes up it"], ["region", "Area", "Holds crags or peaks of its own"]];
 const NAME_MAX = 120, DESC_MAX = 1500;
@@ -59,7 +60,7 @@ export default function AddArea({ parent, defaultName, C, onClose, onSubmit, onO
 
   return createPortal(<PopupFrame C={C} kind="card" z={100000} padding="72px 12px 32px" role="dialog" aria-modal="true" aria-label={"Add an area to " + (p.name || "this area")}>
     <div style={{ background: C.surface, borderRadius: 16, width: "100%", maxWidth: 460, border: "1px solid " + C.border, overflowY: "auto", overscrollBehavior: "contain", maxHeight: "92vh", display: "flex", flexDirection: "column" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}><div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{sent ? "Thanks for contributing" : "Add an area"}</div><button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button></div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 16px", borderBottom: "1px solid " + C.border, flexShrink: 0 }}><div style={{ fontSize: 16, fontWeight: 700, color: C.text, ...knotHead(C.brand) }}>{sent ? "Thanks for contributing" : "Add an area"}</div><button onClick={onClose} aria-label="Close" style={POP_CLOSE}>{"✕"}</button></div>
       {sent ? <div style={{ padding: 16 }}>
         <div style={{ fontSize: 40, textAlign: "center", marginBottom: 8 }}>{"✓"}</div>
         <div style={{ textAlign: "center", fontWeight: 700, fontSize: 16, color: C.text, marginBottom: 12 }}>{nm + " sent for review"}</div>
