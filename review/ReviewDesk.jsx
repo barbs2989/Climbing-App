@@ -105,6 +105,9 @@ const VERDICT = {
 // leaves the rest here with auto_action 'needs_owner' and a sentence saying why. An item it DID decide has left the
 // queue (approved, turned down or closed), so the only autopilot state a row in this table can carry is "Needs you".
 const needsOwner = (v) => !!(v && v.auto_action === "needs_owner" && (!v.auto_hash || v.auto_hash === v.item_hash));
+// One source so far, and the autopilot's deeper phase has not looked yet (scripts/lib/review-ai.mjs isDeep): it is
+// neither decided nor left for the owner until that phase has run.
+const inDeeper = (v) => !!(v && v.confidence === "1-source" && !/\bdeep\b/i.test(String(v.model || "")) && !v.auto_action);
 function VerdictChip({ v }) {
   const k = v ? v.verdict : "none";
   const s = VERDICT[k] || VERDICT.none;
@@ -113,6 +116,7 @@ function VerdictChip({ v }) {
       {s.label}{v && v.confidence !== "none" ? " · " + v.confidence : ""}
     </span>
     {needsOwner(v) ? <span title={v.auto_note || ""} style={{ display: "inline-block", whiteSpace: "nowrap", fontSize: 11.5, fontWeight: 700, color: C.amber, background: C.amberBg, border: "1px solid " + C.amber, borderRadius: 12, padding: "2px 8px" }}>Needs you</span> : null}
+    {inDeeper(v) ? <span title="One source so far. The AI looks for a second one before deciding or asking you." style={{ display: "inline-block", whiteSpace: "nowrap", fontSize: 11.5, fontWeight: 700, color: C.textSub, background: C.surface, border: "1px solid " + C.border, borderRadius: 12, padding: "2px 8px" }}>Deeper research next</span> : null}
   </span>;
 }
 

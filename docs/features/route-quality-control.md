@@ -327,6 +327,18 @@ empty field fill at once and two agreeing climbers change one; the owner withdre
   Wall orders, wrong-place claims, trails, accessibility reports and app feedback are not web-checkable facts
   (a line on a map, an area move, a bug report) and stay with the owner. The climber's note is DATA in the prompt;
   the model returns a verdict and nothing else, and only `decide()` turns that into an action.
+  **One source goes to a second phase, not to the owner** (owner, 2026-12-26: "if there's only 1 source, don't
+  remove it. Add it to another phase where deeper research is conducted"). A 1-source verdict decides nothing and
+  is not marked *Needs you*: `decide()` answers `deeper` (recorded nowhere) and the desk shows *Deeper research
+  next*. Each run's phase 2 takes up to 5 such items, oldest check first (`--deep-limit`, `--no-deep`), asks a
+  stronger model (`--deep-model`, default opus) to find a second independent source in a wider list of places
+  (`deepPrompt`: land-manager pages and PDFs, publishers and clubs, regional sites and trip reports, place-name
+  records, other spellings, neighbouring climbs), and has the skeptic re-open what it cites. Two sources: decided
+  like any other. Still one: the FIRST verdict is kept, its `model` stamped `deep` (`isDeep`), and only then does it
+  reach the third phase, MANUAL research: *Needs you*, with "Still only one source after deeper research. This one
+  needs manual research…" (owner, same day). A deep pass that returned no answer is tried again next run. An item
+  marked *Needs you* on one source before this existed is taken back out and given its deeper pass. Nothing found
+  at all (`none` / unsure) still goes straight to the owner.
   **Schedule:** `scripts/review-autopilot.plist` (launchd, hourly) runs `scripts/review-autopilot-cron.sh` from
   `origin/main`, in its own worktree `~/dev/climbmatch-review-autopilot`; it takes a dbslot and spaces writes a
   second apart. Without the AI reviewer account it still marks *Needs you* and acts on nothing.
