@@ -5,6 +5,8 @@
 //
 //   node scripts/review-autopilot.mjs                 # research what is due, then act on the verdicts
 //   node scripts/review-autopilot.mjs --limit 10      # at most 10 items researched this run (default 15)
+//   node scripts/review-autopilot.mjs --deep-limit 3  # at most 3 one-source items given deeper research (default 5)
+//   node scripts/review-autopilot.mjs --no-deep       # skip the deeper phase this run
 //   node scripts/review-autopilot.mjs --no-research   # only act on verdicts already stored
 //   node scripts/review-autopilot.mjs --no-apply      # only research (store verdicts, act on nothing)
 //   node scripts/review-autopilot.mjs --dry           # research nothing, write nothing: print what it WOULD do
@@ -24,6 +26,12 @@
 // climber's text is data in the prompt; the model can return a verdict and nothing else, and what
 // happens next is decided here by fixed rules (scripts/lib/review-ai.mjs decide()), not by the model.
 //
+// ONE SOURCE GOES TO A SECOND PHASE (owner 2026-12-26). An item whose check found one source is neither acted on
+// nor handed to the owner. Phase 2 takes those (oldest check first), asks a stronger model to find a second
+// independent source in a wider list of places (deepPrompt), and has the skeptic re-open what it cites. Two
+// sources now: it is decided like any other. Still one: the first verdict is kept, stamped "deep", and only then
+// marked Needs you, with "even after a deeper search". A deep pass that returned nothing is tried again next run.
+//
 // DATABASE MANNERS (owner's throttle rule). It takes a slot from ~/dev/db-throttle/dbslot.mjs when that
 // tool exists, reads by status filters and id lists only, and spaces its writes a second apart.
 
@@ -33,7 +41,7 @@ import path from "path";
 import { spawn, spawnSync } from "child_process";
 import { fileURLToPath } from "url";
 import { SUPABASE_URL, anonKey, requireServiceKey, headers, loadEnv } from "./lib/supabase-env.mjs";
-import { decide, checkVerdict, researchPrompt, skepticPrompt, VERDICT_SCHEMA, isProposal } from "./lib/review-ai.mjs";
+import { decide, checkVerdict, researchPrompt, skepticPrompt, deepPrompt, isDeep, VERDICT_SCHEMA, isProposal } from "./lib/review-ai.mjs";
 import { gradeNumFor } from "../lib/grade.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -44,6 +52,7 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const LIMIT = Number(opt("--limit", 15));
 const DRY = has("--dry");
 const MODEL = opt("--model", "sonnet");
+const DEEP_MODEL = opt("--deep-model", "opus"), DEEP_LIMIT = Number(opt("--deep-limit", 5));
 // --only id,id: research and decide just these items (a test, or one item the owner wants checked now).
 const ONLY = opt("--only", "") ? new Set(opt("--only", "").split(",").map((x) => x.trim()).filter(Boolean)) : null;
 const log = (...a) => console.log(new Date().toISOString().slice(0, 19).replace("T", " "), ...a);
@@ -90,13 +99,13 @@ function exportQueue(all) {
 }
 
 // ── research ──
-function askClaude(prompt) {
+function askClaude(prompt, model = MODEL) {
   return new Promise((resolve) => {
-    const p = spawn("claude", ["-p", "--model", MODEL, "--output-format", "json", "--json-schema", JSON.stringify(VERDICT_SCHEMA),
+    const p = spawn("claude", ["-p", "--model", model, "--output-format", "json", "--json-schema", JSON.stringify(VERDICT_SCHEMA),
       "--allowed-tools", "WebSearch,WebFetch", "--disallowed-tools", "Bash,Edit,Write,NotebookEdit,Agent,Task",
       "--permission-mode", "dontAsk", "--strict-mcp-config"], { cwd: TMP, stdio: ["pipe", "pipe", "pipe"] });
     let out = "", err = "";
-    const timer = setTimeout(() => p.kill("SIGTERM"), 15 * 60 * 1000);
+    const timer = setTimeout(() => p.kill("SIGTERM"), (model === MODEL ? 15 : 25) * 60 * 1000);
     p.stdout.on("data", (d) => { out += d; });
     p.stderr.on("data", (d) => { err += d; });
     p.on("exit", () => {
@@ -133,6 +142,49 @@ async function research(items) {
         Object.assign(v, { verdict: "unsure", confidence: "none", ai_value: null, reasoning: String(v.reasoning || "The AI's answer did not meet the source rules.").slice(0, 1100) });
       }
       log(`  → ${v.verdict} (${v.confidence})`);
+      verdicts.push(v);
+    }
+  };
+  await Promise.all([worker(), worker()]); // two at a time
+  return verdicts;
+}
+// ── phase 2: deeper research on what phase 1 found one source for ──
+const labelOf = (it) => `${(it.route && it.route.name) || (it.suggested_value && it.suggested_value.name) || (it.area && it.area.name) || it.item_id} · ${it.field_label || it.field}`;
+async function deepCandidates() {
+  const q = exportQueue(true);
+  const items = (q.items || []).filter((it) => !ONLY || ONLY.has(it.item_id));
+  const ids = items.map((it) => it.item_id), rows = [];
+  for (let i = 0; i < ids.length; i += 100) {
+    rows.push(...await rest("GET", `review_ai_verdicts?select=item_kind,item_id,item_hash,route_id,area_id,field,current_value,suggested_value,ai_value,verdict,confidence,sources,reasoning,model,checked_at&confidence=eq.1-source&item_id=in.(${ids.slice(i, i + 100).join(",")})`));
+  }
+  const vBy = Object.fromEntries(rows.map((r) => [r.item_kind + ":" + r.item_id, r]));
+  return items.map((it) => ({ it, prior: vBy[it.item_kind + ":" + it.item_id] }))
+    .filter((c) => c.prior && c.prior.item_hash === c.it.item_hash && !isDeep(c.prior))
+    .sort((a, b) => String(a.prior.checked_at).localeCompare(String(b.prior.checked_at)));
+}
+async function deepResearch(cands) {
+  const verdicts = [];
+  let next = 0;
+  const worker = async () => {
+    while (next < cands.length) {
+      const { it, prior } = cands[next++];
+      log("deeper research:", labelOf(it));
+      const draft = await askClaude(deepPrompt(it, prior), DEEP_MODEL);
+      if (!draft) continue; // no answer: it stays one-source and un-stamped, so the next run tries again
+      const final = await askClaude(skepticPrompt(it, draft));
+      if (!final) continue;
+      const stamp = "claude " + DEEP_MODEL + " (review-autopilot, deep)";
+      const base = { item_kind: it.item_kind, item_id: it.item_id, item_hash: it.item_hash, route_id: it.route_id || null, area_id: it.area_id || null, field: it.field || null,
+        current_value: it.current_value ?? null, suggested_value: it.suggested_value ?? null };
+      let v = { ...base, ai_value: final.ai_value ?? (final.verdict === "agree" && it.item_kind === "contribution" && !isProposal(it) ? it.suggested_value : null),
+        verdict: final.verdict, confidence: final.confidence, sources: final.sources || [], reasoning: final.reasoning, model: stamp };
+      if (v.confidence !== "2-source" || checkVerdict(v).length) {
+        // No second source survived. The FIRST verdict is kept as it was (its one source is not thrown away for a
+        // weaker answer), stamped so it is not tried again.
+        v = { ...base, ai_value: prior.ai_value ?? null, verdict: prior.verdict, confidence: "1-source", sources: prior.sources || [], reasoning: prior.reasoning, model: stamp };
+        log("  → still one source");
+      } else log(`  → ${v.verdict} (2-source)`);
+      if (checkVerdict(v).length) { log("  could not be stored (" + checkVerdict(v).join("; ") + "); tried again next run."); continue; }
       verdicts.push(v);
     }
   };
@@ -215,7 +267,7 @@ async function apply() {
   const ids = items.map((it) => it.item_id);
   const rows = [];
   for (let i = 0; i < ids.length; i += 100) {
-    rows.push(...await rest("GET", `review_ai_verdicts?select=item_kind,item_id,item_hash,verdict,confidence,ai_value,reasoning,auto_action,auto_hash&item_id=in.(${ids.slice(i, i + 100).join(",")})`));
+    rows.push(...await rest("GET", `review_ai_verdicts?select=item_kind,item_id,item_hash,verdict,confidence,ai_value,reasoning,model,auto_action,auto_hash&item_id=in.(${ids.slice(i, i + 100).join(",")})`));
   }
   const vBy = Object.fromEntries(rows.map((r) => [r.item_kind + ":" + r.item_id, r]));
   // Without the AI reviewer account (scripts/review-bot-setup.mjs not run yet) it still marks what needs the
@@ -228,13 +280,21 @@ async function apply() {
     const v = vBy[it.item_kind + ":" + it.item_id] || null;
     if (!v) continue; // not researched yet: the next run's research picks it up; nothing to record
     if (v.item_hash !== it.item_hash) continue; // changed since it was researched: the next research run refreshes it; record nothing
-    if (v.auto_action && v.auto_hash === it.item_hash) continue; // already decided for this exact content
+    // already decided for this exact content. Except: handed to the owner on ONE source before the deeper phase
+    // existed (or before it reached this item) — that is taken back out of Needs you until the deeper phase has run.
+    const early = v.auto_action === "needs_owner" && v.confidence === "1-source" && !isDeep(v);
+    if (early) {
+      log(`${"deeper".padEnd(16)} ${labelOf(it)} — was marked Needs you on one source; back in line for deeper research.`);
+      if (!DRY) { await rest("PATCH", `review_ai_verdicts?item_kind=eq.${it.item_kind}&item_id=eq.${it.item_id}`, { auto_action: null, auto_note: null, auto_at: null, auto_hash: null }, KEY, { Prefer: "return=minimal" }); await sleep(1000); }
+      continue;
+    }
+    if (v.auto_action && v.auto_hash === it.item_hash) continue;
     if (!DRY && !slotHealthy()) { log("database slot check failed; stopping this run (the rest is decided next run)."); break; }
     const gradeOk = (g) => Number.isFinite(gradeNumFor(g, (it.route && it.route.discipline) || null));
     const d = decide(it, v, { gradeOk, ...(isProposal(it) && v.verdict === "agree" ? { duplicates: await duplicatesFor(it) } : {}) });
     const label = `${(it.route && it.route.name) || (it.suggested_value && it.suggested_value.name) || (it.area && it.area.name) || it.item_id} · ${it.field_label || it.field}`;
     log(`${d.action.padEnd(16)} ${label} — ${d.note}`);
-    if (DRY) continue;
+    if (DRY || d.action === "deeper") continue; // one source so far: nothing is recorded, the deeper phase takes it
     let action = d.action, note = d.note;
     if (d.action !== "needs_owner" && !bot) { log("  (not acted: no AI reviewer account)"); continue; }
     if (d.action !== "needs_owner") {
@@ -263,6 +323,11 @@ async function main() {
       const due = (q.items || []).filter((it) => !ONLY || ONLY.has(it.item_id));
       if (due.length) storeVerdicts(await research(due));
       else log("research: nothing due.");
+      if (!has("--no-deep")) {
+        const cands = await deepCandidates();
+        if (cands.length) { log(`deeper research: ${cands.length} one-source item(s) waiting; taking ${Math.min(cands.length, DEEP_LIMIT)} this run.`); storeVerdicts(await deepResearch(cands.slice(0, DEEP_LIMIT))); }
+        else log("deeper research: nothing waiting.");
+      }
     }
     if (!has("--no-apply")) await apply();
   } finally { releaseSlot(); fs.rmSync(TMP, { recursive: true, force: true }); }
@@ -275,7 +340,13 @@ async function selftest() {
     ["no verdict", base, null, "needs_owner"],
     ["stale verdict", base, v({ item_hash: "old" }), "needs_owner"],
     ["unsure", base, v({ verdict: "unsure", confidence: "none" }), "needs_owner"],
-    ["1-source agree", base, v({ confidence: "1-source" }), "needs_owner"],
+    ["1-source agree: deeper research first, not the owner", base, v({ confidence: "1-source" }), "deeper"],
+    ["1-source disagree: deeper research first, never a turn-down", base, v({ confidence: "1-source", verdict: "disagree" }), "deeper"],
+    ["1-source flag: deeper research first", { ...base, item_kind: "flag", suggested_value: null }, v({ confidence: "1-source", verdict: "disagree" }), "deeper"],
+    ["1-source proposal: deeper research first", { ...base, field: "new_route", suggested_value: { name: "X" } }, v({ confidence: "1-source" }), "deeper"],
+    ["still 1-source after the deeper phase", base, v({ confidence: "1-source", model: "claude opus (review-autopilot, deep)" }), "needs_owner"],
+    ["2-source found by the deeper phase", base, v({ model: "claude opus (review-autopilot, deep)" }), "approve"],
+    ["nothing found at all is not sent deeper", base, v({ verdict: "unsure", confidence: "none" }), "needs_owner"],
     ["2-source agree", base, v({}), "approve"],
     ["agree, AI value = climber's (case/space)", { ...base, suggested_value: "Mount  Baker" }, v({ ai_value: "mount baker" }), "approve"],
     ["agree, AI refines", base, v({ ai_value: "5.9+" }), "approve_ai_value"],

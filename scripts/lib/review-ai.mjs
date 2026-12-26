@@ -12,6 +12,14 @@
 //   3. decide() — given an exported queue item and its stored verdict, what the autopilot DOES. Pure,
 //      so `node scripts/review-autopilot.mjs --selftest` proves every branch without a database.
 //
+// ONE SOURCE IS NOT THE END (owner, 2026-12-26: "if there's only 1 source, don't remove it. Add it to another
+// phase where deeper research is conducted"). A 1-source verdict is not handed to the owner and decides nothing:
+// decide() answers 'deeper', and the autopilot's second phase (deepPrompt) goes looking for a second independent
+// source with a stronger model and a wider list of places to look. Only a verdict that is STILL 1-source after
+// that phase (its `model` says "deep", isDeep()) goes to the THIRD phase, manual research: it is left for the
+// owner on the Review desk, saying so (owner, same day: "if it still has only 1 source then another phase of
+// manual research will happen").
+//
 // THE AI ACTS ONLY ON A 2-SOURCE VERDICT. Anything else — 1-source, none, unsure, an edit that removes
 // something, a proposed climb or area that may duplicate a catalog row, a value whose shape does not
 // match the field, a flag about the whole route — is left on the Review desk with `auto_action`
@@ -114,6 +122,35 @@ ${RULES}
 Reply with the JSON object only.`;
 }
 
+// Has this verdict been through the deeper phase? The autopilot stamps the verdict's `model` when it has.
+export const isDeep = (v) => /\bdeep\b/i.test(String((v && v.model) || ""));
+
+// The second phase: one source was found, and a second INDEPENDENT one is what is missing.
+export function deepPrompt(it, prior) {
+  const had = (prior.sources || []).map((s) => `- ${s.url}${s.quote ? ` — "${String(s.quote).slice(0, 200)}"` : ""}`).join("\n") || "- (none recorded)";
+  return `You are the DEEPER RESEARCH pass for a climbing app's owner. A first pass checked one climber report and found only ONE source, which is not enough to act on. Your job is to find a SECOND, INDEPENDENT source that confirms or contradicts it, or to establish that none exists.
+
+${itemText(it)}
+
+THE FIRST PASS FOUND: verdict "${prior.verdict}", ${prior.confidence}. Its reasoning: ${String(prior.reasoning || "").slice(0, 600)}
+ITS SOURCE(S):
+${had}
+
+Search harder and wider than a first pass would. Work through these, and do not stop at the first search:
+- The land manager: national forest, national or state park, BLM, county or provincial pages, and their PDFs (motor vehicle use maps, trail and climbing management plans, closure orders, recreation site pages).
+- Guidebook publishers and authors' own pages, climbing club and access-organisation pages (local climbing coalitions, alpine clubs), and club trip reports.
+- Regional climbing sites and forums, guide-service route pages, and trip reports on personal blogs.
+- For a place or a pin (parking, trailhead, camp, crag): official maps and place-name records (USGS / GNIS, provincial gazetteers), the land manager's site listing with coordinates or directions, and written driving directions you can check against each other.
+- Other names and spellings for the climb, crag, peak, road and trailhead; the neighbouring climbs and the parent area, which often carry the same fact.
+- Run at least six different searches with different wording before concluding nothing more exists.
+
+A second source counts only if it is a DIFFERENT site from the first and is not copying the same guidebook or page. Include the first pass's source in "sources" if you re-opened it and it holds up, plus what you found. If your sources contradict the first pass, say so and grade on what the sources say now.
+
+${RULES}
+
+Reply with the JSON object only.`;
+}
+
 // ── 3. what the autopilot does with a verdict ─────────────────────────────────────────────────
 const stable = (v) => v == null || typeof v !== "object" ? JSON.stringify(v ?? null)
   : Array.isArray(v) ? "[" + v.map(stable).join(",") + "]"
@@ -150,7 +187,7 @@ const clip = (s, n) => { s = String(s || "").trim().replace(/\s+/g, " "); return
  * @param extra   {duplicates: number} for a proposal — catalog rows it may duplicate
  * @returns {{action:string, note:string, value?:any, reason?:string}}
  *   action: approve | approve_ai_value | turn_down | fix_flag | dismiss_flag | approve_proposal |
- *           reject_proposal | needs_owner
+ *           reject_proposal | needs_owner | deeper (one source so far: wait for the deeper phase; recorded nowhere)
  */
 export function decide(it, v, extra = {}) {
   const owner = (note) => ({ action: "needs_owner", note });
@@ -158,7 +195,10 @@ export function decide(it, v, extra = {}) {
   if (!v) return owner("The AI has not checked this yet.");
   if (v.item_hash !== it.item_hash) return owner("Changed since the AI checked it; it will be checked again.");
   if (v.verdict === "unsure" || v.confidence === "none") return owner("The AI could not find this online. Your call.");
-  if (v.confidence !== "2-source") return owner("The AI found only one source, so it did not act. Your call.");
+  if (v.confidence !== "2-source") {
+    if (!isDeep(v)) return { action: "deeper", note: "One source so far; it goes to deeper research before anything is decided." };
+    return owner("Still only one source after deeper research. This one needs manual research: open the source the AI found, check it yourself, then decide.");
+  }
   const why = clip(v.reasoning, 380);
   const aiVal = isEmpty(v.ai_value) ? null : v.ai_value;
 
