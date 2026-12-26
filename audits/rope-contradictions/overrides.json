@@ -1,6 +1,29 @@
 {
- "skip": {},
- "drop": {},
+ "skip": {
+  "wa_gato_negro": "one publisher seen only as a search snippet; pitches run long, so the two-rope retreat advice stays"
+ },
+ "drop": {
+  "wa_goode_mountain_northeast_face": [
+   0,
+   1
+  ],
+  "wa_goode_mountain_southwest_couloir": [
+   0,
+   1
+  ],
+  "wa_half_moon_southwest_slopes": [
+   1
+  ],
+  "wa_hourglass_gully_winter": [
+   5
+  ]
+ },
  "replace": {},
- "add": {}
+ "add": {},
+ "why": {
+  "wa_goode_mountain_northeast_face": "already harmonised with the Northeast Buttress (goode.json); only the wording about accounts is taken",
+  "wa_goode_mountain_southwest_couloir": "same",
+  "wa_half_moon_southwest_slopes": "rope_type double names a technique, not two ropes",
+  "wa_hourglass_gully_winter": "no source states 60 m, so the header length is not set"
+ }
 }

@@ -1,0 +1,149 @@
+[
+ {
+  "id": "wa_face_farce",
+  "answer": "No page found states a rope length for Face Farce. It is published as a 35 ft bolted pitch sharing Bachelor Party's anchor; nothing found says a 70 m rope is needed.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/114419812/face-farce",
+    "says": "Sport, 35 ft; shares the same anchor point; no rope note",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/area/107487344/the-dikes",
+    "says": "routes 30 to 150 ft; no rope length stated",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/area/122638325/megadike-north",
+    "says": "27 routes listed; no rope length mentioned",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Rope length left unsettled because no source states one (not derived from the 35 ft length). The header 70 m has no support found. The descent_text claim that the longest route here is 100 ft also looks doubtful: the area page speaks of routes up to 120 ft (Slabtastic listed at 120 ft, 2 pitches) on Megadike North, so the blanket 'within a 60 m rope' sentence is worth a check."
+ },
+ {
+  "id": "wa_flycatcher_buttress",
+  "answer": "A single 60 m rope reaches the Chockstone Route descent stations, but with little to spare on the longest rappel; a 70 m rope gives comfortable margin and is the rope advised for the full bolted West Face line.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/118228852/flycatcher-buttress",
+    "says": "Rap Chockstone Route with 60m or the bolted rap anchors with a 70m.",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/111959715/chockstone-route",
+    "says": "4 bolted rap stations with 60m rope and one tree rap",
+    "kind": "page"
+   },
+   {
+    "url": "https://climberkyle.com/2019/05/11/north-early-winters-spire-nw-corner-5-9/",
+    "says": "nice with a 70 m rope; a 60 m apparently just barely works",
+    "kind": "page"
+   },
+   {
+    "url": "https://spokalpine.com/2016/09/12/north-early-winters-spire-chockstone-route-ii-5-7/",
+    "says": "Other teams used a single 60m rope on the new bolts toward the West Face",
+    "kind": "page"
+   },
+   {
+    "url": "https://cascadeclimbers.com/forum/topic/92196-west-face-news-rappel-route",
+    "says": "one of the raps is a FULL 30m, so knot the ends",
+    "kind": "snippet"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/105847147/the-west-face",
+    "says": "newer six-station bolted descent is best done with a 70m",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "rappel_detail",
+    "find": "Commonly reported as the third rappel of the bolted sequence, and the tight one: on a 60 m rope parties describe reaching down to clip a tether to the anchor and then feeding rope through the device to close the last bit.",
+    "replace": "The third rappel of the bolted sequence is the tight one: a 60 m rope reaches, but only just, so expect to reach down to clip a tether to the anchor and then feed rope through the device to close the last bit."
+   }
+  ],
+  "note": "No page opened said which rappel is the tight one; 'third' is carried over from the stored text. The edit mainly removes the wording about reports. The other fields already agree."
+ },
+ {
+  "id": "wa_flying_frog_2",
+  "answer": "Flying Frog is listed as a 100 ft (30 m) pitch that shares Amy Carter's anchor. No page found states what rope is needed to lower from it.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.mountainproject.com/route/108400552/flying-frog",
+    "says": "100 ft (30 m); shares the Amy Carter anchor; no rope stated",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.mountainproject.com/route/108400544/amy-carter",
+    "says": "100 ft (30 m); a bolted anchor; no rope length given",
+    "kind": "page"
+   },
+   {
+    "url": "https://wenatcheeoutdoors.org/?p=1475",
+    "says": "recommends 50-meter or 60-meter ropes for the Lower Wall generally",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Owner call: no source states the rope, so nothing was edited. But the published 30 m length (one publisher) cannot be squared by arithmetic with lowering on a 50 m rope (half is 25 m), so the '50 or 60 m rope' line in what_to_bring looks unsafe for lowering. The only source for '50 or 60' is a general Lower Wall line, not this route."
+ },
+ {
+  "id": "wa_forbidden_peak_northeast_face",
+  "answer": "Two ropes are not required: one 60 m rope manages the Sharkfin Col rappel into the glacier (using the intermediate station when the drop is long) as well as the single-rope rappels on the descent.",
+  "confidence": "two-source",
+  "sources": [
+   {
+    "url": "https://stephabegg.com/trip-reports/washington/buckner/",
+    "says": "a single-rope rappel to get below the bergschrund on the other side",
+    "kind": "page"
+   },
+   {
+    "url": "https://climberkyle.com/2024/03/30/forbidden-tour/",
+    "says": "about 20 m; a single 30m rope would have been enough with downclimbing",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.summitpost.org/forbidden-via-nw-face-in-late-summer/1042698",
+    "says": "~40m rappel to the glacier, intermediate station available to complete with a single rope",
+    "kind": "page"
+   }
+  ],
+  "edits": [
+   {
+    "field": "gear",
+    "find": "Two ropes: the approach crosses Sharkfin Col on two rappels",
+    "replace": "One 60 m rope: the approach crosses Sharkfin Col by rappel on a single rope"
+   }
+  ],
+  "note": "Late season the col drop can be about 40 m and needs the intermediate station; some parties carry two ropes there. The bergschrund rappel at the col is the one into the glacier; the rest of the gear sentence is left alone. Separately, the rappels field describes about 8 West Ridge rappels on a Northeast Face row, which looks like it may belong to another route."
+ },
+ {
+  "id": "wa_garfield_mountain_leaning_spire_west_route",
+  "answer": "Nothing found confirms that a single 70 m rope covers the whole descent. No page describes rappels on the Leaning Spire West Route itself, and parties on the shared Main Peak descent below it used two ropes for double-rope rappels on the col and lower slabs, mixed with single-rope rappels.",
+  "confidence": "none",
+  "sources": [
+   {
+    "url": "https://www.cascadeclimber.com/mt__garfield.htm",
+    "says": "two 60 m ropes; two double-rope rappels to the base of the slab",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.nwhikers.net/forums/viewtopic.php?p=742954",
+    "says": "about 10 single-rope rappels; two double rope rappels down from the col",
+    "kind": "page"
+   },
+   {
+    "url": "https://www.summitpost.org/garfield-mountain/154546",
+    "says": "South Route descent not described; no rope length given",
+    "kind": "page"
+   }
+  ],
+  "edits": [],
+  "note": "Owner call: the 'single 70 m handles it' wording (rappels, rappel_count_note, gear, descent, descent_text) has no support found, for the whole descent in particular. The evidence points toward a second rope for the lower Main Peak descent, but no page states outright that a single rope cannot reach, so no edit. One older report mentions an apparent 120 ft free rappel near the col at the top of #2 Gully, not verified."
+ }
+]

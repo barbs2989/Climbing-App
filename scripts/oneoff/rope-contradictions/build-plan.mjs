@@ -7,7 +7,7 @@ const [, , dir, ovPath, candPath, outPath, ...files] = process.argv;
 const cand = new Map(JSON.parse(fs.readFileSync(candPath, "utf8")).map((c) => [c.id, c]));
 const ov = JSON.parse(fs.readFileSync(ovPath, "utf8"));
 const HOUSE = "A single rope does not reach the stations on this descent, and no single-rope stations are recorded.";
-const SOURCE_WORDS = /\b(mountain ?project|summitpost|thecrag|guidebook|according to|reports? say|accounts|research|sources?|beckey|supertopo|website|trip reports?)\b/i;
+const SOURCE_WORDS = /\b(mountain ?project|summitpost|thecrag|guidebook|according to|reports? say|accounts|research|sources?|supertopo|website|trip reports?)\b/i;
 const plan = [], left = [];
 for (const f of files) for (const r of JSON.parse(fs.readFileSync(`${dir}/${f}.json`, "utf8"))) {
   if (ov.skip?.[r.id]) { left.push({ id: r.id, why: "screened out: " + ov.skip[r.id] }); continue; }
