@@ -14,7 +14,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: team-drill
+  # One group per commit: runs on main never queue behind one another, so none is cancelled while it waits.
+  group: team-drill-${{ github.sha }}
   cancel-in-progress: true
 
 permissions:
